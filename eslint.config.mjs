@@ -11,7 +11,7 @@ export default [
   pluginReactConfig,
   {
     rules: {
-      'semi': ['error', 'never'],
+      'semi': ['error', 'always'],
       'quotes': ['error', 'single'],
       'eqeqeq': 'error',
       'curly': 'error',
