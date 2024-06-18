@@ -1,9 +1,9 @@
 /**
  * This file to create all appwide constants
  * We can add Colors, Dimentions, Sizes, Weights etc etc
+ * Note : As per the requirements we can add more constants in this file
  */
 
-// colors
 export enum Color {
     arcticLime = '#D9F518',
     chineseBlack = '#15121E',
@@ -46,7 +46,6 @@ export enum Color {
     liberty = '#594fa1'
 }
 
-// Border radius
 export enum BorderRadius {
     small1 = 2,
     small2 = 4,
@@ -117,7 +116,7 @@ export enum Dimension {
     xxSmall4 = 22,
     xSmall1 = 24,
     xSmall2 = 28,
-    xSmall3= 32,
+    xSmall3 = 32,
     xSmall4 = 36,
     medium1 = 40,
     medium2 = 44,
@@ -133,7 +132,7 @@ export enum Dimension {
     xxLarge4 = 78,
     xxxLarge1 = 80,
     xxxLarge2 = 84,
-    xxxLarge3= 88,
+    xxxLarge3 = 88,
     xxxLarge4 = 92,
     xxxxLarge1 = 96,
     xxxxLarge2 = 100,
@@ -154,7 +153,6 @@ export enum IconSize {
 export enum FlexDirection {
     column = 'column',
     row = 'row',
-    rowReverse = 'row-reverse',
 }
 
 export enum FontWeight {
@@ -167,4 +165,38 @@ export enum FontWeight {
     bold = '700',
     extraBold = '800',
     heavy = '900',
+}
+
+export enum FontSizes {
+    fontSmall1 = 11,
+    fontSmall2 = 12,
+    fontSmall3 = 13,
+    fontSmall4 = 14,
+    fontSmall5 = 15,
+    fontMedium1 = 16,
+    fontMedium2 = 17,
+    fontMedium3 = 18,
+    fontMedium4 = 19,
+    fontMedium5 = 20,
+    fontLarge1 = 22,
+    fontLarge2 = 24,
+    fontLarge3 = 26,
+    fontLarge4 = 28,
+    fontLarge5 = 30,
+}
+
+export enum DateFormat {
+    yyyy_MM_dd = 'yyyy-MM-dd',
+    YYYY_MM_DD = 'YYYY-MM-DD',
+}
+
+export enum Alignment {
+    left = 'left',
+    right = 'right',
+    center = 'center',
+}
+
+export enum Orientation {
+    horizontal = 'horizontal',
+    vertical = 'vertical',
 }
