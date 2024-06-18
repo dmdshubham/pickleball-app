@@ -39,6 +39,8 @@ local.properties
 node_modules/
 npm-debug.log
 yarn-error.log
+package-lock.json
+pnpm-lock.yaml
 
 # fastlane
 #
@@ -58,6 +60,18 @@ yarn-error.log
 # Ruby / CocoaPods
 **/Pods/
 /vendor/bundle/
+
+# iOS / Cocoapods
+/template/ios/build/
+/template/ios/Pods/
+/ios/Pods/
+/template/ios/Podfile.lock
+/packages/rn-tester/Gemfile.lock
+/build
+/ios/build/generated
+/ios/Podfile.lock
+ios/Podfile/
+ios/Podfile.lock
 
 # Temporary files created by Metro to check the health of the file watcher
 .metro-health-check*
