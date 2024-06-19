@@ -86,20 +86,19 @@ export enum Spacing {
     medium4 = 16,
     large1 = 18,
     large2 = 20,
-    large3 = 20,
-    large4 = 24,
-    xLarge1 = 26,
-    xLarge2 = 28,
-    xLarge3 = 30,
-    xLarge4 = 32,
-    xxLarge1 = 34,
-    xxLarge2 = 36,
-    xxLarge3 = 38,
-    xxLarge4 = 40,
-    xxxLarge1 = 42,
-    xxxLarge2 = 44,
-    xxxLarge3 = 46,
-    xxxLarge4 = 48,
+    large3 = 24,
+    large4 = 26,
+    xLarge1 = 28,
+    xLarge2 = 30,
+    xLarge3 = 32,
+    xLarge4 = 34,
+    xxLarge1 = 36,
+    xxLarge2 = 38,
+    xxLarge3 = 40,
+    xxLarge4 = 42,
+    xxxxLarge1 = 44,
+    xxxLarge2 = 46,
+    xxxLarge3 = 48,
 }
 
 // Width, Height, Length
@@ -186,8 +185,9 @@ export enum FontSizes {
 }
 
 export enum DateFormat {
-    yyyy_MM_dd = 'yyyy-MM-dd',
+    yyyy_mm_dd = 'yyyy-mm-dd',
     YYYY_MM_DD = 'YYYY-MM-DD',
+    dd_mm_yyyy = 'dd-mm-yyyy'
 }
 
 export enum Alignment {
@@ -199,4 +199,15 @@ export enum Alignment {
 export enum Orientation {
     horizontal = 'horizontal',
     vertical = 'vertical',
+}
+
+export enum ButtonRole {
+    primary = 'primary',
+    secondary = 'secondary',
+    default = 'default',
+}
+
+export enum ButtonSubType {
+    filled = 'filled',
+    bordered = 'bordered'
 }
