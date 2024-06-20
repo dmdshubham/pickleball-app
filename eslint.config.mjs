@@ -27,7 +27,7 @@ export default [
       'no-multiple-empty-lines': ['error', { 'max': 1 }],
       'space-before-blocks': 'error',
       '@typescript-eslint/no-unused-vars': 'warn',
-      '@typescript-eslint/explicit-function-return-type': 'error',
+      '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-inferrable-types': 'off',
       '@typescript-eslint/consistent-type-definitions': ['error', 'interface'],

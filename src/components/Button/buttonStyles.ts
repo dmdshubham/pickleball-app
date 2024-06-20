@@ -8,7 +8,7 @@ const baseButtonContainer: ViewStyle = {
   justifyContent: Alignment.center,
   alignItems: Alignment.center,
   flexDirection: FlexDirection.row
-}
+};
 
 const getContainerStyle = (role: ButtonRole) : object | undefined => {
   const containerStylesMap = new Map<ButtonRole, object>([

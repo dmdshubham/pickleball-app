@@ -1,10 +1,12 @@
 import React from 'react';
 import { Pressable, Text } from 'react-native';
 import {
-    ButtonRole, FontWeight, Alignment,
-    ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing
+  ButtonRole, FontWeight, Alignment,
+  ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing
 } from '../../constants';
 import { getContainerStyle } from './buttonStyles';
+import { IconsLibrary } from '../Icon/iconsLibrary';
+import Icon from '../Icon';
 
 interface ButtonProps {
     bordered?: boolean;
@@ -13,7 +15,7 @@ interface ButtonProps {
     fontWeight?: FontWeight;
     height?: number;
     iconColor?: string;
-    iconName?: string;
+    iconName?: keyof typeof IconsLibrary;
     iconPosition?: Alignment;
     iconSize?: number;
     isSelected?: boolean;
@@ -28,41 +30,42 @@ interface ButtonProps {
 }
 
 const Button: React.FC<ButtonProps> = ({
-    bordered = false,
-    disabled = false,
-    fontSize = FontSizes.fontMedium3,
-    fontWeight = FontWeight.medium,
-    height = Dimension.medium2,
-    iconColor = Color.white,
-    iconName,
-    iconPosition = Alignment.left,
-    iconSize = IconSize.large2,
-    loading = false,
-    marginHorizontal = Spacing.large3,
-    onPress,
-    role,
-    round = true,
-    subType = ButtonSubType.filled,
-    title,
+  bordered = false,
+  disabled = false,
+  fontSize = FontSizes.fontMedium3,
+  fontWeight = FontWeight.medium,
+  height = Dimension.medium2,
+  iconColor = Color.white,
+  iconName,
+  iconPosition = Alignment.left,
+  iconSize = IconSize.large2,
+  loading = false,
+  marginHorizontal = Spacing.large3,
+  onPress,
+  role = ButtonRole.default,
+  round = true,
+  subType = ButtonSubType.filled,
+  title,
 }) => {
-    return (
-        <Pressable
-            onPress={onPress}
-            disabled={disabled || loading}
-            style={role && getContainerStyle(role)}
-        >
-            {/* {iconName && <IconComponent />} */} 
-            <Text
-                style={{
-                    color: bordered ? Color.white : Color.black,
-                    fontSize,
-                    fontWeight
-                }}
-            >
-                {title}
-            </Text>
-        </Pressable>
-    );
+  const onPressButton = (event: any) => onPress && onPress();
+  return (
+    <Pressable
+      onPress={onPressButton}
+      disabled={disabled || loading}
+      style={role && getContainerStyle(role)}
+    >
+      {iconName && <Icon iconName={iconName} role={role} />}
+      <Text
+        style={{
+          color: role === ButtonRole.primary ? Color.black : Color.white,
+          fontSize,
+          fontWeight
+        }}
+      >
+        {title}
+      </Text>
+    </Pressable>
+  );
 };
 
 export default Button;
