@@ -32,7 +32,7 @@ export enum Color {
     princessPerfume = '#ff8cc9',
     paleViolet = '#c2a8fa',
     platinum = '#e3e3e3',
-    lightSalmonPink = '#f7a39e',
+    lightSalmonPink = '#f7a39d',
     stateGreen = '#003333',
     darkJungleGreen = '#121a26',
     chineseBlack2 = '#171717',
@@ -211,4 +211,9 @@ export enum ButtonRole {
 export enum ButtonSubType {
     filled = 'filled',
     bordered = 'bordered'
+}
+
+export enum Position {
+    relative = 'relative',
+    absolute = 'absolute'
 }

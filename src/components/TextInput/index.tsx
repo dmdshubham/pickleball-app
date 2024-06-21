@@ -1,0 +1,88 @@
+import React from 'react';
+import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity } from 'react-native';
+import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, Position, Spacing } from '../../constants';
+
+interface InputProps extends TextInputProps {
+    value: string;
+    onChangeText: (text: string) => void;
+    onEndEditing?: () => void;
+    placeholder?: string;
+    secureTextEntry?: boolean;
+    keyboardType?: 'default';
+    label?: string;
+    error?: string;
+}
+
+const Input: React.FC<InputProps> = ({
+  value,
+  onChangeText,
+  onEndEditing,
+  placeholder,
+  secureTextEntry = false,
+  keyboardType = 'default',
+  label,
+  error,
+  ...props
+}) => {
+  return (
+    <View style={styles.container}>
+      {label && <Text style={styles.label}>{label}</Text>}
+      <View style={styles.subContainer}>
+        <TextInput
+          style={styles.input}
+          onChangeText={onChangeText}
+          onEndEditing={onEndEditing}
+          value={value}
+          placeholder={placeholder}
+          placeholderTextColor={Color.dimGray}
+          secureTextEntry={secureTextEntry}
+          keyboardType={keyboardType}
+          {...props}
+        />
+        {/* {secureTextEntry && (
+                    <TouchableOpacity style={styles.iconContainer}>
+                        {<Icon size={16}/>}
+                    </TouchableOpacity>
+                )}  */}
+      </View>
+      {error && <Text style={styles.errorText}>{error}</Text>}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    marginBottom: Spacing.large3,
+    marginHorizontal: Spacing.large3,
+  },
+  subContainer: {
+    position: Position.relative,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    height: Dimension.xSmall3,
+  },
+  label: {
+    marginBottom: Spacing.small3,
+    fontWeight: FontWeight.medium,
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+  },
+  input: {
+    flex: Spacing.xSmall1,
+    borderBottomWidth: Dimension.xxxxSmall2,
+    borderBottomColor: Color.dimGray,
+    paddingBottom: Spacing.small4,
+    color: Color.white,
+    alignItems: Alignment.center
+  },
+  errorText: {
+    color: Color.lightSalmonPink,
+    marginTop: Spacing.small3,
+  },
+  iconContainer: {
+    position: Position.absolute,
+    paddingHorizontal: Spacing.medium1,
+  },
+});
+
+export default Input;
