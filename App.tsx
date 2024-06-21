@@ -24,6 +24,8 @@ import {
   LearnMoreLinks,
   ReloadInstructions,
 } from 'react-native/Libraries/NewAppScreen';
+import Button from './src/components/Button';
+import { ButtonRole } from './src/constants';
 
 type SectionProps = PropsWithChildren<{
   title: string;
@@ -81,16 +83,9 @@ function App(): React.JSX.Element {
             Edit <Text style={styles.highlight}>App.tsx</Text> to change this
             screen and then come back to see your edits.
           </Section>
-          <Section title="See Your Changes">
-            <ReloadInstructions />
-          </Section>
-          <Section title="Debug">
-            <DebugInstructions />
-          </Section>
-          <Section title="Learn More">
-            Read the docs to discover what to do next:
-          </Section>
-          <LearnMoreLinks />
+          <Button onPress={function (): void {
+            throw new Error('Function not implemented.');
+          } } title={'ClickMe'} role={ButtonRole.primary} iconName="upload"/>
         </View>
       </ScrollView>
     </SafeAreaView>
