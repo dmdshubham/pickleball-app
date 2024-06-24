@@ -217,3 +217,8 @@ export enum Position {
     relative = 'relative',
     absolute = 'absolute'
 }
+
+export enum Fonts {
+    workSans = 'WorkSans-Regular',
+    sfPro = 'SFPro-Regular'
+}
