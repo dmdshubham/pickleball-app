@@ -5,13 +5,13 @@ import {
   ImageBackground as ImageBG
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { Alignment, Dimension, Position } from '../../constants';
+import { Alignment, Dimension, Position, windowHeight } from '../../constants';
 
 interface ImageBGProps {
     children?: any
 }
 
-const ImageBackground = ({children}: ImageBGProps) => {
+const ImageBackground = ({ children }: ImageBGProps) => {
   return (
     <View style={styles.container}>
       <ImageBG
@@ -30,7 +30,7 @@ const ImageBackground = ({children}: ImageBGProps) => {
 
 const styles = StyleSheet.create({
   container: {
-    flex: Dimension.xxxxSmall2,
+    height: windowHeight,
   },
   image: {
     flex: Dimension.xxxxSmall2,
@@ -47,4 +47,3 @@ const styles = StyleSheet.create({
 });
 
 export default ImageBackground;
-

@@ -4,6 +4,8 @@
  * Note : As per the requirements we can add more constants in this file
  */
 
+import { Dimensions } from 'react-native';
+
 export enum Color {
     arcticLime = '#D9F518',
     chineseBlack = '#15121E',
@@ -217,3 +219,7 @@ export enum Position {
     relative = 'relative',
     absolute = 'absolute'
 }
+
+export const windowHeight = Dimensions.get('window').height;
+export const windowWidth = Dimensions.get('window').width;
+
