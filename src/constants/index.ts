@@ -4,6 +4,8 @@
  * Note : As per the requirements we can add more constants in this file
  */
 
+import { Dimensions } from 'react-native';
+
 export enum Color {
     arcticLime = '#D9F518',
     chineseBlack = '#15121E',
@@ -222,3 +224,7 @@ export enum Fonts {
     workSans = 'WorkSans-Regular',
     sfPro = 'SFPro-Regular'
 }
+
+export const windowHeight = Dimensions.get('window').height;
+export const windowWidth = Dimensions.get('window').width;
+
