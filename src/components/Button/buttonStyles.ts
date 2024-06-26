@@ -1,8 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native';
-import { Alignment, BorderRadius, ButtonRole, Color, Dimension, FlexDirection } from '../../constants';
+import { Alignment, BorderRadius, ButtonRole, Color, Dimension, FlexDirection } from '../../constants/common';
 
 const baseButtonContainer: ViewStyle = {
-  marginHorizontal: Dimension.xSmall1,
   height: Dimension.medium2,
   borderRadius: BorderRadius.large5,
   justifyContent: Alignment.center,
@@ -23,16 +22,19 @@ const styles = StyleSheet.create({
   primaryContainer: {
     ...baseButtonContainer,
     backgroundColor: Color.arcticLime,
+    color: Color.chineseBlack
   },
   secondaryContainer: {
     ...baseButtonContainer,
     backgroundColor: Color.black,
     borderColor: Color.arcticLime,
     borderWidth: 1,
+    color: Color.white
   },
   defaultContainer: {
     ...baseButtonContainer,
-    backgroundColor: Color.dimGray
+    backgroundColor: Color.dimGray,
+    color: Color.eerieBlack
   },
 });
 

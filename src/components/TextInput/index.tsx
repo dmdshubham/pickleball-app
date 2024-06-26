@@ -1,16 +1,18 @@
 import React from 'react';
 import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, Position, Spacing } from '../../constants';
+import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, IconSize, Position, Spacing } from '../../constants/common';
+import Icon from '../Icon';
 
 interface InputProps extends TextInputProps {
-    value: string;
-    onChangeText: (text: string) => void;
-    onEndEditing?: () => void;
-    placeholder?: string;
-    secureTextEntry?: boolean;
-    keyboardType?: 'default';
-    label?: string;
-    error?: string;
+  value: string;
+  onChangeText: (text: string) => void;
+  onEndEditing?: () => void;
+  placeholder?: string;
+  secureTextEntry?: boolean;
+  keyboardType?: 'default';
+  label?: string;
+  error?: string;
+  iconName?: string;
 }
 
 const Input: React.FC<InputProps> = ({
@@ -22,6 +24,7 @@ const Input: React.FC<InputProps> = ({
   keyboardType = 'default',
   label,
   error,
+  iconName,
   ...props
 }) => {
   return (
@@ -39,11 +42,11 @@ const Input: React.FC<InputProps> = ({
           keyboardType={keyboardType}
           {...props}
         />
-        {/* {secureTextEntry && (
-                    <TouchableOpacity style={styles.iconContainer}>
-                        {<Icon size={16}/>}
-                    </TouchableOpacity>
-                )}  */}
+        {secureTextEntry && (
+          <TouchableOpacity style={styles.iconContainer}>
+            {iconName && <Icon iconName ={iconName} color={Color.arcticLime} size={IconSize.medium4}/>}
+          </TouchableOpacity>
+        )}
       </View>
       {error && <Text style={styles.errorText}>{error}</Text>}
     </View>
@@ -53,7 +56,6 @@ const Input: React.FC<InputProps> = ({
 const styles = StyleSheet.create({
   container: {
     marginBottom: Spacing.large3,
-    marginHorizontal: Spacing.large3,
   },
   subContainer: {
     position: Position.relative,
@@ -73,7 +75,7 @@ const styles = StyleSheet.create({
     borderBottomColor: Color.dimGray,
     paddingBottom: Spacing.small4,
     color: Color.white,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   errorText: {
     color: Color.lightSalmonPink,
@@ -82,6 +84,7 @@ const styles = StyleSheet.create({
   iconContainer: {
     position: Position.absolute,
     paddingHorizontal: Spacing.medium1,
+    right: Spacing.xSmall1,
   },
 });
 

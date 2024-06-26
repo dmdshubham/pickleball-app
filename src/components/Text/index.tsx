@@ -1,11 +1,11 @@
 import React from 'react';
 import { Text as RNText } from 'react-native';
-import { Color, FontSizes, FontWeight } from '../../constants';
+import { Color, FontSizes, FontWeight } from '../../constants/common';
 
 interface TextProps {
     content: string;
-    fontSize: number;
-    fontWeight: string;
+    fontSize?: number;
+    fontWeight?: string;
     links?: LinkText[];
     style?: object;
     color?: string,

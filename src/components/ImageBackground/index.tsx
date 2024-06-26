@@ -5,7 +5,7 @@ import {
   ImageBackground as ImageBG
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { Alignment, Dimension, Position, windowHeight } from '../../constants';
+import { Alignment, Dimension, Position, windowHeight } from '../../constants/common';
 
 interface ImageBGProps {
     children?: any

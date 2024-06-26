@@ -1,0 +1,4 @@
+export const SIGNUP_EMAIL= 'SignupEmail'
+export const SIGNUP_PASSWORD= 'SignupPassword'
+export const SIGNUP_ACCOUNT_EXIST= 'SignupAccountExist'
+export const SIGNUP_SUCCESS= 'SignupSuccess'

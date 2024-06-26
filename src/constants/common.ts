@@ -185,6 +185,7 @@ export enum FontSizes {
     fontLarge3 = 26,
     fontLarge4 = 28,
     fontLarge5 = 30,
+    fontLarge6 = 32,
 }
 
 export enum DateFormat {
@@ -197,6 +198,7 @@ export enum Alignment {
     left = 'left',
     right = 'right',
     center = 'center',
+    flex_end = 'flex-end'
 }
 
 export enum Orientation {
