@@ -220,6 +220,11 @@ export enum Position {
     absolute = 'absolute'
 }
 
+export enum Fonts {
+    workSans = 'WorkSans-Regular',
+    sfPro = 'SFPro-Regular'
+}
+
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
 
