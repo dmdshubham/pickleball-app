@@ -3,7 +3,7 @@ import { Pressable, Text } from 'react-native';
 import {
   ButtonRole, FontWeight, Alignment,
   ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing
-} from '../../constants';
+} from '../../constants/common';
 import { getContainerStyle } from './buttonStyles';
 import { IconsLibrary } from '../Icon/iconsLibrary';
 import Icon from '../Icon';
@@ -57,7 +57,6 @@ const Button: React.FC<ButtonProps> = ({
       {iconName && <Icon iconName={iconName} role={role} />}
       <Text
         style={{
-          color: role === ButtonRole.primary ? Color.black : Color.white,
           fontSize,
           fontWeight
         }}

@@ -1,23 +1,25 @@
 import React from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-native-fontawesome';
 import { IconsLibrary } from './iconsLibrary';
-import { ButtonRole, Color, Dimension, IconSize } from '../../constants';
+import { ButtonRole, Color, Dimension, IconSize } from '../../constants/common';
 import { StyleSheet } from 'react-native';
 
 interface IconProps {
     iconName: keyof typeof IconsLibrary;
-    role: ButtonRole
+    role?: ButtonRole
+    color? : string
+    size?: number
 }
 
-const Icon: React.FC<IconProps> = ({ iconName, role }) => {
+const Icon: React.FC<IconProps> = ({ iconName, role, color, size }) => {
   const icon = IconsLibrary[iconName];
 
   if (!icon) {
     return null;
   }
 
-  return <FontAwesomeIcon icon={icon} color={role === ButtonRole.primary ? Color.black : Color.white}
-    style={styles.icon} size={IconSize.large2} />;
+  return <FontAwesomeIcon icon={icon} color={color}
+    style={styles.icon} size={size} />;
 };
 
 const styles = StyleSheet.create({
