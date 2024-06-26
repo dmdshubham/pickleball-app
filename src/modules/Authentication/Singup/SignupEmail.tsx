@@ -16,11 +16,10 @@ import { Buttons, Labels, Placeholders } from '../../../constants/labels';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
-
 const SignupEmail = () => {
   const navigation = useNavigation<NavigationProp>();
 
-  let pickleballUrl = 'Pickleball.com'
+  const pickleballUrl = 'Pickleball.com';
 
   // NOTE: need to remove this static data while functionality integration
   const [emailVal, setEmail] = useState('sagarc@pickleball.com');
@@ -29,54 +28,54 @@ const SignupEmail = () => {
     emailVal === 'sagarc@pickleball.com' ? navigation.navigate(SIGNUP_ACCOUNT_EXIST, {email : emailVal}) : navigation.navigate(SIGNUP_PASSWORD);
   };
 
-  const openPickleball = () => openPickleballWebsite()
+  const openPickleball = () => openPickleballWebsite();
 
   const openLoginScreen = () => {
     // navigate to login screen
   };
 
   return (
-      <ImageBackground>
-        <View style={styles.container}>
-          <Text style={globalStyles.headings} content={Labels.Get_Started} />
-          <TextWrapper>
-            <Text
-              content={Labels.Signup_Email_Note}
-              links={[
-                {
-                  text: pickleballUrl,
-                  onPress: openPickleball,
-                  style: { color: Color.arcticLime },
-                },
+    <ImageBackground>
+      <View style={styles.container}>
+        <Text style={globalStyles.headings} content={Labels.Get_Started} />
+        <TextWrapper>
+          <Text
+            content={Labels.Signup_Email_Note}
+            links={[
+              {
+                text: pickleballUrl,
+                onPress: openPickleball,
+                style: { color: Color.arcticLime },
+              },
 
-              ]}
-            />
-          </TextWrapper>
-          <Input
-            value={emailVal}
-            onChangeText={(value) => setEmail(value)}
-            placeholder={Placeholders.ENTER_EMAIL}
-            label={Labels.Email} />
-            <Button onPress={() => doSignup()} title={Buttons.CONTINUE} role={emailVal ? ButtonRole.primary : ButtonRole.default} />
-          <TextWrapper style={styles.footer}>
-            <Text
-              content={Labels.Account_Exist}
-              links={[
-                {
-                  text: pickleballUrl,
-                  onPress: openPickleball,
-                  style: { color: Color.arcticLime },
-                },
-                {
-                  text: 'Log In',
-                  onPress: openLoginScreen,
-                  style: { color: Color.arcticLime },
-                },
-              ]}
-            />
-          </TextWrapper>
-        </View>
-      </ImageBackground>
+            ]}
+          />
+        </TextWrapper>
+        <Input
+          value={emailVal}
+          onChangeText={(value) => setEmail(value)}
+          placeholder={Placeholders.ENTER_EMAIL}
+          label={Labels.Email} />
+        <Button onPress={() => doSignup()} title={Buttons.CONTINUE} role={emailVal ? ButtonRole.primary : ButtonRole.default} />
+        <TextWrapper style={styles.footer}>
+          <Text
+            content={Labels.Account_Exist}
+            links={[
+              {
+                text: pickleballUrl,
+                onPress: openPickleball,
+                style: { color: Color.arcticLime },
+              },
+              {
+                text: 'Log In',
+                onPress: openLoginScreen,
+                style: { color: Color.arcticLime },
+              },
+            ]}
+          />
+        </TextWrapper>
+      </View>
+    </ImageBackground>
   );
 };
 

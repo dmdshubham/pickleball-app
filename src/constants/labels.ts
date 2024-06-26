@@ -1,14 +1,14 @@
 export const Buttons = {
-    CONTINUE: 'Continue',
-}
+  CONTINUE: 'Continue',
+};
 
 export const Placeholders = {
-    ENTER_EMAIL: 'enter email'
-}
+  ENTER_EMAIL: 'enter email'
+};
 
 export const Labels = {
-    Email: 'Email',
-    Account_Exist: 'Already have a Pickleball.com account? Log In',
-    Get_Started: 'Let’s get started',
-    Signup_Email_Note: 'Enter your email to sign up for your Pickleball.com account.'
-}
+  Email: 'Email',
+  Account_Exist: 'Already have a Pickleball.com account? Log In',
+  Get_Started: 'Let’s get started',
+  Signup_Email_Note: 'Enter your email to sign up for your Pickleball.com account.'
+};
