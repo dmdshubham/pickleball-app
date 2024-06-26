@@ -67,7 +67,7 @@ const SignupEmail = () => {
                 style: { color: Color.arcticLime },
               },
               {
-                text: 'Log In',
+                text: Labels.Log_In,
                 onPress: openLoginScreen,
                 style: { color: Color.arcticLime },
               },
