@@ -19,14 +19,16 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 const Login = () => {
   const navigation = useNavigation<NavigationProp>();
 
-  const pickleballUrl = 'Pickleball.com';
 
   // NOTE: need to remove this static data while functionality integration
   const [emailVal, setEmail] = useState('sagarc@pickleball.com');
 
-  const doSignup = () => {
-    emailVal === 'sagarc@pickleball.com' ? navigation.navigate(SIGNUP_ACCOUNT_EXIST, {email : emailVal}) : navigation.navigate(SIGNUP_PASSWORD);
+  const loginWithPassword = () => {
+    //Will raise new PR for password screen
   };
+  const loginWithLink = () => {
+    //will raise new PR for link screen
+  }
 
   const openPickleball = () => openPickleballWebsite();
 
@@ -44,7 +46,7 @@ const Login = () => {
             content={Labels.Log_In_Note}
             links={[
               {
-                text: pickleballUrl,
+                text: Labels.Pickleball_Url,
                 onPress: openPickleball,
                 style: { color: Color.arcticLime },
               },
@@ -57,16 +59,16 @@ const Login = () => {
           onChangeText={(value) => setEmail(value)}
           placeholder={Placeholders.ENTER_EMAIL}
           label={Labels.Email} />
-        <Button onPress={() => doSignup()}  title={Buttons.LOGIN_WITH_PASSWORD} role={emailVal ? ButtonRole.default : ButtonRole.default} />
+        <Button onPress={() => loginWithPassword()}  title={Buttons.LOGIN_WITH_PASSWORD} role={emailVal ? ButtonRole.default : ButtonRole.default} />
         <View style={{marginTop: 26}} />
-        <Button onPress={() => doSignup()} title={Buttons.LOGIN_WITH_LINK} role={ButtonRole.transparentContainer}  color={Color.dimGray}/>
+        <Button onPress={() => loginWithLink()} title={Buttons.LOGIN_WITH_LINK} role={ButtonRole.transparentContainer}  color={Color.dimGray}/>
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.Dont_Have_Account}
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
-                text: pickleballUrl,
+                text: Labels.Pickleball_Url,
                 onPress: openPickleball,
                 style: { color: Color.arcticLime, },
               },

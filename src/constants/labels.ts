@@ -16,7 +16,8 @@ export const Labels = {
   Log_In: 'Log In',
   Sign_Up: 'Sign up',
   Log_In_Note: 'Enter your email to login to your Pickleball.com account.',
-  Dont_Have_Account: 'Don’t have a Pickleball.com account? Sign up'
+  Dont_Have_Account: 'Don’t have a Pickleball.com account? Sign up',
+  Pickleball_Url: 'Pickleball.com'
  
 };
 export const Pickleball_Url = 'https://pickleball.com';

@@ -20,7 +20,6 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 const SignupEmail = (props: { navigation: { navigate: (arg0: any) => void; }; }) => {
   const navigation = useNavigation<NavigationProp>();
 
-  const pickleballUrl = 'Pickleball.com';
 
   // NOTE: need to remove this static data while functionality integration
   const [emailVal, setEmail] = useState('sagarc@pickleball.com');
@@ -45,7 +44,7 @@ const SignupEmail = (props: { navigation: { navigate: (arg0: any) => void; }; })
             content={Labels.Signup_Email_Note}
             links={[
               {
-                text: pickleballUrl,
+                text: Labels.Pickleball_Url,
                 onPress: openPickleball,
                 style: { color: Color.arcticLime },
               },
@@ -64,7 +63,7 @@ const SignupEmail = (props: { navigation: { navigate: (arg0: any) => void; }; })
             content={Labels.Account_Exist}
             links={[
               {
-                text: pickleballUrl,
+                text: Labels.Pickleball_Url,
                 onPress: openPickleball,
                 style: { color: Color.arcticLime },
               },
