@@ -22,7 +22,7 @@ const SignupEmail = (props: { navigation: { navigate: (arg0: any) => void; }; })
 
   const pickleballUrl = 'Pickleball.com';
 
-// NOTE: need to remove this static data while functionality integration
+  // NOTE: need to remove this static data while functionality integration
   const [emailVal, setEmail] = useState('sagarc@pickleball.com');
 
   const doSignup = () => {
@@ -32,7 +32,7 @@ const SignupEmail = (props: { navigation: { navigate: (arg0: any) => void; }; })
   const openPickleball = () => openPickleballWebsite();
 
   const openLoginScreen = () => {
-    navigation.navigate(screens.LOGIN_IN)
+    navigation.navigate(screens.LOGIN_IN);
     // navigate to login screen
   };
 

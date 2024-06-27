@@ -10,7 +10,7 @@ import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../.
 import { openPickleballWebsite } from '../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { SIGNUP_ACCOUNT_EXIST, SIGNUP_PASSWORD } from '../../../constants/screens';
+import { SIGNUP_ACCOUNT_EXIST, SIGNUP_EMAIL, SIGNUP_PASSWORD } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../constants/labels';
 
@@ -30,8 +30,9 @@ const Login = () => {
 
   const openPickleball = () => openPickleballWebsite();
 
-  const openLoginScreen = () => {
+  const openSignUpScreen = () => {
     // navigate to login screen
+    navigation?.navigate(SIGNUP_EMAIL);
   };
 
   return (
@@ -57,11 +58,11 @@ const Login = () => {
           placeholder={Placeholders.ENTER_EMAIL}
           label={Labels.Email} />
         <Button onPress={() => doSignup()}  title={Buttons.LOGIN_WITH_PASSWORD} role={emailVal ? ButtonRole.default : ButtonRole.default} />
-       <View style={{marginTop: 26}} />
+        <View style={{marginTop: 26}} />
         <Button onPress={() => doSignup()} title={Buttons.LOGIN_WITH_LINK} role={ButtonRole.transparentContainer}  color={Color.dimGray}/>
         <TextWrapper style={styles.footer}>
           <Text
-            content={Labels.DontHaveAccount}
+            content={Labels.Dont_Have_Account}
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
@@ -70,8 +71,8 @@ const Login = () => {
                 style: { color: Color.arcticLime, },
               },
               {
-                text: Labels.Log_In,
-                onPress: openLoginScreen,
+                text: Labels.Sign_Up,
+                onPress: openSignUpScreen,
                 style: { color: Color.arcticLime },
               },
             ]}
