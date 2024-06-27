@@ -211,6 +211,7 @@ export enum ButtonRole {
     secondary = 'secondary',
     default = 'default',
     transparentContainer = 'transparentContainer',
+    transparentContainerActive= 'transparentContainerActive'
 }
 
 export enum ButtonSubType {

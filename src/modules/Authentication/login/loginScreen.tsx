@@ -1,18 +1,20 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
 import Input from '../../../components/TextInput';
 import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
-import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
+import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
+// import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { SIGNUP_ACCOUNT_EXIST, SIGNUP_EMAIL, SIGNUP_PASSWORD } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../constants/labels';
+import Footer from '../../../components/Footer';
+import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -39,7 +41,7 @@ const Login = () => {
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <Text style={globalStyles.headings} content={Labels.Log_In} />
+        <Text style={globalStyles.primaryText} content={Labels.Log_In} />
         <TextWrapper>
           <Text
             content={Labels.Log_In_Note}
@@ -47,10 +49,13 @@ const Login = () => {
               {
                 text: Labels.Pickleball_Url,
                 onPress: openPickleball,
-                style: { color: Color.arcticLime },
+                style: [{ color: Color.arcticLime }],
               },
-
             ]}
+            fontFamily={Fonts.sfPro}
+            fontSize={FontSizes.fontMedium1}
+            fontWeight={FontWeight.normal}
+            color={Color.white}
           />
         </TextWrapper>
         <Input
@@ -58,9 +63,10 @@ const Login = () => {
           onChangeText={(value) => setEmail(value)}
           placeholder={Placeholders.ENTER_EMAIL}
           label={Labels.Email} />
-        <Button onPress={() => loginWithPassword()} color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white} title={Buttons.LOGIN_WITH_PASSWORD} role={isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default} />
+        <Button 
+        onPress={() => loginWithPassword()} color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white} title={Buttons.LOGIN_WITH_PASSWORD} role={isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default} />
         <View style={{marginTop: 26}} />
-        <Button onPress={() => loginWithLink()} title={Buttons.LOGIN_WITH_LINK} role={ButtonRole.transparentContainer}  color={Color.dimGray}/>
+        <Button onPress={() => loginWithLink()} title={Buttons.LOGIN_WITH_LINK} role={isEmailValid(emailVal) ? ButtonRole.transparentContainerActive :  ButtonRole.transparentContainer}   color={isEmailValid(emailVal) ? Color.white : Color.dimGray}/>
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.Dont_Have_Account}

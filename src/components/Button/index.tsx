@@ -2,9 +2,10 @@ import React from 'react';
 import { Pressable, Text } from 'react-native';
 import {
   ButtonRole, FontWeight, Alignment,
-  ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing, Fonts
+  ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing,
+  Fonts
 } from '../../constants/common';
-import { getContainerStyle } from './buttonStyles';
+import { getContainerStyle, getTextStyle } from './buttonStyles';
 import { IconsLibrary } from '../Icon/iconsLibrary';
 import Icon from '../Icon';
 
@@ -13,6 +14,7 @@ interface ButtonProps {
     disabled?: boolean;
     fontSize?: number;
     fontWeight?: FontWeight;
+    fontFamily?: string,
     height?: number;
     iconColor?: string;
     iconName?: keyof typeof IconsLibrary;
@@ -28,7 +30,6 @@ interface ButtonProps {
     subType?: ButtonSubType;
     title: string;
     color: string;
-    fontFamily: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -36,6 +37,7 @@ const Button: React.FC<ButtonProps> = ({
   disabled = false,
   fontSize = FontSizes.fontMedium3,
   fontWeight = FontWeight.medium,
+  fontFamily = Fonts.workSans,
   height = Dimension.medium2,
   iconColor = Color.white,
   iconName,
@@ -48,8 +50,7 @@ const Button: React.FC<ButtonProps> = ({
   round = true,
   subType = ButtonSubType.filled,
   title,
-  color=  Color.white,
-  fontFamily = Fonts.workSans
+  color
 }) => {
   const onPressButton = (event: any) => onPress && onPress();
   return (
@@ -59,14 +60,7 @@ const Button: React.FC<ButtonProps> = ({
       style={role && getContainerStyle(role)}
     >
       {iconName && <Icon iconName={iconName} role={role} />}
-      <Text
-        style={{
-          fontSize,
-          fontWeight,
-          color,
-          fontFamily
-        }}
-      >
+      <Text style={[{color: color}, role && getTextStyle(role)]}>
         {title}
       </Text>
     </Pressable>

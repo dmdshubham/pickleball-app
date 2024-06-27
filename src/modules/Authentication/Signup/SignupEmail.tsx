@@ -1,0 +1,67 @@
+import React, { useState } from 'react';
+import { View } from 'react-native';
+import ImageBackground from '../../../components/ImageBackground';
+import Input from '../../../components/TextInput';
+import Button from '../../../components/Button';
+import globalStyles from '../../../styles/globalStyles';
+import Text from '../../../components/Text';
+import { useNavigation } from '@react-navigation/native';
+import { ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../constants/common';
+import { openPickleballWebsite } from '../../../utils/authUtils';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '../../../types/navigationTypes';
+import { SIGNUP_ACCOUNT_EXIST, SIGNUP_PASSWORD } from '../../../constants/screens';
+import TextWrapper from '../../../components/TextWrapper';
+import { Buttons, Labels, Placeholders } from '../../../constants/labels';
+import Footer from '../../../components/Footer';
+
+type NavigationProp = StackNavigationProp<RootStackParamList>;
+
+const SignupEmail = () => {
+  const navigation = useNavigation<NavigationProp>();
+
+  const pickleballUrl = 'Pickleball.com';
+
+  // NOTE: need to remove this static data while functionality integration
+  const [emailVal, setEmail] = useState('sagarc@pickleball.com');
+
+  const doSignup = () => {
+    emailVal === 'sagarc@pickleball.com' ? navigation.navigate(SIGNUP_ACCOUNT_EXIST, {email : emailVal}) : navigation.navigate(SIGNUP_PASSWORD);
+  };
+
+  const openPickleball = () => openPickleballWebsite();
+
+  return (
+    <ImageBackground>
+      <View style={globalStyles.imgBgContainer}>
+        <Text style={globalStyles.primaryText} content={Labels.Get_Started} />
+        <TextWrapper>
+          <Text
+            content={Labels.Signup_Email_Note}
+            links={[
+              {
+                text: pickleballUrl,
+                onPress: openPickleball,
+                style: { color: Color.arcticLime },
+              },
+            ]}
+            fontFamily={Fonts.sfPro}
+            fontSize={FontSizes.fontMedium1}
+            fontWeight={FontWeight.normal}
+          />
+        </TextWrapper>
+        <Input
+          value={emailVal}
+          onChangeText={(value) => setEmail(value)}
+          placeholder={Placeholders.ENTER_EMAIL}
+          label={Labels.Email} />
+        <Button onPress={() => doSignup()} title={Buttons.CONTINUE} role={emailVal ? ButtonRole.primary : ButtonRole.default} color={''} />
+        <TextWrapper style={globalStyles.footer}>
+          <Footer navigation={navigation} content={Labels.Account_Exist}/>
+        </TextWrapper>
+      </View>
+    </ImageBackground>
+  );
+};
+
+export default SignupEmail;

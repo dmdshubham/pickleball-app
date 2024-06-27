@@ -1,20 +1,36 @@
 import { StyleSheet } from 'react-native';
-import { Color, FontSizes, FontWeight, Fonts, Spacing } from '../constants/common';
+import { Alignment, Color, FontSizes, FontWeight, Fonts, Spacing } from '../constants/common';
 
 const globalStyles = StyleSheet.create({
-  headings: {
+  primaryText: {
     color: Color.white,
     fontSize: FontSizes.fontLarge6,
     fontWeight: FontWeight.medium,
     lineHeight: Spacing.xxLarge3,
     fontFamily: Fonts.workSans
   },
-  subHeadings: {
+  secondaryText: {
+    fontFamily: Fonts.sfPro,
+    fontSize: FontSizes.fontSmall2,
+    fontWeight: FontWeight.normal,
     color: Color.white,
+    lineHeight: Spacing.medium4,
+  },
+  subHeading: {
+    fontFamily: Fonts.sfPro,
     fontSize: FontSizes.fontMedium1,
     fontWeight: FontWeight.normal,
+    color: Color.white,
     lineHeight: Spacing.large3,
-    fontFamily: Fonts.sfPro
+  },
+  footer: {
+    marginTop: Spacing.large3,
+    alignItems: Alignment.center
+  },
+  imgBgContainer: {
+    flexGrow: Spacing.xSmall1,
+    padding: Spacing.large3,
+    justifyContent: Alignment.flex_end,
   },
 });
 

@@ -65,10 +65,10 @@ const styles = StyleSheet.create({
   },
   label: {
     marginBottom: Spacing.small3,
-    fontWeight: FontWeight.medium,
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.workSans
+    fontFamily: Fonts.workSans,
+    fontWeight: FontWeight.medium
   },
   input: {
     flex: Spacing.xSmall1,
@@ -82,6 +82,9 @@ const styles = StyleSheet.create({
   errorText: {
     color: Color.lightSalmonPink,
     marginTop: Spacing.small3,
+    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.sfPro,
+    fontWeight: FontWeight.normal
   },
   iconContainer: {
     position: Position.absolute,
