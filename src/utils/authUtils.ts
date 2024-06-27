@@ -10,5 +10,5 @@ export const  isEmailValid = (email: string) => {
 };
 
 export const isPasswordValid = (password: string) => {
-  return true
-}
+  return true;
+};

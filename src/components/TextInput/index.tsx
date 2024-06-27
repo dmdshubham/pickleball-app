@@ -44,9 +44,9 @@ const Input: React.FC<InputProps> = ({
           keyboardType={keyboardType}
           {...props}
         />
-          <TouchableOpacity onPress={handleOnPress} style={styles.iconContainer}>
-            {iconName && <Icon iconName ={iconName} color={Color.arcticLime} size={IconSize.medium4}/>}
-          </TouchableOpacity>
+        <TouchableOpacity onPress={handleOnPress} style={styles.iconContainer}>
+          {iconName && <Icon iconName ={iconName} color={Color.arcticLime} size={IconSize.medium4}/>}
+        </TouchableOpacity>
       </View>
       {error && <Text style={styles.errorText}>{error}</Text>}
     </View>

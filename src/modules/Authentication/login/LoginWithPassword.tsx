@@ -7,7 +7,6 @@ import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
 import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
-// import { isPasswordValid, openPickleballWebsite } from '../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { SIGNUP_ACCOUNT_EXIST, SIGNUP_EMAIL, SIGNUP_PASSWORD } from '../../../constants/screens';
@@ -55,7 +54,7 @@ const LoginWithPassword = () => {
           secureTextEntry={toggleEye}
           label={Labels.Password} />
         <Button 
-          onPress={() => loginWithPassword()} color={isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white} title={Buttons.LOGIN_WITH_PASSWORD} role={isPasswordValid(passwordVal) ? ButtonRole.primary : ButtonRole.default} />
+          onPress={() => loginWithPassword()} color={isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white} title={Buttons.CONTINUE} role={isPasswordValid(passwordVal) ? ButtonRole.primary : ButtonRole.default} />
         <TextWrapper style={styles.spaceStyle}/>
         <TextWrapper style={styles.footer}>
           <Text
