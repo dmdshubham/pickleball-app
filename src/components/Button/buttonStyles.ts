@@ -13,7 +13,8 @@ const getContainerStyle = (role: ButtonRole) : object | undefined => {
   const containerStylesMap = new Map<ButtonRole, object>([
     [ButtonRole.primary, styles.primaryContainer],
     [ButtonRole.secondary, styles.secondaryContainer],
-    [ButtonRole.default, styles.defaultContainer]
+    [ButtonRole.default, styles.defaultContainer],
+    [ButtonRole.transparentContainer, styles.transparentContainer]
   ]);
   return containerStylesMap.get(role);
 };
@@ -36,6 +37,12 @@ const styles = StyleSheet.create({
     backgroundColor: Color.dimGray,
     color: Color.eerieBlack
   },
+  transparentContainer: {
+    color: Color.dimGray,
+    ...baseButtonContainer,
+    borderColor: Color.dimGray,
+    borderWidth:1,
+  }
 });
 
 export { getContainerStyle };

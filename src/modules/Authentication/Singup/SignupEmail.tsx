@@ -13,15 +13,16 @@ import { RootStackParamList } from '../../../types/navigationTypes';
 import { SIGNUP_ACCOUNT_EXIST, SIGNUP_PASSWORD } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../constants/labels';
+import * as screens from '../../../constants/screens';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
-const SignupEmail = () => {
+const SignupEmail = (props: { navigation: { navigate: (arg0: any) => void; }; }) => {
   const navigation = useNavigation<NavigationProp>();
 
   const pickleballUrl = 'Pickleball.com';
 
-  // NOTE: need to remove this static data while functionality integration
+// NOTE: need to remove this static data while functionality integration
   const [emailVal, setEmail] = useState('sagarc@pickleball.com');
 
   const doSignup = () => {
@@ -31,6 +32,7 @@ const SignupEmail = () => {
   const openPickleball = () => openPickleballWebsite();
 
   const openLoginScreen = () => {
+    navigation.navigate(screens.LOGIN_IN)
     // navigate to login screen
   };
 
@@ -68,7 +70,7 @@ const SignupEmail = () => {
               },
               {
                 text: Labels.Log_In,
-                onPress: openLoginScreen,
+                onPress: () => openLoginScreen(),
                 style: { color: Color.arcticLime },
               },
             ]}

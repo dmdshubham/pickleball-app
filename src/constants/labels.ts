@@ -1,5 +1,7 @@
 export const Buttons = {
   CONTINUE: 'Continue',
+  LOGIN_WITH_PASSWORD: 'Login with password',
+  LOGIN_WITH_LINK: 'Email login link'
 };
 
 export const Placeholders = {
@@ -11,7 +13,9 @@ export const Labels = {
   Account_Exist: 'Already have a Pickleball.com account? Log In',
   Get_Started: 'Let’s get started',
   Signup_Email_Note: 'Enter your email to sign up for your Pickleball.com account.',
-  Log_In: 'Log In'
+  Log_In: 'Log In',
+  Log_In_Note: 'Enter your email to login to your Pickleball.com account.',
+  DontHaveAccount: 'Don’t have a Pickleball.com account?'
+ 
 };
-
 export const Pickleball_Url = 'https://pickleball.com'

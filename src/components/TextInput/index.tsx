@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, IconSize, Position, Spacing } from '../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, IconSize, Position, Spacing } from '../../constants/common';
 import Icon from '../Icon';
 
 interface InputProps extends TextInputProps {
@@ -68,6 +68,7 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSans
   },
   input: {
     flex: Spacing.xSmall1,
@@ -76,6 +77,7 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.small4,
     color: Color.white,
     alignItems: Alignment.center,
+    fontFamily: Fonts.workSans
   },
   errorText: {
     color: Color.lightSalmonPink,

@@ -2,7 +2,7 @@ import React from 'react';
 import { Pressable, Text } from 'react-native';
 import {
   ButtonRole, FontWeight, Alignment,
-  ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing
+  ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing, Fonts
 } from '../../constants/common';
 import { getContainerStyle } from './buttonStyles';
 import { IconsLibrary } from '../Icon/iconsLibrary';
@@ -46,6 +46,8 @@ const Button: React.FC<ButtonProps> = ({
   round = true,
   subType = ButtonSubType.filled,
   title,
+  color=  Color.white,
+  fontFamily = Fonts.workSans
 }) => {
   const onPressButton = (event: any) => onPress && onPress();
   return (
@@ -58,7 +60,9 @@ const Button: React.FC<ButtonProps> = ({
       <Text
         style={{
           fontSize,
-          fontWeight
+          fontWeight,
+          color,
+          fontFamily
         }}
       >
         {title}
