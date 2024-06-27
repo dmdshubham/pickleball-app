@@ -77,6 +77,7 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.small4,
     color: Color.white,
     alignItems: Alignment.center,
+    fontFamily: Fonts.workSans
   },
   errorText: {
     color: Color.lightSalmonPink,

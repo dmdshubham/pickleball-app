@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native';
-import { Alignment, BorderRadius, ButtonRole, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts } from '../../constants/common';
+import { Alignment, BorderRadius, BorderWidth, ButtonRole, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts } from '../../constants/common';
 
 const baseButtonContainer: ViewStyle = {
   height: Dimension.medium2,
@@ -13,13 +13,16 @@ const baseTextStyle: TextStyle = {
   fontSize: FontSizes.fontMedium3,
   fontWeight: FontWeight.medium,
   fontFamily: Fonts.workSans,
-}
+};
 
 const getContainerStyle = (role: ButtonRole) : object | undefined => {
   const containerStylesMap = new Map<ButtonRole, object>([
     [ButtonRole.primary, styles.primaryContainer],
     [ButtonRole.secondary, styles.secondaryContainer],
-    [ButtonRole.default, styles.defaultContainer]
+    [ButtonRole.default, styles.defaultContainer],
+    [ButtonRole.transparentContainer, styles.transparentContainer],
+    [ButtonRole.transparentContainerActive, styles.transparentContainerActive]
+    
   ]);
   return containerStylesMap.get(role);
 };
@@ -50,6 +53,16 @@ const styles = StyleSheet.create({
     ...baseButtonContainer,
     backgroundColor: Color.dimGray,
     color: Color.eerieBlack
+  },
+  transparentContainer: {
+    ...baseButtonContainer,
+    borderColor: Color.dimGray,
+    borderWidth:BorderWidth.small1,
+  },
+  transparentContainerActive: {
+    ...baseButtonContainer,
+    borderColor: Color.white,
+    borderWidth:BorderWidth.small1,
   },
   primaryText: {
     ...baseTextStyle,

@@ -29,6 +29,7 @@ interface ButtonProps {
     round?: boolean;
     subType?: ButtonSubType;
     title: string;
+    color: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -49,6 +50,7 @@ const Button: React.FC<ButtonProps> = ({
   round = true,
   subType = ButtonSubType.filled,
   title,
+  color
 }) => {
   const onPressButton = (event: any) => onPress && onPress();
   return (
@@ -58,7 +60,7 @@ const Button: React.FC<ButtonProps> = ({
       style={role && getContainerStyle(role)}
     >
       {iconName && <Icon iconName={iconName} role={role} />}
-      <Text style={role && getTextStyle(role)}>
+      <Text style={[{color: color}, role && getTextStyle(role)]}>
         {title}
       </Text>
     </Pressable>

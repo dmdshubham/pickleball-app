@@ -16,6 +16,13 @@ const globalStyles = StyleSheet.create({
     color: Color.white,
     lineHeight: Spacing.medium4,
   },
+  subHeading: {
+    fontFamily: Fonts.sfPro,
+    fontSize: FontSizes.fontMedium1,
+    fontWeight: FontWeight.normal,
+    color: Color.white,
+    lineHeight: Spacing.large3,
+  },
   footer: {
     marginTop: Spacing.large3,
     alignItems: Alignment.center

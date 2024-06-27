@@ -64,6 +64,10 @@ export enum BorderRadius {
     large5 = 30,
 }
 
+export enum BorderWidth {
+    small1 = 1
+}
+
 // Border Width, Thickness
 export enum Thickness {
     small1 = 1,
@@ -210,6 +214,8 @@ export enum ButtonRole {
     primary = 'primary',
     secondary = 'secondary',
     default = 'default',
+    transparentContainer = 'transparentContainer',
+    transparentContainerActive= 'transparentContainerActive'
 }
 
 export enum ButtonSubType {

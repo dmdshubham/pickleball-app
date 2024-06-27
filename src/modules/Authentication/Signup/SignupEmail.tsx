@@ -55,9 +55,9 @@ const SignupEmail = () => {
           onChangeText={(value) => setEmail(value)}
           placeholder={Placeholders.ENTER_EMAIL}
           label={Labels.Email} />
-        <Button onPress={() => doSignup()} title={Buttons.CONTINUE} role={emailVal ? ButtonRole.primary : ButtonRole.default} />
+        <Button onPress={() => doSignup()} title={Buttons.CONTINUE} role={emailVal ? ButtonRole.primary : ButtonRole.default} color={''} />
         <TextWrapper style={globalStyles.footer}>
-          <Footer content={Labels.Account_Exist}/>
+          <Footer navigation={navigation} content={Labels.Account_Exist}/>
         </TextWrapper>
       </View>
     </ImageBackground>

@@ -1,5 +1,7 @@
 export const Buttons = {
   CONTINUE: 'Continue',
+  LOGIN_WITH_PASSWORD: 'Login with password',
+  LOGIN_WITH_LINK: 'Email login link',
   SIGNUP_NEW_AC: 'Sign up for a new account',
   SET_UP_PROFILE: 'Set up my profile'
 };
@@ -16,7 +18,10 @@ export const Labels = {
   Get_Started: 'Let’s get started',
   Signup_Email_Note: 'Enter your email to sign up for your Pickleball.com account.',
   Log_In: 'Log In',
-  Sign_Up: 'Sign Up',
+  Sign_Up: 'Sign up',
+  Log_In_Note: 'Enter your email to login to your Pickleball.com account.',
+  Dont_Have_Account: 'Don’t have a Pickleball.com account? Sign up',
+  Pickleball_Url: 'Pickleball.com',
   Pickleball_Com: 'Pickleball.com',
   Account_Exist_I:'You already have an account',
   Account_Exist_II: 'We found an existing Pickleball.com account for:',

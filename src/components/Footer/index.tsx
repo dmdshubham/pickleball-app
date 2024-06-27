@@ -3,9 +3,11 @@ import { Color, FontSizes, FontWeight, Fonts } from '../../constants/common';
 import { Labels } from '../../constants/labels';
 import { openPickleballWebsite } from '../../utils/authUtils';
 import Text from '../Text';
+import { LOGIN_IN, SIGNUP_EMAIL } from '../../constants/screens';
 
 interface FooterProps {
-  content: string
+  content: string,
+  navigation: any
 }
 
 export const baseTextStyle: TextStyle = {
@@ -14,25 +16,34 @@ export const baseTextStyle: TextStyle = {
   fontWeight: FontWeight.normal
 };
 
-const Footer = ({ content }: FooterProps) => {
+const Footer = ( { content, navigation }: FooterProps) => {
   const openLoginScreen = () => {
-    // Logic to open login screen
+    navigation.navigate(LOGIN_IN);
   };
+  const isLoginScreen = (text: string) => {
+    if(text?.includes(Labels.Log_In)) {
+      return Labels.Log_In;
+    } else if(text?.includes(Labels.Sign_Up)) {
+      return Labels.Sign_Up;
+    }else {
+      return null;
+    }
 
+  };
   const openSignUpScreen = () => {
-    // Logic to open sign-up screen
+    navigation.navigate(SIGNUP_EMAIL);
   };
 
-  const getActionLink = (text: string) => {
-    if (text.includes(Labels.Log_In)) {
+  const getActionLink = (text: string) => {    
+    if (text?.includes(Labels.Log_In)) {
       return {
         text: Labels.Log_In,
         onPress: openLoginScreen,
         style: { color: Color.arcticLime, ...baseTextStyle },
       };
-    } else if (text.includes(Labels.Sign_Up)) {
+    } else if ((text?.includes(Labels.Sign_Up) || text?.includes(Labels.Log_In))) {
       return {
-        text: Labels.Sign_Up,
+        text: isLoginScreen(text),
         onPress: openSignUpScreen,
         style: { color: Color.arcticLime, ...baseTextStyle },
       };

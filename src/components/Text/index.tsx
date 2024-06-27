@@ -28,7 +28,7 @@ const Text = ({
   style,
 }: TextProps) => {
   const renderText = () => {
-    if (links.length === 0) {
+    if (links?.length === 0) {
       // No links, render normal text
       return <RNText style={[{ fontSize, fontWeight, color, fontFamily }, style]}>{content}</RNText>;
     }
@@ -38,12 +38,12 @@ const Text = ({
 
     links.forEach((link, index) => {
       if (link.text) {
-        const linkIndex = contentToProcess.indexOf(link.text);
+        const linkIndex = contentToProcess?.indexOf(link.text);
         if (linkIndex !== -1) {
           if (linkIndex > 0) {
             contentElements.push(
               <RNText key={`text-before-${index}`} style={[{ fontSize, fontWeight, color, fontFamily }, style]}>
-                {contentToProcess.substring(0, linkIndex)}
+                {contentToProcess?.substring(0, linkIndex)}
               </RNText>
             );
           }
@@ -56,12 +56,12 @@ const Text = ({
               {link.text}
             </RNText>
           );
-          contentToProcess = contentToProcess.substring(linkIndex + link.text.length);
+          contentToProcess = contentToProcess?.substring(linkIndex + link.text?.length);
         }
       }
     });
 
-    if (contentToProcess.length > 0) {
+    if (contentToProcess?.length > 0) {
       contentElements.push(
         <RNText key="text-after-last-link" style={[{ fontSize, fontWeight, color, fontFamily }, style]}>
           {contentToProcess}
