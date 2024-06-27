@@ -12,13 +12,8 @@ interface IconProps {
 }
 
 const Icon: React.FC<IconProps> = ({ iconName, role, color, size }) => {
-  const icon = IconsLibrary[iconName];
 
-  if (!icon) {
-    return null;
-  }
-
-  return <FontAwesomeIcon icon={icon} color={color}
+  return <FontAwesomeIcon icon={iconName} color={color}
     style={styles.icon} size={size} />;
 };
 
