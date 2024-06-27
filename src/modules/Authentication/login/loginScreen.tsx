@@ -7,7 +7,7 @@ import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
 import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
-import { openPickleballWebsite } from '../../../utils/authUtils';
+import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { SIGNUP_ACCOUNT_EXIST, SIGNUP_EMAIL, SIGNUP_PASSWORD } from '../../../constants/screens';
@@ -19,7 +19,6 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 const Login = () => {
   const navigation = useNavigation<NavigationProp>();
 
-
   // NOTE: need to remove this static data while functionality integration
   const [emailVal, setEmail] = useState('sagarc@pickleball.com');
 
@@ -28,7 +27,7 @@ const Login = () => {
   };
   const loginWithLink = () => {
     //will raise new PR for link screen
-  }
+  };
 
   const openPickleball = () => openPickleballWebsite();
 
@@ -59,7 +58,7 @@ const Login = () => {
           onChangeText={(value) => setEmail(value)}
           placeholder={Placeholders.ENTER_EMAIL}
           label={Labels.Email} />
-        <Button onPress={() => loginWithPassword()}  title={Buttons.LOGIN_WITH_PASSWORD} role={emailVal ? ButtonRole.default : ButtonRole.default} />
+        <Button onPress={() => loginWithPassword()} color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white} title={Buttons.LOGIN_WITH_PASSWORD} role={isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default} />
         <View style={{marginTop: 26}} />
         <Button onPress={() => loginWithLink()} title={Buttons.LOGIN_WITH_LINK} role={ButtonRole.transparentContainer}  color={Color.dimGray}/>
         <TextWrapper style={styles.footer}>

@@ -3,3 +3,8 @@ import { Pickleball_Url } from '../constants/labels';
 
 export const openPickleballWebsite = () =>
   Linking.openURL(Pickleball_Url);
+
+export const isEmailValid = (email) => {
+  const regex =/\S+@\S+\.\S+/; 
+  return regex.test(email);
+};

@@ -27,6 +27,8 @@ interface ButtonProps {
     round?: boolean;
     subType?: ButtonSubType;
     title: string;
+    color: string;
+    fontFamily: string;
 }
 
 const Button: React.FC<ButtonProps> = ({
