@@ -5,6 +5,6 @@ export const openPickleballWebsite = () =>
   Linking.openURL(Pickleball_Url);
 
 export const  isEmailValid = (email: string) => {
-let regex = /^\S+@\S+\.\S+$/
-return regex.test(email);
-}
+  const regex = /^\S+@\S+\.\S+$/;
+  return regex.test(email);
+};

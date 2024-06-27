@@ -18,18 +18,20 @@ export const baseTextStyle: TextStyle = {
 
 const Footer = ( { content, navigation }: FooterProps) => {
   const openLoginScreen = () => {
-    navigation.navigate(LOGIN_IN)
+    navigation.navigate(LOGIN_IN);
   };
-const isLoginScreen = (text) => {
-  if(text?.includes(Labels.Log_In)) {
-    return Labels.Log_In
-  } else if(text?.includes(Labels.Sign_Up)) {
-    return Labels.Sign_Up
-  }
-}
+  const isLoginScreen = (text: string) => {
+    if(text?.includes(Labels.Log_In)) {
+      return Labels.Log_In;
+    } else if(text?.includes(Labels.Sign_Up)) {
+      return Labels.Sign_Up;
+    }else {
+      return null;
+    }
+
+  };
   const openSignUpScreen = () => {
-      navigation.navigate(SIGNUP_EMAIL)
-    // Logic to open sign-up screen
+    navigation.navigate(SIGNUP_EMAIL);
   };
 
   const getActionLink = (text: string) => {    

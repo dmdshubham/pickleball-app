@@ -64,8 +64,8 @@ const Login = () => {
           placeholder={Placeholders.ENTER_EMAIL}
           label={Labels.Email} />
         <Button 
-        onPress={() => loginWithPassword()} color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white} title={Buttons.LOGIN_WITH_PASSWORD} role={isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default} />
-        <View style={{marginTop: 26}} />
+          onPress={() => loginWithPassword()} color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white} title={Buttons.LOGIN_WITH_PASSWORD} role={isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default} />
+        <TextWrapper style={styles.spaceStyle}/>
         <Button onPress={() => loginWithLink()} title={Buttons.LOGIN_WITH_LINK} role={isEmailValid(emailVal) ? ButtonRole.transparentContainerActive :  ButtonRole.transparentContainer}   color={isEmailValid(emailVal) ? Color.white : Color.dimGray}/>
         <TextWrapper style={styles.footer}>
           <Text
@@ -100,6 +100,10 @@ const styles = StyleSheet.create({
     marginTop: Spacing.large3,
     alignItems: Alignment.center
   },
+  spaceStyle: {
+    marginTop: Spacing.medium4,
+    marginBottom: 0
+  }
 });
 
 export default Login;
