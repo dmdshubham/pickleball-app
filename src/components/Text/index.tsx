@@ -3,19 +3,19 @@ import { Text as RNText } from 'react-native';
 import { Color } from '../../constants/common';
 
 interface TextProps {
-    content: string;
-    fontSize?: number;
-    fontWeight?: string
-    links?: LinkText[];
-    style?: object;
-    color?: string;
-    fontFamily?: string;
+  content: string;
+  fontSize?: number;
+  fontWeight?: string;
+  links?: LinkText[];
+  style?: object;
+  color?: string;
+  fontFamily?: string;
 }
 
 interface LinkText {
-    text?: string;
-    onPress: () => void;
-    style?: object;
+  text?: string;
+  onPress: () => void;
+  style?: object;
 }
 
 const Text = ({
@@ -50,7 +50,7 @@ const Text = ({
           contentElements.push(
             <RNText
               key={`link-${index}`}
-              style={[link.style, { fontSize, fontWeight, fontFamily }]}
+              style={[{ fontSize, fontWeight, fontFamily }, link.style]}
               onPress={link.onPress}
             >
               {link.text}

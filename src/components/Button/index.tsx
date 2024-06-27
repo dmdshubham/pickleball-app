@@ -5,7 +5,7 @@ import {
   ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing,
   Fonts
 } from '../../constants/common';
-import { getContainerStyle } from './buttonStyles';
+import { getContainerStyle, getTextStyle } from './buttonStyles';
 import { IconsLibrary } from '../Icon/iconsLibrary';
 import Icon from '../Icon';
 
@@ -58,13 +58,7 @@ const Button: React.FC<ButtonProps> = ({
       style={role && getContainerStyle(role)}
     >
       {iconName && <Icon iconName={iconName} role={role} />}
-      <Text
-        style={{
-          fontSize,
-          fontWeight,
-          fontFamily
-        }}
-      >
+      <Text style={role && getTextStyle(role)}>
         {title}
       </Text>
     </Pressable>
