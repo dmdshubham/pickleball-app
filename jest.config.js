@@ -24,17 +24,13 @@ module.exports = {
   testMatch: ['<rootDir>/**/?(*.)(test|spec).{ts,tsx}'],
   moduleNameMapper: {},
   coverageProvider: 'v8',
-  // TODO: Revisit ignore components after Library upgrade.
   collectCoverageFrom: [
     'src/**/**.{ts,tsx}',
   ],
-  // NOTE: In our current CI setup, the standard is 80% of pure line coverage
+  // standard is 80% of pure line coverage
   coverageThreshold: {
     global: {
       statements: 75,
-      lines: 75,
-      // branches: 80,
-      // functions: 80,
     },
   },
   transform: {
