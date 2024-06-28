@@ -78,7 +78,7 @@ const LoginWelcome = () => {
               {
                 text: Labels.Pickleball_Url,
                 onPress: openPickleball,
-                style: { color: Color.arcticLime, },
+                style: styles.hightlightedText,
               },
             ]}
           />
@@ -117,6 +117,11 @@ const styles = StyleSheet.create({
   footerText: {
     fontFamily: Fonts.sfPro,
     fontSize: FontSizes.fontSmall2
+  },
+  hightlightedText: {
+    color: Color.arcticLime,
+    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.sfPro
   }
 });
 

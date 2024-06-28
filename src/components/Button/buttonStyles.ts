@@ -58,17 +58,17 @@ const styles = StyleSheet.create({
   transparentContainer: {
     ...baseButtonContainer,
     borderColor: Color.dimGray,
-    borderWidth:BorderWidth.small1,
+    borderWidth: BorderWidth.small1,
   },
   transparentContainerActive: {
     ...baseButtonContainer,
     borderColor: Color.white,
-    borderWidth:BorderWidth.small1,
+    borderWidth: BorderWidth.small1,
   },
   transparentContainerYellow: {
     ...baseButtonContainer,
     borderColor: Color.arcticLime,
-    borderWidth:BorderWidth.small1,
+    borderWidth: BorderWidth.small1,
   },
   primaryText: {
     ...baseTextStyle,
