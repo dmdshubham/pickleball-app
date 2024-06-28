@@ -85,7 +85,6 @@ const styles = StyleSheet.create({
   footer: {
     marginTop: Spacing.large3,
     alignItems: Alignment.center,
-    marginBottom: Spacing.small4
   },
   spaceStyle: {
     marginTop: Spacing.large3,
