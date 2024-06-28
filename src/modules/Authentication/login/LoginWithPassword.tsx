@@ -9,7 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { SIGNUP_EMAIL } from '../../../constants/screens';
+import { LOGIN_SUCCESS, SIGNUP_EMAIL } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../constants/labels';
 import { isPasswordValid, openPickleballWebsite } from '../../../utils/authUtils';
@@ -22,9 +22,10 @@ const LoginWithPassword = () => {
 
   // NOTE: need to remove this static data while functionality integration
   const [passwordVal, setPasswordVal] = useState('');
-  const [toggleEye, setToggleEye] = useState(false);
+  const [toggleEye, setToggleEye] = useState(true);
   
   const loginWithPassword = () => {
+    navigation.navigate(LOGIN_SUCCESS);
     //Will raise new PR for password screen
   };
 

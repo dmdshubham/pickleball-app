@@ -8,19 +8,23 @@ import SignupPassword from './src/modules/authentication/Signup/SignupPassword';
 import SignupAccountExist from './src/modules/authentication/Signup/SignupAccountExist';
 import SignupSuccess from './src/modules/authentication/Signup/SignupSuccess';
 import LoginWithPassword from './src/modules/authentication/login/LoginWithPassword';
+import LoginSuccess from './src/modules/authentication/login/LoginSuccess';
+import LoginWelcome from './src/modules/authentication/login/LoginWelcome';
 
 const Stack = createStackNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName={screens.SIGNUP_EMAIL}>
+      <Stack.Navigator initialRouteName={screens.LOGIN_WELCOME}>
         <Stack.Screen name={screens.SIGNUP_EMAIL} component={SignupEmail} options={{headerShown: false}} />
         <Stack.Screen name={screens.LOGIN_IN} component={Login} options={{headerShown: false}} />
         <Stack.Screen name={screens.SIGNUP_PASSWORD} component={SignupPassword} options={{headerShown: false}} />
         <Stack.Screen name={screens.SIGNUP_ACCOUNT_EXIST} component={SignupAccountExist} options={{headerShown: false}} />
         <Stack.Screen name={screens.SIGNUP_SUCCESS} component={SignupSuccess} options={{headerShown: false}} />
         <Stack.Screen name={screens.LOGIN_WITH_PASSWORD} component={LoginWithPassword} options={{headerShown: false}} />
+        <Stack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} options={{headerShown: false}} />
+        <Stack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} options={{headerShown: false}} />     
       </Stack.Navigator>
     </NavigationContainer>
   );
