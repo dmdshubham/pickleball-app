@@ -13,7 +13,7 @@ interface InputProps extends TextInputProps {
   label?: string;
   error?: string;
   iconName?: string;
-  handleOnPress?: () =>void;
+  handleOnPress?: () => void;
 }
 
 const Input: React.FC<InputProps> = ({

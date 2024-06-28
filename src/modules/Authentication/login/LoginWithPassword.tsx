@@ -6,13 +6,12 @@ import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
+import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { SIGNUP_ACCOUNT_EXIST, SIGNUP_EMAIL, SIGNUP_PASSWORD } from '../../../constants/screens';
+import { SIGNUP_EMAIL } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../constants/labels';
-import Footer from '../../../components/Footer';
 import { isPasswordValid, openPickleballWebsite } from '../../../utils/authUtils';
 import { IconsLibrary } from '../../../components/Icon/iconsLibrary';
 
@@ -27,9 +26,6 @@ const LoginWithPassword = () => {
   
   const loginWithPassword = () => {
     //Will raise new PR for password screen
-  };
-  const loginWithLink = () => {
-    //will raise new PR for link screen
   };
 
   const openPickleball = () => openPickleballWebsite();
