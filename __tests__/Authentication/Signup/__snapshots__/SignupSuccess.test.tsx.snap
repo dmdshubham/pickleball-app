@@ -1,0 +1,264 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`<SignupSuccess /> matches snapshot 1`] = `
+<View
+  style={
+    {
+      "height": 1334,
+    }
+  }
+>
+  <View
+    accessibilityIgnoresInvertColors={true}
+    style={
+      {
+        "flex": 1,
+        "justifyContent": "center",
+      }
+    }
+  >
+    <Image
+      source={
+        {
+          "testUri": "../../../../../../src/assets/images/bgimg.png",
+        }
+      }
+      style={
+        [
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          },
+          {
+            "height": undefined,
+            "width": undefined,
+          },
+          undefined,
+        ]
+      }
+    />
+    <BVLinearGradient
+      colors={
+        [
+          0,
+          4278190080,
+        ]
+      }
+      endPoint={
+        {
+          "x": 0.5,
+          "y": 1,
+        }
+      }
+      locations={null}
+      startPoint={
+        {
+          "x": 0.5,
+          "y": 0,
+        }
+      }
+      style={
+        {
+          "bottom": 0,
+          "flex": 1,
+          "left": 0,
+          "position": "absolute",
+          "right": 0,
+          "top": 0,
+        }
+      }
+    />
+    <View
+      style={
+        {
+          "flexGrow": 1,
+          "justifyContent": "flex-end",
+          "padding": 24,
+        }
+      }
+    >
+      <Text>
+        <Text
+          style={
+            [
+              {
+                "color": "#FFFFFF",
+                "fontFamily": undefined,
+                "fontSize": undefined,
+                "fontWeight": undefined,
+              },
+              {
+                "color": "#FFFFFF",
+                "fontFamily": "WorkSans-Regular",
+                "fontSize": 32,
+                "fontWeight": "500",
+                "lineHeight": 40,
+              },
+            ]
+          }
+        >
+          Welcome!
+        </Text>
+      </Text>
+      <View
+        style={
+          [
+            {
+              "marginBottom": 24,
+              "marginTop": 8,
+            },
+            undefined,
+          ]
+        }
+      >
+        <Text>
+          <Text
+            style={
+              [
+                {
+                  "color": "#FFFFFF",
+                  "fontFamily": undefined,
+                  "fontSize": undefined,
+                  "fontWeight": undefined,
+                },
+                undefined,
+              ]
+            }
+          >
+            Your 
+          </Text>
+          <Text
+            onPress={[Function]}
+            style={
+              [
+                {
+                  "fontFamily": undefined,
+                  "fontSize": undefined,
+                  "fontWeight": undefined,
+                },
+                {
+                  "color": "#D9F518",
+                },
+              ]
+            }
+          >
+            Pickleball.com
+          </Text>
+          <Text
+            style={
+              [
+                {
+                  "color": "#FFFFFF",
+                  "fontFamily": undefined,
+                  "fontSize": undefined,
+                  "fontWeight": undefined,
+                },
+                undefined,
+              ]
+            }
+          >
+             account was created, now it’s time to setup your profile.
+          </Text>
+        </Text>
+      </View>
+      <View
+        accessibilityState={
+          {
+            "busy": undefined,
+            "checked": undefined,
+            "disabled": false,
+            "expanded": undefined,
+            "selected": undefined,
+          }
+        }
+        accessibilityValue={
+          {
+            "max": undefined,
+            "min": undefined,
+            "now": undefined,
+            "text": undefined,
+          }
+        }
+        accessible={true}
+        collapsable={false}
+        focusable={true}
+        onBlur={[Function]}
+        onClick={[Function]}
+        onFocus={[Function]}
+        onResponderGrant={[Function]}
+        onResponderMove={[Function]}
+        onResponderRelease={[Function]}
+        onResponderTerminate={[Function]}
+        onResponderTerminationRequest={[Function]}
+        onStartShouldSetResponder={[Function]}
+        style={
+          {
+            "alignItems": "center",
+            "backgroundColor": "#D9F518",
+            "borderRadius": 30,
+            "color": "#15121E",
+            "flexDirection": "row",
+            "height": 44,
+            "justifyContent": "center",
+          }
+        }
+      >
+        <Text
+          style={
+            [
+              {
+                "color": undefined,
+              },
+              {
+                "color": "#15121E",
+                "fontFamily": "WorkSans-Regular",
+                "fontSize": 18,
+                "fontWeight": "500",
+              },
+            ]
+          }
+        >
+          Set up my profile
+        </Text>
+      </View>
+      <View
+        style={
+          [
+            {
+              "marginBottom": 24,
+              "marginTop": 8,
+            },
+            {
+              "alignItems": "center",
+              "marginTop": 24,
+            },
+          ]
+        }
+      >
+        <Text>
+          <Text
+            onPress={[Function]}
+            style={
+              [
+                {
+                  "fontFamily": "WorkSans-Regular",
+                  "fontSize": 18,
+                  "fontWeight": "500",
+                },
+                {
+                  "color": "#D9F518",
+                },
+              ]
+            }
+          >
+            Do this later
+          </Text>
+        </Text>
+      </View>
+    </View>
+  </View>
+</View>
+`;
