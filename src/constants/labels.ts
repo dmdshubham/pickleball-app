@@ -41,7 +41,7 @@ export const Labels = {
   Enter_Password_Note: 'Enter your password or get a link sent to your email to sign in.',
   Reset_Password_Note: 'Forgot your password? Reset Password',
   Reset_Password: 'Reset Password',
-  Welcome_User: 'Welcome Camilla!',
+  Welcome_User: 'Welcome',
   Login_Success_Note: 'Your Pickleball.com account was successfully linked to PickleballGo.',
   Do_This_Later: 'Do this later',
   Welcome_to: 'Welcome to',

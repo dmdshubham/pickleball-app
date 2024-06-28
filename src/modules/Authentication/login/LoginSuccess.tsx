@@ -19,7 +19,7 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginSuccess = () => {
   const navigation = useNavigation<NavigationProp>();
-
+  const userName = 'Camilia'; // temprary username 
   // NOTE: need to remove this static data while functionality integration
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
@@ -38,14 +38,14 @@ const LoginSuccess = () => {
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <Text style={globalStyles.primaryText} content={Labels.Welcome_User} />
+        <Text style={globalStyles.primaryText} content={`${Labels.Welcome_User} ${userName}!`} />
         <TextWrapper style={styles.contentSpace}/>
         <Text style={globalStyles.subHeading} content={Labels.Login_Success_Note} 
           links={[
             {
               text: Labels.Pickleball_Url,
               onPress: openPickleball,
-              style: { color: Color.arcticLime, },
+              style: [globalStyles.subHeading, { color: Color.arcticLime, }],
             }
           ]} />
         <TextWrapper style={styles.spaceStyle}/>
