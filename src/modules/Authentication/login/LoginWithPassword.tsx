@@ -39,6 +39,7 @@ const LoginWithPassword = () => {
     <ImageBackground>
       <View style={styles.container}>
         <Text style={globalStyles.primaryText} content={Labels.Log_In} />
+        <TextWrapper style={styles.contentSpace}/>
         <Text style={globalStyles.subHeading} content={Labels.Enter_Password_Note} />
         <TextWrapper style={styles.spaceStyle}/>
         <Input
@@ -83,10 +84,15 @@ const styles = StyleSheet.create({
   },
   footer: {
     marginTop: Spacing.large3,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
+    marginBottom: Spacing.small4
   },
   spaceStyle: {
-    marginTop: Spacing.medium4,
+    marginTop: Spacing.large3,
+    marginBottom: 0
+  },
+  contentSpace: {
+    marginTop: Spacing.small4,
     marginBottom: 0
   }
 });
