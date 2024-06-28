@@ -54,11 +54,11 @@ const LoginSuccess = () => {
         <TextWrapper style={styles.spaceStyle}/>
         <TextWrapper style={styles.footer}>
           <Text
-            content={Labels.Do_This_Later}
+            content={Labels.Do_Later}
             style={styles.doThisLater}
             links={[
               {
-                text: Labels.Do_This_Later,
+                text: Labels.Do_Later,
                 onPress: openPickleball,
                 style: styles.doThisLater,
               }

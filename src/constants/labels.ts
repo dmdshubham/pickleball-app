@@ -43,7 +43,6 @@ export const Labels = {
   Reset_Password: 'Reset Password',
   Welcome_User: 'Welcome',
   Login_Success_Note: 'Your Pickleball.com account was successfully linked to PickleballGo.',
-  Do_This_Later: 'Do this later',
   Welcome_to: 'Welcome to',
   Welcome_Note: 'Login with an existing Pickleball.com account or sign up for a new account.',
   Welcome_Footer: 'PickleballGo is powered by Pickleball.com. '
