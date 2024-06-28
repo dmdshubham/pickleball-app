@@ -34,7 +34,10 @@ export const Labels = {
   Confirm_Password :'Confirm Password',
   Welcome: 'Welcome!',
   Account_Created: 'Your Pickleball.com account was created, now it’s time to setup your profile.',
-  Do_Later: 'Do this later'
+  Do_Later: 'Do this later',
+  Enter_Password_Note: 'Enter your password or get a link sent to your email to sign in.',
+  Reset_Password_Note: 'Forgot your password? Reset Password',
+  Reset_Password: 'Reset Password'
 };
 
 export const Pickleball_Url = 'https://pickleball.com';

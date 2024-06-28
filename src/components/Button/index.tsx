@@ -60,7 +60,7 @@ const Button: React.FC<ButtonProps> = ({
       style={role && getContainerStyle(role)}
     >
       {iconName && <Icon iconName={iconName} role={role} />}
-      <Text style={[{color: color}, role && getTextStyle(role)]}>
+      <Text style={[{color: color, }, role && getTextStyle(role)]}>
         {title}
       </Text>
     </Pressable>

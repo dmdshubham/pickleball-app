@@ -13,6 +13,7 @@ interface InputProps extends TextInputProps {
   label?: string;
   error?: string;
   iconName?: string;
+  handleOnPress?: () => void;
 }
 
 const Input: React.FC<InputProps> = ({
@@ -25,6 +26,7 @@ const Input: React.FC<InputProps> = ({
   label,
   error,
   iconName,
+  handleOnPress,
   ...props
 }) => {
   return (
@@ -42,11 +44,9 @@ const Input: React.FC<InputProps> = ({
           keyboardType={keyboardType}
           {...props}
         />
-        {secureTextEntry && (
-          <TouchableOpacity style={styles.iconContainer}>
-            {iconName && <Icon iconName ={iconName} color={Color.arcticLime} size={IconSize.medium4}/>}
-          </TouchableOpacity>
-        )}
+        <TouchableOpacity onPress={handleOnPress} style={styles.iconContainer}>
+          {iconName && <Icon iconName ={iconName} color={Color.arcticLime} size={IconSize.medium4}/>}
+        </TouchableOpacity>
       </View>
       {error && <Text style={styles.errorText}>{error}</Text>}
     </View>

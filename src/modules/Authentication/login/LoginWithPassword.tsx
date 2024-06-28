@@ -6,29 +6,26 @@ import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
-// import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
+import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { SIGNUP_ACCOUNT_EXIST, SIGNUP_EMAIL, SIGNUP_PASSWORD } from '../../../constants/screens';
+import { SIGNUP_EMAIL } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../constants/labels';
-import Footer from '../../../components/Footer';
-import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
+import { isPasswordValid, openPickleballWebsite } from '../../../utils/authUtils';
+import { IconsLibrary } from '../../../components/Icon/iconsLibrary';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
-const Login = () => {
+const LoginWithPassword = () => {
   const navigation = useNavigation<NavigationProp>();
 
   // NOTE: need to remove this static data while functionality integration
-  const [emailVal, setEmail] = useState('sagarc@pickleball.com');
-
+  const [passwordVal, setPasswordVal] = useState('');
+  const [toggleEye, setToggleEye] = useState(false);
+  
   const loginWithPassword = () => {
     //Will raise new PR for password screen
-  };
-  const loginWithLink = () => {
-    //will raise new PR for link screen
   };
 
   const openPickleball = () => openPickleballWebsite();
@@ -42,34 +39,23 @@ const Login = () => {
     <ImageBackground>
       <View style={styles.container}>
         <Text style={globalStyles.primaryText} content={Labels.Log_In} />
-        <TextWrapper>
-          <Text
-            content={Labels.Log_In_Note}
-            links={[
-              {
-                text: Labels.Pickleball_Url,
-                onPress: openPickleball,
-                style: [{ color: Color.arcticLime }],
-              },
-            ]}
-            fontFamily={Fonts.sfPro}
-            fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.normal}
-            color={Color.white}
-          />
-        </TextWrapper>
-        <Input
-          value={emailVal}
-          onChangeText={(value) => setEmail(value)}
-          placeholder={Placeholders.ENTER_EMAIL}
-          label={Labels.Email} />
-        <Button 
-          onPress={() => loginWithPassword()} color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white} title={Buttons.LOGIN_WITH_PASSWORD} role={isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default} />
+        <TextWrapper style={styles.contentSpace}/>
+        <Text style={globalStyles.subHeading} content={Labels.Enter_Password_Note} />
         <TextWrapper style={styles.spaceStyle}/>
-        <Button onPress={() => loginWithLink()} title={Buttons.LOGIN_WITH_LINK} role={isEmailValid(emailVal) ? ButtonRole.transparentContainerActive :  ButtonRole.transparentContainer}   color={isEmailValid(emailVal) ? Color.white : Color.dimGray}/>
+        <Input
+          value={passwordVal}
+          onChangeText={(value) => setPasswordVal(value)}
+          placeholder={Placeholders.ENTER_PASSWORD}
+          handleOnPress={() => setToggleEye(!toggleEye)}
+          iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
+          secureTextEntry={toggleEye}
+          label={Labels.Password} />
+        <Button 
+          onPress={() => loginWithPassword()} color={isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white} title={Buttons.CONTINUE} role={isPasswordValid(passwordVal) ? ButtonRole.primary : ButtonRole.default} />
+        <TextWrapper style={styles.spaceStyle}/>
         <TextWrapper style={styles.footer}>
           <Text
-            content={Labels.Dont_Have_Account}
+            content={Labels.Reset_Password_Note}
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
@@ -78,7 +64,7 @@ const Login = () => {
                 style: { color: Color.arcticLime, },
               },
               {
-                text: Labels.Sign_Up,
+                text: Labels.Reset_Password,
                 onPress: openSignUpScreen,
                 style: { color: Color.arcticLime },
               },
@@ -98,12 +84,16 @@ const styles = StyleSheet.create({
   },
   footer: {
     marginTop: Spacing.large3,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   spaceStyle: {
-    marginTop: Spacing.medium4,
+    marginTop: Spacing.large3,
+    marginBottom: 0
+  },
+  contentSpace: {
+    marginTop: Spacing.small4,
     marginBottom: 0
   }
 });
 
-export default Login;
+export default LoginWithPassword;
