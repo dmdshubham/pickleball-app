@@ -6,13 +6,18 @@ export const Buttons = {
   SET_UP_PROFILE: 'Set up my profile',
   SIGN_UP: 'Sign Up',
   LOGIN: 'Login',
-  EXPLORE_PICKLEBALL_GO: 'Explore PickleballGo'
+  EXPLORE_PICKLEBALL_GO: 'Explore PickleballGo',
+  CANCEL: 'Cancel',
+  NEXT: 'Next'
 };
 
 export const Placeholders = {
   ENTER_EMAIL: 'enter email',
   ENTER_PASSWORD: 'enter password',
   CONFIRM_PASS: 'confirm password',
+  ENTER_FIRST_NAME: 'enter first name',
+  ENTER_LAST_NAME: 'enter last name',
+  ENTER_HANDLE: 'enter handle',
 };
 
 export const Labels = {
@@ -45,8 +50,16 @@ export const Labels = {
   Login_Success_Note: 'Your Pickleball.com account was successfully linked to PickleballGo.',
   Welcome_to: 'Welcome to',
   Welcome_Note: 'Login with an existing Pickleball.com account or sign up for a new account.',
-  Welcome_Footer: 'PickleballGo is powered by Pickleball.com. '
-
+  Welcome_Footer: 'PickleballGo is powered by Pickleball.com. ',
+  Tell_Us_About_Yourself: 'Tell us about yourself',
+  Name: 'Name',
+  Surname: 'Surname',
+  Nick_Name: 'Nickname',
+  This_Will_Be_Your_PickleballGo_Handle: 'This will be your PickleballGo handle.',
+  PBGO_App: 'pbgo.app/yourhandle',
+  Cancel: 'Cancel',
+  Next: 'Next',
+  YourHandle: 'yourhandle'
 };
 
 export const Pickleball_Url = 'https://pickleball.com';

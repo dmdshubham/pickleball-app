@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, IconSize, Position, Spacing } from '../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, Height, IconSize, Position, Spacing } from '../../constants/common';
 import Icon from '../Icon';
+import globalStyles from '../../styles/globalStyles';
 
 interface InputProps extends TextInputProps {
   value: string;
@@ -14,6 +15,8 @@ interface InputProps extends TextInputProps {
   error?: string;
   iconName?: string;
   handleOnPress?: () => void;
+  subLabel?: string;
+  belowLink?: boolean
 }
 
 const Input: React.FC<InputProps> = ({
@@ -27,11 +30,14 @@ const Input: React.FC<InputProps> = ({
   error,
   iconName,
   handleOnPress,
+  subLabel,
+  belowLink = false,
   ...props
 }) => {
   return (
-    <View style={styles.container}>
+    <View style={belowLink ? styles.withLinkContainer : styles.container}>
       {label && <Text style={styles.label}>{label}</Text>}
+      {subLabel && <Text style={[globalStyles.secondaryText, {marginBottom: Spacing.small3}]}>{subLabel}</Text>}
       <View style={styles.subContainer}>
         <TextInput
           style={styles.input}
@@ -57,6 +63,9 @@ const styles = StyleSheet.create({
   container: {
     marginBottom: Spacing.large3,
   },
+  withLinkContainer: {
+    marginBottom: Spacing.medium2,
+  },
   subContainer: {
     position: Position.relative,
     flexDirection: FlexDirection.row,
@@ -77,7 +86,10 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.small4,
     color: Color.white,
     alignItems: Alignment.center,
-    fontFamily: Fonts.workSans
+    fontFamily: Fonts.workSans,
+    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontLarge2,
+    height: Height.height50
   },
   errorText: {
     color: Color.lightSalmonPink,

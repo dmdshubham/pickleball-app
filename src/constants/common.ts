@@ -45,7 +45,8 @@ export enum Color {
     antiFlashWhite = '#f2f5f5',
     yankeesBlue = '#212938',
     darkOrchid = '#ab2ed9',
-    liberty = '#594fa1'
+    liberty = '#594fa1',
+    aquamarine1 = '#7F7D84'
 }
 
 export enum BorderRadius {
@@ -232,6 +233,10 @@ export enum Position {
 export enum Fonts {
     workSans = 'WorkSans-Regular',
     sfPro = 'SFPro-Regular'
+}
+
+export enum Height {
+    height50 = 50
 }
 
 export const windowHeight = Dimensions.get('window').height;

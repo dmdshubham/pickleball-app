@@ -1,0 +1,102 @@
+import React, { useState } from 'react';
+import { View, StyleSheet } from 'react-native';
+import Text from '../../../../components/Text';
+import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
+import Input from '../../../../components/TextInput';
+import { Alignment, ButtonRole, Color, FlexDirection, Spacing } from '../../../../constants/common';
+import globalStyles from '../../../../styles/globalStyles';
+import TextWrapper from '../../../../components/TextWrapper';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { width } from '@fortawesome/pro-light-svg-icons/fa0';
+import Footer from '../../../../components/Footer';
+import Button from '../../../../components/Button';
+
+const StepOne = () => {
+  const [nameVal, setName] = useState('');
+  const [surNameVal, setSurname] = useState('');
+  const [nicknameVal, setNickname] = useState('');
+  const openPGAppHandle = () => {
+    //will handle in upcoming PR
+  };
+  return (
+    <SafeAreaView style={styles.container}>
+      <TextWrapper style={{width: '90%'}}>
+        <Text style={globalStyles.primaryText} content={Labels.Tell_Us_About_Yourself}/>
+      </TextWrapper>
+      <Input
+        value={nameVal}
+        onChangeText={(value) => setName(value)}
+        placeholder={Placeholders.ENTER_FIRST_NAME}
+        label={Labels.Name}
+      />
+      <Input
+        value={surNameVal}
+        onChangeText={(value) => setSurname(value)}
+        placeholder={Placeholders.ENTER_LAST_NAME}
+        label={Labels.Surname}
+      />
+      <Input
+        value={nicknameVal}
+        subLabel={Labels.This_Will_Be_Your_PickleballGo_Handle}
+        onChangeText={(value) => setNickname(value)}
+        placeholder={Placeholders.ENTER_HANDLE}
+        label={Labels.Nick_Name}
+        belowLink={true}
+      />
+      <Text style={globalStyles.secondaryText} content={Labels.PBGO_App}
+        links={[
+          {
+            text: Labels.YourHandle,
+            onPress: openPGAppHandle,
+            style: { color: Color.aquamarine1, },
+          }
+        ]}
+      />
+      <View style={styles.btnLogin}>
+        <Button
+          width={'45%'}
+          title={Buttons.CANCEL}
+          role={ButtonRole.transparentContainerYellow}
+          color={Color.white}/>
+        <TextWrapper style={styles.spacing16}/>
+        <Button
+          width={'45%'}
+          color={Color.chineseBlack}
+          title={Buttons.NEXT}
+          role={ButtonRole.primary}
+        />
+      </View>
+    </SafeAreaView>
+  );
+};
+export default StepOne;
+
+const styles = StyleSheet.create({
+  container: {
+    flexGrow: Spacing.xSmall1,
+    padding: Spacing.large3,
+    backgroundColor: Color.black,
+  },
+  footer: {
+    marginTop: Spacing.large3,
+    alignItems: Alignment.center
+  },
+  spaceStyle: {
+    marginTop: Spacing.medium4,
+    marginBottom: 0
+  },
+  btnLogin: {
+    position: 'absolute',
+    bottom: Spacing.large4,
+    flexDirection: FlexDirection.row,
+    justifyContent: 'space-between',
+    alignSelf: 'center'
+  },
+  spacing16: {
+    marginRight: Spacing.medium4
+  },
+  spacingBtns: {
+    marginTop: Spacing.medium4,
+    marginBottom: 0
+  },
+});
