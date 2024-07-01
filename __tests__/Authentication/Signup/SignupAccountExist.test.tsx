@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
-import SignupAccountExist from '../../../src/modules/Authentication/Signup/SignupAccountExist';
+import SignupAccountExist from '../../../src/modules/authentication/signup/SignupAccountExist';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { SIGNUP_PASSWORD } from '../../../src/constants/screens';
 import { openPickleballWebsite } from '../../../src/utils/authUtils';
