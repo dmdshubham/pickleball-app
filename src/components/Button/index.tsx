@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, Text } from 'react-native';
+import { Image, Pressable, Text } from 'react-native';
 import {
   ButtonRole, FontWeight, Alignment,
   ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing,
@@ -30,6 +30,8 @@ interface ButtonProps {
     subType?: ButtonSubType;
     title: string;
     color: string;
+    width?: string;
+    image?: string
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -50,16 +52,20 @@ const Button: React.FC<ButtonProps> = ({
   round = true,
   subType = ButtonSubType.filled,
   title,
-  color
+  color,
+  width,
+  image,
 }) => {
   const onPressButton = (event: any) => onPress && onPress();
   return (
     <Pressable
       onPress={onPressButton}
       disabled={disabled || loading}
-      style={role && getContainerStyle(role)}
+      style={[{width: width},role && getContainerStyle(role)]}
+      
     >
       {iconName && <Icon iconName={iconName} role={role} />}
+      {image && <Image source={image} style={{marginRight: 12}} />}
       <Text style={[{color: color, }, role && getTextStyle(role)]}>
         {title}
       </Text>
