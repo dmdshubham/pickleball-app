@@ -7,7 +7,7 @@ interface StepperProps {
   totalSteps: number
 }
 
-const MAX = 100
+const MAX = 100;
 
 const Stepper = ({ step, totalSteps }: StepperProps) => {
   const progress = (step / totalSteps) * MAX;
