@@ -10,6 +10,7 @@ import SignupSuccess from './src/modules/authentication/signup/SignupSuccess';
 import LoginWithPassword from './src/modules/authentication/login/LoginWithPassword';
 import LoginSuccess from './src/modules/authentication/login/LoginSuccess';
 import LoginWelcome from './src/modules/authentication/login/LoginWelcome';
+import StepOne from './src/modules/authentication/profile/personalInfo/StepOne';
 
 const Stack = createStackNavigator();
 
@@ -24,7 +25,8 @@ export default function App() {
         <Stack.Screen name={screens.SIGNUP_SUCCESS} component={SignupSuccess} options={{headerShown: false}} />
         <Stack.Screen name={screens.LOGIN_WITH_PASSWORD} component={LoginWithPassword} options={{headerShown: false}} />
         <Stack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} options={{headerShown: false}} />
-        <Stack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} options={{headerShown: false}} />     
+        <Stack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} options={{headerShown: false}} />  
+        <Stack.Screen name={screens.STEP_ONE} component={StepOne} options={{headerShown: false}} />  
       </Stack.Navigator>
     </NavigationContainer>
   );

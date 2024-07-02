@@ -45,7 +45,8 @@ export enum Color {
     antiFlashWhite = '#f2f5f5',
     yankeesBlue = '#212938',
     darkOrchid = '#ab2ed9',
-    liberty = '#594fa1'
+    liberty = '#594fa1',
+    aquaMarine1 = '#7F7D84'
 }
 
 export enum BorderRadius {
@@ -234,6 +235,13 @@ export enum Fonts {
     sfPro = 'SFPro-Regular'
 }
 
+export enum Height {
+    height50 = 50
+}
+
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
+
+export const percent45 = '45%'; 
+export const percent90 = '90%'; 
 

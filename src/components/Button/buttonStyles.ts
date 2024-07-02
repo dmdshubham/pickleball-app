@@ -53,7 +53,9 @@ const styles = StyleSheet.create({
   defaultContainer: {
     ...baseButtonContainer,
     backgroundColor: Color.dimGray,
-    color: Color.eerieBlack
+    color: Color.eerieBlack,
+    fontSize: FontSizes.fontMedium2,
+    fontWeight: FontWeight.medium
   },
   transparentContainer: {
     ...baseButtonContainer,
@@ -69,6 +71,8 @@ const styles = StyleSheet.create({
     ...baseButtonContainer,
     borderColor: Color.arcticLime,
     borderWidth: BorderWidth.small1,
+    fontSize: FontSizes.fontMedium2,
+    fontWeight: FontWeight.medium
   },
   primaryText: {
     ...baseTextStyle,
