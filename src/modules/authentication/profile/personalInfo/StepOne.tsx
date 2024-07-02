@@ -19,7 +19,7 @@ const StepOne = () => {
     //will handle in upcoming PR
   };
   const PBGO_App = 'pbgo.app/yourhandle'; //Temporary url
-   const YourHandle = 'yourhandle'; //
+  const YourHandle = 'yourhandle'; // Temporary handle
 
 
   return (

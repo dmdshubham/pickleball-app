@@ -30,7 +30,9 @@ const LoginSuccess = () => {
   };
 
   const openPickleball = () => openPickleballWebsite();
-
+  const doThisLater = () => {
+    //do this later
+  }
 
   return (
     <ImageBackground>
@@ -56,7 +58,7 @@ const LoginSuccess = () => {
             links={[
               {
                 text: Labels.Do_Later,
-                onPress: ()=> console.log('do this later'),
+                onPress: doThisLater,
                 style: styles.doThisLater,
               }
             ]}
