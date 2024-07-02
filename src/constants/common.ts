@@ -45,7 +45,8 @@ export enum Color {
     antiFlashWhite = '#f2f5f5',
     yankeesBlue = '#212938',
     darkOrchid = '#ab2ed9',
-    liberty = '#594fa1'
+    liberty = '#594fa1',
+    stepperBackground ='#7F7D84'
 }
 
 export enum BorderRadius {
@@ -62,6 +63,7 @@ export enum BorderRadius {
     large3 = 22,
     large4 = 24,
     large5 = 30,
+    extraLarge = 200,
 }
 
 export enum BorderWidth {
@@ -236,4 +238,25 @@ export enum Fonts {
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
+
+export enum Steps {
+    Step1 = 1,
+    Step2 = 2,
+    Step3 = 3,
+    Step4 = 4,
+    Step5 = 5,
+    Step6 = 6,
+    Step7 = 7,
+    Step8 = 8,
+}
+
+export enum Durations {
+    Low = 500,
+    Intermidiate = 1000,
+    High = 1500,
+}
+
+export enum Percentages {
+    hundred = '100%'
+}
 
