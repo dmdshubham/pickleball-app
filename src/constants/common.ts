@@ -50,6 +50,7 @@ export enum Color {
 }
 
 export enum BorderRadius {
+    extraSmall = 0,
     small1 = 2,
     small2 = 4,
     small3 = 6,

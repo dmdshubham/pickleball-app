@@ -31,8 +31,8 @@ const Stepper = ({ step, totalSteps }: StepperProps) => {
               inputRange: [step, MAX],
               outputRange: [Percentages.zero, Percentages.hundred],
             }),
-            borderTopRightRadius: progress < MAX ? BorderRadius.extraLarge : 0,
-            borderBottomRightRadius: progress < MAX ? BorderRadius.extraLarge : 0,
+            borderTopRightRadius: progress < MAX ? BorderRadius.extraLarge : BorderRadius.extraSmall,
+            borderBottomRightRadius: progress < MAX ? BorderRadius.extraLarge : BorderRadius.extraSmall,
           },
         ]}
       />
