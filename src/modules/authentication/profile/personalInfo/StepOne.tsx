@@ -3,7 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import Text from '../../../../components/Text';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import Input from '../../../../components/TextInput';
-import { Alignment, ButtonRole, Color, FlexDirection, Spacing } from '../../../../constants/common';
+import { Alignment, ButtonRole, Color, FlexDirection, Spacing, percent45, percent90 } from '../../../../constants/common';
 import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -18,9 +18,13 @@ const StepOne = () => {
   const openPGAppHandle = () => {
     //will handle in upcoming PR
   };
+  const PBGO_App = 'pbgo.app/yourhandle'; //Temporary url
+   const YourHandle = 'yourhandle'; //
+
+
   return (
     <SafeAreaView style={styles.container}>
-      <TextWrapper style={{width: '90%'}}>
+      <TextWrapper style={styles.width90}>
         <Text style={globalStyles.primaryText} content={Labels.Tell_Us_About_Yourself}/>
       </TextWrapper>
       <Input
@@ -43,24 +47,24 @@ const StepOne = () => {
         label={Labels.Nick_Name}
         belowLink={true}
       />
-      <Text style={globalStyles.secondaryText} content={Labels.PBGO_App}
+      <Text style={globalStyles.secondaryText} content={PBGO_App}
         links={[
           {
-            text: Labels.YourHandle,
+            text: YourHandle,
             onPress: openPGAppHandle,
-            style: { color: Color.aquamarine1, },
+            style: { color: Color.aquaMarine1, },
           }
         ]}
       />
       <View style={styles.btnLogin}>
         <Button
-          width={'45%'}
+          width={percent45}
           title={Buttons.CANCEL}
           role={ButtonRole.transparentContainerYellow}
           color={Color.white}/>
         <TextWrapper style={styles.spacing16}/>
         <Button
-          width={'45%'}
+          width={percent45}
           color={Color.chineseBlack}
           title={Buttons.NEXT}
           role={ButtonRole.primary}
@@ -99,4 +103,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.medium4,
     marginBottom: 0
   },
+  width90: {
+    width: percent90,
+  }
 });

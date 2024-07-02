@@ -17,7 +17,7 @@ const Stack = createStackNavigator();
 export default function App() {
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName={screens.STEP_ONE}>
+      <Stack.Navigator initialRouteName={screens.LOGIN_WELCOME}>
         <Stack.Screen name={screens.SIGNUP_EMAIL} component={SignupEmail} options={{headerShown: false}} />
         <Stack.Screen name={screens.LOGIN_IN} component={Login} options={{headerShown: false}} />
         <Stack.Screen name={screens.SIGNUP_PASSWORD} component={SignupPassword} options={{headerShown: false}} />

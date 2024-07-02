@@ -56,10 +56,8 @@ export const Labels = {
   Surname: 'Surname',
   Nick_Name: 'Nickname',
   This_Will_Be_Your_PickleballGo_Handle: 'This will be your PickleballGo handle.',
-  PBGO_App: 'pbgo.app/yourhandle',
   Cancel: 'Cancel',
   Next: 'Next',
-  YourHandle: 'yourhandle'
 };
 
 export const Pickleball_Url = 'https://pickleball.com';
