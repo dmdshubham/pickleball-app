@@ -23,10 +23,19 @@ const Stepper = ({ step, totalSteps }: StepperProps) => {
 
   return (
     <View style={styles.container}>
-      <Animated.View style={[styles.progressBar, { width: animatedWidth.interpolate({
-        inputRange: [step, MAX],
-        outputRange: [`${step}%`, Percentages.hundred],
-      }) }]} />
+      <Animated.View
+        style={[
+          styles.progressBar,
+          {
+            width: animatedWidth.interpolate({
+              inputRange: [step, MAX],
+              outputRange: [Percentages.zero, Percentages.hundred],
+            }),
+            borderTopRightRadius: progress < MAX ? BorderRadius.extraLarge : 0,
+            borderBottomRightRadius: progress < MAX ? BorderRadius.extraLarge : 0,
+          },
+        ]}
+      />
     </View>
   );
 };
@@ -41,6 +50,8 @@ const styles = StyleSheet.create({
   progressBar: {
     height: Percentages.hundred,
     backgroundColor: Color.arcticLime,
+    borderTopLeftRadius: BorderRadius.extraLarge,
+    borderBottomLeftRadius: BorderRadius.extraLarge,
   },
 });
 

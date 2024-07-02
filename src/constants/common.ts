@@ -257,6 +257,7 @@ export enum Durations {
 }
 
 export enum Percentages {
+    zero = '0%',
     hundred = '100%'
 }
 
