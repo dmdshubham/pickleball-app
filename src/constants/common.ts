@@ -50,6 +50,7 @@ export enum Color {
 }
 
 export enum BorderRadius {
+    extraSmall = 0,
     small1 = 2,
     small2 = 4,
     small3 = 6,
@@ -63,6 +64,7 @@ export enum BorderRadius {
     large3 = 22,
     large4 = 24,
     large5 = 30,
+    extraLarge = 200,
 }
 
 export enum BorderWidth {
@@ -241,6 +243,28 @@ export enum Height {
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
+
+export enum Steps {
+    Step1 = 1,
+    Step2 = 2,
+    Step3 = 3,
+    Step4 = 4,
+    Step5 = 5,
+    Step6 = 6,
+    Step7 = 7,
+    Step8 = 8,
+}
+
+export enum Durations {
+    Low = 500,
+    Intermidiate = 1000,
+    High = 1500,
+}
+
+export enum Percentages {
+    zero = '0%',
+    hundred = '100%'
+}
 
 export const percent45 = '45%'; 
 export const percent90 = '90%'; 
