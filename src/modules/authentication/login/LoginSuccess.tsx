@@ -9,7 +9,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { SIGNUP_EMAIL } from '../../../constants/screens';
+import { SIGNUP_EMAIL, STEP_ONE } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../constants/labels';
 import { isPasswordValid, openPickleballWebsite } from '../../../utils/authUtils';
@@ -24,16 +24,15 @@ const LoginSuccess = () => {
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
   
-  const loginWithPassword = () => {
+  const setMyProfile = () => {
+    navigation.navigate(STEP_ONE)
     //Will raise new PR for password screen
   };
 
   const openPickleball = () => openPickleballWebsite();
-
-  const openSignUpScreen = () => {
-    // navigate to login screen
-    navigation?.navigate(SIGNUP_EMAIL);
-  };
+  const doThisLater = () => {
+    //do this later
+  }
 
   return (
     <ImageBackground>
@@ -50,7 +49,7 @@ const LoginSuccess = () => {
           ]} />
         <TextWrapper style={styles.spaceStyle}/>
         <Button 
-          onPress={() => loginWithPassword()} color={ Color.chineseBlack} title={Buttons.SET_UP_PROFILE} role={ButtonRole.primary} />
+          onPress={() => setMyProfile()} color={ Color.chineseBlack} title={Buttons.SET_UP_PROFILE} role={ButtonRole.primary} />
         <TextWrapper style={styles.spaceStyle}/>
         <TextWrapper style={styles.footer}>
           <Text
@@ -59,7 +58,7 @@ const LoginSuccess = () => {
             links={[
               {
                 text: Labels.Do_Later,
-                onPress: openPickleball,
+                onPress: doThisLater,
                 style: styles.doThisLater,
               }
             ]}

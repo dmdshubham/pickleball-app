@@ -43,7 +43,7 @@ const Stepper = ({ step, totalSteps }: StepperProps) => {
 const styles = StyleSheet.create({
   container: {
     height: Dimension.xxxSmall1,
-    backgroundColor: Color.stepperBackground,
+    backgroundColor: Color.aquaMarine1,
     borderRadius: BorderRadius.extraLarge,
     overflow: 'hidden',
   },
