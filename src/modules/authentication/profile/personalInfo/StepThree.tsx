@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import Text from '../../../../components/Text';
-import { Buttons, Onboarding } from '../../../../constants/labels';
+import { Onboarding } from '../../../../constants/labels';
 import {
-  Alignment, ButtonRole, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, Position,
-  Spacing, Steps, percent45, windowWidth
+  Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, Position,
+  Spacing, Steps, windowWidth
 } from '../../../../constants/common';
 import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
@@ -14,6 +14,7 @@ import DatePicker from '../../../../components/DatePicker';
 import Stepper from '../../../../components/Stepper';
 import RNCheckBox from '../../../../components/Checkbox';
 import CloseButton from '../../../../components/Button/CloseButton';
+import OnboardingFooter from '../../../../components/Footer/Onboarding';
 
 const StepThree = () => {
   const [age, setAge] = useState(null);
@@ -47,23 +48,10 @@ const StepThree = () => {
         <Text style={styles.ageNote} content={`${Onboarding.Age} ${age}`}></Text>
       </View>}
 
-      <View style={styles.btnLogin}>
-        <Button
-          width={percent45}
-          title={Buttons.BACK}
-          role={ButtonRole.transparentContainerYellow}
-          color={Color.white}
-          onPress={() => {}} 
-        />
-        <TextWrapper style={styles.spacing16} />
-        <Button
-          width={percent45}
-          color={Color.chineseBlack}
-          title={Buttons.NEXT}
-          role={ButtonRole.primary}
-          onPress={() => {}}
-        />
-      </View>
+      <OnboardingFooter
+        onBackPress={() => {}} 
+        onNextPress={() => {}} 
+      />
     </SafeAreaView>
   );
 };
