@@ -7,3 +7,4 @@ export const LOGIN_WITH_PASSWORD = 'LoginWithPassword';
 export const LOGIN_SUCCESS = 'LoginSuccess';
 export const LOGIN_WELCOME = 'LoginWelcome';
 export const STEP_ONE = 'StepOne';
+export const STEP_THREE = 'StepThree';
