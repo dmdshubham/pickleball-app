@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, ViewStyle, TextStyle, Platform } from 'react-native';
+import { View, StyleSheet, ViewStyle, TextStyle, Platform } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
 import moment from 'moment';
 import { faChevronDown } from '@fortawesome/pro-regular-svg-icons';
 import Icon from '../../components/Icon';
 import { Alignment, BorderWidth, Color, DateFormat, FlexDirection, FontSizes, FontWeight, Fonts, IconSize, Spacing } from '../../constants/common';
 import { isAndroid } from '../../constants/platform';
+import Text from '../Text';
+import { Onboarding, Placeholders } from '../../constants/labels';
 
 interface DatePickerProps {
-    onAgeChange: () => void;
+  onAgeChange: () => void;
 }
 
 const baseViewStyle: ViewStyle = {
@@ -58,34 +60,52 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
     <View>
       <View style={styles.container}>
         <View style={styles.subContainer}>
-          <Text style={styles.textStyle}>Day</Text>
+          <Text
+            content={Onboarding.Day}
+            fontFamily={Fonts.workSans}
+            fontSize={FontSizes.fontMedium1}
+            fontWeight={FontWeight.medium}
+            style={styles.textStyle}
+          />
           <RNPickerSelect
             onValueChange={(value) => setSelectedDay(value)}
             items={days}
             style={pickerSelectStyles}
-            placeholder={{ label: '00', value: null }}
+            placeholder={{ label: Placeholders.DD, value: null }}
             Icon={renderIcon}
             useNativeAndroidPickerStyle={false}
           />
         </View>
         <View style={styles.subContainer}>
-          <Text style={styles.textStyle}>Month</Text>
+          <Text
+            content={Onboarding.Month}
+            fontFamily={Fonts.workSans}
+            fontSize={FontSizes.fontMedium1}
+            fontWeight={FontWeight.medium}
+            style={styles.textStyle}
+          />
           <RNPickerSelect
             onValueChange={(value) => setSelectedMonth(value)}
             items={months}
             style={pickerSelectStyles}
-            placeholder={{ label: 'Month', value: null }}
+            placeholder={{ label: Placeholders.MM, value: null }}
             Icon={renderIcon}
             useNativeAndroidPickerStyle={false}
           />
         </View>
         <View style={styles.subContainer}>
-          <Text style={styles.textStyle}>Year</Text>
+          <Text
+            content={Onboarding.Year}
+            fontFamily={Fonts.workSans}
+            fontSize={FontSizes.fontMedium1}
+            fontWeight={FontWeight.medium}
+            style={styles.textStyle}
+          />
           <RNPickerSelect
             onValueChange={(value) => setSelectedYear(value)}
             items={years}
             style={pickerSelectStyles}
-            placeholder={{ label: '0000', value: null }}
+            placeholder={{ label: Placeholders.YYYY, value: null }}
             Icon={renderIcon}
             useNativeAndroidPickerStyle={false}
           />
@@ -110,10 +130,6 @@ const styles = StyleSheet.create({
     alignSelf: Alignment.stretch
   },
   textStyle: {
-    color: Color.white,
-    fontFamily: Fonts.workSans,
-    fontSize: FontSizes.fontMedium1,
-    fontWeight: FontWeight.medium,
     marginBottom: Spacing.small3
   },
   iconContainer: {

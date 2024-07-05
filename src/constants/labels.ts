@@ -19,6 +19,9 @@ export const Placeholders = {
   ENTER_FIRST_NAME: 'enter first name',
   ENTER_LAST_NAME: 'enter last name',
   ENTER_HANDLE: 'enter handle',
+  MM: 'Month',
+  YYYY: '0000',
+  DD: '00'
 };
 
 export const Labels = {
@@ -66,7 +69,10 @@ export const Onboarding = {
   Step_Three_Subheading: 'We need to know what age range you fall into, so we can send the right games your way!',
   Step_Three_Check: 'Display my exact age on my profile',
   Step_Three_Note: 'How this will appear on your profile:',
-  Age: 'Age'
+  Age: 'Age',
+  Month: 'Month',
+  Day: 'Day',
+  Year: 'Year'
 };
 
 export const Pickleball_Url = 'https://pickleball.com';

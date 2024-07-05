@@ -27,30 +27,30 @@ const StepThree = () => {
     <SafeAreaView style={styles.container}>
       <View style={styles.topView}>
         <View style={styles.stepperContainer}>
-          <Stepper step={Steps.Step3} totalSteps={Steps.Step8} />
+          <Stepper step={Steps.Step3} totalSteps={Steps.Step8}/>
         </View>
         <CloseButton />
       </View>
 
       <TextWrapper>
-        <Text style={globalStyles.primaryText} content={Onboarding.Step_Three_Heading}></Text>
+        <Text style={globalStyles.primaryText} content={Onboarding.Step_Three_Heading}/>
       </TextWrapper>
 
-      <Text style={globalStyles.subHeading} content={Onboarding.Step_Three_Subheading}></Text>
+      <Text style={globalStyles.subHeading} content={Onboarding.Step_Three_Subheading}/>
 
-      <DatePicker onAgeChange={handleAgeChange} />
+      <DatePicker onAgeChange={handleAgeChange}/>
 
-      <RNCheckBox title={Onboarding.Step_Three_Check} intialState={true} callBack={() => { }} />
+      <RNCheckBox title={Onboarding.Step_Three_Check} intialState={true} callBack={() => { }}/>
 
-      <Text style={styles.ageNote} content={Onboarding.Step_Three_Note}></Text>
+      <Text style={styles.ageNote} content={Onboarding.Step_Three_Note} />
 
       {age !== null && <View style={styles.ageContainer}>
-        <Text style={styles.ageNote} content={`${Onboarding.Age} ${age}`}></Text>
+        <Text style={styles.ageNote} content={`${Onboarding.Age} ${age}`}/>
       </View>}
 
       <OnboardingFooter
-        onBackPress={() => {}} 
-        onNextPress={() => {}} 
+        onBackPress={() => { }}
+        onNextPress={() => { }}
       />
     </SafeAreaView>
   );
@@ -87,12 +87,12 @@ const styles = StyleSheet.create({
     color: Color.white,
     lineHeight: Spacing.large3,
   },
-  ageContainer:{ 
-    marginTop: Spacing.medium4, 
-    backgroundColor: Color.greyDark, 
-    padding: Spacing.medium4, 
-    borderRadius: Spacing.medium4, 
-    width: Dimension.xxxxLarge2, 
+  ageContainer: {
+    marginTop: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    padding: Spacing.medium4,
+    borderRadius: Spacing.medium4,
+    width: Dimension.xxxxLarge2,
     alignItems: Alignment.center
   }
 });
