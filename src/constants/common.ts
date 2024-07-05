@@ -46,7 +46,8 @@ export enum Color {
     yankeesBlue = '#212938',
     darkOrchid = '#ab2ed9',
     liberty = '#594fa1',
-    aquaMarine1 = '#7F7D84'
+    aquaMarine1 = '#7F7D84',
+    greyDark = '#2C2934'
 }
 
 export enum BorderRadius {
@@ -205,7 +206,8 @@ export enum Alignment {
     left = 'left',
     right = 'right',
     center = 'center',
-    flex_end = 'flex-end'
+    flex_end = 'flex-end',
+    stretch = 'stretch'
 }
 
 export enum Orientation {
