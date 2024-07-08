@@ -58,6 +58,8 @@ export const Labels = {
   This_Will_Be_Your_PickleballGo_Handle: 'This will be your PickleballGo handle.',
   Cancel: 'Cancel',
   Next: 'Next',
+  Put_A_face_To_Your_Name: 'Put a face to  your name',
+  Step_Two_Subheading: 'We require a profile picture to help players stay safe when meeting up with unknown players.',
 };
 
 export const Pickleball_Url = 'https://pickleball.com';

@@ -10,17 +10,23 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { width } from '@fortawesome/pro-light-svg-icons/fa0';
 import Footer from '../../../../components/Footer';
 import Button from '../../../../components/Button';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { STEP_TWO } from '../../../../constants/screens';
 
 const StepOne = () => {
   const [nameVal, setName] = useState('');
   const [surNameVal, setSurname] = useState('');
   const [nicknameVal, setNickname] = useState('');
+    const navigation = useNavigation<NavigationProp>();
+
   const openPGAppHandle = () => {
     //will handle in upcoming PR
   };
   const PBGO_App = 'pbgo.app/yourhandle'; //Temporary url
   const YourHandle = 'yourhandle'; // Temporary handle
-
+const handleNext = () => {
+  navigation.navigate(STEP_TWO)
+}
 
   return (
     <SafeAreaView style={styles.container}>
@@ -67,6 +73,7 @@ const StepOne = () => {
           width={percent45}
           color={Color.chineseBlack}
           title={Buttons.NEXT}
+          onPress={handleNext}
           role={ButtonRole.primary}
         />
       </View>

@@ -85,6 +85,7 @@ export enum Thickness {
 
 // Padding, Margin, Gap, or Relative Position
 export enum Spacing {
+    xxSmall = 0,
     xSmall1 = 1,
     small1 = 2,
     small2 = 4,
