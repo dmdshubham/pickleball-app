@@ -272,13 +272,3 @@ export enum Percentages {
     percent90 = '90%',
     percent95 = '95%',
 }
-
-export enum Height {
-    profilePic = 216,
-    editIcon = 40
-}
-
-export enum Width {
-    profilePic = 216,
-    editIcon = 40
-}

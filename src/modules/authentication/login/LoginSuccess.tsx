@@ -24,10 +24,7 @@ const LoginSuccess = () => {
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
   
-  const setMyProfile = () => {
-    navigation.navigate(STEP_ONE);
-    //Will raise new PR for password screen
-  };
+  const setMyProfile = () => navigation.navigate(STEP_ONE);
 
   const openPickleball = () => openPickleballWebsite();
   const doThisLater = () => {

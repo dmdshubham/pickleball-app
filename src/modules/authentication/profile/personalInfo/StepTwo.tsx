@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, StyleSheet, Image } from 'react-native';
 import Text from '../../../../components/Text';
 import {  Labels } from '../../../../constants/labels';
-import Input from '../../../../components/TextInput';
-import { Alignment, Color, FlexDirection, Height, Percentages, Position, Spacing, Steps, Width, percent90 } from '../../../../constants/common';
+import { Alignment, Color, Percentages, Position, Spacing, Steps } from '../../../../constants/common';
 import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,13 +12,16 @@ import { useNavigation } from '@react-navigation/native';
 import { isAndroid } from '../../../../constants/platform';
 import Stepper from '../../../../components/Stepper';
 
+const HeightWidth = {
+  profilePic: 216,
+  editIcon: 40
+};
+
 const StepTwo = () => {
   const navigation = useNavigation();
 
-  const handleBack = () => {
-    navigation.goBack();
-  };
-
+  const handleBack = () => navigation.goBack();
+  
   const handleNext = () => {
     //handle next
   };
@@ -57,36 +59,16 @@ const styles = StyleSheet.create({
     marginTop: Spacing.large3,
     alignItems: Alignment.center
   },
-  spaceStyle: {
-    marginTop: Spacing.medium4,
-    marginBottom: Spacing.xxSmall
-  },
-  btnLogin: {
-    position: Position.absolute,
-    bottom: Spacing.large4,
-    flexDirection: FlexDirection.row,
-    justifyContent: 'space-between',
-    alignSelf: Alignment.center
-  },
-  spacing16: {
-    marginRight: Spacing.medium4
-  },
-  spacingBtns: {
-    marginTop: Spacing.medium4,
-    marginBottom: Spacing.xxSmall
-  },
   width90: {
     width: Percentages.percent90,
     marginBottom: Spacing.small2
   },
   profileView: {
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    marginTop: Spacing.xxxLarge4,
+    marginTop: Spacing.xxxLarge3,
     alignSelf: Alignment.center,
-    height: Height.profilePic,
-    width: Width.profilePic,
-    borderRadius: Height.profilePic / 2,
+    height: HeightWidth.profilePic,
+    width: HeightWidth.profilePic,
+    borderRadius: HeightWidth.profilePic / 2,
     backgroundColor: Color.white
   },
   profileEdit: {
@@ -96,8 +78,8 @@ const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     backgroundColor: Color.arcticLime,
-    width: Height.editIcon,
-    height: Width.editIcon,
-    borderRadius: Height.editIcon / 2
+    width: HeightWidth.editIcon,
+    height: HeightWidth.editIcon,
+    borderRadius: HeightWidth.editIcon / 2
   },
 });

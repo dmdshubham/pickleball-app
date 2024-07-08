@@ -23,9 +23,7 @@ const StepOne = () => {
   };
   const PBGO_App = 'pbgo.app/yourhandle'; //Temporary url
   const YourHandle = 'yourhandle'; // Temporary handle
-  const handleNext = () => {
-    navigation.navigate(STEP_TWO);
-  };
+  const handleNext = () => navigation.navigate(STEP_TWO);
 
   return (
     <SafeAreaView style={styles.container}>
