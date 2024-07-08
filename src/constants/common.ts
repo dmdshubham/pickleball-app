@@ -111,7 +111,6 @@ export enum Spacing {
     xxxxLarge1 = 44,
     xxxLarge2 = 46,
     xxxLarge3 = 48,
-    xxxLarge4 = 49,
 }
 
 // Width, Height, Length
@@ -271,4 +270,6 @@ export enum Percentages {
     percent45 = '45%',
     percent90 = '90%',
     percent95 = '95%',
+    percent20 = '20%',
+    percent65 = '65%',
 }

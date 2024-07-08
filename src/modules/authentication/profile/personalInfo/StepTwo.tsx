@@ -37,11 +37,13 @@ const StepTwo = () => {
       <TextWrapper style={styles.width90}>
         <Text style={globalStyles.subHeading} content={Labels.Step_Two_Subheading} />
       </TextWrapper>
-      <View style={styles.profileView}>
-        <Image source={PROFILE_PIC}/>
-      </View>
-      <View style={styles.profileEdit}>
-        <Image source={PEN_EDIT}/>
+      <View style={styles.marginTop48}>
+        <View style={styles.profileView}>
+          <Image source={PROFILE_PIC}/>
+        </View>
+        <View style={styles.profileEdit}>
+          <Image source={PEN_EDIT}/>
+        </View>
       </View>
       <OnboardingFooter onBackPress={handleBack} onNextPress={handleNext}/>
     </SafeAreaView>
@@ -64,17 +66,18 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.small2
   },
   profileView: {
-    marginTop: Spacing.xxxLarge3,
     alignSelf: Alignment.center,
     height: HeightWidth.profilePic,
     width: HeightWidth.profilePic,
     borderRadius: HeightWidth.profilePic / 2,
     backgroundColor: Color.white
   },
+  marginTop48: {
+    marginTop: Spacing.xxxLarge3
+  },
   profileEdit: {
-    position: Position.absolute,
-    top: isAndroid ? 465 : 510,
-    right: 115,
+    bottom: Percentages.percent20,
+    left: Percentages.percent65,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     backgroundColor: Color.arcticLime,
