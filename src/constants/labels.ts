@@ -8,7 +8,8 @@ export const Buttons = {
   LOGIN: 'Login',
   EXPLORE_PICKLEBALL_GO: 'Explore PickleballGo',
   CANCEL: 'Cancel',
-  NEXT: 'Next'
+  NEXT: 'Next',
+  BACK: 'Back'
 };
 
 export const Placeholders = {
@@ -18,6 +19,9 @@ export const Placeholders = {
   ENTER_FIRST_NAME: 'enter first name',
   ENTER_LAST_NAME: 'enter last name',
   ENTER_HANDLE: 'enter handle',
+  MM: 'Month',
+  YYYY: '0000',
+  DD: '00'
 };
 
 export const Labels = {
@@ -60,6 +64,17 @@ export const Labels = {
   Next: 'Next',
   Put_A_face_To_Your_Name: 'Put a face to  your name',
   Step_Two_Subheading: 'We require a profile picture to help players stay safe when meeting up with unknown players.',
+};
+
+export const Onboarding = {
+  Step_Three_Heading: 'When’s your birthday?',
+  Step_Three_Subheading: 'We need to know what age range you fall into, so we can send the right games your way!',
+  Step_Three_Check: 'Display my exact age on my profile',
+  Step_Three_Note: 'How this will appear on your profile:',
+  Age: 'Age',
+  Month: 'Month',
+  Day: 'Day',
+  Year: 'Year'
 };
 
 export const Pickleball_Url = 'https://pickleball.com';
