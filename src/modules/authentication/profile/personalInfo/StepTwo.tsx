@@ -41,9 +41,12 @@ const StepTwo = () => {
         <View style={styles.profileView}>
           <Image style={styles.imageStyle} resizeMode='contain' source={PROFILE_PIC}/>
         </View>
-        <View style={styles.profileEdit}>
+      
+        {
+          //Temparery commented this edit button code as for now it is a default profile pic
+        /* <View style={styles.profileEdit}>
           <Image source={PEN_EDIT}/>
-        </View>
+        </View> */}
       </View>
       <OnboardingFooter onBackPress={handleBack} onNextPress={handleNext}/>
     </SafeAreaView>
