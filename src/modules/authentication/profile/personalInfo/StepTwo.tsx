@@ -39,7 +39,7 @@ const StepTwo = () => {
       </TextWrapper>
       <View style={styles.marginTop48}>
         <View style={styles.profileView}>
-          <Image source={PROFILE_PIC}/>
+          <Image style={styles.imageStyle} resizeMode='contain' source={PROFILE_PIC}/>
         </View>
         <View style={styles.profileEdit}>
           <Image source={PEN_EDIT}/>
@@ -85,4 +85,8 @@ const styles = StyleSheet.create({
     height: HeightWidth.editIcon,
     borderRadius: HeightWidth.editIcon / 2
   },
+  imageStyle: {
+    height: HeightWidth.profilePic,
+    width: HeightWidth.profilePic
+  }
 });
