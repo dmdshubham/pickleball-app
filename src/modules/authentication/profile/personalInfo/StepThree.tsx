@@ -9,7 +9,6 @@ import {
 import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Button from '../../../../components/Button';
 import DatePicker from '../../../../components/DatePicker';
 import Stepper from '../../../../components/Stepper';
 import RNCheckBox from '../../../../components/Checkbox';

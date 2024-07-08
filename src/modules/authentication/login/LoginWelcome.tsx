@@ -1,19 +1,18 @@
 import React, { useState } from 'react';
 import { Image, StyleSheet, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
-import Input from '../../../components/TextInput';
 import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FlexDirection, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
+import { Alignment, ButtonRole, Color, FlexDirection, FontSizes, FontWeight, Fonts, Percentages, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { LOGIN_IN, LOGIN_WITH_PASSWORD, SIGNUP_ACCOUNT_EXIST, SIGNUP_EMAIL, SIGNUP_PASSWORD } from '../../../constants/screens';
+import { LOGIN_IN, SIGNUP_EMAIL } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
-import { Buttons, Labels, Placeholders } from '../../../constants/labels';
-import Footer from '../../../components/Footer';
+import { Buttons, Labels } from '../../../constants/labels';
 import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
+import { BG_LOGIN, PICKLEBALL_GO, PICKLEBALL_ICON, PICKLEBALL_LOGO } from '../../../assets/images';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -41,16 +40,16 @@ const LoginWelcome = () => {
   };
 
   return (
-    <ImageBackground image={require('../../../assets/images/bgLogin.png')}>
+    <ImageBackground image={BG_LOGIN}>
       <View style={styles.container}>
         <Image
-          source={require('../../../assets/images/pickleballLogo.png')}
-          style={{alignSelf: 'center'}}
+          source={PICKLEBALL_LOGO}
+          style={styles.alignSelf}
         />
         <Text style={globalStyles.primaryText} content={Labels.Welcome_to} />
         <Image
-          source={require('../../../assets/images/pickleballGo.png')}
-          style={{alignSelf: 'center', width: '95%', marginVertical: 8}}
+          source={PICKLEBALL_GO}
+          style={styles.pickleballGo}
         />
         <TextWrapper>
           <Text
@@ -62,13 +61,13 @@ const LoginWelcome = () => {
           />
         </TextWrapper>
         <View style={styles.btnLogin}>
-          <Button image={require('../../../assets/images/pickleballIcon.png')} onPress={() => login()} width={'45%'} title={Buttons.LOGIN} role={ButtonRole.transparentContainerYellow}   color={Color.white}/>
+          <Button image={PICKLEBALL_ICON} onPress={login} width={Percentages.percent45} title={Buttons.LOGIN} role={ButtonRole.transparentContainerYellow}   color={Color.white}/>
           <TextWrapper style={styles.spacing16}/>
           <Button 
-            onPress={() => signUp()} width={'45%'} color={ Color.chineseBlack} title={Buttons.SIGN_UP} role={ButtonRole.primary} />
+            onPress={signUp} width={Percentages.percent45} color={ Color.chineseBlack} title={Buttons.SIGN_UP} role={ButtonRole.primary} />
         </View>
         <TextWrapper style={styles.spacingBtns}/>
-        <Button onPress={() => explorePickleball()} width={'95%'} title={Buttons.EXPLORE_PICKLEBALL_GO} role={ButtonRole.transparentContainerActive}   color={isEmailValid(emailVal) ? Color.white : Color.dimGray}/>
+        <Button onPress={() => explorePickleball()} width={Percentages.percent95} title={Buttons.EXPLORE_PICKLEBALL_GO} role={ButtonRole.transparentContainerActive}   color={isEmailValid(emailVal) ? Color.white : Color.dimGray}/>
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.Welcome_Footer}
@@ -100,7 +99,7 @@ const styles = StyleSheet.create({
   },
   spaceStyle: {
     marginTop: Spacing.medium4,
-    marginBottom: 0
+    marginBottom: Spacing.xxSmall
   },
   btnLogin: {
     flexDirection: FlexDirection.row,
@@ -111,7 +110,7 @@ const styles = StyleSheet.create({
   },
   spacingBtns: {
     marginTop: Spacing.medium4,
-    marginBottom: 0
+    marginBottom: Spacing.xxSmall
   },
   footerText: {
     fontFamily: Fonts.sfPro,
@@ -121,6 +120,14 @@ const styles = StyleSheet.create({
     color: Color.arcticLime,
     fontSize: FontSizes.fontSmall2,
     fontFamily: Fonts.sfPro
+  },
+  alignSelf: {
+    alignSelf: Alignment.center,
+  },
+  pickleballGo: {
+    alignSelf: Alignment.center,
+    width: Percentages.percent95,
+    marginVertical: Spacing.small4
   }
 });
 

@@ -111,6 +111,7 @@ export enum Spacing {
     xxxxLarge1 = 44,
     xxxLarge2 = 46,
     xxxLarge3 = 48,
+    xxxLarge4 = 49,
 }
 
 // Width, Height, Length
@@ -266,9 +267,18 @@ export enum Durations {
 
 export enum Percentages {
     zero = '0%',
-    hundred = '100%'
+    hundred = '100%',
+    percent45 = '45%',
+    percent90 = '90%',
+    percent95 = '95%',
 }
 
-export const percent45 = '45%'; 
-export const percent90 = '90%'; 
+export enum Height {
+    profilePic = 216,
+    editIcon = 40
+}
 
+export enum Width {
+    profilePic = 216,
+    editIcon = 40
+}

@@ -3,33 +3,35 @@ import { View, StyleSheet } from 'react-native';
 import Text from '../../../../components/Text';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import Input from '../../../../components/TextInput';
-import { Alignment, ButtonRole, Color, FlexDirection, Spacing, percent45, percent90 } from '../../../../constants/common';
+import { Alignment, ButtonRole, Color, FlexDirection, Percentages, Position, Spacing, Steps } from '../../../../constants/common';
 import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { width } from '@fortawesome/pro-light-svg-icons/fa0';
-import Footer from '../../../../components/Footer';
 import Button from '../../../../components/Button';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { STEP_TWO } from '../../../../constants/screens';
+import Stepper from '../../../../components/Stepper';
 
 const StepOne = () => {
   const [nameVal, setName] = useState('');
   const [surNameVal, setSurname] = useState('');
   const [nicknameVal, setNickname] = useState('');
-    const navigation = useNavigation<NavigationProp>();
+  const navigation = useNavigation<NavigationProp>();
 
   const openPGAppHandle = () => {
     //will handle in upcoming PR
   };
   const PBGO_App = 'pbgo.app/yourhandle'; //Temporary url
   const YourHandle = 'yourhandle'; // Temporary handle
-const handleNext = () => {
-  navigation.navigate(STEP_TWO)
-}
+  const handleNext = () => {
+    navigation.navigate(STEP_TWO);
+  };
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={globalStyles.margin50}>
+        <Stepper step={Steps.Step1} totalSteps={Steps.Step8}/>
+      </View>
       <TextWrapper style={styles.width90}>
         <Text style={globalStyles.primaryText} content={Labels.Tell_Us_About_Yourself}/>
       </TextWrapper>
@@ -64,13 +66,13 @@ const handleNext = () => {
       />
       <View style={styles.btnLogin}>
         <Button
-          width={percent45}
+          width={Percentages.percent45}
           title={Buttons.CANCEL}
           role={ButtonRole.transparentContainerYellow}
           color={Color.white}/>
         <TextWrapper style={styles.spacing16}/>
         <Button
-          width={percent45}
+          width={Percentages.percent45}
           color={Color.chineseBlack}
           title={Buttons.NEXT}
           onPress={handleNext}
@@ -94,23 +96,23 @@ const styles = StyleSheet.create({
   },
   spaceStyle: {
     marginTop: Spacing.medium4,
-    marginBottom: 0
+    marginBottom: Spacing.xxSmall
   },
   btnLogin: {
-    position: 'absolute',
+    position: Position.absolute,
     bottom: Spacing.large4,
     flexDirection: FlexDirection.row,
     justifyContent: 'space-between',
-    alignSelf: 'center'
+    alignSelf: Alignment.center
   },
   spacing16: {
     marginRight: Spacing.medium4
   },
   spacingBtns: {
     marginTop: Spacing.medium4,
-    marginBottom: 0
+    marginBottom: Spacing.xxSmall
   },
   width90: {
-    width: percent90,
-  }
+    width: Percentages.percent90,
+  },
 });

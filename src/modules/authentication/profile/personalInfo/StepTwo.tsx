@@ -1,40 +1,47 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, Image } from 'react-native';
 import Text from '../../../../components/Text';
-import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
+import {  Labels } from '../../../../constants/labels';
 import Input from '../../../../components/TextInput';
-import { Alignment, ButtonRole, Color, FlexDirection, Spacing, percent45, percent90 } from '../../../../constants/common';
+import { Alignment, Color, FlexDirection, Height, Percentages, Position, Spacing, Steps, Width, percent90 } from '../../../../constants/common';
 import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { width } from '@fortawesome/pro-light-svg-icons/fa0';
-import Footer from '../../../../components/Footer';
-import Button from '../../../../components/Button';
+import OnboardingFooter from '../../../../components/Footer/Onboarding';
+import { PEN_EDIT, PROFILE_PIC } from '../../../../assets/images';
+import { useNavigation } from '@react-navigation/native';
+import { isAndroid } from '../../../../constants/platform';
+import Stepper from '../../../../components/Stepper';
 
 const StepTwo = () => {
-  const [nameVal, setName] = useState('');
-  const [surNameVal, setSurname] = useState('');
-  const [nicknameVal, setNickname] = useState('');
-  const openPGAppHandle = () => {
-    //will handle in upcoming PR
-  };
-  const PBGO_App = 'pbgo.app/yourhandle'; //Temporary url
-  const YourHandle = 'yourhandle'; // Temporary handle
+  const navigation = useNavigation();
 
+  const handleBack = () => {
+    navigation.goBack();
+  };
+
+  const handleNext = () => {
+    //handle next
+  };
 
   return (
     <SafeAreaView style={styles.container}>
+      <View style={globalStyles.margin50}>
+        <Stepper step={Steps.Step2} totalSteps={Steps.Step8}/>
+      </View>
       <TextWrapper style={styles.width90}>
-        <Text style={globalStyles.primaryText} content={Labels.Tell_Us_About_Yourself}/>
+        <Text style={globalStyles.primaryText} content={Labels.Put_A_face_To_Your_Name}/>
       </TextWrapper>
-      <Text style={globalStyles.subHeading} content={Labels.Step_Two_Subheading} />
-      <View style={{justifyContent: 'center', alignItems: 'center', marginTop: 49, alignSelf: 'center', height: 216, width: 216, borderRadius: 108, backgroundColor: 'white'}}>
-        <Image source={require('../../../../assets/images/pickleballLogo.png')}/>
+      <TextWrapper style={styles.width90}>
+        <Text style={globalStyles.subHeading} content={Labels.Step_Two_Subheading} />
+      </TextWrapper>
+      <View style={styles.profileView}>
+        <Image source={PROFILE_PIC}/>
       </View>
-      <View style={{ position: 'absolute', top: 445, right: 115,  justifyContent: 'center', alignItems: 'center', backgroundColor: Color.arcticLime, width: 40, height: 40, borderRadius: 20}}>
-        <Image source={require('../../../../assets/images/penEdit.png')}/>
+      <View style={styles.profileEdit}>
+        <Image source={PEN_EDIT}/>
       </View>
-      
+      <OnboardingFooter onBackPress={handleBack} onNextPress={handleNext}/>
     </SafeAreaView>
   );
 };
@@ -55,11 +62,11 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xxSmall
   },
   btnLogin: {
-    position: 'absolute',
+    position: Position.absolute,
     bottom: Spacing.large4,
     flexDirection: FlexDirection.row,
     justifyContent: 'space-between',
-    alignSelf: 'center'
+    alignSelf: Alignment.center
   },
   spacing16: {
     marginRight: Spacing.medium4
@@ -69,7 +76,28 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xxSmall
   },
   width90: {
-    width: percent90,
-    marginBottom: Spacing.small4
-  }
+    width: Percentages.percent90,
+    marginBottom: Spacing.small2
+  },
+  profileView: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    marginTop: Spacing.xxxLarge4,
+    alignSelf: Alignment.center,
+    height: Height.profilePic,
+    width: Width.profilePic,
+    borderRadius: Height.profilePic / 2,
+    backgroundColor: Color.white
+  },
+  profileEdit: {
+    position: Position.absolute,
+    top: isAndroid ? 465 : 510,
+    right: 115,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    backgroundColor: Color.arcticLime,
+    width: Height.editIcon,
+    height: Width.editIcon,
+    borderRadius: Height.editIcon / 2
+  },
 });

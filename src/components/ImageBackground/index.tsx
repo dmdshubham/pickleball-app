@@ -6,17 +6,17 @@ import {
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import { Alignment, Dimension, Position, windowHeight } from '../../constants/common';
-
+import { BG_IMAGE } from '../../assets/images';
 interface ImageBGProps {
-    children?: any,
-    image?: string
+  children?: any,
+  image?: string
 }
 
 const ImageBackground = ({ children, image }: ImageBGProps) => {
   return (
     <View style={styles.container}>
       <ImageBG
-        source={image ? image : require('../../assets/images/bgimg.png')}
+        source={image ? image : BG_IMAGE}
         style={styles.image}
       >
         <LinearGradient
