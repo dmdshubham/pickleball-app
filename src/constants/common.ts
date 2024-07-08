@@ -86,6 +86,7 @@ export enum Thickness {
 
 // Padding, Margin, Gap, or Relative Position
 export enum Spacing {
+    xxSmall = 0,
     xSmall1 = 1,
     small1 = 2,
     small2 = 4,
@@ -265,9 +266,10 @@ export enum Durations {
 
 export enum Percentages {
     zero = '0%',
-    hundred = '100%'
+    hundred = '100%',
+    percent45 = '45%',
+    percent90 = '90%',
+    percent95 = '95%',
+    percent20 = '20%',
+    percent65 = '65%',
 }
-
-export const percent45 = '45%'; 
-export const percent90 = '90%'; 
-

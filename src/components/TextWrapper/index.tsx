@@ -3,8 +3,8 @@ import { View, StyleSheet } from 'react-native';
 import { Spacing } from '../../constants/common';
 
 interface TextWrapperProps {
-    children?: any,
-    style?: object
+  children?: any,
+  style?: object
 }
 
 const TextWrapper = ({ children, style } : TextWrapperProps) => {

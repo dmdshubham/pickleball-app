@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import Button from '../Button';
 import TextWrapper from '../TextWrapper';
-import { Alignment, ButtonRole, Color, FlexDirection, Position, Spacing, percent45 } from '../../constants/common';
+import { Alignment, ButtonRole, Color, FlexDirection, Percentages, Position, Spacing, percent45 } from '../../constants/common';
 import { Buttons } from '../../constants/labels';
 
 interface OnboardingFooterProps {
@@ -20,7 +20,7 @@ const OnboardingFooter = ({
   return (
     <View style={styles.btnLogin}>
       <Button
-        width={percent45}
+        width={Percentages.percent45}
         title={backTitle}
         role={ButtonRole.transparentContainerYellow}
         color={Color.white}
@@ -28,7 +28,7 @@ const OnboardingFooter = ({
       />
       <TextWrapper style={styles.spacing16} />
       <Button
-        width={percent45}
+        width={Percentages.percent45}
         color={Color.chineseBlack}
         title={nextTitle}
         role={ButtonRole.primary}

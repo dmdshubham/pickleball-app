@@ -11,7 +11,6 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { LOGIN_IN, SIGNUP_SUCCESS } from '../../../constants/screens';
 import { Buttons, Labels, Placeholders } from '../../../constants/labels';
 import { IconsLibrary } from '../../../components/Icon/iconsLibrary';
-import Footer from '../../../components/Footer';
 import TextWrapper from '../../../components/TextWrapper';
 import { Alignment, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
 import { openPickleballWebsite } from '../../../utils/authUtils';

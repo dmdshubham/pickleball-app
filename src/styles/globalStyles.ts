@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import { Alignment, Color, FontSizes, FontWeight, Fonts, Spacing } from '../constants/common';
+import { isAndroid } from '../constants/platform';
 
 const globalStyles = StyleSheet.create({
   primaryText: {
@@ -32,6 +33,10 @@ const globalStyles = StyleSheet.create({
     padding: Spacing.large3,
     justifyContent: Alignment.flex_end,
   },
+  margin50: {
+    marginTop: isAndroid ? Spacing.large2 : Spacing.xxSmall,
+    marginBottom: Spacing.large3
+  }
 });
 
 export default globalStyles;
