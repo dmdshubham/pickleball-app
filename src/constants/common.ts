@@ -69,6 +69,7 @@ export enum BorderRadius {
 }
 
 export enum BorderWidth {
+    extraSmall = 0,
     small1 = 1
 }
 
@@ -208,7 +209,8 @@ export enum Alignment {
     right = 'right',
     center = 'center',
     flex_end = 'flex-end',
-    stretch = 'stretch'
+    stretch = 'stretch',
+    space_between = 'space-between'
 }
 
 export enum Orientation {
