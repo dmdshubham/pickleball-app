@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { Image, Pressable, Text } from 'react-native';
 import {
   ButtonRole, FontWeight, Alignment,
@@ -31,7 +31,8 @@ interface ButtonProps {
     title: string;
     color: string;
     width?: string;
-    image?: string
+    image?: string;
+    sideImageComponent?: ReactNode;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -55,6 +56,7 @@ const Button: React.FC<ButtonProps> = ({
   color,
   width,
   image,
+  sideImageComponent
 }) => {
   const onPressButton = (event: any) => onPress && onPress();
   return (
@@ -64,7 +66,8 @@ const Button: React.FC<ButtonProps> = ({
       style={[{width: width},role && getContainerStyle(role)]}
       
     >
-      {iconName && <Icon iconName={iconName} role={role} />}
+      {sideImageComponent && sideImageComponent}
+      {iconName && <Icon iconName={iconName} color='white'  role={role} />}
       {image && <Image source={image} style={{marginRight: 12}} />}
       <Text style={[{color: color, }, role && getTextStyle(role)]}>
         {title}

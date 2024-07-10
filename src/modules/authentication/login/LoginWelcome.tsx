@@ -11,7 +11,7 @@ import { RootStackParamList } from '../../../types/navigationTypes';
 import { LOGIN_IN, SIGNUP_EMAIL } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../constants/labels';
-import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
+import { openPickleballWebsite } from '../../../utils/authUtils';
 import { BG_LOGIN, PICKLEBALL_GO, PICKLEBALL_ICON, PICKLEBALL_LOGO } from '../../../assets/images';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
@@ -20,7 +20,6 @@ const LoginWelcome = () => {
   const navigation = useNavigation<NavigationProp>();
 
   // NOTE: need to remove this static data while functionality integration
-  const [emailVal, setEmail] = useState('sagarc@pickleball.com');
 
   const signUp = () => {
     navigation.navigate(SIGNUP_EMAIL);
@@ -33,11 +32,6 @@ const LoginWelcome = () => {
   };
 
   const openPickleball = () => openPickleballWebsite();
-
-  const openSignUpScreen = () => {
-    // navigate to login screen
-    navigation?.navigate(SIGNUP_EMAIL);
-  };
 
   return (
     <ImageBackground image={BG_LOGIN}>
@@ -64,10 +58,10 @@ const LoginWelcome = () => {
           <Button image={PICKLEBALL_ICON} onPress={login} width={Percentages.percent45} title={Buttons.LOGIN} role={ButtonRole.transparentContainerYellow}   color={Color.white}/>
           <TextWrapper style={styles.spacing16}/>
           <Button 
-            onPress={signUp} width={Percentages.percent45} color={ Color.chineseBlack} title={Buttons.SIGN_UP} role={ButtonRole.primary} />
+            onPress={signUp} width={Percentages.percent45} color={Color.chineseBlack} title={Buttons.SIGN_UP} role={ButtonRole.primary} />
         </View>
         <TextWrapper style={styles.spacingBtns}/>
-        <Button onPress={() => explorePickleball()} width={Percentages.percent95} title={Buttons.EXPLORE_PICKLEBALL_GO} role={ButtonRole.transparentContainerActive}   color={isEmailValid(emailVal) ? Color.white : Color.dimGray}/>
+        <Button onPress={() => explorePickleball()} width={Percentages.percent95} title={Buttons.EXPLORE_PICKLEBALL_GO} role={ButtonRole.transparentContainerActive}   color={Color.white}/>
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.Welcome_Footer}

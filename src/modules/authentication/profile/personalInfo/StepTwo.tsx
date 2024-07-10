@@ -1,16 +1,22 @@
-import React from 'react';
-import { View, StyleSheet, Image } from 'react-native';
+import React, { useState } from 'react';
+import { View, StyleSheet, Image, Modal, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import ImagePicker from 'react-native-image-crop-picker';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
 import Text from '../../../../components/Text';
-import {  Labels } from '../../../../constants/labels';
-import { Alignment, Color, Percentages, Position, Spacing, Steps } from '../../../../constants/common';
+import {  Buttons, Labels, Onboarding } from '../../../../constants/labels';
+import { Alignment, ButtonRole, Color, FlexDirection, Percentages, Spacing, Steps } from '../../../../constants/common';
 import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import OnboardingFooter from '../../../../components/Footer/Onboarding';
-import { PEN_EDIT, PROFILE_PIC } from '../../../../assets/images';
-import { useNavigation } from '@react-navigation/native';
-import { isAndroid } from '../../../../constants/platform';
 import Stepper from '../../../../components/Stepper';
+import CrossIcon from '../../../../assets/images/cross';
+import Button from '../../../../components/Button';
+import Camera from '../../../../assets/images/camera';
+import Upload from '../../../../assets/images/upload';
+import PenEdit from '../../../../assets/images/penEdit';
+import ProfilePic from '../../../../assets/images/profilePic';
 
 const HeightWidth = {
   profilePic: 216,
@@ -19,11 +25,75 @@ const HeightWidth = {
 
 const StepTwo = () => {
   const navigation = useNavigation();
-
+  const [modalVisible, setModalVisible] = useState(false);
+  const [profilePic, setProfilePic] = useState('');
+  
   const handleBack = () => navigation.goBack();
   
-  const handleNext = () => {
-    //handle next
+  const handleNext = () => setModalVisible(true);
+
+  const handleClose = () => setModalVisible(false);
+
+  const handleOpenCamera = () => {
+    ImagePicker.openCamera({
+      width: HeightWidth.profilePic,
+      height: HeightWidth.profilePic,
+      cropping: true,
+      cropperCircleOverlay: true
+    }).then(image => {
+      setModalVisible(false);
+      image?.path && setProfilePic(image.path);
+    });
+  };
+  const handleOpenGallery = () => {
+    ImagePicker.openPicker({
+      width: HeightWidth.profilePic,
+      height: HeightWidth.profilePic,
+      cropping: true,
+      cropperCircleOverlay: true
+    }).then(image => {
+      setModalVisible(false);
+      image?.path && setProfilePic(image.path);
+    });
+  };
+
+  const ShowModal = () => {
+    return (
+      <Modal
+        transparent={true}
+        animationType="slide"
+        visible={modalVisible}
+      >
+        <View style={styles.centeredView}>
+          <View style={styles.modalView}>
+            <View style={styles.uploadImages}>
+              <Text style={globalStyles.primaryText} content={profilePic ? Onboarding.Change_Your_Profile : Onboarding.Add_Your_Profile}/>
+              <TouchableOpacity onPress={handleClose}>
+                <CrossIcon />
+              </TouchableOpacity>
+            </View>
+            <View style={styles.btnLogin}>
+              <Button
+                onPress={handleOpenCamera}
+                sideImageComponent={<Camera style={globalStyles.marginRight12}/>}
+                width={Percentages.percent45} title={Buttons.PHOTO}
+                role={ButtonRole.transparentContainerYellow}
+                color={Color.white}
+              />
+              <TextWrapper style={styles.spacing16}/>
+              <Button
+                onPress={handleOpenGallery}
+                sideImageComponent={<Upload style={globalStyles.marginRight12}/>}
+                width={Percentages.percent45}
+                color={Color.chineseBlack}
+                title={Buttons.UPLOAD}
+                role={ButtonRole.primary}
+              />
+            </View>
+          </View>
+        </View>
+      </Modal>
+    );
   };
 
   return (
@@ -39,16 +109,18 @@ const StepTwo = () => {
       </TextWrapper>
       <View style={styles.marginTop48}>
         <View style={styles.profileView}>
-          <Image style={styles.imageStyle} resizeMode='contain' source={PROFILE_PIC}/>
+          {profilePic ? 
+            <Image style={styles.imageStyle} resizeMode='contain' source={{uri : profilePic}}/> :
+            <ProfilePic/>}
         </View>
-      
-        {
-          //Temparery commented this edit button code as for now it is a default profile pic
-        /* <View style={styles.profileEdit}>
-          <Image source={PEN_EDIT}/>
-        </View> */}
+        {profilePic && <TouchableOpacity onPress={handleNext} style={styles.profileEdit}>
+          <PenEdit />
+        </TouchableOpacity> }
       </View>
-      <OnboardingFooter onBackPress={handleBack} onNextPress={handleNext}/>
+      {!modalVisible &&
+        <OnboardingFooter onBackPress={handleBack} onNextPress={handleNext}/>
+      }
+      <ShowModal />
     </SafeAreaView>
   );
 };
@@ -90,6 +162,42 @@ const styles = StyleSheet.create({
   },
   imageStyle: {
     height: HeightWidth.profilePic,
-    width: HeightWidth.profilePic
+    width: HeightWidth.profilePic,
+    borderRadius: HeightWidth.profilePic/2
+  },
+  centeredView: {
+    flex: 1,
+    justifyContent: Alignment.flex_end,
+    alignItems: Alignment.center,
+    opacity: 0.85,
+    backgroundColor: Color.dimGray,
+  },
+  modalView: {
+    width: Percentages.hundred,
+    backgroundColor: Color.black,
+    // borderRadius: Spacing.large3,
+    borderTopStartRadius: Spacing.large3,
+    borderTopEndRadius: Spacing.large3,
+    padding: Spacing.large3,
+    shadowColor: Color.black,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 4,
+    elevation: 5,
+  },
+  btnLogin: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    marginVertical: Spacing.medium3
+  },
+  spacing16: {
+    marginRight: Spacing.medium4
+  },
+  uploadImages:{
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between
   }
 });

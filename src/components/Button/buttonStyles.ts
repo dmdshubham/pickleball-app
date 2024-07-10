@@ -22,7 +22,7 @@ const getContainerStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.default, styles.defaultContainer],
     [ButtonRole.transparentContainer, styles.transparentContainer],
     [ButtonRole.transparentContainerActive, styles.transparentContainerActive],
-    [ButtonRole.transparentContainerYellow, styles.transparentContainerYellow]
+    [ButtonRole.transparentContainerYellow, styles.transparentContainerYellow],
     
   ]);
   return containerStylesMap.get(role);
@@ -41,7 +41,10 @@ const styles = StyleSheet.create({
   primaryContainer: {
     ...baseButtonContainer,
     backgroundColor: Color.arcticLime,
-    color: Color.chineseBlack
+    color: Color.chineseBlack,
+    fontSize: FontSizes.fontMedium3,
+    fontWeight: FontWeight.medium,
+    fontFamily: Fonts.workSans
   },
   secondaryContainer: {
     ...baseButtonContainer,
@@ -66,13 +69,18 @@ const styles = StyleSheet.create({
     ...baseButtonContainer,
     borderColor: Color.white,
     borderWidth: BorderWidth.small1,
+    fontSize: FontSizes.fontMedium3,
+    fontWeight: FontWeight.medium,
+    fontFamily: Fonts.workSans
   },
   transparentContainerYellow: {
     ...baseButtonContainer,
     borderColor: Color.arcticLime,
     borderWidth: BorderWidth.small1,
-    fontSize: FontSizes.fontMedium2,
-    fontWeight: FontWeight.medium
+    fontSize: FontSizes.fontMedium3,
+    fontWeight: FontWeight.medium,
+    fontFamily: Fonts.workSans
+
   },
   primaryText: {
     ...baseTextStyle,

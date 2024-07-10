@@ -9,7 +9,9 @@ export const Buttons = {
   EXPLORE_PICKLEBALL_GO: 'Explore PickleballGo',
   CANCEL: 'Cancel',
   NEXT: 'Next',
-  BACK: 'Back'
+  BACK: 'Back',
+  PHOTO: 'Photo',
+  UPLOAD: 'Upload'
 };
 
 export const Placeholders = {
@@ -74,7 +76,9 @@ export const Onboarding = {
   Age: 'Age',
   Month: 'Month',
   Day: 'Day',
-  Year: 'Year'
+  Year: 'Year',
+  Add_Your_Profile: 'Add your profile image',
+  Change_Your_Profile: 'Change your profile image'
 };
 
 export const Pickleball_Url = 'https://pickleball.com';

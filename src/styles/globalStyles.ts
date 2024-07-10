@@ -36,6 +36,9 @@ const globalStyles = StyleSheet.create({
   margin50: {
     marginTop: isAndroid ? Spacing.large2 : Spacing.xxSmall,
     marginBottom: Spacing.large3
+  },
+  marginRight12: {
+    marginRight: 12
   }
 });
 
