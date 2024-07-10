@@ -67,9 +67,11 @@ const StepTwo = () => {
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
             <View style={styles.uploadImages}>
-              <Text style={globalStyles.primaryText} content={profilePic ? Onboarding.Change_Your_Profile : Onboarding.Add_Your_Profile}/>
+              <View style={styles.width70}>
+                <Text style={globalStyles.primaryText} content={profilePic ? Onboarding.Change_Your_Profile : Onboarding.Add_Your_Profile}/>
+              </View>
               <TouchableOpacity onPress={handleClose}>
-                <CrossIcon />
+                <CrossIcon style={styles.paddingLeft50}/>
               </TouchableOpacity>
             </View>
             <View style={styles.btnLogin}>
@@ -175,7 +177,6 @@ const styles = StyleSheet.create({
   modalView: {
     width: Percentages.hundred,
     backgroundColor: Color.black,
-    // borderRadius: Spacing.large3,
     borderTopStartRadius: Spacing.large3,
     borderTopEndRadius: Spacing.large3,
     padding: Spacing.large3,
@@ -198,6 +199,12 @@ const styles = StyleSheet.create({
   },
   uploadImages:{
     flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between
+    justifyContent: Alignment.space_between,
+  },
+  width70: {
+    width: Percentages.percent70
+  },
+  paddingLeft50: {
+    paddingLeft: Spacing.xxxLarge4
   }
 });

@@ -8,6 +8,7 @@ import {
 import { getContainerStyle, getTextStyle } from './buttonStyles';
 import { IconsLibrary } from '../Icon/iconsLibrary';
 import Icon from '../Icon';
+import globalStyles from '../../styles/globalStyles';
 
 interface ButtonProps {
     bordered?: boolean;
@@ -68,7 +69,7 @@ const Button: React.FC<ButtonProps> = ({
     >
       {sideImageComponent && sideImageComponent}
       {iconName && <Icon iconName={iconName} color='white'  role={role} />}
-      {image && <Image source={image} style={{marginRight: 12}} />}
+      {image && <Image source={image} style={globalStyles.marginRight12} />}
       <Text style={[{color: color, }, role && getTextStyle(role)]}>
         {title}
       </Text>
