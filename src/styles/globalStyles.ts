@@ -38,7 +38,7 @@ const globalStyles = StyleSheet.create({
     marginBottom: Spacing.large3
   },
   marginRight12: {
-    marginRight: 12
+    marginRight: Spacing.medium2
   }
 });
 
