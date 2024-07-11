@@ -32,7 +32,11 @@ const getTextStyle = (role: ButtonRole) : object | undefined => {
   const containerStylesMap = new Map<ButtonRole, object>([
     [ButtonRole.primary, styles.primaryText],
     [ButtonRole.secondary, styles.secondaryText],
-    [ButtonRole.default, styles.defaultText]
+    [ButtonRole.default, styles.defaultText],
+    [ButtonRole.transparentContainer, styles.transparentText],
+    [ButtonRole.transparentContainerActive, styles.transparentText],
+    [ButtonRole.transparentContainerYellow, styles.transparentText],
+
   ]);
   return containerStylesMap.get(role);
 };
@@ -81,6 +85,12 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     fontFamily: Fonts.workSans
 
+  },
+  transparentText: {
+    ...baseTextStyle,
+    fontSize: FontSizes.fontMedium3,
+    fontWeight: FontWeight.medium,
+    fontFamily: Fonts.workSans
   },
   primaryText: {
     ...baseTextStyle,
