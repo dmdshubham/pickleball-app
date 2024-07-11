@@ -24,9 +24,7 @@ const LoginSuccess = () => {
   const userName = 'Camilia'; // temprary username 
   // NOTE: need to remove this static data while functionality integration
   
-  const setMyProfile = () => {
-    setVisibleLocationView(true);
-  };
+  const setMyProfile = () =>  setVisibleLocationView(true);
 
   const openPickleball = () => openPickleballWebsite();
   const doThisLater = () => {

@@ -63,7 +63,6 @@ const globalStyles = StyleSheet.create({
   marfinLeft8: {
     marginLeft: Spacing.small4
   }
-
 });
 
 export default globalStyles;

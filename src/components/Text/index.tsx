@@ -27,7 +27,6 @@ const Text = ({
   links = [],
   style,
 }: TextProps) => {
-  console.log('style', style);
   
   const renderText = () => {
     if (links?.length === 0) {
