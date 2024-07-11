@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, fireEvent } from '@testing-library/react-native';
-import SignupEmail from '../../../src/modules/authentication/signup/SignupEmail';
+import SignupEmail from '../../../src/screens/authentication/signup/SignupEmail';
 import { useNavigation } from '@react-navigation/native';
 import { SIGNUP_ACCOUNT_EXIST, SIGNUP_PASSWORD } from '../../../src/constants/screens';
 
