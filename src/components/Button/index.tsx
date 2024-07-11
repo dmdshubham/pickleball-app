@@ -67,9 +67,9 @@ const Button: React.FC<ButtonProps> = ({
       style={[{width: width},role && getContainerStyle(role)]}
       
     >
-      {sideImageComponent && sideImageComponent}
-      {iconName && <Icon iconName={iconName} color='white'  role={role} />}
-      {image && <Image source={image} style={globalStyles.marginRight12} />}
+      {sideImageComponent ? sideImageComponent : null}
+      {iconName ? <Icon iconName={iconName} color='white'  role={role} /> : null}
+      {image ? <Image source={image} style={globalStyles.marginRight12} /> : null}
       <Text style={[{color: color, }, role && getTextStyle(role)]}>
         {title}
       </Text>

@@ -1,22 +1,17 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, Image, Modal, TouchableOpacity } from 'react-native';
+import { View, StyleSheet, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import ImagePicker from 'react-native-image-crop-picker';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import Text from '../../../../components/Text';
-import {  Buttons, Labels, Onboarding } from '../../../../constants/labels';
-import { Alignment, ButtonRole, Color, FlexDirection, Percentages, Spacing, Steps } from '../../../../constants/common';
+import {  Labels } from '../../../../constants/labels';
+import { Alignment, Color, FlexDirection, Percentages, Spacing, Steps } from '../../../../constants/common';
 import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
 import OnboardingFooter from '../../../../components/Footer/Onboarding';
 import Stepper from '../../../../components/Stepper';
-import CrossIcon from '../../../../assets/images/cross';
-import Button from '../../../../components/Button';
-import Camera from '../../../../assets/images/camera';
-import Upload from '../../../../assets/images/upload';
-import PenEdit from '../../../../assets/images/penEdit';
-import ProfilePic from '../../../../assets/images/profilePic';
+import ImagePickerModal from '../../../../components/ImagePicker';
+import { PenEdit, ProfilePic } from '../../../../assets/images';
 
 const HeightWidth = {
   profilePic: 216,
@@ -33,70 +28,6 @@ const StepTwo = () => {
   const handleNext = () => setModalVisible(true);
 
   const handleClose = () => setModalVisible(false);
-
-  const handleOpenCamera = () => {
-    ImagePicker.openCamera({
-      width: HeightWidth.profilePic,
-      height: HeightWidth.profilePic,
-      cropping: true,
-      cropperCircleOverlay: true
-    }).then(image => {
-      setModalVisible(false);
-      image?.path && setProfilePic(image.path);
-    });
-  };
-  const handleOpenGallery = () => {
-    ImagePicker.openPicker({
-      width: HeightWidth.profilePic,
-      height: HeightWidth.profilePic,
-      cropping: true,
-      cropperCircleOverlay: true
-    }).then(image => {
-      setModalVisible(false);
-      image?.path && setProfilePic(image.path);
-    });
-  };
-
-  const ShowModal = () => {
-    return (
-      <Modal
-        transparent={true}
-        animationType="slide"
-        visible={modalVisible}
-      >
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <View style={styles.uploadImages}>
-              <View style={styles.width70}>
-                <Text style={globalStyles.primaryText} content={profilePic ? Onboarding.Change_Your_Profile : Onboarding.Add_Your_Profile}/>
-              </View>
-              <TouchableOpacity onPress={handleClose}>
-                <CrossIcon style={styles.paddingLeft50}/>
-              </TouchableOpacity>
-            </View>
-            <View style={styles.btnLogin}>
-              <Button
-                onPress={handleOpenCamera}
-                sideImageComponent={<Camera style={globalStyles.marginRight12}/>}
-                width={Percentages.percent45} title={Buttons.PHOTO}
-                role={ButtonRole.transparentContainerYellow}
-                color={Color.white}
-              />
-              <TextWrapper style={styles.spacing16}/>
-              <Button
-                onPress={handleOpenGallery}
-                sideImageComponent={<Upload style={globalStyles.marginRight12}/>}
-                width={Percentages.percent45}
-                color={Color.chineseBlack}
-                title={Buttons.UPLOAD}
-                role={ButtonRole.primary}
-              />
-            </View>
-          </View>
-        </View>
-      </Modal>
-    );
-  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -122,13 +53,19 @@ const StepTwo = () => {
       {!modalVisible &&
         <OnboardingFooter onBackPress={handleBack} onNextPress={handleNext}/>
       }
-      <ShowModal />
+      <ImagePickerModal
+        modalVisible={modalVisible}
+        handleClose={handleClose}
+        setProfilePic={setProfilePic}
+        profilePic={profilePic}
+        setModalVisible={setModalVisible}
+      />
     </SafeAreaView>
   );
 };
 export default StepTwo;
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
     padding: Spacing.large3,

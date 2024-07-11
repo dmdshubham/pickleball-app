@@ -77,8 +77,8 @@ export const Onboarding = {
   Month: 'Month',
   Day: 'Day',
   Year: 'Year',
-  Add_Your_Profile: 'Add your profile image',
-  Change_Your_Profile: 'Change your profile image'
+  Add_Profile_Image: 'Add your profile image',
+  Change_Profile_Image: 'Change your profile image'
 };
 
 export const Pickleball_Url = 'https://pickleball.com';
