@@ -1,0 +1,24 @@
+import * as React from 'react';
+import Svg, { G, Path } from 'react-native-svg';
+const CrossIcon = (props) => (
+  <Svg
+    width={20}
+    height={20}
+    viewBox="0 0 20 20"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
+    <G id="x-close">
+      <Path
+        id="Icon"
+        d="M15 5L5 15M5 5L15 15"
+        stroke="white"
+        strokeWidth={1.66667}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </G>
+  </Svg>
+);
+export default CrossIcon;

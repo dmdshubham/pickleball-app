@@ -1,7 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
-import Input from '../../../components/TextInput';
 import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
@@ -9,11 +8,10 @@ import { useNavigation } from '@react-navigation/native';
 import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { SIGNUP_EMAIL, STEP_ONE } from '../../../constants/screens';
+import { STEP_ONE } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
-import { Buttons, Labels, Placeholders } from '../../../constants/labels';
-import { isPasswordValid, openPickleballWebsite } from '../../../utils/authUtils';
-import { IconsLibrary } from '../../../components/Icon/iconsLibrary';
+import { Buttons, Labels } from '../../../constants/labels';
+import { openPickleballWebsite } from '../../../utils/authUtils';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -21,8 +19,6 @@ const LoginSuccess = () => {
   const navigation = useNavigation<NavigationProp>();
   const userName = 'Camilia'; // temprary username 
   // NOTE: need to remove this static data while functionality integration
-  const [passwordVal, setPasswordVal] = useState('');
-  const [toggleEye, setToggleEye] = useState(true);
   
   const setMyProfile = () => navigation.navigate(STEP_ONE);
 
