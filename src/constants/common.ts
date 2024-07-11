@@ -281,4 +281,5 @@ export enum Percentages {
     percent20 = '20%',
     percent65 = '65%',
     percent70 = '70%',
+    percent80 = '80%',
 }

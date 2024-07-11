@@ -5,10 +5,10 @@ import Text from '../Text';
 import Button from '../Button';
 import { CrossIcon, Camera, Upload } from '../../assets/images';
 import globalStyles from '../../styles/globalStyles';
-import { styles } from '../../modules/authentication/profile/personalInfo/StepTwo';
 import { ButtonRole, Color, Percentages } from '../../constants/common';
 import { Buttons, Onboarding } from '../../constants/labels';
 import TextWrapper from '../TextWrapper';
+import { styles } from '../../screens/authentication/profile/personalInfo/StepTwo';
 
 const HeightWidth = {
   profilePic: 216

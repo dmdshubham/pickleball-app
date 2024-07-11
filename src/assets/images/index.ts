@@ -5,13 +5,18 @@ import Camera from './camera';
 import CrossIcon from './cross';
 import ProfilePic from './profilePic';
 import Upload from './upload';
-
+import Chat from './chat';
+import Singles from './singles';
+import Map from './map';
 export {
   PenEdit,
   Camera,
   CrossIcon,
   ProfilePic,
   Upload,
+  Map,
+  Chat,
+  Singles
 };
 
 export const BG_IMAGE = require('./bgimg.png');

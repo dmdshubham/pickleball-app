@@ -27,6 +27,8 @@ const Text = ({
   links = [],
   style,
 }: TextProps) => {
+  console.log('style', style);
+  
   const renderText = () => {
     if (links?.length === 0) {
       // No links, render normal text
@@ -73,7 +75,7 @@ const Text = ({
   };
 
   return (
-    <RNText>
+    <RNText style={style}> 
       {renderText()}
     </RNText>
   );
