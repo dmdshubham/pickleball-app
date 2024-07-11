@@ -13,6 +13,7 @@ import LoginWelcome from './src/modules/authentication/login/LoginWelcome';
 import StepOne from './src/modules/authentication/profile/personalInfo/StepOne';
 import StepTwo from './src/modules/authentication/profile/personalInfo/StepTwo';
 import StepThree from './src/modules/authentication/profile/personalInfo/StepThree';
+import StepFour from './src/modules/authentication/profile/personalInfo/StepFour/StepFour';
 
 const Stack = createStackNavigator();
 
@@ -20,17 +21,18 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator initialRouteName={screens.LOGIN_WELCOME}>
-        <Stack.Screen name={screens.SIGNUP_EMAIL} component={SignupEmail} options={{headerShown: false}} />
-        <Stack.Screen name={screens.LOGIN_IN} component={Login} options={{headerShown: false}} />
-        <Stack.Screen name={screens.SIGNUP_PASSWORD} component={SignupPassword} options={{headerShown: false}} />
-        <Stack.Screen name={screens.SIGNUP_ACCOUNT_EXIST} component={SignupAccountExist} options={{headerShown: false}} />
-        <Stack.Screen name={screens.SIGNUP_SUCCESS} component={SignupSuccess} options={{headerShown: false}} />
-        <Stack.Screen name={screens.LOGIN_WITH_PASSWORD} component={LoginWithPassword} options={{headerShown: false}} />
-        <Stack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} options={{headerShown: false}} />
-        <Stack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} options={{headerShown: false}} />  
-        <Stack.Screen name={screens.STEP_ONE} component={StepOne} options={{headerShown: false}} />  
-        <Stack.Screen name={screens.STEP_TWO} component={StepTwo} options={{headerShown: false}} />  
-        <Stack.Screen name={screens.STEP_THREE} component={StepThree} options={{headerShown: false}} />  
+        <Stack.Screen name={screens.SIGNUP_EMAIL} component={SignupEmail} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.LOGIN_IN} component={Login} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.SIGNUP_PASSWORD} component={SignupPassword} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.SIGNUP_ACCOUNT_EXIST} component={SignupAccountExist} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.SIGNUP_SUCCESS} component={SignupSuccess} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.LOGIN_WITH_PASSWORD} component={LoginWithPassword} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.STEP_ONE} component={StepOne} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.STEP_TWO} component={StepTwo} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.STEP_THREE} component={StepThree} options={{ headerShown: false }} />
+        <Stack.Screen name={screens.STEP_FOUR} component={StepFour} options={{headerShown: false}} />  
       </Stack.Navigator>
     </NavigationContainer>
   );

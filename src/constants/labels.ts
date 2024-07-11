@@ -9,7 +9,14 @@ export const Buttons = {
   EXPLORE_PICKLEBALL_GO: 'Explore PickleballGo',
   CANCEL: 'Cancel',
   NEXT: 'Next',
-  BACK: 'Back'
+  BACK: 'Back',
+  MENS: 'Mens',
+  WOMENS: 'Womens',
+  SKINNY_SINGLES: 'Skinny Singles',
+  MIXED_DOUBLES: 'Mixed Doubles',
+  CO_ED_DOUBLES: 'Co-ed Doubles',
+  PRACTICE: 'Practice',
+  DRILLS: 'Drills'
 };
 
 export const Placeholders = {
@@ -74,7 +81,13 @@ export const Onboarding = {
   Age: 'Age',
   Month: 'Month',
   Day: 'Day',
-  Year: 'Year'
+  Year: 'Year',
+  Step_Four_Heading: 'What games do you want to play in?',
+  Step_Four_Subheading: 'You can select multiple options.',
+  Game_Category_Singles: 'Singles',
+  Game_Category_Doubles: 'Doubles',
+  Game_Category_Other: 'Other',
+  dialogContent: 'A form of singles in pickleball that divides the playing court in half.'//TODO: this is dummy content and need to replace it with actual one
 };
 
 export const Pickleball_Url = 'https://pickleball.com';
