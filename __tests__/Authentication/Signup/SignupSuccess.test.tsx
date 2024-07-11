@@ -1,6 +1,6 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
-import SignupSuccess from '../../../src/modules/authentication/signup/SignupSuccess';
+import SignupSuccess from '../../../src/screens/authentication/signup/SignupSuccess';
 
 describe('<SignupSuccess />', () => {
   it('matches snapshot', () => {
