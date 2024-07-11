@@ -44,7 +44,8 @@ const styles = StyleSheet.create({
     bottom: Spacing.large4,
     flexDirection: FlexDirection.row,
     justifyContent: 'space-between',
-    alignSelf: Alignment.center
+    alignSelf: Alignment.center,
+    backgroundColor: Color.black,
   },
   spacing16: {
     height: Spacing.medium4,

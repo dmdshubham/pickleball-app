@@ -47,7 +47,8 @@ export enum Color {
     darkOrchid = '#ab2ed9',
     liberty = '#594fa1',
     aquaMarine1 = '#7F7D84',
-    greyDark = '#2C2934'
+    greyDark = '#2C2934',
+    transparent = 'transparent'
 }
 
 export enum BorderRadius {
@@ -70,7 +71,11 @@ export enum BorderRadius {
 
 export enum BorderWidth {
     extraSmall = 0,
-    small1 = 1
+    small1 = 1,
+    small2 = 4,
+    small3 = 6,
+    small4 = 8,
+    medium1 = 10,
 }
 
 // Border Width, Thickness

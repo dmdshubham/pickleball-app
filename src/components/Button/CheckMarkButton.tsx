@@ -1,29 +1,55 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { View, TouchableOpacity, StyleSheet, Pressable } from 'react-native';
 import { faQuestion, faCheck } from '@fortawesome/pro-regular-svg-icons';
 import Icon from '../Icon';
-import { Alignment, BorderRadius, BorderWidth, Color, Dimension, 
-  FlexDirection, FontSizes, FontWeight, Fonts, IconSize, Percentages, Spacing } from '../../constants/common';
+import { Alignment, BorderRadius, BorderWidth, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, IconSize, Position, Spacing } from '../../constants/common';
 import Text from '../Text';
+import Tooltip from '../Tooltip';
 
 interface CheckMarkButtonProps {
   buttonName: string;
   dialogContent?: string;
   onQuestionPress?: (dialogContent: string) => void;
   onSelect?: (buttonName: string) => void;
+  showInfo?: boolean;
+  style?: object;
+  activeTooltip?: boolean;
 }
 
-const CheckMarkButton = ({ buttonName, dialogContent, onQuestionPress, onSelect }: CheckMarkButtonProps) => {
+const CheckMarkButton = ({ 
+  buttonName, 
+  dialogContent,
+  onQuestionPress, 
+  onSelect, 
+  showInfo, 
+  style, 
+  activeTooltip 
+}: CheckMarkButtonProps) => {
   const [selected, setSelected] = useState(false);
+  const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
+  const questionIconRef = useRef(null);
+
+  const tooltipWidth = 183; // Width of your tooltip
+  const transformValY = 100; // Vertical adjustment
+  const transformValX = 65;  // Horizontal adjustment
 
   const handlePress = () => {
     setSelected(!selected);
-    //onSelect(buttonName); // TODO: should get handled while functionality integration
+    if (onSelect) {onSelect(buttonName);}
+  };
+
+  const handleQuestionIconPress = () => {
+    if (onQuestionPress) {onQuestionPress(dialogContent);}
+  };
+
+  const handleQuestionIconLayout = (event) => {
+    const { x, y, width } = event.nativeEvent.layout;
+    setTooltipPosition({ top: y - transformValY, left: x - (tooltipWidth / 2 - width) });
   };
 
   return (
     <Pressable
-      style={[styles.button, selected && styles.buttonSelected]}
+      style={[styles.button, style, selected && styles.buttonSelected]}
       onPress={handlePress}
     >
       <View style={styles.textWithIcon}>
@@ -33,16 +59,23 @@ const CheckMarkButton = ({ buttonName, dialogContent, onQuestionPress, onSelect 
           fontSize={FontSizes.fontLarge2}
           fontWeight={FontWeight.medium}
         />
-        <TouchableOpacity
+        {showInfo && <TouchableOpacity
+          ref={questionIconRef}
           style={[styles.queIconContainer, selected && styles.queIconContainerSelected]}
-          // onPress={() => onQuestionPress(dialogContent)} TODO: need to implement while functionality integration
+          onPress={handleQuestionIconPress}
+          onLayout={handleQuestionIconLayout}
         >
           <Icon iconName={faQuestion} size={IconSize.medium4} color={Color.black} />
-        </TouchableOpacity>
+        </TouchableOpacity>}
       </View>
       <View style={[styles.checkContainer, selected && styles.checkContainerSelected]}>
         {selected && <Icon iconName={faCheck} size={IconSize.medium4} color={Color.arcticLime} />}
       </View>
+      {activeTooltip && (
+        <View style={[styles.tooltipWrapper, tooltipPosition]}>
+          <Tooltip content={dialogContent || ''} />
+        </View>
+      )}
     </Pressable>
   );
 };
@@ -56,7 +89,6 @@ const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     borderColor: Color.white,
     borderRadius: BorderRadius.large4,
-    width: Percentages.hundred,
     height: Dimension.medium2,
     paddingHorizontal: Spacing.medium4
   },
@@ -68,10 +100,6 @@ const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
-  },
-  label: {
-    marginRight: Spacing.small3,
-    lineHeight: Dimension.xSmall3
   },
   queIconContainer: {
     backgroundColor: Color.arcticLime,
@@ -97,7 +125,10 @@ const styles = StyleSheet.create({
   checkContainerSelected: {
     backgroundColor: Color.black,
     borderWidth: BorderWidth.extraSmall,
-  }
+  },
+  tooltipWrapper: {
+    position: Position.absolute,
+  },
 });
 
 export default CheckMarkButton;
