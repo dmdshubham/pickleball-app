@@ -87,7 +87,7 @@ export const Onboarding = {
   Game_Category_Singles: 'Singles',
   Game_Category_Doubles: 'Doubles',
   Game_Category_Other: 'Other',
-
+  dialogContent: 'A form of singles in pickleball that divides the playing court in half.'//TODO: this is dummy content and need to replace it with actual one
 };
 
 export const Pickleball_Url = 'https://pickleball.com';
