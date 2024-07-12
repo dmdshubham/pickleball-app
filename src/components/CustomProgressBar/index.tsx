@@ -1,11 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Animated } from 'react-native';
-import { BorderRadius, Color, Dimension, Durations, Percentages } from '../../constants/common';
-
-export enum ProgressModes {
-  Stepper = 'stepper',
-  ProgressBar = 'ProgressBar'
-}
+import { View, Animated } from 'react-native';
+import { BorderRadius, Color, Durations, Percentages } from '../../constants/common';
+import { styles } from './styles'
+import { ProgressModes } from '../../enums/ENUM';
 
 interface CustomProgressBar {
   step: number;
@@ -55,20 +52,5 @@ const CustomProgressBar = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    height: Dimension.xxxSmall1,
-    backgroundColor: Color.gray,
-    borderRadius: BorderRadius.extraLarge,
-    overflow: 'hidden',
-  },
-  progressBar: {
-    height: Percentages.hundred,
-    borderRadius: BorderRadius.extraLarge,
-    borderTopLeftRadius: BorderRadius.extraLarge,
-    borderBottomLeftRadius: BorderRadius.extraLarge,
-  },
-});
 
 export default CustomProgressBar;

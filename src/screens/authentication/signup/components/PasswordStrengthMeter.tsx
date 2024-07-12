@@ -1,16 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Text, StyleSheet } from 'react-native';
-import { Alignment, Color, FontWeight } from '../../../../constants/common';
-import CustomProgressBar, { ProgressModes } from '../../../../components/CustomProgressBar';
+import { Text } from 'react-native';
+import { Color } from '../../../../constants/common';
+import CustomProgressBar from '../../../../components/CustomProgressBar';
+import { calculatePasswordStrength } from '../../../../utils/commonUtils';
+import { styles } from './styles'
+import { PasswordStrength, ProgressModes } from '../../../../enums/ENUM';
 
 interface PasswordStrengthMeterProps {
   password: string;
-}
-
-enum PasswordStrength {
-  Weak = 'Weak',
-  Moderate = 'Moderate',
-  Strong = 'Strong',
 }
 
 const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
@@ -19,19 +16,9 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
   const [label, setLabel] = useState('');
 
   useEffect(() => {
-    const calculatePasswordStrength = (password: string) => {
-      let strength = 0;
-      if (password.length > 5) strength += 1;
-      if (password.length > 10) strength += 1;
-      if (/[A-Z]/.test(password)) strength += 1;
-      if (/[0-9]/.test(password)) strength += 1;
-      if (/[^A-Za-z0-9]/.test(password)) strength += 1;
-      return strength;
-    };
-
     const strength = calculatePasswordStrength(password);
     const strengthPercent = (strength / 5) * 100;
-
+  
     setProgress(strengthPercent);
     setLabel(getStrengthLabel(strengthPercent));
     setColor(getStrengthColor(strengthPercent));
@@ -68,12 +55,5 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
     </>
   );
 };
-
-const styles = StyleSheet.create({
-  strengthText: {
-    textAlign: Alignment.right,
-    fontWeight: FontWeight.bold,
-  },
-});
 
 export default PasswordStrengthMeter;
