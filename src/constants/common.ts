@@ -283,3 +283,7 @@ export enum Percentages {
     percent70 = '70%',
     percent80 = '80%',
 }
+
+export enum Keys {
+    LOCATION_PERMISSION = 'locationPermission'
+}

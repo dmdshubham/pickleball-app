@@ -24,13 +24,18 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-  <key>NSCameraUsageDescription</key>
-  <string>We need access to your camera to take photos.</string>
-  <key>NSPhotoLibraryUsageDescription</key>
-  <string>We need access to your photo library to select photos.</string>
-  <key>NSPhotoLibraryAddUsageDescription</key>
-  <string>We need access to your photo library to save photos.</string>
-
+	<key>NSCameraUsageDescription</key>
+	<string>We need access to your camera to take photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need access to your photo library to select photos.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need access to your photo library to save photos.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+  	<string>We need access to your location</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+  	<string>We need access to your location when app in is use.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+  	<string>We need access to your location always for accuracy.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
