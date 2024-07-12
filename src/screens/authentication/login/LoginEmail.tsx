@@ -10,10 +10,9 @@ import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } f
 // import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { LOGIN_WITH_PASSWORD, SIGNUP_ACCOUNT_EXIST, SIGNUP_EMAIL, SIGNUP_PASSWORD } from '../../../constants/screens';
+import { LOGIN_WITH_PASSWORD, SIGNUP_EMAIL } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../constants/labels';
-import Footer from '../../../components/Footer';
 import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;

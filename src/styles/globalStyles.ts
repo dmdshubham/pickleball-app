@@ -24,6 +24,20 @@ const globalStyles = StyleSheet.create({
     color: Color.white,
     lineHeight: Spacing.large3,
   },
+  header2: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontWeight: FontWeight.medium,
+    lineHeight: Spacing.large3,
+    fontFamily: Fonts.workSans
+  },
+  normalText: {
+    color: Color.white,
+    fontSize: FontSizes.fontSmall2,
+    fontWeight: FontWeight.normal,
+    lineHeight: Spacing.medium3,
+    fontFamily: Fonts.sfPro
+  },
   footer: {
     marginTop: Spacing.large3,
     alignItems: Alignment.center
@@ -36,6 +50,18 @@ const globalStyles = StyleSheet.create({
   margin50: {
     marginTop: isAndroid ? Spacing.large2 : Spacing.xxSmall,
     marginBottom: Spacing.large3
+  },
+  marginRight12: {
+    marginRight: Spacing.medium2
+  },
+  marginBottom16: {
+    marginBottom: Spacing.medium4
+  },
+  marginBottom11: {
+    marginBottom: 11.5
+  },
+  marfinLeft8: {
+    marginLeft: Spacing.small4
   }
 });
 

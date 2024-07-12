@@ -1,10 +1,10 @@
-export enum ProgressModes {
-    Stepper = 'stepper',
-    ProgressBar = 'ProgressBar'
-}
+export const ProgressModes = Object.freeze({
+    STEPPER: 'STEPPER',
+    PROGRESSBAR: 'PROGRESSBAR'
+})
 
-export enum PasswordStrength {
-    Weak = 'Weak',
-    Moderate = 'Moderate',
-    Strong = 'Strong',
-}
+export const PasswordStrength = Object.freeze({
+    WEAK: 'WEAK',
+    MODERATE: 'MODERATE',
+    STRONG: 'STRONG',
+})

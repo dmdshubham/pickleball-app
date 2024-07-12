@@ -10,13 +10,17 @@ export const Buttons = {
   CANCEL: 'Cancel',
   NEXT: 'Next',
   BACK: 'Back',
+  PHOTO: 'Photo',
+  UPLOAD: 'Upload',
   MENS: 'Mens',
   WOMENS: 'Womens',
   SKINNY_SINGLES: 'Skinny Singles',
   MIXED_DOUBLES: 'Mixed Doubles',
   CO_ED_DOUBLES: 'Co-ed Doubles',
   PRACTICE: 'Practice',
-  DRILLS: 'Drills'
+  DRILLS: 'Drills',
+  MAY_BE_LATER: 'Maybe later',
+  ALLOW: 'Allow'
 };
 
 export const Placeholders = {
@@ -82,12 +86,20 @@ export const Onboarding = {
   Month: 'Month',
   Day: 'Day',
   Year: 'Year',
+  Add_Profile_Image: 'Add your profile image',
+  Change_Profile_Image: 'Change your profile image',
   Step_Four_Heading: 'What games do you want to play in?',
   Step_Four_Subheading: 'You can select multiple options.',
   Game_Category_Singles: 'Singles',
   Game_Category_Doubles: 'Doubles',
   Game_Category_Other: 'Other',
-  dialogContent: 'A form of singles in pickleball that divides the playing court in half.'//TODO: this is dummy content and need to replace it with actual one
+  dialogContent: 'A form of singles in pickleball that divides the playing court in half.',//TODO: this is dummy content and need to replace it with actual one
+  Allow_Access_To_Your_Location: 'Allow access to your location',
+  Without_Location_Access: 'Without location access the app will be very limited.',
+  We_Use_Your_Location: 'We’ll use your location to:',
+  Find_Games_Near: 'Find games near you.',
+  Find_Courts_Near: 'Find courts near you.',
+  Find_Groups_Chats_Near: 'Find groups & chats near you'
 };
 
 export const Pickleball_Url = 'https://pickleball.com';

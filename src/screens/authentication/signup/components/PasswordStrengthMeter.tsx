@@ -26,11 +26,11 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
 
   const getStrengthLabel = (progress: number) => {
     if (progress <= 40) {
-      return PasswordStrength.Weak;
+      return PasswordStrength.WEAK;
     } else if (progress <= 60) {
-      return PasswordStrength.Moderate;
+      return PasswordStrength.MODERATE;
     } else {
-      return PasswordStrength.Strong;
+      return PasswordStrength.STRONG;
     }
   };
 
@@ -48,7 +48,7 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
     <>
       {progress > 0 ? (
         <>
-          <CustomProgressBar progress={progress} color={color} mode={ProgressModes.ProgressBar} step={0} />
+          <CustomProgressBar progress={progress} color={color} mode={ProgressModes.PROGRESSBAR} step={0} />
           <Text style={[styles.strengthText, { color }]}>{label}</Text>
         </>
       ) : null}

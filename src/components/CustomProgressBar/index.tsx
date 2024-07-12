@@ -18,11 +18,11 @@ const MIN = 0;
 const CustomProgressBar = ({ 
   step, 
   totalSteps, 
-  mode = ProgressModes.Stepper, 
+  mode = ProgressModes.STEPPER, 
   progress = MIN, 
   color = Color.arcticLime 
 }: CustomProgressBar) => {
-  const progressValue = mode === ProgressModes.Stepper ? (step / (totalSteps || 1)) * MAX : progress;
+  const progressValue = mode === ProgressModes.STEPPER ? (step / (totalSteps || 1)) * MAX : progress;
   const animatedWidth = useRef(new Animated.Value(MIN)).current;
 
   useEffect(() => {
