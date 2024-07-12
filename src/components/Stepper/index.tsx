@@ -2,24 +2,39 @@ import React, { useEffect, useRef } from 'react';
 import { View, StyleSheet, Animated } from 'react-native';
 import { BorderRadius, Color, Dimension, Durations, Percentages } from '../../constants/common';
 
+export enum ProgressModes {
+  Stepper = 'stepper',
+  ProgressBar = 'ProgressBar'
+}
+
 interface StepperProps {
-  step: number,
-  totalSteps: number
+  step: number;
+  totalSteps?: number;
+  mode?: string;
+  progress?: number;
+  color?: string;
 }
 
 const MAX = 100;
+const MIN = 0;
 
-const Stepper = ({ step, totalSteps }: StepperProps) => {
-  const progress = (step / totalSteps) * MAX;
-  const animatedWidth = useRef(new Animated.Value(step)).current;
+const Stepper = ({ 
+  step, 
+  totalSteps, 
+  mode = ProgressModes.Stepper, 
+  progress = MIN, 
+  color = Color.arcticLime 
+}: StepperProps) => {
+  const progressValue = mode === ProgressModes.Stepper ? (step / (totalSteps || 1)) * MAX : progress;
+  const animatedWidth = useRef(new Animated.Value(MIN)).current;
 
   useEffect(() => {
     Animated.timing(animatedWidth, {
-      toValue: progress,
+      toValue: progressValue,
       duration: Durations.Low,
       useNativeDriver: false,
     }).start();
-  }, [progress]);
+  }, [progressValue]);
 
   return (
     <View style={styles.container}>
@@ -28,11 +43,12 @@ const Stepper = ({ step, totalSteps }: StepperProps) => {
           styles.progressBar,
           {
             width: animatedWidth.interpolate({
-              inputRange: [step, MAX],
-              outputRange: [Percentages.zero, Percentages.hundred],
+              inputRange: [MIN, progressValue],
+              outputRange: [Percentages.zero, `${progressValue}%`],
             }),
-            borderTopRightRadius: progress < MAX ? BorderRadius.extraLarge : BorderRadius.extraSmall,
-            borderBottomRightRadius: progress < MAX ? BorderRadius.extraLarge : BorderRadius.extraSmall,
+            backgroundColor: color,
+            borderTopRightRadius: progressValue >= MAX ? BorderRadius.extraSmall : BorderRadius.extraLarge,
+            borderBottomRightRadius: progressValue >= MAX ? BorderRadius.extraSmall : BorderRadius.extraLarge,
           },
         ]}
       />
@@ -43,13 +59,13 @@ const Stepper = ({ step, totalSteps }: StepperProps) => {
 const styles = StyleSheet.create({
   container: {
     height: Dimension.xxxSmall1,
-    backgroundColor: Color.aquaMarine1,
+    backgroundColor: Color.gray,
     borderRadius: BorderRadius.extraLarge,
     overflow: 'hidden',
   },
   progressBar: {
     height: Percentages.hundred,
-    backgroundColor: Color.arcticLime,
+    borderRadius: BorderRadius.extraLarge,
     borderTopLeftRadius: BorderRadius.extraLarge,
     borderBottomLeftRadius: BorderRadius.extraLarge,
   },
