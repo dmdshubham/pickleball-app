@@ -9,7 +9,7 @@ import { Alignment, Color, FlexDirection, Percentages, Spacing, Steps } from '..
 import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
 import OnboardingFooter from '../../../../components/Footer/Onboarding';
-import Stepper from '../../../../components/Stepper';
+import CustomProgressBar from '../../../../components/CustomProgressBar';
 import ImagePickerModal from '../../../../components/ImagePicker';
 import { PenEdit, ProfilePic } from '../../../../assets/images';
 
@@ -32,7 +32,7 @@ const StepTwo = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={globalStyles.margin50}>
-        <Stepper step={Steps.Step2} totalSteps={Steps.Step8}/>
+        <CustomProgressBar step={Steps.Step2} totalSteps={Steps.Step8}/>
       </View>
       <TextWrapper style={styles.width90}>
         <Text style={globalStyles.primaryText} content={Labels.Put_A_face_To_Your_Name}/>

@@ -14,6 +14,7 @@ import { IconsLibrary } from '../../../components/Icon/iconsLibrary';
 import TextWrapper from '../../../components/TextWrapper';
 import { Alignment, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
 import { openPickleballWebsite } from '../../../utils/authUtils';
+import PasswordStrengthMeter from './components/PasswordStrengthMeter';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -39,7 +40,7 @@ const SignupPassword = () => {
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
-        <Text style={globalStyles.primaryText} content={Labels.Secure_Account}></Text>
+        <Text style={[globalStyles.primaryText]} content={Labels.Secure_Account}></Text>
         <View style={{ marginBottom: 24, marginTop: 8 }}>
           <Text style={globalStyles.secondaryText} content={Labels.Password_Note}></Text>
         </View>
@@ -51,6 +52,7 @@ const SignupPassword = () => {
           secureTextEntry
           iconName={IconsLibrary.eyeOff}
         />
+        <PasswordStrengthMeter password={password} />
         <Input
           value={confirmPassword}
           onChangeText={setConfirmPassword}

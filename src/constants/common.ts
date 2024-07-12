@@ -48,7 +48,10 @@ export enum Color {
     liberty = '#594fa1',
     aquaMarine1 = '#7F7D84',
     greyDark = '#2C2934',
-    transparent = 'transparent'
+    transparent = 'transparent',
+    yellow = '#ffdb4d',
+    green = '#28a745',
+    red = '#ff4d4d'
 }
 
 export enum BorderRadius {
