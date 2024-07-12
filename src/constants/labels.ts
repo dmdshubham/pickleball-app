@@ -20,7 +20,8 @@ export const Buttons = {
   PRACTICE: 'Practice',
   DRILLS: 'Drills',
   MAY_BE_LATER: 'Maybe later',
-  ALLOW: 'Allow'
+  ALLOW: 'Allow',
+  OK: 'Ok'
 };
 
 export const Placeholders = {
@@ -99,7 +100,9 @@ export const Onboarding = {
   We_Use_Your_Location: 'We’ll use your location to:',
   Find_Games_Near: 'Find games near you.',
   Find_Courts_Near: 'Find courts near you.',
-  Find_Groups_Chats_Near: 'Find groups & chats near you'
+  Find_Groups_Chats_Near: 'Find groups & chats near you',
+  Location_Permission: 'Location Permission',
+  Location_Permission_Message: 'Location will be required further, please allow location for your app from settings',
 };
 
 export const Pickleball_Url = 'https://pickleball.com';

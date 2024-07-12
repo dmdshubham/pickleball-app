@@ -1,5 +1,8 @@
-import { Linking } from 'react-native';
-import { Pickleball_Url } from '../constants/labels';
+import { Alert, Linking } from 'react-native';
+import Geolocation from '@react-native-community/geolocation';
+import { Buttons, Onboarding, Pickleball_Url } from '../constants/labels';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { Keys } from '../constants/common';
 
 export const openPickleballWebsite = () =>
   Linking.openURL(Pickleball_Url);
@@ -11,4 +14,44 @@ export const  isEmailValid = (email: string) => {
 
 export const isPasswordValid = (password: string) => {
   return true;
+};
+
+export const storeData = async (key: string, value: string) => {
+  try {
+    await AsyncStorage.setItem(
+      key,
+      value,
+    );
+  } catch (error) {
+    // Error saving data
+  }
+};
+export const retrieveData = async (key: string) => {
+  try {
+    const value = await AsyncStorage.getItem(key);
+    if (value !== null) {
+      return value;
+    }
+  } catch (error) {
+    // Error retrieving data
+  }
+};
+
+export const allowLocationAccess = () => {
+  let isPermissionGranted = 'no';
+  Geolocation.requestAuthorization(() => {
+    isPermissionGranted = 'yes';
+    storeData(Keys.LOCATION_PERMISSION, isPermissionGranted);
+  },
+  ()=>{
+    storeData(Keys.LOCATION_PERMISSION, isPermissionGranted);
+    Alert.alert(Onboarding.Location_Permission, Onboarding.Location_Permission_Message,[
+      {
+        text: Buttons.CANCEL,
+        style: 'cancel',
+      },
+      {text: Buttons.OK },
+    ]);
+  });
+  return isPermissionGranted;
 };

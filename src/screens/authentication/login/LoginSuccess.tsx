@@ -1,17 +1,17 @@
-import React, { ReactNode, useState } from 'react';
-import { Modal, StyleSheet, View } from 'react-native';
+import React, { ReactNode, useEffect, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
 import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FlexDirection, FontSizes, FontWeight, Fonts, Percentages, Spacing } from '../../../constants/common';
+import { Alignment, ButtonRole, Color, FlexDirection, FontSizes, FontWeight, Fonts, Keys, Percentages, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { STEP_ONE } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels, Onboarding } from '../../../constants/labels';
-import { openPickleballWebsite } from '../../../utils/authUtils';
+import { allowLocationAccess, openPickleballWebsite, retrieveData } from '../../../utils/authUtils';
 import { Chat, Map, Singles } from '../../../assets/images';
 import OnboardingFooter from '../../../components/Footer/Onboarding';
 import ModalView from '../../../components/ModalView';
@@ -20,11 +20,29 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
+  const [isLocationPermissionGranted,setLocationPermissionGranted] = useState('no');
   const navigation = useNavigation<NavigationProp>();
   const userName = 'Camilia'; // temprary username 
   // NOTE: need to remove this static data while functionality integration
   
-  const setMyProfile = () =>  setVisibleLocationView(true);
+  useEffect(() => {
+    permission();
+  },[]);
+
+  const permission = async() => {
+    const isLocationPermission = await retrieveData(Keys.LOCATION_PERMISSION);
+    setLocationPermissionGranted(isLocationPermission);
+    return isLocationPermission;
+  };
+  const setMyProfile = async() => {
+    if(await permission() === 'no') {
+      navigateToStep1();
+    } else if(!isLocationPermissionGranted) {
+      setVisibleLocationView(true); 
+    } else {
+      navigateToStep1();
+    }
+  };
 
   const openPickleball = () => openPickleballWebsite();
   const doThisLater = () => {
@@ -33,9 +51,18 @@ const LoginSuccess = () => {
 
   const handleMayBeLater = () => {
     setVisibleLocationView(false);
-    navigation.navigate(STEP_ONE);
+    navigateToStep1();
   };
   
+  const handleAllow = async() => {
+    if(allowLocationAccess()) {
+      setVisibleLocationView(false);
+    }
+  };
+  const navigateToStep1 = () => {
+    navigation.navigate(STEP_ONE);
+  };
+
   const renderPoints = (text: string, image: ReactNode) => {
     return (
       <View style={[styles.points, globalStyles.marginBottom11]} >
@@ -58,7 +85,7 @@ const LoginSuccess = () => {
         backTitle={Buttons.MAY_BE_LATER}
         nextTitle={Buttons.ALLOW}
         onBackPress={handleMayBeLater}
-        onNextPress={handleMayBeLater}
+        onNextPress={handleAllow}
       />
     </View>
   );
