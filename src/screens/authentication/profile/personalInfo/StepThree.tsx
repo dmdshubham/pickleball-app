@@ -10,7 +10,7 @@ import globalStyles from '../../../../styles/globalStyles';
 import TextWrapper from '../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import DatePicker from '../../../../components/DatePicker';
-import Stepper from '../../../../components/Stepper';
+import CustomProgressBar from '../../../../components/CustomProgressBar';
 import RNCheckBox from '../../../../components/Checkbox';
 import CloseButton from '../../../../components/Button/CloseButton';
 import OnboardingFooter from '../../../../components/Footer/Onboarding';
@@ -26,7 +26,7 @@ const StepThree = () => {
     <SafeAreaView style={styles.container}>
       <View style={styles.topView}>
         <View style={styles.stepperContainer}>
-          <Stepper step={Steps.Step3} totalSteps={Steps.Step8}/>
+          <CustomProgressBar step={Steps.Step3} totalSteps={Steps.Step8}/>
         </View>
         <CloseButton />
       </View>

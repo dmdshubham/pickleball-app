@@ -7,7 +7,7 @@ export enum ProgressModes {
   ProgressBar = 'ProgressBar'
 }
 
-interface StepperProps {
+interface CustomProgressBar {
   step: number;
   totalSteps?: number;
   mode?: string;
@@ -18,13 +18,13 @@ interface StepperProps {
 const MAX = 100;
 const MIN = 0;
 
-const Stepper = ({ 
+const CustomProgressBar = ({ 
   step, 
   totalSteps, 
   mode = ProgressModes.Stepper, 
   progress = MIN, 
   color = Color.arcticLime 
-}: StepperProps) => {
+}: CustomProgressBar) => {
   const progressValue = mode === ProgressModes.Stepper ? (step / (totalSteps || 1)) * MAX : progress;
   const animatedWidth = useRef(new Animated.Value(MIN)).current;
 
@@ -71,4 +71,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default Stepper;
+export default CustomProgressBar;

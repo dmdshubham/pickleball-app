@@ -10,7 +10,7 @@ import OnboardingFooter from '../../../../components/Footer/Onboarding';
 import { PEN_EDIT, PROFILE_PIC } from '../../../../assets/images';
 import { useNavigation } from '@react-navigation/native';
 import { isAndroid } from '../../../../constants/platform';
-import Stepper from '../../../../components/Stepper';
+import CustomProgressBar from '../../../../components/CustomProgressBar';
 
 const HeightWidth = {
   profilePic: 216,
@@ -29,7 +29,7 @@ const StepTwo = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={globalStyles.margin50}>
-        <Stepper step={Steps.Step2} totalSteps={Steps.Step8}/>
+        <CustomProgressBar step={Steps.Step2} totalSteps={Steps.Step8}/>
       </View>
       <TextWrapper style={styles.width90}>
         <Text style={globalStyles.primaryText} content={Labels.Put_A_face_To_Your_Name}/>

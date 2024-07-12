@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Text, StyleSheet } from 'react-native';
 import { Alignment, Color, FontWeight } from '../../../../constants/common';
-import Stepper, { ProgressModes } from '../../../../components/Stepper';
+import CustomProgressBar, { ProgressModes } from '../../../../components/CustomProgressBar';
 
 interface PasswordStrengthMeterProps {
   password: string;
@@ -61,7 +61,7 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
     <>
       {progress > 0 ? (
         <>
-          <Stepper progress={progress} color={color} mode={ProgressModes.ProgressBar} step={0} />
+          <CustomProgressBar progress={progress} color={color} mode={ProgressModes.ProgressBar} step={0} />
           <Text style={[styles.strengthText, { color }]}>{label}</Text>
         </>
       ) : null}

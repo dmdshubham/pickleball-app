@@ -10,7 +10,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../../../../components/Button';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { STEP_TWO } from '../../../../constants/screens';
-import Stepper from '../../../../components/Stepper';
+import CustomProgressBar from '../../../../components/CustomProgressBar';
 
 const StepOne = () => {
   const [nameVal, setName] = useState('');
@@ -28,7 +28,7 @@ const StepOne = () => {
   return (
     <SafeAreaView style={styles.container}>
       <View style={globalStyles.margin50}>
-        <Stepper step={Steps.Step1} totalSteps={Steps.Step8}/>
+        <CustomProgressBar step={Steps.Step1} totalSteps={Steps.Step8}/>
       </View>
       <TextWrapper style={styles.width90}>
         <Text style={globalStyles.primaryText} content={Labels.Tell_Us_About_Yourself}/>
