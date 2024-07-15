@@ -6,7 +6,7 @@ import Button from '../Button';
 import { CrossIcon, Camera, Upload } from '../../assets/images';
 import globalStyles from '../../styles/globalStyles';
 import { ButtonRole, Color, Percentages } from '../../constants/common';
-import { Buttons, Onboarding } from '../../constants/labels';
+import { Buttons, Labels, Onboarding } from '../../constants/labels';
 import TextWrapper from '../TextWrapper';
 import { styles } from '../../screens/authentication/profile/personalInfo/StepTwo/styles';
 
@@ -60,7 +60,7 @@ const ImagePickerModal = ({ modalVisible, handleClose, setProfilePic, profilePic
         <View style={styles.modalView}>
           <View style={styles.uploadImages}>
             <View style={styles.width70}>
-              <Text style={globalStyles.primaryText} content={profilePic ? Onboarding.Change_Profile_Image : Onboarding.Add_Profile_Image} />
+              <Text style={globalStyles.primaryText} content={profilePic ? Labels.onboarding.Change_Profile_Image : Labels.onboarding.Add_Profile_Image} />
             </View>
             <TouchableOpacity onPress={handleClose}>
               <CrossIcon style={styles.paddingLeft50} />

@@ -7,7 +7,7 @@ import Icon from '../../components/Icon';
 import { Alignment, BorderWidth, Color, DateFormat, FlexDirection, FontSizes, FontWeight, Fonts, IconSize, Spacing } from '../../constants/common';
 import { isAndroid } from '../../constants/platform';
 import Text from '../Text';
-import { Onboarding, Placeholders } from '../../constants/labels';
+import { Labels, Onboarding, Placeholders } from '../../constants/labels';
 
 interface DatePickerProps {
   onAgeChange: () => void;
@@ -61,7 +61,7 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
       <View style={styles.container}>
         <View style={styles.subContainer}>
           <Text
-            content={Onboarding.Day}
+            content={Labels.onboarding.Day}
             fontFamily={Fonts.workSans}
             fontSize={FontSizes.fontMedium1}
             fontWeight={FontWeight.medium}
@@ -78,7 +78,7 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
         </View>
         <View style={styles.subContainer}>
           <Text
-            content={Onboarding.Month}
+            content={Labels.onboarding.Month}
             fontFamily={Fonts.workSans}
             fontSize={FontSizes.fontMedium1}
             fontWeight={FontWeight.medium}
@@ -95,7 +95,7 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
         </View>
         <View style={styles.subContainer}>
           <Text
-            content={Onboarding.Year}
+            content={Labels.onboarding.Year}
             fontFamily={Fonts.workSans}
             fontSize={FontSizes.fontMedium1}
             fontWeight={FontWeight.medium}

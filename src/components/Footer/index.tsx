@@ -21,10 +21,10 @@ const Footer = ( { content, navigation }: FooterProps) => {
     navigation.navigate(LOGIN_IN);
   };
   const isLoginScreen = (text: string) => {
-    if(text?.includes(Labels.Log_In)) {
-      return Labels.Log_In;
-    } else if(text?.includes(Labels.Sign_Up)) {
-      return Labels.Sign_Up;
+    if(text?.includes(Labels.common.Log_In)) {
+      return Labels.common.Log_In;
+    } else if(text?.includes(Labels.common.Sign_Up)) {
+      return Labels.common.Sign_Up;
     }else {
       return null;
     }
@@ -35,13 +35,13 @@ const Footer = ( { content, navigation }: FooterProps) => {
   };
 
   const getActionLink = (text: string) => {    
-    if (text?.includes(Labels.Log_In)) {
+    if (text?.includes(Labels.common.Log_In)) {
       return {
-        text: Labels.Log_In,
+        text: Labels.common.Log_In,
         onPress: openLoginScreen,
         style: { color: Color.arcticLime, ...baseTextStyle },
       };
-    } else if ((text?.includes(Labels.Sign_Up) || text?.includes(Labels.Log_In))) {
+    } else if ((text?.includes(Labels.common.Sign_Up) || text?.includes(Labels.common.Log_In))) {
       return {
         text: isLoginScreen(text),
         onPress: openSignUpScreen,
@@ -59,7 +59,7 @@ const Footer = ( { content, navigation }: FooterProps) => {
       style={styles.footerText}
       links={[
         {
-          text: Labels.Pickleball_Com,
+          text: Labels.common.Pickleball_Url,
           onPress: openPickleballWebsite,
           style: { color: Color.arcticLime, ...baseTextStyle },
         },

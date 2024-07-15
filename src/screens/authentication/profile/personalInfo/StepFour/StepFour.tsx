@@ -6,7 +6,7 @@ import TextWrapper from '../../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
 import CheckMarkButton from '../../../../../components/Button/CheckMarkButton';
-import { Buttons, Onboarding } from '../../../../../constants/labels';
+import { Buttons, Labels } from '../../../../../constants/labels';
 import { styles } from './styles';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
@@ -24,11 +24,11 @@ const StepFour = () => {
       <SafeAreaView />
       <ProgressView />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <StepHeader heading={Onboarding.Step_Four_Heading} subHeading={Onboarding.Step_Four_Subheading} />
+        <StepHeader heading={Labels.onboarding.Step_Four_Heading} subHeading={Labels.onboarding.Step_Four_Subheading} />
         <>
           <TextWrapper>
             <Text
-              content={Onboarding.Game_Category_Singles}
+              content={Labels.onboarding.Game_Category_Singles}
               fontFamily={Fonts.workSans}
               fontSize={FontSizes.fontMedium1}
               fontWeight={FontWeight.medium}
@@ -44,12 +44,12 @@ const StepFour = () => {
             style={styles.singleButton}
             showInfo
             activeTooltip={activeTooltip === Buttons.SKINNY_SINGLES}
-            dialogContent={Onboarding.dialogContent}
+            dialogContent={Labels.onboarding.dialogContent}
             onQuestionPress={() => handleQuestionPress(Buttons.SKINNY_SINGLES)}
           />
           <TextWrapper style={styles.textWrapper}>
             <Text
-              content={Onboarding.Game_Category_Doubles}
+              content={Labels.onboarding.Game_Category_Doubles}
               fontFamily={Fonts.workSans}
               fontSize={FontSizes.fontMedium1}
               fontWeight={FontWeight.medium}
@@ -65,7 +65,7 @@ const StepFour = () => {
             style={styles.singleButton}
             showInfo
             activeTooltip={activeTooltip === Buttons.MIXED_DOUBLES}
-            dialogContent={Onboarding.dialogContent}
+            dialogContent={Labels.onboarding.dialogContent}
             onQuestionPress={() => handleQuestionPress(Buttons.MIXED_DOUBLES)}
           />
           <CheckMarkButton
@@ -73,12 +73,12 @@ const StepFour = () => {
             style={styles.singleButton}
             showInfo
             activeTooltip={activeTooltip === Buttons.CO_ED_DOUBLES}
-            dialogContent={Onboarding.dialogContent}
+            dialogContent={Labels.onboarding.dialogContent}
             onQuestionPress={() => handleQuestionPress(Buttons.CO_ED_DOUBLES)}
           />
           <TextWrapper style={styles.textWrapper}>
             <Text
-              content={Onboarding.Game_Category_Other}
+              content={Labels.onboarding.Game_Category_Other}
               fontFamily={Fonts.workSans}
               fontSize={FontSizes.fontMedium1}
               fontWeight={FontWeight.medium}
@@ -90,7 +90,7 @@ const StepFour = () => {
             style={styles.singleButton}
             showInfo
             activeTooltip={activeTooltip === Buttons.PRACTICE}
-            dialogContent={Onboarding.dialogContent}
+            dialogContent={Labels.onboarding.dialogContent}
             onQuestionPress={() => handleQuestionPress(Buttons.PRACTICE)}
           />
           <CheckMarkButton
@@ -98,7 +98,7 @@ const StepFour = () => {
             style={styles.singleButton}
             showInfo
             activeTooltip={activeTooltip === Buttons.DRILLS}
-            dialogContent={Onboarding.dialogContent}
+            dialogContent={Labels.onboarding.dialogContent}
             onQuestionPress={() => handleQuestionPress(Buttons.DRILLS)}
           />
         </>
