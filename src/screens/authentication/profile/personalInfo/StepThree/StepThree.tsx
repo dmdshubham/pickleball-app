@@ -38,8 +38,8 @@ const StepThree = () => {
       </View>}
 
       <OnboardingFooter
-        onBackPress={() => { navigation.goBack()}}
-        onNextPress={() => { navigation.navigate(STEP_FOUR) }}
+        onBackPress={() => { navigation.goBack();}}
+        onNextPress={() => { navigation.navigate(STEP_FOUR); }}
       />
     </SafeAreaView>
   );

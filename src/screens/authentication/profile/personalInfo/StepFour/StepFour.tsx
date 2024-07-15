@@ -105,7 +105,7 @@ const StepFour = () => {
       </ScrollView>
       <View style={styles.footer}>
         <OnboardingFooter
-          onBackPress={() => { navigation.goBack() }}
+          onBackPress={() => { navigation.goBack(); }}
           onNextPress={() => { }}
         />
       </View>

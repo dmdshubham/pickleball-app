@@ -9,7 +9,7 @@ import { PenEdit, ProfilePic } from '../../../../../assets/images';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { STEP_THREE } from '../../../../../constants/screens';
-import { styles } from './styles'
+import { styles } from './styles';
 
 const StepTwo = () => {
   const navigation = useNavigation();
