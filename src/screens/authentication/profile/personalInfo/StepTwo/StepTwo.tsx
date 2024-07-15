@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Labels } from '../../../../../constants/labels';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
 import ImagePickerModal from '../../../../../components/ImagePicker';
-import { PenEdit, ProfilePic } from '../../../../../assets/images';
+import { ProfileEdit, ProfilePic } from '../../../../../assets/images';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { STEP_THREE } from '../../../../../constants/screens';
@@ -18,7 +18,13 @@ const StepTwo = () => {
 
   const handleBack = () => navigation.goBack();
 
-  const handleNext = () => !profilePic ? setModalVisible(true) : navigation.navigate(STEP_THREE);
+  const handleNext = (isEditProfile = false) =>{
+    if(isEditProfile || profilePic === '') {
+      setModalVisible(true);
+    } else {
+      navigation.navigate(STEP_THREE);
+    }
+  };
 
   const handleClose = () => setModalVisible(false);
 
@@ -34,8 +40,8 @@ const StepTwo = () => {
             <Image style={styles.imageStyle} resizeMode='contain' source={{ uri: profilePic }} /> :
             <ProfilePic />}
         </View>
-        {profilePic && <TouchableOpacity onPress={handleNext} style={styles.profileEdit}>
-          <PenEdit />
+        {profilePic && <TouchableOpacity onPress={() => handleNext(true)} style={styles.profileEdit}>
+          <ProfileEdit />
         </TouchableOpacity>}
       </View>
       {!modalVisible &&

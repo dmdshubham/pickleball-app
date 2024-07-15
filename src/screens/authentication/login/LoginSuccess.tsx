@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
 import Button from '../../../components/Button';
@@ -19,24 +19,12 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
-  const [isLocationPermissionGranted,setLocationPermissionGranted] = useState('no');
   const navigation = useNavigation<NavigationProp>();
   const userName = 'Camilia'; // temprary username 
-  // NOTE: need to remove this static data while functionality integration
-  
-  useEffect(() => {
-    permission();
-  },[]);
-
-  const permission = async () => {
-    const isLocationPermission = await requestPermission();
-    setLocationPermissionGranted(isLocationPermission);
-  };
-  
+ 
   const setMyProfile = async() => {
-    if(await permission() === 'no') {
-      navigateToStep1();
-    } else if(!isLocationPermissionGranted) {
+    const isLocationPermission = await requestPermission();
+    if(!isLocationPermission) {
       setVisibleLocationView(true); 
     } else {
       navigateToStep1();

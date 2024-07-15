@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-var-requires */
 
-import PenEdit from './penEdit';
+import ProfileEdit from './profileEdit';
 import Camera from './camera';
 import CrossIcon from './cross';
 import ProfilePic from './profilePic';
@@ -9,7 +9,7 @@ import Chat from './chat';
 import Singles from './singles';
 import Map from './map';
 export {
-  PenEdit,
+  ProfileEdit,
   Camera,
   CrossIcon,
   ProfilePic,
