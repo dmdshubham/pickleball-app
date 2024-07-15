@@ -18,7 +18,13 @@ const StepTwo = () => {
 
   const handleBack = () => navigation.goBack();
 
-  const handleNext = () => !profilePic ? setModalVisible(true) : navigation.navigate(STEP_THREE);
+  const handleNext = (isEditProfile = false) =>{
+    if(isEditProfile || profilePic === '') {
+      setModalVisible(true);
+    } else {
+      navigation.navigate(STEP_THREE);
+    }
+  };
 
   const handleClose = () => setModalVisible(false);
 
@@ -34,7 +40,7 @@ const StepTwo = () => {
             <Image style={styles.imageStyle} resizeMode='contain' source={{ uri: profilePic }} /> :
             <ProfilePic />}
         </View>
-        {profilePic && <TouchableOpacity onPress={handleNext} style={styles.profileEdit}>
+        {profilePic && <TouchableOpacity onPress={() => handleNext(true)} style={styles.profileEdit}>
           <PenEdit />
         </TouchableOpacity>}
       </View>
