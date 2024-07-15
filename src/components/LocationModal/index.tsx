@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 import globalStyles from '../../styles/globalStyles';
 import Text from '../Text';
-import { Buttons, Onboarding } from '../../constants/labels';
+import { Buttons, Labels } from '../../constants/labels';
 import { ReactNode } from 'react';
 import OnboardingFooter from '../Footer/Onboarding';
 import { Chat, Map, Singles } from '../../assets/images';
