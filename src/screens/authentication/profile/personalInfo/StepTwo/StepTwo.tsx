@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Labels } from '../../../../../constants/labels';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
 import ImagePickerModal from '../../../../../components/ImagePicker';
-import { PenEdit, ProfilePic } from '../../../../../assets/images';
+import { ProfileEdit, ProfilePic } from '../../../../../assets/images';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { STEP_THREE } from '../../../../../constants/screens';
@@ -41,7 +41,7 @@ const StepTwo = () => {
             <ProfilePic />}
         </View>
         {profilePic && <TouchableOpacity onPress={() => handleNext(true)} style={styles.profileEdit}>
-          <PenEdit />
+          <ProfileEdit />
         </TouchableOpacity>}
       </View>
       {!modalVisible &&

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import Svg, { G, Path } from 'react-native-svg';
-const PenEdit = (props) => (
+const ProfileEdit = (props) => (
   <Svg
     width={28}
     height={28}
@@ -18,4 +18,4 @@ const PenEdit = (props) => (
     </G>
   </Svg>
 );
-export default PenEdit;
+export default ProfileEdit;
