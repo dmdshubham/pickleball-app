@@ -18,6 +18,7 @@ module.exports = {
           '@styles': './src/styles',
           '@types': './src/types',
           '@utils': './src/utils',
+          '@apis': './src/apis',
           // Add more aliases as needed
         },
       },
