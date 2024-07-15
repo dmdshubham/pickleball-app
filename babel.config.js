@@ -1,3 +1,26 @@
 module.exports = {
   presets: ['module:@react-native/babel-preset'],
+  plugins: [
+    [
+      'module-resolver',
+      {
+        root: ['./src'],
+        alias: {
+          '@components': './src/components',
+          '@screens': './src/screens',
+          '@assets': './src/assets',
+          '@constants': './src/constants',
+          '@enums': './src/enums',
+          '@hooks': './src/hooks',
+          '@locales': './src/locales',
+          '@navigation': './src/navigation',
+          '@redux': './src/redux',
+          '@styles': './src/styles',
+          '@types': './src/types',
+          '@utils': './src/utils',
+          // Add more aliases as needed
+        },
+      },
+    ],
+  ],
 };
