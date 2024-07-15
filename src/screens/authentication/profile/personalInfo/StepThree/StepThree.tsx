@@ -1,0 +1,47 @@
+import React, { useState } from 'react';
+import { View } from 'react-native';
+import Text from '../../../../../components/Text';
+import { Onboarding } from '../../../../../constants/labels';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import DatePicker from '../../../../../components/DatePicker';
+import RNCheckBox from '../../../../../components/Checkbox';
+import OnboardingFooter from '../../../../../components/Footer/Onboarding';
+import ProgressView from '../../components/ProgressView';
+import StepHeader from '../../components/StepHeader';
+import { useNavigation } from '@react-navigation/native';
+import { STEP_FOUR } from '../../../../../constants/screens';
+import { styles } from './styles';
+
+const StepThree = () => {
+  const navigation = useNavigation();
+
+  const [age, setAge] = useState(null);
+
+  const handleAgeChange = (calculatedAge) => {
+    setAge(calculatedAge);
+  };
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <ProgressView />
+
+      <StepHeader heading={Onboarding.Step_Three_Heading} subHeading={Onboarding.Step_Three_Subheading}/>
+
+      <DatePicker onAgeChange={handleAgeChange} />
+
+      <RNCheckBox title={Onboarding.Step_Three_Check} intialState={true} callBack={() => { }} />
+
+      <Text style={styles.ageNote} content={Onboarding.Step_Three_Note} />
+
+      {age !== null && <View style={styles.ageContainer}>
+        <Text style={styles.ageNote} content={`${Onboarding.Age} ${age}`} />
+      </View>}
+
+      <OnboardingFooter
+        onBackPress={() => { navigation.goBack()}}
+        onNextPress={() => { navigation.navigate(STEP_FOUR) }}
+      />
+    </SafeAreaView>
+  );
+};
+export default StepThree;

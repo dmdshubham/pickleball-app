@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
-import Text from '../../../../components/Text';
-import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
-import Input from '../../../../components/TextInput';
-import { Alignment, ButtonRole, Color, FlexDirection, Percentages, Position, Spacing, Steps } from '../../../../constants/common';
-import globalStyles from '../../../../styles/globalStyles';
-import TextWrapper from '../../../../components/TextWrapper';
+import { View } from 'react-native';
+import Text from '../../../../../components/Text';
+import { Buttons, Labels, Placeholders } from '../../../../../constants/labels';
+import Input from '../../../../../components/TextInput';
+import { ButtonRole, Color, Percentages } from '../../../../../constants/common';
+import globalStyles from '../../../../../styles/globalStyles';
+import TextWrapper from '../../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Button from '../../../../components/Button';
+import Button from '../../../../../components/Button';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { STEP_TWO } from '../../../../constants/screens';
-import CustomProgressBar from '../../../../components/CustomProgressBar';
+import { STEP_TWO } from '../../../../../constants/screens';
+import ProgressView from '../../components/ProgressView';
+import StepHeader from '../../components/StepHeader';
+import { styles } from './styles';
 
 const StepOne = () => {
   const [nameVal, setName] = useState('');
@@ -27,12 +29,10 @@ const StepOne = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <View style={globalStyles.margin50}>
-        <CustomProgressBar step={Steps.Step1} totalSteps={Steps.Step8}/>
-      </View>
-      <TextWrapper style={styles.width90}>
-        <Text style={globalStyles.primaryText} content={Labels.Tell_Us_About_Yourself}/>
-      </TextWrapper>
+      <ProgressView />
+
+      <StepHeader heading={Labels.Tell_Us_About_Yourself}/>
+
       <Input
         value={nameVal}
         onChangeText={(value) => setName(value)}
@@ -81,36 +81,3 @@ const StepOne = () => {
   );
 };
 export default StepOne;
-
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: Spacing.xSmall1,
-    padding: Spacing.large3,
-    backgroundColor: Color.black,
-  },
-  footer: {
-    marginTop: Spacing.large3,
-    alignItems: Alignment.center
-  },
-  spaceStyle: {
-    marginTop: Spacing.medium4,
-    marginBottom: Spacing.xxSmall
-  },
-  btnLogin: {
-    position: Position.absolute,
-    bottom: Spacing.large4,
-    flexDirection: FlexDirection.row,
-    justifyContent: 'space-between',
-    alignSelf: Alignment.center
-  },
-  spacing16: {
-    marginRight: Spacing.medium4
-  },
-  spacingBtns: {
-    marginTop: Spacing.medium4,
-    marginBottom: Spacing.xxSmall
-  },
-  width90: {
-    width: Percentages.percent90,
-  },
-});

@@ -28,9 +28,9 @@ const baseTextStyle: TextStyle = {
 };
 
 const DatePicker = ({ onAgeChange }: DatePickerProps) => {
-  const [selectedDay, setSelectedDay] = useState(null);
-  const [selectedMonth, setSelectedMonth] = useState(null);
-  const [selectedYear, setSelectedYear] = useState(null);
+  const [selectedDay, setSelectedDay] = useState('10');
+  const [selectedMonth, setSelectedMonth] = useState('11');
+  const [selectedYear, setSelectedYear] = useState('1992');
   const [age, setAge] = useState(null);
 
   const days = Array.from({ length: 31 }, (_, i) => ({ label: `${i + 1}`, value: i + 1 }));
@@ -71,9 +71,9 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
             onValueChange={(value) => setSelectedDay(value)}
             items={days}
             style={pickerSelectStyles}
-            placeholder={{ label: Placeholders.DD, value: null }}
             Icon={renderIcon}
             useNativeAndroidPickerStyle={false}
+            value={selectedDay}
           />
         </View>
         <View style={styles.subContainer}>
@@ -88,9 +88,9 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
             onValueChange={(value) => setSelectedMonth(value)}
             items={months}
             style={pickerSelectStyles}
-            placeholder={{ label: Placeholders.MM, value: null }}
             Icon={renderIcon}
             useNativeAndroidPickerStyle={false}
+            value={selectedMonth}
           />
         </View>
         <View style={styles.subContainer}>
@@ -105,9 +105,9 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
             onValueChange={(value) => setSelectedYear(value)}
             items={years}
             style={pickerSelectStyles}
-            placeholder={{ label: Placeholders.YYYY, value: null }}
             Icon={renderIcon}
             useNativeAndroidPickerStyle={false}
+            value={selectedYear}
           />
         </View>
       </View>

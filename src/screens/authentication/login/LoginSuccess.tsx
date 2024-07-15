@@ -1,20 +1,19 @@
-import React, { ReactNode, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
 import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FlexDirection, FontSizes, FontWeight, Fonts, Keys, Percentages, Spacing } from '../../../constants/common';
+import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { STEP_ONE } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
-import { Buttons, Labels, Onboarding } from '../../../constants/labels';
-import { allowLocationAccess, openPickleballWebsite, retrieveData } from '../../../utils/authUtils';
-import { Chat, Map, Singles } from '../../../assets/images';
-import OnboardingFooter from '../../../components/Footer/Onboarding';
+import { Buttons, Labels } from '../../../constants/labels';
+import { allowLocationAccess, openPickleballWebsite, requestPermission, retrieveData } from '../../../utils/authUtils';
 import ModalView from '../../../components/ModalView';
+import LocationModal from '../../../components/LocationModal';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -29,11 +28,11 @@ const LoginSuccess = () => {
     permission();
   },[]);
 
-  const permission = async() => {
-    const isLocationPermission = await retrieveData(Keys.LOCATION_PERMISSION);
+  const permission = async () => {
+    const isLocationPermission = await requestPermission();
     setLocationPermissionGranted(isLocationPermission);
-    return isLocationPermission;
   };
+  
   const setMyProfile = async() => {
     if(await permission() === 'no') {
       navigateToStep1();
@@ -62,33 +61,13 @@ const LoginSuccess = () => {
   const navigateToStep1 = () => {
     navigation.navigate(STEP_ONE);
   };
-
-  const renderPoints = (text: string, image: ReactNode) => {
-    return (
-      <View style={[styles.points, globalStyles.marginBottom11]} >
-        {image}
-        <Text content={text} style={[globalStyles.normalText, globalStyles.marfinLeft8]}/>
-      </View>
-    );
-  };
+ 
   const renderModalView = () => (
-    <View style={styles.centeredView}>
-      <View style={styles.modalView}>
-        <Text content={Onboarding.Allow_Access_To_Your_Location} style={[globalStyles.primaryText, styles.extraStyle]} />
-        <Text content={Onboarding.Without_Location_Access} style={[globalStyles.subHeading, globalStyles.marginBottom16 ]}/>
-        <Text content={Onboarding.We_Use_Your_Location} style={[globalStyles.header2, globalStyles.marginBottom11]}/>
-        {renderPoints(Onboarding.Find_Games_Near, <Singles />)}
-        {renderPoints(Onboarding.Find_Courts_Near, <Map />)}
-        {renderPoints(Onboarding.Find_Groups_Chats_Near, <Chat />)}
-      </View>
-      <OnboardingFooter
-        backTitle={Buttons.MAY_BE_LATER}
-        nextTitle={Buttons.ALLOW}
-        onBackPress={handleMayBeLater}
-        onNextPress={handleAllow}
-      />
-    </View>
+    <>
+      <LocationModal handleMayBeLater={handleMayBeLater} handleAllow={handleAllow}/>
+    </>
   );
+  
   return (
     <ImageBackground>
       <View style={styles.container}>
@@ -152,37 +131,7 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     color: Color.arcticLime
   },
-  centeredView: {
-    flex: 1,
-    justifyContent: Alignment.flex_end,
-    alignItems: Alignment.center,
-    opacity: 0.85,
-    backgroundColor: Color.dimGray,
-  },
-  modalView: {
-    width: Percentages.hundred,
-    backgroundColor: Color.black,
-    borderTopStartRadius: Spacing.large3,
-    borderTopEndRadius: Spacing.large3,
-    padding: Spacing.large3,
-    shadowColor: Color.black,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-    paddingBottom: 80
-  },
-  extraStyle: {
-    marginBottom: Spacing.medium4,
-    width: Percentages.percent80
-  },
-  points: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center
-  }
+ 
 });
 
 export default LoginSuccess;

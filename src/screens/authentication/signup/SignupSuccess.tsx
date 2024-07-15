@@ -1,15 +1,64 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
 import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
-import { ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../constants/common';
-import { openPickleballWebsite } from '../../../utils/authUtils';
-import { Buttons, Labels } from '../../../constants/labels';
+import { ButtonRole, Color, FontSizes, FontWeight, Fonts, Keys } from '../../../constants/common';
+import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../utils/authUtils';
+import { Buttons, Labels, Onboarding } from '../../../constants/labels';
 import TextWrapper from '../../../components/TextWrapper';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { STEP_ONE } from '../../../constants/screens';
+import ModalView from '../../../components/ModalView';
+import LocationModal from '../../../components/LocationModal';
 
 const SignupSuccess = () => {
+  const [isLocationPermissionGranted,setLocationPermissionGranted] = useState('no');
+  const [isVisibleLocationView,setVisibleLocationView] = useState(false);
+
+  const navigation = useNavigation<NavigationProp>();
+
+  useEffect(() => {
+    permission();
+  },[]);
+
+  const permission = async () => {
+    const isLocationPermission = await requestPermission();
+    setLocationPermissionGranted(isLocationPermission);
+  };
+
+  const setMyProfile = async() => {
+    if(await permission() === 'no') {
+      navigateToStep1();
+    } else if(!isLocationPermissionGranted) {
+      setVisibleLocationView(true); 
+    } else {
+      navigateToStep1();
+    }
+  };
+
+  const navigateToStep1 = () => {
+    navigation.navigate(STEP_ONE);
+  };
+
+  const handleMayBeLater = () => {
+    setVisibleLocationView(false);
+    navigateToStep1();
+  };
+  
+  const handleAllow = async() => {
+    if(allowLocationAccess()) {
+      setVisibleLocationView(false);
+    }
+  };
+
+  const renderModalView = () => (
+    <>
+      <LocationModal handleMayBeLater={handleMayBeLater} handleAllow={handleAllow}/>
+    </>
+  );
+
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
@@ -27,7 +76,7 @@ const SignupSuccess = () => {
             ]}
           />
         </TextWrapper>
-        <Button onPress={() => { }} title={Buttons.SET_UP_PROFILE} role={ButtonRole.primary} />
+        <Button onPress={() => setMyProfile()} title={Buttons.SET_UP_PROFILE} role={ButtonRole.primary} />
         <TextWrapper style={globalStyles.footer}>
           <Text
             content={Labels.Do_Later}
@@ -44,6 +93,10 @@ const SignupSuccess = () => {
           />
         </TextWrapper>
       </View>
+      {isVisibleLocationView ? 
+        <ModalView>
+          {renderModalView()}
+        </ModalView> : null }
     </ImageBackground>
   );
 };

@@ -3,7 +3,8 @@ import { Alignment, Color, Dimension, FlexDirection, Spacing, windowWidth } from
 
 export const styles = StyleSheet.create({
   container: {
-    flex: Dimension.xxxxSmall2,
+    flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.large3,
     backgroundColor: Color.black,
   },
   topView: {
@@ -16,10 +17,11 @@ export const styles = StyleSheet.create({
     width: windowWidth * 0.8,
   },
   scrollViewContent: {
-    paddingHorizontal: Dimension.xSmall1,
-    paddingBottom: Dimension.xxxLarge1
+    flexGrow: Spacing.xSmall1,
+    paddingBottom: Dimension.xxxxLarge2,
   },
   subcontainer: {
+    flexGrow: Spacing.xSmall1,
     marginVertical: Spacing.large1
   },
   sectionLabel: {
