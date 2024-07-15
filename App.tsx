@@ -10,9 +10,9 @@ import SignupSuccess from './src/screens/authentication/signup/SignupSuccess';
 import LoginWithPassword from './src/screens/authentication/login/LoginWithPassword';
 import LoginSuccess from './src/screens/authentication/login/LoginSuccess';
 import LoginWelcome from './src/screens/authentication/login/LoginWelcome';
-import StepOne from './src/screens/authentication/profile/personalInfo/StepOne';
-import StepTwo from './src/screens/authentication/profile/personalInfo/StepTwo';
-import StepThree from './src/screens/authentication/profile/personalInfo/StepThree';
+import StepOne from './src/screens/authentication/profile/personalInfo/StepOne/StepOne';
+import StepTwo from './src/screens/authentication/profile/personalInfo/StepTwo/StepTwo';
+import StepThree from './src/screens/authentication/profile/personalInfo/StepThree/StepThree';
 import StepFour from './src/screens/authentication/profile/personalInfo/StepFour/StepFour';
 
 const Stack = createStackNavigator();

@@ -1,35 +1,30 @@
 import React, { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import Text from '../../../../../components/Text';
-import { FontSizes, FontWeight, Fonts, Steps } from '../../../../../constants/common';
-import globalStyles from '../../../../../styles/globalStyles';
+import { FontSizes, FontWeight, Fonts } from '../../../../../constants/common';
 import TextWrapper from '../../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import CustomProgressBar from '../../../../../components/CustomProgressBar';
-import CloseButton from '../../../../../components/Button/CloseButton';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
 import CheckMarkButton from '../../../../../components/Button/CheckMarkButton';
 import { Buttons, Onboarding } from '../../../../../constants/labels';
 import { styles } from './styles';
+import ProgressView from '../../components/ProgressView';
+import StepHeader from '../../components/StepHeader';
+import { useNavigation } from '@react-navigation/native';
 
 const StepFour = () => {
+  const navigation = useNavigation();
+
   const [activeTooltip, setActiveTooltip] = useState(null);
 
   const handleQuestionPress = (buttonName) => setActiveTooltip((prev) => (prev === buttonName ? null : buttonName));
-    
+
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.topView}>
-        <View style={styles.stepperContainer}>
-          <CustomProgressBar step={Steps.Step4} totalSteps={Steps.Step8} />
-        </View>
-        <CloseButton />
-      </View>
+    <View style={styles.container}>
+      <SafeAreaView />
+      <ProgressView />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
-        <Text style={globalStyles.primaryText} content={Onboarding.Step_Four_Heading} />
-        <View style = {styles.subcontainer}>
-          <Text style={globalStyles.subHeading} content={Onboarding.Step_Four_Subheading} />
-        </View>
+        <StepHeader heading={Onboarding.Step_Four_Heading} subHeading={Onboarding.Step_Four_Subheading} />
         <>
           <TextWrapper>
             <Text
@@ -62,12 +57,8 @@ const StepFour = () => {
             />
           </TextWrapper>
           <View style={styles.row}>
-            <CheckMarkButton
-              buttonName={Buttons.MENS}
-              style={styles.rowButtons} />
-            <CheckMarkButton
-              buttonName={Buttons.WOMENS}
-              style={styles.rowButtons} />
+            <CheckMarkButton buttonName={Buttons.MENS} style={styles.rowButtons} />
+            <CheckMarkButton buttonName={Buttons.WOMENS} style={styles.rowButtons} />
           </View>
           <CheckMarkButton
             buttonName={Buttons.MIXED_DOUBLES}
@@ -112,11 +103,13 @@ const StepFour = () => {
           />
         </>
       </ScrollView>
-      <OnboardingFooter
-        onBackPress={() => { }}
-        onNextPress={() => { }}
-      />
-    </SafeAreaView>
+      <View style={styles.footer}>
+        <OnboardingFooter
+          onBackPress={() => { navigation.goBack(); }}
+          onNextPress={() => { }}
+        />
+      </View>
+    </View>
   );
 };
 

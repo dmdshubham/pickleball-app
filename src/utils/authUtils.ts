@@ -55,3 +55,8 @@ export const allowLocationAccess = () => {
   });
   return isPermissionGranted;
 };
+
+export const requestPermission = () => {
+  const isLocationPermission = retrieveData(Keys.LOCATION_PERMISSION);
+  return isLocationPermission;
+};

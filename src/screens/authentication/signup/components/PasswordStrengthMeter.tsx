@@ -3,7 +3,7 @@ import { Text } from 'react-native';
 import { Color } from '../../../../constants/common';
 import CustomProgressBar from '../../../../components/CustomProgressBar';
 import { calculatePasswordStrength } from '../../../../utils/commonUtils';
-import { styles } from './styles'
+import { styles } from './styles';
 import { PasswordStrength, ProgressModes } from '../../../../enums/ENUM';
 
 interface PasswordStrengthMeterProps {

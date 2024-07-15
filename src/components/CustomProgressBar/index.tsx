@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Animated } from 'react-native';
 import { BorderRadius, Color, Durations, Percentages } from '../../constants/common';
-import { styles } from './styles'
+import { styles } from './styles';
 import { ProgressModes } from '../../enums/ENUM';
 
 interface CustomProgressBar {
