@@ -39,9 +39,9 @@ const LoginWithPassword = () => {
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <Text style={globalStyles.primaryText} content={Labels.Log_In} />
+        <Text style={globalStyles.primaryText} content={Labels.common.Log_In} />
         <TextWrapper style={styles.contentSpace}/>
-        <Text style={globalStyles.subHeading} content={Labels.Enter_Password_Note} />
+        <Text style={globalStyles.subHeading} content={Labels.authentication.Enter_Password_Note} />
         <TextWrapper style={styles.spaceStyle}/>
         <Input
           value={passwordVal}
@@ -50,22 +50,22 @@ const LoginWithPassword = () => {
           handleOnPress={() => setToggleEye(!toggleEye)}
           iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
           secureTextEntry={toggleEye}
-          label={Labels.Password} />
+          label={Labels.common.Password} />
         <Button 
           onPress={() => loginWithPassword()} color={isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white} title={Buttons.CONTINUE} role={isPasswordValid(passwordVal) ? ButtonRole.primary : ButtonRole.default} />
         <TextWrapper style={styles.spaceStyle}/>
         <TextWrapper style={styles.footer}>
           <Text
-            content={Labels.Reset_Password_Note}
+            content={Labels.authentication.Reset_Password_Note}
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
-                text: Labels.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleball,
                 style: { color: Color.arcticLime, },
               },
               {
-                text: Labels.Reset_Password,
+                text: Labels.authentication.Reset_Password,
                 onPress: openSignUpScreen,
                 style: { color: Color.arcticLime },
               },

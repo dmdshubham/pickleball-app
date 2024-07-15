@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import Text from '../../../../../components/Text';
-import { Onboarding } from '../../../../../constants/labels';
+import { Labels } from '../../../../../constants/labels';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import DatePicker from '../../../../../components/DatePicker';
 import RNCheckBox from '../../../../../components/Checkbox';
@@ -25,16 +25,16 @@ const StepThree = () => {
     <SafeAreaView style={styles.container}>
       <ProgressView />
 
-      <StepHeader heading={Onboarding.Step_Three_Heading} subHeading={Onboarding.Step_Three_Subheading}/>
+      <StepHeader heading={Labels.onboarding.Step_Three_Heading} subHeading={Labels.onboarding.Step_Three_Subheading}/>
 
       <DatePicker onAgeChange={handleAgeChange} />
 
-      <RNCheckBox title={Onboarding.Step_Three_Check} intialState={true} callBack={() => { }} />
+      <RNCheckBox title={Labels.onboarding.Step_Three_Check} intialState={true} callBack={() => { }} />
 
-      <Text style={styles.ageNote} content={Onboarding.Step_Three_Note} />
+      <Text style={styles.ageNote} content={Labels.onboarding.Step_Three_Note} />
 
       {age !== null && <View style={styles.ageContainer}>
-        <Text style={styles.ageNote} content={`${Onboarding.Age} ${age}`} />
+        <Text style={styles.ageNote} content={`${Labels.onboarding.Age} ${age}`} />
       </View>}
 
       <OnboardingFooter

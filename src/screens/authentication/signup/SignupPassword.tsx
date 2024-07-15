@@ -40,15 +40,15 @@ const SignupPassword = () => {
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
-        <Text style={[globalStyles.primaryText]} content={Labels.Secure_Account}></Text>
+        <Text style={[globalStyles.primaryText]} content={Labels.authentication.Secure_Account}></Text>
         <View style={{ marginBottom: 24, marginTop: 8 }}>
-          <Text style={globalStyles.secondaryText} content={Labels.Password_Note}></Text>
+          <Text style={globalStyles.secondaryText} content={Labels.authentication.Password_Note}></Text>
         </View>
         <Input
           value={password}
           onChangeText={setPassword}
           placeholder={Placeholders.ENTER_PASSWORD}
-          label={Labels.Password}
+          label={Labels.common.Password}
           secureTextEntry
           iconName={IconsLibrary.eyeOff}
         />
@@ -57,7 +57,7 @@ const SignupPassword = () => {
           value={confirmPassword}
           onChangeText={setConfirmPassword}
           placeholder={Placeholders.CONFIRM_PASS}
-          label={Labels.Confirm_Password}
+          label={Labels.authentication.Confirm_Password}
           error={error}
           secureTextEntry
           iconName={IconsLibrary.eyeOff}
@@ -65,16 +65,16 @@ const SignupPassword = () => {
         <Button onPress={handleContinue} title={Buttons.CONTINUE} />
         <TextWrapper style={styles.footer}>
           <Text
-            content={Labels.Account_Exist}
+            content={Labels.common.Account_Exist}
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
-                text: Labels.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleballWebsite,
                 style: { color: Color.arcticLime, },
               },
               {
-                text: Labels.Log_In,
+                text: Labels.common.Log_In,
                 onPress: openSignUpScreen,
                 style: { color: Color.arcticLime },
               },

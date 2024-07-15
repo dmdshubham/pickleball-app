@@ -22,13 +22,13 @@ const SignupAccountExist = () => {
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
-        <Text style={globalStyles.primaryText} content={Labels.Account_Exist_I} />
+        <Text style={globalStyles.primaryText} content={Labels.authentication.Account_Exist_I} />
         <TextWrapper>
           <Text
-            content={Labels.Account_Exist_II}
+            content={Labels.authentication.Account_Exist_II}
             links={[
               {
-                text: Labels.Pickleball_Com,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleballDotCom,
                 style: { color: Color.arcticLime },
               },
@@ -45,20 +45,20 @@ const SignupAccountExist = () => {
           </Text>
         </TextWrapper>
         <TextWrapper>
-          <Text style={globalStyles.secondaryText} content={Labels.Email_Link_Note}></Text>
+          <Text style={globalStyles.secondaryText} content={Labels.authentication.Email_Link_Note}></Text>
         </TextWrapper>
         <TextWrapper>
           <Button onPress={() => navigation.navigate(SIGNUP_PASSWORD)} title={Buttons.SIGNUP_NEW_AC} role={ButtonRole.primary} />
         </TextWrapper>
         <TextWrapper style={{ alignItems: Alignment.center }}>
           <Text
-            content={Labels.No_Email_Link}
+            content={Labels.authentication.No_Email_Link}
             fontSize={FontSizes.fontSmall2}
             fontFamily={Fonts.sfPro}
             fontWeight={FontWeight.normal}
             links={[
               {
-                text: Labels.Resend,
+                text: Labels.authentication.Resend,
                 onPress: openPickleballDotCom,
                 style: { color: Color.arcticLime, ...baseTextStyle },
               },

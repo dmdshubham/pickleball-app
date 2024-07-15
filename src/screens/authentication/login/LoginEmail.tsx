@@ -41,13 +41,13 @@ const Login = () => {
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <Text style={globalStyles.primaryText} content={Labels.Log_In} />
+        <Text style={globalStyles.primaryText} content={Labels.common.Log_In} />
         <TextWrapper>
           <Text
-            content={Labels.Log_In_Note}
+            content={Labels.authentication.Log_In_Note}
             links={[
               {
-                text: Labels.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleball,
                 style: [{ color: Color.arcticLime }],
               },
@@ -62,23 +62,23 @@ const Login = () => {
           value={emailVal}
           onChangeText={(value) => setEmail(value)}
           placeholder={Placeholders.ENTER_EMAIL}
-          label={Labels.Email} />
+          label={Labels.common.Email} />
         <Button 
           onPress={() => loginWithPassword()} color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white} title={Buttons.LOGIN_WITH_PASSWORD} role={isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default} />
         <TextWrapper style={styles.spaceStyle}/>
         <Button onPress={() => loginWithLink()} title={Buttons.LOGIN_WITH_LINK} role={isEmailValid(emailVal) ? ButtonRole.transparentContainerActive :  ButtonRole.transparentContainer}   color={isEmailValid(emailVal) ? Color.white : Color.dimGray}/>
         <TextWrapper style={styles.footer}>
           <Text
-            content={Labels.Dont_Have_Account}
+            content={Labels.authentication.Dont_Have_Account}
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
-                text: Labels.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleball,
                 style: { color: Color.arcticLime, },
               },
               {
-                text: Labels.Sign_Up,
+                text: Labels.common.Sign_Up,
                 onPress: openSignUpScreen,
                 style: { color: Color.arcticLime },
               },

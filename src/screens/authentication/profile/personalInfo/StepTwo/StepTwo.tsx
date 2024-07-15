@@ -32,7 +32,7 @@ const StepTwo = () => {
     <SafeAreaView style={styles.container}>
       <ProgressView />
 
-      <StepHeader heading={Labels.Put_A_face_To_Your_Name} subHeading={Labels.Step_Two_Subheading} />
+      <StepHeader heading={Labels.onboarding.Put_A_face_To_Your_Name} subHeading={Labels.onboarding.Step_Two_Subheading} />
 
       <View style={styles.marginTop48}>
         <View style={styles.profileView}>

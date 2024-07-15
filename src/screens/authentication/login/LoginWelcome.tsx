@@ -40,14 +40,14 @@ const LoginWelcome = () => {
           source={PICKLEBALL_LOGO}
           style={styles.alignSelf}
         />
-        <Text style={globalStyles.primaryText} content={Labels.Welcome_to} />
+        <Text style={globalStyles.primaryText} content={Labels.authentication.Welcome_to} />
         <Image
           source={PICKLEBALL_GO}
           style={styles.pickleballGo}
         />
         <TextWrapper>
           <Text
-            content={Labels.Welcome_Note}
+            content={Labels.authentication.Welcome_Note}
             fontFamily={Fonts.sfPro}
             fontSize={FontSizes.fontMedium1}
             fontWeight={FontWeight.normal}
@@ -64,11 +64,11 @@ const LoginWelcome = () => {
         <Button onPress={() => explorePickleball()} width={Percentages.percent95} title={Buttons.EXPLORE_PICKLEBALL_GO} role={ButtonRole.transparentContainerActive}   color={Color.white}/>
         <TextWrapper style={styles.footer}>
           <Text
-            content={Labels.Welcome_Footer}
+            content={Labels.authentication.Welcome_Footer}
             style={styles.footerText}
             links={[
               {
-                text: Labels.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleball,
                 style: styles.hightlightedText,
               },
