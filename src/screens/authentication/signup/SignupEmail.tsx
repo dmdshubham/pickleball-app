@@ -34,10 +34,10 @@ const SignupEmail = () => {
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
-        <Text style={globalStyles.primaryText} content={Labels.Get_Started} />
+        <Text style={globalStyles.primaryText} content={Labels.authentication.Get_Started} />
         <TextWrapper>
           <Text
-            content={Labels.Signup_Email_Note}
+            content={Labels.authentication.Signup_Email_Note}
             links={[
               {
                 text: pickleballUrl,
@@ -54,10 +54,10 @@ const SignupEmail = () => {
           value={emailVal}
           onChangeText={(value) => setEmail(value)}
           placeholder={Placeholders.ENTER_EMAIL}
-          label={Labels.Email} />
+          label={Labels.common.Email} />
         <Button onPress={() => doSignup()} title={Buttons.CONTINUE} role={emailVal ? ButtonRole.primary : ButtonRole.default} color={''} />
         <TextWrapper style={globalStyles.footer}>
-          <Footer navigation={navigation} content={Labels.Account_Exist}/>
+          <Footer navigation={navigation} content={Labels.common.Account_Exist}/>
         </TextWrapper>
       </View>
     </ImageBackground>

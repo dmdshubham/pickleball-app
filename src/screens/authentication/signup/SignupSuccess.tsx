@@ -62,13 +62,13 @@ const SignupSuccess = () => {
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
-        <Text style={globalStyles.primaryText} content={Labels.Welcome} />
+        <Text style={globalStyles.primaryText} content={Labels.authentication.Welcome} />
         <TextWrapper>
           <Text
-            content={Labels.Account_Created}
+            content={Labels.authentication.Account_Created}
             links={[
               {
-                text: Labels.Pickleball_Com,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleballWebsite,
                 style: { color: Color.arcticLime },
               },
@@ -79,13 +79,13 @@ const SignupSuccess = () => {
         <Button onPress={() => setMyProfile()} title={Buttons.SET_UP_PROFILE} role={ButtonRole.primary} />
         <TextWrapper style={globalStyles.footer}>
           <Text
-            content={Labels.Do_Later}
+            content={Labels.common.Do_Later}
             fontFamily={Fonts.workSans}
             fontSize={FontSizes.fontMedium3}
             fontWeight={FontWeight.medium}
             links={[
               {
-                text: Labels.Do_Later,
+                text: Labels.common.Do_Later,
                 onPress: () => { },
                 style: { color: Color.arcticLime },
               },

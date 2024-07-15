@@ -24,12 +24,12 @@ const LocationModal = ({handleMayBeLater, handleAllow}: LocationModalProps) => {
   return (
     <View style={globalStyles.centeredView}>
       <View style={globalStyles.modalView}>
-        <Text content={Onboarding.Allow_Access_To_Your_Location} style={[globalStyles.primaryText, globalStyles.extraStyle]} />
-        <Text content={Onboarding.Without_Location_Access} style={[globalStyles.subHeading, globalStyles.marginBottom16]} />
-        <Text content={Onboarding.We_Use_Your_Location} style={[globalStyles.header2, globalStyles.marginBottom11]} />
-        {renderPoints(Onboarding.Find_Games_Near, <Singles />)}
-        {renderPoints(Onboarding.Find_Courts_Near, <Map />)}
-        {renderPoints(Onboarding.Find_Groups_Chats_Near, <Chat />)}
+        <Text content={Labels.onboarding.Allow_Access_To_Your_Location} style={[globalStyles.primaryText, globalStyles.extraStyle]} />
+        <Text content={Labels.onboarding.Without_Location_Access} style={[globalStyles.subHeading, globalStyles.marginBottom16]} />
+        <Text content={Labels.onboarding.We_Use_Your_Location} style={[globalStyles.header2, globalStyles.marginBottom11]} />
+        {renderPoints(Labels.onboarding.Find_Games_Near, <Singles />)}
+        {renderPoints(Labels.onboarding.Find_Courts_Near, <Map />)}
+        {renderPoints(Labels.onboarding.Find_Groups_Chats_Near, <Chat />)}
       </View>
       <OnboardingFooter
         backTitle={Buttons.MAY_BE_LATER}

@@ -45,7 +45,7 @@ export const allowLocationAccess = () => {
   },
   ()=>{
     storeData(Keys.LOCATION_PERMISSION, isPermissionGranted);
-    Alert.alert(Onboarding.Location_Permission, Onboarding.Location_Permission_Message,[
+    Alert.alert(Labels.onboarding.Location_Permission, Labels.onboarding.Location_Permission_Message,[
       {
         text: Buttons.CANCEL,
         style: 'cancel',
