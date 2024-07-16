@@ -5,7 +5,7 @@ import {
   ImageBackground as ImageBG
 } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { Alignment, Dimension, Position, windowHeight } from '../../constants/common';
+import { Alignment, Dimension, Position, Spacing, windowHeight } from '../../constants/common';
 import { BG_IMAGE } from '../../assets/images';
 interface ImageBGProps {
   children?: any,
@@ -41,10 +41,10 @@ const styles = StyleSheet.create({
   gradient: {
     flex: Dimension.xxxxSmall2,
     position: Position.absolute,
-    left: 0,
-    right: 0,
-    top: 0,
-    bottom: 0,
+    left: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+    top: Spacing.xxSmall,
+    bottom: Spacing.xxSmall,
   },
 });
 

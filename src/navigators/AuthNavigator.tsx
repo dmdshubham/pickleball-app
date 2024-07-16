@@ -35,7 +35,7 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
     </AuthStack.Navigator>
   );
-}
+};
 
 export default AuthNavigator;
 

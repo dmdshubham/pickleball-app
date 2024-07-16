@@ -9,13 +9,13 @@ const RootStack = createStackNavigator();
 
 const RootNavigator = () => {
   const [user, setUser] = useState(null);
-//   useEffect(() => {
-//     const checkLoginState = async () => {
-//       const userToken = await AsyncStorage.getItem('userToken');
-//       setUser(userToken);
-//     };
-//     checkLoginState();
-//   }, []);
+  //   useEffect(() => {
+  //     const checkLoginState = async () => {
+  //       const userToken = await AsyncStorage.getItem('userToken');
+  //       setUser(userToken);
+  //     };
+  //     checkLoginState();
+  //   }, []);
   return (
     <NavigationContainer>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>

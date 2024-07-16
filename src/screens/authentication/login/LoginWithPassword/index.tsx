@@ -14,7 +14,7 @@ import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { isPasswordValid, openPickleballWebsite } from '../../../../utils/authUtils';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
-import { styles } from './styles'
+import { styles } from './styles';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
