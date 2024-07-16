@@ -1,20 +1,21 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import ImageBackground from '../../../components/ImageBackground';
-import Input from '../../../components/TextInput';
-import Button from '../../../components/Button';
-import Text from '../../../components/Text';
-import globalStyles from '../../../styles/globalStyles';
+import { View } from 'react-native';
+import ImageBackground from '../../../../components/ImageBackground';
+import Input from '../../../../components/TextInput';
+import Button from '../../../../components/Button';
+import Text from '../../../../components/Text';
+import globalStyles from '../../../../styles/globalStyles';
 import { useNavigation } from '@react-navigation/native';
-import { RootStackParamList } from '../../../types/navigationTypes';
+import { RootStackParamList } from '../../../../types/navigationTypes';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { LOGIN_IN, SIGNUP_SUCCESS } from '../../../constants/screens';
-import { Buttons, Labels, Placeholders } from '../../../constants/labels';
-import { IconsLibrary } from '../../../components/Icon/iconsLibrary';
-import TextWrapper from '../../../components/TextWrapper';
-import { Alignment, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
-import { openPickleballWebsite } from '../../../utils/authUtils';
-import PasswordStrengthMeter from './components/PasswordStrengthMeter';
+import { LOGIN_IN, SIGNUP_SUCCESS } from '../../../../constants/screens';
+import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
+import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
+import TextWrapper from '../../../../components/TextWrapper';
+import { Color, FontSizes, Fonts } from '../../../../constants/common';
+import { openPickleballWebsite } from '../../../../utils/authUtils';
+import PasswordStrengthMeter from '../components/PasswordStrengthMeter';
+import { styles } from './styles'
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -87,18 +88,3 @@ const SignupPassword = () => {
 };
 
 export default SignupPassword;
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: Spacing.xSmall1,
-    padding: Spacing.large3,
-    justifyContent: Alignment.flex_end,
-  },
-  footer: {
-    marginTop: Spacing.large3,
-    alignItems: Alignment.center
-  },
-  spaceStyle: {
-    marginTop: Spacing.medium4,
-    marginBottom: 0
-  }
-});

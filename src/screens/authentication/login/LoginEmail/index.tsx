@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import ImageBackground from '../../../components/ImageBackground';
-import Input from '../../../components/TextInput';
-import Button from '../../../components/Button';
-import globalStyles from '../../../styles/globalStyles';
-import Text from '../../../components/Text';
+import { View } from 'react-native';
+import ImageBackground from '../../../../components/ImageBackground';
+import Input from '../../../../components/TextInput';
+import Button from '../../../../components/Button';
+import globalStyles from '../../../../styles/globalStyles';
+import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
-// import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
+import { ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../../types/navigationTypes';
-import { LOGIN_WITH_PASSWORD, SIGNUP_EMAIL } from '../../../constants/screens';
-import TextWrapper from '../../../components/TextWrapper';
-import { Buttons, Labels, Placeholders } from '../../../constants/labels';
-import { isEmailValid, openPickleballWebsite } from '../../../utils/authUtils';
+import { RootStackParamList } from '../../../../types/navigationTypes';
+import { LOGIN_WITH_PASSWORD, SIGNUP_EMAIL } from '../../../../constants/screens';
+import TextWrapper from '../../../../components/TextWrapper';
+import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
+import { isEmailValid, openPickleballWebsite } from '../../../../utils/authUtils';
+import { styles } from './styles'
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -90,20 +90,6 @@ const Login = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: Spacing.xSmall1,
-    padding: Spacing.large3,
-    justifyContent: Alignment.flex_end,
-  },
-  footer: {
-    marginTop: Spacing.large3,
-    alignItems: Alignment.center
-  },
-  spaceStyle: {
-    marginTop: Spacing.medium4,
-    marginBottom: 0
-  }
-});
+
 
 export default Login;

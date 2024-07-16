@@ -1,19 +1,20 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import ImageBackground from '../../../components/ImageBackground';
-import Button from '../../../components/Button';
-import globalStyles from '../../../styles/globalStyles';
-import Text from '../../../components/Text';
+import { View } from 'react-native';
+import ImageBackground from '../../../../components/ImageBackground';
+import Button from '../../../../components/Button';
+import globalStyles from '../../../../styles/globalStyles';
+import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
+import { ButtonRole, Color } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../../types/navigationTypes';
-import { STEP_ONE } from '../../../constants/screens';
-import TextWrapper from '../../../components/TextWrapper';
-import { Buttons, Labels } from '../../../constants/labels';
-import { allowLocationAccess, openPickleballWebsite, requestPermission, retrieveData } from '../../../utils/authUtils';
-import ModalView from '../../../components/ModalView';
-import LocationModal from '../../../components/LocationModal';
+import { RootStackParamList } from '../../../../types/navigationTypes';
+import { STEP_ONE } from '../../../../constants/screens';
+import TextWrapper from '../../../../components/TextWrapper';
+import { Buttons, Labels } from '../../../../constants/labels';
+import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../../utils/authUtils';
+import ModalView from '../../../../components/ModalView';
+import LocationModal from '../../../../components/LocationModal';
+import { styles } from './styles'
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -94,32 +95,5 @@ const LoginSuccess = () => {
     </ImageBackground>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: Spacing.xSmall1,
-    padding: Spacing.large3,
-    justifyContent: Alignment.flex_end,
-  },
-  footer: {
-    marginTop: Spacing.large3,
-    alignItems: Alignment.center,
-  },
-  spaceStyle: {
-    marginTop: Spacing.large3,
-    marginBottom: 0
-  },
-  contentSpace: {
-    marginTop: Spacing.small4,
-    marginBottom: 0
-  },
-  doThisLater: {
-    fontFamily: Fonts.workSans,
-    fontSize: FontSizes.fontMedium3,
-    fontWeight: FontWeight.medium,
-    color: Color.arcticLime
-  },
- 
-});
 
 export default LoginSuccess;

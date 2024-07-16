@@ -1,17 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import ImageBackground from '../../../components/ImageBackground';
-import Button from '../../../components/Button';
-import globalStyles from '../../../styles/globalStyles';
-import Text from '../../../components/Text';
-import { ButtonRole, Color, FontSizes, FontWeight, Fonts, Keys } from '../../../constants/common';
-import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../utils/authUtils';
-import { Buttons, Labels, Onboarding } from '../../../constants/labels';
-import TextWrapper from '../../../components/TextWrapper';
+import ImageBackground from '../../../../components/ImageBackground';
+import Button from '../../../../components/Button';
+import globalStyles from '../../../../styles/globalStyles';
+import Text from '../../../../components/Text';
+import { ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../../constants/common';
+import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../../utils/authUtils';
+import { Buttons, Labels } from '../../../../constants/labels';
+import TextWrapper from '../../../../components/TextWrapper';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { STEP_ONE } from '../../../constants/screens';
-import ModalView from '../../../components/ModalView';
-import LocationModal from '../../../components/LocationModal';
+import { STEP_ONE } from '../../../../constants/screens';
+import ModalView from '../../../../components/ModalView';
+import LocationModal from '../../../../components/LocationModal';
 
 const SignupSuccess = () => {
   const [isLocationPermissionGranted,setLocationPermissionGranted] = useState('no');
