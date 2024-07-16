@@ -1,19 +1,20 @@
 import React, { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import ImageBackground from '../../../components/ImageBackground';
-import Input from '../../../components/TextInput';
-import Button from '../../../components/Button';
-import globalStyles from '../../../styles/globalStyles';
-import Text from '../../../components/Text';
+import { View } from 'react-native';
+import ImageBackground from '../../../../components/ImageBackground';
+import Input from '../../../../components/TextInput';
+import Button from '../../../../components/Button';
+import globalStyles from '../../../../styles/globalStyles';
+import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
+import { ButtonRole, Color, FontSizes, Fonts } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../../types/navigationTypes';
-import { LOGIN_SUCCESS, SIGNUP_EMAIL } from '../../../constants/screens';
-import TextWrapper from '../../../components/TextWrapper';
-import { Buttons, Labels, Placeholders } from '../../../constants/labels';
-import { isPasswordValid, openPickleballWebsite } from '../../../utils/authUtils';
-import { IconsLibrary } from '../../../components/Icon/iconsLibrary';
+import { RootStackParamList } from '../../../../types/navigationTypes';
+import { LOGIN_SUCCESS, SIGNUP_EMAIL } from '../../../../constants/screens';
+import TextWrapper from '../../../../components/TextWrapper';
+import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
+import { isPasswordValid, openPickleballWebsite } from '../../../../utils/authUtils';
+import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
+import { styles } from './styles'
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -76,25 +77,5 @@ const LoginWithPassword = () => {
     </ImageBackground>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flexGrow: Spacing.xSmall1,
-    padding: Spacing.large3,
-    justifyContent: Alignment.flex_end,
-  },
-  footer: {
-    marginTop: Spacing.large3,
-    alignItems: Alignment.center,
-  },
-  spaceStyle: {
-    marginTop: Spacing.large3,
-    marginBottom: 0
-  },
-  contentSpace: {
-    marginTop: Spacing.small4,
-    marginBottom: 0
-  }
-});
 
 export default LoginWithPassword;

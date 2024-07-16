@@ -1,16 +1,16 @@
 import React from 'react';
 import { View } from 'react-native';
-import ImageBackground from '../../../components/ImageBackground';
-import Button from '../../../components/Button';
-import globalStyles from '../../../styles/globalStyles';
-import Text from '../../../components/Text';
+import ImageBackground from '../../../../components/ImageBackground';
+import Button from '../../../../components/Button';
+import globalStyles from '../../../../styles/globalStyles';
+import Text from '../../../../components/Text';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../constants/common';
-import TextWrapper from '../../../components/TextWrapper';
-import { Buttons, Labels } from '../../../constants/labels';
-import { SIGNUP_PASSWORD } from '../../../constants/screens';
-import { baseTextStyle } from '../../../components/Footer';
-import { openPickleballWebsite } from '../../../utils/authUtils';
+import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../../constants/common';
+import TextWrapper from '../../../../components/TextWrapper';
+import { Buttons, Labels } from '../../../../constants/labels';
+import { SIGNUP_PASSWORD } from '../../../../constants/screens';
+import { baseTextStyle } from '../../../../components/Footer';
+import { openPickleballWebsite } from '../../../../utils/authUtils';
 
 const SignupAccountExist = () => {
   const navigation = useNavigation();

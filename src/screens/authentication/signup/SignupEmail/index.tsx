@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import ImageBackground from '../../../components/ImageBackground';
-import Input from '../../../components/TextInput';
-import Button from '../../../components/Button';
-import globalStyles from '../../../styles/globalStyles';
-import Text from '../../../components/Text';
+import ImageBackground from '../../../../components/ImageBackground';
+import Input from '../../../../components/TextInput';
+import Button from '../../../../components/Button';
+import globalStyles from '../../../../styles/globalStyles';
+import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../constants/common';
-import { openPickleballWebsite } from '../../../utils/authUtils';
+import { ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../../constants/common';
+import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../../types/navigationTypes';
-import { SIGNUP_ACCOUNT_EXIST, SIGNUP_PASSWORD } from '../../../constants/screens';
-import TextWrapper from '../../../components/TextWrapper';
-import { Buttons, Labels, Placeholders } from '../../../constants/labels';
-import Footer from '../../../components/Footer';
+import { RootStackParamList } from '../../../../types/navigationTypes';
+import { SIGNUP_ACCOUNT_EXIST, SIGNUP_PASSWORD } from '../../../../constants/screens';
+import TextWrapper from '../../../../components/TextWrapper';
+import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
+import Footer from '../../../../components/Footer';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
