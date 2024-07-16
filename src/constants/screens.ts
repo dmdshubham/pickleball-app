@@ -13,4 +13,5 @@ export const STEP_FOUR = 'StepFour';
 export const AUTH_NAVIGATION= 'AuthNavigation'
 export const ONBOARDING_NAVIGATION= 'OnboardingNavigation'
 export const HOME_FEED = 'HomeFeed';
+export const FINAL_SUCCESS = 'FinalSuccess';
 

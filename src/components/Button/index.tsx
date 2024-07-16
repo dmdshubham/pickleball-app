@@ -34,6 +34,7 @@ interface ButtonProps {
     width?: string;
     image?: string;
     sideImageComponent?: ReactNode;
+    rightImageComponent?: ReactNode;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -57,7 +58,8 @@ const Button: React.FC<ButtonProps> = ({
   color,
   width,
   image,
-  sideImageComponent
+  sideImageComponent,
+  rightImageComponent
 }) => {
   const onPressButton = (event: any) => onPress && onPress();
   return (
@@ -73,6 +75,7 @@ const Button: React.FC<ButtonProps> = ({
       <Text style={[{color: color, }, role && getTextStyle(role)]}>
         {title}
       </Text>
+      {rightImageComponent ? rightImageComponent : null}
     </Pressable>
   );
 };

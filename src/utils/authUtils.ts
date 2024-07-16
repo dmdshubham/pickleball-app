@@ -1,6 +1,6 @@
 import { Alert, Linking } from 'react-native';
 import Geolocation from '@react-native-community/geolocation';
-import { Buttons, Onboarding, Pickleball_Url } from '../constants/labels';
+import { Buttons, Pickleball_Url } from '../constants/labels';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Keys } from '../constants/common';
 

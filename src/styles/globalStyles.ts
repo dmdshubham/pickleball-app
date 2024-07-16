@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, FlexDirection, FontSizes, FontWeight, Fonts, Percentages, Spacing } from '../constants/common';
+import { Alignment, Color, FontSizes, FontWeight, Fonts, Spacing } from '../constants/common';
 import { isAndroid } from '../constants/platform';
 
 const globalStyles = StyleSheet.create({
@@ -62,37 +62,6 @@ const globalStyles = StyleSheet.create({
   },
   marfinLeft8: {
     marginLeft: Spacing.small4
-  },
-  centeredView: {
-    flex: 1,
-    justifyContent: Alignment.flex_end,
-    alignItems: Alignment.center,
-    opacity: 0.85,
-    backgroundColor: Color.dimGray,
-  },
-  modalView: {
-    width: Percentages.hundred,
-    backgroundColor: Color.black,
-    borderTopStartRadius: Spacing.large3,
-    borderTopEndRadius: Spacing.large3,
-    padding: Spacing.large3,
-    shadowColor: Color.black,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-    paddingBottom: 80
-  },
-  extraStyle: {
-    marginBottom: Spacing.medium4,
-    width: Percentages.percent80
-  },
-  points: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center
   }
 });
 

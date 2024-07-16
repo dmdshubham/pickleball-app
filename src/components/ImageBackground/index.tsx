@@ -9,10 +9,11 @@ import { Alignment, Dimension, Position, windowHeight } from '../../constants/co
 import { BG_IMAGE } from '../../assets/images';
 interface ImageBGProps {
   children?: any,
-  image?: string
+  image?: string,
+  shadow?: string
 }
 
-const ImageBackground = ({ children, image }: ImageBGProps) => {
+const ImageBackground = ({ children, image, shadow = '1' }: ImageBGProps) => {
   return (
     <View style={styles.container}>
       <ImageBG
@@ -20,7 +21,7 @@ const ImageBackground = ({ children, image }: ImageBGProps) => {
         style={styles.image}
       >
         <LinearGradient
-          colors={['rgba(0,0,0,0)', 'rgba(0,0,0,1)']}
+          colors={['rgba(0,0,0,0)', `rgba(0,0,0,${shadow})`]}
           style={styles.gradient}
         />
         {children}
