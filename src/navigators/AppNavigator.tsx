@@ -6,9 +6,9 @@ import { HOME_FEED } from '@constants/screens';
 const AppStack = createStackNavigator();
 
 const AppNavigator = () => (
- <AppStack.Navigator>
-   <AppStack.Screen name={HOME_FEED} component={HomeFeed} />
- </AppStack.Navigator>
+  <AppStack.Navigator>
+    <AppStack.Screen name={HOME_FEED} component={HomeFeed} />
+  </AppStack.Navigator>
 );
 
 export default AppNavigator;
