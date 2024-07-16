@@ -1,8 +1,13 @@
-import * as React from 'react';
-import AppNavigation from './src/navigators/appNavigation';
+import React from 'react';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import RootNavigator from './src/navigators/RootNavigator';
 
-export default function App() {
+const App = () => {
   return (
-    <AppNavigation />
+    <SafeAreaProvider>
+      <RootNavigator />
+    </SafeAreaProvider>
   );
-}
+};
+
+export default App;

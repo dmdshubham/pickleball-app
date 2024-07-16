@@ -10,3 +10,7 @@ export const STEP_ONE = 'StepOne';
 export const STEP_TWO = 'StepTwo';
 export const STEP_THREE = 'StepThree';
 export const STEP_FOUR = 'StepFour';
+export const AUTH_NAVIGATION= 'AuthNavigation'
+export const ONBOARDING_NAVIGATION= 'OnboardingNavigation'
+export const HOME_FEED = 'HomeFeed';
+
