@@ -114,9 +114,9 @@ export const Labels = {
   },
   exploreScreen:{
     NearBy: 'Find nearby',
-    Games : 'Games',
-    Courts : 'Courts',
-    Friends : 'Friends',
+    Games: 'Games',
+    Courts: 'Courts',
+    Friends: 'Friends',
     GamesNearBy: '15 games nearby'
   }
     
