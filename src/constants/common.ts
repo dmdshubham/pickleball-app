@@ -123,11 +123,8 @@ export enum Spacing {
     xxxLarge2 = 46,
     xxxLarge3 = 48,
     xxxLarge4 = 50,
-<<<<<<< HEAD
-    xxxLarge5 = 56
-=======
-    xxxxLarge2 = 60,
->>>>>>> f2fe83b116208359863206436818d3a6f92751b4
+    xxxLarge5 = 56,
+    xxxxLarge2 = 60
 }
 
 // Width, Height, Length

@@ -107,22 +107,19 @@ export const Labels = {
     Find_Groups_Chats_Near: 'Find groups & chats near you',
     Location_Permission: 'Location Permission',
     Location_Permission_Message: 'Location will be required further, please allow location for your app from settings',
-<<<<<<< HEAD
-  },
-  exploreScreen:{
-    nearBy:"Find nearby",
-    games : 'Games',
-    courts : "Courts",
-    friends : "Friends",
-    gamesNearBy:"15 games nearby"
-  }
-=======
     You_All_Set: 'You’re all set!',
     Now_You_Can: 'Now you can:',
     Step_six_set_radius: 'Set your travel radius',
     miles: 'miles'
   },
->>>>>>> f2fe83b116208359863206436818d3a6f92751b4
+  exploreScreen:{
+    NearBy: 'Find nearby',
+    Games : 'Games',
+    Courts : 'Courts',
+    Friends : 'Friends',
+    GamesNearBy: '15 games nearby'
+  }
+    
 };
 
 export const Pickleball_Url = 'https://pickleball.com';
