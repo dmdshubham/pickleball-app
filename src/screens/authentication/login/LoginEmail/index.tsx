@@ -13,7 +13,7 @@ import { LOGIN_WITH_PASSWORD, SIGNUP_EMAIL } from '../../../../constants/screens
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { isEmailValid, openPickleballWebsite } from '../../../../utils/authUtils';
-import { styles } from './styles'
+import { styles } from './styles';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -89,7 +89,5 @@ const Login = () => {
     </ImageBackground>
   );
 };
-
-
 
 export default Login;

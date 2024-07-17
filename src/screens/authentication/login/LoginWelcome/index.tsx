@@ -13,7 +13,7 @@ import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { BG_LOGIN, PICKLEBALL_GO, PICKLEBALL_ICON, PICKLEBALL_LOGO } from '../../../../assets/images';
-import { styles } from './styles'
+import { styles } from './styles';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 

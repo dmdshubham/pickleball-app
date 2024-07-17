@@ -8,6 +8,9 @@ import Upload from './upload';
 import Chat from './chat';
 import Singles from './singles';
 import Map from './map';
+import PlusBlack from './plusBlack';
+import PlusWhite from './plusWhite';
+import ArrowRight from './arrowRight';
 export {
   ProfileEdit,
   Camera,
@@ -16,7 +19,10 @@ export {
   Upload,
   Map,
   Chat,
-  Singles
+  Singles,
+  PlusBlack,
+  PlusWhite,
+  ArrowRight,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
@@ -24,3 +30,4 @@ export const BG_LOGIN = require('./bgLogin.png');
 export const PICKLEBALL_GO = require('./pickleballGo.png');
 export const PICKLEBALL_ICON = require('./pickleballIcon.png');
 export const PICKLEBALL_LOGO = require('./pickleballLogo.png');
+export const BG_SUCCESS_IMAGE = require('./bgSuccessImage.jpg');

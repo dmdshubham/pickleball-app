@@ -120,7 +120,8 @@ export enum Spacing {
     xxxxLarge1 = 44,
     xxxLarge2 = 46,
     xxxLarge3 = 48,
-    xxxLarge4 = 50
+    xxxLarge4 = 50,
+    xxxxLarge2 = 60,
 }
 
 // Width, Height, Length
@@ -233,7 +234,8 @@ export enum ButtonRole {
     default = 'default',
     transparentContainer = 'transparentContainer',
     transparentContainerActive = 'transparentContainerActive',
-    transparentContainerYellow = 'transparentContainerYellow'
+    transparentContainerYellow = 'transparentContainerYellow',
+    transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon'
 }
 
 export enum ButtonSubType {
@@ -286,6 +288,7 @@ export enum Percentages {
     percent65 = '65%',
     percent70 = '70%',
     percent80 = '80%',
+    percent85 = '85%'
 }
 
 export enum Keys {

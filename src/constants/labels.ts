@@ -21,7 +21,10 @@ export const Buttons = {
   DRILLS: 'Drills',
   MAY_BE_LATER: 'Maybe later',
   ALLOW: 'Allow',
-  OK: 'Ok'
+  OK: 'Ok',
+  NEW_GROUP: 'New group',
+  NEW_GAME: 'New game',
+  EXPLORE_APP: 'Explore the app'
 };
 
 export const Placeholders = {
@@ -104,9 +107,11 @@ export const Labels = {
     Find_Groups_Chats_Near: 'Find groups & chats near you',
     Location_Permission: 'Location Permission',
     Location_Permission_Message: 'Location will be required further, please allow location for your app from settings',
+    You_All_Set: 'You’re all set!',
+    Now_You_Can: 'Now you can:',
     Step_six_set_radius: 'Set your travel radius',
     miles: 'miles'
-  }
+  },
 };
 
 export const Pickleball_Url = 'https://pickleball.com';

@@ -14,7 +14,7 @@ import { Buttons, Labels } from '../../../../constants/labels';
 import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../../utils/authUtils';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
-import { styles } from './styles'
+import { styles } from './styles';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
