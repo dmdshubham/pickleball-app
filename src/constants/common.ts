@@ -51,7 +51,9 @@ export enum Color {
     transparent = 'transparent',
     yellow = '#ffdb4d',
     green = '#28a745',
-    red = '#ff4d4d'
+    red = '#ff4d4d',
+    tabUnselected ='#959499',
+    tabBackground = "#2B2934"
 }
 
 export enum BorderRadius {

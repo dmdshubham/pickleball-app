@@ -93,7 +93,21 @@ const globalStyles = StyleSheet.create({
   points: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center
-  }
+  },
+  topTabText: {
+    color: Color.white,
+    fontSize: FontSizes.fontLarge2,
+    fontWeight: FontWeight.medium,
+    lineHeight: Spacing.xLarge3,
+    fontFamily: Fonts.workSans
+  },
+  topDisableTabText: {
+    color: Color.aquaMarine1,
+    fontSize: FontSizes.fontLarge2,
+    fontWeight: FontWeight.medium,
+    lineHeight: Spacing.xLarge3,
+    fontFamily: Fonts.workSans
+  },
 });
 
 export default globalStyles;

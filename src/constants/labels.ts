@@ -104,6 +104,12 @@ export const Labels = {
     Find_Groups_Chats_Near: 'Find groups & chats near you',
     Location_Permission: 'Location Permission',
     Location_Permission_Message: 'Location will be required further, please allow location for your app from settings',
+  },
+  exploreScreen:{
+    nearBy:"Find nearby",
+    games : 'Games',
+    courts : "Courts",
+    friends : "Friends"
   }
 };
 

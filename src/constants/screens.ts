@@ -13,4 +13,9 @@ export const STEP_FOUR = 'StepFour';
 export const AUTH_NAVIGATION= 'AuthNavigation'
 export const ONBOARDING_NAVIGATION= 'OnboardingNavigation'
 export const HOME_FEED = 'HomeFeed';
+export const BOTTOM_TAB = "AppNavigator"
+export const GAME_FEED = "Game"
+export const CENTER_FEED = "Center"
+export const MESSAGE_FEED = "Message"
+export const CALENDAR_FEED = "Calendar"
 
