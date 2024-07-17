@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { View, Text as RNText } from 'react-native';
+import { View } from 'react-native';
 import TabHeader from '../../../components/TabHeader';
 import { Labels } from '../../../constants/labels';
 import { styles } from './styles'
 import globalStyles from '@styles/globalStyles';
+import Text from '../../../components/Text';
+import { FontSizes, FontWeight, Fonts, IconSize, Position, Spacing } from '../../../constants/common';
 
 const GameFeed = () => {
   const [tabName, setTab] = useState(Labels.exploreScreen.games)
@@ -17,10 +19,14 @@ const GameFeed = () => {
         selectedTitle={tabName} tabSelectedItem={tabItemPress}
         tabHeaders={[Labels.exploreScreen.games, Labels.exploreScreen.courts, Labels.exploreScreen.friends]}>
       </TabHeader>
-
-      <RNText style={[{ marginTop: 20 }, globalStyles.header2]}>15 games nearby</RNText>
+      <Text
+          content={Labels.exploreScreen.gamesNearBy}
+          fontFamily={Fonts.workSans}
+          fontSize={FontSizes.fontLarge2}
+          fontWeight={FontWeight.medium}
+          style={[styles.gamesNearByTitleStyle, globalStyles.header2]}
+        />
     </View>
   );
 };
-
 export default GameFeed;

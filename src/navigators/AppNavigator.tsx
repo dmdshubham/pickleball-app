@@ -6,10 +6,7 @@ import  TabNavigator from '../navigators/TabNavigator';
 const AppStack = createStackNavigator();
 
 const AppNavigator = () => (
-    //  <AppStack.Navigator>
-       <TabNavigator />
-    //  </AppStack.Navigator>
-   
+       <TabNavigator />   
 );
 
 export default AppNavigator;

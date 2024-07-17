@@ -122,7 +122,8 @@ export enum Spacing {
     xxxxLarge1 = 44,
     xxxLarge2 = 46,
     xxxLarge3 = 48,
-    xxxLarge4 = 50
+    xxxLarge4 = 50,
+    xxxLarge5 = 56
 }
 
 // Width, Height, Length
@@ -247,7 +248,10 @@ export enum Position {
     relative = 'relative',
     absolute = 'absolute'
 }
-
+export enum ResizeMode {
+    conver = 'cover',
+    contain = "contain"
+}
 export enum Fonts {
     workSans = 'WorkSans-Regular',
     sfPro = 'SFPro-Regular'

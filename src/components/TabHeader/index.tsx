@@ -2,7 +2,7 @@ import Text from '../Text';
 import { View, FlatList, TouchableOpacity } from 'react-native';
 import TextWrapper from '../TextWrapper';
 import globalStyles from '../../styles/globalStyles';
-import { Color} from '../../constants/common';
+import { styles } from './style';
 
 interface TabHeaderPorps {
   heading?: string,
@@ -17,11 +17,11 @@ const TabHeader = ({ heading, selectedTitle, tabHeaders, tabSelectedItem }: TabH
       if (tabSelectedItem) { tabSelectedItem(item); }
     };
     return (
-      <TouchableOpacity onPress={() => tabItemPress(item)} style={{ marginRight: 24 }}>
+      <TouchableOpacity onPress={() => tabItemPress(item)} style={styles.topTabItemStyle}>
         <Text
           style={[selectedTitle === item ? globalStyles.topTabText : globalStyles.topDisableTabText]}
           content={item} />
-        <View style={{ height: selectedTitle === item ? 3 : 0, backgroundColor: Color.white, marginTop: 10 }}></View>
+        <View style={[{ height: selectedTitle === item ? 3 : 0, }, styles.titleViewStyle]}></View>
       </TouchableOpacity>
     );
   };
@@ -30,7 +30,7 @@ const TabHeader = ({ heading, selectedTitle, tabHeaders, tabSelectedItem }: TabH
     <View>
       <TextWrapper>
         <Text
-          style={[{ marginTop: 24 }, globalStyles.primaryText]}
+          style={[styles.mainTopBarItemStyle, globalStyles.primaryText]}
           content={heading} />
 
       </TextWrapper>

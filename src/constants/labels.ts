@@ -109,7 +109,8 @@ export const Labels = {
     nearBy:"Find nearby",
     games : 'Games',
     courts : "Courts",
-    friends : "Friends"
+    friends : "Friends",
+    gamesNearBy:"15 games nearby"
   }
 };
 

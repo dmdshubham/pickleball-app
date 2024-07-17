@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { Spacing, Alignment, Fonts, FontSizes, Color, FlexDirection, Percentages } from '../../../constants/common';
+import { Spacing, Color, } from '../../../constants/common';
 
 export const styles = StyleSheet.create({
     container: {
@@ -7,5 +7,8 @@ export const styles = StyleSheet.create({
       backgroundColor:Color.black,
       flexGrow:1
     },
+    gamesNearByTitleStyle:{
+      marginTop: Spacing.large2
+    }
    
   });

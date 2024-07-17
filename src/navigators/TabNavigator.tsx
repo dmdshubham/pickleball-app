@@ -1,12 +1,12 @@
 import React from 'react';
-import { Image, StyleSheet, TouchableOpacity, View } from "react-native";
+import { Image, View } from "react-native";
 import HomeFeed from '../screens/home/HomeFeed';
 import { HOME_FEED, GAME_FEED, CENTER_FEED, MESSAGE_FEED, CALENDAR_FEED } from '@constants/screens';
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import GameFeed from "../screens/ExplorerFeed/GameFeed";
 import { CALENDARBOTTOM, CENTERBOTTOM, HOMEBOTTOM, MAPBOTTOM, MESSAGEBOTTOM } from '../assets/images';
-import { Color } from '../constants/common';
-
+import { Color, ResizeMode } from '../constants/common';
+import { styles } from './TabNavigatorStyle';
 const Tab = createBottomTabNavigator()
 
 const TabNavigator = () => (
@@ -22,11 +22,10 @@ const TabNavigator = () => (
             tabBarIcon: ({ focused }) => (
                 <View style={styles.dotViewStyle}>
                     <Image
-                        resizeMode='contain'
+                        resizeMode={ResizeMode.contain}
                         style={[{ tintColor: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]}
-                        source={HOMEBOTTOM
-                        } />
-                    <View style={{ backgroundColor: focused ? Color.arcticLime : Color.transparent, height: 6, width: 6, borderRadius: 3, marginTop: 10 }}></View>
+                        source={HOMEBOTTOM} />
+                    <View style={[{ backgroundColor: focused ? Color.arcticLime : Color.transparent }, styles.roundedViewStyle]}></View>
                 </View>
             ),
             tabBarLabel: "",
@@ -37,11 +36,11 @@ const TabNavigator = () => (
             tabBarIcon: ({ focused }) => (
                 <View style={styles.dotViewStyle}>
                     <Image
-                        resizeMode='contain'
+                        resizeMode={ResizeMode.contain}
                         style={[{ tintColor: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]}
                         source={MAPBOTTOM
                         } />
-                    <View style={{ backgroundColor: focused ? Color.arcticLime : Color.transparent, height: 6, width: 6, borderRadius: 3, marginTop: 10 }}></View>
+                    <View style={[{ backgroundColor: focused ? Color.arcticLime : Color.transparent }, styles.roundedViewStyle]}></View>
                 </View>
             ),
             tabBarLabel: "",
@@ -56,11 +55,10 @@ const TabNavigator = () => (
                 <View style={styles.centerTabStyle}>
                     <View style={styles.dotViewStyle}>
                         <Image
-                            resizeMode='contain'
+                            resizeMode={ResizeMode.contain}
                             style={[{ tintColor: focused ? Color.white : Color.tabUnselected }, styles.centerTab]}
                             source={CENTERBOTTOM
                             } />
-                        {/* <View style={{ backgroundColor: focused ? Color.arcticLime : Color.transparent, height: 6, width: 6, borderRadius: 3, marginTop: 10 }}></View> */}
                     </View>
                 </View>
             ),
@@ -71,11 +69,11 @@ const TabNavigator = () => (
             tabBarIcon: ({ focused }) => (
                 <View style={styles.dotViewStyle}>
                     <Image
-                        resizeMode='contain'
+                        resizeMode={ResizeMode.contain}
                         style={[{ tintColor: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]}
                         source={MESSAGEBOTTOM
                         } />
-                    <View style={{ backgroundColor: focused ? Color.arcticLime : Color.transparent, height: 6, width: 6, borderRadius: 3, marginTop: 10 }}></View>
+                    <View style={[{ backgroundColor: focused ? Color.arcticLime : Color.transparent }, styles.roundedViewStyle]}></View>
                 </View>
             ),
             tabBarLabel: "",
@@ -85,11 +83,11 @@ const TabNavigator = () => (
             tabBarIcon: ({ focused }) => (
                 <View style={styles.dotViewStyle}>
                     <Image
-                        resizeMode='contain'
+                        resizeMode={ResizeMode.contain}
                         style={[{ tintColor: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]}
                         source={CALENDARBOTTOM
                         } />
-                    <View style={{ backgroundColor: focused ? Color.arcticLime : Color.transparent, height: 6, width: 6, borderRadius: 3, marginTop: 10 }}></View>
+                    <View style={[{ backgroundColor: focused ? Color.arcticLime : Color.transparent }, styles.roundedViewStyle]}></View>
                 </View>
             ),
             tabBarLabel: "",
@@ -97,25 +95,5 @@ const TabNavigator = () => (
         }}></Tab.Screen>
     </Tab.Navigator>
 );
-const styles = StyleSheet.create({
-    bottomTabIcon: {
-        alignSelf: 'center',
-        height: 29,
-        width: 29,
-        marginTop: 35
-    },
-    centerTab: {
-        alignSelf: 'center',
-        height: 29,
-        width: 29,
-        marginTop: 15,
-        tintColor: Color.black
-    },
-    dotViewStyle: {
-        justifyContent: 'center', alignItems: 'center'
-    },
-    centerTabStyle:{
-        width: 56, height: 56, borderRadius: 28, backgroundColor: Color.arcticLime 
-    }
-})
+
 export default TabNavigator;
