@@ -123,7 +123,11 @@ export enum Spacing {
     xxxLarge2 = 46,
     xxxLarge3 = 48,
     xxxLarge4 = 50,
+<<<<<<< HEAD
     xxxLarge5 = 56
+=======
+    xxxxLarge2 = 60,
+>>>>>>> f2fe83b116208359863206436818d3a6f92751b4
 }
 
 // Width, Height, Length
@@ -236,7 +240,8 @@ export enum ButtonRole {
     default = 'default',
     transparentContainer = 'transparentContainer',
     transparentContainerActive = 'transparentContainerActive',
-    transparentContainerYellow = 'transparentContainerYellow'
+    transparentContainerYellow = 'transparentContainerYellow',
+    transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon'
 }
 
 export enum ButtonSubType {
@@ -258,7 +263,8 @@ export enum Fonts {
 }
 
 export enum Height {
-    height50 = 50
+    height50 = 50,
+    height220 = 220
 }
 
 export const windowHeight = Dimensions.get('window').height;
@@ -291,6 +297,7 @@ export enum Percentages {
     percent65 = '65%',
     percent70 = '70%',
     percent80 = '80%',
+    percent85 = '85%'
 }
 
 export enum Keys {

@@ -13,7 +13,12 @@ import StepOne from '../screens/authentication/profile/personalInfo/StepOne/Step
 import StepTwo from '../screens/authentication/profile/personalInfo/StepTwo/StepTwo';
 import StepThree from '../screens/authentication/profile/personalInfo/StepThree/StepThree';
 import StepFour from '../screens/authentication/profile/personalInfo/StepFour/StepFour';
+<<<<<<< HEAD
 import AppNavigator from './AppNavigator';
+=======
+import StepSix from '../screens/authentication/profile/personalInfo/StepSix';
+import FinalSuccess from '@screens/authentication/success/FinalSuccess';
+>>>>>>> f2fe83b116208359863206436818d3a6f92751b4
 
 const AuthStack = createStackNavigator();
 
@@ -32,10 +37,15 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.STEP_TWO} component={StepTwo} />
       <AuthStack.Screen name={screens.STEP_THREE} component={StepThree} />
       <AuthStack.Screen name={screens.STEP_FOUR} component={StepFour} />
+<<<<<<< HEAD
       <AuthStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
+=======
+      <AuthStack.Screen name={screens.STEP_SIX} component={StepSix} />
+      <AuthStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
+>>>>>>> f2fe83b116208359863206436818d3a6f92751b4
     </AuthStack.Navigator>
   );
-}
+};
 
 export default AuthNavigator;
 

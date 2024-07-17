@@ -15,7 +15,7 @@ import TextWrapper from '../../../../components/TextWrapper';
 import { Color, FontSizes, Fonts } from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import PasswordStrengthMeter from '../components/PasswordStrengthMeter';
-import { styles } from './styles'
+import { styles } from './styles';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 

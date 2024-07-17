@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native';
-import { Alignment, BorderRadius, BorderWidth, ButtonRole, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts } from '../../constants/common';
+import { Alignment, BorderRadius, BorderWidth, ButtonRole, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, Spacing } from '../../constants/common';
 
 const baseButtonContainer: ViewStyle = {
   height: Dimension.medium2,
@@ -23,6 +23,7 @@ const getContainerStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.transparentContainer, styles.transparentContainer],
     [ButtonRole.transparentContainerActive, styles.transparentContainerActive],
     [ButtonRole.transparentContainerYellow, styles.transparentContainerYellow],
+    [ButtonRole.transparentContainerYellowWithRightIcon, styles.transparentContainerYellowWithRightIcon],
     
   ]);
   return containerStylesMap.get(role);
@@ -36,7 +37,7 @@ const getTextStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.transparentContainer, styles.transparentText],
     [ButtonRole.transparentContainerActive, styles.transparentText],
     [ButtonRole.transparentContainerYellow, styles.transparentText],
-
+    [ButtonRole.transparentContainerYellowWithRightIcon, styles.transparentText],
   ]);
   return containerStylesMap.get(role);
 };
@@ -75,7 +76,8 @@ const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     fontSize: FontSizes.fontMedium3,
     fontWeight: FontWeight.medium,
-    fontFamily: Fonts.workSans
+    fontFamily: Fonts.workSans,
+    // width: '47%'
   },
   transparentContainerYellow: {
     ...baseButtonContainer,
@@ -83,8 +85,17 @@ const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     fontSize: FontSizes.fontMedium3,
     fontWeight: FontWeight.medium,
-    fontFamily: Fonts.workSans
-
+    fontFamily: Fonts.workSans,
+  },
+  transparentContainerYellowWithRightIcon: {
+    ...baseButtonContainer,
+    borderColor: Color.arcticLime,
+    borderWidth: BorderWidth.small1,
+    fontSize: FontSizes.fontMedium3,
+    fontWeight: FontWeight.medium,
+    fontFamily: Fonts.workSans,
+    justifyContent: Alignment.space_between,
+    paddingHorizontal: Spacing.large2
   },
   transparentText: {
     ...baseTextStyle,
