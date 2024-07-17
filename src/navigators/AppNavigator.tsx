@@ -1,14 +1,12 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import HomeFeed from '../screens/home/HomeFeed';
-import { HOME_FEED } from '@constants/screens';
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import  TabNavigator from '../navigators/TabNavigator';
 
 const AppStack = createStackNavigator();
 
 const AppNavigator = () => (
-  <AppStack.Navigator>
-    <AppStack.Screen name={HOME_FEED} component={HomeFeed} />
-  </AppStack.Navigator>
+       <TabNavigator />   
 );
 
 export default AppNavigator;

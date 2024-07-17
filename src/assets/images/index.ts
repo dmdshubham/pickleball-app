@@ -11,6 +11,11 @@ import Map from './map';
 import PlusBlack from './plusBlack';
 import PlusWhite from './plusWhite';
 import ArrowRight from './arrowRight';
+import PlusBottom from './plusBottom';
+import MessageImg from './message';
+import CalendarImg from './calendar';
+import HomeBottomImg from './home';
+import MapBottomImg from './mapBottom';
 export {
   ProfileEdit,
   Camera,
@@ -23,6 +28,11 @@ export {
   PlusBlack,
   PlusWhite,
   ArrowRight,
+  PlusBottom,
+  MessageImg,
+  CalendarImg,
+  HomeBottomImg,
+  MapBottomImg
 };
 
 export const BG_IMAGE = require('./bgimg.png');

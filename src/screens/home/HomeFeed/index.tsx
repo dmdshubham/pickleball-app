@@ -1,3 +1,4 @@
+import { Color } from '@constants/common';
 import React from 'react';
 import { View, Text, Button, StyleSheet } from 'react-native';
 
@@ -15,6 +16,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor:Color.black
   },
 });
 

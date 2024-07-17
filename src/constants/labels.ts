@@ -112,6 +112,14 @@ export const Labels = {
     Step_six_set_radius: 'Set your travel radius',
     miles: 'miles'
   },
+  exploreScreen:{
+    NearBy: 'Find nearby',
+    Games: 'Games',
+    Courts: 'Courts',
+    Friends: 'Friends',
+    GamesNearBy: '15 games nearby'
+  }
+    
 };
 
 export const Pickleball_Url = 'https://pickleball.com';
