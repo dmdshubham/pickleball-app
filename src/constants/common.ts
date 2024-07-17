@@ -254,7 +254,8 @@ export enum Fonts {
 }
 
 export enum Height {
-    height50 = 50
+    height50 = 50,
+    height220 = 220
 }
 
 export const windowHeight = Dimensions.get('window').height;
