@@ -35,7 +35,7 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.STEP_SIX} component={StepSix} />
     </AuthStack.Navigator>
   );
-}
+};
 
 export default AuthNavigator;
 

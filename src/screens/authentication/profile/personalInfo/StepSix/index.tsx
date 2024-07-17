@@ -5,7 +5,7 @@ import Text from '@components/Text';
 import { Fonts, FontSizes, FontWeight } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import BottomView from '@components/BottomView';
-import { styles } from './styles'
+import { styles } from './styles';
 import { Labels } from '@constants/labels';
 
 const StepSix = () => {
@@ -36,14 +36,13 @@ const StepSix = () => {
           max={100}
           onValueChange={handleSliderChange}
         />
-
        
       </BottomView>
 
       <OnboardingFooter
-          onBackPress={() => { }}
-          onNextPress={() => { }}
-        />
+        onBackPress={() => { }}
+        onNextPress={() => { }}
+      />
 
     </View>
   );

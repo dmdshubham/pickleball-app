@@ -1,7 +1,7 @@
 import { Height } from '@constants/common';
 import React from 'react';
 import { View } from 'react-native';
-import { styles } from './styles'
+import { styles } from './styles';
 
 interface BottomViewProps {
     children?: any,
