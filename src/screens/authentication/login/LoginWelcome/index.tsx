@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { ButtonRole, Color, FontSizes, FontWeight, Fonts, Percentages } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
-import { LOGIN_IN, SIGNUP_EMAIL } from '../../../../constants/screens';
+import { LOGIN_IN, SIGNUP_EMAIL,BOTTOM_TAB } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
@@ -30,7 +30,7 @@ const LoginWelcome = () => {
     navigation.navigate(LOGIN_IN);
   };
   const explorePickleball = () => {
-    //will raise new PR for link screen
+    navigation.replace(BOTTOM_TAB);
   };
 
   const openPickleball = () => openPickleballWebsite();

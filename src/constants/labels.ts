@@ -110,6 +110,8 @@ export const Labels = {
     Location_Permission_Message: 'Location will be required further, please allow location for your app from settings',
     You_All_Set: 'You’re all set!',
     Now_You_Can: 'Now you can:',
+    Step_six_set_radius: 'Set your travel radius',
+    miles: 'miles'
   },
   ratings: {
     Rating_Header: 'What level of Pickleball are you?',
@@ -128,7 +130,14 @@ export const Labels = {
     Advanced: 'Advanced',
     Expert: 'Expert',
     Pro: 'Pro',
-    Novice_Note:'You’re just starting out and have started to understand the basic rules of Pickleball'
-
+    Novice_Note:'You’re just starting out and have started to understand the basic rules of Pickleball',
+  },
+  exploreScreen:{
+    NearBy: 'Find nearby',
+    Games: 'Games',
+    Courts: 'Courts',
+    Friends: 'Friends',
+    GamesNearBy: '15 games nearby'
   }
+    
 };
