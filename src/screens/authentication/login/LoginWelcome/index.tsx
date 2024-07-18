@@ -14,6 +14,7 @@ import { Buttons, Labels } from '../../../../constants/labels';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { BG_LOGIN, PICKLEBALL_GO, PICKLEBALL_ICON, PICKLEBALL_LOGO } from '../../../../assets/images';
 import { styles } from './styles';
+import { Links } from '@constants/links';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -69,7 +70,7 @@ const LoginWelcome = () => {
             style={styles.footerText}
             links={[
               {
-                text: Labels.common.Pickleball_Url,
+                text: Links.Pickleball_Url,
                 onPress: openPickleball,
                 style: styles.hightlightedText,
               },

@@ -132,5 +132,3 @@ export const Labels = {
 
   }
 };
-
-export const Pickleball_Url = 'https://pickleball.com';

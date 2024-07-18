@@ -61,7 +61,7 @@ export const requestPermission = () => {
   return isLocationPermission;
 };
 
-export const onChangeText = (value: string, setValue) => {
+export const onChangeText = (value: string, setValue: { (value: string | undefined): void; }) => {
   const regex = /^\d{0,1}(\.\d{0,1})?$/;
   if (regex.test(value) || value === '') {
     const numericValue = parseFloat(value);

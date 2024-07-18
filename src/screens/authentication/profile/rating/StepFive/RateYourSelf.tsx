@@ -5,7 +5,7 @@ import { Placeholders } from '@constants/labels';
 import { Color, InputMode, Length } from '@constants/common';
 import { onChangeText } from '@utils/authUtils';
 
-const RenderRateYourSelf = (label: string, value: string | undefined, setvalue: { (value: React.SetStateAction<undefined>): void; (value: React.SetStateAction<undefined>): void; (value: React.SetStateAction<undefined>): void; }) => {
+const RenderRateYourSelf = (label: string, value: string | undefined, setvalue: { (value: string | undefined): void }) => {
   return (
     <View style={styles.rateYourSelfContainer}>
       <Text content={label} style={[styles.rateYourSelfHeader, styles.marginVertical12]} />
@@ -16,7 +16,7 @@ const RenderRateYourSelf = (label: string, value: string | undefined, setvalue: 
         inputMode={InputMode.decimal}
         maxLength={Length.length5}
         placeholderTextColor={Color.dimGray}
-        style = {styles.ratingsView}
+        style={styles.ratingsView}
       />
     </View>
   );

@@ -4,6 +4,7 @@ import { Labels } from '../../constants/labels';
 import { openPickleballWebsite } from '../../utils/authUtils';
 import Text from '../Text';
 import { LOGIN_IN, SIGNUP_EMAIL } from '../../constants/screens';
+import { Links } from '@constants/links';
 
 interface FooterProps {
   content: string,
@@ -59,7 +60,7 @@ const Footer = ( { content, navigation }: FooterProps) => {
       style={styles.footerText}
       links={[
         {
-          text: Labels.common.Pickleball_Url,
+          text: Links.Pickleball_Url,
           onPress: openPickleballWebsite,
           style: { color: Color.arcticLime, ...baseTextStyle },
         },

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FlatList } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Text from '../../../../../components/Text';
@@ -13,10 +14,14 @@ import RenderRateYourSelf from './RateYourSelf';
 const StepFive = () => {
   const navigation = useNavigation();
 
-  const [singles, setSingles] = useState();
-  const [skinnySingles, setSkinnySingles] = useState();
-  const [mixedDoubles, setMixedDoubles] = useState();
-
+  const [singles, setSingles] = useState<string | undefined>(undefined);
+  const [skinnySingles, setSkinnySingles] = useState<string | undefined>(undefined);
+  const [mixedDoubles, setMixedDoubles] = useState<string | undefined>(undefined);
+  const rateYourSelfData = [
+    { label: Labels.ratings.Singles, ratingStateVal: singles, setStateVal: setSingles },
+    { label: Labels.ratings.Skinny_Singles, ratingStateVal: skinnySingles, setStateVal: setSkinnySingles },
+    { label: Labels.ratings.Mixed_Doubles, ratingStateVal: mixedDoubles, setStateVal: setMixedDoubles }
+  ];
   const redirectToNextScreen = () => {
     //navigation code will be added in upcoming PR
   };
@@ -29,9 +34,11 @@ const StepFive = () => {
       </TextWrapper>
       <Text content={Labels.ratings.Rate_Yourself} style={[styles.rateYourSelfHeader, styles.marginBottom8]} />
       <Text content={Labels.ratings.Rate_Yourself_Sub_Heading}  style={[globalStyles.secondaryText, styles.marginBottom12]} />
-      {RenderRateYourSelf(Labels.ratings.Singles, singles, setSingles)}
-      {RenderRateYourSelf(Labels.ratings.Skinny_Singles, skinnySingles, setSkinnySingles)}
-      {RenderRateYourSelf(Labels.ratings.Mixed_Doubles, mixedDoubles, setMixedDoubles)}
+      <FlatList
+        data={rateYourSelfData}
+        renderItem={({ item }) => RenderRateYourSelf(item.label, item.ratingStateVal, item.setStateVal)}
+        keyExtractor={({ item, index }) => item+index}
+      />
       <OnboardingFooter
         onBackPress={() =>  navigation.goBack()}
         onNextPress={redirectToNextScreen}

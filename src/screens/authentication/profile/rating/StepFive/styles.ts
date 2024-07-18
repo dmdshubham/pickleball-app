@@ -20,7 +20,8 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center
   },
   marginVertical12: {
-    marginVertical: Spacing.medium2
+    marginVertical: Spacing.medium2,
+    width: Percentages.percent70
   },
   ratingsView: {
     flexBasis: Percentages.percent20,
@@ -32,7 +33,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: Spacing.xSmall1,
     borderColor: Color.dimGray,
     textAlign: Alignment.center ,
-    paddingBottom: Spacing.small2
+    paddingBottom: Spacing.small2,
   },
   marginBottom8: {
     marginBottom: Spacing.small4
