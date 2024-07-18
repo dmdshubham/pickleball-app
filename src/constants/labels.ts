@@ -113,6 +113,14 @@ export const Labels = {
     Miles: 'miles',
     Step_Six_Heading: 'How far are you willing to travel?'
   },
+  exploreScreen:{
+    NearBy: 'Find nearby',
+    Games: 'Games',
+    Courts: 'Courts',
+    Friends: 'Friends',
+    GamesNearBy: '15 games nearby'
+  }
+    
 };
 
 export const Pickleball_Url = 'https://pickleball.com';

@@ -51,7 +51,9 @@ export enum Color {
     transparent = 'transparent',
     yellow = '#ffdb4d',
     green = '#28a745',
-    red = '#ff4d4d'
+    red = '#ff4d4d',
+    tabUnselected ='#959499',
+    tabBackground = "#2B2934"
 }
 
 export enum BorderRadius {
@@ -121,7 +123,8 @@ export enum Spacing {
     xxxLarge2 = 46,
     xxxLarge3 = 48,
     xxxLarge4 = 50,
-    xxxxLarge2 = 60,
+    xxxLarge5 = 56,
+    xxxxLarge2 = 60
 }
 
 // Width, Height, Length
@@ -247,7 +250,10 @@ export enum Position {
     relative = 'relative',
     absolute = 'absolute'
 }
-
+export enum ResizeMode {
+    conver = 'cover',
+    contain = "contain"
+}
 export enum Fonts {
     workSans = 'WorkSans-Regular',
     sfPro = 'SFPro-Regular'
