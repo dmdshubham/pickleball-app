@@ -1,5 +1,5 @@
-import * as React from "react"
-import Svg, { G, Path, Defs, ClipPath } from "react-native-svg"
+import * as React from 'react';
+import Svg, { G, Path, Defs, ClipPath } from 'react-native-svg';
 
 function MessageImg(props) {
   return (
@@ -27,7 +27,7 @@ function MessageImg(props) {
         </ClipPath>
       </Defs>
     </Svg>
-  )
+  );
 }
 
-export default MessageImg
+export default MessageImg;

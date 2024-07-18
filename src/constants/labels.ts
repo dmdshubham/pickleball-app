@@ -111,7 +111,32 @@ export const Labels = {
     Now_You_Can: 'Now you can:',
     Step_Six_Set_Radius: 'Set your travel radius',
     Miles: 'miles',
-    Step_Six_Heading: 'How far are you willing to travel?'
+    Step_Six_Heading: 'How far are you willing to travel?',
+    Step_six_set_radius: 'Set your travel radius',
+    miles: 'miles'
+  },
+  ratings: {
+    Rating_Header: 'What level of Pickleball are you?',
+    DUPR_Rating: 'DUPR Rating',
+    Powered_By_DUPR: 'Powered by DUPR',
+    No_DUPR_Ratings: 'No DUPR ratings',
+    Connect_My_DUPR: 'Connect my DUPR',
+    Rate_Yourself: 'Rate yourself',
+    Rate_Yourself_Sub_Heading: 'Please edit or add self ratings to the below games',
+    Singles: 'Singles',
+    Skinny_Singles: 'Skinny Singles',
+    Mixed_Doubles: 'Mixed Doubles',
+    What_Rating_Am_I: 'What rating am I?',
+    Novice: 'Novice',
+    Intermediate: 'Intermediate',
+    Advanced: 'Advanced',
+    Expert: 'Expert',
+    Pro: 'Pro',
+    Novice_Note:'You’re just starting out and have started to understand the basic rules of Pickleball',
+    Intermediate_Note: 'You understand the rules and strategy and can sustain a rally using a combination of shots, including dinks and drop shots.',
+    Advanced_Note: 'You are proficient and adept in all aspects of the game, playing with patience and using advanced pickleball strategies to create opportunities to attack.',
+    Expert_Note: 'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
+    Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.'
   },
   exploreScreen:{
     NearBy: 'Find nearby',
@@ -122,5 +147,3 @@ export const Labels = {
   }
     
 };
-
-export const Pickleball_Url = 'https://pickleball.com';
