@@ -1,0 +1,188 @@
+[
+    {
+        "court_id": 1,
+        "name": "Central Park Pickleball Court",
+        "location": {
+            "address": "123 Main St",
+            "city": "Springfield",
+            "state": "IL",
+            "zipcode": "62701"
+        },
+        "coordinates": {
+            "latitude": 34.3080,
+            "longitude": -118.3137
+        },
+        "number_of_courts": 6,
+        "surface_type": "Hard",
+        "lighting": true,
+        "indoor": false,
+        "reservation_required": true,
+        "amenities": [
+            "Restrooms",
+            "Water Fountains",
+            "Parking"
+        ],
+        "contact_info": {
+            "phone": "555-123-4567",
+            "email": "info@centralparkpickleball.com"
+        },
+        "open_hours": {
+            "monday": "08:00 - 21:00",
+            "tuesday": "08:00 - 21:00",
+            "wednesday": "08:00 - 21:00",
+            "thursday": "08:00 - 21:00",
+            "friday": "08:00 - 21:00",
+            "saturday": "08:00 - 18:00",
+            "sunday": "08:00 - 18:00"
+        }
+    },
+    {
+        "court_id": 2,
+        "name": "Riverside Pickleball Complex",
+        "location": {
+            "address": "456 River Rd",
+            "city": "River City",
+            "state": "CA",
+            "zipcode": "90210"
+        },
+        "coordinates": {
+            "latitude": 34.1880,
+            "longitude": -118.3137
+        },
+        "number_of_courts": 8,
+        "surface_type": "Clay",
+        "lighting": false,
+        "indoor": true,
+        "reservation_required": false,
+        "amenities": [
+            "Restrooms",
+            "Locker Rooms",
+            "Cafeteria"
+        ],
+        "contact_info": {
+            "phone": "555-987-6543",
+            "email": "contact@riversidepickleball.com"
+        },
+        "open_hours": {
+            "monday": "09:00 - 20:00",
+            "tuesday": "09:00 - 20:00",
+            "wednesday": "09:00 - 20:00",
+            "thursday": "09:00 - 20:00",
+            "friday": "09:00 - 20:00",
+            "saturday": "09:00 - 20:00",
+            "sunday": "Closed"
+        }
+    },
+    {
+        "court_id": 3,
+        "name": "Lakeside Pickleball Courts",
+        "location": {
+            "address": "789 Lakeview Blvd",
+            "city": "Lakeside",
+            "state": "FL",
+            "zipcode": "32060"
+        },
+        "coordinates": {
+            "latitude": 34.2044,
+            "longitude": -118.5040
+        },
+        "number_of_courts": 4,
+        "surface_type": "Grass",
+        "lighting": true,
+        "indoor": false,
+        "reservation_required": false,
+        "amenities": [
+            "Restrooms",
+            "Water Fountains"
+        ],
+        "contact_info": {
+            "phone": "555-456-7890",
+            "email": "info@lakesidepickleball.com"
+        },
+        "open_hours": {
+            "monday": "07:00 - 19:00",
+            "tuesday": "07:00 - 19:00",
+            "wednesday": "07:00 - 19:00",
+            "thursday": "07:00 - 19:00",
+            "friday": "07:00 - 19:00",
+            "saturday": "07:00 - 19:00",
+            "sunday": "07:00 - 19:00"
+        }
+    },
+    {
+        "court_id": 4,
+        "name": "Highland Park Pickleball Courts",
+        "location": {
+            "address": "101 Highland Ave",
+            "city": "Highland",
+            "state": "TX",
+            "zipcode": "75001"
+        },
+        "coordinates": {
+            "latitude": 34.8644,
+            "longitude": -124.7845
+        },
+        "number_of_courts": 10,
+        "surface_type": "Concrete",
+        "lighting": true,
+        "indoor": true,
+        "reservation_required": true,
+        "amenities": [
+            "Restrooms",
+            "Water Fountains",
+            "Parking",
+            "Snack Bar"
+        ],
+        "contact_info": {
+            "phone": "555-321-6549",
+            "email": "info@highlandparkpickleball.com"
+        },
+        "open_hours": {
+            "monday": "06:00 - 22:00",
+            "tuesday": "06:00 - 22:00",
+            "wednesday": "06:00 - 22:00",
+            "thursday": "06:00 - 22:00",
+            "friday": "06:00 - 22:00",
+            "saturday": "06:00 - 22:00",
+            "sunday": "06:00 - 22:00"
+        }
+    },
+    {
+        "court_id": 5,
+        "name": "Sunnyvale Pickleball Center",
+        "location": {
+            "address": "202 Sunnyvale St",
+            "city": "Sunnyvale",
+            "state": "CA",
+            "zipcode": "94085"
+        },
+        "coordinates": {
+            "latitude": 34.3688,
+            "longitude": -116.0363
+        },
+        "number_of_courts": 12,
+        "surface_type": "Asphalt",
+        "lighting": true,
+        "indoor": false,
+        "reservation_required": false,
+        "amenities": [
+            "Restrooms",
+            "Water Fountains",
+            "Parking",
+            "Pro Shop"
+        ],
+        "contact_info": {
+            "phone": "555-789-1234",
+            "email": "contact@sunnyvalepickleball.com"
+        },
+        "open_hours": {
+            "monday": "05:00 - 23:00",
+            "tuesday": "05:00 - 23:00",
+            "wednesday": "05:00 - 23:00",
+            "thursday": "05:00 - 23:00",
+            "friday": "05:00 - 23:00",
+            "saturday": "05:00 - 23:00",
+            "sunday": "05:00 - 23:00"
+        }
+    }
+]

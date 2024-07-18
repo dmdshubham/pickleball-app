@@ -7,3 +7,5 @@ export const calculatePasswordStrength = (password: string) => {
   if (/[^A-Za-z0-9]/.test(password)) {strength += 1;}
   return strength;
 };
+
+export const calculateRadiusInMeter = (radius: number) => radius * 1609.34; // 1 mile = 1609.34 mtrs

@@ -4,11 +4,16 @@ import CloseButton from '../../../../../components/Button/CloseButton';
 import { styles } from './styles';
 import { Steps } from '../../../../../constants/common';
 
-const ProgressView = () => {
+interface ProgressViewProps {
+  step: number,
+  totalSteps: number
+}
+
+const ProgressView = ({step, totalSteps}: ProgressViewProps) => {
   return (
     <View style={styles.topView}>
       <View style={styles.stepperContainer}>
-        <CustomProgressBar step={Steps.Step3} totalSteps={Steps.Step8} />
+        <CustomProgressBar step={step} totalSteps={totalSteps} />
       </View>
       <CloseButton />
     </View>

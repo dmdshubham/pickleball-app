@@ -16,6 +16,8 @@ import MessageImg from './message';
 import CalendarImg from './calendar';
 import HomeBottomImg from './home';
 import MapBottomImg from './mapBottom';
+import PickleballCourt from './pickleballCourt';
+import UserCurrectLocation from './userCurrentLocation';
 export {
   ProfileEdit,
   Camera,
@@ -32,7 +34,9 @@ export {
   MessageImg,
   CalendarImg,
   HomeBottomImg,
-  MapBottomImg
+  MapBottomImg,
+  PickleballCourt,
+  UserCurrectLocation,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
@@ -41,3 +45,4 @@ export const PICKLEBALL_GO = require('./pickleballGo.png');
 export const PICKLEBALL_ICON = require('./pickleballIcon.png');
 export const PICKLEBALL_LOGO = require('./pickleballLogo.png');
 export const BG_SUCCESS_IMAGE = require('./bgSuccessImage.jpg');
+

@@ -2,18 +2,19 @@ import { windowWidth } from '@constants/common';
 import React, { useState } from 'react';
 import { View, PanResponder } from 'react-native';
 import { styles } from './styles';
+import { SliderValues } from '@enums/ENUM';
 
 interface SliderProps {
-    min?: number,
-    max?: number,
-    initialValue?: number,
-    onValueChange?: () => void
+  min?: number,
+  max?: number,
+  initialValue?: number,
+  onValueChange?: (value: number) => void
 }
 
 const Slider = ({ 
-  min = 0, 
-  max = 100, 
-  initialValue = 0, 
+  min = SliderValues.MIN, 
+  max = SliderValues.MAX, 
+  initialValue = SliderValues.MIN, 
   onValueChange 
 }: SliderProps) => {
   const [value, setValue] = useState(initialValue);
@@ -44,14 +45,20 @@ const Slider = ({
     return leftVal;
   };
 
+  const filledTrackWidth = () => {
+    return ((value - min) / (max - min)) * trackWidth;
+  };
+
   return (
     <View style={styles.container}>
-      <View style={[styles.track, { width: trackWidth }]} />
+      <View style={[{ width: trackWidth }, styles.inActiveTrack]}>
+        <View style={[{ width: filledTrackWidth() }, styles.activeTrack ]} />
+      </View>
       <View
         style={[
           styles.thumb,
           {
-            left: leftPosVal() 
+            left: leftPosVal()
           },
         ]}
         {...panResponder.panHandlers}
