@@ -9,10 +9,10 @@ import ProgressView from '../../components/ProgressView';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import TextWrapper from '@components/TextWrapper';
-import RenderRateYourSelf from './RateYourSelf';
 import { ArrowDown, ArrowUp } from '@assets/images';
 import RenderRange from './RenderRange';
-import { RatingRange } from '@constants/common';
+import { RatingRange, Steps } from '@constants/common';
+import RenderRateYourSelf from './RenderRateYourSelf';
 
 const ratingRange = [
   {label: Labels.ratings.Novice, range: RatingRange.noive, note: Labels.ratings.Novice_Note, isSelect: false},
@@ -54,7 +54,7 @@ const StepFive = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ProgressView />
+      <ProgressView step={Steps.Step5} totalSteps={Steps.Step8} />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <TextWrapper >
           <Text content={Labels.ratings.Rating_Header} style={globalStyles.primaryText}/>

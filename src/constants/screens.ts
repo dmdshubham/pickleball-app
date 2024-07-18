@@ -20,4 +20,5 @@ export const CENTER_FEED = 'Center';
 export const MESSAGE_FEED = 'Message';
 export const CALENDAR_FEED = 'Calendar';
 export const FINAL_SUCCESS = 'FinalSuccess';
+export const STEP_FIVE = 'StepFive';
 

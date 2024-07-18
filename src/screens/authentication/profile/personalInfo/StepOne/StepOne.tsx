@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import Text from '../../../../../components/Text';
 import { Buttons, Labels, Placeholders } from '../../../../../constants/labels';
 import Input from '../../../../../components/TextInput';
-import { ButtonRole, Color, Percentages } from '../../../../../constants/common';
+import { ButtonRole, Color, Percentages, Steps } from '../../../../../constants/common';
 import globalStyles from '../../../../../styles/globalStyles';
 import TextWrapper from '../../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -29,10 +29,8 @@ const StepOne = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ProgressView />
-
+      <ProgressView step={Steps.Step1} totalSteps={Steps.Step8} />
       <StepHeader heading={Labels.onboarding.Tell_Us_About_Yourself}/>
-
       <Input
         value={nameVal}
         onChangeText={(value) => setName(value)}

@@ -1,11 +1,12 @@
 import { Alert, Linking } from 'react-native';
 import Geolocation from '@react-native-community/geolocation';
-import { Buttons, Pickleball_Url } from '../constants/labels';
+import { Buttons, Labels } from '../constants/labels';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Keys } from '../constants/common';
+import { Links } from '@constants/links';
 
 export const openPickleballWebsite = () =>
-  Linking.openURL(Pickleball_Url);
+  Linking.openURL(Links.Pickleball_Url);
 
 export const  isEmailValid = (email: string) => {
   const regex = /^\S+@\S+\.\S+$/;
@@ -59,4 +60,17 @@ export const allowLocationAccess = () => {
 export const requestPermission = () => {
   const isLocationPermission = retrieveData(Keys.LOCATION_PERMISSION);
   return isLocationPermission;
+};
+
+export const onChangeText = (value: string, setValue: { (value: string | undefined): void; }) => {
+  const regex = /^\d{0,1}(\.\d{0,1})?$/;
+  if (regex.test(value) || value === '') {
+    const numericValue = parseFloat(value);
+
+    if (numericValue > 5.5) {
+      setValue('5+');
+    } else {
+      setValue(value);
+    }
+  }
 };

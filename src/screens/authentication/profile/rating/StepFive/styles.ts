@@ -54,6 +54,6 @@ export const styles = StyleSheet.create({
     paddingBottom: Dimension.xxxxLarge2,
   },
   bottomSpace: {
-    bottom: Spacing.large3
+    bottom: 0
   }
 });

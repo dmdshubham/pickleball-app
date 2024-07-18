@@ -36,7 +36,8 @@ export const Placeholders = {
   ENTER_HANDLE: 'enter handle',
   MM: 'Month',
   YYYY: '0000',
-  DD: '00'
+  DD: '00',
+  RATINGS: '0.0'
 };
 
 export const Labels = {
