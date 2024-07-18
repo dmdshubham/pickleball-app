@@ -7,11 +7,19 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
-  track: {
+  activeTrack: {
     height: Dimension.xxxSmall3,
     backgroundColor: Color.arcticLime,
-    borderRadius: BorderRadius.small2,
+    borderRadius: BorderRadius.large4,
     position: Position.absolute,
+    left: Spacing.xxSmall, 
+    top: Spacing.xxSmall,
+  },
+  inActiveTrack: {
+    height: Dimension.xxxSmall3,
+    backgroundColor: Color.greyDark, 
+    position: Position.relative,
+    borderRadius: BorderRadius.large4,
   },
   thumb: {
     width: Dimension.medium1,

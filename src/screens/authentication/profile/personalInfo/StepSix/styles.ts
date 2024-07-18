@@ -4,11 +4,14 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: { 
     flex: Dimension.xxxxSmall2, 
-    backgroundColor: Color.white
+    backgroundColor: Color.black
   },
   bottomTexts: {
     flexDirection: FlexDirection.row, 
     justifyContent: 'space-between', 
     marginVertical: Spacing.xLarge2
+  },
+  topViewContainer: {
+    paddingHorizontal: Spacing.large3
   }
 });

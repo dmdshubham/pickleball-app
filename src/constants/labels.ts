@@ -109,8 +109,9 @@ export const Labels = {
     Location_Permission_Message: 'Location will be required further, please allow location for your app from settings',
     You_All_Set: 'You’re all set!',
     Now_You_Can: 'Now you can:',
-    Step_six_set_radius: 'Set your travel radius',
-    miles: 'miles'
+    Step_Six_Set_Radius: 'Set your travel radius',
+    Miles: 'miles',
+    Step_Six_Heading: 'How far are you willing to travel?'
   },
 };
 
