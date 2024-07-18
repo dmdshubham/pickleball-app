@@ -60,3 +60,16 @@ export const requestPermission = () => {
   const isLocationPermission = retrieveData(Keys.LOCATION_PERMISSION);
   return isLocationPermission;
 };
+
+export const onChangeText = (value: string, setValue) => {
+  const regex = /^\d{0,1}(\.\d{0,1})?$/;
+  if (regex.test(value) || value === '') {
+    const numericValue = parseFloat(value);
+
+    if (numericValue > 5.5) {
+      setValue('5+');
+    } else {
+      setValue(value);
+    }
+  }
+};
