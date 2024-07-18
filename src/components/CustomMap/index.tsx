@@ -5,6 +5,7 @@ import { LocationDeltas, MapType, Themes } from '@enums/ENUM';
 import { Court, Location } from '../../types/common';
 import { BorderWidth, Color } from '@constants/common';
 import { styles } from './styles';
+import { calculateRadiusInMeter } from '@utils/commonUtils';
 
 interface CustomMapProps {
   location: Location;
@@ -20,7 +21,7 @@ const CustomMap = ({ location, radius, courts, ...rest }: CustomMapProps) => {
     longitudeDelta: LocationDeltas.LATITUDE_DELTA,
   });
 
-  const radiusInMeters = radius * 1609.34; // 1 mile = 1609.34 mtrs
+  const radiusInMeters = calculateRadiusInMeter
 
   useEffect(() => {
     const newDelta = (radius / 100) + 1;
