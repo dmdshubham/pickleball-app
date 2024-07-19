@@ -21,4 +21,7 @@ export const MESSAGE_FEED = 'Message';
 export const CALENDAR_FEED = 'Calendar';
 export const FINAL_SUCCESS = 'FinalSuccess';
 export const STEP_FIVE = 'StepFive';
+export const COMMON_WEBVIEW = 'CommonWebview';
+export const STEP_FIVE_NAVIGATION = 'StepFiveNavigation';
+
 

@@ -20,6 +20,7 @@ import PickleballCourt from './pickleballCourt';
 import UserCurrectLocation from './userCurrentLocation';
 import ArrowDown from './arrowDown';
 import ArrowUp from './arrowUp';
+import ArrowLeft from './arrowLeft';
 export {
   ProfileEdit,
   Camera,
@@ -40,7 +41,8 @@ export {
   PickleballCourt,
   UserCurrectLocation,
   ArrowDown,
-  ArrowUp
+  ArrowUp,
+  ArrowLeft
 };
 
 export const BG_IMAGE = require('./bgimg.png');

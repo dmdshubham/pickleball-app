@@ -11,7 +11,7 @@ import { styles } from './styles';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
-import { STEP_FIVE } from '@constants/screens';
+import { STEP_FIVE, STEP_FIVE_NAVIGATION } from '@constants/screens';
 
 const StepFour = () => {
   const navigation = useNavigation();
@@ -107,7 +107,7 @@ const StepFour = () => {
       <View style={styles.footer}>
         <OnboardingFooter
           onBackPress={() => { navigation.goBack(); }}
-          onNextPress={() => { navigation.navigate(STEP_FIVE);}}
+          onNextPress={() => { navigation.navigate(STEP_FIVE_NAVIGATION);}}
         />
       </View>
     </View>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
 import Button from '../../../components/Button';
@@ -11,7 +11,7 @@ import { RootStackParamList } from '../../../types/navigationTypes';
 import { STEP_ONE } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../constants/labels';
-import { allowLocationAccess, openPickleballWebsite, requestPermission, retrieveData } from '../../../utils/authUtils';
+import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../utils/authUtils';
 import ModalView from '../../../components/ModalView';
 import LocationModal from '../../../components/LocationModal';
 import { Links } from '@constants/links';
@@ -20,24 +20,16 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
-  const [isLocationPermissionGranted,setLocationPermissionGranted] = useState('no');
   const navigation = useNavigation<NavigationProp>();
   const userName = 'Camilia'; // temprary username 
   // NOTE: need to remove this static data while functionality integration
   
-  useEffect(() => {
-    permission();
-  },[]);
-
-  const permission = async () => {
-    const isLocationPermission = await requestPermission();
-    setLocationPermissionGranted(isLocationPermission);
-  };
   
   const setMyProfile = async() => {
-    if(await permission() === 'no') {
+    const isLocationPermission = await requestPermission();
+    if(isLocationPermission === 'no') {
       navigateToStep1();
-    } else if(!isLocationPermissionGranted) {
+    } else if(!isLocationPermission) {
       setVisibleLocationView(true);
     } else {
       navigateToStep1();
@@ -57,6 +49,8 @@ const LoginSuccess = () => {
   const handleAllow = async() => {
     if(allowLocationAccess()) {
       setVisibleLocationView(false);
+      navigateToStep1();
+
     }
   };
   const navigateToStep1 = () => {
