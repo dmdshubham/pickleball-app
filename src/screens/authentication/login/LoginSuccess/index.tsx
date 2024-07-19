@@ -15,6 +15,7 @@ import { allowLocationAccess, openPickleballWebsite, requestPermission } from '.
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
 import { styles } from './styles';
+import { Links } from '@constants/links';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -65,7 +66,7 @@ const LoginSuccess = () => {
         <Text style={globalStyles.subHeading} content={Labels.authentication.Login_Success_Note} 
           links={[
             {
-              text: Labels.common.Pickleball_Url,
+              text: Links.Pickleball_Url,
               onPress: openPickleball,
               style: [globalStyles.subHeading, { color: Color.arcticLime }],
             }

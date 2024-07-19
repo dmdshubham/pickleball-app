@@ -39,7 +39,6 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.STEP_SIX} component={StepSix} />
       <AuthStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
       <AuthStack.Screen name={screens.STEP_FIVE} component={StepFive} />
-
     </AuthStack.Navigator>
   );
 };

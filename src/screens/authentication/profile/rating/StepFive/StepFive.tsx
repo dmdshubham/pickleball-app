@@ -35,12 +35,11 @@ const StepFive = () => {
     { label: Labels.ratings.Skinny_Singles, ratingStateVal: skinnySingles, setStateVal: setSkinnySingles },
     { label: Labels.ratings.Mixed_Doubles, ratingStateVal: mixedDoubles, setStateVal: setMixedDoubles }
   ];
-
   const redirectToNextScreen = () => {
     //navigation code will be added in upcoming PR
   };
 
-  const onSelect = (label) => {
+  const onSelect = (label: string) => {
     ratingRange.forEach(item => {
       if(item.label === label) {
         item.isSelect = !item.isSelect;

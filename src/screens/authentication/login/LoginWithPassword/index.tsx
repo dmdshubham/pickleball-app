@@ -15,6 +15,7 @@ import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { isPasswordValid, openPickleballWebsite } from '../../../../utils/authUtils';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import { styles } from './styles';
+import { Links } from '@constants/links';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -61,7 +62,7 @@ const LoginWithPassword = () => {
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
-                text: Labels.common.Pickleball_Url,
+                text: Links.Pickleball_Url,
                 onPress: openPickleball,
                 style: { color: Color.arcticLime, },
               },
