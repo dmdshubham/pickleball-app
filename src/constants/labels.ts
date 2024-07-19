@@ -24,7 +24,8 @@ export const Buttons = {
   OK: 'Ok',
   NEW_GROUP: 'New group',
   NEW_GAME: 'New game',
-  EXPLORE_APP: 'Explore the app'
+  EXPLORE_APP: 'Explore the app',
+  REGISTER_NOW: 'Register Now',
 };
 
 export const Placeholders = {
@@ -144,6 +145,15 @@ export const Labels = {
     Courts: 'Courts',
     Friends: 'Friends',
     GamesNearBy: '15 games nearby'
+  },
+  homeFeed:{
+    Nearby: 'Nearby',
+    News: 'News',
+    Deals: 'Deals',
+    Games_near_you:'Games Near you',
+    Tournaments_near_you:'Tournaments Near you',
+    Friends_looking:'friends looking to play a game',
+    Game_requests:'Game requests',
   }
     
 };
