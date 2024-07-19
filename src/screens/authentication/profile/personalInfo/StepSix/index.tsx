@@ -12,7 +12,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import CustomMap from '@components/CustomMap';
-import CourtsData  from './courtsData.json' // TODO: once API ready will remove this and the file
+import CourtsData  from './courtsData.json'; // TODO: once API ready will remove this and the file
 import { LocationDeltas, SliderValues } from '@enums/ENUM';
 
 const StepSix = () => {
