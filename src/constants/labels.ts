@@ -36,7 +36,8 @@ export const Placeholders = {
   ENTER_HANDLE: 'enter handle',
   MM: 'Month',
   YYYY: '0000',
-  DD: '00'
+  DD: '00',
+  RATINGS: '0.0'
 };
 
 export const Labels = {
@@ -113,6 +114,25 @@ export const Labels = {
     Miles: 'miles',
     Step_Six_Heading: 'How far are you willing to travel?'
   },
+  ratings: {
+    Rating_Header: 'What level of Pickleball are you?',
+    DUPR_Rating: 'DUPR Rating',
+    Powered_By_DUPR: 'Powered by DUPR',
+    No_DUPR_Ratings: 'No DUPR ratings',
+    Connect_My_DUPR: 'Connect my DUPR',
+    Rate_Yourself: 'Rate yourself',
+    Rate_Yourself_Sub_Heading: 'Please edit or add self ratings to the below games',
+    Singles: 'Singles',
+    Skinny_Singles: 'Skinny Singles',
+    Mixed_Doubles: 'Mixed Doubles',
+    What_Rating_Am_I: 'What rating am I?',
+    Novice: 'Novice',
+    Intermediate: 'Intermediate',
+    Advanced: 'Advanced',
+    Expert: 'Expert',
+    Pro: 'Pro',
+    Novice_Note:'You’re just starting out and have started to understand the basic rules of Pickleball',
+  },
   exploreScreen:{
     NearBy: 'Find nearby',
     Games: 'Games',
@@ -122,5 +142,3 @@ export const Labels = {
   }
     
 };
-
-export const Pickleball_Url = 'https://pickleball.com';

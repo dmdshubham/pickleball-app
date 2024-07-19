@@ -12,6 +12,7 @@ import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { STEP_ONE } from '../../../../constants/screens';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
+import { Links } from '@constants/links';
 
 const SignupSuccess = () => {
   const [isLocationPermissionGranted,setLocationPermissionGranted] = useState('no');
@@ -68,7 +69,7 @@ const SignupSuccess = () => {
             content={Labels.authentication.Account_Created}
             links={[
               {
-                text: Labels.common.Pickleball_Url,
+                text: Links.Pickleball_Url,
                 onPress: openPickleballWebsite,
                 style: { color: Color.arcticLime },
               },

@@ -300,3 +300,18 @@ export enum Percentages {
 export enum Keys {
     LOCATION_PERMISSION = 'locationPermission'
 }
+
+export enum Length {
+    length5 = 5
+}
+
+export enum InputMode {
+    decimal = 'decimal',
+    email = 'email',
+    none = 'none',
+    numeric = 'numeric',
+    search = 'search',
+    tel = 'tel',
+    text = 'text',
+    url = 'url'
+}

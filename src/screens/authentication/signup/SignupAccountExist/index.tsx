@@ -11,6 +11,7 @@ import { Buttons, Labels } from '../../../../constants/labels';
 import { SIGNUP_PASSWORD } from '../../../../constants/screens';
 import { baseTextStyle } from '../../../../components/Footer';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
+import { Links } from '@constants/links';
 
 const SignupAccountExist = () => {
   const navigation = useNavigation();
@@ -28,7 +29,7 @@ const SignupAccountExist = () => {
             content={Labels.authentication.Account_Exist_II}
             links={[
               {
-                text: Labels.common.Pickleball_Url,
+                text: Links.Pickleball_Url,
                 onPress: openPickleballDotCom,
                 style: { color: Color.arcticLime },
               },
