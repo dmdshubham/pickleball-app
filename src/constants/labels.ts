@@ -114,7 +114,6 @@ export const Labels = {
     Miles: 'miles',
     Step_Six_Heading: 'How far are you willing to travel?',
     Step_six_set_radius: 'Set your travel radius',
-    miles: 'miles'
   },
   ratings: {
     Rating_Header: 'What level of Pickleball are you?',

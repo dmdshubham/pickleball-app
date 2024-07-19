@@ -49,7 +49,6 @@ const StepFive = () => {
       }
     });
     setRatingRangeData([...ratingRange]);
-    console.log(ratingRange);
   };
 
   return (
