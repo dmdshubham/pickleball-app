@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit';
-import courtsSlice  from '../reducers/courtsSlice'
-import Reactotron from '../../../ReactotronConfig'
+import courtsSlice  from '../reducers/courtsSlice';
+import Reactotron from '../../../ReactotronConfig';
 
 const store = configureStore({
   reducer: {
