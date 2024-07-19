@@ -40,7 +40,7 @@ const globalStyles = StyleSheet.create({
   },
   footer: {
     marginTop: Spacing.large3,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   imgBgContainer: {
     flexGrow: Spacing.xSmall1,

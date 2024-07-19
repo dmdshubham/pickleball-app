@@ -112,7 +112,8 @@ export const Labels = {
     Now_You_Can: 'Now you can:',
     Step_Six_Set_Radius: 'Set your travel radius',
     Miles: 'miles',
-    Step_Six_Heading: 'How far are you willing to travel?'
+    Step_Six_Heading: 'How far are you willing to travel?',
+    Step_six_set_radius: 'Set your travel radius',
   },
   ratings: {
     Rating_Header: 'What level of Pickleball are you?',
@@ -132,6 +133,10 @@ export const Labels = {
     Expert: 'Expert',
     Pro: 'Pro',
     Novice_Note:'You’re just starting out and have started to understand the basic rules of Pickleball',
+    Intermediate_Note: 'You understand the rules and strategy and can sustain a rally using a combination of shots, including dinks and drop shots.',
+    Advanced_Note: 'You are proficient and adept in all aspects of the game, playing with patience and using advanced pickleball strategies to create opportunities to attack.',
+    Expert_Note: 'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
+    Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.'
   },
   exploreScreen:{
     NearBy: 'Find nearby',

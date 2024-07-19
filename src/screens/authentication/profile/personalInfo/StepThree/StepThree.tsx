@@ -11,6 +11,7 @@ import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
 import { STEP_FOUR } from '../../../../../constants/screens';
 import { styles } from './styles';
+import { Steps } from '@constants/common';
 
 const StepThree = () => {
   const navigation = useNavigation();
@@ -23,7 +24,7 @@ const StepThree = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ProgressView />
+      <ProgressView step={Steps.Step3} totalSteps={Steps.Step8}/>
 
       <StepHeader heading={Labels.onboarding.Step_Three_Heading} subHeading={Labels.onboarding.Step_Three_Subheading}/>
 

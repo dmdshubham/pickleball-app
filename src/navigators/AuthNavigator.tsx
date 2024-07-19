@@ -15,8 +15,8 @@ import StepThree from '../screens/authentication/profile/personalInfo/StepThree/
 import StepFour from '../screens/authentication/profile/personalInfo/StepFour/StepFour';
 import StepSix from '../screens/authentication/profile/personalInfo/StepSix';
 import FinalSuccess from '@screens/authentication/success/FinalSuccess';
-import StepFive from '@screens/authentication/profile/rating/StepFive/StepFive';
 import AppNavigator from './AppNavigator';
+import StepFive from '@screens/authentication/profile/rating/StepFive/StepFive';
 
 const AuthStack = createStackNavigator();
 
@@ -39,7 +39,6 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.STEP_SIX} component={StepSix} />
       <AuthStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
       <AuthStack.Screen name={screens.STEP_FIVE} component={StepFive} />
-      
     </AuthStack.Navigator>
   );
 };

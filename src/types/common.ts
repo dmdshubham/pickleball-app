@@ -1,4 +1,4 @@
-export type Court = {
+export interface Court {
     court_id: number;
     name: string;
     location: {
@@ -17,9 +17,9 @@ export type Court = {
         start: string;
         end: string;
     };
-};
+}
 
-export type Location = {
+export interface Location {
     latitude: number,
     longitude: number,
     latitudeDelta: number,

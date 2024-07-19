@@ -14,6 +14,8 @@ interface CheckMarkButtonProps {
   showInfo?: boolean;
   style?: object;
   activeTooltip?: boolean;
+  ratingRange?: string;
+  isSelect?: boolean;
 }
 
 const CheckMarkButton = ({ 
@@ -23,7 +25,9 @@ const CheckMarkButton = ({
   onSelect, 
   showInfo, 
   style, 
-  activeTooltip 
+  activeTooltip, 
+  ratingRange,
+  isSelect
 }: CheckMarkButtonProps) => {
   const [selected, setSelected] = useState(false);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
@@ -49,14 +53,14 @@ const CheckMarkButton = ({
 
   return (
     <Pressable
-      style={[styles.button, style, selected && styles.buttonSelected]}
+      style={[styles.button, style, ratingRange ? isSelect && styles.buttonSelected : selected && styles.buttonSelected]}
       onPress={handlePress}
     >
       <View style={styles.textWithIcon}>
         <Text
           content={buttonName}
           fontFamily={Fonts.workSans}
-          fontSize={FontSizes.fontLarge2}
+          fontSize={ratingRange ? FontSizes.fontMedium3 : FontSizes.fontLarge2}
           fontWeight={FontWeight.medium}
         />
         {showInfo && <TouchableOpacity
@@ -66,16 +70,24 @@ const CheckMarkButton = ({
           onLayout={handleQuestionIconLayout}
         >
           <Icon iconName={faQuestion} size={IconSize.medium4} color={Color.black} />
+         
         </TouchableOpacity>}
       </View>
-      <View style={[styles.checkContainer, selected && styles.checkContainerSelected]}>
+      {!ratingRange ? <View style={[styles.checkContainer, selected && styles.checkContainerSelected]}>
         {selected && <Icon iconName={faCheck} size={IconSize.medium4} color={Color.arcticLime} />}
-      </View>
+      </View> : 
+        <Text
+          content={ratingRange}
+          fontFamily={Fonts.workSans}
+          fontSize={FontSizes.fontLarge2}
+          fontWeight={FontWeight.medium}
+        /> }
       {activeTooltip && (
         <View style={[styles.tooltipWrapper, tooltipPosition]}>
           <Tooltip content={dialogContent || ''} />
         </View>
       )}
+
     </Pressable>
   );
 };

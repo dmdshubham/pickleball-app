@@ -53,7 +53,7 @@ export enum Color {
     green = '#28a745',
     red = '#ff4d4d',
     tabUnselected ='#959499',
-    tabBackground = "#2B2934"
+    tabBackground = '#2B2934'
 }
 
 export enum BorderRadius {
@@ -252,7 +252,7 @@ export enum Position {
 }
 export enum ResizeMode {
     conver = 'cover',
-    contain = "contain"
+    contain = 'contain'
 }
 export enum Fonts {
     workSans = 'WorkSans-Regular',
@@ -314,4 +314,12 @@ export enum InputMode {
     tel = 'tel',
     text = 'text',
     url = 'url'
+}
+
+export enum RatingRange {
+    noive = '2.0-3.0',
+    intermediate = '3.0-4.0',
+    advanced = '4.0-5.0',
+    expert = '5.0-5.5',
+    pro = '5.5+'
 }

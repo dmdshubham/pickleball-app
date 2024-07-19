@@ -10,6 +10,7 @@ import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { STEP_THREE } from '../../../../../constants/screens';
 import { styles } from './styles';
+import { Steps } from '@constants/common';
 
 const StepTwo = () => {
   const navigation = useNavigation();
@@ -30,7 +31,7 @@ const StepTwo = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ProgressView />
+      <ProgressView step={Steps.Step2} totalSteps={Steps.Step8}/>
 
       <StepHeader heading={Labels.onboarding.Put_A_face_To_Your_Name} subHeading={Labels.onboarding.Step_Two_Subheading} />
 

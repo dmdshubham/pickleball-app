@@ -1,11 +1,12 @@
 import { Alert, Linking } from 'react-native';
 import Geolocation from '@react-native-community/geolocation';
-import { Buttons, Labels, Pickleball_Url } from '../constants/labels';
+import { Buttons, Labels } from '../constants/labels';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Keys } from '../constants/common';
+import { Links } from '@constants/links';
 
 export const openPickleballWebsite = () =>
-  Linking.openURL(Pickleball_Url);
+  Linking.openURL(Links.Pickleball_Url);
 
 export const  isEmailValid = (email: string) => {
   const regex = /^\S+@\S+\.\S+$/;

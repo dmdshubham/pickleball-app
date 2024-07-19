@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, FlexDirection, Fonts, FontSizes, FontWeight, Percentages, Spacing } from '../../../../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, FontWeight, Percentages, Spacing } from '../../../../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -40,5 +40,20 @@ export const styles = StyleSheet.create({
   },
   marginBottom12: {
     marginBottom: Spacing.medium2
+  },
+  marginTop32: {
+    marginTop: Spacing.xLarge3,
+  },
+  marginTop6: {
+    marginTop: Spacing.small3
+  },
+  flexStyle: {
+    flexDirection: FlexDirection.row
+  },
+  scrollViewContent: {
+    paddingBottom: Dimension.xxxxLarge2,
+  },
+  bottomSpace: {
+    bottom: 0
   }
 });

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import Text from '../../../../../components/Text';
-import { FontSizes, FontWeight, Fonts } from '../../../../../constants/common';
+import { FontSizes, FontWeight, Fonts, Steps } from '../../../../../constants/common';
 import TextWrapper from '../../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
@@ -11,6 +11,7 @@ import { styles } from './styles';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
+import { STEP_FIVE } from '@constants/screens';
 
 const StepFour = () => {
   const navigation = useNavigation();
@@ -22,7 +23,7 @@ const StepFour = () => {
   return (
     <View style={styles.container}>
       <SafeAreaView />
-      <ProgressView />
+      <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <StepHeader heading={Labels.onboarding.Step_Four_Heading} subHeading={Labels.onboarding.Step_Four_Subheading} />
         <>
@@ -106,7 +107,7 @@ const StepFour = () => {
       <View style={styles.footer}>
         <OnboardingFooter
           onBackPress={() => { navigation.goBack(); }}
-          onNextPress={() => { }}
+          onNextPress={() => { navigation.navigate(STEP_FIVE);}}
         />
       </View>
     </View>

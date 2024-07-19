@@ -21,7 +21,7 @@ const CustomMap = ({ location, radius, courts, ...rest }: CustomMapProps) => {
     longitudeDelta: LocationDeltas.LATITUDE_DELTA,
   });
 
-  const radiusInMeters = calculateRadiusInMeter
+  const radiusInMeters = calculateRadiusInMeter;
 
   useEffect(() => {
     const newDelta = (radius / 100) + 1;
