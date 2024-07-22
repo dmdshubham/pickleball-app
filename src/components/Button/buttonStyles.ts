@@ -122,12 +122,12 @@ const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     paddingVertical: Spacing.small4,
     borderRadius: BorderRadius.large5
-   },
-   duprConnectText: {
+  },
+  duprConnectText: {
     fontSize: FontSizes.fontMedium1,
     fontWeight: FontWeight.medium,
     fontFamily: Fonts.workSans, 
-   }
+  }
 });
 
 export { getContainerStyle, getTextStyle };

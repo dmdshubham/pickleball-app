@@ -24,4 +24,3 @@ export const STEP_FIVE = 'StepFive';
 export const COMMON_WEBVIEW = 'CommonWebview';
 export const STEP_FIVE_NAVIGATION = 'StepFiveNavigation';
 
-

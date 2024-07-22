@@ -10,8 +10,8 @@ const CommonWebView = ({ route }) => {
   const { params : { uri, title, rightText } } = route;
   const navigation = useNavigation<NavigationProp>();
   const goBack = () => {
-    navigation.goBack()
-  }
+    navigation.goBack();
+  };
   return (
     <SafeAreaView style={styles.container}>
       <Header title={title} rightText={rightText} goBack={goBack} />

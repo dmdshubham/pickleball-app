@@ -11,14 +11,14 @@ import { styles } from './styles';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
-import { STEP_FIVE, STEP_FIVE_NAVIGATION } from '@constants/screens';
+import { STEP_FIVE_NAVIGATION } from '@constants/screens';
 
 const StepFour = () => {
   const navigation = useNavigation();
 
   const [activeTooltip, setActiveTooltip] = useState(null);
 
-  const handleQuestionPress = (buttonName) => setActiveTooltip((prev) => (prev === buttonName ? null : buttonName));
+  const handleQuestionPress = (buttonName: string) => setActiveTooltip((prev) => (prev === buttonName ? null : buttonName));
 
   return (
     <View style={styles.container}>

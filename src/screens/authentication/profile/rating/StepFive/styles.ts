@@ -54,6 +54,21 @@ export const styles = StyleSheet.create({
     paddingBottom: Dimension.xxxxLarge2,
   },
   bottomSpace: {
-    bottom: 0
+    bottom: Spacing.xxSmall
+  },
+  duprView: {
+    padding: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    borderRadius: Spacing.medium4,
+    flexDirection: FlexDirection.row,
+    marginBottom: Spacing.xLarge3
+  },
+  duprSubView: {
+    marginLeft: Spacing.large4,
+    flex: 1
+  },
+  noRatingTxt: {
+    color: Color.aquaMarine1,
+    marginBottom: Spacing.small4
   }
 });
