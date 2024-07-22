@@ -59,4 +59,5 @@ export const PICKLEBALL_GO = require('./pickleballGo.png');
 export const PICKLEBALL_ICON = require('./pickleballIcon.png');
 export const PICKLEBALL_LOGO = require('./pickleballLogo.png');
 export const BG_SUCCESS_IMAGE = require('./bgSuccessImage.jpg');
+export const NEWS_DUMMY_IMG = require('./newsDummyImg.png');
 
