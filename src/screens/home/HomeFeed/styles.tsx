@@ -1,9 +1,9 @@
 import { StyleSheet } from "react-native";
-import { Color } from "@constants/common";
+import { Color, Spacing } from "@constants/common";
 
 export const styles = StyleSheet.create({
     container: {
-        flex: 1,
+        flex: Spacing.xSmall1,
         backgroundColor: Color.black
     },
 });

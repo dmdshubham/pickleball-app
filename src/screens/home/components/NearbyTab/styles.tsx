@@ -1,8 +1,8 @@
 import { StyleSheet } from "react-native";
-import { Color, Fonts, Spacing, BorderRadius,FontSizes, Thickness, FlexDirection, Alignment, windowHeight, windowWidth, Dimension } from "@constants/common";
+import { Spacing } from "@constants/common";
 
 export const styles = StyleSheet.create({
-    container: { 
+    container: {
         marginTop: Spacing.large2
     }
 });

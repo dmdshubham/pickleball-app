@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { Color, Fonts, Spacing, BorderRadius,FontSizes, Thickness, FlexDirection, Alignment, windowHeight, windowWidth, Dimension } from "@constants/common";
+import { Color, Spacing, BorderRadius, Thickness, FlexDirection, Alignment, windowHeight, windowWidth } from "@constants/common";
 
 export const styles = StyleSheet.create({
     listMainView: {
@@ -18,28 +18,10 @@ export const styles = StyleSheet.create({
     },
     listTextView: {
         backgroundColor: Color.greyDark,
-        flex: 1,
+        flex: Spacing.xSmall1,
         borderTopRightRadius: BorderRadius.small4,
         borderBottomRightRadius: BorderRadius.small4,
         padding: Spacing.medium1
-    },
-    dateText: {
-        color: Color.white,
-        fontFamily: Fonts.sfPro,
-        fontSize: FontSizes.fontSmall2
-    },
-    listTitleText: {
-        color: Color.white,
-        fontFamily: Fonts.sfPro,
-        fontSize: FontSizes.fontMedium3,
-        marginTop: Spacing.medium1
-    },
-    listAddressText: {
-        color: Color.white,
-        fontFamily: Fonts.sfPro,
-        fontSize: FontSizes.fontSmall2,
-        marginVertical: Spacing.medium1,
-        marginLeft: Spacing.small3
     },
     listContainer: {
         marginTop: Spacing.medium1
@@ -48,5 +30,8 @@ export const styles = StyleSheet.create({
         flexDirection: FlexDirection.row,
         alignItems: Alignment.center,
         marginBottom: Spacing.medium1
+    },
+    flatlistStyle: {
+        gap: Spacing.medium1
     }
 });
