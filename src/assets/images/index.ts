@@ -20,6 +20,11 @@ import PickleballCourt from './pickleballCourt';
 import UserCurrectLocation from './userCurrentLocation';
 import ArrowDown from './arrowDown';
 import ArrowUp from './arrowUp';
+import Games_nearby from './games_near';
+import Friends_looking from './friends_looking';
+import Game_requests from './game_requests';
+import Tournaments_near from './tournaments_near';
+import Location_marker from './location-marker';
 export {
   ProfileEdit,
   Camera,
@@ -40,7 +45,12 @@ export {
   PickleballCourt,
   UserCurrectLocation,
   ArrowDown,
-  ArrowUp
+  ArrowUp,
+  Games_nearby,
+  Friends_looking,
+  Game_requests,
+  Tournaments_near,
+  Location_marker
 };
 
 export const BG_IMAGE = require('./bgimg.png');

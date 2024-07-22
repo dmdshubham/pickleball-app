@@ -24,7 +24,8 @@ export const Buttons = {
   OK: 'Ok',
   NEW_GROUP: 'New group',
   NEW_GAME: 'New game',
-  EXPLORE_APP: 'Explore the app'
+  EXPLORE_APP: 'Explore the app',
+  REGISTER_NOW: 'Register Now',
 };
 
 export const Placeholders = {
@@ -132,18 +133,27 @@ export const Labels = {
     Advanced: 'Advanced',
     Expert: 'Expert',
     Pro: 'Pro',
-    Novice_Note:'You’re just starting out and have started to understand the basic rules of Pickleball',
+    Novice_Note: 'You’re just starting out and have started to understand the basic rules of Pickleball',
     Intermediate_Note: 'You understand the rules and strategy and can sustain a rally using a combination of shots, including dinks and drop shots.',
     Advanced_Note: 'You are proficient and adept in all aspects of the game, playing with patience and using advanced pickleball strategies to create opportunities to attack.',
     Expert_Note: 'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
     Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.'
   },
-  exploreScreen:{
+  exploreScreen: {
     NearBy: 'Find nearby',
     Games: 'Games',
     Courts: 'Courts',
     Friends: 'Friends',
     GamesNearBy: '15 games nearby'
+  },
+  homeFeed: {
+    Nearby: 'Nearby',
+    News: 'News',
+    Deals: 'Deals',
+    Games_near_you: 'Games Near you',
+    Tournaments_near_you: 'Tournaments Near you',
+    Friends_looking: 'friends looking to play a game',
+    Game_requests: 'Game requests',
   }
-    
+
 };
