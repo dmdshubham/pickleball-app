@@ -1,42 +1,43 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, FlexDirection, FontSizes, FontWeight, Fonts, Percentages, Spacing } from '../constants/common';
+import { Alignment, Color, FlexDirection, FontSizes, Fonts, Percentages, Spacing } from '../constants/common';
 import { isAndroid } from '../constants/platform';
 
 const globalStyles = StyleSheet.create({
   primaryText: {
     color: Color.white,
     fontSize: FontSizes.fontLarge6,
-    fontWeight: FontWeight.medium,
     lineHeight: Spacing.xxLarge3,
-    fontFamily: Fonts.workSans
+    fontFamily: Fonts.workSansMedium
   },
   secondaryText: {
-    fontFamily: Fonts.sfPro,
+    fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontSmall2,
-    fontWeight: FontWeight.normal,
     color: Color.white,
     lineHeight: Spacing.medium4,
   },
   subHeading: {
-    fontFamily: Fonts.sfPro,
+    fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
-    fontWeight: FontWeight.normal,
     color: Color.white,
     lineHeight: Spacing.large3,
   },
   header2: {
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
-    fontWeight: FontWeight.medium,
     lineHeight: Spacing.large3,
-    fontFamily: Fonts.workSans
+    fontFamily: Fonts.workSansMedium
   },
   normalText: {
     color: Color.white,
     fontSize: FontSizes.fontSmall2,
-    fontWeight: FontWeight.normal,
     lineHeight: Spacing.medium3,
-    fontFamily: Fonts.sfPro
+    fontFamily: Fonts.sfProRegular
+  },
+  smallText: {
+    color: Color.white,
+    fontSize: FontSizes.fontSmall0,
+    lineHeight: Spacing.medium4,
+    fontFamily: Fonts.sfProRegular
   },
   footer: {
     marginTop: Spacing.large3,
@@ -97,16 +98,14 @@ const globalStyles = StyleSheet.create({
   topTabText: {
     color: Color.white,
     fontSize: FontSizes.fontLarge2,
-    fontWeight: FontWeight.medium,
     lineHeight: Spacing.xLarge3,
-    fontFamily: Fonts.workSans
+    fontFamily: Fonts.workSansMedium
   },
   topDisableTabText: {
     color: Color.aquaMarine1,
     fontSize: FontSizes.fontLarge2,
-    fontWeight: FontWeight.medium,
     lineHeight: Spacing.xLarge3,
-    fontFamily: Fonts.workSans
+    fontFamily: Fonts.workSansMedium
   },
 });
 

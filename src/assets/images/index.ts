@@ -28,6 +28,9 @@ import Location_marker from './location-marker';
 import PlayButton from './play-button';
 import Pink_heart from './pink_heart';
 import Singles_bat from './singles_bat';
+import FavouriteSelected from './favouriteSelected';
+import FavouriteUnselected from './favouriteUnselected';
+import Search from './search';
 export {
   ProfileEdit,
   Camera,
@@ -56,7 +59,10 @@ export {
   Location_marker,
   PlayButton,
   Pink_heart,
-  Singles_bat
+  Singles_bat,
+  FavouriteSelected, 
+  FavouriteUnselected,
+  Search
 };
 
 export const BG_IMAGE = require('./bgimg.png');

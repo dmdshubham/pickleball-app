@@ -5,7 +5,6 @@ import { Color } from '../../constants/common';
 interface TextProps {
   content: string;
   fontSize?: number;
-  fontWeight?: string;
   links?: LinkText[];
   style?: object;
   color?: string;
@@ -21,7 +20,6 @@ interface LinkText {
 const Text = ({
   content,
   fontSize,
-  fontWeight,
   fontFamily,
   color = Color.white,
   links = [],
@@ -31,7 +29,7 @@ const Text = ({
   const renderText = () => {
     if (links?.length === 0) {
       // No links, render normal text
-      return <RNText style={[{ fontSize, fontWeight, color, fontFamily }, style]}>{content}</RNText>;
+      return <RNText style={[{ fontSize, color, fontFamily }, style]}>{content}</RNText>;
     }
 
     const contentElements = [];
@@ -43,7 +41,7 @@ const Text = ({
         if (linkIndex !== -1) {
           if (linkIndex > 0) {
             contentElements.push(
-              <RNText key={`text-before-${index}`} style={[{ fontSize, fontWeight, color, fontFamily }, style]}>
+              <RNText key={`text-before-${index}`} style={[{ fontSize, color, fontFamily }, style]}>
                 {contentToProcess?.substring(0, linkIndex)}
               </RNText>
             );
@@ -51,7 +49,7 @@ const Text = ({
           contentElements.push(
             <RNText
               key={`link-${index}`}
-              style={[{ fontSize, fontWeight, fontFamily }, link.style]}
+              style={[{ fontSize, fontFamily }, link.style]}
               onPress={link.onPress}
             >
               {link.text}
@@ -64,7 +62,7 @@ const Text = ({
 
     if (contentToProcess?.length > 0) {
       contentElements.push(
-        <RNText key="text-after-last-link" style={[{ fontSize, fontWeight, color, fontFamily }, style]}>
+        <RNText key="text-after-last-link" style={[{ fontSize, color, fontFamily }, style]}>
           {contentToProcess}
         </RNText>
       );

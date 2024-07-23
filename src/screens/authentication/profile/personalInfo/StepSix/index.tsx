@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import Slider from '@components/Slider';
 import Text from '@components/Text';
-import { Fonts, FontSizes, FontWeight, Steps } from '@constants/common';
+import { Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import BottomView from '@components/BottomView';
 import { styles } from './styles';
@@ -60,15 +60,13 @@ const StepSix = () => {
         <View style={styles.bottomTexts}>
           <Text
             content={Labels.onboarding.Step_Six_Set_Radius}
-            fontFamily={Fonts.workSans}
+            fontFamily={Fonts.workSansBlack}
             fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.heavy}
           />
           <Text
             content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
-            fontFamily={Fonts.workSans}
+            fontFamily={Fonts.workSansRegular}
             fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.normal}
           />
         </View>
 

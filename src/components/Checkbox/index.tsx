@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import CheckBox from '@react-native-community/checkbox';
-import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts } from '../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, FontSizes, Fonts } from '../../constants/common';
 import Text from '../Text';
 
 export interface CheckBoxProp {
@@ -31,9 +31,8 @@ const RNCheckBox = (checkBox: CheckBoxProp) => (
     <View style={styles.label}>
       <Text
         content={checkBox.title}
-        fontFamily={Fonts.sfPro}
+        fontFamily={Fonts.sfProRegular}
         fontSize={FontSizes.fontSmall2}
-        fontWeight={FontWeight.normal}
       />
     </View>
   </View>
@@ -53,9 +52,8 @@ const styles = StyleSheet.create({
   label: {
     marginLeft: Dimension.xxxSmall2,
     alignSelf: Alignment.center,
-    fontFamily: Fonts.sfPro,
+    fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontSmall2,
-    fontWeight: FontWeight.normal,
     color: Color.white,
   },
 });
