@@ -195,7 +195,7 @@ export enum FontWeight {
 }
 
 export enum FontSizes {
-    fontSmall0 = 0,
+    fontSmall0 = 8,
     fontSmall1 = 11,
     fontSmall2 = 12,
     fontSmall3 = 13,
@@ -242,7 +242,8 @@ export enum ButtonRole {
     transparentContainer = 'transparentContainer',
     transparentContainerActive = 'transparentContainerActive',
     transparentContainerYellow = 'transparentContainerYellow',
-    transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon'
+    transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon',
+    duprConnectButton = 'duprConnectButton'
 }
 
 export enum ButtonSubType {

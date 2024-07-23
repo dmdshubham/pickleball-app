@@ -142,7 +142,9 @@ export const Labels = {
     Intermediate_Note: 'You understand the rules and strategy and can sustain a rally using a combination of shots, including dinks and drop shots.',
     Advanced_Note: 'You are proficient and adept in all aspects of the game, playing with patience and using advanced pickleball strategies to create opportunities to attack.',
     Expert_Note: 'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
-    Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.'
+    Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
+    Dupr: 'DUPR',
+    Help: 'Help'
   },
   exploreScreen: {
     NearBy: 'Find nearby',

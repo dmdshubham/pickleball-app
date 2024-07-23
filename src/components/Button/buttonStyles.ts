@@ -23,7 +23,7 @@ const getContainerStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.transparentContainerActive, styles.transparentContainerActive],
     [ButtonRole.transparentContainerYellow, styles.transparentContainerYellow],
     [ButtonRole.transparentContainerYellowWithRightIcon, styles.transparentContainerYellowWithRightIcon],
-    
+    [ButtonRole.duprConnectButton, styles.duprConnectButton],
   ]);
   return containerStylesMap.get(role);
 };
@@ -37,6 +37,7 @@ const getTextStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.transparentContainerActive, styles.transparentText],
     [ButtonRole.transparentContainerYellow, styles.transparentText],
     [ButtonRole.transparentContainerYellowWithRightIcon, styles.transparentText],
+    [ButtonRole.duprConnectButton, styles.duprConnectText],
   ]);
   return containerStylesMap.get(role);
 };
@@ -104,6 +105,18 @@ const styles = StyleSheet.create({
     ...baseTextStyle,
     color: Color.eerieBlack
   },
+  duprConnectButton: {
+    alignItems: Alignment.center,
+    borderColor: Color.arcticLime,
+    borderWidth: BorderWidth.small1,
+    paddingVertical: Spacing.small4,
+    borderRadius: BorderRadius.large5
+  },
+  duprConnectText: {
+    fontSize: FontSizes.fontMedium1,
+    fontWeight: FontWeight.medium,
+    fontFamily: Fonts.workSans, 
+  }
 });
 
 export { getContainerStyle, getTextStyle };
