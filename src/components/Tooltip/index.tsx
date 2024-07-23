@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import {
   Alignment, BorderRadius, BorderWidth, Color,
-  FontSizes, FontWeight, Fonts, Spacing
+  FontSizes, Fonts, Spacing
 } from '../../constants/common';
 import Text from '../Text';
 
@@ -17,9 +17,8 @@ const Tooltip = ({ content }: TooltipProps) => (
     <View style={styles.tooltipContainer}>
       <Text
         content={content}
-        fontFamily={Fonts.sfPro}
+        fontFamily={Fonts.sfProRegular}
         fontSize={FontSizes.fontSmall4}
-        fontWeight={FontWeight.normal}
       />
     </View>
     <View style={styles.tooltipPointer} />

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import Text from '../../../../../components/Text';
-import { FontSizes, FontWeight, Fonts, Steps } from '../../../../../constants/common';
+import { FontSizes, Fonts, Steps } from '../../../../../constants/common';
 import TextWrapper from '../../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
@@ -30,9 +30,8 @@ const StepFour = () => {
           <TextWrapper>
             <Text
               content={Labels.onboarding.Game_Category_Singles}
-              fontFamily={Fonts.workSans}
+              fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              fontWeight={FontWeight.medium}
               style={styles.sectionLabel}
             />
           </TextWrapper>
@@ -51,9 +50,8 @@ const StepFour = () => {
           <TextWrapper style={styles.textWrapper}>
             <Text
               content={Labels.onboarding.Game_Category_Doubles}
-              fontFamily={Fonts.workSans}
+              fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              fontWeight={FontWeight.medium}
               style={styles.sectionLabel}
             />
           </TextWrapper>
@@ -80,9 +78,8 @@ const StepFour = () => {
           <TextWrapper style={styles.textWrapper}>
             <Text
               content={Labels.onboarding.Game_Category_Other}
-              fontFamily={Fonts.workSans}
+              fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              fontWeight={FontWeight.medium}
               style={styles.sectionLabel}
             />
           </TextWrapper>

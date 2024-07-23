@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle } from 'react-native';
-import { Color, FontSizes, FontWeight, Fonts } from '../../constants/common';
+import { Color, FontSizes, Fonts } from '../../constants/common';
 import { Labels } from '../../constants/labels';
 import { openPickleballWebsite } from '../../utils/authUtils';
 import Text from '../Text';
@@ -13,8 +13,7 @@ interface FooterProps {
 
 export const baseTextStyle: TextStyle = {
   fontSize: FontSizes.fontSmall2, 
-  fontFamily: Fonts.sfPro, 
-  fontWeight: FontWeight.normal
+  fontFamily: Fonts.sfProRegular, 
 };
 
 const Footer = ( { content, navigation }: FooterProps) => {

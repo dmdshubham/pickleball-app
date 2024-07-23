@@ -26,6 +26,9 @@ import Friends_looking from './friends_looking';
 import Game_requests from './game_requests';
 import Tournaments_near from './tournaments_near';
 import Location_marker from './location-marker';
+import FavouriteSelected from './favouriteSelected';
+import FavouriteUnselected from './favouriteUnselected';
+import Search from './search';
 export {
   ProfileEdit,
   Camera,
@@ -52,7 +55,10 @@ export {
   Friends_looking,
   Game_requests,
   Tournaments_near,
-  Location_marker
+  Location_marker,
+  FavouriteSelected, 
+  FavouriteUnselected,
+  Search
 };
 
 export const BG_IMAGE = require('./bgimg.png');

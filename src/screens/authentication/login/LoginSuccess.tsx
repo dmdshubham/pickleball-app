@@ -5,7 +5,7 @@ import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts, Spacing } from '../../../constants/common';
+import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { STEP_ONE } from '../../../constants/screens';
@@ -121,9 +121,8 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.xxSmall
   },
   doThisLater: {
-    fontFamily: Fonts.workSans,
+    fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium3,
-    fontWeight: FontWeight.medium,
     color: Color.arcticLime
   },
  
