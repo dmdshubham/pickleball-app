@@ -14,6 +14,7 @@ import { Buttons, Labels } from '../../../constants/labels';
 import { allowLocationAccess, openPickleballWebsite, requestPermission, retrieveData } from '../../../utils/authUtils';
 import ModalView from '../../../components/ModalView';
 import LocationModal from '../../../components/LocationModal';
+import { Links } from '@constants/links';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -37,7 +38,7 @@ const LoginSuccess = () => {
     if(await permission() === 'no') {
       navigateToStep1();
     } else if(!isLocationPermissionGranted) {
-      setVisibleLocationView(true); 
+      setVisibleLocationView(true);
     } else {
       navigateToStep1();
     }
@@ -71,12 +72,12 @@ const LoginSuccess = () => {
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <Text style={globalStyles.primaryText} content={`${Labels.Welcome_User} ${userName}!`} />
+        <Text style={globalStyles.primaryText} content={`${Labels.authentication.Welcome_User} ${userName}!`} />
         <TextWrapper style={styles.contentSpace}/>
-        <Text style={globalStyles.subHeading} content={Labels.Login_Success_Note} 
+        <Text style={globalStyles.subHeading} content={Labels.authentication.Login_Success_Note} 
           links={[
             {
-              text: Labels.Pickleball_Url,
+              text: Links.Pickleball_Url,
               onPress: openPickleball,
               style: [globalStyles.subHeading, { color: Color.arcticLime }],
             }
@@ -87,11 +88,11 @@ const LoginSuccess = () => {
         <TextWrapper style={styles.spaceStyle}/>
         <TextWrapper style={styles.footer}>
           <Text
-            content={Labels.Do_Later}
+            content={Labels.common.Do_Later}
             style={styles.doThisLater}
             links={[
               {
-                text: Labels.Do_Later,
+                text: Labels.common.Do_Later,
                 onPress: doThisLater,
                 style: styles.doThisLater,
               }

@@ -1,5 +1,5 @@
-import * as React from "react"
-import Svg, { Path } from "react-native-svg"
+import * as React from 'react';
+import Svg, { Path } from 'react-native-svg';
 
 function PlusBottom(props) {
   return (
@@ -16,7 +16,7 @@ function PlusBottom(props) {
         fill="#15121E"
       />
     </Svg>
-  )
+  );
 }
 
-export default PlusBottom
+export default PlusBottom;

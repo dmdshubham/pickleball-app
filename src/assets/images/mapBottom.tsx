@@ -1,5 +1,5 @@
-import * as React from "react"
-import Svg, { G, Path, Defs, ClipPath } from "react-native-svg"
+import * as React from 'react';
+import Svg, { G, Path, Defs, ClipPath } from 'react-native-svg';
 
 function MapBottomImg(props) {
   return (
@@ -27,7 +27,7 @@ function MapBottomImg(props) {
         </ClipPath>
       </Defs>
     </Svg>
-  )
+  );
 }
 
-export default MapBottomImg
+export default MapBottomImg;

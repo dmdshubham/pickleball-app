@@ -14,6 +14,7 @@ import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { isEmailValid, openPickleballWebsite } from '../../../../utils/authUtils';
 import { styles } from './styles';
+import { Links } from '@constants/links';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -47,7 +48,7 @@ const Login = () => {
             content={Labels.authentication.Log_In_Note}
             links={[
               {
-                text: Labels.common.Pickleball_Url,
+                text: Links.Pickleball_Url,
                 onPress: openPickleball,
                 style: [{ color: Color.arcticLime }],
               },
@@ -73,7 +74,7 @@ const Login = () => {
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
-                text: Labels.common.Pickleball_Url,
+                text: Links.Pickleball_Url,
                 onPress: openPickleball,
                 style: { color: Color.arcticLime, },
               },

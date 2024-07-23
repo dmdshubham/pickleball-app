@@ -16,6 +16,7 @@ import { Color, FontSizes, Fonts } from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import PasswordStrengthMeter from '../components/PasswordStrengthMeter';
 import { styles } from './styles';
+import { Links } from '@constants/links';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -70,7 +71,7 @@ const SignupPassword = () => {
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
-                text: Labels.common.Pickleball_Url,
+                text: Links.Pickleball_Url,
                 onPress: openPickleballWebsite,
                 style: { color: Color.arcticLime, },
               },

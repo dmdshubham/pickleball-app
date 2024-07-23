@@ -1,23 +1,27 @@
-import { Color } from '@constants/common';
-import React from 'react';
-import { View, Text, Button, StyleSheet } from 'react-native';
+import React, { useState } from 'react';
+import { View } from 'react-native';
+import TabHeader from '@components/TabHeader';
+import { Labels } from '@constants/labels';
+import NearbyTab from '../components/NearbyTab';
+import { styles } from './styles';
 
 const HomeFeed = () => {
+  const [tabName, setTab] = useState(Labels.homeFeed.Nearby)
+  const tabItemPress = (itemName: any) => {
+    setTab(itemName)
+  }
+
   return (
     <View style={styles.container}>
-      <Text>Welcome to the Home Screen!</Text>
-      <Button title="Logout"/>
+      <TabHeader
+        selectedTitle={tabName} tabSelectedItem={tabItemPress}
+        tabHeaders={[Labels.homeFeed.Nearby, Labels.homeFeed.News, Labels.homeFeed.Deals]}>
+      </TabHeader>
+
+      {tabName == Labels.homeFeed.Nearby &&
+        <NearbyTab />}
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor:Color.black
-  },
-});
 
 export default HomeFeed;
