@@ -18,6 +18,10 @@ import HomeBottomImg from './home';
 import MapBottomImg from './mapBottom';
 import PickleballCourt from './pickleballCourt';
 import UserCurrectLocation from './userCurrentLocation';
+import FavouriteSelected from './favouriteSelected';
+import FavouriteUnselected from './favouriteUnselected';
+import Search from './search'
+
 export {
   ProfileEdit,
   Camera,
@@ -37,6 +41,9 @@ export {
   MapBottomImg,
   PickleballCourt,
   UserCurrectLocation,
+  FavouriteSelected, 
+  FavouriteUnselected,
+  Search
 };
 
 export const BG_IMAGE = require('./bgimg.png');

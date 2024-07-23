@@ -36,7 +36,8 @@ export const Placeholders = {
   ENTER_HANDLE: 'enter handle',
   MM: 'Month',
   YYYY: '0000',
-  DD: '00'
+  DD: '00',
+  SEARCH_COURT: 'Search for a court'
 };
 
 export const Labels = {
@@ -111,7 +112,11 @@ export const Labels = {
     Now_You_Can: 'Now you can:',
     Step_Six_Set_Radius: 'Set your travel radius',
     Miles: 'miles',
-    Step_Six_Heading: 'How far are you willing to travel?'
+    Step_Six_Heading: 'How far are you willing to travel?',
+    Step_Seven_Heading: 'Choose your favourite courts',
+    Step_Seven_Subeading: 'Select the courts you play at the most.',
+    Cant_Find_Court: 'Can’t find your court? Add it now!',
+    Add_Court: 'Add it now!'
   },
   exploreScreen:{
     NearBy: 'Find nearby',
