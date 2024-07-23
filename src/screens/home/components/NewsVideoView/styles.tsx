@@ -1,17 +1,26 @@
 import { StyleSheet } from "react-native";
-import { Color, Fonts, Spacing, BorderRadius,FontSizes, Thickness, FlexDirection, Alignment, windowHeight, windowWidth, Dimension } from "@constants/common";
+import { Spacing, BorderRadius, Alignment, windowWidth, Color } from "@constants/common";
 
 export const styles = StyleSheet.create({
-     backgroundVideo: {
-    // position: 'absolute',
-    // top: 0,
-    // left: 0,
-    // bottom: 0,
-    // right: 0,
-    height:200,
-    width:'100%',
-    alignSelf:"center",
-    marginTop: 20,
-    borderRadius: 16
+  container: {
+    width: windowWidth * 0.9,
+    alignSelf: Alignment.center,
+    padding: Spacing.large2,
+    borderRadius: BorderRadius.medium4,
+  },
+  backgroundVideo: {
+    height: windowWidth * 0.5,
+    width: windowWidth * 0.9,
+    alignSelf: Alignment.center,
+    marginTop: Spacing.large2,
+    borderRadius: BorderRadius.medium4
+  },
+  textView: {
+    backgroundColor: Color.purpleBlue,
+    width: windowWidth * 0.9,
+    alignSelf: Alignment.center,
+    padding: Spacing.large2,
+    borderBottomEndRadius: BorderRadius.medium4,
+    borderBottomStartRadius: BorderRadius.medium4
   }
 });

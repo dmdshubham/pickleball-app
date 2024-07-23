@@ -2,7 +2,7 @@ import React, { } from 'react';
 import { View, Image, ScrollView } from 'react-native';
 import { styles } from './styles';
 import NewsList from '../NewsList';
-import { Color, Fonts, FontWeight, FontSizes, Spacing } from "@constants/common";
+import { Color, Fonts, FontSizes, Spacing } from "@constants/common";
 import Button from '@components/Button';
 import { ButtonRole } from '@constants/common';
 import SinglesDoublesNews from '../../../../components/SinglesDoublesNews';
@@ -17,9 +17,8 @@ const NewsTab = () => {
             <View style={styles.signupBoxView}>
                 <Text
                     content={Labels.homeFeed.Want_to_view_games}
-                    fontFamily={Fonts.workSans}
+                    fontFamily={Fonts.workSansRegular}
                     fontSize={FontSizes.fontMedium3}
-                    fontWeight={FontWeight.medium}
                     style={styles.textStyle}
                 />
                 <Button

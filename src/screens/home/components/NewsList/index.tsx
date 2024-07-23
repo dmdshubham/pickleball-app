@@ -19,12 +19,12 @@ const NewsList = () => {
                 <View style={styles.listTextView}>
                     <Text
                         content={item.title}
-                        fontFamily={Fonts.workSans}
+                        fontFamily={Fonts.workSansRegular}
                         fontSize={FontSizes.fontMedium5}
                     />
                     <Text
-                        content={item.date + "." + item.time}
-                        fontFamily={Fonts.sfPro}
+                        content={item.date + " . " + item.time}
+                        fontFamily={Fonts.sfProRegular}
                         fontSize={FontSizes.fontSmall2}
                         style={styles.dateText}
                     />

@@ -21,7 +21,7 @@ const HomeFeed = () => {
 
       {tabName == Labels.homeFeed.Nearby ?
         <NearbyTab /> :
-        tabName == 'News' &&
+        tabName == Labels.homeFeed.News &&
         <NewsTab />
       }
     </View>
