@@ -27,3 +27,8 @@ export const LocationDeltas = {
   LATITUDE_DELTA: 1.15,
   LONGITUDE_DELTA: 1.25,
 };
+
+export const ToggleButtons = Object.freeze({
+  VIEW_MAP: 'View Map',
+  VIEW_LIST: 'View List',
+});

@@ -23,7 +23,7 @@ const AuthStack = createStackNavigator();
 
 const AuthNavigator = () => {
   return (
-    <AuthStack.Navigator initialRouteName={screens.LOGIN_WELCOME} screenOptions={{ headerShown: false }}>
+    <AuthStack.Navigator initialRouteName={screens.STEP_SEVEN} screenOptions={{ headerShown: false }}>
       <AuthStack.Screen name={screens.SIGNUP_EMAIL} component={SignupEmail} />
       <AuthStack.Screen name={screens.LOGIN_IN} component={Login} />
       <AuthStack.Screen name={screens.SIGNUP_PASSWORD} component={SignupPassword} />

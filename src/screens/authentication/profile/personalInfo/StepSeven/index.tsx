@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { View, FlatList } from 'react-native';
-import { Color, Fonts, FontSizes, FontWeight, Steps } from '@constants/common';
+import { Color, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Labels } from '@constants/labels';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,17 +13,42 @@ import { setCourts } from '@redux/reducers/courtsSlice';
 import { styles } from './styles';
 import ListItem from './ListItem';
 import SearchBar from './SearchBar';
+import Geolocation from '@react-native-community/geolocation';
+import { LocationDeltas } from '@enums/ENUM';
+import CustomMap from '@components/CustomMap';
+import ToggleButton from '@components/Button/ToggleButton';
 
 const StepSeven = () => {
   const dispatch = useDispatch();
   const courts = useSelector((state) => state.courts.courts);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState(CourtsData);
+  const [isListView, setIsListView] = useState(true);
+  const [location, setLocation] = useState(null);
 
   useEffect(() => {
     const fetchedCourts = CourtsData;
     dispatch(setCourts(fetchedCourts));
   }, [dispatch]);
+
+  useEffect(() => {
+    Geolocation.getCurrentPosition(
+      (position) => {
+        setLocation({
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          latitudeDelta: LocationDeltas.LATITUDE_DELTA,
+          longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
+        });
+      },
+      (error) => console.log(error),
+      { enableHighAccuracy: true }
+    );
+  }, []);
+
+  const toggleView = useCallback(() => {
+    setIsListView((prevState) => !prevState);
+  }, []);
 
   const handleSearch = useCallback((text) => {
     setSearchText(text);
@@ -42,29 +67,39 @@ const StepSeven = () => {
         <StepHeader heading={Labels.onboarding.Step_Seven_Heading} subHeading={Labels.onboarding.Step_Seven_Subeading} />
       </View>
       <View style={styles.flatListContainer}>
-        <View style={styles.viewPadding}>
-          <SearchBar searchText={searchText} handleSearch={handleSearch} />
-          <Text
-            content={Labels.onboarding.Cant_Find_Court}
-            links={[
-              {
-                text: Labels.onboarding.Add_Court,
-                onPress: () => { },
-                style: { color: Color.arcticLime },
-              },
-            ]}
-            fontFamily={Fonts.sfPro}
-            fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.normal}
-            style={{ marginBottom: 24 }}
-          />
-          <FlatList
-            data={filteredData}
-            keyExtractor={(item) => item.court_id.toString()}
-            renderItem={({ item }) => <ListItem item={item} />}
-          />
-        </View>
+        {isListView ? (
+          <View style={styles.viewPadding}>
+            <SearchBar searchText={searchText} handleSearch={handleSearch} />
+            <Text
+              content={Labels.onboarding.Cant_Find_Court}
+              links={[
+                {
+                  text: Labels.onboarding.Add_Court,
+                  onPress: () => { },
+                  style: { color: Color.arcticLime },
+                },
+              ]}
+              fontFamily={Fonts.sfProRegular}
+              fontSize={FontSizes.fontMedium1}
+              style={{ marginBottom: 24 }}
+            />
+            <FlatList
+              data={filteredData}
+              keyExtractor={(item) => item.court_id.toString()}
+              renderItem={({ item }) => <ListItem item={item} />}
+            />
+          </View>
+        ) : (
+        <View style={styles.mapView}>
+            <CustomMap
+              location={location}
+              radius={30}
+              courts={filteredData}
+            />
+          </View>
+        )}
       </View>
+      <ToggleButton isListView={isListView} toggleView={toggleView} />
       <View style={styles.footerContainer}>
         <OnboardingFooter
           onBackPress={() => { }}
