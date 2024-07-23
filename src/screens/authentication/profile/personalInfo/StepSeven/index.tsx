@@ -1,9 +1,8 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { View, FlatList } from 'react-native';
-import { Color, Fonts, FontSizes, FontWeight, Steps } from '@constants/common';
+import React, { useEffect, useState, useCallback } from 'react';
+import { View, FlatList, SafeAreaView } from 'react-native';
+import { Color, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Labels } from '@constants/labels';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import CourtsData from '../StepSix/courtsData.json'; // TODO: once API ready will remove this and the file
@@ -53,9 +52,8 @@ const StepSeven = () => {
                 style: { color: Color.arcticLime },
               },
             ]}
-            fontFamily={Fonts.sfPro}
+            fontFamily={Fonts.sfProRegular}
             fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.normal}
             style={{ marginBottom: 24 }}
           />
           <FlatList

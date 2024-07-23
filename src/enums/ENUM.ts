@@ -27,3 +27,13 @@ export const LocationDeltas = {
   LATITUDE_DELTA: 1.15,
   LONGITUDE_DELTA: 1.25,
 };
+
+export const Days = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday'
+];

@@ -107,6 +107,12 @@ const globalStyles = StyleSheet.create({
     lineHeight: Spacing.xLarge3,
     fontFamily: Fonts.workSansMedium
   },
+  marginBottom8: {
+    marginBottom: Spacing.small4
+  },
+  marginTop16: {
+    marginTop: Spacing.medium4
+  }
 });
 
 export default globalStyles;
