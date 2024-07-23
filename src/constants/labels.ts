@@ -154,6 +154,11 @@ export const Labels = {
     Tournaments_near_you:'Tournaments Near you',
     Friends_looking:'friends looking to play a game',
     Game_requests:'Game requests',
+    Want_to_view_games: 'Want to view games near you?',
+    Private: 'Private . ',
+    View:'View',
+    Join:'Join',
+    
   }
     
 };

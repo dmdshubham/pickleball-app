@@ -223,7 +223,8 @@ export enum Alignment {
     center = 'center',
     flex_end = 'flex-end',
     stretch = 'stretch',
-    space_between = 'space-between'
+    space_between = 'space-between',
+    space_around = 'space-around',
 }
 
 export enum Orientation {

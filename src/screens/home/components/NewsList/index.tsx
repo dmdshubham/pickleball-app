@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { View, FlatList, Text, Image } from 'react-native';
+import { View, FlatList, Image } from 'react-native';
 import { styles } from './styles';
 import { NEWS_DUMMY_IMG } from '@assets/images';
-import Button from '@components/Button';
-import { Buttons } from '@constants/labels';
-import { Color, ButtonRole } from '@constants/common';
 import { DummyData } from '@screens/home/NewsDummyList';
+import Text from '@components/Text';
+import { Fonts, FontSizes } from "@constants/common";
 
 const NewsList = () => {
 
@@ -18,8 +17,17 @@ const NewsList = () => {
                     <Image style={styles.listImgView} source={NEWS_DUMMY_IMG} />
                 </View>
                 <View style={styles.listTextView}>
-                    <Text style={styles.listTitleText}>{item.title}</Text>
-                    <Text style={styles.dateText}>{item.date} . {item.time}</Text>
+                    <Text
+                        content={item.title}
+                        fontFamily={Fonts.workSans}
+                        fontSize={FontSizes.fontMedium5}
+                    />
+                    <Text
+                        content={item.date + "." + item.time}
+                        fontFamily={Fonts.sfPro}
+                        fontSize={FontSizes.fontSmall2}
+                        style={styles.dateText}
+                    />
                 </View>
             </View>
         );
@@ -27,8 +35,8 @@ const NewsList = () => {
 
     return (
         <View style={styles.listContainer}>
-            <FlatList data={listData}
-                contentContainerStyle={{ gap: 10 }}
+            <FlatList
+                data={listData}
                 renderItem={({ item, index }) => renderListItems(item, index)}>
             </FlatList>
         </View>
