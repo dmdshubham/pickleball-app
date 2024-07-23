@@ -5,7 +5,7 @@ import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../../constants/common';
+import { Alignment, ButtonRole, Color, FontSizes, Fonts } from '../../../../constants/common';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
 import { SIGNUP_PASSWORD } from '../../../../constants/screens';
@@ -40,9 +40,9 @@ const SignupAccountExist = () => {
         <TextWrapper>
           <Text
             content={email}
-            fontFamily={Fonts.workSans}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
-            fontWeight={FontWeight.medium}>
+          >
           </Text>
         </TextWrapper>
         <TextWrapper>
@@ -55,8 +55,7 @@ const SignupAccountExist = () => {
           <Text
             content={Labels.authentication.No_Email_Link}
             fontSize={FontSizes.fontSmall2}
-            fontFamily={Fonts.sfPro}
-            fontWeight={FontWeight.normal}
+            fontFamily={Fonts.sfProRegular}
             links={[
               {
                 text: Labels.authentication.Resend,

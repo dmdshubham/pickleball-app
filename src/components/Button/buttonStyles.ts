@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native';
-import { Alignment, BorderRadius, BorderWidth, ButtonRole, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, Spacing } from '../../constants/common';
+import { Alignment, BorderRadius, BorderWidth, ButtonRole, Color, Dimension, FlexDirection, FontSizes, Fonts, Spacing } from '../../constants/common';
 
 const baseButtonContainer: ViewStyle = {
   height: Dimension.medium2,
@@ -11,8 +11,7 @@ const baseButtonContainer: ViewStyle = {
 
 const baseTextStyle: TextStyle = {
   fontSize: FontSizes.fontMedium3,
-  fontWeight: FontWeight.medium,
-  fontFamily: Fonts.workSans,
+  fontFamily: Fonts.workSansMedium,
 };
 
 const getContainerStyle = (role: ButtonRole) : object | undefined => {
@@ -48,8 +47,7 @@ const styles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
     color: Color.chineseBlack,
     fontSize: FontSizes.fontMedium3,
-    fontWeight: FontWeight.medium,
-    fontFamily: Fonts.workSans
+    fontFamily: Fonts.workSansMedium
   },
   secondaryContainer: {
     ...baseButtonContainer,
@@ -62,8 +60,6 @@ const styles = StyleSheet.create({
     ...baseButtonContainer,
     backgroundColor: Color.dimGray,
     color: Color.eerieBlack,
-    fontSize: FontSizes.fontMedium2,
-    fontWeight: FontWeight.medium
   },
   transparentContainer: {
     ...baseButtonContainer,
@@ -75,33 +71,26 @@ const styles = StyleSheet.create({
     borderColor: Color.white,
     borderWidth: BorderWidth.small1,
     fontSize: FontSizes.fontMedium3,
-    fontWeight: FontWeight.medium,
-    fontFamily: Fonts.workSans,
-    // width: '47%'
+    fontFamily: Fonts.workSansMedium,
   },
   transparentContainerYellow: {
     ...baseButtonContainer,
     borderColor: Color.arcticLime,
     borderWidth: BorderWidth.small1,
     fontSize: FontSizes.fontMedium3,
-    fontWeight: FontWeight.medium,
-    fontFamily: Fonts.workSans,
+    fontFamily: Fonts.workSansMedium,
   },
   transparentContainerYellowWithRightIcon: {
     ...baseButtonContainer,
     borderColor: Color.arcticLime,
     borderWidth: BorderWidth.small1,
     fontSize: FontSizes.fontMedium3,
-    fontWeight: FontWeight.medium,
-    fontFamily: Fonts.workSans,
+    fontFamily: Fonts.workSansMedium,
     justifyContent: Alignment.space_between,
     paddingHorizontal: Spacing.large2
   },
   transparentText: {
     ...baseTextStyle,
-    fontSize: FontSizes.fontMedium3,
-    fontWeight: FontWeight.medium,
-    fontFamily: Fonts.workSans
   },
   primaryText: {
     ...baseTextStyle,

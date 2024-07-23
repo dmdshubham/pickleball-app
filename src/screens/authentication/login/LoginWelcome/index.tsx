@@ -5,7 +5,7 @@ import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { ButtonRole, Color, FontSizes, FontWeight, Fonts, Percentages } from '../../../../constants/common';
+import { ButtonRole, Color, FontSizes, Fonts, Percentages } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
 import { LOGIN_IN, SIGNUP_EMAIL,BOTTOM_TAB } from '../../../../constants/screens';
@@ -50,9 +50,8 @@ const LoginWelcome = () => {
         <TextWrapper>
           <Text
             content={Labels.authentication.Welcome_Note}
-            fontFamily={Fonts.sfPro}
+            fontFamily={Fonts.sfProRegular}
             fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.normal}
             color={Color.white}
           />
         </TextWrapper>

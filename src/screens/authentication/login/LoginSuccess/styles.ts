@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Alignment, Fonts, FontSizes, FontWeight, Color } from '../../../../constants/common';
+import { Spacing, Alignment, Fonts, FontSizes, Color } from '../../../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -20,9 +20,8 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.xxSmall
   },
   doThisLater: {
-    fontFamily: Fonts.workSans,
+    fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium3,
-    fontWeight: FontWeight.medium,
     color: Color.arcticLime
   },
    

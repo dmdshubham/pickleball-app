@@ -1,6 +1,6 @@
 import React, { ReactNode, forwardRef } from 'react';
 import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, Height, IconSize, Position, Spacing } from '../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, FontSizes, Fonts, Height, IconSize, Position, Spacing } from '../../constants/common';
 import Icon from '../Icon';
 import globalStyles from '../../styles/globalStyles';
 
@@ -82,8 +82,8 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.small3,
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.workSans,
-    fontWeight: FontWeight.medium,
+    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.workSansMedium,
   },
   input: {
     flex: Spacing.xSmall1,
@@ -92,8 +92,7 @@ const styles = StyleSheet.create({
     paddingBottom: Spacing.small4,
     color: Color.white,
     alignItems: Alignment.center,
-    fontFamily: Fonts.workSans,
-    fontWeight: FontWeight.medium,
+    fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontLarge2,
     height: Height.height50,
   },
@@ -101,8 +100,7 @@ const styles = StyleSheet.create({
     color: Color.lightSalmonPink,
     marginTop: Spacing.small3,
     fontSize: FontSizes.fontSmall2,
-    fontFamily: Fonts.sfPro,
-    fontWeight: FontWeight.normal,
+    fontFamily: Fonts.sfProRegular,
   },
   iconContainer: {
     position: Position.absolute,
