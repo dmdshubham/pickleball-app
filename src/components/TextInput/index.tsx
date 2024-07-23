@@ -57,7 +57,7 @@ const Input = forwardRef<TextInput, InputProps>(({
           {iconName && <Icon iconName={iconName} color={Color.arcticLime} size={IconSize.medium4} />}
         </TouchableOpacity>
         <View style={styles.iconContainer}>
-        {rightImageComponent ? rightImageComponent : null}
+          {rightImageComponent ? rightImageComponent : null}
         </View>
       </View>
       {error && <Text style={styles.errorText}>{error}</Text>}

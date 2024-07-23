@@ -25,7 +25,6 @@ const StepSeven = () => {
     dispatch(setCourts(fetchedCourts));
   }, [dispatch]);
 
-
   const handleSearch = useCallback((text) => {
     setSearchText(text);
     const filtered = courts.filter((court) =>

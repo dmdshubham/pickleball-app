@@ -27,7 +27,7 @@ import Tournaments_near from './tournaments_near';
 import Location_marker from './location-marker';
 import FavouriteSelected from './favouriteSelected';
 import FavouriteUnselected from './favouriteUnselected';
-import Search from './search'
+import Search from './search';
 export {
   ProfileEdit,
   Camera,
