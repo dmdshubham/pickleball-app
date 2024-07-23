@@ -1,26 +1,20 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, ScrollView } from 'react-native';
-import Text from '../../../../../components/Text';
-import { ButtonRole, Color, FontSizes, FontWeight, Fonts, Percentages, Steps } from '../../../../../constants/common';
-import TextWrapper from '../../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
-import CheckMarkButton from '../../../../../components/Button/CheckMarkButton';
-import { Buttons, Days, Labels } from '../../../../../constants/labels';
+import { Labels } from '../../../../../constants/labels';
 import { styles } from './styles';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
 import { STEP_FIVE } from '@constants/screens';
-import Button from '@components/Button';
 import RenderAvailability from './RenderAvailability';
+import { Days } from '@enums/ENUM';
+import { Steps } from '@constants/common';
+import globalStyles from '@styles/globalStyles';
 
 const StepEight = () => {
   const navigation = useNavigation();
-
-  const [activeTooltip, setActiveTooltip] = useState(null);
-
-  const handleQuestionPress = (buttonName) => setActiveTooltip((prev) => (prev === buttonName ? null : buttonName));
 
   return (
     <View style={styles.container}>
@@ -29,14 +23,14 @@ const StepEight = () => {
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <StepHeader heading={Labels.availability.Availability_Header} subHeading={Labels.availability.Availability_Description} />
         <>
-        {RenderAvailability()}
+          {Days.map(title => RenderAvailability(title)) }
       
-          </>
+        </>
       </ScrollView>
-      <View style={styles.footer}>
+      <View style={globalStyles.footer}>
         <OnboardingFooter
           onBackPress={() => { navigation.goBack(); }}
-          onNextPress={() => { navigation.navigate(STEP_FIVE);}}
+          onNextPress={() => { }}
         />
       </View>
     </View>

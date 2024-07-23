@@ -29,6 +29,7 @@ import Location_marker from './location-marker';
 import FavouriteSelected from './favouriteSelected';
 import FavouriteUnselected from './favouriteUnselected';
 import Search from './search';
+import PlusYellow from './plusYellow';
 export {
   ProfileEdit,
   Camera,
@@ -58,7 +59,8 @@ export {
   Location_marker,
   FavouriteSelected, 
   FavouriteUnselected,
-  Search
+  Search,
+  PlusYellow
 };
 
 export const BG_IMAGE = require('./bgimg.png');

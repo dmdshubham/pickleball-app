@@ -1,6 +1,6 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { View, FlatList } from 'react-native';
-import { Color, Fonts, FontSizes, FontWeight, Steps } from '@constants/common';
+import { Color, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Labels } from '@constants/labels';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -53,9 +53,8 @@ const StepSeven = () => {
                 style: { color: Color.arcticLime },
               },
             ]}
-            fontFamily={Fonts.sfPro}
+            fontFamily={Fonts.sfProRegular}
             fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.normal}
             style={{ marginBottom: 24 }}
           />
           <FlatList
