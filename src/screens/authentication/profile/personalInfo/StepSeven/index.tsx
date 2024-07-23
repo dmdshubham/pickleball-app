@@ -81,7 +81,7 @@ const StepSeven = () => {
               ]}
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontMedium1}
-              style={{ marginBottom: 24 }}
+              style={styles.textBottomSpace}
             />
             <FlatList
               data={filteredData}

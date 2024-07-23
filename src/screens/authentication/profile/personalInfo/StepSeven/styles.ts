@@ -34,5 +34,8 @@ export const styles = StyleSheet.create({
   },
   mapView:{
     flex: Dimension.xxxxSmall2,
+  },
+  textBottomSpace: {
+    marginBottom: Spacing.large3
   }
 });
