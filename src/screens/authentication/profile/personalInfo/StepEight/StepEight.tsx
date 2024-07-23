@@ -22,10 +22,7 @@ const StepEight = () => {
       <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <StepHeader heading={Labels.availability.Availability_Header} subHeading={Labels.availability.Availability_Description} />
-        <>
           {Days.map(title => RenderAvailability(title)) }
-      
-        </>
       </ScrollView>
       <View style={globalStyles.footer}>
         <OnboardingFooter
