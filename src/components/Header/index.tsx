@@ -1,9 +1,9 @@
 import React from 'react';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import { ArrowLeft } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
-import { Alignment, Color, FlexDirection, Spacing } from '@constants/common';
+import { styles } from './styles';
 
 interface props {
   title: string;
@@ -24,20 +24,4 @@ const Header = ({title, rightText = '', goBack}: props ) => {
 };
 
 export default Header;
-
-const styles = StyleSheet.create({
-  container: {
-    height: 56,
-    flexDirection: FlexDirection.row,
-    backgroundColor: Color.greyDark,
-    alignItems: Alignment.center,
-    paddingHorizontal: Spacing.medium2
-  },
-  headerTxt: {
-    color: Color.arcticLime,
-  },
-  flex1: {
-    flex: 1
-  }
-});
 
