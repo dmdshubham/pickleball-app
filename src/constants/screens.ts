@@ -11,6 +11,7 @@ export const STEP_TWO = 'StepTwo';
 export const STEP_THREE = 'StepThree';
 export const STEP_FOUR = 'StepFour';
 export const STEP_SIX = 'StepSix';
+export const STEP_SEVEN = 'StepSeven';
 export const AUTH_NAVIGATION = 'AuthNavigation';
 export const ONBOARDING_NAVIGATION = 'OnboardingNavigation';
 export const HOME_FEED = 'HomeFeed';
@@ -22,5 +23,6 @@ export const CALENDAR_FEED = 'Calendar';
 export const FINAL_SUCCESS = 'FinalSuccess';
 export const STEP_FIVE = 'StepFive';
 export const STEP_EIGHT = 'StepEight';
-
+export const COMMON_WEBVIEW = 'CommonWebview';
+export const STEP_FIVE_NAVIGATION = 'StepFiveNavigation';
 

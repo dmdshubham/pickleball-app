@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, FontWeight, Position, Spacing } from '../../../../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Position, Spacing } from '../../../../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -18,9 +18,8 @@ export const styles = StyleSheet.create({
     marginRight: Spacing.medium4
   },
   ageNote: {
-    fontFamily: Fonts.workSans,
+    fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
-    fontWeight: FontWeight.medium,
     color: Color.white,
     lineHeight: Spacing.large3,
   },

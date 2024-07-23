@@ -4,7 +4,7 @@ import RNPickerSelect from 'react-native-picker-select';
 import moment from 'moment';
 import { faChevronDown } from '@fortawesome/pro-regular-svg-icons';
 import Icon from '../../components/Icon';
-import { Alignment, BorderWidth, Color, DateFormat, FlexDirection, FontSizes, FontWeight, Fonts, IconSize, Spacing } from '../../constants/common';
+import { Alignment, BorderWidth, Color, DateFormat, FlexDirection, FontSizes, Fonts, IconSize, Spacing } from '../../constants/common';
 import { isAndroid } from '../../constants/platform';
 import Text from '../Text';
 import { Labels, Onboarding, Placeholders } from '../../constants/labels';
@@ -23,8 +23,7 @@ const baseViewStyle: ViewStyle = {
 const baseTextStyle: TextStyle = {
   fontSize: FontSizes.fontMedium1,
   color: Color.white,
-  fontFamily: Fonts.workSans,
-  fontWeight: FontWeight.bold,
+  fontFamily: Fonts.workSansBold,
 };
 
 const DatePicker = ({ onAgeChange }: DatePickerProps) => {
@@ -62,9 +61,8 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
         <View style={styles.subContainer}>
           <Text
             content={Labels.onboarding.Day}
-            fontFamily={Fonts.workSans}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.medium}
             style={styles.textStyle}
           />
           <RNPickerSelect
@@ -79,9 +77,8 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
         <View style={styles.subContainer}>
           <Text
             content={Labels.onboarding.Month}
-            fontFamily={Fonts.workSans}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.medium}
             style={styles.textStyle}
           />
           <RNPickerSelect
@@ -96,9 +93,8 @@ const DatePicker = ({ onAgeChange }: DatePickerProps) => {
         <View style={styles.subContainer}>
           <Text
             content={Labels.onboarding.Year}
-            fontFamily={Fonts.workSans}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.medium}
             style={styles.textStyle}
           />
           <RNPickerSelect

@@ -1,7 +1,7 @@
 [
     {
         "court_id": 1,
-        "name": "Central Park Pickleball Court",
+        "name": "Santa Barbara Municipal Tennis & Pickleball Courts",
         "location": {
             "address": "123 Main St",
             "city": "Springfield",
@@ -34,7 +34,8 @@
             "friday": "08:00 - 21:00",
             "saturday": "08:00 - 18:00",
             "sunday": "08:00 - 18:00"
-        }
+        },
+        "paymentType": "$2,566 one time fees"
     },
     {
         "court_id": 2,
@@ -71,7 +72,8 @@
             "friday": "09:00 - 20:00",
             "saturday": "09:00 - 20:00",
             "sunday": "Closed"
-        }
+        },
+        "paymentType": "free"
     },
     {
         "court_id": 3,
@@ -107,7 +109,8 @@
             "friday": "07:00 - 19:00",
             "saturday": "07:00 - 19:00",
             "sunday": "07:00 - 19:00"
-        }
+        },
+        "paymentType": "One time fee required"
     },
     {
         "court_id": 4,
@@ -145,7 +148,8 @@
             "friday": "06:00 - 22:00",
             "saturday": "06:00 - 22:00",
             "sunday": "06:00 - 22:00"
-        }
+        },
+        "paymentType": "$1,999 per game"
     },
     {
         "court_id": 5,
@@ -183,6 +187,8 @@
             "friday": "05:00 - 23:00",
             "saturday": "05:00 - 23:00",
             "sunday": "05:00 - 23:00"
-        }
+        },
+        "paymentType": "free"
     }
 ]
+

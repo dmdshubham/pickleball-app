@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import Text from '../../../../../components/Text';
-import { FontSizes, FontWeight, Fonts, Steps } from '../../../../../constants/common';
+import { FontSizes, Fonts, Steps } from '../../../../../constants/common';
 import TextWrapper from '../../../../../components/TextWrapper';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
@@ -11,14 +11,14 @@ import { styles } from './styles';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
-import { STEP_FIVE } from '@constants/screens';
+import { STEP_FIVE_NAVIGATION } from '@constants/screens';
 
 const StepFour = () => {
   const navigation = useNavigation();
 
   const [activeTooltip, setActiveTooltip] = useState(null);
 
-  const handleQuestionPress = (buttonName) => setActiveTooltip((prev) => (prev === buttonName ? null : buttonName));
+  const handleQuestionPress = (buttonName: string) => setActiveTooltip((prev) => (prev === buttonName ? null : buttonName));
 
   return (
     <View style={styles.container}>
@@ -30,9 +30,8 @@ const StepFour = () => {
           <TextWrapper>
             <Text
               content={Labels.onboarding.Game_Category_Singles}
-              fontFamily={Fonts.workSans}
+              fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              fontWeight={FontWeight.medium}
               style={styles.sectionLabel}
             />
           </TextWrapper>
@@ -51,9 +50,8 @@ const StepFour = () => {
           <TextWrapper style={styles.textWrapper}>
             <Text
               content={Labels.onboarding.Game_Category_Doubles}
-              fontFamily={Fonts.workSans}
+              fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              fontWeight={FontWeight.medium}
               style={styles.sectionLabel}
             />
           </TextWrapper>
@@ -80,9 +78,8 @@ const StepFour = () => {
           <TextWrapper style={styles.textWrapper}>
             <Text
               content={Labels.onboarding.Game_Category_Other}
-              fontFamily={Fonts.workSans}
+              fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
-              fontWeight={FontWeight.medium}
               style={styles.sectionLabel}
             />
           </TextWrapper>
@@ -107,7 +104,7 @@ const StepFour = () => {
       <View style={styles.footer}>
         <OnboardingFooter
           onBackPress={() => { navigation.goBack(); }}
-          onNextPress={() => { navigation.navigate(STEP_FIVE);}}
+          onNextPress={() => { navigation.navigate(STEP_FIVE_NAVIGATION);}}
         />
       </View>
     </View>

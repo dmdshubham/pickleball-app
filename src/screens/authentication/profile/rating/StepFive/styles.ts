@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, FontWeight, Percentages, Spacing } from '../../../../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Percentages, Spacing } from '../../../../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -8,9 +8,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
   },
   rateYourSelfHeader: {
-    fontFamily: Fonts.workSans,
+    fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium5,
-    fontWeight: FontWeight.medium,
     color: Color.white,
     lineHeight: Spacing.large3,
   },
@@ -26,8 +25,7 @@ export const styles = StyleSheet.create({
   ratingsView: {
     flexBasis: Percentages.percent20,
     fontSize: FontSizes.fontLarge2,
-    fontFamily: Fonts.workSans,
-    fontWeight: FontWeight.medium,
+    fontFamily: Fonts.workSansMedium,
     color: Color.white,
     lineHeight: Spacing.xLarge3,
     borderBottomWidth: Spacing.xSmall1,
@@ -54,6 +52,21 @@ export const styles = StyleSheet.create({
     paddingBottom: Dimension.xxxxLarge2,
   },
   bottomSpace: {
-    bottom: 0
+    bottom: Spacing.xxSmall
+  },
+  duprView: {
+    padding: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    borderRadius: Spacing.medium4,
+    flexDirection: FlexDirection.row,
+    marginBottom: Spacing.xLarge3
+  },
+  duprSubView: {
+    marginLeft: Spacing.large4,
+    flex: 1
+  },
+  noRatingTxt: {
+    color: Color.aquaMarine1,
+    marginBottom: Spacing.small4
   }
 });

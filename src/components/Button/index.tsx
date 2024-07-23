@@ -1,7 +1,7 @@
 import React, { ReactNode } from 'react';
 import { Image, Pressable, Text } from 'react-native';
 import {
-  ButtonRole, FontWeight, Alignment,
+  ButtonRole, Alignment,
   ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing,
   Fonts
 } from '../../constants/common';
@@ -14,7 +14,6 @@ interface ButtonProps {
     bordered?: boolean;
     disabled?: boolean;
     fontSize?: number;
-    fontWeight?: FontWeight;
     fontFamily?: string,
     height?: number;
     iconColor?: string;
@@ -41,8 +40,7 @@ const Button: React.FC<ButtonProps> = ({
   bordered = false,
   disabled = false,
   fontSize = FontSizes.fontMedium3,
-  fontWeight = FontWeight.medium,
-  fontFamily = Fonts.workSans,
+  fontFamily = Fonts.workSansMedium,
   height = Dimension.medium2,
   iconColor = Color.white,
   iconName,

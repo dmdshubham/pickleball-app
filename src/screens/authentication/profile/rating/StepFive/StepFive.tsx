@@ -11,8 +11,12 @@ import globalStyles from '@styles/globalStyles';
 import TextWrapper from '@components/TextWrapper';
 import { ArrowDown, ArrowUp } from '@assets/images';
 import RenderRange from './RenderRange';
-import { RatingRange, Steps } from '@constants/common';
+import { ButtonRole, Color, RatingRange, Steps } from '@constants/common';
 import RenderRateYourSelf from './RenderRateYourSelf';
+import Dupr from '@assets/images/dupr';
+import Button from '@components/Button';
+import { Links } from '@constants/links';
+import { COMMON_WEBVIEW } from '@constants/screens';
 
 const ratingRange = [
   {label: Labels.ratings.Novice, range: RatingRange.noive, note: Labels.ratings.Novice_Note, isSelect: false},
@@ -49,6 +53,10 @@ const StepFive = () => {
     });
     setRatingRangeData([...ratingRange]);
   };
+  
+  const handleConnectToDupr = () => {
+    navigation.navigate(COMMON_WEBVIEW, {uri: Links.Dupr_Login_Url, title: Labels.ratings.Dupr, rightText: Labels.ratings.Help});
+  };
 
   return (
     <SafeAreaView style={styles.container}>
@@ -57,6 +65,29 @@ const StepFive = () => {
         <TextWrapper >
           <Text content={Labels.ratings.Rating_Header} style={globalStyles.primaryText}/>
         </TextWrapper>
+        <View style={styles.duprView}>
+          <View>
+            <Dupr />
+            <Text content={Labels.ratings.Powered_By_DUPR} style={globalStyles.smallText}
+              links={[
+                {
+                  text: Labels.ratings.Dupr,
+                  onPress: () => navigation.navigate(COMMON_WEBVIEW, {uri: Links.Dupr_Url}),
+                  style: { color: Color.arcticLime },
+                },
+              ]}/>
+          </View>
+          <View style={styles.duprSubView}>
+            <Text content={Labels.ratings.DUPR_Rating} style={globalStyles.header2}/>
+            <Text content={Labels.ratings.No_DUPR_Ratings} style={[globalStyles.secondaryText, styles.noRatingTxt]}/>
+            <Button
+              title={Labels.ratings.Connect_My_DUPR}
+              role={ButtonRole.duprConnectButton}
+              color={Color.white}
+              onPress={handleConnectToDupr}
+            />
+          </View>
+        </View>
         <Text content={Labels.ratings.Rate_Yourself} style={[styles.rateYourSelfHeader, styles.marginBottom8]} />
         <Text content={Labels.ratings.Rate_Yourself_Sub_Heading}  style={[globalStyles.secondaryText, styles.marginBottom12]} />
         {rateYourSelfData.map(item => RenderRateYourSelf(item.label, item.ratingStateVal, item.setStateVal))}

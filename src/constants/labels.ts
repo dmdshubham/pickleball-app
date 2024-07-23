@@ -38,7 +38,8 @@ export const Placeholders = {
   MM: 'Month',
   YYYY: '0000',
   DD: '00',
-  RATINGS: '0.0'
+  RATINGS: '0.0',
+  SEARCH_COURT: 'Search for a court'
 };
 
 export const Labels = {
@@ -115,6 +116,10 @@ export const Labels = {
     Miles: 'miles',
     Step_Six_Heading: 'How far are you willing to travel?',
     Step_six_set_radius: 'Set your travel radius',
+    Step_Seven_Heading: 'Choose your favourite courts',
+    Step_Seven_Subeading: 'Select the courts you play at the most.',
+    Cant_Find_Court: 'Can’t find your court? Add it now!',
+    Add_Court: 'Add it now!'
   },
   ratings: {
     Rating_Header: 'What level of Pickleball are you?',
@@ -137,7 +142,9 @@ export const Labels = {
     Intermediate_Note: 'You understand the rules and strategy and can sustain a rally using a combination of shots, including dinks and drop shots.',
     Advanced_Note: 'You are proficient and adept in all aspects of the game, playing with patience and using advanced pickleball strategies to create opportunities to attack.',
     Expert_Note: 'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
-    Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.'
+    Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
+    Dupr: 'DUPR',
+    Help: 'Help'
   },
   exploreScreen: {
     NearBy: 'Find nearby',

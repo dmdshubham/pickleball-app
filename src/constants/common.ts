@@ -193,6 +193,7 @@ export enum FontWeight {
 }
 
 export enum FontSizes {
+    fontSmall0 = 8,
     fontSmall1 = 11,
     fontSmall2 = 12,
     fontSmall3 = 13,
@@ -238,7 +239,8 @@ export enum ButtonRole {
     transparentContainer = 'transparentContainer',
     transparentContainerActive = 'transparentContainerActive',
     transparentContainerYellow = 'transparentContainerYellow',
-    transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon'
+    transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon',
+    duprConnectButton = 'duprConnectButton'
 }
 
 export enum ButtonSubType {
@@ -255,8 +257,19 @@ export enum ResizeMode {
     contain = 'contain'
 }
 export enum Fonts {
-    workSans = 'WorkSans-Regular',
-    sfPro = 'SFPro-Regular'
+    sfProLight = 'SF-Pro-Display-Light', // 300
+    sfProRegular = 'SF-Pro-Display-Regular', // 400
+    sfProBold = 'SF-Pro-Display-Bold', // 700
+    sfProSemibold = 'SF-Pro-Display-Semibold', // 600
+    sfProMedium = 'SF-Pro-Display-Medium', // 500
+    sfProBlack = 'SF-Pro-Display-Black', // 900
+    workSansRegular = 'WorkSans-Regular', // 400
+    workSansMedium = 'WorkSans-Medium', // 500
+    workSansLight = 'WorkSans-Light', // 300
+    workSansSemiBold = 'WorkSans-SemiBold', // 600
+    workSansBold = 'WorkSans-Bold', // 700
+    workSansExtraBold = 'WorkSans-ExtraBold', // 800
+    workSansBlack = 'WorkSans-Black', // 900
 }
 
 export enum Height {

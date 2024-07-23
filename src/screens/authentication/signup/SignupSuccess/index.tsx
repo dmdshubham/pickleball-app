@@ -4,7 +4,7 @@ import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
-import { ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../../constants/common';
+import { ButtonRole, Color, FontSizes, Fonts } from '../../../../constants/common';
 import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../../utils/authUtils';
 import { Buttons, Labels } from '../../../../constants/labels';
 import TextWrapper from '../../../../components/TextWrapper';
@@ -81,9 +81,8 @@ const SignupSuccess = () => {
         <TextWrapper style={globalStyles.footer}>
           <Text
             content={Labels.common.Do_Later}
-            fontFamily={Fonts.workSans}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
-            fontWeight={FontWeight.medium}
             links={[
               {
                 text: Labels.common.Do_Later,
