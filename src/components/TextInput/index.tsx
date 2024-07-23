@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode, forwardRef } from 'react';
 import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity } from 'react-native';
 import { Alignment, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, Height, IconSize, Position, Spacing } from '../../constants/common';
 import Icon from '../Icon';
@@ -10,16 +10,17 @@ interface InputProps extends TextInputProps {
   onEndEditing?: () => void;
   placeholder?: string;
   secureTextEntry?: boolean;
-  keyboardType?: 'default';
+  keyboardType?: 'default' | 'email-address' | 'numeric' | 'phone-pad';
   label?: string;
   error?: string;
   iconName?: string;
   handleOnPress?: () => void;
   subLabel?: string;
-  belowLink?: boolean
+  belowLink?: boolean;
+  rightImageComponent?: ReactNode;
 }
 
-const Input: React.FC<InputProps> = ({
+const Input = forwardRef<TextInput, InputProps>(({
   value,
   onChangeText,
   onEndEditing,
@@ -32,14 +33,16 @@ const Input: React.FC<InputProps> = ({
   handleOnPress,
   subLabel,
   belowLink = false,
+  rightImageComponent,
   ...props
-}) => {
+}, ref) => {
   return (
     <View style={belowLink ? styles.withLinkContainer : styles.container}>
       {label && <Text style={styles.label}>{label}</Text>}
-      {subLabel && <Text style={[globalStyles.secondaryText, {marginBottom: Spacing.small3}]}>{subLabel}</Text>}
+      {subLabel && <Text style={[globalStyles.secondaryText, { marginBottom: Spacing.small3 }]}>{subLabel}</Text>}
       <View style={styles.subContainer}>
         <TextInput
+          ref={ref}
           style={styles.input}
           onChangeText={onChangeText}
           onEndEditing={onEndEditing}
@@ -51,13 +54,16 @@ const Input: React.FC<InputProps> = ({
           {...props}
         />
         <TouchableOpacity onPress={handleOnPress} style={styles.iconContainer}>
-          {iconName && <Icon iconName ={iconName} color={Color.arcticLime} size={IconSize.medium4}/>}
+          {iconName && <Icon iconName={iconName} color={Color.arcticLime} size={IconSize.medium4} />}
         </TouchableOpacity>
+        <View style={styles.iconContainer}>
+          {rightImageComponent ? rightImageComponent : null}
+        </View>
       </View>
       {error && <Text style={styles.errorText}>{error}</Text>}
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {
@@ -77,7 +83,7 @@ const styles = StyleSheet.create({
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSans,
-    fontWeight: FontWeight.medium
+    fontWeight: FontWeight.medium,
   },
   input: {
     flex: Spacing.xSmall1,
@@ -89,14 +95,14 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.workSans,
     fontWeight: FontWeight.medium,
     fontSize: FontSizes.fontLarge2,
-    height: Height.height50
+    height: Height.height50,
   },
   errorText: {
     color: Color.lightSalmonPink,
     marginTop: Spacing.small3,
     fontSize: FontSizes.fontSmall2,
     fontFamily: Fonts.sfPro,
-    fontWeight: FontWeight.normal
+    fontWeight: FontWeight.normal,
   },
   iconContainer: {
     position: Position.absolute,
