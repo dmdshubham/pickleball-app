@@ -6,7 +6,7 @@ import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { ButtonRole, Color, FontSizes, FontWeight, Fonts } from '../../../../constants/common';
+import { ButtonRole, Color, FontSizes, Fonts } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
 import { LOGIN_WITH_PASSWORD, SIGNUP_EMAIL } from '../../../../constants/screens';
@@ -53,9 +53,8 @@ const Login = () => {
                 style: [{ color: Color.arcticLime }],
               },
             ]}
-            fontFamily={Fonts.sfPro}
+            fontFamily={Fonts.sfProRegular}
             fontSize={FontSizes.fontMedium1}
-            fontWeight={FontWeight.normal}
             color={Color.white}
           />
         </TextWrapper>

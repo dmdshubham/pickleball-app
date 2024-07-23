@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import { View, TouchableOpacity, StyleSheet, Pressable } from 'react-native';
 import { faQuestion, faCheck } from '@fortawesome/pro-regular-svg-icons';
 import Icon from '../Icon';
-import { Alignment, BorderRadius, BorderWidth, Color, Dimension, FlexDirection, FontSizes, FontWeight, Fonts, IconSize, Position, Spacing } from '../../constants/common';
+import { Alignment, BorderRadius, BorderWidth, Color, Dimension, FlexDirection, FontSizes, Fonts, IconSize, Position, Spacing } from '../../constants/common';
 import Text from '../Text';
 import Tooltip from '../Tooltip';
 
@@ -59,9 +59,8 @@ const CheckMarkButton = ({
       <View style={styles.textWithIcon}>
         <Text
           content={buttonName}
-          fontFamily={Fonts.workSans}
+          fontFamily={Fonts.workSansMedium}
           fontSize={ratingRange ? FontSizes.fontMedium3 : FontSizes.fontLarge2}
-          fontWeight={FontWeight.medium}
         />
         {showInfo && <TouchableOpacity
           ref={questionIconRef}
@@ -78,9 +77,8 @@ const CheckMarkButton = ({
       </View> : 
         <Text
           content={ratingRange}
-          fontFamily={Fonts.workSans}
+          fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge2}
-          fontWeight={FontWeight.medium}
         /> }
       {activeTooltip && (
         <View style={[styles.tooltipWrapper, tooltipPosition]}>
