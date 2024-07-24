@@ -14,10 +14,12 @@ const HomeFeed = () => {
 
   return (
     <View style={styles.container}>
-      <TabHeader
-        selectedTitle={tabName} tabSelectedItem={tabItemPress}
-        tabHeaders={[Labels.homeFeed.Nearby, Labels.homeFeed.News, Labels.homeFeed.Deals]}>
-      </TabHeader>
+      <View style={styles.headerStyle}>
+        <TabHeader
+          selectedTitle={tabName} tabSelectedItem={tabItemPress}
+          tabHeaders={[Labels.homeFeed.Nearby, Labels.homeFeed.News, Labels.homeFeed.Deals]}>
+        </TabHeader>
+      </View>
 
       {tabName == Labels.homeFeed.Nearby ?
         <NearbyTab /> :

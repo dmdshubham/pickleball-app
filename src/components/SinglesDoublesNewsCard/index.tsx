@@ -7,7 +7,13 @@ import { ButtonRole, Percentages, Color, Fonts, FontSizes, } from '@constants/co
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 
-const SinglesDoublesNewsCard = ({ item }) => {
+interface ListItemProps {
+    item?: object
+  }
+
+const SinglesDoublesNewsCard = ({ 
+    item
+  }: ListItemProps) => {
 
     return (
         <View style={styles.listMainView}>
