@@ -16,7 +16,7 @@ import RenderRateYourSelf from './RenderRateYourSelf';
 import Dupr from '@assets/images/dupr';
 import Button from '@components/Button';
 import { Links } from '@constants/links';
-import { COMMON_WEBVIEW } from '@constants/screens';
+import { COMMON_WEBVIEW, STEP_SIX } from '@constants/screens';
 
 const ratingRange = [
   {label: Labels.ratings.Novice, range: RatingRange.noive, note: Labels.ratings.Novice_Note, isSelect: false},
@@ -39,10 +39,8 @@ const StepFive = () => {
     { label: Labels.ratings.Skinny_Singles, ratingStateVal: skinnySingles, setStateVal: setSkinnySingles },
     { label: Labels.ratings.Mixed_Doubles, ratingStateVal: mixedDoubles, setStateVal: setMixedDoubles }
   ];
-  const redirectToNextScreen = () => {
-    //navigation code will be added in upcoming PR
-  };
-
+  const redirectToNextScreen = () => navigation.navigate(STEP_SIX);
+  
   const onSelect = (label: string) => {
     ratingRange.forEach(item => {
       if(item.label === label) {

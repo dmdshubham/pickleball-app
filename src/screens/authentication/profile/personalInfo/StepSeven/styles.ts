@@ -31,5 +31,11 @@ export const styles = StyleSheet.create({
   },
   courtNameText:{
     width: Percentages.percent80
+  },
+  mapView:{
+    flex: Dimension.xxxxSmall2,
+  },
+  textBottomSpace: {
+    marginBottom: Spacing.large3
   }
 });

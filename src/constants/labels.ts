@@ -165,6 +165,13 @@ export const Labels = {
     Private: 'Private . ',
     View: 'View',
     Join: 'Join',
+  },
+  availability: {
+    Availability_Header: 'When do you play?',
+    Availability_Description: 'Add your available time slots on the days you want to play so we can send you game requests that’ll fit into your schedule.',
+    Time_Zone: 'Time zone',
+    Est: 'EST+2',
+    Add_Availability: 'Add availability',
   }
-
 };
+

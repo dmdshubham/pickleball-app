@@ -9,7 +9,7 @@ import { calculateRadiusInMeter } from '@utils/commonUtils';
 
 interface CustomMapProps {
   location: Location;
-  radius: number;
+  radius?: number;
   courts: Court[];
 }
 
@@ -20,8 +20,8 @@ const CustomMap = ({ location, radius, courts, ...rest }: CustomMapProps) => {
     latitudeDelta: LocationDeltas.LATITUDE_DELTA,
     longitudeDelta: LocationDeltas.LATITUDE_DELTA,
   });
-
-  const radiusInMeters = calculateRadiusInMeter;
+  const default_radius = 30000
+  const radiusInMeters = radius ? calculateRadiusInMeter(radius) : default_radius;
 
   useEffect(() => {
     const newDelta = (radius / 100) + 1;

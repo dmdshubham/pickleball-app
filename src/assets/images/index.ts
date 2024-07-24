@@ -32,6 +32,7 @@ import Singles_bat from './singles_bat';
 import FavouriteSelected from './favouriteSelected';
 import FavouriteUnselected from './favouriteUnselected';
 import Search from './search';
+import PlusYellow from './plusYellow';
 export {
   ProfileEdit,
   Camera,
@@ -64,7 +65,8 @@ export {
   Singles_bat,
   FavouriteSelected, 
   FavouriteUnselected,
-  Search
+  Search,
+  PlusYellow
 };
 
 export const BG_IMAGE = require('./bgimg.png');
