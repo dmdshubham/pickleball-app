@@ -14,12 +14,15 @@ import StepHeader from '../../components/StepHeader';
 import CustomMap from '@components/CustomMap';
 import CourtsData  from './courtsData.json'; // TODO: once API ready will remove this and the file
 import { LocationDeltas, SliderValues } from '@enums/ENUM';
+import { STEP_SEVEN } from '@constants/screens';
+import { useNavigation } from '@react-navigation/native';
 
 const StepSix = () => {
   const [sliderValue, setSliderValue] = useState(10);
   const [location, setLocation] = useState(null);
   //const [courts, setCourts] = useState(CourtsData); // TODO: once we have API data need to manage it properly
   const customMapViewRef = useRef(null);
+  const navigation = useNavigation();
 
   useEffect(() => {
     Geolocation.getCurrentPosition(
@@ -78,8 +81,8 @@ const StepSix = () => {
       </BottomView>
 
       <OnboardingFooter
-        onBackPress={() => { }}
-        onNextPress={() => { }}
+        onBackPress={() => { navigation.goBack()}}
+        onNextPress={() => { navigation.navigate(STEP_SEVEN, { radius: sliderValue });}}
       />
     </View>
   );

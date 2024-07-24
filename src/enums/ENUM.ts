@@ -28,6 +28,11 @@ export const LocationDeltas = {
   LONGITUDE_DELTA: 1.25,
 };
 
+export const ToggleButtons = Object.freeze({
+  VIEW_MAP: 'View Map',
+  VIEW_LIST: 'View List',
+});
+
 export const Days = [
   'Monday',
   'Tuesday',

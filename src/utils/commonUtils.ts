@@ -1,3 +1,6 @@
+import { LocationDeltas } from "@enums/ENUM";
+import Geolocation from "@react-native-community/geolocation";
+
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
   if (password.length > 5) {strength += 1;}
@@ -9,3 +12,21 @@ export const calculatePasswordStrength = (password: string) => {
 };
 
 export const calculateRadiusInMeter = (radius: number) => radius * 1609.34; // 1 mile = 1609.34 mtrs
+
+export const getCurrentPosition = async () => {
+  return new Promise((resolve, reject) => {
+    Geolocation.getCurrentPosition(
+      (position) => {
+        const location = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+          latitudeDelta: LocationDeltas.LATITUDE_DELTA,
+          longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
+        };
+        resolve(location);
+      },
+      (error) => reject(error),
+      { enableHighAccuracy: true }
+    );
+  });
+};

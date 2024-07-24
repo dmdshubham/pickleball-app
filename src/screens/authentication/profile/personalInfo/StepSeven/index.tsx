@@ -12,17 +12,41 @@ import { setCourts } from '@redux/reducers/courtsSlice';
 import { styles } from './styles';
 import ListItem from './ListItem';
 import SearchBar from './SearchBar';
+import CustomMap from '@components/CustomMap';
+import ToggleButton from '@components/Button/ToggleButton/ToggleButton';
+import { useRoute } from '@react-navigation/native';
+import { getCurrentPosition } from '@utils/commonUtils';
 
 const StepSeven = () => {
   const dispatch = useDispatch();
   const courts = useSelector((state) => state.courts.courts);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState(CourtsData);
+  const [isListView, setIsListView] = useState(true);
+  const [location, setLocation] = useState(null);
+  const route = useRoute();
+  const { radius } = route.params;
 
   useEffect(() => {
     const fetchedCourts = CourtsData;
     dispatch(setCourts(fetchedCourts));
   }, [dispatch]);
+
+  useEffect(() => {
+    const fetchLocation = async () => {
+      try {
+        const position = await getCurrentPosition();
+        setLocation(position);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchLocation();
+  }, []);
+
+  const toggleView = useCallback(() => {
+    setIsListView((prevState) => !prevState);
+  }, []);
 
   const handleSearch = useCallback((text) => {
     setSearchText(text);
@@ -41,28 +65,39 @@ const StepSeven = () => {
         <StepHeader heading={Labels.onboarding.Step_Seven_Heading} subHeading={Labels.onboarding.Step_Seven_Subeading} />
       </View>
       <View style={styles.flatListContainer}>
-        <View style={styles.viewPadding}>
-          <SearchBar searchText={searchText} handleSearch={handleSearch} />
-          <Text
-            content={Labels.onboarding.Cant_Find_Court}
-            links={[
-              {
-                text: Labels.onboarding.Add_Court,
-                onPress: () => { },
-                style: { color: Color.arcticLime },
-              },
-            ]}
-            fontFamily={Fonts.sfProRegular}
-            fontSize={FontSizes.fontMedium1}
-            style={{ marginBottom: 24 }}
-          />
-          <FlatList
-            data={filteredData}
-            keyExtractor={(item) => item.court_id.toString()}
-            renderItem={({ item }) => <ListItem item={item} />}
-          />
-        </View>
+        {isListView ? (
+          <View style={styles.viewPadding}>
+            <SearchBar searchText={searchText} handleSearch={handleSearch} />
+            <Text
+              content={Labels.onboarding.Cant_Find_Court}
+              links={[
+                {
+                  text: Labels.onboarding.Add_Court,
+                  onPress: () => { },
+                  style: { color: Color.arcticLime },
+                },
+              ]}
+              fontFamily={Fonts.sfProRegular}
+              fontSize={FontSizes.fontMedium1}
+              style={styles.textBottomSpace}
+            />
+            <FlatList
+              data={filteredData}
+              keyExtractor={(item) => item.court_id.toString()}
+              renderItem={({ item }) => <ListItem item={item} />}
+            />
+          </View>
+        ) : (
+        <View style={styles.mapView}>
+            <CustomMap
+              location={location}
+              radius={radius}
+              courts={filteredData}
+            />
+          </View>
+        )}
       </View>
+      <ToggleButton isListView={isListView} toggleView={toggleView} />
       <View style={styles.footerContainer}>
         <OnboardingFooter
           onBackPress={() => { }}
