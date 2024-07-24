@@ -14,10 +14,8 @@ const NewsVideoView = () => {
     return (
         <View style={styles.container}>
             <Video
-                // Can be a URL or a local file.
-                source={DUMMY_VIDEO}
-                // Store reference  
-                ref={videoRef}
+                source={DUMMY_VIDEO} // Can be a URL or a local file.
+                ref={videoRef} // Store reference  
                 paused={paused}
                 style={styles.backgroundVideo}
                 controls={true}

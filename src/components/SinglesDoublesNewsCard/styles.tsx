@@ -1,12 +1,11 @@
 import { StyleSheet } from "react-native";
-import { Color, Spacing, BorderRadius, FontSizes, FlexDirection, Alignment, windowHeight, Dimension } from "@constants/common";
+import { Color, Spacing, BorderRadius, FontSizes, FlexDirection, Alignment, windowHeight } from "@constants/common";
 
 export const styles = StyleSheet.create({
     listMainView: {
         borderRadius: BorderRadius.medium4,
         marginHorizontal: Spacing.medium4,
         marginTop: Spacing.medium4
-
     },
     listImgView: {
         borderTopLeftRadius: BorderRadius.medium4,
@@ -18,7 +17,7 @@ export const styles = StyleSheet.create({
     },
     listTextView: {
         backgroundColor: Color.greyDark,
-        flex:  Spacing.xSmall1,
+        flex: Spacing.xSmall1,
         borderBottomRightRadius: BorderRadius.medium4,
         borderBottomLeftRadius: BorderRadius.medium4,
         padding: Spacing.large1,
@@ -29,11 +28,6 @@ export const styles = StyleSheet.create({
     addressText: {
         fontSize: FontSizes.fontSmall2,
         marginLeft: Spacing.small2
-    },
-    listContainer: {
-        marginTop: Spacing.medium1,
-        flex: Spacing.xSmall1,
-        marginBottom: Dimension.xLarge4
     },
     singlesBatImg: {
         height: windowHeight * 0.04,

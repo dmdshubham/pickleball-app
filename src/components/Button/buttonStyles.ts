@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
   },
   duprConnectText: {
     fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.workSans, 
+    fontFamily: Fonts.workSansMedium, 
   }
 });
 
