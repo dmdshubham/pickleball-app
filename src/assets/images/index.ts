@@ -26,6 +26,9 @@ import Friends_looking from './friends_looking';
 import Game_requests from './game_requests';
 import Tournaments_near from './tournaments_near';
 import Location_marker from './location-marker';
+import PlayButton from './play-button';
+import Pink_heart from './pink_heart';
+import Singles_bat from './singles_bat';
 import FavouriteSelected from './favouriteSelected';
 import FavouriteUnselected from './favouriteUnselected';
 import Search from './search';
@@ -57,6 +60,9 @@ export {
   Game_requests,
   Tournaments_near,
   Location_marker,
+  PlayButton,
+  Pink_heart,
+  Singles_bat,
   FavouriteSelected, 
   FavouriteUnselected,
   Search,
@@ -69,4 +75,7 @@ export const PICKLEBALL_GO = require('./pickleballGo.png');
 export const PICKLEBALL_ICON = require('./pickleballIcon.png');
 export const PICKLEBALL_LOGO = require('./pickleballLogo.png');
 export const BG_SUCCESS_IMAGE = require('./bgSuccessImage.jpg');
+export const NEWS_DUMMY_IMG = require('./newsDummyImg.png');
+export const AD_DUMMY = require('./adDummy.png');
+export const DUMMY_VIDEO = require('./dummyVideo.mp4');
 

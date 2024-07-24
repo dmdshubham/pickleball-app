@@ -4,6 +4,7 @@ import TabHeader from '@components/TabHeader';
 import { Labels } from '@constants/labels';
 import NearbyTab from '../components/NearbyTab';
 import { styles } from './styles';
+import NewsTab from '../components/NewsTab';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.Nearby)
@@ -13,13 +14,18 @@ const HomeFeed = () => {
 
   return (
     <View style={styles.container}>
-      <TabHeader
-        selectedTitle={tabName} tabSelectedItem={tabItemPress}
-        tabHeaders={[Labels.homeFeed.Nearby, Labels.homeFeed.News, Labels.homeFeed.Deals]}>
-      </TabHeader>
+      <View style={styles.headerStyle}>
+        <TabHeader
+          selectedTitle={tabName} tabSelectedItem={tabItemPress}
+          tabHeaders={[Labels.homeFeed.Nearby, Labels.homeFeed.News, Labels.homeFeed.Deals]}>
+        </TabHeader>
+      </View>
 
-      {tabName == Labels.homeFeed.Nearby &&
-        <NearbyTab />}
+      {tabName == Labels.homeFeed.Nearby ?
+        <NearbyTab /> :
+        tabName == Labels.homeFeed.News &&
+        <NewsTab />
+      }
     </View>
   );
 };

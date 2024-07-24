@@ -6,4 +6,7 @@ export const styles = StyleSheet.create({
         flex: Spacing.xSmall1,
         backgroundColor: Color.black
     },
+    headerStyle: {
+        padding: Spacing.medium4
+    }
 });
