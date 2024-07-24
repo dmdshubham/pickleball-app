@@ -12,11 +12,10 @@ import { setCourts } from '@redux/reducers/courtsSlice';
 import { styles } from './styles';
 import ListItem from './ListItem';
 import SearchBar from './SearchBar';
-import Geolocation from '@react-native-community/geolocation';
-import { LocationDeltas } from '@enums/ENUM';
 import CustomMap from '@components/CustomMap';
 import ToggleButton from '@components/Button/ToggleButton';
 import { useRoute } from '@react-navigation/native';
+import { getCurrentPosition } from '@utils/commonUtils';
 
 const StepSeven = () => {
   const dispatch = useDispatch();
@@ -34,18 +33,15 @@ const StepSeven = () => {
   }, [dispatch]);
 
   useEffect(() => {
-    Geolocation.getCurrentPosition(
-      (position) => {
-        setLocation({
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-          latitudeDelta: LocationDeltas.LATITUDE_DELTA,
-          longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
-        });
-      },
-      (error) => console.log(error),
-      { enableHighAccuracy: true }
-    );
+    const fetchLocation = async () => {
+      try {
+        const position = await getCurrentPosition();
+        setLocation(position);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchLocation();
   }, []);
 
   const toggleView = useCallback(() => {
