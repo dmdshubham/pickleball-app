@@ -1,8 +1,8 @@
-import { StyleSheet, View } from "react-native";
-import Button from ".";
-import { BorderRadius, ButtonRole, Color, Position, Spacing } from "@constants/common";
+import { View } from "react-native";
+import Button from "..";
+import {ButtonRole, Color } from "@constants/common";
 import { ToggleButtons } from "@enums/ENUM";
-
+import { styles } from './styles'
 interface ToggleButtonProps {
     isListView: boolean
     toggleView: () => void
@@ -18,15 +18,5 @@ const ToggleButton = ({isListView, toggleView}: ToggleButtonProps) => (
         />
       </View>
 )
-
-const styles = StyleSheet.create({
-    toggleButton: {
-        position: Position.absolute,
-        right: Spacing.large2,
-        bottom: 120,
-        borderRadius: BorderRadius.large2,
-        width: 130,
-      }
-})
 
 export default ToggleButton

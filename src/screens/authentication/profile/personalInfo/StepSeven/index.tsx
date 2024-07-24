@@ -13,7 +13,7 @@ import { styles } from './styles';
 import ListItem from './ListItem';
 import SearchBar from './SearchBar';
 import CustomMap from '@components/CustomMap';
-import ToggleButton from '@components/Button/ToggleButton';
+import ToggleButton from '@components/Button/ToggleButton/ToggleButton';
 import { useRoute } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
 
