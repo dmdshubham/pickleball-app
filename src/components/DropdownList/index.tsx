@@ -18,7 +18,7 @@ const DropdownList = ({ dataList, firstItem }: DropDownListProps) => {
     } else {
       setIsOpen(true);
       Animated.timing(animatedHeight, {
-        toValue: dataList.length * 40, // Adjust the height based on the number of items
+        toValue: Math.min(dataList.length * 40, 320), // Adjust the height based on the number of items
         duration: 300,
         useNativeDriver: false,
       }).start();
@@ -26,7 +26,7 @@ const DropdownList = ({ dataList, firstItem }: DropDownListProps) => {
   };
 
   const selectItem = (item: ItemDataProps) => {
-    setSelectedItem(item);
+    setSelectedItem(item?.label);
     Animated.timing(animatedHeight, {
       toValue: 0,
       duration: 300,

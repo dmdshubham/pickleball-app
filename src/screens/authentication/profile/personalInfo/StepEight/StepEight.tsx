@@ -13,11 +13,10 @@ import { Steps } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import DropdownList from '../../../../../components/DropdownList';
-import { getTimezoneList } from '@utils/loadJSONData';
-
+import TimeZoneList from  '../../../../../data/timezoneList.json'
 const StepEight = () => {
   const navigation = useNavigation();
-  const timeZoneList = getTimezoneList();
+  const timeZoneList = TimeZoneList;
 
   return (
     <View style={styles.container}>

@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   },
   scrollViewContent: {
     flexGrow: Spacing.xSmall1,
-    paddingBottom: Dimension.xxxxLarge3,
+    paddingBottom: Dimension.xxxxLarge2,
     
   },
   subcontainer: {
