@@ -9,7 +9,7 @@ import { calculateRadiusInMeter } from '@utils/commonUtils';
 
 interface CustomMapProps {
   location: Location;
-  radius: number;
+  radius?: number;
   courts: Court[];
 }
 

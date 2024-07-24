@@ -16,6 +16,7 @@ import Geolocation from '@react-native-community/geolocation';
 import { LocationDeltas } from '@enums/ENUM';
 import CustomMap from '@components/CustomMap';
 import ToggleButton from '@components/Button/ToggleButton';
+import { useRoute } from '@react-navigation/native';
 
 const StepSeven = () => {
   const dispatch = useDispatch();
@@ -24,6 +25,8 @@ const StepSeven = () => {
   const [filteredData, setFilteredData] = useState(CourtsData);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
+  const route = useRoute();
+  const { radius } = route.params;
 
   useEffect(() => {
     const fetchedCourts = CourtsData;
@@ -92,7 +95,7 @@ const StepSeven = () => {
         <View style={styles.mapView}>
             <CustomMap
               location={location}
-              radius={30}
+              radius={radius}
               courts={filteredData}
             />
           </View>
