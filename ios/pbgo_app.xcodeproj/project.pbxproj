@@ -7,41 +7,33 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		00E356F31AD99517003FC87E /* pbgo_appTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* pbgo_appTests.m */; };
-		0C80B921A6F3F58F76C31292 /* libPods-pbgo_app.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 5DCACB8F33CDC322A6C60F78 /* libPods-pbgo_app.a */; };
+		0C80B921A6F3F58F76C31292 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
 		11ABE116D8794245A352EBCD /* SF-Pro.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 483C6660BA844AFC934719EB /* SF-Pro.ttf */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		170370902C4F9DDF00E0082E /* SF-Pro-Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1703708F2C4F9DDF00E0082E /* SF-Pro-Display-Bold.ttf */; };
-		170370922C4F9E0100E0082E /* SF-Pro-Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370912C4F9E0100E0082E /* SF-Pro-Display-Medium.ttf */; };
-		170370942C4F9EA500E0082E /* SF-Pro-Display-Semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370932C4F9EA500E0082E /* SF-Pro-Display-Semibold.ttf */; };
-		170370962C4F9F2100E0082E /* SF-Pro-Display-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370952C4F9F2100E0082E /* SF-Pro-Display-Light.ttf */; };
-		170370982C4F9F4A00E0082E /* WorkSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370972C4F9F4A00E0082E /* WorkSans-Bold.ttf */; };
-		1703709A2C4F9F6F00E0082E /* WorkSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370992C4F9F6F00E0082E /* WorkSans-Light.ttf */; };
-		1703709C2C4F9FA200E0082E /* WorkSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1703709B2C4F9FA200E0082E /* WorkSans-Medium.ttf */; };
-		170370A02C4F9FF900E0082E /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1703709F2C4F9FF900E0082E /* WorkSans-SemiBold.ttf */; };
-		170370A22C4FB91000E0082E /* WorkSans-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370A12C4FB90F00E0082E /* WorkSans-Black.ttf */; };
-		170370A62C4FB97600E0082E /* SF-Pro-Display-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370A52C4FB97600E0082E /* SF-Pro-Display-Black.ttf */; };
-		170370AA2C4FBF0300E0082E /* SF-Pro-Display-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370A92C4FBF0200E0082E /* SF-Pro-Display-Regular.ttf */; };
+		1DB0F41E2C518C4200F392FA /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
+		1DB0F41F2C518C4200F392FA /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		1DB0F4232C518C4200F392FA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		1DB0F4242C518C4200F392FA /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1DB0F4252C518C4200F392FA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 996E9DF6B414540D9533A4B8 /* PrivacyInfo.xcprivacy */; };
+		1DB0F4262C518C4200F392FA /* SF-Pro.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 483C6660BA844AFC934719EB /* SF-Pro.ttf */; };
+		1DB0F4272C518C4200F392FA /* WorkSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D9BB510490F34A37BAC74DE4 /* WorkSans-Regular.ttf */; };
+		1DB0F4332C518C5000F392FA /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
+		1DB0F4342C518C5000F392FA /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		1DB0F4382C518C5000F392FA /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		1DB0F4392C518C5000F392FA /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		1DB0F43A2C518C5000F392FA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 996E9DF6B414540D9533A4B8 /* PrivacyInfo.xcprivacy */; };
+		1DB0F43B2C518C5000F392FA /* SF-Pro.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 483C6660BA844AFC934719EB /* SF-Pro.ttf */; };
+		1DB0F43C2C518C5000F392FA /* WorkSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D9BB510490F34A37BAC74DE4 /* WorkSans-Regular.ttf */; };
 		3D3C9B4B6142702870CB6F3F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 996E9DF6B414540D9533A4B8 /* PrivacyInfo.xcprivacy */; };
-		7699B88040F8A987B510C191 /* libPods-pbgo_app-pbgo_appTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-pbgo_app-pbgo_appTests.a */; };
+		4B52F15F08E957EA1002BBAB /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 273DB5EBE2336E8A5E6DD80D /* libPods-pbgo_app-pbgo_app-Stage.a */; };
+		5B56FB7FD9B3060A135D8B19 /* libPods-pbgo_app-pbgo_app-Dev.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 560E4243F54D59689A39FB66 /* libPods-pbgo_app-pbgo_app-Dev.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		ED47B6D6D0284BF4A5C65338 /* WorkSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D9BB510490F34A37BAC74DE4 /* WorkSans-Regular.ttf */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-		00E356F41AD99517003FC87E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 13B07F861A680F5B00A75B9A;
-			remoteInfo = pbgo_app;
-		};
-/* End PBXContainerItemProxy section */
-
 /* Begin PBXFileReference section */
-		00E356EE1AD99517003FC87E /* pbgo_appTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = pbgo_appTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* pbgo_appTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = pbgo_appTests.m; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* pbgo_app.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = pbgo_app.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -63,33 +55,49 @@
 		170370A52C4FB97600E0082E /* SF-Pro-Display-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Black.ttf"; sourceTree = "<group>"; };
 		170370A92C4FBF0200E0082E /* SF-Pro-Display-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Regular.ttf"; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-pbgo_app-pbgo_appTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-pbgo_app-pbgo_appTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DB0F42E2C518C4200F392FA /* pbgo_app-Dev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Dev.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DB0F42F2C518C4200F392FA /* pbgo_app Dev-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "pbgo_app Dev-Info.plist"; path = "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app Dev-Info.plist"; sourceTree = "<absolute>"; };
+		1DB0F4432C518C5000F392FA /* pbgo_app-Stage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Stage.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DB0F4442C518C5000F392FA /* pbgo_app Stage-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "pbgo_app Stage-Info.plist"; path = "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app Stage-Info.plist"; sourceTree = "<absolute>"; };
+		2598D39CD91325D2572C3902 /* Pods-pbgo_app-pbgo_app-Stage.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_app-Stage.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_app-Stage/Pods-pbgo_app-pbgo_app-Stage.debug.xcconfig"; sourceTree = "<group>"; };
+		273DB5EBE2336E8A5E6DD80D /* libPods-pbgo_app-pbgo_app-Stage.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-pbgo_app-pbgo_app-Stage.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B4392A12AC88292D35C810B /* Pods-pbgo_app.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app/Pods-pbgo_app.debug.xcconfig"; sourceTree = "<group>"; };
-		3EC33C7A2C536CB70036A045 /* WorkSans-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WorkSans-ExtraBold.ttf"; sourceTree = "<group>"; };
 		483C6660BA844AFC934719EB /* SF-Pro.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro.ttf"; path = "../src/assets/fonts/SF-Pro.ttf"; sourceTree = "<group>"; };
+		560E4243F54D59689A39FB66 /* libPods-pbgo_app-pbgo_app-Dev.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-pbgo_app-pbgo_app-Dev.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		5709B34CF0A7D63546082F79 /* Pods-pbgo_app.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app.release.xcconfig"; path = "Target Support Files/Pods-pbgo_app/Pods-pbgo_app.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-pbgo_app-pbgo_appTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_appTests.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests.debug.xcconfig"; sourceTree = "<group>"; };
-		5DCACB8F33CDC322A6C60F78 /* libPods-pbgo_app.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-pbgo_app.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		655035B477F6D2243ACC630B /* Pods-pbgo_app-pbgo_app-Dev.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_app-Dev.release.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev.release.xcconfig"; sourceTree = "<group>"; };
+		6F812BEB440139876DF95F6B /* Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = pbgo_app/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-pbgo_app-pbgo_appTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_appTests.release.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests.release.xcconfig"; sourceTree = "<group>"; };
 		996E9DF6B414540D9533A4B8 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = pbgo_app/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		D9BB510490F34A37BAC74DE4 /* WorkSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Regular.ttf"; path = "../src/assets/fonts/WorkSans-Regular.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F80B61A56E146366EB20968E /* Pods-pbgo_app-pbgo_app-Stage.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_app-Stage.release.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_app-Stage/Pods-pbgo_app-pbgo_app-Stage.release.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		00E356EB1AD99517003FC87E /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				7699B88040F8A987B510C191 /* libPods-pbgo_app-pbgo_appTests.a in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		13B07F8C1A680F5B00A75B9A /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C80B921A6F3F58F76C31292 /* libPods-pbgo_app.a in Frameworks */,
+				0C80B921A6F3F58F76C31292 /* (null) in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1DB0F4202C518C4200F392FA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B56FB7FD9B3060A135D8B19 /* libPods-pbgo_app-pbgo_app-Dev.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1DB0F4352C518C5000F392FA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B52F15F08E957EA1002BBAB /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -132,8 +140,9 @@
 			isa = PBXGroup;
 			children = (
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				5DCACB8F33CDC322A6C60F78 /* libPods-pbgo_app.a */,
 				19F6CBCC0A4E27FBF8BF4A61 /* libPods-pbgo_app-pbgo_appTests.a */,
+				560E4243F54D59689A39FB66 /* libPods-pbgo_app-pbgo_app-Dev.a */,
+				273DB5EBE2336E8A5E6DD80D /* libPods-pbgo_app-pbgo_app-Stage.a */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -176,6 +185,8 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
 				5A9FE5EA84414694BD67DE4D /* Resources */,
+				1DB0F42F2C518C4200F392FA /* pbgo_app Dev-Info.plist */,
+				1DB0F4442C518C5000F392FA /* pbgo_app Stage-Info.plist */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -186,7 +197,8 @@
 			isa = PBXGroup;
 			children = (
 				13B07F961A680F5B00A75B9A /* pbgo_app.app */,
-				00E356EE1AD99517003FC87E /* pbgo_appTests.xctest */,
+				1DB0F42E2C518C4200F392FA /* pbgo_app-Dev.app */,
+				1DB0F4432C518C5000F392FA /* pbgo_app-Stage.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -198,6 +210,10 @@
 				5709B34CF0A7D63546082F79 /* Pods-pbgo_app.release.xcconfig */,
 				5B7EB9410499542E8C5724F5 /* Pods-pbgo_app-pbgo_appTests.debug.xcconfig */,
 				89C6BE57DB24E9ADA2F236DE /* Pods-pbgo_app-pbgo_appTests.release.xcconfig */,
+				6F812BEB440139876DF95F6B /* Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig */,
+				655035B477F6D2243ACC630B /* Pods-pbgo_app-pbgo_app-Dev.release.xcconfig */,
+				2598D39CD91325D2572C3902 /* Pods-pbgo_app-pbgo_app-Stage.debug.xcconfig */,
+				F80B61A56E146366EB20968E /* Pods-pbgo_app-pbgo_app-Stage.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -205,27 +221,6 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		00E356ED1AD99517003FC87E /* pbgo_appTests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "pbgo_appTests" */;
-			buildPhases = (
-				A55EABD7B0C7F3A422A6CC61 /* [CP] Check Pods Manifest.lock */,
-				00E356EA1AD99517003FC87E /* Sources */,
-				00E356EB1AD99517003FC87E /* Frameworks */,
-				00E356EC1AD99517003FC87E /* Resources */,
-				C59DA0FBD6956966B86A3779 /* [CP] Embed Pods Frameworks */,
-				F6A41C54EA430FDDC6A6ED99 /* [CP] Copy Pods Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				00E356F51AD99517003FC87E /* PBXTargetDependency */,
-			);
-			name = pbgo_appTests;
-			productName = pbgo_appTests;
-			productReference = 00E356EE1AD99517003FC87E /* pbgo_appTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
 		13B07F861A680F5B00A75B9A /* pbgo_app */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "pbgo_app" */;
@@ -247,6 +242,48 @@
 			productReference = 13B07F961A680F5B00A75B9A /* pbgo_app.app */;
 			productType = "com.apple.product-type.application";
 		};
+		1DB0F41B2C518C4200F392FA /* pbgo_app-Dev */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1DB0F42B2C518C4200F392FA /* Build configuration list for PBXNativeTarget "pbgo_app-Dev" */;
+			buildPhases = (
+				1DB0F41C2C518C4200F392FA /* [CP] Check Pods Manifest.lock */,
+				1DB0F41D2C518C4200F392FA /* Sources */,
+				1DB0F4202C518C4200F392FA /* Frameworks */,
+				1DB0F4222C518C4200F392FA /* Resources */,
+				1DB0F4282C518C4200F392FA /* Bundle React Native code and images */,
+				1DB0F4292C518C4200F392FA /* [CP] Embed Pods Frameworks */,
+				1DB0F42A2C518C4200F392FA /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "pbgo_app-Dev";
+			productName = pbgo_app;
+			productReference = 1DB0F42E2C518C4200F392FA /* pbgo_app-Dev.app */;
+			productType = "com.apple.product-type.application";
+		};
+		1DB0F4302C518C5000F392FA /* pbgo_app-Stage */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1DB0F4402C518C5000F392FA /* Build configuration list for PBXNativeTarget "pbgo_app-Stage" */;
+			buildPhases = (
+				1DB0F4312C518C5000F392FA /* [CP] Check Pods Manifest.lock */,
+				1DB0F4322C518C5000F392FA /* Sources */,
+				1DB0F4352C518C5000F392FA /* Frameworks */,
+				1DB0F4372C518C5000F392FA /* Resources */,
+				1DB0F43D2C518C5000F392FA /* Bundle React Native code and images */,
+				1DB0F43E2C518C5000F392FA /* [CP] Embed Pods Frameworks */,
+				1DB0F43F2C518C5000F392FA /* [CP] Copy Pods Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "pbgo_app-Stage";
+			productName = pbgo_app;
+			productReference = 1DB0F4432C518C5000F392FA /* pbgo_app-Stage.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -255,10 +292,6 @@
 			attributes = {
 				LastUpgradeCheck = 1210;
 				TargetAttributes = {
-					00E356ED1AD99517003FC87E = {
-						CreatedOnToolsVersion = 6.2;
-						TestTargetID = 13B07F861A680F5B00A75B9A;
-					};
 					13B07F861A680F5B00A75B9A = {
 						LastSwiftMigration = 1120;
 					};
@@ -278,19 +311,13 @@
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* pbgo_app */,
-				00E356ED1AD99517003FC87E /* pbgo_appTests */,
+				1DB0F41B2C518C4200F392FA /* pbgo_app-Dev */,
+				1DB0F4302C518C5000F392FA /* pbgo_app-Stage */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		00E356EC1AD99517003FC87E /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		13B07F8E1A680F5B00A75B9A /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -311,6 +338,30 @@
 				ED47B6D6D0284BF4A5C65338 /* WorkSans-Regular.ttf in Resources */,
 				170370902C4F9DDF00E0082E /* SF-Pro-Display-Bold.ttf in Resources */,
 				170370982C4F9F4A00E0082E /* WorkSans-Bold.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1DB0F4222C518C4200F392FA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1DB0F4232C518C4200F392FA /* LaunchScreen.storyboard in Resources */,
+				1DB0F4242C518C4200F392FA /* Images.xcassets in Resources */,
+				1DB0F4252C518C4200F392FA /* PrivacyInfo.xcprivacy in Resources */,
+				1DB0F4262C518C4200F392FA /* SF-Pro.ttf in Resources */,
+				1DB0F4272C518C4200F392FA /* WorkSans-Regular.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1DB0F4372C518C5000F392FA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1DB0F4382C518C5000F392FA /* LaunchScreen.storyboard in Resources */,
+				1DB0F4392C518C5000F392FA /* Images.xcassets in Resources */,
+				1DB0F43A2C518C5000F392FA /* PrivacyInfo.xcprivacy in Resources */,
+				1DB0F43B2C518C5000F392FA /* SF-Pro.ttf in Resources */,
+				1DB0F43C2C518C5000F392FA /* WorkSans-Regular.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -350,7 +401,7 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-pbgo_app/Pods-pbgo_app-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		A55EABD7B0C7F3A422A6CC61 /* [CP] Check Pods Manifest.lock */ = {
+		1DB0F41C2C518C4200F392FA /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -365,11 +416,133 @@
 			outputFileListPaths = (
 			);
 			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-pbgo_app-pbgo_appTests-checkManifestLockResult.txt",
+				"$(DERIVED_FILE_DIR)/Pods-pbgo_app-pbgo_app-Dev-checkManifestLockResult.txt",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		1DB0F4282C518C4200F392FA /* Bundle React Native code and images */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/.xcode.env",
+			);
+			name = "Bundle React Native code and images";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
+		};
+		1DB0F4292C518C4200F392FA /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		1DB0F42A2C518C4200F392FA /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		1DB0F4312C518C5000F392FA /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-pbgo_app-pbgo_app-Stage-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		1DB0F43D2C518C5000F392FA /* Bundle React Native code and images */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/.xcode.env",
+			);
+			name = "Bundle React Native code and images";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
+		};
+		1DB0F43E2C518C5000F392FA /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Stage/Pods-pbgo_app-pbgo_app-Stage-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Stage/Pods-pbgo_app-pbgo_app-Stage-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Stage/Pods-pbgo_app-pbgo_app-Stage-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		1DB0F43F2C518C5000F392FA /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Stage/Pods-pbgo_app-pbgo_app-Stage-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Stage/Pods-pbgo_app-pbgo_app-Stage-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_app-Stage/Pods-pbgo_app-pbgo_app-Stage-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 		C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */ = {
@@ -394,23 +567,6 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		C59DA0FBD6956966B86A3779 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 		E235C05ADACE081382539298 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -428,34 +584,9 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-pbgo_app/Pods-pbgo_app-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
-		F6A41C54EA430FDDC6A6ED99 /* [CP] Copy Pods Resources */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests-resources-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Copy Pods Resources";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests-resources-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests-resources.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		00E356EA1AD99517003FC87E /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				00E356F31AD99517003FC87E /* pbgo_appTests.m in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		13B07F871A680F5B00A75B9A /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -465,68 +596,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		1DB0F41D2C518C4200F392FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1DB0F41E2C518C4200F392FA /* AppDelegate.mm in Sources */,
+				1DB0F41F2C518C4200F392FA /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1DB0F4322C518C5000F392FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1DB0F4332C518C5000F392FA /* AppDelegate.mm in Sources */,
+				1DB0F4342C518C5000F392FA /* main.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-		00E356F51AD99517003FC87E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 13B07F861A680F5B00A75B9A /* pbgo_app */;
-			targetProxy = 00E356F41AD99517003FC87E /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin XCBuildConfiguration section */
-		00E356F61AD99517003FC87E /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5B7EB9410499542E8C5724F5 /* Pods-pbgo_app-pbgo_appTests.debug.xcconfig */;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				INFOPLIST_FILE = pbgo_appTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				OTHER_LDFLAGS = (
-					"-ObjC",
-					"-lc++",
-					"$(inherited)",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/pbgo_app.app/pbgo_app";
-			};
-			name = Debug;
-		};
-		00E356F71AD99517003FC87E /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 89C6BE57DB24E9ADA2F236DE /* Pods-pbgo_app-pbgo_appTests.release.xcconfig */;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				COPY_PHASE_STRIP = NO;
-				INFOPLIST_FILE = pbgo_appTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.4;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@loader_path/Frameworks",
-				);
-				OTHER_LDFLAGS = (
-					"-ObjC",
-					"-lc++",
-					"$(inherited)",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/pbgo_app.app/pbgo_app";
-			};
-			name = Release;
-		};
 		13B07F941A680F5B00A75B9A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 3B4392A12AC88292D35C810B /* Pods-pbgo_app.debug.xcconfig */;
@@ -574,6 +664,110 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = pbgo_app;
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		1DB0F42C2C518C4200F392FA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 6F812BEB440139876DF95F6B /* Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = "pbgo_app Dev-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		1DB0F42D2C518C4200F392FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 655035B477F6D2243ACC630B /* Pods-pbgo_app-pbgo_app-Dev.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = "pbgo_app Dev-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		1DB0F4412C518C5000F392FA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 2598D39CD91325D2572C3902 /* Pods-pbgo_app-pbgo_app-Stage.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_BITCODE = NO;
+				INFOPLIST_FILE = "pbgo_app Stage-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		1DB0F4422C518C5000F392FA /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F80B61A56E146366EB20968E /* Pods-pbgo_app-pbgo_app-Stage.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				INFOPLIST_FILE = "pbgo_app Stage-Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -735,20 +929,29 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		00E357021AD99517003FC87E /* Build configuration list for PBXNativeTarget "pbgo_appTests" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				00E356F61AD99517003FC87E /* Debug */,
-				00E356F71AD99517003FC87E /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "pbgo_app" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				13B07F941A680F5B00A75B9A /* Debug */,
 				13B07F951A680F5B00A75B9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1DB0F42B2C518C4200F392FA /* Build configuration list for PBXNativeTarget "pbgo_app-Dev" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DB0F42C2C518C4200F392FA /* Debug */,
+				1DB0F42D2C518C4200F392FA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1DB0F4402C518C5000F392FA /* Build configuration list for PBXNativeTarget "pbgo_app-Stage" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DB0F4412C518C5000F392FA /* Debug */,
+				1DB0F4422C518C5000F392FA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
