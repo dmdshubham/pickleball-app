@@ -32,3 +32,13 @@ export const ToggleButtons = Object.freeze({
   VIEW_MAP: 'View Map',
   VIEW_LIST: 'View List',
 });
+
+export const Days = [
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+  'Sunday'
+];

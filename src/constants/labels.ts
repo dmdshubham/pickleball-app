@@ -142,7 +142,9 @@ export const Labels = {
     Intermediate_Note: 'You understand the rules and strategy and can sustain a rally using a combination of shots, including dinks and drop shots.',
     Advanced_Note: 'You are proficient and adept in all aspects of the game, playing with patience and using advanced pickleball strategies to create opportunities to attack.',
     Expert_Note: 'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
-    Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.'
+    Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
+    Dupr: 'DUPR',
+    Help: 'Help'
   },
   exploreScreen: {
     NearBy: 'Find nearby',
@@ -159,6 +161,13 @@ export const Labels = {
     Tournaments_near_you: 'Tournaments Near you',
     Friends_looking: 'friends looking to play a game',
     Game_requests: 'Game requests',
+  },
+  availability: {
+    Availability_Header: 'When do you play?',
+    Availability_Description: 'Add your available time slots on the days you want to play so we can send you game requests that’ll fit into your schedule.',
+    Time_Zone: 'Time zone',
+    Est: 'EST+2',
+    Add_Availability: 'Add availability',
   }
-
 };
+

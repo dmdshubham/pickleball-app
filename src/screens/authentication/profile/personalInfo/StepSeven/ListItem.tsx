@@ -1,7 +1,7 @@
 import { FavouriteUnselected } from '@assets/images';
 import Card from '@components/Card';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, FontWeight } from '@constants/common';
+import { Color, Fonts, FontSizes } from '@constants/common';
 import { View } from 'react-native';
 import { styles } from './styles';
 
@@ -12,8 +12,7 @@ const ListItem = ({ item }) => (
         content={item.name}
         color={Color.white}
         fontSize={FontSizes.fontMedium5}
-        fontWeight={FontWeight.medium}
-        fontFamily={Fonts.workSans}
+        fontFamily={Fonts.workSansMedium}
         style={styles.courtNameText}
       />
       <FavouriteUnselected />
@@ -22,16 +21,14 @@ const ListItem = ({ item }) => (
       content={`Opens ${item.open_hours.monday}`}
       color={Color.white}
       fontSize={FontSizes.fontMedium3}
-      fontWeight={FontWeight.medium}
-      fontFamily={Fonts.workSans}
+      fontFamily={Fonts.workSansMedium}
       style={styles.opensText}
     />
     <Text
       content={item.paymentType}
       color={Color.white}
       fontSize={FontSizes.fontSmall2}
-      fontWeight={FontWeight.normal}
-      fontFamily={Fonts.sfPro}
+      fontFamily={Fonts.sfProRegular}
     />
   </Card>
 );
