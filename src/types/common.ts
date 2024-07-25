@@ -25,3 +25,17 @@ export interface Location {
     latitudeDelta: number,
     longitudeDelta: number,
 }
+
+export interface DropDownListProps {
+    dataList: Array<object>,
+    firstItem: string
+}
+export interface ItemProps {
+   item: ItemDataProps
+}
+
+export interface ItemDataProps {
+    label: string,
+    value: string
+}
+
