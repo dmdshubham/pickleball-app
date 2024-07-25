@@ -23,14 +23,14 @@ export const styles = StyleSheet.create({
   },
   dropdownList: {
     position: Position.absolute,
-    top: Spacing.xxxLarge4, // Adjust based on the height of the dropdown button
+    top: Spacing.xxxLarge4,
     left: 0,
     right: 0,
     backgroundColor: Color.black,
     borderWidth: Thickness.small1,
     borderColor: Color.dimGray,
     borderRadius: Spacing.small2,
-    zIndex: 2000, // Ensure it overlays on top of other views
+    zIndex: 2000,
   },
   dropdownItem: {
     padding: Spacing.medium1,
