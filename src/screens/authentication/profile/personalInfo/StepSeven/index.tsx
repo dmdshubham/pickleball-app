@@ -16,6 +16,8 @@ import CustomMap from '@components/CustomMap';
 import ToggleButton from '@components/Button/ToggleButton/ToggleButton';
 import { useRoute } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
+import { useNavigation } from '@react-navigation/native';
+import { STEP_EIGHT } from '@constants/screens';
 
 const StepSeven = () => {
   const dispatch = useDispatch();
@@ -27,6 +29,7 @@ const StepSeven = () => {
   const route = useRoute();
   const { radius } = route.params;
 
+  const navigation = useNavigation();
   useEffect(() => {
     const fetchedCourts = CourtsData;
     dispatch(setCourts(fetchedCourts));
@@ -101,7 +104,7 @@ const StepSeven = () => {
       <View style={styles.footerContainer}>
         <OnboardingFooter
           onBackPress={() => { }}
-          onNextPress={() => { }}
+          onNextPress={() => navigation.navigate(STEP_EIGHT)}
         />
       </View>
     </View>

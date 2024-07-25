@@ -83,6 +83,8 @@ const StepSix = () => {
       <OnboardingFooter
         onBackPress={() => { navigation.goBack()}}
         onNextPress={() => { navigation.navigate(STEP_SEVEN, { radius: sliderValue });}}
+        // onBackPress={() => { }}
+        // onNextPress={() => navigation.navigate(STEP_SEVEN)}
       />
     </View>
   );
