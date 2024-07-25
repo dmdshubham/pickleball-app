@@ -26,6 +26,7 @@ export const Buttons = {
   NEW_GAME: 'New game',
   EXPLORE_APP: 'Explore the app',
   REGISTER_NOW: 'Register Now',
+  ADD_COURT: 'Add a court'
 };
 
 export const Placeholders = {
@@ -119,7 +120,8 @@ export const Labels = {
     Step_Seven_Heading: 'Choose your favourite courts',
     Step_Seven_Subeading: 'Select the courts you play at the most.',
     Cant_Find_Court: 'Can’t find your court? Add it now!',
-    Add_Court: 'Add it now!'
+    Add_Court: 'Add it now!',
+    No_Court_Note: `We don't have any courts listed in your area`,
   },
   ratings: {
     Rating_Header: 'What level of Pickleball are you?',

@@ -11,8 +11,14 @@ const courtsSlice = createSlice({
     setCourts: (state, action) => {
       state.courts = action.payload;
     },
+    toggleFavourite: (state, action) => {
+      const court = state.courts.find(court => court.court_id === action.payload);
+      if (court) {
+        court.isFav = !court.isFav;
+      }
+    },
   },
 });
 
-export const { setCourts } = courtsSlice.actions;
+export const { setCourts, toggleFavourite} = courtsSlice.actions;
 export default courtsSlice.reducer;

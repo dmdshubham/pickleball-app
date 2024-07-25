@@ -1,4 +1,4 @@
-import { LocationDeltas } from "@enums/ENUM";
+import { Days, LocationDeltas } from "@enums/ENUM";
 import Geolocation from "@react-native-community/geolocation";
 
 export const calculatePasswordStrength = (password: string) => {
@@ -30,3 +30,18 @@ export const getCurrentPosition = async () => {
     );
   });
 };
+
+export const isWithinOpenHours = (openHours) => {
+  const daysOfWeek = Days;
+  const now = new Date();
+  const currentDay = daysOfWeek[now.getDay()].toLowerCase();
+  const currentTime = now.getHours() * 60 + now.getMinutes();
+
+  const [start, end] = openHours[currentDay].split(' - ').map(time => {
+    const [hours, minutes] = time.split(':').map(Number);
+    return hours * 60 + minutes;
+  });
+
+  return currentTime >= start && currentTime <= end;
+};
+
