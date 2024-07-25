@@ -29,13 +29,14 @@
         "open_hours": {
             "monday": "08:00 - 21:00",
             "tuesday": "08:00 - 21:00",
-            "wednesday": "08:00 - 21:00",
+            "wednesday": "08:00 - 11:00",
             "thursday": "08:00 - 21:00",
             "friday": "08:00 - 21:00",
             "saturday": "08:00 - 18:00",
             "sunday": "08:00 - 18:00"
         },
-        "paymentType": "$2,566 one time fees"
+        "paymentType": "$2,566 one time fees",
+        "isFav": false
     },
     {
         "court_id": 2,
@@ -73,7 +74,8 @@
             "saturday": "09:00 - 20:00",
             "sunday": "Closed"
         },
-        "paymentType": "free"
+        "paymentType": "free",
+        "isFav": false
     },
     {
         "court_id": 3,
@@ -104,13 +106,14 @@
         "open_hours": {
             "monday": "07:00 - 19:00",
             "tuesday": "07:00 - 19:00",
-            "wednesday": "07:00 - 19:00",
+            "wednesday": "04:00 - 10:00",
             "thursday": "07:00 - 19:00",
             "friday": "07:00 - 19:00",
             "saturday": "07:00 - 19:00",
             "sunday": "07:00 - 19:00"
         },
-        "paymentType": "One time fee required"
+        "paymentType": "One time fee required",
+        "isFav": false
     },
     {
         "court_id": 4,
@@ -149,7 +152,8 @@
             "saturday": "06:00 - 22:00",
             "sunday": "06:00 - 22:00"
         },
-        "paymentType": "$1,999 per game"
+        "paymentType": "$1,999 per game",
+        "isFav": false
     },
     {
         "court_id": 5,
@@ -188,7 +192,8 @@
             "saturday": "05:00 - 23:00",
             "sunday": "05:00 - 23:00"
         },
-        "paymentType": "free"
+        "paymentType": "free",
+        "isFav": false
     }
 ]
 

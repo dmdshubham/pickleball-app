@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import MapView, { Marker, Circle } from 'react-native-maps';
-import { UserCurrectLocation, PickleballCourt } from '../../assets/images';
+import { UserCurrectLocation, PickleballCourt, FavouriteCourtMarker } from '../../assets/images';
 import { LocationDeltas, MapType, Themes } from '@enums/ENUM';
 import { Court, Location } from '../../types/common';
 import { BorderWidth, Color } from '@constants/common';
@@ -58,7 +58,7 @@ const CustomMap = ({ location, radius, courts, ...rest }: CustomMapProps) => {
           title={court.name}
           description={court.location.address}
         >
-          <PickleballCourt />
+          {court.isFav ? <FavouriteCourtMarker/> : <PickleballCourt />}
         </Marker>
       ))}
     </MapView>

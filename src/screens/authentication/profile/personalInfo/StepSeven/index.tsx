@@ -13,10 +13,10 @@ import { styles } from './styles';
 import ListItem from './ListItem';
 import SearchBar from './SearchBar';
 import CustomMap from '@components/CustomMap';
-import ToggleButton from '@components/Button/ToggleButton/ToggleButton';
-import { useRoute } from '@react-navigation/native';
+import ToggleButton from '@components/Button/ToggleButton';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
-import { useNavigation } from '@react-navigation/native';
+import NoCourtData from './NoCourtData';
 import { STEP_EIGHT } from '@constants/screens';
 
 const StepSeven = () => {
@@ -26,14 +26,19 @@ const StepSeven = () => {
   const [filteredData, setFilteredData] = useState(CourtsData);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
+  const navigation = useNavigation();
   const route = useRoute();
+
   const { radius } = route.params;
 
-  const navigation = useNavigation();
   useEffect(() => {
     const fetchedCourts = CourtsData;
     dispatch(setCourts(fetchedCourts));
   }, [dispatch]);
+
+  useEffect(() => {
+    setFilteredData(courts);
+  }, [courts]);
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -53,11 +58,15 @@ const StepSeven = () => {
 
   const handleSearch = useCallback((text) => {
     setSearchText(text);
-    const filtered = courts.filter((court) =>
-      court.name.toLowerCase().includes(text.toLowerCase()) ||
-      court.location.address.toLowerCase().includes(text.toLowerCase())
-    );
-    setFilteredData(filtered);
+    if (text === '') {
+      setFilteredData(courts);
+    } else {
+      const filtered = courts.filter((court) =>
+        court.name.toLowerCase().includes(text.toLowerCase()) ||
+        court.location.address.toLowerCase().includes(text.toLowerCase())
+      );
+      setFilteredData(filtered);
+    }
   }, [courts]);
 
   return (
@@ -84,6 +93,7 @@ const StepSeven = () => {
               fontSize={FontSizes.fontMedium1}
               style={styles.textBottomSpace}
             />
+            {filteredData.length === 0 && <NoCourtData/>}
             <FlatList
               data={filteredData}
               keyExtractor={(item) => item.court_id.toString()}
@@ -91,7 +101,7 @@ const StepSeven = () => {
             />
           </View>
         ) : (
-        <View style={styles.mapView}>
+          <View style={styles.mapView}>
             <CustomMap
               location={location}
               radius={radius}
@@ -103,8 +113,8 @@ const StepSeven = () => {
       <ToggleButton isListView={isListView} toggleView={toggleView} />
       <View style={styles.footerContainer}>
         <OnboardingFooter
-          onBackPress={() => { }}
-          onNextPress={() => navigation.navigate(STEP_EIGHT)}
+          onBackPress={() => { navigation.goBack()}}
+          onNextPress={() => { navigation.navigate(STEP_EIGHT)}}
         />
       </View>
     </View>
