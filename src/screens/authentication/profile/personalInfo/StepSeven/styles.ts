@@ -7,7 +7,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black
   },
   topViewContainer: {
-    paddingHorizontal: Spacing.large3
+    paddingHorizontal: Spacing.large3,
+    paddingTop: Spacing.xxxLarge4
   },
   flatListContainer:{
     marginTop: Spacing.large3, 

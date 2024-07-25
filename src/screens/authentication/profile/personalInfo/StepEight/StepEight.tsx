@@ -7,14 +7,16 @@ import { styles } from './styles';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
-import { STEP_FIVE } from '@constants/screens';
 import RenderAvailability from './RenderAvailability';
 import { Days } from '@enums/ENUM';
 import { Steps } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
-
+import Text from '@components/Text';
+import DropdownList from '../../../../../components/DropdownList';
+import TimeZoneList from  '../../../../../data/timezoneList.json'
 const StepEight = () => {
   const navigation = useNavigation();
+  const timeZoneList = TimeZoneList;
 
   return (
     <View style={styles.container}>
@@ -22,7 +24,9 @@ const StepEight = () => {
       <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <StepHeader heading={Labels.availability.Availability_Header} subHeading={Labels.availability.Availability_Description} />
-          {Days.map(title => RenderAvailability(title)) }
+        <Text content={Labels.availability.Time_Zone} style={[globalStyles.header2, styles.marginTop24]} />
+        <DropdownList dataList={timeZoneList} firstItem={timeZoneList[3]['label']} />
+        {Days.map(title => RenderAvailability(title)) }
       </ScrollView>
       <View style={globalStyles.footer}>
         <OnboardingFooter

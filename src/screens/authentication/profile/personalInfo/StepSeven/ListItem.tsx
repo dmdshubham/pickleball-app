@@ -1,11 +1,18 @@
-import { FavouriteUnselected } from '@assets/images';
+import { FavouriteUnselected, FavouriteSelected } from '@assets/images';
 import Card from '@components/Card';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes } from '@constants/common';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
+import { toggleFavourite } from '@redux/reducers/courtsSlice';
+import { useDispatch } from 'react-redux';
+import { isWithinOpenHours } from '@utils/commonUtils';
 
-const ListItem = ({ item }) => (
+const ListItem = ({ item }) => {
+  const dispatch = useDispatch();
+  const handleToggleFavourite = () => dispatch(toggleFavourite(item.court_id));
+  
+  return(
   <Card>
     <View style={styles.cardTextItem}>
       <Text
@@ -15,10 +22,19 @@ const ListItem = ({ item }) => (
         fontFamily={Fonts.workSansMedium}
         style={styles.courtNameText}
       />
-      <FavouriteUnselected />
+      <TouchableOpacity onPress={handleToggleFavourite}>
+          {item.isFav ? <FavouriteSelected /> : <FavouriteUnselected />}
+        </TouchableOpacity>
     </View>
     <Text
       content={`Opens ${item.open_hours.monday}`}
+      links={[
+        {
+          text: 'Opens',
+          onPress: () => { },
+          style: { color: isWithinOpenHours(item.open_hours) ? Color.arcticLime : Color.white }, // TODO: need to check API data and accordingly will modify the function
+        },
+      ]}
       color={Color.white}
       fontSize={FontSizes.fontMedium3}
       fontFamily={Fonts.workSansMedium}
@@ -32,5 +48,6 @@ const ListItem = ({ item }) => (
     />
   </Card>
 );
+};
 
 export default ListItem;

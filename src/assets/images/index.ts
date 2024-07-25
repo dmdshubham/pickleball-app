@@ -34,6 +34,8 @@ import FavouriteUnselected from './favouriteUnselected';
 import Search from './search';
 import PlusYellow from './plusYellow';
 import White_x from './white_x';
+import FavouriteCourtMarker from './favouriteCourtMarker';
+
 export {
   ProfileEdit,
   Camera,
@@ -68,7 +70,8 @@ export {
   FavouriteUnselected,
   Search,
   PlusYellow,
-  White_x
+  White_x,
+  FavouriteCourtMarker
 };
 
 export const BG_IMAGE = require('./bgimg.png');

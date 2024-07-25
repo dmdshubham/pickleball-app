@@ -1,0 +1,24 @@
+[
+    { "label": "GMT (UTC+0)", "value": "GMT" },
+    { "label": "EST+0", "value": "EST" },
+    { "label": "EST+1", "value": "AST" },
+    { "label": "EST+2", "value": "NST" },
+    { "label": "EST+3", "value": "ART" },
+    { "label": "EST+4", "value": "GST" },
+    { "label": "EST+5", "value": "GDT" },
+    { "label": "EST+6", "value": "CET" },
+    { "label": "EST+7", "value": "EET" },
+    { "label": "EST+8", "value": "MSK" },
+    { "label": "EST+9", "value": "AZT" },
+    { "label": "EST+10", "value": "PKT" },
+    { "label": "EST+11", "value": "IST" },
+    { "label": "EST+12", "value": "BST" },
+    { "label": "EST+13", "value": "MST" },
+    { "label": "EST+14", "value": "ICT" },
+    { "label": "EST+15", "value": "CST" },
+    { "label": "EST+16", "value": "JST" },
+    { "label": "EST+17", "value": "AEST" },
+    { "label": "EST+18", "value": "SIT" },
+    { "label": "EST+19", "value": "NZST" }
+  ]
+  
