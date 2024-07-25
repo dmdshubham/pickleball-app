@@ -6,6 +6,24 @@
       parallelizeBuildables = "YES"
       buildImplicitDependencies = "YES"
       buildArchitectures = "Automatic">
+      <PreActions>
+         <ExecutionAction
+            ActionType = "Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent
+               title = "Run Script"
+               scriptText = "# Type a script or drag a script file from your workspace to insert its path.&#10;echo &quot;.env.stage&quot; &gt; /tmp/envfile&#10;">
+               <EnvironmentBuildable>
+                  <BuildableReference
+                     BuildableIdentifier = "primary"
+                     BlueprintIdentifier = "1DAA16BE2C51BF260094A635"
+                     BuildableName = "pbgo_app-Stage.app"
+                     BlueprintName = "pbgo_app-Stage"
+                     ReferencedContainer = "container:pbgo_app.xcodeproj">
+                  </BuildableReference>
+               </EnvironmentBuildable>
+            </ActionContent>
+         </ExecutionAction>
+      </PreActions>
       <BuildActionEntries>
          <BuildActionEntry
             buildForTesting = "YES"
@@ -15,7 +33,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1DB0F4302C518C5000F392FA"
+               BlueprintIdentifier = "1DAA16BE2C51BF260094A635"
                BuildableName = "pbgo_app-Stage.app"
                BlueprintName = "pbgo_app-Stage"
                ReferencedContainer = "container:pbgo_app.xcodeproj">
@@ -44,19 +62,12 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1DB0F4302C518C5000F392FA"
+            BlueprintIdentifier = "1DAA16BE2C51BF260094A635"
             BuildableName = "pbgo_app-Stage.app"
             BlueprintName = "pbgo_app-Stage"
             ReferencedContainer = "container:pbgo_app.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
-      <EnvironmentVariables>
-         <EnvironmentVariable
-            key = "RCT_METRO_PORT"
-            value = "8081"
-            isEnabled = "YES">
-         </EnvironmentVariable>
-      </EnvironmentVariables>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"
@@ -68,7 +79,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1DB0F4302C518C5000F392FA"
+            BlueprintIdentifier = "1DAA16BE2C51BF260094A635"
             BuildableName = "pbgo_app-Stage.app"
             BlueprintName = "pbgo_app-Stage"
             ReferencedContainer = "container:pbgo_app.xcodeproj">
