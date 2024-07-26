@@ -33,6 +33,7 @@ import FavouriteSelected from './favouriteSelected';
 import FavouriteUnselected from './favouriteUnselected';
 import Search from './search';
 import PlusYellow from './plusYellow';
+import White_x from './white_x';
 import FavouriteCourtMarker from './favouriteCourtMarker';
 
 export {
@@ -69,6 +70,7 @@ export {
   FavouriteUnselected,
   Search,
   PlusYellow,
+  White_x,
   FavouriteCourtMarker
 };
 

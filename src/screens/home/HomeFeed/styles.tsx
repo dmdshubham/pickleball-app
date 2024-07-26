@@ -7,6 +7,6 @@ export const styles = StyleSheet.create({
         backgroundColor: Color.black
     },
     headerStyle: {
-        padding: Spacing.medium4
+        marginHorizontal: Spacing.medium4
     }
 });

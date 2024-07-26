@@ -23,7 +23,6 @@
 		170370A02C4F9FF900E0082E /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1703709F2C4F9FF900E0082E /* WorkSans-SemiBold.ttf */; };
 		170370A22C4FB91000E0082E /* WorkSans-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370A12C4FB90F00E0082E /* WorkSans-Black.ttf */; };
 		170370A62C4FB97600E0082E /* SF-Pro-Display-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370A52C4FB97600E0082E /* SF-Pro-Display-Black.ttf */; };
-		170370A82C4FBA8900E0082E /* WorkSans-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370A72C4FBA8900E0082E /* WorkSans-ExtraBold.ttf */; };
 		170370AA2C4FBF0300E0082E /* SF-Pro-Display-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 170370A92C4FBF0200E0082E /* SF-Pro-Display-Regular.ttf */; };
 		3D3C9B4B6142702870CB6F3F /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 996E9DF6B414540D9533A4B8 /* PrivacyInfo.xcprivacy */; };
 		7699B88040F8A987B510C191 /* libPods-pbgo_app-pbgo_appTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-pbgo_app-pbgo_appTests.a */; };
@@ -62,10 +61,10 @@
 		1703709F2C4F9FF900E0082E /* WorkSans-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WorkSans-SemiBold.ttf"; sourceTree = "<group>"; };
 		170370A12C4FB90F00E0082E /* WorkSans-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WorkSans-Black.ttf"; sourceTree = "<group>"; };
 		170370A52C4FB97600E0082E /* SF-Pro-Display-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Black.ttf"; sourceTree = "<group>"; };
-		170370A72C4FBA8900E0082E /* WorkSans-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; name = "WorkSans-ExtraBold.ttf"; path = "../../../../Downloads/work-sans/WorkSans-ExtraBold.ttf"; sourceTree = "<group>"; };
 		170370A92C4FBF0200E0082E /* SF-Pro-Display-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Regular.ttf"; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-pbgo_app-pbgo_appTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-pbgo_app-pbgo_appTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3B4392A12AC88292D35C810B /* Pods-pbgo_app.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app/Pods-pbgo_app.debug.xcconfig"; sourceTree = "<group>"; };
+		3EC33C7A2C536CB70036A045 /* WorkSans-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WorkSans-ExtraBold.ttf"; sourceTree = "<group>"; };
 		483C6660BA844AFC934719EB /* SF-Pro.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro.ttf"; path = "../src/assets/fonts/SF-Pro.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-pbgo_app.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app.release.xcconfig"; path = "Target Support Files/Pods-pbgo_app/Pods-pbgo_app.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-pbgo_app-pbgo_appTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_appTests.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -143,7 +142,7 @@
 			isa = PBXGroup;
 			children = (
 				170370A92C4FBF0200E0082E /* SF-Pro-Display-Regular.ttf */,
-				170370A72C4FBA8900E0082E /* WorkSans-ExtraBold.ttf */,
+				3EC33C7A2C536CB70036A045 /* WorkSans-ExtraBold.ttf */,
 				170370A52C4FB97600E0082E /* SF-Pro-Display-Black.ttf */,
 				170370A12C4FB90F00E0082E /* WorkSans-Black.ttf */,
 				1703709F2C4F9FF900E0082E /* WorkSans-SemiBold.ttf */,
@@ -305,7 +304,6 @@
 				170370A02C4F9FF900E0082E /* WorkSans-SemiBold.ttf in Resources */,
 				170370922C4F9E0100E0082E /* SF-Pro-Display-Medium.ttf in Resources */,
 				170370A62C4FB97600E0082E /* SF-Pro-Display-Black.ttf in Resources */,
-				170370A82C4FBA8900E0082E /* WorkSans-ExtraBold.ttf in Resources */,
 				1703709A2C4F9F6F00E0082E /* WorkSans-Light.ttf in Resources */,
 				11ABE116D8794245A352EBCD /* SF-Pro.ttf in Resources */,
 				170370942C4F9EA500E0082E /* SF-Pro-Display-Semibold.ttf in Resources */,
@@ -654,10 +652,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -729,10 +724,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
