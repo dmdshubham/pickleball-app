@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import Wheel, { WheelStyleProps } from './Wheel';
 import { styles } from './styles';
-import { AM, PM, TimeType } from '@enums/ENUM';
+import { TimeType, Times } from '@enums/ENUM';
 import { createNumberList } from '@utils/commonUtils';
 
 const MILLISECONDS_PER_MINUTE = 60 * 1000;
@@ -55,20 +55,20 @@ export default function TimePicker({
   const [second, setSecond] = useState(Math.floor(current / 1000) % 60);
 
   const changeTimeValue = useCallback(
-    (type: 'hour' | 'minute' | 'second', newValue: number) => {
+    (type: Times.HOUR | Times.MINUTE | Times.SECOND, newValue: number) => {
       let newHour = hour;
       let newMinute = minute;
       let newSecond = second;
       switch (type) {
-      case 'hour':
+      case Times.HOUR:
         setHour(newValue);
         newHour = newValue;
         break;
-      case 'minute':
+      case Times.MINUTE:
         setMinute(newValue);
         newMinute = newValue;
         break;
-      case 'second':
+      case Times.SECOND:
         setSecond(newValue);
         newSecond = newValue;
         break;
@@ -82,22 +82,18 @@ export default function TimePicker({
     },
     [hour, minute, onChange, second]
   );
-
-  return (
-    <View style={[styles.container, containerStyle]}>
-
-      {timeFormat.map((timeType) => {
-        switch (timeType) {
+  const renderTimeView = (timeType) => {
+    switch (timeType) {
         case TimeType.ampm:
           return (
             <Wheel
               key={TimeType.ampm}
-              value={hour >= 12 ? PM : AM}
-              values={[AM, PM]}
+              value={hour >= 12 ? Times.PM : Times.AM}
+              values={[Times.AM, Times.PM]}
               setValue={(newValue) => {
                 changeTimeValue(
-                  'hour',
-                  (hour % 12) + (newValue === PM ? 12 : 0)
+                  Times.HOUR,
+                  (hour % 12) + (newValue === Times.PM ? 12 : 0)
                 );
               }}
               onScroll={onScroll}
@@ -115,12 +111,12 @@ export default function TimePicker({
               displayHour < 10 ? `0${displayHour}` : `${displayHour}`;
           return (
             <Wheel
-              key={'hour'}
+              key={Times.HOUR}
               value={displayHourValue}
               values={use24HourSystem ? TWENTY_FOUR_LIST : TWELVE_LIST}
               setValue={(newValue) => {
                 changeTimeValue(
-                  'hour',
+                  Times.HOUR,
                   (parseInt(newValue) % 12) + (hour >= 12 ? 12 : 0)
                 );
               }}
@@ -136,7 +132,7 @@ export default function TimePicker({
               value={minute < 10 ? `0${minute}` : `${minute}`}
               values={SIXTY_LIST}
               setValue={(newValue) =>
-                changeTimeValue('minute', parseInt(newValue))
+                changeTimeValue(Times.MINUTE, parseInt(newValue))
               }
               onScroll={onScroll}
               textStyle={textStyle}
@@ -146,7 +142,11 @@ export default function TimePicker({
         default:
           return <Text style={textStyle}>{timeType}</Text>;
         }
-      })}
+  }
+  return (
+    <View style={[styles.container, containerStyle]}>
+
+      {timeFormat.map((timeType) => renderTimeView(timeType))}
     </View>
   );
 }

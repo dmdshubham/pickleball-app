@@ -51,5 +51,11 @@ export enum TimeType {
   ampm = 'am/pm',
 }
 
-export const AM = 'AM';
-export const PM = 'PM';
+export enum Times {
+  AM = 'AM',
+  PM = 'PM',
+  HOUR = 'hour',
+  MINUTE = 'minute',
+  SECOND = 'second'
+}
+
