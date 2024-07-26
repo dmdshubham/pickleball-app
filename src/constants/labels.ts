@@ -167,6 +167,7 @@ export const Labels = {
     Private: 'Private . ',
     View: 'View',
     Join: 'Join',
+    Open_play :'Open play',
   },
   availability: {
     Availability_Header: 'When do you play?',
