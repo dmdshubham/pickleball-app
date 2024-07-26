@@ -42,3 +42,14 @@ export const Days = [
   {day: 'Saturday', availableTimes: [] },
   {day: 'Sunday', availableTimes: [] },
 ];
+
+export enum TimeType {
+  hours24 = 'hours24',
+  hours12 = 'hours12',
+  min = 'min',
+  sec = 'sec',
+  ampm = 'am/pm',
+}
+
+export const AM = 'AM';
+export const PM = 'PM';

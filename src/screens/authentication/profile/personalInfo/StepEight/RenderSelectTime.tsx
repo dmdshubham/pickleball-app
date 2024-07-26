@@ -18,6 +18,11 @@ const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
 const RenderSelectTime = ({handleBackPress, saveAvailableTime}: RenderSelectTimeProps) => {
   const [startTimeValue, setStartTimeValue] = useState(Date.now() % MILLISECONDS_PER_DAY);
   const [endTimeValue, setEndTimeValue] = useState(Date.now() % MILLISECONDS_PER_DAY);
+
+  const wheelProps =  {
+    wheelHeight: 90,
+    itemHeight: 32,
+  }
   const [startHour, startMin] = useMemo(() => {
     return [
       Math.floor(startTimeValue / MILLISECONDS_PER_HOUR),
@@ -32,6 +37,7 @@ const RenderSelectTime = ({handleBackPress, saveAvailableTime}: RenderSelectTime
       Math.floor((endTimeValue % MILLISECONDS_PER_MINUTE) / 1000),
     ];
   }, [endTimeValue]);
+
 
   const handleSaveTime = () => {
     const startTime = `${startHour < 10 ? '0' : ''}${startHour}:${
@@ -52,11 +58,7 @@ const RenderSelectTime = ({handleBackPress, saveAvailableTime}: RenderSelectTime
               <Text content={Labels.availability.Start_Time} style={globalStyles.header2}/>
               <TimePicker
                 value={startTimeValue}
-                containerStyle={{top: 0}}
-                wheelProps={{
-                  wheelHeight: 90,
-                  itemHeight: 32,
-                }}
+                wheelProps={wheelProps}
                 textStyle={styles.textStyle}
             
                 onChange={(newValue) => setStartTimeValue(newValue)}
@@ -67,10 +69,7 @@ const RenderSelectTime = ({handleBackPress, saveAvailableTime}: RenderSelectTime
 
               <TimePicker
                 value={endTimeValue}
-                wheelProps={{
-                  wheelHeight: 90,
-                  itemHeight: 32,
-                }}
+                wheelProps={wheelProps}
                 textStyle={styles.textStyle}
             
                 onChange={(newValue) => setEndTimeValue(newValue)}

@@ -24,9 +24,7 @@ const StepEight = () => {
 
   const timeZoneList = TimeZoneList;
   
-  const handleBackPress = () => {
-    setSelectTimeVisible(false);
-  };
+  const handleBackPress = () => setSelectTimeVisible(false);
 
   const saveAvailableTime = (timeDuration: string) => {
     const updatedDays = days.map(day =>

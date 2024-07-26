@@ -10,18 +10,11 @@ import {
 } from 'react-native';
 import Wheel, { WheelStyleProps } from './Wheel';
 import { styles } from './styles';
+import { AM, PM, TimeType } from '@enums/ENUM';
 
 const MILLISECONDS_PER_MINUTE = 60 * 1000;
 const MILLISECONDS_PER_HOUR = MILLISECONDS_PER_MINUTE * 60;
 const MILLISECONDS_PER_DAY = MILLISECONDS_PER_HOUR * 24;
-
-export enum TimeType {
-  hours24 = 'hours24',
-  hours12 = 'hours12',
-  min = 'min',
-  sec = 'sec',
-  ampm = 'am/pm',
-}
 
 const DEFAULT_TYPE_TYPES = [TimeType.hours12, ':', TimeType.min, TimeType.ampm];
 
@@ -38,7 +31,7 @@ const TWELVE_LIST = new Array(12)
 const SIXTY_LIST = createNumberList(60);
 
 interface Props {
-  value?: number | null; // milliseconds of date
+  value?: number | null;
   onChange: (value: number) => void;
   containerStyle?: StyleProp<ViewStyle>;
   onScroll?: (scrollState: boolean) => void;
@@ -102,13 +95,13 @@ export default function TimePicker({
         case TimeType.ampm:
           return (
             <Wheel
-              key={'am/pm'}
-              value={hour >= 12 ? 'PM' : 'AM'}
-              values={['AM', 'PM']}
+              key={TimeType.ampm}
+              value={hour >= 12 ? PM : AM}
+              values={[AM, PM]}
               setValue={(newValue) => {
                 changeTimeValue(
                   'hour',
-                  (hour % 12) + (newValue === 'PM' ? 12 : 0)
+                  (hour % 12) + (newValue === PM ? 12 : 0)
                 );
               }}
               onScroll={onScroll}
@@ -118,7 +111,6 @@ export default function TimePicker({
           );
 
         case TimeType.hours24:
-          // eslint-disable-next-line no-fallthrough
         case TimeType.hours12:
           const use24HourSystem = timeType === TimeType.hours24;
           let displayHour = use24HourSystem ? hour : hour % 12;
