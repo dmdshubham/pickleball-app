@@ -11,9 +11,8 @@ const NearbyGridView = () => {
 
     const [isVisibleGamesNear,setIsVisibleGamesNear] = useState(false);
 
-    const handleClose = () =>{
-        setIsVisibleGamesNear(false)
-    }
+    const handleClose = () => setIsVisibleGamesNear(false)
+    
     return (
         <View>
             <View style={styles.squareOuterView}>
