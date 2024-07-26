@@ -22,7 +22,7 @@ const GamesNearYou = ({ handleClose }) => {
                         <PickleballYellow />
                         <View style={styles.headingTitleView}>
                             <Text
-                                content={"13 " +  Labels.homeFeed.Games_near_you}
+                                content={"13 " + Labels.homeFeed.Games_near_you}
                                 fontFamily={Fonts.workSansSemiBold}
                                 fontSize={FontSizes.fontMedium5}
                             />
@@ -43,9 +43,7 @@ const GamesNearYou = ({ handleClose }) => {
                         contentContainerStyle={styles.flatlistStyle}
                         style={styles.listMainStyle}
                         renderItem={({ item }) =>
-                            <View>
-                                <ListItem item={item} />
-                            </View>
+                            <ListItem item={item} />
                         }>
                     </FlatList>
                 </View>
