@@ -32,17 +32,8 @@ export const styles = StyleSheet.create({
     width: Dimension.medium1,
     alignItems: Alignment.flex_end
   },
-  countStyle: {
-    marginTop: Spacing.small3,
-  },
   flatlistStyle: {
     gap: Spacing.medium4,
-  },
-  listItemView: {
-    backgroundColor: Color.greyDark,
-    borderRadius: Spacing.medium4,
-    flexDirection: FlexDirection.row,
-    padding: Spacing.large3,
   },
   listMainStyle: {
     marginHorizontal: Spacing.medium4,
