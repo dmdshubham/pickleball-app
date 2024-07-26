@@ -39,3 +39,7 @@ export interface ItemDataProps {
     value: string
 }
 
+export interface RenderSelectTimeProps {
+    handleBackPress: () => void;
+    saveAvailableTime: (time: string) => void;
+  }

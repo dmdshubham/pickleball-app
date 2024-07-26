@@ -26,7 +26,8 @@ export const Buttons = {
   NEW_GAME: 'New game',
   EXPLORE_APP: 'Explore the app',
   REGISTER_NOW: 'Register Now',
-  ADD_COURT: 'Add a court'
+  ADD_COURT: 'Add a court',
+  SAVE: 'Save'
 };
 
 export const Placeholders = {
@@ -175,6 +176,9 @@ export const Labels = {
     Time_Zone: 'Time zone',
     Est: 'EST+2',
     Add_Availability: 'Add availability',
+    Select_Times: 'Select times',
+    Start_Time: 'Start time',
+    End_Time: 'End time'
   }
 };
 

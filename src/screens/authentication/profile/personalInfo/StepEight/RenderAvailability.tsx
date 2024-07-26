@@ -1,25 +1,32 @@
-import { PlusYellow } from '@assets/images';
+import { CrossIcon, PlusYellow } from '@assets/images';
 import Button from '@components/Button';
 import Text from '@components/Text';
 import { ButtonRole, Color, Fonts, FontSizes, Percentages } from '@constants/common';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
+import { styles } from './styles';
 
-const RenderAvailability = (title: string) => {
-  const handleAvailability = () => {
-    // will raise separate PR for this 
-  };
+const RenderAvailability = (item, handleAvailability: (day: string) => void, handleRemove: (day: string, index: string) => void) => {
+  
   return (
     <View style={globalStyles.marginTop16}>
-      <Text content={title} fontFamily={Fonts.workSansMedium} fontSize={FontSizes.fontMedium5} style={globalStyles.marginBottom8}/>
+      <Text content={item?.day} fontFamily={Fonts.workSansMedium} fontSize={FontSizes.fontMedium5} style={globalStyles.marginBottom8}/>
+      {item.availableTimes.length > 0 ? item.availableTimes.map((time: string, index: string) => 
+        <View
+          style={styles.availabileTimeView}>
+          <Text content={time.time} style={globalStyles.header2}/>
+          <TouchableOpacity style={styles.crossIcon} onPress={() => handleRemove(item.day, index)}>
+            <CrossIcon/>
+          </TouchableOpacity>
+        </View>): null}
       <Button
         width={Percentages.hundred}
         title={Labels.availability.Add_Availability}
         role={ButtonRole.transparentContainerYellow}
         color={Color.white}
         sideImageComponent={<PlusYellow/>}
-        onPress={handleAvailability}
+        onPress={() => handleAvailability(item?.day)}
       />
     </View>
   );

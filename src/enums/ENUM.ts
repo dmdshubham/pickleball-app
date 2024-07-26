@@ -34,11 +34,28 @@ export const ToggleButtons = Object.freeze({
 });
 
 export const Days = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday'
+  {day: 'Monday', availableTimes: [] },
+  {day: 'Tuesday', availableTimes: [] },
+  {day: 'Wednesday', availableTimes: [] },
+  {day: 'Thursday', availableTimes: [] },
+  {day: 'Friday', availableTimes: [] },
+  {day: 'Saturday', availableTimes: [] },
+  {day: 'Sunday', availableTimes: [] },
 ];
+
+export enum TimeType {
+  hours24 = 'hours24',
+  hours12 = 'hours12',
+  min = 'min',
+  sec = 'sec',
+  ampm = 'am/pm',
+}
+
+export enum Times {
+  AM = 'AM',
+  PM = 'PM',
+  HOUR = 'hour',
+  MINUTE = 'minute',
+  SECOND = 'second'
+}
+
