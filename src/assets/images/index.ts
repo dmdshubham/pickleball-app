@@ -35,6 +35,10 @@ import Search from './search';
 import PlusYellow from './plusYellow';
 import White_x from './white_x';
 import FavouriteCourtMarker from './favouriteCourtMarker';
+import CloseYellow from './closeYellow';
+import PickleballYellow from './pickleballYellow';
+import RightArrow from './rightArrow';
+import LocationWhite from './locationWhite';
 
 export {
   ProfileEdit,
@@ -71,7 +75,11 @@ export {
   Search,
   PlusYellow,
   White_x,
-  FavouriteCourtMarker
+  FavouriteCourtMarker,
+  CloseYellow,
+  PickleballYellow,
+  RightArrow,
+  LocationWhite
 };
 
 export const BG_IMAGE = require('./bgimg.png');
