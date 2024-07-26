@@ -34,11 +34,11 @@ export const ToggleButtons = Object.freeze({
 });
 
 export const Days = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday'
+  {day: 'Monday', availableTimes: [] },
+  {day: 'Tuesday', availableTimes: [] },
+  {day: 'Wednesday', availableTimes: [] },
+  {day: 'Thursday', availableTimes: [] },
+  {day: 'Friday', availableTimes: [] },
+  {day: 'Saturday', availableTimes: [] },
+  {day: 'Sunday', availableTimes: [] },
 ];

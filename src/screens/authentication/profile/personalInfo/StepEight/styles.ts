@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, Spacing, windowWidth } from '../../../../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, Fonts, Percentages, Position, Spacing, windowWidth } from '../../../../../constants/common';
+import { isiOS } from '@constants/platform';
 
 export const styles = StyleSheet.create({
   container: {
@@ -30,20 +31,69 @@ export const styles = StyleSheet.create({
   },
   row: {
     flexDirection: FlexDirection.row,
-    justifyContent: 'space-between',
+    justifyContent: Alignment.space_between,
     marginBottom: Spacing.medium2,
   },
   singleButton: {
     marginBottom: Spacing.medium1,
   },
   rowButtons: {
-    width: '48%',
-    justifyContent: 'space-between',
+    width: Percentages.percent48,
+    justifyContent: Alignment.space_between,
   },
   textWrapper: {
     marginTop: Spacing.medium2, 
   },
   marginTop24: {
     marginTop: Spacing.large3
+  },
+  selectTimeContainer: {
+    backgroundColor: Color.dimGray,
+    opacity: 0.95,
+    alignItems: Alignment.center,
+    flex: 1,
+    justifyContent: Alignment.center
+  },
+  selectView: {
+    backgroundColor: Color.black,
+    padding: Spacing.large3,
+    width: Percentages.percent90,
+    borderRadius: Spacing.medium4
+  },
+  selectSubContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between
+  },
+  selectSubView: {
+    borderBottomWidth: 1,
+    borderColor: Color.dimGray
+  },
+  textStyle: {
+    color: Color.white,
+    paddingBottom: isiOS ? 5 : 0,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: Spacing.large3
+  },
+
+  btnLogin: {
+    marginTop: Spacing.medium4,
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between
+  },
+  spacing16: {
+    marginRight: Spacing.medium4
+  },
+  availabileTimeView: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.small4,
+    marginBottom: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    borderRadius: Spacing.xLarge2
+  },
+  crossIcon: {
+    right: Spacing.medium4,
+    position: Position.absolute
   }
 });
