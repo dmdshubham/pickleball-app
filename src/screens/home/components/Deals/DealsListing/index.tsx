@@ -14,7 +14,6 @@ const DealsListing = () => {
             <FlatList
                 data={listData}
                 contentContainerStyle={styles.flatlistStyle}
-                style={{marginBottom:100}}
                 renderItem={({ item }) =>
                     <View>
                         <ListItem item={item} />

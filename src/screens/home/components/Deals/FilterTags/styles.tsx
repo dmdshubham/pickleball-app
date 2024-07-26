@@ -1,20 +1,20 @@
 import { StyleSheet } from "react-native";
-import { Spacing } from "@constants/common";
+import { Spacing, Color, BorderRadius, BorderWidth, FlexDirection } from "@constants/common";
 
 export const styles = StyleSheet.create({
     container: {
-        marginBottom:10,
-        marginHorizontal:20
+        marginBottom: Spacing.medium1,
+        marginHorizontal: Spacing.large2
     },
-    tagView:{
-        padding:5,
-        borderColor:'white',
-        borderRadius:16,
-        borderWidth:1,
-        paddingHorizontal:15,
-        flexDirection:"row"
+    tagView: {
+        paddingVertical: Spacing.small2,
+        borderColor: Color.white,
+        borderRadius: BorderRadius.medium4,
+        borderWidth: BorderWidth.small1,
+        paddingHorizontal: Spacing.medium3,
+        flexDirection: FlexDirection.row
     },
-    flatlistStyle:{
-        gap:10
+    flatlistStyle: {
+        gap: Spacing.medium1
     }
 });

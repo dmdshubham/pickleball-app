@@ -1,30 +1,27 @@
 import React, { } from 'react';
-import { View, Image, TouchableOpacity } from 'react-native';
+import { TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import { White_x } from '@assets/images';
 import Text from '@components/Text';
-import { Fonts, FontSizes } from "@constants/common";
+import { Fonts, FontSizes, Color, BorderWidth } from "@constants/common";
 
-const ListItem = ({ itemm , setListData, indexx, data}) => (
+const ListItem = ({ item, setListData, index, data }) => (
     <TouchableOpacity onPress={() => {
-       let arr = data.map((item, index)=>{
-            // if(index == indexx){
-            //     itemm.isSelected = !itemm.isSelected 
-            // }
-            // return {...item}
-            if (index == indexx) return { title: item.title, isSelected: !item.isSelected };
-            else return item;
+        let arr = data.map((itemm, indexx) => {
+            if (index == indexx) return { title: itemm.title, isSelected: !itemm.isSelected };
+            else return itemm;
         })
-        console.log("==", arr);
         setListData(arr)
-        
-    }} style={[styles.tagView,{backgroundColor: itemm.isSelected ? "#572BD6" : 'black', borderWidth: itemm.isSelected ? 0 : 1}]}>
+    }} style={[styles.tagView, {
+        backgroundColor: item.isSelected ? Color.iris : Color.black,
+        borderWidth: item.isSelected ? BorderWidth.extraSmall : BorderWidth.small1
+    }]}>
         <Text
-            content={itemm.title}
+            content={item.title}
             fontFamily={Fonts.workSansRegular}
             fontSize={FontSizes.fontMedium1}
         />
-        {itemm.isSelected &&
+        {item.isSelected &&
             <White_x />
         }
     </TouchableOpacity>

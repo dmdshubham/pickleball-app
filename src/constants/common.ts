@@ -56,6 +56,7 @@ export enum Color {
     tabBackground = '#2B2934',
     purpleBlue = '#592AD8',
     skyBlue = '#89CFF0',
+    pink = "#FF4B95"
 }
 
 export enum BorderRadius {
@@ -228,6 +229,7 @@ export enum Alignment {
     stretch = 'stretch',
     space_between = 'space-between',
     space_around = 'space-around',
+    flex_start = 'flex-start',
 }
 
 export enum Orientation {

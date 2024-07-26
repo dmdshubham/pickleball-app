@@ -7,14 +7,13 @@ import { Fonts, FontSizes } from "@constants/common";
 
 const ListItem = ({ item }) => (
     <View style={styles.listMainView}>
-        
         <Image style={styles.listImgView} source={NEWS_DUMMY_IMG} />
-        <View style={{ width: 40, borderRadius: 16, backgroundColor: '#D9F518', position:'absolute', paddingVertical:3, alignSelf:'flex-end', alignItems:'center', right:10, top:10 }}>
+        <View style={styles.yellowBoxView}>
             <Text
-                content={'0/5'}
+                content={item.visitCount}
                 fontFamily={Fonts.sfProRegular}
                 fontSize={FontSizes.fontSmall2}
-                style={{ color: "black" }}
+                style={styles.visitTextStyle}
             />
         </View>
         <View style={styles.listTextView}>

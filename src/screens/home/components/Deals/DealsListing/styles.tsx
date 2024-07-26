@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { Color, Spacing, FontWeight, BorderRadius, FlexDirection, windowHeight, windowWidth, Percentages } from "@constants/common";
+import { Color, Spacing, BorderRadius, FlexDirection, windowHeight, windowWidth, Percentages, Alignment, Position } from "@constants/common";
 
 export const styles = StyleSheet.create({
     listMainView: {
@@ -21,16 +21,18 @@ export const styles = StyleSheet.create({
         marginTop: Spacing.medium1
     },
     listContainer: {
-        marginTop: Spacing.medium1,  height: "100%"
+        marginTop: Spacing.medium1,
+        flex: Spacing.xSmall1,
+        marginBottom: Spacing.xxxxLarge2,
     },
     flatlistStyle: {
-        gap: 20, marginBottom:100
+        gap: Spacing.large2, 
     },
     purchaseCardMainView: {
         borderRadius: BorderRadius.medium4,
         marginHorizontal: Spacing.medium3,
         backgroundColor: Color.greyDark,
-        flexDirection: 'row',
+        flexDirection: FlexDirection.row,
         marginTop: Spacing.large2,
     },
     purchaseCardImgView: {
@@ -46,12 +48,33 @@ export const styles = StyleSheet.create({
         borderBottomRightRadius: BorderRadius.small4,
         padding: Spacing.large1
     },
-    discountView:{
-        backgroundColor:"#FF4B95",
-        borderRadius: 20,
-        width:'66%',
-        paddingHorizontal:15,
-        paddingVertical: 4,
-        alignItems:'center'
+    discountView: {
+        backgroundColor: Color.pink,
+        borderRadius: BorderRadius.large2,
+        paddingHorizontal: Spacing.medium3,
+        paddingVertical: Spacing.small2,
+        alignSelf: Alignment.flex_start,
+        alignItems: Alignment.center
+    },
+    yellowBoxView: {
+        width: Spacing.xxLarge3,
+        borderRadius: BorderRadius.medium4,
+        backgroundColor: Color.arcticLime,
+        position: Position.absolute,
+        paddingVertical: Spacing.small2,
+        alignSelf: Alignment.flex_end,
+        alignItems: Alignment.center,
+        right: Spacing.medium1,
+        top: Spacing.medium1,
+    },
+    visitTextStyle: {
+        color: Color.black
+    },
+    discountText: {
+        color: Color.black
+    },
+    purchaseAmount: {
+        color: Color.arcticLime,
+        marginTop: Spacing.medium1 
     }
 });

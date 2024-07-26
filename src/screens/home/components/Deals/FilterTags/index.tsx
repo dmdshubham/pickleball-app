@@ -1,17 +1,12 @@
-import React, { useState} from 'react';
+import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import ListItem from './ListItem';
+import { DummyData } from '@screens/home/FilterDummyList';
 
 const FilterTags = () => {
 
-    const [listData, setListData] = useState([
-        {title: 'All', isSelected: false},
-        {title: 'Gear', isSelected: false},
-        {title: 'Courts', isSelected: false},
-        {title: 'bat', isSelected: false},
-        {title: 'Gear2', isSelected: false},
-    ])
+    const [listData, setListData] = useState(DummyData)
 
     return (
         <View style={styles.container}>
@@ -19,7 +14,8 @@ const FilterTags = () => {
                 data={listData}
                 horizontal
                 contentContainerStyle={styles.flatlistStyle}
-                renderItem={({ item, index }) => <ListItem setListData={setListData} data={listData} indexx={index} itemm={item} />}>
+                renderItem={({ item, index }) =>
+                    <ListItem setListData={setListData} data={listData} index={index} item={item} />}>
             </FlatList>
         </View>
     );
