@@ -16,6 +16,7 @@ import CourtsData  from './courtsData.json'; // TODO: once API ready will remove
 import { LocationDeltas, SliderValues } from '@enums/ENUM';
 import { STEP_SEVEN } from '@constants/screens';
 import { useNavigation } from '@react-navigation/native';
+import { getCurrentPosition } from '@utils/commonUtils';
 
 const StepSix = () => {
   const [sliderValue, setSliderValue] = useState(10);
@@ -25,18 +26,15 @@ const StepSix = () => {
   const navigation = useNavigation();
 
   useEffect(() => {
-    Geolocation.getCurrentPosition(
-      (position) => {
-        setLocation({
-          latitude: position.coords.latitude,
-          longitude: position.coords.longitude,
-          latitudeDelta: LocationDeltas.LATITUDE_DELTA,
-          longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
-        });
-      },
-      (error) => console.log(error),
-      { enableHighAccuracy: true }
-    );
+    const fetchLocation = async () => {
+      try {
+        const position = await getCurrentPosition();
+        setLocation(position);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    fetchLocation();
   }, []);
 
   const fetchCourts = (newValue) => {
@@ -57,6 +55,7 @@ const StepSix = () => {
           location={location}
           radius={sliderValue}
           courts={CourtsData}
+          showBottomSheet={false}
         />
       )}
       <BottomView>
@@ -83,8 +82,6 @@ const StepSix = () => {
       <OnboardingFooter
         onBackPress={() => { navigation.goBack()}}
         onNextPress={() => { navigation.navigate(STEP_SEVEN, { radius: sliderValue });}}
-        // onBackPress={() => { }}
-        // onNextPress={() => navigation.navigate(STEP_SEVEN)}
       />
     </View>
   );

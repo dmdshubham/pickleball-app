@@ -106,6 +106,7 @@ const StepSeven = () => {
               location={location}
               radius={radius}
               courts={filteredData}
+              showBottomSheet={true}
             />
           </View>
         )}
