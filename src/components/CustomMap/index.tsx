@@ -63,8 +63,6 @@ const CustomMap = ({ location, radius, courts, showBottomSheet, ...rest }: Custo
           <Marker
             key={court.court_id}
             coordinate={{ latitude: court.coordinates.latitude, longitude: court.coordinates.longitude }}
-            title={court.name}
-            description={court.location.address}
           >
             <Pressable onPress={() => {
               setSelectedCourt(court)
