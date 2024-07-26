@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { Color, Spacing, Percentages, BorderRadius, FlexDirection, Thickness, Alignment, Dimension, windowHeight, windowWidth } from "@constants/common";
+import { Color, Spacing, Percentages, BorderRadius, FlexDirection, Alignment, Dimension, windowWidth } from "@constants/common";
 
 export const styles = StyleSheet.create({
   modalView: {
