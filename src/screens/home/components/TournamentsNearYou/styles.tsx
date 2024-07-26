@@ -57,9 +57,6 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: BorderRadius.medium4,
     padding: Spacing.medium1
   },
-  listContainer: {
-    marginTop: Spacing.medium1
-  },
   locationView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
