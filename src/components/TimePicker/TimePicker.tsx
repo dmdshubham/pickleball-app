@@ -11,6 +11,7 @@ import {
 import Wheel, { WheelStyleProps } from './Wheel';
 import { styles } from './styles';
 import { AM, PM, TimeType } from '@enums/ENUM';
+import { createNumberList } from '@utils/commonUtils';
 
 const MILLISECONDS_PER_MINUTE = 60 * 1000;
 const MILLISECONDS_PER_HOUR = MILLISECONDS_PER_MINUTE * 60;
@@ -18,11 +19,6 @@ const MILLISECONDS_PER_DAY = MILLISECONDS_PER_HOUR * 24;
 
 const DEFAULT_TYPE_TYPES = [TimeType.hours12, ':', TimeType.min, TimeType.ampm];
 
-function createNumberList(num: number) {
-  return new Array(num)
-    .fill(0)
-    .map((_, index) => (index < 10 ? `0${index}` : `${index}`));
-}
 
 const TWENTY_FOUR_LIST = createNumberList(24);
 const TWELVE_LIST = new Array(12)

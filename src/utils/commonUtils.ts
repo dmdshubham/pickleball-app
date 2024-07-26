@@ -45,3 +45,9 @@ export const isWithinOpenHours = (openHours) => {
   return currentTime >= start && currentTime <= end;
 };
 
+
+export function createNumberList(num: number) {
+  return new Array(num)
+    .fill(0)
+    .map((_, index) => (index < 10 ? `0${index}` : `${index}`));
+}
