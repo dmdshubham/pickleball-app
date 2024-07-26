@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
         marginBottom: Spacing.xxxxLarge2,
     },
     flatlistStyle: {
-        gap: Spacing.large2, 
+        gap: Spacing.large2,
     },
     purchaseCardMainView: {
         borderRadius: BorderRadius.medium4,
@@ -67,14 +67,14 @@ export const styles = StyleSheet.create({
         right: Spacing.medium1,
         top: Spacing.medium1,
     },
-    visitTextStyle: {
-        color: Color.black
-    },
     discountText: {
         color: Color.black
     },
     purchaseAmount: {
         color: Color.arcticLime,
-        marginTop: Spacing.medium1 
+        marginTop: Spacing.medium1
+    },
+    purchaseItemName: {
+        marginTop: Spacing.medium1
     }
 });

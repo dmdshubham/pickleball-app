@@ -1,4 +1,3 @@
-import React, { } from 'react';
 import { View, Image } from 'react-native';
 import { styles } from './styles';
 import { NEWS_DUMMY_IMG } from '@assets/images';
@@ -13,7 +12,7 @@ const ListItem = ({ item }) => (
                 content={item.visitCount}
                 fontFamily={Fonts.sfProRegular}
                 fontSize={FontSizes.fontSmall2}
-                style={styles.visitTextStyle}
+                style={styles.discountText}
             />
         </View>
         <View style={styles.listTextView}>

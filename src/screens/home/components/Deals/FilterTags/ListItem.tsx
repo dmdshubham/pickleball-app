@@ -21,9 +21,7 @@ const ListItem = ({ item, setListData, index, data }) => (
             fontFamily={Fonts.workSansRegular}
             fontSize={FontSizes.fontMedium1}
         />
-        {item.isSelected &&
-            <White_x />
-        }
+        {item.isSelected ? <White_x/> : null}
     </TouchableOpacity>
 );
 

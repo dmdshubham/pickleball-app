@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import ListItem from './ListItem';
-import { DummyData } from '@screens/home/FilterDummyList';
+import { DummyData } from '../../../../../data/FilterDummyList'
 
 const FilterTags = () => {
 

@@ -1,4 +1,3 @@
-import React, { } from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
@@ -18,7 +17,7 @@ const PurchaseCard = ({ item }) => (
             </View>
             <Text
                 content={item.purchaseItemName}
-                style={{ marginTop: Spacing.medium1 }}
+                style={styles.purchaseItemName}
                 fontFamily={Fonts.sfProRegular}
                 fontSize={FontSizes.fontSmall2}
             />
