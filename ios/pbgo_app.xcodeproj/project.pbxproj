@@ -52,17 +52,6 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = pbgo_app/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = pbgo_app/main.m; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = pbgo_app/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
-		1703708F2C4F9DDF00E0082E /* SF-Pro-Display-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Bold.ttf"; sourceTree = "<group>"; };
-		170370912C4F9E0100E0082E /* SF-Pro-Display-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Medium.ttf"; sourceTree = "<group>"; };
-		170370932C4F9EA500E0082E /* SF-Pro-Display-Semibold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Semibold.ttf"; sourceTree = "<group>"; };
-		170370952C4F9F2100E0082E /* SF-Pro-Display-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Light.ttf"; sourceTree = "<group>"; };
-		170370972C4F9F4A00E0082E /* WorkSans-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WorkSans-Bold.ttf"; sourceTree = "<group>"; };
-		170370992C4F9F6F00E0082E /* WorkSans-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WorkSans-Light.ttf"; sourceTree = "<group>"; };
-		1703709B2C4F9FA200E0082E /* WorkSans-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WorkSans-Medium.ttf"; sourceTree = "<group>"; };
-		1703709F2C4F9FF900E0082E /* WorkSans-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WorkSans-SemiBold.ttf"; sourceTree = "<group>"; };
-		170370A12C4FB90F00E0082E /* WorkSans-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "WorkSans-Black.ttf"; sourceTree = "<group>"; };
-		170370A52C4FB97600E0082E /* SF-Pro-Display-Black.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Black.ttf"; sourceTree = "<group>"; };
-		170370A92C4FBF0200E0082E /* SF-Pro-Display-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SF-Pro-Display-Regular.ttf"; sourceTree = "<group>"; };
 		18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = pbgo_app/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-pbgo_app-pbgo_appTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-pbgo_app-pbgo_appTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1DAA16BC2C51BDBD0094A635 /* pbgo_app-Dev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Dev.app"; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -164,27 +153,6 @@
 				AD97B9EDF08595C22DD8DCB9 /* libPods-pbgo_app-pbgo_app-Stage.a */,
 			);
 			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		5A9FE5EA84414694BD67DE4D /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				170370A92C4FBF0200E0082E /* SF-Pro-Display-Regular.ttf */,
-				3EC33C7A2C536CB70036A045 /* WorkSans-ExtraBold.ttf */,
-				170370A52C4FB97600E0082E /* SF-Pro-Display-Black.ttf */,
-				170370A12C4FB90F00E0082E /* WorkSans-Black.ttf */,
-				1703709F2C4F9FF900E0082E /* WorkSans-SemiBold.ttf */,
-				1703709B2C4F9FA200E0082E /* WorkSans-Medium.ttf */,
-				170370992C4F9F6F00E0082E /* WorkSans-Light.ttf */,
-				170370972C4F9F4A00E0082E /* WorkSans-Bold.ttf */,
-				170370952C4F9F2100E0082E /* SF-Pro-Display-Light.ttf */,
-				170370932C4F9EA500E0082E /* SF-Pro-Display-Semibold.ttf */,
-				170370912C4F9E0100E0082E /* SF-Pro-Display-Medium.ttf */,
-				1703708F2C4F9DDF00E0082E /* SF-Pro-Display-Bold.ttf */,
-				483C6660BA844AFC934719EB /* SF-Pro.ttf */,
-				D9BB510490F34A37BAC74DE4 /* WorkSans-Regular.ttf */,
-			);
-			name = Resources;
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -378,21 +346,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
-				1703709C2C4F9FA200E0082E /* WorkSans-Medium.ttf in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
-				170370962C4F9F2100E0082E /* SF-Pro-Display-Light.ttf in Resources */,
-				170370A22C4FB91000E0082E /* WorkSans-Black.ttf in Resources */,
-				3D3C9B4B6142702870CB6F3F /* PrivacyInfo.xcprivacy in Resources */,
-				170370A02C4F9FF900E0082E /* WorkSans-SemiBold.ttf in Resources */,
-				170370922C4F9E0100E0082E /* SF-Pro-Display-Medium.ttf in Resources */,
-				170370A62C4FB97600E0082E /* SF-Pro-Display-Black.ttf in Resources */,
-				1703709A2C4F9F6F00E0082E /* WorkSans-Light.ttf in Resources */,
-				11ABE116D8794245A352EBCD /* SF-Pro.ttf in Resources */,
-				170370942C4F9EA500E0082E /* SF-Pro-Display-Semibold.ttf in Resources */,
-				170370AA2C4FBF0300E0082E /* SF-Pro-Display-Regular.ttf in Resources */,
-				ED47B6D6D0284BF4A5C65338 /* WorkSans-Regular.ttf in Resources */,
-				170370902C4F9DDF00E0082E /* SF-Pro-Display-Bold.ttf in Resources */,
-				170370982C4F9F4A00E0082E /* WorkSans-Bold.ttf in Resources */,
 				C5200C1B358D5F0281B4FDB8 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

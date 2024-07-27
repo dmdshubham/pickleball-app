@@ -2,7 +2,13 @@ import { View } from 'react-native';
 import { styles } from './styles';
 import { Location_marker } from '@assets/images';
 import Text from '@components/Text';
-import { Fonts, FontSizes, Spacing, Color, ButtonRole } from "@constants/common";
+import {
+  Fonts,
+  FontSizes,
+  Spacing,
+  Color,
+  ButtonRole,
+} from '@constants/common';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { ListItemProps } from '../Types/types';
@@ -35,6 +41,7 @@ const ListItem = ({ item } : ListItemProps) => (
                 onPress={() => { }} color={Color.chineseBlack} height={Spacing.medium1} title={Buttons.REGISTER_NOW} role={ButtonRole.primary} />
         </View>
     </View>
+  </View>
 );
 
 export default ListItem;

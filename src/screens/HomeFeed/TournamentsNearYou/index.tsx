@@ -6,47 +6,45 @@ import Text from '@components/Text';
 import { FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
-import { DummyData } from '../../../data/NearbyDummyList'
+import { DummyData } from '../../../data/NearbyDummyList';
 import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
 import { closeButtonProps, ListItemProps } from './Types/types';
 
-const TournamentsNearYou = ({ handleCloseTournaments } : closeButtonProps) => {
+const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
+  const [listData, setListData] = useState(DummyData);
 
-    const [listData, setListData] = useState(DummyData)
-
-    return (
-        <ModalView>
-            <View style={globalStyles.centeredView}>
-                <View style={styles.modalView}>
-                    <View style={styles.topHeadingView}>
-                        <Tournaments_near />
-                        <View style={styles.headingTitleView}>
-                            <Text
-                                content={"3 " + Labels.homeFeed.Tournaments_near_you}
-                                fontFamily={Fonts.workSansSemiBold}
-                                fontSize={FontSizes.fontMedium5}
-                            />
-                        </View>
-                        <TouchableOpacity onPress={handleCloseTournaments} style={styles.closeImgStyle}>
-                            <CloseYellow />
-                        </TouchableOpacity>
-                    </View>
-
-                    <FlatList
-                        data={listData}
-                        extraData={listData} 
-                        keyExtractor={(item, index) => index.toString()}
-                        contentContainerStyle={styles.flatlistStyle}
-                        style={styles.listMainStyle}
-                        renderItem={({ item } : ListItemProps) =>
-                            <ListItem item={item} />
-                        } />
-                </View>
-
+  return (
+    <ModalView>
+      <View style={globalStyles.centeredView}>
+        <View style={styles.modalView}>
+          <View style={styles.topHeadingView}>
+            <Tournaments_near />
+            <View style={styles.headingTitleView}>
+              <Text
+                content={'3 ' + Labels.homeFeed.Tournaments_near_you}
+                fontFamily={Fonts.workSansSemiBold}
+                fontSize={FontSizes.fontMedium5}
+              />
             </View>
-        </ModalView>
-    );
+            <TouchableOpacity
+              onPress={handleCloseTournaments}
+              style={styles.closeImgStyle}>
+              <CloseYellow />
+            </TouchableOpacity>
+          </View>
+
+          <FlatList
+            data={listData}
+            extraData={listData}
+            keyExtractor={(item, index) => index.toString()}
+            contentContainerStyle={styles.flatlistStyle}
+            style={styles.listMainStyle}
+            renderItem={({ item }: ListItemProps) => <ListItem item={item} />}
+          />
+        </View>
+      </View>
+    </ModalView>
+  );
 };
 export default TournamentsNearYou;
-

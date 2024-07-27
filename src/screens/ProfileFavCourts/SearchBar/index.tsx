@@ -5,8 +5,8 @@ import { Placeholders } from '@constants/labels';
 import React, { useEffect, useRef } from 'react';
 
 interface SearchBarProps {
-  searchText: string, 
-  handleSearch: () => void
+  searchText: string;
+  handleSearch: () => void;
 }
 
 const SearchBar = React.memo(({ searchText, handleSearch }: SearchBarProps) => {

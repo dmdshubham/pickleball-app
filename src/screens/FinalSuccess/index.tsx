@@ -17,11 +17,11 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const FinalSuccess = () => {
   const navigation = useNavigation<NavigationProp>();
- 
+
   const handleNewGroup = () => {
     // functionality will be apply in other PR
   };
- 
+
   const handleNewGame = () => {
     // functionality will be apply in other PR
   };
@@ -29,45 +29,49 @@ const FinalSuccess = () => {
   const handleExploreApp = () => {
     // functionality will be apply in other PR
   };
- 
+
   return (
     <ImageBackground image={BG_SUCCESS_IMAGE} shadow={'0.5'}>
       <View style={styles.modalView}>
-        <Text content={Labels.onboarding.You_All_Set} style={globalStyles.primaryText}/>
-        <Text content={Labels.onboarding.Now_You_Can} style={globalStyles.subHeading}/>
+        <Text
+          content={Labels.onboarding.You_All_Set}
+          style={globalStyles.primaryText}
+        />
+        <Text
+          content={Labels.onboarding.Now_You_Can}
+          style={globalStyles.subHeading}
+        />
         <View style={styles.btnLogin}>
           <Button
             onPress={handleNewGroup}
-            sideImageComponent={<PlusWhite/>}
+            sideImageComponent={<PlusWhite />}
             width={Percentages.percent45}
             title={Buttons.NEW_GROUP}
             role={ButtonRole.transparentContainerActive}
             color={Color.white}
           />
-          <TextWrapper style={styles.spacing16}/>
+          <TextWrapper style={styles.spacing16} />
           <Button
             onPress={handleNewGame}
-            sideImageComponent={<PlusBlack/>}
+            sideImageComponent={<PlusBlack />}
             width={Percentages.percent45}
             color={Color.chineseBlack}
             title={Buttons.NEW_GAME}
             role={ButtonRole.primary}
           />
-          <TextWrapper style={styles.spacingBtns}/>
+          <TextWrapper style={styles.spacingBtns} />
         </View>
         <Button
           onPress={handleExploreApp}
-          rightImageComponent={<ArrowRight/>}
+          rightImageComponent={<ArrowRight />}
           width={Percentages.hundred}
           title={Buttons.EXPLORE_APP}
           role={ButtonRole.transparentContainerYellowWithRightIcon}
           color={Color.white}
         />
-
       </View>
     </ImageBackground>
   );
 };
-
 
 export default FinalSuccess;

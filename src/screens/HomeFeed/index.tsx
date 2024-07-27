@@ -8,27 +8,31 @@ import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 
 const HomeFeed = () => {
-  const [tabName, setTab] = useState(Labels.homeFeed.Nearby)
+  const [tabName, setTab] = useState(Labels.homeFeed.Nearby);
   const tabItemPress = (itemName: string) => {
-    setTab(itemName)
-  }
+    setTab(itemName);
+  };
 
   return (
     <View style={styles.container}>
       <View style={styles.headerStyle}>
         <TabHeader
-          selectedTitle={tabName} tabSelectedItem={tabItemPress}
-          tabHeaders={[Labels.homeFeed.Nearby, Labels.homeFeed.News, Labels.homeFeed.Deals]}>
-        </TabHeader>
+          selectedTitle={tabName}
+          tabSelectedItem={tabItemPress}
+          tabHeaders={[
+            Labels.homeFeed.Nearby,
+            Labels.homeFeed.News,
+            Labels.homeFeed.Deals,
+          ]}></TabHeader>
       </View>
 
-      {tabName == Labels.homeFeed.Nearby ?
-        <NearbyTab /> :
-        tabName == Labels.homeFeed.News ?
-        <NewsTab /> :
-        tabName == Labels.homeFeed.Deals &&
-        <DealsTab />
-      }
+      {tabName === Labels.homeFeed.Nearby ? (
+        <NearbyTab />
+      ) : tabName === Labels.homeFeed.News ? (
+        <NewsTab />
+      ) : (
+        tabName === Labels.homeFeed.Deals && <DealsTab />
+      )}
     </View>
   );
 };

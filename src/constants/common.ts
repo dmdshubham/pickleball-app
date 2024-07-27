@@ -7,299 +7,299 @@
 import { Dimensions } from 'react-native';
 
 export enum Color {
-    arcticLime = '#D9F518',
-    chineseBlack = '#15121E',
-    eerieBlack = '#191622',
-    dimGray = '#67656D',
-    white = '#FFFFFF',
-    iris = '#572BD6',
-    lightSilver = '#d9d9d9',
-    charlestonGreen = '#2b2933',
-    gray = '#807d85',
-    black = '#000000',
-    frenchFuchsia = '#ff4a94',
-    spanishGray = '#949499',
-    raisinBlack = '#262626',
-    cadetGrey = '#99a3b3',
-    mediumPurple = '#8f70e3',
-    lavenderGray = '#c7c4c7',
-    silverChalice = '#adabb0',
-    eerieBlack2 = '#1a1721',
-    lotion = '#fafafa',
-    onyx = '#383840',
-    darkLiver = '#4d4d4d',
-    spanishGrayMedium = '#999999',
-    chineseSilver = '#cccccc',
-    paleCyan = '#82e0ff',
-    princessPerfume = '#ff8cc9',
-    paleViolet = '#c2a8fa',
-    platinum = '#e3e3e3',
-    lightSalmonPink = '#f7a39d',
-    stateGreen = '#003333',
-    darkJungleGreen = '#121a26',
-    chineseBlack2 = '#171717',
-    hanPurple = '#5929d9',
-    americanOrange = '#ff8a00',
-    silverSand = '#c4c4c4',
-    romanSilver = '#808a8f',
-    antiFlashWhite = '#f2f5f5',
-    yankeesBlue = '#212938',
-    darkOrchid = '#ab2ed9',
-    liberty = '#594fa1',
-    aquaMarine1 = '#7F7D84',
-    greyDark = '#2C2934',
-    transparent = 'transparent',
-    yellow = '#ffdb4d',
-    green = '#28a745',
-    red = '#ff4d4d',
-    tabUnselected ='#959499',
-    tabBackground = '#2B2934',
-    purpleBlue = '#592AD8',
-    skyBlue = '#89CFF0',
-    pink = "#FF4B95"
+  arcticLime = '#D9F518',
+  chineseBlack = '#15121E',
+  eerieBlack = '#191622',
+  dimGray = '#67656D',
+  white = '#FFFFFF',
+  iris = '#572BD6',
+  lightSilver = '#d9d9d9',
+  charlestonGreen = '#2b2933',
+  gray = '#807d85',
+  black = '#000000',
+  frenchFuchsia = '#ff4a94',
+  spanishGray = '#949499',
+  raisinBlack = '#262626',
+  cadetGrey = '#99a3b3',
+  mediumPurple = '#8f70e3',
+  lavenderGray = '#c7c4c7',
+  silverChalice = '#adabb0',
+  eerieBlack2 = '#1a1721',
+  lotion = '#fafafa',
+  onyx = '#383840',
+  darkLiver = '#4d4d4d',
+  spanishGrayMedium = '#999999',
+  chineseSilver = '#cccccc',
+  paleCyan = '#82e0ff',
+  princessPerfume = '#ff8cc9',
+  paleViolet = '#c2a8fa',
+  platinum = '#e3e3e3',
+  lightSalmonPink = '#f7a39d',
+  stateGreen = '#003333',
+  darkJungleGreen = '#121a26',
+  chineseBlack2 = '#171717',
+  hanPurple = '#5929d9',
+  americanOrange = '#ff8a00',
+  silverSand = '#c4c4c4',
+  romanSilver = '#808a8f',
+  antiFlashWhite = '#f2f5f5',
+  yankeesBlue = '#212938',
+  darkOrchid = '#ab2ed9',
+  liberty = '#594fa1',
+  aquaMarine1 = '#7F7D84',
+  greyDark = '#2C2934',
+  transparent = 'transparent',
+  yellow = '#ffdb4d',
+  green = '#28a745',
+  red = '#ff4d4d',
+  tabUnselected = '#959499',
+  tabBackground = '#2B2934',
+  purpleBlue = '#592AD8',
+  skyBlue = '#89CFF0',
+  pink = '#FF4B95',
 }
 
 export enum BorderRadius {
-    extraSmall = 0,
-    small1 = 2,
-    small2 = 4,
-    small3 = 6,
-    small4 = 8,
-    medium1 = 10,
-    medium2 = 12,
-    medium3 = 14,
-    medium4 = 16,
-    large1 = 18,
-    large2 = 20,
-    large3 = 22,
-    large4 = 24,
-    large5 = 30,
-    extraLarge = 200,
+  extraSmall = 0,
+  small1 = 2,
+  small2 = 4,
+  small3 = 6,
+  small4 = 8,
+  medium1 = 10,
+  medium2 = 12,
+  medium3 = 14,
+  medium4 = 16,
+  large1 = 18,
+  large2 = 20,
+  large3 = 22,
+  large4 = 24,
+  large5 = 30,
+  extraLarge = 200,
 }
 
 export enum BorderWidth {
-    extraSmall = 0,
-    small1 = 1,
-    small2 = 4,
-    small3 = 6,
-    small4 = 8,
-    medium1 = 10,
+  extraSmall = 0,
+  small1 = 1,
+  small2 = 4,
+  small3 = 6,
+  small4 = 8,
+  medium1 = 10,
 }
 
 // Border Width, Thickness
 export enum Thickness {
-    small1 = 1,
-    small2 = 2,
-    medium1 = 3,
-    medium2 = 4,
-    large1 = 5,
-    large2 = 6,
-    xLarge1 = 7,
-    xLarge2 = 8,
+  small1 = 1,
+  small2 = 2,
+  medium1 = 3,
+  medium2 = 4,
+  large1 = 5,
+  large2 = 6,
+  xLarge1 = 7,
+  xLarge2 = 8,
 }
 
 // Padding, Margin, Gap, or Relative Position
 export enum Spacing {
-    xxSmall = 0,
-    xSmall1 = 1,
-    small1 = 2,
-    small2 = 4,
-    small3 = 6,
-    small4 = 8,
-    medium1 = 10,
-    medium2 = 12,
-    medium3 = 14,
-    medium4 = 16,
-    large1 = 18,
-    large2 = 20,
-    large3 = 24,
-    large4 = 26,
-    xLarge1 = 28,
-    xLarge2 = 30,
-    xLarge3 = 32,
-    xLarge4 = 34,
-    xxLarge1 = 36,
-    xxLarge2 = 38,
-    xxLarge3 = 40,
-    xxLarge4 = 42,
-    xxxxLarge1 = 44,
-    xxxLarge2 = 46,
-    xxxLarge3 = 48,
-    xxxLarge4 = 50,
-    xxxLarge5 = 56,
-    xxxxLarge2 = 60
+  xxSmall = 0,
+  xSmall1 = 1,
+  small1 = 2,
+  small2 = 4,
+  small3 = 6,
+  small4 = 8,
+  medium1 = 10,
+  medium2 = 12,
+  medium3 = 14,
+  medium4 = 16,
+  large1 = 18,
+  large2 = 20,
+  large3 = 24,
+  large4 = 26,
+  xLarge1 = 28,
+  xLarge2 = 30,
+  xLarge3 = 32,
+  xLarge4 = 34,
+  xxLarge1 = 36,
+  xxLarge2 = 38,
+  xxLarge3 = 40,
+  xxLarge4 = 42,
+  xxxxLarge1 = 44,
+  xxxLarge2 = 46,
+  xxxLarge3 = 48,
+  xxxLarge4 = 50,
+  xxxLarge5 = 56,
+  xxxxLarge2 = 60,
 }
 
 // Width, Height, Length
 export enum Dimension {
-    xxxxSmall1 = 0,
-    xxxxSmall2 = 1,
-    xxxSmall1 = 4,
-    xxxSmall2 = 8,
-    xxxSmall3 = 12,
-    xxxSmall4 = 14,
-    xxSmall1 = 16,
-    xxSmall2 = 18,
-    xxSmall3 = 20,
-    xxSmall4 = 22,
-    xSmall1 = 24,
-    xSmall2 = 28,
-    xSmall3 = 32,
-    xSmall4 = 36,
-    medium1 = 40,
-    medium2 = 44,
-    medium3 = 48,
-    medium4 = 52,
-    xLarge1 = 56,
-    xLarge2 = 60,
-    xLarge3 = 64,
-    xLarge4 = 68,
-    xxLarge1 = 72,
-    xxLarge2 = 74,
-    xxLarge3 = 76,
-    xxLarge4 = 78,
-    xxxLarge1 = 80,
-    xxxLarge2 = 84,
-    xxxLarge3 = 88,
-    xxxLarge4 = 92,
-    xxxxLarge1 = 96,
-    xxxxLarge2 = 100,
+  xxxxSmall1 = 0,
+  xxxxSmall2 = 1,
+  xxxSmall1 = 4,
+  xxxSmall2 = 8,
+  xxxSmall3 = 12,
+  xxxSmall4 = 14,
+  xxSmall1 = 16,
+  xxSmall2 = 18,
+  xxSmall3 = 20,
+  xxSmall4 = 22,
+  xSmall1 = 24,
+  xSmall2 = 28,
+  xSmall3 = 32,
+  xSmall4 = 36,
+  medium1 = 40,
+  medium2 = 44,
+  medium3 = 48,
+  medium4 = 52,
+  xLarge1 = 56,
+  xLarge2 = 60,
+  xLarge3 = 64,
+  xLarge4 = 68,
+  xxLarge1 = 72,
+  xxLarge2 = 74,
+  xxLarge3 = 76,
+  xxLarge4 = 78,
+  xxxLarge1 = 80,
+  xxxLarge2 = 84,
+  xxxLarge3 = 88,
+  xxxLarge4 = 92,
+  xxxxLarge1 = 96,
+  xxxxLarge2 = 100,
 }
 
 export enum IconSize {
-    small = 8,
-    medium1 = 10,
-    medium2 = 12,
-    medium3 = 14,
-    medium4 = 16,
-    large1 = 18,
-    large2 = 20,
-    large3 = 22,
-    large4 = 24
+  small = 8,
+  medium1 = 10,
+  medium2 = 12,
+  medium3 = 14,
+  medium4 = 16,
+  large1 = 18,
+  large2 = 20,
+  large3 = 22,
+  large4 = 24,
 }
 
 export enum FlexDirection {
-    column = 'column',
-    row = 'row',
+  column = 'column',
+  row = 'row',
 }
 
 export enum FontWeight {
-    thin = '100',
-    extraLight = '200',
-    light = '300',
-    normal = '400',
-    medium = '500',
-    semiBold = '600',
-    bold = '700',
-    extraBold = '800',
-    heavy = '900',
+  thin = '100',
+  extraLight = '200',
+  light = '300',
+  normal = '400',
+  medium = '500',
+  semiBold = '600',
+  bold = '700',
+  extraBold = '800',
+  heavy = '900',
 }
 
 export enum FontSizes {
-    fontSmall0 = 8,
-    fontSmall1 = 11,
-    fontSmall2 = 12,
-    fontSmall3 = 13,
-    fontSmall4 = 14,
-    fontSmall5 = 15,
-    fontMedium1 = 16,
-    fontMedium2 = 17,
-    fontMedium3 = 18,
-    fontMedium4 = 19,
-    fontMedium5 = 20,
-    fontLarge1 = 22,
-    fontLarge2 = 24,
-    fontLarge3 = 26,
-    fontLarge4 = 28,
-    fontLarge5 = 30,
-    fontLarge6 = 32,
+  fontSmall0 = 8,
+  fontSmall1 = 11,
+  fontSmall2 = 12,
+  fontSmall3 = 13,
+  fontSmall4 = 14,
+  fontSmall5 = 15,
+  fontMedium1 = 16,
+  fontMedium2 = 17,
+  fontMedium3 = 18,
+  fontMedium4 = 19,
+  fontMedium5 = 20,
+  fontLarge1 = 22,
+  fontLarge2 = 24,
+  fontLarge3 = 26,
+  fontLarge4 = 28,
+  fontLarge5 = 30,
+  fontLarge6 = 32,
 }
 
 export enum DateFormat {
-    yyyy_mm_dd = 'yyyy-mm-dd',
-    YYYY_MM_DD = 'YYYY-MM-DD',
-    dd_mm_yyyy = 'dd-mm-yyyy'
+  yyyy_mm_dd = 'yyyy-mm-dd',
+  YYYY_MM_DD = 'YYYY-MM-DD',
+  dd_mm_yyyy = 'dd-mm-yyyy',
 }
 
 export enum Alignment {
-    left = 'left',
-    right = 'right',
-    center = 'center',
-    flex_end = 'flex-end',
-    stretch = 'stretch',
-    space_between = 'space-between',
-    space_around = 'space-around',
-    flex_start = 'flex-start',
+  left = 'left',
+  right = 'right',
+  center = 'center',
+  flex_end = 'flex-end',
+  stretch = 'stretch',
+  space_between = 'space-between',
+  space_around = 'space-around',
+  flex_start = 'flex-start',
 }
 
 export enum Orientation {
-    horizontal = 'horizontal',
-    vertical = 'vertical',
+  horizontal = 'horizontal',
+  vertical = 'vertical',
 }
 
 export enum ButtonRole {
-    primary = 'primary',
-    secondary = 'secondary',
-    default = 'default',
-    transparentContainer = 'transparentContainer',
-    transparentContainerActive = 'transparentContainerActive',
-    transparentContainerYellow = 'transparentContainerYellow',
-    transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon',
-    duprConnectButton = 'duprConnectButton'
+  primary = 'primary',
+  secondary = 'secondary',
+  default = 'default',
+  transparentContainer = 'transparentContainer',
+  transparentContainerActive = 'transparentContainerActive',
+  transparentContainerYellow = 'transparentContainerYellow',
+  transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon',
+  duprConnectButton = 'duprConnectButton',
 }
 
 export enum ButtonSubType {
-    filled = 'filled',
-    bordered = 'bordered'
+  filled = 'filled',
+  bordered = 'bordered',
 }
 
 export enum Position {
-    relative = 'relative',
-    absolute = 'absolute'
+  relative = 'relative',
+  absolute = 'absolute',
 }
 export enum ResizeMode {
-    conver = 'cover',
-    contain = 'contain'
+  conver = 'cover',
+  contain = 'contain',
 }
 export enum Fonts {
-    sfProLight = 'SF-Pro-Display-Light', // 300
-    sfProRegular = 'SF-Pro-Display-Regular', // 400
-    sfProBold = 'SF-Pro-Display-Bold', // 700
-    sfProSemibold = 'SF-Pro-Display-Semibold', // 600
-    sfProMedium = 'SF-Pro-Display-Medium', // 500
-    sfProBlack = 'SF-Pro-Display-Black', // 900
-    workSansRegular = 'WorkSans-Regular', // 400
-    workSansMedium = 'WorkSans-Medium', // 500
-    workSansLight = 'WorkSans-Light', // 300
-    workSansSemiBold = 'WorkSans-SemiBold', // 600
-    workSansBold = 'WorkSans-Bold', // 700
-    workSansExtraBold = 'WorkSans-ExtraBold', // 800
-    workSansBlack = 'WorkSans-Black', // 900
+  sfProLight = 'SF-Pro-Display-Light', // 300
+  sfProRegular = 'SF-Pro-Display-Regular', // 400
+  sfProBold = 'SF-Pro-Display-Bold', // 700
+  sfProSemibold = 'SF-Pro-Display-Semibold', // 600
+  sfProMedium = 'SF-Pro-Display-Medium', // 500
+  sfProBlack = 'SF-Pro-Display-Black', // 900
+  workSansRegular = 'WorkSans-Regular', // 400
+  workSansMedium = 'WorkSans-Medium', // 500
+  workSansLight = 'WorkSans-Light', // 300
+  workSansSemiBold = 'WorkSans-SemiBold', // 600
+  workSansBold = 'WorkSans-Bold', // 700
+  workSansExtraBold = 'WorkSans-ExtraBold', // 800
+  workSansBlack = 'WorkSans-Black', // 900
 }
 
 export enum Height {
-    height50 = 50,
-    height220 = 220
+  height50 = 50,
+  height220 = 220,
 }
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
 
 export enum Steps {
-    Step1 = 1,
-    Step2 = 2,
-    Step3 = 3,
-    Step4 = 4,
-    Step5 = 5,
-    Step6 = 6,
-    Step7 = 7,
-    Step8 = 8,
+  Step1 = 1,
+  Step2 = 2,
+  Step3 = 3,
+  Step4 = 4,
+  Step5 = 5,
+  Step6 = 6,
+  Step7 = 7,
+  Step8 = 8,
 }
 
 export enum Durations {
-    Low = 500,
-    Intermidiate = 1000,
-    High = 1500,
+  Low = 500,
+  Intermidiate = 1000,
+  High = 1500,
 }
 
 export enum Percentages {
@@ -318,30 +318,30 @@ export enum Percentages {
 }
 
 export enum Keys {
-    LOCATION_PERMISSION = 'locationPermission'
+  LOCATION_PERMISSION = 'locationPermission',
 }
 
 export enum Length {
-    length5 = 5
+  length5 = 5,
 }
 
 export enum InputMode {
-    decimal = 'decimal',
-    email = 'email',
-    none = 'none',
-    numeric = 'numeric',
-    search = 'search',
-    tel = 'tel',
-    text = 'text',
-    url = 'url'
+  decimal = 'decimal',
+  email = 'email',
+  none = 'none',
+  numeric = 'numeric',
+  search = 'search',
+  tel = 'tel',
+  text = 'text',
+  url = 'url',
 }
 
 export enum RatingRange {
-    noive = '2.0-3.0',
-    intermediate = '3.0-4.0',
-    advanced = '4.0-5.0',
-    expert = '5.0-5.5',
-    pro = '5.5+'
+  noive = '2.0-3.0',
+  intermediate = '3.0-4.0',
+  advanced = '4.0-5.0',
+  expert = '5.0-5.5',
+  pro = '5.5+',
 }
 
 export enum StepsUI {

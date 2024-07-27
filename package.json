@@ -11,28 +11,23 @@
     "prettier": "prettier --ignore-path '.gitignore' \"**/*.+(js|jsx|css|less|scss|ts|tsx)\"",
     "format": "pnpm prettier --fix && pnpm lint --fix",
     "reactotron": "adb reverse tcp:9090 tcp:9090 && /opt/Reactotron/reactotron-app",
-    "build-staging":"cp ./.env.stage ./.env && npx react-native run-ios",
-    "build-dev":"cp ./.env.dev ./.env && npx react-native run-ios",
+    "build-staging": "cp ./.env.stage ./.env && npx react-native run-ios",
+    "build-dev": "cp ./.env.dev ./.env && npx react-native run-ios",
     "ios:dev": "react-native run-ios --scheme pbgo_app-Dev",
     "ios:stage": "react-native run-ios --scheme pbgo_app-Stage",
     "ios:prod": "react-native run-ios --scheme pbgo_app",
     "setDevelopment": "ENVFILE=.env.dev",
     "setStaging": "ENVFILE=.env.stage",
     "setProduction": "ENVFILE=.env.prod",
-
     "adb-r": "adb reverse tcp:8081 tcp:8081",
     "tron": "adb reverse tcp:9090 tcp:9090",
-    
     "ios:clean": "yarn node:clean &&  cd ios && rm -rf ~/Library/Caches/CocoaPods && rm -rf Pods && rm -rf ~/Library/Developer/Xcode/DerivedData/* && yarn ios:Pod:Reset",
-
     "android:clean": "yarn node:clean && cd android && ./gradlew clean && ./gradlew --stop",
     "android:bundle:assets": "react-native bundle --platform android --dev false --entry-file index.js --bundle-output android/app/src/main/assets/index.android.bundle --assets-dest android/app/src/main/res",
     "android:remove:assets": "rm -rf android/app/src/main/res/drawable-hdpi &&  rm -rf android/app/src/main/res/drawable-mdpi &&  rm -rf android/app/src/main/res/drawable-xhdpi && rm -rf android/app/src/main/res/drawable-xxhdpi && rm -rf android/app/src/main/res/drawable-xxxhdpi",
-
     "run:android:dev": "yarn setDevelopment  react-native run-android --mode=devDebug --appIdSuffix=dev",
     "run:android:stage": "yarn setStaging  react-native run-android --mode=stageDebug --appIdSuffix=stage",
     "run:android:prod": "yarn setProduction  react-native run-android --mode=prodDebug --appIdSuffix=prod",
-
     "build:android-dev-debug-apk": "yarn android:clean && yarn setDevelopment && yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew assembleDevDebug && killall -9 java",
     "build:android-dev-release-apk": "yarn android:clean && yarn setDevelopment &&  yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew assembleDevRelease && killall -9 java",
     "build:android-stage-debug-apk": "yarn android:clean && yarn setStaging && yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew assembleStageDebug && killall -9 java",
@@ -84,6 +79,7 @@
     "@testing-library/react-native": "^12.5.1",
     "@types/jest": "^29.5.12",
     "@types/react": "^18.2.6",
+    "@types/react-native": "^0.73.0",
     "@types/react-test-renderer": "^18.0.0",
     "@typescript-eslint/eslint-plugin": "^7.13.0",
     "@typescript-eslint/parser": "^7.13.0",
