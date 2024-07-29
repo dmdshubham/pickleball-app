@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Percentages, Spacing } from '../../../../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Percentages, Spacing } from '../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {

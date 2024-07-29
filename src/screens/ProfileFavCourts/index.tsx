@@ -14,10 +14,10 @@ import ToggleButton from '@components/Button/ToggleButton';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
 import NoCourtData from './NoCourtData';
-import { STEP_EIGHT } from '@constants/screens';
-import ProgressView from '@screens/authentication/profile/components/ProgressView';
-import StepHeader from '@screens/authentication/profile/components/StepHeader';
+import { PROFILE_AVAILABILITY } from '@constants/screens';
 import CourtsData  from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
+import ProgressView from '@components/ProgressView';
+import StepHeader from '@components/StepHeader';
 
 const ProfileFavCourts = () => {
   const dispatch = useDispatch();
@@ -115,7 +115,7 @@ const ProfileFavCourts = () => {
       <View style={styles.footerContainer}>
         <OnboardingFooter
           onBackPress={() => { navigation.goBack()}}
-          onNextPress={() => { navigation.navigate(STEP_EIGHT)}}
+          onNextPress={() => { navigation.navigate(PROFILE_AVAILABILITY)}}
         />
       </View>
     </View>

@@ -10,9 +10,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../../../../../components/Button';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { STEP_TWO } from '../../../../../constants/screens';
-import ProgressView from '../../components/ProgressView';
-import StepHeader from '../../components/StepHeader';
 import { styles } from './styles';
+import ProgressView from '@components/ProgressView';
+import StepHeader from '@components/StepHeader';
 
 const StepOne = () => {
   const [nameVal, setName] = useState('');
@@ -30,7 +30,7 @@ const StepOne = () => {
   return (
     <SafeAreaView style={styles.container}>
       <ProgressView step={Steps.Step1} totalSteps={Steps.Step8} />
-      <StepHeader heading={Labels.onboarding.Tell_Us_About_Yourself}/>
+      <StepHeader heading={Labels.onboarding.Tell_Us_About_Yourself} styles={globalStyles.width80}/>
       <Input
         value={nameVal}
         onChangeText={(value) => setName(value)}

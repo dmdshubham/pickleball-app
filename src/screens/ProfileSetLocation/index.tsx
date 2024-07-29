@@ -15,8 +15,8 @@ import { LocationDeltas, SliderValues } from '@enums/ENUM';
 import { PROFILE_FAV_COURTS } from '@constants/screens';
 import { useNavigation } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
-import ProgressView from '@screens/authentication/profile/components/ProgressView';
-import StepHeader from '@screens/authentication/profile/components/StepHeader';
+import ProgressView from '@components/ProgressView';
+import StepHeader from '@components/StepHeader';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);

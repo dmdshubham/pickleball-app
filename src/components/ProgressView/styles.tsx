@@ -1,5 +1,5 @@
+import { Alignment, FlexDirection, windowWidth } from '@constants/common';
 import { StyleSheet } from 'react-native';
-import { Alignment, FlexDirection, Spacing, windowWidth } from '../../../../../constants/common';
 
 export const styles = StyleSheet.create({
   topView: {
