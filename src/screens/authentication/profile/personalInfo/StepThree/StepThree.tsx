@@ -6,12 +6,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import DatePicker from '../../../../../components/DatePicker';
 import RNCheckBox from '../../../../../components/Checkbox';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
-import ProgressView from '../../components/ProgressView';
-import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
 import { PROFILE_GAME_INFO } from '../../../../../constants/screens';
-import { styles } from './styles';
 import { Steps } from '@constants/common';
+import ProgressView from '@components/ProgressView';
+import StepHeader from '@components/StepHeader';
+import { styles } from './styles';
 
 const StepThree = () => {
   const navigation = useNavigation();

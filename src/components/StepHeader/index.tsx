@@ -1,7 +1,6 @@
-import Text from '../../../../../components/Text';
-import TextWrapper from '../../../../../components/TextWrapper';
-import { Onboarding } from '../../../../../constants/labels';
-import globalStyles from '../../../../../styles/globalStyles';
+import Text from "@components/Text";
+import TextWrapper from "@components/TextWrapper";
+import globalStyles from "@styles/globalStyles";
 
 interface StepHeaderPorps {
     heading?: string,

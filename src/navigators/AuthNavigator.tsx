@@ -9,9 +9,6 @@ import SignupSuccess from '../screens/authentication/signup/SignupSuccess';
 import LoginWithPassword from '../screens/authentication/login/LoginWithPassword';
 import LoginSuccess from '../screens/authentication/login/LoginSuccess';
 import LoginWelcome from '../screens/authentication/login/LoginWelcome';
-import StepOne from '../screens/authentication/profile/personalInfo/StepOne/StepOne';
-import StepTwo from '../screens/authentication/profile/personalInfo/StepTwo/StepTwo';
-import StepThree from '../screens/authentication/profile/personalInfo/StepThree/StepThree';
 import ProfileGameInfo from '../screens/ProfileGameInfo';
 import ProfileSetLocation from '../screens/ProfileSetLocation';
 import ProfileFavCourts from '../screens/ProfileFavCourts';
@@ -20,6 +17,9 @@ import FinalSuccess from '@screens/FinalSuccess';
 import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
+import StepOne from '@screens/authentication/profile/PersonalInfo/StepOne/StepOne';
+import StepTwo from '@screens/authentication/profile/PersonalInfo/StepTwo/StepTwo';
+import StepThree from '@screens/authentication/profile/PersonalInfo/StepThree/StepThree';
 
 const AuthStack = createStackNavigator();
 

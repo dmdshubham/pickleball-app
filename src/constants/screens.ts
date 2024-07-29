@@ -23,6 +23,6 @@ export const CALENDAR_FEED = 'Calendar';
 export const FINAL_SUCCESS = 'FinalSuccess';
 export const PROFILE_RATING = 'ProfileRating';
 export const PROFILE_AVAILABILITY = 'ProfileAvailability';
-export const COMMON_WEBVIEW = 'CommonWebview';
+export const DUPR_CONNECTION = 'DuprConnection';
 export const PROFILE_RATING_NAVIGATION = 'ProfileRatingNavigation';
 

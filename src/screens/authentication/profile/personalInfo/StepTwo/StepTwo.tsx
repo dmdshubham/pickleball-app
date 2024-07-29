@@ -6,11 +6,11 @@ import { Labels } from '../../../../../constants/labels';
 import OnboardingFooter from '../../../../../components/Footer/Onboarding';
 import ImagePickerModal from '../../../../../components/ImagePicker';
 import { ProfileEdit, ProfilePic } from '../../../../../assets/images';
-import ProgressView from '../../components/ProgressView';
-import StepHeader from '../../components/StepHeader';
 import { STEP_THREE } from '../../../../../constants/screens';
-import { styles } from './styles';
 import { Steps } from '@constants/common';
+import ProgressView from '@components/ProgressView';
+import StepHeader from '@components/StepHeader';
+import { styles } from './styles';
 
 const StepTwo = () => {
   const navigation = useNavigation();

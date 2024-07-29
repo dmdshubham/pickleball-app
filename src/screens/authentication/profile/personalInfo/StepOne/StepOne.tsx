@@ -10,9 +10,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Button from '../../../../../components/Button';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { STEP_TWO } from '../../../../../constants/screens';
-import ProgressView from '../../components/ProgressView';
-import StepHeader from '../../components/StepHeader';
 import { styles } from './styles';
+import ProgressView from '@components/ProgressView';
+import StepHeader from '@components/StepHeader';
 
 const StepOne = () => {
   const [nameVal, setName] = useState('');
