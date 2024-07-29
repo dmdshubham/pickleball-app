@@ -3,7 +3,7 @@ import Card from '@components/Card';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { styles } from '../styles';
 import { toggleFavourite } from '@redux/reducers/courtsSlice';
 import { useDispatch } from 'react-redux';
 import { isWithinOpenHours } from '@utils/commonUtils';

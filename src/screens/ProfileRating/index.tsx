@@ -16,7 +16,7 @@ import RenderRateYourSelf from './RenderRateYourSelf';
 import Dupr from '@assets/images/dupr';
 import Button from '@components/Button';
 import { Links } from '@constants/links';
-import { COMMON_WEBVIEW, PROFILE_AVAILABILITY, STEP_SIX } from '@constants/screens';
+import { COMMON_WEBVIEW, PROFILE_SET_LOCATION } from '@constants/screens';
 
 const ratingRange = [
   {label: Labels.ratings.Novice, range: RatingRange.noive, note: Labels.ratings.Novice_Note, isSelect: false},
@@ -39,7 +39,7 @@ const ProfileRating = () => {
     { label: Labels.ratings.Skinny_Singles, ratingStateVal: skinnySingles, setStateVal: setSkinnySingles },
     { label: Labels.ratings.Mixed_Doubles, ratingStateVal: mixedDoubles, setStateVal: setMixedDoubles }
   ];
-  const redirectToNextScreen = () => navigation.navigate(PROFILE_AVAILABILITY);
+  const redirectToNextScreen = () => navigation.navigate(PROFILE_SET_LOCATION);
   
   const onSelect = (label: string) => {
     ratingRange.forEach(item => {

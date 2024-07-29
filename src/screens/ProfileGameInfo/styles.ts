@@ -1,5 +1,5 @@
+import { Alignment, Color, Dimension, FlexDirection, Spacing, windowWidth } from '@constants/common';
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, Spacing, windowWidth } from '../../../../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {

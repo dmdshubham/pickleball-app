@@ -9,16 +9,16 @@ import { styles } from './styles';
 import { Labels } from '@constants/labels';
 import Geolocation from '@react-native-community/geolocation';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import ProgressView from '../../components/ProgressView';
-import StepHeader from '../../components/StepHeader';
 import CustomMap from '@components/CustomMap';
-import CourtsData  from './courtsData.json'; // TODO: once API ready will remove this and the file
+import CourtsData  from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
 import { LocationDeltas, SliderValues } from '@enums/ENUM';
-import { STEP_SEVEN } from '@constants/screens';
+import { PROFILE_FAV_COURTS } from '@constants/screens';
 import { useNavigation } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
+import ProgressView from '@screens/authentication/profile/components/ProgressView';
+import StepHeader from '@screens/authentication/profile/components/StepHeader';
 
-const StepSix = () => {
+const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
   const [location, setLocation] = useState(null);
   //const [courts, setCourts] = useState(CourtsData); // TODO: once we have API data need to manage it properly
@@ -81,10 +81,10 @@ const StepSix = () => {
 
       <OnboardingFooter
         onBackPress={() => { navigation.goBack()}}
-        onNextPress={() => { navigation.navigate(STEP_SEVEN, { radius: sliderValue });}}
+        onNextPress={() => { navigation.navigate(PROFILE_FAV_COURTS, { radius: sliderValue });}}
       />
     </View>
   );
 };
 
-export default StepSix;
+export default ProfileSetLocation;

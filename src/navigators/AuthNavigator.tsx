@@ -12,9 +12,9 @@ import LoginWelcome from '../screens/authentication/login/LoginWelcome';
 import StepOne from '../screens/authentication/profile/personalInfo/StepOne/StepOne';
 import StepTwo from '../screens/authentication/profile/personalInfo/StepTwo/StepTwo';
 import StepThree from '../screens/authentication/profile/personalInfo/StepThree/StepThree';
-import StepFour from '../screens/authentication/profile/personalInfo/StepFour/StepFour';
-import StepSix from '../screens/authentication/profile/personalInfo/StepSix';
-import StepSeven from '../screens/authentication/profile/personalInfo/StepSeven';
+import ProfileGameInfo from '../screens/ProfileGameInfo';
+import ProfileSetLocation from '../screens/ProfileSetLocation';
+import ProfileFavCourts from '../screens/ProfileFavCourts';
 import AppNavigator from './AppNavigator';
 import FinalSuccess from '@screens/FinalSuccess';
 import ProfileRating from '@screens/ProfileRating';
@@ -37,10 +37,10 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.STEP_ONE} component={StepOne} />
       <AuthStack.Screen name={screens.STEP_TWO} component={StepTwo} />
       <AuthStack.Screen name={screens.STEP_THREE} component={StepThree} />
-      <AuthStack.Screen name={screens.STEP_FOUR} component={StepFour} />
+      <AuthStack.Screen name={screens.PROFILE_GAME_INFO} component={ProfileGameInfo} />
       <AuthStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
-      <AuthStack.Screen name={screens.STEP_SIX} component={StepSix} />
-      <AuthStack.Screen name={screens.STEP_SEVEN} component={StepSeven} />
+      <AuthStack.Screen name={screens.PROFILE_SET_LOCATION} component={ProfileSetLocation} />
+      <AuthStack.Screen name={screens.PROFILE_FAV_COURTS} component={ProfileFavCourts} />
       <AuthStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
       <AuthStack.Screen name={screens.PROFILE_RATING} component={ProfileRating} />
       <AuthStack.Screen name={screens.PROFILE_AVAILABILITY} component={ProfileAvailability} />
