@@ -111,6 +111,9 @@ const globalStyles = StyleSheet.create({
   },
   marginTop16: {
     marginTop: Spacing.medium4
+  },
+  width80: {
+    width: Percentages.percent80
   }
 });
 

@@ -4,15 +4,16 @@ import globalStyles from "@styles/globalStyles";
 
 interface StepHeaderPorps {
     heading?: string,
-    subHeading?: string
+    subHeading?: string,
+    styles? : Object
 }
 
-const StepHeader = ({ heading, subHeading }: StepHeaderPorps) => {
+const StepHeader = ({ heading, subHeading, styles }: StepHeaderPorps) => {
   return (
     <>
       {heading ? <TextWrapper>
         <Text
-          style={globalStyles.primaryText}
+          style={[globalStyles.primaryText, styles]}
           content={heading} />
       </TextWrapper> : null}
 

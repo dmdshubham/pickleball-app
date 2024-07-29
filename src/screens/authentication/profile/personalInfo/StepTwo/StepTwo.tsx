@@ -11,6 +11,7 @@ import { Steps } from '@constants/common';
 import ProgressView from '@components/ProgressView';
 import StepHeader from '@components/StepHeader';
 import { styles } from './styles';
+import globalStyles from '@styles/globalStyles';
 
 const StepTwo = () => {
   const navigation = useNavigation();
@@ -33,7 +34,7 @@ const StepTwo = () => {
     <SafeAreaView style={styles.container}>
       <ProgressView step={Steps.Step2} totalSteps={Steps.Step8}/>
 
-      <StepHeader heading={Labels.onboarding.Put_A_face_To_Your_Name} subHeading={Labels.onboarding.Step_Two_Subheading} />
+      <StepHeader styles={globalStyles.width80} heading={Labels.onboarding.Put_A_face_To_Your_Name} subHeading={Labels.onboarding.Step_Two_Subheading} />
 
       <View style={styles.marginTop48}>
         <View style={styles.profileView}>
