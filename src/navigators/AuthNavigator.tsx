@@ -15,11 +15,11 @@ import StepThree from '../screens/authentication/profile/personalInfo/StepThree/
 import StepFour from '../screens/authentication/profile/personalInfo/StepFour/StepFour';
 import StepSix from '../screens/authentication/profile/personalInfo/StepSix';
 import StepSeven from '../screens/authentication/profile/personalInfo/StepSeven';
-import FinalSuccess from '@screens/authentication/success/FinalSuccess';
 import AppNavigator from './AppNavigator';
-import StepFive from '@screens/authentication/profile/rating/StepFive/StepFive';
-import StepEight from '@screens/authentication/profile/personalInfo/StepEight/StepEight';
-import StepFiveNavigator from './StepFiveNavigator';
+import FinalSuccess from '@screens/FinalSuccess';
+import ProfileRating from '@screens/ProfileRating';
+import ProfileRatingNavigator from './ProfileRatingNavigator';
+import ProfileAvailability from '@screens/ProfileAvailability';
 
 const AuthStack = createStackNavigator();
 
@@ -42,9 +42,9 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.STEP_SIX} component={StepSix} />
       <AuthStack.Screen name={screens.STEP_SEVEN} component={StepSeven} />
       <AuthStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
-      <AuthStack.Screen name={screens.STEP_FIVE} component={StepFive} />
-      <AuthStack.Screen name={screens.STEP_EIGHT} component={StepEight} />
-      <AuthStack.Screen name={screens.STEP_FIVE_NAVIGATION} component={StepFiveNavigator} />
+      <AuthStack.Screen name={screens.PROFILE_RATING} component={ProfileRating} />
+      <AuthStack.Screen name={screens.PROFILE_AVAILABILITY} component={ProfileAvailability} />
+      <AuthStack.Screen name={screens.PROFILE_RATING_NAVIGATION} component={ProfileRatingNavigator} />
     </AuthStack.Navigator>
   );
 };

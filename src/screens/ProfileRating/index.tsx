@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Text from '../../../../../components/Text';
-import { Labels } from '../../../../../constants/labels';
-import OnboardingFooter from '../../../../../components/Footer/Onboarding';
-import ProgressView from '../../components/ProgressView';
+import Text from '../../components/Text';
+import { Labels } from '../../constants/labels';
+import OnboardingFooter from '../../components/Footer/Onboarding';
+import ProgressView from '../authentication/profile/components/ProgressView';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import TextWrapper from '@components/TextWrapper';
@@ -16,7 +16,7 @@ import RenderRateYourSelf from './RenderRateYourSelf';
 import Dupr from '@assets/images/dupr';
 import Button from '@components/Button';
 import { Links } from '@constants/links';
-import { COMMON_WEBVIEW, STEP_SIX } from '@constants/screens';
+import { COMMON_WEBVIEW, PROFILE_AVAILABILITY, STEP_SIX } from '@constants/screens';
 
 const ratingRange = [
   {label: Labels.ratings.Novice, range: RatingRange.noive, note: Labels.ratings.Novice_Note, isSelect: false},
@@ -25,7 +25,7 @@ const ratingRange = [
   {label: Labels.ratings.Expert, range: RatingRange.expert, note: Labels.ratings.Expert_Note, isSelect: false},
   {label: Labels.ratings.Pro, range: RatingRange.pro, note: Labels.ratings.Pro_Note, isSelect: false},
 ];
-const StepFive = () => {
+const ProfileRating = () => {
   const navigation = useNavigation();
 
   const [singles, setSingles] = useState<string | undefined>(undefined);
@@ -39,7 +39,7 @@ const StepFive = () => {
     { label: Labels.ratings.Skinny_Singles, ratingStateVal: skinnySingles, setStateVal: setSkinnySingles },
     { label: Labels.ratings.Mixed_Doubles, ratingStateVal: mixedDoubles, setStateVal: setMixedDoubles }
   ];
-  const redirectToNextScreen = () => navigation.navigate(STEP_SIX);
+  const redirectToNextScreen = () => navigation.navigate(PROFILE_AVAILABILITY);
   
   const onSelect = (label: string) => {
     ratingRange.forEach(item => {
@@ -108,4 +108,4 @@ const StepFive = () => {
     </SafeAreaView>
   );
 };
-export default StepFive;
+export default ProfileRating;

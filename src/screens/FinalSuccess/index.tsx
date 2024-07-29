@@ -1,17 +1,17 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import ImageBackground from '../../../components/ImageBackground';
-import Button from '../../../components/Button';
-import globalStyles from '../../../styles/globalStyles';
-import Text from '../../../components/Text';
+import { View } from 'react-native';
+import ImageBackground from '../../components/ImageBackground';
+import Button from '../../components/Button';
+import globalStyles from '../../styles/globalStyles';
+import Text from '../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FlexDirection, Percentages, Position, Spacing } from '../../../constants/common';
+import { ButtonRole, Color, Percentages } from '../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../../types/navigationTypes';
-import TextWrapper from '../../../components/TextWrapper';
-import { Buttons, Labels } from '../../../constants/labels';
-import { ArrowRight, BG_SUCCESS_IMAGE, PlusBlack, PlusWhite } from '../../../assets/images';
-import { isiOS } from '@constants/platform';
+import { RootStackParamList } from '../../types/navigationTypes';
+import TextWrapper from '../../components/TextWrapper';
+import { Buttons, Labels } from '../../constants/labels';
+import { ArrowRight, BG_SUCCESS_IMAGE, PlusBlack, PlusWhite } from '../../assets/images';
+import { styles } from './styles';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -69,30 +69,5 @@ const FinalSuccess = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  modalView: {
-    width: Percentages.percent85,
-    backgroundColor: Color.black,
-    position: Position.absolute,
-    alignSelf: Alignment.center,
-    bottom: isiOS ? Spacing.large4 : Spacing.xxxxLarge2,
-    paddingVertical: Spacing.large3,
-    paddingHorizontal: Spacing.medium4,
-    borderRadius: Spacing.medium4
-  },
-  btnLogin: {
-    flexDirection: FlexDirection.row,
-    justifyContent: 'space-between',
-    marginVertical: Spacing.medium4
-  },
-  spacing16: {
-    marginRight: Spacing.medium4
-  },
-  spacingBtns: {
-    marginTop: Spacing.medium4,
-    marginBottom: Spacing.xxSmall
-  },
- 
-});
 
 export default FinalSuccess;

@@ -17,7 +17,7 @@ import ToggleButton from '@components/Button/ToggleButton';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
 import NoCourtData from './NoCourtData';
-import { STEP_EIGHT } from '@constants/screens';
+import { PROFILE_AVAILABILITY } from '@constants/screens';
 
 const StepSeven = () => {
   const dispatch = useDispatch();
@@ -115,7 +115,7 @@ const StepSeven = () => {
       <View style={styles.footerContainer}>
         <OnboardingFooter
           onBackPress={() => { navigation.goBack()}}
-          onNextPress={() => { navigation.navigate(STEP_EIGHT)}}
+          onNextPress={() => { navigation.navigate(PROFILE_AVAILABILITY)}}
         />
       </View>
     </View>

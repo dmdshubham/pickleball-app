@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, Fonts, Percentages, Position, Spacing, windowWidth } from '../../../../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, Fonts, Percentages, Position, Spacing, windowWidth } from '../../constants/common';
 import { isiOS } from '@constants/platform';
 
 export const styles = StyleSheet.create({
