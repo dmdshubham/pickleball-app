@@ -3,9 +3,6 @@ import { View, FlatList, SafeAreaView } from 'react-native';
 import { Color, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Labels } from '@constants/labels';
-import ProgressView from '../../components/ProgressView';
-import StepHeader from '../../components/StepHeader';
-import CourtsData from '../StepSix/courtsData.json'; // TODO: once API ready will remove this and the file
 import Text from '@components/Text';
 import { useDispatch, useSelector } from 'react-redux';
 import { setCourts } from '@redux/reducers/courtsSlice';
@@ -18,8 +15,11 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
 import NoCourtData from './NoCourtData';
 import { STEP_EIGHT } from '@constants/screens';
+import ProgressView from '@screens/authentication/profile/components/ProgressView';
+import StepHeader from '@screens/authentication/profile/components/StepHeader';
+import CourtsData  from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
 
-const StepSeven = () => {
+const ProfileFavCourts = () => {
   const dispatch = useDispatch();
   const courts = useSelector((state) => state.courts.courts);
   const [searchText, setSearchText] = useState('');
@@ -122,4 +122,4 @@ const StepSeven = () => {
   );
 };
 
-export default StepSeven;
+export default ProfileFavCourts;

@@ -1,19 +1,18 @@
 import React, { useState } from 'react';
-import { View, ScrollView } from 'react-native';
-import Text from '../../../../../components/Text';
-import { FontSizes, Fonts, Steps } from '../../../../../constants/common';
-import TextWrapper from '../../../../../components/TextWrapper';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import OnboardingFooter from '../../../../../components/Footer/Onboarding';
-import CheckMarkButton from '../../../../../components/Button/CheckMarkButton';
-import { Buttons, Labels } from '../../../../../constants/labels';
+import { View, ScrollView, SafeAreaView } from 'react-native';
 import { styles } from './styles';
-import ProgressView from '../../components/ProgressView';
-import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
 import { STEP_FIVE_NAVIGATION } from '@constants/screens';
+import ProgressView from '@screens/authentication/profile/components/ProgressView';
+import StepHeader from '@screens/authentication/profile/components/StepHeader';
+import TextWrapper from '@components/TextWrapper';
+import Text from '@components/Text';
+import { Buttons, Labels } from '@constants/labels';
+import { Fonts, FontSizes, Steps } from '@constants/common';
+import CheckMarkButton from '@components/Button/CheckMarkButton';
+import OnboardingFooter from '@components/Footer/Onboarding';
 
-const StepFour = () => {
+const ProfileGameInfo = () => {
   const navigation = useNavigation();
 
   const [activeTooltip, setActiveTooltip] = useState(null);
@@ -101,7 +100,7 @@ const StepFour = () => {
           />
         </>
       </ScrollView>
-      <View style={styles.footer}>
+      <View>
         <OnboardingFooter
           onBackPress={() => { navigation.goBack(); }}
           onNextPress={() => { navigation.navigate(STEP_FIVE_NAVIGATION);}}
@@ -111,4 +110,4 @@ const StepFour = () => {
   );
 };
 
-export default StepFour;
+export default ProfileGameInfo;
