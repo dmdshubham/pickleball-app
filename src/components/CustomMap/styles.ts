@@ -10,7 +10,6 @@ export const styles = StyleSheet.create({
   },
   opensText: { 
     marginTop: Spacing.medium2,
-    lineHeight: 16,
   },
   payText: {
     marginTop: Spacing.small1,
