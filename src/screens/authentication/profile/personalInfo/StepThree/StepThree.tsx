@@ -9,7 +9,7 @@ import OnboardingFooter from '../../../../../components/Footer/Onboarding';
 import ProgressView from '../../components/ProgressView';
 import StepHeader from '../../components/StepHeader';
 import { useNavigation } from '@react-navigation/native';
-import { STEP_FOUR } from '../../../../../constants/screens';
+import { PROFILE_GAME_INFO } from '../../../../../constants/screens';
 import { styles } from './styles';
 import { Steps } from '@constants/common';
 
@@ -40,7 +40,7 @@ const StepThree = () => {
 
       <OnboardingFooter
         onBackPress={() => { navigation.goBack();}}
-        onNextPress={() => { navigation.navigate(STEP_FOUR); }}
+        onNextPress={() => { navigation.navigate(PROFILE_GAME_INFO); }}
       />
     </SafeAreaView>
   );

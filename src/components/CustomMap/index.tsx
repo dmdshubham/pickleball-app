@@ -52,13 +52,13 @@ const CustomMap = ({ location, radius, courts, showBottomSheet, ...rest }: Custo
         <Marker coordinate={{ latitude: location.latitude, longitude: location.longitude }}>
           <UserCurrectLocation />
         </Marker>
-        <Circle
+        {!showBottomSheet && <Circle
           center={{ latitude: location.latitude, longitude: location.longitude }}
           radius={radiusInMeters}
           fillColor='rgba(0,0,0,0.5)'
           strokeColor={Color.transparent}
           strokeWidth={BorderWidth.extraSmall}
-        />
+        />}
         {courts.map((court) => (
           <Marker
             key={court.court_id}

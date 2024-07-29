@@ -32,7 +32,7 @@ export const getCurrentPosition = async () => {
 };
 
 export const isWithinOpenHours = (openHours) => {
-  const daysOfWeek = Days;
+  const daysOfWeek = Days.map(item => item.day);
   const now = new Date();
   const currentDay = daysOfWeek[now.getDay()].toLowerCase();
   const currentTime = now.getHours() * 60 + now.getMinutes();
