@@ -8,7 +8,7 @@ import globalStyles from '../../styles/globalStyles';
 import { ButtonRole, Color, Percentages } from '../../constants/common';
 import { Buttons, Labels, Onboarding } from '../../constants/labels';
 import TextWrapper from '../TextWrapper';
-import { styles } from '../../screens/authentication/profile/personalInfo/StepTwo/styles';
+import { styles } from '@screens/authentication/profile/PersonalInfo/styles';
 
 const HeightWidth = {
   profilePic: 216

@@ -1,18 +1,12 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import Text from '../../../../../components/Text';
-import { Buttons, Labels, Placeholders } from '../../../../../constants/labels';
+import { Labels, Placeholders } from '../../../../../constants/labels';
 import Input from '../../../../../components/TextInput';
-import { ButtonRole, Color, Percentages, Steps } from '../../../../../constants/common';
+import { Color } from '../../../../../constants/common';
 import globalStyles from '../../../../../styles/globalStyles';
-import TextWrapper from '../../../../../components/TextWrapper';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import Button from '../../../../../components/Button';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { STEP_TWO } from '../../../../../constants/screens';
-import ProgressView from '../../components/ProgressView';
-import StepHeader from '../../components/StepHeader';
-import { styles } from './styles';
 
 const StepOne = () => {
   const [nameVal, setName] = useState('');
@@ -28,9 +22,7 @@ const StepOne = () => {
   const handleNext = () => navigation.navigate(STEP_TWO);
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ProgressView step={Steps.Step1} totalSteps={Steps.Step8} />
-      <StepHeader heading={Labels.onboarding.Tell_Us_About_Yourself}/>
+    <View>
       <Input
         value={nameVal}
         onChangeText={(value) => setName(value)}
@@ -60,22 +52,7 @@ const StepOne = () => {
           }
         ]}
       />
-      <View style={styles.btnLogin}>
-        <Button
-          width={Percentages.percent45}
-          title={Buttons.CANCEL}
-          role={ButtonRole.transparentContainerYellow}
-          color={Color.white}/>
-        <TextWrapper style={styles.spacing16}/>
-        <Button
-          width={Percentages.percent45}
-          color={Color.chineseBlack}
-          title={Buttons.NEXT}
-          onPress={handleNext}
-          role={ButtonRole.primary}
-        />
       </View>
-    </SafeAreaView>
   );
 };
 export default StepOne;
