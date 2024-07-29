@@ -5,7 +5,7 @@ import { NEWS_DUMMY_IMG } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from "@constants/common";
 
-const ListItem = ({ item }) => (
+const ListItem = ({ item} : any) => (
     <View style={styles.listMainView}>
         <View style={styles.listImgView}>
             <Image style={styles.listImgView} source={NEWS_DUMMY_IMG} />

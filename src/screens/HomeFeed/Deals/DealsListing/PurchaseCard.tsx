@@ -3,7 +3,7 @@ import { styles } from './styles';
 import Text from '@components/Text';
 import { Fonts, FontSizes, Spacing } from "@constants/common";
 
-const PurchaseCard = ({ item }) => (
+const PurchaseCard = ({ item } : any) => (
     <View style={styles.purchaseCardMainView}>
         <View style={styles.purchaseCardImgView} />
         <View style={styles.purchaseCardTextView}>

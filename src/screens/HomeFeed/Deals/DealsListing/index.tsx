@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
-import { DummyData } from '../../../../../data/DealsDummyList'
+import { DummyData } from '../../../../data/DealsDummyList'
 import ListItem from './ListItem';
 import PurchaseCard from './PurchaseCard';
 

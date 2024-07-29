@@ -5,7 +5,7 @@ import { Location_marker } from '@assets/images';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { Color, ButtonRole } from '@constants/common';
-import { DummyData } from '../../../../../data/NearbyDummyList'
+import { DummyData } from '../../../../data/NearbyDummyList'
 import Text from '@components/Text';
 import { Spacing, FontSizes, Fonts } from '@constants/common';
 
@@ -13,27 +13,27 @@ const NearbyHorizontalList = () => {
 
     const [listData, setListData] = useState(DummyData)
 
-    const renderListItems = (item: object, index: any) => {
+    const renderListItems = (item: any, index: any) => {
         return (
             <View style={styles.listMainView}>
                 <View style={styles.listImgView} />
                 <View style={styles.listTextView}>
                     <Text
                         content={item.startDate + "-" + item.endDate}
-                        fontFamily={Fonts.sfPro}
+                        fontFamily={Fonts.sfProRegular}
                         fontSize={FontSizes.fontSmall2}
                     />
                     <Text
                         content={item.title}
                         style={{ marginTop: Spacing.medium1 }}
-                        fontFamily={Fonts.sfPro}
+                        fontFamily={Fonts.sfProRegular}
                         fontSize={FontSizes.fontMedium3}
                     />
                     <View style={styles.locationView}>
                         <Location_marker />
                         <Text
                             content={item.address}
-                            fontFamily={Fonts.sfPro}
+                            fontFamily={Fonts.sfProRegular}
                             fontSize={FontSizes.fontSmall2}
                             style={{ marginVertical: Spacing.medium1, marginLeft: Spacing.small3 }}
                         />

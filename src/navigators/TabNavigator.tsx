@@ -1,6 +1,6 @@
 import React from 'react';
 import {  View } from 'react-native';
-import HomeFeed from '../screens/home/HomeFeed';
+import HomeFeed from '../screens/HomeFeed';
 import { HOME_FEED, GAME_FEED, CENTER_FEED, MESSAGE_FEED, CALENDAR_FEED } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import GameFeed from '../screens/ExplorerFeed/GameFeed';

@@ -5,10 +5,10 @@ import { White_x } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes, Color, BorderWidth } from "@constants/common";
 
-const ListItem = ({ item, setListData, index, data }) => {
+const ListItem = ({ item, setListData, index, data } : any) => {
 
     const tagClick = () => {
-        let arr = data.map((itemm, indexx) => {
+        let arr = data.map((itemm : any, indexx : number) => {
             if (index == indexx) return { title: itemm.title, isSelected: !itemm.isSelected };
             else return itemm;
         })

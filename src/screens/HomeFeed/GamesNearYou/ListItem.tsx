@@ -4,7 +4,7 @@ import { RightArrow, LocationWhite } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from "@constants/common";
 
-const ListItem = ({ item }) => (
+const ListItem = ({ item } : any) => (
     <View style={styles.listItemView}>
         <LocationWhite />
         <View style={styles.headingTitleView}>

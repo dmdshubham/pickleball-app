@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
-import { DummyData } from  '../../../../../data/NewsDummyList';
+import { DummyData } from  '../../../../data/NewsDummyList';
 import ListItem from './ListItem';
 
 const NewsList = () => {
