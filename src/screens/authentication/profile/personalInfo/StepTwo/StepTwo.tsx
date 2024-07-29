@@ -35,7 +35,7 @@ const StepTwo = (modalVisible, profilePic, setProfilePic, setModalVisible, handl
         profilePic={profilePic}
         setModalVisible={setModalVisible}
       />
-      </View>
+    </View>
   );
 };
 export default StepTwo;

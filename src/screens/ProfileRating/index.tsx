@@ -5,7 +5,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Text from '../../components/Text';
 import { Labels } from '../../constants/labels';
 import OnboardingFooter from '../../components/Footer/Onboarding';
-import ProgressView from '../authentication/profile/components/ProgressView';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import TextWrapper from '@components/TextWrapper';
@@ -16,7 +15,8 @@ import RenderRateYourSelf from './RenderRateYourSelf';
 import Dupr from '@assets/images/dupr';
 import Button from '@components/Button';
 import { Links } from '@constants/links';
-import { COMMON_WEBVIEW, PROFILE_SET_LOCATION } from '@constants/screens';
+import { DUPR_CONNECTION, PROFILE_SET_LOCATION } from '@constants/screens';
+import ProgressView from '@components/ProgressView';
 
 const ratingRange = [
   {label: Labels.ratings.Novice, range: RatingRange.noive, note: Labels.ratings.Novice_Note, isSelect: false},
@@ -53,7 +53,7 @@ const ProfileRating = () => {
   };
   
   const handleConnectToDupr = () => {
-    navigation.navigate(COMMON_WEBVIEW, {uri: Links.Dupr_Login_Url, title: Labels.ratings.Dupr, rightText: Labels.ratings.Help});
+    navigation.navigate(DUPR_CONNECTION, {uri: Links.Dupr_Login_Url, title: Labels.ratings.Dupr, rightText: Labels.ratings.Help});
   };
 
   return (
@@ -70,7 +70,7 @@ const ProfileRating = () => {
               links={[
                 {
                   text: Labels.ratings.Dupr,
-                  onPress: () => navigation.navigate(COMMON_WEBVIEW, {uri: Links.Dupr_Url}),
+                  onPress: () => navigation.navigate(DUPR_CONNECTION, {uri: Links.Dupr_Url}),
                   style: { color: Color.arcticLime },
                 },
               ]}/>

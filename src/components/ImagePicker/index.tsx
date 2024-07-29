@@ -6,7 +6,7 @@ import Button from '../Button';
 import { CrossIcon, Camera, Upload } from '../../assets/images';
 import globalStyles from '../../styles/globalStyles';
 import { ButtonRole, Color, Percentages } from '../../constants/common';
-import { Buttons, Labels, Onboarding } from '../../constants/labels';
+import { Buttons, Labels } from '../../constants/labels';
 import TextWrapper from '../TextWrapper';
 import { styles } from '@screens/authentication/profile/PersonalInfo/styles';
 

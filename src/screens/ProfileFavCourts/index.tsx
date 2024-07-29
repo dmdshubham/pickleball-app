@@ -15,9 +15,9 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
 import NoCourtData from './NoCourtData';
 import { PROFILE_AVAILABILITY } from '@constants/screens';
-import ProgressView from '@screens/authentication/profile/components/ProgressView';
-import StepHeader from '@screens/authentication/profile/components/StepHeader';
 import CourtsData  from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
+import ProgressView from '@components/ProgressView';
+import StepHeader from '@components/StepHeader';
 
 const ProfileFavCourts = () => {
   const dispatch = useDispatch();

@@ -9,9 +9,6 @@ import SignupSuccess from '../screens/authentication/signup/SignupSuccess';
 import LoginWithPassword from '../screens/authentication/login/LoginWithPassword';
 import LoginSuccess from '../screens/authentication/login/LoginSuccess';
 import LoginWelcome from '../screens/authentication/login/LoginWelcome';
-import StepOne from '../screens/authentication/profile/PersonalInfo/StepOne/StepOne';
-import StepTwo from '../screens/authentication/profile/PersonalInfo/StepTwo/StepTwo';
-import StepThree from '../screens/authentication/profile/PersonalInfo/StepThree/StepThree';
 import ProfileGameInfo from '../screens/ProfileGameInfo';
 import ProfileSetLocation from '../screens/ProfileSetLocation';
 import ProfileFavCourts from '../screens/ProfileFavCourts';
@@ -36,8 +33,6 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
       <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} />
       <AuthStack.Screen name={screens.STEP_ONE} component={PersonalInfo} />
-      <AuthStack.Screen name={screens.STEP_TWO} component={StepTwo} />
-      <AuthStack.Screen name={screens.STEP_THREE} component={StepThree} />
       <AuthStack.Screen name={screens.PROFILE_GAME_INFO} component={ProfileGameInfo} />
       <AuthStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
       <AuthStack.Screen name={screens.PROFILE_SET_LOCATION} component={ProfileSetLocation} />

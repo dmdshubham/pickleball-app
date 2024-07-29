@@ -2,8 +2,6 @@ import React, { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import OnboardingFooter from '../../components/Footer/Onboarding';
-import ProgressView from '../authentication/profile/components/ProgressView';
-import StepHeader from '../authentication/profile/components/StepHeader';
 import RenderAvailability from './RenderAvailability';
 import { Labels } from '../../constants/labels';
 import { styles } from './styles';
@@ -15,6 +13,8 @@ import Text from '@components/Text';
 import DropdownList from '../../components/DropdownList';
 import TimeZoneList from  '../../data/timezoneList.json';
 import RenderSelectTime from './RenderSelectTime';
+import StepHeader from '@components/StepHeader';
+import ProgressView from '@components/ProgressView';
 
 const ProfileAvailability = () => {
   const [availableDay, setAvailableDay] = useState('');
