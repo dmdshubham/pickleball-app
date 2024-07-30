@@ -38,12 +38,6 @@ export const styles = StyleSheet.create({
   flatlistStyle: {
     gap: Spacing.medium4,
   },
-  listItemView: {
-    backgroundColor:  Color.greyDark,
-    borderRadius: Spacing.medium4,
-    flexDirection: FlexDirection.row,
-    padding: Spacing.large3,
-  },
   listMainStyle: {
     marginHorizontal: Spacing.medium4,
     marginTop: Spacing.large3,

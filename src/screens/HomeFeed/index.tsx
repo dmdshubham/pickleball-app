@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import TabHeader from '@components/TabHeader';
 import { Labels } from '@constants/labels';
-import NearbyTab from './Nearby/NearbyTab';
+import NearbyTab from './NearbyTab';
 import { styles } from './styles';
-import NewsTab from './News/NewsTab';
-import DealsTab from './Deals/DealsTab';
+import NewsTab from './NewsTab';
+import DealsTab from './DealsTab';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.Nearby)

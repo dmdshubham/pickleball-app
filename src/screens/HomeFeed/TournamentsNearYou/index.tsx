@@ -7,9 +7,9 @@ import { FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { DummyData } from '../../../data/NearbyDummyList'
-import ListItem from './ListItem';
+import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
-import { closeButtonProps } from './types';
+import { closeButtonProps } from './Types/types';
 
 const TournamentsNearYou = ({ handleCloseTournaments } : closeButtonProps) => {
 
