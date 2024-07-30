@@ -17,9 +17,9 @@ const AddBirthday = () => {
       <DatePicker onAgeChange={handleAgeChange} />
       <RNCheckBox title={Labels.onboarding.Step_Three_Check} intialState={true} callBack={() => { }} />
       <Text style={styles.ageNote} content={Labels.onboarding.Step_Three_Note} />
-      {age !== null && <View style={styles.ageContainer}>
+      {age !== null ? <View style={styles.ageContainer}>
         <Text style={styles.ageNote} content={`${Labels.onboarding.Age} ${age}`} />
-      </View>}
+      </View>: null}
     </View>
   );
 };

@@ -17,9 +17,9 @@ const AddProfilePic = (props: AddProfilePicProps) => {
             <Image style={styles.imageStyle} resizeMode='contain' source={{ uri: profilePic }} /> :
             <ProfilePic />}
         </View>
-        {profilePic.length > 0 && <TouchableOpacity onPress={handleEdit} style={styles.profileEdit}>
+        {profilePic.length > 0 ? <TouchableOpacity onPress={handleEdit} style={styles.profileEdit}>
           <ProfileEdit />
-        </TouchableOpacity>}
+        </TouchableOpacity> : null}
       </View>
       <ImagePickerModal
         modalVisible={modalVisible}

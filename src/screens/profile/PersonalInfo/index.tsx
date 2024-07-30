@@ -101,7 +101,7 @@ const PersonalInfo = () => {
         styles={globalStyles.width80}
       />
       {RenderProfileInfoSteps()}
-      {!modalVisible && <View style={styles.btnLogin}>
+      {!modalVisible ? <View style={styles.btnLogin}>
         <Button
           width={Percentages.percent45}
           title={step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK}
@@ -117,7 +117,7 @@ const PersonalInfo = () => {
           onPress={handleNext}
           role={ButtonRole.primary}
         />
-      </View>}
+      </View> : null}
     </SafeAreaView>
   );
 };
