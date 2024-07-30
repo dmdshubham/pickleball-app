@@ -22,7 +22,7 @@ const RenderSelectTime = ({handleBackPress, saveAvailableTime}: RenderSelectTime
   const wheelProps =  {
     wheelHeight: 90,
     itemHeight: 32,
-  }
+  };
   const [startHour, startMin] = useMemo(() => {
     return [
       Math.floor(startTimeValue / MILLISECONDS_PER_HOUR),
@@ -37,7 +37,6 @@ const RenderSelectTime = ({handleBackPress, saveAvailableTime}: RenderSelectTime
       Math.floor((endTimeValue % MILLISECONDS_PER_MINUTE) / 1000),
     ];
   }, [endTimeValue]);
-
 
   const handleSaveTime = () => {
     const startTime = `${startHour < 10 ? '0' : ''}${startHour}:${

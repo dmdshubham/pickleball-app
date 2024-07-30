@@ -4,7 +4,6 @@ import { Alignment, Color, Dimension, FlexDirection,
   FontSizes, 
   Percentages, Position, Spacing } from '../../../../constants/common';
 
-
 const HeightWidth = {
   profilePic: 216,
   editIcon: 40
@@ -66,7 +65,7 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.xxxLarge3
   },
   profileEdit: {
-    bottom: Percentages.percent20,
+    bottom: Percentages.percent15,
     left: Percentages.percent65,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,

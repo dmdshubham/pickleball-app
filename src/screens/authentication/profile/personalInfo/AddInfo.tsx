@@ -1,25 +1,27 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View } from 'react-native';
-import Text from '../../../../../components/Text';
-import { Labels, Placeholders } from '../../../../../constants/labels';
-import Input from '../../../../../components/TextInput';
-import { Color } from '../../../../../constants/common';
-import globalStyles from '../../../../../styles/globalStyles';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { STEP_TWO } from '../../../../../constants/screens';
+import Text from '../../../../components/Text';
+import { Labels, Placeholders } from '../../../../constants/labels';
+import Input from '../../../../components/TextInput';
+import { Color } from '../../../../constants/common';
+import globalStyles from '../../../../styles/globalStyles';
+import { AddInfoProps } from './types';
 
-const StepOne = () => {
-  const [nameVal, setName] = useState('');
-  const [surNameVal, setSurname] = useState('');
-  const [nicknameVal, setNickname] = useState('');
-  const navigation = useNavigation<NavigationProp>();
+const AddInfo = (props: AddInfoProps) => {
+  const {
+    nameVal,
+    surNameVal,
+    nicknameVal,
+    setName,
+    setSurname,
+    setNickname
+  } = props;
 
   const openPGAppHandle = () => {
     //will handle in upcoming PR
   };
   const PBGO_App = 'pbgo.app/yourhandle'; //Temporary url
   const YourHandle = 'yourhandle'; // Temporary handle
-  const handleNext = () => navigation.navigate(STEP_TWO);
 
   return (
     <View>
@@ -31,7 +33,7 @@ const StepOne = () => {
       />
       <Input
         value={surNameVal}
-        onChangeText={(value) => setSurname(value)}
+        onChangeText={(value) =>  setSurname(value)}
         placeholder={Placeholders.ENTER_LAST_NAME}
         label={Labels.onboarding.Surname}
       />
@@ -52,7 +54,7 @@ const StepOne = () => {
           }
         ]}
       />
-      </View>
+    </View>
   );
 };
-export default StepOne;
+export default AddInfo;

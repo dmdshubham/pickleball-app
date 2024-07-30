@@ -310,10 +310,11 @@ export enum Percentages {
     percent90 = '90%',
     percent95 = '95%',
     percent20 = '20%',
+    percent15 = '15%',
     percent65 = '65%',
     percent70 = '70%',
     percent80 = '80%',
-    percent85 = '85%'
+    percent85 = '85%',
 }
 
 export enum Keys {
@@ -341,4 +342,10 @@ export enum RatingRange {
     advanced = '4.0-5.0',
     expert = '5.0-5.5',
     pro = '5.5+'
+}
+
+export enum StepsUI {
+    personalInfo = 'personalInfo',
+    uploadProfile = 'uploadProfile',
+    birthday = 'birthday'
 }

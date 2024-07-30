@@ -1,18 +1,14 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import Text from '../../../../../components/Text';
-import { Labels } from '../../../../../constants/labels';
-import DatePicker from '../../../../../components/DatePicker';
-import RNCheckBox from '../../../../../components/Checkbox';
-import { useNavigation } from '@react-navigation/native';
+import Text from '../../../../components/Text';
+import { Labels } from '../../../../constants/labels';
+import DatePicker from '../../../../components/DatePicker';
+import RNCheckBox from '../../../../components/Checkbox';
 import { styles } from './styles';
 
-const StepThree = () => {
-  const navigation = useNavigation();
-
+const AddBirthday = () => {
   const [age, setAge] = useState(null);
-
-  const handleAgeChange = (calculatedAge) => {
+  const handleAgeChange = (calculatedAge: React.SetStateAction<null>) => {
     setAge(calculatedAge);
   };
 
@@ -27,4 +23,4 @@ const StepThree = () => {
     </View>
   );
 };
-export default StepThree;
+export default AddBirthday;

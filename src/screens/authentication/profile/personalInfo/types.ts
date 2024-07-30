@@ -1,0 +1,16 @@
+export interface AddInfoProps { 
+    nameVal: string;
+    surNameVal: string;
+    nicknameVal: string;
+    setName: (name: string) => void;
+    setSurname: (surName: string) => void;
+    setNickname: (nickName: string) => void;
+}
+
+export interface AddProfilePicProps {
+    modalVisible: boolean;
+    profilePic: string;
+    setProfilePic: (profilePic: string) => void;
+    setModalVisible: (visible: boolean) => void;
+    handleEdit: () =>void;
+}
