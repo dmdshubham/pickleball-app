@@ -1,9 +1,9 @@
 import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import ImagePickerModal from '../../../../components/ImagePicker';
-import { ProfileEdit, ProfilePic } from '../../../../assets/images';
 import { styles } from './styles';
 import { AddProfilePicProps } from './types';
+import { ProfileEdit, ProfilePic } from '@assets/images';
+import ImagePickerModal from '@components/ImagePicker';
 
 const AddProfilePic = (props: AddProfilePicProps) => {
   const { modalVisible, profilePic, setProfilePic, setModalVisible, handleEdit } = props;

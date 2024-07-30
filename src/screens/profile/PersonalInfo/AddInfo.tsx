@@ -1,11 +1,11 @@
 import React from 'react';
 import { View } from 'react-native';
-import Text from '../../../../components/Text';
-import { Labels, Placeholders } from '../../../../constants/labels';
-import Input from '../../../../components/TextInput';
-import { Color } from '../../../../constants/common';
-import globalStyles from '../../../../styles/globalStyles';
 import { AddInfoProps } from './types';
+import Input from '@components/TextInput';
+import { Labels, Placeholders } from '@constants/labels';
+import globalStyles from '@styles/globalStyles';
+import Text from '@components/Text';
+import { Color } from '@constants/common';
 
 const AddInfo = (props: AddInfoProps) => {
   const {

@@ -104,7 +104,7 @@ const PersonalInfo = () => {
       {!modalVisible && <View style={styles.btnLogin}>
         <Button
           width={Percentages.percent45}
-          title={Buttons.CANCEL}
+          title={step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK}
           role={ButtonRole.transparentContainerYellow}
           color={Color.white}
           onPress={handleBackPress}

@@ -1,7 +1,6 @@
 import { Alignment, Color, FlexDirection, Percentages, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
-
 export const styles = StyleSheet.create({
   centeredView: {
     flex: 1,

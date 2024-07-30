@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import Text from '../../../../components/Text';
-import { Labels } from '../../../../constants/labels';
-import DatePicker from '../../../../components/DatePicker';
-import RNCheckBox from '../../../../components/Checkbox';
 import { styles } from './styles';
+import DatePicker from '@components/DatePicker';
+import RNCheckBox from '@components/Checkbox';
+import Text from '@components/Text';
+import { Labels } from '@constants/labels';
 
 const AddBirthday = () => {
   const [age, setAge] = useState(null);

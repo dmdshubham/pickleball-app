@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { ButtonRole, Color } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
-import { STEP_ONE } from '../../../../constants/screens';
+import { PERSONAL_INFO } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
 import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../../utils/authUtils';
@@ -49,7 +49,7 @@ const LoginSuccess = () => {
     }
   };
   const navigateToStep1 = () => {
-    navigation.navigate(STEP_ONE);
+    navigation.navigate(PERSONAL_INFO);
   };
  
   const renderModalView = () => (

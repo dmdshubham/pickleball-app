@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native';
 import { Alignment, Color, Dimension, FlexDirection, 
   Fonts, 
   FontSizes, 
-  Percentages, Position, Spacing } from '../../../../constants/common';
+  Percentages, Position, Spacing } from '../../../constants/common';
 
 const HeightWidth = {
   profilePic: 216,
