@@ -8,7 +8,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { Alignment, Dimension, Position, Spacing, windowHeight } from '../../constants/common';
 import { BG_IMAGE } from '../../assets/images';
 interface ImageBGProps {
-  children?: any,
+  children?: React.ReactNode,
   image?: string,
   shadow?: string
 }

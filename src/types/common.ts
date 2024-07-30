@@ -17,6 +17,8 @@ export interface Court {
         start: string;
         end: string;
     };
+    isFav: boolean;
+    paymentType: string;
 }
 
 export interface Location {

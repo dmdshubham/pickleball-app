@@ -3,7 +3,7 @@ import { View, StyleSheet } from 'react-native';
 import { Spacing } from '../../constants/common';
 
 interface TextWrapperProps {
-  children?: any,
+  children?: React.ReactNode,
   style?: object
 }
 
