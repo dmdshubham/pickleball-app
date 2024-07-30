@@ -4,21 +4,27 @@ import { styles } from './styles';
 import { DummyData } from '../../../data/DealsDummyList';
 import ListItem from './ListItem/ListItem';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
+import { ListItemProps } from './Types/types';
 
 const DealsListing = () => {
   const [listData, setListData] = useState(DummyData);
+
+  const renderListItem = (item) => {
+    return (
+      <View>
+        <ListItem item={item} />
+        <PurchaseCard item={item} />
+      </View>
+    );
+  };
 
   return (
     <View style={styles.listContainer}>
       <FlatList
         data={listData}
         contentContainerStyle={styles.flatlistStyle}
-        renderItem={({ item }) => (
-          <View>
-            <ListItem item={item} />
-            <PurchaseCard item={item} />
-          </View>
-        )}></FlatList>
+        renderItem={({ item }: ListItemProps) => renderListItem(item)}
+      />
     </View>
   );
 };

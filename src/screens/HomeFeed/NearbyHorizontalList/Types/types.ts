@@ -4,3 +4,7 @@ export interface ItemProps {
   endDate: string;
   address: string;
 }
+
+export interface ListItemProps {
+  item: ItemProps;
+}

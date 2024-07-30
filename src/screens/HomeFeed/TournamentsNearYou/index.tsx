@@ -9,7 +9,7 @@ import globalStyles from '@styles/globalStyles';
 import { DummyData } from '../../../data/NearbyDummyList'
 import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
-import { closeButtonProps } from './Types/types';
+import { closeButtonProps, ListItemProps } from './Types/types';
 
 const TournamentsNearYou = ({ handleCloseTournaments } : closeButtonProps) => {
 
@@ -37,10 +37,9 @@ const TournamentsNearYou = ({ handleCloseTournaments } : closeButtonProps) => {
                         data={listData}
                         contentContainerStyle={styles.flatlistStyle}
                         style={styles.listMainStyle}
-                        renderItem={({ item }) =>
+                        renderItem={({ item } : ListItemProps) =>
                             <ListItem item={item} />
-                        }>
-                    </FlatList>
+                        } />
                 </View>
 
             </View>

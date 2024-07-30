@@ -3,6 +3,7 @@ import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import { DummyData } from  '../../../data/NewsDummyList';
 import ListItem from './ListItem/ListItem';
+import { ListItemProps } from './Types/types';
 
 const NewsList = () => {
 
@@ -12,8 +13,7 @@ const NewsList = () => {
         <View style={styles.listContainer}>
             <FlatList
                 data={listData}
-                renderItem={({ item }) => <ListItem item={item} />}>
-            </FlatList>
+                renderItem={({ item } : ListItemProps) => <ListItem item={item} />} />
         </View>
     );
 };

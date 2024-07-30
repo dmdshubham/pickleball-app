@@ -9,7 +9,7 @@ import globalStyles from '@styles/globalStyles';
 import { DummyData } from '../../../data/GamesNearList';
 import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
-import { closeButtonProps } from './Types/types';
+import { closeButtonProps, ListItemProps } from './Types/types';
 
 const GamesNearYou = ({ handleClose }: closeButtonProps) => {
   const [listData, setListData] = useState(DummyData);
@@ -50,7 +50,7 @@ const GamesNearYou = ({ handleClose }: closeButtonProps) => {
             data={listData}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}
-            renderItem={({ item }) => <ListItem item={item} />}></FlatList>
+            renderItem={({ item } : ListItemProps) => <ListItem item={item} />} />
         </View>
       </View>
     </ModalView>

@@ -3,6 +3,7 @@ import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import ListItem from './ListItem/ListItem';
 import { DummyData } from '../../../data/FilterDummyList';
+import { ListItemProps } from './Types/types';
 
 const FilterTags = () => {
   const [listData, setListData] = useState(DummyData);
@@ -13,14 +14,14 @@ const FilterTags = () => {
         data={listData}
         horizontal
         contentContainerStyle={styles.flatlistStyle}
-        renderItem={({ item, index }) => (
+        renderItem={({ item, index } : ListItemProps ) => (
           <ListItem
             setListData={setListData}
             data={listData}
             index={index}
             item={item}
           />
-        )}></FlatList>
+        )} />
     </View>
   );
 };

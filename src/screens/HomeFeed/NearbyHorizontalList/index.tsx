@@ -8,7 +8,7 @@ import { Color, ButtonRole } from '@constants/common';
 import { DummyData } from '../../../data/NearbyDummyList'
 import Text from '@components/Text';
 import { Spacing, FontSizes, Fonts } from '@constants/common';
-import { ItemProps } from './Types/types';
+import { ItemProps, ListItemProps } from './Types/types';
 
 const NearbyHorizontalList = () => {
 
@@ -51,8 +51,7 @@ const NearbyHorizontalList = () => {
             <FlatList data={listData}
                 horizontal
                 contentContainerStyle={styles.flatlistStyle}
-                renderItem={({ item }) => renderListItems(item)}>
-            </FlatList>
+                renderItem={( {item} : ListItemProps) => renderListItems(item)} />
         </View>
     );
 };
