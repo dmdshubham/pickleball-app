@@ -7,8 +7,13 @@ import { styles } from '../styles';
 import { toggleFavourite } from '@redux/reducers/courtsSlice';
 import { useDispatch } from 'react-redux';
 import { isWithinOpenHours } from '@utils/commonUtils';
+import { Court } from '../../../types/common';
 
-const ListItem = ({ item }) => {
+interface ListItemProps {
+  item : Court
+}
+
+const ListItem = ({ item }: ListItemProps) => {
   const dispatch = useDispatch();
   const handleToggleFavourite = () => dispatch(toggleFavourite(item.court_id));
   
