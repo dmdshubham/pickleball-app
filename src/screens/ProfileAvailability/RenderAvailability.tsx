@@ -6,13 +6,14 @@ import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
+import { ItemProps, RenderAvailabilityItemProps } from './types';
 
-const RenderAvailability = (item, handleAvailability: (day: string) => void, handleRemove: (day: string, index: string) => void) => {
+const RenderAvailability = (item: ItemProps, handleAvailability: RenderAvailabilityItemProps['handleAvailability'], handleRemove: HandleRemoveProps['handleRemove']) => {
   
   return (
     <View style={globalStyles.marginTop16}>
       <Text content={item?.day} fontFamily={Fonts.workSansMedium} fontSize={FontSizes.fontMedium5} style={globalStyles.marginBottom8}/>
-      {item.availableTimes.length > 0 ? item.availableTimes.map((time: string, index: string) => 
+      {item.availableTimes.length > 0 ? item.availableTimes.map((time: { time: string }, index: string) => 
         <View
           style={styles.availabileTimeView}>
           <Text content={time.time} style={globalStyles.header2}/>

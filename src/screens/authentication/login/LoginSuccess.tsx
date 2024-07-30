@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { STEP_ONE } from '../../../constants/screens';
+import { PERSONAL_INFO } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../constants/labels';
 import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../utils/authUtils';
@@ -23,7 +23,6 @@ const LoginSuccess = () => {
   const navigation = useNavigation<NavigationProp>();
   const userName = 'Camilia'; // temprary username 
   // NOTE: need to remove this static data while functionality integration
-  
   
   const setMyProfile = async() => {
     const isLocationPermission = await requestPermission();
@@ -54,7 +53,7 @@ const LoginSuccess = () => {
     }
   };
   const navigateToStep1 = () => {
-    navigation.navigate(STEP_ONE);
+    navigation.navigate(PERSONAL_INFO);
   };
  
   const renderModalView = () => (

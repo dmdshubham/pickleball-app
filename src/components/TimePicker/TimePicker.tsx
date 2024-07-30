@@ -19,7 +19,6 @@ const MILLISECONDS_PER_DAY = MILLISECONDS_PER_HOUR * 24;
 
 const DEFAULT_TYPE_TYPES = [TimeType.hours12, ':', TimeType.min, TimeType.ampm];
 
-
 const TWENTY_FOUR_LIST = createNumberList(24);
 const TWELVE_LIST = new Array(12)
   .fill(0)
@@ -84,65 +83,65 @@ export default function TimePicker({
   );
   const renderTimeView = (timeType) => {
     switch (timeType) {
-        case TimeType.ampm:
-          return (
-            <Wheel
-              key={TimeType.ampm}
-              value={hour >= 12 ? Times.PM : Times.AM}
-              values={[Times.AM, Times.PM]}
-              setValue={(newValue) => {
-                changeTimeValue(
-                  Times.HOUR,
-                  (hour % 12) + (newValue === Times.PM ? 12 : 0)
-                );
-              }}
-              onScroll={onScroll}
-              textStyle={textStyle}
-              {...wheelProps}
-            />
-          );
+    case TimeType.ampm:
+      return (
+        <Wheel
+          key={TimeType.ampm}
+          value={hour >= 12 ? Times.PM : Times.AM}
+          values={[Times.AM, Times.PM]}
+          setValue={(newValue) => {
+            changeTimeValue(
+              Times.HOUR,
+              (hour % 12) + (newValue === Times.PM ? 12 : 0)
+            );
+          }}
+          onScroll={onScroll}
+          textStyle={textStyle}
+          {...wheelProps}
+        />
+      );
 
-        case TimeType.hours24:
-        case TimeType.hours12:
-          const use24HourSystem = timeType === TimeType.hours24;
-          let displayHour = use24HourSystem ? hour : hour % 12;
-          if (!use24HourSystem && displayHour === 0) {displayHour = 12;}
-          const displayHourValue =
+    case TimeType.hours24:
+    case TimeType.hours12:
+      const use24HourSystem = timeType === TimeType.hours24;
+      let displayHour = use24HourSystem ? hour : hour % 12;
+      if (!use24HourSystem && displayHour === 0) {displayHour = 12;}
+      const displayHourValue =
               displayHour < 10 ? `0${displayHour}` : `${displayHour}`;
-          return (
-            <Wheel
-              key={Times.HOUR}
-              value={displayHourValue}
-              values={use24HourSystem ? TWENTY_FOUR_LIST : TWELVE_LIST}
-              setValue={(newValue) => {
-                changeTimeValue(
-                  Times.HOUR,
-                  (parseInt(newValue) % 12) + (hour >= 12 ? 12 : 0)
-                );
-              }}
-              onScroll={onScroll}
-              textStyle={textStyle}
-              {...wheelProps}
-            />
-          );
-        case TimeType.min:
-          return (
-            <Wheel
-              key={'min'}
-              value={minute < 10 ? `0${minute}` : `${minute}`}
-              values={SIXTY_LIST}
-              setValue={(newValue) =>
-                changeTimeValue(Times.MINUTE, parseInt(newValue))
-              }
-              onScroll={onScroll}
-              textStyle={textStyle}
-              {...wheelProps}
-            />
-          );
-        default:
-          return <Text style={textStyle}>{timeType}</Text>;
-        }
-  }
+      return (
+        <Wheel
+          key={Times.HOUR}
+          value={displayHourValue}
+          values={use24HourSystem ? TWENTY_FOUR_LIST : TWELVE_LIST}
+          setValue={(newValue) => {
+            changeTimeValue(
+              Times.HOUR,
+              (parseInt(newValue) % 12) + (hour >= 12 ? 12 : 0)
+            );
+          }}
+          onScroll={onScroll}
+          textStyle={textStyle}
+          {...wheelProps}
+        />
+      );
+    case TimeType.min:
+      return (
+        <Wheel
+          key={'min'}
+          value={minute < 10 ? `0${minute}` : `${minute}`}
+          values={SIXTY_LIST}
+          setValue={(newValue) =>
+            changeTimeValue(Times.MINUTE, parseInt(newValue))
+          }
+          onScroll={onScroll}
+          textStyle={textStyle}
+          {...wheelProps}
+        />
+      );
+    default:
+      return <Text style={textStyle}>{timeType}</Text>;
+    }
+  };
   return (
     <View style={[styles.container, containerStyle]}>
 

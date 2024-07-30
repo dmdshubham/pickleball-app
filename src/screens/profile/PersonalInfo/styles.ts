@@ -1,5 +1,8 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, FlexDirection, Percentages, Spacing } from '../../../../../constants/common';
+import { Alignment, Color, Dimension, FlexDirection, 
+  Fonts, 
+  FontSizes, 
+  Percentages, Position, Spacing } from '../../../constants/common';
 
 const HeightWidth = {
   profilePic: 216,
@@ -16,9 +19,40 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large3,
     alignItems: Alignment.center
   },
+  spaceStyle: {
+    marginTop: Spacing.medium4,
+    marginBottom: Spacing.xxSmall
+  },
+  btnLogin: {
+    position: Position.absolute,
+    bottom: Spacing.large4,
+    flexDirection: FlexDirection.row,
+    justifyContent: 'space-between',
+    alignSelf: Alignment.center
+  },
+  spacing16: {
+    marginRight: Spacing.medium4
+  },
+  spacingBtns: {
+    marginTop: Spacing.medium4,
+    marginBottom: Spacing.xxSmall
+  },
   width90: {
     width: Percentages.percent90,
-    marginBottom: Spacing.small2
+  },
+  ageNote: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    lineHeight: Spacing.large3,
+  },
+  ageContainer: {
+    marginTop: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    padding: Spacing.medium4,
+    borderRadius: Spacing.medium4,
+    width: Dimension.xxxxLarge2,
+    alignItems: Alignment.center
   },
   profileView: {
     alignSelf: Alignment.center,
@@ -31,7 +65,7 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.xxxLarge3
   },
   profileEdit: {
-    bottom: Percentages.percent20,
+    bottom: Percentages.percent15,
     left: Percentages.percent65,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
@@ -66,14 +100,6 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 5,
-  },
-  btnLogin: {
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
-    marginVertical: Spacing.medium3
-  },
-  spacing16: {
-    marginRight: Spacing.medium4
   },
   uploadImages: {
     flexDirection: FlexDirection.row,

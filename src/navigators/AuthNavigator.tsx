@@ -17,10 +17,7 @@ import FinalSuccess from '@screens/FinalSuccess';
 import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
-import StepOne from '@screens/authentication/profile/personalInfo/StepOne/StepOne';
-import StepTwo from '@screens/authentication/profile/personalInfo/StepTwo/StepTwo';
-import StepThree from '@screens/authentication/profile/personalInfo/StepThree/StepThree';
-
+import PersonalInfo from '@screens/profile/PersonalInfo';
 
 const AuthStack = createStackNavigator();
 
@@ -35,9 +32,7 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.LOGIN_WITH_PASSWORD} component={LoginWithPassword} />
       <AuthStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
       <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} />
-      <AuthStack.Screen name={screens.STEP_ONE} component={StepOne} />
-      <AuthStack.Screen name={screens.STEP_TWO} component={StepTwo} />
-      <AuthStack.Screen name={screens.STEP_THREE} component={StepThree} />
+      <AuthStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} />
       <AuthStack.Screen name={screens.PROFILE_GAME_INFO} component={ProfileGameInfo} />
       <AuthStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
       <AuthStack.Screen name={screens.PROFILE_SET_LOCATION} component={ProfileSetLocation} />
