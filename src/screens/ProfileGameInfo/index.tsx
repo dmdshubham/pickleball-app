@@ -2,15 +2,15 @@ import React, { useState } from 'react';
 import { View, ScrollView, SafeAreaView } from 'react-native';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-import { STEP_FIVE_NAVIGATION } from '@constants/screens';
-import ProgressView from '@screens/authentication/profile/components/ProgressView';
-import StepHeader from '@screens/authentication/profile/components/StepHeader';
+import { PROFILE_RATING_NAVIGATION } from '@constants/screens';
 import TextWrapper from '@components/TextWrapper';
 import Text from '@components/Text';
 import { Buttons, Labels } from '@constants/labels';
 import { Fonts, FontSizes, Steps } from '@constants/common';
 import CheckMarkButton from '@components/Button/CheckMarkButton';
 import OnboardingFooter from '@components/Footer/Onboarding';
+import StepHeader from '@components/StepHeader';
+import ProgressView from '@components/ProgressView';
 
 const ProfileGameInfo = () => {
   const navigation = useNavigation();
@@ -103,7 +103,7 @@ const ProfileGameInfo = () => {
       <View>
         <OnboardingFooter
           onBackPress={() => { navigation.goBack(); }}
-          onNextPress={() => { navigation.navigate(STEP_FIVE_NAVIGATION);}}
+          onNextPress={() => { navigation.navigate(PROFILE_RATING_NAVIGATION);}}
         />
       </View>
     </View>

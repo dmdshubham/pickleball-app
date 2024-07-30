@@ -1,8 +1,7 @@
 import { View } from 'react-native';
-import CustomProgressBar from '../../../../../components/CustomProgressBar';
-import CloseButton from '../../../../../components/Button/CloseButton';
 import { styles } from './styles';
-import { Steps } from '../../../../../constants/common';
+import CustomProgressBar from '@components/CustomProgressBar';
+import CloseButton from '@components/Button/CloseButton';
 
 interface ProgressViewProps {
   step: number,

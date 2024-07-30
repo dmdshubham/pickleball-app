@@ -43,9 +43,9 @@ const RenderSelectTime = ({handleBackPress, saveAvailableTime}: RenderSelectTime
     const startTime = `${startHour < 10 ? '0' : ''}${startHour}:${
       startMin < 10 ? '0' : ''
     }${startMin}`;
-    const endTime = `${startHour < 10 ? '0' : ''}${startHour}:${
-      startMin < 10 ? '0' : ''
-    }${startMin}`;
+    const endTime = `${endHour < 10 ? '0' : ''}${endHour}:${
+      endMin < 10 ? '0' : ''
+    }${endMin}`;
     saveAvailableTime(`${startTime} - ${endTime}`);
   };
   return (

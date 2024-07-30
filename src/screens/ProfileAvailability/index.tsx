@@ -1,22 +1,22 @@
 import React, { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import OnboardingFooter from '../../../../../components/Footer/Onboarding';
-import ProgressView from '../../components/ProgressView';
-import StepHeader from '../../components/StepHeader';
+import OnboardingFooter from '../../components/Footer/Onboarding';
 import RenderAvailability from './RenderAvailability';
-import { Labels } from '../../../../../constants/labels';
+import { Labels } from '../../constants/labels';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { Days } from '@enums/ENUM';
 import { Steps } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
-import DropdownList from '../../../../../components/DropdownList';
-import TimeZoneList from  '../../../../../data/timezoneList.json';
+import DropdownList from '../../components/DropdownList';
+import TimeZoneList from  '../../data/timezoneList.json';
 import RenderSelectTime from './RenderSelectTime';
+import StepHeader from '@components/StepHeader';
+import ProgressView from '@components/ProgressView';
 
-const StepEight = () => {
+const ProfileAvailability = () => {
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
   const [ days, setDays] = useState(Days);
@@ -86,4 +86,4 @@ const StepEight = () => {
   );
 };
 
-export default StepEight;
+export default ProfileAvailability;
