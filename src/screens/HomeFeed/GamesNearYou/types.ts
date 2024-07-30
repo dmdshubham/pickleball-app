@@ -1,4 +1,4 @@
-export interface ItemProps {
+interface ItemProps {
   title: string;
   gamesCount: string;
   openPlayCount: string;
@@ -6,4 +6,7 @@ export interface ItemProps {
 }
 export interface ListItemProps {
   item: ItemProps;
+}
+export interface closeButtonProps {
+  handleClose: () => void;
 }

@@ -1,4 +1,4 @@
-export interface ItemProps {
+interface ItemProps {
   type: string;
   date: string;
   time: string;

@@ -9,8 +9,9 @@ import globalStyles from '@styles/globalStyles';
 import { DummyData } from '../../../data/GamesNearList';
 import ListItem from './ListItem';
 import { Labels } from '@constants/labels';
+import { closeButtonProps } from './types';
 
-const GamesNearYou = ({ handleClose }: () => void) => {
+const GamesNearYou = ({ handleClose }: closeButtonProps) => {
   const [listData, setListData] = useState(DummyData);
 
   return (

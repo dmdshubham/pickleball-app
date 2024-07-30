@@ -33,5 +33,12 @@ export const styles = StyleSheet.create({
     },
     flatlistStyle: {
         gap: Spacing.medium1
+    },
+    address: { 
+        marginVertical: Spacing.medium1, 
+        marginLeft: Spacing.small3 
+    },
+    title: { 
+        marginTop: Spacing.medium1 
     }
 });

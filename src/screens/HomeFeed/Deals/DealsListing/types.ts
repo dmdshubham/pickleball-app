@@ -1,4 +1,4 @@
-export interface ItemProps {
+interface ItemProps {
     visit: string,
     discount: string,
     address: string,

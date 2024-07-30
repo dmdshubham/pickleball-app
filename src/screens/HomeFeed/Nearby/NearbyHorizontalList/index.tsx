@@ -26,7 +26,7 @@ const NearbyHorizontalList = () => {
                     />
                     <Text
                         content={item.title}
-                        style={{ marginTop: Spacing.medium1 }}
+                        style={styles.title}
                         fontFamily={Fonts.sfProRegular}
                         fontSize={FontSizes.fontMedium3}
                     />
@@ -36,7 +36,7 @@ const NearbyHorizontalList = () => {
                             content={item.address}
                             fontFamily={Fonts.sfProRegular}
                             fontSize={FontSizes.fontSmall2}
-                            style={{ marginVertical: Spacing.medium1, marginLeft: Spacing.small3 }}
+                            style={styles.address}
                         />
                     </View>
                     <Button
