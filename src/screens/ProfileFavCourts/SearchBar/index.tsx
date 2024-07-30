@@ -4,7 +4,12 @@ import { Color } from '@constants/common';
 import { Placeholders } from '@constants/labels';
 import React, { useEffect, useRef } from 'react';
 
-const SearchBar = React.memo(({ searchText, handleSearch }) => {
+interface SearchBarProps {
+  searchText: string, 
+  handleSearch: () => void
+}
+
+const SearchBar = React.memo(({ searchText, handleSearch }: SearchBarProps) => {
   const searchInputRef = useRef(null);
 
   useEffect(() => {

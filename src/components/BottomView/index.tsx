@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { styles } from './styles';
 
 interface BottomViewProps {
-    children?: any,
+    children?: React.ReactNode,
     height?: number
 }
 

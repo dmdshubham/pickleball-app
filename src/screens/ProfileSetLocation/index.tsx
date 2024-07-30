@@ -37,7 +37,7 @@ const ProfileSetLocation = () => {
     fetchLocation();
   }, []);
 
-  const fetchCourts = (newValue) => {
+  const fetchCourts = (newValue: number) => {
     setSliderValue(newValue);
     // TODO: fetch courts based on new radius along with location
   };
