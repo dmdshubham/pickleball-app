@@ -14,7 +14,7 @@ const CommonWebView = ({ uri }) => {
             color={Color.aquaMarine1}
             size="large"
             style={styles.loading}
-            />
+          />
         )}
       />
   );

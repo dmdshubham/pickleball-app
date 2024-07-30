@@ -27,7 +27,7 @@ export const Buttons = {
   EXPLORE_APP: 'Explore the app',
   REGISTER_NOW: 'Register Now',
   ADD_COURT: 'Add a court',
-  SAVE: 'Save'
+  SAVE: 'Save',
 };
 
 export const Placeholders = {
@@ -41,7 +41,7 @@ export const Placeholders = {
   YYYY: '0000',
   DD: '00',
   RATINGS: '0.0',
-  SEARCH_COURT: 'Search for a court'
+  SEARCH_COURT: 'Search for a court',
 };
 
 export const Labels = {
@@ -56,26 +56,33 @@ export const Labels = {
   },
   authentication: {
     Get_Started: 'Let’s get started',
-    Signup_Email_Note: 'Enter your email to sign up for your Pickleball.com account.',
+    Signup_Email_Note:
+      'Enter your email to sign up for your Pickleball.com account.',
     Log_In_Note: 'Enter your email to login to your Pickleball.com account.',
     Dont_Have_Account: 'Don’t have a Pickleball.com account? Sign up',
     Account_Exist_I: 'You already have an account',
     Account_Exist_II: 'We found an existing Pickleball.com account for:',
-    Email_Link_Note: 'We’ve sent you an email with a link to login. Alternatively, you can create a new account with a different email.',
+    Email_Link_Note:
+      'We’ve sent you an email with a link to login. Alternatively, you can create a new account with a different email.',
     No_Email_Link: 'Didn’t receive a link? Resend',
     Resend: 'Resend',
     Secure_Account: 'Secure your account',
-    Password_Note: 'Your password must be at least 8 characters long and include a symbol',
+    Password_Note:
+      'Your password must be at least 8 characters long and include a symbol',
     Confirm_Password: 'Confirm Password',
     Welcome: 'Welcome!',
-    Account_Created: 'Your Pickleball.com account was created, now it’s time to setup your profile.',
-    Enter_Password_Note: 'Enter your password or get a link sent to your email to sign in.',
+    Account_Created:
+      'Your Pickleball.com account was created, now it’s time to setup your profile.',
+    Enter_Password_Note:
+      'Enter your password or get a link sent to your email to sign in.',
     Reset_Password_Note: 'Forgot your password? Reset Password',
     Reset_Password: 'Reset Password',
     Welcome_User: 'Welcome',
-    Login_Success_Note: 'Your Pickleball.com account was successfully linked to PickleballGo.',
+    Login_Success_Note:
+      'Your Pickleball.com account was successfully linked to PickleballGo.',
     Welcome_to: 'Welcome to',
-    Welcome_Note: 'Login with an existing Pickleball.com account or sign up for a new account.',
+    Welcome_Note:
+      'Login with an existing Pickleball.com account or sign up for a new account.',
     Welcome_Footer: 'PickleballGo is powered by Pickleball.com. ',
   },
   onboarding: {
@@ -83,13 +90,16 @@ export const Labels = {
     Name: 'Name',
     Surname: 'Surname',
     Nick_Name: 'Nickname',
-    This_Will_Be_Your_PickleballGo_Handle: 'This will be your PickleballGo handle.',
+    This_Will_Be_Your_PickleballGo_Handle:
+      'This will be your PickleballGo handle.',
     Cancel: 'Cancel',
     Next: 'Next',
     Put_A_face_To_Your_Name: 'Put a face to your name',
-    Step_Two_Subheading: 'We require a profile picture to help players stay safe when meeting up with unknown players.',
+    Step_Two_Subheading:
+      'We require a profile picture to help players stay safe when meeting up with unknown players.',
     Step_Three_Heading: 'When’s your birthday?',
-    Step_Three_Subheading: 'We need to know what age range you fall into, so we can send the right games your way!',
+    Step_Three_Subheading:
+      'We need to know what age range you fall into, so we can send the right games your way!',
     Step_Three_Check: 'Display my exact age on my profile',
     Step_Three_Note: 'How this will appear on your profile:',
     Age: 'Age',
@@ -103,15 +113,18 @@ export const Labels = {
     Game_Category_Singles: 'Singles',
     Game_Category_Doubles: 'Doubles',
     Game_Category_Other: 'Other',
-    dialogContent: 'A form of singles in pickleball that divides the playing court in half.',//TODO: this is dummy content and need to replace it with actual one
+    dialogContent:
+      'A form of singles in pickleball that divides the playing court in half.', //TODO: this is dummy content and need to replace it with actual one
     Allow_Access_To_Your_Location: 'Allow access to your location',
-    Without_Location_Access: 'Without location access the app will be very limited.',
+    Without_Location_Access:
+      'Without location access the app will be very limited.',
     We_Use_Your_Location: 'We’ll use your location to:',
     Find_Games_Near: 'Find games near you.',
     Find_Courts_Near: 'Find courts near you.',
     Find_Groups_Chats_Near: 'Find groups & chats near you',
     Location_Permission: 'Location Permission',
-    Location_Permission_Message: 'Location will be required further, please allow location for your app from settings',
+    Location_Permission_Message:
+      'Location will be required further, please allow location for your app from settings',
     You_All_Set: 'You’re all set!',
     Now_You_Can: 'Now you can:',
     Step_Six_Set_Radius: 'Set your travel radius',
@@ -131,7 +144,8 @@ export const Labels = {
     No_DUPR_Ratings: 'No DUPR ratings',
     Connect_My_DUPR: 'Connect my DUPR',
     Rate_Yourself: 'Rate yourself',
-    Rate_Yourself_Sub_Heading: 'Please edit or add self ratings to the below games',
+    Rate_Yourself_Sub_Heading:
+      'Please edit or add self ratings to the below games',
     Singles: 'Singles',
     Skinny_Singles: 'Skinny Singles',
     Mixed_Doubles: 'Mixed Doubles',
@@ -141,20 +155,25 @@ export const Labels = {
     Advanced: 'Advanced',
     Expert: 'Expert',
     Pro: 'Pro',
-    Novice_Note: 'You’re just starting out and have started to understand the basic rules of Pickleball',
-    Intermediate_Note: 'You understand the rules and strategy and can sustain a rally using a combination of shots, including dinks and drop shots.',
-    Advanced_Note: 'You are proficient and adept in all aspects of the game, playing with patience and using advanced pickleball strategies to create opportunities to attack.',
-    Expert_Note: 'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
-    Pro_Note: 'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
+    Novice_Note:
+      'You’re just starting out and have started to understand the basic rules of Pickleball',
+    Intermediate_Note:
+      'You understand the rules and strategy and can sustain a rally using a combination of shots, including dinks and drop shots.',
+    Advanced_Note:
+      'You are proficient and adept in all aspects of the game, playing with patience and using advanced pickleball strategies to create opportunities to attack.',
+    Expert_Note:
+      'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
+    Pro_Note:
+      'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
     Dupr: 'DUPR',
-    Help: 'Help'
+    Help: 'Help',
   },
   exploreScreen: {
     NearBy: 'Find nearby',
     Games: 'Games',
     Courts: 'Courts',
     Friends: 'Friends',
-    GamesNearBy: '15 games nearby'
+    GamesNearBy: '15 games nearby',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -168,17 +187,17 @@ export const Labels = {
     Private: 'Private . ',
     View: 'View',
     Join: 'Join',
-    Open_play :'Open play',
+    Open_play: 'Open play',
   },
   availability: {
     Availability_Header: 'When do you play?',
-    Availability_Description: 'Add your available time slots on the days you want to play so we can send you game requests that’ll fit into your schedule.',
+    Availability_Description:
+      'Add your available time slots on the days you want to play so we can send you game requests that’ll fit into your schedule.',
     Time_Zone: 'Time zone',
     Est: 'EST+2',
     Add_Availability: 'Add availability',
     Select_Times: 'Select times',
     Start_Time: 'Start time',
-    End_Time: 'End time'
-  }
+    End_Time: 'End time',
+  },
 };
-

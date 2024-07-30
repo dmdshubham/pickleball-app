@@ -1,5 +1,13 @@
-import { StyleSheet } from "react-native";
-import { Color, Spacing, Percentages, BorderRadius, FlexDirection, Alignment, Dimension } from "@constants/common";
+import { StyleSheet } from 'react-native';
+import {
+  Color,
+  Spacing,
+  Percentages,
+  BorderRadius,
+  FlexDirection,
+  Alignment,
+  Dimension,
+} from '@constants/common';
 
 export const styles = StyleSheet.create({
   modalView: {
@@ -30,7 +38,7 @@ export const styles = StyleSheet.create({
   },
   closeImgStyle: {
     width: Dimension.medium1,
-    alignItems: Alignment.flex_end
+    alignItems: Alignment.flex_end,
   },
   countStyle: {
     marginTop: Spacing.small3,
@@ -41,5 +49,5 @@ export const styles = StyleSheet.create({
   listMainStyle: {
     marginHorizontal: Spacing.medium4,
     marginTop: Spacing.large3,
-  }
+  },
 });

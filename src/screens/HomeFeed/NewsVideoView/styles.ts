@@ -1,5 +1,11 @@
-import { StyleSheet } from "react-native";
-import { Spacing, BorderRadius, Alignment, windowWidth, Color } from "@constants/common";
+import { StyleSheet } from 'react-native';
+import {
+  Spacing,
+  BorderRadius,
+  Alignment,
+  windowWidth,
+  Color,
+} from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -13,7 +19,7 @@ export const styles = StyleSheet.create({
     width: windowWidth * 0.9,
     alignSelf: Alignment.center,
     marginTop: Spacing.large2,
-    borderRadius: BorderRadius.medium4
+    borderRadius: BorderRadius.medium4,
   },
   textView: {
     backgroundColor: Color.purpleBlue,
@@ -21,6 +27,6 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     padding: Spacing.large2,
     borderBottomEndRadius: BorderRadius.medium4,
-    borderBottomStartRadius: BorderRadius.medium4
-  }
+    borderBottomStartRadius: BorderRadius.medium4,
+  },
 });

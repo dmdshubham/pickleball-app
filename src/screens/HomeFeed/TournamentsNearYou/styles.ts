@@ -1,5 +1,14 @@
-import { StyleSheet } from "react-native";
-import { Color, Spacing, Percentages, BorderRadius, FlexDirection, Alignment, Dimension, windowWidth } from "@constants/common";
+import { StyleSheet } from 'react-native';
+import {
+  Color,
+  Spacing,
+  Percentages,
+  BorderRadius,
+  FlexDirection,
+  Alignment,
+  Dimension,
+  windowWidth,
+} from '@constants/common';
 
 export const styles = StyleSheet.create({
   modalView: {
@@ -30,7 +39,7 @@ export const styles = StyleSheet.create({
   },
   closeImgStyle: {
     width: Dimension.medium1,
-    alignItems: Alignment.flex_end
+    alignItems: Alignment.flex_end,
   },
   flatlistStyle: {
     gap: Spacing.medium4,
@@ -42,31 +51,31 @@ export const styles = StyleSheet.create({
   listMainView: {
     width: windowWidth * 0.9,
     borderRadius: BorderRadius.medium4,
-    flexDirection: FlexDirection.row
+    flexDirection: FlexDirection.row,
   },
   listImgView: {
     backgroundColor: Color.white,
     width: windowWidth * 0.3,
     borderTopLeftRadius: BorderRadius.medium4,
-    borderBottomLeftRadius: BorderRadius.medium4
+    borderBottomLeftRadius: BorderRadius.medium4,
   },
   listTextView: {
     backgroundColor: Color.greyDark,
     flex: Spacing.xSmall1,
     borderTopRightRadius: BorderRadius.medium4,
     borderBottomRightRadius: BorderRadius.medium4,
-    padding: Spacing.medium1
+    padding: Spacing.medium1,
   },
   locationView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginBottom: Spacing.small3
+    marginBottom: Spacing.small3,
   },
   locationTxt: {
     marginVertical: Spacing.medium1,
-    marginLeft: Spacing.small3
+    marginLeft: Spacing.small3,
   },
   tournamentTitle: {
-    marginTop: Spacing.small3
-  }
+    marginTop: Spacing.small3,
+  },
 });

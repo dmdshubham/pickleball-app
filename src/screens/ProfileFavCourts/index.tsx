@@ -1,5 +1,11 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import { View, FlatList, SafeAreaView, Animated, ScrollView } from 'react-native';
+import {
+  View,
+  FlatList,
+  SafeAreaView,
+  Animated,
+  ScrollView,
+} from 'react-native';
 import { Color, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Labels } from '@constants/labels';
@@ -15,13 +21,13 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
 import NoCourtData from './NoCourtData';
 import { PROFILE_AVAILABILITY } from '@constants/screens';
-import CourtsData  from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
+import CourtsData from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
 import ProgressView from '@components/ProgressView';
-import { getHeaderHeight, getFontSize, getTextOpacity, } from './utils';
+import { getHeaderHeight, getFontSize, getTextOpacity } from './utils';
 
 const ProfileFavCourts = () => {
   const dispatch = useDispatch();
-  const courts = useSelector((state) => state.courts.courts);
+  const courts = useSelector(state => state.courts.courts);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState(CourtsData);
   const [isListView, setIsListView] = useState(true);
@@ -53,23 +59,27 @@ const ProfileFavCourts = () => {
   }, []);
 
   const toggleView = useCallback(() => {
-    setIsListView((prevState) => !prevState);
+    setIsListView(prevState => !prevState);
   }, []);
 
-  const handleSearch = useCallback((text) => {
-    setSearchText(text);
-    if (text === '') {
-      setFilteredData(courts);
-    } else {
-      const filtered = courts.filter((court) =>
-        court.name.toLowerCase().includes(text.toLowerCase()) ||
-        court.location.address.toLowerCase().includes(text.toLowerCase())
-      );
-      setFilteredData(filtered);
-    }
-  }, [courts]);
+  const handleSearch = useCallback(
+    text => {
+      setSearchText(text);
+      if (text === '') {
+        setFilteredData(courts);
+      } else {
+        const filtered = courts.filter(
+          court =>
+            court.name.toLowerCase().includes(text.toLowerCase()) ||
+            court.location.address.toLowerCase().includes(text.toLowerCase()),
+        );
+        setFilteredData(filtered);
+      }
+    },
+    [courts],
+  );
 
-  const scrollY : Animated.Value= useRef(new Animated.Value(0)).current;
+  const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;
 
   return (
     <View style={styles.container}>
@@ -77,13 +87,18 @@ const ProfileFavCourts = () => {
       <View style={styles.topViewContainer}>
         <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
       </View>
-      <Animated.View style={[{ height: getHeaderHeight(scrollY) }, styles.animatedView]}>
-        <Animated.Text 
+      <Animated.View
+        style={[{ height: getHeaderHeight(scrollY) }, styles.animatedView]}>
+        <Animated.Text
           style={[styles.animatedHeading, { fontSize: getFontSize(scrollY) }]}>
-            {Labels.onboarding.Step_Seven_Heading}
+          {Labels.onboarding.Step_Seven_Heading}
         </Animated.Text>
-        <Animated.Text style={[styles.animatedSubHeading, { opacity: getTextOpacity(scrollY) }]}>
-            {Labels.onboarding.Step_Seven_Subeading}
+        <Animated.Text
+          style={[
+            styles.animatedSubHeading,
+            { opacity: getTextOpacity(scrollY) },
+          ]}>
+          {Labels.onboarding.Step_Seven_Subeading}
         </Animated.Text>
         <SearchBar searchText={searchText} handleSearch={handleSearch} />
         <Text
@@ -91,7 +106,7 @@ const ProfileFavCourts = () => {
           links={[
             {
               text: Labels.onboarding.Add_Court,
-              onPress: () => { },
+              onPress: () => {},
               style: { color: Color.arcticLime },
             },
           ]}
@@ -103,16 +118,15 @@ const ProfileFavCourts = () => {
       <ScrollView
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-          { useNativeDriver: false }
-        )}
-      >
+          { useNativeDriver: false },
+        )}>
         <View style={styles.flatListContainer}>
           {isListView ? (
             <View style={styles.viewPadding}>
               {filteredData.length === 0 && <NoCourtData />}
               <FlatList
                 data={filteredData}
-                keyExtractor={(item) => item.court_id.toString()}
+                keyExtractor={item => item.court_id.toString()}
                 renderItem={({ item }) => <ListItem item={item} />}
               />
             </View>
@@ -129,11 +143,15 @@ const ProfileFavCourts = () => {
       <ToggleButton isListView={isListView} toggleView={toggleView} />
       <View style={styles.footerContainer}>
         <OnboardingFooter
-          onBackPress={() => { navigation.goBack()}}
-          onNextPress={() => { navigation.navigate(PROFILE_AVAILABILITY)}}
+          onBackPress={() => {
+            navigation.goBack();
+          }}
+          onNextPress={() => {
+            navigation.navigate(PROFILE_AVAILABILITY);
+          }}
         />
       </View>
-    </View >
+    </View>
   );
 };
 

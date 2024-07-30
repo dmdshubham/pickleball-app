@@ -14,7 +14,7 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["jest"],
+    "types": ["jest", "react-native"],
     "baseUrl": "./src",
     "paths": {
       "@components/*": ["components/*"],
@@ -31,6 +31,7 @@
       "@locales/*": ["locales/*"],
       "@redux/*": ["redux/*"],
       "@types/*": ["types/*"]
-    }
+    },
+    "jsx": "react-native"
   }
 }

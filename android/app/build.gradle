@@ -2,6 +2,17 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
+
+project.ext.envConfigFiles = [
+   proddebug: ".env.prod",
+   prodrelease: ".env.prod",
+   deverelease: ".env.dev",
+   devdebug: ".env.dev",
+   stagerelease: ".env.stage",
+   stagedebug: ".env.stage"
+ ]
+
+apply from: project(':react-native-config').projectDir.getPath() + "/dotenv.gradle"
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -75,6 +86,29 @@ android {
     compileSdk rootProject.ext.compileSdkVersion
 
     namespace "com.pbgo_app"
+
+    flavorDimensions "default"
+    productFlavors {
+        dev {
+            minSdkVersion rootProject.ext.minSdkVersion
+            applicationId "com.pbgo_app.dev"
+            targetSdkVersion rootProject.ext.targetSdkVersion
+            resValue "string", "build_config_package", "com.pbgo_app"
+        }
+        stage {
+            minSdkVersion rootProject.ext.minSdkVersion
+            applicationId "com.pbgo_app.stage"
+            targetSdkVersion rootProject.ext.targetSdkVersion
+            resValue "string", "build_config_package", "com.pbgo_app"
+        }
+        prod {
+            minSdkVersion rootProject.ext.minSdkVersion
+            applicationId "com.pbgo_app.prod"
+            targetSdkVersion rootProject.ext.targetSdkVersion
+            resValue "string", "build_config_package", "com.pbgo_app"
+        }
+    }
+
     defaultConfig {
         applicationId "com.pbgo_app"
         minSdkVersion rootProject.ext.minSdkVersion
