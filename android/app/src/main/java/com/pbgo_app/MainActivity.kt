@@ -1,4 +1,4 @@
-package com.pbgo_app
+package com.pickleballgo
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
