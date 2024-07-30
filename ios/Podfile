@@ -24,11 +24,6 @@ target 'pbgo_app' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  target 'pbgo_appTests' do
-    inherit! :complete
-    # Pods for testing
-  end
-
   target 'pbgo_app-Dev' do
     inherit! :complete
     # Pods for testing

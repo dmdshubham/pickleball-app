@@ -85,32 +85,32 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.pbgo_app"
+    namespace "com.pickleballgo"
 
     flavorDimensions "default"
     productFlavors {
         dev {
             minSdkVersion rootProject.ext.minSdkVersion
-            applicationId "com.pbgo_app.dev"
+            applicationId "com.pickleballgo.dev"
             targetSdkVersion rootProject.ext.targetSdkVersion
-            resValue "string", "build_config_package", "com.pbgo_app"
+            resValue "string", "build_config_package", "com.pickleballgo"
         }
         stage {
             minSdkVersion rootProject.ext.minSdkVersion
-            applicationId "com.pbgo_app.stage"
+            applicationId "com.pickleballgo.stage"
             targetSdkVersion rootProject.ext.targetSdkVersion
-            resValue "string", "build_config_package", "com.pbgo_app"
+            resValue "string", "build_config_package", "com.pickleballgo"
         }
         prod {
             minSdkVersion rootProject.ext.minSdkVersion
-            applicationId "com.pbgo_app.prod"
+            applicationId "com.pickleballgo"
             targetSdkVersion rootProject.ext.targetSdkVersion
-            resValue "string", "build_config_package", "com.pbgo_app"
+            resValue "string", "build_config_package", "com.pickleballgo"
         }
     }
 
     defaultConfig {
-        applicationId "com.pbgo_app"
+        applicationId "com.pickleballgo"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
