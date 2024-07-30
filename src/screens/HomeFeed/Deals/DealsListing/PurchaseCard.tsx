@@ -1,34 +1,35 @@
 import { View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { Fonts, FontSizes, Spacing } from "@constants/common";
+import { Fonts, FontSizes, Spacing } from '@constants/common';
+import { ListItemProps } from './types';
 
-const PurchaseCard = ({ item } : any) => (
-    <View style={styles.purchaseCardMainView}>
-        <View style={styles.purchaseCardImgView} />
-        <View style={styles.purchaseCardTextView}>
-            <View style={styles.discountView} >
-                <Text
-                    content={item.PurchaseCardDiscount}
-                    fontFamily={Fonts.sfProRegular}
-                    fontSize={FontSizes.fontSmall2}
-                    style={styles.discountText}
-                />
-            </View>
-            <Text
-                content={item.purchaseItemName}
-                style={styles.purchaseItemName}
-                fontFamily={Fonts.sfProRegular}
-                fontSize={FontSizes.fontSmall2}
-            />
-            <Text
-                content={item.purchaseAmount}
-                fontFamily={Fonts.workSansRegular}
-                fontSize={FontSizes.fontMedium3}
-                style={styles.purchaseAmount}
-            />
-        </View>
+const PurchaseCard = ({ item }: ListItemProps) => (
+  <View style={styles.purchaseCardMainView}>
+    <View style={styles.purchaseCardImgView} />
+    <View style={styles.purchaseCardTextView}>
+      <View style={styles.discountView}>
+        <Text
+          content={item.PurchaseCardDiscount}
+          fontFamily={Fonts.sfProRegular}
+          fontSize={FontSizes.fontSmall2}
+          style={styles.discountText}
+        />
+      </View>
+      <Text
+        content={item.purchaseItemName}
+        style={styles.purchaseItemName}
+        fontFamily={Fonts.sfProRegular}
+        fontSize={FontSizes.fontSmall2}
+      />
+      <Text
+        content={item.purchaseAmount}
+        fontFamily={Fonts.workSansRegular}
+        fontSize={FontSizes.fontMedium3}
+        style={styles.purchaseAmount}
+      />
     </View>
+  </View>
 );
 
 export default PurchaseCard;

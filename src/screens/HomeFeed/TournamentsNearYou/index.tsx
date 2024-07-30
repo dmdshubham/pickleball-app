@@ -10,7 +10,7 @@ import { DummyData } from '../../../data/NearbyDummyList'
 import ListItem from './ListItem';
 import { Labels } from '@constants/labels';
 
-const TournamentsNearYou = ({ handleCloseTournaments } : any) => {
+const TournamentsNearYou = ({ handleCloseTournaments } : () => void) => {
 
     const [listData, setListData] = useState(DummyData)
 

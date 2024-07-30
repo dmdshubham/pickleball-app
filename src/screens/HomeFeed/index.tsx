@@ -9,7 +9,7 @@ import DealsTab from './Deals/DealsTab';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.Nearby)
-  const tabItemPress = (itemName: any) => {
+  const tabItemPress = (itemName: string) => {
     setTab(itemName)
   }
 

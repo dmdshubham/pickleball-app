@@ -13,9 +13,9 @@ const NearbyGridView = () => {
     const [isVisibleGamesNear,setIsVisibleGamesNear] = useState(false);
     const [isVisibleTournamentsNear,setIsVisibleTournamentsNear] = useState(false);
 
-    const handleClose = () => setIsVisibleGamesNear(false)
+    const handleClose = () => setIsVisibleGamesNear(false);
 
-    const handleCloseTournaments = () => setIsVisibleTournamentsNear(false)
+    const handleCloseTournaments = () => setIsVisibleTournamentsNear(false);
     
     return (
         <View>

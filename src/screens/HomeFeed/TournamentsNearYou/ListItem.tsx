@@ -5,8 +5,9 @@ import Text from '@components/Text';
 import { Fonts, FontSizes, Spacing, Color, ButtonRole } from "@constants/common";
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
+import { ListItemProps } from './types';
 
-const ListItem = ({ item } : any) => (
+const ListItem = ({ item } : ListItemProps) => (
     <View style={styles.listMainView}>
         <View style={styles.listImgView} />
         <View style={styles.listTextView}>
