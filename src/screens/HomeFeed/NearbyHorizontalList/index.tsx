@@ -49,6 +49,8 @@ const NearbyHorizontalList = () => {
     return (
         <View style={styles.listContainer}>
             <FlatList data={listData}
+                extraData={listData} 
+                keyExtractor={(item, index) => index.toString()}
                 horizontal
                 contentContainerStyle={styles.flatlistStyle}
                 renderItem={( {item} : ListItemProps) => renderListItems(item)} />

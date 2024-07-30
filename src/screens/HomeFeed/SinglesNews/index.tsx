@@ -22,6 +22,8 @@ const SinglesNews = () => {
     <View style={styles.listContainer}>
       <FlatList
         data={listData}
+        extraData={listData} 
+        keyExtractor={(item, index) => index.toString()}
         renderItem={({ item } : ListItemProps) => renderNewsList(item)} />
     </View>
   );

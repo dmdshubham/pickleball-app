@@ -12,6 +12,8 @@ const FilterTags = () => {
     <View style={styles.container}>
       <FlatList
         data={listData}
+        extraData={listData} 
+        keyExtractor={(item, index) => index.toString()}
         horizontal
         contentContainerStyle={styles.flatlistStyle}
         renderItem={({ item, index } : ListItemProps ) => (

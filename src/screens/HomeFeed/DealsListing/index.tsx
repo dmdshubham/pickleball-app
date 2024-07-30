@@ -22,8 +22,10 @@ const DealsListing = () => {
     <View style={styles.listContainer}>
       <FlatList
         data={listData}
+        extraData={listData} 
         contentContainerStyle={styles.flatlistStyle}
         renderItem={({ item }: ListItemProps) => renderListItem(item)}
+        keyExtractor={(item, index) => index.toString()}
       />
     </View>
   );

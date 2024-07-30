@@ -13,6 +13,8 @@ const NewsList = () => {
         <View style={styles.listContainer}>
             <FlatList
                 data={listData}
+                extraData={listData} 
+                keyExtractor={(item, index) => index.toString()}
                 renderItem={({ item } : ListItemProps) => <ListItem item={item} />} />
         </View>
     );

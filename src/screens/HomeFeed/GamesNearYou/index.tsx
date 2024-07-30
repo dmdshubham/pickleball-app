@@ -48,6 +48,8 @@ const GamesNearYou = ({ handleClose }: closeButtonProps) => {
 
           <FlatList
             data={listData}
+            extraData={listData} 
+            keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}
             renderItem={({ item } : ListItemProps) => <ListItem item={item} />} />
