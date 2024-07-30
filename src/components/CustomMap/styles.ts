@@ -2,6 +2,9 @@ import { Alignment, Dimension, FlexDirection, Percentages, Spacing, windowHeight
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
+  container: {
+    minHeight: windowHeight / 2
+  },
   mapView: { 
     flex: Dimension.xxxxSmall2
   },

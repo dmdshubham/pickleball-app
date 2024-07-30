@@ -40,7 +40,7 @@ const CustomMap = ({ location, radius, courts, showBottomSheet, ...rest }: Custo
   }, [radius]);
 
   return (
-    <>
+    <View style={styles.container}>
       <MapView
         {...rest}
         style={styles.mapView}
@@ -110,7 +110,7 @@ const CustomMap = ({ location, radius, courts, showBottomSheet, ...rest }: Custo
           </View>
         </CustomBottomSheet>
       )}
-    </>
+    </View>
   );
 };
 

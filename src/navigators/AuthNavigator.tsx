@@ -17,9 +17,10 @@ import FinalSuccess from '@screens/FinalSuccess';
 import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
-import StepOne from '@screens/authentication/profile/PersonalInfo/StepOne/StepOne';
-import StepTwo from '@screens/authentication/profile/PersonalInfo/StepTwo/StepTwo';
-import StepThree from '@screens/authentication/profile/PersonalInfo/StepThree/StepThree';
+import StepOne from '@screens/authentication/profile/personalInfo/StepOne/StepOne';
+import StepTwo from '@screens/authentication/profile/personalInfo/StepTwo/StepTwo';
+import StepThree from '@screens/authentication/profile/personalInfo/StepThree/StepThree';
+
 
 const AuthStack = createStackNavigator();
 
