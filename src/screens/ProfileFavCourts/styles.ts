@@ -1,4 +1,4 @@
-import { Color, Dimension, FlexDirection, Percentages, Spacing } from '@constants/common';
+import { Color, Dimension, FlexDirection, FontSizes, Percentages, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -11,12 +11,12 @@ export const styles = StyleSheet.create({
     paddingTop: Spacing.xxxLarge4
   },
   flatListContainer:{
-    marginTop: Spacing.large3, 
-    flex: Dimension.xxxxSmall2
+    marginTop: Spacing.medium1,
+    flex: Dimension.xxxxSmall2,
   },
   viewPadding:{
     paddingHorizontal: Spacing.large3,
-    paddingBottom: Dimension.xxxxLarge2
+    paddingBottom: Dimension.xxSmall1
   },
   footerContainer:{
     backgroundColor: Color.black, 
@@ -38,5 +38,17 @@ export const styles = StyleSheet.create({
   },
   textBottomSpace: {
     marginBottom: Spacing.large3
+  },
+  animatedView:{  
+    marginLeft: Spacing.large3 
+  },
+  animatedHeading: {
+    fontSize: FontSizes.fontLarge6, 
+    color: Color.white
+  },
+  animatedSubHeading: {
+    fontSize: FontSizes.fontMedium1, 
+    color: Color.white,
+    marginVertical: Spacing.medium1
   }
 });

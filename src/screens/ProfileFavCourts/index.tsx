@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { View, FlatList, SafeAreaView } from 'react-native';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
+import { View, FlatList, SafeAreaView, Animated, ScrollView } from 'react-native';
 import { Color, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Labels } from '@constants/labels';
@@ -16,8 +16,8 @@ import { getCurrentPosition } from '@utils/commonUtils';
 import NoCourtData from './NoCourtData';
 import { STEP_EIGHT } from '@constants/screens';
 import ProgressView from '@screens/authentication/profile/components/ProgressView';
-import StepHeader from '@screens/authentication/profile/components/StepHeader';
-import CourtsData  from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
+import CourtsData from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
+import { getHeaderHeight, getFontSize, getTextOpacity, } from './utils';
 
 const ProfileFavCourts = () => {
   const dispatch = useDispatch();
@@ -69,56 +69,71 @@ const ProfileFavCourts = () => {
     }
   }, [courts]);
 
+  const scrollY : Animated.Value= useRef(new Animated.Value(0)).current;
+
   return (
     <View style={styles.container}>
       <SafeAreaView />
       <View style={styles.topViewContainer}>
         <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
-        <StepHeader heading={Labels.onboarding.Step_Seven_Heading} subHeading={Labels.onboarding.Step_Seven_Subeading} />
       </View>
-      <View style={styles.flatListContainer}>
-        {isListView ? (
-          <View style={styles.viewPadding}>
-            <SearchBar searchText={searchText} handleSearch={handleSearch} />
-            <Text
-              content={Labels.onboarding.Cant_Find_Court}
-              links={[
-                {
-                  text: Labels.onboarding.Add_Court,
-                  onPress: () => { },
-                  style: { color: Color.arcticLime },
-                },
-              ]}
-              fontFamily={Fonts.sfProRegular}
-              fontSize={FontSizes.fontMedium1}
-              style={styles.textBottomSpace}
-            />
-            {filteredData.length === 0 && <NoCourtData/>}
-            <FlatList
-              data={filteredData}
-              keyExtractor={(item) => item.court_id.toString()}
-              renderItem={({ item }) => <ListItem item={item} />}
-            />
-          </View>
-        ) : (
-          <View style={styles.mapView}>
+      <Animated.View style={[{ height: getHeaderHeight(scrollY) }, styles.animatedView]}>
+        <Animated.Text 
+          style={[styles.animatedHeading, { fontSize: getFontSize(scrollY) }]}>
+            {Labels.onboarding.Step_Seven_Heading}
+        </Animated.Text>
+        <Animated.Text style={[styles.animatedSubHeading, { opacity: getTextOpacity(scrollY) }]}>
+            {Labels.onboarding.Step_Seven_Subeading}
+        </Animated.Text>
+        <SearchBar searchText={searchText} handleSearch={handleSearch} />
+        <Text
+          content={Labels.onboarding.Cant_Find_Court}
+          links={[
+            {
+              text: Labels.onboarding.Add_Court,
+              onPress: () => { },
+              style: { color: Color.arcticLime },
+            },
+          ]}
+          fontFamily={Fonts.sfProRegular}
+          fontSize={FontSizes.fontMedium1}
+          style={styles.textBottomSpace}
+        />
+      </Animated.View>
+      <ScrollView
+        onScroll={Animated.event(
+          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+          { useNativeDriver: false }
+        )}
+      >
+        <View style={styles.flatListContainer}>
+          {isListView ? (
+            <View style={styles.viewPadding}>
+              {filteredData.length === 0 && <NoCourtData />}
+              <FlatList
+                data={filteredData}
+                keyExtractor={(item) => item.court_id.toString()}
+                renderItem={({ item }) => <ListItem item={item} />}
+              />
+            </View>
+          ) : (
             <CustomMap
               location={location}
               radius={radius}
               courts={filteredData}
               showBottomSheet={true}
             />
-          </View>
-        )}
-      </View>
+          )}
+        </View>
+      </ScrollView>
       <ToggleButton isListView={isListView} toggleView={toggleView} />
       <View style={styles.footerContainer}>
         <OnboardingFooter
-          onBackPress={() => { navigation.goBack()}}
-          onNextPress={() => { navigation.navigate(STEP_EIGHT)}}
+          onBackPress={() => { navigation.goBack() }}
+          onNextPress={() => { navigation.navigate(STEP_EIGHT) }}
         />
       </View>
-    </View>
+    </View >
   );
 };
 
