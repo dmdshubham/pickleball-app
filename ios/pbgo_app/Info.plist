@@ -25,7 +25,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Access to prohoto library</string>
+	<string>Access to Photo Library</string>
 
 	<key>NSAppTransportSecurity</key>
 	<dict>

@@ -39,7 +39,6 @@ const SignupSuccess = () => {
     if(allowLocationAccess()) {
       setVisibleLocationView(false);
       navigateToStep1();
-
     }
   };
   const navigateToStep1 = () => navigation.navigate(PERSONAL_INFO);
