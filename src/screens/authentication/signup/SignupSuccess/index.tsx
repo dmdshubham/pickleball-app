@@ -42,9 +42,7 @@ const SignupSuccess = () => {
 
     }
   };
-  const navigateToStep1 = () => {
-    navigation.navigate(PERSONAL_INFO);
-  };
+  const navigateToStep1 = () => navigation.navigate(PERSONAL_INFO);
 
   const renderModalView = () => (
     <>
