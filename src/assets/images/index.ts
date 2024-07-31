@@ -39,9 +39,9 @@ import CloseYellow from './closeYellow';
 import PickleballYellow from './pickleballYellow';
 import RightArrow from './rightArrow';
 import LocationWhite from './locationWhite';
-import Bat_ball from './bat_ball';
-import Bell_icon from './bell_icon';
-import Cross_black_bg from './cross_black_bg';
+import BatBall from './bat_ball';
+import BellIcon from './bell_icon';
+import CrossBlackBg from './cross_black_bg';
 import RightAngleIcon from './rightAngle_icon';
 import DefaultUserImg from './defaultUserImg';
 
@@ -85,9 +85,9 @@ export {
   PickleballYellow,
   RightArrow,
   LocationWhite,
-  Bat_ball,
-  Bell_icon,
-  Cross_black_bg,
+  BatBall,
+  BellIcon,
+  CrossBlackBg,
   RightAngleIcon,
   DefaultUserImg
 };

@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Svg, { G, Path } from 'react-native-svg';
 
-function Bat_ball(props) {
+function BatBall(props) {
   return (
     <Svg
       width="23"
@@ -118,4 +118,4 @@ function Bat_ball(props) {
   );
 }
 
-export default Bat_ball;
+export default BatBall;

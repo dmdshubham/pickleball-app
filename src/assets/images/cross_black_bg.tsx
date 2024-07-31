@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Svg, { ClipPath, G, Path, Defs, Rect } from 'react-native-svg';
 
-function Cross_black_bg(props) {
+function CrossBlackBg(props) {
   return (
     <Svg
       width="12"
@@ -31,4 +31,4 @@ function Cross_black_bg(props) {
   );
 }
 
-export default Cross_black_bg;
+export default CrossBlackBg;

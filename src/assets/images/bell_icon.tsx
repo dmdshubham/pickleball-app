@@ -1,7 +1,7 @@
 import * as React from 'react';
 import Svg, { G, Path } from 'react-native-svg';
 
-function Bell_icon(props) {
+function BellIcon(props) {
   return (
     <Svg
       width="20"
@@ -21,4 +21,4 @@ function Bell_icon(props) {
   );
 }
 
-export default Bell_icon;
+export default BellIcon;

@@ -2,9 +2,9 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import {
-  Bell_icon,
-  Bat_ball,
-  Cross_black_bg,
+  BellIcon,
+  BatBall,
+  CrossBlackBg,
   RightAngleIcon,
   DefaultUserImg,
 } from '@assets/images';
@@ -23,7 +23,7 @@ const TopBar = ({ title, statusPress, bellIconPress, availabilityText }: props) 
     <View>
       <View style={styles.container}>
         <View style={styles.leftIconImg}>
-          <Bat_ball />
+          <BatBall />
         </View>
         <View style={styles.centerView}>
           <Text
@@ -32,7 +32,7 @@ const TopBar = ({ title, statusPress, bellIconPress, availabilityText }: props) 
             content={title}
           />
           <TouchableOpacity onPress={statusPress} style={styles.availabilityView}>
-            <Cross_black_bg />
+            <CrossBlackBg />
             <Text
               content={availabilityText}
               fontFamily={Fonts.sfProRegular}
@@ -43,7 +43,7 @@ const TopBar = ({ title, statusPress, bellIconPress, availabilityText }: props) 
           </TouchableOpacity>
         </View>
         <TouchableOpacity style={styles.bellIconView} onPress={bellIconPress}>
-          <Bell_icon />
+          <BellIcon />
         </TouchableOpacity>
         <View style={styles.userImgView}>
           <DefaultUserImg />
