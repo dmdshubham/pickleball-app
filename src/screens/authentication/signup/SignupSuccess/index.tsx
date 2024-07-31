@@ -9,38 +9,25 @@ import { allowLocationAccess, openPickleballWebsite, requestPermission } from '.
 import { Buttons, Labels } from '../../../../constants/labels';
 import TextWrapper from '../../../../components/TextWrapper';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { STEP_ONE } from '../../../../constants/screens';
+import { PERSONAL_INFO } from '../../../../constants/screens';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
 import { Links } from '@constants/links';
 
 const SignupSuccess = () => {
-  const [isLocationPermissionGranted,setLocationPermissionGranted] = useState('no');
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
 
   const navigation = useNavigation<NavigationProp>();
 
-  useEffect(() => {
-    permission();
-  },[]);
-
-  const permission = async () => {
-    const isLocationPermission = await requestPermission();
-    setLocationPermissionGranted(isLocationPermission);
-  };
-
   const setMyProfile = async() => {
-    if(await permission() === 'no') {
+    const isLocationPermission = await requestPermission();
+    if(isLocationPermission === 'no') {
       navigateToStep1();
-    } else if(!isLocationPermissionGranted) {
-      setVisibleLocationView(true); 
+    } else if(!isLocationPermission) {
+      setVisibleLocationView(true);
     } else {
       navigateToStep1();
     }
-  };
-
-  const navigateToStep1 = () => {
-    navigation.navigate(STEP_ONE);
   };
 
   const handleMayBeLater = () => {
@@ -51,8 +38,10 @@ const SignupSuccess = () => {
   const handleAllow = async() => {
     if(allowLocationAccess()) {
       setVisibleLocationView(false);
+      navigateToStep1();
     }
   };
+  const navigateToStep1 = () => navigation.navigate(PERSONAL_INFO);
 
   const renderModalView = () => (
     <>
