@@ -6,6 +6,7 @@ import NearbyTab from './NearbyTab';
 import { styles } from './styles';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
+import TopBar from '@components/TopBar';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.Nearby);
@@ -15,6 +16,7 @@ const HomeFeed = () => {
 
   return (
     <View style={styles.container}>
+      <TopBar title={'Camilla'} availabilityText={'Not Available'}/>
       <View style={styles.headerStyle}>
         <TabHeader
           selectedTitle={tabName}

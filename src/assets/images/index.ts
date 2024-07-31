@@ -39,6 +39,11 @@ import CloseYellow from './closeYellow';
 import PickleballYellow from './pickleballYellow';
 import RightArrow from './rightArrow';
 import LocationWhite from './locationWhite';
+import BatBall from './bat_ball';
+import BellIcon from './bell_icon';
+import CrossBlackBg from './cross_black_bg';
+import RightAngleIcon from './rightAngle_icon';
+import DefaultUserImg from './defaultUserImg';
 
 export {
   ProfileEdit,
@@ -79,7 +84,12 @@ export {
   CloseYellow,
   PickleballYellow,
   RightArrow,
-  LocationWhite
+  LocationWhite,
+  BatBall,
+  BellIcon,
+  CrossBlackBg,
+  RightAngleIcon,
+  DefaultUserImg
 };
 
 export const BG_IMAGE = require('./bgimg.png');
