@@ -42,11 +42,11 @@
 		18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = pbgo_app/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-pbgo_app-pbgo_appTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-pbgo_app-pbgo_appTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1DAA16BC2C51BDBD0094A635 /* pbgo_app-Dev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Dev.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		1DAA16BD2C51BDBD0094A635 /* pbgo_app Dev-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "pbgo_app Dev-Info.plist"; path = "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app Dev-Info.plist"; sourceTree = "<absolute>"; };
 		1DAA16D02C51BF260094A635 /* pbgo_app-Stage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Stage.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		1DAA16D12C51BF260094A635 /* pbgo_app Stage-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "pbgo_app Stage-Info.plist"; path = "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app Stage-Info.plist"; sourceTree = "<absolute>"; };
 		251EFC07611F06EE8786494E /* Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-pbgo_app.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app/Pods-pbgo_app.debug.xcconfig"; sourceTree = "<group>"; };
+		3EC33C7B2C5B89290036A045 /* pbgo_app Dev-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "pbgo_app Dev-Info.plist"; sourceTree = "<group>"; };
+		3EC33C7C2C5B89290036A045 /* pbgo_app Stage-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "pbgo_app Stage-Info.plist"; sourceTree = "<group>"; };
 		54A2AFB02821D402C8908105 /* Pods-pbgo_app-pbgo_app-Dev.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_app-Dev.release.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev.release.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-pbgo_app.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app.release.xcconfig"; path = "Target Support Files/Pods-pbgo_app/Pods-pbgo_app.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-pbgo_app-pbgo_appTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_appTests.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_appTests/Pods-pbgo_app-pbgo_appTests.debug.xcconfig"; sourceTree = "<group>"; };
@@ -150,8 +150,8 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
-				1DAA16BD2C51BDBD0094A635 /* pbgo_app Dev-Info.plist */,
-				1DAA16D12C51BF260094A635 /* pbgo_app Stage-Info.plist */,
+				3EC33C7B2C5B89290036A045 /* pbgo_app Dev-Info.plist */,
+				3EC33C7C2C5B89290036A045 /* pbgo_app Stage-Info.plist */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";

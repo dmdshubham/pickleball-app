@@ -2,10 +2,10 @@ import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import * as screens from '../constants/screens';
 import Login from '../screens/Authentication/Login/LoginEmail';
-import SignupEmail from '../screens/Authentication/SignUp/SignupEmail';
-import SignupPassword from '../screens/Authentication/SignUp/SignupPassword';
-import SignupAccountExist from '../screens/Authentication/SignUp/SignupAccountExist';
-import SignupSuccess from '../screens/Authentication/SignUp/SignupSuccess';
+import SignupEmail from '../screens/Authentication/Signup/SignupEmail';
+import SignupPassword from '../screens/Authentication/Signup/SignupPassword';
+import SignupAccountExist from '../screens/Authentication/Signup/SignupAccountExist';
+import SignupSuccess from '../screens/Authentication/Signup/SignupSuccess';
 import LoginWithPassword from '../screens/Authentication/Login/LoginWithPassword';
 import LoginSuccess from '../screens/Authentication/Login/LoginSuccess';
 import LoginWelcome from '../screens/Authentication/Login/LoginWelcome';
@@ -18,6 +18,7 @@ import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
 import PersonalInfo from '@screens/profile/PersonalInfo';
+import SetStatus from '@screens/SetStatus';
 
 const AuthStack = createStackNavigator();
 
@@ -41,6 +42,8 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.PROFILE_RATING} component={ProfileRating} />
       <AuthStack.Screen name={screens.PROFILE_AVAILABILITY} component={ProfileAvailability} />
       <AuthStack.Screen name={screens.PROFILE_RATING_NAVIGATION} component={ProfileRatingNavigator} />
+      <AuthStack.Screen name={screens.SET_STATUS} component={SetStatus} />
+
     </AuthStack.Navigator>
   );
 };

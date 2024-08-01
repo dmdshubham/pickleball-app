@@ -23,4 +23,5 @@ export const PROFILE_RATING = 'ProfileRating';
 export const PROFILE_AVAILABILITY = 'ProfileAvailability';
 export const DUPR_CONNECTION = 'DuprConnection';
 export const PROFILE_RATING_NAVIGATION = 'ProfileRatingNavigation';
+export const SET_STATUS = 'SetStatus';
 
