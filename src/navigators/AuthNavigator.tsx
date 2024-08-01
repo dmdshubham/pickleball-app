@@ -2,10 +2,6 @@ import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import * as screens from '../constants/screens';
 import Login from '../screens/Authentication/Login/LoginEmail';
-import SignupEmail from '../screens/Authentication/Signup/SignupEmail';
-import SignupPassword from '../screens/Authentication/Signup/SignupPassword';
-import SignupAccountExist from '../screens/Authentication/Signup/SignupAccountExist';
-import SignupSuccess from '../screens/Authentication/Signup/SignupSuccess';
 import LoginWithPassword from '../screens/Authentication/Login/LoginWithPassword';
 import LoginSuccess from '../screens/Authentication/Login/LoginSuccess';
 import LoginWelcome from '../screens/Authentication/Login/LoginWelcome';
@@ -19,6 +15,10 @@ import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
 import PersonalInfo from '@screens/profile/PersonalInfo';
 import SetStatus from '@screens/SetStatus';
+import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
+import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
+import SignupAccountExist from '@screens/Authentication/Signup/SignupAccountExist';
+import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
 
 const AuthStack = createStackNavigator();
 
