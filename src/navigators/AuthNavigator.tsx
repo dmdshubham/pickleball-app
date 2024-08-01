@@ -43,7 +43,6 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.PROFILE_AVAILABILITY} component={ProfileAvailability} />
       <AuthStack.Screen name={screens.PROFILE_RATING_NAVIGATION} component={ProfileRatingNavigator} />
       <AuthStack.Screen name={screens.SET_STATUS} component={SetStatus} />
-
     </AuthStack.Navigator>
   );
 };

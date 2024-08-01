@@ -201,11 +201,11 @@ export const Labels = {
     End_Time: 'End time',
   },
   setStatus: {
-    setYourStatus: 'Set your Status',
-    setStatus: 'setStatus',
-    notAvailable: 'Not available',
+    Set_Your_Status: 'Set your Status',
+    Set_Status: 'setStatus',
+    Not_Available: 'Not available',
     available: 'Available',
     playing: 'Playing',
-    youNotLooking: 'You’re not looking to play right now.'
+    You_Not_Looking: 'You’re not looking to play right now.'
   }
 };

@@ -29,7 +29,7 @@ const TabHeader = ({
         onPress={() => tabItemPress(item)}
         style={[
           styles.topTabItemStyle,
-          screenName === Labels.setStatus.setStatus
+          screenName === Labels.setStatus.Set_Status
             ? selectedTitle === item
               ? styles.selectedPurpleBg
               : styles.selectedBlackBg
@@ -40,7 +40,7 @@ const TabHeader = ({
             selectedTitle === item
               ? globalStyles.topTabText
               : globalStyles.topDisableTabText,
-            screenName === Labels.setStatus.setStatus
+            screenName === Labels.setStatus.Set_Status
               ? selectedTitle === item
                 ? styles.topTabText
                 : styles.topDisableTabText
@@ -48,12 +48,12 @@ const TabHeader = ({
           ]}
           content={item}
         />
-        {screenName !== Labels.setStatus.setStatus ? (
+        {screenName !== Labels.setStatus.Set_Status ? (
           <View
             style={[
               { height: selectedTitle === item ? 3 : 0 },
               styles.titleViewStyle,
-            ]}></View>
+            ]} />
         ) : null}
       </TouchableOpacity>
     );
@@ -66,7 +66,7 @@ const TabHeader = ({
         horizontal
         renderItem={({ item, index }) =>
           renderTabItems(item, index)
-        }></FlatList>
+        } />
     </View>
   );
 };

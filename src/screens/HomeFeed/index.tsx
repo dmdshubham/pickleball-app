@@ -22,7 +22,11 @@ const HomeFeed = () => {
 
   return (
     <View style={styles.container}>
-      <TopBar title={'Camilla'} statusPress={()=>navigation.navigate(SET_STATUS)} availabilityText={Labels.setStatus.notAvailable}/>
+      <TopBar
+        title={'Camilla'}
+        statusPress={() => navigation.navigate(SET_STATUS)}
+        availabilityText={Labels.setStatus.Not_Available}
+      />
       <View style={styles.headerStyle}>
         <TabHeader
           selectedTitle={tabName}

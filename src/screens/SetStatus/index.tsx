@@ -15,7 +15,7 @@ import Button from '@components/Button';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 
 const SetStatus = () => {
-  const [tabName, setTab] = useState(Labels.setStatus.notAvailable);
+  const [tabName, setTab] = useState(Labels.setStatus.Not_Available);
   const navigation = useNavigation<NavigationProp>();
 
   const tabItemPress = (itemName: string) => {
@@ -25,7 +25,7 @@ const SetStatus = () => {
   const notAvailableView = () => {
     return (
       <Text
-        content={Labels.setStatus.youNotLooking}
+        content={Labels.setStatus.You_Not_Looking}
         fontFamily={Fonts.workSansRegular}
         fontSize={FontSizes.fontMedium1}
         style={styles.youNotLooking}
@@ -57,7 +57,7 @@ const SetStatus = () => {
   return (
     <View style={styles.container}>
       <Text
-        content={Labels.setStatus.setYourStatus}
+        content={Labels.setStatus.Set_Your_Status}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontLarge4}
         style={styles.setLoc}
@@ -65,14 +65,14 @@ const SetStatus = () => {
       <TabHeader
         selectedTitle={tabName}
         tabSelectedItem={tabItemPress}
-        screenName={Labels.setStatus.setStatus}
+        screenName={Labels.setStatus.Set_Status}
         tabHeaders={[
-          Labels.setStatus.notAvailable,
+          Labels.setStatus.Not_Available,
           Labels.setStatus.available,
           Labels.setStatus.playing,
-        ]}></TabHeader>
+        ]} />
 
-      {tabName === Labels.setStatus.notAvailable ? notAvailableView() : null}
+      {tabName === Labels.setStatus.Not_Available ? notAvailableView() : null}
       {bottomButtonsView()}
     </View>
   );
