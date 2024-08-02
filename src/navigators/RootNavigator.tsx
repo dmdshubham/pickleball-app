@@ -1,21 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
+import { useConnection } from '@sendbird/uikit-react-native';
 
 const RootStack = createStackNavigator();
 
 const RootNavigator = () => {
   const [user, setUser] = useState(null);
-  //   useEffect(() => {
-  //     const checkLoginState = async () => {
-  //       const userToken = await AsyncStorage.getItem('userToken');
-  //       setUser(userToken);
-  //     };
-  //     checkLoginState();
-  //   }, []);
+  const { connect } = useConnection();
+  // TODO: connect to sendbird User and fetch the data from API
+  useEffect(() => {
+    const connectSendbird =  () => {
+      connect('userName', { nickname: '', accessToken: '' })
+        .then((user) => {
+          setUser(user);
+        })
+        .catch((_err) => {
+          console.log('Error::', _err);
+        });
+    };
+    connectSendbird();
+  }, []);
+
   return (
     <NavigationContainer>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>

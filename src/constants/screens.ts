@@ -23,4 +23,8 @@ export const PROFILE_RATING = 'ProfileRating';
 export const PROFILE_AVAILABILITY = 'ProfileAvailability';
 export const DUPR_CONNECTION = 'DuprConnection';
 export const PROFILE_RATING_NAVIGATION = 'ProfileRatingNavigation';
+export const GROUP_CHANNEL_LIST = 'GroupChannelList';
+export const GROUP_CHANNEL_CREATE = 'GroupChannelCreate';
+export const GROUP_CHANNEL = 'GroupChannel';
+export const GROUP_CHANNEL_SETTINGS = 'GroupChannelSettings';
 
