@@ -93,3 +93,8 @@ pnpm-lock.yaml
 .npmrc
 
 firebaseConfig.js
+
+.env
+.env.dev
+.env.prod
+.env.stage
