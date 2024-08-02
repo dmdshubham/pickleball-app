@@ -7,6 +7,7 @@ import GameFeed from '../screens/ExplorerFeed/GameFeed';
 import {  CalendarImg, MapBottomImg, HomeBottomImg, Map, MessageImg, PlusBottom } from '../assets/images';
 import { Color } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
+import { ChatScreensStack } from './ChatScreensStack';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => (
@@ -51,7 +52,7 @@ const TabNavigator = () => (
       tabBarLabel: '',
     }}></Tab.Screen>
 
-    <Tab.Screen name={MESSAGE_FEED} component={GameFeed} options={{
+    <Tab.Screen name={MESSAGE_FEED} component={ChatScreensStack} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.dotViewStyle}>
           <MessageImg style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]} />
