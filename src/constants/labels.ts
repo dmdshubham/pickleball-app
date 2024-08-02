@@ -202,7 +202,6 @@ export const Labels = {
   },
   setStatus: {
     Set_Your_Status: 'Set your Status',
-    Set_Status: 'setStatus',
     Not_Available: 'Not available',
     available: 'Available',
     playing: 'Playing',
