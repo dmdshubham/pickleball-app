@@ -13,6 +13,7 @@ import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
 import Button from '@components/Button';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
+import SetStatusAvailable from './SetStatusAvailable';
 
 const SetStatus = () => {
   const [tabName, setTab] = useState(Labels.setStatus.Not_Available);
@@ -70,9 +71,14 @@ const SetStatus = () => {
           Labels.setStatus.Not_Available,
           Labels.setStatus.available,
           Labels.setStatus.playing,
-        ]} />
+        ]}
+      />
 
-      {tabName === Labels.setStatus.Not_Available ? notAvailableView() : null}
+      {tabName === Labels.setStatus.Not_Available ? (
+        notAvailableView()
+      ) : (
+        <SetStatusAvailable />
+      )}
       {bottomButtonsView()}
     </View>
   );
