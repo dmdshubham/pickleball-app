@@ -4,6 +4,7 @@ import TextWrapper from '../TextWrapper';
 import globalStyles from '../../styles/globalStyles';
 import { styles } from './style';
 import { Labels } from '@constants/labels';
+import { SET_STATUS } from '@constants/screens';
 
 interface TabHeaderPorps {
   selectedTitle?: string;
@@ -29,7 +30,7 @@ const TabHeader = ({
         onPress={() => tabItemPress(item)}
         style={[
           styles.topTabItemStyle,
-          screenName === Labels.setStatus.Set_Status
+          screenName === SET_STATUS
             ? selectedTitle === item
               ? styles.selectedPurpleBg
               : styles.selectedBlackBg
@@ -40,7 +41,7 @@ const TabHeader = ({
             selectedTitle === item
               ? globalStyles.topTabText
               : globalStyles.topDisableTabText,
-            screenName === Labels.setStatus.Set_Status
+            screenName === SET_STATUS
               ? selectedTitle === item
                 ? styles.topTabText
                 : styles.topDisableTabText
@@ -48,7 +49,7 @@ const TabHeader = ({
           ]}
           content={item}
         />
-        {screenName !== Labels.setStatus.Set_Status ? (
+        {screenName !== SET_STATUS ? (
           <View
             style={[
               { height: selectedTitle === item ? 3 : 0 },
