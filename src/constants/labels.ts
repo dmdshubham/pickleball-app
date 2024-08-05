@@ -205,6 +205,10 @@ export const Labels = {
     Not_Available: 'Not available',
     available: 'Available',
     playing: 'Playing',
-    You_Not_Looking: 'You’re not looking to play right now.'
+    You_Not_Looking: 'You’re not looking to play right now.',
+    Let_Others_Know: 'Let others know when you’re available to play by selecting courts & times.',
+    Select_Courts: 'Select Courts',
+    Open_To_Explore: 'Open to explore new courts',
+    Select_Time: 'Select Time'
   }
 };
