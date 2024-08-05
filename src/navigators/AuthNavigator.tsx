@@ -14,6 +14,7 @@ import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
 import PersonalInfo from '@screens/profile/PersonalInfo';
+import SetStatus from '@screens/SetStatus';
 import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import SignupAccountExist from '@screens/Authentication/Signup/SignupAccountExist';
@@ -41,6 +42,7 @@ const AuthNavigator = () => {
       <AuthStack.Screen name={screens.PROFILE_RATING} component={ProfileRating} />
       <AuthStack.Screen name={screens.PROFILE_AVAILABILITY} component={ProfileAvailability} />
       <AuthStack.Screen name={screens.PROFILE_RATING_NAVIGATION} component={ProfileRatingNavigator} />
+      <AuthStack.Screen name={screens.SET_STATUS} component={SetStatus} />
     </AuthStack.Navigator>
   );
 };

@@ -200,4 +200,11 @@ export const Labels = {
     Start_Time: 'Start time',
     End_Time: 'End time',
   },
+  setStatus: {
+    Set_Your_Status: 'Set your Status',
+    Not_Available: 'Not available',
+    available: 'Available',
+    playing: 'Playing',
+    You_Not_Looking: 'You’re not looking to play right now.'
+  }
 };
