@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   },
   setLoc: {
     marginTop: Dimension.xxxLarge1,
-    marginBottom: Spacing.large2,
+    marginBottom: Spacing.small4,
   },
   topTabItemStyle: {
     marginRight: Spacing.medium1,

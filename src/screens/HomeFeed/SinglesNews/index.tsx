@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
-import { DummyData } from '../../../data/SinglesNewsDummyList';
+import { SinglesNewsDummyList } from '../../../data/DummyDataList';
 import SinglesDoublesNewsCard from '@components/SinglesDoublesNewsCard';
 import NewsVideoView from '../NewsVideoView';
 import { ListItemProps } from '@components/SinglesDoublesNewsCard/types';
 
 const SinglesNews = () => {
-  const [listData, setListData] = useState(DummyData);
+  const [listData, setListData] = useState(SinglesNewsDummyList);
 
   const renderNewsList = (item) => {
     return (

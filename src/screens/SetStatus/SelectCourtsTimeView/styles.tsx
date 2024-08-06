@@ -1,0 +1,85 @@
+import { StyleSheet } from 'react-native';
+import {
+  Spacing,
+  Color,
+  Dimension,
+  BorderWidth,
+  BorderRadius,
+  FlexDirection,
+  Alignment,
+} from '@constants/common';
+
+export const styles = StyleSheet.create({
+  container: {
+    backgroundColor: Color.black,
+    flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.small3,
+  },
+  setLoc: {
+    marginTop: Dimension.xxSmall3,
+    marginBottom: Spacing.large2,
+  },
+  selectCourtsView:{
+    flexDirection: FlexDirection.row,
+    paddingBottom: Spacing.medium1,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+  },
+  plusIconView:{
+    height: Dimension.xSmall3,
+    width: Dimension.xSmall3,
+    backgroundColor: Color.arcticLime,
+    borderRadius: BorderRadius.medium4,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center
+  },
+  horizontalLine:{
+    height: Dimension.xxxxSmall2,
+    backgroundColor: Color.lightGrey,
+    marginBottom: Spacing.medium4
+  },
+  toggleView:{
+    height: Dimension.xxSmall3,
+    width: Dimension.xSmall4,
+    backgroundColor: Color.lightGrey,
+    borderRadius: BorderRadius.medium2,
+    justifyContent: Alignment.center,
+    paddingHorizontal: Spacing.small1
+  },
+  courtListViewItem:{
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    padding: Spacing.small3,
+    paddingLeft: Spacing.medium4,
+    paddingRight: Spacing.medium1,
+  },
+  courtListFirstItem:{
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    padding: Spacing.small4,
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium4,
+    paddingLeft: Spacing.medium4,
+    paddingRight: Spacing.medium1,
+    alignItems: Alignment.center,
+  },
+  checkButton:{
+    height: Dimension.xxSmall3,
+    width: Dimension.xxSmall3,
+    borderColor: Color.lightGrey,
+    borderRadius: BorderRadius.medium1,
+    borderWidth: BorderWidth.small1
+  },
+  flatlistStyle:{
+    gap: Spacing.small4,
+  },
+  listFirstItemView:{
+    flexDirection: FlexDirection.row, 
+    alignItems: Alignment.center
+  },
+  viewText: {
+    color: Color.arcticLime, 
+    marginLeft: Spacing.small4, 
+    lineHeight: Spacing.xLarge2,
+  },
+});

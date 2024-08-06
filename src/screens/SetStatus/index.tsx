@@ -11,6 +11,7 @@ import { styles } from './styles';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { SET_STATUS } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
+import SetStatusAvailable from './SetStatusAvailable';
 
 const SetStatus = () => {
   const [tabName, setTab] = useState(Labels.setStatus.Not_Available);
@@ -48,7 +49,11 @@ const SetStatus = () => {
         ]}
       />
 
-      {tabName === Labels.setStatus.Not_Available ? notAvailableView() : null}
+      {tabName === Labels.setStatus.Not_Available ? (
+        notAvailableView()
+      ) : (
+        <SetStatusAvailable />
+      )}
 
       <OnboardingFooter
         backTitle={Buttons.CANCEL}

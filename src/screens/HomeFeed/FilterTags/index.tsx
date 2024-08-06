@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import ListItem from './ListItem/ListItem';
-import { DummyData } from '../../../data/FilterDummyList';
+import { FilterDummyList } from '../../../data/DummyDataList';
 import { ListItemProps } from './Types/types';
 
 const FilterTags = () => {
-  const [listData, setListData] = useState(DummyData);
+  const [listData, setListData] = useState(FilterDummyList);
 
   return (
     <View style={styles.container}>
