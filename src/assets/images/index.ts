@@ -91,7 +91,7 @@ export {
   CrossBlackBg,
   RightAngleIcon,
   DefaultUserImg,
-  BlackToggle
+  BlackToggle,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
