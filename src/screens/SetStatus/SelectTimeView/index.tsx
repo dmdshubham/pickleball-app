@@ -20,7 +20,13 @@ const SelectTimeView = () => {
         viewButtonClick={() => setShowTimeList(true)}
         radioButtonClick={() => { }}
       />
-      {showTimeList ? <ModalForCourtAndTimeList listData={timeList} heading={Labels.setStatus.Available_Times}  handleClose={() => setShowTimeList(false)} /> : null}
+      {showTimeList ?
+        <ModalForCourtAndTimeList
+          listData={timeList}
+          heading={Labels.setStatus.Available_Times}
+          handleClose={() => setShowTimeList(false)}
+        />
+        : null}
     </View>
   );
 };

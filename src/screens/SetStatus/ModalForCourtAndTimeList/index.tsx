@@ -8,7 +8,11 @@ import { CourtAndTimeListProps, ListItemProps } from './Types/types';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons } from '@constants/labels';
 
-const ModalForCourtAndTimeList = ({ handleClose, heading, listData }: CourtAndTimeListProps) => {
+const ModalForCourtAndTimeList = ({
+  handleClose,
+  heading,
+  listData 
+}: CourtAndTimeListProps) => {
 
   return (
     <ModalView>

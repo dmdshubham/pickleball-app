@@ -19,7 +19,13 @@ const SelectCourtsView = () => {
         viewButtonClick={() => setShowFavouriteCourts(true)}
         radioButtonClick={() => { }}
       />
-      {showFavouriteCourts ? <ModalForCourtAndTimeList listData={courtsList} heading={Labels.setStatus.Fav_Courts} handleClose={() => setShowFavouriteCourts(false)} /> : null}
+      {showFavouriteCourts ?
+        <ModalForCourtAndTimeList
+          listData={courtsList}
+          heading={Labels.setStatus.Fav_Courts}
+          handleClose={() => setShowFavouriteCourts(false)}
+        />
+        : null}
     </View>
   );
 };
