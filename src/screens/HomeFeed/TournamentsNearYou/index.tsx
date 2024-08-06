@@ -6,13 +6,13 @@ import Text from '@components/Text';
 import { FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
-import { DummyData } from '../../../data/NearbyDummyList';
+import { NearbyDummyList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
 import { closeButtonProps, ListItemProps } from './Types/types';
 
 const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
-  const [listData, setListData] = useState(DummyData);
+  const [listData, setListData] = useState(NearbyDummyList);
 
   return (
     <ModalView>

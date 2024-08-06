@@ -5,13 +5,13 @@ import { Location_marker } from '@assets/images';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { Color, ButtonRole } from '@constants/common';
-import { DummyData } from '../../../data/NearbyDummyList';
+import { NearbyDummyList } from '../../../data/DummyDataList';
 import Text from '@components/Text';
 import { Spacing, FontSizes, Fonts } from '@constants/common';
 import { ItemProps, ListItemProps } from './Types/types';
 
 const NearbyHorizontalList = () => {
-  const [listData, setListData] = useState(DummyData);
+  const [listData, setListData] = useState(NearbyDummyList);
 
   const renderListItems = (item: ItemProps) => {
     return (

@@ -6,11 +6,11 @@ import { TouchableOpacity, View, FlatList } from 'react-native';
 import { Labels } from '@constants/labels';
 import { styles } from './styles';
 import { PlusBlack } from '@assets/images';
-import { DummyData } from '../../../data/AvailableTimeSetStatus';
+import { AvailableTimeSetStatus } from '../../../data/DummyDataList';
 import { ListItemProps } from './Types/types';
 
 const SelectTimeView = () => {
-  const [timeList, setTimeList] = useState(DummyData);
+  const [timeList, setTimeList] = useState(AvailableTimeSetStatus);
 
   const selectTimeView = () => {
     return (

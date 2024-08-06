@@ -6,11 +6,11 @@ import { TouchableOpacity, View, FlatList } from 'react-native';
 import { Labels } from '@constants/labels';
 import { styles } from './styles';
 import { PlusBlack, BlackToggle } from '@assets/images';
-import { DummyData } from '../../../data/CourtsListSetStatus';
+import { CourtsListSetStatus } from '../../../data/DummyDataList';
 import { ListItemProps } from './Types/types';
 
 const SelectCourtsView = () => {
-  const [courtsList, setCourtsList] = useState(DummyData);
+  const [courtsList, setCourtsList] = useState(CourtsListSetStatus);
 
   const selectCourtsView = () => {
     return (
