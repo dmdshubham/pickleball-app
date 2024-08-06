@@ -9,18 +9,17 @@ const SelectCourtsView = () => {
   const [courtsList, setCourtsList] = useState(CourtsListSetStatus);
   const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
 
-
   return (
     <View>
       <SelectCourtsTimeView
         heading={Labels.setStatus.Select_Courts}
         listData={courtsList}
-        plusButtonClick={() => {setShowFavouriteCourts(true)}}
+        plusButtonClick={() => { }}
         toggleButtonClick={() => { }}
-        viewButtonClick={() => { }}
+        viewButtonClick={() => setShowFavouriteCourts(true)}
         radioButtonClick={() => { }}
       />
-      <FavouriteCourts />
+      {showFavouriteCourts ? <FavouriteCourts handleClose={() => setShowFavouriteCourts(false)} /> : null}
     </View>
   );
 };

@@ -18,7 +18,7 @@ const SelectCourtsTimeView = ({ listData, plusButtonClick, toggleButtonClick, vi
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium5}
           />
-          <TouchableOpacity style={styles.plusIconView} onPress={() => plusButtonClick} >
+          <TouchableOpacity style={styles.plusIconView} onPress={plusButtonClick} >
             <PlusBlack />
           </TouchableOpacity>
         </View>
@@ -73,7 +73,7 @@ const SelectCourtsTimeView = ({ listData, plusButtonClick, toggleButtonClick, vi
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontMedium1}
               />
-              <TouchableOpacity onPress={() => viewButtonClick}>
+              <TouchableOpacity onPress={viewButtonClick}>
                 <Text
                   content={Labels.homeFeed.View}
                   fontFamily={Fonts.workSansMedium}
@@ -91,7 +91,7 @@ const SelectCourtsTimeView = ({ listData, plusButtonClick, toggleButtonClick, vi
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
             />
-            <TouchableOpacity onPress={() => radioButtonClick} style={styles.checkButton} />
+            <TouchableOpacity onPress={radioButtonClick} style={styles.checkButton} />
           </View>
         }
       </View>

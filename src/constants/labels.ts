@@ -28,6 +28,7 @@ export const Buttons = {
   REGISTER_NOW: 'Register Now',
   ADD_COURT: 'Add a court',
   SAVE: 'Save',
+  EDIT: 'Edit'
 };
 
 export const Placeholders = {
@@ -209,6 +210,7 @@ export const Labels = {
     Let_Others_Know: 'Let others know when you’re available to play by selecting courts & times.',
     Select_Courts: 'Select Courts',
     Open_To_Explore: 'Open to explore new courts',
-    Select_Time: 'Select Time'
+    Select_Time: 'Select Time',
+    Fav_Courts: 'Favourite Courts'
   }
 };
