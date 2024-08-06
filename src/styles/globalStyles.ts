@@ -96,13 +96,13 @@ const globalStyles = StyleSheet.create({
   },
   topTabText: {
     color: Color.white,
-    fontSize: FontSizes.fontMedium1,
+    fontSize: FontSizes.fontLarge2,
     lineHeight: Spacing.xLarge3,
     fontFamily: Fonts.workSansMedium
   },
   topDisableTabText: {
-    color: Color.white,
-    fontSize: FontSizes.fontMedium1,
+    color: Color.aquaMarine1,
+    fontSize: FontSizes.fontLarge2,
     lineHeight: Spacing.xLarge3,
     fontFamily: Fonts.workSansMedium
   },
