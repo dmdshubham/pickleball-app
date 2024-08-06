@@ -1,14 +1,12 @@
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
-import { ScrollView, View } from 'react-native';
+import { ScrollView } from 'react-native';
 import { Labels } from '@constants/labels';
 import { styles } from './styles';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
 import SelectCourtsView from '../SelectCourtsView';
 import SelectTimeView from '../SelectTimeView';
 
 const SetStatusAvailable = () => {
-  const navigation = useNavigation<NavigationProp>();
 
   return (
     <ScrollView style={styles.container}>
