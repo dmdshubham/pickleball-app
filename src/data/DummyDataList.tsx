@@ -24,6 +24,20 @@ export const AvailableTimeSetStatus = [{
   isChecked: false
 }];
 
+export const AvailableTimeSetStatusList = [{
+  name: 'MON 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+{
+  name: 'THU 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+{
+  name: 'THU 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+];
+
 export const DealsDummyList = [{
   visit: 'Visit 5 times',
   discount: 'Get $5 off',
