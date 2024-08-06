@@ -1,18 +1,18 @@
-import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
-import { GamesNearList } from '../../../data/DummyDataList';
 import ListItem from './ListItem';
-import { Labels } from '@constants/labels';
-import { closeButtonProps, ListItemProps } from './Types/types';
+import { CourtAndTimeListProps, ListItemProps } from './Types/types';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons } from '@constants/labels';
 
-const FavouriteCourts = ({ handleClose }: closeButtonProps) => {
-  const [listData, setListData] = useState(GamesNearList);
+const ModalForCourtAndTimeList = ({
+  handleClose,
+  heading,
+  listData 
+}: CourtAndTimeListProps) => {
 
   return (
     <ModalView>
@@ -20,7 +20,7 @@ const FavouriteCourts = ({ handleClose }: closeButtonProps) => {
         <View style={styles.modalView}>
           <View style={styles.textView}>
             <Text
-              content={Labels.setStatus.Fav_Courts}
+              content={heading}
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontLarge4}
             />
@@ -30,7 +30,7 @@ const FavouriteCourts = ({ handleClose }: closeButtonProps) => {
               keyExtractor={(item, index) => index.toString()}
               contentContainerStyle={styles.flatlistStyle}
               style={styles.listMainStyle}
-              renderItem={({ item }: ListItemProps) => <ListItem item={item} />} />
+              renderItem={({ item }: ListItemProps) => <ListItem item={item} screen={heading} />} />
           </View>
           <OnboardingFooter
             backTitle={Buttons.BACK}
@@ -43,4 +43,4 @@ const FavouriteCourts = ({ handleClose }: closeButtonProps) => {
     </ModalView>
   );
 };
-export default FavouriteCourts;
+export default ModalForCourtAndTimeList;

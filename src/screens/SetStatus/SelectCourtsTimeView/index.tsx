@@ -6,7 +6,14 @@ import { styles } from './styles';
 import { PlusBlack, BlackToggle } from '@assets/images';
 import { ListItemProps, SelectCourtsTimeProps } from './Types/types.ts';
 
-const SelectCourtsTimeView = ({ listData, plusButtonClick, toggleButtonClick, viewButtonClick, radioButtonClick, heading }: SelectCourtsTimeProps) => {
+const SelectCourtsTimeView = ({ 
+  listData, 
+  plusButtonClick, 
+  toggleButtonClick, 
+  viewButtonClick, 
+  radioButtonClick, 
+  heading 
+}: SelectCourtsTimeProps) => {
 
   // ------ Heading View ------ //
   const selectCourtsView = () => {

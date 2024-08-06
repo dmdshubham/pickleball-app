@@ -24,6 +24,33 @@ export const AvailableTimeSetStatus = [{
   isChecked: false
 }];
 
+export const FavCourtsList = [{
+  name: 'Windward Lake Club',
+  isChecked: false
+},
+{
+  name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+  isChecked: false
+},
+{
+  name: 'Eureka Valley Rec Center',
+  isChecked: false
+}];
+
+export const AvailableTimeList = [{
+  name: 'MON 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+{
+  name: 'THU 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+{
+  name: 'THU 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+];
+
 export const DealsDummyList = [{
   visit: 'Visit 5 times',
   discount: 'Get $5 off',
