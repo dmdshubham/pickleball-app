@@ -8,7 +8,7 @@ import ModalForCourtAndTimeList from '../ModalForCourtAndTimeList';
 
 const SelectTimeView = () => {
   const [timeList, setTimeList] = useState(AvailableTimeList);
-  const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
+  const [showTimeList, setShowTimeList] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -17,10 +17,10 @@ const SelectTimeView = () => {
         listData={timeList}
         plusButtonClick={() => { }}
         toggleButtonClick={() => { }}
-        viewButtonClick={() => setShowFavouriteCourts(true)}
+        viewButtonClick={() => setShowTimeList(true)}
         radioButtonClick={() => { }}
       />
-      {showFavouriteCourts ? <ModalForCourtAndTimeList listData={timeList} heading={Labels.setStatus.Available_Times}  handleClose={() => setShowFavouriteCourts(false)} /> : null}
+      {showTimeList ? <ModalForCourtAndTimeList listData={timeList} heading={Labels.setStatus.Available_Times}  handleClose={() => setShowTimeList(false)} /> : null}
     </View>
   );
 };
