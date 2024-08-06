@@ -3,7 +3,10 @@ interface ItemProps {
 }
 export interface ListItemProps {
     item: ItemProps;
+    screen: string;
 }
-export interface closeButtonProps {
+export interface CourtAndTimeListProps {
     handleClose: () => void;
+    heading: string,
+    listData: Array<object>,
 }

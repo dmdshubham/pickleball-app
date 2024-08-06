@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import { Labels } from '@constants/labels';
 import { styles } from './styles';
-import { AvailableTimeSetStatus } from '../../../data/DummyDataList';
+import { AvailableTimeList } from '../../../data/DummyDataList';
 import SelectCourtsTimeView from '../SelectCourtsTimeView';
-import AvailableTimes from '../AvailableTimesList';
+import ModalForCourtAndTimeList from '../ModalForCourtAndTimeList';
 
 const SelectTimeView = () => {
-  const [timeList, setTimeList] = useState(AvailableTimeSetStatus);
+  const [timeList, setTimeList] = useState(AvailableTimeList);
   const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
 
   return (
@@ -20,7 +20,7 @@ const SelectTimeView = () => {
         viewButtonClick={() => setShowFavouriteCourts(true)}
         radioButtonClick={() => { }}
       />
-      {showFavouriteCourts ? <AvailableTimes handleClose={() => setShowFavouriteCourts(false)} /> : null}
+      {showFavouriteCourts ? <ModalForCourtAndTimeList listData={timeList} heading={Labels.setStatus.Available_Times}  handleClose={() => setShowFavouriteCourts(false)} /> : null}
     </View>
   );
 };
