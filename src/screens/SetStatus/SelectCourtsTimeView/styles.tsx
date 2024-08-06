@@ -21,9 +21,9 @@ export const styles = StyleSheet.create({
   },
   selectCourtsView:{
     flexDirection: FlexDirection.row,
-    height: Spacing.xxxLarge4 ,
+    paddingBottom: Spacing.medium1,
     justifyContent: Alignment.space_between,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   plusIconView:{
     height: Dimension.xSmall3,
@@ -35,7 +35,8 @@ export const styles = StyleSheet.create({
   },
   horizontalLine:{
     height: Dimension.xxxxSmall2,
-    backgroundColor: Color.lightGrey
+    backgroundColor: Color.lightGrey,
+    marginBottom: Spacing.medium4
   },
   toggleView:{
     height: Dimension.xxSmall3,

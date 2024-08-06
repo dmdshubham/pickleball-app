@@ -14,7 +14,7 @@ const SelectCourtsView = () => {
         listData={courtsList}
         plusButtonClick={() => { }}
         toggleButtonClick={() => { }}
-        ViewButtonClick={() => { }}
+        viewButtonClick={() => { }}
         radioButtonClick={() => { }}
       />
     </View>

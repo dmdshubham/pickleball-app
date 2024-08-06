@@ -6,7 +6,7 @@ import { styles } from './styles';
 import { PlusBlack, BlackToggle } from '@assets/images';
 import { ListItemProps, SelectCourtsTimeProps } from './Types/types.ts';
 
-const SelectCourtsTimeView = ({ listData, plusButtonClick, toggleButtonClick, ViewButtonClick, radioButtonClick, heading }: SelectCourtsTimeProps) => {
+const SelectCourtsTimeView = ({ listData, plusButtonClick, toggleButtonClick, viewButtonClick, radioButtonClick, heading }: SelectCourtsTimeProps) => {
 
   // ------ Heading View ------ //
   const selectCourtsView = () => {
@@ -23,14 +23,16 @@ const SelectCourtsTimeView = ({ listData, plusButtonClick, toggleButtonClick, Vi
           </TouchableOpacity>
         </View>
         <View style={styles.horizontalLine} />
-        <View style={styles.selectCourtsView}>
-          <Text
-            content={Labels.setStatus.Open_To_Explore}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontSmall4}
-          />
-          {toggleButtonView()}
-        </View>
+        {heading === Labels.setStatus.Select_Courts ?
+          <View style={styles.selectCourtsView}>
+            <Text
+              content={Labels.setStatus.Open_To_Explore}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall4}
+            />
+            {toggleButtonView()}
+          </View>
+          : null}
       </View>
     );
   };
@@ -71,7 +73,7 @@ const SelectCourtsTimeView = ({ listData, plusButtonClick, toggleButtonClick, Vi
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontMedium1}
               />
-              <TouchableOpacity onPress={() => ViewButtonClick}>
+              <TouchableOpacity onPress={() => viewButtonClick}>
                 <Text
                   content={Labels.homeFeed.View}
                   fontFamily={Fonts.workSansMedium}

@@ -15,7 +15,7 @@ const SelectTimeView = () => {
         listData={timeList}
         plusButtonClick={() => { }}
         toggleButtonClick={() => { }}
-        ViewButtonClick={() => { }}
+        viewButtonClick={() => { }}
         radioButtonClick={() => { }}
       />
     </View>

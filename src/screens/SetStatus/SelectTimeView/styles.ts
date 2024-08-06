@@ -5,6 +5,6 @@ import {
 
 export const styles = StyleSheet.create({
   container: {
-    marginTop: Spacing.xLarge2
+    marginTop: Spacing.large2
   }
 });

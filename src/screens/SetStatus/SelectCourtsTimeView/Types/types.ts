@@ -13,6 +13,6 @@ export interface SelectCourtsTimeProps {
   heading: string
   plusButtonClick: () => void;
   toggleButtonClick: () => void;
-  ViewButtonClick: () => void;
+  viewButtonClick: () => void;
   radioButtonClick: () => void;
 }
