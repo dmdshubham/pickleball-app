@@ -5,6 +5,7 @@ import SelectCourtsTimeView from '../SelectCourtsTimeView';
 import { Labels } from '@constants/labels';
 import ModalForCourtAndTimeList from '../ModalForCourtAndTimeList';
 import AddCourt from '../AddCourt';
+import { SelectCourtsList } from '../../../data/DummyDataList';
 
 const SelectCourtsView = () => {
   const [courtsList, setCourtsList] = useState(FavCourtsList);
@@ -30,7 +31,7 @@ const SelectCourtsView = () => {
         : null}
       {showAddCourts ?
         <AddCourt
-          listData={courtsList}
+          listData={SelectCourtsList}
           handleClose={() => setShowAddCourts(false)}
         />
         : null}

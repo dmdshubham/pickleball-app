@@ -1,6 +1,6 @@
 import { View, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
-import { FavouriteSelected, Loc_black } from '@assets/images';
+import { FavouriteSelected, LocBlack } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { ListItemProps } from '../Types/types';
@@ -12,7 +12,7 @@ const ListItem = ({ item, screen }: ListItemProps) => (
       {screen === Labels.setStatus.Your_Fav_Courts ?
         <FavouriteSelected />
         :
-        <Loc_black />
+        <LocBlack />
       }
       <Text
         content={item.name}

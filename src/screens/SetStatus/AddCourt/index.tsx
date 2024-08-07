@@ -1,10 +1,10 @@
-import { View, FlatList, ScrollView } from 'react-native';
+import { View, ScrollView, SectionList } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
 import ListItem from './ListItem';
-import { CourtListingProps, ListItemProps } from './Types/types';
+import { CourtListingProps } from './Types/types';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons, Labels } from '@constants/labels';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
@@ -14,26 +14,6 @@ const AddCourt = ({
   handleClose,
   listData
 }: CourtListingProps) => {
-
-  const CourtListing = (listHeading: string) => {
-    return (
-      <View>
-        <Text
-          content={listHeading}
-          fontFamily={Fonts.workSansSemiBold}
-          fontSize={FontSizes.fontMedium5}
-        />
-        <View style={styles.horizontalLine} />
-        <FlatList
-          data={listData}
-          extraData={listData}
-          keyExtractor={(item, index) => index.toString()}
-          contentContainerStyle={styles.flatlistStyle}
-          style={styles.listMainStyle}
-          renderItem={({ item }: ListItemProps) => <ListItem item={item} screen={listHeading} />} />
-      </View>
-    );
-  };
 
   return (
     <ModalView>
@@ -60,9 +40,21 @@ const AddCourt = ({
               fontSize={FontSizes.fontSmall2}
               style={styles.textBottomSpace}
             />
-            {CourtListing(Labels.setStatus.Your_Fav_Courts)}
-            {CourtListing(Labels.setStatus.Recent_Courts)}
-            {CourtListing(Labels.setStatus.All_Nearby_Courts)}
+            <SectionList
+              sections={listData}
+              keyExtractor={(item, index) => index}
+              renderItem={({ item, section: { title } }) => <ListItem item={item} screen={title} />}
+              renderSectionHeader={({ section: { title } }) => (
+                <View style={styles.sectionTitleView}>
+                  <Text
+                    content={title}
+                    fontFamily={Fonts.workSansSemiBold}
+                    fontSize={FontSizes.fontMedium5}
+                  />
+                  <View style={styles.horizontalLine} />
+                </View>
+              )}
+            />
           </View>
           <OnboardingFooter
             backTitle={Buttons.CANCEL}

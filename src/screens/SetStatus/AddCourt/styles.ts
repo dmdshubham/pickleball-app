@@ -52,4 +52,8 @@ export const styles = StyleSheet.create({
   topHeadingText: { 
     marginBottom: Spacing.large2 
   },
+  sectionTitleView: { 
+    marginBottom: Spacing.medium1, 
+    marginTop: Spacing.large2, 
+  }
 });

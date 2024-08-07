@@ -14,7 +14,8 @@ export const styles = StyleSheet.create({
   listItemView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    justifyContent: Alignment.space_between
+    justifyContent: Alignment.space_between,
+    marginTop: Spacing.medium1
   },
   checkButton: {
     height: Dimension.xxSmall3,
