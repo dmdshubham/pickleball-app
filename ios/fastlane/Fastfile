@@ -1,0 +1,74 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+default_platform(:ios)
+
+platform :ios do
+  desc "Deploy to Dev environment"
+  lane :dev do
+    match(type: "development")
+    build_app(
+      scheme: "pbgo_app-Dev", 
+      configuration: "Debug",
+      export_method: "development", 
+      export_options: {
+        provisioningProfiles: {
+          "com.pickleballgo.dev" => "match Development com.pickleballgo.dev"
+        }
+      }
+    )
+    firebase_app_distribution(
+      app: "1:101090368710:ios:7edab31812eb18d35d0bc7", # Replace with your Firebase iOS App ID
+      firebase_cli_path: "/Users/lovebehl/.yarn/bin/firebase", # Path to Firebase CLI
+      groups: "dev-group" # Firebase testers group
+    )
+  end
+
+  desc "Deploy to Stage environment"
+  lane :stage do
+    match(type: "adhoc")
+    build_app(
+      scheme: "pbgo_app-Stage", 
+      configuration: "Release",
+      export_method: "ad-hoc", 
+      export_options: {
+        provisioningProfiles: {
+          "com.pickleballgo.stage" => "match AdHoc com.pickleballgo.stage"
+        }
+      }
+    )
+    firebase_app_distribution(
+      app: "1:26216948716:ios:fe6f0744fef35d513c56c9", # Replace with your Firebase iOS App ID
+      firebase_cli_path: "/Users/lovebehl/.yarn/bin/firebase", # Path to Firebase CLI
+      groups: "staging-testers" # Firebase staging testers group
+    )
+  end
+
+  desc "Push a new beta build to TestFlight"
+  lane :beta do
+    increment_build_number(xcodeproj: "pickleball.xcodeproj")
+    build_app(
+      workspace: "pickleball.xcworkspace", 
+      scheme: "pickleball",
+      export_method: "app-store", 
+      export_options: {
+        provisioningProfiles: {
+          "com.pickleballgo" => "match AppStore com.pickleballgo"
+        }
+      }
+    )
+    upload_to_testflight
+  end
+end
