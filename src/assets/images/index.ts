@@ -45,6 +45,7 @@ import CrossBlackBg from './cross_black_bg';
 import RightAngleIcon from './rightAngle_icon';
 import DefaultUserImg from './defaultUserImg';
 import BlackToggle from './blackToggle';
+import Loc_black from './loc_black';
 
 export {
   ProfileEdit,
@@ -92,6 +93,7 @@ export {
   RightAngleIcon,
   DefaultUserImg,
   BlackToggle,
+  Loc_black
 };
 
 export const BG_IMAGE = require('./bgimg.png');
