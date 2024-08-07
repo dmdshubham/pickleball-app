@@ -24,6 +24,12 @@ jobs:
             echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
             source ~/.bashrc
       - run:
+          name: Configure .npmrc
+          command: |
+            echo '@fortawesome:registry=https://npm.fontawesome.com/' >> .npmrc
+            echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> .npmrc
+            cp .npmrc ~/.npmrc
+      - run:
           name: Install Yarn
           command: npm install -g yarn
       - run:
@@ -44,6 +50,12 @@ jobs:
             npm config set prefix '~/.npm-global'
             echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
             source ~/.bashrc
+      - run:
+          name: Configure .npmrc
+          command: |
+            echo '@fortawesome:registry=https://npm.fontawesome.com/' >> .npmrc
+            echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> .npmrc
+            cp .npmrc ~/.npmrc
       - node/install:
           node-version: '20.15.1' # Define your Node version
       - run:
@@ -104,6 +116,12 @@ jobs:
             npm config set prefix '~/.npm-global'
             echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
             source ~/.bashrc
+      - run:
+          name: Configure .npmrc
+          command: |
+            echo '@fortawesome:registry=https://npm.fontawesome.com/' >> .npmrc
+            echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> .npmrc
+            cp .npmrc ~/.npmrc
       - run:
           name: Install Yarn
           command: npm install -g yarn
