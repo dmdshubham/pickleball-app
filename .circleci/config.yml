@@ -16,11 +16,12 @@ jobs:
     executor: node/default
     steps:
       - checkout
-      - node/install-packages:
-          pkg-manager: npm
       - run:
-          command: npm install --legacy-peer-deps && npm install --force
-
+          name: Install Yarn
+          command: npm install -g yarn
+      - run:
+          name: Install Dependencies
+          command: yarn install --legacy-peer-deps
 
   build-ios:
     executor: ios-executor
@@ -32,9 +33,11 @@ jobs:
       - node/install:
           node-version: '20.15.1' # Define your Node version
       - run:
+          name: Install Yarn
+          command: npm install -g yarn
+      - run:
           name: Install Node Modules
-          command: npm install --legacy-peer-deps && npm install --force
-
+          command: yarn install --legacy-peer-deps
       - run:
           name: Install Ruby 2.7.4
           command: |
@@ -80,12 +83,14 @@ jobs:
       - run:
           name: Check Node Version
           command: node --version
+      - run:
+          name: Install Yarn
+          command: npm install -g yarn
       - node/install:
-          node-version: '20.15.1' # Define your Node version
+          node-version: '16.17.0' # Define your Node version
       - run:
           name: Install Node Modules
-          command: npm install --legacy-peer-deps && npm install --force
-
+          command: yarn install --legacy-peer-deps
       - run:
           name: Chmod Permissions
           command: sudo chmod +x ./gradlew
@@ -110,20 +115,20 @@ workflows:
           filters:
             branches:
               only:
-                - dev
                 - CI/CD_implementation_circleci
+                - stage
                 - main
       - build-ios:
           filters:
             branches:
               only:
-                - dev
                 - CI/CD_implementation_circleci
+                - stage
                 - main
       - build-android:
           filters:
             branches:
               only:
-                - dev
                 - CI/CD_implementation_circleci
+                - stage
                 - main
