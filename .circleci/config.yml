@@ -19,7 +19,7 @@ jobs:
       - node/install-packages:
           pkg-manager: npm
       - run:
-          command: npm install
+          command: npm ci
 
   build-ios:
     executor: ios-executor
@@ -32,7 +32,7 @@ jobs:
           node-version: '20.15.1' # Define your Node version
       - run:
           name: Install Node Modules
-          command: npm install
+          command: npm ci
       - run:
           name: Install Ruby 2.7.4
           command: |
@@ -79,10 +79,10 @@ jobs:
           name: Check Node Version
           command: node --version
       - node/install:
-          node-version: '16.17.0' # Define your Node version
+          node-version: '20.15.1' # Define your Node version
       - run:
           name: Install Node Modules
-          command: npm install
+          command: npm ci
       - run:
           name: Chmod Permissions
           command: sudo chmod +x ./gradlew
@@ -90,7 +90,7 @@ jobs:
       - run:
           name: Run Fastlane
           command: |
-            if [ "${CIRCLE_BRANCH}" == "dev" ]; then
+            if [ "${CIRCLE_BRANCH}" == "CI/CD_implementation_circleci" ]; then
               bundle exec fastlane dev
             elif [ "${CIRCLE_BRANCH}" == "stage" ]; then
               bundle exec fastlane stage
