@@ -18,7 +18,7 @@ import RenderSelectTime from './RenderSelectTime';
 import RenderAvailability from './RenderAvailability';
 import { AvailabilityProps } from '@types/common';
 
-const ProfileAvailability = ({fromAddAvailability, handleClose}: AvailabilityProps) => {
+const ProfileAvailability = ({ fromAddAvailability, handleClose }: AvailabilityProps) => {
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
   const [ days, setDays] = useState(Days);
@@ -68,7 +68,7 @@ const ProfileAvailability = ({fromAddAvailability, handleClose}: AvailabilityPro
           heading={fromAddAvailability ? Labels.setStatus.Select_Days_Times : Labels.availability.Availability_Header}
           subHeading={!fromAddAvailability ? Labels.availability.Availability_Description : ''}
         />
-       {!fromAddAvailability ? <Text
+        {!fromAddAvailability ? <Text
           content={Labels.availability.Time_Zone}
           style={[globalStyles.header2, styles.marginTop24]}
         /> : null}
@@ -82,7 +82,7 @@ const ProfileAvailability = ({fromAddAvailability, handleClose}: AvailabilityPro
       <View style={globalStyles.footer}>
         <OnboardingFooter
           onBackPress={() => {fromAddAvailability ? handleClose() : navigation.goBack(); }}
-          onNextPress={() => {fromAddAvailability ? handleClose() : navigation.navigate(FINAL_SUCCESS)}}
+          onNextPress={() => {fromAddAvailability ? handleClose() : navigation.navigate(FINAL_SUCCESS);}}
           backTitle={fromAddAvailability ? Buttons.CANCEL: Buttons.BACK}
           nextTitle={fromAddAvailability ? Buttons.SAVE: Buttons.NEXT}
         />

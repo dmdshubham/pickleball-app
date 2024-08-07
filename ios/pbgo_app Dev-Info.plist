@@ -27,7 +27,6 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to access your Photo Library</string>
 	<key>NSAppTransportSecurity</key>
-	
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<false/>
