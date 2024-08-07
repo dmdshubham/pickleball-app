@@ -45,3 +45,8 @@ export interface RenderSelectTimeProps {
     handleBackPress: () => void;
     saveAvailableTime: (time: string) => void;
   }
+
+export interface AvailabilityProps {
+    fromAddAvailability?: boolean
+    handleClose? : () => void
+}
