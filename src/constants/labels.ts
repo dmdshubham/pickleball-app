@@ -212,6 +212,7 @@ export const Labels = {
     Open_To_Explore: 'Open to explore new courts',
     Select_Time: 'Select Time',
     Fav_Courts: 'Favourite Courts',
-    Available_Times: 'Available Times'
+    Available_Times: 'Available Times',
+    Select_Days_Times: 'Select days & times'
   }
 };

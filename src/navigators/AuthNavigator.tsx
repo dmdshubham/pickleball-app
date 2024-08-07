@@ -17,8 +17,8 @@ import PersonalInfo from '@screens/profile/PersonalInfo';
 import SetStatus from '@screens/SetStatus';
 import SignupEmail from '@screens/Authentication/SignUp/SignupEmail';
 import SignupPassword from '@screens/Authentication/SignUp/SignupPassword';
-import SignupAccountExist from '@screens/Authentication/SignUp/SignupAccountExist';
 import SignupSuccess from '@screens/Authentication/SignUp/SignupSuccess';
+import SignupAccountExist from '@screens/Authentication/SignUp/SignupAccountExist';
 
 const AuthStack = createStackNavigator();
 
