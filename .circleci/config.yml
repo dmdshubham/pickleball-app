@@ -17,6 +17,13 @@ jobs:
     steps:
       - checkout
       - run:
+          name: Configure npm global directory
+          command: |
+            mkdir ~/.npm-global
+            npm config set prefix '~/.npm-global'
+            echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
+            source ~/.bashrc
+      - run:
           name: Install Yarn
           command: npm install -g yarn
       - run:
@@ -30,11 +37,18 @@ jobs:
       - run:
           name: Check Node Version
           command: node --version
+      - run:
+          name: Configure npm global directory
+          command: |
+            mkdir ~/.npm-global
+            npm config set prefix '~/.npm-global'
+            echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
+            source ~/.bashrc
       - node/install:
           node-version: '20.15.1' # Define your Node version
       - run:
           name: Install Yarn
-          command: sudo npm install -g yarn
+          command: npm install -g yarn
       - run:
           name: Install Node Modules
           command: yarn install --legacy-peer-deps
@@ -59,7 +73,7 @@ jobs:
       - run:
           name: Run Fastlane
           command: |
-            if [ "${CIRCLE_BRANCH}" == "dev" ]; then
+            if [ "${CIRCLE_BRANCH}" == "CI/CD_implementation_circleci" ]; then
               bundle exec fastlane dev
             elif [ "${CIRCLE_BRANCH}" == "stage" ]; then
               bundle exec fastlane stage
@@ -84,10 +98,17 @@ jobs:
           name: Check Node Version
           command: node --version
       - run:
+          name: Configure npm global directory
+          command: |
+            mkdir ~/.npm-global
+            npm config set prefix '~/.npm-global'
+            echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
+            source ~/.bashrc
+      - run:
           name: Install Yarn
           command: npm install -g yarn
       - node/install:
-          node-version: '16.17.0' # Define your Node version
+          node-version: '20.15.1' # Define your Node version
       - run:
           name: Install Node Modules
           command: yarn install --legacy-peer-deps
