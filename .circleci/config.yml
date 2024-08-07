@@ -34,7 +34,7 @@ jobs:
           node-version: '20.15.1' # Define your Node version
       - run:
           name: Install Yarn
-          command: npm install -g yarn
+          command: sudo npm install -g yarn
       - run:
           name: Install Node Modules
           command: yarn install --legacy-peer-deps
