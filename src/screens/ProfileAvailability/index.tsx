@@ -2,8 +2,7 @@ import React, { useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import OnboardingFooter from '../../components/Footer/Onboarding';
-import RenderAvailability from './RenderAvailability';
-import { Labels } from '../../constants/labels';
+import { Buttons, Labels } from '../../constants/labels';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { Days } from '@enums/ENUM';
@@ -12,11 +11,14 @@ import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import DropdownList from '../../components/DropdownList';
 import TimeZoneList from  '../../data/timezoneList.json';
-import RenderSelectTime from './RenderSelectTime';
 import StepHeader from '@components/StepHeader';
 import ProgressView from '@components/ProgressView';
+import { FINAL_SUCCESS } from '@constants/screens';
+import RenderSelectTime from './RenderSelectTime';
+import RenderAvailability from './RenderAvailability';
+import { AvailabilityProps } from '@types/common';
 
-const ProfileAvailability = () => {
+const ProfileAvailability = ({ fromAddAvailability, handleClose }: AvailabilityProps) => {
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
   const [ days, setDays] = useState(Days);
@@ -51,9 +53,9 @@ const ProfileAvailability = () => {
   };
 
   return (
-    <View style={[styles.container]}>
+    <View style={styles.container}>
       <SafeAreaView />
-      <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} />
+      {!fromAddAvailability ? <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} /> : null}
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         { selectTimeVisible ?
           <RenderSelectTime
@@ -63,23 +65,26 @@ const ProfileAvailability = () => {
           :
           null }
         <StepHeader
-          heading={Labels.availability.Availability_Header}
-          subHeading={Labels.availability.Availability_Description}
+          heading={fromAddAvailability ? Labels.setStatus.Select_Days_Times : Labels.availability.Availability_Header}
+          subHeading={!fromAddAvailability ? Labels.availability.Availability_Description : ''}
         />
-        <Text
+        {!fromAddAvailability ? <Text
           content={Labels.availability.Time_Zone}
           style={[globalStyles.header2, styles.marginTop24]}
-        />
-        <DropdownList
+        /> : null}
+
+        {!fromAddAvailability ? <DropdownList
           dataList={timeZoneList}
           firstItem={timeZoneList[3]['label']}
-        />
+        /> : null }
         {days.map(item => RenderAvailability(item, handleAvailability, handleRemove)) }
       </ScrollView>
       <View style={globalStyles.footer}>
         <OnboardingFooter
-          onBackPress={() => { navigation.goBack(); }}
-          onNextPress={() => { }}
+          onBackPress={() => {fromAddAvailability ? handleClose() : navigation.goBack(); }}
+          onNextPress={() => {fromAddAvailability ? handleClose() : navigation.navigate(FINAL_SUCCESS);}}
+          backTitle={fromAddAvailability ? Buttons.CANCEL: Buttons.BACK}
+          nextTitle={fromAddAvailability ? Buttons.SAVE: Buttons.NEXT}
         />
       </View>
     </View>
