@@ -89,11 +89,11 @@ export const DealsDummyList = [{
 }];
 
 export const FilterDummyList = [
-  {title: 'All', isSelected: false},
-  {title: 'Gear', isSelected: false},
-  {title: 'Courts', isSelected: false},
-  {title: 'bat', isSelected: false},
-  {title: 'Gear2', isSelected: false},
+  { title: 'All', isSelected: false },
+  { title: 'Gear', isSelected: false },
+  { title: 'Courts', isSelected: false },
+  { title: 'bat', isSelected: false },
+  { title: 'Gear2', isSelected: false },
 ];
 
 export const GamesNearList = [{
@@ -148,5 +148,41 @@ export const SinglesNewsDummyList = [
     address: 'Loews Hotels Coronado Bay Resort',
     players: '3/4 players',
   },
+];
+
+export const SelectCourtsList = [{
+  title: 'Your Favourite Courts',
+  data: [{
+    name: 'Windward Lake Club',
+    isChecked: false
+  }, {
+    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+    isChecked: false
+  },
+  {
+    name: 'Eureka Valley Rec Center',
+    isChecked: false
+  }],
+},
+{
+  title: 'Recent Courts',
+  data: [{
+    name: 'Windward Lake Club',
+    isChecked: false
+  }, {
+    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+    isChecked: false
+  }],
+},
+{
+  title: 'All Nearby Courts',
+  data: [{
+    name: 'Windward Lake Club',
+    isChecked: false
+  }, {
+    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+    isChecked: false
+  }],
+}
 ];
 

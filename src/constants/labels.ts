@@ -213,6 +213,9 @@ export const Labels = {
     Select_Time: 'Select Time',
     Fav_Courts: 'Favourite Courts',
     Available_Times: 'Available Times',
+    Your_Fav_Courts: 'Your Favourite Courts',
+    Recent_Courts: 'Recent Courts',
+    All_Nearby_Courts: 'All Nearby Courts',
     Select_Days_Times: 'Select days & times'
   }
 };
