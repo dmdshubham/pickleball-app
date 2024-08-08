@@ -16,8 +16,7 @@ jobs:
     executor: node/default
     steps:
       - checkout
-      - node/install:
-          version: '20.13.1'
+      - node/install # This will install the default Node.js version specified in .nvmrc or package.json
       - run:
           name: Install Yarn
           command: npm install yarn
@@ -38,8 +37,7 @@ jobs:
     executor: ios-executor
     steps:
       - checkout
-      - node/install:
-          version: '20.13.1'
+      - node/install # This will install the default Node.js version specified in .nvmrc or package.json
       - run:
           name: Install Yarn
           command: npm install yarn
@@ -91,9 +89,8 @@ jobs:
       - checkout
       - run:
           name: Decrypt Keystore File
-          command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k Pickleballgo@123
-      - node/install:
-          version: '20.13.1'
+          command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k $ENCRYPTION_KEY
+      - node/install # This will install the default Node.js version specified in .nvmrc or package.json
       - run:
           name: Install Yarn
           command: npm install yarn
