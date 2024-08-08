@@ -13,7 +13,7 @@ import FinalSuccess from '@screens/FinalSuccess';
 import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
-import PersonalInfo from '@screens/profile/PersonalInfo';
+import PersonalInfo from '@screens/PersonalInfo';
 import SetStatus from '@screens/SetStatus';
 import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
