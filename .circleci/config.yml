@@ -92,7 +92,7 @@ jobs:
       - checkout
       - run:
           name: Decrypt Keystore File
-          command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k $ENCRYPTION_KEY
+          command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k Pickleballgo@123
       - run:
           name: Install Node.js
           command: |
