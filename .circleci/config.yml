@@ -17,6 +17,15 @@ jobs:
     executor: macos-executor
     steps:
       - checkout
+      - run:
+          name: Configure Yarn global directory
+          command: |
+            mkdir -p ~/.yarn-global
+            yarn config set prefix ~/.yarn-global
+            echo 'export PATH=~/.yarn-global/bin:$PATH' >> ~/.bashrc
+            echo 'registry: "https://npm.fontawesome.com/"' >> ~/.yarnrc.yml
+            echo '//npm.fontawesome.com/:_authToken=${FONT_AWESOME_TOKEN}' >> ~/.yarnrc.yml
+            source ~/.bashrc
       - restore_cache:
           keys:
             - v1-dependencies-{{ checksum "package.json" }}
@@ -24,15 +33,6 @@ jobs:
       - run:
           name: Install dependencies
           command: yarn install
-      - run:
-          name: Configure npm global directory
-          command: |
-            mkdir -p ~/.yarn-global
-            yarn config set prefix ~/.yarn-global
-            echo 'export PATH=~/.yarn-global/bin:$PATH' >> ~/.bashrc
-            echo 'registry: "https://npm.fontawesome.com/"' >> ~/.yarnrc.yml
-            echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.yarnrc.yml
-            source ~/.bashrc
       - save_cache:
           key: v1-dependencies-{{ checksum "package.json" }}
           paths:
@@ -47,13 +47,6 @@ jobs:
     executor: android-executor
     steps:
       - checkout
-      - restore_cache:
-          keys:
-            - v1-dependencies-{{ checksum "package.json" }}
-            - v1-dependencies-
-      - run:
-          name: Install dependencies
-          command: yarn install
       - run:
           name: Configure npm global directory
           command: |
@@ -63,6 +56,13 @@ jobs:
             echo 'registry: "https://npm.fontawesome.com/"' >> ~/.yarnrc.yml
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.yarnrc.yml
             source ~/.bashrc
+      - restore_cache:
+          keys:
+            - v1-dependencies-{{ checksum "package.json" }}
+            - v1-dependencies-
+      - run:
+          name: Install dependencies
+          command: yarn install
       - save_cache:
           key: v1-dependencies-{{ checksum "package.json" }}
           paths:
