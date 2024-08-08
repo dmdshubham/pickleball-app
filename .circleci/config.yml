@@ -16,8 +16,7 @@ jobs:
     executor: node/default
     steps:
       - checkout
-      - node/install:
-          version: '20.13.1'
+      - node/install
       - run:
           name: Configure npm global directory
           command: |
@@ -38,8 +37,7 @@ jobs:
     executor: ios-executor
     steps:
       - checkout
-      - node/install:
-          version: '20.13.1'
+      - node/install
       - run:
           name: Configure npm global directory
           command: |
@@ -95,8 +93,7 @@ jobs:
       - run:
           name: Decrypt Keystore File
           command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k $ENCRYPTION_KEY
-      - node/install:
-          version: '20.13.1'
+      - node/install
       - run:
           name: Configure npm global directory
           command: |
