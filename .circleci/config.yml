@@ -19,7 +19,7 @@ jobs:
       - node/install
       - run:
           name: Install Yarn
-          command: npm install yarn
+          command: npm install --legacy-peer-deps yarn
       - run:
           name: Configure npm global directory
           command: |
@@ -30,7 +30,7 @@ jobs:
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
       - run:
-          name: Install Dependencies with Legacy Peer Deps
+          name: Install Dependencies
           command: npx yarn install --legacy-peer-deps
 
   build-ios:
@@ -40,7 +40,7 @@ jobs:
       - node/install
       - run:
           name: Install Yarn
-          command: npm install yarn
+          command: npm install --legacy-peer-deps yarn
       - run:
           name: Configure npm global directory
           command: |
@@ -51,7 +51,7 @@ jobs:
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
       - run:
-          name: Install Node Modules with Legacy Peer Deps
+          name: Install Node Modules
           command: npx yarn install --legacy-peer-deps
       - run:
           name: Install Ruby 2.7.4
@@ -93,7 +93,7 @@ jobs:
       - node/install
       - run:
           name: Install Yarn
-          command: npm install yarn
+          command: npm install --legacy-peer-deps yarn
       - run:
           name: Configure npm global directory
           command: |
@@ -104,7 +104,7 @@ jobs:
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
       - run:
-          name: Install Node Modules with Legacy Peer Deps
+          name: Install Node Modules
           command: npx yarn install --legacy-peer-deps
       - run:
           name: Chmod Permissions
