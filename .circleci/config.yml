@@ -16,8 +16,11 @@ jobs:
     executor: node/default
     steps:
       - checkout
-      - node/install
-      - yarn/install
+      - node/install:
+          version: '20.13.1'
+      - run:
+          name: Install Yarn
+          command: npm install yarn
       - run:
           name: Configure npm global directory
           command: |
@@ -29,14 +32,17 @@ jobs:
             source ~/.bashrc
       - run:
           name: Install Dependencies
-          command: yarn install --legacy-peer-deps
+          command: npx yarn install --legacy-peer-deps
 
   build-ios:
     executor: ios-executor
     steps:
       - checkout
-      - node/install
-      - yarn/install
+      - node/install:
+          version: '20.13.1'
+      - run:
+          name: Install Yarn
+          command: npm install yarn
       - run:
           name: Configure npm global directory
           command: |
@@ -48,7 +54,7 @@ jobs:
             source ~/.bashrc
       - run:
           name: Install Node Modules
-          command: yarn install --legacy-peer-deps
+          command: npx yarn install --legacy-peer-deps
       - run:
           name: Install Ruby 2.7.4
           command: |
@@ -85,9 +91,12 @@ jobs:
       - checkout
       - run:
           name: Decrypt Keystore File
-          command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k 'Pickleballgo@123'
-      - node/install
-      - yarn/install
+          command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k Pickleballgo@123
+      - node/install:
+          version: '20.13.1'
+      - run:
+          name: Install Yarn
+          command: npm install yarn
       - run:
           name: Configure npm global directory
           command: |
@@ -99,7 +108,7 @@ jobs:
             source ~/.bashrc
       - run:
           name: Install Node Modules
-          command: yarn install --legacy-peer-deps
+          command: npx yarn install --legacy-peer-deps
       - run:
           name: Chmod Permissions
           command: sudo chmod +x ./gradlew
