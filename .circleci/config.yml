@@ -1,77 +1,89 @@
 version: 2.1
 
 executors:
-macos-executor:
-  macos:
-    xcode: "14.0.0"
-  working_directory: ~/repo
-android-executor:
-  docker:
-    - image: circleci/android:api-29-node8-alpha
-  environment:
-    JVM_OPTS: -Xmx3200m
-  working_directory: ~/repo
+  macos-executor:
+    macos:
+      xcode: "15.4"
+    working_directory: ~/repo
+  android-executor:
+    docker:
+      - image: circleci/android:api-29-node8-alpha
+    environment:
+      JVM_OPTS: -Xmx3200m
+    working_directory: ~/repo
 
 jobs:
-build-ios:
-  executor: macos-executor
-  steps:
-    - checkout
-    - run:
-        name: Set up npm auth
-        command: echo "//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A" > ~/.npmrc
-    - restore_cache:
-        keys:
-          - v1-dependencies-{{ checksum "package.json" }}
-          - v1-dependencies-
-    - run:
-        name: Install dependencies
-        command: yarn install
-    - save_cache:
-        key: v1-dependencies-{{ checksum "package.json" }}
-        paths:
-          - node_modules
-    - run:
-        name: Build the iOS app
-        command: |
-          yarn run react-native link
-          yarn run react-native run-ios
+  build-ios:
+    executor: macos-executor
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - v1-dependencies-{{ checksum "package.json" }}
+            - v1-dependencies-
+      - run:
+          name: Install dependencies
+          command: yarn install
+      - run:
+          name: Configure npm global directory
+          command: |
+            mkdir -p ~/.yarn-global
+            yarn config set prefix ~/.yarn-global
+            echo 'export PATH=~/.yarn-global/bin:$PATH' >> ~/.bashrc
+            echo 'registry: "https://npm.fontawesome.com/"' >> ~/.yarnrc.yml
+            echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.yarnrc.yml
+            source ~/.bashrc
+      - save_cache:
+          key: v1-dependencies-{{ checksum "package.json" }}
+          paths:
+            - node_modules
+      - run:
+          name: Build the iOS app
+          command: |
+            yarn run react-native link
+            yarn run react-native run-ios
 
-build-android:
-  executor: android-executor
-  steps:
-    - checkout
-    - run:
-        name: Set up npm auth
-        command: echo "//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A" > ~/.npmrc
-    - restore_cache:
-        keys:
-          - v1-dependencies-{{ checksum "package.json" }}
-          - v1-dependencies-
-    - run:
-        name: Install dependencies
-        command: yarn install
-    - save_cache:
-        key: v1-dependencies-{{ checksum "package.json" }}
-        paths:
-          - node_modules
-    - run:
-        name: Build the Android app
-        command: |
-          yarn run react-native link
-          yarn run react-native run-android
+  build-android:
+    executor: android-executor
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - v1-dependencies-{{ checksum "package.json" }}
+            - v1-dependencies-
+      - run:
+          name: Install dependencies
+          command: yarn install
+      - run:
+          name: Configure npm global directory
+          command: |
+            mkdir -p ~/.yarn-global
+            yarn config set prefix ~/.yarn-global
+            echo 'export PATH=~/.yarn-global/bin:$PATH' >> ~/.bashrc
+            echo 'registry: "https://npm.fontawesome.com/"' >> ~/.yarnrc.yml
+            echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.yarnrc.yml
+            source ~/.bashrc
+      - save_cache:
+          key: v1-dependencies-{{ checksum "package.json" }}
+          paths:
+            - node_modules
+      - run:
+          name: Build the Android app
+          command: |
+            yarn run react-native link
+            yarn run react-native run-android
 
 workflows:
-version: 2
-build:
-  jobs:
-    - build-ios:
-        filters:
-          branches:
-            only:
-              - CI/CD_implementation_circleci
-    - build-android:
-        filters:
-          branches:
-            only:
-              - CI/CD_implementation_circleci
+  version: 2
+  build:
+    jobs:
+      - build-ios:
+          filters:
+            branches:
+              only:
+                - CI/CD_implementation_circleci
+      - build-android:
+          filters:
+            branches:
+              only:
+                - CI/CD_implementation_circleci
