@@ -124,6 +124,12 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        release {
+            keyAlias 'pickleballgo-release-key'    // This is your key alias
+            keyPassword 'Pickleballgo@123'
+            storeFile file('/Users/lovebehl/Desktop/pbgo_app/android/release.keystore')
+            storePassword 'Pickleballgo@123'
+        }
     }
     buildTypes {
         debug {
@@ -132,7 +138,7 @@ android {
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            signingConfig signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
