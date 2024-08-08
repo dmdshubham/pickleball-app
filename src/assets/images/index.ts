@@ -46,6 +46,7 @@ import RightAngleIcon from './rightAngle_icon';
 import DefaultUserImg from './defaultUserImg';
 import BlackToggle from './blackToggle';
 import LocBlack from './loc_black';
+import GreyLoc from './greyLoc';
 
 export {
   ProfileEdit,
@@ -93,7 +94,8 @@ export {
   RightAngleIcon,
   DefaultUserImg,
   BlackToggle,
-  LocBlack
+  LocBlack,
+  GreyLoc
 };
 
 export const BG_IMAGE = require('./bgimg.png');
