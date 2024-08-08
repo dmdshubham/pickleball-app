@@ -1,149 +1,71 @@
 version: 2.1
 
-orbs:
-  node: circleci/node@5
-
 executors:
-  ios-executor:
+  macos-executor:
     macos:
       xcode: "15.4"
+    working_directory: ~/repo
   android-executor:
     docker:
-      - image: cimg/android:2024.01
+      - image: circleci/android:api-29-node8-alpha
+    environment:
+      JVM_OPTS: -Xmx3200m
+    working_directory: ~/repo
 
 jobs:
-  test-node:
-    executor: node/default
-    steps:
-      - checkout
-      - node/install
-      - run:
-          name: Install Yarn
-          command: sudo npm install --legacy-peer-deps yarn
-      - run:
-          name: Configure npm global directory
-          command: |
-            mkdir -p ~/.npm-global
-            npm config set prefix '~/.npm-global'
-            echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
-            echo '@fortawesome:registry=https://npm.fontawesome.com/' >> ~/.npmrc
-            echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
-            source ~/.bashrc
-      - run:
-          name: Install Dependencies
-          command: npx yarn install --legacy-peer-deps
-
   build-ios:
-    executor: ios-executor
+    executor: macos-executor
     steps:
       - checkout
-      - node/install
+      - restore_cache:
+          keys:
+            - v1-dependencies-{{ checksum "package.json" }}
+            - v1-dependencies-
       - run:
-          name: Install Yarn
-          command: sudo npm install --legacy-peer-deps yarn
+          name: Install dependencies
+          command: yarn install
+      - save_cache:
+          key: v1-dependencies-{{ checksum "package.json" }}
+          paths:
+            - node_modules
       - run:
-          name: Configure npm global directory
+          name: Build the iOS app
           command: |
-            mkdir -p ~/.npm-global
-            npm config set prefix '~/.npm-global'
-            echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
-            echo '@fortawesome:registry=https://npm.fontawesome.com/' >> ~/.npmrc
-            echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
-            source ~/.bashrc
-      - run:
-          name: Install Node Modules
-          command: npx yarn install --legacy-peer-deps
-      - run:
-          name: Install Ruby 2.7.4
-          command: |
-            brew install rbenv
-            rbenv install 2.7.4
-            rbenv global 2.7.4
-            rbenv rehash
-            ruby -v
-      - run:
-          name: Install Bundler
-          command: gem install bundler -v 2.4.22
-      - run:
-          name: Install Fastlane
-          command: gem install fastlane -v '>= 2.0.0'
-      - run:
-          name: Bundle Install
-          command: bundle install
-          working_directory: ios
-      - run:
-          name: Run Fastlane
-          command: |
-            if [ "${CIRCLE_BRANCH}" == "CI/CD_implementation_circleci" ]; then
-              bundle exec fastlane dev
-            elif [ "${CIRCLE_BRANCH}" == "stage" ]; then
-              bundle exec fastlane stage
-            elif [ "${CIRCLE_BRANCH}" == "main" ]; then
-              bundle exec fastlane production
-            fi
-          working_directory: ios
+            yarn run react-native link
+            yarn run react-native run-ios
 
   build-android:
     executor: android-executor
     steps:
       - checkout
+      - restore_cache:
+          keys:
+            - v1-dependencies-{{ checksum "package.json" }}
+            - v1-dependencies-
       - run:
-          name: Decrypt Keystore File
-          command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k $ENCRYPTION_KEY
-      - node/install
+          name: Install dependencies
+          command: yarn install
+      - save_cache:
+          key: v1-dependencies-{{ checksum "package.json" }}
+          paths:
+            - node_modules
       - run:
-          name: Install Yarn
-          command: sudo npm install --legacy-peer-deps yarn
-      - run:
-          name: Configure npm global directory
+          name: Build the Android app
           command: |
-            mkdir -p ~/.npm-global
-            npm config set prefix '~/.npm-global'
-            echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
-            echo '@fortawesome:registry=https://npm.fontawesome.com/' >> ~/.npmrc
-            echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
-            source ~/.bashrc
-      - run:
-          name: Install Node Modules
-          command: npx yarn install --legacy-peer-deps
-      - run:
-          name: Chmod Permissions
-          command: sudo chmod +x ./gradlew
-          working_directory: android
-      - run:
-          name: Run Fastlane
-          command: |
-            if [ "${CIRCLE_BRANCH}" == "CI/CD_implementation_circleci" ]; then
-              bundle exec fastlane dev
-            elif [ "${CIRCLE_BRANCH}" == "stage" ]; then
-              bundle exec fastlane stage
-            elif [ "${CIRCLE_BRANCH}" == "main" ]; then
-              bundle exec fastlane production
-            fi
-          working_directory: android
+            yarn run react-native link
+            yarn run react-native run-android
 
 workflows:
   version: 2
-  build-and-deploy:
+  build:
     jobs:
-      - test-node:
-          filters:
-            branches:
-              only:
-                - CI/CD_implementation_circleci
-                - stage
-                - main
       - build-ios:
           filters:
             branches:
               only:
                 - CI/CD_implementation_circleci
-                - stage
-                - main
       - build-android:
           filters:
             branches:
               only:
                 - CI/CD_implementation_circleci
-                - stage
-                - main
