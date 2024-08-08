@@ -9,6 +9,7 @@ import { platformServices } from './src/services';
 import { firebase } from '@react-native-firebase/messaging';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme'
+import Config from 'react-native-config'
 
 const App = () => {
   useEffect(() => {
@@ -17,7 +18,7 @@ const App = () => {
 
   return (
     <SendbirdUIKitContainer
-      appId={''} //should be from env, will refactor
+      appId={`${Config.APP_ID}`}
       chatOptions={{ localCacheStorage: AsyncStorage }}
       platformServices={platformServices}
       styles={{theme: DarkUIKitTheme}}

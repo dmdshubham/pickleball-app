@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
-import { DummyData } from '../../../data/NewsDummyList';
+import { NewsDummyList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
 import { ListItemProps } from './Types/types';
 
 const NewsList = () => {
-  const [listData, setListData] = useState(DummyData);
+  const [listData, setListData] = useState(NewsDummyList);
 
   return (
     <View style={styles.listContainer}>

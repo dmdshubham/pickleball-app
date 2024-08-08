@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
-import { DummyData } from '../../../data/DealsDummyList';
+import { DealsDummyList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { ListItemProps } from './Types/types';
 
 const DealsListing = () => {
-  const [listData, setListData] = useState(DummyData);
+  const [listData, setListData] = useState(DealsDummyList);
 
   const renderListItem = (item) => {
     return (

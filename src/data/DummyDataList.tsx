@@ -1,0 +1,188 @@
+export const CourtsListSetStatus = [{
+  name: 'All favourite courts',
+  isChecked: false
+},
+{
+  name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+  isChecked: false
+},
+{
+  name: 'Eureka Valley Rec Center',
+  isChecked: false
+}];
+
+export const AvailableTimeSetStatus = [{
+  name: 'All my available times',
+  isChecked: false
+},
+{
+  name: 'MON 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+{
+  name: 'THU 7:00 AM - 7:30 AM',
+  isChecked: false
+}];
+
+export const FavCourtsList = [{
+  name: 'Windward Lake Club',
+  isChecked: false
+},
+{
+  name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+  isChecked: false
+},
+{
+  name: 'Eureka Valley Rec Center',
+  isChecked: false
+}];
+
+export const AvailableTimeList = [{
+  name: 'MON 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+{
+  name: 'THU 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+{
+  name: 'THU 5:00 PM - 6:00 PM',
+  isChecked: false
+},
+];
+
+export const DealsDummyList = [{
+  visit: 'Visit 5 times',
+  discount: 'Get $5 off',
+  address: 'Loews Hotels Coronado Bay Resort',
+  PurchaseCardDiscount: 'Free Paddle Cover',
+  purchaseItemName: 'Paddletek Bantam TS-5 Pro Pickleball Paddle',
+  purchaseAmount: '$149.99',
+  visitCount: '0/5'
+},
+{
+  visit: 'Visit 5 times',
+  discount: 'Get $5 off',
+  address: 'Loews Hotels Coronado Bay Resort',
+  PurchaseCardDiscount: '20% OFF',
+  purchaseItemName: 'Skechers Viper Court Pro Wide Pickleball Shoe - Men\'s',
+  purchaseAmount: '$149.99',
+  visitCount: '3/3'
+},
+{
+  visit: 'Visit 5 times',
+  discount: 'Get $5 off',
+  address: 'Loews Hotels Coronado Bay Resort',
+  PurchaseCardDiscount: 'Free Paddle Cover',
+  purchaseItemName: 'Paddletek Bantam TS-5 Pro Pickleball Paddle',
+  purchaseAmount: '$149.99',
+  visitCount: '0/5'
+},
+{
+  visit: 'Visit 5 times',
+  discount: 'Get $5 off',
+  address: 'Loews Hotels Coronado Bay Resort',
+  PurchaseCardDiscount: '20% OFF',
+  purchaseItemName: 'Skechers Viper Court Pro Wide Pickleball Shoe - Men\'s',
+  purchaseAmount: '$149.99',
+  visitCount: '3/3'
+}];
+
+export const FilterDummyList = [
+  { title: 'All', isSelected: false },
+  { title: 'Gear', isSelected: false },
+  { title: 'Courts', isSelected: false },
+  { title: 'bat', isSelected: false },
+  { title: 'Gear2', isSelected: false },
+];
+
+export const GamesNearList = [{
+  title: 'Eureka Valley Rec Center',
+  gamesCount: '2 Games',
+  openPlayCount: '4 Open play',
+  distance: '2 km',
+},
+{
+  title: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+  gamesCount: '2 Games',
+  openPlayCount: '4 Open play',
+  distance: '2 km',
+},
+{
+  title: 'Windward Lake Club',
+  gamesCount: '2 Games',
+  openPlayCount: '4 Open play',
+  distance: '2 km',
+}];
+
+export const NearbyDummyList = [{
+  title: 'CIBC Texas Open',
+  startDate: '29 May',
+  endDate: '2 June',
+  address: 'Oasis Tennis Club'
+},
+{
+  title: 'CIBC Texas Open',
+  startDate: '29 May',
+  endDate: '2 June',
+  address: 'Oasis Tennis Club'
+},
+{
+  title: 'CIBC Texas Open',
+  startDate: '29 May',
+  endDate: '2 June',
+  address: 'Oasis Tennis Club'
+}];
+
+export const NewsDummyList = [{
+  title: 'By the numbers: Wednesday in Atlanta',
+  date: 'May 15, 2024',
+  time: '5min read',
+}];
+
+export const SinglesNewsDummyList = [
+  {
+    type: 'Singles 2.0-3.0',
+    date: 'Sat, 13 April',
+    time: '9:00am - 10:00am',
+    address: 'Loews Hotels Coronado Bay Resort',
+    players: '3/4 players',
+  },
+];
+
+export const SelectCourtsList = [{
+  title: 'Your Favourite Courts',
+  data: [{
+    name: 'Windward Lake Club',
+    isChecked: false
+  }, {
+    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+    isChecked: false
+  },
+  {
+    name: 'Eureka Valley Rec Center',
+    isChecked: false
+  }],
+},
+{
+  title: 'Recent Courts',
+  data: [{
+    name: 'Windward Lake Club',
+    isChecked: false
+  }, {
+    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+    isChecked: false
+  }],
+},
+{
+  title: 'All Nearby Courts',
+  data: [{
+    name: 'Windward Lake Club',
+    isChecked: false
+  }, {
+    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
+    isChecked: false
+  }],
+}
+];
+

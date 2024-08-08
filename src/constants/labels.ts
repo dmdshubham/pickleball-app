@@ -28,6 +28,7 @@ export const Buttons = {
   REGISTER_NOW: 'Register Now',
   ADD_COURT: 'Add a court',
   SAVE: 'Save',
+  EDIT: 'Edit'
 };
 
 export const Placeholders = {
@@ -200,4 +201,21 @@ export const Labels = {
     Start_Time: 'Start time',
     End_Time: 'End time',
   },
+  setStatus: {
+    Set_Your_Status: 'Set your Status',
+    Not_Available: 'Not available',
+    available: 'Available',
+    playing: 'Playing',
+    You_Not_Looking: 'You’re not looking to play right now.',
+    Let_Others_Know: 'Let others know when you’re available to play by selecting courts & times.',
+    Select_Courts: 'Select Courts',
+    Open_To_Explore: 'Open to explore new courts',
+    Select_Time: 'Select Time',
+    Fav_Courts: 'Favourite Courts',
+    Available_Times: 'Available Times',
+    Your_Fav_Courts: 'Your Favourite Courts',
+    Recent_Courts: 'Recent Courts',
+    All_Nearby_Courts: 'All Nearby Courts',
+    Select_Days_Times: 'Select days & times'
+  }
 };

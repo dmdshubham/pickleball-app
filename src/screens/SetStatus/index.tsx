@@ -1,0 +1,68 @@
+import React, { useState } from 'react';
+import Text from '@components/Text';
+import {
+  Fonts,
+  FontSizes,
+} from '@constants/common';
+import { View } from 'react-native';
+import { Buttons, Labels } from '@constants/labels';
+import TabHeader from '@components/TabHeader';
+import { styles } from './styles';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { SET_STATUS } from '@constants/screens';
+import OnboardingFooter from '@components/Footer/Onboarding';
+import SetStatusAvailable from './SetStatusAvailable';
+
+const SetStatus = () => {
+  const [tabName, setTab] = useState(Labels.setStatus.Not_Available);
+  const navigation = useNavigation<NavigationProp>();
+
+  const tabItemPress = (itemName: string) => setTab(itemName);
+
+  const notAvailableView = () => {
+    return (
+      <Text
+        content={Labels.setStatus.You_Not_Looking}
+        fontFamily={Fonts.workSansRegular}
+        fontSize={FontSizes.fontMedium1}
+        style={styles.youNotLooking}
+      />
+    );
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text
+        content={Labels.setStatus.Set_Your_Status}
+        fontFamily={Fonts.workSansMedium}
+        fontSize={FontSizes.fontLarge4}
+        style={styles.setLoc}
+      />
+      <TabHeader
+        selectedTitle={tabName}
+        tabSelectedItem={tabItemPress}
+        screenName={SET_STATUS}
+        tabHeaders={[
+          Labels.setStatus.Not_Available,
+          Labels.setStatus.available,
+          Labels.setStatus.playing,
+        ]}
+      />
+
+      {tabName === Labels.setStatus.Not_Available ? (
+        notAvailableView()
+      ) : (
+        <SetStatusAvailable />
+      )}
+
+      <OnboardingFooter
+        backTitle={Buttons.CANCEL}
+        nextTitle={Buttons.SAVE}
+        onBackPress={()=>navigation.goBack()}
+        onNextPress={()=>{}}
+      />
+    </View>
+  );
+};
+
+export default SetStatus;
