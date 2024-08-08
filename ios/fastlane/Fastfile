@@ -39,6 +39,8 @@ platform :ios do
   desc "Deploy to Stage environment"
   lane :stage do
     match(type: "adhoc")
+     # Clear Derived Data
+    sh "rm -rf ~/Library/Developer/Xcode/DerivedData"
     build_app(
       scheme: "pbgo_app-Stage", 
       configuration: "Release",
