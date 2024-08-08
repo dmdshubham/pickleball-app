@@ -51,9 +51,6 @@ jobs:
           name: Check Node Version
           command: node --version
       - run:
-          name: Install Yarn
-          command: npm install -g yarn
-      - run:
           name: Install Node Modules
           command: yarn install --legacy-peer-deps
       - run:
