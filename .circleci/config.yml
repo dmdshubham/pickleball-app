@@ -16,10 +16,11 @@ jobs:
     executor: node/default
     steps:
       - checkout
+      - node/install:
+          version: '20.13.1'
       - run:
-          name: Unset npm prefix and configure
+          name: Configure npm global directory
           command: |
-            nvm use --delete-prefix v20.13.1 --silent
             mkdir -p ~/.npm-global
             npm config set prefix '~/.npm-global'
             echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
@@ -37,10 +38,11 @@ jobs:
     executor: ios-executor
     steps:
       - checkout
+      - node/install:
+          version: '20.13.1'
       - run:
-          name: Unset npm prefix and configure
+          name: Configure npm global directory
           command: |
-            nvm use --delete-prefix v20.13.1 --silent
             mkdir -p ~/.npm-global
             npm config set prefix '~/.npm-global'
             echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
@@ -50,8 +52,6 @@ jobs:
       - run:
           name: Check Node Version
           command: node --version
-      - node/install:
-          node-version: '20.13.1'
       - run:
           name: Install Yarn
           command: npm install -g yarn
@@ -95,26 +95,17 @@ jobs:
       - run:
           name: Decrypt Keystore File
           command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k $ENCRYPTION_KEY
+      - node/install:
+          version: '20.13.1'
       - run:
-          name: Install Node.js
+          name: Configure npm global directory
           command: |
-            curl -fsSL https://deb.nodesource.com/setup_16.x | sudo -E bash -
-            sudo apt-get install -y nodejs
-      - run:
-          name: Unset npm prefix and configure
-          command: |
-            nvm use --delete-prefix v20.13.1 --silent
             mkdir -p ~/.npm-global
             npm config set prefix '~/.npm-global'
             echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
             echo '@fortawesome:registry=https://npm.fontawesome.com/' >> ~/.npmrc
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
-      - run:
-          name: Check Node Version
-          command: node --version
-      - node/install:
-          node-version: '20.13.1'
       - run:
           name: Install Yarn
           command: npm install -g yarn
