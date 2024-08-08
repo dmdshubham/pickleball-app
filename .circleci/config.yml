@@ -16,7 +16,7 @@ jobs:
     executor: node/default
     steps:
       - checkout
-      - node/install # This will install the default Node.js version specified in .nvmrc or package.json
+      - node/install
       - run:
           name: Install Yarn
           command: npm install yarn
@@ -30,14 +30,14 @@ jobs:
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
       - run:
-          name: Install Dependencies
+          name: Install Dependencies with Legacy Peer Deps
           command: npx yarn install --legacy-peer-deps
 
   build-ios:
     executor: ios-executor
     steps:
       - checkout
-      - node/install # This will install the default Node.js version specified in .nvmrc or package.json
+      - node/install
       - run:
           name: Install Yarn
           command: npm install yarn
@@ -51,7 +51,7 @@ jobs:
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
       - run:
-          name: Install Node Modules
+          name: Install Node Modules with Legacy Peer Deps
           command: npx yarn install --legacy-peer-deps
       - run:
           name: Install Ruby 2.7.4
@@ -90,7 +90,7 @@ jobs:
       - run:
           name: Decrypt Keystore File
           command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k $ENCRYPTION_KEY
-      - node/install # This will install the default Node.js version specified in .nvmrc or package.json
+      - node/install
       - run:
           name: Install Yarn
           command: npm install yarn
@@ -104,7 +104,7 @@ jobs:
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
       - run:
-          name: Install Node Modules
+          name: Install Node Modules with Legacy Peer Deps
           command: npx yarn install --legacy-peer-deps
       - run:
           name: Chmod Permissions
