@@ -17,6 +17,7 @@ jobs:
     steps:
       - checkout
       - node/install
+      - yarn/install
       - run:
           name: Configure npm global directory
           command: |
@@ -26,9 +27,6 @@ jobs:
             echo '@fortawesome:registry=https://npm.fontawesome.com/' >> ~/.npmrc
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
-      - run:
-          name: Install Yarn
-          command: npm install -g yarn
       - run:
           name: Install Dependencies
           command: yarn install --legacy-peer-deps
@@ -38,6 +36,7 @@ jobs:
     steps:
       - checkout
       - node/install
+      - yarn/install
       - run:
           name: Configure npm global directory
           command: |
@@ -47,9 +46,6 @@ jobs:
             echo '@fortawesome:registry=https://npm.fontawesome.com/' >> ~/.npmrc
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
-      - run:
-          name: Check Node Version
-          command: node --version
       - run:
           name: Install Node Modules
           command: yarn install --legacy-peer-deps
@@ -89,8 +85,9 @@ jobs:
       - checkout
       - run:
           name: Decrypt Keystore File
-          command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k $ENCRYPTION_KEY
+          command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k 'Pickleballgo@123'
       - node/install
+      - yarn/install
       - run:
           name: Configure npm global directory
           command: |
@@ -100,9 +97,6 @@ jobs:
             echo '@fortawesome:registry=https://npm.fontawesome.com/' >> ~/.npmrc
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
-      - run:
-          name: Install Yarn
-          command: npm install -g yarn
       - run:
           name: Install Node Modules
           command: yarn install --legacy-peer-deps
