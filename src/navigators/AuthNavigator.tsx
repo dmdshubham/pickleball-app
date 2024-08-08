@@ -15,10 +15,10 @@ import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
 import PersonalInfo from '@screens/profile/PersonalInfo';
 import SetStatus from '@screens/SetStatus';
-import SignupEmail from '@screens/Authentication/SignUp/SignupEmail';
-import SignupPassword from '@screens/Authentication/SignUp/SignupPassword';
-import SignupSuccess from '@screens/Authentication/SignUp/SignupSuccess';
-import SignupAccountExist from '@screens/Authentication/SignUp/SignupAccountExist';
+import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
+import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
+import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
+import SignupAccountExist from '@screens/Authentication/Signup/SignupAccountExist';
 
 const AuthStack = createStackNavigator();
 
