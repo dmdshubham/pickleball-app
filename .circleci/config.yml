@@ -1,5 +1,5 @@
 version: 2.1
-
+# 
 orbs:
   node: circleci/node@5
 
@@ -49,7 +49,7 @@ jobs:
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
       - node/install:
-          version: '20.15.1' # Define your Node version
+          node-version: '20.15.1' # Define your Node version
       - run:
           name: Install Yarn
           command: npm install -g yarn
@@ -114,7 +114,7 @@ jobs:
           name: Install Yarn
           command: npm install -g yarn
       - node/install:
-          version: '20.15.1' # Define your Node version
+          node-version: '20.15.1' # Define your Node version
       - run:
           name: Install Node Modules
           command: yarn install --legacy-peer-deps
