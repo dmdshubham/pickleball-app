@@ -18,6 +18,9 @@ jobs:
       - checkout
       - node/install
       - run:
+          name: Set npm Auth Token
+          command: echo "//registry.npmjs.org/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A" > ~/.npmrc
+      - run:
           name: Install Yarn
           command: npm install --legacy-peer-deps yarn
       - run:
@@ -38,6 +41,9 @@ jobs:
     steps:
       - checkout
       - node/install
+      - run:
+          name: Set npm Auth Token
+          command: echo "//registry.npmjs.org/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A" > ~/.npmrc
       - run:
           name: Install Yarn
           command: npm install --legacy-peer-deps yarn
@@ -91,6 +97,9 @@ jobs:
           name: Decrypt Keystore File
           command: openssl aes-256-cbc -d -in android/app/release.keystore.enc -out android/app/release.keystore -k $ENCRYPTION_KEY
       - node/install
+      - run:
+          name: Set npm Auth Token
+          command: echo "//registry.npmjs.org/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A" > ~/.npmrc
       - run:
           name: Install Yarn
           command: npm install --legacy-peer-deps yarn
