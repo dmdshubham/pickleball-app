@@ -48,8 +48,9 @@ jobs:
             echo '@fortawesome:registry=https://npm.fontawesome.com/' >> ~/.npmrc
             echo '//npm.fontawesome.com/:_authToken=F65CD9F1-6EC0-4ACD-8A23-F5B489F54E5A' >> ~/.npmrc
             source ~/.bashrc
-      - node/install:
-          node-version: '20.15.1' # Define your Node version
+       - run:
+          name: Unset npm prefix
+          command: nvm use --delete-prefix v20.13.1 --silent
       - run:
           name: Install Yarn
           command: npm install -g yarn
