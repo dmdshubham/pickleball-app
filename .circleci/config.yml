@@ -19,7 +19,7 @@ jobs:
       - node/install
       - run:
           name: Install Yarn
-          command: npm install --legacy-peer-deps yarn
+          command: sudo npm install --legacy-peer-deps yarn
       - run:
           name: Configure npm global directory
           command: |
@@ -40,7 +40,7 @@ jobs:
       - node/install
       - run:
           name: Install Yarn
-          command: npm install --legacy-peer-deps yarn
+          command: sudo npm install --legacy-peer-deps yarn
       - run:
           name: Configure npm global directory
           command: |
@@ -93,7 +93,7 @@ jobs:
       - node/install
       - run:
           name: Install Yarn
-          command: npm install --legacy-peer-deps yarn
+          command: sudo npm install --legacy-peer-deps yarn
       - run:
           name: Configure npm global directory
           command: |
