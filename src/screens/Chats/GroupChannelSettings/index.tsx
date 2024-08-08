@@ -1,7 +1,7 @@
 import { useNavigation, useRoute } from "@react-navigation/native";
 import { createGroupChannelSettingsFragment, useSendbirdChat } from "@sendbird/uikit-react-native";
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
-import { GROUP_CHANNEL_LIST } from "@constants/screens";
+import { GROUP_CHANNEL_LIST, GROUP_CHANNEL_MEMBERS } from "@constants/screens";
 
 //TODO: Need to customise this screen
 const GroupChannelSettings = () => {
@@ -13,7 +13,6 @@ const GroupChannelSettings = () => {
     if (!channel) {return null;}
 
     const GroupChannelSettingsFragment = createGroupChannelSettingsFragment();
-
   
     return (
       <GroupChannelSettingsFragment
@@ -26,7 +25,7 @@ const GroupChannelSettings = () => {
           navigation.push(GROUP_CHANNEL_LIST);
         }} 
         onPressMenuMembers={function (): void {
-          throw new Error('Function not implemented.');
+          navigation.push(GROUP_CHANNEL_MEMBERS, {channelUrl: params.channelUrl})
         }} 
         onPressMenuLeaveChannel={function (): void {
           throw new Error('Function not implemented.');
