@@ -6,7 +6,7 @@ import ModalView from '@components/ModalView';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons, Labels } from '@constants/labels';
 
-export interface EndGameProps {
+interface EndGameProps {
     handleClose: () => void;
 }
 
