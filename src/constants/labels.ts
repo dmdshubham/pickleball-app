@@ -28,7 +28,7 @@ export const Buttons = {
   REGISTER_NOW: 'Register Now',
   ADD_COURT: 'Add a court',
   SAVE: 'Save',
-  EDIT: 'Edit'
+  EDIT: 'Edit',
 };
 
 export const Placeholders = {
@@ -136,7 +136,7 @@ export const Labels = {
     Step_Seven_Subeading: 'Select the courts you play at the most.',
     Cant_Find_Court: 'Can’t find your court? Add it now!',
     Add_Court: 'Add it now!',
-    No_Court_Note: `We don't have any courts listed in your area`,
+    No_Court_Note: "We don't have any courts listed in your area",
   },
   ratings: {
     Rating_Header: 'What level of Pickleball are you?',
@@ -207,11 +207,31 @@ export const Labels = {
     available: 'Available',
     playing: 'Playing',
     You_Not_Looking: 'You’re not looking to play right now.',
-    Let_Others_Know: 'Let others know when you’re available to play by selecting courts & times.',
+    Let_Others_Know:
+      'Let others know when you’re available to play by selecting courts & times.',
     Select_Courts: 'Select Courts',
     Open_To_Explore: 'Open to explore new courts',
     Select_Time: 'Select Time',
     Fav_Courts: 'Favourite Courts',
-    Available_Times: 'Available Times'
-  }
+    Available_Times: 'Available Times',
+    Game_Results: 'Game results',
+    Game_Format: 'Game Format',
+    Game_Format_Description: 'Choose the type of game you’re playing.',
+    Singles: 'Singles',
+    Doubles: 'Doubles',
+    Record_Your_Results: 'Record your results.',
+    Scores: 'Scores',
+    You: 'You',
+    Opponent: 'Opponent',
+    Your_Name: 'Your name',
+    Rating: 'Rating',
+    Opponents_Name: 'Opponents name',
+    Game_Time: 'Game Time',
+    Team_One: 'Team 1 (Your team)',
+    Team_Two: 'Team 2',
+    Player_1: 'Player 1',
+    Player_2: 'Player 2',
+    Enter_Name: 'enter name',
+    Placeholder_Zero: '0',
+  },
 };
