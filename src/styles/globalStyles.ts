@@ -126,6 +126,12 @@ const globalStyles = StyleSheet.create({
   width80: {
     width: Percentages.percent80,
   },
+  marginTop8: {
+    marginTop: Spacing.small4,
+  },
+  marginTop4: {
+    marginTop: Spacing.small2,
+  },
 });
 
 export default globalStyles;
