@@ -3,11 +3,12 @@ import { StyleSheet, View } from 'react-native';
 
 interface CardProps {
     children?: React.ReactNode,
+    cardStyle?: Object
   }
 
-const Card = ({ children }: CardProps) => {
+const Card = ({ children, cardStyle }: CardProps) => {
   return (
-    <View style={styles.card}>
+    <View style={[styles.card, cardStyle]}>
       {children}
     </View>
   );

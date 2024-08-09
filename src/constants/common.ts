@@ -57,7 +57,7 @@ export enum Color {
   purpleBlue = '#592AD8',
   skyBlue = '#89CFF0',
   pink = '#FF4B95',
-  lightGrey = "#C6C5C8"
+  lightGrey = '#C6C5C8',
 }
 
 export enum BorderRadius {
@@ -129,6 +129,7 @@ export enum Spacing {
   xxxLarge4 = 50,
   xxxLarge5 = 56,
   xxxxLarge2 = 60,
+  xxxxLarge3 = 80,
 }
 
 // Width, Height, Length
@@ -304,18 +305,18 @@ export enum Durations {
 }
 
 export enum Percentages {
-    zero = '0%',
-    hundred = '100%',
-    percent45 = '45%',
-    percent48 = '48%',
-    percent90 = '90%',
-    percent95 = '95%',
-    percent20 = '20%',
-    percent15 = '15%',
-    percent65 = '65%',
-    percent70 = '70%',
-    percent80 = '80%',
-    percent85 = '85%',
+  zero = '0%',
+  hundred = '100%',
+  percent45 = '45%',
+  percent48 = '48%',
+  percent90 = '90%',
+  percent95 = '95%',
+  percent20 = '20%',
+  percent15 = '15%',
+  percent65 = '65%',
+  percent70 = '70%',
+  percent80 = '80%',
+  percent85 = '85%',
 }
 
 export enum Keys {
@@ -346,7 +347,7 @@ export enum RatingRange {
 }
 
 export enum StepsUI {
-    personalInfo = 'personalInfo',
-    uploadProfile = 'uploadProfile',
-    birthday = 'birthday'
+  personalInfo = 'personalInfo',
+  uploadProfile = 'uploadProfile',
+  birthday = 'birthday',
 }
