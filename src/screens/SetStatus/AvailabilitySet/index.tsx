@@ -46,7 +46,6 @@ const AvailabilitySet = () => {
           onPress={() => {}}
           title={Buttons.CONTINUE}
           role={ButtonRole.primary}
-          color={''}
         />
       </View>
     </ImageBackground>
