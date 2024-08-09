@@ -29,7 +29,8 @@ export const Buttons = {
   ADD_COURT: 'Add a court',
   SAVE: 'Save',
   EDIT: 'Edit',
-  START: 'Start'
+  START: 'Start',
+  End_Game: 'End game'
 };
 
 export const Placeholders = {
