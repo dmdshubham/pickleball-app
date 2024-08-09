@@ -48,6 +48,8 @@ import BlackToggle from './blackToggle';
 import LocBlack from './loc_black';
 import GreyLoc from './greyLoc';
 import Trophy from './trophy';
+import PauseIcon from './icon-pause';
+import PlayIcon from './icon-play';
 
 export {
   ProfileEdit,
@@ -97,7 +99,9 @@ export {
   BlackToggle,
   LocBlack,
   GreyLoc,
-  Trophy
+  Trophy,
+  PauseIcon,
+  PlayIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

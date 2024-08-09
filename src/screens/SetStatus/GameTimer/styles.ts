@@ -4,8 +4,9 @@ import {
   Color,
   FlexDirection,
   Alignment,
-  Percentages,
-  BorderRadius
+  BorderRadius,
+  Dimension,
+  BorderWidth
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -23,6 +24,21 @@ export const styles = StyleSheet.create({
   },
   BtnView: {
     justifyContent: Alignment.flex_end,
-    width: Percentages.percent45
+    flexDirection: FlexDirection.row,
+    flex: Spacing.xSmall1,
+    alignItems: Alignment.flex_end
+  },
+  playBtn: {
+    height: Dimension.medium1,
+    width: Dimension.medium1,
+    borderRadius: BorderRadius.large2,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    marginRight: Spacing.medium1
+  },
+  btnView: {
+    flex: Spacing.xSmall1,
   }
 });
