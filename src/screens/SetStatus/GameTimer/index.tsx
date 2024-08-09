@@ -18,10 +18,11 @@ const GameTimer = () => {
   const [isRunning, setIsRunning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
 
+  // Pause functionality is not working properly, timer is running in the background.
   useEffect(() => {
     let intervalId: NodeJS.Timeout;
     if (isRunning && !isPaused) {
-      intervalId = setInterval(() =>{
+      intervalId = setInterval(() => {
         setTime(Date.now() - startTimeRef.current);
       }
       , 1);
@@ -52,6 +53,12 @@ const GameTimer = () => {
     setIsPaused(false);
   };
 
+  const timerToShow = () => {
+    return hours.toString().padStart(2, '0') +
+      ':' + minutes.toString().padStart(2, '0') +
+      ':' + seconds.toString().padStart(2, '0');
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.btnView}>
@@ -61,7 +68,7 @@ const GameTimer = () => {
           fontSize={FontSizes.fontMedium1}
         />
         <Text
-          content={hours.toString().padStart(2, '0') + ':' + minutes.toString().padStart(2, '0') + ':' + seconds.toString().padStart(2, '0')}
+          content={timerToShow()}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge2}
           style={styles.timerText}
