@@ -250,6 +250,7 @@ export const Labels = {
   },
   savedGames: {
     winnerNote: 'Congrats, you won your game!',
-    looserNote: 'You’ll get them next time!'
+    looserNote: 'You’ll get them next time!',
+    winner: 'WINNER'
   }
 };

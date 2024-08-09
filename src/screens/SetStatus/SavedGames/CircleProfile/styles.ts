@@ -51,6 +51,6 @@ export const styles = StyleSheet.create({
         width: Percentages.hundred,
         height: Percentages.hundred,
         resizeMode: ResizeMode.conver,
-        borderRadius: 50
+        borderRadius: BorderRadius.large50
     },
 });

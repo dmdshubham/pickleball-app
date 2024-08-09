@@ -1,4 +1,4 @@
-import { Fonts, FontSizes, Spacing } from "@constants/common";
+import { Alignment, FlexDirection, Fonts, FontSizes, Spacing } from "@constants/common";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     },
     
     imgTextContent: { 
-        flexDirection: 'column', 
-        alignItems: 'center' 
+        flexDirection: FlexDirection.column, 
+        alignItems: Alignment.center
     },
 })
