@@ -31,6 +31,6 @@ export const styles = StyleSheet.create({
   },
   textView: {
     padding: Spacing.large3,
-    marginBottom: 80
+    marginBottom: Spacing.xxxxLarge3,
   }
 });
