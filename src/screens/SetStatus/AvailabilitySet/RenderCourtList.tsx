@@ -16,11 +16,7 @@ export const RenderCourtList = (item: {
       {item.isFav ? (
         <Pink_heart />
       ) : (
-        <View
-          style={[
-            styles.courtFavHeading,
-            { marginLeft: 3, marginRight: 2, marginTop: 2 },
-          ]}>
+        <View style={styles.courtFavHeading}>
           <Icon iconName={faCheck} size={IconSize.small} color={Color.black} />
         </View>
       )}
