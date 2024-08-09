@@ -10,17 +10,21 @@ interface OnboardingFooterProps {
     onNextPress: () => void,
     backTitle?: string,
     nextTitle?: string,
+    backButtonWidth?: string
+    nextButtonWidth?: string
 }
 
 const OnboardingFooter = ({
   onBackPress,
   onNextPress,
+  backButtonWidth,
+  nextButtonWidth,
   backTitle = Buttons.BACK,
   nextTitle = Buttons.NEXT }: OnboardingFooterProps) => {
   return (
     <View style={styles.btnLogin}>
       <Button
-        width={Percentages.percent45}
+        width={backButtonWidth? backButtonWidth : Percentages.percent45}
         title={backTitle}
         role={ButtonRole.transparentContainerYellow}
         color={Color.white}
@@ -28,7 +32,7 @@ const OnboardingFooter = ({
       />
       <TextWrapper style={styles.spacing16} />
       <Button
-        width={Percentages.percent45}
+        width={nextButtonWidth? nextButtonWidth: Percentages.percent45}
         color={Color.chineseBlack}
         title={nextTitle}
         role={ButtonRole.primary}

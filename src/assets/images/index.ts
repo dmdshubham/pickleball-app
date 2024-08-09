@@ -47,6 +47,7 @@ import DefaultUserImg from './defaultUserImg';
 import BlackToggle from './blackToggle';
 import LocBlack from './loc_black';
 import GreyLoc from './greyLoc';
+import Trophy from './trophy';
 
 export {
   ProfileEdit,
@@ -95,7 +96,8 @@ export {
   DefaultUserImg,
   BlackToggle,
   LocBlack,
-  GreyLoc
+  GreyLoc,
+  Trophy
 };
 
 export const BG_IMAGE = require('./bgimg.png');
@@ -107,4 +109,6 @@ export const BG_SUCCESS_IMAGE = require('./bgSuccessImage.jpg');
 export const NEWS_DUMMY_IMG = require('./newsDummyImg.png');
 export const AD_DUMMY = require('./adDummy.png');
 export const DUMMY_VIDEO = require('./dummyVideo.mp4');
+export const BG_SAVED_GAMES = require('./bgSavedGames.png');
+
 

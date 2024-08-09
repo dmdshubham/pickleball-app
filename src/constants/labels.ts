@@ -29,7 +29,9 @@ export const Buttons = {
   ADD_COURT: 'Add a court',
   SAVE: 'Save',
   EDIT: 'Edit',
-  START: 'Start'
+  START: 'Start',
+  HOME: 'Home',
+  PLAY_ANOTHER_GAME: 'Play another game'
 };
 
 export const Placeholders = {
@@ -223,5 +225,9 @@ export const Labels = {
     Based_On_Location: 'Based on your location you’re playing at:',
     No_Court_Found: 'No court found',
     No_Location_Data: 'No location data'
+  },
+  savedGames: {
+    winnerNote: 'Congrats, you won your game!',
+    looserNote: 'You’ll get them next time!'
   }
 };
