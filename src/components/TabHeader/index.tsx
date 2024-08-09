@@ -1,9 +1,7 @@
 import Text from '../Text';
 import { View, FlatList, TouchableOpacity } from 'react-native';
-import TextWrapper from '../TextWrapper';
 import globalStyles from '../../styles/globalStyles';
 import { styles } from './style';
-import { Labels } from '@constants/labels';
 import { SET_STATUS } from '@constants/screens';
 
 interface TabHeaderPorps {
@@ -11,6 +9,7 @@ interface TabHeaderPorps {
   tabHeaders?: [];
   tabSelectedItem?: (selectedTitle: string) => void;
   screenName?: string;
+  isDualButtonLayout?: boolean;
 }
 
 const TabHeader = ({
@@ -18,6 +17,7 @@ const TabHeader = ({
   tabHeaders,
   tabSelectedItem,
   screenName,
+  isDualButtonLayout,
 }: TabHeaderPorps) => {
   const renderTabItems = (item: string, index: any) => {
     const tabItemPress = (item: string) => {
@@ -35,6 +35,7 @@ const TabHeader = ({
               ? styles.selectedPurpleBg
               : styles.selectedBlackBg
             : null,
+          isDualButtonLayout ? styles.tabView : null,
         ]}>
         <Text
           style={[
@@ -46,6 +47,7 @@ const TabHeader = ({
                 ? styles.topTabText
                 : styles.topDisableTabText
               : null,
+            isDualButtonLayout ? styles.textStyle : null,
           ]}
           content={item}
         />
@@ -54,7 +56,8 @@ const TabHeader = ({
             style={[
               { height: selectedTitle === item ? 3 : 0 },
               styles.titleViewStyle,
-            ]} />
+            ]}
+          />
         ) : null}
       </TouchableOpacity>
     );
@@ -64,10 +67,10 @@ const TabHeader = ({
     <View>
       <FlatList
         data={tabHeaders}
-        horizontal
-        renderItem={({ item, index }) =>
-          renderTabItems(item, index)
-        } />
+        horizontal={!isDualButtonLayout}
+        numColumns={isDualButtonLayout ? 2 : 0}
+        renderItem={({ item, index }) => renderTabItems(item, index)}
+      />
     </View>
   );
 };

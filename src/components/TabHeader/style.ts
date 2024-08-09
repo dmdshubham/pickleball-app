@@ -6,6 +6,7 @@ import {
   FontSizes,
   Fonts,
   BorderRadius,
+  Alignment,
 } from '../../constants/common';
 
 export const styles = StyleSheet.create({
@@ -47,4 +48,6 @@ export const styles = StyleSheet.create({
     lineHeight: Spacing.xLarge3,
     fontFamily: Fonts.workSansMedium,
   },
+  tabView: { flex: 0.5, alignSelf: Alignment.center },
+  textStyle: { textAlign: Alignment.center, paddingVertical: Spacing.small2 },
 });
