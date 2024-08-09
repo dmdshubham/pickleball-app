@@ -43,6 +43,7 @@ export const Placeholders = {
   DD: '00',
   RATINGS: '0.0',
   SEARCH_COURT: 'Search for a court',
+  PLACEHOLDER_ZERO: '0',
 };
 
 export const Labels = {
@@ -232,6 +233,5 @@ export const Labels = {
     Player_1: 'Player 1',
     Player_2: 'Player 2',
     Enter_Name: 'enter name',
-    Placeholder_Zero: '0',
   },
 };

@@ -45,6 +45,7 @@ const RenderScoreBoard = ({
   player1RatingPlaceholder,
   player1Value,
   player2RatingHeading,
+  player2RatingPlaceholder,
 }: RenderScoreBoardProps) => {
   return (
     <View>
@@ -81,7 +82,7 @@ const RenderScoreBoard = ({
             <RenderCard
               heading={player2RatingHeading}
               value={player2RatingValue}
-              placeholder={placeholderRight}
+              placeholder={player2RatingPlaceholder}
               onTextChange={onChangeSecondPlayerRating}
               isRating={isRating}
             />

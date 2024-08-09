@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { Buttons, Labels } from '@constants/labels';
+import { Buttons, Labels, Placeholders } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
@@ -33,7 +33,7 @@ const GameResults = () => {
   const [SecondPlayerRating, setSecondPlayerRating] = useState('');
   const [opponentSecondPlayerName, setOpponentSecondPlayerName] = useState('');
   const [opponentSecondPlayerRating, setOpponentSecondPlayerRating] = useState(
-    Labels.setStatus.Placeholder_Zero,
+    Placeholders.PLACEHOLDER_ZERO,
   );
 
   const navigation = useNavigation<NavigationProp>();
@@ -94,8 +94,8 @@ const GameResults = () => {
             player1Value={yourScore}
             player1RatingHeading={Labels.setStatus.Opponent}
             player1RatingValue={opponentScore}
-            player1Placeholder={Labels.setStatus.Placeholder_Zero}
-            player1RatingPlaceholder={Labels.setStatus.Placeholder_Zero}
+            player1Placeholder={Placeholders.PLACEHOLDER_ZERO}
+            player1RatingPlaceholder={Placeholders.PLACEHOLDER_ZERO}
             onTextChangeLeft={(text: string) => setYourScore(text)}
             onTextChangeRight={(text: string) => setOpponentScore(text)}
           />
@@ -109,7 +109,7 @@ const GameResults = () => {
             player1RatingHeading={Labels.setStatus.Rating}
             player1RatingValue={yourRating}
             player1Placeholder={Labels.setStatus.Enter_Name}
-            player1RatingPlaceholder={'0.0'}
+            player1RatingPlaceholder={Placeholders.RATINGS}
             onTextChangeLeft={(text: string) => setYourName(text)}
             onTextChangeRight={(text: string) => setYourRating(text)}
             onChangeSecondPlayerRating={(text: string) =>
@@ -125,6 +125,7 @@ const GameResults = () => {
             player2Heading={'Player 2'}
             player2RatingHeading={Labels.setStatus.Rating}
             player2RatingValue={SecondPlayerRating}
+            player2RatingPlaceholder={Placeholders.RATINGS}
           />
           <RenderScoreBoard
             player1Heading={
@@ -136,7 +137,7 @@ const GameResults = () => {
             player1RatingHeading={Labels.setStatus.Rating}
             player1RatingValue={opponentRating}
             player1Placeholder={Labels.setStatus.Enter_Name}
-            player1RatingPlaceholder={'0.0'}
+            player1RatingPlaceholder={Placeholders.RATINGS}
             onTextChangeLeft={(text: string) => setOpponentName(text)}
             onTextChangeRight={(text: string) => setOpponentRating(text)}
             onChangeSecondPlayerRating={(text: string) =>
@@ -150,6 +151,7 @@ const GameResults = () => {
             teamName={'Team 2'}
             player2Name={opponentSecondPlayerName}
             player2Heading={'Player 2'}
+            player2RatingPlaceholder={Placeholders.RATINGS}
             player2RatingHeading={Labels.setStatus.Rating}
             player2RatingValue={opponentSecondPlayerRating}
           />
