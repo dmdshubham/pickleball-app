@@ -29,6 +29,8 @@ export const Buttons = {
   ADD_COURT: 'Add a court',
   SAVE: 'Save',
   EDIT: 'Edit',
+  START: 'Start',
+  End_Game: 'End game',
 };
 
 export const Placeholders = {
@@ -233,5 +235,14 @@ export const Labels = {
     Player_1: 'Player 1',
     Player_2: 'Player 2',
     Enter_Name: 'enter name',
+    Your_Fav_Courts: 'Your Favourite Courts',
+    Recent_Courts: 'Recent Courts',
+    All_Nearby_Courts: 'All Nearby Courts',
+    Select_Days_Times: 'Select days & times',
+    Game_Timer: 'Game Timer',
+    Location: 'Location',
+    Based_On_Location: 'Based on your location you’re playing at:',
+    No_Court_Found: 'No court found',
+    No_Location_Data: 'No location data',
   },
 };

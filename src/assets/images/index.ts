@@ -45,6 +45,10 @@ import CrossBlackBg from './cross_black_bg';
 import RightAngleIcon from './rightAngle_icon';
 import DefaultUserImg from './defaultUserImg';
 import BlackToggle from './blackToggle';
+import LocBlack from './loc_black';
+import GreyLoc from './greyLoc';
+import PauseIcon from './icon-pause';
+import PlayIcon from './icon-play';
 
 export {
   ProfileEdit,
@@ -92,6 +96,10 @@ export {
   RightAngleIcon,
   DefaultUserImg,
   BlackToggle,
+  LocBlack,
+  GreyLoc,
+  PauseIcon,
+  PlayIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

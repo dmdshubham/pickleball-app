@@ -20,6 +20,10 @@ const GroupChannelList = () => {
         // Navigate to GroupChannel function.
         navigation.navigate(GROUP_CHANNEL, { channelUrl: channel.url });
       }}
+      channelListQueryParams={{
+        includeEmpty: true,
+        includeFrozen: false,
+      }}
     />
   );
 };

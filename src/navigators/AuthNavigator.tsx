@@ -13,13 +13,13 @@ import FinalSuccess from '@screens/FinalSuccess';
 import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
-import PersonalInfo from '@screens/profile/PersonalInfo';
+import PersonalInfo from '@screens/PersonalInfo';
 import SetStatus from '@screens/SetStatus';
+import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
+import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
+import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
+import SignupAccountExist from '@screens/Authentication/Signup/SignupAccountExist';
 import GameResults from '@screens/SetStatus/GameResults';
-import SignupEmail from '@screens/Authentication/SignUp/SignupEmail';
-import SignupPassword from '@screens/Authentication/SignUp/SignupPassword';
-import SignupAccountExist from '@screens/Authentication/SignUp/SignupAccountExist';
-import SignupSuccess from '@screens/Authentication/SignUp/SignupSuccess';
 
 const AuthStack = createStackNavigator();
 

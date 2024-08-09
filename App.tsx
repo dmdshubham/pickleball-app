@@ -3,11 +3,12 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import RootNavigator from './src/navigators/RootNavigator';
 import { Provider } from 'react-redux';
 import store from './src/redux/store/store';
-import { SendbirdUIKitContainer, StringSetEn } from '@sendbird/uikit-react-native';
+import { SendbirdUIKitContainer } from '@sendbird/uikit-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { platformServices } from './src/services';
 import { firebase } from '@react-native-firebase/messaging';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
+import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme'
 import Config from 'react-native-config'
 
 const App = () => {
@@ -20,7 +21,7 @@ const App = () => {
       appId={`${Config.APP_ID}`}
       chatOptions={{ localCacheStorage: AsyncStorage }}
       platformServices={platformServices}
-      localization={{ stringSet: StringSetEn }}
+      styles={{theme: DarkUIKitTheme}}
     >
       <SafeAreaProvider>
         <Provider store={store}>
