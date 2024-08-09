@@ -47,6 +47,8 @@ import DefaultUserImg from './defaultUserImg';
 import BlackToggle from './blackToggle';
 import LocBlack from './loc_black';
 import GreyLoc from './greyLoc';
+import PauseIcon from './icon-pause';
+import PlayIcon from './icon-play';
 
 export {
   ProfileEdit,
@@ -95,7 +97,9 @@ export {
   DefaultUserImg,
   BlackToggle,
   LocBlack,
-  GreyLoc
+  GreyLoc,
+  PauseIcon,
+  PlayIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');
