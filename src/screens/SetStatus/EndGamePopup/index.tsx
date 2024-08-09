@@ -1,0 +1,39 @@
+import { View } from 'react-native';
+import { styles } from './styles';
+import Text from '@components/Text';
+import { FontSizes, Fonts } from '@constants/common';
+import ModalView from '@components/ModalView';
+import OnboardingFooter from '@components/Footer/Onboarding';
+import { Buttons, Labels } from '@constants/labels';
+
+export interface EndGameProps {
+    handleClose: () => void;
+}
+
+const EndGamePopup = ({
+  handleClose,
+}: EndGameProps) => {
+
+  return (
+    <ModalView>
+      <View style={styles.centeredView}>
+        <View style={styles.modalView}>
+          <View style={styles.textView}>
+            <Text
+              content={Labels.setStatus.Want_End_The_Game}
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontLarge6}
+            />
+          </View>
+          <OnboardingFooter
+            backTitle={Buttons.CANCEL}
+            nextTitle={Buttons.End_Game}
+            onBackPress={handleClose}
+            onNextPress={() => { }}
+          />
+        </View>
+      </View>
+    </ModalView>
+  );
+};
+export default EndGamePopup;
