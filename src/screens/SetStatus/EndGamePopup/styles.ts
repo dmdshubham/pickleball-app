@@ -29,13 +29,6 @@ export const styles = StyleSheet.create({
     shadowRadius: BorderRadius.small2,
     elevation: Thickness.large1,
   },
-  flatlistStyle: {
-    gap: Spacing.medium4,
-  },
-  listMainStyle: {
-    marginTop: Spacing.large3,
-    marginBottom: Percentages.percent20
-  },
   textView: {
     padding: Spacing.large3,
     marginBottom: 80
