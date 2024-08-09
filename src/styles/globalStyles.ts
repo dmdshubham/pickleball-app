@@ -1,5 +1,13 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, FlexDirection, FontSizes, Fonts, Percentages, Spacing } from '../constants/common';
+import {
+  Alignment,
+  Color,
+  FlexDirection,
+  FontSizes,
+  Fonts,
+  Percentages,
+  Spacing,
+} from '../constants/common';
 import { isAndroid } from '../constants/platform';
 
 const globalStyles = StyleSheet.create({
@@ -7,7 +15,7 @@ const globalStyles = StyleSheet.create({
     color: Color.white,
     fontSize: FontSizes.fontLarge6,
     lineHeight: Spacing.xxLarge3,
-    fontFamily: Fonts.workSansMedium
+    fontFamily: Fonts.workSansMedium,
   },
   secondaryText: {
     fontFamily: Fonts.sfProRegular,
@@ -25,19 +33,19 @@ const globalStyles = StyleSheet.create({
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
-    fontFamily: Fonts.workSansMedium
+    fontFamily: Fonts.workSansMedium,
   },
   normalText: {
     color: Color.white,
     fontSize: FontSizes.fontSmall2,
     lineHeight: Spacing.medium3,
-    fontFamily: Fonts.sfProRegular
+    fontFamily: Fonts.sfProRegular,
   },
   smallText: {
     color: Color.white,
     fontSize: FontSizes.fontSmall0,
     lineHeight: Spacing.medium4,
-    fontFamily: Fonts.sfProRegular
+    fontFamily: Fonts.sfProRegular,
   },
   footer: {
     marginTop: Spacing.large3,
@@ -50,19 +58,19 @@ const globalStyles = StyleSheet.create({
   },
   margin50: {
     marginTop: isAndroid ? Spacing.large2 : Spacing.xxSmall,
-    marginBottom: Spacing.large3
+    marginBottom: Spacing.large3,
   },
   marginRight12: {
-    marginRight: Spacing.medium2
+    marginRight: Spacing.medium2,
   },
   marginBottom16: {
-    marginBottom: Spacing.medium4
+    marginBottom: Spacing.medium4,
   },
   marginBottom11: {
-    marginBottom: 11.5
+    marginBottom: 11.5,
   },
   marfinLeft8: {
-    marginLeft: Spacing.small4
+    marginLeft: Spacing.small4,
   },
   centeredView: {
     flex: 1,
@@ -84,37 +92,43 @@ const globalStyles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 4,
     elevation: 5,
-    paddingBottom: 80
+    paddingBottom: 80,
   },
   extraStyle: {
     marginBottom: Spacing.medium4,
-    width: Percentages.percent80
+    width: Percentages.percent80,
   },
   points: {
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   topTabText: {
     color: Color.white,
     fontSize: FontSizes.fontLarge2,
     lineHeight: Spacing.xLarge3,
-    fontFamily: Fonts.workSansMedium
+    fontFamily: Fonts.workSansMedium,
   },
   topDisableTabText: {
     color: Color.aquaMarine1,
     fontSize: FontSizes.fontLarge2,
     lineHeight: Spacing.xLarge3,
-    fontFamily: Fonts.workSansMedium
+    fontFamily: Fonts.workSansMedium,
   },
   marginBottom8: {
-    marginBottom: Spacing.small4
+    marginBottom: Spacing.small4,
   },
   marginTop16: {
-    marginTop: Spacing.medium4
+    marginTop: Spacing.medium4,
   },
   width80: {
-    width: Percentages.percent80
-  }
+    width: Percentages.percent80,
+  },
+  marginTop8: {
+    marginTop: Spacing.small4,
+  },
+  marginTop4: {
+    marginTop: Spacing.small2,
+  },
 });
 
 export default globalStyles;

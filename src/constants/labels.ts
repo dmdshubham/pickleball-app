@@ -30,7 +30,7 @@ export const Buttons = {
   SAVE: 'Save',
   EDIT: 'Edit',
   START: 'Start',
-  End_Game: 'End game'
+  End_Game: 'End game',
 };
 
 export const Placeholders = {
@@ -138,7 +138,7 @@ export const Labels = {
     Step_Seven_Subeading: 'Select the courts you play at the most.',
     Cant_Find_Court: 'Can’t find your court? Add it now!',
     Add_Court: 'Add it now!',
-    No_Court_Note: `We don't have any courts listed in your area`,
+    No_Court_Note: "We don't have any courts listed in your area",
   },
   ratings: {
     Rating_Header: 'What level of Pickleball are you?',
@@ -209,7 +209,8 @@ export const Labels = {
     available: 'Available',
     playing: 'Playing',
     You_Not_Looking: 'You’re not looking to play right now.',
-    Let_Others_Know: 'Let others know when you’re available to play by selecting courts & times.',
+    Let_Others_Know:
+      'Let others know when you’re available to play by selecting courts & times.',
     Select_Courts: 'Select Courts',
     Open_To_Explore: 'Open to explore new courts',
     Select_Time: 'Select Time',
@@ -223,6 +224,10 @@ export const Labels = {
     Location: 'Location',
     Based_On_Location: 'Based on your location you’re playing at:',
     No_Court_Found: 'No court found',
-    No_Location_Data: 'No location data'
-  }
+    No_Location_Data: 'No location data',
+    Your_Availability_Header: 'Your availability has been set',
+    Courts: 'Courts',
+    Open_Explore_New_Courts: 'Open to explore new courts',
+    Days_Times: 'Days & Times',
+  },
 };

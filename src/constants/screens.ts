@@ -29,4 +29,4 @@ export const GROUP_CHANNEL_CREATE = 'GroupChannelCreate';
 export const GROUP_CHANNEL = 'GroupChannel';
 export const GROUP_CHANNEL_SETTINGS = 'GroupChannelSettings';
 export const GROUP_CHANNEL_MEMBERS = 'GroupChannelMembers';
-
+export const AVAILABILITY_SET = 'AvailabilitySet';
