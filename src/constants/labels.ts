@@ -244,5 +244,6 @@ export const Labels = {
     Based_On_Location: 'Based on your location you’re playing at:',
     No_Court_Found: 'No court found',
     No_Location_Data: 'No location data',
-  },
+    Want_End_The_Game: 'Do you want to end the game?'
+  }
 };

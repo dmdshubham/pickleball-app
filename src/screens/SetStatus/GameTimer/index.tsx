@@ -7,6 +7,7 @@ import { styles } from './styles';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { PauseIcon, PlayIcon } from '@assets/images';
+import EndGamePopup from '../EndGamePopup';
 
 const SECOND = 1000;
 const MINUTE = SECOND * 60;
@@ -17,6 +18,7 @@ const GameTimer = () => {
   const [time, setTime] = useState<number>(0);
   const [isRunning, setIsRunning] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [showEndGamePopup, setShowEndGamePopup] = useState(false);
 
   // Pause functionality is not working properly, timer is running in the background.
   useEffect(() => {
@@ -43,6 +45,7 @@ const GameTimer = () => {
     setIsRunning(false);
     setIsPaused(false);
     setTime(0);
+    setShowEndGamePopup(true);
   };
 
   const pause = () => {
@@ -90,6 +93,11 @@ const GameTimer = () => {
           />
         </View>
       </View>
+      {showEndGamePopup ?
+        <EndGamePopup
+          handleClose={() => setShowEndGamePopup(false)}
+        />
+        : null}
     </View>
   );
 };
