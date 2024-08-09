@@ -30,3 +30,4 @@ export const GROUP_CHANNEL = 'GroupChannel';
 export const GROUP_CHANNEL_SETTINGS = 'GroupChannelSettings';
 export const GAME_RESULTS = 'GameResults';
 export const GROUP_CHANNEL_MEMBERS = 'GroupChannelMembers';
+export const AVAILABILITY_SET = 'AvailabilitySet';
