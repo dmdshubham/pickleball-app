@@ -24,6 +24,7 @@ interface RenderScoreBoardProps {
   player1RatingPlaceholder: string;
   player1Value: string;
   player2RatingHeading: string;
+  player2RatingPlaceholder?: string;
 }
 
 const RenderScoreBoard = ({

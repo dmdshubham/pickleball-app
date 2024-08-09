@@ -9,7 +9,7 @@ interface TabHeaderPorps {
   tabHeaders?: [];
   tabSelectedItem?: (selectedTitle: string) => void;
   screenName?: string;
-  isTwoButtonRender?: boolean;
+  isDualButtonLayout?: boolean;
 }
 
 const TabHeader = ({
@@ -17,7 +17,7 @@ const TabHeader = ({
   tabHeaders,
   tabSelectedItem,
   screenName,
-  isTwoButtonRender,
+  isDualButtonLayout,
 }: TabHeaderPorps) => {
   const renderTabItems = (item: string, index: any) => {
     const tabItemPress = (item: string) => {
@@ -35,7 +35,7 @@ const TabHeader = ({
               ? styles.selectedPurpleBg
               : styles.selectedBlackBg
             : null,
-          isTwoButtonRender ? styles.tabView : null,
+          isDualButtonLayout ? styles.tabView : null,
         ]}>
         <Text
           style={[
@@ -47,7 +47,7 @@ const TabHeader = ({
                 ? styles.topTabText
                 : styles.topDisableTabText
               : null,
-            isTwoButtonRender ? styles.textStyle : null,
+            isDualButtonLayout ? styles.textStyle : null,
           ]}
           content={item}
         />
@@ -67,8 +67,8 @@ const TabHeader = ({
     <View>
       <FlatList
         data={tabHeaders}
-        horizontal={!isTwoButtonRender}
-        numColumns={isTwoButtonRender ? 2 : 0}
+        horizontal={!isDualButtonLayout}
+        numColumns={isDualButtonLayout ? 2 : 0}
         renderItem={({ item, index }) => renderTabItems(item, index)}
       />
     </View>

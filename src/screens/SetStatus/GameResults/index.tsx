@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
-import {
-  SafeAreaView,
-  ScrollView,
-  StatusBar,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Fonts, FontSizes } from '@constants/common';
+import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
 import { Buttons, Labels, Placeholders } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
@@ -16,8 +10,6 @@ import { SET_STATUS } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import StepHeader from '@components/StepHeader';
 import globalStyles from '@styles/globalStyles';
-import Card from '@components/Card';
-import Input from '@components/TextInput';
 import RenderScoreBoard from './RenderScoreBoard';
 import { ProfileEdit } from '@assets/images';
 
@@ -67,7 +59,7 @@ const GameResults = () => {
           selectedTitle={tabName}
           tabSelectedItem={tabItemPress}
           screenName={SET_STATUS}
-          isTwoButtonRender={true}
+          isDualButtonLayout={true}
           tabHeaders={[Labels.setStatus.Singles, Labels.setStatus.Doubles]}
         />
         <Text
@@ -102,7 +94,7 @@ const GameResults = () => {
           <RenderScoreBoard
             player1Heading={
               tabName == Labels.setStatus.Doubles
-                ? 'Player1'
+                ? Labels.setStatus.Player_1
                 : Labels.setStatus.Your_Name
             }
             player1Value={yourName}
@@ -120,9 +112,9 @@ const GameResults = () => {
             }
             isRating={true}
             isDouble={tabName == Labels.setStatus.Doubles}
-            teamName={'Team 1'}
+            teamName={Labels.setStatus.Team_One}
             player2Name={secondPlayerName}
-            player2Heading={'Player 2'}
+            player2Heading={Labels.setStatus.Player_2}
             player2RatingHeading={Labels.setStatus.Rating}
             player2RatingValue={SecondPlayerRating}
             player2RatingPlaceholder={Placeholders.RATINGS}
@@ -130,7 +122,7 @@ const GameResults = () => {
           <RenderScoreBoard
             player1Heading={
               tabName == Labels.setStatus.Doubles
-                ? 'Player1'
+                ? Labels.setStatus.Player_1
                 : Labels.setStatus.Opponents_Name
             }
             player1Value={opponentName}
@@ -148,9 +140,9 @@ const GameResults = () => {
             }
             isRating={true}
             isDouble={tabName == Labels.setStatus.Doubles}
-            teamName={'Team 2'}
+            teamName={Labels.setStatus.Team_Two}
             player2Name={opponentSecondPlayerName}
-            player2Heading={'Player 2'}
+            player2Heading={Labels.setStatus.Player_2}
             player2RatingPlaceholder={Placeholders.RATINGS}
             player2RatingHeading={Labels.setStatus.Rating}
             player2RatingValue={opponentSecondPlayerRating}
