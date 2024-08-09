@@ -30,6 +30,8 @@ export const Buttons = {
   SAVE: 'Save',
   EDIT: 'Edit',
   START: 'Start',
+  HOME: 'Home',
+  PLAY_ANOTHER_GAME: 'Play another game',
   End_Game: 'End game',
 };
 
@@ -244,10 +246,15 @@ export const Labels = {
     Based_On_Location: 'Based on your location you’re playing at:',
     No_Court_Found: 'No court found',
     No_Location_Data: 'No location data',
+    Want_End_The_Game: 'Do you want to end the game?',
     Your_Availability_Header: 'Your availability has been set',
     Courts: 'Courts',
     Open_Explore_New_Courts: 'Open to explore new courts',
     Days_Times: 'Days & Times',
-    Want_End_The_Game: 'Do you want to end the game?',
   },
+  savedGames: {
+    winnerNote: 'Congrats, you won your game!',
+    looserNote: 'You’ll get them next time!',
+    winner: 'WINNER'
+  }
 };

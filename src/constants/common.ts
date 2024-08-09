@@ -75,6 +75,7 @@ export enum BorderRadius {
   large3 = 22,
   large4 = 24,
   large5 = 30,
+  large50 = 50,
   extraLarge = 200,
 }
 
