@@ -41,7 +41,6 @@ export const styles = StyleSheet.create({
   toggleView:{
     height: Dimension.xxSmall3,
     width: Dimension.xSmall4,
-    backgroundColor: Color.lightGrey,
     borderRadius: BorderRadius.medium2,
     justifyContent: Alignment.center,
     paddingHorizontal: Spacing.small1

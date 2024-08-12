@@ -11,16 +11,22 @@ const SelectCourtsView = () => {
   const [courtsList, setCourtsList] = useState(CourtsListSetStatus);
   const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
   const [showAddCourts, setShowAddCourts] = useState(false);
+  const [isToggle, setIsToggle] = useState(true);
 
+  const handleToggleButton = () => {
+    setIsToggle(!isToggle);
+  };
+  
   return (
     <View>
       <SelectCourtsTimeView
         heading={Labels.setStatus.Select_Courts}
         listData={courtsList}
         plusButtonClick={() => setShowAddCourts(true)}
-        toggleButtonClick={() => { }}
+        toggleButtonClick={() => handleToggleButton()}
         viewButtonClick={() => setShowFavouriteCourts(true)}
         radioButtonClick={() => { }}
+        isToggle={isToggle}
       />
       {showFavouriteCourts ?
         <ModalForCourtAndTimeList

@@ -1,5 +1,5 @@
 import Text from '@components/Text';
-import { Fonts, FontSizes } from '@constants/common';
+import { Alignment, Color, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View, FlatList } from 'react-native';
 import { Labels } from '@constants/labels';
 import { styles } from './styles';
@@ -12,7 +12,8 @@ const SelectCourtsTimeView = ({
   toggleButtonClick, 
   viewButtonClick, 
   radioButtonClick, 
-  heading 
+  heading,
+  isToggle 
 }: SelectCourtsTimeProps) => {
 
   // ------ Heading View ------ //
@@ -47,8 +48,11 @@ const SelectCourtsTimeView = ({
   // ------ Toggle Button View ------ //
   const toggleButtonView = () => {
     return (
-      <TouchableOpacity onPress={toggleButtonClick} style={styles.toggleView}>
-        <BlackToggle />
+      <TouchableOpacity onPress={toggleButtonClick} style={[styles.toggleView, 
+        {backgroundColor: isToggle ? Color.arcticLime : Color.lightGrey}]}>
+        <View style={{alignItems: isToggle ? Alignment.flex_end : Alignment.flex_start}}>
+          <BlackToggle />
+        </View>
       </TouchableOpacity>
     );
   };
