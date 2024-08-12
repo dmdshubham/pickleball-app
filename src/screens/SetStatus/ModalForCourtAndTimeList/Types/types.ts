@@ -7,6 +7,7 @@ export interface ListItemProps {
 }
 export interface CourtAndTimeListProps {
     handleClose: () => void;
+    handleEdit: () => void;
     heading: string,
     listData: Array<object>,
 }

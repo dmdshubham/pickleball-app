@@ -67,6 +67,7 @@ const SelectCourtsTimeView = ({
           renderItem={({ item, index }: ListItemProps) => renderCourtTimeListItem(item, index)}
           keyExtractor={(item, index) => index.toString()}
           contentContainerStyle={styles.flatlistStyle}
+          scrollEnabled={false}
         />
       </View>
     );
