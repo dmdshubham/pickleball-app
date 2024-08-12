@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
   },
   scoreText: {
     marginVertical: Spacing.small2,
-    fontSize: FontSizes.fontLarge1,
+    fontSize: FontSizes.fontLarge2,
     fontFamily: Fonts.workSansMedium,
   },
   timeText: {
