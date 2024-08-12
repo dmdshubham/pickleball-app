@@ -2,7 +2,7 @@ import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import  TabNavigator from '../navigators/TabNavigator';
 import * as screens from '../constants/screens';
-import HomeStack from './HomeStack';
+import SetStatusNavigator from './SetStatusNavigator';
 
 const AppStack = createStackNavigator();
 
@@ -15,8 +15,8 @@ const AppNavigator = () => {
         component={TabNavigator}
       />
       <AppStack.Screen
-        name={screens.HOME_STACK}
-        component={HomeStack}
+        name={screens.SET_STATUS_NAVIGATOR}
+        component={SetStatusNavigator}
       />
     </AppStack.Navigator>
   );
