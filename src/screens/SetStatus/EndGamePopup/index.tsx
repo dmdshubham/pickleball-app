@@ -5,6 +5,8 @@ import { FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons, Labels } from '@constants/labels';
+import { useNavigation } from '@react-navigation/native';
+import { GAME_RESULTS } from '@constants/screens';
 
 interface EndGameProps {
     handleClose: () => void;
@@ -13,6 +15,12 @@ interface EndGameProps {
 const EndGamePopup = ({
   handleClose,
 }: EndGameProps) => {
+  const navigation = useNavigation();
+
+  const handleEndGame = () =>{
+    navigation.navigate(GAME_RESULTS);
+    handleClose();
+  };
 
   return (
     <ModalView>
@@ -29,7 +37,7 @@ const EndGamePopup = ({
             backTitle={Buttons.CANCEL}
             nextTitle={Buttons.End_Game}
             onBackPress={handleClose}
-            onNextPress={() => { }}
+            onNextPress={() => handleEndGame()}
           />
         </View>
       </View>

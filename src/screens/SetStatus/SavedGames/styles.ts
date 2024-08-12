@@ -7,7 +7,6 @@ export const styles = StyleSheet.create({
         justifyContent: Alignment.center,
         alignItems: Alignment.center,
         margin: Spacing.large2,
-        top: '10%'
     },
     subContainer: {
         width: Percentages.percent95,
@@ -22,7 +21,8 @@ export const styles = StyleSheet.create({
         shadowRadius: BorderRadius.small2,
         elevation: Thickness.large1,
         padding: Spacing.large2,
-        height: 450
+        height: 450,
+        marginTop: '50%'
     },
     scoreContainer: { 
         backgroundColor: Color.greyDark, 
