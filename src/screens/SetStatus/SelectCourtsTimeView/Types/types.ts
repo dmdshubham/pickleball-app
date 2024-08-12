@@ -15,4 +15,5 @@ export interface SelectCourtsTimeProps {
   toggleButtonClick: () => void;
   viewButtonClick: () => void;
   radioButtonClick: () => void;
+  isToggle: boolean
 }
