@@ -9,8 +9,8 @@ import { FavouriteSelected, ProfileEdit, GreyLoc } from '@assets/images';
 
 const SetStatusPlaying = () => {
 
-  const [isCourtAvailable, setIsCourtAvailable] = useState(false);
-  const [isLocationAvailable, setIsLocationAvailable] = useState(false);
+  const [isCourtAvailable, setIsCourtAvailable] = useState(true);
+  const [isLocationAvailable, setIsLocationAvailable] = useState(true);
 
   const LocationView = () => {
     return (

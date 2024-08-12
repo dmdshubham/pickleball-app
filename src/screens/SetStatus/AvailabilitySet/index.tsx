@@ -14,6 +14,7 @@ import CourtName from '../../../data/courtName.json';
 import DayTime from '../../../data/dayAndTime.json';
 import { RenderCourtList } from './RenderCourtList';
 import { RenderDayTime } from './RenderDayTime';
+import { HOME_FEED } from '@constants/screens';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -43,7 +44,7 @@ const AvailabilitySet = () => {
         </View>
 
         <Button
-          onPress={() => {}}
+          onPress={() => navigation.navigate(HOME_FEED)}
           title={Buttons.CONTINUE}
           role={ButtonRole.primary}
         />

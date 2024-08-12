@@ -7,7 +7,7 @@ import { styles } from './styles';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
-import { SET_STATUS } from '@constants/screens';
+import { SET_STATUS_NAVIGATOR } from '@constants/screens';
 import { RootStackParamList } from '@types/navigationTypes';
 import { useNavigation } from '@react-navigation/native';
 
@@ -24,7 +24,7 @@ const HomeFeed = () => {
     <View style={styles.container}>
       <TopBar
         title={'Camilla'}
-        statusPress={() => navigation.navigate(SET_STATUS)}
+        statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
         availabilityText={Labels.setStatus.Not_Available}
       />
       <View style={styles.headerStyle}>
@@ -35,7 +35,8 @@ const HomeFeed = () => {
             Labels.homeFeed.Nearby,
             Labels.homeFeed.News,
             Labels.homeFeed.Deals,
-          ]}></TabHeader>
+          ]}
+        />
       </View>
 
       {tabName === Labels.homeFeed.Nearby ? (

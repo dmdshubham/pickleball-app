@@ -9,7 +9,7 @@ import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { SET_STATUS } from '@constants/screens';
+import { SET_STATUS, AVAILABILITY_SET } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import SetStatusAvailable from './SetStatusAvailable';
 import SetStatusPlaying from './SetStatusPlaying';
@@ -29,6 +29,12 @@ const SetStatus = () => {
         style={styles.youNotLooking}
       />
     );
+  };
+
+  const handleSave = () => {
+    if(tabName === Labels.setStatus.available) {
+      navigation.navigate(AVAILABILITY_SET);
+    }
   };
 
   return (
@@ -61,7 +67,7 @@ const SetStatus = () => {
         backTitle={Buttons.CANCEL}
         nextTitle={Buttons.SAVE}
         onBackPress={()=>navigation.goBack()}
-        onNextPress={()=>{}}
+        onNextPress={()=> handleSave()}
       />
     </View>
   );

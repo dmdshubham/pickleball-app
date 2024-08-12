@@ -6,7 +6,7 @@ import { Buttons, Labels, Placeholders } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { SET_STATUS } from '@constants/screens';
+import { SET_STATUS, SAVED_GAMES } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import StepHeader from '@components/StepHeader';
 import globalStyles from '@styles/globalStyles';
@@ -164,7 +164,7 @@ const GameResults = () => {
           backTitle={Buttons.BACK}
           nextTitle={Buttons.SAVE}
           onBackPress={() => navigation.goBack()}
-          onNextPress={() => {}}
+          onNextPress={() => navigation.navigate(SAVED_GAMES)}
         />
       </SafeAreaView>
     </View>
