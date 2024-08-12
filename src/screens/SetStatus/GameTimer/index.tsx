@@ -45,7 +45,6 @@ const GameTimer = () => {
     setIsRunning(false);
     setIsPaused(false);
     setTime(0);
-    setShowEndGamePopup(true);
   };
 
   const pause = () => {
@@ -87,14 +86,14 @@ const GameTimer = () => {
         }
         <View style={styles.btnView}>
           <Button
-            onPress={() => isRunning ? stop() : start()}
+            onPress={() => isRunning ? setShowEndGamePopup(true) : start()}
             title={!isRunning ? Buttons.START : Buttons.End_Game}
             role={ButtonRole.primary}
           />
         </View>
       </View>
       {showEndGamePopup ?
-        <EndGamePopup
+        <EndGamePopup endGame={stop}
           handleClose={() => setShowEndGamePopup(false)}
         />
         : null}

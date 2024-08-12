@@ -7,17 +7,21 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons, Labels } from '@constants/labels';
 import { useNavigation } from '@react-navigation/native';
 import { GAME_RESULTS } from '@constants/screens';
+import { useState } from 'react';
 
 interface EndGameProps {
     handleClose: () => void;
+    endGame: () => void;
 }
 
 const EndGamePopup = ({
-  handleClose,
+  handleClose, 
+  endGame
 }: EndGameProps) => {
   const navigation = useNavigation();
 
   const handleEndGame = () =>{
+    endGame();
     navigation.navigate(GAME_RESULTS);
     handleClose();
   };
