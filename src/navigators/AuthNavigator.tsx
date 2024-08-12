@@ -14,13 +14,10 @@ import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
 import PersonalInfo from '@screens/PersonalInfo';
-// import SetStatus from '@screens/SetStatus';
 import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
 import SignupAccountExist from '@screens/Authentication/Signup/SignupAccountExist';
-// import AvailabilitySet from '@screens/SetStatus/AvailabilitySet';
-// import GameResults from '@screens/SetStatus/GameResults';
 
 const AuthStack = createStackNavigator();
 
@@ -76,12 +73,6 @@ const AuthNavigator = () => {
         name={screens.PROFILE_RATING_NAVIGATION}
         component={ProfileRatingNavigator}
       />
-      {/* <AuthStack.Screen name={screens.SET_STATUS} component={SetStatus} />
-      <AuthStack.Screen
-        name={screens.AVAILABILITY_SET}
-        component={AvailabilitySet}
-      />
-      <AuthStack.Screen name={screens.GAME_RESULTS} component={GameResults} /> */}
     </AuthStack.Navigator>
   );
 };

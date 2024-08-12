@@ -1,11 +1,8 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import  TabNavigator from '../navigators/TabNavigator';
 import * as screens from '../constants/screens';
-import { NavigationContainer } from '@react-navigation/native';
-import HomeFeed from '@screens/HomeFeed';
-import HomeNavigator from './HomeNavigator';
+import HomeStack from './HomeStack';
 
 const AppStack = createStackNavigator();
 
@@ -18,8 +15,8 @@ const AppNavigator = () => {
         component={TabNavigator}
       />
       <AppStack.Screen
-        name={screens.HOME_NAVIGATOR}
-        component={HomeNavigator}
+        name={screens.HOME_STACK}
+        component={HomeStack}
       />
     </AppStack.Navigator>
   );

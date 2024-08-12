@@ -8,7 +8,7 @@ import SavedGames from '@screens/SetStatus/SavedGames';
 
 const AuthStack = createStackNavigator();
 
-const HomeNavigator = () => {
+const HomeStack = () => {
   return (
     <AuthStack.Navigator
       initialRouteName={screens.SET_STATUS}
@@ -21,4 +21,4 @@ const HomeNavigator = () => {
   );
 };
 
-export default HomeNavigator;
+export default HomeStack;

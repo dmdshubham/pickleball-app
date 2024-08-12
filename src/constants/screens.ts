@@ -33,5 +33,5 @@ export const GAME_RESULTS = 'GameResults';
 export const GROUP_CHANNEL_MEMBERS = 'GroupChannelMembers';
 export const AVAILABILITY_SET = 'AvailabilitySet';
 export const TAB_NAVIGATOR = 'TabNavigator';
-export const HOME_NAVIGATOR = 'HomeNavigator'
+export const HOME_STACK = 'HomeStack';
 
