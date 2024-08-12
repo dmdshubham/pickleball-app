@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import { Labels } from '@constants/labels';
 import { styles } from './styles';
-import { AvailableTimeList } from '../../../data/DummyDataList';
+import { AvailableTimeList, AvailableTimeSetStatus } from '../../../data/DummyDataList';
 import SelectCourtsTimeView from '../SelectCourtsTimeView';
 import ModalForCourtAndTimeList from '../ModalForCourtAndTimeList';
 import AddAvailability from '../AddTimeAvailability';
@@ -19,7 +19,7 @@ const SelectTimeView = () => {
     <View style={styles.container}>
       <SelectCourtsTimeView
         heading={Labels.setStatus.Select_Time}
-        listData={timeList}
+        listData={AvailableTimeSetStatus}
         plusButtonClick={() => setShowAvailability(true)}
         toggleButtonClick={() => { }}
         viewButtonClick={() => setShowTimeList(true)}
