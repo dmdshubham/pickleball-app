@@ -32,8 +32,8 @@ const SavedGames = ({
           <View style={styles.subContainer}>
             <Text
               content={resultContent(resultType)}
-              fontFamily={Fonts.workSansSemiBold}
-              fontSize={FontSizes.fontLarge4}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontLarge6}
             />
             <View style={styles.imgTextContainer}>
               <GameScore gameType={gameType} resultType="winner" />
