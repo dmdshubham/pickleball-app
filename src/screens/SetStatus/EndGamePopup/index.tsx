@@ -10,14 +10,17 @@ import { GAME_RESULTS } from '@constants/screens';
 
 interface EndGameProps {
     handleClose: () => void;
+    endGame: () => void;
 }
 
 const EndGamePopup = ({
-  handleClose,
+  handleClose, 
+  endGame
 }: EndGameProps) => {
   const navigation = useNavigation();
 
   const handleEndGame = () =>{
+    endGame();
     navigation.navigate(GAME_RESULTS);
     handleClose();
   };
