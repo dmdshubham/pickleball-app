@@ -8,10 +8,10 @@ import { SavedGameProps } from '../types';
 
 // TODO: NEED TO replace image URL and ratings text with API data
 
-const CircleProfile = ({ resultType }: SavedGameProps) => {
+const CircleProfile = ({ resultType, circleStyle, showRating }: SavedGameProps) => {
   return (
     <View style={styles.container}>
-      <View style={styles.circle}>
+      <View style={[styles.circle, circleStyle]}>
         <Image
           source={{
             uri: 'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
@@ -25,9 +25,12 @@ const CircleProfile = ({ resultType }: SavedGameProps) => {
         ) : (
           <></>
         )}
-        <View style={styles.ratingContainer}>
-          <Text content="3.5" style={styles.ratingText} />
-        </View>
+        {showRating ? 
+          <View style={styles.ratingContainer}>
+            <Text content="3.5" style={styles.ratingText} />
+          </View>
+          :
+          null}
       </View>
     </View>
   );

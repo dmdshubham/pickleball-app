@@ -6,16 +6,16 @@ import Text from '@components/Text';
 import { SavedGameProps } from '../types';
 import { Labels } from '@constants/labels';
 
-const GameScore = ({ gameType, resultType }: SavedGameProps) => {
+const GameScore = ({ gameType, resultType, showRating }: SavedGameProps) => {
   return (
     <View style={styles.imgTextContent}>
       {gameType === 'singles' ? (
-        <CircleProfile resultType={resultType} />
+        <CircleProfile showRating={true} resultType={resultType} />
       ) : gameType === 'doubles' ? (
         <View style={styles.doublesContainer}>
-          <CircleProfile resultType={resultType} />
+          <CircleProfile showRating={showRating} circleStyle={styles.circleStyle} resultType={resultType} />
           <View style={styles.partialProfile}>
-            <CircleProfile resultType={resultType} />
+            <CircleProfile showRating={showRating} circleStyle={styles.circleStyle} resultType={resultType} />
           </View>
         </View>
       ) : null}
