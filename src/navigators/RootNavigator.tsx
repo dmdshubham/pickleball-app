@@ -4,6 +4,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
 import { useConnection } from '@sendbird/uikit-react-native';
+import Config from 'react-native-config';
 
 const RootStack = createStackNavigator();
 
@@ -13,7 +14,7 @@ const RootNavigator = () => {
   // TODO: connect to sendbird User and fetch the data from API
   useEffect(() => {
     const connectSendbird =  () => {
-      connect('userName', { nickname: '', accessToken: '' })
+      connect(`${Config.USER_ID}`, { nickname: `${Config.NICK_NAME}`, accessToken:  `${Config.ACCESS_TOKEN}`})
         .then((user) => {
           setUser(user);
         })
