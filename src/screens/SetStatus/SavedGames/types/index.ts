@@ -1,4 +1,4 @@
 export interface SavedGameProps {
-    gameType: string,
-    resultType: string
+  gameType?: string;
+  resultType?: string;
 }
