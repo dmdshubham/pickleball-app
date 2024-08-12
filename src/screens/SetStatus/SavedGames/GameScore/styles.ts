@@ -20,4 +20,13 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.column,
     alignItems: Alignment.center,
   },
+  doublesContainer: {
+    position: 'relative',
+    alignItems: 'center',
+    flexDirection:'row'
+  },
+  partialProfile: {
+    position: 'absolute',
+    zIndex: -1,
+  },
 });

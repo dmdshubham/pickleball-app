@@ -15,7 +15,7 @@ import { useNavigation } from '@react-navigation/native';
 //TODO : the content here is from API and need to create common component if multiple CircleProfiles
 
 const SavedGames = ({
-  gameType = 'singles',
+  gameType = 'doubles',
   resultType = 'looser',
 }: SavedGameProps) => {
   const navigation = useNavigation();
