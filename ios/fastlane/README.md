@@ -29,15 +29,7 @@ Deploy to Dev environment
 [bundle exec] fastlane ios stage
 ```
 
-Deploy to Stage environment
-
-### ios beta
-
-```sh
-[bundle exec] fastlane ios beta
-```
-
-Push a new beta build to TestFlight
+Description of Stage the lane
 
 ----
 

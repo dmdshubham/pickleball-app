@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0C80B921A6F3F58F76C31292 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		0C80B921A6F3F58F76C31292 /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		179384D62C63AD9C005D33B6 /* SF-Pro-Display-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84A43F1B70E24F179FE691FE /* SF-Pro-Display-Black.ttf */; };
@@ -30,7 +30,7 @@
 		1DAA16B32C51BDBD0094A635 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		1DAA16B42C51BDBD0094A635 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */; };
 		1DAA16C22C51BF260094A635 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		1DAA16C42C51BF260094A635 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		1DAA16C42C51BF260094A635 /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		1DAA16C62C51BF260094A635 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		1DAA16C72C51BF260094A635 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		1DAA16C82C51BF260094A635 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */; };
@@ -54,6 +54,8 @@
 		F65F74C4C3794F868F992622 /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C1AA9D971F174C4FA3C85710 /* WorkSans-SemiBold.ttf */; };
 		FEBE4809E57C4369A07DE125 /* WorkSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 71884C36C9FD498C8BF89DF4 /* WorkSans-Bold.ttf */; };
 		FF283CBA2C5B95B900E2FD44 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FF283CB92C5B95B900E2FD44 /* GoogleService-Info.plist */; };
+		CA963E1DC38933EDA02C809C /* libPods-pbgo_app-pbgo_app-Dev.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BCF43E548241F996E9AB2ED0 /* libPods-pbgo_app-pbgo_app-Dev.a */; };
+		D65D0442177741A42AB34011 /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AD97B9EDF08595C22DD8DCB9 /* libPods-pbgo_app-pbgo_app-Stage.a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -73,6 +75,11 @@
 		1DAA16BC2C51BDBD0094A635 /* pbgo_app-Dev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Dev.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1DAA16D02C51BF260094A635 /* pbgo_app-Stage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Stage.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		24DCA03ADC94465BBA92C20F /* WorkSans-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Black.ttf"; path = "../src/assets/fonts/WorkSans-Black.ttf"; sourceTree = "<group>"; };
+		1DD058BC2C66749A00F93367 /* GoogleService-Info-Stage.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Stage.plist"; sourceTree = "<group>"; };
+		1DD058BE2C66900900F93367 /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
+		1DD058C22C66983E00F93367 /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
+		1DD058C62C669F3100F93367 /* pbgo_app-Dev-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "pbgo_app-Dev-Info.plist"; sourceTree = "<group>"; };
+		1DD058C82C669F3A00F93367 /* pbgo_app-Stage-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "pbgo_app-Stage-Info.plist"; sourceTree = "<group>"; };
 		251EFC07611F06EE8786494E /* Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig"; sourceTree = "<group>"; };
 		323D5FD1C9244ECBB0D97512 /* SF-Pro-Display-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Regular.ttf"; path = "../src/assets/fonts/SF-Pro-Display-Regular.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-pbgo_app.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app/Pods-pbgo_app.debug.xcconfig"; sourceTree = "<group>"; };
@@ -100,7 +107,6 @@
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F70771CD04034125A9F31CAC /* WorkSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Regular.ttf"; path = "../src/assets/fonts/WorkSans-Regular.ttf"; sourceTree = "<group>"; };
 		FF283CB82C5B954000E2FD44 /* pbgo_app-Dev.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "pbgo_app-Dev.entitlements"; sourceTree = "<group>"; };
-		FF283CB92C5B95B900E2FD44 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -108,7 +114,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C80B921A6F3F58F76C31292 /* (null) in Frameworks */,
+				0C80B921A6F3F58F76C31292 /* BuildFile in Frameworks */,
 				51B51F8025F8BA7344E8365D /* libPods-pbgo_app.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -117,7 +123,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DD0B1ECAC16AE3350E4B9BE3 /* libPods-pbgo_app-pbgo_app-Dev.a in Frameworks */,
+				CA963E1DC38933EDA02C809C /* libPods-pbgo_app-pbgo_app-Dev.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -125,8 +131,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1DAA16C42C51BF260094A635 /* (null) in Frameworks */,
-				3D50710DE6323CE678E50D7B /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */,
+				1DAA16C42C51BF260094A635 /* BuildFile in Frameworks */,
+				D65D0442177741A42AB34011 /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -157,6 +163,8 @@
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
+				1DD058C62C669F3100F93367 /* pbgo_app-Dev-Info.plist */,
+				1DD058C82C669F3A00F93367 /* pbgo_app-Stage-Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
 				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
@@ -187,7 +195,9 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				FF283CB92C5B95B900E2FD44 /* GoogleService-Info.plist */,
+				1DD058C22C66983E00F93367 /* GoogleService-Info-Dev.plist */,
+				1DD058BC2C66749A00F93367 /* GoogleService-Info-Stage.plist */,
+				1DD058BE2C66900900F93367 /* GoogleService-Info-Prod.plist */,
 				FF283CB82C5B954000E2FD44 /* pbgo_app-Dev.entitlements */,
 				13B07FAE1A68108700A75B9A /* pbgo_app */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
@@ -195,9 +205,6 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
-				3EC33C7B2C5B89290036A045 /* pbgo_app Dev-Info.plist */,
-				3EC33C7C2C5B89290036A045 /* pbgo_app Stage-Info.plist */,
-				9C064FCA238244E4B6E582C6 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -358,6 +365,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1DD058C52C66986A00F93367 /* Info.plist in Resources */,
+				1DD058BF2C66900900F93367 /* GoogleService-Info-Prod.plist in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				C5200C1B358D5F0281B4FDB8 /* PrivacyInfo.xcprivacy in Resources */,
@@ -397,8 +406,9 @@
 				179384E22C63AD9C005D33B6 /* WorkSans-Regular.ttf in Resources */,
 				179384E32C63AD9C005D33B6 /* WorkSans-SemiBold.ttf in Resources */,
 				1DAA16B22C51BDBD0094A635 /* LaunchScreen.storyboard in Resources */,
-				FF283CBA2C5B95B900E2FD44 /* GoogleService-Info.plist in Resources */,
+				1DD058C32C66983E00F93367 /* GoogleService-Info-Dev.plist in Resources */,
 				1DAA16B32C51BDBD0094A635 /* Images.xcassets in Resources */,
+				1DD058C72C669F3100F93367 /* pbgo_app-Dev-Info.plist in Resources */,
 				1DAA16B42C51BDBD0094A635 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -407,6 +417,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1DD058CB2C66AA7B00F93367 /* pbgo_app-Stage-Info.plist in Resources */,
+				1DD058BD2C66749A00F93367 /* GoogleService-Info-Stage.plist in Resources */,
 				1DAA16C62C51BF260094A635 /* LaunchScreen.storyboard in Resources */,
 				1DAA16C72C51BF260094A635 /* Images.xcassets in Resources */,
 				1DAA16C82C51BF260094A635 /* PrivacyInfo.xcprivacy in Resources */,
@@ -735,11 +747,9 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
+				DEVELOPMENT_TEAM = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = pbgo_app/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -755,7 +765,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo;
 				PRODUCT_NAME = pbgo_app;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "PickleballGo Production Provisioning";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -769,12 +778,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
-				INFOPLIST_FILE = pbgo_app/Info.plist;
+				DEVELOPMENT_TEAM = A7FZ282VS8;
+				INFOPLIST_FILE = "pbgo_app/Info.plist                                                                                                                         $(SRCROOT)/GoogleService-Info-Prod.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -788,7 +795,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo;
 				PRODUCT_NAME = pbgo_app;
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "PickleballGo Production Provisioning";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -802,13 +808,13 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "pbgo_app-Dev.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
-				INFOPLIST_FILE = "pbgo_app Dev-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Dev-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -822,7 +828,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "PickleballGo Development Provisioning";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AdHoc com.pickleballgo.dev";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -837,12 +843,12 @@
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "pbgo_app-Dev.entitlements";
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
-				INFOPLIST_FILE = "pbgo_app Dev-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Dev-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -856,7 +862,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "PickleballGo Development Provisioning";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AdHoc com.pickleballgo.dev";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -868,13 +874,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
-				INFOPLIST_FILE = "pbgo_app Stage-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Stage-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -901,12 +909,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
 				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = YES;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
-				INFOPLIST_FILE = "pbgo_app Stage-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Stage-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -999,7 +1009,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -1071,7 +1084,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

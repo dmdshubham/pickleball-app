@@ -18,7 +18,11 @@ default_platform(:ios)
 platform :ios do
   desc "Deploy to Dev environment"
   lane :dev do
-    match(type: "development")
+    match(
+      type: "development",
+      git_url:"https://github.com/pickleballinc/pbgo_app.git",
+      readonly: true
+      )
     build_app(
       scheme: "pbgo_app-Dev", 
       configuration: "Debug",
@@ -30,21 +34,27 @@ platform :ios do
       }
     )
     firebase_app_distribution(
-      app: "1:101090368710:ios:7edab31812eb18d35d0bc7", # Replace with your Firebase iOS App ID
-      firebase_cli_path: "/Users/lovebehl/.yarn/bin/firebase", # Path to Firebase CLI
+      app: "1:101090368710:ios:7edab31812eb18d35d0bc7",
+      ipa_path: "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app-Dev.ipa", # Replace with your Firebase iOS App ID
       groups: "dev-group" # Firebase testers group
     )
   end
 
-  desc "Deploy to Stage environment"
+  desc "Description of Stage the lane"
   lane :stage do
-    match(type: "adhoc")
+    match(
+      type: "adhoc",
+      git_url:'https://github.com/pickleballinc/pbgo_app.git',
+      readonly: true,
+      )
+   
      # Clear Derived Data
-    sh "rm -rf ~/Library/Developer/Xcode/DerivedData"
     build_app(
       scheme: "pbgo_app-Stage", 
       configuration: "Release",
       export_method: "ad-hoc", 
+      output_directory: "/Users/lovebehl/Desktop/pbgo_app/ios",
+      output_name: "pbgo_app-Stage.ipa",
       export_options: {
         provisioningProfiles: {
           "com.pickleballgo.stage" => "match AdHoc com.pickleballgo.stage"
@@ -52,25 +62,10 @@ platform :ios do
       }
     )
     firebase_app_distribution(
-      app: "1:26216948716:ios:fe6f0744fef35d513c56c9", # Replace with your Firebase iOS App ID
-      firebase_cli_path: "/Users/lovebehl/.yarn/bin/firebase", # Path to Firebase CLI
-      groups: "staging-testers" # Firebase staging testers group
+      app: "1:1098601961339:ios:3d0826bf86ec3928358fde", # Replace with your Firebase iOS App ID
+      ipa_path: "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app-Stage.ipa",
+      groups: "staging-testers", # Firebase staging testers group
+      debug: true
     )
-  end
-
-  desc "Push a new beta build to TestFlight"
-  lane :beta do
-    increment_build_number(xcodeproj: "pickleball.xcodeproj")
-    build_app(
-      workspace: "pickleball.xcworkspace", 
-      scheme: "pickleball",
-      export_method: "app-store", 
-      export_options: {
-        provisioningProfiles: {
-          "com.pickleballgo" => "match AppStore com.pickleballgo"
-        }
-      }
-    )
-    upload_to_testflight
   end
 end

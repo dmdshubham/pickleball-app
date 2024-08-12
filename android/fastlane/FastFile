@@ -1,0 +1,70 @@
+default_platform(:android)
+
+platform :android do
+  desc "Deploy to Dev environment"
+  lane :dev do
+    # Clean the project
+    gradle(task: "clean")
+    
+    # Assemble the debug APK for the dev environment
+    gradle(
+      task: "assemble",
+      build_type: "Debug",
+      flavor: "dev"
+    )
+    
+    # Distribute to Firebase App Distribution
+    firebase_app_distribution(
+      app: "1:101090368710:android:7edab31812eb18d35d0bc7", # Replace with your Firebase Android App ID
+      firebase_cli_path: "/Users/lovebehl/.yarn/bin/firebase", # Path to Firebase CLI
+      groups: "dev-group", # Firebase testers group
+      apk_path: "app/build/outputs/apk/dev/debug/app-dev-debug.apk"
+    )
+  end
+
+  desc "Deploy to Stage environment"
+  lane :stage do
+    # Clean the project
+    # gradle(task: "clean")
+    
+    # Assemble the release APK for the stage environment
+    gradle(
+      task: "assemble",
+      build_type: "Release",
+      flavor: "stage"
+    )
+    
+    # Distribute to Firebase App Distribution
+    firebase_app_distribution(
+      app: "1:26216948716:android:fe6f0744fef35d513c56c9", # Replace with your Firebase Android App ID
+      firebase_cli_path: "/Users/lovebehl/.yarn/bin/firebase", # Path to Firebase CLI
+      groups: "staging-testers", # Firebase staging testers group
+      apk_path: "app/build/outputs/apk/stage/release/app-stage-release.apk"
+    )
+  end
+
+  desc "Push a new production build to the Play Store"
+  lane :production do
+    # Increment the version code
+    increment_version_code(
+      gradle_file_path: "app/build.gradle",
+      keystore_path: "path/to/your/keystore.jks",
+      keystore_password: ENV["KEYSTORE_PASSWORD"], # You can store this securely using fastlane environment variables
+      key_alias: "your_key_alias",
+      key_password: ENV["KEY_PASSWORD"] # You can store this securely using fastlane environment variables
+    )
+
+    # Assemble the release APK for production
+    gradle(
+      task: "assemble",
+      build_type: "Release",
+      flavor: "production"
+    )
+    
+    # Upload the APK to the Play Store
+    upload_to_play_store(
+      track: "production",
+      apk: "app/build/outputs/apk/production/release/app-production-release.apk"
+    )
+  end
+end
