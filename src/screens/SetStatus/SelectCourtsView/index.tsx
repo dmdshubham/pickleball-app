@@ -16,6 +16,11 @@ const SelectCourtsView = () => {
   const handleToggleButton = () => {
     setIsToggle(!isToggle);
   };
+
+  const handleEditCourt = () =>{
+    setShowFavouriteCourts(false);  
+    setShowAddCourts(true);
+  };
   
   return (
     <View>
@@ -33,6 +38,7 @@ const SelectCourtsView = () => {
           listData={FavCourtsList}
           heading={Labels.setStatus.Fav_Courts}
           handleClose={() => setShowFavouriteCourts(false)}
+          handleEdit={() => handleEditCourt()}
         />
         : null}
       {showAddCourts ?

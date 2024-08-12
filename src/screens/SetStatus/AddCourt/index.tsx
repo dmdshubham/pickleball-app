@@ -42,6 +42,7 @@ const AddCourt = ({
             />
             <SectionList
               sections={listData}
+              scrollEnabled={false}
               keyExtractor={(item, index) => index}
               renderItem={({ item, section: { title } }) => <ListItem item={item} screen={title} />}
               renderSectionHeader={({ section: { title } }) => (

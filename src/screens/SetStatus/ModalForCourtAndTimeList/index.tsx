@@ -10,6 +10,7 @@ import { Buttons } from '@constants/labels';
 
 const ModalForCourtAndTimeList = ({
   handleClose,
+  handleEdit,
   heading,
   listData 
 }: CourtAndTimeListProps) => {
@@ -36,7 +37,7 @@ const ModalForCourtAndTimeList = ({
             backTitle={Buttons.BACK}
             nextTitle={Buttons.EDIT}
             onBackPress={handleClose}
-            onNextPress={() => { }}
+            onNextPress={handleEdit}
           />
         </View>
       </View>
