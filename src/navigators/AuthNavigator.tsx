@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import * as screens from '../constants/screens';
-// import Login from '../screens/Authentication/Login/LoginEmail';
-// import LoginWithPassword from '../screens/Authentication/Login/LoginWithPassword';
-// import LoginSuccess from '../screens/Authentication/Login/LoginSuccess';
-// import LoginWelcome from '../screens/Authentication/Login/LoginWelcome';
+import Login from '../screens/Authentication/Login/LoginEmail';
+import LoginWithPassword from '../screens/Authentication/Login/LoginWithPassword';
+import LoginSuccess from '../screens/Authentication/Login/LoginSuccess';
+import LoginWelcome from '../screens/Authentication/Login/LoginWelcome';
 import ProfileGameInfo from '../screens/ProfileGameInfo';
 import ProfileSetLocation from '../screens/ProfileSetLocation';
 import ProfileFavCourts from '../screens/ProfileFavCourts';
@@ -45,7 +45,7 @@ const AuthNavigator = () => {
         component={LoginWithPassword}
       />
       <AuthStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
-      <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} /> */}
+      <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} /> 
       <AuthStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} />
       <AuthStack.Screen
         name={screens.PROFILE_GAME_INFO}
