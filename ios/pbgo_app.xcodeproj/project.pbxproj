@@ -30,6 +30,7 @@
 		1D0D1C812C6B0BBA00BA15CE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C802C6B0BBA00BA15CE /* GoogleService-Info.plist */; };
 		1D0D1C822C6B0D6F00BA15CE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C802C6B0BBA00BA15CE /* GoogleService-Info.plist */; };
 		1D8AA5142C6B1723009436AA /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
+		1D8AA5152C6B1A70009436AA /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		1DAA16AD2C51BDBD0094A635 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		1DAA16AE2C51BDBD0094A635 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		1DAA16B22C51BDBD0094A635 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
@@ -771,6 +772,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1D8AA5152C6B1A70009436AA /* AppDelegate.mm in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
