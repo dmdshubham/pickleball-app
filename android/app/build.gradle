@@ -1,3 +1,5 @@
+apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
+apply plugin: 'com.google.gms.google-services'
 apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
@@ -109,6 +111,27 @@ android {
         }
     }
 
+   sourceSets {
+        dev {
+            // Using the correct google-services.json for dev
+            res.srcDirs += file('src/dev/res')
+            assets.srcDirs += file('src/dev/assets')
+            res.srcFile '../app/google-services/google-services-dev.json'
+        }
+        stage {
+            // Using the correct google-services.json for stage
+            res.srcDirs += file('src/stage/res')
+            assets.srcDirs += file('src/stage/assets')
+            res.srcFile '../app/google-services/google-services-stage.json'
+        }
+        production {
+            // Using the correct google-services.json for production
+            res.srcDirs += file('src/production/res')
+            assets.srcDirs += file('src/production/assets')
+            res.srcFile '../app/google-services/google-services-prod.json'
+        }
+    }
+
     defaultConfig {
         applicationId "com.pickleballgo"
         minSdkVersion rootProject.ext.minSdkVersion
@@ -127,7 +150,7 @@ android {
         release {
             keyAlias 'pickleballgo-release-key'    // This is your key alias
             keyPassword 'Pickleballgo@123'
-            storeFile file('/Users/lovebehl/Desktop/pbgo_app/android/release.keystore')
+            storeFile rootProject.file('release.keystore')
             storePassword 'Pickleballgo@123'
         }
     }
@@ -138,7 +161,7 @@ android {
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfig signingConfigs.release
+            signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
@@ -147,6 +170,7 @@ android {
 
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
+    implementation project ':react-native-image-resizer'
     implementation("com.facebook.react:react-android")
     implementation 'com.google.firebase:firebase-analytics:21.2.0'
     implementation 'com.google.firebase:firebase-messaging:23.1.0'
@@ -158,5 +182,17 @@ dependencies {
     }
 }
 
-apply from: file("../../node_modules/@react-native-community/cli-platform-android/native_modules.gradle"); applyNativeModulesAppBuildGradle(project)
-apply plugin: 'com.google.gms.google-services'
+task copyGoogleServicesFile {
+    doLast {
+        def flavor = project.properties['flavor'] ?: 'dev'
+        def srcFile = file("app/google-services/google-services-${flavor}.json")
+        def destFile = file("app/google-services.json")
+        copy {
+            from srcFile
+            into "app"
+            rename { "google-services.json" }
+        }
+    }
+}
+
+preBuild.dependsOn(copyGoogleServicesFile)

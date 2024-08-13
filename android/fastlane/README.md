@@ -15,29 +15,13 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 ## Android
 
-### android dev
-
-```sh
-[bundle exec] fastlane android dev
-```
-
-Deploy to Dev environment
-
 ### android stage
 
 ```sh
 [bundle exec] fastlane android stage
 ```
 
-Deploy to Stage environment
-
-### android production
-
-```sh
-[bundle exec] fastlane android production
-```
-
-Push a new production build to the Play Store
+Build and distribute the staging build to Firebase App Distribution
 
 ----
 
