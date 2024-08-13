@@ -52,7 +52,9 @@ export const styles = StyleSheet.create({
     paddingBottom: Dimension.xxxxLarge2,
   },
   bottomSpace: {
-    bottom: Spacing.xxSmall
+    bottom: Spacing.xxSmall, 
+    width: Percentages.hundred, 
+    backgroundColor: Color.black,
   },
   duprView: {
     padding: Spacing.medium4,

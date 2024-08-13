@@ -1,4 +1,4 @@
-import { Alignment, Color, Dimension, FlexDirection, Spacing, windowWidth } from '@constants/common';
+import { Alignment, Color, Dimension, FlexDirection, Percentages, Spacing, windowWidth } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -41,5 +41,10 @@ export const styles = StyleSheet.create({
   },
   textWrapper: {
     marginTop: Spacing.medium2, 
+  },
+  footerBg:{
+    height: 100, 
+    width: Percentages.hundred, 
+    backgroundColor: Color.black
   }
 });

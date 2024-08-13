@@ -95,5 +95,10 @@ export const styles = StyleSheet.create({
   crossIcon: {
     right: Spacing.medium4,
     position: Position.absolute
+  },
+  footerBg:{
+    height: 80, 
+    width: Percentages.hundred, 
+    backgroundColor: Color.black
   }
 });
