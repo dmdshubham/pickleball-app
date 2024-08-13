@@ -44,6 +44,7 @@ platform :ios do
   lane :stage do
     match(
       type: "adhoc",
+      app_identifier: "com.pickleballgo.stage",
       git_url:'https://github.com/pickleballinc/pbgo_app.git',
       readonly: true,
       )
@@ -63,9 +64,10 @@ platform :ios do
     )
     firebase_app_distribution(
       app: "1:1098601961339:ios:3d0826bf86ec3928358fde", # Replace with your Firebase iOS App ID
-      ipa_path: "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app-Stage.ipa",
+      # ipa_path: "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app-Stage.ipa",s
+      release_notes: "This is a staging build",
       groups: "staging-testers", # Firebase staging testers group
-      debug: true
+      firebase_cli_token: "1//0gBB-0OWcxvk-CgYIARAAGBASNwF-L9IrCAz0BQMfdGjysRo5M19KXRrtTJ4aX_9HmKU2CHwr5iAPlEpbjtOnhHkUYNRgdlNFO4M"
     )
   end
 end

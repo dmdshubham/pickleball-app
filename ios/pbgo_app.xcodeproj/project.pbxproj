@@ -28,7 +28,6 @@
 		1D0D1C7B2C6A93F500BA15CE /* GoogleService-Info-Dev.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C7A2C6A93F500BA15CE /* GoogleService-Info-Dev.plist */; };
 		1D0D1C7F2C6B0BAE00BA15CE /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C7E2C6B0BAE00BA15CE /* GoogleService-Info-Prod.plist */; };
 		1D0D1C812C6B0BBA00BA15CE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C802C6B0BBA00BA15CE /* GoogleService-Info.plist */; };
-		1D0D1C822C6B0D6F00BA15CE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C802C6B0BBA00BA15CE /* GoogleService-Info.plist */; };
 		1D8AA5142C6B1723009436AA /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		1D8AA5152C6B1A70009436AA /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		1DAA16AD2C51BDBD0094A635 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
@@ -422,7 +421,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1D0D1C822C6B0D6F00BA15CE /* GoogleService-Info.plist in Resources */,
 				1D0D1C792C6A93E800BA15CE /* GoogleService-Info-Stage.plist in Resources */,
 				1DAA16C62C51BF260094A635 /* LaunchScreen.storyboard in Resources */,
 				1DAA16C72C51BF260094A635 /* Images.xcassets in Resources */,

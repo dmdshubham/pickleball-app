@@ -1,4 +1,4 @@
-app_identifier("com.pickleballgo.dev") # The bundle identifier of your app
+app_identifier("com.pickleballgo.stage") # The bundle identifier of your app
 apple_id("love.behl@pickleball.com") # Your Apple Developer Portal username
 
 itc_team_id("125616732") # App Store Connect Team ID
