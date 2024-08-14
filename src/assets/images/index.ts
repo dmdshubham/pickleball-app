@@ -50,7 +50,7 @@ import GreyLoc from './greyLoc';
 import Trophy from './trophy';
 import PauseIcon from './icon-pause';
 import PlayIcon from './icon-play';
-import LocMarkerWhite from './Loc_marker_white';
+import LocMarkerWhite from './loc_marker_white';
 
 export {
   ProfileEdit,

@@ -18,7 +18,7 @@ const AddCourtDetails = () => {
     setModalVisible(true);
   };
 
-  const RenderUploadCourtView = () => {
+  const renderUploadCourtView = () => {
     return(
       <View style={styles.imageView}>
         <AddProfilePic
@@ -50,7 +50,7 @@ const AddCourtDetails = () => {
   return (
     <SafeAreaView style={styles.container}>
       {locationView()}
-      {RenderUploadCourtView()}
+      {renderUploadCourtView()}
     </SafeAreaView>
   );
 };
