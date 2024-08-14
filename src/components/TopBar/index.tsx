@@ -16,9 +16,16 @@ interface props {
   availabilityText: string;
   statusPress?: () => void;
   bellIconPress?: () => void;
+  navigateToMyAccount: () => void;
 }
 
-const TopBar = ({ title, statusPress, bellIconPress, availabilityText }: props) => {
+const TopBar = ({
+  title,
+  statusPress,
+  bellIconPress,
+  availabilityText,
+  navigateToMyAccount,
+}: props) => {
   return (
     <View>
       <View style={styles.container}>
@@ -31,7 +38,9 @@ const TopBar = ({ title, statusPress, bellIconPress, availabilityText }: props) 
             fontSize={FontSizes.fontMedium1}
             content={title}
           />
-          <TouchableOpacity onPress={statusPress} style={styles.availabilityView}>
+          <TouchableOpacity
+            onPress={statusPress}
+            style={styles.availabilityView}>
             <CrossBlackBg />
             <Text
               content={availabilityText}
@@ -45,9 +54,11 @@ const TopBar = ({ title, statusPress, bellIconPress, availabilityText }: props) 
         <TouchableOpacity style={styles.bellIconView} onPress={bellIconPress}>
           <BellIcon />
         </TouchableOpacity>
-        <View style={styles.userImgView}>
+        <TouchableOpacity
+          onPress={() => navigateToMyAccount()}
+          style={styles.userImgView}>
           <DefaultUserImg />
-        </View>
+        </TouchableOpacity>
       </View>
       <View style={styles.horizontalLine} />
     </View>

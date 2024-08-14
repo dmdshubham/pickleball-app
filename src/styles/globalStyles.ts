@@ -29,7 +29,7 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
     lineHeight: Spacing.large3,
-    marginTop: Spacing.small4
+    marginTop: Spacing.small4,
   },
   header2: {
     color: Color.white,
@@ -134,6 +134,14 @@ const globalStyles = StyleSheet.create({
   marginTop4: {
     marginTop: Spacing.small2,
   },
+  yelloCircle: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    backgroundColor: Color.arcticLime,
+    width: Dimension.xSmall3,
+    height: Dimension.xSmall3,
+    borderRadius: Dimension.medium1 / 2,
+  },
   editPencil: {
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
@@ -141,7 +149,7 @@ const globalStyles = StyleSheet.create({
     width: Dimension.xSmall3,
     height: Dimension.xSmall3,
     borderRadius: Dimension.xSmall3 / 2,
-  }
+  },
 });
 
 export default globalStyles;
