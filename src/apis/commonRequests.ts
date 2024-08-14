@@ -8,11 +8,11 @@ const handleRequest = async (request: RequestFunction, url: string, params?: any
   try {
     const response = await request(url, params);
     return response.data;
-  } catch (err) {
-    if (err) {
-      handleError(err);
+  } catch (error) {
+    if (error) {
+      handleError(error);
     }
-    throw err;
+    throw error;
   }
 };
 

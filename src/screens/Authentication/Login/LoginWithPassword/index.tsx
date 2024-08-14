@@ -16,6 +16,7 @@ import { isPasswordValid, openPickleballWebsite } from '../../../../utils/authUt
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import { styles } from './styles';
 import { Links } from '@constants/links';
+import { loginAPI } from '@apis/authApis';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -26,14 +27,21 @@ const LoginWithPassword = () => {
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
   
-  const loginWithPassword = () => {
+  const loginWithPassword = async () => {
+    // TODO: this is just for testing i have added. please configure it accordingly
+    const params = {
+      'email':'dhaval.dhanani@pickleball.com',
+      'password':'abc@1234'
+    };
+    const response = await loginAPI('http://dev-api.pbgo.io/v1/users/sso/login', params);
+    console.log('response==>', response);
     navigation.navigate(LOGIN_SUCCESS);
     //Will raise new PR for password screen
   };
 
   const openPickleball = () => openPickleballWebsite();
 
-  const openSignUpScreen = () => {
+  const openSignUpScreen = async () => {
     // navigate to login screen
     navigation?.navigate(SIGNUP_EMAIL);
   };
