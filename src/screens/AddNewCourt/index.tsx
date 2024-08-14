@@ -11,11 +11,11 @@ import globalStyles from '@styles/globalStyles';
 
 const AddNewCourt = () => {
   const navigation = useNavigation<NavigationProp>();
-  const [screenName, setScreenName] = useState(Labels.addCourt.Add_Address);
+  const [showMap, setShowMap] = useState(true);
 
   const handleNext = () =>{
-    if(screenName === Labels.addCourt.Add_Address) {
-      setScreenName(Labels.addCourt.Add_Court_Detail);
+    if(showMap) {
+      setShowMap(false);
     }
   };
 
@@ -30,7 +30,7 @@ const AddNewCourt = () => {
         subHeading={Labels.addCourt.Fill_Court_Details}
         styles={globalStyles.width80}
       />
-      {screenName === Labels.addCourt.Add_Address ?
+      {showMap ?
         <AddCourtAddress />
         :
         <AddCourtDetails />
