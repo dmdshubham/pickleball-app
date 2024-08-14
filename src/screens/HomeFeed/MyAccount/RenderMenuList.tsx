@@ -12,7 +12,7 @@ interface RenderItemProps {
 
 const RenderMenuList = (item: RenderItemProps) => {
   return (
-    <TouchableOpacity style={styles.menuStyle}>
+    <TouchableOpacity key={item.index} style={styles.menuStyle}>
       <View style={[globalStyles.yelloCircle, styles.marginLeft8]}>
         {item.image}
       </View>

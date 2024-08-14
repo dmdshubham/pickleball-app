@@ -26,6 +26,6 @@ export const styles = StyleSheet.create({
     borderColor: Color.aquaMarine1,
   },
   marginLeft8: { marginRight: Spacing.small4 },
-  crossIconStyle: { alignSelf: Alignment.flex_end },
+  crossIconStyle: { alignSelf: Alignment.flex_end, marginTop: Spacing.medium4 },
   marginBottom56: { marginBottom: Height.height56 },
 });
