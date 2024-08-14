@@ -18,9 +18,10 @@ const RenderAvailability = (
   item: ItemProps,
   handleAvailability: RenderAvailabilityItemProps['handleAvailability'],
   handleRemove: HandleRemoveProps['handleRemove'],
+  index: string,
 ) => {
   return (
-    <View style={globalStyles.marginTop16}>
+    <View key={index} style={globalStyles.marginTop16}>
       <Text
         content={item?.day}
         fontFamily={Fonts.workSansMedium}
@@ -29,9 +30,14 @@ const RenderAvailability = (
       />
       {item.availableTimes.length > 0
         ? item.availableTimes.map((time: { time: string }, index: string) => (
-            <View style={styles.availabileTimeView}>
-              <Text content={time.time} style={globalStyles.header2} />
+            <View key={index} style={styles.availabileTimeView}>
+              <Text
+                key={index}
+                content={time.time}
+                style={globalStyles.header2}
+              />
               <TouchableOpacity
+                key={index}
                 style={styles.crossIcon}
                 onPress={() => handleRemove(item.day, index)}>
                 <CrossIcon />
