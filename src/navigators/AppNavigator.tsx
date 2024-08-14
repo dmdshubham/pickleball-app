@@ -3,6 +3,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import  TabNavigator from '../navigators/TabNavigator';
 import * as screens from '../constants/screens';
 import SetStatusNavigator from './SetStatusNavigator';
+import AddNewCourt from '@screens/AddNewCourt';
 
 const AppStack = createStackNavigator();
 
@@ -17,6 +18,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.SET_STATUS_NAVIGATOR}
         component={SetStatusNavigator}
+      />
+      <AppStack.Screen
+        name={screens.ADD_NEW_COURT}
+        component={AddNewCourt}
       />
     </AppStack.Navigator>
   );

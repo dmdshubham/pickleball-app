@@ -34,12 +34,14 @@ const AvailabilitySet = () => {
             data={CourtName}
             style={globalStyles.marginTop8}
             renderItem={({ item }) => RenderCourtList(item)}
+            keyExtractor={({ index }: { index: number }) => index.toString()}
           />
           <Text content={Labels.setStatus.Days_Times} style={styles.courtTxt} />
           <FlatList
             data={DayTime}
             style={globalStyles.marginTop8}
             renderItem={({ item }) => RenderDayTime(item)}
+            keyExtractor={({ index }: { index: number }) => index.toString()}
           />
         </View>
 

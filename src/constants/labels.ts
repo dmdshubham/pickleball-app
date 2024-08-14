@@ -270,4 +270,8 @@ export const Labels = {
     university: 'University',
     emailExample: 'e.g. johndoe@university.com',
   },
+  addCourt: {
+    Add_New_Court: 'Add a new court',
+    Fill_Court_Details: 'Fill in the court details.',
+  },
 };

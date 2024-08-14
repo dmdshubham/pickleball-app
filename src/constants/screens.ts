@@ -34,4 +34,4 @@ export const GROUP_CHANNEL_MEMBERS = 'GroupChannelMembers';
 export const AVAILABILITY_SET = 'AvailabilitySet';
 export const TAB_NAVIGATOR = 'TabNavigator';
 export const SET_STATUS_NAVIGATOR = 'SetStatusNavigator';
-
+export const ADD_NEW_COURT = 'AddNewCourt';
