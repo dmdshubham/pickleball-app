@@ -3,13 +3,13 @@ import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
-import RenderMenuList from './RenderMenuList';
 import User from '@assets/images/user';
 import Award from '@assets/images/award';
 import Court from '@assets/images/court';
 import CalendarBlack from '@assets/images/calendarBlack';
 import Settings from '@assets/images/settings';
 import { styles } from './styles';
+import RenderMenuList from './RenderMenuList';
 
 const MyAccount = ({ handleCrossOnPress }) => {
   const {
