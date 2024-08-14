@@ -7,6 +7,7 @@ import { Labels } from '@constants/labels';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import Text from '@components/Text';
 import { LocMarkerWhite, ProfileEdit } from '@assets/images';
+import globalStyles from '@styles/globalStyles';
 
 const AddCourtDetails = () => {
   const [modalVisible, setModalVisible] = useState(false);
@@ -40,7 +41,7 @@ const AddCourtDetails = () => {
           content={'53 Avondale Road, Suburb, City, 4021'} 
           style={styles.locText}
         />
-        <TouchableOpacity style={styles.edit}>
+        <TouchableOpacity style={globalStyles.editPencil}>
           <ProfileEdit />
         </TouchableOpacity>
       </View>

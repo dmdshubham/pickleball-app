@@ -27,14 +27,6 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium4,
     flexDirection: FlexDirection.row,
   },
-  edit: {
-    justifyContent: Alignment.center,
-    alignItems: Alignment.center,
-    backgroundColor: Color.arcticLime,
-    width: HeightWidth.editIcon,
-    height: HeightWidth.editIcon,
-    borderRadius: HeightWidth.editIcon / 2
-  },
   locText: {
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
