@@ -28,6 +28,7 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
     lineHeight: Spacing.large3,
+    marginTop: Spacing.small4
   },
   header2: {
     color: Color.white,

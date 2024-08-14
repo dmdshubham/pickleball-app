@@ -11,11 +11,11 @@ interface StepHeaderPorps {
 const StepHeader = ({ heading, subHeading, styles }: StepHeaderPorps) => {
   return (
     <>
-      {heading ? <TextWrapper>
+      {heading ?
         <Text
           style={[globalStyles.primaryText, styles]}
           content={heading} />
-      </TextWrapper> : null}
+        : null}
 
       {subHeading ? <Text
         style={globalStyles.subHeading}

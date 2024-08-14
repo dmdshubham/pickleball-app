@@ -256,5 +256,11 @@ export const Labels = {
     winnerNote: 'Congrats, you won your game!',
     looserNote: 'You’ll get them next time!',
     winner: 'WINNER'
+  },
+  addCourt: {
+    Add_New_Court: 'Add a new court',
+    Fill_Court_Details: 'Fill in the court details.',
+    Add_Address: 'AddAddress',
+    Add_Court_Detail: 'AddCourtDetail'
   }
 };
