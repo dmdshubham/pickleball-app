@@ -1,0 +1,57 @@
+import { CrossIcon } from '@assets/images';
+import Text from '@components/Text';
+import { Labels } from '@constants/labels';
+import globalStyles from '@styles/globalStyles';
+import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import RenderMenuList from './RenderMenuList';
+import User from '@assets/images/user';
+import Award from '@assets/images/award';
+import Court from '@assets/images/court';
+import CalendarBlack from '@assets/images/calendarBlack';
+import Settings from '@assets/images/settings';
+import { styles } from './styles';
+
+const MyAccount = ({ handleCrossOnPress }) => {
+  const {
+    myAccount,
+    yourProfile,
+    yourPickleballRating,
+    yourCourts,
+    yourAvailability,
+    settings,
+    personalDetails,
+    birthdate,
+    nickname,
+    university,
+    emailExample,
+  } = Labels.myAccount;
+  const menuList = [
+    { image: <User />, label: yourProfile },
+    { image: <Award />, label: yourPickleballRating },
+    { image: <Court />, label: yourCourts },
+    { image: <CalendarBlack />, label: yourAvailability },
+    { image: <Settings />, label: settings },
+  ];
+
+  return (
+    <View style={styles.container}>
+      <SafeAreaView />
+      <TouchableOpacity
+        style={styles.crossIconStyle}
+        onPress={handleCrossOnPress}>
+        <CrossIcon />
+      </TouchableOpacity>
+      <Text
+        content={myAccount}
+        style={[globalStyles.primaryText, styles.marginBottom56]}
+      />
+      <FlatList
+        data={menuList}
+        renderItem={({ item }) => RenderMenuList(item)}
+        keyExtractor={({ index }: { index: string }) => index}
+      />
+    </View>
+  );
+};
+
+export default MyAccount;

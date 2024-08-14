@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   Color,
+  Dimension,
   FlexDirection,
   FontSizes,
   Fonts,
@@ -131,6 +132,14 @@ const globalStyles = StyleSheet.create({
   },
   marginTop4: {
     marginTop: Spacing.small2,
+  },
+  yelloCircle: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    backgroundColor: Color.arcticLime,
+    width: Dimension.xSmall3,
+    height: Dimension.xSmall3,
+    borderRadius: Dimension.medium1 / 2,
   },
 });
 
