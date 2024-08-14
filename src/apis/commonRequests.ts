@@ -1,0 +1,25 @@
+import client from './client';
+import { AxiosResponse } from 'axios';
+import { handleError } from './utils';
+
+type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
+
+const handleRequest = async (request: RequestFunction, url: string, params?: any): Promise<AxiosResponse> => {
+  try {
+    const response = await request(url, params);
+    return response.data;
+  } catch (err) {
+    if (err) {
+      handleError(err);
+    }
+    throw err;
+  }
+};
+
+export const getData = (url: string) => {
+  return handleRequest(client.get, url);
+};
+
+export const postData = (url: string, params: any) => {
+  return handleRequest(client.post, url, params);
+};

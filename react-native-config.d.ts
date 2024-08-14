@@ -4,8 +4,9 @@ declare module 'react-native-config' {
         USER_ID?: string;
         NICK_NAME?: string;
         ACCESS_TOKEN?: string;
+        BASE_URL?: string;
     }
     
-    export const Config: NativeConfig
-    export default Config
+    export const Config: NativeConfig;
+    export default Config;
   }
