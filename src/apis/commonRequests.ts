@@ -1,4 +1,4 @@
-import client from './client';
+import client from './axiosConfig';
 import { AxiosResponse } from 'axios';
 import { handleError } from './utils';
 

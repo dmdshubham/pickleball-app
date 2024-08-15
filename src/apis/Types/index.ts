@@ -1,4 +1,4 @@
-export interface loginEndpointParams {
+export interface LoginEndpointParams {
     email: string; 
     password: string;
 }
