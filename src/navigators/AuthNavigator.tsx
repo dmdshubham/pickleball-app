@@ -61,10 +61,7 @@ const AuthNavigator = () => {
         component={ProfileFavCourts}
       />
       <AuthStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
-      <AuthStack.Screen
-        name={screens.PROFILE_RATING}
-        component={ProfileRating}
-      />
+
       <AuthStack.Screen
         name={screens.PROFILE_AVAILABILITY}
         component={ProfileAvailability}
