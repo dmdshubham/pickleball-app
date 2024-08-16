@@ -186,3 +186,37 @@ export const SelectCourtsList = [{
 }
 ];
 
+export const AboutCourtList = [{
+  name: 'Indoor Court',
+  isChecked: false
+},
+{
+  name: 'Outdoor Court',
+  isChecked: false
+},
+{
+  name: 'Hard Surface',
+  isChecked: false
+},
+{
+  name: 'Permanent Nets',
+  isChecked: false
+},
+{
+  name: 'Permanent Lines',
+  isChecked: false
+}];
+
+export const AmenitiesList = [{
+  name: 'Restrooms',
+  isChecked: false
+},
+{
+  name: 'Water',
+  isChecked: false
+},
+{
+  name: 'Free WiFi',
+  isChecked: false
+}];
+
