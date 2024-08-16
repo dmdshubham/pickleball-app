@@ -1,7 +1,7 @@
 import axios, { AxiosInstance, AxiosResponse, AxiosError } from 'axios';
 import NetInfo from '@react-native-community/netinfo'; // For React Native
 import { Alert } from 'react-native';
-import { handleError } from './utils';
+import { handleError } from '../Utils/utils';
 import Config from 'react-native-config';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 
@@ -19,7 +19,7 @@ client.interceptors.request.use(
     const state = await NetInfo.fetch();
     if (!state.isConnected) {
       Alert.alert(API_ERROR_RESPONSE.NO_INTERNET);
-      return Promise.reject('No internet connection');
+      return Promise.reject(API_ERROR_RESPONSE.NO_INTERNET);
     }
 
     const token = 'auth token need to retrive'; // auth token saved in local storage

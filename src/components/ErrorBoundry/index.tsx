@@ -1,4 +1,7 @@
 import React, { Component, ReactNode } from 'react';
+import { View } from 'react-native';
+import { styles } from './styles';
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 
 interface Props {
   children: ReactNode;
@@ -6,12 +9,16 @@ interface Props {
 
 interface State {
   hasError: boolean;
+  error?: Error | null
 }
 
 class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
-    this.state = { hasError: false };
+    this.state = { 
+      hasError: false,
+      error: null
+    };
   }
   static getDerivedStateFromError() {
     return { hasError: true };
@@ -19,12 +26,12 @@ class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
     // Log error to an error reporting service
-    console.error('Error caught in ErrorBoundary:', error, errorInfo);
+    this.setState({ error });
   }
 
   render() {
     if (this.state.hasError) {
-      return <h1>Something went wrong.</h1>;
+      return <View style={styles.container}>{API_ERROR_RESPONSE.SOMETHING_WENT_WRONG}</View>;
     }
     return this.props.children;
   }

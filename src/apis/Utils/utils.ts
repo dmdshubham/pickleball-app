@@ -4,7 +4,7 @@ import { Alert } from 'react-native';
 
 // Utility function to handle errors in the request
 export const handleError = (error: AxiosError): Promise<AxiosError> => {
-  if (error.message === 'No internet connection') {
+  if (error.message === API_ERROR_RESPONSE.NO_INTERNET_CONNECTION) {
     return Promise.reject(error);
   }
 

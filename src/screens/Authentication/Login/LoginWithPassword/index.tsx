@@ -16,7 +16,7 @@ import { isPasswordValid, openPickleballWebsite } from '../../../../utils/authUt
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import { styles } from './styles';
 import { Links } from '@constants/links';
-import { loginAPI } from '@apis/authApiService';
+import { loginAPI } from '@apis/Services/authApiService';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -33,7 +33,7 @@ const LoginWithPassword = () => {
       'email':'dhaval.dhanani@pickleball.com',
       'password':'abc@12345'
     };
-    await loginAPI('http://dev-api.pbgo.io/v1/users/sso/login', params);
+    await loginAPI(params);
     
     navigation.navigate(LOGIN_SUCCESS);
     //Will raise new PR for password screen

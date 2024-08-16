@@ -1,6 +1,6 @@
-import client from './axiosConfig';
+import { handleError } from '@apis/Utils/utils';
 import { AxiosResponse } from 'axios';
-import { handleError } from './utils';
+import client from './axiosConfig';
 
 type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 

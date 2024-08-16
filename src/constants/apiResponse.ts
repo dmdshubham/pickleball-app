@@ -4,7 +4,10 @@ const API_ERROR_RESPONSE = {
   ERROR_401: 'You are not authorized. Please log in again.',
   ERROR_404: 'Requested resource not found.',
   ERROR_500: 'Server error. Please try again later.',
-  DEFAULT_ERROR_MESSAGE: 'An unexpected error occurred.'
+  DEFAULT_ERROR_MESSAGE: 'An unexpected error occurred.',
+  NO_INTERNET_CONNECTION: 'No internet connection.',
+  ERROR_BOUNDRY_DEFAULT: 'Error caught in ErrorBoundary:',
+  SOMETHING_WENT_WRONG: 'Something went wrong.'
 };
 
 const API_RESPONSE = {
