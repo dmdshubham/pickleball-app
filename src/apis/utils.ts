@@ -1,3 +1,4 @@
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { AxiosError } from 'axios';
 import { Alert } from 'react-native';
 
@@ -9,24 +10,23 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
 
   if (!error.response) {
     Alert.alert(
-      'We had trouble connecting to the server. Please try again later.',
+      API_ERROR_RESPONSE.SERVER_ERROR,
     );
   } else {
     switch (error.response.status) {
     case 401:
       Alert.alert(
-        'Unauthorized',
-        'You are not authorized. Please log in again.',
+        API_ERROR_RESPONSE.ERROR_401,
       );
       break;
     case 404:
-      Alert.alert('Requested resource not found.');
+      Alert.alert(API_ERROR_RESPONSE.ERROR_404);
       break;
     case 500:
-      Alert.alert('Server error. Please try again later.');
+      Alert.alert(API_ERROR_RESPONSE.ERROR_500);
       break;
     default:
-      Alert.alert('An unexpected error occurred.');
+      Alert.alert(API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE);
     }
   }
   return Promise.reject(error);
