@@ -255,7 +255,20 @@ export const Labels = {
   savedGames: {
     winnerNote: 'Congrats, you won your game!',
     looserNote: 'You’ll get them next time!',
-    winner: 'WINNER'
+    winner: 'WINNER',
+  },
+  myAccount: {
+    myAccount: 'My Account',
+    yourProfile: 'Your Profile',
+    yourPickleballRating: 'Your Pickleball Rating',
+    yourCourts: 'Your Courts',
+    yourAvailability: 'Your Availability',
+    settings: 'Settings',
+    personalDetails: 'Personal Details',
+    birthdate: 'Birthdate',
+    nickname: 'Nickname',
+    university: 'University',
+    emailExample: 'e.g. johndoe@university.com',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
