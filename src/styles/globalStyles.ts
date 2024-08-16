@@ -150,6 +150,9 @@ const globalStyles = StyleSheet.create({
     height: Dimension.xSmall3,
     borderRadius: Dimension.xSmall3 / 2,
   },
+  flex1: {
+    flex: 1,
+  },
 });
 
 export default globalStyles;
