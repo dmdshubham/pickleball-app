@@ -1,0 +1,33 @@
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { AxiosError } from 'axios';
+import { Alert } from 'react-native';
+
+// Utility function to handle errors in the request
+export const handleError = (error: AxiosError): Promise<AxiosError> => {
+  if (error.message === API_ERROR_RESPONSE.NO_INTERNET_CONNECTION) {
+    return Promise.reject(error);
+  }
+
+  if (!error.response) {
+    Alert.alert(
+      API_ERROR_RESPONSE.SERVER_ERROR,
+    );
+  } else {
+    switch (error.response.status) {
+    case 401:
+      Alert.alert(
+        API_ERROR_RESPONSE.ERROR_401,
+      );
+      break;
+    case 404:
+      Alert.alert(API_ERROR_RESPONSE.ERROR_404);
+      break;
+    case 500:
+      Alert.alert(API_ERROR_RESPONSE.ERROR_500);
+      break;
+    default:
+      Alert.alert(API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE);
+    }
+  }
+  return Promise.reject(error);
+};
