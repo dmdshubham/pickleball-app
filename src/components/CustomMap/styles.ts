@@ -4,7 +4,6 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   container: {
     height: windowHeight / 2,
-    minHeight: windowHeight / 1.8,
   },
   mapView: { 
     flex: Dimension.xxxxSmall2
