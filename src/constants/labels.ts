@@ -48,6 +48,7 @@ export const Placeholders = {
   RATINGS: '0.0',
   SEARCH_COURT: 'Search for a court',
   PLACEHOLDER_ZERO: '0',
+  SEARCH_ADDRESS: 'Search address',
 };
 
 export const Labels = {
@@ -273,5 +274,7 @@ export const Labels = {
   addCourt: {
     Add_New_Court: 'Add a new court',
     Fill_Court_Details: 'Fill in the court details.',
+    Default_View_Subheading:
+      'Tap and hold to place a marker or search for an address.',
   },
 };

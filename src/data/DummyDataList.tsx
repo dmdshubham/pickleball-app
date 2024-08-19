@@ -186,3 +186,14 @@ export const SelectCourtsList = [{
 }
 ];
 
+export const locationsData = [
+  { name: 'New York', coordinates: { latitude: 40.712776, longitude: -74.005974 } },
+  { name: 'Los Angeles', coordinates: { latitude: 34.052235, longitude: -118.243683 } },
+  { name: 'San Francisco', coordinates: { latitude: 37.774929, longitude: -122.419418 } },
+  { name: 'Las Vegas', coordinates: { latitude: 36.169941, longitude: -115.139832 } },
+  { name: 'Chicago', coordinates: { latitude: 41.878113, longitude: -87.629799 } },
+  { name: 'Miami', coordinates: { latitude: 25.761681, longitude: -80.191788 } },
+  { name: 'Mexico', coordinates: { latitude: 34.2723, longitude: -118.2424 } },
+  { name: 'Seattle', coordinates: { latitude: 47.606209, longitude: -122.332069 } },
+];
+

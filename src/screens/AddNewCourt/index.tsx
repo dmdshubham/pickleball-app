@@ -8,13 +8,14 @@ import AddCourtAddress from './AddCourtAddress';
 import AddCourtDetails from './AddCourtDetails';
 import StepHeader from '@components/StepHeader';
 import globalStyles from '@styles/globalStyles';
+import { View } from 'react-native';
 
 const AddNewCourt = () => {
   const navigation = useNavigation<NavigationProp>();
   const [showMap, setShowMap] = useState(true);
 
-  const handleNext = () =>{
-    if(showMap) {
+  const handleNext = () => {
+    if (showMap) {
       setShowMap(false);
     }
   };
@@ -25,23 +26,28 @@ const AddNewCourt = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StepHeader
-        heading={Labels.addCourt.Add_New_Court}
-        subHeading={Labels.addCourt.Fill_Court_Details}
-        styles={globalStyles.width80}
-      />
-      {showMap ?
-        <AddCourtAddress />
-        :
-        <AddCourtDetails />
-      }
-      <OnboardingFooter
-        backTitle={Buttons.CANCEL}
-        nextTitle={Buttons.NEXT}
-        onBackPress={handleBackPress}
-        onNextPress={handleNext}
-      /> 
+      <View style={styles.subContainer}>
+        <StepHeader
+          heading={Labels.addCourt.Add_New_Court}
+          subHeading={
+            showMap
+              ? Labels.addCourt.Default_View_Subheading
+              : Labels.addCourt.Fill_Court_Details
+          }
+          styles={globalStyles.width80}
+        />
+      </View>
+      {showMap ? <AddCourtAddress /> : <AddCourtDetails />}
+      <View style={styles.bottomSpace}>
+        <OnboardingFooter
+          backTitle={Buttons.CANCEL}
+          nextTitle={Buttons.NEXT}
+          onBackPress={handleBackPress}
+          onNextPress={handleNext}
+        />
+      </View>
     </SafeAreaView>
   );
 };
+
 export default AddNewCourt;
