@@ -51,6 +51,8 @@ import Trophy from './trophy';
 import PauseIcon from './icon-pause';
 import PlayIcon from './icon-play';
 import LocMarkerWhite from './loc_marker_white';
+import PlaceMarker from './placeMarker';
+import LimeGreenCrossIcon from './crossLimeGreen';
 
 export {
   ProfileEdit,
@@ -82,7 +84,7 @@ export {
   PlayButton,
   Pink_heart,
   Singles_bat,
-  FavouriteSelected, 
+  FavouriteSelected,
   FavouriteUnselected,
   Search,
   PlusYellow,
@@ -103,7 +105,9 @@ export {
   Trophy,
   PauseIcon,
   PlayIcon,
-  LocMarkerWhite
+  LocMarkerWhite,
+  PlaceMarker,
+  LimeGreenCrossIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
@@ -116,5 +120,3 @@ export const NEWS_DUMMY_IMG = require('./newsDummyImg.png');
 export const AD_DUMMY = require('./adDummy.png');
 export const DUMMY_VIDEO = require('./dummyVideo.mp4');
 export const BG_SAVED_GAMES = require('./bgSavedGames.png');
-
-

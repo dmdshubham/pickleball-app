@@ -1,16 +1,21 @@
-import { Search } from '@assets/images';
+import { LimeGreenCrossIcon, Search } from '@assets/images';
 import Input from '@components/TextInput';
 import { Color } from '@constants/common';
-import { Placeholders } from '@constants/labels';
-import React, { useEffect, useRef } from 'react';
-
+import React, { useEffect, useRef, useState } from 'react';
+import { Pressable } from 'react-native';
 interface SearchBarProps {
   searchText: string;
-  handleSearch: () => void;
+  handleSearch: (text: string) => void;
+  placeHolder: string;
 }
 
-const SearchBar = React.memo(({ searchText, handleSearch }: SearchBarProps) => {
+const SearchBar = ({
+  searchText,
+  handleSearch,
+  placeHolder,
+}: SearchBarProps) => {
   const searchInputRef = useRef(null);
+  const [searchVal, setSearchVal] = useState(searchText);
 
   useEffect(() => {
     if (searchInputRef.current) {
@@ -18,16 +23,34 @@ const SearchBar = React.memo(({ searchText, handleSearch }: SearchBarProps) => {
     }
   }, [searchText]);
 
+  const clearSearch = () => {
+    setSearchVal('');
+    handleSearch('');
+  };
+
+  const onChangeText = (text: string) => {
+    setSearchVal(text);
+    handleSearch(text);
+  };
+
   return (
     <Input
       ref={searchInputRef}
-      placeholder={Placeholders.SEARCH_COURT}
-      value={searchText}
-      onChangeText={handleSearch}
+      placeholder={placeHolder}
+      value={searchVal}
+      onChangeText={onChangeText}
       placeholderTextColor={Color.dimGray}
-      rightImageComponent={<Search />}
+      rightImageComponent={
+        searchVal ? (
+          <Pressable onPress={clearSearch}>
+            <LimeGreenCrossIcon />
+          </Pressable>
+        ) : (
+          <Search />
+        )
+      }
     />
   );
-});
+};
 
 export default SearchBar;
