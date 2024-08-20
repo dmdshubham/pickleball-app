@@ -1,14 +1,13 @@
 import * as React from 'react';
 import Svg, { G, Rect, Path } from 'react-native-svg';
-const ProfilePic = (props) => (
+const ProfilePic = props => (
   <Svg
-    width={216}
-    height={216}
+    width={props.height ?? 216}
+    height={props.width ?? 216}
     viewBox="0 0 216 216"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+    {...props}>
     <G id="Container">
       <Rect width={216} height={216} rx={108} fill="#C6C5C8" />
       <G id="Group 1410103828">

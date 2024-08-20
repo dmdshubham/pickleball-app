@@ -153,6 +153,9 @@ const globalStyles = StyleSheet.create({
   flex1: {
     flex: 1,
   },
+  marginBottom40: {
+    marginBottom: 40,
+  },
 });
 
 export default globalStyles;
