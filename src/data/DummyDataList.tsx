@@ -1,3 +1,8 @@
+import Lines from "@assets/images/lines";
+import Nets from "@assets/images/nets";
+import PermenantLines from "@assets/images/permenantLines";
+import Surfaces from "@assets/images/surface";
+
 export const CourtsListSetStatus = [{
   name: 'All favourite courts',
   isChecked: false
@@ -229,5 +234,12 @@ export const locationsData = [
   { name: 'Miami', coordinates: { latitude: 25.761681, longitude: -80.191788 } },
   { name: 'Mexico', coordinates: { latitude: 34.2723, longitude: -118.2424 } },
   { name: 'Seattle', coordinates: { latitude: 47.606209, longitude: -122.332069 } },
+];
+
+export const courtItems = [
+  { id: '1', title: 'Outdoor courts', icon: <Lines /> },
+  { id: '2', title: 'Hard Surfaces', icon: <Surfaces /> },
+  { id: '1', title: 'Permanent Nets', icon: <Nets /> },
+  { id: '2', title: 'Permanent lines', icon: <PermenantLines /> },
 ];
 
