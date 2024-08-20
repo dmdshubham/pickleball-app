@@ -42,4 +42,5 @@ export const styles = StyleSheet.create({
     width: HeightWidth.profilePic,
     borderRadius: HeightWidth.profilePic / 2,
   },
+  marginBottom90: { marginBottom: 90 },
 });

@@ -63,7 +63,7 @@ const YourProfile = ({ handleBack }) => {
 
   return (
     <View style={styles.container}>
-      <ScrollView style={{ marginBottom: 90 }}>
+      <ScrollView style={styles.marginBottom90}>
         <SafeAreaView />
         <StepHeader
           heading={yourProfile}

@@ -154,7 +154,7 @@ const globalStyles = StyleSheet.create({
     flex: 1,
   },
   marginBottom40: {
-    marginBottom: 40,
+    marginBottom: Spacing.xxLarge3,
   },
 });
 
