@@ -11,6 +11,7 @@ import { AboutCourtList, AmenitiesList } from '../../../data/DummyDataList';
 import { ListItemProps } from './Types';
 import ListItem from './ListItem';
 import CourtNameNumberView from './CourtNameNumberView';
+import { courtAmenitiesListProps } from './Types';
 
 const AddCourtDetails = () => {
   const [aboutCourtList, setAboutCourtList] = useState(AboutCourtList);
@@ -31,27 +32,21 @@ const AddCourtDetails = () => {
     );
   };
 
-  const courtAmenitiesView = (data : string) =>{
+  const renderCourtAmenities = (title : string, courtAmenitiesList : courtAmenitiesListProps) =>{
     return(
       <View style={styles.courtAmenitiesView}>
         <Text 
-          content={data === 'court' ? Labels.addCourt.About_This_Court : Labels.addCourt.Amenities} 
+          content={title} 
           style={styles.courtName}
         />
-        {courtsAmenitieslistingView(data === 'court' ?  aboutCourtList : amenitiesList)}
+        <FlatList
+          data={courtAmenitiesList}
+          extraData={courtAmenitiesList}
+          scrollEnabled={false}
+          keyExtractor={(item, index) => index.toString()}
+          renderItem={({ item }: ListItemProps) => <ListItem item={item} />}
+        />
       </View>
-    );
-  };
-
-  const courtsAmenitieslistingView = (listData : ListItemProps) =>{
-    return(
-      <FlatList
-        data={listData}
-        extraData={listData}
-        scrollEnabled={false}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item }: ListItemProps) => <ListItem item={item} />}
-      />
     );
   };
 
@@ -61,8 +56,8 @@ const AddCourtDetails = () => {
         {locationView()}
         <UploadCourtImage />
         <CourtNameNumberView />
-        {courtAmenitiesView('court')}
-        {courtAmenitiesView('amenities')}
+        {renderCourtAmenities(Labels.addCourt.About_This_Court, aboutCourtList)}
+        {renderCourtAmenities(Labels.addCourt.Amenities, amenitiesList)}
       </ScrollView>
     </SafeAreaView>
   );
