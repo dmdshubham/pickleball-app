@@ -186,6 +186,40 @@ export const SelectCourtsList = [{
 }
 ];
 
+export const AboutCourtList = [{
+  name: 'Indoor Court',
+  isChecked: false
+},
+{
+  name: 'Outdoor Court',
+  isChecked: false
+},
+{
+  name: 'Hard Surface',
+  isChecked: false
+},
+{
+  name: 'Permanent Nets',
+  isChecked: false
+},
+{
+  name: 'Permanent Lines',
+  isChecked: false
+}];
+
+export const AmenitiesList = [{
+  name: 'Restrooms',
+  isChecked: false
+},
+{
+  name: 'Water',
+  isChecked: false
+},
+{
+  name: 'Free WiFi',
+  isChecked: false
+}];
+
 export const locationsData = [
   { name: 'New York', coordinates: { latitude: 40.712776, longitude: -74.005974 } },
   { name: 'Los Angeles', coordinates: { latitude: 34.052235, longitude: -118.243683 } },

@@ -274,6 +274,11 @@ export const Labels = {
   addCourt: {
     Add_New_Court: 'Add a new court',
     Fill_Court_Details: 'Fill in the court details.',
+    Court_Name: 'Court Name',
+    Number: 'Number',
+    About_This_Court: 'About This Court',
+    Amenities: 'Amenities',
+    Court_Ex: 'E.g. New York Picklers',
     Default_View_Subheading:
       'Tap and hold to place a marker or search for an address.',
   },
