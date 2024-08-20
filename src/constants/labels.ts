@@ -48,6 +48,7 @@ export const Placeholders = {
   RATINGS: '0.0',
   SEARCH_COURT: 'Search for a court',
   PLACEHOLDER_ZERO: '0',
+  SEARCH_ADDRESS: 'Search address',
 };
 
 export const Labels = {
@@ -277,6 +278,8 @@ export const Labels = {
     Number: 'Number',
     About_This_Court: 'About This Court',
     Amenities: 'Amenities',
-    Court_Ex: 'E.g. New York Picklers'
-  }
+    Court_Ex: 'E.g. New York Picklers',
+    Default_View_Subheading:
+      'Tap and hold to place a marker or search for an address.',
+  },
 };

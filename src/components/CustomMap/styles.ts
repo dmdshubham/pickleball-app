@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    minHeight: windowHeight / 2
+    height: windowHeight / 2,
   },
   mapView: { 
     flex: Dimension.xxxxSmall2
@@ -18,8 +18,8 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.small1,
   },
   bottomsheetView: {
-      height: windowHeight / 5, 
-      padding: Spacing.large1 
+    height: windowHeight / 5, 
+    padding: Spacing.large1 
   },
   bottomsheetHeading: {
     flexDirection: FlexDirection.row, 

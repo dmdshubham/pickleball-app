@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { Color, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { Labels } from '@constants/labels';
+import { Labels, Placeholders } from '@constants/labels';
 import Text from '@components/Text';
 import { useDispatch, useSelector } from 'react-redux';
 import { setCourts } from '@redux/reducers/courtsSlice';
@@ -100,7 +100,11 @@ const ProfileFavCourts = () => {
           ]}>
           {Labels.onboarding.Step_Seven_Subeading}
         </Animated.Text>
-        <SearchBar searchText={searchText} handleSearch={handleSearch} />
+        <SearchBar
+          searchText={searchText}
+          handleSearch={handleSearch}
+          placeHolder={Placeholders.SEARCH_COURT}
+        />
         <Text
           content={Labels.onboarding.Cant_Find_Court}
           links={[
