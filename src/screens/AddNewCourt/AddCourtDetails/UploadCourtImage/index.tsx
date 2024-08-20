@@ -1,14 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
-import { AddCourtPicProps } from '../Types';
 import { ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
 import globalStyles from '@styles/globalStyles';
 
-const UploadCourtImage = (props: AddCourtPicProps) => {
-  const { modalVisible, courtPic, setCourtPic, setModalVisible, handleEdit } = props;
+const UploadCourtImage = () => {
   const handleClose = () => setModalVisible(false);
+  const [courtPic, setCourtPic] = useState('');
+  const [modalVisible, setModalVisible] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -18,7 +18,7 @@ const UploadCourtImage = (props: AddCourtPicProps) => {
             <Image style={styles.imageStyle} resizeMode='contain' source={{ uri: courtPic }} /> :
             <ProfilePic />}
         </View>
-        <TouchableOpacity onPress={handleEdit} style={[globalStyles.editPencil, styles.profileEdit]}>
+        <TouchableOpacity style={[globalStyles.editPencil, styles.profileEdit]}>
           <ProfileEdit />
         </TouchableOpacity>
       </View>
@@ -32,4 +32,5 @@ const UploadCourtImage = (props: AddCourtPicProps) => {
     </View>
   );
 };
+
 export default UploadCourtImage;

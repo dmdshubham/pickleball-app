@@ -28,4 +28,5 @@ const CourtNameNumberView = () => {
     </View>
   );
 };
+
 export default CourtNameNumberView;

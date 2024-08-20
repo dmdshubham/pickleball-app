@@ -13,14 +13,8 @@ import ListItem from './ListItem';
 import CourtNameNumberView from './CourtNameNumberView';
 
 const AddCourtDetails = () => {
-  const [modalVisible, setModalVisible] = useState(false);
-  const [courtPic, setCourtPic] = useState('');
   const [aboutCourtList, setAboutCourtList] = useState(AboutCourtList);
   const [amenitiesList, setAmenitiesList] = useState(AmenitiesList);
-
-  const handleEdit = () => {
-    setModalVisible(true);
-  };
 
   const locationView = () => {
     return(
@@ -37,20 +31,6 @@ const AddCourtDetails = () => {
     );
   };
 
-  const renderUploadCourtView = () => {
-    return(
-      <View style={styles.imageView}>
-        <UploadCourtImage
-          modalVisible={modalVisible}
-          courtPic={courtPic}
-          setCourtPic={setCourtPic}
-          setModalVisible={setModalVisible}
-          handleEdit={handleEdit}
-        />
-      </View>
-    );
-  };
-
   const courtAmenitiesView = (data : string) =>{
     return(
       <View style={styles.courtAmenitiesView}>
@@ -58,12 +38,12 @@ const AddCourtDetails = () => {
           content={data === 'court' ? Labels.addCourt.About_This_Court : Labels.addCourt.Amenities} 
           style={styles.courtName}
         />
-        {listingView(data === 'court' ?  aboutCourtList : amenitiesList)}
+        {courtsAmenitieslistingView(data === 'court' ?  aboutCourtList : amenitiesList)}
       </View>
     );
   };
 
-  const listingView = (listData : ListItemProps) =>{
+  const courtsAmenitieslistingView = (listData : ListItemProps) =>{
     return(
       <FlatList
         data={listData}
@@ -79,7 +59,7 @@ const AddCourtDetails = () => {
     <SafeAreaView style={styles.container}>
       <ScrollView style={styles.scrollStyle}>
         {locationView()}
-        {renderUploadCourtView()}
+        <UploadCourtImage />
         <CourtNameNumberView />
         {courtAmenitiesView('court')}
         {courtAmenitiesView('amenities')}
