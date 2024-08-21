@@ -26,7 +26,7 @@ const YourProfile = ({ handleBack }: YourProfileProps) => {
     personalDetails,
     university,
     emailExample,
-    addStudentAdd,
+    addStudentNote,
     updateYourProfile,
   } = Labels.myAccount;
   const handleEdit = () => {
@@ -93,7 +93,7 @@ const YourProfile = ({ handleBack }: YourProfileProps) => {
 
         <Input
           value={nicknameVal}
-          subLabel={addStudentAdd}
+          subLabel={addStudentNote}
           onChangeText={value => setNickname(value)}
           placeholder={Placeholders.ENTER_EMAIL}
           label={university}

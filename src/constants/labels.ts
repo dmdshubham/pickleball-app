@@ -269,7 +269,7 @@ export const Labels = {
     nickname: 'Nickname',
     university: 'University',
     emailExample: 'e.g. johndoe@university.com',
-    addStudentAdd:
+    addStudentNote:
       'Please add your student email address to be added to your University’s Pickleball group.',
     updateYourProfile: 'Update your profile here.',
   },
