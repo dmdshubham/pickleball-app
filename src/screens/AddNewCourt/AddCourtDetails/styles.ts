@@ -25,7 +25,18 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     marginHorizontal: Spacing.medium1,
   },
+  courtName: {
+    fontFamily: Fonts.sfProRegular,
+    fontSize: FontSizes.fontMedium1,
+  },
   imageView: {
     alignItems: Alignment.flex_start,
+  },
+  courtAmenitiesView: {
+    marginTop: Spacing.large3,
+  },
+  scrollStyle: {
+    flex: Spacing.xSmall1,
+    marginTop: -20,
   },
 });
