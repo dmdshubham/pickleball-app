@@ -21,8 +21,10 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
     backgroundColor: Color.black,
   },
-  courtTitleContainer: {
+  courtContainer: {
     paddingHorizontal: Spacing.medium4,
+    marginTop: Spacing.medium4,
+    marginBottom: Spacing.large3
   },
   image: {
     height: windowHeight * 0.3,
@@ -37,7 +39,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
-    marginVertical: Spacing.medium1,
+    
   },
   title: {
     fontFamily: Fonts.workSansMedium,
@@ -50,11 +52,12 @@ export const styles = StyleSheet.create({
   courtInfo: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginBottom: Spacing.medium1,
+    marginBottom: Spacing.large3,
+    marginTop: Spacing.small4,
   },
   courtsCount: {
-    fontFamily: Fonts.sfProMedium,
-    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.sfProRegular,
+    fontSize: FontSizes.fontMedium1,
   },
   listItem: {
     flexDirection: FlexDirection.row,
@@ -64,7 +67,7 @@ export const styles = StyleSheet.create({
   itemText: {
     marginLeft: Spacing.medium1,
     justifyContent: Alignment.center,
-    fontFamily: Fonts.sfProBold,
+    fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
   },
   horizontalRule: {

@@ -13,6 +13,7 @@ import { styles } from './styles';
 import { courtItems } from '../../../data/DummyDataList';
 import { Buttons } from '@constants/labels';
 import { ReactNode } from 'react';
+import { Spacing } from '@constants/common';
 
 interface AmenitiesListProps {
   icon: ReactNode;
@@ -38,13 +39,13 @@ const ViewCourt = () => {
           </TouchableOpacity>
         </ImageBackground>
 
-        <View style={styles.courtTitleContainer}>
+        <View style={styles.courtContainer}>
           <View style={styles.titleContainer}>
             <Text
               style={styles.title}
               content={'Camilla’s Home Court'} // should be from prev pages or API
             />
-            <TouchableOpacity style={globalStyles.editPencil}>
+            <TouchableOpacity style={[globalStyles.editPencil, {marginBottom: Spacing.large2}]}>
               <ProfileEdit />
             </TouchableOpacity>
           </View>
