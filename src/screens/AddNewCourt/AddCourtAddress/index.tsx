@@ -1,36 +1,28 @@
 import CustomMap from '@components/CustomMap';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { useEffect, useRef, useState } from 'react';
-import { FlatList, Pressable, View, Text } from 'react-native';
+import { View, Alert } from 'react-native';
 import { styles } from './styles';
-import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Placeholders } from '@constants/labels';
-import { locationsData } from '../../../data/DummyDataList';
-import { Location } from '../../../types/common';
+import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
+import { LocationDeltas } from '@enums/ENUM';
+import Config from 'react-native-config';
 
 const AddCourtAddress = () => {
-  const [searchText, setSearchText] = useState('');
-  const [suggestions, setSuggestions] = useState<Location[]>([]);
   const [location, setLocation] = useState(null);
   const [selectedLocation, setSelectedLocation] = useState(null);
   const customMapViewRef = useRef(null);
 
-  const handleInputChange = (text: string) => {
-    setSearchText(text);
-    if (text === '') {
-      setSuggestions([]);
-    } else {
-      const filteredLocations = locationsData.filter(location =>
-        location.name.toLowerCase().includes(text.toLowerCase()),
-      );
-      setSuggestions(filteredLocations);
+  const handleLocationSelect = details => {
+    if (details) {
+      const { lat, lng } = details.geometry.location;
+      setSelectedLocation({
+        latitude: lat,
+        longitude: lng,
+        latitudeDelta: LocationDeltas.LATITUDE_DELTA,
+        longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
+      });
     }
-  };
-
-  const handleLocationSelect = (locationData: Location) => {
-    setSearchText(locationData.name);
-    setSuggestions([]);
-    setSelectedLocation(locationData.coordinates);
   };
 
   useEffect(() => {
@@ -47,41 +39,33 @@ const AddCourtAddress = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.searchBoxContainer}>
-        <View style={styles.searchBox}>
-          <SearchBar
-            searchText={searchText}
-            handleSearch={handleInputChange}
-            placeHolder={Placeholders.SEARCH_ADDRESS}
-          />
-        </View>
+      <View style={styles.suggestionsContainer}>
+        <GooglePlacesAutocomplete
+          placeholder={Placeholders.SEARCH_ADDRESS}
+          onPress={(data, details = null) => handleLocationSelect(details)}
+          onFail={error => {
+            Alert.alert(`Error: ${error}`);
+          }}
+          query={{
+            key: `${Config.GOOOGLE_KEY}`,
+            language: 'en',
+          }}
+          fetchDetails={true}
+          disableScroll={true}
+        />
+      </View>
 
-        {suggestions.length > 0 && (
-          <FlatList
-            data={suggestions}
-            keyExtractor={item => item.name}
-            renderItem={({ item }) => (
-              <Pressable onPress={() => handleLocationSelect(item)}>
-                <View>
-                  <Text style={styles.suggestionItem}>{item.name}</Text>
-                  <View style={styles.separator} />
-                </View>
-              </Pressable>
-            )}
-            style={styles.suggestionsContainer}
+      <View style={styles.mapContainer}>
+        {location && (
+          <CustomMap
+            ref={customMapViewRef}
+            radius={10}
+            location={location}
+            marker={selectedLocation}
+            showBottomSheet={true}
           />
         )}
       </View>
-
-      {location && (
-        <CustomMap
-          ref={customMapViewRef}
-          radius={10}
-          location={location}
-          marker={selectedLocation}
-          showBottomSheet={true}
-        />
-      )}
     </View>
   );
 };

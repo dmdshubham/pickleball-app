@@ -6,7 +6,6 @@ import {
   Dimension,
   Fonts,
   FontSizes,
-  Percentages,
   Position,
   Spacing,
 } from '@constants/common';
@@ -32,13 +31,12 @@ export const styles = StyleSheet.create({
   },
   suggestionsContainer: {
     position: Position.absolute,
-    top: Percentages.percent80,
     left: Dimension.xxxxSmall1,
     right: Dimension.xxxxSmall1,
-    backgroundColor: Color.greyDark,
     borderRadius: BorderRadius.medium2,
-    zIndex: 20,
+    zIndex: 1,
     marginHorizontal: Spacing.medium3,
+    marginTop: Spacing.large2,
   },
   suggestionItem: {
     padding: Spacing.medium2,
@@ -51,5 +49,8 @@ export const styles = StyleSheet.create({
   separator: {
     height: Dimension.xxxxSmall2,
     backgroundColor: Color.dimGray,
+  },
+  mapContainer: {
+    marginTop: Dimension.xxxxLarge2,
   },
 });
