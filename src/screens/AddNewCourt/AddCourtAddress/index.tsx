@@ -1,46 +1,33 @@
-import CustomMap from '@components/CustomMap';
-import { getCurrentPosition } from '@utils/commonUtils';
-import { useEffect, useRef, useState } from 'react';
-import { View, Alert } from 'react-native';
-import { styles } from './styles';
-import { Placeholders } from '@constants/labels';
+import React, { useRef, useState } from 'react';
+import { View, Alert, Pressable } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
-import { LocationDeltas } from '@enums/ENUM';
+import CustomMap from '@components/CustomMap';
+import { autosuggestStyle, styles } from './styles';
+import { Placeholders } from '@constants/labels';
 import Config from 'react-native-config';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
+import { LimeGreenCrossIcon, Search } from '@assets/images';
+import { Color } from '@constants/common';
 
 const AddCourtAddress = () => {
-  const [location, setLocation] = useState(null);
-  const [selectedLocation, setSelectedLocation] = useState(null);
   const customMapViewRef = useRef(null);
+  const googlePlacesRef = useRef(null);
+  const location = useFetchLocation();
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
 
-  const handleLocationSelect = details => {
-    if (details) {
-      const { lat, lng } = details.geometry.location;
-      setSelectedLocation({
-        latitude: lat,
-        longitude: lng,
-        latitudeDelta: LocationDeltas.LATITUDE_DELTA,
-        longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
-      });
-    }
+  const [inputText, setInputText] = useState('');
+
+  const handleClear = () => {
+    setInputText('');
+    googlePlacesRef.current?.clear();
   };
-
-  useEffect(() => {
-    const fetchLocation = async () => {
-      try {
-        const position = await getCurrentPosition();
-        setLocation(position);
-      } catch (error) {
-        console.warn(error);
-      }
-    };
-    fetchLocation();
-  }, []);
 
   return (
     <View style={styles.container}>
       <View style={styles.suggestionsContainer}>
         <GooglePlacesAutocomplete
+          ref={googlePlacesRef}
           placeholder={Placeholders.SEARCH_ADDRESS}
           onPress={(data, details = null) => handleLocationSelect(details)}
           onFail={error => {
@@ -52,6 +39,28 @@ const AddCourtAddress = () => {
           }}
           fetchDetails={true}
           disableScroll={true}
+          textInputProps={{
+            placeholderTextColor: Color.dimGray,
+            value: inputText,
+            onChangeText: text => setInputText(text),
+          }}
+          renderRightButton={() =>
+            inputText ? (
+              <Pressable onPress={handleClear}>
+                <LimeGreenCrossIcon />
+              </Pressable>
+            ) : (
+              <Search />
+            )
+          }
+          styles={{
+            textInputContainer: autosuggestStyle.textInputContainer,
+            textInput: autosuggestStyle.textInput,
+            listView: autosuggestStyle.listView,
+            description: autosuggestStyle.description,
+            row: autosuggestStyle.row,
+            poweredContainer: autosuggestStyle.poweredContainer,
+          }}
         />
       </View>
 

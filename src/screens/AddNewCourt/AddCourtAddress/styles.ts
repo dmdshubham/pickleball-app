@@ -1,9 +1,11 @@
 import { StyleSheet } from 'react-native';
 import {
+  Alignment,
   BorderRadius,
   BorderWidth,
   Color,
   Dimension,
+  FlexDirection,
   Fonts,
   FontSizes,
   Position,
@@ -52,5 +54,43 @@ export const styles = StyleSheet.create({
   },
   mapContainer: {
     marginTop: Dimension.xxxxLarge2,
+  },
+});
+
+export const autosuggestStyle = StyleSheet.create({
+  textInputContainer: {
+    borderBottomWidth: BorderWidth.small1,
+    borderBottomColor: Color.greyDark,
+    backgroundColor: Color.transparent,
+    height: Dimension.medium3,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  textInput: {
+    flex: Dimension.xxxxSmall2,
+    fontSize: FontSizes.fontLarge2,
+    fontFamily: Fonts.workSansMedium,
+    paddingLeft: Spacing.xxSmall,
+    backgroundColor: Color.transparent,
+    color: Color.white,
+  },
+  listView: {
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium1,
+    marginTop: Spacing.medium1,
+    paddingHorizontal: Spacing.medium1,
+  },
+  description: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.sfProRegular,
+  },
+  row: {
+    backgroundColor: Color.greyDark,
+    borderBottomWidth: BorderWidth.small1,
+    borderBottomColor: Color.greyDark,
+  },
+  poweredContainer: {
+    display: 'none',
   },
 });
