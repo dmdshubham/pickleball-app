@@ -1,21 +1,13 @@
 import { StyleSheet } from 'react-native';
 import {
-  Alignment, 
-  BorderRadius, 
-  Color, 
-  Dimension, 
+  Alignment,
+  BorderRadius,
+  Color,
   FlexDirection,
   Fonts,
   FontSizes,
-  Percentages, 
-  Position, 
-  Spacing
+  Spacing,
 } from '@constants/common';
-
-const HeightWidth = {
-  profilePic: 216,
-  editIcon: 40
-};
 
 export const styles = StyleSheet.create({
   container: {
@@ -35,5 +27,5 @@ export const styles = StyleSheet.create({
   },
   imageView: {
     alignItems: Alignment.flex_start,
-  }
+  },
 });

@@ -18,8 +18,14 @@ const AddProfilePic = (props: AddProfilePicProps) => {
     imageStyle,
     isFromYourProfile,
   } = props;
-  const handleClose = () => setModalVisible(false);
 
+  const HeightWidth = {
+    defaultProfilePic: 216,
+    smallProfilePic: 156,
+    defaultEditIcon: 28,
+    smallEditIcon: 22,
+  };
+  const handleClose = () => setModalVisible(false);
   return (
     <View style={styles.container}>
       <View style={styles.marginTop48}>
@@ -32,15 +38,29 @@ const AddProfilePic = (props: AddProfilePicProps) => {
             />
           ) : (
             <ProfilePic
-              height={isFromYourProfile ? 156 : 216}
-              width={isFromYourProfile ? 156 : 216}
+              height={
+                isFromYourProfile
+                  ? HeightWidth.smallProfilePic
+                  : HeightWidth.defaultProfilePic
+              }
+              width={
+                isFromYourProfile
+                  ? HeightWidth.smallProfilePic
+                  : HeightWidth.defaultProfilePic
+              }
             />
           )}
         </View>
         <TouchableOpacity
           onPress={handleEdit}
           style={[styles.profileEdit, profileEditStyle]}>
-          <ProfileEdit size={isFromYourProfile ? 22 : 28} />
+          <ProfileEdit
+            size={
+              isFromYourProfile
+                ? HeightWidth.smallEditIcon
+                : HeightWidth.defaultEditIcon
+            }
+          />
         </TouchableOpacity>
       </View>
       <ImagePickerModal

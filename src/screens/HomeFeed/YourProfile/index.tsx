@@ -1,21 +1,8 @@
-import { CrossIcon } from '@assets/images';
 import Text from '@components/Text';
 import { Buttons, Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
-import {
-  FlatList,
-  SafeAreaView,
-  ScrollView,
-  TouchableOpacity,
-  View,
-} from 'react-native';
-import User from '@assets/images/user';
-import Award from '@assets/images/award';
-import Court from '@assets/images/court';
-import CalendarBlack from '@assets/images/calendarBlack';
-import Settings from '@assets/images/settings';
+import { SafeAreaView, ScrollView, View } from 'react-native';
 import { styles } from './styles';
-import Header from '@components/Header';
 import StepHeader from '@components/StepHeader';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useState } from 'react';
@@ -25,8 +12,9 @@ import { Color, YourHandle } from '@constants/common';
 import { Links } from '@constants/links';
 import { openPGAppHandle } from '@apis/Utils/utils';
 import OnboardingFooter from '@components/Footer/Onboarding';
+import { YourProfileProps } from './types';
 
-const YourProfile = ({ handleBack }) => {
+const YourProfile = ({ handleBack }: YourProfileProps) => {
   const [modalVisible, setModalVisible] = useState(false);
   const [courtPic, setCourtPic] = useState('');
   const [nameVal, setName] = useState('');
@@ -34,29 +22,13 @@ const YourProfile = ({ handleBack }) => {
   const [nicknameVal, setNickname] = useState('');
 
   const {
-    myAccount,
     yourProfile,
-    yourPickleballRating,
-    yourCourts,
-    yourAvailability,
-    settings,
     personalDetails,
-    birthdate,
-    nickname,
     university,
     emailExample,
     addStudentAdd,
     updateYourProfile,
-    per,
   } = Labels.myAccount;
-  const menuList = [
-    { image: <User />, label: yourProfile },
-    { image: <Award />, label: yourPickleballRating },
-    { image: <Court />, label: yourCourts },
-    { image: <CalendarBlack />, label: yourAvailability },
-    { image: <Settings />, label: settings },
-  ];
-
   const handleEdit = () => {
     setModalVisible(true);
   };
@@ -98,14 +70,13 @@ const YourProfile = ({ handleBack }) => {
         />
         <AddBirthday fromYourProfile={true} />
         <View style={globalStyles.marginBottom40} />
-
         <Input
           value={nicknameVal}
           subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
           onChangeText={value => setNickname(value)}
           placeholder={Placeholders.ENTER_HANDLE}
           label={Labels.onboarding.Nick_Name}
-          belowLink={true}
+          hasLink={true}
         />
         <Text
           style={globalStyles.secondaryText}
@@ -126,7 +97,7 @@ const YourProfile = ({ handleBack }) => {
           onChangeText={value => setNickname(value)}
           placeholder={Placeholders.ENTER_EMAIL}
           label={university}
-          belowLink={true}
+          hasLink={true}
         />
         <Text
           style={globalStyles.secondaryText}

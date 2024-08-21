@@ -9,7 +9,7 @@ import Court from '@assets/images/court';
 import CalendarBlack from '@assets/images/calendarBlack';
 import Settings from '@assets/images/settings';
 import { styles } from './styles';
-import RenderMenuList from './RenderMenuList';
+import MenuList from './MenuList';
 
 interface MyAccountProps {
   handleCrossOnPress: () => void;
@@ -46,7 +46,7 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
       />
       <FlatList
         data={menuList}
-        renderItem={({ item }) => RenderMenuList(item, handleItemClick)}
+        renderItem={({ item }) => MenuList(item, handleItemClick)}
         keyExtractor={({ index }: { index: string }) => index}
       />
     </View>

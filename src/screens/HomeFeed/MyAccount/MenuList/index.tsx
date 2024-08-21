@@ -10,7 +10,7 @@ interface RenderItemProps {
   label: string;
 }
 
-const RenderMenuList = (
+const MenuList = (
   item: RenderItemProps,
   handleItemClick: (label: string) => void,
 ) => {
@@ -27,4 +27,4 @@ const RenderMenuList = (
   );
 };
 
-export default RenderMenuList;
+export default MenuList;

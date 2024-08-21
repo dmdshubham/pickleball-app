@@ -33,7 +33,7 @@ const AddInfo = (props: AddInfoProps) => {
         onChangeText={value => setNickname(value)}
         placeholder={Placeholders.ENTER_HANDLE}
         label={Labels.onboarding.Nick_Name}
-        belowLink={true}
+        hasLink={true}
       />
       <Text
         style={globalStyles.secondaryText}
