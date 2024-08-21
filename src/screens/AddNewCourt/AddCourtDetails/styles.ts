@@ -18,6 +18,7 @@ export const styles = StyleSheet.create({
     padding: Spacing.medium2,
     borderRadius: BorderRadius.medium4,
     flexDirection: FlexDirection.row,
+    alignItems: Alignment.center
   },
   locText: {
     fontFamily: Fonts.sfProRegular,

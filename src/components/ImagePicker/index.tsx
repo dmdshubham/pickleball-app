@@ -20,12 +20,14 @@ interface ImagePickerProps  {
     setProfilePic: (image: string) => void,
     profilePic: string,
     setModalVisible: (visible: boolean) => void,
+    setModalVisibleImgSaved?: (visible: boolean) => void,
 }
 
-const ImagePickerModal = ({ modalVisible, handleClose, setProfilePic, profilePic, setModalVisible }:ImagePickerProps ) => {
+const ImagePickerModal = ({ modalVisible, handleClose, setProfilePic, profilePic, setModalVisible, setModalVisibleImgSaved }:ImagePickerProps ) => {
 
   const setImagePath = (image: ImageOrVideo) => {
     setModalVisible(false);
+    setModalVisibleImgSaved(true);
     image?.path && setProfilePic(image.path);
   };
   const handleOpenCamera = () => {

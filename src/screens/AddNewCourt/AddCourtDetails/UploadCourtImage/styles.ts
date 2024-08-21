@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   },
   profileEdit: {
     bottom: Percentages.percent15,
-    left: Percentages.percent45,
+    left: '40%',
   },
   imageStyle: {
     height: HeightWidth.profilePic,
