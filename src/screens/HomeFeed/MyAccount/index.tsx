@@ -9,9 +9,14 @@ import Court from '@assets/images/court';
 import CalendarBlack from '@assets/images/calendarBlack';
 import Settings from '@assets/images/settings';
 import { styles } from './styles';
-import RenderMenuList from './RenderMenuList';
+import MenuList from './MenuList';
 
-const MyAccount = ({ handleCrossOnPress }) => {
+interface MyAccountProps {
+  handleCrossOnPress: () => void;
+  handleItemClick: (label: string) => void;
+}
+
+const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
   const {
     myAccount,
     yourProfile,
@@ -19,11 +24,6 @@ const MyAccount = ({ handleCrossOnPress }) => {
     yourCourts,
     yourAvailability,
     settings,
-    personalDetails,
-    birthdate,
-    nickname,
-    university,
-    emailExample,
   } = Labels.myAccount;
   const menuList = [
     { image: <User />, label: yourProfile },
@@ -32,7 +32,6 @@ const MyAccount = ({ handleCrossOnPress }) => {
     { image: <CalendarBlack />, label: yourAvailability },
     { image: <Settings />, label: settings },
   ];
-
   return (
     <View style={styles.container}>
       <SafeAreaView />
@@ -47,7 +46,7 @@ const MyAccount = ({ handleCrossOnPress }) => {
       />
       <FlatList
         data={menuList}
-        renderItem={({ item }) => RenderMenuList(item)}
+        renderItem={({ item }) => MenuList(item, handleItemClick)}
         keyExtractor={({ index }: { index: string }) => index}
       />
     </View>

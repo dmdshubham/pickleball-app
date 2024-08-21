@@ -5,53 +5,45 @@ import Input from '@components/TextInput';
 import { Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
-import { Color } from '@constants/common';
+import { Color, YourHandle } from '@constants/common';
+import { Links } from '@constants/links';
+import { openPGAppHandle } from '@apis/Utils/utils';
 
 const AddInfo = (props: AddInfoProps) => {
-  const {
-    nameVal,
-    surNameVal,
-    nicknameVal,
-    setName,
-    setSurname,
-    setNickname
-  } = props;
-
-  const openPGAppHandle = () => {
-    //will handle in upcoming PR
-  };
-  const PBGO_App = 'pbgo.app/yourhandle'; //Temporary url
-  const YourHandle = 'yourhandle'; // Temporary handle
+  const { nameVal, surNameVal, nicknameVal, setName, setSurname, setNickname } =
+    props;
 
   return (
     <View>
       <Input
         value={nameVal}
-        onChangeText={(value) => setName(value)}
+        onChangeText={value => setName(value)}
         placeholder={Placeholders.ENTER_FIRST_NAME}
         label={Labels.onboarding.Name}
       />
       <Input
         value={surNameVal}
-        onChangeText={(value) =>  setSurname(value)}
+        onChangeText={value => setSurname(value)}
         placeholder={Placeholders.ENTER_LAST_NAME}
         label={Labels.onboarding.Surname}
       />
       <Input
         value={nicknameVal}
         subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
-        onChangeText={(value) => setNickname(value)}
+        onChangeText={value => setNickname(value)}
         placeholder={Placeholders.ENTER_HANDLE}
         label={Labels.onboarding.Nick_Name}
-        belowLink={true}
+        hasLink={true}
       />
-      <Text style={globalStyles.secondaryText} content={PBGO_App}
+      <Text
+        style={globalStyles.secondaryText}
+        content={Links.PBGO_App}
         links={[
           {
             text: YourHandle,
             onPress: openPGAppHandle,
-            style: { color: Color.aquaMarine1, },
-          }
+            style: { color: Color.aquaMarine1 },
+          },
         ]}
       />
     </View>

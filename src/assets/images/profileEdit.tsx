@@ -1,14 +1,13 @@
 import * as React from 'react';
 import Svg, { G, Path } from 'react-native-svg';
-const ProfileEdit = (props) => (
+const ProfileEdit = props => (
   <Svg
-    width={28}
-    height={28}
+    width={props.size ?? 28}
+    height={props.size ?? 28}
     viewBox="0 0 28 28"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
+    {...props}>
     <G id="pen-edit">
       <Path
         id="Primary"

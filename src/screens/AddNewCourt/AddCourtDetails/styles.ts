@@ -1,12 +1,12 @@
 import { StyleSheet } from 'react-native';
 import {
-  Alignment, 
-  BorderRadius, 
-  Color, 
+  Alignment,
+  BorderRadius,
+  Color,
   FlexDirection,
   Fonts,
   FontSizes,
-  Spacing
+  Spacing,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -33,10 +33,10 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.flex_start,
   },
   courtAmenitiesView: {
-    marginTop: Spacing.large3
+    marginTop: Spacing.large3,
   },
   scrollStyle: {
     flex: Spacing.xSmall1,
-    marginTop: -20
-  }
+    marginTop: -20,
+  },
 });

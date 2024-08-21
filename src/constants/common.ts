@@ -353,3 +353,4 @@ export enum StepsUI {
   uploadProfile = 'uploadProfile',
   birthday = 'birthday',
 }
+export const YourHandle = 'yourhandle'; // Temporary handle
