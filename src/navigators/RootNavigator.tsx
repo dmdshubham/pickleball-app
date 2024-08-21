@@ -13,12 +13,15 @@ const RootNavigator = () => {
   const { connect } = useConnection();
   // TODO: connect to sendbird User and fetch the data from API
   useEffect(() => {
-    const connectSendbird =  () => {
-      connect(`${Config.USER_ID}`, { nickname: `${Config.NICK_NAME}`, accessToken:  `${Config.ACCESS_TOKEN}`})
-        .then((user) => {
+    const connectSendbird = () => {
+      connect(`${Config.USER_ID}`, {
+        nickname: `${Config.NICK_NAME}`,
+        accessToken: `${Config.ACCESS_TOKEN}`,
+      })
+        .then(user => {
           setUser(user);
         })
-        .catch((_err) => {
+        .catch(_err => {
           console.log('Error::', _err);
         });
     };
@@ -28,11 +31,8 @@ const RootNavigator = () => {
   return (
     <NavigationContainer>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
-        {user ? (
-          <RootStack.Screen name="App" component={AppNavigator} />
-        ) : (
-          <RootStack.Screen name="Auth" component={AuthNavigator} />
-        )}
+        <RootStack.Screen name="Auth" component={AuthNavigator} />
+        <RootStack.Screen name="App" component={AppNavigator} />
       </RootStack.Navigator>
     </NavigationContainer>
   );

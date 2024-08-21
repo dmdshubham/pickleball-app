@@ -8,13 +8,13 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { platformServices } from './src/services';
 import { firebase } from '@react-native-firebase/messaging';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
-import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme'
-import Config from 'react-native-config'
+import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
+import Config from 'react-native-config';
 
 const App = () => {
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
-  }, [])
+  }, []);
 
   return (
     <SendbirdUIKitContainer
