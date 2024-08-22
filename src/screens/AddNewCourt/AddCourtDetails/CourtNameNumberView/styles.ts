@@ -1,9 +1,12 @@
 import { StyleSheet } from 'react-native';
 import {
+  Alignment,
   BorderWidth,
   Color,
+  Dimension,
   Fonts,
   FontSizes,
+  Percentages,
   Spacing
 } from '@constants/common';
 
@@ -11,7 +14,7 @@ const ITEM_HEIGHT = 50;
 
 export const styles = StyleSheet.create({
   container: {
-    alignSelf: 'flex-start'
+    alignSelf: Alignment.flex_start
   },
   courtName: {
     fontFamily: Fonts.sfProRegular,
@@ -28,19 +31,16 @@ export const styles = StyleSheet.create({
     height: ITEM_HEIGHT * 3, // Visible items
     overflow: 'hidden',
     borderBottomColor: Color.dimGray,
-    borderBottomWidth: 1
+    borderBottomWidth: BorderWidth.small1
   },
   item: {
     height: ITEM_HEIGHT,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  selectedItem: {
-    borderColor: '#007AFF',
-    borderWidth: 2,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    width: Percentages.percent45
   },
   itemText: {
-    fontSize: 24,
+    fontSize: FontSizes.fontLarge2,
     color: Color.dimGray,
   },
   selectedItemText: {
@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   horizontalLine: {
-    height:1,
-    backgroundColor:'grey'
+    height: Dimension.xxxxSmall2,
+    backgroundColor: Color.dimGray,
   }
 });

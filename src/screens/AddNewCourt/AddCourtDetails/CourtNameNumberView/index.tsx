@@ -4,8 +4,9 @@ import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import { Color } from '@constants/common';
 import { useState, useRef } from 'react';
+import { CourtNameNumberViewProps } from './Types/Types';
 
-const CourtNameNumberView = ({ min = 0, max = 100, onValueChange }) => {
+const CourtNameNumberView = ({ min = 0, max = 100, onValueChange } : CourtNameNumberViewProps) => {
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const flatListRef = useRef(null);
