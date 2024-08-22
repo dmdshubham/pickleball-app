@@ -1,6 +1,8 @@
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
+  EMAIL_LOOK_UP: 'v1/users/sso/user-email-lookup/',
+  LOGOUT: 'v1/users/sso/logout',
+  SIGNUP: 'v1/users/sso/register',
 };
 
 export default API_ENDPOINTS;
-
