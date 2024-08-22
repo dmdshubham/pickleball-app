@@ -56,7 +56,7 @@ const AddCourtDetails = () => {
       <ScrollView style={styles.scrollStyle}>
         {locationView()}
         <UploadCourtImage />
-        <CourtNameNumberView min={0} max={100} onValueChange={(value) => setSelectedNumber(value)} />
+        <CourtNameNumberView min={0} max={49} onValueChange={(value) => setSelectedNumber(value)} />
         {renderCourtAmenities(Labels.addCourt.About_This_Court, aboutCourtList)}
         {renderCourtAmenities(Labels.addCourt.Amenities, amenitiesList)}
       </ScrollView>

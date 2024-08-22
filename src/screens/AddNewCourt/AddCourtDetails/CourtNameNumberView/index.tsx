@@ -6,7 +6,7 @@ import { Color } from '@constants/common';
 import { useState, useRef } from 'react';
 import { CourtNameNumberViewProps } from './Types/Types';
 
-const CourtNameNumberView = ({ min = 0, max = 100, onValueChange } : CourtNameNumberViewProps) => {
+const CourtNameNumberView = ({ min = 0, max = 49, onValueChange } : CourtNameNumberViewProps) => {
 
   const [selectedIndex, setSelectedIndex] = useState(0);
   const flatListRef = useRef(null);
@@ -17,9 +17,20 @@ const CourtNameNumberView = ({ min = 0, max = 100, onValueChange } : CourtNameNu
     const offsetY = event.nativeEvent.contentOffset.y;
     const index = Math.round(offsetY / ITEM_HEIGHT);
     if (index !== selectedIndex) {
-      setSelectedIndex(index + 1);
+      setSelectedIndex(index);
       onValueChange(courtNumberList[index]);
     }
+  };
+
+  const renderNumberListItem = (item, index) => {
+    return (
+      <View style={[styles.item]}>
+        <Text
+          content={item}
+          style={[styles.itemText, selectedIndex + 1 === index && styles.selectedItemText]}
+        />
+      </View>
+    );
   };
 
   const renderNumberView = () => {
@@ -29,14 +40,7 @@ const CourtNameNumberView = ({ min = 0, max = 100, onValueChange } : CourtNameNu
           ref={flatListRef}
           data={courtNumberList}
           keyExtractor={(item) => item.toString()}
-          renderItem={({ item, index }) => (
-            <View style={[styles.item]}>
-              <Text
-                content={item}
-                style={[styles.itemText, selectedIndex === index && styles.selectedItemText]}
-              />
-            </View>
-          )}
+          renderItem={({ item, index }) => renderNumberListItem(item, index)}
           showsVerticalScrollIndicator={false}
           snapToInterval={ITEM_HEIGHT}
           decelerationRate="fast"

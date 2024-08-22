@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
   },
   selectedItemText: {
     color: Color.white,
-    fontWeight: 'bold',
+    fontFamily: Fonts.workSansBold,
   },
   horizontalLine: {
     height: Dimension.xxxxSmall2,
