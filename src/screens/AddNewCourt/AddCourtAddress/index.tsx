@@ -1,87 +1,80 @@
+import React, { useRef, useState } from 'react';
+import { View, Alert, Pressable } from 'react-native';
+import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
-import { getCurrentPosition } from '@utils/commonUtils';
-import { useEffect, useRef, useState } from 'react';
-import { FlatList, Pressable, View, Text } from 'react-native';
-import { styles } from './styles';
-import SearchBar from '@screens/ProfileFavCourts/SearchBar';
+import { autosuggestStyle, styles } from './styles';
 import { Placeholders } from '@constants/labels';
-import { locationsData } from '../../../data/DummyDataList';
-import { Location } from '../../../types/common';
+import Config from 'react-native-config';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
+import { LimeGreenCrossIcon, Search } from '@assets/images';
+import { Color } from '@constants/common';
 
 const AddCourtAddress = () => {
-  const [searchText, setSearchText] = useState('');
-  const [suggestions, setSuggestions] = useState<Location[]>([]);
-  const [location, setLocation] = useState(null);
-  const [selectedLocation, setSelectedLocation] = useState(null);
   const customMapViewRef = useRef(null);
+  const googlePlacesRef = useRef(null);
+  const location = useFetchLocation();
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
 
-  const handleInputChange = (text: string) => {
-    setSearchText(text);
-    if (text === '') {
-      setSuggestions([]);
-    } else {
-      const filteredLocations = locationsData.filter(location =>
-        location.name.toLowerCase().includes(text.toLowerCase()),
-      );
-      setSuggestions(filteredLocations);
-    }
+  const [inputText, setInputText] = useState('');
+
+  const handleClear = () => {
+    setInputText('');
+    googlePlacesRef.current?.clear();
   };
-
-  const handleLocationSelect = (locationData: Location) => {
-    setSearchText(locationData.name);
-    setSuggestions([]);
-    setSelectedLocation(locationData.coordinates);
-  };
-
-  useEffect(() => {
-    const fetchLocation = async () => {
-      try {
-        const position = await getCurrentPosition();
-        setLocation(position);
-      } catch (error) {
-        console.warn(error);
-      }
-    };
-    fetchLocation();
-  }, []);
 
   return (
     <View style={styles.container}>
-      <View style={styles.searchBoxContainer}>
-        <View style={styles.searchBox}>
-          <SearchBar
-            searchText={searchText}
-            handleSearch={handleInputChange}
-            placeHolder={Placeholders.SEARCH_ADDRESS}
-          />
-        </View>
-
-        {suggestions.length > 0 && (
-          <FlatList
-            data={suggestions}
-            keyExtractor={item => item.name}
-            renderItem={({ item }) => (
-              <Pressable onPress={() => handleLocationSelect(item)}>
-                <View>
-                  <Text style={styles.suggestionItem}>{item.name}</Text>
-                  <View style={styles.separator} />
-                </View>
+      <View style={styles.suggestionsContainer}>
+        <GooglePlacesAutocomplete
+          ref={googlePlacesRef}
+          placeholder={Placeholders.SEARCH_ADDRESS}
+          onPress={(data, details = null) => handleLocationSelect(details)}
+          onFail={error => {
+            Alert.alert(`Error: ${error}`);
+          }}
+          query={{
+            key: `${Config.GOOOGLE_KEY}`,
+            language: 'en',
+          }}
+          fetchDetails={true}
+          disableScroll={true}
+          textInputProps={{
+            placeholderTextColor: Color.dimGray,
+            value: inputText,
+            onChangeText: text => setInputText(text),
+          }}
+          renderRightButton={() =>
+            inputText ? (
+              <Pressable onPress={handleClear}>
+                <LimeGreenCrossIcon />
               </Pressable>
-            )}
-            style={styles.suggestionsContainer}
+            ) : (
+              <Search />
+            )
+          }
+          styles={{
+            textInputContainer: autosuggestStyle.textInputContainer,
+            textInput: autosuggestStyle.textInput,
+            listView: autosuggestStyle.listView,
+            description: autosuggestStyle.description,
+            row: autosuggestStyle.row,
+            poweredContainer: autosuggestStyle.poweredContainer,
+          }}
+        />
+      </View>
+
+      <View style={styles.mapContainer}>
+        {location && (
+          <CustomMap
+            ref={customMapViewRef}
+            radius={10}
+            location={location}
+            marker={selectedLocation}
+            showBottomSheet={true}
           />
         )}
       </View>
-
-      {location && (
-        <CustomMap
-          ref={customMapViewRef}
-          radius={10}
-          location={location}
-          marker={selectedLocation}
-          showBottomSheet={true}
-        />
-      )}
     </View>
   );
 };
