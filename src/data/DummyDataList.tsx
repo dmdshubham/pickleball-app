@@ -1,3 +1,4 @@
+import { LocMarkerWhite } from '@assets/images'; 
 export const CourtsListSetStatus = [{
   name: 'All favourite courts',
   isChecked: false
@@ -229,5 +230,12 @@ export const locationsData = [
   { name: 'Miami', coordinates: { latitude: 25.761681, longitude: -80.191788 } },
   { name: 'Mexico', coordinates: { latitude: 34.2723, longitude: -118.2424 } },
   { name: 'Seattle', coordinates: { latitude: 47.606209, longitude: -122.332069 } },
+];
+
+export const courtItems = [
+  { id: '1', title: 'Outdoor courts', icon: <LocMarkerWhite /> },
+  { id: '2', title: 'Hard Surfaces', icon: <LocMarkerWhite /> },
+  { id: '1', title: 'Permanent Nets', icon: <LocMarkerWhite /> },
+  { id: '2', title: 'Permanent lines', icon: <LocMarkerWhite /> },
 ];
 
