@@ -16,6 +16,7 @@ import { courtAmenitiesListProps } from './Types';
 const AddCourtDetails = () => {
   const [aboutCourtList, setAboutCourtList] = useState(AboutCourtList);
   const [amenitiesList, setAmenitiesList] = useState(AmenitiesList);
+  const [selectedNumber, setSelectedNumber] = useState(0);
 
   const locationView = () => {
     return(
@@ -55,7 +56,7 @@ const AddCourtDetails = () => {
       <ScrollView style={styles.scrollStyle}>
         {locationView()}
         <UploadCourtImage />
-        <CourtNameNumberView />
+        <CourtNameNumberView min={0} max={100} onValueChange={(value) => setSelectedNumber(value)} />
         {renderCourtAmenities(Labels.addCourt.About_This_Court, aboutCourtList)}
         {renderCourtAmenities(Labels.addCourt.Amenities, amenitiesList)}
       </ScrollView>

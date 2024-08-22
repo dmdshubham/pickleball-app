@@ -39,5 +39,14 @@ export const styles = StyleSheet.create({
   scrollStyle: {
     flex: Spacing.xSmall1,
     marginTop: -20
+  },
+  appContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  selectedText: {
+    fontSize: 30,
+    marginBottom: 20,
   }
 });
