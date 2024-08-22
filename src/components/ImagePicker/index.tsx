@@ -9,19 +9,11 @@ import { ButtonRole, Color, Percentages } from '../../constants/common';
 import { Buttons, Labels } from '../../constants/labels';
 import TextWrapper from '../TextWrapper';
 import { styles } from './styles';
+import { ImagePickerProps } from './Types/Types';
 
 const HeightWidth = {
   profilePic: 216,
 };
-
-interface ImagePickerProps {
-  modalVisible: boolean;
-  handleClose: () => void;
-  setProfilePic: (image: string) => void;
-  profilePic: string;
-  setModalVisible: (visible: boolean) => void;
-  setModalVisibleImgSaved?: (visible: boolean) => void;
-}
 
 const ImagePickerModal = ({
   modalVisible,
