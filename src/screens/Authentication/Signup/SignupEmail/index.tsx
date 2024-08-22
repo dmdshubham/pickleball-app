@@ -28,21 +28,28 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const SignupEmail = () => {
   const navigation = useNavigation<NavigationProp>();
-  const [isValid, setIsValid] = useState(false);
+  const [isValid, setIsValid] = useState(undefined);
   const pickleballUrl = 'Pickleball.com';
 
   // NOTE: need to remove this static data while functionality integration
-  const [emailVal, setEmail] = useState('sagarc@pickleball.com');
+  const [emailVal, setEmail] = useState('');
 
   useEffect(() => {
-    if (isValid) {
+    if (isValid === false) {
       navigation.navigate(SIGNUP_PASSWORD);
+    } else if (isValid) {
+      navigation.navigate(SIGNUP_ACCOUNT_EXIST, { email: emailVal });
     }
+    return () => {
+      setIsValid(undefined);
+      setEmail('');
+    };
   }, [isValid]);
 
   const doSignup = async () => {
-    const email = 'dhaval.dhanani@pickleball.com';
-    const isValid = await emailLookUpAPI(email);
+    console.log(emailVal);
+
+    const isValid = await emailLookUpAPI(emailVal);
     setIsValid(isValid?.found);
   };
 

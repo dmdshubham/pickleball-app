@@ -6,12 +6,7 @@ import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import {
-  ButtonRole,
-  Color,
-  FontSizes,
-  Fonts,
-} from '../../../../constants/common';
+import { ButtonRole, Color } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
 import { LOGIN_SUCCESS, SIGNUP_EMAIL } from '../../../../constants/screens';
@@ -49,8 +44,7 @@ const LoginWithPassword = () => {
 
   const openPickleball = () => openPickleballWebsite();
 
-  const openSignUpScreen = async () => {
-    // navigate to login screen
+  const handleResetPassword = async () => {
     navigation?.navigate(SIGNUP_EMAIL);
   };
 
@@ -89,7 +83,7 @@ const LoginWithPassword = () => {
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.authentication.Reset_Password_Note}
-            style={{ fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2 }}
+            style={globalStyles.secondaryText}
             links={[
               {
                 text: Links.Pickleball_Url,
@@ -98,7 +92,7 @@ const LoginWithPassword = () => {
               },
               {
                 text: Labels.authentication.Reset_Password,
-                onPress: openSignUpScreen,
+                onPress: handleResetPassword,
                 style: { color: Color.arcticLime },
               },
             ]}
