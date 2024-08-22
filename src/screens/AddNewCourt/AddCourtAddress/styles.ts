@@ -1,12 +1,13 @@
 import { StyleSheet } from 'react-native';
 import {
+  Alignment,
   BorderRadius,
   BorderWidth,
   Color,
   Dimension,
+  FlexDirection,
   Fonts,
   FontSizes,
-  Percentages,
   Position,
   Spacing,
 } from '@constants/common';
@@ -32,13 +33,12 @@ export const styles = StyleSheet.create({
   },
   suggestionsContainer: {
     position: Position.absolute,
-    top: Percentages.percent80,
     left: Dimension.xxxxSmall1,
     right: Dimension.xxxxSmall1,
-    backgroundColor: Color.greyDark,
     borderRadius: BorderRadius.medium2,
-    zIndex: 20,
+    zIndex: 1,
     marginHorizontal: Spacing.medium3,
+    marginTop: Spacing.large2,
   },
   suggestionItem: {
     padding: Spacing.medium2,
@@ -51,5 +51,46 @@ export const styles = StyleSheet.create({
   separator: {
     height: Dimension.xxxxSmall2,
     backgroundColor: Color.dimGray,
+  },
+  mapContainer: {
+    marginTop: Dimension.xxxxLarge2,
+  },
+});
+
+export const autosuggestStyle = StyleSheet.create({
+  textInputContainer: {
+    borderBottomWidth: BorderWidth.small1,
+    borderBottomColor: Color.greyDark,
+    backgroundColor: Color.transparent,
+    height: Dimension.medium3,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  textInput: {
+    flex: Dimension.xxxxSmall2,
+    fontSize: FontSizes.fontLarge2,
+    fontFamily: Fonts.workSansMedium,
+    paddingLeft: Spacing.xxSmall,
+    backgroundColor: Color.transparent,
+    color: Color.white,
+  },
+  listView: {
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium1,
+    marginTop: Spacing.medium1,
+    paddingHorizontal: Spacing.medium1,
+  },
+  description: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.sfProRegular,
+  },
+  row: {
+    backgroundColor: Color.greyDark,
+    borderBottomWidth: BorderWidth.small1,
+    borderBottomColor: Color.greyDark,
+  },
+  poweredContainer: {
+    display: 'none',
   },
 });
