@@ -82,4 +82,7 @@ export const styles = StyleSheet.create({
   amenitiesListIconContainer: {
     justifyContent: Alignment.center,
   },
+  pencilIcon: {
+    marginBottom: Spacing.large2
+  }
 });

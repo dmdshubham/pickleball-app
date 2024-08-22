@@ -32,7 +32,7 @@ const ViewCourt = () => {
     <SafeAreaView style={styles.mainContainer}>
       <View style={styles.container}>
         <ImageBackground
-          source={require('../../../assets/images/bgSavedGames.png')} // should be from prev pages or API
+          source={require('')} // should be from prev pages or API
           style={styles.image}>
           <TouchableOpacity style={styles.favoriteIcon}>
             <FavouriteUnselected />
@@ -45,7 +45,7 @@ const ViewCourt = () => {
               style={styles.title}
               content={'Camilla’s Home Court'} // should be from prev pages or API
             />
-            <TouchableOpacity style={[globalStyles.editPencil, {marginBottom: Spacing.large2}]}>
+            <TouchableOpacity style={[globalStyles.editPencil, styles.pencilIcon]}>
               <ProfileEdit />
             </TouchableOpacity>
           </View>
