@@ -24,6 +24,12 @@
 		179384E12C63AD9C005D33B6 /* WorkSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 47E7306ED4EE40419B2C87E0 /* WorkSans-Medium.ttf */; };
 		179384E22C63AD9C005D33B6 /* WorkSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F70771CD04034125A9F31CAC /* WorkSans-Regular.ttf */; };
 		179384E32C63AD9C005D33B6 /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C1AA9D971F174C4FA3C85710 /* WorkSans-SemiBold.ttf */; };
+		1D0D1C792C6A93E800BA15CE /* GoogleService-Info-Stage.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C782C6A93E800BA15CE /* GoogleService-Info-Stage.plist */; };
+		1D0D1C7B2C6A93F500BA15CE /* GoogleService-Info-Dev.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C7A2C6A93F500BA15CE /* GoogleService-Info-Dev.plist */; };
+		1D0D1C7F2C6B0BAE00BA15CE /* GoogleService-Info-Prod.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C7E2C6B0BAE00BA15CE /* GoogleService-Info-Prod.plist */; };
+		1D0D1C812C6B0BBA00BA15CE /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 1D0D1C802C6B0BBA00BA15CE /* GoogleService-Info.plist */; };
+		1D8AA5142C6B1723009436AA /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
+		1D8AA5152C6B1A70009436AA /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		1DAA16AD2C51BDBD0094A635 /* AppDelegate.mm in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.mm */; };
 		1DAA16AE2C51BDBD0094A635 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		1DAA16B22C51BDBD0094A635 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
@@ -35,7 +41,6 @@
 		1DAA16C72C51BF260094A635 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		1DAA16C82C51BF260094A635 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */; };
 		327F7AAC0CA34143B04C8402 /* SF-Pro-Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 90737C605DF34DD88EDA4FD6 /* SF-Pro-Display-Bold.ttf */; };
-		3D50710DE6323CE678E50D7B /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AD97B9EDF08595C22DD8DCB9 /* libPods-pbgo_app-pbgo_app-Stage.a */; };
 		51B51F8025F8BA7344E8365D /* libPods-pbgo_app.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 8E3948256FF6E73308D5E437 /* libPods-pbgo_app.a */; };
 		51CC32EAE96A407B9750CE6D /* SF-Pro-Display-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 323D5FD1C9244ECBB0D97512 /* SF-Pro-Display-Regular.ttf */; };
 		53DC1D6602A54380B5056522 /* SF-Pro-Display-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84A43F1B70E24F179FE691FE /* SF-Pro-Display-Black.ttf */; };
@@ -48,12 +53,12 @@
 		A9F2E6F31E514D81AA4183CF /* SF-Pro-Display-Semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 542AE252EB304ED4BCE23FE5 /* SF-Pro-Display-Semibold.ttf */; };
 		BDEE6C8B30CF456F85351673 /* SF-Pro-Display-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FEB583649F74A9292B65DF3 /* SF-Pro-Display-Light.ttf */; };
 		C5200C1B358D5F0281B4FDB8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */; };
+		CA963E1DC38933EDA02C809C /* libPods-pbgo_app-pbgo_app-Dev.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BCF43E548241F996E9AB2ED0 /* libPods-pbgo_app-pbgo_app-Dev.a */; };
+		D65D0442177741A42AB34011 /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AD97B9EDF08595C22DD8DCB9 /* libPods-pbgo_app-pbgo_app-Stage.a */; };
 		D81A8820FF6046AAA21D8BA7 /* WorkSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 47E7306ED4EE40419B2C87E0 /* WorkSans-Medium.ttf */; };
-		DD0B1ECAC16AE3350E4B9BE3 /* libPods-pbgo_app-pbgo_app-Dev.a in Frameworks */ = {isa = PBXBuildFile; fileRef = BCF43E548241F996E9AB2ED0 /* libPods-pbgo_app-pbgo_app-Dev.a */; };
 		F5C398F4451241EDA2F6F441 /* SF-Pro-Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DAB4B13B5B5D41F189E7CBF4 /* SF-Pro-Display-Medium.ttf */; };
 		F65F74C4C3794F868F992622 /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C1AA9D971F174C4FA3C85710 /* WorkSans-SemiBold.ttf */; };
 		FEBE4809E57C4369A07DE125 /* WorkSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 71884C36C9FD498C8BF89DF4 /* WorkSans-Bold.ttf */; };
-		FF283CBA2C5B95B900E2FD44 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = FF283CB92C5B95B900E2FD44 /* GoogleService-Info.plist */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -67,17 +72,20 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = pbgo_app/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = pbgo_app/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = pbgo_app/main.m; sourceTree = "<group>"; };
-		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = pbgo_app/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = pbgo_app/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-pbgo_app-pbgo_appTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-pbgo_app-pbgo_appTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1D0D1C782C6A93E800BA15CE /* GoogleService-Info-Stage.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Stage.plist"; sourceTree = "<group>"; };
+		1D0D1C7A2C6A93F500BA15CE /* GoogleService-Info-Dev.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Dev.plist"; sourceTree = "<group>"; };
+		1D0D1C7E2C6B0BAE00BA15CE /* GoogleService-Info-Prod.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info-Prod.plist"; sourceTree = "<group>"; };
+		1D0D1C802C6B0BBA00BA15CE /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		1DAA16BC2C51BDBD0094A635 /* pbgo_app-Dev.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Dev.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1DAA16D02C51BF260094A635 /* pbgo_app-Stage.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "pbgo_app-Stage.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		1DD058C62C669F3100F93367 /* pbgo_app-Dev-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "pbgo_app-Dev-Info.plist"; sourceTree = "<group>"; };
+		1DD058C82C669F3A00F93367 /* pbgo_app-Stage-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "pbgo_app-Stage-Info.plist"; sourceTree = "<group>"; };
 		24DCA03ADC94465BBA92C20F /* WorkSans-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Black.ttf"; path = "../src/assets/fonts/WorkSans-Black.ttf"; sourceTree = "<group>"; };
 		251EFC07611F06EE8786494E /* Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev.debug.xcconfig"; sourceTree = "<group>"; };
 		323D5FD1C9244ECBB0D97512 /* SF-Pro-Display-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Regular.ttf"; path = "../src/assets/fonts/SF-Pro-Display-Regular.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-pbgo_app.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app.debug.xcconfig"; path = "Target Support Files/Pods-pbgo_app/Pods-pbgo_app.debug.xcconfig"; sourceTree = "<group>"; };
-		3EC33C7B2C5B89290036A045 /* pbgo_app Dev-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "pbgo_app Dev-Info.plist"; sourceTree = "<group>"; };
-		3EC33C7C2C5B89290036A045 /* pbgo_app Stage-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "pbgo_app Stage-Info.plist"; sourceTree = "<group>"; };
 		47E7306ED4EE40419B2C87E0 /* WorkSans-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Medium.ttf"; path = "../src/assets/fonts/WorkSans-Medium.ttf"; sourceTree = "<group>"; };
 		542AE252EB304ED4BCE23FE5 /* SF-Pro-Display-Semibold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro-Display-Semibold.ttf"; path = "../src/assets/fonts/SF-Pro-Display-Semibold.ttf"; sourceTree = "<group>"; };
 		54A2AFB02821D402C8908105 /* Pods-pbgo_app-pbgo_app-Dev.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-pbgo_app-pbgo_app-Dev.release.xcconfig"; path = "Target Support Files/Pods-pbgo_app-pbgo_app-Dev/Pods-pbgo_app-pbgo_app-Dev.release.xcconfig"; sourceTree = "<group>"; };
@@ -100,7 +108,6 @@
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		F70771CD04034125A9F31CAC /* WorkSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Regular.ttf"; path = "../src/assets/fonts/WorkSans-Regular.ttf"; sourceTree = "<group>"; };
 		FF283CB82C5B954000E2FD44 /* pbgo_app-Dev.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "pbgo_app-Dev.entitlements"; sourceTree = "<group>"; };
-		FF283CB92C5B95B900E2FD44 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,7 +124,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				DD0B1ECAC16AE3350E4B9BE3 /* libPods-pbgo_app-pbgo_app-Dev.a in Frameworks */,
+				CA963E1DC38933EDA02C809C /* libPods-pbgo_app-pbgo_app-Dev.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -126,7 +133,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				1DAA16C42C51BF260094A635 /* (null) in Frameworks */,
-				3D50710DE6323CE678E50D7B /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */,
+				D65D0442177741A42AB34011 /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -157,12 +164,34 @@
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
+				1DD058C62C669F3100F93367 /* pbgo_app-Dev-Info.plist */,
+				1DD058C82C669F3A00F93367 /* pbgo_app-Stage-Info.plist */,
 				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
 				13B07FB71A68108700A75B9A /* main.m */,
-				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
 				18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */,
 			);
 			name = pbgo_app;
+			sourceTree = "<group>";
+		};
+		1D0D1C762C6A8F6100BA15CE /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				84A43F1B70E24F179FE691FE /* SF-Pro-Display-Black.ttf */,
+				90737C605DF34DD88EDA4FD6 /* SF-Pro-Display-Bold.ttf */,
+				9FEB583649F74A9292B65DF3 /* SF-Pro-Display-Light.ttf */,
+				DAB4B13B5B5D41F189E7CBF4 /* SF-Pro-Display-Medium.ttf */,
+				323D5FD1C9244ECBB0D97512 /* SF-Pro-Display-Regular.ttf */,
+				542AE252EB304ED4BCE23FE5 /* SF-Pro-Display-Semibold.ttf */,
+				5CFFDFD58F7D460081400DCB /* SF-Pro.ttf */,
+				24DCA03ADC94465BBA92C20F /* WorkSans-Black.ttf */,
+				71884C36C9FD498C8BF89DF4 /* WorkSans-Bold.ttf */,
+				0DF62AE003244A0CA1B3F13B /* WorkSans-ExtraBold.ttf */,
+				025FA63F291F4FC587AFA501 /* WorkSans-Light.ttf */,
+				47E7306ED4EE40419B2C87E0 /* WorkSans-Medium.ttf */,
+				F70771CD04034125A9F31CAC /* WorkSans-Regular.ttf */,
+				C1AA9D971F174C4FA3C85710 /* WorkSans-SemiBold.ttf */,
+			);
+			name = "Recovered References";
 			sourceTree = "<group>";
 		};
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
@@ -187,7 +216,10 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				FF283CB92C5B95B900E2FD44 /* GoogleService-Info.plist */,
+				1D0D1C802C6B0BBA00BA15CE /* GoogleService-Info.plist */,
+				1D0D1C7E2C6B0BAE00BA15CE /* GoogleService-Info-Prod.plist */,
+				1D0D1C7A2C6A93F500BA15CE /* GoogleService-Info-Dev.plist */,
+				1D0D1C782C6A93E800BA15CE /* GoogleService-Info-Stage.plist */,
 				FF283CB82C5B954000E2FD44 /* pbgo_app-Dev.entitlements */,
 				13B07FAE1A68108700A75B9A /* pbgo_app */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
@@ -195,9 +227,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
-				3EC33C7B2C5B89290036A045 /* pbgo_app Dev-Info.plist */,
-				3EC33C7C2C5B89290036A045 /* pbgo_app Stage-Info.plist */,
-				9C064FCA238244E4B6E582C6 /* Resources */,
+				1D0D1C762C6A8F6100BA15CE /* Recovered References */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -212,27 +242,6 @@
 				1DAA16D02C51BF260094A635 /* pbgo_app-Stage.app */,
 			);
 			name = Products;
-			sourceTree = "<group>";
-		};
-		9C064FCA238244E4B6E582C6 /* Resources */ = {
-			isa = PBXGroup;
-			children = (
-				84A43F1B70E24F179FE691FE /* SF-Pro-Display-Black.ttf */,
-				90737C605DF34DD88EDA4FD6 /* SF-Pro-Display-Bold.ttf */,
-				9FEB583649F74A9292B65DF3 /* SF-Pro-Display-Light.ttf */,
-				DAB4B13B5B5D41F189E7CBF4 /* SF-Pro-Display-Medium.ttf */,
-				323D5FD1C9244ECBB0D97512 /* SF-Pro-Display-Regular.ttf */,
-				542AE252EB304ED4BCE23FE5 /* SF-Pro-Display-Semibold.ttf */,
-				5CFFDFD58F7D460081400DCB /* SF-Pro.ttf */,
-				24DCA03ADC94465BBA92C20F /* WorkSans-Black.ttf */,
-				71884C36C9FD498C8BF89DF4 /* WorkSans-Bold.ttf */,
-				0DF62AE003244A0CA1B3F13B /* WorkSans-ExtraBold.ttf */,
-				025FA63F291F4FC587AFA501 /* WorkSans-Light.ttf */,
-				47E7306ED4EE40419B2C87E0 /* WorkSans-Medium.ttf */,
-				F70771CD04034125A9F31CAC /* WorkSans-Regular.ttf */,
-				C1AA9D971F174C4FA3C85710 /* WorkSans-SemiBold.ttf */,
-			);
-			name = Resources;
 			sourceTree = "<group>";
 		};
 		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
@@ -258,6 +267,7 @@
 			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "pbgo_app" */;
 			buildPhases = (
 				C38B50BA6285516D6DCD4F65 /* [CP] Check Pods Manifest.lock */,
+				1D0D1C852C6B104D00BA15CE /* ShellScript */,
 				13B07F871A680F5B00A75B9A /* Sources */,
 				13B07F8C1A680F5B00A75B9A /* Frameworks */,
 				13B07F8E1A680F5B00A75B9A /* Resources */,
@@ -281,6 +291,7 @@
 			buildConfigurationList = 1DAA16B92C51BDBD0094A635 /* Build configuration list for PBXNativeTarget "pbgo_app-Dev" */;
 			buildPhases = (
 				1DAA16AB2C51BDBD0094A635 /* [CP] Check Pods Manifest.lock */,
+				1D0D1C862C6B12F000BA15CE /* Run Script */,
 				1DAA16AC2C51BDBD0094A635 /* Sources */,
 				1DAA16AF2C51BDBD0094A635 /* Frameworks */,
 				1DAA16B12C51BDBD0094A635 /* Resources */,
@@ -303,6 +314,7 @@
 			buildConfigurationList = 1DAA16CD2C51BF260094A635 /* Build configuration list for PBXNativeTarget "pbgo_app-Stage" */;
 			buildPhases = (
 				1DAA16BF2C51BF260094A635 /* [CP] Check Pods Manifest.lock */,
+				1D0D1C872C6B130100BA15CE /* ShellScript */,
 				1DAA16C02C51BF260094A635 /* Sources */,
 				1DAA16C32C51BF260094A635 /* Frameworks */,
 				1DAA16C52C51BF260094A635 /* Resources */,
@@ -366,8 +378,10 @@
 				BDEE6C8B30CF456F85351673 /* SF-Pro-Display-Light.ttf in Resources */,
 				F5C398F4451241EDA2F6F441 /* SF-Pro-Display-Medium.ttf in Resources */,
 				51CC32EAE96A407B9750CE6D /* SF-Pro-Display-Regular.ttf in Resources */,
+				1D0D1C7F2C6B0BAE00BA15CE /* GoogleService-Info-Prod.plist in Resources */,
 				A9F2E6F31E514D81AA4183CF /* SF-Pro-Display-Semibold.ttf in Resources */,
 				6CE9759053064741AAFC27AF /* SF-Pro.ttf in Resources */,
+				1D0D1C812C6B0BBA00BA15CE /* GoogleService-Info.plist in Resources */,
 				698E969B2AF24E15AFBDCC7C /* WorkSans-Black.ttf in Resources */,
 				FEBE4809E57C4369A07DE125 /* WorkSans-Bold.ttf in Resources */,
 				8C7CEAB58232489C9574D730 /* WorkSans-ExtraBold.ttf in Resources */,
@@ -383,6 +397,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				179384D62C63AD9C005D33B6 /* SF-Pro-Display-Black.ttf in Resources */,
+				1D0D1C7B2C6A93F500BA15CE /* GoogleService-Info-Dev.plist in Resources */,
 				179384D72C63AD9C005D33B6 /* SF-Pro-Display-Bold.ttf in Resources */,
 				179384D82C63AD9C005D33B6 /* SF-Pro-Display-Light.ttf in Resources */,
 				179384D92C63AD9C005D33B6 /* SF-Pro-Display-Medium.ttf in Resources */,
@@ -397,7 +412,6 @@
 				179384E22C63AD9C005D33B6 /* WorkSans-Regular.ttf in Resources */,
 				179384E32C63AD9C005D33B6 /* WorkSans-SemiBold.ttf in Resources */,
 				1DAA16B22C51BDBD0094A635 /* LaunchScreen.storyboard in Resources */,
-				FF283CBA2C5B95B900E2FD44 /* GoogleService-Info.plist in Resources */,
 				1DAA16B32C51BDBD0094A635 /* Images.xcassets in Resources */,
 				1DAA16B42C51BDBD0094A635 /* PrivacyInfo.xcprivacy in Resources */,
 			);
@@ -407,6 +421,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1D0D1C792C6A93E800BA15CE /* GoogleService-Info-Stage.plist in Resources */,
 				1DAA16C62C51BF260094A635 /* LaunchScreen.storyboard in Resources */,
 				1DAA16C72C51BF260094A635 /* Images.xcassets in Resources */,
 				1DAA16C82C51BF260094A635 /* PrivacyInfo.xcprivacy in Resources */,
@@ -431,6 +446,58 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"$WITH_ENVIRONMENT $REACT_NATIVE_XCODE\"\n";
+		};
+		1D0D1C852C6B104D00BA15CE /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\nFLAVOR=${CONFIGURATION}\n\nif [ \"${FLAVOR}\" == \"Dev\" ]; then\n    cp \"${PROJECT_DIR}/GoogleService-Info-Dev.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelif [ \"${FLAVOR}\" == \"Stage\" ]; then\n    cp \"${PROJECT_DIR}/GoogleService-Info-Stage.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelse\n    cp \"${PROJECT_DIR}/GoogleService-Info-Prod.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nfi\n";
+		};
+		1D0D1C862C6B12F000BA15CE /* Run Script */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run Script";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n# Type a script or drag a script file from your workspace to insert its path.\nFLAVOR=${CONFIGURATION}\n\nif [ \"${FLAVOR}\" == \"Dev\" ]; then\n    cp \"${PROJECT_DIR}/GoogleService-Info-Dev.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelif [ \"${FLAVOR}\" == \"Stage\" ]; then\n    cp \"${PROJECT_DIR}/GoogleService-Info-Stage.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelse\n    cp \"${PROJECT_DIR}/GoogleService-Info-Prod.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nfi\n";
+		};
+		1D0D1C872C6B130100BA15CE /* ShellScript */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Type a script or drag a script file from your workspace to insert its path.\n# Type a script or drag a script file from your workspace to insert its path.\nFLAVOR=${CONFIGURATION}\n\nif [ \"${FLAVOR}\" == \"Dev\" ]; then\n    cp \"${PROJECT_DIR}/GoogleService-Info-Dev.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelif [ \"${FLAVOR}\" == \"Stage\" ]; then\n    cp \"${PROJECT_DIR}/GoogleService-Info-Stage.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nelse\n    cp \"${PROJECT_DIR}/GoogleService-Info-Prod.plist\" \"${BUILT_PRODUCTS_DIR}/${PRODUCT_NAME}.app/GoogleService-Info.plist\"\nfi\n";
 		};
 		1DAA16AB2C51BDBD0094A635 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -703,6 +770,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1D8AA5152C6B1A70009436AA /* AppDelegate.mm in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -720,6 +788,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1D8AA5142C6B1723009436AA /* AppDelegate.mm in Sources */,
 				1DAA16C22C51BF260094A635 /* main.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -733,7 +802,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = pbgo_app/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -748,6 +820,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo;
 				PRODUCT_NAME = pbgo_app;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -760,8 +833,11 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_FILE = pbgo_app/Info.plist;
+				DEVELOPMENT_TEAM = A7FZ282VS8;
+				INFOPLIST_FILE = "pbgo_app/Info.plist                                                                                                                         $(SRCROOT)/GoogleService-Info-Prod.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -774,6 +850,7 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo;
 				PRODUCT_NAME = pbgo_app;
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -786,9 +863,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "pbgo_app-Dev.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
-				INFOPLIST_FILE = "pbgo_app Dev-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Dev-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -801,6 +883,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AdHoc com.pickleballgo.dev";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -814,8 +898,13 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "pbgo_app-Dev.entitlements";
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_FILE = "pbgo_app Dev-Info.plist";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
+				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Dev-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -828,6 +917,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AdHoc com.pickleballgo.dev";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -839,9 +930,15 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
-				INFOPLIST_FILE = "pbgo_app Stage-Info.plist";
+				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Stage-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -854,6 +951,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.stage;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "PickleballGo Stage Adhoc";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -866,8 +965,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				INFOPLIST_FILE = "pbgo_app Stage-Info.plist";
+				DEVELOPMENT_TEAM = "";
+				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
+				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Stage-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -880,6 +985,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.stage;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "PickleballGo Stage Adhoc";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};

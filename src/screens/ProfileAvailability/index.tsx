@@ -104,7 +104,7 @@ const ProfileAvailability = ({
           RenderAvailability(item, handleAvailability, handleRemove, index),
         )}
       </ScrollView>
-      <View style={globalStyles.footer}>
+      <View style={[globalStyles.footer,styles.footerBg]}>
         <OnboardingFooter
           onBackPress={() => {
             fromAddAvailability ? handleClose() : navigation.goBack();

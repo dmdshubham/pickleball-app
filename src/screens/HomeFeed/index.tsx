@@ -11,6 +11,7 @@ import { SET_STATUS_NAVIGATOR } from '@constants/screens';
 import { RootStackParamList } from '@types/navigationTypes';
 import { useNavigation } from '@react-navigation/native';
 import MyAccount from './MyAccount';
+import YourProfile from './YourProfile';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -18,6 +19,7 @@ const HomeFeed = () => {
   const navigation = useNavigation<NavigationProp>();
   const [tabName, setTab] = useState(Labels.homeFeed.Nearby);
   const [showMyAccount, setShowMyAccount] = useState(false);
+  const [showYourProfile, setShowYourProfile] = useState(false);
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
@@ -29,6 +31,16 @@ const HomeFeed = () => {
 
   const handleCrossOnPress = () => {
     setShowMyAccount(false);
+  };
+
+  const handleItemClick = (label: string) => {
+    setShowYourProfile(true);
+    setShowMyAccount(true);
+  };
+
+  const handleBack = () => {
+    setShowYourProfile(false);
+    setShowMyAccount(true);
   };
 
   return (
@@ -61,8 +73,13 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
+      ) : !showYourProfile ? (
+        <MyAccount
+          handleCrossOnPress={handleCrossOnPress}
+          handleItemClick={handleItemClick}
+        />
       ) : (
-        <MyAccount handleCrossOnPress={handleCrossOnPress} />
+        <YourProfile handleBack={handleBack} />
       )}
     </View>
   );

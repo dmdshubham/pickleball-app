@@ -100,7 +100,7 @@ const ProfileGameInfo = () => {
           />
         </>
       </ScrollView>
-      <View>
+      <View style={styles.footerBg}>
         <OnboardingFooter
           onBackPress={() => { navigation.goBack(); }}
           onNextPress={() => { navigation.navigate(PROFILE_RATING_NAVIGATION);}}

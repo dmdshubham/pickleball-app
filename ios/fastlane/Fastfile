@@ -1,0 +1,73 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+default_platform(:ios)
+
+platform :ios do
+  desc "Deploy to Dev environment"
+  lane :dev do
+    match(
+      type: "development",
+      git_url:"https://github.com/pickleballinc/pbgo_app.git",
+      readonly: true
+      )
+    build_app(
+      scheme: "pbgo_app-Dev", 
+      configuration: "Debug",
+      export_method: "development", 
+      export_options: {
+        provisioningProfiles: {
+          "com.pickleballgo.dev" => "match Development com.pickleballgo.dev"
+        }
+      }
+    )
+    firebase_app_distribution(
+      app: "1:101090368710:ios:7edab31812eb18d35d0bc7",
+      ipa_path: "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app-Dev.ipa", # Replace with your Firebase iOS App ID
+      groups: "dev-group" # Firebase testers group
+    )
+  end
+
+  desc "Description of Stage the lane"
+  lane :stage do
+    match(
+      type: "adhoc",
+      app_identifier: "com.pickleballgo.stage",
+      git_url:'https://github.com/pickleballinc/pbgo_app.git',
+      readonly: true,
+      )
+   
+     # Clear Derived Data
+    build_app(
+      scheme: "pbgo_app-Stage", 
+      configuration: "Release",
+      export_method: "ad-hoc", 
+      output_directory: "/Users/lovebehl/Desktop/pbgo_app/ios",
+      output_name: "pbgo_app-Stage.ipa",
+      export_options: {
+        provisioningProfiles: {
+          "com.pickleballgo.stage" => "match AdHoc com.pickleballgo.stage"
+        }
+      }
+    )
+    firebase_app_distribution(
+      app: "1:1098601961339:ios:3d0826bf86ec3928358fde", # Replace with your Firebase iOS App ID
+      # ipa_path: "/Users/lovebehl/Desktop/pbgo_app/ios/pbgo_app-Stage.ipa",s
+      release_notes: "This is a staging build",
+      groups: "staging-testers", # Firebase staging testers group
+      firebase_cli_token: "1//0gBB-0OWcxvk-CgYIARAAGBASNwF-L9IrCAz0BQMfdGjysRo5M19KXRrtTJ4aX_9HmKU2CHwr5iAPlEpbjtOnhHkUYNRgdlNFO4M"
+    )
+  end
+end

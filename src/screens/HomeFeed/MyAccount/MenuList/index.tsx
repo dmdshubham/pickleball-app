@@ -10,9 +10,15 @@ interface RenderItemProps {
   label: string;
 }
 
-const RenderMenuList = (item: RenderItemProps) => {
+const MenuList = (
+  item: RenderItemProps,
+  handleItemClick: (label: string) => void,
+) => {
   return (
-    <TouchableOpacity key={item.index} style={styles.menuStyle}>
+    <TouchableOpacity
+      onPress={() => handleItemClick(item.label)}
+      key={item.index}
+      style={styles.menuStyle}>
       <View style={[globalStyles.yelloCircle, styles.marginLeft8]}>
         {item.image}
       </View>
@@ -21,4 +27,4 @@ const RenderMenuList = (item: RenderItemProps) => {
   );
 };
 
-export default RenderMenuList;
+export default MenuList;
