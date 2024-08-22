@@ -11,20 +11,26 @@ import TextWrapper from '../TextWrapper';
 import { styles } from './styles';
 
 const HeightWidth = {
-  profilePic: 216
+  profilePic: 216,
 };
 
-interface ImagePickerProps  {
-    modalVisible: boolean,
-    handleClose: () => void,
-    setProfilePic: (image: string) => void,
-    profilePic: string,
-    setModalVisible: (visible: boolean) => void,
-    setModalVisibleImgSaved?: (visible: boolean) => void,
+interface ImagePickerProps {
+  modalVisible: boolean;
+  handleClose: () => void;
+  setProfilePic: (image: string) => void;
+  profilePic: string;
+  setModalVisible: (visible: boolean) => void;
+  setModalVisibleImgSaved?: (visible: boolean) => void;
 }
 
-const ImagePickerModal = ({ modalVisible, handleClose, setProfilePic, profilePic, setModalVisible, setModalVisibleImgSaved }:ImagePickerProps ) => {
-
+const ImagePickerModal = ({
+  modalVisible,
+  handleClose,
+  setProfilePic,
+  profilePic,
+  setModalVisible,
+  setModalVisibleImgSaved,
+}: ImagePickerProps) => {
   const setImagePath = (image: ImageOrVideo) => {
     setModalVisible(false);
     setModalVisibleImgSaved(true);
@@ -35,7 +41,7 @@ const ImagePickerModal = ({ modalVisible, handleClose, setProfilePic, profilePic
       width: HeightWidth.profilePic,
       height: HeightWidth.profilePic,
       cropping: true,
-      cropperCircleOverlay: true
+      cropperCircleOverlay: true,
     }).then(image => {
       setImagePath(image);
     });
@@ -46,23 +52,30 @@ const ImagePickerModal = ({ modalVisible, handleClose, setProfilePic, profilePic
       width: HeightWidth.profilePic,
       height: HeightWidth.profilePic,
       cropping: true,
-      cropperCircleOverlay: true
+      cropperCircleOverlay: true,
     }).then(image => {
       setImagePath(image);
     });
   };
 
   return (
-    <Modal
-      transparent={true}
-      animationType="slide"
+    <Modal 
+      transparent={true} 
+      animationType="slide" 
       visible={modalVisible}
     >
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.uploadImages}>
             <View style={styles.width70}>
-              <Text style={globalStyles.primaryText} content={profilePic ? Labels.onboarding.Change_Profile_Image : Labels.onboarding.Add_Profile_Image} />
+              <Text
+                style={globalStyles.primaryText}
+                content={
+                  profilePic
+                    ? Labels.onboarding.Change_Profile_Image
+                    : Labels.onboarding.Add_Profile_Image
+                }
+              />
             </View>
             <TouchableOpacity onPress={handleClose}>
               <CrossIcon style={styles.paddingLeft50} />
