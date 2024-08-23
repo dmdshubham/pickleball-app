@@ -1,0 +1,42 @@
+# Fastfile for Android
+require 'dotenv'
+default_platform(:android)
+
+platform :android do
+  desc "Deploy development build to Firebase App Distribution"
+  lane :dev do
+    # Dotenv.load('.env.dev')
+
+    gradle(task: "assembleDevRelease")
+    firebase_app_distribution(
+      app: "1:101090368710:android:c6ead6dda18803575d0bc7",
+    #   service_credentials_file: "/Users/lovebehl/Desktop/pbgo_app/android/serviceAccountKey.json",
+      firebase_cli_token:"1//0genANK3ia0NXCgYIARAAGBASNwF-L9Irki5wuEhJpAC9_rckiM2lW0FOM7z0Aq3w1iWscVPqJSQc0wDZSO9c4COLKCkFt1u3lcw",
+      groups: "dev-group"
+    )
+  end
+
+  desc "Deploy staging build to Firebase App Distribution"
+  lane :stage do
+    # Dotenv.load('.env.stage')
+
+    gradle(task: "assembleStageRelease")
+    firebase_app_distribution(
+      app: "1:26216948716:android:c4cf0fd209d404773c56c9",
+      firebase_cli_token:"1//0genANK3ia0NXCgYIARAAGBASNwF-L9Irki5wuEhJpAC9_rckiM2lW0FOM7z0Aq3w1iWscVPqJSQc0wDZSO9c4COLKCkFt1u3lcw",
+      groups: "staging-testers",
+    )
+  end
+
+  desc "Deploy production build to Firebase App Distribution"
+  lane :production do
+    # Dotenv.load('.env.prod')
+
+    gradle(task: "assembleProdRelease")
+    firebase_app_distribution(
+      app: "1:340026948387:android:d5cb8a0fdbd12c818d2a96",
+      firebase_cli_token:"1//0genANK3ia0NXCgYIARAAGBASNwF-L9Irki5wuEhJpAC9_rckiM2lW0FOM7z0Aq3w1iWscVPqJSQc0wDZSO9c4COLKCkFt1u3lcw",
+      groups: "prod-testers",
+    )
+  end
+end
