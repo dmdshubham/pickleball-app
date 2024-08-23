@@ -5,13 +5,20 @@ import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { useNavigation, useRoute } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, Fonts } from '../../../../constants/common';
+import {
+  Alignment,
+  ButtonRole,
+  Color,
+  FontSizes,
+  Fonts,
+} from '../../../../constants/common';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
-import { SIGNUP_PASSWORD } from '../../../../constants/screens';
+import { SIGNUP_EMAIL } from '../../../../constants/screens';
 import { baseTextStyle } from '../../../../components/Footer';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { Links } from '@constants/links';
+import { styles } from './styles';
 
 const SignupAccountExist = () => {
   const navigation = useNavigation();
@@ -23,7 +30,10 @@ const SignupAccountExist = () => {
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
-        <Text style={globalStyles.primaryText} content={Labels.authentication.Account_Exist_I} />
+        <Text
+          style={globalStyles.primaryText}
+          content={Labels.authentication.Account_Exist_I}
+        />
         <TextWrapper>
           <Text
             content={Labels.authentication.Account_Exist_II}
@@ -34,7 +44,7 @@ const SignupAccountExist = () => {
                 style: { color: Color.arcticLime },
               },
             ]}
-            fontFamily={Fonts.sfPro}
+            fontFamily={Fonts.sfProRegular}
           />
         </TextWrapper>
         <TextWrapper>
@@ -42,16 +52,22 @@ const SignupAccountExist = () => {
             content={email}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
-          >
-          </Text>
+          />
         </TextWrapper>
         <TextWrapper>
-          <Text style={globalStyles.secondaryText} content={Labels.authentication.Email_Link_Note}></Text>
+          <Text
+            style={globalStyles.secondaryText}
+            content={Labels.authentication.Email_Link_Note}
+          />
         </TextWrapper>
         <TextWrapper>
-          <Button onPress={() => navigation.navigate(SIGNUP_PASSWORD)} title={Buttons.SIGNUP_NEW_AC} role={ButtonRole.primary} />
+          <Button
+            onPress={() => navigation.navigate(SIGNUP_EMAIL)}
+            title={Buttons.SIGNUP_NEW_AC}
+            role={ButtonRole.primary}
+          />
         </TextWrapper>
-        <TextWrapper style={{ alignItems: Alignment.center }}>
+        <TextWrapper style={styles.textWrapper}>
           <Text
             content={Labels.authentication.No_Email_Link}
             fontSize={FontSizes.fontSmall2}
@@ -60,9 +76,10 @@ const SignupAccountExist = () => {
               {
                 text: Labels.authentication.Resend,
                 onPress: openPickleballDotCom,
-                style: { color: Color.arcticLime, ...baseTextStyle },
+                style: styles.linkStyles,
               },
-            ]} />
+            ]}
+          />
         </TextWrapper>
       </View>
     </ImageBackground>

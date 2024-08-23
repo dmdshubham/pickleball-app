@@ -18,10 +18,10 @@ import { Links } from '@constants/links';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
-const LoginSuccess = () => {
+const LoginSuccess = ({ route }) => {
+  const {params : { userName }} = route;
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
   const navigation = useNavigation<NavigationProp>();
-  const userName = 'Camilia'; // temprary username 
   // NOTE: need to remove this static data while functionality integration
   
   const setMyProfile = async() => {
