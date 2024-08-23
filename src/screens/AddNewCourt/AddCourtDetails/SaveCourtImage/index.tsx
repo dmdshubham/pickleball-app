@@ -5,13 +5,7 @@ import globalStyles from '../../../../styles/globalStyles';
 import { Buttons, Labels } from '../../../../constants/labels';
 import { styles } from './styles';
 import OnboardingFooter from '@components/Footer/Onboarding';
-
-interface SaveCourtImageProps {
-  modalVisibleImgSaved: boolean,
-  profilePic: string,
-  setModalVisibleImgSaved: (visible: boolean) => void,
-  setIsSaveClicked: (visible: boolean) => void,
-}
+import { SaveCourtImageProps } from './Types/Types';
 
 const SaveCourtImageModal = ({ modalVisibleImgSaved, profilePic, setModalVisibleImgSaved, setIsSaveClicked }: SaveCourtImageProps) => {
 

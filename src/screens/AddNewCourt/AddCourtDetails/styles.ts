@@ -39,6 +39,6 @@ export const styles = StyleSheet.create({
   },
   scrollStyle: {
     flex: Spacing.xSmall1,
-    marginTop: -20,
-  },
+    marginTop: -20
+  }
 });
