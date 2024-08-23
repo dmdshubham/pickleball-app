@@ -71,7 +71,7 @@ const LoginWelcome = () => {
               {
                 text: Labels.common.Pickleball_Url,
                 onPress: openPickleball,
-                style: {color: Color.arcticLime}
+                style: styles.hightlightedText
               },
             ]}
           />
