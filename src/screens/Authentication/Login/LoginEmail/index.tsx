@@ -36,7 +36,7 @@ const Login = () => {
   const [emailVal, setEmail] = useState('dhaval.dhanani@pickleball.com');
 
   const loginWithPassword = () => {
-    navigation.navigate(LOGIN_WITH_PASSWORD);
+    navigation.navigate(LOGIN_WITH_PASSWORD, {email: emailVal});
     //Will raise new PR for password screen
   };
   const loginWithLink = () => {
