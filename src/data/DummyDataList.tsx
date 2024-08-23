@@ -1,4 +1,8 @@
-import { LocMarkerWhite } from '@assets/images'; 
+import Lines from "@assets/images/lines";
+import Nets from "@assets/images/nets";
+import PermenantLines from "@assets/images/permenantLines";
+import Surfaces from "@assets/images/surface";
+
 export const CourtsListSetStatus = [{
   name: 'All favourite courts',
   isChecked: false
@@ -233,9 +237,9 @@ export const locationsData = [
 ];
 
 export const courtItems = [
-  { id: '1', title: 'Outdoor courts', icon: <LocMarkerWhite /> },
-  { id: '2', title: 'Hard Surfaces', icon: <LocMarkerWhite /> },
-  { id: '1', title: 'Permanent Nets', icon: <LocMarkerWhite /> },
-  { id: '2', title: 'Permanent lines', icon: <LocMarkerWhite /> },
+  { id: '1', title: 'Outdoor courts', icon: <Lines /> },
+  { id: '2', title: 'Hard Surfaces', icon: <Surfaces /> },
+  { id: '1', title: 'Permanent Nets', icon: <Nets /> },
+  { id: '2', title: 'Permanent lines', icon: <PermenantLines /> },
 ];
 

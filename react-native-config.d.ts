@@ -5,6 +5,7 @@ declare module 'react-native-config' {
         NICK_NAME?: string;
         ACCESS_TOKEN?: string;
         BASE_URL?: string;
+        GOOOGLE_KEY?: string
     }
     
     export const Config: NativeConfig;

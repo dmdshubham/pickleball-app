@@ -285,5 +285,6 @@ export const Labels = {
     Court_Ex: 'E.g. New York Picklers',
     Default_View_Subheading:
       'Tap and hold to place a marker or search for an address.',
+    New_Court_Pic: 'Your new court picture',
   },
 };

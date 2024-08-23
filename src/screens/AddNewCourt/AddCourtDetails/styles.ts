@@ -12,12 +12,14 @@ import {
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
+    paddingHorizontal: Spacing.medium4
   },
   locView: {
     backgroundColor: Color.greyDark,
     padding: Spacing.medium2,
     borderRadius: BorderRadius.medium4,
     flexDirection: FlexDirection.row,
+    alignItems: Alignment.center
   },
   locText: {
     fontFamily: Fonts.sfProRegular,
@@ -37,6 +39,6 @@ export const styles = StyleSheet.create({
   },
   scrollStyle: {
     flex: Spacing.xSmall1,
-    marginTop: -20,
-  },
+    marginTop: -20
+  }
 });
