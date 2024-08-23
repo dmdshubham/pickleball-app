@@ -8,6 +8,7 @@ import { ReactNode } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import { VIEW_COURT } from '@constants/screens';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { Color } from '@constants/common';
 
 interface AmenitiesListProps {
   icon: ReactNode;
@@ -31,7 +32,7 @@ const AddCourtSuccess = () => {
           source={require('../../../assets/images/bgSavedGames.png')} // should be from prev pages or API
           style={styles.image}>
           <LinearGradient
-            colors={['#00000000', '#000000']}
+            colors={[Color.lightBlack, Color.black]}
             style={styles.linearGradient}>
             <View style={styles.courtContainer}>
               <Text

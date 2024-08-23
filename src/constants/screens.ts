@@ -37,3 +37,4 @@ export const SET_STATUS_NAVIGATOR = 'SetStatusNavigator';
 export const ADD_NEW_COURT = 'AddNewCourt';
 export const ADD_COURT_SUCCESS = 'AddCourtSuccess';
 export const VIEW_COURT = 'ViewCourt';
+export const ADD_COURT_NAVIGATOR = 'AddCourtNavigator';

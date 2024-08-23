@@ -58,6 +58,7 @@ export enum Color {
   skyBlue = '#89CFF0',
   pink = '#FF4B95',
   lightGrey = '#C6C5C8',
+  lightBlack = '#00000000',
 }
 
 export enum BorderRadius {
