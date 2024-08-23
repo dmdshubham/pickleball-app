@@ -36,7 +36,7 @@ const Login = () => {
   const [emailVal, setEmail] = useState('dhaval.dhanani@pickleball.com');
 
   const loginWithPassword = () => {
-    navigation.navigate(LOGIN_WITH_PASSWORD);
+    navigation.navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
     //Will raise new PR for password screen
   };
   const loginWithLink = () => {
@@ -97,7 +97,7 @@ const Login = () => {
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.authentication.Dont_Have_Account}
-            style={{ fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2 }}
+            style={globalStyles.secondaryText}
             links={[
               {
                 text: Links.Pickleball_Url,
