@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderRadius,
   Color,
   Dimension,
   FlexDirection,
@@ -21,13 +22,16 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
   },
   courtContainer: {
-    paddingHorizontal: Spacing.medium4,
+    padding: Spacing.large3,
     marginTop: Spacing.medium4,
     marginBottom: Spacing.large3,
-    marginHorizontal: Spacing.medium4, 
+    marginHorizontal: Spacing.medium4,
     backgroundColor: Color.black,
-    position: 'absolute',
-    bottom: '10%'
+    position: Position.absolute,
+    bottom: Percentages.percent10,
+    height: Percentages.percent50,
+    width: Percentages.hundred,
+    borderRadius: BorderRadius.medium4,
   },
   image: {
     height: windowHeight,
@@ -55,6 +59,7 @@ export const styles = StyleSheet.create({
   courtsCount: {
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
+    marginTop: Spacing.small3,
   },
   listItem: {
     flexDirection: FlexDirection.row,
@@ -65,7 +70,7 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.medium1,
     justifyContent: Alignment.center,
     fontFamily: Fonts.sfProRegular,
-    fontSize: FontSizes.fontMedium1,
+    fontSize: FontSizes.fontSmall2,
   },
   horizontalRule: {
     height: Dimension.xxxxSmall2,
@@ -75,8 +80,21 @@ export const styles = StyleSheet.create({
   bottomSpace: {
     height: Dimension.xxxLarge1,
     backgroundColor: Color.black,
+    position: Position.absolute,
+    bottom: Percentages.zero,
+    width: Percentages.percent110,
   },
   amenitiesListIconContainer: {
     justifyContent: Alignment.center,
+  },
+  linearGradient: {
+    flex: Spacing.xSmall1,
+    paddingLeft: Spacing.medium4,
+    paddingRight: Spacing.medium4,
+    borderRadius: BorderRadius.small3
+  },
+  facilitiesStyle: { 
+    marginTop: Spacing.large2,
+    fontSize: FontSizes.fontSmall2
   },
 });

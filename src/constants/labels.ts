@@ -33,7 +33,8 @@ export const Buttons = {
   HOME: 'Home',
   PLAY_ANOTHER_GAME: 'Play another game',
   End_Game: 'End game',
-  DIRECTIONS: 'Directions'
+  DIRECTIONS: 'Directions',
+  VIEW_COURT: 'View court'
 };
 
 export const Placeholders = {

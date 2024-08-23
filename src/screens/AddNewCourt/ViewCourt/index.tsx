@@ -14,6 +14,7 @@ import { courtItems } from '../../../data/DummyDataList';
 import { Buttons } from '@constants/labels';
 import { ReactNode } from 'react';
 import { Spacing } from '@constants/common';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 
 interface AmenitiesListProps {
   icon: ReactNode;
@@ -21,6 +22,8 @@ interface AmenitiesListProps {
 }
 
 const ViewCourt = () => {
+  const navigation = useNavigation<NavigationProp>();
+
   const renderAmenities = (item: AmenitiesListProps) => (
     <View style={styles.listItem}>
       <View style={styles.amenitiesListIconContainer}>{item.icon}</View>
@@ -32,7 +35,7 @@ const ViewCourt = () => {
     <SafeAreaView style={styles.mainContainer}>
       <View style={styles.container}>
         <ImageBackground
-          source={require('')} // should be from prev pages or API
+          source={require('../../../assets/images/bgSavedGames.png')} // should be from prev pages or API
           style={styles.image}>
           <TouchableOpacity style={styles.favoriteIcon}>
             <FavouriteUnselected />
@@ -72,7 +75,7 @@ const ViewCourt = () => {
         <OnboardingFooter
           backTitle={Buttons.BACK}
           nextTitle={Buttons.DIRECTIONS}
-          onBackPress={() => {}}
+          onBackPress={() => navigation.goBack()}
           onNextPress={() => {}}
         />
       </View>

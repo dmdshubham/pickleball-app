@@ -1,19 +1,13 @@
-import {
-  View,
-  ImageBackground,
-  TouchableOpacity,
-  FlatList,
-  SafeAreaView,
-} from 'react-native';
-import { FavouriteUnselected, ProfileEdit } from '@assets/images';
+import { View, ImageBackground, FlatList, SafeAreaView } from 'react-native';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import { courtItems } from '../../../data/DummyDataList';
 import { Buttons } from '@constants/labels';
 import { ReactNode } from 'react';
-import { FontSizes, Spacing } from '@constants/common';
+import LinearGradient from 'react-native-linear-gradient';
+import { VIEW_COURT } from '@constants/screens';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 
 interface AmenitiesListProps {
   icon: ReactNode;
@@ -21,6 +15,8 @@ interface AmenitiesListProps {
 }
 
 const AddCourtSuccess = () => {
+  const navigation = useNavigation<NavigationProp>();
+
   const renderAmenities = (item: AmenitiesListProps) => (
     <View style={styles.listItem}>
       <View style={styles.amenitiesListIconContainer}>{item.icon}</View>
@@ -34,43 +30,46 @@ const AddCourtSuccess = () => {
         <ImageBackground
           source={require('../../../assets/images/bgSavedGames.png')} // should be from prev pages or API
           style={styles.image}>
-          <View style={styles.courtContainer}>
-            <Text
-              style={styles.title}
-              content={'Camilla’s Home Court was added'} // should be from prev pages or API
-            />
-
-            <View style={styles.courtInfo}>
+          <LinearGradient
+            colors={['#00000000', '#000000']}
+            style={styles.linearGradient}>
+            <View style={styles.courtContainer}>
               <Text
-                style={styles.courtsCount}
-                content="2 Courts • Private" // should be from prev pages or API
+                style={styles.title}
+                content={'Camilla’s Home Court was added'} // should be from prev pages or API
               />
-            </View>
 
-            <View>
-              <FlatList
-                data={courtItems}
-                numColumns={2}
-                //   keyExtractor={item => item.id}
-                renderItem={({ item }) => renderAmenities(item)}
+              <View style={styles.courtInfo}>
+                <Text
+                  style={styles.courtsCount}
+                  content="2 Courts • Private" // should be from prev pages or API
+                />
+              </View>
+
+              <View>
+                <FlatList
+                  data={courtItems}
+                  numColumns={2}
+                  keyExtractor={item => item.id}
+                  renderItem={({ item }) => renderAmenities(item)}
+                />
+              </View>
+
+              <Text
+                style={styles.facilitiesStyle}
+                content="Restrooms • Water • Amenity 4 • Amenity 5" // should be from prev pages or API
               />
+
+              <View style={styles.bottomSpace}>
+                <OnboardingFooter
+                  backTitle={Buttons.VIEW_COURT}
+                  nextTitle={Buttons.NEXT}
+                  onBackPress={() => {}}
+                  onNextPress={() => navigation.navigate(VIEW_COURT)}
+                />
+              </View>
             </View>
-
-            <Text
-              style={{ marginTop: 20 }}
-              fontSize={12}
-              content="Restrooms • Water • Amenity 4 • Amenity 5" // should be from prev pages or API
-            />
-          </View>
-
-          {/* <View style={styles.bottomSpace}> */}
-            <OnboardingFooter
-              backTitle={Buttons.BACK}
-              nextTitle={Buttons.DIRECTIONS}
-              onBackPress={() => {}}
-              onNextPress={() => {}}
-            />
-          {/* </View> */}
+          </LinearGradient>
         </ImageBackground>
       </View>
     </SafeAreaView>
