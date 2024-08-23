@@ -9,10 +9,11 @@ export const styles = StyleSheet.create({
   },
   footer: {
     marginTop: Spacing.large3,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   spaceStyle: {
     marginTop: Spacing.medium4,
-    marginBottom: Spacing.xxSmall
-  }
+    marginBottom: Spacing.xxSmall,
+  },
+  headerStyle: { marginBottom: Spacing.large3, marginTop: Spacing.small4 },
 });

@@ -6,13 +6,24 @@ import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { ButtonRole, Color, FontSizes, Fonts } from '../../../../constants/common';
+import {
+  ButtonRole,
+  Color,
+  FontSizes,
+  Fonts,
+} from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
-import { LOGIN_WITH_PASSWORD, SIGNUP_EMAIL } from '../../../../constants/screens';
+import {
+  LOGIN_WITH_PASSWORD,
+  SIGNUP_EMAIL,
+} from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
-import { isEmailValid, openPickleballWebsite } from '../../../../utils/authUtils';
+import {
+  isEmailValid,
+  openPickleballWebsite,
+} from '../../../../utils/authUtils';
 import { styles } from './styles';
 import { Links } from '@constants/links';
 
@@ -22,10 +33,10 @@ const Login = () => {
   const navigation = useNavigation<NavigationProp>();
 
   // NOTE: need to remove this static data while functionality integration
-  const [emailVal, setEmail] = useState('sagarc@pickleball.com');
+  const [emailVal, setEmail] = useState('');
 
   const loginWithPassword = () => {
-    navigation.navigate(LOGIN_WITH_PASSWORD);
+    navigation.navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
     //Will raise new PR for password screen
   };
   const loginWithLink = () => {
@@ -60,22 +71,38 @@ const Login = () => {
         </TextWrapper>
         <Input
           value={emailVal}
-          onChangeText={(value) => setEmail(value)}
+          onChangeText={value => setEmail(value)}
           placeholder={Placeholders.ENTER_EMAIL}
-          label={Labels.common.Email} />
-        <Button 
-          onPress={() => loginWithPassword()} color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white} title={Buttons.LOGIN_WITH_PASSWORD} role={isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default} />
-        <TextWrapper style={styles.spaceStyle}/>
-        <Button onPress={() => loginWithLink()} title={Buttons.LOGIN_WITH_LINK} role={isEmailValid(emailVal) ? ButtonRole.transparentContainerActiveGreen :  ButtonRole.transparentContainer}   color={isEmailValid(emailVal) ? Color.white : Color.dimGray}/>
+          label={Labels.common.Email}
+        />
+        <Button
+          onPress={() => loginWithPassword()}
+          color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
+          title={Buttons.LOGIN_WITH_PASSWORD}
+          role={
+            isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default
+          }
+        />
+        <TextWrapper style={styles.spaceStyle} />
+        <Button
+          onPress={() => loginWithLink()}
+          title={Buttons.LOGIN_WITH_LINK}
+          role={
+            isEmailValid(emailVal)
+              ? ButtonRole.transparentContainerActiveGreen
+              : ButtonRole.transparentContainer
+          }
+          color={isEmailValid(emailVal) ? Color.white : Color.dimGray}
+        />
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.authentication.Dont_Have_Account}
-            style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
+            style={globalStyles.secondaryText}
             links={[
               {
                 text: Labels.common.Pickleball_Url,
                 onPress: openPickleball,
-                style: { color: Color.arcticLime, },
+                style: { color: Color.arcticLime },
               },
               {
                 text: Labels.common.Sign_Up,

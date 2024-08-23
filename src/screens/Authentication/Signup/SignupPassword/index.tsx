@@ -12,11 +12,17 @@ import { LOGIN_IN, SIGNUP_SUCCESS } from '../../../../constants/screens';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import TextWrapper from '../../../../components/TextWrapper';
-import { Color, FontSizes, Fonts } from '../../../../constants/common';
+import {
+  ButtonRole,
+  Color,
+  FontSizes,
+  Fonts,
+} from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import PasswordStrengthMeter from '../components/PasswordStrengthMeter';
 import { styles } from './styles';
 import { Links } from '@constants/links';
+import { logoutAPI, signupAPI } from '@apis/Services/authApiService';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -27,11 +33,31 @@ const SignupPassword = () => {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
 
-  const handleContinue = () => {
+  const handleContinue = async () => {
     if (password !== confirmPassword) {
-      setError('Your passwords don\'t match');
+      setError("Your passwords don't match");
     } else {
-      navigation.navigate(SIGNUP_SUCCESS);
+      const params = {
+        first_name: 'Rajeev',
+        last_name: 'S',
+        phone: '1961961961',
+        email: 'rajeev12.sharma@pickleball.com',
+        password: 'May@2024',
+        date_created: '2024-07-19T09:56:25.083Z',
+        phone_country_id: 91,
+        country_id: 0,
+        state_id: 0,
+        zip: '411220',
+        gender: 'Male',
+        dob: '1982-07-19T09:56:25.083Z',
+        created_from_platform_id: 0,
+        custom_url: '',
+        force_recreation: true,
+      };
+      const res = await signupAPI(params);
+      console.log('res-------', res);
+
+      // navigation.navigate(SIGNUP_SUCCESS);
     }
   };
 
@@ -42,9 +68,15 @@ const SignupPassword = () => {
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
-        <Text style={[globalStyles.primaryText]} content={Labels.authentication.Secure_Account}></Text>
-        <View style={{ marginBottom: 24, marginTop: 8 }}>
-          <Text style={globalStyles.secondaryText} content={Labels.authentication.Password_Note}></Text>
+        <Text
+          style={[globalStyles.primaryText]}
+          content={Labels.authentication.Secure_Account}
+        />
+        <View style={styles.headerStyle}>
+          <Text
+            style={globalStyles.secondaryText}
+            content={Labels.authentication.Password_Note}
+          />
         </View>
         <Input
           value={password}
@@ -64,16 +96,20 @@ const SignupPassword = () => {
           secureTextEntry
           iconName={IconsLibrary.eyeOff}
         />
-        <Button onPress={handleContinue} title={Buttons.CONTINUE} />
+        <Button
+          onPress={handleContinue}
+          title={Buttons.CONTINUE}
+          role={ButtonRole.primary}
+        />
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.common.Account_Exist}
-            style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
+            style={globalStyles.secondaryText}
             links={[
               {
                 text: Labels.common.Pickleball_Url,
                 onPress: openPickleballWebsite,
-                style: { color: Color.arcticLime, },
+                style: { color: Color.arcticLime },
               },
               {
                 text: Labels.common.Log_In,
