@@ -89,7 +89,7 @@ const Login = () => {
           title={Buttons.LOGIN_WITH_LINK}
           role={
             isEmailValid(emailVal)
-              ? ButtonRole.transparentContainerActive
+              ? ButtonRole.transparentContainerActiveGreen
               : ButtonRole.transparentContainer
           }
           color={isEmailValid(emailVal) ? Color.white : Color.dimGray}
@@ -100,7 +100,7 @@ const Login = () => {
             style={globalStyles.secondaryText}
             links={[
               {
-                text: Links.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleball,
                 style: { color: Color.arcticLime },
               },

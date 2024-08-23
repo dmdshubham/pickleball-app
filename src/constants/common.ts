@@ -250,6 +250,7 @@ export enum ButtonRole {
   transparentContainerYellow = 'transparentContainerYellow',
   transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon',
   duprConnectButton = 'duprConnectButton',
+  transparentContainerActiveGreen = 'transparentContainerActiveGreen',
 }
 
 export enum ButtonSubType {
