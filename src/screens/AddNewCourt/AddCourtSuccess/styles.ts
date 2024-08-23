@@ -65,6 +65,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     marginVertical: Spacing.small3,
+    width: Percentages.percent50
   },
   itemText: {
     marginLeft: Spacing.medium1,
