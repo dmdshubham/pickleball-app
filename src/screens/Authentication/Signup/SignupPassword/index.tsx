@@ -71,7 +71,7 @@ const SignupPassword = () => {
             style={{fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2}}
             links={[
               {
-                text: Links.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleballWebsite,
                 style: { color: Color.arcticLime, },
               },

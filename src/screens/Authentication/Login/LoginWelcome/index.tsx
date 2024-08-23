@@ -69,9 +69,9 @@ const LoginWelcome = () => {
             style={styles.footerText}
             links={[
               {
-                text: Links.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleball,
-                style: styles.hightlightedText,
+                style: {color: Color.arcticLime}
               },
             ]}
           />
