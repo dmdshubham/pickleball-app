@@ -9,6 +9,7 @@ import AddCourtDetails from './AddCourtDetails';
 import StepHeader from '@components/StepHeader';
 import globalStyles from '@styles/globalStyles';
 import { View } from 'react-native';
+import { ADD_COURT_SUCCESS } from '@constants/screens';
 
 const AddNewCourt = () => {
   const navigation = useNavigation<NavigationProp>();
@@ -17,6 +18,8 @@ const AddNewCourt = () => {
   const handleNext = () => {
     if (showMap) {
       setShowMap(false);
+    } else {
+      navigation.navigate(ADD_COURT_SUCCESS);
     }
   };
 

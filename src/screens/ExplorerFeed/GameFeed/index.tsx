@@ -7,7 +7,7 @@ import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
 import { FontSizes, Fonts, IconSize, Position, Spacing } from '../../../constants/common';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { ADD_NEW_COURT } from '@constants/screens';
+import { ADD_COURT_NAVIGATOR } from '@constants/screens';
 
 const GameFeed = () => {
   const [tabName, setTab] = useState(Labels.exploreScreen.Games);
@@ -30,7 +30,7 @@ const GameFeed = () => {
         style={[styles.gamesNearByTitleStyle, globalStyles.header2]}
       />
       {tabName === Labels.exploreScreen.Courts ?
-        <TouchableOpacity onPress={()=> navigation.navigate(ADD_NEW_COURT)}>
+        <TouchableOpacity onPress={()=> navigation.navigate(ADD_COURT_NAVIGATOR)}>
           <Text 
             content={Buttons.ADD_COURT}
           />
