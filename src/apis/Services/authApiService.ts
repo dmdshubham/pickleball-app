@@ -9,12 +9,19 @@ export const loginAPI = async (credentials: LoginEndpointParams) => {
   return response;
 };
 
-export const logoutAPI = async (credentials: LoginEndpointParams) => {
-  const response = await postData(API_ENDPOINTS.LOGOUT, credentials);
+export const logoutAPI = async () => {
+  const response = await postData(API_ENDPOINTS.LOGOUT);
   return response;
 };
 
 export const emailLookUpAPI = async (email: string) => {
   const response = await getData(`${API_ENDPOINTS.EMAIL_LOOK_UP}${email}`);
+  return response;
+};
+
+export const signupAPI = async params => {
+  console.log('params', params);
+
+  const response = await postData(API_ENDPOINTS.SIGNUP, params);
   return response;
 };

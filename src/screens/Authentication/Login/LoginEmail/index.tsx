@@ -33,10 +33,10 @@ const Login = () => {
   const navigation = useNavigation<NavigationProp>();
 
   // NOTE: need to remove this static data while functionality integration
-  const [emailVal, setEmail] = useState('sagarc@pickleball.com');
+  const [emailVal, setEmail] = useState('');
 
   const loginWithPassword = () => {
-    navigation.navigate(LOGIN_WITH_PASSWORD);
+    navigation.navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
     //Will raise new PR for password screen
   };
   const loginWithLink = () => {

@@ -23,9 +23,11 @@ import { loginAPI, logoutAPI } from '@apis/Services/authApiService';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
-const LoginWithPassword = () => {
+const LoginWithPassword = ({ route }) => {
+  const {
+    params: { email },
+  } = route;
   const navigation = useNavigation<NavigationProp>();
-
   // NOTE: need to remove this static data while functionality integration
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
@@ -33,12 +35,14 @@ const LoginWithPassword = () => {
   const loginWithPassword = async () => {
     // TODO: this is just for testing i have added. please configure it accordingly
     const params = {
-      email: 'dhaval.dhanani@pickleball.com',
-      password: 'abc@12345',
+      email,
+      password: passwordVal,
     };
-    await loginAPI(params);
-    // await logoutAPI(params);
-    navigation.navigate(LOGIN_SUCCESS);
+    const res = await loginAPI(params);
+    console.log(res);
+
+    // await logoutAPI(); // This code will remove once all logout feature  will implement
+    navigation.navigate(LOGIN_SUCCESS, { userName: res?.user_slug });
     //Will raise new PR for password screen
   };
 
