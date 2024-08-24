@@ -4,7 +4,9 @@ import { LoginEndpointParams } from '@apis/Types';
 
 export const useAuth = () => {
   const dispatch = useDispatch();
-  const authState = useSelector(state => state.auth);
+  const { loading, error, authData } = useSelector(
+    state => state.reducer.login,
+  );
 
   const login = (params: LoginEndpointParams) => {
     dispatch(loginUser(params));
@@ -14,5 +16,5 @@ export const useAuth = () => {
     dispatch(logoutUser());
   };
 
-  return { ...authState, login, logout };
+  return { loading, error, authData, login, logout };
 };

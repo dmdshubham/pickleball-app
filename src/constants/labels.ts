@@ -34,7 +34,7 @@ export const Buttons = {
   PLAY_ANOTHER_GAME: 'Play another game',
   End_Game: 'End game',
   DIRECTIONS: 'Directions',
-  VIEW_COURT: 'View court'
+  VIEW_COURT: 'View court',
 };
 
 export const Placeholders = {
@@ -93,6 +93,7 @@ export const Labels = {
     Welcome_Note:
       'Login with an existing Pickleball.com account or sign up for a new account.',
     Welcome_Footer: 'PickleballGo is powered by Pickleball.com. ',
+    Error_Message: "Your passwords don't match",
   },
   onboarding: {
     Tell_Us_About_Yourself: 'Tell us about yourself',

@@ -26,32 +26,30 @@ import { styles } from './styles';
 import { Links } from '@constants/links';
 import { useAuth } from '@redux/hooks/useAuth';
 import { useSelector } from 'react-redux';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginWithPassword = ({ route }) => {
-  const { login, loading, error, data } = useAuth();
-
+  const { login, loading, error, authData } = useAuth();
   const {
     params: { email },
   } = route;
   const navigation = useNavigation<NavigationProp>();
-
-  // NOTE: need to remove this static data while functionality integration
+  useEffect(() => {
+    if (authData?.token) {
+      navigation.navigate(LOGIN_SUCCESS, { userName: authData?.user_slug });
+    }
+  }, [authData]);
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
 
   const loginWithPassword = async () => {
-    // TODO: this is just for testing i have added. please configure it accordingly
     const params = {
-      email: 'dhaval.dhanani@pickleball.com',
-      password: 'abc@12345',
+      email: email,
+      password: passwordVal,
     };
     await login(params);
-
-    // await logoutAPI(); // This code will remove once all logout feature  will implement
-    navigation.navigate(LOGIN_SUCCESS, { userName: res?.user_slug }); // userName is getting saved in the store so directly access it from store and dont pass it from here
-    //Will raise new PR for password screen
   };
 
   const openPickleball = () => openPickleballWebsite();
@@ -63,9 +61,17 @@ const LoginWithPassword = ({ route }) => {
 
   return (
     <ImageBackground>
+      {loading ? (
+        <ActivityIndicatorComponent
+          size={'large'}
+          color={Color.white}
+          style={globalStyles.loadingStyle}
+        />
+      ) : null}
       <View style={styles.container}>
         <Text style={globalStyles.primaryText} content={Labels.common.Log_In} />
         <TextWrapper style={styles.contentSpace} />
+
         <Text
           style={globalStyles.subHeading}
           content={Labels.authentication.Enter_Password_Note}

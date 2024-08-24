@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Input from '../../../../components/TextInput';
@@ -12,37 +12,46 @@ import { LOGIN_IN, SIGNUP_SUCCESS } from '../../../../constants/screens';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import TextWrapper from '../../../../components/TextWrapper';
-import {
-  ButtonRole,
-  Color,
-  FontSizes,
-  Fonts,
-} from '../../../../constants/common';
+import { ButtonRole, Color } from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import PasswordStrengthMeter from '../components/PasswordStrengthMeter';
 import { styles } from './styles';
 import { Links } from '@constants/links';
-import { logoutAPI, signupAPI } from '@apis/Services/authApiService';
+import { useSignup } from '@redux/hooks/useSignup';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
-const SignupPassword = () => {
+const SignupPassword = ({ route }) => {
   const navigation = useNavigation<NavigationProp>();
 
+  const { data, loading, error } = useSignup();
+  const { signup } = useSignup();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [error, setError] = useState('');
+  const [inputError, setError] = useState('');
+  const [toggleEyePassword, setToggleEyePassword] = useState(true);
+  const [toggleEyeConfirmPass, setToggleEyeConfirmPass] = useState(true);
+  const {
+    params: { email },
+  } = route;
+  useEffect(() => {
+    if (data === 'ok') {
+      navigation.navigate(SIGNUP_SUCCESS);
+    }
+  }, [data]);
 
   const handleContinue = async () => {
     if (password !== confirmPassword) {
-      setError("Your passwords don't match");
+      setError(Labels.authentication.Error_Message);
     } else {
+      // below data is static which we have to apass in signup API
       const params = {
         first_name: 'Rajeev',
         last_name: 'S',
         phone: '1961961961',
-        email: 'rajeev12.sharma@pickleball.com',
-        password: 'May@2024',
+        email: email,
+        password: password,
         date_created: '2024-07-19T09:56:25.083Z',
         phone_country_id: 91,
         country_id: 0,
@@ -54,10 +63,7 @@ const SignupPassword = () => {
         custom_url: '',
         force_recreation: true,
       };
-      const res = await signupAPI(params);
-      console.log('res-------', res);
-
-      // navigation.navigate(SIGNUP_SUCCESS);
+      signup(params);
     }
   };
 
@@ -67,6 +73,13 @@ const SignupPassword = () => {
 
   return (
     <ImageBackground>
+      {loading ? (
+        <ActivityIndicatorComponent
+          size={'large'}
+          color={Color.white}
+          style={globalStyles.loadingStyle}
+        />
+      ) : null}
       <View style={globalStyles.imgBgContainer}>
         <Text
           style={[globalStyles.primaryText]}
@@ -83,8 +96,11 @@ const SignupPassword = () => {
           onChangeText={setPassword}
           placeholder={Placeholders.ENTER_PASSWORD}
           label={Labels.common.Password}
-          secureTextEntry
-          iconName={IconsLibrary.eyeOff}
+          secureTextEntry={toggleEyePassword}
+          handleOnPress={() => setToggleEyePassword(!toggleEyePassword)}
+          iconName={
+            toggleEyePassword ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
+          }
         />
         <PasswordStrengthMeter password={password} />
         <Input
@@ -92,9 +108,12 @@ const SignupPassword = () => {
           onChangeText={setConfirmPassword}
           placeholder={Placeholders.CONFIRM_PASS}
           label={Labels.authentication.Confirm_Password}
-          error={error}
-          secureTextEntry
-          iconName={IconsLibrary.eyeOff}
+          error={inputError}
+          secureTextEntry={toggleEyeConfirmPass}
+          handleOnPress={() => setToggleEyeConfirmPass(!toggleEyeConfirmPass)}
+          iconName={
+            toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
+          }
         />
         <Button
           onPress={handleContinue}

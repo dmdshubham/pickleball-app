@@ -32,12 +32,10 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 const Login = () => {
   const navigation = useNavigation<NavigationProp>();
 
-  // NOTE: need to remove this static data while functionality integration
-  const [emailVal, setEmail] = useState('dhaval.dhanani@pickleball.com');
+  const [emailVal, setEmail] = useState('');
 
   const loginWithPassword = () => {
     navigation.navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
-    //Will raise new PR for password screen
   };
   const loginWithLink = () => {
     //will raise new PR for link screen
@@ -46,7 +44,6 @@ const Login = () => {
   const openPickleball = () => openPickleballWebsite();
 
   const openSignUpScreen = () => {
-    // navigate to login screen
     navigation?.navigate(SIGNUP_EMAIL);
   };
 

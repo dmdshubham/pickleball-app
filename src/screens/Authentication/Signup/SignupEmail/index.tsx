@@ -12,7 +12,10 @@ import {
   FontSizes,
   Fonts,
 } from '../../../../constants/common';
-import { openPickleballWebsite } from '../../../../utils/authUtils';
+import {
+  isEmailValid,
+  openPickleballWebsite,
+} from '../../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
 import {
@@ -22,41 +25,46 @@ import {
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import Footer from '../../../../components/Footer';
-import { emailLookUpAPI } from '@apis/Services/authApiService';
+import { useValidEmail } from '@redux/hooks/useValidEmail';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const SignupEmail = () => {
   const navigation = useNavigation<NavigationProp>();
-  const [isValid, setIsValid] = useState(undefined);
+
+  const { emailLookUp, loading, error, data } = useValidEmail();
   const pickleballUrl = 'Pickleball.com';
 
   // NOTE: need to remove this static data while functionality integration
   const [emailVal, setEmail] = useState('');
 
   useEffect(() => {
-    if (isValid === false) {
-      navigation.navigate(SIGNUP_PASSWORD);
-    } else if (isValid) {
+    if (data?.found === false) {
+      navigation.navigate(SIGNUP_PASSWORD, { email: emailVal });
+    } else if (data?.found === true) {
       navigation.navigate(SIGNUP_ACCOUNT_EXIST, { email: emailVal });
     }
     return () => {
-      setIsValid(undefined);
       setEmail('');
     };
-  }, [isValid]);
+  }, [data]);
 
   const doSignup = async () => {
-    console.log(emailVal);
-
-    const isValid = await emailLookUpAPI(emailVal);
-    setIsValid(isValid?.found);
+    emailLookUp(emailVal);
   };
 
   const openPickleball = () => openPickleballWebsite();
 
   return (
     <ImageBackground>
+      {loading ? (
+        <ActivityIndicatorComponent
+          size={'large'}
+          color={Color.white}
+          style={globalStyles.loadingStyle}
+        />
+      ) : null}
       <View style={globalStyles.imgBgContainer}>
         <Text
           style={globalStyles.primaryText}
@@ -85,7 +93,9 @@ const SignupEmail = () => {
         <Button
           onPress={() => doSignup()}
           title={Buttons.CONTINUE}
-          role={emailVal ? ButtonRole.primary : ButtonRole.default}
+          role={
+            isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default
+          }
           color={''}
         />
         <TextWrapper style={globalStyles.footer}>
