@@ -1,12 +1,10 @@
-// src/hooks/useAuth.js
 import { useDispatch, useSelector } from 'react-redux';
 import { loginUser, logoutUser } from '../reducers/authSlice';
 import { LoginEndpointParams } from '@apis/Types';
 
 export const useAuth = () => {
   const dispatch = useDispatch();
-  const data = useSelector(state => state.auth);
-  console.log('~~~~~~', data);
+  const authState = useSelector(state => state.auth);
 
   const login = (params: LoginEndpointParams) => {
     dispatch(loginUser(params));
@@ -16,5 +14,5 @@ export const useAuth = () => {
     dispatch(logoutUser());
   };
 
-  return { data, login, logout };
+  return { ...authState, login, logout };
 };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Input from '../../../../components/TextInput';
@@ -24,16 +24,13 @@ import {
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import { styles } from './styles';
 import { Links } from '@constants/links';
-import { loginAPI, logoutAPI } from '@apis/Services/authApiService';
 import { useAuth } from '@redux/hooks/useAuth';
+import { useSelector } from 'react-redux';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginWithPassword = ({ route }) => {
   const { login, loading, error, data } = useAuth();
-  console.log('loading', loading);
-  console.log('error', error);
-  console.log('data', data);
 
   const {
     params: { email },
@@ -50,10 +47,10 @@ const LoginWithPassword = ({ route }) => {
       email: 'dhaval.dhanani@pickleball.com',
       password: 'abc@12345',
     };
-    login(params);
+    await login(params);
 
     // await logoutAPI(); // This code will remove once all logout feature  will implement
-    navigation.navigate(LOGIN_SUCCESS, { userName: res?.user_slug });
+    navigation.navigate(LOGIN_SUCCESS, { userName: res?.user_slug }); // userName is getting saved in the store so directly access it from store and dont pass it from here
     //Will raise new PR for password screen
   };
 
