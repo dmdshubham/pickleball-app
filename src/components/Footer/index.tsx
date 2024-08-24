@@ -59,7 +59,7 @@ const Footer = ( { content, navigation }: FooterProps) => {
       style={styles.footerText}
       links={[
         {
-          text: Links.Pickleball_Url,
+          text: Labels.common.Pickleball_Url,
           onPress: openPickleballWebsite,
           style: { color: Color.arcticLime, ...baseTextStyle },
         },

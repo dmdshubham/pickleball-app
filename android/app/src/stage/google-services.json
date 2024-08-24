@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "26216948716",
+    "project_id": "pickleballgo-stage",
+    "storage_bucket": "pickleballgo-stage.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:26216948716:android:c4cf0fd209d404773c56c9",
+        "android_client_info": {
+          "package_name": "com.pickleballgo.stage"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDEs2n-IrLrZN818Ijwh46-OuZOrY3p1ck"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

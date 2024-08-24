@@ -126,7 +126,7 @@ const SignupPassword = ({ route }) => {
             style={globalStyles.secondaryText}
             links={[
               {
-                text: Links.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleballWebsite,
                 style: { color: Color.arcticLime },
               },

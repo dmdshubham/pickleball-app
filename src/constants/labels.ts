@@ -84,16 +84,16 @@ export const Labels = {
       'Your Pickleball.com account was created, now it’s time to setup your profile.',
     Enter_Password_Note:
       'Enter your password or get a link sent to your email to sign in.',
-    Reset_Password_Note: 'Forgot your password? Reset Password',
-    Reset_Password: 'Reset Password',
+    Reset_Password_Note: 'Forgot your password? Reset password',
+    Reset_Password: 'Reset password',
     Welcome_User: 'Welcome',
     Login_Success_Note:
       'Your Pickleball.com account was successfully linked to PickleballGo.',
     Welcome_to: 'Welcome to',
     Welcome_Note:
       'Login with an existing Pickleball.com account or sign up for a new account.',
-    Welcome_Footer: 'PickleballGo is powered by Pickleball.com. ',
     Error_Message: "Your passwords don't match",
+    Welcome_Footer: 'PickleballGo is powered by Pickleball.com',
   },
   onboarding: {
     Tell_Us_About_Yourself: 'Tell us about yourself',

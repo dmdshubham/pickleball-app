@@ -15,6 +15,7 @@ gem "google-cloud-core", "1.7.1"
 gem "domain_name", "0.6.20240107"
 gem "google-cloud-errors", "1.4.0"
 gem "signet", "0.19.0"
+gem 'fastlane-plugin-firebase_app_distribution'
 
 
 
