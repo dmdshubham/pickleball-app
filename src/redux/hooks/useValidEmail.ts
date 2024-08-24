@@ -8,7 +8,6 @@ export const useValidEmail = () => {
   const { data, loading, error } = useSelector(
     state => state.reducer.validEmail,
   );
-  console.log('data valid', data);
 
   const emailLookUp = (email: string) => {
     dispatch(validateEmail(email));
