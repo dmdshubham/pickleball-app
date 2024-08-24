@@ -166,7 +166,7 @@ const globalStyles = StyleSheet.create({
     bottom: Spacing.xxSmall,
     left: Spacing.xxSmall,
     right: Spacing.xxSmall,
-    backgroundColor: Color.white,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
     zIndex: 1000,
   },
 });
