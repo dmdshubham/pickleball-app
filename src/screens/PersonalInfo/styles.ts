@@ -110,5 +110,8 @@ export const styles = StyleSheet.create({
   },
   paddingLeft50: {
     paddingLeft: Spacing.xxxLarge4
+  },
+  marginVert: {
+    marginVertical: Spacing.large3
   }
 });

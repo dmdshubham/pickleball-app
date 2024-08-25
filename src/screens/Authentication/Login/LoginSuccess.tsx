@@ -5,13 +5,24 @@ import Button from '../../../components/Button';
 import globalStyles from '../../../styles/globalStyles';
 import Text from '../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { Alignment, ButtonRole, Color, FontSizes, Fonts, Spacing } from '../../../constants/common';
+import {
+  Alignment,
+  ButtonRole,
+  Color,
+  FontSizes,
+  Fonts,
+  Spacing,
+} from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { PERSONAL_INFO } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../constants/labels';
-import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../utils/authUtils';
+import {
+  allowLocationAccess,
+  openPickleballWebsite,
+  requestPermission,
+} from '../../../utils/authUtils';
 import ModalView from '../../../components/ModalView';
 import LocationModal from '../../../components/LocationModal';
 import { Links } from '@constants/links';
@@ -20,15 +31,15 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginSuccess = ({ route }) => {
   const {params : { userName }} = route;
-  const [isVisibleLocationView,setVisibleLocationView] = useState(false);
+  const [isVisibleLocationView, setVisibleLocationView] = useState(false);
   const navigation = useNavigation<NavigationProp>();
   // NOTE: need to remove this static data while functionality integration
-  
-  const setMyProfile = async() => {
+
+  const setMyProfile = async () => {
     const isLocationPermission = await requestPermission();
-    if(isLocationPermission === 'no') {
+    if (isLocationPermission === 'no') {
       navigateToStep1();
-    } else if(!isLocationPermission) {
+    } else if (!isLocationPermission) {
       setVisibleLocationView(true);
     } else {
       navigateToStep1();
@@ -44,41 +55,53 @@ const LoginSuccess = ({ route }) => {
     setVisibleLocationView(false);
     navigateToStep1();
   };
-  
-  const handleAllow = async() => {
-    if(allowLocationAccess()) {
+
+  const handleAllow = async () => {
+    if (allowLocationAccess()) {
       setVisibleLocationView(false);
       navigateToStep1();
-
     }
   };
   const navigateToStep1 = () => {
     navigation.navigate(PERSONAL_INFO);
   };
- 
+
   const renderModalView = () => (
     <>
-      <LocationModal handleMayBeLater={handleMayBeLater} handleAllow={handleAllow}/>
+      <LocationModal
+        handleMayBeLater={handleMayBeLater}
+        handleAllow={handleAllow}
+      />
     </>
   );
-  
+
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <Text style={globalStyles.primaryText} content={`${Labels.authentication.Welcome_User} ${userName}!`} />
-        <TextWrapper style={styles.contentSpace}/>
-        <Text style={globalStyles.subHeading} content={Labels.authentication.Login_Success_Note} 
+        <Text
+          style={globalStyles.primaryText}
+          content={`${Labels.authentication.Welcome_User} ${userName}!`}
+        />
+        <TextWrapper style={styles.contentSpace} />
+        <Text
+          style={globalStyles.subHeading}
+          content={Labels.authentication.Login_Success_Note}
           links={[
             {
-              text: Links.Pickleball_Url,
+              text: Labels.common.Pickleball_Url,
               onPress: openPickleball,
               style: [globalStyles.subHeading, { color: Color.arcticLime }],
-            }
-          ]} />
-        <TextWrapper style={styles.spaceStyle}/>
-        <Button 
-          onPress={() => setMyProfile()} color={Color.chineseBlack} title={Buttons.SET_UP_PROFILE} role={ButtonRole.primary} />
-        <TextWrapper style={styles.spaceStyle}/>
+            },
+          ]}
+        />
+        <TextWrapper style={styles.spaceStyle} />
+        <Button
+          onPress={() => setMyProfile()}
+          color={Color.chineseBlack}
+          title={Buttons.SET_UP_PROFILE}
+          role={ButtonRole.primary}
+        />
+        <TextWrapper style={styles.spaceStyle} />
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.common.Do_Later}
@@ -88,15 +111,14 @@ const LoginSuccess = ({ route }) => {
                 text: Labels.common.Do_Later,
                 onPress: doThisLater,
                 style: styles.doThisLater,
-              }
+              },
             ]}
           />
         </TextWrapper>
       </View>
-      {isVisibleLocationView ? 
-        <ModalView>
-          {renderModalView()}
-        </ModalView> : null }
+      {isVisibleLocationView ? (
+        <ModalView>{renderModalView()}</ModalView>
+      ) : null}
     </ImageBackground>
   );
 };
@@ -117,14 +139,13 @@ const styles = StyleSheet.create({
   },
   contentSpace: {
     marginTop: Spacing.small4,
-    marginBottom: Spacing.xxSmall
+    marginBottom: Spacing.xxSmall,
   },
   doThisLater: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium3,
-    color: Color.arcticLime
+    color: Color.arcticLime,
   },
- 
 });
 
 export default LoginSuccess;
