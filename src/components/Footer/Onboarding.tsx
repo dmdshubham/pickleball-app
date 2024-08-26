@@ -12,6 +12,7 @@ interface OnboardingFooterProps {
     nextTitle?: string,
     backButtonWidth?: string
     nextButtonWidth?: string
+    role?: ButtonRole
 }
 
 const OnboardingFooter = ({
@@ -20,7 +21,9 @@ const OnboardingFooter = ({
   backButtonWidth,
   nextButtonWidth,
   backTitle = Buttons.BACK,
-  nextTitle = Buttons.NEXT }: OnboardingFooterProps) => {
+  nextTitle = Buttons.NEXT,
+  role 
+}: OnboardingFooterProps) => {
   return (
     <View style={styles.btnLogin}>
       <Button
@@ -35,7 +38,7 @@ const OnboardingFooter = ({
         width={nextButtonWidth? nextButtonWidth: Percentages.percent45}
         color={Color.chineseBlack}
         title={nextTitle}
-        role={ButtonRole.primary}
+        role={role? role : ButtonRole.primary}
         onPress={onNextPress}
       />
     </View>

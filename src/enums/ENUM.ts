@@ -1,6 +1,6 @@
 export const ProgressModes = Object.freeze({
   STEPPER: 'STEPPER',
-  PROGRESSBAR: 'PROGRESSBAR'
+  PROGRESSBAR: 'PROGRESSBAR',
 });
 
 export const PasswordStrength = Object.freeze({
@@ -20,7 +20,7 @@ export const MapType = Object.freeze({
 
 export const SliderValues = {
   MIN: 10,
-  MAX: 120
+  MAX: 120,
 };
 
 export const LocationDeltas = {
@@ -34,13 +34,13 @@ export const ToggleButtons = Object.freeze({
 });
 
 export const Days = [
-  {day: 'Monday', availableTimes: [] },
-  {day: 'Tuesday', availableTimes: [] },
-  {day: 'Wednesday', availableTimes: [] },
-  {day: 'Thursday', availableTimes: [] },
-  {day: 'Friday', availableTimes: [] },
-  {day: 'Saturday', availableTimes: [] },
-  {day: 'Sunday', availableTimes: [] },
+  { day: 'Monday', availableTimes: [] },
+  { day: 'Tuesday', availableTimes: [] },
+  { day: 'Wednesday', availableTimes: [] },
+  { day: 'Thursday', availableTimes: [] },
+  { day: 'Friday', availableTimes: [] },
+  { day: 'Saturday', availableTimes: [] },
+  { day: 'Sunday', availableTimes: [] },
 ];
 
 export enum TimeType {
@@ -56,6 +56,9 @@ export enum Times {
   PM = 'PM',
   HOUR = 'hour',
   MINUTE = 'minute',
-  SECOND = 'second'
+  SECOND = 'second',
 }
 
+export enum Status {
+  OK = 'ok',
+}

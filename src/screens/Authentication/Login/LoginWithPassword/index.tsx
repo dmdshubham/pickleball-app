@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import LoginHeader from './LoginHeader';
+import LoginFooterLink from './FooterLink';
+
 import ImageBackground from '../../../../components/ImageBackground';
-import Input from '../../../../components/TextInput';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
-import Text from '../../../../components/Text';
-import { useNavigation } from '@react-navigation/native';
 import { ButtonRole, Color } from '../../../../constants/common';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
-import { LOGIN_SUCCESS, SIGNUP_EMAIL } from '../../../../constants/screens';
-import TextWrapper from '../../../../components/TextWrapper';
+import { SIGNUP_EMAIL } from '../../../../constants/screens';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import {
   isPasswordValid,
@@ -18,57 +20,55 @@ import {
 } from '../../../../utils/authUtils';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import { styles } from './styles';
-import { Links } from '@constants/links';
-import { loginAPI, logoutAPI } from '@apis/Services/authApiService';
+import { useAuth } from '@redux/hooks/useAuth';
+import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
+import PasswordInput from '@components/PasswordInput';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginWithPassword = ({ route }) => {
+  const { login, loading, error, authData } = useAuth();
   const {
     params: { email },
   } = route;
   const navigation = useNavigation<NavigationProp>();
-  // NOTE: need to remove this static data while functionality integration
+  useAuthNavigation(authData);
+
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
 
   const loginWithPassword = async () => {
-    // TODO: this is just for testing i have added. please configure it accordingly
     const params = {
-      email,
+      email: email,
       password: passwordVal,
     };
-    const res = await loginAPI(params);
-    console.log(res);
-
-    // await logoutAPI(); // This code will remove once all logout feature  will implement
-    navigation.navigate(LOGIN_SUCCESS, { userName: res?.user_slug });
-    //Will raise new PR for password screen
+    await login(params);
   };
 
   const openPickleball = () => openPickleballWebsite();
 
-  const handleResetPassword = async () => {
+  const openSignUpScreen = async () => {
     navigation?.navigate(SIGNUP_EMAIL);
   };
 
   return (
     <ImageBackground>
-      <View style={styles.container}>
-        <Text style={globalStyles.primaryText} content={Labels.common.Log_In} />
-        <TextWrapper style={styles.contentSpace} />
-        <Text
-          style={globalStyles.subHeading}
-          content={Labels.authentication.Enter_Password_Note}
+      {loading ? (
+        <ActivityIndicatorComponent
+          size={'large'}
+          color={Color.white}
+          style={globalStyles.loadingStyle}
         />
-        <TextWrapper style={styles.spaceStyle} />
-        <Input
+      ) : null}
+      <View style={styles.container}>
+        <LoginHeader />
+        <PasswordInput
           value={passwordVal}
           onChangeText={value => setPasswordVal(value)}
           placeholder={Placeholders.ENTER_PASSWORD}
           handleOnPress={() => setToggleEye(!toggleEye)}
           iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
-          secureTextEntry={toggleEye}
+          toggleEye={toggleEye}
           label={Labels.common.Password}
         />
         <Button
@@ -83,25 +83,10 @@ const LoginWithPassword = ({ route }) => {
               : ButtonRole.default
           }
         />
-        <TextWrapper style={styles.spaceStyle} />
-        <TextWrapper style={styles.footer}>
-          <Text
-            content={Labels.authentication.Reset_Password_Note}
-            style={globalStyles.secondaryText}
-            links={[
-              {
-                text: Links.Pickleball_Url,
-                onPress: openPickleball,
-                style: { color: Color.arcticLime },
-              },
-              {
-                text: Labels.authentication.Reset_Password,
-                onPress: handleResetPassword,
-                style: { color: Color.arcticLime },
-              },
-            ]}
-          />
-        </TextWrapper>
+        <LoginFooterLink
+          openPickleball={openPickleball}
+          openSignUpScreen={openSignUpScreen}
+        />
       </View>
     </ImageBackground>
   );

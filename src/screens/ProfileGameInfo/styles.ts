@@ -29,15 +29,16 @@ export const styles = StyleSheet.create({
   },
   row: {
     flexDirection: FlexDirection.row,
-    justifyContent: 'space-between',
-    marginBottom: Spacing.medium2,
+    justifyContent: Alignment.space_between,
+    marginTop: Spacing.small4,
   },
   singleButton: {
     marginBottom: Spacing.medium1,
+    justifyContent: Alignment.space_between,
   },
   rowButtons: {
     width: '48%',
-    justifyContent: 'space-between',
+    justifyContent: Alignment.center, 
   },
   textWrapper: {
     marginTop: Spacing.medium2, 
@@ -46,5 +47,8 @@ export const styles = StyleSheet.create({
     height: 100, 
     width: Percentages.hundred, 
     backgroundColor: Color.black
+  },
+  marginTopButtons: { 
+    marginTop: Spacing.small4
   }
 });
