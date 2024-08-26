@@ -59,7 +59,7 @@ const SignupSuccess = () => {
             content={Labels.authentication.Account_Created}
             links={[
               {
-                text: Links.Pickleball_Url,
+                text: Labels.common.Pickleball_Url,
                 onPress: openPickleballWebsite,
                 style: { color: Color.arcticLime },
               },

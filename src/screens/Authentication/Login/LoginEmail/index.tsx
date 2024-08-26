@@ -3,15 +3,8 @@ import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Input from '../../../../components/TextInput';
 import Button from '../../../../components/Button';
-import globalStyles from '../../../../styles/globalStyles';
-import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import {
-  ButtonRole,
-  Color,
-  FontSizes,
-  Fonts,
-} from '../../../../constants/common';
+import { ButtonRole, Color } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
 import {
@@ -25,19 +18,18 @@ import {
   openPickleballWebsite,
 } from '../../../../utils/authUtils';
 import { styles } from './styles';
-import { Links } from '@constants/links';
+import LoginEmailHeader from './LoginEmailHeader';
+import LoginFooterLink from './FooterLoginLink';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const Login = () => {
   const navigation = useNavigation<NavigationProp>();
 
-  // NOTE: need to remove this static data while functionality integration
   const [emailVal, setEmail] = useState('');
 
   const loginWithPassword = () => {
     navigation.navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
-    //Will raise new PR for password screen
   };
   const loginWithLink = () => {
     //will raise new PR for link screen
@@ -46,29 +38,14 @@ const Login = () => {
   const openPickleball = () => openPickleballWebsite();
 
   const openSignUpScreen = () => {
-    // navigate to login screen
     navigation?.navigate(SIGNUP_EMAIL);
   };
 
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <Text style={globalStyles.primaryText} content={Labels.common.Log_In} />
-        <TextWrapper>
-          <Text
-            content={Labels.authentication.Log_In_Note}
-            links={[
-              {
-                text: Links.Pickleball_Url,
-                onPress: openPickleball,
-                style: [{ color: Color.arcticLime }],
-              },
-            ]}
-            fontFamily={Fonts.sfProRegular}
-            fontSize={FontSizes.fontMedium1}
-            color={Color.white}
-          />
-        </TextWrapper>
+        <LoginEmailHeader openPickleball={openPickleball} />
+
         <Input
           value={emailVal}
           onChangeText={value => setEmail(value)}
@@ -89,29 +66,15 @@ const Login = () => {
           title={Buttons.LOGIN_WITH_LINK}
           role={
             isEmailValid(emailVal)
-              ? ButtonRole.transparentContainerActive
+              ? ButtonRole.transparentContainerActiveGreen
               : ButtonRole.transparentContainer
           }
           color={isEmailValid(emailVal) ? Color.white : Color.dimGray}
         />
-        <TextWrapper style={styles.footer}>
-          <Text
-            content={Labels.authentication.Dont_Have_Account}
-            style={globalStyles.secondaryText}
-            links={[
-              {
-                text: Links.Pickleball_Url,
-                onPress: openPickleball,
-                style: { color: Color.arcticLime },
-              },
-              {
-                text: Labels.common.Sign_Up,
-                onPress: openSignUpScreen,
-                style: { color: Color.arcticLime },
-              },
-            ]}
-          />
-        </TextWrapper>
+        <LoginFooterLink
+          openPickleball={openPickleball}
+          openSignUpScreen={openSignUpScreen}
+        />
       </View>
     </ImageBackground>
   );

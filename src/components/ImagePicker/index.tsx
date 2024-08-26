@@ -25,8 +25,8 @@ const ImagePickerModal = ({
 }: ImagePickerProps) => {
   const setImagePath = (image: ImageOrVideo) => {
     setModalVisible(false);
-    setModalVisibleImgSaved(true);
     image?.path && setProfilePic(image.path);
+    setModalVisibleImgSaved(true);
   };
   const handleOpenCamera = () => {
     ImagePicker.openCamera({

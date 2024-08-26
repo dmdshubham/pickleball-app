@@ -7,6 +7,7 @@ import {
   FontSizes,
   Fonts,
   Percentages,
+  Position,
   Spacing,
 } from '../constants/common';
 import { isAndroid } from '../constants/platform';
@@ -155,6 +156,18 @@ const globalStyles = StyleSheet.create({
   },
   marginBottom40: {
     marginBottom: Spacing.xxLarge3,
+  },
+  loadingStyle: {
+    flex: 1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    position: Position.absolute,
+    top: Spacing.xxSmall,
+    bottom: Spacing.xxSmall,
+    left: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    zIndex: 1000,
   },
 });
 
