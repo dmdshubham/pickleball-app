@@ -26,6 +26,7 @@ import {
 import ModalView from '../../../components/ModalView';
 import LocationModal from '../../../components/LocationModal';
 import { Links } from '@constants/links';
+import { Affirmatives } from '@enums/ENUM';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -37,7 +38,7 @@ const LoginSuccess = ({ route }) => {
 
   const setMyProfile = async () => {
     const isLocationPermission = await requestPermission();
-    if (isLocationPermission === 'no') {
+    if (isLocationPermission === Affirmatives.NO) {
       navigateToStep1();
     } else if (!isLocationPermission) {
       setVisibleLocationView(true);
