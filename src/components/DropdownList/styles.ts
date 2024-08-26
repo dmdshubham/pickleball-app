@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     borderRadius: Spacing.small2,
   },
   selectedText: {
-    fontSize: FontSizes.fontMedium1,
+    fontSize: FontSizes.fontLarge2,
     color: Color.white,
     fontFamily: Fonts.workSansMedium
   },

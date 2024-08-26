@@ -7,11 +7,10 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import BottomView from '@components/BottomView';
 import { styles } from './styles';
 import { Labels } from '@constants/labels';
-import Geolocation from '@react-native-community/geolocation';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomMap from '@components/CustomMap';
 import CourtsData  from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
-import { LocationDeltas, SliderValues } from '@enums/ENUM';
+import { SliderValues } from '@enums/ENUM';
 import { PROFILE_FAV_COURTS } from '@constants/screens';
 import { useNavigation } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
@@ -62,12 +61,12 @@ const ProfileSetLocation = () => {
         <View style={styles.bottomTexts}>
           <Text
             content={Labels.onboarding.Step_Six_Set_Radius}
-            fontFamily={Fonts.workSansBlack}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
           />
           <Text
             content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
-            fontFamily={Fonts.workSansRegular}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
           />
         </View>
