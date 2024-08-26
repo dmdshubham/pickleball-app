@@ -16,6 +16,7 @@ import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
 import { styles } from './styles';
 import { Links } from '@constants/links';
+import { useSelector } from 'react-redux';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -23,7 +24,7 @@ const LoginSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
   const navigation = useNavigation<NavigationProp>();
   const userName = 'Camilia'; // temprary username 
- 
+
   const setMyProfile = async() => {
     const isLocationPermission = await requestPermission();
     if(!isLocationPermission) {

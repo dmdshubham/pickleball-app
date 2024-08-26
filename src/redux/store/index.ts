@@ -1,17 +1,17 @@
 import { configureStore } from '@reduxjs/toolkit';
-import courtsSlice  from '../reducers/courtsSlice';
 import Reactotron from '../../../ReactotronConfig';
+import rootReducer from '@redux/reducers';
 
 const store = configureStore({
   reducer: {
-    courts: courtsSlice,
+    reducer: rootReducer,
   },
-  enhancers: (getDefaultEnhancers) => {
+  enhancers: getDefaultEnhancers => {
     return __DEV__
       ? getDefaultEnhancers().concat(Reactotron.createEnhancer())
       : getDefaultEnhancers();
   },
-  devTools: true
+  devTools: true,
 });
 
 export default store;
