@@ -1,21 +1,18 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import LoginHeader from './LoginHeader';
+import LoginFooterLink from './FooterLink';
+
 import ImageBackground from '../../../../components/ImageBackground';
-import Input from '../../../../components/TextInput';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
-import Text from '../../../../components/Text';
-import { useNavigation } from '@react-navigation/native';
-import {
-  ButtonRole,
-  Color,
-  FontSizes,
-  Fonts,
-} from '../../../../constants/common';
-import { StackNavigationProp } from '@react-navigation/stack';
+import { ButtonRole, Color } from '../../../../constants/common';
 import { RootStackParamList } from '../../../../types/navigationTypes';
-import { LOGIN_SUCCESS, SIGNUP_EMAIL } from '../../../../constants/screens';
-import TextWrapper from '../../../../components/TextWrapper';
+import { SIGNUP_EMAIL } from '../../../../constants/screens';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import {
   isPasswordValid,
@@ -23,10 +20,9 @@ import {
 } from '../../../../utils/authUtils';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import { styles } from './styles';
-import { Links } from '@constants/links';
 import { useAuth } from '@redux/hooks/useAuth';
-import { useSelector } from 'react-redux';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
+import PasswordInput from '@components/PasswordInput';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -36,11 +32,8 @@ const LoginWithPassword = ({ route }) => {
     params: { email },
   } = route;
   const navigation = useNavigation<NavigationProp>();
-  useEffect(() => {
-    if (authData?.token) {
-      navigation.navigate(LOGIN_SUCCESS, { userName: authData?.user_slug });
-    }
-  }, [authData]);
+  useAuthNavigation(authData);
+
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
 
@@ -55,7 +48,6 @@ const LoginWithPassword = ({ route }) => {
   const openPickleball = () => openPickleballWebsite();
 
   const openSignUpScreen = async () => {
-    // navigate to login screen
     navigation?.navigate(SIGNUP_EMAIL);
   };
 
@@ -69,21 +61,14 @@ const LoginWithPassword = ({ route }) => {
         />
       ) : null}
       <View style={styles.container}>
-        <Text style={globalStyles.primaryText} content={Labels.common.Log_In} />
-        <TextWrapper style={styles.contentSpace} />
-
-        <Text
-          style={globalStyles.subHeading}
-          content={Labels.authentication.Enter_Password_Note}
-        />
-        <TextWrapper style={styles.spaceStyle} />
-        <Input
+        <LoginHeader />
+        <PasswordInput
           value={passwordVal}
           onChangeText={value => setPasswordVal(value)}
           placeholder={Placeholders.ENTER_PASSWORD}
           handleOnPress={() => setToggleEye(!toggleEye)}
           iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
-          secureTextEntry={toggleEye}
+          toggleEye={toggleEye}
           label={Labels.common.Password}
         />
         <Button
@@ -98,25 +83,10 @@ const LoginWithPassword = ({ route }) => {
               : ButtonRole.default
           }
         />
-        <TextWrapper style={styles.spaceStyle} />
-        <TextWrapper style={styles.footer}>
-          <Text
-            content={Labels.authentication.Reset_Password_Note}
-            style={{ fontFamily: Fonts.sfPro, size: FontSizes.fontSmall2 }}
-            links={[
-              {
-                text: Links.Pickleball_Url,
-                onPress: openPickleball,
-                style: { color: Color.arcticLime },
-              },
-              {
-                text: Labels.authentication.Reset_Password,
-                onPress: openSignUpScreen,
-                style: { color: Color.arcticLime },
-              },
-            ]}
-          />
-        </TextWrapper>
+        <LoginFooterLink
+          openPickleball={openPickleball}
+          openSignUpScreen={openSignUpScreen}
+        />
       </View>
     </ImageBackground>
   );
