@@ -21,9 +21,9 @@ const baseViewStyle: ViewStyle = {
 };
 
 const baseTextStyle: TextStyle = {
-  fontSize: FontSizes.fontMedium1,
+  fontSize: FontSizes.fontLarge2,
   color: Color.white,
-  fontFamily: Fonts.workSansBold,
+  fontFamily: Fonts.workSansMedium,
 };
 
 const DatePicker = ({ onAgeChange }: DatePickerProps) => {

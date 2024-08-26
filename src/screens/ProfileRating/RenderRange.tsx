@@ -1,8 +1,8 @@
 import { View } from 'react-native';
-import CheckMarkButton from '@components/Button/CheckMarkButton';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
+import CheckMarkButton from '@components/Button/CheckMarkButton';
 
 const RenderRange = (label: string, range: string, note: string, onSelect: (label: string) => void, isSelect: boolean) => {
   
