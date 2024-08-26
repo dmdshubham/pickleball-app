@@ -101,6 +101,7 @@ const ProfileRating = () => {
       </ScrollView>
       <View style={[globalStyles.footer, styles.bottomSpace]}>
         <OnboardingFooter
+          role={ButtonRole.default}
           onBackPress={() => navigation.goBack()}
           onNextPress={redirectToNextScreen}
         />

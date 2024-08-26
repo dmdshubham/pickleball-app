@@ -30,10 +30,12 @@ const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   tooltipContainer: {
-    backgroundColor: Color.iris,
+    backgroundColor: Color.greyDark,
     paddingVertical: Spacing.medium2,
     paddingHorizontal: Spacing.medium4,
     borderRadius: BorderRadius.medium1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
     width: tooltipContainerWidth,
   },
   tooltipText: {
@@ -45,7 +47,7 @@ const styles = StyleSheet.create({
     borderTopWidth: BorderWidth.medium1,
     borderLeftColor: Color.transparent,
     borderRightColor: Color.transparent,
-    borderTopColor: Color.iris,
+    borderTopColor: Color.greyDark,
   },
 });
 
