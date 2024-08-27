@@ -24,7 +24,7 @@ const AuthStack = createStackNavigator();
 const AuthNavigator = () => {
   return (
     <AuthStack.Navigator
-      initialRouteName={screens.LOGIN_WELCOME}
+      initialRouteName={screens.PROFILE_FAV_COURTS}
       screenOptions={{ headerShown: false }}>
       <AuthStack.Screen name={screens.SIGNUP_EMAIL} component={SignupEmail} />
       <AuthStack.Screen name={screens.LOGIN_IN} component={Login} />
@@ -45,7 +45,7 @@ const AuthNavigator = () => {
         component={LoginWithPassword}
       />
       <AuthStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
-      <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} /> 
+      <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} />
       <AuthStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} />
       <AuthStack.Screen
         name={screens.PROFILE_GAME_INFO}

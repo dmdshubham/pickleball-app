@@ -11,7 +11,6 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { Labels, Placeholders } from '@constants/labels';
 import Text from '@components/Text';
 import { useDispatch, useSelector } from 'react-redux';
-import { setCourts } from '@redux/reducers/courtsSlice';
 import { styles } from './styles';
 import ListItem from './ListItem';
 import SearchBar from './SearchBar';
@@ -21,30 +20,30 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
 import NoCourtData from './NoCourtData';
 import { PROFILE_AVAILABILITY } from '@constants/screens';
-import CourtsData from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
 import ProgressView from '@components/ProgressView';
 import { getHeaderHeight, getFontSize, getTextOpacity } from './utils';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 
 const ProfileFavCourts = () => {
+  const { favCourtData, loading } = useFavCourtLocation();
   const dispatch = useDispatch();
-  const courts = useSelector(state => state.courts.courts);
+  // const courts = CourtsData; //useSelector(state => state.courts.courts);
   const [searchText, setSearchText] = useState('');
-  const [filteredData, setFilteredData] = useState(CourtsData);
+  const [filteredData, setFilteredData] = useState(favCourtData.data);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const navigation = useNavigation();
   const route = useRoute();
-
-  const { radius } = route.params;
-
+  // const { radius } = route.params;
+  const radius = 10;
+  // it will remove once implement court APIs
+  // useEffect(() => {
+  //   const fetchedCourts = CourtsData;
+  //   dispatch(setCourts(fetchedCourts));
+  // }, [dispatch]);
   useEffect(() => {
-    const fetchedCourts = CourtsData;
-    dispatch(setCourts(fetchedCourts));
-  }, [dispatch]);
-
-  useEffect(() => {
-    setFilteredData(courts);
-  }, [courts]);
+    setFilteredData(favCourtData.data);
+  }, [favCourtData]);
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -66,9 +65,9 @@ const ProfileFavCourts = () => {
     text => {
       setSearchText(text);
       if (text === '') {
-        setFilteredData(courts);
+        setFilteredData(filteredData);
       } else {
-        const filtered = courts.filter(
+        const filtered = filteredData.filter(
           court =>
             court.name.toLowerCase().includes(text.toLowerCase()) ||
             court.location.address.toLowerCase().includes(text.toLowerCase()),
@@ -76,7 +75,7 @@ const ProfileFavCourts = () => {
         setFilteredData(filtered);
       }
     },
-    [courts],
+    [filteredData],
   );
 
   const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;

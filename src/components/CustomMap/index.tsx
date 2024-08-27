@@ -85,23 +85,24 @@ const CustomMap = ({
             strokeWidth={BorderWidth.extraSmall}
           />
         )}
-        {courts &&
-          courts.map(court => (
-            <Marker
-              key={court.court_id}
-              coordinate={{
-                latitude: court.coordinates.latitude,
-                longitude: court.coordinates.longitude,
-              }}>
-              <Pressable
-                onPress={() => {
-                  setSelectedCourt(court);
-                  setSheetVisible(true);
+        {courts
+          ? courts.map(court => (
+              <Marker
+                key={court.court_id}
+                coordinate={{
+                  latitude: court.coordinates.latitude,
+                  longitude: court.coordinates.longitude,
                 }}>
-                {court.isFav ? <FavouriteCourtMarker /> : <PickleballCourt />}
-              </Pressable>
-            </Marker>
-          ))}
+                <Pressable
+                  onPress={() => {
+                    setSelectedCourt(court);
+                    setSheetVisible(true);
+                  }}>
+                  {court.isFav ? <FavouriteCourtMarker /> : <PickleballCourt />}
+                </Pressable>
+              </Marker>
+            ))
+          : null}
       </MapView>
       {isSheetVisible && showBottomSheet && (
         <CustomBottomSheet

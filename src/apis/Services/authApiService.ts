@@ -20,8 +20,16 @@ export const emailLookUpAPI = async (email: string) => {
 };
 
 export const signupAPI = async params => {
-  console.log('params', params);
-
   const response = await postData(API_ENDPOINTS.SIGNUP, params);
+  return response;
+};
+
+export const favCourtAPI = async params => {
+  const response = await postData(API_ENDPOINTS.FAVORITE_LOCATIONS, params);
+  return response;
+};
+
+export const getFavCourtAPI = async () => {
+  const response = await getData(API_ENDPOINTS.FAVORITE_LOCATIONS);
   return response;
 };
