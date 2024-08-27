@@ -12,7 +12,6 @@ const HeightWidth = {
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
-    padding: Spacing.large3,
     backgroundColor: Color.black,
   },
   footer: {
@@ -110,5 +109,16 @@ export const styles = StyleSheet.create({
   },
   paddingLeft50: {
     paddingLeft: Spacing.xxxLarge4
+  },
+  bottomView: {
+    backgroundColor: Color.black,
+    flexDirection: FlexDirection.row,
+    width: Percentages.hundred,
+    bottom: Spacing.xLarge2,
+    position: Position.absolute,
+    justifyContent: Alignment.center,
+  },
+  padding24: { 
+    padding: Spacing.large3
   }
 });

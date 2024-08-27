@@ -42,7 +42,7 @@ export const Placeholders = {
   ENTER_PASSWORD: 'enter password',
   CONFIRM_PASS: 'confirm password',
   ENTER_FIRST_NAME: 'enter first name',
-  ENTER_LAST_NAME: 'enter last name',
+  ENTER_LAST_NAME: 'enter surname',
   ENTER_HANDLE: 'enter handle',
   MM: 'Month',
   YYYY: '0000',

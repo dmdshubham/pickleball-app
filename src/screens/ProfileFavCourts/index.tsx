@@ -120,6 +120,7 @@ const ProfileFavCourts = () => {
         />
       </Animated.View>
       <ScrollView
+        scrollEventThrottle={16}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { y: scrollY } } }],
           { useNativeDriver: false },
@@ -144,7 +145,7 @@ const ProfileFavCourts = () => {
           )}
         </View>
       </ScrollView>
-      <ToggleButton isListView={isListView} toggleView={toggleView} />
+      {filteredData.length > 1 ? <ToggleButton isListView={isListView} toggleView={toggleView} /> : null}
       <View style={styles.footerContainer}>
         <OnboardingFooter
           onBackPress={() => {

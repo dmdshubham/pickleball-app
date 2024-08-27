@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { KeyboardAvoidingView, View } from 'react-native';
 import { AddInfoProps } from './types';
 import Input from '@components/TextInput';
 import { Labels, Placeholders } from '@constants/labels';
@@ -14,39 +14,41 @@ const AddInfo = (props: AddInfoProps) => {
     props;
 
   return (
-    <View>
-      <Input
-        value={nameVal}
-        onChangeText={value => setName(value)}
-        placeholder={Placeholders.ENTER_FIRST_NAME}
-        label={Labels.onboarding.Name}
-      />
-      <Input
-        value={surNameVal}
-        onChangeText={value => setSurname(value)}
-        placeholder={Placeholders.ENTER_LAST_NAME}
-        label={Labels.onboarding.Surname}
-      />
-      <Input
-        value={nicknameVal}
-        subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
-        onChangeText={value => setNickname(value)}
-        placeholder={Placeholders.ENTER_HANDLE}
-        label={Labels.onboarding.Nick_Name}
-        hasLink={true}
-      />
-      <Text
-        style={globalStyles.secondaryText}
-        content={Links.PBGO_App}
-        links={[
-          {
-            text: YourHandle,
-            onPress: openPGAppHandle,
-            style: { color: Color.aquaMarine1 },
-          },
-        ]}
-      />
-    </View>
+    <KeyboardAvoidingView>
+      <View>
+        <Input
+          value={nameVal}
+          onChangeText={value => setName(value)}
+          placeholder={Placeholders.ENTER_FIRST_NAME}
+          label={Labels.onboarding.Name}
+        />
+        <Input
+          value={surNameVal}
+          onChangeText={value => setSurname(value)}
+          placeholder={Placeholders.ENTER_LAST_NAME}
+          label={Labels.onboarding.Surname}
+        />
+        <Input
+          value={nicknameVal}
+          subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
+          onChangeText={value => setNickname(value)}
+          placeholder={Placeholders.ENTER_HANDLE}
+          label={Labels.onboarding.Nick_Name}
+          hasLink={true}
+        />
+        <Text
+          style={globalStyles.secondaryText}
+          content={Links.PBGO_App}
+          links={[
+            {
+              text: YourHandle,
+              onPress: openPGAppHandle,
+              style: { color: Color.aquaMarine1 },
+            },
+          ]}
+        />
+      </View>
+    </KeyboardAvoidingView>
   );
 };
 export default AddInfo;
