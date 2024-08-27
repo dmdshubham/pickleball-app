@@ -1,5 +1,6 @@
 import { Days, LocationDeltas } from "@enums/ENUM";
 import Geolocation from "@react-native-community/geolocation";
+import moment from "moment";
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -45,9 +46,17 @@ export const isWithinOpenHours = (openHours) => {
   return currentTime >= start && currentTime <= end;
 };
 
-
 export function createNumberList(num: number) {
   return new Array(num)
     .fill(0)
     .map((_, index) => (index < 10 ? `0${index}` : `${index}`));
 }
+
+export const convertTo12HourFormat = (time: string) => {
+  const [startTime, endTime] = time.split(' - ');
+
+  const startTimeFormatted = moment(startTime, 'HH:mm').format('h:mm A');
+  const endTimeFormatted = moment(endTime, 'HH:mm').format('h:mm A');
+
+  return `${startTimeFormatted} - ${endTimeFormatted}`;
+};

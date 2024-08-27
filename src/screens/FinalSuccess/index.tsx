@@ -45,7 +45,7 @@ const FinalSuccess = () => {
           <Button
             onPress={handleNewGroup}
             sideImageComponent={<PlusWhite />}
-            width={Percentages.percent45}
+            width={Percentages.percent48}
             title={Buttons.NEW_GROUP}
             role={ButtonRole.transparentContainerActive}
             color={Color.white}
@@ -54,7 +54,7 @@ const FinalSuccess = () => {
           <Button
             onPress={handleNewGame}
             sideImageComponent={<PlusBlack />}
-            width={Percentages.percent45}
+            width={Percentages.percent48}
             color={Color.chineseBlack}
             title={Buttons.NEW_GAME}
             role={ButtonRole.primary}

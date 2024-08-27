@@ -4,7 +4,6 @@ import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Percentag
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
-    padding: Spacing.large3,
     backgroundColor: Color.black,
   },
   rateYourSelfHeader: {
@@ -49,7 +48,11 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row
   },
   scrollViewContent: {
-    paddingBottom: Dimension.xxxxLarge2,
+    flex: Spacing.xSmall1,
+    padding: Spacing.large3,
+  },
+  scrollViewInnerContent: {
+    bottom: Spacing.xxLarge3,
   },
   bottomSpace: {
     bottom: Spacing.xxSmall, 
@@ -70,5 +73,8 @@ export const styles = StyleSheet.create({
   noRatingTxt: {
     color: Color.aquaMarine1,
     marginBottom: Spacing.small4
+  },
+  padding24: {
+    paddingHorizontal: Spacing.large3
   }
 });
