@@ -59,6 +59,11 @@ export enum Times {
   SECOND = 'second',
 }
 
+export const Affirmatives = Object.freeze({
+  YES: 'yes',
+  NO: 'no',
+});
+
 export enum Status {
   OK = 'ok',
 }

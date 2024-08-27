@@ -13,6 +13,7 @@ import globalStyles from '@styles/globalStyles';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { ItemProps, RenderAvailabilityItemProps } from './types';
+import { convertTo12HourFormat } from '@utils/commonUtils';
 
 const RenderAvailability = (
   item: ItemProps,
@@ -30,20 +31,20 @@ const RenderAvailability = (
       />
       {item.availableTimes.length > 0
         ? item.availableTimes.map((time: { time: string }, index: string) => (
-            <View key={index} style={styles.availabileTimeView}>
-              <Text
-                key={index}
-                content={time.time}
-                style={globalStyles.header2}
-              />
-              <TouchableOpacity
-                key={index}
-                style={styles.crossIcon}
-                onPress={() => handleRemove(item.day, index)}>
-                <CrossIcon />
-              </TouchableOpacity>
-            </View>
-          ))
+          <View key={index} style={styles.availabileTimeView}>
+            <Text
+              key={index}
+              content={convertTo12HourFormat(time.time)}
+              style={globalStyles.header2}
+            />
+            <TouchableOpacity
+              key={index}
+              style={styles.crossIcon}
+              onPress={() => handleRemove(item.day, index)}>
+              <CrossIcon />
+            </TouchableOpacity>
+          </View>
+        ))
         : null}
       <Button
         width={Percentages.hundred}

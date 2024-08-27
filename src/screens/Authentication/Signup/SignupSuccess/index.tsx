@@ -13,6 +13,7 @@ import { PERSONAL_INFO } from '../../../../constants/screens';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
 import { Links } from '@constants/links';
+import { Affirmatives } from '@enums/ENUM';
 
 const SignupSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
@@ -21,7 +22,7 @@ const SignupSuccess = () => {
 
   const setMyProfile = async() => {
     const isLocationPermission = await requestPermission();
-    if(isLocationPermission === 'no') {
+    if(isLocationPermission === Affirmatives.NO) {
       navigateToStep1();
     } else if(!isLocationPermission) {
       setVisibleLocationView(true);

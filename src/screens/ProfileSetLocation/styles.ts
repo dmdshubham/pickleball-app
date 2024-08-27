@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
     marginVertical: Spacing.xLarge2
   },
   topViewContainer: {
-    paddingHorizontal: Spacing.large3
+    paddingHorizontal: Spacing.large3,
+    marginBottom: Spacing.large3
   }
 });

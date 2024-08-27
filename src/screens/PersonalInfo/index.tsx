@@ -107,7 +107,7 @@ const PersonalInfo = () => {
         <StepHeader
           heading={header}
           subHeading={subHeader}
-          styles={globalStyles.width80}
+          styles={[globalStyles.width80, styles.marginVert]}
         />
         {RenderProfileInfoSteps()}
       </View>

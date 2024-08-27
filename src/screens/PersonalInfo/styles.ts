@@ -120,5 +120,8 @@ export const styles = StyleSheet.create({
   },
   padding24: { 
     padding: Spacing.large3
+  },
+  marginVert: {
+    marginVertical: Spacing.large3
   }
 });
