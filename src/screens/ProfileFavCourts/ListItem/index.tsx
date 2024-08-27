@@ -8,6 +8,7 @@ import { toggleFavourite } from '@redux/reducers/courtsSlice';
 import { useDispatch } from 'react-redux';
 import { isWithinOpenHours } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
+import globalStyles from '@styles/globalStyles';
 
 interface ListItemProps {
   item: Court;
@@ -51,9 +52,7 @@ const ListItem = ({ item }: ListItemProps) => {
       />
       <Text
         content={item.paymentType}
-        color={Color.white}
-        fontSize={FontSizes.fontSmall2}
-        fontFamily={Fonts.sfProRegular}
+        style={globalStyles.secondaryText}
       />
     </Card>
   );
