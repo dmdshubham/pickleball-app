@@ -116,9 +116,7 @@ const PersonalInfo = () => {
           style={styles.bottomView}>
           <Button
             width={Percentages.percent45}
-            title={
-              step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK
-            }
+            title={Buttons.BACK}
             role={ButtonRole.transparentContainerYellow}
             color={Color.white}
             onPress={handleBackPress}
