@@ -1,6 +1,7 @@
 import { handleError } from '@apis/Utils/utils';
 import { AxiosResponse } from 'axios';
 import client from './axiosConfig';
+import API_ENDPOINTS from './apiEndpoints';
 
 type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 
@@ -8,7 +9,7 @@ const handleRequest = async (request: RequestFunction, url: string, params?: any
   try {
     let response = {};
 
-    if(url === 'v1/users/upload-profile-image') {
+    if(url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE) {
       response = await request(url, params,
         {
           headers: {
