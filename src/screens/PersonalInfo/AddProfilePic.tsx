@@ -8,6 +8,7 @@ import { ResizeMode, Color } from '@constants/common';
 import { useProfilePic } from '@redux/hooks/useProfilePic';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import globalStyles from '@styles/globalStyles';
+import { profilePicUtil } from '@utils/commonUtils';
 
 const AddProfilePic = (props: AddProfilePicProps) => {
   const {
@@ -32,13 +33,8 @@ const AddProfilePic = (props: AddProfilePicProps) => {
   const { loading, profilePicData, updateProfilePic } = useProfilePic();
 
   const hitUpdateProfileImageApi = async (path) => {
-    const uploadImgParams = new FormData();
-    uploadImgParams.append('file', {
-      uri: path.replace('file://', ''),
-      type: 'image/jpeg',
-      name: 'image.jpg',
-    });
-    await updateProfilePic(uploadImgParams);
+    const params = profilePicUtil(path);
+    await updateProfilePic(params);
   };
 
   return (

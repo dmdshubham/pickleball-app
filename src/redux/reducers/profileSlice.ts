@@ -1,10 +1,11 @@
 import { UpdateProfileImageEndpointParams } from '@apis/Types';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { updateProfileImageApi } from '@apis/Services/profileApiService';
+import { SliceNames } from '@constants/common';
 
 // Async thunk for handling user login
 export const userProfilePic = createAsyncThunk(
-  'profileImage/userProfilePic',
+  `${SliceNames.profileImage}/userProfilePic`,
   async (params: UpdateProfileImageEndpointParams) => {
     const response = await updateProfileImageApi(params);
     return response; // Adjust according to your API response structure
@@ -12,7 +13,7 @@ export const userProfilePic = createAsyncThunk(
 );
 
 const profileSlice = createSlice({
-  name: 'profileImage',
+  name: SliceNames.profileImage,
   initialState: {
     profilePicData: null,
     loading: false,

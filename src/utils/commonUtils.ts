@@ -60,3 +60,13 @@ export const convertTo12HourFormat = (time: string) => {
 
   return `${startTimeFormatted} - ${endTimeFormatted}`;
 };
+
+export const profilePicUtil = (path) =>{
+  const uploadImgParams = new FormData();
+  uploadImgParams.append('file', {
+    uri: path.replace('file://', ''),
+    type: 'image/jpeg',
+    name: 'image.jpg',
+  });
+  return uploadImgParams;
+}
