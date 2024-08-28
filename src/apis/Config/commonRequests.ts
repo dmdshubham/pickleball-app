@@ -5,7 +5,11 @@ import API_ENDPOINTS from './apiEndpoints';
 
 type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 
-const handleRequest = async (request: RequestFunction, url: string, params?: any): Promise<AxiosResponse> => {
+const handleRequest = async (
+  request: RequestFunction,
+  url: string,
+  params?: any,
+): Promise<AxiosResponse> => {
   try {
     let response = {};
 

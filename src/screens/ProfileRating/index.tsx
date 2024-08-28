@@ -162,7 +162,7 @@ const ProfileRating = () => {
             />
             <TouchableOpacity
               onPress={() => setIsRatingInfoVisible(!isRatingInfoVisible)}>
-              {isRatingInfoVisible ? <ArrowDown /> : <ArrowUp />}
+              {isRatingInfoVisible ? <ArrowUp /> : <ArrowDown />}
             </TouchableOpacity>
           </View>
           {isRatingInfoVisible
@@ -182,6 +182,7 @@ const ProfileRating = () => {
         onBackPress={() => navigation.goBack()}
         onNextPress={redirectToNextScreen}
         style={styles.footer}
+        role={ButtonRole.default}
       />
     </SafeAreaView>
   );

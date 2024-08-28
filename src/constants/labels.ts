@@ -42,7 +42,7 @@ export const Placeholders = {
   ENTER_PASSWORD: 'enter password',
   CONFIRM_PASS: 'confirm password',
   ENTER_FIRST_NAME: 'enter first name',
-  ENTER_LAST_NAME: 'enter last name',
+  ENTER_LAST_NAME: 'enter surname',
   ENTER_HANDLE: 'enter handle',
   MM: 'Month',
   YYYY: '0000',
@@ -56,8 +56,8 @@ export const Placeholders = {
 export const Labels = {
   common: {
     Email: 'Email',
-    Account_Exist: 'Already have a Pickleball.com account? Log In',
-    Log_In: 'Log In',
+    Account_Exist: 'Already have a Pickleball.com account? Log in',
+    Log_In: 'Log in',
     Sign_Up: 'Sign up',
     Pickleball_Url: 'Pickleball.com',
     Password: 'Password',

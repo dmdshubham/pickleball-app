@@ -8,6 +8,7 @@ import PasswordStrengthMeter from '../components/PasswordStrengthMeter';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import SignupPasswordHeader from './SignupPasswordHeader';
 import FooterSignupLink from './FooterSignupLink';
+import PasswordInput from '@components/PasswordInput';
 
 import { useNavigation } from '@react-navigation/native';
 import { RootStackParamList } from '../../../../types/navigationTypes';
@@ -19,7 +20,6 @@ import { ButtonRole, Color } from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { useSignupNavigation } from '@redux/hooks/useSignupNavigation';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
-import PasswordInput from '@components/PasswordInput';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 

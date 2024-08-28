@@ -4,6 +4,7 @@ const API_ENDPOINTS = {
   LOGOUT: 'v1/users/sso/logout',
   SIGNUP: 'v1/users/sso/register',
   UPLOAD_PROFILE_IMAGE: 'v1/users/upload-profile-image',
+  FAVORITE_LOCATIONS: 'v1/users/favorite-locations',
 };
 
 export default API_ENDPOINTS;

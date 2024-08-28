@@ -2,8 +2,6 @@ import React, { useEffect, useState } from 'react';
 import MapView, { Marker, Circle } from 'react-native-maps';
 import {
   UserCurrectLocation,
-  PickleballCourt,
-  FavouriteCourtMarker,
   FavouriteSelected,
   FavouriteUnselected,
   PlaceMarker,
@@ -13,9 +11,10 @@ import { Court, CustomMapProps } from '../../types/common';
 import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
 import { styles } from './styles';
 import { calculateRadiusInMeter, isWithinOpenHours } from '@utils/commonUtils';
-import { Pressable, View } from 'react-native';
+import { FlatList, Pressable, View } from 'react-native';
 import Text from '@components/Text';
 import CustomBottomSheet from '@components/CustomBottomSheet';
+import RenderMarker from './RenderMarker';
 
 const CustomMap = ({
   location,
@@ -85,23 +84,13 @@ const CustomMap = ({
             strokeWidth={BorderWidth.extraSmall}
           />
         )}
-        {courts &&
-          courts.map(court => (
-            <Marker
-              key={court.court_id}
-              coordinate={{
-                latitude: court.coordinates.latitude,
-                longitude: court.coordinates.longitude,
-              }}>
-              <Pressable
-                onPress={() => {
-                  setSelectedCourt(court);
-                  setSheetVisible(true);
-                }}>
-                {court.isFav ? <FavouriteCourtMarker /> : <PickleballCourt />}
-              </Pressable>
-            </Marker>
-          ))}
+        {courts ? (
+          <RenderMarker
+            courts={courts}
+            setSelectedCourt={setSelectedCourt}
+            setSheetVisible={setSheetVisible}
+          />
+        ) : null}
       </MapView>
       {isSheetVisible && showBottomSheet && (
         <CustomBottomSheet

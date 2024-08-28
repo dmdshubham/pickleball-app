@@ -1,10 +1,11 @@
 import { loginAPI } from '@apis/Services/authApiService';
 import { LoginEndpointParams } from '@apis/Types';
+import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 // Async thunk for handling user login
 export const loginUser = createAsyncThunk(
-  'auth/loginUser',
+  `${SliceNames.auth}/loginUser`,
   async (params: LoginEndpointParams) => {
     const response = await loginAPI(params);
     return response; // Adjust according to your API response structure
@@ -12,7 +13,7 @@ export const loginUser = createAsyncThunk(
 );
 
 const authSlice = createSlice({
-  name: 'auth',
+  name: SliceNames.auth,
   initialState: {
     authData: null,
     loading: false,

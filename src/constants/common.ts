@@ -324,12 +324,12 @@ export enum Percentages {
   percent40 = '40%',
   percent10 = '10%',
   percent50 = '50%',
-  percent110= '110%'
+  percent110 = '110%',
 }
 
 export enum Keys {
   LOCATION_PERMISSION = 'locationPermission',
-  TOKEN = 'token'
+  TOKEN = 'token',
 }
 
 export enum Length {
@@ -361,3 +361,12 @@ export enum StepsUI {
   birthday = 'birthday',
 }
 export const YourHandle = 'yourhandle'; // Temporary handle
+
+export enum SliceNames {
+  auth = 'auth',
+  courts = 'courts',
+  favCourt = 'favCourt',
+  getFavCourt = 'getFavCourt',
+  signup = 'signup',
+  validEmail = 'validEmail',
+}

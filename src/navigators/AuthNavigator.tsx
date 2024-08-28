@@ -10,7 +10,6 @@ import ProfileSetLocation from '../screens/ProfileSetLocation';
 import ProfileFavCourts from '../screens/ProfileFavCourts';
 import AppNavigator from './AppNavigator';
 import FinalSuccess from '@screens/FinalSuccess';
-import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
 import PersonalInfo from '@screens/PersonalInfo';
@@ -45,7 +44,7 @@ const AuthNavigator = () => {
         component={LoginWithPassword}
       />
       <AuthStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
-      <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} /> 
+      <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} />
       <AuthStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} />
       <AuthStack.Screen
         name={screens.PROFILE_GAME_INFO}

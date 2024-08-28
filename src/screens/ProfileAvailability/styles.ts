@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     color: Color.white,
     paddingBottom: isiOS ? 5 : 0,
     fontFamily: Fonts.workSansMedium,
-    fontSize: Spacing.large3
+    fontSize: Spacing.large2
   },
 
   btnLogin: {

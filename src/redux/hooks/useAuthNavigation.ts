@@ -5,7 +5,6 @@ import { LOGIN_SUCCESS } from '@constants/screens';
 import { RootStackParamList } from '@types/navigationTypes';
 import { Keys } from '@constants/common';
 import { storeData } from '@utils/authUtils';
- 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
  
 export const useAuthNavigation = (authData: any) => {
