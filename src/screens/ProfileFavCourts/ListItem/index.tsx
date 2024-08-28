@@ -6,9 +6,6 @@ import { TouchableOpacity, View } from 'react-native';
 import { styles } from '../styles';
 import { isWithinOpenHours } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
-import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
-import { useEffect } from 'react';
-
 interface ListItemProps {
   item: Court;
   handleToggleFavourite: (id: string) => void;

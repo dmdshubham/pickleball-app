@@ -1,28 +1,23 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
-import {
-  View,
-  FlatList,
-  SafeAreaView,
-  Animated,
-  ScrollView,
-} from 'react-native';
+import { View, SafeAreaView, Animated, ScrollView } from 'react-native';
 import { Color, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Labels, Placeholders } from '@constants/labels';
 import Text from '@components/Text';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { styles } from './styles';
-import ListItem from './ListItem';
-import SearchBar from './SearchBar';
 import CustomMap from '@components/CustomMap';
 import ToggleButton from '@components/Button/ToggleButton';
-import { useNavigation, useRoute } from '@react-navigation/native';
-import { getCurrentPosition } from '@utils/commonUtils';
+import { useNavigation } from '@react-navigation/native';
 import NoCourtData from './NoCourtData';
 import { PROFILE_AVAILABILITY } from '@constants/screens';
 import ProgressView from '@components/ProgressView';
 import { getHeaderHeight, getFontSize, getTextOpacity } from './utils';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import RenderCourtData from './RenderCourtData';
+import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
+import { useFetchLocation } from './hooks/useFetchLocation';
+import AnimatedView from './AnimatedView';
 
 const ProfileFavCourts = ({ route }) => {
   const { favCourtData, loading, toggleFavourite } = useFavCourtLocation();
@@ -45,18 +40,7 @@ const ProfileFavCourts = ({ route }) => {
   useEffect(() => {
     setFilteredData(favCourtData.data);
   }, [favCourtData.data]);
-
-  useEffect(() => {
-    const fetchLocation = async () => {
-      try {
-        const position = await getCurrentPosition();
-        setLocation(position);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    fetchLocation();
-  }, []);
+  useFetchLocation({ setLocation });
 
   const handleNavigation = () => {
     toggleFavourite(favCourtIds);
@@ -67,22 +51,11 @@ const ProfileFavCourts = ({ route }) => {
     setIsListView(prevState => !prevState);
   }, []);
 
-  const handleSearch = useCallback(
-    text => {
-      setSearchText(text);
-      if (text === '') {
-        setFilteredData(filteredData);
-      } else {
-        const filtered = filteredData.filter(
-          court =>
-            court.name.toLowerCase().includes(text.toLowerCase()) ||
-            court.location.address.toLowerCase().includes(text.toLowerCase()),
-        );
-        setFilteredData(filtered);
-      }
-    },
-    [filteredData],
-  );
+  const handleSearch = useHandleSearchCourt({
+    filteredData,
+    setSearchText,
+    setFilteredData,
+  });
 
   const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;
   const handleToggleFavourite = (id: string) => {
@@ -99,38 +72,11 @@ const ProfileFavCourts = ({ route }) => {
       <View style={styles.topViewContainer}>
         <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
       </View>
-      <Animated.View
-        style={[{ height: getHeaderHeight(scrollY) }, styles.animatedView]}>
-        <Animated.Text
-          style={[styles.animatedHeading, { fontSize: getFontSize(scrollY) }]}>
-          {Labels.onboarding.Step_Seven_Heading}
-        </Animated.Text>
-        <Animated.Text
-          style={[
-            styles.animatedSubHeading,
-            { opacity: getTextOpacity(scrollY) },
-          ]}>
-          {Labels.onboarding.Step_Seven_Subeading}
-        </Animated.Text>
-        <SearchBar
-          searchText={searchText}
-          handleSearch={handleSearch}
-          placeHolder={Placeholders.SEARCH_COURT}
-        />
-        <Text
-          content={Labels.onboarding.Cant_Find_Court}
-          links={[
-            {
-              text: Labels.onboarding.Add_Court,
-              onPress: () => {},
-              style: { color: Color.arcticLime },
-            },
-          ]}
-          fontFamily={Fonts.sfProRegular}
-          fontSize={FontSizes.fontMedium1}
-          style={styles.textBottomSpace}
-        />
-      </Animated.View>
+      <AnimatedView
+        scrollY={scrollY}
+        searchText={searchText}
+        handleSearch={handleSearch}
+      />
       <ScrollView
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { y: scrollY } } }],
@@ -140,16 +86,10 @@ const ProfileFavCourts = ({ route }) => {
           {isListView ? (
             <View style={styles.viewPadding}>
               {filteredData.length === 0 && <NoCourtData />}
-              <FlatList
-                data={filteredData}
-                keyExtractor={item => item.court_id.toString()}
-                renderItem={({ item }) => (
-                  <ListItem
-                    item={item}
-                    handleToggleFavourite={handleToggleFavourite}
-                    favCourtIds={favCourtIds}
-                  />
-                )}
+              <RenderCourtData
+                filteredData={filteredData}
+                handleToggleFavourite={handleToggleFavourite}
+                favCourtIds={favCourtIds}
               />
             </View>
           ) : (
