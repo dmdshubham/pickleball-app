@@ -29,8 +29,6 @@ const favCourtLocationSlice = createSlice({
       })
       .addCase(favCourtLocation.fulfilled, (state, action) => {
         state.loading = false;
-        console.log('action', action);
-
         state.data = { favCourtUpdate: true };
       })
       .addCase(favCourtLocation.rejected, (state, action) => {
