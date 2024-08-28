@@ -1,4 +1,4 @@
-import { Color, Dimension, FlexDirection, FontSizes, Percentages, Spacing } from '@constants/common';
+import { BorderWidth, Color, Dimension, FlexDirection, FontSizes, Percentages, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -39,7 +39,8 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.large3
   },
   animatedView:{  
-    marginLeft: Spacing.large3 
+    marginLeft: Spacing.large3,
+    marginBottom: Spacing.large2
   },
   animatedHeading: {
     fontSize: FontSizes.fontLarge6, 
@@ -49,5 +50,9 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1, 
     color: Color.white,
     marginVertical: Spacing.medium1
+  },
+  favItemBorder: {
+    borderColor: Color.arcticLime,
+    borderWidth: BorderWidth.small1
   }
 });
