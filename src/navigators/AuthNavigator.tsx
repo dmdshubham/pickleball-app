@@ -10,7 +10,6 @@ import ProfileSetLocation from '../screens/ProfileSetLocation';
 import ProfileFavCourts from '../screens/ProfileFavCourts';
 import AppNavigator from './AppNavigator';
 import FinalSuccess from '@screens/FinalSuccess';
-import ProfileRating from '@screens/ProfileRating';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
 import PersonalInfo from '@screens/PersonalInfo';
@@ -24,7 +23,7 @@ const AuthStack = createStackNavigator();
 const AuthNavigator = () => {
   return (
     <AuthStack.Navigator
-      initialRouteName={screens.PROFILE_FAV_COURTS}
+      initialRouteName={screens.LOGIN_WELCOME}
       screenOptions={{ headerShown: false }}>
       <AuthStack.Screen name={screens.SIGNUP_EMAIL} component={SignupEmail} />
       <AuthStack.Screen name={screens.LOGIN_IN} component={Login} />
