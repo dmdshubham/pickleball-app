@@ -59,7 +59,6 @@ const RenderSelectTime = ({ handleBackPress, saveAvailableTime }: RenderSelectTi
                 value={startTimeValue}
                 wheelProps={wheelProps}
                 textStyle={styles.textStyle}
-
                 onChange={(newValue) => setStartTimeValue(newValue)}
               />
             </View>
@@ -70,7 +69,6 @@ const RenderSelectTime = ({ handleBackPress, saveAvailableTime }: RenderSelectTi
                 value={endTimeValue}
                 wheelProps={wheelProps}
                 textStyle={styles.textStyle}
-
                 onChange={(newValue) => setEndTimeValue(newValue)}
               />
             </View>

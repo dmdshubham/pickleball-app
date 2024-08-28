@@ -51,4 +51,15 @@ export const styles = StyleSheet.create({
   tooltipWrapper: {
     position: Position.absolute,
   },
+  tooltipContent: {
+    backgroundColor: Color.greyDark,
+    borderColor: Color.white,
+    borderWidth: BorderWidth.small1,
+    borderRadius: BorderRadius.small4,
+  },
+  tooltipArrow: {
+    borderTopColor: Color.white,
+    borderLeftColor: Color.transparent,
+    borderRightColor: Color.transparent,
+  }
 });
