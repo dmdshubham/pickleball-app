@@ -182,6 +182,7 @@ const ProfileRating = () => {
         onBackPress={() => navigation.goBack()}
         onNextPress={redirectToNextScreen}
         style={styles.footer}
+        role={ButtonRole.default}
       />
     </SafeAreaView>
   );
