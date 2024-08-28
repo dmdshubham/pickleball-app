@@ -4,7 +4,11 @@ import client from './axiosConfig';
 
 type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 
-const handleRequest = async (request: RequestFunction, url: string, params?: any): Promise<AxiosResponse> => {
+const handleRequest = async (
+  request: RequestFunction,
+  url: string,
+  params?: any,
+): Promise<AxiosResponse> => {
   try {
     const response = await request(url, params);
     return response.data;

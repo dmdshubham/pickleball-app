@@ -7,7 +7,6 @@ export const useAuth = () => {
   const { loading, error, authData } = useSelector(
     state => state.reducer.login,
   );
-
   const login = (params: LoginEndpointParams) => {
     dispatch(loginUser(params));
   };

@@ -1,8 +1,9 @@
 import { emailLookUpAPI } from '@apis/Services/authApiService';
+import { SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 export const validateEmail = createAsyncThunk(
-  'validEmail/validateEmail',
+  `${SliceNames.validEmail}/validateEmail`,
   async (email: string) => {
     const response = await emailLookUpAPI(email);
     return response;
@@ -10,7 +11,7 @@ export const validateEmail = createAsyncThunk(
 );
 
 const validEmailSlice = createSlice({
-  name: 'validEmail',
+  name: SliceNames.validEmail,
   initialState: {
     data: null,
     loading: false,
