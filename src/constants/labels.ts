@@ -56,8 +56,8 @@ export const Placeholders = {
 export const Labels = {
   common: {
     Email: 'Email',
-    Account_Exist: 'Already have a Pickleball.com account? Log In',
-    Log_In: 'Log In',
+    Account_Exist: 'Already have a Pickleball.com account? Log in',
+    Log_In: 'Log in',
     Sign_Up: 'Sign up',
     Pickleball_Url: 'Pickleball.com',
     Password: 'Password',

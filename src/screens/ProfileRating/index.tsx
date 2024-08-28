@@ -162,7 +162,7 @@ const ProfileRating = () => {
             />
             <TouchableOpacity
               onPress={() => setIsRatingInfoVisible(!isRatingInfoVisible)}>
-              {isRatingInfoVisible ? <ArrowDown /> : <ArrowUp />}
+              {isRatingInfoVisible ? <ArrowUp /> : <ArrowDown />}
             </TouchableOpacity>
           </View>
           {isRatingInfoVisible
