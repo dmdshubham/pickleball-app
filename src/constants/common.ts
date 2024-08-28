@@ -361,3 +361,12 @@ export enum StepsUI {
   birthday = 'birthday',
 }
 export const YourHandle = 'yourhandle'; // Temporary handle
+
+export enum SliceNames {
+  auth = 'auth',
+  courts = 'courts',
+  favCourt = 'favCourt',
+  getFavCourt = 'getFavCourt',
+  signup = 'signup',
+  validEmail = 'validEmail',
+}

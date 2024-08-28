@@ -1,9 +1,10 @@
 import { getFavCourtAPI } from '@apis/Services/authApiService';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import CourtsData from '../../data/courtsData.json';
+import { SliceNames } from '@constants/common';
 
 export const getFavCourtLocation = createAsyncThunk(
-  'getFavCourt/getFavCourtLocation',
+  `${SliceNames.getFavCourt}/getFavCourtLocation`,
   async () => {
     const response = await getFavCourtAPI();
     return response;
@@ -11,7 +12,7 @@ export const getFavCourtLocation = createAsyncThunk(
 );
 
 const getFavCourtLocationSlice = createSlice({
-  name: 'getFavCourt',
+  name: SliceNames.getFavCourt,
   initialState: {
     data: CourtsData,
     loading: false,
