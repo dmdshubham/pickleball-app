@@ -9,7 +9,7 @@ import { styles } from './styles';
 import { Labels } from '@constants/labels';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomMap from '@components/CustomMap';
-import CourtsData  from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
+import CourtsData from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
 import { SliderValues } from '@enums/ENUM';
 import { PROFILE_FAV_COURTS } from '@constants/screens';
 import { useNavigation } from '@react-navigation/native';
@@ -79,8 +79,12 @@ const ProfileSetLocation = () => {
       </BottomView>
 
       <OnboardingFooter
-        onBackPress={() => { navigation.goBack()}}
-        onNextPress={() => { navigation.navigate(PROFILE_FAV_COURTS, { radius: sliderValue });}}
+        onBackPress={() => {
+          navigation.goBack();
+        }}
+        onNextPress={() => {
+          navigation.navigate(PROFILE_FAV_COURTS, { radius: sliderValue });
+        }}
       />
     </View>
   );

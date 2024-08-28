@@ -24,26 +24,27 @@ import ProgressView from '@components/ProgressView';
 import { getHeaderHeight, getFontSize, getTextOpacity } from './utils';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 
-const ProfileFavCourts = () => {
-  const { favCourtData, loading } = useFavCourtLocation();
+const ProfileFavCourts = ({ route }) => {
+  const { favCourtData, loading, toggleFavourite } = useFavCourtLocation();
+
+  const [favCourtIds, setFavCourtIds] = useState([]);
   const dispatch = useDispatch();
-  // const courts = CourtsData; //useSelector(state => state.courts.courts);
   const [searchText, setSearchText] = useState('');
-  const [filteredData, setFilteredData] = useState(favCourtData.data);
+  const [filteredData, setFilteredData] = useState([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const navigation = useNavigation();
-  const route = useRoute();
-  // const { radius } = route.params;
-  const radius = 10;
+  const { radius } = route.params;
+
   // it will remove once implement court APIs
   // useEffect(() => {
   //   const fetchedCourts = CourtsData;
   //   dispatch(setCourts(fetchedCourts));
   // }, [dispatch]);
+
   useEffect(() => {
     setFilteredData(favCourtData.data);
-  }, [favCourtData]);
+  }, [favCourtData.data]);
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -56,6 +57,11 @@ const ProfileFavCourts = () => {
     };
     fetchLocation();
   }, []);
+
+  const handleNavigation = () => {
+    toggleFavourite(favCourtIds);
+    navigation.navigate(PROFILE_AVAILABILITY);
+  };
 
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
@@ -79,6 +85,13 @@ const ProfileFavCourts = () => {
   );
 
   const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;
+  const handleToggleFavourite = (id: string) => {
+    if (favCourtIds.includes(id)) {
+      setFavCourtIds(favCourtIds.filter(item => item !== id));
+    } else {
+      setFavCourtIds([...favCourtIds, id]);
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -130,7 +143,13 @@ const ProfileFavCourts = () => {
               <FlatList
                 data={filteredData}
                 keyExtractor={item => item.court_id.toString()}
-                renderItem={({ item }) => <ListItem item={item} />}
+                renderItem={({ item }) => (
+                  <ListItem
+                    item={item}
+                    handleToggleFavourite={handleToggleFavourite}
+                    favCourtIds={favCourtIds}
+                  />
+                )}
               />
             </View>
           ) : (
@@ -149,9 +168,7 @@ const ProfileFavCourts = () => {
           onBackPress={() => {
             navigation.goBack();
           }}
-          onNextPress={() => {
-            navigation.navigate(PROFILE_AVAILABILITY);
-          }}
+          onNextPress={handleNavigation}
         />
       </View>
     </View>

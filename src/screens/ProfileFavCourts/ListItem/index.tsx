@@ -7,16 +7,19 @@ import { styles } from '../styles';
 import { isWithinOpenHours } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useEffect } from 'react';
 
 interface ListItemProps {
   item: Court;
+  handleToggleFavourite: (id: string) => void;
+  favCourtIds: Object;
 }
 
-const ListItem = ({ item }: ListItemProps) => {
-  const { toggleFavourite } = useFavCourtLocation();
-  const handleToggleFavourite = () => {
-    toggleFavourite([item.court_id]);
-  };
+const ListItem = ({
+  item,
+  handleToggleFavourite,
+  favCourtIds,
+}: ListItemProps) => {
   return (
     <Card>
       <View style={styles.cardTextItem}>
@@ -27,8 +30,12 @@ const ListItem = ({ item }: ListItemProps) => {
           fontFamily={Fonts.workSansMedium}
           style={styles.courtNameText}
         />
-        <TouchableOpacity onPress={handleToggleFavourite}>
-          {item.isFav ? <FavouriteSelected /> : <FavouriteUnselected />}
+        <TouchableOpacity onPress={() => handleToggleFavourite(item.court_id)}>
+          {favCourtIds.includes(item.court_id) ? (
+            <FavouriteSelected />
+          ) : (
+            <FavouriteUnselected />
+          )}
         </TouchableOpacity>
       </View>
       <Text
@@ -41,7 +48,7 @@ const ListItem = ({ item }: ListItemProps) => {
               color: isWithinOpenHours(item.open_hours)
                 ? Color.arcticLime
                 : Color.white,
-            }, // TODO: need to check API data and accordingly will modify the function
+            },
           },
         ]}
         color={Color.white}

@@ -23,7 +23,8 @@ client.interceptors.request.use(
       Alert.alert(API_ERROR_RESPONSE.NO_INTERNET);
       return Promise.reject(API_ERROR_RESPONSE.NO_INTERNET);
     }
-    const token = retrieveData(Keys.TOKEN);
+    const token = await retrieveData(Keys.TOKEN);
+
     if (token) {
       config.headers.token = token;
     }
