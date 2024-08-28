@@ -82,7 +82,6 @@ const CheckMarkButton = ({
                 content={dialogContent}
                 fontFamily={Fonts.sfProMedium}
                 fontSize={FontSizes.fontSmall4}
-                style={{}}
               />
             }
             placement="top"
