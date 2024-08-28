@@ -4,7 +4,10 @@ import { styles } from './styles';
 import { AddProfilePicProps } from './types';
 import { ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
-import { ResizeMode } from '@constants/common';
+import { ResizeMode, Color } from '@constants/common';
+import { useProfilePic } from '@redux/hooks/useProfilePic';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import globalStyles from '@styles/globalStyles';
 
 const AddProfilePic = (props: AddProfilePicProps) => {
   const {
@@ -26,15 +29,34 @@ const AddProfilePic = (props: AddProfilePicProps) => {
     smallEditIcon: 22,
   };
   const handleClose = () => setModalVisible(false);
+  const { loading, profilePicData, updateProfilePic } = useProfilePic();
+
+  const hitUpdateProfileImageApi = async (path) => {
+    const uploadImgParams = new FormData();
+    uploadImgParams.append('file', {
+      uri: path.replace('file://', ''),
+      type: 'image/jpeg',
+      name: 'image.jpg',
+    });
+    await updateProfilePic(uploadImgParams);
+  };
+
   return (
     <View style={styles.container}>
+      {loading ? (
+        <ActivityIndicatorComponent
+          size={'large'}
+          color={Color.white}
+          style={globalStyles.loadingStyle}
+        />
+      ) : null}
       <View style={styles.marginTop48}>
         <View style={[styles.profileView, profileViewStyle]}>
-          {profilePic.length > 0 ? (
+          {profilePicData?.url ? (
             <Image
               style={[styles.imageStyle, imageStyle]}
-              resizeMode={ResizeMode.contain}
-              source={{ uri: profilePic }}
+              resizeMode={ResizeMode.conver}
+              source={{ uri: profilePicData?.url }}
             />
           ) : (
             <ProfilePic
@@ -69,6 +91,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
         setProfilePic={setProfilePic}
         profilePic={profilePic}
         setModalVisible={setModalVisible}
+        hitUpdateProfileImageApi={hitUpdateProfileImageApi}
       />
     </View>
   );

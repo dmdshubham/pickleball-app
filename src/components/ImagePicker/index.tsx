@@ -22,10 +22,12 @@ const ImagePickerModal = ({
   profilePic,
   setModalVisible,
   setModalVisibleImgSaved,
+  hitUpdateProfileImageApi
 }: ImagePickerProps) => {
   const setImagePath = (image: ImageOrVideo) => {
-    setModalVisible(false);
     image?.path && setProfilePic(image.path);
+    setModalVisible(false);
+    hitUpdateProfileImageApi(image.sourceURL);
     setModalVisibleImgSaved(true);
   };
   const handleOpenCamera = () => {

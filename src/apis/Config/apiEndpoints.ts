@@ -3,6 +3,7 @@ const API_ENDPOINTS = {
   EMAIL_LOOK_UP: 'v1/users/sso/user-email-lookup/',
   LOGOUT: 'v1/users/sso/logout',
   SIGNUP: 'v1/users/sso/register',
+  UPLOAD_PROFILE_IMAGE: 'v1/users/upload-profile-image',
 };
 
 export default API_ENDPOINTS;

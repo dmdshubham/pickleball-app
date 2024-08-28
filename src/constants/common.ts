@@ -329,6 +329,7 @@ export enum Percentages {
 
 export enum Keys {
   LOCATION_PERMISSION = 'locationPermission',
+  TOKEN = 'token'
 }
 
 export enum Length {

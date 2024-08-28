@@ -6,7 +6,20 @@ type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 
 const handleRequest = async (request: RequestFunction, url: string, params?: any): Promise<AxiosResponse> => {
   try {
-    const response = await request(url, params);
+    let response = {};
+
+    if(url === 'v1/users/upload-profile-image') {
+      response = await request(url, params,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        }
+      );
+    } 
+    else {
+      response = await request(url, params);
+    }
     return response.data;
   } catch (error) {
     if (error) {
