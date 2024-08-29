@@ -10,6 +10,7 @@ import { Buttons, Labels } from '../../constants/labels';
 import TextWrapper from '../TextWrapper';
 import { styles } from './styles';
 import { ImagePickerProps } from './Types/Types';
+import { isiOS } from '@constants/platform';
 
 const HeightWidth = {
   profilePic: 216,
@@ -22,10 +23,13 @@ const ImagePickerModal = ({
   profilePic,
   setModalVisible,
   setModalVisibleImgSaved,
+  hitUpdateProfileImageApi
 }: ImagePickerProps) => {
   const setImagePath = (image: ImageOrVideo) => {
-    setModalVisible(false);
     image?.path && setProfilePic(image.path);
+    setModalVisible(false);
+    let pathToSend = isiOS ? image.sourceURL : image.path;
+    hitUpdateProfileImageApi(pathToSend);
     setModalVisibleImgSaved(true);
   };
   const handleOpenCamera = () => {
