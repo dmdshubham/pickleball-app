@@ -1,5 +1,5 @@
 import React from 'react';
-import { KeyboardAvoidingView, View } from 'react-native';
+import { View } from 'react-native';
 import { AddInfoProps } from './types';
 import Input from '@components/TextInput';
 import { Labels, Placeholders } from '@constants/labels';
@@ -8,13 +8,14 @@ import Text from '@components/Text';
 import { Color, YourHandle } from '@constants/common';
 import { Links } from '@constants/links';
 import { openPGAppHandle } from '@apis/Utils/utils';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 const AddInfo = (props: AddInfoProps) => {
   const { nameVal, surNameVal, nicknameVal, setName, setSurname, setNickname } =
     props;
 
   return (
-    <KeyboardAvoidingView>
+    <KeyboardAvoidView>
       <View>
         <Input
           value={nameVal}
@@ -48,7 +49,7 @@ const AddInfo = (props: AddInfoProps) => {
           ]}
         />
       </View>
-    </KeyboardAvoidingView>
+    </KeyboardAvoidView>
   );
 };
 export default AddInfo;

@@ -20,8 +20,6 @@ export const emailLookUpAPI = async (email: string) => {
 };
 
 export const signupAPI = async params => {
-  console.log('params', params);
-
   const response = await postData(API_ENDPOINTS.SIGNUP, params);
   return response;
 };

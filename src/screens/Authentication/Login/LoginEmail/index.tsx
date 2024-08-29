@@ -20,6 +20,7 @@ import {
 import { styles } from './styles';
 import LoginEmailHeader from './LoginEmailHeader';
 import LoginFooterLink from './FooterLoginLink';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -44,37 +45,39 @@ const Login = () => {
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <LoginEmailHeader openPickleball={openPickleball} />
+        <KeyboardAvoidView>
+          <LoginEmailHeader openPickleball={openPickleball} />
 
-        <Input
-          value={emailVal}
-          onChangeText={value => setEmail(value)}
-          placeholder={Placeholders.ENTER_EMAIL}
-          label={Labels.common.Email}
-        />
-        <Button
-          onPress={() => loginWithPassword()}
-          color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
-          title={Buttons.LOGIN_WITH_PASSWORD}
-          role={
-            isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default
-          }
-        />
-        <TextWrapper style={styles.spaceStyle} />
-        <Button
-          onPress={() => loginWithLink()}
-          title={Buttons.LOGIN_WITH_LINK}
-          role={
-            isEmailValid(emailVal)
-              ? ButtonRole.transparentContainerActiveGreen
-              : ButtonRole.transparentContainer
-          }
-          color={isEmailValid(emailVal) ? Color.white : Color.dimGray}
-        />
-        <LoginFooterLink
-          openPickleball={openPickleball}
-          openSignUpScreen={openSignUpScreen}
-        />
+          <Input
+            value={emailVal}
+            onChangeText={value => setEmail(value)}
+            placeholder={Placeholders.ENTER_EMAIL}
+            label={Labels.common.Email}
+          />
+          <Button
+            onPress={() => loginWithPassword()}
+            color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
+            title={Buttons.LOGIN_WITH_PASSWORD}
+            role={
+              isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default
+            }
+          />
+          <TextWrapper style={styles.spaceStyle} />
+          <Button
+            onPress={() => loginWithLink()}
+            title={Buttons.LOGIN_WITH_LINK}
+            role={
+              isEmailValid(emailVal)
+                ? ButtonRole.transparentContainerActiveGreen
+                : ButtonRole.transparentContainer
+            }
+            color={isEmailValid(emailVal) ? Color.white : Color.dimGray}
+          />
+          <LoginFooterLink
+            openPickleball={openPickleball}
+            openSignUpScreen={openSignUpScreen}
+          />
+        </KeyboardAvoidView>
       </View>
     </ImageBackground>
   );

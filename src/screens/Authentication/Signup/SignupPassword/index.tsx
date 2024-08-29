@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
@@ -8,7 +7,6 @@ import PasswordStrengthMeter from '../components/PasswordStrengthMeter';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import SignupPasswordHeader from './SignupPasswordHeader';
 import FooterSignupLink from './FooterSignupLink';
-
 import { useNavigation } from '@react-navigation/native';
 import { RootStackParamList } from '../../../../types/navigationTypes';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -20,6 +18,7 @@ import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { useSignupNavigation } from '@redux/hooks/useSignupNavigation';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
 import PasswordInput from '@components/PasswordInput';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -64,40 +63,42 @@ const SignupPassword = ({ route }) => {
         />
       ) : null}
       <View style={globalStyles.imgBgContainer}>
-        <SignupPasswordHeader />
-        <PasswordInput
-          value={password}
-          onChangeText={setPassword}
-          placeholder={Placeholders.ENTER_PASSWORD}
-          handleOnPress={() => setToggleEyePassword(!toggleEyePassword)}
-          iconName={
-            toggleEyePassword ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
-          }
-          toggleEye={toggleEyePassword}
-          label={Labels.common.Password}
-        />
-        <PasswordStrengthMeter password={password} />
-        <PasswordInput
-          value={confirmPassword}
-          onChangeText={text => handleChange(text)}
-          placeholder={Placeholders.CONFIRM_PASS}
-          handleOnPress={() => setToggleEyeConfirmPass(!toggleEyeConfirmPass)}
-          iconName={
-            toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
-          }
-          toggleEye={toggleEyeConfirmPass}
-          label={Labels.common.Password}
-          error={inputError}
-        />
-        <Button
-          onPress={handleContinue}
-          title={Buttons.CONTINUE}
-          role={ButtonRole.primary}
-        />
-        <FooterSignupLink
-          openPickleballWebsite={openPickleballWebsite}
-          openSignUpScreen={openSignUpScreen}
-        />
+        <KeyboardAvoidView>
+          <SignupPasswordHeader />
+          <PasswordInput
+            value={password}
+            onChangeText={setPassword}
+            placeholder={Placeholders.ENTER_PASSWORD}
+            handleOnPress={() => setToggleEyePassword(!toggleEyePassword)}
+            iconName={
+              toggleEyePassword ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
+            }
+            toggleEye={toggleEyePassword}
+            label={Labels.common.Password}
+          />
+          <PasswordStrengthMeter password={password} />
+          <PasswordInput
+            value={confirmPassword}
+            onChangeText={text => handleChange(text)}
+            placeholder={Placeholders.CONFIRM_PASS}
+            handleOnPress={() => setToggleEyeConfirmPass(!toggleEyeConfirmPass)}
+            iconName={
+              toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
+            }
+            toggleEye={toggleEyeConfirmPass}
+            label={Labels.common.Password}
+            error={inputError}
+          />
+          <Button
+            onPress={handleContinue}
+            title={Buttons.CONTINUE}
+            role={ButtonRole.primary}
+          />
+          <FooterSignupLink
+            openPickleballWebsite={openPickleballWebsite}
+            openSignUpScreen={openSignUpScreen}
+          />
+        </KeyboardAvoidView>
       </View>
     </ImageBackground>
   );
