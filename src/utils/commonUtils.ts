@@ -1,6 +1,10 @@
 import { Days, LocationDeltas } from "@enums/ENUM";
 import Geolocation from "@react-native-community/geolocation";
 import moment from "moment";
+import formats from "@constants/formats";
+import { ApiKeys } from "@constants/labels";
+import filePath from "@constants/path";
+import { isiOS } from "@constants/platform";
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -63,10 +67,10 @@ export const convertTo12HourFormat = (time: string) => {
 
 export const profilePicUtil = (path) =>{
   const uploadImgParams = new FormData();
-  uploadImgParams.append('file', {
-    uri: path.replace('file://', ''),
-    type: 'image/jpeg',
+  uploadImgParams.append(ApiKeys.FILE, {
+    uri: isiOS ? path.replace(filePath.FILE, '') : path,
+    type: formats.IMAGE_JPEG,
     name: 'image.jpg',
   });
   return uploadImgParams;
-}
+};
