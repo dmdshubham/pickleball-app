@@ -1,8 +1,9 @@
 import { signupAPI } from '@apis/Services/authApiService';
+import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const signupUser = createAsyncThunk(
-  'signup/signupUser',
+  `${SliceNames.signup}/signupUser`,
   async params => {
     const response = await signupAPI(params);
     return response;
@@ -10,7 +11,7 @@ export const signupUser = createAsyncThunk(
 );
 
 const signupSlice = createSlice({
-  name: 'signup',
+  name: SliceNames.signup,
   initialState: {
     data: null,
     loading: false,

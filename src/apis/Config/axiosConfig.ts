@@ -4,9 +4,11 @@ import { Alert } from 'react-native';
 import { handleError } from '../Utils/utils';
 import Config from 'react-native-config';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { retrieveData } from '@utils/authUtils';
+import { Keys } from '@constants/common';
 
 const client: AxiosInstance = axios.create({
-  baseURL: `${Config.BASE_URL}`, 
+  baseURL: `${Config.BASE_URL}`,
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',
@@ -15,16 +17,16 @@ const client: AxiosInstance = axios.create({
 });
 
 client.interceptors.request.use(
-  async (config) => {
+  async config => {
     const state = await NetInfo.fetch();
     if (!state.isConnected) {
       Alert.alert(API_ERROR_RESPONSE.NO_INTERNET);
       return Promise.reject(API_ERROR_RESPONSE.NO_INTERNET);
     }
+    const token = await retrieveData(Keys.TOKEN);
 
-    const token = 'auth token need to retrive'; // auth token saved in local storage
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+      config.headers.token = token;
     }
     return config;
   },
