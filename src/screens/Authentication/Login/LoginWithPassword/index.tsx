@@ -23,6 +23,7 @@ import { styles } from './styles';
 import { useAuth } from '@redux/hooks/useAuth';
 import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
 import PasswordInput from '@components/PasswordInput';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -61,32 +62,34 @@ const LoginWithPassword = ({ route }) => {
         />
       ) : null}
       <View style={styles.container}>
-        <LoginHeader />
-        <PasswordInput
-          value={passwordVal}
-          onChangeText={value => setPasswordVal(value)}
-          placeholder={Placeholders.ENTER_PASSWORD}
-          handleOnPress={() => setToggleEye(!toggleEye)}
-          iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
-          toggleEye={toggleEye}
-          label={Labels.common.Password}
-        />
-        <Button
-          onPress={() => loginWithPassword()}
-          color={
-            isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white
-          }
-          title={Buttons.CONTINUE}
-          role={
-            isPasswordValid(passwordVal)
-              ? ButtonRole.primary
-              : ButtonRole.default
-          }
-        />
-        <LoginFooterLink
-          openPickleball={openPickleball}
-          openSignUpScreen={openSignUpScreen}
-        />
+        <KeyboardAvoidView>
+          <LoginHeader />
+          <PasswordInput
+            value={passwordVal}
+            onChangeText={value => setPasswordVal(value)}
+            placeholder={Placeholders.ENTER_PASSWORD}
+            handleOnPress={() => setToggleEye(!toggleEye)}
+            iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
+            toggleEye={toggleEye}
+            label={Labels.common.Password}
+          />
+          <Button
+            onPress={() => loginWithPassword()}
+            color={
+              isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white
+            }
+            title={Buttons.CONTINUE}
+            role={
+              isPasswordValid(passwordVal)
+                ? ButtonRole.primary
+                : ButtonRole.default
+            }
+          />
+          <LoginFooterLink
+            openPickleball={openPickleball}
+            openSignUpScreen={openSignUpScreen}
+          />
+        </KeyboardAvoidView>
       </View>
     </ImageBackground>
   );
