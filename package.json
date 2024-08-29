@@ -34,10 +34,13 @@
     "build:android-stage-release-apk": "yarn android:clean && yarn setStaging && yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew assembleStageRelease && killall -9 java",
     "build:android-prod-debug-apk": "yarn android:clean && yarn setProduction && yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew assembleProdDebug && killall -9 java",
     "build:android-prod-release-apk": "yarn android:clean && yarn setProduction && yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew assembleProdRelease && killall -9 java",
-    "build:android-prod-release-bundle": "yarn android:clean && yarn setProduction && yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew bundleProdRelease && killall -9 java"
+    "build:android-prod-release-bundle": "yarn android:clean && yarn setProduction && yarn android:bundle:assets && yarn android:remove:assets && cd android && ./gradlew bundleProdRelease && killall -9 java",
+    "fastlane:android-stage": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/stage && cd android && fastlane android stage && cd ..",
+    "fastlane:android-dev": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/dev && cd android && fastlane android dev && cd ..",
+    "fastlane:android-production": "rm -rf /Users/lovebehl/Desktop/pbgo_app/android/app/build/outputs/apk/prod && cd android && fastlane android production && cd .."
   },
   "dependencies": {
-    "@bam.tech/react-native-image-resizer": "^3.0.10",
+  "@bam.tech/react-native-image-resizer": "^3.0.10",
     "@fortawesome/fontawesome-svg-core": "^6.5.2",
     "@fortawesome/pro-light-svg-icons": "^6.5.2",
     "@fortawesome/pro-regular-svg-icons": "^6.5.2",
