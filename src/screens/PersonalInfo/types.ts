@@ -18,3 +18,9 @@ export interface AddProfilePicProps {
   profileEditStyle?: Object;
   imageStyle?: Object;
 }
+
+export interface AddBirthdayProps {
+  fromYourProfile?: boolean;
+  age: string;
+  setAge: (age: React.SetStateAction<null>) => void;
+}

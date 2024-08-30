@@ -13,18 +13,17 @@ const handleRequest = async (
   try {
     let response = {};
 
-    if(url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE) {
-      response = await request(url, params,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data'
-          }
-        }
-      );
-    } 
-    else {
+    if (url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE) {
+      response = await request(url, params, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+    } else {
       response = await request(url, params);
     }
+    console.log('responsewwwww', response);
+
     return response.data;
   } catch (error) {
     if (error) {
@@ -40,4 +39,8 @@ export const getData = (url: string) => {
 
 export const postData = (url: string, params: any) => {
   return handleRequest(client.post, url, params);
+};
+
+export const patchData = (url: string, params: any) => {
+  return handleRequest(client.patch, url, params);
 };

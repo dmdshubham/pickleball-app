@@ -6,6 +6,8 @@ const API_ENDPOINTS = {
   UPLOAD_PROFILE_IMAGE: 'v1/users/upload-profile-image',
   FAVORITE_LOCATIONS: 'v1/users/favorite-locations',
   GAME_INFO: 'v1/users/game-info',
+  USERS: 'v1/users',
+  UPDATE_USER: 'v1/users/',
 };
 
 export default API_ENDPOINTS;

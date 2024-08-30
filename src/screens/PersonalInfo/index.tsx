@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
@@ -20,11 +20,18 @@ import AddInfo from './AddInfo';
 import AddProfilePic from './AddProfilePic';
 import AddBirthday from './AddBirthday';
 import globalStyles from '@styles/globalStyles';
+import { useGetUserDetails } from './hooks/useGetUserDetails';
+import { useUpdateUserDetails } from './hooks/useUpdateUserDetails';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const PersonalInfo = () => {
+  const { userData, loading, error, getUserDetailAPI, updateDetail } =
+    useGetUserDetails();
+  const { data, updateUserDetailAPI } = useUpdateUserDetails();
+
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
-  const [stepCount, setStepCount] = useState(Steps.Step1);
+  const [stepCount, setStepCount] = useState(Steps.Step3);
   const [header, setHeader] = useState(
     Labels.onboarding.Tell_Us_About_Yourself,
   );
@@ -32,9 +39,32 @@ const PersonalInfo = () => {
   const [nameVal, setName] = useState('');
   const [surNameVal, setSurname] = useState('');
   const [nicknameVal, setNickname] = useState('');
-  const [step, setStep] = useState(StepsUI.personalInfo);
+  const [date, setDate] = useState('');
+  const [month, setMonth] = useState('');
+  const [year, setYear] = useState('');
+
+  const [age, setAge] = useState(null);
+  const [dob, setDOB] = useState(null);
+  const [step, setStep] = useState(StepsUI.birthday);
 
   const navigation = useNavigation<NavigationProp>();
+
+  useEffect(() => {
+    getUserDetailAPI();
+  }, []);
+
+  useEffect(() => {
+    updateDetail({
+      setName,
+      setSurname,
+      setNickname,
+      setDOB,
+      setDate,
+      setMonth,
+      setYear,
+      userData,
+    });
+  }, [userData]);
 
   const handleNext = () => {
     if (step === StepsUI.personalInfo) {
@@ -42,6 +72,13 @@ const PersonalInfo = () => {
       setStepCount(Steps.Step2);
       setHeader(Labels.onboarding.Put_A_face_To_Your_Name);
       setSubHeader(Labels.onboarding.Step_Two_Subheading);
+
+      const params = {
+        first_name: nameVal,
+        last_name: surNameVal,
+        handle: nicknameVal,
+      };
+      updateUserDetailAPI(params);
     } else if (step === StepsUI.uploadProfile && profilePic === '') {
       setModalVisible(true);
     } else if (step === StepsUI.uploadProfile) {
@@ -50,6 +87,12 @@ const PersonalInfo = () => {
       setSubHeader(Labels.onboarding.Step_Three_Subheading);
       setHeader(Labels.onboarding.Step_Three_Heading);
     } else {
+      console.log('dob', dob);
+
+      const params = {
+        dob: dob,
+      };
+      updateUserDetailAPI(params);
       navigation.navigate(PROFILE_GAME_INFO);
     }
   };
@@ -71,32 +114,42 @@ const PersonalInfo = () => {
       navigation.goBack();
     }
   };
+  console.log('age', age);
 
   const RenderProfileInfoSteps = () => {
     switch (step) {
-    case StepsUI.personalInfo:
-      return (
-        <AddInfo
-          nameVal={nameVal}
-          surNameVal={surNameVal}
-          nicknameVal={nicknameVal}
-          setName={setName}
-          setSurname={setSurname}
-          setNickname={setNickname}
-        />
-      );
-    case StepsUI.uploadProfile:
-      return (
-        <AddProfilePic
-          modalVisible={modalVisible}
-          profilePic={profilePic}
-          setProfilePic={setProfilePic}
-          setModalVisible={setModalVisible}
-          handleEdit={handleEdit}
-        />
-      );
-    default:
-      return <AddBirthday />;
+      case StepsUI.personalInfo:
+        return (
+          <AddInfo
+            nameVal={nameVal}
+            surNameVal={surNameVal}
+            nicknameVal={nicknameVal}
+            setName={setName}
+            setSurname={setSurname}
+            setNickname={setNickname}
+          />
+        );
+      case StepsUI.uploadProfile:
+        return (
+          <AddProfilePic
+            modalVisible={modalVisible}
+            profilePic={profilePic}
+            setProfilePic={setProfilePic}
+            setModalVisible={setModalVisible}
+            handleEdit={handleEdit}
+          />
+        );
+      default:
+        return (
+          <AddBirthday
+            age={age}
+            setAge={setAge}
+            setDOB={setDOB}
+            date={date}
+            month={month}
+            year={year}
+          />
+        );
     }
   };
 
@@ -109,11 +162,12 @@ const PersonalInfo = () => {
           subHeading={subHeader}
           styles={[globalStyles.width80, styles.marginVert]}
         />
+        {loading ? <ActivityIndicatorComponent color={Color.white} /> : null}
+
         {RenderProfileInfoSteps()}
       </View>
       {!modalVisible ? (
-        <View
-          style={styles.bottomView}>
+        <View style={styles.bottomView}>
           <Button
             width={Percentages.percent45}
             title={Buttons.BACK}

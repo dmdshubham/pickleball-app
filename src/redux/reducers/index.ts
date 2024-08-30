@@ -7,6 +7,8 @@ import profileSlice from './profileSlice';
 import favCourtLocationSlice from './favCourtLocationSlice';
 import getFavCourtLocationSlice from './getFavCourtLocationSlice';
 import gameInfoSlice from './gameInfoSlice';
+import getUserDetailsSlice from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
+import updateUserDetailsSlice from '@screens/PersonalInfo/reducers/updateUserDetailsSlice';
 
 const rootReducer = combineReducers({
   courts: courtsSlice,
@@ -17,6 +19,8 @@ const rootReducer = combineReducers({
   favCourtLocation: favCourtLocationSlice,
   getFavCourtLocation: getFavCourtLocationSlice,
   gameInfoSlice: gameInfoSlice,
+  getUserDetails: getUserDetailsSlice,
+  updateUserDetails: updateUserDetailsSlice,
 });
 
 export default rootReducer;
