@@ -3,7 +3,7 @@ import { GameInfoEndpointParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-// Async thunk for handling user login
+// Async thunk for handling game info
 export const gameInfo = createAsyncThunk(
   `${SliceNames.gameInfo}/gameInfoSlice`,
   async (params: GameInfoEndpointParams) => {
