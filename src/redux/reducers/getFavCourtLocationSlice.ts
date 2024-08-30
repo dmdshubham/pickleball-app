@@ -1,12 +1,11 @@
 import { getFavCourtAPI } from '@apis/Services/authApiService';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import CourtsData from '../../data/courtsData.json';
 import { SliceNames } from '@constants/common';
 
 export const getFavCourtLocation = createAsyncThunk(
   `${SliceNames.getFavCourt}/getFavCourtLocation`,
-  async () => {
-    const response = await getFavCourtAPI();
+  async params => {
+    const response = await getFavCourtAPI(params);
     return response;
   },
 );
@@ -14,7 +13,7 @@ export const getFavCourtLocation = createAsyncThunk(
 const getFavCourtLocationSlice = createSlice({
   name: SliceNames.getFavCourt,
   initialState: {
-    data: CourtsData,
+    data: null,
     loading: false,
     error: null,
   },
@@ -31,14 +30,7 @@ const getFavCourtLocationSlice = createSlice({
       })
       .addCase(getFavCourtLocation.fulfilled, (state, action) => {
         state.loading = false;
-        const courtId = action.payload[0];
-
-        const courtIndex = state.data.findIndex(court => {
-          return court.court_id === courtId;
-        });
-        if (courtIndex !== -1) {
-          state.data[courtIndex].isFav = !state.data[courtIndex].isFav;
-        }
+        state.data = action.payload;
       })
       .addCase(getFavCourtLocation.rejected, (state, action) => {
         state.loading = false;

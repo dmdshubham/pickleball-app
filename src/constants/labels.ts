@@ -92,7 +92,8 @@ export const Labels = {
     Welcome_to: 'Welcome to',
     Welcome_Note:
       'Login with an existing Pickleball.com account or sign up for a new account.',
-    Error_Message: "Your passwords don't match",
+    Error_Message: "Your passwords don't match.",
+    Password_Length_Error: 'Your password must be at least 8 characters long',
     Welcome_Footer: 'PickleballGo is powered by Pickleball.com',
   },
   onboarding: {
@@ -146,6 +147,7 @@ export const Labels = {
     Cant_Find_Court: 'Can’t find your court? Add it now!',
     Add_Court: 'Add it now!',
     No_Court_Note: "We don't have any courts listed in your area",
+    TOP: 'top',
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',
@@ -292,4 +294,8 @@ export const Labels = {
       'Tap and hold to place a marker or search for an address.',
     New_Court_Pic: 'Your new court picture',
   },
+};
+
+export const ApiKeys = {
+  FILE : 'file'
 };

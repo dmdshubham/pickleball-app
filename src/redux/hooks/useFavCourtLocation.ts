@@ -5,21 +5,31 @@ import {
   favCourtLocation,
 } from '@redux/reducers/favCourtLocationSlice';
 import { getFavCourtLocation } from '@redux/reducers/getFavCourtLocationSlice';
-import CourtsData from '../../data/courtsData.json';
+import { getCourts } from '@redux/reducers/courtsSlice';
 
 export const useFavCourtLocation = () => {
   const dispatch = useDispatch();
   const { data, loading, error } = useSelector(
     state => state.reducer.favCourtLocation,
   );
+
+  let { courts } = useSelector(state => state.reducer.courts);
   const favCourtData = useSelector(state => state.reducer.getFavCourtLocation);
+  const getFavCourt = () => {
+    dispatch(getFavCourtLocation());
+  };
+
   const toggleFavourite = (params: string) => {
     dispatch(favCourtLocation(params));
   };
 
+  const getFavCourtLocationData = params => {
+    dispatch(getCourts(params));
+  };
+
   useEffect(() => {
     if (data?.favCourtUpdate) {
-      dispatch(getFavCourtLocation());
+      getFavCourt();
     }
   }, [data]);
 
@@ -29,5 +39,13 @@ export const useFavCourtLocation = () => {
     };
   }, [dispatch]);
 
-  return { loading, error, toggleFavourite, favCourtData };
+  return {
+    loading,
+    error,
+    toggleFavourite,
+    favCourtData,
+    getFavCourtLocationData,
+    courts,
+    getFavCourt,
+  };
 };

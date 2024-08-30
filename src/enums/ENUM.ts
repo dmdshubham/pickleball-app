@@ -67,3 +67,9 @@ export const Affirmatives = Object.freeze({
 export enum Status {
   OK = 'ok',
 }
+
+export enum GameInfoType {
+  SINGLES = 'Singles',
+  DOUBLES = 'Doubles',
+  OTHER = 'Other',
+}
