@@ -4,12 +4,13 @@ import { useNavigation } from '@react-navigation/native';
 import { faTimes } from '@fortawesome/pro-regular-svg-icons';
 import { Alignment, Color, IconSize, Spacing } from '../../constants/common';
 import Icon from '../Icon';
+import { BOTTOM_TAB } from '@constants/screens';
 
 const CloseButton = () => {
   const navigation = useNavigation();
 
   const handlePress = () => {
-    // navigate to home screen
+    navigation.navigate(BOTTOM_TAB);
   };
 
   return (
