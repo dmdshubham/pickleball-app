@@ -19,17 +19,24 @@ export const emailLookUpAPI = async (email: string) => {
   return response;
 };
 
-export const signupAPI = async params => {
+export const signupAPI = async (params: Array<Object>) => {
   const response = await postData(API_ENDPOINTS.SIGNUP, params);
   return response;
 };
 
-export const favCourtAPI = async params => {
+export const favCourtAPI = async (params: Array<string>) => {
   const response = await postData(API_ENDPOINTS.FAVORITE_LOCATIONS, params);
   return response;
 };
 
 export const getFavCourtAPI = async () => {
   const response = await getData(API_ENDPOINTS.FAVORITE_LOCATIONS);
+  return response;
+};
+
+export const getCourtAPI = async params => {
+  const response = await getData(
+    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}${params}`,
+  );
   return response;
 };

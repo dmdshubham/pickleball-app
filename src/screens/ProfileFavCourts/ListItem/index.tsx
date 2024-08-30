@@ -17,24 +17,26 @@ const ListItem = ({
   handleToggleFavourite,
   favCourtIds,
 }: ListItemProps) => {
+  const checkIfFav = () => favCourtIds?.includes(item.location_id)
   return (
     <Card>
       <View style={styles.cardTextItem}>
         <Text
-          content={item.name}
+          content={item.court_name}
           color={Color.white}
           fontSize={FontSizes.fontMedium5}
           fontFamily={Fonts.workSansMedium}
           style={styles.courtNameText}
         />
-        <TouchableOpacity onPress={() => handleToggleFavourite(item.court_id)}>
-          {favCourtIds.includes(item.court_id) ? (
+        <TouchableOpacity onPress={() => handleToggleFavourite(item.location_id)}>
+          {checkIfFav() ? (
             <FavouriteSelected />
           ) : (
             <FavouriteUnselected />
           )}
         </TouchableOpacity>
       </View>
+      {item.open_hours ? 
       <Text
         content={`Opens ${item.open_hours.monday}`}
         links={[
@@ -52,13 +54,13 @@ const ListItem = ({
         fontSize={FontSizes.fontMedium3}
         fontFamily={Fonts.workSansMedium}
         style={styles.opensText}
-      />
-      <Text
-        content={item.paymentType}
+      /> : null}
+      {item.badges ? <Text
+        content={item.badges}
         color={Color.white}
         fontSize={FontSizes.fontSmall2}
         fontFamily={Fonts.sfProRegular}
-      />
+      /> : null }
     </Card>
   );
 };

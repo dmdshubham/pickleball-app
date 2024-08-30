@@ -1,29 +1,29 @@
 import { useCallback } from 'react';
 interface useHandleSearchCourt {
-  filteredData: Array<Object>;
+  courts: Array<Object>;
   setSearchText: (text: string) => void;
   setFilteredData: (filtered: Array<Object>) => void;
 }
 
 export const useHandleSearchCourt = ({
-  filteredData,
+  courts,
   setSearchText,
   setFilteredData,
 }: useHandleSearchCourt) => {
-  useCallback(
+  return useCallback(
     (text: string) => {
       setSearchText(text);
       if (text === '') {
-        setFilteredData(filteredData);
+        setFilteredData(courts);
       } else {
-        const filtered = filteredData.filter(
+        const filtered = courts.filter(
           court =>
-            court.name.toLowerCase().includes(text.toLowerCase()) ||
-            court.location.address.toLowerCase().includes(text.toLowerCase()),
+            court.court_name.toLowerCase().includes(text.toLowerCase()) ||
+            court.full_address.toLowerCase().includes(text.toLowerCase()),
         );
         setFilteredData(filtered);
       }
     },
-    [filteredData],
+    [courts],
   );
 };
