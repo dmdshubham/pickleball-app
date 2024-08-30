@@ -92,7 +92,8 @@ export const Labels = {
     Welcome_to: 'Welcome to',
     Welcome_Note:
       'Login with an existing Pickleball.com account or sign up for a new account.',
-    Error_Message: "Your passwords don't match",
+    Error_Message: "Your passwords don't match.",
+    Password_Length_Error: 'Your password must be at least 8 characters long',
     Welcome_Footer: 'PickleballGo is powered by Pickleball.com',
   },
   onboarding: {

@@ -53,6 +53,14 @@ const SignupPassword = ({ route }) => {
     setError('');
   };
 
+  const handleButtonRole = () => {
+    if(password !== confirmPassword || password.length < 8) {
+      return ButtonRole.default;
+    } else { 
+      return ButtonRole.primary;
+    }
+  };
+
   return (
     <ImageBackground>
       {loading ? (
@@ -80,19 +88,19 @@ const SignupPassword = ({ route }) => {
           <PasswordInput
             value={confirmPassword}
             onChangeText={text => handleChange(text)}
-            placeholder={Placeholders.CONFIRM_PASS}
+            placeholder={Placeholders.ENTER_PASSWORD}
             handleOnPress={() => setToggleEyeConfirmPass(!toggleEyeConfirmPass)}
             iconName={
               toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
             }
             toggleEye={toggleEyeConfirmPass}
-            label={Labels.common.Password}
+            label={Labels.authentication.Confirm_Password}
             error={inputError}
           />
           <Button
             onPress={handleContinue}
             title={Buttons.CONTINUE}
-            role={ButtonRole.primary}
+            role={handleButtonRole()}
           />
           <FooterSignupLink
             openPickleballWebsite={openPickleballWebsite}

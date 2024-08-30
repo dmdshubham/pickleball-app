@@ -11,6 +11,8 @@ export const useHandleSignup = (email: string) => {
   const handleContinue = () => {
     if (password !== confirmPassword) {
       setError(Labels.authentication.Error_Message);
+    } else if (password.length < 8) {
+      setError(Labels.authentication.Password_Length_Error);
     } else {
       const params = {
         first_name: 'Rajeev',

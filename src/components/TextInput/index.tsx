@@ -3,6 +3,7 @@ import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity } f
 import { Alignment, Color, Dimension, FlexDirection, FontSizes, Fonts, Height, IconSize, Position, Spacing } from '../../constants/common';
 import Icon from '../Icon';
 import globalStyles from '../../styles/globalStyles';
+import InfoCircle from '@assets/images/info-circle';
 
 interface InputProps extends TextInputProps {
   value: string;
@@ -60,7 +61,11 @@ const Input = forwardRef<TextInput, InputProps>(({
           {rightImageComponent ? rightImageComponent : null}
         </View>
       </View>
-      {error && <Text style={styles.errorText}>{error}</Text>}
+      {error && 
+      <View style={styles.errorViewStyle}>
+        <InfoCircle />
+        <Text style={styles.errorText}>{error}</Text>
+      </View>}
     </View>
   );
 });
@@ -83,7 +88,6 @@ const styles = StyleSheet.create({
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSansMedium,
-    fontFamily: Fonts.workSansMedium,
   },
   input: {
     flex: Spacing.xSmall1,
@@ -98,15 +102,19 @@ const styles = StyleSheet.create({
   },
   errorText: {
     color: Color.lightSalmonPink,
-    marginTop: Spacing.small3,
     fontSize: FontSizes.fontSmall2,
     fontFamily: Fonts.sfProRegular,
+    marginLeft: Spacing.small3
   },
   iconContainer: {
     position: Position.absolute,
     paddingHorizontal: Spacing.medium1,
     right: Spacing.xSmall1,
   },
+  errorViewStyle:{
+    flexDirection: FlexDirection.row,
+    marginTop: Spacing.medium4,
+  }
 });
 
 export default Input;
