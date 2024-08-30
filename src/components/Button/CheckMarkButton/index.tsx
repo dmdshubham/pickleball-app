@@ -17,6 +17,13 @@ interface CheckMarkButtonProps {
   activeTooltip?: boolean;
   ratingRange?: string;
   isSelect?: boolean;
+  type?: string;
+  setSinglesArray?: (singlesArray: Array) => void;
+  singlesArray?: (singlesArray: Array) => void;
+  setDoublesArray?: (doublesArray: Array) => void;
+  doublesArray?: (doublesArray: Array) => void;
+  setOtherArray?: (doublesArray: Array) => void;
+  otherArray?: (doublesArray: Array) => void;
 }
 
 const CheckMarkButton = ({
@@ -29,6 +36,13 @@ const CheckMarkButton = ({
   activeTooltip,
   ratingRange,
   isSelect,
+  type,
+  setSinglesArray,
+  singlesArray,
+  setDoublesArray,
+  doublesArray,
+  setOtherArray,
+  otherArray,
 }: CheckMarkButtonProps) => {
   const [selected, setSelected] = useState(false);
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
@@ -39,9 +53,21 @@ const CheckMarkButton = ({
   const transformValX = 65; // Horizontal adjustment
 
   const handlePress = () => {
-    setSelected(!selected);
-    if (onSelect) {
-      onSelect(buttonName);
+    if (type === 'Singles') {
+      const updatedSelection = singlesArray.includes(buttonName)
+        ? singlesArray.filter(item => item !== buttonName)
+        : [...singlesArray, buttonName];
+      setSinglesArray(updatedSelection);
+    } else if (type === 'Doubles') {
+      const updatedSelection = doublesArray.includes(buttonName)
+        ? doublesArray.filter(item => item !== buttonName)
+        : [...doublesArray, buttonName];
+      setDoublesArray(updatedSelection);
+    } else if (type === 'Other') {
+      const updatedSelection = otherArray.includes(buttonName)
+        ? otherArray.filter(item => item !== buttonName)
+        : [...otherArray, buttonName];
+      setOtherArray(updatedSelection);
     }
   };
 
@@ -52,7 +78,7 @@ const CheckMarkButton = ({
   };
 
   // Handle layout changes
-  const handleQuestionIconLayout = (event) => {
+  const handleQuestionIconLayout = event => {
     const { x, y, width } = event.nativeEvent.layout;
     setTooltipPosition({ top: y - transformValY, right: 0 });
   };
@@ -64,10 +90,13 @@ const CheckMarkButton = ({
         style,
         ratingRange
           ? isSelect && styles.buttonSelected
-          : selected && styles.buttonSelected,
+          : (type === 'Singles'
+              ? singlesArray.includes(buttonName)
+              : type === 'Doubles'
+                ? doublesArray.includes(buttonName)
+                : otherArray.includes(buttonName)) && styles.buttonSelected,
       ]}
-      onPress={handlePress}
-    >
+      onPress={handlePress}>
       <View style={styles.textWithIcon}>
         <Text
           content={buttonName}
@@ -86,8 +115,7 @@ const CheckMarkButton = ({
             }
             placement="top"
             contentStyle={styles.tooltipContent}
-            arrowStyle={styles.tooltipArrow}
-          >
+            arrowStyle={styles.tooltipArrow}>
             <TouchableOpacity
               ref={questionIconRef}
               style={[
@@ -95,8 +123,7 @@ const CheckMarkButton = ({
                 selected && styles.queIconContainerSelected,
               ]}
               onPress={handleQuestionIconPress}
-              onLayout={handleQuestionIconLayout}
-            >
+              onLayout={handleQuestionIconLayout}>
               <Icon
                 iconName={faQuestion}
                 size={IconSize.medium4}
