@@ -8,8 +8,8 @@ const ShowMarker = ({ court, setSelectedCourt, setSheetVisible }) => {
     <Marker
       key={court.item.court_id}
       coordinate={{
-        latitude: court.item.coordinates.latitude,
-        longitude: court.item.coordinates.longitude,
+        latitude: court.item.coordinates?.latitude,
+        longitude: court.item.coordinates?.longitude,
       }}>
       <Pressable
         onPress={() => {

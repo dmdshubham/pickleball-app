@@ -25,8 +25,8 @@ const CustomMap = ({
   ...rest
 }: CustomMapProps) => {
   const [region, setRegion] = useState({
-    latitude: location.latitude,
-    longitude: location.longitude,
+    latitude: location?.latitude,
+    longitude: location?.longitude,
     latitudeDelta: LocationDeltas.LATITUDE_DELTA,
     longitudeDelta: LocationDeltas.LATITUDE_DELTA,
   });
@@ -58,8 +58,8 @@ const CustomMap = ({
         mapType={MapType.HYBRID}>
         <Marker
           coordinate={{
-            latitude: location.latitude,
-            longitude: location.longitude,
+            latitude: location?.latitude,
+            longitude: location?.longitude,
           }}>
           <UserCurrectLocation />
         </Marker>

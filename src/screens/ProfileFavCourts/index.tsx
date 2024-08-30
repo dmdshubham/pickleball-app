@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { View, SafeAreaView, Animated, ScrollView } from 'react-native';
 import { useDispatch } from 'react-redux';
 import ToggleButton from '@components/Button/ToggleButton';
@@ -51,6 +51,10 @@ const ProfileFavCourts = ({ route }) => {
     toggleFavourite(favCourtIds);
     navigation.navigate(PROFILE_AVAILABILITY);
   };
+
+  const toggleView = useCallback(() => {
+    setIsListView(prevState => !prevState);
+  }, []);
 
   const handleSearch = useHandleSearchCourt({
     courts,
@@ -109,9 +113,9 @@ const ProfileFavCourts = ({ route }) => {
           )}
         </View>
       </ScrollView>
-      {/* {filteredData.length > 1 ? (
+      {filteredData.length > 1 ? (
         <ToggleButton isListView={isListView} toggleView={toggleView} />
-      ) : null} */}
+      ) : null}
       <View style={styles.footerContainer}>
         <OnboardingFooter
           onBackPress={() => {
