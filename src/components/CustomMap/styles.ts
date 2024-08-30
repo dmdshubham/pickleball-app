@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    height: windowHeight / 2,
+    height: Percentages.percent80
   },
   mapView: { 
     flex: Dimension.xxxxSmall2

@@ -290,3 +290,7 @@ export const Labels = {
     New_Court_Pic: 'Your new court picture',
   },
 };
+
+export const ApiKeys = {
+  FILE : 'file'
+};

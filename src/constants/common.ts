@@ -370,4 +370,5 @@ export enum SliceNames {
   signup = 'signup',
   validEmail = 'validEmail',
   gameInfo = 'gameInfo',
+  profileImage= 'profileImage',
 }

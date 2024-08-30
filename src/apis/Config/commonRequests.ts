@@ -1,6 +1,7 @@
 import { handleError } from '@apis/Utils/utils';
 import { AxiosResponse } from 'axios';
 import client from './axiosConfig';
+import API_ENDPOINTS from './apiEndpoints';
 
 type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 
@@ -10,7 +11,20 @@ const handleRequest = async (
   params?: any,
 ): Promise<AxiosResponse> => {
   try {
-    const response = await request(url, params);
+    let response = {};
+
+    if(url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE) {
+      response = await request(url, params,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        }
+      );
+    } 
+    else {
+      response = await request(url, params);
+    }
     return response.data;
   } catch (error) {
     if (error) {
