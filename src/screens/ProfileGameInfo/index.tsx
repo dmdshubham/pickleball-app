@@ -1,9 +1,5 @@
-import React, { useState } from 'react';
-import {
-  View,
-  ScrollView,
-  SafeAreaView,
-} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, ScrollView, SafeAreaView } from 'react-native';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { PROFILE_RATING_NAVIGATION } from '@constants/screens';
@@ -23,7 +19,7 @@ const ProfileGameInfo = () => {
   const navigation = useNavigation();
 
   const [activeTooltip, setActiveTooltip] = useState(null);
-  const { loading, error, gameInfoData, postGameInfo } = useGameInfo();
+  const { loading, postGameInfo } = useGameInfo();
   const [singlesArray, setSinglesArray] = useState([]);
   const [doublesArray, setDoublesArray] = useState([]);
   const [otherArray, setOtherArray] = useState([]);
@@ -31,13 +27,37 @@ const ProfileGameInfo = () => {
   const handleQuestionPress = (buttonName: string) =>
     setActiveTooltip(prev => (prev === buttonName ? null : buttonName));
 
+  useEffect(() => {
+    if (!loading) {
+      navigation.navigate(PROFILE_RATING_NAVIGATION);
+    }
+  }, [loading]);
+
   const nextButtonAction = async () => {
-    const params = {
-      Singles: singlesArray,
-      Doubles: doublesArray,
-      Other: otherArray,
-    };
-    await postGameInfo(params);
+    if (
+      singlesArray.length > 0 ||
+      doublesArray.length > 0 ||
+      otherArray.length > 0
+    ) {
+      const params = {
+        Singles: singlesArray,
+        Doubles: doublesArray,
+        Other: otherArray,
+      };
+      await postGameInfo(params);
+    }
+  };
+
+  const nextButtonRole = () => {
+    if (
+      singlesArray.length > 0 ||
+      doublesArray.length > 0 ||
+      otherArray.length > 0
+    ) {
+      return ButtonRole.primary;
+    } else {
+      return ButtonRole.default;
+    }
   };
 
   return (
@@ -191,28 +211,11 @@ const ProfileGameInfo = () => {
       </ScrollView>
       <View style={styles.footerBg}>
         <OnboardingFooter
-          role={
-            singlesArray.length > 0 ||
-            doublesArray.length > 0 ||
-            otherArray.length > 0
-              ? ButtonRole.primary
-              : ButtonRole.default
-          }
+          role={nextButtonRole()}
           onBackPress={() => {
             navigation.goBack();
           }}
-          onNextPress={() => {
-            if (
-              singlesArray.length > 0 ||
-              doublesArray.length > 0 ||
-              otherArray.length > 0
-            ) {
-              nextButtonAction();
-              if (!loading) {
-                navigation.navigate(PROFILE_RATING_NAVIGATION);
-              }
-            }
-          }}
+          onNextPress={() => nextButtonAction()}
         />
       </View>
     </View>

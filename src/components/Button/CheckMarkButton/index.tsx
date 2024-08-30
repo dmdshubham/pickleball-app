@@ -6,6 +6,8 @@ import { Color, FontSizes, Fonts, IconSize } from '../../../constants/common';
 import Text from '../../Text';
 import { styles } from './styles';
 import Tooltip from 'react-native-walkthrough-tooltip';
+import { GameInfoType } from '@enums/ENUM';
+import { Labels } from '@constants/labels';
 
 interface CheckMarkButtonProps {
   buttonName: string;
@@ -48,22 +50,23 @@ const CheckMarkButton = ({
   const [tooltipPosition, setTooltipPosition] = useState({ top: 0, left: 0 });
   const questionIconRef = useRef(null);
 
-  const tooltipWidth = 183; // Width of your tooltip
   const transformValY = 100; // Vertical adjustment
-  const transformValX = 65; // Horizontal adjustment
 
   const handlePress = () => {
-    if (type === 'Singles') {
+    if (onSelect) {
+      onSelect(buttonName);
+    }
+    if (type === GameInfoType.SINGLES) {
       const updatedSelection = singlesArray.includes(buttonName)
         ? singlesArray.filter(item => item !== buttonName)
         : [...singlesArray, buttonName];
       setSinglesArray(updatedSelection);
-    } else if (type === 'Doubles') {
+    } else if (type === GameInfoType.DOUBLES) {
       const updatedSelection = doublesArray.includes(buttonName)
         ? doublesArray.filter(item => item !== buttonName)
         : [...doublesArray, buttonName];
       setDoublesArray(updatedSelection);
-    } else if (type === 'Other') {
+    } else if (type === GameInfoType.OTHER) {
       const updatedSelection = otherArray.includes(buttonName)
         ? otherArray.filter(item => item !== buttonName)
         : [...otherArray, buttonName];
@@ -90,11 +93,11 @@ const CheckMarkButton = ({
         style,
         ratingRange
           ? isSelect && styles.buttonSelected
-          : (type === 'Singles'
-              ? singlesArray.includes(buttonName)
-              : type === 'Doubles'
-                ? doublesArray.includes(buttonName)
-                : otherArray.includes(buttonName)) && styles.buttonSelected,
+          : (type === GameInfoType.SINGLES
+            ? singlesArray.includes(buttonName)
+            : type === GameInfoType.DOUBLES
+              ? doublesArray.includes(buttonName)
+              : otherArray.includes(buttonName)) && styles.buttonSelected,
       ]}
       onPress={handlePress}>
       <View style={styles.textWithIcon}>
@@ -113,7 +116,7 @@ const CheckMarkButton = ({
                 fontSize={FontSizes.fontSmall4}
               />
             }
-            placement="top"
+            placement = {Labels.onboarding.TOP}
             contentStyle={styles.tooltipContent}
             arrowStyle={styles.tooltipArrow}>
             <TouchableOpacity
