@@ -5,6 +5,7 @@ const API_ENDPOINTS = {
   SIGNUP: 'v1/users/sso/register',
   UPLOAD_PROFILE_IMAGE: 'v1/users/upload-profile-image',
   FAVORITE_LOCATIONS: 'v1/users/favorite-locations',
+  GAME_INFO: 'v1/users/game-info',
 };
 
 export default API_ENDPOINTS;
