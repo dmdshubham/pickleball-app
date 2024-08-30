@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { View } from 'react-native';
 import MapView, { Marker, Circle } from 'react-native-maps';
 import {
   UserCurrectLocation,
@@ -11,10 +12,9 @@ import { Court, CustomMapProps } from '../../types/common';
 import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
 import { styles } from './styles';
 import { calculateRadiusInMeter, isWithinOpenHours } from '@utils/commonUtils';
-import { FlatList, Pressable, View } from 'react-native';
 import Text from '@components/Text';
-import CustomBottomSheet from '@components/CustomBottomSheet';
-import RenderMarker from './RenderMarker';
+import CustomBottomSheet from '@components/CustomBottomSheet';  
+import RenderMarker from './RenderMarkerView';
 
 const CustomMap = ({
   location,
@@ -84,13 +84,13 @@ const CustomMap = ({
             strokeWidth={BorderWidth.extraSmall}
           />
         )}
-        {courts ? (
+        {courts ? 
           <RenderMarker
             courts={courts}
             setSelectedCourt={setSelectedCourt}
             setSheetVisible={setSheetVisible}
           />
-        ) : null}
+        : <View/>}
       </MapView>
       {isSheetVisible && showBottomSheet && (
         <CustomBottomSheet
