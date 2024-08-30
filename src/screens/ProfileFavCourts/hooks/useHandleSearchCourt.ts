@@ -12,8 +12,6 @@ export const useHandleSearchCourt = ({
 }: useHandleSearchCourt) => {
   return useCallback(
     (text: string) => {
-      console.log('text', text);
-
       setSearchText(text);
       if (text === '') {
         setFilteredData(courts);

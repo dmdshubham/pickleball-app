@@ -6,7 +6,6 @@ import { TouchableOpacity, View } from 'react-native';
 import { styles } from '../styles';
 import { isWithinOpenHours } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
-import { useEffect } from 'react';
 interface ListItemProps {
   item: Court;
   handleToggleFavourite: (id: string) => void;
@@ -18,8 +17,6 @@ const ListItem = ({
   handleToggleFavourite,
   favCourtIds,
 }: ListItemProps) => {
-  console.log('favCourtIds', favCourtIds);
-  
   const checkIfFav = () => favCourtIds?.includes(item.location_id)
   return (
     <Card>
@@ -58,8 +55,8 @@ const ListItem = ({
         fontFamily={Fonts.workSansMedium}
         style={styles.opensText}
       /> : null}
-      {item.paymentType ? <Text
-        content={item.paymentType}
+      {item.badges ? <Text
+        content={item.badges}
         color={Color.white}
         fontSize={FontSizes.fontSmall2}
         fontFamily={Fonts.sfProRegular}
