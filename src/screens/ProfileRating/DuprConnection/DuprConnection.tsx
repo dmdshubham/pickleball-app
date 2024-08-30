@@ -5,10 +5,11 @@ import { useNavigation } from '@react-navigation/native';
 import CommonWebView from '@components/WebView';
 import { View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
+import { DUPR_SUCCESS } from '@constants/screens';
 
 const DuprConnection = ({ route }) => {
   const {
-    params: { uri, title, rightText },
+    params: { title, rightText },
   } = route;
   const navigation = useNavigation();
 
@@ -16,11 +17,15 @@ const DuprConnection = ({ route }) => {
     navigation.goBack();
   };
 
+  const navigateToDuprSuccess = () => {
+    navigation.navigate(DUPR_SUCCESS);
+  };
+
   return (
     <SafeAreaView style={globalStyles.flex1}>
       <Header title={title} rightText={rightText} goBack={goBack} />
       <View style={globalStyles.flex1}>
-        <CommonWebView source={{ uri }} />
+        <CommonWebView navigateToDuprSuccess={navigateToDuprSuccess} />
       </View>
     </SafeAreaView>
   );
