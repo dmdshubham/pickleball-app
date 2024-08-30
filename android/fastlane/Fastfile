@@ -10,8 +10,7 @@ platform :android do
     gradle(task: "assembleDevRelease")
     firebase_app_distribution(
       app: "1:101090368710:android:c6ead6dda18803575d0bc7",
-    #   service_credentials_file: "/Users/lovebehl/Desktop/pbgo_app/android/serviceAccountKey.json",
-      firebase_cli_token:"1//0genANK3ia0NXCgYIARAAGBASNwF-L9Irki5wuEhJpAC9_rckiM2lW0FOM7z0Aq3w1iWscVPqJSQc0wDZSO9c4COLKCkFt1u3lcw",
+      service_credentials_file: "/Users/lovebehl/Desktop/pbgo_app/serviceFirebase/service-account-key-dev.json",
       groups: "dev-group"
     )
   end
@@ -23,7 +22,7 @@ platform :android do
     gradle(task: "assembleStageRelease")
     firebase_app_distribution(
       app: "1:26216948716:android:c4cf0fd209d404773c56c9",
-      firebase_cli_token:"1//0genANK3ia0NXCgYIARAAGBASNwF-L9Irki5wuEhJpAC9_rckiM2lW0FOM7z0Aq3w1iWscVPqJSQc0wDZSO9c4COLKCkFt1u3lcw",
+      service_credentials_file: "/Users/lovebehl/Desktop/pbgo_app/serviceFirebase/service-account-key-stage.json",
       groups: "staging-testers",
     )
   end
@@ -35,7 +34,7 @@ platform :android do
     gradle(task: "assembleProdRelease")
     firebase_app_distribution(
       app: "1:340026948387:android:d5cb8a0fdbd12c818d2a96",
-      firebase_cli_token:"1//0genANK3ia0NXCgYIARAAGBASNwF-L9Irki5wuEhJpAC9_rckiM2lW0FOM7z0Aq3w1iWscVPqJSQc0wDZSO9c4COLKCkFt1u3lcw",
+      service_credentials_file: "/Users/lovebehl/Desktop/pbgo_app/serviceFirebase/service-account-key-prod.json",
       groups: "prod-testers",
     )
   end

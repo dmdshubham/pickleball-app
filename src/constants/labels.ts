@@ -146,6 +146,7 @@ export const Labels = {
     Cant_Find_Court: 'Can’t find your court? Add it now!',
     Add_Court: 'Add it now!',
     No_Court_Note: "We don't have any courts listed in your area",
+    TOP: 'top',
   },
   ratings: {
     Rating_Header: 'What level of Pickleball are you?',
@@ -289,4 +290,8 @@ export const Labels = {
       'Tap and hold to place a marker or search for an address.',
     New_Court_Pic: 'Your new court picture',
   },
+};
+
+export const ApiKeys = {
+  FILE : 'file'
 };

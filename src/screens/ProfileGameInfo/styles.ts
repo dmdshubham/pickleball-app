@@ -26,6 +26,7 @@ export const styles = StyleSheet.create({
   },
   sectionLabel: {
     marginTop: Spacing.large2,
+    marginBottom: 10
   },
   row: {
     flexDirection: FlexDirection.row,
@@ -37,7 +38,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   rowButtons: {
-    width: '48%',
+    width: windowWidth * 0.42,
     justifyContent: Alignment.center, 
   },
   textWrapper: {
