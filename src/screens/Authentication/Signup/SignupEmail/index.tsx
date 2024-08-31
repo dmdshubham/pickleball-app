@@ -33,7 +33,6 @@ const SignupEmail = () => {
   useSignupEmailNavigation({ data, emailVal, setEmail });
 
   const doSignup = async () => {
-    console.log("emailVal::", emailVal)
     emailLookUp(emailVal);
   };
 

@@ -7,8 +7,6 @@ export const useUpdateUserDetails = () => {
     state => state.reducer.updateUserDetails,
   );
 
-  console.log(data);
-
   const updateUserDetailAPI = params => {
     dispatch(updateUserDetail(params));
   };

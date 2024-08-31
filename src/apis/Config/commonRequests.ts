@@ -22,8 +22,6 @@ const handleRequest = async (
     } else {
       response = await request(url, params);
     }
-    console.log('responsewwwww', response);
-
     return response.data;
   } catch (error) {
     if (error) {

@@ -32,7 +32,6 @@ const updateUserDetailsSlice = createSlice({
       })
       .addCase(updateUserDetail.fulfilled, (state, action) => {
         state.loading = false;
-        console.log('action', action);
         state.state = action.payload;
       })
       .addCase(updateUserDetail.rejected, (state, action) => {

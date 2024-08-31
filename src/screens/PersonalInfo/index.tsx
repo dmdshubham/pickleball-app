@@ -87,8 +87,6 @@ const PersonalInfo = () => {
       setSubHeader(Labels.onboarding.Step_Three_Subheading);
       setHeader(Labels.onboarding.Step_Three_Heading);
     } else {
-      console.log('dob', dob);
-
       const params = {
         dob: dob,
       };
@@ -114,7 +112,6 @@ const PersonalInfo = () => {
       navigation.goBack();
     }
   };
-  console.log('age', age);
 
   const RenderProfileInfoSteps = () => {
     switch (step) {
