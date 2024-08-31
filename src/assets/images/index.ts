@@ -53,6 +53,7 @@ import PlayIcon from './icon-play';
 import LocMarkerWhite from './loc_marker_white';
 import PlaceMarker from './placeMarker';
 import LimeGreenCrossIcon from './crossLimeGreen';
+import DuprLogo from './duprLogo';
 
 export {
   ProfileEdit,
@@ -108,6 +109,7 @@ export {
   LocMarkerWhite,
   PlaceMarker,
   LimeGreenCrossIcon,
+  DuprLogo
 };
 
 export const BG_IMAGE = require('./bgimg.png');

@@ -1,6 +1,5 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import globalStyles from '@styles/globalStyles';
 import TextWrapper from '@components/TextWrapper';
@@ -14,9 +13,9 @@ import DuprRatingCard from '../DuprRatingCard';
 import RatingsInfo from '../RatingsInfo';
 import { useSelector } from 'react-redux';
 import { PROFILE_SET_LOCATION } from '@constants/screens';
+import { goBack, navigate } from '@utils/navUtils';
 
 const FinalRatings = () => {
-  const navigation = useNavigation();
   const duprData = useSelector(state => state.reducer.duprSlice);
 
   return (
@@ -38,8 +37,8 @@ const FinalRatings = () => {
       </ScrollView>
       <View style={[globalStyles.footer, styles.footerBg]}>
         <OnboardingFooter
-          onBackPress={() => navigation.goBack()}
-          onNextPress={() => navigation.navigate(PROFILE_SET_LOCATION)}
+          onBackPress={() => goBack()}
+          onNextPress={() => navigate(PROFILE_SET_LOCATION)}
           role={duprData.duprId ? ButtonRole.primary : ButtonRole.default}
         />
       </View>

@@ -1,6 +1,5 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Text from '../../components/Text';
 import { Labels } from '../../constants/labels';
@@ -14,14 +13,14 @@ import Button from '@components/Button';
 import { Links } from '@constants/links';
 import { DUPR_CONNECTION, PROFILE_SET_LOCATION } from '@constants/screens';
 import ProgressView from '@components/ProgressView';
+import { navigate } from '@utils/navUtils';
 
 const ProfileRating = () => {
-  const navigation = useNavigation();
 
-  const redirectToNextScreen = () => navigation.navigate(PROFILE_SET_LOCATION);
+  const redirectToNextScreen = () => navigate(PROFILE_SET_LOCATION);
 
   const handleConnectToDupr = () => {
-    navigation.navigate(DUPR_CONNECTION, {
+    navigate(DUPR_CONNECTION, {
       title: Labels.ratings.Dupr,
       rightText: Labels.ratings.Help,
     });
@@ -50,7 +49,7 @@ const ProfileRating = () => {
                   {
                     text: Labels.ratings.Dupr,
                     onPress: () =>
-                      navigation.navigate(DUPR_CONNECTION, {
+                      navigate(DUPR_CONNECTION, {
                         uri: Links.Dupr_Url,
                       }),
                     style: { color: Color.arcticLime },

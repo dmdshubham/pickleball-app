@@ -6,16 +6,14 @@ import { ButtonRole, Color } from '@constants/common';
 import ImageBackground from '@components/ImageBackground';
 import Button from '@components/Button';
 import { Buttons, Labels } from '@constants/labels';
-import { useNavigation } from '@react-navigation/native';
 import { FINAL_RATINGS } from '@constants/screens';
 import { styles } from './styles';
 import DuprRatingCard from '../DuprRatingCard';
+import { navigate } from '@utils/navUtils';
 
 const DuprSuccess = () => {
-  const navigation = useNavigation();
-
   const handleContinue = () => {
-    navigation.navigate(FINAL_RATINGS);
+    navigate(FINAL_RATINGS);
   };
 
   return (

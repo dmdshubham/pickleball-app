@@ -1,3 +1,4 @@
+import { SliceNames } from '@constants/common';
 import {  createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
@@ -10,7 +11,7 @@ const initialState = {
 };
 
 const duprSlice = createSlice({
-  name: 'dupr',
+  name: SliceNames.dupr,
   initialState,
   reducers: {
     setDuprData: (state, action) => {

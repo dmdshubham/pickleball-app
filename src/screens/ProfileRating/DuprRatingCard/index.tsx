@@ -5,6 +5,7 @@ import { styles } from './styles';
 import { useSelector } from 'react-redux';
 import { Color } from '@constants/common';
 import { Labels } from '@constants/labels';
+import { DuprLogo } from '@assets/images';
 
 const DuprRatingCard = () => {
   const duprData = useSelector(state => state.reducer.duprSlice);
@@ -15,7 +16,10 @@ const DuprRatingCard = () => {
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={styles.gradient}>
-      <Text content={`ID: ${duprData.duprId}`} style={styles.idText} />
+      <View style={{flexDirection:'row', justifyContent:'space-between', alignItems:'flex-end'}}>
+        <Text content={`ID: ${duprData.duprId}`} style={styles.idText} />
+        <View style={{marginLeft: 60, marginBottom: 10}}><DuprLogo/></View>
+      </View>
       <View style={styles.innerCard}>
         <View style={[styles.subCard, styles.subCardContent]}>
           <Text content={Labels.setStatus.Doubles} style={styles.typeText} />
