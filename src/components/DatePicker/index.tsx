@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, ViewStyle, TextStyle, Platform } from 'react-native';
+import { View, StyleSheet, ViewStyle, TextStyle } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
 import moment from 'moment';
 import { faChevronDown } from '@fortawesome/pro-regular-svg-icons';
@@ -17,10 +17,14 @@ import {
 } from '../../constants/common';
 import { isAndroid } from '../../constants/platform';
 import Text from '../Text';
-import { Labels, Onboarding, Placeholders } from '../../constants/labels';
+import { Labels } from '../../constants/labels';
 
 interface DatePickerProps {
-  onAgeChange: () => void;
+  onAgeChange: (age: number | null) => void;
+  setDOB: (dob: string) => void;
+  date: string;
+  month: string;
+  year: string;
 }
 
 const baseViewStyle: ViewStyle = {
@@ -43,14 +47,10 @@ const DatePicker = ({
   month,
   year,
 }: DatePickerProps) => {
-  console.log('@@@@@@@@@@@@@@@@@@', date);
-  console.log('@@@@@@@@@@@@@@@@@@', month);
-  console.log('@@@@@@@@@@@@@@@@@@', year);
-
-  const [selectedDay, setSelectedDay] = useState(date ?? '10');
-  const [selectedMonth, setSelectedMonth] = useState(month ?? '11');
-  const [selectedYear, setSelectedYear] = useState(year ?? '1992');
-  const [age, setAge] = useState(null);
+  const [selectedDay, setSelectedDay] = useState<string | number>('10');
+  const [selectedMonth, setSelectedMonth] = useState<string | number>('11');
+  const [selectedYear, setSelectedYear] = useState<string | number>('1992');
+  const [age, setAge] = useState<number | null>(null);
 
   const days = Array.from({ length: 31 }, (_, i) => ({
     label: `${i + 1}`,
@@ -67,20 +67,14 @@ const DatePicker = ({
 
   useEffect(() => {
     if (date || month || year) {
-      console.log('selectedDay', date);
-
-      setSelectedDay(date);
-      setSelectedMonth(month);
-      setSelectedYear(year);
+      setSelectedDay(parseInt(date));
+      setSelectedMonth(parseInt(month));
+      setSelectedYear(parseInt(year));
     }
-    if (
-      selectedYear === null ||
-      selectedMonth === null ||
-      selectedDay === null
-    ) {
-      setAge(null);
-      onAgeChange(null);
-    } else {
+  }, [date, month, year]);
+
+  useEffect(() => {
+    if (selectedYear && selectedMonth && selectedDay) {
       const birthDate = moment(
         `${selectedYear}-${selectedMonth}-${selectedDay}`,
         DateFormat.YYYY_MM_DD,
@@ -90,15 +84,7 @@ const DatePicker = ({
       onAgeChange(currentAge);
       setDOB(moment(birthDate).format('YYYY-MM-DD'));
     }
-  }, [
-    selectedDay,
-    selectedMonth,
-    selectedYear,
-    onAgeChange,
-    date,
-    month,
-    year,
-  ]);
+  }, [selectedDay, selectedMonth, selectedYear, onAgeChange, setDOB]);
 
   const renderIcon = () => (
     <View style={styles.iconContainer}>

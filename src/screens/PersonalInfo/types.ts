@@ -24,3 +24,21 @@ export interface AddBirthdayProps {
   age: string;
   setAge: (age: React.SetStateAction<null>) => void;
 }
+
+export interface UpdateDetailProps {
+  setName: (text: string | number) => void;
+  setSurname: (text: string | number) => void;
+  setNickname: (text: string | number) => void;
+  setDOB: (text: string | number) => void;
+  setDate: (date: string | number) => void;
+  setMonth: (date: string | number) => void;
+  setYear: (date: string | number) => void;
+  userData: UserDateProps;
+}
+
+export interface UserDateProps {
+  first_name: string;
+  last_name: string;
+  dob: string;
+  handle: string;
+}

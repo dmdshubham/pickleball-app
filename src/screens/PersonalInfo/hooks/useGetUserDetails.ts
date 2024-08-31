@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetail } from '../reducers/getUserDetailsSlice';
+import { UpdateDetailProps } from '../types';
 
 export const useGetUserDetails = () => {
   const dispatch = useDispatch();
@@ -20,7 +21,7 @@ export const useGetUserDetails = () => {
     setMonth,
     setYear,
     userData,
-  }) => {
+  }: UpdateDetailProps) => {
     const date = userData?.dob.split('-');
 
     setName(userData?.first_name);
@@ -28,9 +29,9 @@ export const useGetUserDetails = () => {
     setNickname(userData?.handle);
     setDOB(userData?.dob);
     if (date?.length > 0) {
-      setDate(date[0] ?? '10');
-      setMonth(date[1] ?? '11');
-      setYear(date[2] ?? '1992');
+      setDate(date[2]);
+      setMonth(date[1]);
+      setYear(date[0]);
     }
   };
 
