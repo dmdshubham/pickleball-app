@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { View, SafeAreaView, Animated, ScrollView } from 'react-native';
 import { useDispatch } from 'react-redux';
 import ToggleButton from '@components/Button/ToggleButton';
-import { Steps } from '@constants/common';
+import { Color, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import AnimatedView from './AnimatedView';
 import CustomMap from '@components/CustomMap';
@@ -90,9 +90,11 @@ const ProfileFavCourts = ({ route }) => {
           [{ nativeEvent: { contentOffset: { y: scrollY } } }],
           { useNativeDriver: false },
         )}>
-        {loading ? (
-          <ActivityIndicatorComponent size={'large'} color={'white'} />
-        ) : null}
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={loading}
+        />
         <View style={styles.flatListContainer}>
           {isListView ? (
             <View style={styles.viewPadding}>

@@ -1,18 +1,31 @@
 import React from 'react';
-import { View, ActivityIndicator, StyleProp, ViewStyle } from 'react-native';
+import {
+  View,
+  ActivityIndicator,
+  StyleProp,
+  ViewStyle,
+  Modal,
+} from 'react-native';
 import { styles } from './styles';
 
-interface props {
-    size: string,
-    color: string,
-    style: StyleProp<ViewStyle>
+interface Props {
+  size: 'small' | 'large';
+  color: string;
+  style?: StyleProp<ViewStyle>;
+  visible: boolean;
 }
 
-const ActivityIndicatorComponent = ({ size, color, style }: props) => {
+const ActivityIndicatorComponent = ({ size, color, style, visible }: Props) => {
+  if (!visible) {
+    return null;
+  }
+
   return (
-    <View style={[styles.container, style]}>
-      <ActivityIndicator size={size} color={color} />
-    </View>
+    <Modal transparent={true} animationType="none" visible={visible}>
+      <View style={[styles.container, style]}>
+        <ActivityIndicator size={size} color={color} />
+      </View>
+    </Modal>
   );
 };
 

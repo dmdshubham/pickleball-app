@@ -159,7 +159,11 @@ const PersonalInfo = () => {
           subHeading={subHeader}
           styles={[globalStyles.width80, styles.marginVert]}
         />
-        {loading ? <ActivityIndicatorComponent color={Color.white} /> : null}
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={loading}
+        />
 
         {RenderProfileInfoSteps()}
       </View>

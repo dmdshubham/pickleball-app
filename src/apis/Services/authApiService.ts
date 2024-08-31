@@ -40,7 +40,7 @@ export const getUserDetailsAPI = async () => {
 };
 
 export const updateUserDetailsAPI = async params => {
-  const response = await patchData(API_ENDPOINTS.UPDATE_USER, params);
+  const response = await patchData(API_ENDPOINTS.USERS, params);
   return response;
 };
 export const getCourtAPI = async params => {

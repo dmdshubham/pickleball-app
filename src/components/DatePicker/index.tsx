@@ -1,23 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, ViewStyle, TextStyle } from 'react-native';
+import { View } from 'react-native';
 import RNPickerSelect from 'react-native-picker-select';
 import moment from 'moment';
 import { faChevronDown } from '@fortawesome/pro-regular-svg-icons';
 import Icon from '../../components/Icon';
 import {
-  Alignment,
-  BorderWidth,
   Color,
   DateFormat,
-  FlexDirection,
   FontSizes,
   Fonts,
   IconSize,
-  Spacing,
 } from '../../constants/common';
-import { isAndroid } from '../../constants/platform';
 import Text from '../Text';
 import { Labels } from '../../constants/labels';
+import { pickerSelectStyles, styles } from './styles';
 
 interface DatePickerProps {
   onAgeChange: (age: number | null) => void;
@@ -26,19 +22,6 @@ interface DatePickerProps {
   month: string;
   year: string;
 }
-
-const baseViewStyle: ViewStyle = {
-  paddingVertical: Spacing.small4,
-  borderBottomWidth: BorderWidth.small1,
-  borderBottomColor: Color.gray,
-  paddingRight: Spacing.xxxLarge3,
-};
-
-const baseTextStyle: TextStyle = {
-  fontSize: FontSizes.fontLarge2,
-  color: Color.white,
-  fontFamily: Fonts.workSansMedium,
-};
 
 const DatePicker = ({
   onAgeChange,
@@ -151,38 +134,5 @@ const DatePicker = ({
     </View>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: FlexDirection.row,
-    justifyContent: 'space-between',
-    alignItems: Alignment.center,
-    padding: Spacing.medium1,
-    marginTop: Spacing.large3,
-    marginBottom: Spacing.large3,
-  },
-  subContainer: {
-    flexDirection: FlexDirection.column,
-    justifyContent: Alignment.center,
-    alignSelf: Alignment.stretch,
-  },
-  textStyle: {
-    marginBottom: Spacing.small3,
-  },
-  iconContainer: {
-    paddingTop: isAndroid ? Spacing.medium4 : Spacing.small4,
-  },
-});
-const pickerSelectStyles = StyleSheet.create({
-  inputIOS: {
-    ...baseViewStyle,
-    ...baseTextStyle,
-  },
-  inputAndroid: {
-    ...baseViewStyle,
-    ...baseTextStyle,
-  },
-  placeholder: { color: Color.cadetGrey },
-});
 
 export default DatePicker;

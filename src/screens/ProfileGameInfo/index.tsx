@@ -63,13 +63,11 @@ const ProfileGameInfo = () => {
   return (
     <View style={styles.container}>
       <SafeAreaView />
-      {loading ? (
-        <ActivityIndicatorComponent
-          size={'large'}
-          color={Color.white}
-          style={globalStyles.loadingStyle}
-        />
-      ) : null}
+      <ActivityIndicatorComponent
+        size="large"
+        color={Color.white}
+        visible={loading}
+      />
       <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <StepHeader

@@ -6,8 +6,6 @@ export const updateUserDetail = createAsyncThunk(
   `${SliceNames.updateUser}/updateUserDetail`,
   async params => {
     const response = await updateUserDetailsAPI(params);
-    console.log('response', response);
-
     return response;
   },
 );
