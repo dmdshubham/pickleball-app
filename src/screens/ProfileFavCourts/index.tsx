@@ -1,26 +1,32 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { View, SafeAreaView, Animated, ScrollView } from 'react-native';
-import { Color, Fonts, FontSizes, Steps } from '@constants/common';
-import OnboardingFooter from '@components/Footer/Onboarding';
-import { Labels, Placeholders } from '@constants/labels';
-import Text from '@components/Text';
 import { useDispatch } from 'react-redux';
-import { styles } from './styles';
-import CustomMap from '@components/CustomMap';
 import ToggleButton from '@components/Button/ToggleButton';
-import { useNavigation } from '@react-navigation/native';
-import NoCourtData from './NoCourtData';
-import { PROFILE_AVAILABILITY } from '@constants/screens';
-import ProgressView from '@components/ProgressView';
-import { getHeaderHeight, getFontSize, getTextOpacity } from './utils';
-import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
-import RenderCourtData from './RenderCourtData';
-import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
-import { useFetchLocation } from './hooks/useFetchLocation';
+import { Steps } from '@constants/common';
+import OnboardingFooter from '@components/Footer/Onboarding';
 import AnimatedView from './AnimatedView';
+import CustomMap from '@components/CustomMap';
+import NoCourtData from './NoCourtData';
+import ProgressView from '@components/ProgressView';
+import RenderCourtData from './RenderCourtData';
+import { styles } from './styles';
+import { useNavigation } from '@react-navigation/native';
+import { PROFILE_AVAILABILITY } from '@constants/screens';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
+import { useSetCourtData } from './hooks/useSetCourtdata';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useFetchLocation } from '@hooks/useFetchLocation';
 
 const ProfileFavCourts = ({ route }) => {
-  const { favCourtData, loading, toggleFavourite } = useFavCourtLocation();
+  const {
+    favCourtData,
+    loading,
+    toggleFavourite,
+    getFavCourtLocationData,
+    courts,
+    getFavCourt,
+  } = useFavCourtLocation();
 
   const [favCourtIds, setFavCourtIds] = useState([]);
   const dispatch = useDispatch();
@@ -31,15 +37,14 @@ const ProfileFavCourts = ({ route }) => {
   const navigation = useNavigation();
   const { radius } = route.params;
 
-  // it will remove once implement court APIs
-  // useEffect(() => {
-  //   const fetchedCourts = CourtsData;
-  //   dispatch(setCourts(fetchedCourts));
-  // }, [dispatch]);
-
   useEffect(() => {
-    setFilteredData(favCourtData.data);
-  }, [favCourtData.data]);
+    const params =
+      '?q=texas&centre_at_lat=33.019844&centre_at_long=-96.698883&radius_in_meters=10000&fiter_by=city'; //Tempprary fixes will update in next PR
+    getFavCourtLocationData(params);
+    getFavCourt();
+  }, []);
+  useSetCourtData({ setFilteredData, setFavCourtIds, courts, favCourtData });
+
   useFetchLocation({ setLocation });
 
   const handleNavigation = () => {
@@ -52,12 +57,13 @@ const ProfileFavCourts = ({ route }) => {
   }, []);
 
   const handleSearch = useHandleSearchCourt({
-    filteredData,
+    courts,
     setSearchText,
     setFilteredData,
   });
 
   const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;
+
   const handleToggleFavourite = (id: string) => {
     if (favCourtIds.includes(id)) {
       setFavCourtIds(favCourtIds.filter(item => item !== id));
@@ -69,6 +75,7 @@ const ProfileFavCourts = ({ route }) => {
   return (
     <View style={styles.container}>
       <SafeAreaView />
+
       <View style={styles.topViewContainer}>
         <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
       </View>
@@ -83,6 +90,9 @@ const ProfileFavCourts = ({ route }) => {
           [{ nativeEvent: { contentOffset: { y: scrollY } } }],
           { useNativeDriver: false },
         )}>
+        {loading ? (
+          <ActivityIndicatorComponent size={'large'} color={'white'} />
+        ) : null}
         <View style={styles.flatListContainer}>
           {isListView ? (
             <View style={styles.viewPadding}>
@@ -97,13 +107,15 @@ const ProfileFavCourts = ({ route }) => {
             <CustomMap
               location={location}
               radius={radius}
-              courts={filteredData}
+              courts={courts}
               showBottomSheet={true}
             />
           )}
         </View>
       </ScrollView>
-      {filteredData.length > 1 ? <ToggleButton isListView={isListView} toggleView={toggleView} /> : null}
+      {filteredData.length > 1 ? (
+        <ToggleButton isListView={isListView} toggleView={toggleView} />
+      ) : null}
       <View style={styles.footerContainer}>
         <OnboardingFooter
           onBackPress={() => {

@@ -1,7 +1,17 @@
 import { FlatList } from 'react-native';
 import ShowMarker from './ShowMarker';
 
-const RenderMarker = ({ courts, setSelectedCourt, setSheetVisible }) => {
+interface RenderMarkerProps {
+  courts: Array<Object>;
+  setSelectedCourt: (item: string) => void;
+  setSheetVisible: (isVisible: boolean) => void;
+}
+
+const RenderMarker = ({
+  courts,
+  setSelectedCourt,
+  setSheetVisible,
+}: RenderMarkerProps) => {
   return (
     <FlatList
       data={courts}

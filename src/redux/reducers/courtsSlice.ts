@@ -1,9 +1,16 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { getCourtAPI } from '@apis/Services/authApiService';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+
+export const getCourts = createAsyncThunk('courts/getCourts', async params => {
+  const response = await getCourtAPI(params);
+  return response;
+});
 
 const initialState = {
   courts: [],
+  loading: false,
+  error: null,
 };
-
 const courtsSlice = createSlice({
   name: 'courts',
   initialState,
@@ -11,14 +18,23 @@ const courtsSlice = createSlice({
     setCourts: (state, action) => {
       state.courts = action.payload;
     },
-    toggleFavourite: (state, action) => {
-      const court = state.courts.find(court => court.court_id === action.payload);
-      if (court) {
-        court.isFav = !court.isFav;
-      }
-    },
+  },
+  extraReducers: builder => {
+    builder
+      .addCase(getCourts.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getCourts.fulfilled, (state, action) => {
+        state.loading = false;
+        state.courts = action.payload;
+      })
+      .addCase(getCourts.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
   },
 });
 
-export const { setCourts, toggleFavourite} = courtsSlice.actions;
+export const { setCourts } = courtsSlice.actions;
 export default courtsSlice.reducer;
