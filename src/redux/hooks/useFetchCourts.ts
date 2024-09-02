@@ -11,7 +11,7 @@ export const useFetchCourts = (radius: number) => {
 
   useEffect(() => {
     const fetchCourts = async () => {
-      if (lat && long) {
+      if (lat && long && county) {
         setLoading(true);
         try {
           //TODO: need to create a proper enpoints and call this api
@@ -27,7 +27,7 @@ export const useFetchCourts = (radius: number) => {
     };
 
     fetchCourts();
-  }, [lat, long, radius]);
+  }, [lat, long, radius, county]);
 
   return {
     courtsData,

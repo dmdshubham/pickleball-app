@@ -10,8 +10,15 @@ import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../types/navigationTypes';
 import TextWrapper from '../../components/TextWrapper';
 import { Buttons, Labels } from '../../constants/labels';
-import { ArrowRight, BG_SUCCESS_IMAGE, PlusBlack, PlusWhite } from '../../assets/images';
+import {
+  ArrowRight,
+  BG_SUCCESS_IMAGE,
+  PlusBlack,
+  PlusWhite,
+} from '../../assets/images';
 import { styles } from './styles';
+import { BOTTOM_TAB } from '@constants/screens';
+import { navigate } from '@utils/navUtils';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -27,7 +34,7 @@ const FinalSuccess = () => {
   };
 
   const handleExploreApp = () => {
-    // functionality will be apply in other PR
+    navigate(BOTTOM_TAB);
   };
 
   return (
