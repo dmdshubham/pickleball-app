@@ -1,17 +1,11 @@
+import { Links } from '@constants/links';
 import { Linking } from 'react-native';
 
 export const openEmailClient = () => {
-  const email = 'akankshathakur1993@gmail.com';
-  const subject = 'Hello from React Native';
-  const body = 'This is a test email.';
-
-  //   const url = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  const url = 'mailto:gmail.com';
-  Linking.canOpenURL(url)
+  const url = Links.EMAIL_OPEN_LINK;
+  Linking.openURL(url)
     .then(supported => {
-      if (!supported) {
-        console.log('Email client not available');
-      } else {
+      if (supported) {
         return Linking.openURL(url);
       }
     })
