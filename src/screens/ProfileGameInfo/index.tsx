@@ -13,7 +13,7 @@ import CheckMarkButton from '@components/Button/CheckMarkButton';
 import { useGameInfo } from '@redux/hooks/useGameInfo';
 import { GameInfoType } from '@enums/ENUM';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import globalStyles from '@styles/globalStyles';
+import { Status } from '@enums/ENUM';
 
 const ProfileGameInfo = () => {
   const navigation = useNavigation();
@@ -28,7 +28,7 @@ const ProfileGameInfo = () => {
     setActiveTooltip(prev => (prev === buttonName ? null : buttonName));
 
   useEffect(() => {
-    if (gameInfoData === 'success') {
+    if (gameInfoData === Status.SUCCESS) {
       navigation.navigate(PROFILE_RATING_NAVIGATION);
     }
   }, [gameInfoData]);
