@@ -25,13 +25,11 @@ import {
 } from '../../../utils/authUtils';
 import ModalView from '../../../components/ModalView';
 import LocationModal from '../../../components/LocationModal';
-import { Links } from '@constants/links';
 import { Affirmatives } from '@enums/ENUM';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
-const LoginSuccess = ({ route }) => {
-  const {params : { userName }} = route;
+const LoginSuccess = () => {
   const [isVisibleLocationView, setVisibleLocationView] = useState(false);
   const navigation = useNavigation<NavigationProp>();
   // NOTE: need to remove this static data while functionality integration
@@ -81,7 +79,7 @@ const LoginSuccess = ({ route }) => {
       <View style={styles.container}>
         <Text
           style={globalStyles.primaryText}
-          content={`${Labels.authentication.Welcome_User} ${userName}!`}
+          content={`${Labels.authentication.Welcome_User}!`}
         />
         <TextWrapper style={styles.contentSpace} />
         <Text
