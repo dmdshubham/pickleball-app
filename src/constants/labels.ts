@@ -151,14 +151,15 @@ export const Labels = {
     TOP: 'top',
   },
   ratings: {
-    Rating_Header: 'What level of Pickleball are you?',
+    Rating_Header: 'Connect \nPickleballGo to \nDUPR',
     DUPR_Rating: 'DUPR Rating',
     Powered_By_DUPR: 'Powered by DUPR',
     No_DUPR_Ratings: 'No DUPR ratings',
     Connect_My_DUPR: 'Connect my DUPR',
     Rate_Yourself: 'Rate yourself',
+    No_Dupr_Account: 'Don’t have a DUPR account?',
     Rate_Yourself_Sub_Heading:
-      'Please edit or add self ratings to the below games',
+      'Not an issue! You can still match games in PickleballGo without a DUPR ID, but to help us create the optimal matchups, sign up for DUPR here - completely free.',
     Singles: 'Singles',
     Skinny_Singles: 'Skinny Singles',
     Mixed_Doubles: 'Mixed Doubles',
@@ -180,6 +181,8 @@ export const Labels = {
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
     Dupr: 'DUPR',
     Help: 'Help',
+    Dupr_Success_Msg:' Your DUPR account has connected successfully!',
+    Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.'
   },
   exploreScreen: {
     NearBy: 'Find nearby',
