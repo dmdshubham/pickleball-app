@@ -4,6 +4,7 @@ export const Buttons = {
   LOGIN_WITH_LINK: 'Email login link',
   SIGNUP_NEW_AC: 'Sign up for a new account',
   SET_UP_PROFILE: 'Set up my profile',
+  OPEN_EMAIL_LINK: 'Open Email',
   SIGN_UP: 'Sign Up',
   LOGIN: 'Login',
   EXPLORE_PICKLEBALL_GO: 'Explore PickleballGo',
@@ -148,6 +149,7 @@ export const Labels = {
     Add_Court: 'Add it now!',
     No_Court_Note: "We don't have any courts listed in your area",
     TOP: 'top',
+    Open_Email_Error: 'An error occurred',
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',
@@ -180,8 +182,8 @@ export const Labels = {
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
     Dupr: 'DUPR',
     Help: 'Help',
-    Dupr_Success_Msg:' Your DUPR account has connected successfully!',
-    Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.'
+    Dupr_Success_Msg: ' Your DUPR account has connected successfully!',
+    Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
   },
   exploreScreen: {
     NearBy: 'Find nearby',
@@ -297,5 +299,15 @@ export const Labels = {
 };
 
 export const ApiKeys = {
-  FILE : 'file'
+  FILE: 'file',
+};
+
+export const InputFieldError = {
+  EMPTY_EMAIL: 'Please enter email',
+  EMPTY_PASSWORD: 'Please enter password',
+  EMPTY_CONFIRM_PASSWORD: 'Please enter confirm password',
+  EMPTY_NAME: 'Please enter name',
+  EMPTY_SURNAME: 'Please enter surname',
+  EMPTY_HANDLE: 'Please enter handle nick name',
+  VALID_EMAIL: 'Please enter valid email',
 };

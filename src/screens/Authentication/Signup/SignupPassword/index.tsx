@@ -29,7 +29,7 @@ const SignupPassword = ({ route }) => {
   const [toggleEyeConfirmPass, setToggleEyeConfirmPass] = useState(true);
 
   const {
-    params: { email },
+    params: { email, firstName, surName },
   } = route;
 
   const {
@@ -42,7 +42,10 @@ const SignupPassword = ({ route }) => {
     loading,
     data,
     setError,
-  } = useHandleSignup(email);
+    passwordError,
+    handleSetPassword,
+    handleSetConfirmPassword,
+  } = useHandleSignup({ email, firstName, surName });
   useSignupNavigation(data);
   function openSignUpScreen(): void {
     navigation.navigate(LOGIN_IN);
@@ -73,7 +76,7 @@ const SignupPassword = ({ route }) => {
           <SignupPasswordHeader />
           <PasswordInput
             value={password}
-            onChangeText={setPassword}
+            onChangeText={handleSetPassword}
             placeholder={Placeholders.ENTER_PASSWORD}
             handleOnPress={() => setToggleEyePassword(!toggleEyePassword)}
             iconName={
@@ -81,11 +84,12 @@ const SignupPassword = ({ route }) => {
             }
             toggleEye={toggleEyePassword}
             label={Labels.common.Password}
+            error={passwordError}
           />
           <PasswordStrengthMeter password={password} />
           <PasswordInput
             value={confirmPassword}
-            onChangeText={text => handleChange(text)}
+            onChangeText={handleSetConfirmPassword}
             placeholder={Placeholders.ENTER_PASSWORD}
             handleOnPress={() => setToggleEyeConfirmPass(!toggleEyeConfirmPass)}
             iconName={

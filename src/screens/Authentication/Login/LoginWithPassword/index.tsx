@@ -13,7 +13,12 @@ import globalStyles from '../../../../styles/globalStyles';
 import { ButtonRole, Color } from '../../../../constants/common';
 import { RootStackParamList } from '../../../../types/navigationTypes';
 import { SIGNUP_EMAIL } from '../../../../constants/screens';
-import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
+import {
+  Buttons,
+  InputFieldError,
+  Labels,
+  Placeholders,
+} from '../../../../constants/labels';
 import {
   isPasswordValid,
   openPickleballWebsite,
@@ -37,19 +42,28 @@ const LoginWithPassword = ({ route }) => {
 
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
+  const [inputError, setError] = useState<unknown | string>(null);
 
   const loginWithPassword = async () => {
-    const params = {
-      email: email,
-      password: passwordVal,
-    };
-    await login(params);
+    if (passwordVal === '') {
+      setError(InputFieldError.EMPTY_PASSWORD);
+    } else {
+      const params = {
+        email: email,
+        password: passwordVal,
+      };
+      await login(params);
+    }
   };
 
   const openPickleball = () => openPickleballWebsite();
 
   const openSignUpScreen = async () => {
     navigation?.navigate(SIGNUP_EMAIL);
+  };
+  const handleOnChange = value => {
+    setError('');
+    setPasswordVal(value);
   };
 
   return (
@@ -64,12 +78,13 @@ const LoginWithPassword = ({ route }) => {
           <LoginHeader />
           <PasswordInput
             value={passwordVal}
-            onChangeText={value => setPasswordVal(value)}
+            onChangeText={value => handleOnChange(value)}
             placeholder={Placeholders.ENTER_PASSWORD}
             handleOnPress={() => setToggleEye(!toggleEye)}
             iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
             toggleEye={toggleEye}
             label={Labels.common.Password}
+            error={inputError}
           />
           <Button
             onPress={() => loginWithPassword()}
