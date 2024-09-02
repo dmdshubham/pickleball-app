@@ -21,19 +21,21 @@ const FinalRatings = () => {
   const duprData = useSelector(state => state.reducer.duprSlice);
   const { loading, sendRatings } = usePostRatings();
 
+  const NO_RATING = 'NR';
+
   const handlePress = () => {
     const ratingData = {
-      dupr_id: duprData.duprId,
-      id: duprData.id,
-      refresh_token: duprData.refreshToken,
-      user_token: duprData.userToken,
-      default_rating: 'singles',
-      doubles: duprData.stats.doubles,
-      doubles_provisional: duprData.stats.doublesProvisional,
-      doubles_verified: duprData.stats.doublesVerified,
-      singles: duprData.stats.singles,
-      singles_provisional: duprData.stats.singlesProvisional,
-      singles_verified: duprData.stats.singlesVerified,
+      dupr_id: duprData?.duprId,
+      id: duprData?.id,
+      refresh_token: duprData?.refreshToken,
+      user_token: duprData?.userToken,
+      default_rating: Labels.ratings.Singles,
+      doubles: duprData?.stats?.doubles === NO_RATING ? 0 : duprData?.stats.doubles,
+      doubles_provisional: duprData?.stats?.doublesProvisional,
+      doubles_verified: duprData?.stats?.doublesVerified === NO_RATING ? 0 : duprData?.stats?.doublesVerified,
+      singles: duprData?.stats?.singles === NO_RATING ? 0 :duprData?.stats?.singles,
+      singles_provisional: duprData?.stats?.singlesProvisional,
+      singles_verified: duprData?.stats?.singlesVerified === NO_RATING ? 0 :duprData?.stats?.singlesVerified,
     };
     sendRatings(ratingData).then(() => navigate(PROFILE_SET_LOCATION));
   };
