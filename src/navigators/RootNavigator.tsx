@@ -5,6 +5,8 @@ import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
 import { useConnection } from '@sendbird/uikit-react-native';
 import Config from 'react-native-config';
+import { navigationRef } from '../utils/navUtils';
+import { APP, AUTH } from '@constants/screens';
 
 const RootStack = createStackNavigator();
 
@@ -29,10 +31,10 @@ const RootNavigator = () => {
   }, []);
 
   return (
-    <NavigationContainer>
+    <NavigationContainer ref={navigationRef}>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
-        <RootStack.Screen name="Auth" component={AuthNavigator} />
-        <RootStack.Screen name="App" component={AppNavigator} />
+        <RootStack.Screen name={AUTH} component={AuthNavigator} />
+        <RootStack.Screen name={APP} component={AppNavigator} />
       </RootStack.Navigator>
     </NavigationContainer>
   );

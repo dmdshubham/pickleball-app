@@ -6,6 +6,7 @@ import validEmailSlice from './validEmailSlice';
 import profileSlice from './profileSlice';
 import favCourtLocationSlice from './favCourtLocationSlice';
 import getFavCourtLocationSlice from './getFavCourtLocationSlice';
+import duprSlice from './duprSlice';
 import gameInfoSlice from './gameInfoSlice';
 
 const rootReducer = combineReducers({
@@ -16,6 +17,7 @@ const rootReducer = combineReducers({
   profileSlice: profileSlice,
   favCourtLocation: favCourtLocationSlice,
   getFavCourtLocation: getFavCourtLocationSlice,
+  duprSlice: duprSlice,
   gameInfoSlice: gameInfoSlice,
 });
 
