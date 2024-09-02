@@ -149,6 +149,7 @@ export const Labels = {
     Add_Court: 'Add it now!',
     No_Court_Note: "We don't have any courts listed in your area",
     TOP: 'top',
+    Open_Email_Error: 'An error occurred',
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',
@@ -181,8 +182,8 @@ export const Labels = {
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
     Dupr: 'DUPR',
     Help: 'Help',
-    Dupr_Success_Msg:' Your DUPR account has connected successfully!',
-    Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.'
+    Dupr_Success_Msg: ' Your DUPR account has connected successfully!',
+    Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
   },
   exploreScreen: {
     NearBy: 'Find nearby',

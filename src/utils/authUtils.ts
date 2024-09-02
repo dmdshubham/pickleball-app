@@ -4,6 +4,7 @@ import { Buttons, Labels } from '../constants/labels';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Keys } from '../constants/common';
 import { Links } from '@constants/links';
+import { Affirmatives } from '@enums/ENUM';
 
 export const openPickleballWebsite = () =>
   Linking.openURL(Links.Pickleball_Url);
@@ -38,10 +39,10 @@ export const retrieveData = async (key: string) => {
 };
 
 export const allowLocationAccess = () => {
-  let isPermissionGranted = 'no';
+  let isPermissionGranted = Affirmatives.NO;
   Geolocation.requestAuthorization(
     () => {
-      isPermissionGranted = 'yes';
+      isPermissionGranted = Affirmatives.YES;
       storeData(Keys.LOCATION_PERMISSION, isPermissionGranted);
     },
     () => {
