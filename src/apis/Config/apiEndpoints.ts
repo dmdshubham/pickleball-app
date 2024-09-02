@@ -8,6 +8,7 @@ const API_ENDPOINTS = {
   COURT_LOCATION_SEARCH: 'v1/locations/search',
   GAME_INFO: 'v1/users/game-info',
   USERS: 'v1/users/',
+  POST_RATINGS: 'v1/users/ratings'
 };
 
 export default API_ENDPOINTS;

@@ -11,6 +11,9 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     backgroundColor: Color.black,
   },
+  subContainer: {
+    flex: Dimension.xxxxSmall2
+  },
   scrollViewContent: {
     flexGrow: Spacing.xSmall1,
     padding: Spacing.large3,
