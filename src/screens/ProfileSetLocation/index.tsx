@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View } from 'react-native';
 import Slider from '@components/Slider';
 import Text from '@components/Text';
@@ -16,17 +16,16 @@ import { getCurrentPosition } from '@utils/commonUtils';
 import ProgressView from '@components/ProgressView';
 import StepHeader from '@components/StepHeader';
 import { useDispatch } from 'react-redux';
-import { useLocation } from '@hooks/useLocation';
-import { getData } from '@apis/Config/commonRequests';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
   const [location, setLocation] = useState(null);
-  const [courts, setCourtsData] = useState([]);
   const navigation = useNavigation();
   const dispatch = useDispatch();
-  const { locality, lat, long, city, county } = useLocation();
+
+  const { courtsData, loading, error } = useFetchCourts(sliderValue);
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -40,14 +39,11 @@ const ProfileSetLocation = () => {
     fetchLocation();
   }, []);
 
-  const fetchCourts = async (newValue: number) => {
-    setSliderValue(newValue);
-    // TODO: fetch courts based on new radius along with location
-    const url = `https://dev-api.pbgo.io/v1/locations/search?q=${county}&centre_at_lat=${lat}&centre_at_long=${long}&radius_in_meters=10000&fiter_by=city`;
-    const courtsdata = await getData(url);
-    setCourtsData(courtsdata);
-    dispatch(setCourts(courtsdata));
-  };
+  useEffect(() => {
+    if (courtsData && courtsData.length > 0) {
+      dispatch(setCourts(courtsData));
+    }
+  }, [courtsData, dispatch]);
 
   return (
     <View style={styles.container}>
@@ -60,7 +56,7 @@ const ProfileSetLocation = () => {
         <CustomMap
           location={location}
           radius={sliderValue}
-          courts={courts}
+          courts={courtsData}
           showBottomSheet={false}
         />
       )}
@@ -81,7 +77,8 @@ const ProfileSetLocation = () => {
         <Slider
           min={SliderValues.MIN}
           max={SliderValues.MAX}
-          onValueChange={fetchCourts}
+          value={sliderValue}
+          onValueChange={setSliderValue}
         />
       </BottomView>
 

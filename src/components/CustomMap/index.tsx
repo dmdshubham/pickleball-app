@@ -8,7 +8,7 @@ import {
   FavouriteUnselected,
   PlaceMarker,
 } from '../../assets/images';
-import { LocationDeltas, MapType, Themes } from '@enums/ENUM';
+import { MapType, Themes } from '@enums/ENUM';
 import { Court, CustomMapProps } from '../../types/common';
 import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
 import { styles } from './styles';
@@ -18,7 +18,7 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import { isWithinOpenHours } from '@utils/commonUtils';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
-const milesToLatitudeDelta = (miles: number) => miles / 100;
+const milesToLatitudeDelta = (miles: number) => 10 / (miles + 1);
 
 const CustomMap = ({
   location,
@@ -28,7 +28,6 @@ const CustomMap = ({
   showBottomSheet,
   ...rest
 }: CustomMapProps) => {
-  console.log("courts::", courts)
   const [region, setRegion] = useState({
     latitude: location.latitude,
     longitude: location.longitude,
@@ -123,24 +122,28 @@ const CustomMap = ({
                 <FavouriteUnselected />
               )}
             </View>
-            {/* <Text
-              content={`Opens ${selectedCourt?.open_hours?.monday}`}
-              links={[
-                {
-                  text: 'Opens',
-                  onPress: () => {},
-                  style: {
-                    color: isWithinOpenHours(selectedCourt?.open_hours)
-                      ? Color.arcticLime
-                      : Color.white,
+            {selectedCourt?.courts_availabilitie?.length > 0 ? (
+              <Text
+                content={`Opens ${selectedCourt?.courts_availabilities}`}
+                links={[
+                  {
+                    text: 'Opens',
+                    onPress: () => {},
+                    style: {
+                      color: isWithinOpenHours(
+                        selectedCourt?.courts_availabilities,
+                      )
+                        ? Color.arcticLime
+                        : Color.white,
+                    },
                   },
-                },
-              ]}
-              color={Color.white}
-              fontSize={FontSizes.fontMedium3}
-              fontFamily={Fonts.workSansMedium}
-              style={styles.opensText}
-            /> */}
+                ]}
+                color={Color.white}
+                fontSize={FontSizes.fontMedium3}
+                fontFamily={Fonts.workSansMedium}
+                style={styles.opensText}
+              />
+            ) : null}
             <Text
               content={selectedCourt?.badges}
               color={Color.white}

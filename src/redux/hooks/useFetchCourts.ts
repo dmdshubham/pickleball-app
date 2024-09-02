@@ -3,7 +3,7 @@ import { getData } from '@apis/Config/commonRequests';
 import { useLocation } from '../../hooks/useLocation';
 
 export const useFetchCourts = (radius: number) => {
-  const [courtsData, setCourtsData] = useState(null);
+  const [courtsData, setCourtsData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -14,14 +14,10 @@ export const useFetchCourts = (radius: number) => {
       if (lat && long) {
         setLoading(true);
         try {
-          const newRadius = (radius * 1609.34).toString(); // Convert miles to meters
-          const url = `https://dev-api.pbgo.io/v1/locations/search?q=${county}&centre_at_lat=${lat}&centre_at_long=${long}&radius_in_meters=${newRadius}&filter_by=city`;
-          console.log('Fetching courts:', url);
-
+          const url = `https://dev-api.pbgo.io/v1/locations/search?q=${county}&centre_at_lat=${lat}&centre_at_long=${long}&radius_in_meters=10000&filter_by=city`;
           const courtsdata = await getData(url);
           setCourtsData(courtsdata);
         } catch (err) {
-          console.error('Error fetching courts:', err);
           setError(err);
         } finally {
           setLoading(false);
@@ -30,7 +26,7 @@ export const useFetchCourts = (radius: number) => {
     };
 
     fetchCourts();
-  }, [lat, long, radius]); // Trigger effect on radius change
+  }, [lat, long, radius]);
 
   return {
     courtsData,
