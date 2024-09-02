@@ -85,7 +85,7 @@ const CustomMap = ({
               longitude: location.longitude,
             }}
             radius={radiusInMeters}
-            fillColor="rgba(0,0,0,0.3)"
+            fillColor={Color.rgbaBlack}
             strokeColor={Color.transparent}
             strokeWidth={BorderWidth.extraSmall}
           />
