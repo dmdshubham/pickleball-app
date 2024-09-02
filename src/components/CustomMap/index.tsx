@@ -28,6 +28,7 @@ const CustomMap = ({
   showBottomSheet,
   ...rest
 }: CustomMapProps) => {
+  console.log("courts::", courts)
   const [region, setRegion] = useState({
     latitude: location.latitude,
     longitude: location.longitude,
@@ -36,13 +37,8 @@ const CustomMap = ({
   });
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
-  const [radiusInM, setRadiusInM] = useState(radius);
 
   const radiusInMeters = milesToMeters(radius);
-
-  useEffect(() => {
-
-  }, [radius]);
 
   useEffect(() => {
     const newDelta = milesToLatitudeDelta(radius);
