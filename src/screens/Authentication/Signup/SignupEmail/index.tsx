@@ -33,7 +33,6 @@ const SignupEmail = () => {
   useSignupEmailNavigation({ data, emailVal, setEmail });
 
   const doSignup = async () => {
-    console.log("emailVal::", emailVal)
     emailLookUp(emailVal);
   };
 
@@ -41,13 +40,11 @@ const SignupEmail = () => {
 
   return (
     <ImageBackground>
-      {loading ? (
-        <ActivityIndicatorComponent
-          size={'large'}
-          color={Color.white}
-          style={globalStyles.loadingStyle}
-        />
-      ) : null}
+      <ActivityIndicatorComponent
+        size="large"
+        color={Color.white}
+        visible={loading}
+      />
       <View style={globalStyles.imgBgContainer}>
         <KeyboardAvoidView>
           <SignupEmailHeader openPickleball={openPickleball} />

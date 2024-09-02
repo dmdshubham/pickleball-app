@@ -32,20 +32,18 @@ const AddProfilePic = (props: AddProfilePicProps) => {
   const handleClose = () => setModalVisible(false);
   const { loading, profilePicData, updateProfilePic } = useProfilePic();
 
-  const hitUpdateProfileImageApi = async (path) => {
+  const hitUpdateProfileImageApi = async path => {
     const params = profilePicUtil(path);
     await updateProfilePic(params);
   };
 
   return (
     <View style={styles.container}>
-      {loading ? (
-        <ActivityIndicatorComponent
-          size={'large'}
-          color={Color.white}
-          style={globalStyles.loadingStyle}
-        />
-      ) : null}
+      <ActivityIndicatorComponent
+        size="large"
+        color={Color.white}
+        visible={loading}
+      />
       <View style={styles.marginTop48}>
         <View style={[styles.profileView, profileViewStyle]}>
           {profilePicData?.url ? (

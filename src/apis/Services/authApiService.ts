@@ -1,6 +1,6 @@
 // TODO: APIs related to Auth like login, logout, password change, forget password etc
 
-import { getData, postData } from '@apis/Config/commonRequests';
+import { getData, patchData, postData } from '@apis/Config/commonRequests';
 import { LoginEndpointParams } from '../Types';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 
@@ -34,6 +34,15 @@ export const getFavCourtAPI = async () => {
   return response;
 };
 
+export const getUserDetailsAPI = async () => {
+  const response = await getData(API_ENDPOINTS.USERS);
+  return response;
+};
+
+export const updateUserDetailsAPI = async params => {
+  const response = await patchData(API_ENDPOINTS.USERS, params);
+  return response;
+};
 export const getCourtAPI = async params => {
   const response = await getData(
     `${API_ENDPOINTS.COURT_LOCATION_SEARCH}${params}`,

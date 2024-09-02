@@ -61,7 +61,7 @@ export enum Color {
   lightBlack = '#00000000',
   darkBlue = '#133584',
   lightBlue = '#275bc0',
-  dimBlue= '#3b5fae'
+  dimBlue = '#3b5fae',
 }
 
 export enum BorderRadius {
@@ -373,6 +373,8 @@ export enum SliceNames {
   signup = 'signup',
   validEmail = 'validEmail',
   gameInfo = 'gameInfo',
-  profileImage= 'profileImage',
-  dupr= 'dupr',
+  profileImage = 'profileImage',
+  getUser = 'getUser',
+  updateUser = 'updateUser',
+  dupr = 'dupr',
 }

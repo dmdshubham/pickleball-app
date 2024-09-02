@@ -32,9 +32,9 @@ const CommonWebView = ({navigateToDuprSuccess}: CommonWebviewProps) => {
       startInLoadingState={true}
       renderLoading={() => (
         <ActivityIndicatorComponent
-          color={Color.aquaMarine1}
           size="large"
-          style={styles.loading}
+          color={Color.white}
+          visible={true}
         />
       )}
       javaScriptEnabled={true}

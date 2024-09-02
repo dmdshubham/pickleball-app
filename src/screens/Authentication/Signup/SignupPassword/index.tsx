@@ -54,22 +54,20 @@ const SignupPassword = ({ route }) => {
   };
 
   const handleButtonRole = () => {
-    if(password !== confirmPassword || password.length < 8) {
+    if (password !== confirmPassword || password.length < 8) {
       return ButtonRole.default;
-    } else { 
+    } else {
       return ButtonRole.primary;
     }
   };
 
   return (
     <ImageBackground>
-      {loading ? (
-        <ActivityIndicatorComponent
-          size={'large'}
-          color={Color.white}
-          style={globalStyles.loadingStyle}
-        />
-      ) : null}
+      <ActivityIndicatorComponent
+        size="large"
+        color={Color.white}
+        visible={loading}
+      />
       <View style={globalStyles.imgBgContainer}>
         <KeyboardAvoidView>
           <SignupPasswordHeader />
