@@ -2,7 +2,7 @@ import { ArrowDown, ArrowUp } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View, FlatList } from 'react-native';
 import { styles } from './styles';
 import { useState } from 'react';
 import { RatingRange } from '@constants/common';
@@ -58,6 +58,16 @@ const RatingsInfo = () => {
     setRatingRangeData([...ratingRange]);
   };
 
+  const renderItem = ({ item }) => (
+    RenderRange(
+      item.label,
+      item.range,
+      item.note,
+      onSelect,
+      item.isSelect,
+    )
+  );
+
   return (
     <>
       <View
@@ -75,17 +85,13 @@ const RatingsInfo = () => {
           {isRatingInfoVisible ? <ArrowUp /> : <ArrowDown />}
         </TouchableOpacity>
       </View>
-      {isRatingInfoVisible
-        ? ratingRangeData.map(item =>
-            RenderRange(
-              item.label,
-              item.range,
-              item.note,
-              onSelect,
-              item.isSelect,
-            ),
-          )
-        : null}
+      {isRatingInfoVisible && (
+        <FlatList
+          data={ratingRangeData}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.label}
+        />
+      )}
     </>
   );
 };

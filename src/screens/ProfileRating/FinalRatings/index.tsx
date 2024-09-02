@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import globalStyles from '@styles/globalStyles';
 import TextWrapper from '@components/TextWrapper';
@@ -18,29 +18,42 @@ import { goBack, navigate } from '@utils/navUtils';
 const FinalRatings = () => {
   const duprData = useSelector(state => state.reducer.duprSlice);
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.padding24}>
+  const renderHeader = () => (
+    <>
+      <View>
         <ProgressView step={Steps.Step5} totalSteps={Steps.Step8} />
       </View>
-      <ScrollView
-        style={{ flex: 1 }}
-        contentContainerStyle={styles.scrollViewContent}>
-        <TextWrapper>
-          <Text
-            content={Labels.ratings.Rating_Header}
-            style={globalStyles.primaryText}
-          />
-        </TextWrapper>
-        <DuprRatingCard />
-        <RatingsInfo />
-      </ScrollView>
-      <View style={[globalStyles.footer, styles.footerBg]}>
-        <OnboardingFooter
-          onBackPress={() => goBack()}
-          onNextPress={() => navigate(PROFILE_SET_LOCATION)}
-          role={duprData.duprId ? ButtonRole.primary : ButtonRole.default}
+      <TextWrapper>
+        <Text
+          content={Labels.ratings.Rating_Header}
+          style={globalStyles.primaryText}
         />
+      </TextWrapper>
+      <DuprRatingCard />
+    </>
+  );
+
+  const renderFooter = () => (
+    <OnboardingFooter
+      onBackPress={() => goBack()}
+      onNextPress={() => navigate(PROFILE_SET_LOCATION)}
+      role={duprData.duprId ? ButtonRole.primary : ButtonRole.default}
+    />
+  );
+
+  return (
+    <SafeAreaView style={styles.container}>
+      <View style={{ flex: 1 }}>
+        <FlatList
+          data={[]}
+          renderItem={null}
+          ListHeaderComponent={renderHeader}
+          ListEmptyComponent={<RatingsInfo />}
+          contentContainerStyle={styles.scrollViewContent}
+        />
+        <View style={[globalStyles.footer, styles.footerBg]}>
+          {renderFooter()}
+        </View>
       </View>
     </SafeAreaView>
   );
