@@ -7,10 +7,7 @@ import { useNavigation } from '@react-navigation/native';
 import { ButtonRole, Color } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
-import {
-  LOGIN_WITH_PASSWORD,
-  SIGNUP_EMAIL,
-} from '../../../../constants/screens';
+import { SIGNUP_EMAIL } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import {
@@ -21,6 +18,7 @@ import { styles } from './styles';
 import LoginEmailHeader from './LoginEmailHeader';
 import LoginFooterLink from './FooterLoginLink';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
+import { loginWithPassword } from '../hooks/useLoginWithPassword';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -28,10 +26,8 @@ const Login = () => {
   const navigation = useNavigation<NavigationProp>();
 
   const [emailVal, setEmail] = useState('');
+  const [error, setError] = useState<unknown | string>(null);
 
-  const loginWithPassword = () => {
-    navigation.navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
-  };
   const loginWithLink = () => {
     //will raise new PR for link screen
   };
@@ -42,6 +38,11 @@ const Login = () => {
     navigation?.navigate(SIGNUP_EMAIL);
   };
 
+  const handleOnChange = (value: string) => {
+    setError(null);
+    setEmail(value);
+  };
+
   return (
     <ImageBackground>
       <View style={styles.container}>
@@ -50,12 +51,15 @@ const Login = () => {
 
           <Input
             value={emailVal}
-            onChangeText={value => setEmail(value)}
+            onChangeText={value => handleOnChange(value)}
             placeholder={Placeholders.ENTER_EMAIL}
             label={Labels.common.Email}
+            error={error}
           />
           <Button
-            onPress={() => loginWithPassword()}
+            onPress={() =>
+              loginWithPassword({ navigation, emailVal, setError })
+            }
             color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
             title={Buttons.LOGIN_WITH_PASSWORD}
             role={

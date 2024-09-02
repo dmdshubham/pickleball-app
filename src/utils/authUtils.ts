@@ -8,21 +8,20 @@ import { Links } from '@constants/links';
 export const openPickleballWebsite = () =>
   Linking.openURL(Links.Pickleball_Url);
 
-export const  isEmailValid = (email: string) => {
+export const isEmailValid = (email: string) => {
   const regex = /^\S+@\S+\.\S+$/;
   return regex.test(email);
 };
 
 export const isPasswordValid = (password: string) => {
-  return true;
+  if (password !== '') {
+    return true;
+  }
 };
 
 export const storeData = async (key: string, value: string) => {
   try {
-    await AsyncStorage.setItem(
-      key,
-      value,
-    );
+    await AsyncStorage.setItem(key, value);
   } catch (error) {
     // Error saving data
   }
@@ -40,20 +39,26 @@ export const retrieveData = async (key: string) => {
 
 export const allowLocationAccess = () => {
   let isPermissionGranted = 'no';
-  Geolocation.requestAuthorization(() => {
-    isPermissionGranted = 'yes';
-    storeData(Keys.LOCATION_PERMISSION, isPermissionGranted);
-  },
-  ()=>{
-    storeData(Keys.LOCATION_PERMISSION, isPermissionGranted);
-    Alert.alert(Labels.onboarding.Location_Permission, Labels.onboarding.Location_Permission_Message,[
-      {
-        text: Buttons.CANCEL,
-        style: 'cancel',
-      },
-      {text: Buttons.OK },
-    ]);
-  });
+  Geolocation.requestAuthorization(
+    () => {
+      isPermissionGranted = 'yes';
+      storeData(Keys.LOCATION_PERMISSION, isPermissionGranted);
+    },
+    () => {
+      storeData(Keys.LOCATION_PERMISSION, isPermissionGranted);
+      Alert.alert(
+        Labels.onboarding.Location_Permission,
+        Labels.onboarding.Location_Permission_Message,
+        [
+          {
+            text: Buttons.CANCEL,
+            style: 'cancel',
+          },
+          { text: Buttons.OK },
+        ],
+      );
+    },
+  );
   return isPermissionGranted;
 };
 
@@ -62,7 +67,10 @@ export const requestPermission = () => {
   return isLocationPermission;
 };
 
-export const onChangeText = (value: string, setValue: { (value: string | undefined): void; }) => {
+export const onChangeText = (
+  value: string,
+  setValue: { (value: string | undefined): void },
+) => {
   const regex = /^\d{0,1}(\.\d{0,1})?$/;
   if (regex.test(value) || value === '') {
     const numericValue = parseFloat(value);

@@ -5,14 +5,29 @@ import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { useNavigation } from '@react-navigation/native';
-import { ButtonRole, Color, FontSizes, Fonts, Percentages } from '../../../../constants/common';
+import {
+  ButtonRole,
+  Color,
+  FontSizes,
+  Fonts,
+  Percentages,
+} from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
-import { LOGIN_IN, SIGNUP_EMAIL,BOTTOM_TAB } from '../../../../constants/screens';
+import {
+  LOGIN_IN,
+  SIGNUP_EMAIL,
+  BOTTOM_TAB,
+} from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
-import { BG_LOGIN, PICKLEBALL_GO, PICKLEBALL_ICON, PICKLEBALL_LOGO } from '../../../../assets/images';
+import {
+  BG_LOGIN,
+  PICKLEBALL_GO,
+  PICKLEBALL_ICON,
+  PICKLEBALL_LOGO,
+} from '../../../../assets/images';
 import { styles } from './styles';
 import { Links } from '@constants/links';
 
@@ -38,15 +53,12 @@ const LoginWelcome = () => {
   return (
     <ImageBackground image={BG_LOGIN}>
       <View style={styles.container}>
-        <Image
-          source={PICKLEBALL_LOGO}
-          style={styles.alignSelf}
+        <Image source={PICKLEBALL_LOGO} style={styles.alignSelf} />
+        <Text
+          style={globalStyles.primaryText}
+          content={Labels.authentication.Welcome_to}
         />
-        <Text style={globalStyles.primaryText} content={Labels.authentication.Welcome_to} />
-        <Image
-          source={PICKLEBALL_GO}
-          style={styles.pickleballGo}
-        />
+        <Image source={PICKLEBALL_GO} style={styles.pickleballGo} />
         <TextWrapper>
           <Text
             content={Labels.authentication.Welcome_Note}
@@ -56,13 +68,31 @@ const LoginWelcome = () => {
           />
         </TextWrapper>
         <View style={styles.btnLogin}>
-          <Button image={PICKLEBALL_ICON} onPress={login} width={Percentages.percent45} title={Buttons.LOGIN} role={ButtonRole.transparentContainerYellow}   color={Color.white}/>
-          <TextWrapper style={styles.spacing16}/>
-          <Button 
-            onPress={signUp} width={Percentages.percent45} color={Color.chineseBlack} title={Buttons.SIGN_UP} role={ButtonRole.primary} />
+          <Button
+            image={PICKLEBALL_ICON}
+            onPress={login}
+            width={Percentages.percent45}
+            title={Buttons.LOGIN}
+            role={ButtonRole.transparentContainerYellow}
+            color={Color.white}
+          />
+          <TextWrapper style={styles.spacing16} />
+          <Button
+            onPress={signUp}
+            width={Percentages.percent45}
+            color={Color.chineseBlack}
+            title={Buttons.SIGN_UP}
+            role={ButtonRole.primary}
+          />
         </View>
-        <TextWrapper style={styles.spacingBtns}/>
-        <Button onPress={() => explorePickleball()} width={Percentages.percent95} title={Buttons.EXPLORE_PICKLEBALL_GO} role={ButtonRole.transparentContainerActive}   color={Color.white}/>
+        <TextWrapper style={styles.spacingBtns} />
+        <Button
+          onPress={() => explorePickleball()}
+          width={Percentages.percent95}
+          title={Buttons.EXPLORE_PICKLEBALL_GO}
+          role={ButtonRole.transparentContainerActive}
+          color={Color.white}
+        />
         <TextWrapper style={styles.footer}>
           <Text
             content={Labels.authentication.Welcome_Footer}
@@ -71,7 +101,7 @@ const LoginWelcome = () => {
               {
                 text: Labels.common.Pickleball_Url,
                 onPress: openPickleball,
-                style: styles.hightlightedText
+                style: styles.hightlightedText,
               },
             ]}
           />

@@ -17,7 +17,12 @@ import {
 } from '../../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
-import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
+import {
+  Buttons,
+  InputFieldError,
+  Labels,
+  Placeholders,
+} from '../../../../constants/labels';
 import { useValidEmail } from '@redux/hooks/useValidEmail';
 import { useSignupEmailNavigation } from '@redux/hooks/useSignupEmailNavigation';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
@@ -29,15 +34,43 @@ const SignupEmail = () => {
 
   const { emailLookUp, loading, error, data } = useValidEmail();
   const [emailVal, setEmail] = useState('');
+  const [nameVal, setName] = useState('');
+  const [surNameVal, setSurname] = useState('');
+  const [emailError, setEmailError] = useState<unknown | string>(null);
+  const [nameError, setNameError] = useState<unknown | string>(null);
+  const [surNameError, setSurNameError] = useState<unknown | string>(null);
 
-  useSignupEmailNavigation({ data, emailVal, setEmail });
+  useSignupEmailNavigation({ data, emailVal, setEmail, nameVal, surNameVal });
 
   const doSignup = async () => {
-    console.log("emailVal::", emailVal)
-    emailLookUp(emailVal);
+    if (nameVal === '') {
+      setNameError(InputFieldError.EMPTY_NAME);
+    } else if (surNameVal === '') {
+      setSurNameError(InputFieldError.EMPTY_SURNAME);
+    } else if (emailVal == '') {
+      setEmailError(InputFieldError.EMPTY_EMAIL);
+    } else if (!isEmailValid(emailVal)) {
+      setEmailError(InputFieldError.VALID_EMAIL);
+    } else {
+      emailLookUp(emailVal);
+    }
   };
 
   const openPickleball = () => openPickleballWebsite();
+
+  const onChangeName = (value: string) => {
+    setNameError('');
+    setName(value);
+  };
+  const onChangeSurName = (value: string) => {
+    setSurNameError('');
+    setSurname(value);
+  };
+
+  const onChangeEmail = (value: string) => {
+    setEmailError('');
+    setEmail(value);
+  };
 
   return (
     <ImageBackground>
@@ -52,15 +85,29 @@ const SignupEmail = () => {
         <KeyboardAvoidView>
           <SignupEmailHeader openPickleball={openPickleball} />
           <Input
+            value={nameVal}
+            onChangeText={value => onChangeName(value)}
+            placeholder={Placeholders.ENTER_FIRST_NAME}
+            label={Labels.onboarding.Name}
+            error={nameError}
+          />
+          <Input
+            value={surNameVal}
+            onChangeText={value => onChangeSurName(value)}
+            placeholder={Placeholders.ENTER_LAST_NAME}
+            label={Labels.onboarding.Surname}
+            error={surNameError}
+          />
+          <Input
             value={emailVal}
-            onChangeText={value => setEmail(value)}
+            onChangeText={value => onChangeEmail(value)}
             placeholder={Placeholders.ENTER_EMAIL}
             label={Labels.common.Email}
+            error={emailError}
           />
           <Button
             onPress={doSignup}
             title={Buttons.CONTINUE}
-            disabled={!isEmailValid(emailVal)}
             role={
               isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default
             }
