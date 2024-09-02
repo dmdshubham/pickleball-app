@@ -67,7 +67,7 @@ const SignupSuccess = () => {
             ]}
           />
         </TextWrapper>
-        <Button onPress={() => openEmailClient()} title={Buttons.OPEN_EMAIL_LINK} role={ButtonRole.primary} />
+        <Button onPress={() => openEmailClient({navigation})} title={Buttons.OPEN_EMAIL_LINK} role={ButtonRole.primary} />
         <TextWrapper style={globalStyles.footer}>
           <Text
             content={Labels.common.Do_Later}

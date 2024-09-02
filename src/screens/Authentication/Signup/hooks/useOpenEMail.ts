@@ -1,7 +1,8 @@
 import { Links } from '@constants/links';
+import { LOGIN_IN } from '@constants/screens';
 import { Linking } from 'react-native';
 
-export const openEmailClient = () => {
+export const openEmailClient = ({ navigation }) => {
   const url = Links.EMAIL_OPEN_LINK;
   Linking.openURL(url)
     .then(supported => {
@@ -10,4 +11,5 @@ export const openEmailClient = () => {
       }
     })
     .catch(err => console.error('An error occurred', err));
+  navigation.navigate(LOGIN_IN);
 };
