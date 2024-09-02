@@ -34,7 +34,6 @@ client.interceptors.request.use(
 
 client.interceptors.response.use(
   (response: AxiosResponse) => response,
-  (error: AxiosError) => handleError(error),
 );
 
 export default client;

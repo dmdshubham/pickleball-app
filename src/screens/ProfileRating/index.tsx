@@ -13,7 +13,7 @@ import Button from '@components/Button';
 import { Links } from '@constants/links';
 import { DUPR_CONNECTION, PROFILE_SET_LOCATION } from '@constants/screens';
 import ProgressView from '@components/ProgressView';
-import { navigate } from '@utils/navUtils';
+import { navigate, goBack } from '@utils/navUtils';
 
 const ProfileRating = () => {
 
@@ -85,7 +85,7 @@ const ProfileRating = () => {
         </View>
       </ScrollView>
       <OnboardingFooter
-        onBackPress={() => navigation.goBack()}
+        onBackPress={() => goBack()}
         onNextPress={redirectToNextScreen}
         role={ButtonRole.default}
       />

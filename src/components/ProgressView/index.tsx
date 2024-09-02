@@ -14,7 +14,7 @@ const ProgressView = ({step, totalSteps}: ProgressViewProps) => {
       <View style={styles.stepperContainer}>
         <CustomProgressBar step={step} totalSteps={totalSteps} />
       </View>
-      <CloseButton />
+      {step !== 1 ? <CloseButton /> : null}
     </View>
   );
 };
