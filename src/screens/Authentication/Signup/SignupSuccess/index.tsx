@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
@@ -12,8 +12,8 @@ import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { PERSONAL_INFO } from '../../../../constants/screens';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
-import { Links } from '@constants/links';
 import { Affirmatives } from '@enums/ENUM';
+import { openEmailClient } from '../hooks/useOpenEMail';
 
 const SignupSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
@@ -67,7 +67,7 @@ const SignupSuccess = () => {
             ]}
           />
         </TextWrapper>
-        <Button onPress={() => setMyProfile()} title={Buttons.SET_UP_PROFILE} role={ButtonRole.primary} />
+        <Button onPress={() => openEmailClient({navigation})} title={Buttons.OPEN_EMAIL_LINK} role={ButtonRole.primary} />
         <TextWrapper style={globalStyles.footer}>
           <Text
             content={Labels.common.Do_Later}

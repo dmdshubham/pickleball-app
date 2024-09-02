@@ -42,3 +42,9 @@ export interface UserDateProps {
   dob: string;
   handle: string;
 }
+
+export interface UseHandleSignupProps {
+  email: string;
+  firstName: string;
+  surName: string;
+}

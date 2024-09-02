@@ -31,7 +31,7 @@ const PersonalInfo = () => {
 
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
-  const [stepCount, setStepCount] = useState(Steps.Step3);
+  const [stepCount, setStepCount] = useState(Steps.Step1);
   const [header, setHeader] = useState(
     Labels.onboarding.Tell_Us_About_Yourself,
   );
@@ -45,7 +45,7 @@ const PersonalInfo = () => {
 
   const [age, setAge] = useState(null);
   const [dob, setDOB] = useState(null);
-  const [step, setStep] = useState(StepsUI.birthday);
+  const [step, setStep] = useState(StepsUI.personalInfo);
 
   const navigation = useNavigation<NavigationProp>();
 

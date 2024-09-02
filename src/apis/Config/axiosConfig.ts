@@ -24,7 +24,6 @@ client.interceptors.request.use(
       return Promise.reject(API_ERROR_RESPONSE.NO_INTERNET);
     }
     const token = await retrieveData(Keys.TOKEN);
-
     if (token) {
       config.headers.token = token;
     }
