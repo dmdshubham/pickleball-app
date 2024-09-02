@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View } from 'react-native';
 import Slider from '@components/Slider';
 import Text from '@components/Text';
@@ -9,20 +9,23 @@ import { styles } from './styles';
 import { Labels } from '@constants/labels';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomMap from '@components/CustomMap';
-import CourtsData from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
 import { SliderValues } from '@enums/ENUM';
 import { PROFILE_FAV_COURTS } from '@constants/screens';
 import { useNavigation } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
 import ProgressView from '@components/ProgressView';
 import StepHeader from '@components/StepHeader';
+import { useDispatch } from 'react-redux';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
+import { setCourts } from '@redux/reducers/courtsSlice';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
   const [location, setLocation] = useState(null);
-  //const [courts, setCourts] = useState(CourtsData); // TODO: once we have API data need to manage it properly
-  const customMapViewRef = useRef(null);
   const navigation = useNavigation();
+  const dispatch = useDispatch();
+
+  const { courtsData, loading, error } = useFetchCourts(sliderValue);
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -36,10 +39,11 @@ const ProfileSetLocation = () => {
     fetchLocation();
   }, []);
 
-  const fetchCourts = (newValue: number) => {
-    setSliderValue(newValue);
-    // TODO: fetch courts based on new radius along with location
-  };
+  useEffect(() => {
+    if (courtsData && courtsData.length > 0) {
+      dispatch(setCourts(courtsData));
+    }
+  }, [courtsData, dispatch]);
 
   return (
     <View style={styles.container}>
@@ -50,10 +54,9 @@ const ProfileSetLocation = () => {
       </View>
       {location && (
         <CustomMap
-          ref={customMapViewRef}
           location={location}
           radius={sliderValue}
-          courts={CourtsData}
+          courts={courtsData}
           showBottomSheet={false}
         />
       )}
@@ -74,7 +77,8 @@ const ProfileSetLocation = () => {
         <Slider
           min={SliderValues.MIN}
           max={SliderValues.MAX}
-          onValueChange={fetchCourts}
+          value={sliderValue}
+          onValueChange={setSliderValue}
         />
       </BottomView>
 
