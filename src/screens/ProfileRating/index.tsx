@@ -16,7 +16,6 @@ import ProgressView from '@components/ProgressView';
 import { navigate, goBack } from '@utils/navUtils';
 
 const ProfileRating = () => {
-
   const redirectToNextScreen = () => navigate(PROFILE_SET_LOCATION);
 
   const handleConnectToDupr = () => {
@@ -81,13 +80,13 @@ const ProfileRating = () => {
           <Text
             content={Labels.ratings.Rate_Yourself_Sub_Heading}
             style={[globalStyles.secondaryText, styles.marginBottom12]}
-          />          
+          />
         </View>
       </ScrollView>
       <OnboardingFooter
-        onBackPress={() => goBack()}
-        onNextPress={redirectToNextScreen}
         role={ButtonRole.default}
+        onBackPress={() => goBack()}
+        onNextPress={() => (ButtonRole.primary ? redirectToNextScreen : null)}
       />
     </SafeAreaView>
   );
