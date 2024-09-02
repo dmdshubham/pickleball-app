@@ -41,8 +41,6 @@ export const useHandleSignup = ({
         custom_url: '',
         force_recreation: true,
       };
-      console.log('oparams', params);
-
       signup(params);
     }
   };

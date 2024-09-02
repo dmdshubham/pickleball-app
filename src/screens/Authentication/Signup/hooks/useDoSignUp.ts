@@ -10,7 +10,5 @@ export const doSignup = async ({ emailVal, nameVal, surNameVal, setSrror }) => {
   } else if (surNameVal === '') {
     setSrror(InputFieldError.EMPTY_SURNAME);
   }
-  console.log('here');
-
   emailLookUp(emailVal);
 };
