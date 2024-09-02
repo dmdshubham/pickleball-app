@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import Slider from '@components/Slider';
 import Text from '@components/Text';
@@ -9,20 +9,24 @@ import { styles } from './styles';
 import { Labels } from '@constants/labels';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomMap from '@components/CustomMap';
-import CourtsData from '../../data/courtsData.json'; // TODO: once API ready will remove this and the file
 import { SliderValues } from '@enums/ENUM';
 import { PROFILE_FAV_COURTS } from '@constants/screens';
 import { useNavigation } from '@react-navigation/native';
 import { getCurrentPosition } from '@utils/commonUtils';
 import ProgressView from '@components/ProgressView';
 import StepHeader from '@components/StepHeader';
+import { useDispatch } from 'react-redux';
+import { useLocation } from '@hooks/useLocation';
+import { getData } from '@apis/Config/commonRequests';
+import { setCourts } from '@redux/reducers/courtsSlice';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
   const [location, setLocation] = useState(null);
-  //const [courts, setCourts] = useState(CourtsData); // TODO: once we have API data need to manage it properly
-  const customMapViewRef = useRef(null);
+  const [courts, setCourtsData] = useState([]);
   const navigation = useNavigation();
+  const dispatch = useDispatch();
+  const { locality, lat, long, city, county } = useLocation();
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -36,9 +40,13 @@ const ProfileSetLocation = () => {
     fetchLocation();
   }, []);
 
-  const fetchCourts = (newValue: number) => {
+  const fetchCourts = async (newValue: number) => {
     setSliderValue(newValue);
     // TODO: fetch courts based on new radius along with location
+    const url = `https://dev-api.pbgo.io/v1/locations/search?q=${county}&centre_at_lat=${lat}&centre_at_long=${long}&radius_in_meters=10000&fiter_by=city`;
+    const courtsdata = await getData(url);
+    setCourtsData(courtsdata);
+    dispatch(setCourts(courtsdata));
   };
 
   return (
@@ -50,10 +58,9 @@ const ProfileSetLocation = () => {
       </View>
       {location && (
         <CustomMap
-          ref={customMapViewRef}
           location={location}
           radius={sliderValue}
-          courts={CourtsData}
+          courts={courts}
           showBottomSheet={false}
         />
       )}
