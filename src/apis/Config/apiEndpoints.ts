@@ -8,6 +8,7 @@ const API_ENDPOINTS = {
   COURT_LOCATION_SEARCH: 'v1/locations/search',
   GAME_INFO: 'v1/users/game-info',
   USERS: 'v1/users/',
+  GOOGLE_API: 'https://maps.googleapis.com/maps/api/geocode/json?latlng',
   POST_RATINGS: 'v1/users/ratings'
 };
 

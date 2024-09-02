@@ -1,4 +1,6 @@
 export interface Court {
+  latitude: number;
+  longitude: number;
   court_id: number;
   name: string;
   location: {
@@ -14,6 +16,7 @@ export interface Court {
   number_of_courts: number;
   surface_type: string;
   open_hours: {
+    monday: any;
     start: string;
     end: string;
   };
