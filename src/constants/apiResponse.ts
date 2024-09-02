@@ -7,7 +7,8 @@ const API_ERROR_RESPONSE = {
   DEFAULT_ERROR_MESSAGE: 'An unexpected error occurred.',
   NO_INTERNET_CONNECTION: 'No internet connection.',
   ERROR_BOUNDRY_DEFAULT: 'Error caught in ErrorBoundary:',
-  SOMETHING_WENT_WRONG: 'Something went wrong.'
+  SOMETHING_WENT_WRONG: 'Something went wrong.',
+  POST_RATINGS_API_ERROR: 'Error posting ratings',
 };
 
 const API_RESPONSE = {

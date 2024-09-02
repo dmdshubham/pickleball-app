@@ -1,4 +1,5 @@
 import { postRatings } from '@apis/Services/ratingApiService';
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { useState } from 'react';
 
 const usePostRatings = () => {
@@ -12,7 +13,7 @@ const usePostRatings = () => {
       const response = await postRatings(data);
       setData(response);
     } catch (err) {
-      setError('Error posting ratings');
+      setError(API_ERROR_RESPONSE.POST_RATINGS_API_ERROR);
     } finally {
       setLoading(false);
     }
