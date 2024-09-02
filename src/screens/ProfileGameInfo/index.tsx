@@ -19,7 +19,7 @@ const ProfileGameInfo = () => {
   const navigation = useNavigation();
 
   const [activeTooltip, setActiveTooltip] = useState(null);
-  const { loading, postGameInfo } = useGameInfo();
+  const { loading, postGameInfo, gameInfoData } = useGameInfo();
   const [singlesArray, setSinglesArray] = useState([]);
   const [doublesArray, setDoublesArray] = useState([]);
   const [otherArray, setOtherArray] = useState([]);
@@ -28,10 +28,10 @@ const ProfileGameInfo = () => {
     setActiveTooltip(prev => (prev === buttonName ? null : buttonName));
 
   useEffect(() => {
-    if (!loading) {
+    if (gameInfoData === 'success') {
       navigation.navigate(PROFILE_RATING_NAVIGATION);
     }
-  }, [loading]);
+  }, [gameInfoData]);
 
   const nextButtonAction = async () => {
     if (

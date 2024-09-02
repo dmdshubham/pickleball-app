@@ -32,7 +32,7 @@ const gameInfoSlice = createSlice({
       })
       .addCase(gameInfo.fulfilled, (state, action) => {
         state.loading = false;
-        gameInfoSlice.caseReducers.setGameInfoData(state, action);
+        state.gameInfoData = 'success';
       })
       .addCase(gameInfo.rejected, (state, action) => {
         state.loading = false;
