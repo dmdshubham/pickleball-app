@@ -1,0 +1,27 @@
+import { StyleSheet } from 'react-native';
+import {
+  Color,
+  Dimension,
+  Percentages,
+  Spacing,
+} from '../../../constants/common';
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: Spacing.xSmall1,
+    backgroundColor: Color.black,
+  },
+  scrollViewContent: {
+    flexGrow: Spacing.xSmall1,
+    padding: Spacing.large3,
+    paddingBottom: Spacing.large2,
+  },
+  padding24: {
+    paddingHorizontal: Spacing.large3,
+  },
+  footerBg: {
+    height: Dimension.xxxLarge1,
+    width: Percentages.hundred,
+    backgroundColor: Color.black,
+  },
+});
