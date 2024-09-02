@@ -23,6 +23,7 @@ import globalStyles from '@styles/globalStyles';
 import { useGetUserDetails } from './hooks/useGetUserDetails';
 import { useUpdateUserDetails } from './hooks/useUpdateUserDetails';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { BOTTOM_TAB } from '@constants/screens';
 
 const PersonalInfo = () => {
   const { userData, loading, error, getUserDetailAPI, updateDetail } =
@@ -67,12 +68,12 @@ const PersonalInfo = () => {
   }, [userData]);
 
   const handleNext = () => {
-    if (step === StepsUI.personalInfo) {
+    if (step === StepsUI.personalInfo && (nameVal !== '' && surNameVal !== '' && nicknameVal !== '')) {
       setStep(StepsUI.uploadProfile);
       setStepCount(Steps.Step2);
       setHeader(Labels.onboarding.Put_A_face_To_Your_Name);
       setSubHeader(Labels.onboarding.Step_Two_Subheading);
-
+      
       const params = {
         first_name: nameVal,
         last_name: surNameVal,
@@ -86,7 +87,7 @@ const PersonalInfo = () => {
       setStepCount(Steps.Step3);
       setSubHeader(Labels.onboarding.Step_Three_Subheading);
       setHeader(Labels.onboarding.Step_Three_Heading);
-    } else {
+    } else if (step === StepsUI.birthday)  {
       const params = {
         dob: dob,
       };
@@ -98,7 +99,9 @@ const PersonalInfo = () => {
     setModalVisible(true);
   };
   const handleBackPress = () => {
-    if (step === StepsUI.birthday) {
+    if (step === StepsUI.personalInfo) {
+      navigation.navigate(BOTTOM_TAB);
+    } else if (step === StepsUI.birthday) {
       setStep(StepsUI.uploadProfile);
       setStepCount(Steps.Step2);
       setHeader(Labels.onboarding.Put_A_face_To_Your_Name);
@@ -115,38 +118,46 @@ const PersonalInfo = () => {
 
   const RenderProfileInfoSteps = () => {
     switch (step) {
-      case StepsUI.personalInfo:
-        return (
-          <AddInfo
-            nameVal={nameVal}
-            surNameVal={surNameVal}
-            nicknameVal={nicknameVal}
-            setName={setName}
-            setSurname={setSurname}
-            setNickname={setNickname}
-          />
-        );
-      case StepsUI.uploadProfile:
-        return (
-          <AddProfilePic
-            modalVisible={modalVisible}
-            profilePic={profilePic}
-            setProfilePic={setProfilePic}
-            setModalVisible={setModalVisible}
-            handleEdit={handleEdit}
-          />
-        );
-      default:
-        return (
-          <AddBirthday
-            age={age}
-            setAge={setAge}
-            setDOB={setDOB}
-            date={date}
-            month={month}
-            year={year}
-          />
-        );
+    case StepsUI.personalInfo:
+      return (
+        <AddInfo
+          nameVal={nameVal}
+          surNameVal={surNameVal}
+          nicknameVal={nicknameVal}
+          setName={setName}
+          setSurname={setSurname}
+          setNickname={setNickname}
+        />
+      );
+    case StepsUI.uploadProfile:
+      return (
+        <AddProfilePic
+          modalVisible={modalVisible}
+          profilePic={profilePic}
+          setProfilePic={setProfilePic}
+          setModalVisible={setModalVisible}
+          handleEdit={handleEdit}
+        />
+      );
+    default:
+      return (
+        <AddBirthday
+          age={age}
+          setAge={setAge}
+          setDOB={setDOB}
+          date={date}
+          month={month}
+          year={year}
+        />
+      );
+    }
+  };
+
+  const nextButtonRole = () =>{
+    if(step === StepsUI.personalInfo && (nameVal === '' || surNameVal === '' || nicknameVal === '' )) {
+      return ButtonRole.default;
+    } else {
+      return ButtonRole.primary;
     }
   };
 
@@ -171,7 +182,7 @@ const PersonalInfo = () => {
         <View style={styles.bottomView}>
           <Button
             width={Percentages.percent45}
-            title={Buttons.BACK}
+            title={step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK}
             role={ButtonRole.transparentContainerYellow}
             color={Color.white}
             onPress={handleBackPress}
@@ -182,7 +193,7 @@ const PersonalInfo = () => {
             color={Color.chineseBlack}
             title={Buttons.NEXT}
             onPress={handleNext}
-            role={ButtonRole.primary}
+            role={nextButtonRole()}
           />
         </View>
       ) : null}

@@ -2,6 +2,7 @@ import { gameInfoApi } from '@apis/Services/gameInfoApiService';
 import { GameInfoEndpointParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { Status } from '@enums/ENUM';
 
 // Async thunk for handling game info
 export const gameInfo = createAsyncThunk(
@@ -32,7 +33,7 @@ const gameInfoSlice = createSlice({
       })
       .addCase(gameInfo.fulfilled, (state, action) => {
         state.loading = false;
-        gameInfoSlice.caseReducers.setGameInfoData(state, action);
+        state.gameInfoData = Status.SUCCESS;
       })
       .addCase(gameInfo.rejected, (state, action) => {
         state.loading = false;
