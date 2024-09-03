@@ -21,7 +21,7 @@ const DuprSuccess = () => {
       <ScrollView style={[globalStyles.flex1, styles.container]}>
         <DuprRatingCard />
         <View style={styles.bottomCard}>
-          <View style={{ marginVertical: 24 }}>
+          <View style={styles.verticalSpacing}>
             <View style={styles.bottomCardWidht}>
               <Text
                 content={Labels.ratings.Dupr_Success_Msg}
