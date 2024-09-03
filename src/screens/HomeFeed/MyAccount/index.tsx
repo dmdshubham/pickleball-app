@@ -1,4 +1,4 @@
-import { CrossIcon } from '@assets/images';
+import { CrossIcon, Logout } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
@@ -31,7 +31,9 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
     { image: <Court />, label: yourCourts },
     { image: <CalendarBlack />, label: yourAvailability },
     { image: <Settings />, label: settings },
+    { image: <Logout />, label: 'Logout' },
   ];
+  
   return (
     <View style={styles.container}>
       <SafeAreaView />

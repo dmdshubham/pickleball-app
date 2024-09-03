@@ -29,8 +29,8 @@ const CustomMap = ({
   ...rest
 }: CustomMapProps) => {
   const [region, setRegion] = useState({
-    latitude: location.latitude,
-    longitude: location.longitude,
+    latitude: location?.latitude,
+    longitude: location?.longitude,
     latitudeDelta: milesToLatitudeDelta(radius),
     longitudeDelta: milesToLatitudeDelta(radius),
   });
@@ -64,16 +64,16 @@ const CustomMap = ({
         mapType={MapType.HYBRID}>
         <Marker
           coordinate={{
-            latitude: location.latitude,
-            longitude: location.longitude,
+            latitude: location?.latitude,
+            longitude: location?.longitude,
           }}>
           <UserCurrectLocation />
         </Marker>
         {marker && (
           <Marker
             coordinate={{
-              latitude: marker.latitude,
-              longitude: marker.longitude,
+              latitude: marker?.latitude,
+              longitude: marker?.longitude,
             }}>
             <PlaceMarker />
           </Marker>
@@ -81,8 +81,8 @@ const CustomMap = ({
         {!showBottomSheet && (
           <Circle
             center={{
-              latitude: location.latitude,
-              longitude: location.longitude,
+              latitude: location?.latitude,
+              longitude: location?.longitude,
             }}
             radius={radiusInMeters}
             fillColor={Color.rgbaBlack}
@@ -93,10 +93,10 @@ const CustomMap = ({
         {courts &&
           courts.map(court => (
             <Marker
-              key={court.location_id}
+              key={court?.location_id}
               coordinate={{
-                latitude: court.latitude,
-                longitude: court.longitude,
+                latitude: court?.latitude,
+                longitude: court?.longitude,
               }}
               onPress={() => handleMarkerPress(court)}>
               {court.isFav ? <FavouriteCourtMarker /> : <PickleballCourt />}

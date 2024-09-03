@@ -2,7 +2,7 @@ import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { View, SafeAreaView, Animated, ScrollView } from 'react-native';
 import { useDispatch } from 'react-redux';
 import ToggleButton from '@components/Button/ToggleButton';
-import { Color, Steps } from '@constants/common';
+import { Color, Steps, windowHeight } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import AnimatedView from './AnimatedView';
 import CustomMap from '@components/CustomMap';
@@ -106,12 +106,14 @@ const ProfileFavCourts = ({ route }) => {
               />
             </View>
           ) : (
-            <CustomMap
-              location={location}
-              radius={radius}
-              courts={courts}
-              showBottomSheet={true}
-            />
+            <View style={styles.mapView}>
+              <CustomMap
+                location={location}
+                radius={radius}
+                courts={courts}
+                showBottomSheet={true}
+              />
+            </View>
           )}
         </View>
       </ScrollView>
