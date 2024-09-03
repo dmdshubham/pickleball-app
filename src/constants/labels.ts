@@ -64,7 +64,8 @@ export const Labels = {
     Pickleball_Url: 'Pickleball.com',
     Password: 'Password',
     Do_Later: 'Do this later',
-    Open: 'Open'
+    Open: 'Open',
+    Open_Until: 'Open until'
   },
   authentication: {
     Get_Started: 'Let’s get started',

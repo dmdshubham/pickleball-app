@@ -2,7 +2,7 @@ import { Days, LocationDeltas } from '@enums/ENUM';
 import Geolocation from '@react-native-community/geolocation';
 import moment from 'moment';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
-import { ApiKeys } from '@constants/labels';
+import { ApiKeys, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
 import { Court } from '../types/common';
@@ -88,14 +88,13 @@ export const profilePicUtil = path => {
 };
 
 export const getCourtAvailabilityMessage = (court: Court) => {
-  console.log("getCourtAvailabilityMessage", court)
   const currentDay = getCurrentDay();
   const availability = court.courts_availabilities?.find(
     availability => availability.day.toLowerCase() === currentDay.toLowerCase(),
   );
 
   if (availability) {
-    return `Open until ${formatTime(availability.end_time)}`;
+    return `${Labels.common.Open_Until} ${formatTime(availability.end_time)}`;
   }
 
   return '';
