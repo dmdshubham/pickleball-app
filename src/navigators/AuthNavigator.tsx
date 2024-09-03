@@ -44,7 +44,7 @@ const AuthNavigator = () => {
         component={LoginWithPassword}
       />
       <AuthStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
-      <AuthStack.Screen name={screens.LOGIN_WELCOME} component={ProfileSetLocation} />
+      <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} />
       <AuthStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} />
       <AuthStack.Screen
         name={screens.PROFILE_GAME_INFO}

@@ -30,6 +30,7 @@ const gameInfoSlice = createSlice({
       .addCase(gameInfo.pending, state => {
         state.loading = true;
         state.error = null;
+        state.gameInfoData = null;
       })
       .addCase(gameInfo.fulfilled, (state, action) => {
         state.loading = false;
@@ -38,6 +39,7 @@ const gameInfoSlice = createSlice({
       .addCase(gameInfo.rejected, (state, action) => {
         state.loading = false;
         gameInfoSlice.error = action.error.message;
+        state.gameInfoData = null;
       });
   },
 });

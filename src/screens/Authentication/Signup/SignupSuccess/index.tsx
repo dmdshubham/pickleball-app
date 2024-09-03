@@ -9,27 +9,27 @@ import { allowLocationAccess, openPickleballWebsite, requestPermission } from '.
 import { Buttons, Labels } from '../../../../constants/labels';
 import TextWrapper from '../../../../components/TextWrapper';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { PERSONAL_INFO } from '../../../../constants/screens';
+import { LOGIN_IN, PERSONAL_INFO } from '../../../../constants/screens';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
-import { Affirmatives } from '@enums/ENUM';
-import { openEmailClient } from '../hooks/useOpenEMail';
 
 const SignupSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
 
   const navigation = useNavigation<NavigationProp>();
 
-  const setMyProfile = async() => {
-    const isLocationPermission = await requestPermission();
-    if(isLocationPermission === Affirmatives.NO) {
-      navigateToStep1();
-    } else if(!isLocationPermission) {
-      setVisibleLocationView(true);
-    } else {
-      navigateToStep1();
-    }
-  };
+  // It will be update once deeplinking implemented 
+
+  // const setMyProfile = async() => {
+  //   const isLocationPermission = await requestPermission();
+  //   if(isLocationPermission === Affirmatives.NO) {
+  //     navigateToStep1();
+  //   } else if(!isLocationPermission) {
+  //     setVisibleLocationView(true);
+  //   } else {
+  //     navigateToStep1();
+  //   }
+  // };
 
   const handleMayBeLater = () => {
     setVisibleLocationView(false);
@@ -67,7 +67,9 @@ const SignupSuccess = () => {
             ]}
           />
         </TextWrapper>
-        <Button onPress={() => openEmailClient({navigation})} title={Buttons.OPEN_EMAIL_LINK} role={ButtonRole.primary} />
+        <Text style={[globalStyles.secondaryText, globalStyles.marginBottom8]} content={Labels.authentication.Go_To_Login_Message} />
+
+        <Button onPress={() => navigation.navigate(LOGIN_IN)} title={Buttons.GO_TO_LOGIN} role={ButtonRole.primary} />
         <TextWrapper style={globalStyles.footer}>
           <Text
             content={Labels.common.Do_Later}

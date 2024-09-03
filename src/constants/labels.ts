@@ -36,6 +36,7 @@ export const Buttons = {
   End_Game: 'End game',
   DIRECTIONS: 'Directions',
   VIEW_COURT: 'View court',
+  GO_TO_LOGIN: 'Go to login ',
 };
 
 export const Placeholders = {
@@ -96,6 +97,8 @@ export const Labels = {
     Error_Message: "Your passwords don't match.",
     Password_Length_Error: 'Your password must be at least 8 characters long',
     Welcome_Footer: 'PickleballGo is powered by Pickleball.com',
+    Go_To_Login_Message:
+      'We have sent a verification email to your email address. Please check your inbox, click on the verification link, and complete the login process.',
   },
   onboarding: {
     Tell_Us_About_Yourself: 'Tell us about yourself',
