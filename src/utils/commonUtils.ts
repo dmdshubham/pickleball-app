@@ -1,11 +1,12 @@
 import { Days, LocationDeltas } from '@enums/ENUM';
 import Geolocation from '@react-native-community/geolocation';
 import moment from 'moment';
-import formats from '@constants/formats';
+import formats, { DATE_FORMATS } from '@constants/formats';
 import { ApiKeys } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
 import { Court } from '../types/common';
+import { LANGUAGE_CODE } from '@constants/languageCode';
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -87,6 +88,7 @@ export const profilePicUtil = path => {
 };
 
 export const getCourtAvailabilityMessage = (court: Court) => {
+  console.log("getCourtAvailabilityMessage", court)
   const currentDay = getCurrentDay();
   const availability = court.courts_availabilities?.find(
     availability => availability.day.toLowerCase() === currentDay.toLowerCase(),
@@ -101,7 +103,7 @@ export const getCourtAvailabilityMessage = (court: Court) => {
 
 const getCurrentDay = () => {
   return new Date()
-    .toLocaleDateString('en-US', { weekday: 'long' })
+    .toLocaleDateString(LANGUAGE_CODE.EN_US, { weekday: DATE_FORMATS.LONG })
     .toLowerCase();
 };
 
@@ -109,7 +111,7 @@ const formatTime = (timeString: string) => {
   const [hours, minutes] = timeString.split(':');
   const date = new Date();
   date.setHours(hours, minutes);
-  return date.toLocaleTimeString('en-US', {
+  return date.toLocaleTimeString(LANGUAGE_CODE.EN_US, {
     hour: 'numeric',
     minute: 'numeric',
   });

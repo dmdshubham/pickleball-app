@@ -16,6 +16,7 @@ import { View } from 'react-native';
 import Text from '@components/Text';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { calculateDistance, getCourtAvailabilityMessage } from '@utils/commonUtils';
+import { Labels } from '@constants/labels';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number) => 10 / (miles + 1);
@@ -136,7 +137,7 @@ const CustomMap = ({
                 content={`${getCourtAvailabilityMessage(selectedCourt)} • ${distance} km`}
                 links={[
                   {
-                    text: 'Opens',
+                    text: Labels.common.Open,
                     onPress: () => {},
                     style: {
                       color: getCourtAvailabilityMessage(selectedCourt)
