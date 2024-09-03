@@ -19,7 +19,7 @@ const ListItem = ({
 }: ListItemProps) => {
   const checkIfFav = () => favCourtIds?.includes(item.location_id)
   return (
-    <Card>
+    <Card cardStyle={checkIfFav() ? styles.favItemBorder : null}>
       <View style={styles.cardTextItem}>
         <Text
           content={item.court_name}
