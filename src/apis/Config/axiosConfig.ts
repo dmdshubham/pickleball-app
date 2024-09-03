@@ -32,8 +32,6 @@ client.interceptors.request.use(
   (error: AxiosError) => Promise.reject(error),
 );
 
-client.interceptors.response.use(
-  (response: AxiosResponse) => response,
-);
+client.interceptors.response.use((response: AxiosResponse) => response);
 
 export default client;
