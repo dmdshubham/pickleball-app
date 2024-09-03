@@ -22,7 +22,7 @@ export const useGetUserDetails = () => {
     setYear,
     userData,
   }: UpdateDetailProps) => {
-    const date = userData?.dob.split('-');
+    const date = userData?.dob && userData?.dob.split('-');
 
     setName(userData?.first_name);
     setSurname(userData?.last_name);
