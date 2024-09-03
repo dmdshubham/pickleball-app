@@ -74,7 +74,8 @@ const styles = StyleSheet.create({
     borderColor: Color.white,
     borderWidth: BorderWidth.small1,
     fontSize: FontSizes.fontMedium3,
-    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.workSansRegular,
+    paddingHorizontal: Spacing.small3
   },
   transparentContainerYellow: {
     ...baseButtonContainer,
