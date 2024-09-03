@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import { ButtonRole, Color } from '@constants/common';
@@ -18,7 +18,7 @@ const DuprSuccess = () => {
 
   return (
     <ImageBackground>
-      <View style={[globalStyles.flex1, styles.container]}>
+      <ScrollView style={[globalStyles.flex1, styles.container]}>
         <DuprRatingCard />
         <View style={styles.bottomCard}>
           <View style={{ marginVertical: 24 }}>
@@ -40,7 +40,7 @@ const DuprSuccess = () => {
             color={Color.arcticLime}
           />
         </View>
-      </View>
+      </ScrollView>
     </ImageBackground>
   );
 };
