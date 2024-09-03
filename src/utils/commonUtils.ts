@@ -1,7 +1,7 @@
 import { Days, LocationDeltas } from '@enums/ENUM';
 import Geolocation from '@react-native-community/geolocation';
 import moment from 'moment';
-import formats, { DATE_FORMATS } from '@constants/formats';
+import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
@@ -112,8 +112,8 @@ const formatTime = (timeString: string) => {
   const date = new Date();
   date.setHours(hours, minutes);
   return date.toLocaleTimeString(LANGUAGE_CODE.EN_US, {
-    hour: 'numeric',
-    minute: 'numeric',
+    hour: TIME_FORMAT.NUMERIC,
+    minute: TIME_FORMAT.NUMERIC,
   });
 };
 

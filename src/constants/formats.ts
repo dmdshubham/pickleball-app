@@ -9,3 +9,7 @@ export const DATE_FORMATS = {
   SHORT: 'short',
   NARROW: 'narrow',
 };
+
+export const TIME_FORMAT = {
+  NUMERIC: 'numeric',
+};
