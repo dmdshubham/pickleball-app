@@ -22,6 +22,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     width: Percentages.hundred,
+    alignItems: Alignment.center
   },
   queIconContainer: {
     backgroundColor: Color.arcticLime,
