@@ -63,17 +63,23 @@ const PersonalInfo = () => {
       setDate,
       setMonth,
       setYear,
+      setProfilePic,
       userData,
     });
   }, [userData]);
 
   const handleNext = () => {
-    if (step === StepsUI.personalInfo && (nameVal !== '' && surNameVal !== '' && nicknameVal !== '')) {
+    if (
+      step === StepsUI.personalInfo &&
+      nameVal !== '' &&
+      surNameVal !== '' &&
+      nicknameVal !== ''
+    ) {
       setStep(StepsUI.uploadProfile);
       setStepCount(Steps.Step2);
       setHeader(Labels.onboarding.Put_A_face_To_Your_Name);
       setSubHeader(Labels.onboarding.Step_Two_Subheading);
-      
+
       const params = {
         first_name: nameVal,
         last_name: surNameVal,
@@ -87,7 +93,7 @@ const PersonalInfo = () => {
       setStepCount(Steps.Step3);
       setSubHeader(Labels.onboarding.Step_Three_Subheading);
       setHeader(Labels.onboarding.Step_Three_Heading);
-    } else if (step === StepsUI.birthday)  {
+    } else if (step === StepsUI.birthday) {
       const params = {
         dob: dob,
       };
@@ -118,43 +124,46 @@ const PersonalInfo = () => {
 
   const RenderProfileInfoSteps = () => {
     switch (step) {
-    case StepsUI.personalInfo:
-      return (
-        <AddInfo
-          nameVal={nameVal}
-          surNameVal={surNameVal}
-          nicknameVal={nicknameVal}
-          setName={setName}
-          setSurname={setSurname}
-          setNickname={setNickname}
-        />
-      );
-    case StepsUI.uploadProfile:
-      return (
-        <AddProfilePic
-          modalVisible={modalVisible}
-          profilePic={profilePic}
-          setProfilePic={setProfilePic}
-          setModalVisible={setModalVisible}
-          handleEdit={handleEdit}
-        />
-      );
-    default:
-      return (
-        <AddBirthday
-          age={age}
-          setAge={setAge}
-          setDOB={setDOB}
-          date={date}
-          month={month}
-          year={year}
-        />
-      );
+      case StepsUI.personalInfo:
+        return (
+          <AddInfo
+            nameVal={nameVal}
+            surNameVal={surNameVal}
+            nicknameVal={nicknameVal}
+            setName={setName}
+            setSurname={setSurname}
+            setNickname={setNickname}
+          />
+        );
+      case StepsUI.uploadProfile:
+        return (
+          <AddProfilePic
+            modalVisible={modalVisible}
+            profilePic={profilePic}
+            setProfilePic={setProfilePic}
+            setModalVisible={setModalVisible}
+            handleEdit={handleEdit}
+          />
+        );
+      default:
+        return (
+          <AddBirthday
+            age={age}
+            setAge={setAge}
+            setDOB={setDOB}
+            date={date}
+            month={month}
+            year={year}
+          />
+        );
     }
   };
 
-  const nextButtonRole = () =>{
-    if(step === StepsUI.personalInfo && (nameVal === '' || surNameVal === '' || nicknameVal === '' )) {
+  const nextButtonRole = () => {
+    if (
+      step === StepsUI.personalInfo &&
+      (nameVal === '' || surNameVal === '' || nicknameVal === '')
+    ) {
       return ButtonRole.default;
     } else {
       return ButtonRole.primary;
@@ -182,7 +191,9 @@ const PersonalInfo = () => {
         <View style={styles.bottomView}>
           <Button
             width={Percentages.percent45}
-            title={step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK}
+            title={
+              step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK
+            }
             role={ButtonRole.transparentContainerYellow}
             color={Color.white}
             onPress={handleBackPress}

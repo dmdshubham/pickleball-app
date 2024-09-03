@@ -9,7 +9,6 @@ import LoginFooterLink from './FooterLink';
 
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
-import globalStyles from '../../../../styles/globalStyles';
 import { ButtonRole, Color } from '../../../../constants/common';
 import { RootStackParamList } from '../../../../types/navigationTypes';
 import { SIGNUP_EMAIL } from '../../../../constants/screens';
@@ -33,7 +32,7 @@ import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginWithPassword = ({ route }) => {
-  const { login, loading, error, authData } = useAuth();
+  const { login, loading, authData } = useAuth();
   const {
     params: { email },
   } = route;
