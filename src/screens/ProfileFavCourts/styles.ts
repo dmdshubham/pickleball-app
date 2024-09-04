@@ -65,11 +65,6 @@ export const styles = StyleSheet.create({
     borderColor: Color.arcticLime,
     borderWidth: BorderWidth.small1,
   },
-  smallAnimatedHeading: {
-    fontSize: FontSizes.fontMedium5,
-    color: Color.white,
-    fontFamily: Fonts.workSansMedium,
-  },
   mapStyles: {
     height: windowHeight,
   },
