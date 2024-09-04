@@ -7,11 +7,14 @@ import { styles } from './styles';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
-import { SET_STATUS_NAVIGATOR } from '@constants/screens';
+import { LOGIN_WELCOME, SET_STATUS_NAVIGATOR } from '@constants/screens';
 import { RootStackParamList } from '@types/navigationTypes';
 import { useNavigation } from '@react-navigation/native';
 import MyAccount from './MyAccount';
 import YourProfile from './YourProfile';
+import { navigate } from '@utils/navUtils';
+import { storeData } from '@utils/authUtils';
+import { Keys } from '@constants/common';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -34,8 +37,13 @@ const HomeFeed = () => {
   };
 
   const handleItemClick = (label: string) => {
-    setShowYourProfile(true);
-    setShowMyAccount(true);
+    if (label === 'Logout') {
+      storeData(Keys.TOKEN, '');
+      navigate(LOGIN_WELCOME);
+    } else {
+      setShowYourProfile(true);
+      setShowMyAccount(true);
+    }
   };
 
   const handleBack = () => {
