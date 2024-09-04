@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { View, SafeAreaView, Animated, ScrollView } from 'react-native';
+import { View, SafeAreaView, Animated } from 'react-native';
 import { useDispatch } from 'react-redux';
 import ToggleButton from '@components/Button/ToggleButton';
-import { Color, Steps, windowHeight } from '@constants/common';
+import { Color, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import AnimatedView from './AnimatedView';
 import CustomMap from '@components/CustomMap';
@@ -84,39 +84,33 @@ const ProfileFavCourts = ({ route }) => {
         searchText={searchText}
         handleSearch={handleSearch}
       />
-      <ScrollView
-        scrollEventThrottle={16}
-        onScroll={Animated.event(
-          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-          { useNativeDriver: false },
-        )}>
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={loading}
-        />
-        <View style={styles.flatListContainer}>
-          {isListView ? (
-            <View style={styles.viewPadding}>
-              {filteredData.length === 0 && <NoCourtData />}
-              <RenderCourtData
-                filteredData={filteredData}
-                handleToggleFavourite={handleToggleFavourite}
-                favCourtIds={favCourtIds}
-              />
-            </View>
-          ) : (
-            <View style={styles.mapView}>
-              <CustomMap
-                location={location}
-                radius={radius}
-                courts={courts}
-                showBottomSheet={true}
-              />
-            </View>
-          )}
-        </View>
-      </ScrollView>
+
+      <ActivityIndicatorComponent
+        size="large"
+        color={Color.white}
+        visible={loading}
+      />
+      <View style={styles.flatListContainer}>
+        {isListView ? (
+          <View style={styles.viewPadding}>
+            {filteredData.length === 0 && <NoCourtData />}
+            <RenderCourtData
+              filteredData={filteredData}
+              handleToggleFavourite={handleToggleFavourite}
+              favCourtIds={favCourtIds}
+            />
+          </View>
+        ) : (
+          <View style={styles.mapView}>
+            <CustomMap
+              location={location}
+              radius={radius}
+              courts={courts}
+              showBottomSheet={true}
+            />
+          </View>
+        )}
+      </View>
       {filteredData.length > 1 ? (
         <ToggleButton isListView={isListView} toggleView={toggleView} />
       ) : null}
