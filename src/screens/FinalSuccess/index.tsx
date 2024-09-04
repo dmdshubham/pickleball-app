@@ -18,7 +18,7 @@ import {
 } from '../../assets/images';
 import { styles } from './styles';
 import { BOTTOM_TAB } from '@constants/screens';
-import { navigate } from '@utils/navUtils';
+import { navigate, replace } from '@utils/navUtils';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -34,7 +34,7 @@ const FinalSuccess = () => {
   };
 
   const handleExploreApp = () => {
-    navigate(BOTTOM_TAB);
+    replace(BOTTOM_TAB);
   };
 
   return (
