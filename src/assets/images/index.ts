@@ -54,6 +54,7 @@ import LocMarkerWhite from './loc_marker_white';
 import PlaceMarker from './placeMarker';
 import LimeGreenCrossIcon from './crossLimeGreen';
 import DuprLogo from './duprLogo';
+import TableList from './tableList';
 import Logout from './logout';
 
 export {
@@ -111,6 +112,7 @@ export {
   PlaceMarker,
   LimeGreenCrossIcon,
   DuprLogo,
+  TableList,
   Logout
 };
 

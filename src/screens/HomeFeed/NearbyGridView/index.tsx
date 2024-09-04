@@ -6,6 +6,7 @@ import {
   Friends_looking,
   Game_requests,
   Tournaments_near,
+  TableList,
 } from '@assets/images';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -30,15 +31,15 @@ const NearbyGridView = () => {
           style={styles.squareView}>
           <View style={styles.imageView}>
             <Text
-              content={'0'}
-              fontFamily={Fonts.sfProRegular}
+              content={'13'}
+              fontFamily={Fonts.workSansMedium}
               fontSize={Dimension.medium3}
             />
             <Games_nearby />
           </View>
           <Text
             content={Labels.homeFeed.Games_near_you}
-            fontFamily={Fonts.workSansRegular}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
         </TouchableOpacity>
@@ -47,15 +48,20 @@ const NearbyGridView = () => {
           style={styles.squareView}>
           <View style={styles.imageView}>
             <Text
-              content={'0'}
-              fontFamily={Fonts.sfProRegular}
+              content={'3'}
+              fontFamily={Fonts.workSansMedium}
               fontSize={Dimension.medium3}
             />
-            <Tournaments_near />
+            <View style={styles.tourImgView}>
+              <Tournaments_near />
+              <View style={styles.tableImgView}>
+                <TableList />
+              </View>
+            </View>
           </View>
           <Text
             content={Labels.homeFeed.Tournaments_near_you}
-            fontFamily={Fonts.workSansRegular}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
         </TouchableOpacity>
@@ -65,14 +71,14 @@ const NearbyGridView = () => {
           <View style={styles.imageView}>
             <Text
               content={'0'}
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.workSansMedium}
               fontSize={Dimension.medium3}
             />
             <Friends_looking />
           </View>
           <Text
             content={Labels.homeFeed.Friends_looking}
-            fontFamily={Fonts.workSansRegular}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
         </View>
@@ -80,14 +86,14 @@ const NearbyGridView = () => {
           <View style={styles.imageView}>
             <Text
               content={'0'}
-              fontFamily={Fonts.sfProRegular}
+              fontFamily={Fonts.workSansMedium}
               fontSize={Dimension.medium3}
             />
             <Game_requests />
           </View>
           <Text
             content={Labels.homeFeed.Game_requests}
-            fontFamily={Fonts.workSansRegular}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
         </View>

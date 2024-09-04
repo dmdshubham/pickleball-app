@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, FlatList, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
-import { CloseYellow, Tournaments_near } from '@assets/images';
+import { CloseYellow, Tournaments_near, TableList } from '@assets/images';
 import Text from '@components/Text';
 import { FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
@@ -19,7 +19,12 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
       <View style={globalStyles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.topHeadingView}>
-            <Tournaments_near />
+            <View style={styles.tourImgView}>
+              <Tournaments_near />
+              <View style={styles.tableImgView}>
+                <TableList />
+              </View>
+            </View>
             <View style={styles.headingTitleView}>
               <Text
                 content={'3 ' + Labels.homeFeed.Tournaments_near_you}

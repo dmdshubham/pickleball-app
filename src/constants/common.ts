@@ -136,6 +136,7 @@ export enum Spacing {
   xxxLarge5 = 56,
   xxxxLarge2 = 60,
   xxxxLarge3 = 80,
+  spacing550 = 550
 }
 
 // Width, Height, Length
@@ -255,6 +256,7 @@ export enum ButtonRole {
   transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon',
   duprConnectButton = 'duprConnectButton',
   transparentContainerActiveGreen = 'transparentContainerActiveGreen',
+  primarySmallHeight = 'primarySmallHeight'
 }
 
 export enum ButtonSubType {

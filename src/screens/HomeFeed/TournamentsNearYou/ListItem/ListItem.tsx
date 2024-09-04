@@ -8,6 +8,7 @@ import {
   Spacing,
   Color,
   ButtonRole,
+  Percentages,
 } from '@constants/common';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
@@ -40,9 +41,9 @@ const ListItem = ({ item }: ListItemProps) => (
       <Button
         onPress={() => {}}
         color={Color.chineseBlack}
-        height={Spacing.medium1}
         title={Buttons.REGISTER_NOW}
-        role={ButtonRole.primary}
+        role={ButtonRole.primarySmallHeight}
+        width={Percentages.percent65}
       />
     </View>
   </View>

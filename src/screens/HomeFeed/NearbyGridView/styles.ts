@@ -5,12 +5,12 @@ import {
   BorderRadius,
   FlexDirection,
   Alignment,
-  windowHeight,
+  Position,
+  Dimension,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   squareView: {
-    height: windowHeight * 0.18,
     flex: Spacing.xSmall1,
     backgroundColor: Color.greyDark,
     padding: Spacing.medium4,
@@ -24,4 +24,13 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
   },
+  tourImgView: {
+    height: Dimension.xSmall1,
+    width: Dimension.xSmall1,
+  },
+  tableImgView: { 
+    position: Position.absolute, 
+    bottom: Spacing.xxSmall, 
+    right: Spacing.xxSmall,
+  }
 });
