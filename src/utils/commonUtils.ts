@@ -1,18 +1,30 @@
-import { Days, LocationDeltas } from "@enums/ENUM";
-import Geolocation from "@react-native-community/geolocation";
-import moment from "moment";
-import formats from "@constants/formats";
-import { ApiKeys } from "@constants/labels";
-import filePath from "@constants/path";
-import { isiOS } from "@constants/platform";
+import { Days, LocationDeltas } from '@enums/ENUM';
+import Geolocation from '@react-native-community/geolocation';
+import moment from 'moment';
+import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
+import { ApiKeys, Labels } from '@constants/labels';
+import filePath from '@constants/path';
+import { isiOS } from '@constants/platform';
+import { Court } from '../types/common';
+import { LANGUAGE_CODE } from '@constants/languageCode';
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
-  if (password.length > 5) {strength += 1;}
-  if (password.length > 10) {strength += 1;}
-  if (/[A-Z]/.test(password)) {strength += 1;}
-  if (/[0-9]/.test(password)) {strength += 1;}
-  if (/[^A-Za-z0-9]/.test(password)) {strength += 1;}
+  if (password.length > 5) {
+    strength += 1;
+  }
+  if (password.length > 10) {
+    strength += 1;
+  }
+  if (/[A-Z]/.test(password)) {
+    strength += 1;
+  }
+  if (/[0-9]/.test(password)) {
+    strength += 1;
+  }
+  if (/[^A-Za-z0-9]/.test(password)) {
+    strength += 1;
+  }
   return strength;
 };
 
@@ -21,7 +33,7 @@ export const calculateRadiusInMeter = (radius: number) => radius * 1609.34; // 1
 export const getCurrentPosition = async () => {
   return new Promise((resolve, reject) => {
     Geolocation.getCurrentPosition(
-      (position) => {
+      position => {
         const location = {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
@@ -30,13 +42,13 @@ export const getCurrentPosition = async () => {
         };
         resolve(location);
       },
-      (error) => reject(error),
-      { enableHighAccuracy: true }
+      error => reject(error),
+      { enableHighAccuracy: true },
     );
   });
 };
 
-export const isWithinOpenHours = (openHours) => {
+export const isWithinOpenHours = openHours => {
   const daysOfWeek = Days.map(item => item.day);
   const now = new Date();
   const currentDay = daysOfWeek[now.getDay()]?.toLowerCase();
@@ -65,7 +77,7 @@ export const convertTo12HourFormat = (time: string) => {
   return `${startTimeFormatted} - ${endTimeFormatted}`;
 };
 
-export const profilePicUtil = (path) =>{
+export const profilePicUtil = path => {
   const uploadImgParams = new FormData();
   uploadImgParams.append(ApiKeys.FILE, {
     uri: isiOS ? path.replace(filePath.FILE, '') : path,
@@ -73,4 +85,58 @@ export const profilePicUtil = (path) =>{
     name: 'image.jpg',
   });
   return uploadImgParams;
+};
+
+export const getCourtAvailabilityMessage = (court: Court) => {
+  const currentDay = getCurrentDay();
+  const availability = court.courts_availabilities?.find(
+    availability => availability.day.toLowerCase() === currentDay.toLowerCase(),
+  );
+
+  if (availability) {
+    return `${Labels.common.Open_Until} ${formatTime(availability.end_time)}`;
+  }
+
+  return '';
+};
+
+const getCurrentDay = () => {
+  return new Date()
+    .toLocaleDateString(LANGUAGE_CODE.EN_US, { weekday: DATE_FORMATS.LONG })
+    .toLowerCase();
+};
+
+const formatTime = (timeString: string) => {
+  const [hours, minutes] = timeString.split(':');
+  const date = new Date();
+  date.setHours(hours, minutes);
+  return date.toLocaleTimeString(LANGUAGE_CODE.EN_US, {
+    hour: TIME_FORMAT.NUMERIC,
+    minute: TIME_FORMAT.NUMERIC,
+  });
+};
+
+/** this is to calculate the distance between two different points i.e. current location and court location in our case */
+export const calculateDistance = (
+  lat1: number,
+  lon1: number,
+  lat2: number,
+  lon2: number,
+) => {
+  const toRadians = (degree: number) => degree * (Math.PI / 180);
+  const R = 6371; // Radius of the Earth in kilometers
+
+  const dLat = toRadians(lat2 - lat1);
+  const dLon = toRadians(lon2 - lon1);
+
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRadians(lat1)) *
+      Math.cos(toRadians(lat2)) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  const distance = R * c; // Distance in kilometers
+  return distance.toFixed(2); // Returning the distance rounded to two decimal places
 };
