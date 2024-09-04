@@ -15,7 +15,7 @@ import { styles } from './styles';
 import { View } from 'react-native';
 import Text from '@components/Text';
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import { isWithinOpenHours } from '@utils/commonUtils';
+import { calculateDistance, getCourtAvailabilityMessage } from '@utils/commonUtils';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number) => 10 / (miles + 1);
@@ -36,6 +36,7 @@ const CustomMap = ({
   });
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
+  const [distance, setDistance] = useState<string | null>(null);
 
   const radiusInMeters = milesToMeters(radius);
 
@@ -50,6 +51,14 @@ const CustomMap = ({
 
   const handleMarkerPress = (court: Court) => {
     setSelectedCourt(court);
+    setDistance(
+      calculateDistance(
+        location?.latitude,
+        location?.longitude,
+        court?.latitude,
+        court?.longitude,
+      ),
+    );
     setSheetVisible(true);
   };
 
@@ -93,7 +102,7 @@ const CustomMap = ({
         {courts &&
           courts.map(court => (
             <Marker
-              key={court?.location_id}
+              key={court?.latitude}
               coordinate={{
                 latitude: court?.latitude,
                 longitude: court?.longitude,
@@ -103,7 +112,7 @@ const CustomMap = ({
             </Marker>
           ))}
       </MapView>
-      {isSheetVisible && (
+      {isSheetVisible && showBottomSheet ? (
         <CustomBottomSheet
           visible={isSheetVisible}
           onClose={() => setSheetVisible(false)}>
@@ -122,17 +131,15 @@ const CustomMap = ({
                 <FavouriteUnselected />
               )}
             </View>
-            {selectedCourt?.courts_availabilitie?.length > 0 ? (
+            {selectedCourt?.courts_availabilities?.length > 0 ? (
               <Text
-                content={`Opens ${selectedCourt?.courts_availabilities}`}
+                content={`${getCourtAvailabilityMessage(selectedCourt)} • ${distance} km`}
                 links={[
                   {
                     text: 'Opens',
                     onPress: () => {},
                     style: {
-                      color: isWithinOpenHours(
-                        selectedCourt?.courts_availabilities,
-                      )
+                      color: getCourtAvailabilityMessage(selectedCourt)
                         ? Color.arcticLime
                         : Color.white,
                     },
@@ -153,7 +160,7 @@ const CustomMap = ({
             />
           </View>
         </CustomBottomSheet>
-      )}
+      ) : null}
     </View>
   );
 };

@@ -1,27 +1,52 @@
+interface CourtAvailability {
+  ID: number;
+  location_id: number;
+  court_id: number;
+  day: string;
+  start_time: string;
+  end_time: string;
+  description: string;
+  play_type: string;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
+}
+
 export interface Court {
+  location_id: number;
+  court_name: string;
+  surface_features: [];
+  net_lines: [];
+  amenities: [];
+  photos_videos: null;
+  created_by: number;
+  court_id: string;
+  custom_paddle: string;
+  phone: string;
+  full_address: string;
+  street_address: string;
+  city: string;
+  state: string;
+  zipcode: string;
+  country: string;
+  website: string;
+  total_courts: number;
+  badges: string;
   latitude: number;
   longitude: number;
-  court_id: number;
-  name: string;
-  location: {
-    address: string;
-    city: string;
-    state: string;
-    zipcode: string;
-  };
-  coordinates: {
-    latitude: number;
-    longitude: number;
-  };
-  number_of_courts: number;
-  surface_type: string;
-  open_hours: {
-    monday: any;
-    start: string;
-    end: string;
-  };
-  isFav: boolean;
-  paymentType: string;
+  timezone: string;
+  number_of_indoor_courts: number;
+  number_of_outdoor_courts: number;
+  surface_and_features: string;
+  nets: string;
+  lines: string;
+  courts_availabilities: CourtAvailability[];
+  LocationAvailabilities: null;
+  parent_location_id: number;
+  modified_by: number;
+  created_at: string;
+  updated_at: string;
+  deleted_at: string | null;
 }
 
 export interface Location {
