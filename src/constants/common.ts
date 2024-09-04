@@ -255,6 +255,7 @@ export enum ButtonRole {
   transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon',
   duprConnectButton = 'duprConnectButton',
   transparentContainerActiveGreen = 'transparentContainerActiveGreen',
+  primarySmallHeight = 'primarySmallHeight'
 }
 
 export enum ButtonSubType {
