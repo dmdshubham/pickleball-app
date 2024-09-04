@@ -10,6 +10,7 @@ import {
   Color,
   FontSizes,
   Fonts,
+  Keys,
   Percentages,
 } from '../../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -18,10 +19,14 @@ import {
   LOGIN_IN,
   SIGNUP_EMAIL,
   BOTTOM_TAB,
+  PERSONAL_INFO,
 } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
-import { openPickleballWebsite } from '../../../../utils/authUtils';
+import {
+  openPickleballWebsite,
+  retrieveData,
+} from '../../../../utils/authUtils';
 import {
   BG_LOGIN,
   PICKLEBALL_GO,
@@ -29,15 +34,21 @@ import {
   PICKLEBALL_LOGO,
 } from '../../../../assets/images';
 import { styles } from './styles';
-import { Links } from '@constants/links';
+import { navigate } from '@utils/navUtils';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginWelcome = () => {
   const navigation = useNavigation<NavigationProp>();
+  const [isToken, setToken] = React.useState(false);
 
-  // NOTE: need to remove this static data while functionality integration
-
+  React.useEffect(async () => {
+    const token = await retrieveData(Keys.TOKEN);
+    setToken(token);
+  }, []);
+  if (isToken) {
+    navigate(PERSONAL_INFO);
+  }
   const signUp = () => {
     navigation.navigate(SIGNUP_EMAIL);
   };
@@ -45,11 +56,12 @@ const LoginWelcome = () => {
     navigation.navigate(LOGIN_IN);
   };
   const explorePickleball = () => {
-    navigation.replace(BOTTOM_TAB);
+    navigation.navigate(BOTTOM_TAB);
   };
-
   const openPickleball = () => openPickleballWebsite();
-
+  if (isToken) {
+    navigate(PERSONAL_INFO);
+  }
   return (
     <ImageBackground image={BG_LOGIN}>
       <View style={styles.container}>

@@ -87,7 +87,10 @@ const ProfileSetLocation = () => {
           navigation.goBack();
         }}
         onNextPress={() => {
-          navigation.navigate(PROFILE_FAV_COURTS, { radius: sliderValue });
+          navigation.navigate(PROFILE_FAV_COURTS, {
+            radius: sliderValue,
+            courts: courtsData,
+          });
         }}
       />
     </View>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { View, SafeAreaView, Animated, ScrollView } from 'react-native';
+import { View, SafeAreaView, Animated } from 'react-native';
 import { useDispatch } from 'react-redux';
 import ToggleButton from '@components/Button/ToggleButton';
 import { Color, Steps } from '@constants/common';
@@ -19,12 +19,12 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 
 const ProfileFavCourts = ({ route }) => {
+  const { radius, courts } = route.params;
   const {
     favCourtData,
     loading,
     toggleFavourite,
     getFavCourtLocationData,
-    courts,
     getFavCourt,
   } = useFavCourtLocation();
 
@@ -35,14 +35,11 @@ const ProfileFavCourts = ({ route }) => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const navigation = useNavigation();
-  const { radius } = route.params;
 
   useEffect(() => {
-    const params =
-      '?q=texas&centre_at_lat=33.019844&centre_at_long=-96.698883&radius_in_meters=10000&fiter_by=city'; //Tempprary fixes will update in next PR
-    getFavCourtLocationData(params);
     getFavCourt();
   }, []);
+
   useSetCourtData({ setFilteredData, setFavCourtIds, courts, favCourtData });
 
   useFetchLocation({ setLocation });
@@ -84,37 +81,33 @@ const ProfileFavCourts = ({ route }) => {
         searchText={searchText}
         handleSearch={handleSearch}
       />
-      <ScrollView
-        scrollEventThrottle={16}
-        onScroll={Animated.event(
-          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-          { useNativeDriver: false },
-        )}>
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={loading}
-        />
-        <View style={styles.flatListContainer}>
-          {isListView ? (
-            <View style={styles.viewPadding}>
-              {filteredData.length === 0 && <NoCourtData />}
-              <RenderCourtData
-                filteredData={filteredData}
-                handleToggleFavourite={handleToggleFavourite}
-                favCourtIds={favCourtIds}
-              />
-            </View>
-          ) : (
+
+      <ActivityIndicatorComponent
+        size="large"
+        color={Color.white}
+        visible={loading}
+      />
+      <View style={styles.flatListContainer}>
+        {isListView ? (
+          <View style={styles.viewPadding}>
+            {filteredData.length === 0 && <NoCourtData />}
+            <RenderCourtData
+              filteredData={filteredData}
+              handleToggleFavourite={handleToggleFavourite}
+              favCourtIds={favCourtIds}
+            />
+          </View>
+        ) : (
+          <View style={styles.mapStyles}>
             <CustomMap
               location={location}
               radius={radius}
               courts={courts}
               showBottomSheet={true}
             />
-          )}
-        </View>
-      </ScrollView>
+          </View>
+        )}
+      </View>
       {filteredData.length > 1 ? (
         <ToggleButton isListView={isListView} toggleView={toggleView} />
       ) : null}

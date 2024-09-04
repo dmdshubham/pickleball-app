@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import { AddProfilePicProps } from './types';
@@ -7,10 +7,10 @@ import ImagePickerModal from '@components/ImagePicker';
 import { ResizeMode, Color } from '@constants/common';
 import { useProfilePic } from '@redux/hooks/useProfilePic';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import globalStyles from '@styles/globalStyles';
 import { profilePicUtil } from '@utils/commonUtils';
 
 const AddProfilePic = (props: AddProfilePicProps) => {
+  const [imageLoading, setImageLoading] = useState(false);
   const {
     modalVisible,
     profilePic,
@@ -30,7 +30,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
     smallEditIcon: 22,
   };
   const handleClose = () => setModalVisible(false);
-  const { loading, profilePicData, updateProfilePic } = useProfilePic();
+  const { loading, updateProfilePic } = useProfilePic();
 
   const hitUpdateProfileImageApi = async path => {
     const params = profilePicUtil(path);
@@ -42,15 +42,17 @@ const AddProfilePic = (props: AddProfilePicProps) => {
       <ActivityIndicatorComponent
         size="large"
         color={Color.white}
-        visible={loading}
+        visible={imageLoading || loading}
       />
       <View style={styles.marginTop48}>
         <View style={[styles.profileView, profileViewStyle]}>
-          {profilePicData?.url ? (
+          {profilePic ? (
             <Image
               style={[styles.imageStyle, imageStyle]}
               resizeMode={ResizeMode.conver}
-              source={{ uri: profilePicData?.url }}
+              source={{ uri: profilePic }}
+              onLoadStart={() => setImageLoading(true)}
+              onLoadEnd={() => setImageLoading(false)}
             />
           ) : (
             <ProfilePic

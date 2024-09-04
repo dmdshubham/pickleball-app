@@ -17,6 +17,9 @@ export const styles = StyleSheet.create({
   bottomCardWidht: {
     width: Percentages.percent70,
   },
+  verticalSpacing:{
+    marginVertical: Spacing.large3
+  },
   bottomCard: {
     backgroundColor: Color.black,
     padding: Spacing.large3,

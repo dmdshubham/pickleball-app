@@ -86,6 +86,8 @@ const CheckMarkButton = ({
     setTooltipPosition({ top: y - transformValY, right: 0 });
   };
 
+  const handleTooltipClose = () => {};
+
   return (
     <Pressable
       style={[
@@ -118,7 +120,9 @@ const CheckMarkButton = ({
             }
             placement = {Labels.onboarding.TOP}
             contentStyle={styles.tooltipContent}
-            arrowStyle={styles.tooltipArrow}>
+            arrowStyle={styles.tooltipArrow}
+            onClose={handleTooltipClose}
+          >
             <TouchableOpacity
               ref={questionIconRef}
               style={[

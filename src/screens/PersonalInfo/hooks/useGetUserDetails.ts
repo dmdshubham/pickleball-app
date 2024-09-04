@@ -20,14 +20,16 @@ export const useGetUserDetails = () => {
     setDate,
     setMonth,
     setYear,
+    setProfilePic,
     userData,
   }: UpdateDetailProps) => {
-    const date = userData?.dob.split('-');
+    const date = userData?.dob && userData?.dob.split('-');
 
     setName(userData?.first_name);
     setSurname(userData?.last_name);
     setNickname(userData?.handle);
     setDOB(userData?.dob);
+    setProfilePic(userData?.profile_image);
     if (date?.length > 0) {
       setDate(date[2]);
       setMonth(date[1]);
