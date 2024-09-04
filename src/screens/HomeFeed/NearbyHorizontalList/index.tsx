@@ -26,7 +26,7 @@ const NearbyHorizontalList = () => {
           <Text
             content={item.title}
             style={styles.title}
-            fontFamily={Fonts.sfProRegular}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
           <View style={styles.locationView}>

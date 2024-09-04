@@ -10,11 +10,13 @@ import {
 export const styles = StyleSheet.create({
   headingTitleView: {
     marginLeft: Spacing.medium4,
-    flex: Spacing.xSmall1,
-  },
+    flex: Spacing.xSmall1, 
+    marginTop: -4
+  }, 
   closeImgStyle: {
     width: Dimension.medium1,
     alignItems: Alignment.flex_end,
+    alignSelf: Alignment.center
   },
   countStyle: {
     marginTop: Spacing.small3,
@@ -23,7 +25,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.greyDark,
     borderRadius: Spacing.medium4,
     flexDirection: FlexDirection.row,
-    padding: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.medium1
   },
   listMainStyle: {
     marginHorizontal: Spacing.medium4,

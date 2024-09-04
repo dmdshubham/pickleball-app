@@ -54,6 +54,7 @@ import LocMarkerWhite from './loc_marker_white';
 import PlaceMarker from './placeMarker';
 import LimeGreenCrossIcon from './crossLimeGreen';
 import DuprLogo from './duprLogo';
+import TableList from './table-list';
 
 export {
   ProfileEdit,
@@ -109,7 +110,8 @@ export {
   LocMarkerWhite,
   PlaceMarker,
   LimeGreenCrossIcon,
-  DuprLogo
+  DuprLogo,
+  TableList
 };
 
 export const BG_IMAGE = require('./bgimg.png');

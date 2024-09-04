@@ -6,10 +6,9 @@ import {
 export const styles = StyleSheet.create({
   listContainer: {
     marginTop: Spacing.medium1,
-    flex: Spacing.xSmall1,
-    marginBottom: Spacing.xxxxLarge2,
   },
   flatlistStyle: {
-    gap: Spacing.large2,
+    gap: Spacing.large2,  
+    paddingBottom:550,
   },
 });
