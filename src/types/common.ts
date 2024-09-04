@@ -37,6 +37,7 @@ export interface CustomMapProps {
   courts?: Court[];
   showBottomSheet?: boolean;
   marker?: object;
+  favCourtIds?: Array<string>;
 }
 
 export interface DropDownListProps {

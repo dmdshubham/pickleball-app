@@ -26,6 +26,7 @@ const CustomMap = ({
   radius,
   courts,
   showBottomSheet,
+  favCourtIds,
   ...rest
 }: CustomMapProps) => {
   const [region, setRegion] = useState({
@@ -99,7 +100,7 @@ const CustomMap = ({
                 longitude: court?.longitude,
               }}
               onPress={() => handleMarkerPress(court)}>
-              {court.isFav ? <FavouriteCourtMarker /> : <PickleballCourt />}
+              {favCourtIds?.includes(court.location_id) ? <FavouriteCourtMarker /> : <PickleballCourt />}
             </Marker>
           ))}
       </MapView>
@@ -116,7 +117,7 @@ const CustomMap = ({
                 fontFamily={Fonts.workSansMedium}
                 style={styles.courtNameText}
               />
-              {selectedCourt?.isFav ? (
+              {favCourtIds?.includes(selectedCourt?.location_id) ? (
                 <FavouriteSelected />
               ) : (
                 <FavouriteUnselected />

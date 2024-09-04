@@ -104,11 +104,12 @@ const ProfileFavCourts = ({ route }) => {
               radius={radius}
               courts={courts}
               showBottomSheet={true}
+              favCourtIds={favCourtIds}
             />
           </View>
         )}
       </View>
-      {filteredData.length > 1 ? (
+      {filteredData.length > 0 ? (
         <ToggleButton isListView={isListView} toggleView={toggleView} />
       ) : null}
       <View style={styles.footerContainer}>
