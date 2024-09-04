@@ -46,7 +46,9 @@ const LoginWelcome = () => {
     const token = await retrieveData(Keys.TOKEN);
     setToken(token);
   }, []);
-
+  if (isToken) {
+    navigate(PERSONAL_INFO);
+  }
   const signUp = () => {
     navigation.navigate(SIGNUP_EMAIL);
   };
@@ -54,7 +56,7 @@ const LoginWelcome = () => {
     navigation.navigate(LOGIN_IN);
   };
   const explorePickleball = () => {
-    navigation.replace(BOTTOM_TAB);
+    navigation.navigate(BOTTOM_TAB);
   };
   const openPickleball = () => openPickleballWebsite();
   if (isToken) {

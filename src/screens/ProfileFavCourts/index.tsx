@@ -19,12 +19,12 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 
 const ProfileFavCourts = ({ route }) => {
+  const { radius, courts } = route.params;
   const {
     favCourtData,
     loading,
     toggleFavourite,
     getFavCourtLocationData,
-    courts,
     getFavCourt,
   } = useFavCourtLocation();
 
@@ -35,14 +35,11 @@ const ProfileFavCourts = ({ route }) => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const navigation = useNavigation();
-  const { radius } = route.params;
 
   useEffect(() => {
-    const params =
-      '?q=texas&centre_at_lat=33.019844&centre_at_long=-96.698883&radius_in_meters=10000&fiter_by=city'; //Tempprary fixes will update in next PR
-    getFavCourtLocationData(params);
     getFavCourt();
   }, []);
+
   useSetCourtData({ setFilteredData, setFavCourtIds, courts, favCourtData });
 
   useFetchLocation({ setLocation });
@@ -101,7 +98,7 @@ const ProfileFavCourts = ({ route }) => {
             />
           </View>
         ) : (
-          <View style={styles.mapView}>
+          <View style={styles.mapStyles}>
             <CustomMap
               location={location}
               radius={radius}
