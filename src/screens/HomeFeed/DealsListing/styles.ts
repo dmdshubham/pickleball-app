@@ -9,6 +9,6 @@ export const styles = StyleSheet.create({
   },
   flatlistStyle: {
     gap: Spacing.large2,  
-    paddingBottom:550,
+    paddingBottom: Spacing.spacing550,
   },
 });
