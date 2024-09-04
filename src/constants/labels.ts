@@ -210,6 +210,8 @@ export const Labels = {
     View: 'View',
     Join: 'Join',
     Open_play: 'Open play',
+    Sign_Up_To_Access: 'Sign up to access all features',
+    Sign_Up_To_Get_Access_To: 'Sign up to get access to:',
   },
   availability: {
     Availability_Header: 'When do you play?',
