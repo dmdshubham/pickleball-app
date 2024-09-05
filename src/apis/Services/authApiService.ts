@@ -49,3 +49,8 @@ export const getCourtAPI = async params => {
   );
   return response;
 };
+
+export const getUserRatings = async () => {
+  const response = await getData(API_ENDPOINTS.POST_RATINGS);
+  return response;
+};

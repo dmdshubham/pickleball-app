@@ -185,7 +185,7 @@ export const Labels = {
       'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
     Pro_Note:
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
-    Dupr: 'DUPR',
+    Dupr: 'Loading DUPR...',
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
