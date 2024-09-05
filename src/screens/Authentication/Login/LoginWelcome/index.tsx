@@ -40,15 +40,18 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginWelcome = () => {
   const navigation = useNavigation<NavigationProp>();
-  const [isToken, setToken] = React.useState(false);
 
-  React.useEffect(async () => {
-    const token = await retrieveData(Keys.TOKEN);
-    setToken(token);
+  React.useEffect(() => {
+    retrieveToken();
   }, []);
-  if (isToken) {
-    navigate(PERSONAL_INFO);
-  }
+
+  const retrieveToken = async() => {
+    const token = await retrieveData(Keys.TOKEN);
+    if (token) {
+      navigate(PERSONAL_INFO);
+    }
+  };
+  
   const signUp = () => {
     navigation.navigate(SIGNUP_EMAIL);
   };
@@ -59,9 +62,7 @@ const LoginWelcome = () => {
     navigation.navigate(BOTTOM_TAB);
   };
   const openPickleball = () => openPickleballWebsite();
-  if (isToken) {
-    navigate(PERSONAL_INFO);
-  }
+ 
   return (
     <ImageBackground image={BG_LOGIN}>
       <View style={styles.container}>
