@@ -62,7 +62,8 @@ export enum Color {
   darkBlue = '#133584',
   lightBlue = '#275bc0',
   dimBlue = '#3b5fae',
-  rgbaBlack = 'rgba(0,0,0,0.3)'
+  rgbaBlack = 'rgba(0,0,0,0.3)',
+  transparentGrey = 'rgba(103, 101, 109, 0.7)'
 }
 
 export enum BorderRadius {

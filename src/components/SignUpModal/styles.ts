@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    backgroundColor: 'rgba(103, 101, 109, 0.7)',
+    backgroundColor: Color.transparentGrey,
   },
   modalView: {
     width: Percentages.percent95,
