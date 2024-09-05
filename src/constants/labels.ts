@@ -65,7 +65,8 @@ export const Labels = {
     Password: 'Password',
     Do_Later: 'Do this later',
     Open: 'Open',
-    Open_Until: 'Open until'
+    Open_Until: 'Open until',
+    Id: 'ID',
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -189,6 +190,7 @@ export const Labels = {
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
+    Here: 'here'
   },
   exploreScreen: {
     NearBy: 'Find nearby',
