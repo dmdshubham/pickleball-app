@@ -10,6 +10,8 @@ import duprSlice from './duprSlice';
 import gameInfoSlice from './gameInfoSlice';
 import getUserDetailsSlice from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
 import updateUserDetailsSlice from '@screens/PersonalInfo/reducers/updateUserDetailsSlice';
+import getAvailableTimeSlice from '@screens/ProfileAvailability/reducers/getAvailableTimeSlice';
+import saveAvailableTimeSlice from '@screens/ProfileAvailability/reducers/saveAvailableTimeSlice';
 
 const rootReducer = combineReducers({
   courts: courtsSlice,
@@ -23,6 +25,8 @@ const rootReducer = combineReducers({
   gameInfoSlice: gameInfoSlice,
   getUserDetails: getUserDetailsSlice,
   updateUserDetails: updateUserDetailsSlice,
+  saveAvailableTime: saveAvailableTimeSlice,
+  getAvailableTime: getAvailableTimeSlice,
 });
 
 export default rootReducer;
