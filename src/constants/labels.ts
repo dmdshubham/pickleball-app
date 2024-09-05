@@ -65,7 +65,7 @@ export const Labels = {
     Password: 'Password',
     Do_Later: 'Do this later',
     Open: 'Open',
-    Open_Until: 'Open until'
+    Open_Until: 'Open until',
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -81,7 +81,7 @@ export const Labels = {
     Resend: 'Resend',
     Secure_Account: 'Secure your account',
     Password_Note:
-      'Your password must be at least 8 characters long and include a symbol',
+      'Your password must be at least 8 characters long and include a symbol.',
     Confirm_Password: 'Confirm Password',
     Welcome: 'Welcome!',
     Account_Created:
