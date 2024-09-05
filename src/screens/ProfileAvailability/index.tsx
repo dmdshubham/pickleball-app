@@ -52,6 +52,7 @@ const ProfileAvailability = ({
       setDays(update);
     }
   }, [availableData]);
+
   const saveAvailableTime = (timeDuration: string) => {
     const timeFrom = `${timeDuration.split('-')[0].trim()}:00`;
     const timeTo = `${timeDuration.split('-')[1].trim()}:00`;
@@ -103,9 +104,9 @@ const ProfileAvailability = ({
               : Labels.availability.Availability_Header
           }
           subHeading={
-            !fromAddAvailability
+            !availableData
               ? Labels.availability.Availability_Description
-              : ''
+              : Labels.availability.Availability_Select_Description
           }
         />
         {!fromAddAvailability ? (
