@@ -81,7 +81,7 @@ export const Labels = {
     Resend: 'Resend',
     Secure_Account: 'Secure your account',
     Password_Note:
-      'Your password must be at least 8 characters long and include a symbol',
+      'Your password must be at least 8 characters long and include a symbol.',
     Confirm_Password: 'Confirm Password',
     Welcome: 'Welcome!',
     Account_Created:
