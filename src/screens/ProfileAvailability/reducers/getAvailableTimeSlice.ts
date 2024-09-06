@@ -5,8 +5,6 @@ import { getAvailableTimeAPI } from '@apis/Services/availabilityService';
 export const getAvailableTime = createAsyncThunk(
   `${SliceNames.getAvailableTime}/getAvailableTime`,
   async () => {
-    console.log('hiiiii');
-
     const response = await getAvailableTimeAPI();
     return response;
   },
