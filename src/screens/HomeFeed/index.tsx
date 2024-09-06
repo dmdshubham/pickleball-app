@@ -87,7 +87,7 @@ const HomeFeed = () => {
           handleItemClick={handleItemClick}
         />
       ) : (
-        <YourProfile handleBack={handleBack} />
+        <YourProfile handleBack={handleBack} handleSave={handleBack} />
       )}
     </View>
   );
