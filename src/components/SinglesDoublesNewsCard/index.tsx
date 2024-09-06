@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 import { Pink_heart, Singles_bat } from '@assets/images';
@@ -13,8 +13,11 @@ import {
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { ListItemProps } from './types';
+import SignUpModal from '@components/SignUpModal';
 
 const SinglesDoublesNewsCard = ({ item }: ListItemProps) => {
+  const [showSignupModal, setShowSignupModal] = useState(false);
+
   return (
     <View style={styles.listMainView}>
       <View style={styles.listImgView}>
@@ -68,9 +71,15 @@ const SinglesDoublesNewsCard = ({ item }: ListItemProps) => {
             color={Color.chineseBlack}
             title={Labels.homeFeed.Join}
             role={ButtonRole.primary}
-            onPress={() => {}}
+            onPress={() => setShowSignupModal(true)}
           />
         </View>
+        {showSignupModal ? (
+          <SignUpModal
+            handleClose={() => setShowSignupModal(false)}
+            handleSignUp={() => {}}
+          />
+        ) : null}
       </View>
     </View>
   );
