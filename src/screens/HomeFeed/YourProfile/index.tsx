@@ -21,6 +21,7 @@ import { YourProfileProps } from './types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { isEmailValid } from '@utils/authUtils';
+import { checkValidField } from '@utils/commonUtils';
 
 const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
   const { userData, loading, error, getUserDetailAPI, updateDetail } =
@@ -75,38 +76,16 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
     });
   }, [userData]);
 
-  const handleNext = () => {
-    switch (true) {
-      case nameVal === '':
-        setNameError(InputFieldError.EMPTY_NAME);
-        break;
-      case surNameVal === '':
-        setSurnameError(InputFieldError.EMPTY_SURNAME);
-        break;
-
-      case nicknameVal === '':
-        setNicknameError(InputFieldError.EMPTY_HANDLE);
-        break;
-
-      case studentEmailVal === '':
-        setStudentEmailError(InputFieldError.EMPTY_STUDENT_EMAIL);
-        break;
-
-      case !isEmailValid(studentEmailVal):
-        setStudentEmailError(InputFieldError.VALID_STUDENT_EMAIL);
-        break;
-
-      default:
-        const params = {
-          first_name: nameVal,
-          last_name: surNameVal,
-          handle: nicknameVal,
-          dob: dob,
-          student_email: studentEmailVal,
-        };
-        updateUserDetailAPI(params);
-        handleSave();
-    }
+  const updateUserDetails = () => {
+    const params = {
+      first_name: nameVal,
+      last_name: surNameVal,
+      handle: nicknameVal,
+      dob: dob,
+      student_email: studentEmailVal,
+    };
+    updateUserDetailAPI(params);
+    handleSave();
   };
 
   const onChangeName = (value: string) => {
@@ -221,7 +200,19 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
         backTitle={Buttons.BACK}
         nextTitle={Buttons.SAVE}
         onBackPress={handleBack}
-        onNextPress={handleNext}
+        onNextPress={() =>
+          checkValidField({
+            nameVal,
+            surNameVal,
+            nicknameVal,
+            studentEmailVal,
+            setNameError,
+            setSurnameError,
+            setNicknameError,
+            setStudentEmailError,
+            updateUserDetails,
+          })
+        }
       />
     </View>
   );

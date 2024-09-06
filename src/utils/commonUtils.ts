@@ -2,11 +2,12 @@ import { Days, LocationDeltas } from '@enums/ENUM';
 import Geolocation from '@react-native-community/geolocation';
 import moment from 'moment';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
-import { ApiKeys, Labels } from '@constants/labels';
+import { ApiKeys, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
 import { Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
+import { isEmailValid } from './authUtils';
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -139,4 +140,39 @@ export const calculateDistance = (
   const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   const distance = R * c; // Distance in kilometers
   return distance.toFixed(2); // Returning the distance rounded to two decimal places
+};
+
+export const checkValidField = ({
+  nameVal,
+  surNameVal,
+  nicknameVal,
+  studentEmailVal,
+  setNameError,
+  setSurnameError,
+  setNicknameError,
+  setStudentEmailError,
+  updateUserDetails,
+}) => {
+  switch (true) {
+    case nameVal === '':
+      setNameError(InputFieldError.EMPTY_NAME);
+      break;
+    case surNameVal === '':
+      setSurnameError(InputFieldError.EMPTY_SURNAME);
+      break;
+
+    case nicknameVal === '':
+      setNicknameError(InputFieldError.EMPTY_HANDLE);
+      break;
+
+    case studentEmailVal === '':
+      setStudentEmailError(InputFieldError.EMPTY_STUDENT_EMAIL);
+      break;
+
+    case !isEmailValid(studentEmailVal):
+      setStudentEmailError(InputFieldError.VALID_STUDENT_EMAIL);
+      break;
+    default:
+      updateUserDetails();
+  }
 };

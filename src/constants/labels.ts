@@ -65,7 +65,7 @@ export const Labels = {
     Password: 'Password',
     Do_Later: 'Do this later',
     Open: 'Open',
-    Open_Until: 'Open until'
+    Open_Until: 'Open until',
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -315,4 +315,6 @@ export const InputFieldError = {
   EMPTY_SURNAME: 'Please enter surname',
   EMPTY_HANDLE: 'Please enter handle nick name',
   VALID_EMAIL: 'Please enter valid email',
+  EMPTY_STUDENT_EMAIL: 'Please enter student email',
+  VALID_STUDENT_EMAIL: 'Please enter valid student email',
 };
