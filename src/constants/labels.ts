@@ -43,7 +43,7 @@ export const Placeholders = {
   ENTER_EMAIL: 'enter email',
   ENTER_PASSWORD: 'enter password',
   CONFIRM_PASS: 'confirm password',
-  ENTER_FIRST_NAME: 'enter first name',
+  ENTER_FIRST_NAME: 'enter name',
   ENTER_LAST_NAME: 'enter surname',
   ENTER_HANDLE: 'enter handle',
   MM: 'Month',
@@ -82,7 +82,7 @@ export const Labels = {
     Resend: 'Resend',
     Secure_Account: 'Secure your account',
     Password_Note:
-      'Your password must be at least 8 characters long and include a symbol',
+      'Your password must be at least 8 characters long and include a symbol.',
     Confirm_Password: 'Confirm Password',
     Welcome: 'Welcome!',
     Account_Created:

@@ -44,12 +44,12 @@ export const useHandleSignup = ({
       signup(params);
     }
   };
-  const handleSetPassword = value => {
-    setPassword('');
+  const handleSetPassword = (value: string) => {
+    setPasswordError('');
     setPassword(value);
   };
 
-  const handleSetConfirmPassword = value => {
+  const handleSetConfirmPassword = (value: string) => {
     setError('');
     setConfirmPassword(value);
   };

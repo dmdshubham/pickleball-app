@@ -5,6 +5,8 @@ import { Labels, Placeholders } from '@constants/labels';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import SearchBar from '../SearchBar';
 import Text from '@components/Text';
+import { navigate } from '@utils/navUtils';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, APP } from '@constants/screens';
 
 interface AnimatedViewProps {
   searchText: string;
@@ -40,7 +42,14 @@ const AnimatedView = ({
         links={[
           {
             text: Labels.onboarding.Add_Court,
-            onPress: () => {},
+            onPress: () => {
+              navigate(APP, {
+                screen: ADD_COURT_NAVIGATOR,
+                params: {
+                  screen: ADD_NEW_COURT,
+                },
+              });
+            },
             style: { color: Color.arcticLime },
           },
         ]}
