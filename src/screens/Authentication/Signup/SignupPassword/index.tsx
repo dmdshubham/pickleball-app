@@ -34,27 +34,20 @@ const SignupPassword = ({ route }) => {
 
   const {
     password,
-    setPassword,
     confirmPassword,
-    setConfirmPassword,
     inputError,
     handleContinue,
     loading,
     data,
-    setError,
     passwordError,
     handleSetPassword,
     handleSetConfirmPassword,
   } = useHandleSignup({ email, firstName, surName });
+
   useSignupNavigation(data);
   function openSignUpScreen(): void {
     navigation.navigate(LOGIN_IN);
   }
-
-  const handleChange = (text: string) => {
-    setConfirmPassword(text);
-    setError('');
-  };
 
   const handleButtonRole = () => {
     if (password !== confirmPassword || password.length < 8) {
