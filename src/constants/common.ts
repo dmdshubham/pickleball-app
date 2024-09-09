@@ -63,7 +63,7 @@ export enum Color {
   lightBlue = '#275bc0',
   dimBlue = '#3b5fae',
   rgbaBlack = 'rgba(0,0,0,0.3)',
-  transparentGrey = 'rgba(103, 101, 109, 0.7)'
+  transparentGrey = 'rgba(103, 101, 109, 0.7)',
 }
 
 export enum BorderRadius {
@@ -137,7 +137,7 @@ export enum Spacing {
   xxxLarge5 = 56,
   xxxxLarge2 = 60,
   xxxxLarge3 = 80,
-  spacing550 = 550
+  spacing550 = 550,
 }
 
 // Width, Height, Length
@@ -257,7 +257,7 @@ export enum ButtonRole {
   transparentContainerYellowWithRightIcon = 'transparentContainerYellowWithRightIcon',
   duprConnectButton = 'duprConnectButton',
   transparentContainerActiveGreen = 'transparentContainerActiveGreen',
-  primarySmallHeight = 'primarySmallHeight'
+  primarySmallHeight = 'primarySmallHeight',
 }
 
 export enum ButtonSubType {
@@ -381,5 +381,7 @@ export enum SliceNames {
   getUser = 'getUser',
   updateUser = 'updateUser',
   dupr = 'dupr',
+  saveAvailableTime = 'saveAvailableTime',
+  getAvailableTime = 'getAvailableTime',
   userRatigns = 'userRatigns',
 }

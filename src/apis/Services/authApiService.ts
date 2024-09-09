@@ -24,16 +24,6 @@ export const signupAPI = async (params: Array<Object>) => {
   return response;
 };
 
-export const favCourtAPI = async (params: Array<string>) => {
-  const response = await postData(API_ENDPOINTS.FAVORITE_LOCATIONS, params);
-  return response;
-};
-
-export const getFavCourtAPI = async () => {
-  const response = await getData(API_ENDPOINTS.FAVORITE_LOCATIONS);
-  return response;
-};
-
 export const getUserDetailsAPI = async () => {
   const response = await getData(API_ENDPOINTS.USERS);
   return response;
@@ -41,12 +31,6 @@ export const getUserDetailsAPI = async () => {
 
 export const updateUserDetailsAPI = async params => {
   const response = await patchData(API_ENDPOINTS.USERS, params);
-  return response;
-};
-export const getCourtAPI = async params => {
-  const response = await getData(
-    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}${params}`,
-  );
   return response;
 };
 
