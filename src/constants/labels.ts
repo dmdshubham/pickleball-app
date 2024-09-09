@@ -190,7 +190,7 @@ export const Labels = {
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
-    Here: 'here'
+    Here: 'here',
   },
   exploreScreen: {
     NearBy: 'Find nearby',
@@ -321,4 +321,6 @@ export const InputFieldError = {
   EMPTY_SURNAME: 'Please enter surname',
   EMPTY_HANDLE: 'Please enter handle nick name',
   VALID_EMAIL: 'Please enter valid email',
+  EMPTY_STUDENT_EMAIL: 'Please enter student email',
+  VALID_STUDENT_EMAIL: 'Please enter valid student email',
 };
