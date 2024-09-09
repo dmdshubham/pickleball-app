@@ -8,6 +8,7 @@ import { isiOS } from '@constants/platform';
 import { Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { isEmailValid } from './authUtils';
+import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -152,7 +153,7 @@ export const checkValidField = ({
   setNicknameError,
   setStudentEmailError,
   updateUserDetails,
-}) => {
+}: ValidationProps) => {
   switch (true) {
     case nameVal === '':
       setNameError(InputFieldError.EMPTY_NAME);
@@ -162,6 +163,8 @@ export const checkValidField = ({
       break;
 
     case nicknameVal === '':
+      console.log('error');
+
       setNicknameError(InputFieldError.EMPTY_HANDLE);
       break;
 

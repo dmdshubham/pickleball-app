@@ -88,24 +88,25 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
     handleSave();
   };
 
-  const onChangeName = (value: string) => {
-    setNameError('');
-    setName(value);
-  };
-
-  const onChangeSurName = (value: string) => {
-    setSurnameError('');
-    setSurname(value);
-  };
-
-  const onChangeNickName = (value: string) => {
-    setNicknameError('');
-    setNickname(value);
-  };
-
-  const onChangeStudentEmail = (value: string) => {
-    setStudentEmailError('');
-    setStudentEmail(value);
+  const handleOnChange = (field: string, value: string) => {
+    switch (true) {
+      case field === Labels.onboarding.Name:
+        setNameError('');
+        setName(value);
+        break;
+      case field === Labels.onboarding.Surname:
+        setSurnameError('');
+        setSurname(value);
+        break;
+      case field === Labels.onboarding.Nick_Name:
+        setNicknameError('');
+        setNickname(value);
+        break;
+      case field === university:
+        setStudentEmailError('');
+        setStudentEmail(value);
+        break;
+    }
   };
   return (
     <View style={styles.container}>
@@ -132,14 +133,16 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
         <Text content={personalDetails} />
         <Input
           value={nameVal}
-          onChangeText={value => onChangeName(value)}
+          onChangeText={value => handleOnChange(Labels.onboarding.Name, value)}
           placeholder={Placeholders.ENTER_FIRST_NAME}
           label={Labels.onboarding.Name}
           error={nameError}
         />
         <Input
           value={surNameVal}
-          onChangeText={value => onChangeSurName(value)}
+          onChangeText={value =>
+            handleOnChange(Labels.onboarding.Surname, value)
+          }
           placeholder={Placeholders.ENTER_LAST_NAME}
           label={Labels.onboarding.Surname}
           error={surNameError}
@@ -157,7 +160,9 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
         <Input
           value={nicknameVal}
           subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
-          onChangeText={value => onChangeNickName(value)}
+          onChangeText={value =>
+            handleOnChange(Labels.onboarding.Nick_Name, value)
+          }
           placeholder={Placeholders.ENTER_HANDLE}
           label={Labels.onboarding.Nick_Name}
           hasLink={true}
@@ -179,7 +184,7 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
         <Input
           value={studentEmailVal}
           subLabel={addStudentNote}
-          onChangeText={value => onChangeStudentEmail(value)}
+          onChangeText={value => handleOnChange(university, value)}
           placeholder={Placeholders.ENTER_EMAIL}
           label={university}
           hasLink={true}
