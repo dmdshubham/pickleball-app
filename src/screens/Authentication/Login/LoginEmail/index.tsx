@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Input from '../../../../components/TextInput';
@@ -19,6 +19,9 @@ import LoginEmailHeader from './LoginEmailHeader';
 import LoginFooterLink from './FooterLoginLink';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import { loginWithPassword } from '../hooks/useLoginWithPassword';
+import { useValidEmail } from '@redux/hooks/useValidEmail';
+import { LOGIN_WITH_PASSWORD } from '@constants/screens';
+import { InputFieldError } from '@constants/labels';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -27,6 +30,16 @@ const Login = () => {
 
   const [emailVal, setEmail] = useState('');
   const [error, setError] = useState<unknown | string>(null);
+
+  const { emailLookUp, loading, data} = useValidEmail();
+
+  useEffect(()=>{
+    if (data?.found === true) {
+      navigation.navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
+    } else if (data?.found === false) {
+      setError(InputFieldError.EMAIL_NOT_EXIST);
+    }
+  },[data]);
 
   const loginWithLink = () => {
     //will raise new PR for link screen
@@ -43,6 +56,16 @@ const Login = () => {
     setEmail(value);
   };
 
+  const handleEmailValidation = () => {
+    if (emailVal === '') {
+      setError(InputFieldError.EMPTY_EMAIL);
+    } else if (!isEmailValid(emailVal)) {
+      setError(InputFieldError.VALID_EMAIL);
+    } else {
+      emailLookUp(emailVal);
+    }
+  };
+
   return (
     <ImageBackground>
       <View style={styles.container}>
@@ -57,9 +80,11 @@ const Login = () => {
             error={error}
           />
           <Button
-            onPress={() =>
-              loginWithPassword({ navigation, emailVal, setError })
+            onPress={() => {
+              handleEmailValidation();
             }
+          }
+            
             color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
             title={Buttons.LOGIN_WITH_PASSWORD}
             role={
