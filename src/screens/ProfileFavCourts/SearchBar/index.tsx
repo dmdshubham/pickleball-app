@@ -29,8 +29,9 @@ const SearchBar = ({
   };
 
   const onChangeText = (text: string) => {
-    setSearchVal(text);
-    handleSearch(text);
+    const trimmedText = text.trim();
+    setSearchVal(trimmedText);
+    handleSearch(trimmedText);
   };
 
   return (
