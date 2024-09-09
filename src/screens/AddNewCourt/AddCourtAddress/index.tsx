@@ -13,8 +13,9 @@ import { Color } from '@constants/common';
 const AddCourtAddress = () => {
   const customMapViewRef = useRef(null);
   const googlePlacesRef = useRef(null);
-  const location = useFetchLocation();
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const [location, setLocation] = useState();
+  useFetchLocation({ setLocation });
 
   const [inputText, setInputText] = useState('');
 

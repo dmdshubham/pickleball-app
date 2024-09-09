@@ -53,6 +53,7 @@ export const styles = StyleSheet.create({
   },
   scrollViewInnerContent: {
     bottom: Spacing.xxLarge3,
+    marginTop: Spacing.large3
   },
   bottomSpace: {
     bottom: Spacing.xxSmall,
@@ -65,6 +66,7 @@ export const styles = StyleSheet.create({
     borderRadius: Spacing.medium4,
     flexDirection: FlexDirection.row,
     marginBottom: Spacing.xLarge3,
+    marginTop: Spacing.large3
   },
   duprSubView: {
     marginLeft: Spacing.large4,

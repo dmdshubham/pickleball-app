@@ -9,9 +9,10 @@ import { allowLocationAccess, openPickleballWebsite, requestPermission } from '.
 import { Buttons, Labels } from '../../../../constants/labels';
 import TextWrapper from '../../../../components/TextWrapper';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { LOGIN_IN, PERSONAL_INFO } from '../../../../constants/screens';
+import { BOTTOM_TAB, LOGIN_IN, PERSONAL_INFO } from '../../../../constants/screens';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
+import { replace } from '@utils/navUtils';
 
 const SignupSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
@@ -78,7 +79,7 @@ const SignupSuccess = () => {
             links={[
               {
                 text: Labels.common.Do_Later,
-                onPress: () => { },
+                onPress: () => replace(BOTTOM_TAB),
                 style: { color: Color.arcticLime },
               },
             ]}

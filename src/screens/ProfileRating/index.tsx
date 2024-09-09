@@ -32,12 +32,10 @@ const ProfileRating = () => {
       </View>
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <View style={styles.scrollViewInnerContent}>
-          <TextWrapper>
-            <Text
-              content={Labels.ratings.Rating_Header}
-              style={globalStyles.primaryText}
-            />
-          </TextWrapper>
+          <Text
+            content={Labels.ratings.Rating_Header}
+            style={globalStyles.primaryText}
+          />
           <View style={styles.duprView}>
             <View>
               <Dupr />
@@ -79,6 +77,16 @@ const ProfileRating = () => {
           />
           <Text
             content={Labels.ratings.Rate_Yourself_Sub_Heading}
+            links={[
+              {
+                text: Labels.ratings.Here,
+                onPress: () =>
+                  navigate(DUPR_CONNECTION, {
+                    uri: Links.Dupr_Url,
+                  }),
+                style: { color: Color.arcticLime },
+              },
+            ]}
             style={[globalStyles.secondaryText, styles.marginBottom12]}
           />
         </View>

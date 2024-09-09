@@ -56,6 +56,9 @@ import LimeGreenCrossIcon from './crossLimeGreen';
 import DuprLogo from './duprLogo';
 import TableList from './tableList';
 import Logout from './logout';
+import Community from './community';
+import CalendarYellow from './calendarYellow';
+import UserYellow from './userYellow';
 
 export {
   ProfileEdit,
@@ -113,7 +116,10 @@ export {
   LimeGreenCrossIcon,
   DuprLogo,
   TableList,
-  Logout
+  Logout,
+  Community,
+  CalendarYellow,
+  UserYellow
 };
 
 export const BG_IMAGE = require('./bgimg.png');

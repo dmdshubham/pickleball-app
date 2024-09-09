@@ -1,4 +1,14 @@
-import { Alignment, BorderRadius, Color, Dimension, FlexDirection, Fonts, FontSizes, Percentages, Spacing } from '@constants/common';
+import {
+  Alignment,
+  BorderRadius,
+  Color,
+  Dimension,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Percentages,
+  Spacing,
+} from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -13,12 +23,12 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.medium4,
     height: Dimension.xxxxLarge2,
   },
-  subCardContent: { 
-    backgroundColor: Color.dimBlue, 
-    width: Percentages.percent50 
+  subCardContent: {
+    backgroundColor: Color.dimBlue,
+    width: Percentages.percent50,
   },
   secondCardContent: {
-    width: Percentages.percent40
+    width: Percentages.percent40,
   },
   typeText: {
     fontFamily: Fonts.sfProMedium,
@@ -45,5 +55,23 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     top: Spacing.xxxLarge4,
+  },
+  mainConteiner: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.flex_end,
+  },
+  singlesContainer: { 
+    flexDirection: FlexDirection.row, 
+    justifyContent: Alignment.space_around 
+  },
+  duprLogo: { 
+    marginLeft: Spacing.xxxxLarge2, 
+    marginBottom: Spacing.medium1 
+  },
+  doublesContainer:{ 
+    flexDirection: FlexDirection.row, 
+    justifyContent: Alignment.space_around, 
+    paddingLeft: Spacing.medium4
   }
 });
