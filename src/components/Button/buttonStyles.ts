@@ -9,8 +9,21 @@ const baseButtonContainer: ViewStyle = {
   flexDirection: FlexDirection.row
 };
 
+const smallButtonContainer: ViewStyle = {
+  height: Dimension.xSmall4,
+  borderRadius: BorderRadius.large5,
+  justifyContent: Alignment.center,
+  alignItems: Alignment.center,
+  flexDirection: FlexDirection.row
+};
+
 const baseTextStyle: TextStyle = {
   fontSize: FontSizes.fontMedium3,
+  fontFamily: Fonts.workSansMedium,
+};
+
+const smallTextStyle: TextStyle = {
+  fontSize: FontSizes.fontMedium1,
   fontFamily: Fonts.workSansMedium,
 };
 
@@ -25,6 +38,7 @@ const getContainerStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.transparentContainerYellowWithRightIcon, styles.transparentContainerYellowWithRightIcon],
     [ButtonRole.duprConnectButton, styles.duprConnectButton],
     [ButtonRole.transparentContainerActiveGreen, styles.transparentContainerActiveGreen],
+    [ButtonRole.primarySmallHeight, styles.primarySmallContainer],
   ]);
   return containerStylesMap.get(role);
 };
@@ -40,6 +54,7 @@ const getTextStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.transparentContainerYellowWithRightIcon, styles.transparentText],
     [ButtonRole.duprConnectButton, styles.duprConnectText],
     [ButtonRole.transparentContainerActiveGreen, styles.transparentText],
+    [ButtonRole.primarySmallHeight, styles.primaryTextSmall],
   ]);
   return containerStylesMap.get(role);
 };
@@ -100,6 +115,10 @@ const styles = StyleSheet.create({
     ...baseTextStyle,
     color: Color.chineseBlack
   },
+  primaryTextSmall: {
+    ...smallTextStyle,
+    color: Color.chineseBlack
+  },
   secondaryText: {
     ...baseTextStyle,
     color: Color.white
@@ -125,6 +144,13 @@ const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansMedium,
+  },
+  primarySmallContainer: {
+    ...smallButtonContainer,
+    backgroundColor: Color.arcticLime,
+    color: Color.chineseBlack,
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansMedium
   },
 });
 

@@ -10,16 +10,14 @@ import {
 export const styles = StyleSheet.create({
   container: {
     width: windowWidth * 0.9,
+    height: windowWidth * 0.7,
     alignSelf: Alignment.center,
-    padding: Spacing.large2,
     borderRadius: BorderRadius.medium4,
+    overflow:'hidden',
+    marginTop: Spacing.large2,
   },
   backgroundVideo: {
     height: windowWidth * 0.5,
-    width: windowWidth * 0.9,
-    alignSelf: Alignment.center,
-    marginTop: Spacing.large2,
-    borderRadius: BorderRadius.medium4,
   },
   textView: {
     backgroundColor: Color.purpleBlue,

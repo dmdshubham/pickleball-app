@@ -2,6 +2,7 @@ import Lines from "@assets/images/lines";
 import Nets from "@assets/images/nets";
 import PermenantLines from "@assets/images/permenantLines";
 import Surfaces from "@assets/images/surface";
+import { Community, CalendarYellow, UserYellow, Tournaments_near } from "@assets/images";
 
 export const CourtsListSetStatus = [{
   name: 'All favourite courts',
@@ -241,5 +242,25 @@ export const courtItems = [
   { id: '2', title: 'Hard Surfaces', icon: <Surfaces /> },
   { id: '1', title: 'Permanent Nets', icon: <Nets /> },
   { id: '2', title: 'Permanent lines', icon: <PermenantLines /> },
+];
+
+export const SignUpModalList = [
+  { title: 'Join the community!', 
+    desc: 'Join groups, chats and games or create your own.',
+    icon: <Community /> 
+  },
+  { title: 'Game requests', 
+    desc: 'Get invited to games through your friends, groups and chats.',
+    icon: <Tournaments_near /> 
+  },
+  { title: 'Invite Friends', 
+    desc: 'View their availability and organise games that suit their schedules.',
+    icon: <UserYellow /> 
+  },
+  { title: 'Personal Calendar', 
+    desc: 'View your upcoming/past games.',
+    icon: <CalendarYellow /> 
+  },
+  
 ];
 

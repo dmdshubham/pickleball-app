@@ -26,7 +26,7 @@ const NearbyHorizontalList = () => {
           <Text
             content={item.title}
             style={styles.title}
-            fontFamily={Fonts.sfProRegular}
+            fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
           <View style={styles.locationView}>
@@ -43,7 +43,7 @@ const NearbyHorizontalList = () => {
             color={Color.chineseBlack}
             height={Spacing.medium1}
             title={Buttons.REGISTER_NOW}
-            role={ButtonRole.primary}
+            role={ButtonRole.primarySmallHeight}
           />
         </View>
       </View>

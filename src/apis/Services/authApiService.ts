@@ -33,3 +33,8 @@ export const updateUserDetailsAPI = async params => {
   const response = await patchData(API_ENDPOINTS.USERS, params);
   return response;
 };
+
+export const getUserRatings = async () => {
+  const response = await getData(API_ENDPOINTS.POST_RATINGS);
+  return response;
+};

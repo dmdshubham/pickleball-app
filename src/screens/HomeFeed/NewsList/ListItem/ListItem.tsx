@@ -14,8 +14,8 @@ const ListItem = ({ item }: ListItemProps) => (
     <View style={styles.listTextView}>
       <Text
         content={item.title}
-        fontFamily={Fonts.workSansRegular}
-        fontSize={FontSizes.fontMedium5}
+        fontFamily={Fonts.workSansMedium}
+        fontSize={FontSizes.fontMedium3}
       />
       <Text
         content={item.date + ' . ' + item.time}

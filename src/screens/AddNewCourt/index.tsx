@@ -41,14 +41,12 @@ const AddNewCourt = () => {
         />
       </View>
       {showMap ? <AddCourtAddress /> : <AddCourtDetails />}
-      <View style={styles.bottomSpace}>
-        <OnboardingFooter
-          backTitle={Buttons.CANCEL}
-          nextTitle={Buttons.NEXT}
-          onBackPress={handleBackPress}
-          onNextPress={handleNext}
-        />
-      </View>
+      <OnboardingFooter
+        backTitle={Buttons.CANCEL}
+        nextTitle={Buttons.NEXT}
+        onBackPress={handleBackPress}
+        onNextPress={handleNext}
+      />
     </SafeAreaView>
   );
 };

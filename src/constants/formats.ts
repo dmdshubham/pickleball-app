@@ -3,3 +3,13 @@ const formats = {
 };
 
 export default formats;
+
+export const DATE_FORMATS = {
+  LONG: 'long',
+  SHORT: 'short',
+  NARROW: 'narrow',
+};
+
+export const TIME_FORMAT = {
+  NUMERIC: 'numeric',
+};

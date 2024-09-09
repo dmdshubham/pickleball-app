@@ -43,7 +43,7 @@ export const Placeholders = {
   ENTER_EMAIL: 'enter email',
   ENTER_PASSWORD: 'enter password',
   CONFIRM_PASS: 'confirm password',
-  ENTER_FIRST_NAME: 'enter first name',
+  ENTER_FIRST_NAME: 'enter name',
   ENTER_LAST_NAME: 'enter surname',
   ENTER_HANDLE: 'enter handle',
   MM: 'Month',
@@ -64,6 +64,9 @@ export const Labels = {
     Pickleball_Url: 'Pickleball.com',
     Password: 'Password',
     Do_Later: 'Do this later',
+    Open: 'Open',
+    Open_Until: 'Open until',
+    Id: 'ID',
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -79,7 +82,7 @@ export const Labels = {
     Resend: 'Resend',
     Secure_Account: 'Secure your account',
     Password_Note:
-      'Your password must be at least 8 characters long and include a symbol',
+      'Your password must be at least 8 characters long and include a symbol.',
     Confirm_Password: 'Confirm Password',
     Welcome: 'Welcome!',
     Account_Created:
@@ -183,10 +186,11 @@ export const Labels = {
       'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
     Pro_Note:
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
-    Dupr: 'DUPR',
+    Dupr: 'Loading DUPR...',
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
+    Here: 'here'
   },
   exploreScreen: {
     NearBy: 'Find nearby',
@@ -208,6 +212,8 @@ export const Labels = {
     View: 'View',
     Join: 'Join',
     Open_play: 'Open play',
+    Sign_Up_To_Access: 'Sign up to access all features',
+    Sign_Up_To_Get_Access_To: 'Sign up to get access to:',
   },
   availability: {
     Availability_Header: 'When do you play?',

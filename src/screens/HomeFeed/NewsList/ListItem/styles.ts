@@ -5,21 +5,18 @@ import {
   FontWeight,
   BorderRadius,
   FlexDirection,
-  windowHeight,
   windowWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   listMainView: {
-    height: windowHeight * 0.17,
     borderRadius: BorderRadius.medium4,
     flexDirection: FlexDirection.row,
     marginHorizontal: Spacing.medium3,
   },
   listImgView: {
     backgroundColor: Color.black,
-    width: windowWidth * 0.3,
-    height: windowHeight * 0.17,
+    width: windowWidth * 0.35,
     borderTopLeftRadius: BorderRadius.medium4,
     borderBottomLeftRadius: BorderRadius.medium4,
   },

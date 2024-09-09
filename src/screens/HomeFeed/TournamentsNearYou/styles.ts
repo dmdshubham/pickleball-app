@@ -8,6 +8,7 @@ import {
   Alignment,
   Dimension,
   windowWidth,
+  Position
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -35,7 +36,8 @@ export const styles = StyleSheet.create({
   },
   headingTitleView: {
     marginLeft: Spacing.medium4,
-    flex: Spacing.xSmall1,
+    flex: Spacing.xSmall1, 
+    marginTop: -3,
   },
   closeImgStyle: {
     width: Dimension.medium1,
@@ -78,4 +80,13 @@ export const styles = StyleSheet.create({
   tournamentTitle: {
     marginTop: Spacing.small3,
   },
+  tourImgView: {
+    height: Dimension.xSmall1,
+    width: Dimension.xSmall1,
+  },
+  tableImgView: { 
+    position: Position.absolute, 
+    bottom: Spacing.xxSmall, 
+    right: Spacing.xxSmall,
+  }
 });

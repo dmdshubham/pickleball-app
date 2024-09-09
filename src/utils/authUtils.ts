@@ -15,9 +15,8 @@ export const isEmailValid = (email: string) => {
 };
 
 export const isPasswordValid = (password: string) => {
-  if (password !== '') {
-    return true;
-  }
+  const regex = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[a-zA-Z]).{8,}$/;
+  return regex.test(password);
 };
 
 export const storeData = async (key: string, value: string) => {
