@@ -381,4 +381,5 @@ export enum SliceNames {
   getUser = 'getUser',
   updateUser = 'updateUser',
   dupr = 'dupr',
+  userRatigns = 'userRatigns',
 }
