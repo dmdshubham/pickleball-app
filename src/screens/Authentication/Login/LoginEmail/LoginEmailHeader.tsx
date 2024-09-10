@@ -19,7 +19,7 @@ const LoginEmailHeader = ({ openPickleball }: LoginEmailHeaderProps) => {
           content={Labels.authentication.Log_In_Note}
           links={[
             {
-              text: Links.Pickleball_Url,
+              text: Labels.common.Pickleball_Url,
               onPress: openPickleball,
               style: [{ color: Color.arcticLime }],
             },

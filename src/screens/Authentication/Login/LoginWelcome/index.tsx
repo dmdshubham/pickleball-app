@@ -4,7 +4,6 @@ import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
-import { useNavigation } from '@react-navigation/native';
 import {
   ButtonRole,
   Color,
@@ -13,8 +12,6 @@ import {
   Keys,
   Percentages,
 } from '../../../../constants/common';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../../../types/navigationTypes';
 import {
   LOGIN_IN,
   SIGNUP_EMAIL,
@@ -36,32 +33,30 @@ import {
 import { styles } from './styles';
 import { navigate } from '@utils/navUtils';
 
-type NavigationProp = StackNavigationProp<RootStackParamList>;
-
 const LoginWelcome = () => {
-  const navigation = useNavigation<NavigationProp>();
-  const [isToken, setToken] = React.useState(false);
 
-  React.useEffect(async () => {
-    const token = await retrieveData(Keys.TOKEN);
-    setToken(token);
+  React.useEffect(() => {
+    retrieveToken();
   }, []);
-  if (isToken) {
-    navigate(PERSONAL_INFO);
-  }
+
+  const retrieveToken = async() => {
+    const token = await retrieveData(Keys.TOKEN);
+    if (token) {
+      navigate(PERSONAL_INFO);
+    }
+  };
+  
   const signUp = () => {
-    navigation.navigate(SIGNUP_EMAIL);
+    navigate(SIGNUP_EMAIL);
   };
   const login = () => {
-    navigation.navigate(LOGIN_IN);
+    navigate(LOGIN_IN);
   };
   const explorePickleball = () => {
-    navigation.navigate(BOTTOM_TAB);
+    navigate(BOTTOM_TAB);
   };
   const openPickleball = () => openPickleballWebsite();
-  if (isToken) {
-    navigate(PERSONAL_INFO);
-  }
+ 
   return (
     <ImageBackground image={BG_LOGIN}>
       <View style={styles.container}>

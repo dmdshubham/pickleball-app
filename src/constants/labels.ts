@@ -321,6 +321,7 @@ export const InputFieldError = {
   EMPTY_SURNAME: 'Please enter surname',
   EMPTY_HANDLE: 'Please enter handle nick name',
   VALID_EMAIL: 'Please enter valid email',
+  EMAIL_NOT_EXIST: "We don't have an account with that email",
   EMPTY_STUDENT_EMAIL: 'Please enter student email',
   VALID_STUDENT_EMAIL: 'Please enter valid student email',
 };
