@@ -18,9 +18,6 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.flex_end,
     alignSelf: Alignment.center
   },
-  countStyle: {
-    marginTop: Spacing.small3,
-  },
   listItemView: {
     backgroundColor: Color.greyDark,
     borderRadius: Spacing.medium4,
@@ -28,8 +25,15 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.medium4,
     paddingVertical: Spacing.medium1
   },
-  listMainStyle: {
-    marginHorizontal: Spacing.medium4,
-    marginTop: Spacing.large3,
+  flexDirRow: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  dotSeperator: {
+    backgroundColor: Color.arcticLime,
+    height: Dimension.xxxSmall1, 
+    width: Dimension.xxxSmall1,
+    borderRadius: Dimension.xxxSmall1, 
+    marginHorizontal: Spacing.small3
   },
 });

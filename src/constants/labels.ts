@@ -191,11 +191,22 @@ export const Labels = {
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
   },
   exploreScreen: {
-    NearBy: 'Find nearby',
+    FindNearBy: 'Find nearby',
     Games: 'Games',
     Courts: 'Courts',
     Friends: 'Friends',
-    GamesNearBy: '15 games nearby',
+    Game: 'game',
+    NearBy: 'nearby',
+    NoGame: 'No games have been created near you.',
+    CreateGame: 'Create Game',
+    NoCourts: 'We don’t have any courts listed in your area.',
+    AddCourt: 'Add a court',
+    NoFriends: 'No friends have created any games near you.'
+  },
+  gameScreen: {
+    Game: 'Game',
+    openPlay: 'Open play',
+    kiloMeter: 'km',
   },
   homeFeed: {
     Nearby: 'Nearby',

@@ -6,6 +6,7 @@ interface ItemProps {
 }
 export interface ListItemProps {
   item: ItemProps;
+  leftIcon?: any; 
 }
 export interface closeButtonProps {
   handleClose: () => void;

@@ -3,7 +3,7 @@ import {  View } from 'react-native';
 import HomeFeed from '../screens/HomeFeed';
 import { HOME_FEED, GAME_FEED, CENTER_FEED, MESSAGE_FEED, CALENDAR_FEED } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import GameFeed from '../screens/ExplorerFeed/GameFeed';
+import ExploreFeed from '../screens/ExplorerFeed';
 import {  CalendarImg, MapBottomImg, HomeBottomImg, Map, MessageImg, PlusBottom } from '../assets/images';
 import { Color } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
@@ -28,7 +28,7 @@ const TabNavigator = () => (
       tabBarLabel: '',
     }}></Tab.Screen>
 
-    <Tab.Screen name={GAME_FEED} component={GameFeed} options={{
+    <Tab.Screen name={GAME_FEED} component={ExploreFeed} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.dotViewStyle}>
           <MapBottomImg style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]} />
@@ -41,7 +41,7 @@ const TabNavigator = () => (
       },
     }}></Tab.Screen>
 
-    <Tab.Screen name={CENTER_FEED} component={GameFeed} options={{
+    <Tab.Screen name={CENTER_FEED} component={ExploreFeed} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.centerTabStyle}>
           <View style={styles.dotViewStyle}>
@@ -62,7 +62,7 @@ const TabNavigator = () => (
       tabBarLabel: '',
     }}></Tab.Screen>
 
-    <Tab.Screen name={CALENDAR_FEED} component={GameFeed} options={{
+    <Tab.Screen name={CALENDAR_FEED} component={ExploreFeed} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.dotViewStyle}>
           <CalendarImg style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]} />

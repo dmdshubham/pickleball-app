@@ -8,10 +8,12 @@ import { styles } from './styles';
 
 interface TextButtonRowProps {
     note: string
-    buttonName: string
+    buttonName: string, 
+    onButtonPress?: () => void, 
+
 }
 
-const TextButtonRow = ({ note, buttonName }: TextButtonRowProps) => {
+const TextButtonRow = ({ note, buttonName, onButtonPress=()=>{} }: TextButtonRowProps) => {
     return (
         <Card>
             <View style={styles.cardView}>
@@ -25,7 +27,7 @@ const TextButtonRow = ({ note, buttonName }: TextButtonRowProps) => {
                 title={buttonName}
                 role={ButtonRole.transparentContainerYellow}
                 color={Color.white}
-                onPress={() => { }}
+                onPress={onButtonPress}
             />
             </View>
         </Card>
