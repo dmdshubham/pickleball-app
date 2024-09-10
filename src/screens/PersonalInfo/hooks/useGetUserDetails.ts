@@ -21,6 +21,7 @@ export const useGetUserDetails = () => {
     setMonth,
     setYear,
     setProfilePic,
+    setStudentEmail,
     userData,
   }: UpdateDetailProps) => {
     const date = userData?.dob && userData?.dob.split('-');
@@ -30,6 +31,7 @@ export const useGetUserDetails = () => {
     setNickname(userData?.handle);
     setDOB(userData?.dob);
     setProfilePic(userData?.profile_image);
+    setStudentEmail && setStudentEmail(userData?.student_email);
     if (date?.length > 0) {
       setDate(date[2]);
       setMonth(date[1]);

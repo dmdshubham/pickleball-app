@@ -53,6 +53,7 @@ const CheckMarkButton = ({
   const transformValY = 100; // Vertical adjustment
 
   const handlePress = () => {
+    setSelected(!selected);
     if (onSelect) {
       onSelect(buttonName);
     }
@@ -96,10 +97,10 @@ const CheckMarkButton = ({
         ratingRange
           ? isSelect && styles.buttonSelected
           : (type === GameInfoType.SINGLES
-            ? singlesArray.includes(buttonName)
-            : type === GameInfoType.DOUBLES
-              ? doublesArray.includes(buttonName)
-              : otherArray.includes(buttonName)) && styles.buttonSelected,
+              ? singlesArray.includes(buttonName)
+              : type === GameInfoType.DOUBLES
+                ? doublesArray.includes(buttonName)
+                : otherArray.includes(buttonName)) && styles.buttonSelected,
       ]}
       onPress={handlePress}>
       <View style={styles.textWithIcon}>
@@ -118,7 +119,7 @@ const CheckMarkButton = ({
                 fontSize={FontSizes.fontSmall4}
               />
             }
-            placement = {Labels.onboarding.TOP}
+            placement={Labels.onboarding.TOP}
             contentStyle={styles.tooltipContent}
             arrowStyle={styles.tooltipArrow}
             onClose={handleTooltipClose}
@@ -139,14 +140,14 @@ const CheckMarkButton = ({
             </TouchableOpacity>
           </Tooltip>
         )}
+        {ratingRange ? (
+          <Text
+            content={ratingRange}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge2}
+          />
+        ) : null}
       </View>
-      {!ratingRange ? (
-        <Text
-          content={ratingRange}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontLarge2}
-        />
-      ) : null}
     </Pressable>
   );
 };
