@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.large3,
   },
   animatedView: {
-    marginLeft: Spacing.large3,
+    marginHorizontal: Spacing.large3,
     marginBottom: Spacing.large2,
   },
   animatedHeading: {

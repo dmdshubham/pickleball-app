@@ -1,0 +1,19 @@
+import API_ENDPOINTS from '@apis/Config/apiEndpoints';
+import { getData, postData } from '@apis/Config/commonRequests';
+
+export const favCourtAPI = async (params: Array<string>) => {
+  const response = await postData(API_ENDPOINTS.FAVORITE_LOCATIONS, params);
+  return response;
+};
+
+export const getFavCourtAPI = async () => {
+  const response = await getData(API_ENDPOINTS.FAVORITE_LOCATIONS);
+  return response;
+};
+
+export const getCourtAPI = async params => {
+  const response = await getData(
+    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}${params}`,
+  );
+  return response;
+};

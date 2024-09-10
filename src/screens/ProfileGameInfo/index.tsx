@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, ScrollView, SafeAreaView } from 'react-native';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-import { PROFILE_RATING_NAVIGATION } from '@constants/screens';
+import { FINAL_RATINGS, PROFILE_RATING_NAVIGATION } from '@constants/screens';
 import Text from '@components/Text';
 import { Buttons, Labels } from '@constants/labels';
 import { ButtonRole, Fonts, FontSizes, Steps, Color } from '@constants/common';
@@ -14,6 +14,8 @@ import { useGameInfo } from '@redux/hooks/useGameInfo';
 import { GameInfoType } from '@enums/ENUM';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Status } from '@enums/ENUM';
+import { navigate } from '@utils/navUtils';
+import { useSelector } from 'react-redux';
 
 const ProfileGameInfo = () => {
   const navigation = useNavigation();
@@ -24,12 +26,23 @@ const ProfileGameInfo = () => {
   const [doublesArray, setDoublesArray] = useState([]);
   const [otherArray, setOtherArray] = useState([]);
 
+  const { userRatings } = useSelector(
+    state => state?.reducer?.getUserRatingsApi,
+  );
+
   const handleQuestionPress = (buttonName: string) =>
     setActiveTooltip(prev => (prev === buttonName ? null : buttonName));
 
   useEffect(() => {
     if (gameInfoData === Status.SUCCESS) {
-      navigation.navigate(PROFILE_RATING_NAVIGATION);
+      if (userRatings && userRatings.dupr_id && userRatings.dupr_id.length > 0) {
+        navigate(PROFILE_RATING_NAVIGATION, {
+          screen: FINAL_RATINGS,
+        });
+      } else {
+        navigate(PROFILE_RATING_NAVIGATION);
+      }
+     
     }
   }, [gameInfoData]);
 
