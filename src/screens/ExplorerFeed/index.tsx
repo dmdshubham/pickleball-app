@@ -15,6 +15,19 @@ const ExploreFeed = () => {
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
   };
+
+  const renderTabContent = () => {
+    switch (tabName) {
+      case Labels.exploreScreen.Games:
+        return <GameFeed />
+      case Labels.exploreScreen.Courts:
+        return <GameFeed />
+      case Labels.exploreScreen.Courts:
+        return <GameFeed />
+      default:
+        break;
+    }
+  }
   return (
     <View style={styles.container}>
       <Text
@@ -27,14 +40,7 @@ const ExploreFeed = () => {
         selectedTitle={tabName} tabSelectedItem={tabItemPress}
         tabHeaders={[Labels.exploreScreen.Games, Labels.exploreScreen.Courts, Labels.exploreScreen.Friends]}>
       </TabHeader>
-      {tabName === Labels.exploreScreen.Games ? (
-        <GameFeed />
-      ) : tabName === Labels.exploreScreen.Courts ? (
-        <GameFeed />
-      ) : (
-        tabName === Labels.exploreScreen.Friends && 
-        <GameFeed />
-      )}
+      {renderTabContent()}
     </View>
   );
 };

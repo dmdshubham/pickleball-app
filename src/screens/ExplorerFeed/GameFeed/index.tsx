@@ -15,10 +15,14 @@ const GameFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
   const createGame = () => {}
 
+  const getNearByContent = () => {
+    return `${listData.length === 0 ? "No" : listData.length} ${Labels.exploreScreen.Game}${listData.length === 1 ? "" : "s"} ${Labels.exploreScreen.NearBy}`
+  }
+
   return (
     <View style={styles.container}>
       <Text
-        content={`${listData.length === 0 ? "No" : listData.length} ${Labels.exploreScreen.Game}${listData.length === 1 ? "" : "s"} ${Labels.exploreScreen.NearBy}`}
+        content={getNearByContent()}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontLarge2}
         style={[styles.gamesNearByTitleStyle, globalStyles.header2]}

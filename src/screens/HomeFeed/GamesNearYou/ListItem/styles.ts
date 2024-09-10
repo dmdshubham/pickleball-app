@@ -26,8 +26,8 @@ export const styles = StyleSheet.create({
     paddingVertical: Spacing.medium1
   },
   flexDirRow: {
-    flexDirection: 'row',
-    alignItems: 'center'
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center
   },
   dotSeperator: {
     backgroundColor: Color.arcticLime,

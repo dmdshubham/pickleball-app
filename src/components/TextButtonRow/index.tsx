@@ -2,16 +2,10 @@ import React from 'react';
 import Button from '@components/Button';
 import Card from '@components/Card';
 import Text from '@components/Text';
-import { ButtonRole, Color, Percentages } from '@constants/common';
+import { ButtonRole, Color } from '@constants/common';
 import { View } from 'react-native';
 import { styles } from './styles';
-
-interface TextButtonRowProps {
-    note: string
-    buttonName: string, 
-    onButtonPress?: () => void, 
-
-}
+import { TextButtonRowProps } from './types';
 
 const TextButtonRow = ({ note, buttonName, onButtonPress=()=>{} }: TextButtonRowProps) => {
     return (

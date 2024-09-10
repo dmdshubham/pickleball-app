@@ -6,7 +6,12 @@ import { Fonts, FontSizes } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import { Labels } from '@constants/labels';
 
-const ListItem = ({ item, leftIcon }: ListItemProps) => (
+const ListItem = ({ item, leftIcon }: ListItemProps) => {
+  const getGameCountContent = () => {
+    return `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != "1" ? "s" : ""}`
+  }
+  
+  return(
   <View style={styles.listItemView}>
     {leftIcon ? leftIcon :  <LocationWhite />}
     <View style={styles.headingTitleView}>
@@ -17,9 +22,7 @@ const ListItem = ({ item, leftIcon }: ListItemProps) => (
       />
       <View style={styles.flexDirRow}>
         <Text
-          content={
-            `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != "1" ? "s" : ""}`
-          }
+          content={getGameCountContent()}
           fontFamily={Fonts.sfProSemibold}
           fontSize={FontSizes.fontSmall2}
         />
@@ -52,6 +55,6 @@ const ListItem = ({ item, leftIcon }: ListItemProps) => (
       <RightArrow />
     </View>
   </View>
-);
+)};
 
 export default ListItem;
