@@ -102,16 +102,17 @@ export const FilterDummyList = [
   { title: 'Gear2', isSelected: false },
 ];
 
-export const GamesNearList = [{
+export const GamesNearList = [
+  {
   title: 'Eureka Valley Rec Center',
-  gamesCount: '2',
+  gamesCount: '4',
   openPlayCount: '4',
   distance: '2',
 },
 {
   title: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-  gamesCount: '2',
-  openPlayCount: '4',
+  gamesCount: '1',
+  openPlayCount: '0',
   distance: '2',
 },
 {
