@@ -47,6 +47,7 @@ const PersonalInfo = () => {
   const [age, setAge] = useState(null);
   const [dob, setDOB] = useState(null);
   const [step, setStep] = useState(StepsUI.personalInfo);
+  const [isChecked, setIsChecked] = useState(true);
 
   const navigation = useNavigation<NavigationProp>();
 
@@ -154,6 +155,8 @@ const PersonalInfo = () => {
             date={date}
             month={month}
             year={year}
+            isChecked={isChecked}
+            setIsChecked={setIsChecked}
           />
         );
     }
