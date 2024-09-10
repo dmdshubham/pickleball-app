@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
 import TextWrapper from '@components/TextWrapper';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -24,11 +23,12 @@ import { useGetUserDetails } from './hooks/useGetUserDetails';
 import { useUpdateUserDetails } from './hooks/useUpdateUserDetails';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { BOTTOM_TAB } from '@constants/screens';
+import { goBack, navigate } from '@utils/navUtils';
 
 const PersonalInfo = () => {
-  const { userData, loading, error, getUserDetailAPI, updateDetail } =
+  const { userData, loading, getUserDetailAPI, updateDetail } =
     useGetUserDetails();
-  const { data, updateUserDetailAPI } = useUpdateUserDetails();
+  const { updateUserDetailAPI } = useUpdateUserDetails();
 
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
@@ -47,8 +47,7 @@ const PersonalInfo = () => {
   const [age, setAge] = useState(null);
   const [dob, setDOB] = useState(null);
   const [step, setStep] = useState(StepsUI.personalInfo);
-
-  const navigation = useNavigation<NavigationProp>();
+  const [isChecked, setIsChecked] = useState(true);
 
   useEffect(() => {
     getUserDetailAPI();
@@ -98,7 +97,7 @@ const PersonalInfo = () => {
         dob: dob,
       };
       updateUserDetailAPI(params);
-      navigation.navigate(PROFILE_GAME_INFO);
+      navigate(PROFILE_GAME_INFO);
     }
   };
   const handleEdit = () => {
@@ -106,7 +105,7 @@ const PersonalInfo = () => {
   };
   const handleBackPress = () => {
     if (step === StepsUI.personalInfo) {
-      navigation.navigate(BOTTOM_TAB);
+      navigate(BOTTOM_TAB);
     } else if (step === StepsUI.birthday) {
       setStep(StepsUI.uploadProfile);
       setStepCount(Steps.Step2);
@@ -118,7 +117,7 @@ const PersonalInfo = () => {
       setHeader(Labels.onboarding.Tell_Us_About_Yourself);
       setSubHeader('');
     } else {
-      navigation.goBack();
+      goBack();
     }
   };
 
@@ -154,6 +153,8 @@ const PersonalInfo = () => {
             date={date}
             month={month}
             year={year}
+            isChecked={isChecked}
+            setIsChecked={setIsChecked}
           />
         );
     }
