@@ -196,6 +196,11 @@ export const Labels = {
     Courts: 'Courts',
     Friends: 'Friends',
     GamesNearBy: '15 games nearby',
+    CourtsNearBy: '15 courts nearby',
+  },
+  exploreCourtScreen: {
+    Filters: 'Filters',
+    ClearFilters: 'Clear filters',
   },
   homeFeed: {
     Nearby: 'Nearby',

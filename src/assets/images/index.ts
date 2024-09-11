@@ -59,6 +59,7 @@ import Logout from './logout';
 import Community from './community';
 import CalendarYellow from './calendarYellow';
 import UserYellow from './userYellow';
+import FilterImg from './filter';
 
 export {
   ProfileEdit,
@@ -119,7 +120,8 @@ export {
   Logout,
   Community,
   CalendarYellow,
-  UserYellow
+  UserYellow,
+  FilterImg
 };
 
 export const BG_IMAGE = require('./bgimg.png');
