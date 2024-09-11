@@ -42,7 +42,7 @@ const RenderAvailability = (
                 <TouchableOpacity
                   key={innderIndex}
                   style={styles.crossIcon}
-                  onPress={() => handleRemove(item.day, innderIndex)}>
+                  onPress={() => handleRemove(time.id)}>
                   <CrossIcon />
                 </TouchableOpacity>
               </View>

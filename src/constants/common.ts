@@ -382,6 +382,7 @@ export enum SliceNames {
   updateUser = 'updateUser',
   dupr = 'dupr',
   saveAvailableTime = 'saveAvailableTime',
-  getAvailableTime = 'getAvailableTime',
   userRatigns = 'userRatigns',
+  getAvailableTime = 'getAvailableTime',
+  deleteAvailableTime = 'deleteAvailableTime',
 }
