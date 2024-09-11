@@ -74,3 +74,7 @@ export enum GameInfoType {
   DOUBLES = 'Doubles',
   OTHER = 'Other',
 }
+
+export enum AuthStatus {
+  LOGOUT = 'Logout'
+}

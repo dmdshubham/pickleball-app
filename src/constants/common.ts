@@ -271,6 +271,7 @@ export enum Position {
 }
 export enum ResizeMode {
   conver = 'cover',
+  Cover='cover',
   contain = 'contain',
 }
 export enum Fonts {

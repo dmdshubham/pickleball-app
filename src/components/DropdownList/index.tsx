@@ -26,7 +26,7 @@ const DropdownList = ({ dataList, firstItem }: DropDownListProps) => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.dropdown} onPress={toggleDropdown}>
+      <View style={styles.dropdown}>
         <Text style={styles.selectedText}>{selectedItem}</Text>
       </View>
     </View>

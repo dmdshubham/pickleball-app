@@ -9,7 +9,7 @@ import {
   DefaultUserImg,
 } from '@assets/images';
 import { styles } from './styles';
-import { Fonts, FontSizes } from '@constants/common';
+import { Fonts, FontSizes, ResizeMode } from '@constants/common';
 
 interface props {
   title: string;
@@ -62,7 +62,7 @@ const TopBar = ({
           {imageUrl ? (
             <Image
               source={{uri :imageUrl}}
-              resizeMode='cover'
+              resizeMode={ResizeMode.Cover}
               style={styles.userImageUrl}
             />
           ) : (

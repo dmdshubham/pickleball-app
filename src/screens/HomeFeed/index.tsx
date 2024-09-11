@@ -16,6 +16,7 @@ import { navigate } from '@utils/navUtils';
 import { storeData } from '@utils/authUtils';
 import { Keys } from '@constants/common';
 import { useSelector } from 'react-redux';
+import { AuthStatus } from '@enums/ENUM';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -39,7 +40,7 @@ const HomeFeed = () => {
   };
 
   const handleItemClick = (label: string) => {
-    if (label === 'Logout') {
+    if (label === AuthStatus.LOGOUT) {
       storeData(Keys.TOKEN, '');
       navigate(LOGIN_WELCOME);
     } else {
@@ -52,8 +53,6 @@ const HomeFeed = () => {
     setShowYourProfile(false);
     setShowMyAccount(true);
   };
-
-  console.log(userData,'userData');
 
   return (
     <View style={styles.container}>
