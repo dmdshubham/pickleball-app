@@ -203,7 +203,9 @@ export const Labels = {
     CreateGame: 'Create Game',
     NoCourts: 'We don’t have any courts listed in your area.',
     AddCourt: 'Add a court',
-    NoFriends: 'No friends have created any games near you.'
+    NoFriends: 'No friends have created any games near you.',
+    People: 'people',
+    WantToPlay: ' want to play pickleball',
   },
   gameScreen: {
     Game: 'Game',

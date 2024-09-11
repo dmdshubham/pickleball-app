@@ -8,8 +8,9 @@ import { FontSizes, Fonts } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import ListItem from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { ListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
-import { GamesNearList } from '../../../data/DummyDataList';
+import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
 import { FavouriteSelected } from '@assets/images';
+import ProfileCircleHeader from '@components/ProfileCircleHeader';
 
 const GameFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
@@ -25,6 +26,24 @@ const GameFeed = () => {
         return `${listData.length} ${Labels.exploreScreen.Game}s ${Labels.exploreScreen.NearBy}`
     }
   }
+
+  const locationListHeader = () => {
+    return (
+      <ProfileCircleHeader
+        ProfileImages={ProfileImages}
+        title={Labels.exploreScreen.People}
+        subTitle={Labels.exploreScreen.WantToPlay}
+      />
+    )
+  }
+
+  const noGameNearby = () => (
+    <TextButtonRow 
+      note={Labels.exploreScreen.NoGame}
+      buttonName={Labels.exploreScreen.CreateGame}
+      onButtonPress={createGame}
+    />
+  )
 
   return (
     <View style={styles.container}>
@@ -44,12 +63,8 @@ const GameFeed = () => {
             leftIcon={<FavouriteSelected />} 
           />
         }
-        ListHeaderComponent={()=>(<></>)}
-        ListEmptyComponent={<TextButtonRow 
-          note={Labels.exploreScreen.NoGame}
-          buttonName={Labels.exploreScreen.CreateGame}
-          onButtonPress={createGame}
-        />}
+        ListHeaderComponent={locationListHeader}
+        ListEmptyComponent={noGameNearby}
         contentContainerStyle={styles.flatlistStyle}
       />
     </View>
