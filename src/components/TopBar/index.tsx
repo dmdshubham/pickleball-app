@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import {
   BellIcon,
@@ -17,6 +17,7 @@ interface props {
   statusPress?: () => void;
   bellIconPress?: () => void;
   navigateToMyAccount: () => void;
+  imageUrl? : string
 }
 
 const TopBar = ({
@@ -25,6 +26,7 @@ const TopBar = ({
   bellIconPress,
   availabilityText,
   navigateToMyAccount,
+  imageUrl
 }: props) => {
   return (
     <View>
@@ -57,7 +59,15 @@ const TopBar = ({
         <TouchableOpacity
           onPress={() => navigateToMyAccount()}
           style={styles.userImgView}>
-          <DefaultUserImg />
+          {imageUrl ? (
+            <Image
+              source={{uri :imageUrl}}
+              resizeMode='cover'
+              style={styles.userImageUrl}
+            />
+          ) : (
+            <DefaultUserImg />
+          )}
         </TouchableOpacity>
       </View>
       <View style={styles.horizontalLine} />
