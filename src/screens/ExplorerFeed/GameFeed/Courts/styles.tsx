@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.6,
     shadowRadius: BorderRadius.small2,
     elevation: 5,
-    paddingBottom: Dimension.xxxLarge1,
+    maxHeight: '90%',
   },
   topHeadingView: {
     backgroundColor: Color.greyDark,
@@ -67,5 +67,14 @@ export const styles = StyleSheet.create({
   clearFiltersWrapper: {
     flexGrow: 1,
     marginLeft: Spacing.medium4,
+  },
+  optionWrapper: {
+    borderRadius: 24,
+    borderWidth: 1,
+    padding: Spacing.medium4,
+    margin: 6,
+  },
+  optionText: {
+    color: Color.white,
   },
 });

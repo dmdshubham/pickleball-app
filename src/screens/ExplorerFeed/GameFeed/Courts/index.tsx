@@ -1,4 +1,4 @@
-import { StyleSheet, View, TouchableOpacity, FlatList } from 'react-native';
+import { View, TouchableOpacity, FlatList } from 'react-native';
 import React, { useState } from 'react';
 import { Labels, Buttons } from '../../../../constants/labels';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
@@ -6,65 +6,47 @@ import { ADD_COURT_NAVIGATOR } from '@constants/screens';
 import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../../components/Text';
-import {
-  FontSizes,
-  Fonts,
-  IconSize,
-  Position,
-  Spacing,
-  Color,
-} from '../../../../constants/common';
+import { FontSizes, Fonts, Spacing, Color } from '../../../../constants/common';
 import ModalView from '@components/ModalView';
-import { closeButtonProps } from './types';
-import { CloseYellow, PickleballYellow } from '@assets/images';
+import { ItemProps, closeButtonProps } from './types';
+import { CloseYellow } from '@assets/images';
 import { styles } from './styles';
-
-const DummyData = [
-  {
-    slug: 'court',
-    title: 'Only show courts',
-    content: [
-      { title: 'Any', isSelected: false },
-      { title: 'Indoor', isSelected: false },
-      { title: 'Outdoor', isSelected: false },
-    ],
-  },
-  {
-    slug: 'nets',
-    title: 'Nets',
-    content: [
-      { title: 'Any', isSelected: false },
-      { title: 'Permanent nets', isSelected: false },
-      { title: 'BYO/Tennis nets', isSelected: false },
-    ],
-  },
-  {
-    slug: 'type',
-    title: 'Court Type',
-    content: [
-      { title: 'Any', isSelected: false },
-      { title: 'Pickleball court', isSelected: false },
-      { title: 'Converted tennis court', isSelected: false },
-    ],
-  },
-  {
-    title: 'Amenities',
-    content: [{ title: 'None', isSelected: false }],
-  },
-];
-
-type ItemProps = { title: string; content: any };
-
-const SectionBlock = ({ title, content }: ItemProps) => (
-  <View style={{ backgroundColor: 'red' }}>
-    <Text content={title} />
-    {content.map(item => (
-      <Text content={item.title} style={{ color: 'blue' }} />
-    ))}
-  </View>
-);
+import { dummyData } from './data';
 
 const GamesNearYou = ({ handleClose }: closeButtonProps) => {
+  const [data, setData] = useState(dummyData);
+
+  const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (
+    <View style={{ paddingVertical: 24 }}>
+      <View style={{ paddingBottom: 12 }}>
+        <Text content={title} />
+      </View>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+        {content.map((item: string, itemIndex: number) => (
+          <TouchableOpacity
+            onPress={() => {
+              const newItems = [...data];
+              newItems[slugIndex].content.forEach((item, index) => {
+                newItems[slugIndex].content[index].isSelected = false;
+              });
+              newItems[slugIndex].content[itemIndex].isSelected =
+                !data[slugIndex].content[itemIndex].isSelected;
+              setData(newItems);
+            }}
+            style={[
+              {
+                backgroundColor: item.isSelected ? '#572BD6' : 'transparent',
+                borderColor: item.isSelected ? '#572BD6' : Color.white,
+              },
+              styles.optionWrapper,
+            ]}>
+            <Text content={item.title} style={styles.optionText} />
+          </TouchableOpacity>
+        ))}
+      </View>
+    </View>
+  );
+
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
@@ -94,9 +76,14 @@ const GamesNearYou = ({ handleClose }: closeButtonProps) => {
             </View>
           </View>
           <FlatList
-            data={DummyData}
-            renderItem={({ item }) => (
-              <SectionBlock title={item.title} content={item.content} />
+            style={{ paddingHorizontal: Spacing.medium1 }}
+            data={data}
+            renderItem={({ item, index }) => (
+              <SectionBlock
+                slugIndex={index}
+                title={item.title}
+                content={item.content}
+              />
             )}
             keyExtractor={item => item.slug}
           />
