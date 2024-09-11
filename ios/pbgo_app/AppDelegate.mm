@@ -2,6 +2,7 @@
 
 #import <React/RCTBundleURLProvider.h>
 #import <Firebase.h>
+#import <RNBranch/RNBranch.h>
 
 
 @implementation AppDelegate
@@ -14,6 +15,8 @@
   self.initialProps = @{};
   
   [FIRApp configure];
+  
+  [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
 
   return [super application:application didFinishLaunchingWithOptions:launchOptions];
 }
@@ -21,6 +24,15 @@
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
 {
   return [self bundleURL];
+}
+
+- (BOOL)application:(UIApplication *)application openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
+  return [RNBranch application:application openURL:url options:options];
+}
+
+- (BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity
+  restorationHandler:(void (^)(NSArray * _Nullable))restorationHandler {
+  return [RNBranch continueUserActivity:userActivity];
 }
 
 - (NSURL *)bundleURL
