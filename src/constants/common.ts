@@ -385,3 +385,10 @@ export enum SliceNames {
   getAvailableTime = 'getAvailableTime',
   userRatigns = 'userRatigns',
 }
+
+export enum GameType {
+  singles = 'Single',
+  doubles = 'Doubles',
+  practice = 'Practice',
+  drills = 'Drills'
+}

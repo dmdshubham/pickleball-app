@@ -3,6 +3,7 @@ import Nets from "@assets/images/nets";
 import PermenantLines from "@assets/images/permenantLines";
 import Surfaces from "@assets/images/surface";
 import { Community, CalendarYellow, UserYellow, Tournaments_near } from "@assets/images";
+import { GameType } from "@constants/common";
 
 export const CourtsListSetStatus = [{
   name: 'All favourite courts',
@@ -149,7 +150,24 @@ export const NewsDummyList = [{
 
 export const SinglesNewsDummyList = [
   {
-    type: 'Singles 2.0-3.0',
+    type: 'Singles', //GameType.singles create enum of game types
+    levelRange: '2.0-3.0',
+    date: 'Sat, 13 April',
+    time: '9:00am - 10:00am',
+    address: 'Loews Hotels Coronado Bay Resort',
+    players: '3/4 players',
+  },
+  {
+    type: GameType.doubles, //Doubles
+    levelRange: '2.0-3.0',
+    date: 'Sat, 13 April',
+    time: '9:00am - 10:00am',
+    address: 'Loews Hotels Coronado Bay Resort',
+    players: '3/4 players',
+  },
+  {
+    type: 'Practice',
+    levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
     address: 'Loews Hotels Coronado Bay Resort',

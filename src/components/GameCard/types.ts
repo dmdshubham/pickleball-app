@@ -1,5 +1,8 @@
+import { GameType } from "@constants/common";
+
 export interface ItemProps {
-  type: string;
+  type: GameType;
+  levelRange: string;
   date: string;
   time: string;
   address: string;

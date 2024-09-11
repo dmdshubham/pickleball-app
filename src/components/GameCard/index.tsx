@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
-import { Pink_heart, Singles_bat } from '@assets/images';
+import { Pink_heart, Singles_bat, DoublesBat, PracticeNet } from '@assets/images';
 import Button from '@components/Button';
 import {
   ButtonRole,
@@ -9,38 +9,87 @@ import {
   Color,
   Fonts,
   FontSizes,
+  GameType,
 } from '@constants/common';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { ListItemProps } from './types';
 import SignUpModal from '@components/SignUpModal';
 
-const SinglesDoublesNewsCard = ({ item }: ListItemProps) => {
+const GameCard = ({ item }: ListItemProps) => {
   const [showSignupModal, setShowSignupModal] = useState(false);
+
+  // returns the background color for game card header with respect to gameType 
+  const getGameBgColor = (gameType: string) => {
+    switch (gameType) {
+      case GameType.singles:
+        return Color.skyBlue
+      case GameType.doubles:
+        return Color.iris
+      case GameType.practice:
+        return Color.pink
+      case GameType.drills:
+        return Color.americanOrange
+      default:
+        return Color.skyBlue
+    }
+  }
+
+  // returns the icon for game card header with respect to gameType 
+  const getGameIcon = (gameType: string) => {
+    switch (gameType) {
+      case GameType.singles:
+        return <Singles_bat />
+      case GameType.doubles:
+        return <DoublesBat />
+      case GameType.practice:
+        return <PracticeNet />
+      case GameType.drills:
+        return <Singles_bat />
+      default:
+        return <Singles_bat />
+    }
+  }
+
+  const getGameTitleColor = (gameType: string) => {
+    if(gameType === GameType.doubles) return Color.white;
+    return Color.black
+  }
 
   return (
     <View style={styles.listMainView}>
-      <View style={styles.listImgView}>
-        <Text
-          content={item.type}
-          fontFamily={Fonts.workSansRegular}
-          fontSize={FontSizes.fontMedium5}
-          color={Color.black}
-        />
+      <View style={[styles.cardHeaderView, {
+        backgroundColor: getGameBgColor(item.type)
+      }]}>
+        <View style={styles.gameTypeView}>
+          <Text
+            content={item.type}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge2}
+            color={getGameTitleColor(item.type)}
+          />
+          <Text
+            content={item.levelRange}
+            fontFamily={Fonts.workSansLight}
+            fontSize={FontSizes.fontLarge2}
+            color={getGameTitleColor(item.type)}
+            style={styles.level}
+          />
+        </View>
         <View style={styles.singlesBatImg}>
-          <Singles_bat />
+          {getGameIcon(item.type)}
         </View>
       </View>
-      <View style={styles.listTextView}>
+      <View style={styles.listFooterView}>
         <Text
           content={item.date}
-          fontFamily={Fonts.workSansRegular}
+          fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium5}
         />
         <Text
           content={item.time}
           fontFamily={Fonts.sfProRegular}
-          fontSize={FontSizes.fontSmall5}
+          fontSize={FontSizes.fontMedium3}
           style={styles.dateText}
         />
         <View style={styles.pinkHeartView}>
@@ -48,7 +97,7 @@ const SinglesDoublesNewsCard = ({ item }: ListItemProps) => {
           <Text
             content={item.address}
             fontFamily={Fonts.sfProRegular}
-            fontSize={FontSizes.fontSmall5}
+            fontSize={FontSizes.fontSmall2}
             style={styles.addressText}
           />
         </View>
@@ -85,4 +134,4 @@ const SinglesDoublesNewsCard = ({ item }: ListItemProps) => {
   );
 };
 
-export default SinglesDoublesNewsCard;
+export default GameCard;
