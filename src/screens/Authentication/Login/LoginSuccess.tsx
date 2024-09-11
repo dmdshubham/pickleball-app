@@ -26,15 +26,14 @@ import {
 import ModalView from '../../../components/ModalView';
 import LocationModal from '../../../components/LocationModal';
 import { Affirmatives } from '@enums/ENUM';
-import { useSelector } from 'react-redux';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginSuccess = () => {
   const [isVisibleLocationView, setVisibleLocationView] = useState(false);
   const navigation = useNavigation<NavigationProp>();
-  const { first_name } = useSelector(state => state?.reducer?.getUserDetails?.userData);
-
+  // const { first_name } = useSelector(state => state?.reducer?.getUserDetails?.userData);
+  // ${first_name}
   const setMyProfile = async () => {
     const isLocationPermission = await requestPermission();
     if (isLocationPermission === Affirmatives.NO) {
@@ -80,7 +79,7 @@ const LoginSuccess = () => {
       <View style={styles.container}>
         <Text
           style={globalStyles.primaryText}
-          content={`${Labels.authentication.Welcome_User} ${first_name}!`}
+          content={`${Labels.authentication.Welcome_User} !`}
         />
         <TextWrapper style={styles.contentSpace} />
         <Text
