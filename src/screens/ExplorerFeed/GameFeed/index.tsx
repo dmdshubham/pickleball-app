@@ -7,15 +7,17 @@ import Text from '../../../components/Text';
 import { FontSizes, Fonts } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
-import { ListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
+import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
 import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
 import { FavouriteSelected } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
+import FriendListPopup from '../components/FriendsListPopup';
 
 const GameFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
+  const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
   
   const createGame = () => {}
@@ -37,6 +39,7 @@ const GameFeed = () => {
         ProfileImages={ProfileImages}
         title={Labels.exploreScreen.People}
         subTitle={Labels.exploreScreen.WantToPlay}
+        onPressHeader={()=>setIsVisibleFriendsPopup(true)}
       />
     )
   }
@@ -61,7 +64,7 @@ const GameFeed = () => {
       <FlatList
         data={listData}
         keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item }: ListItemProps) => 
+        renderItem={({ item }: LocationListItemProps) => 
           <LocationCard 
             item={item} 
             onCardPress={()=>{
@@ -80,6 +83,12 @@ const GameFeed = () => {
           selectedLocation={selectedLocation}
           handleClose={()=>setIsVisibleGamesPopup(false)} 
         /> : null}
+      {isVisibleFriendsPopup ? 
+        <FriendListPopup 
+          handleClose={()=>setIsVisibleFriendsPopup(false)} 
+        /> : null}
+
+
     </View>
   );
 };

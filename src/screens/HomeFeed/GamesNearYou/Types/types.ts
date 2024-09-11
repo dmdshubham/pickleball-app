@@ -1,4 +1,4 @@
-interface ItemProps {
+export interface ItemProps {
   title: string;
   gamesCount: string;
   openPlayCount: string;
