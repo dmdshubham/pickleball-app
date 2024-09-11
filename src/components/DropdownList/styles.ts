@@ -3,7 +3,7 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    width: Percentages.percent45,
+    width: Percentages.percent30,
     marginTop: Spacing.medium4,
     zIndex: 1,
   },

@@ -26,7 +26,7 @@ const handleRequest = async (
     return response.data;
   } catch (error) {
     if (error) {
-      Alert.alert(error?.response?.data?.error)
+      Alert.alert(error?.response?.data?.error);
     }
     throw error;
   }
@@ -42,4 +42,8 @@ export const postData = (url: string, params: any) => {
 
 export const patchData = (url: string, params: any) => {
   return handleRequest(client.patch, url, params);
+};
+
+export const deleteData = (url: string) => {
+  return handleRequest(client.delete, url);
 };

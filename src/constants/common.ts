@@ -271,6 +271,7 @@ export enum Position {
 }
 export enum ResizeMode {
   conver = 'cover',
+  Cover='cover',
   contain = 'contain',
 }
 export enum Fonts {
@@ -323,6 +324,8 @@ export enum Percentages {
   percent90 = '90%',
   percent95 = '95%',
   percent20 = '20%',
+  percent25 = '25%',
+  percent30 = '30%',
   percent15 = '15%',
   percent65 = '65%',
   percent70 = '70%',
@@ -382,8 +385,9 @@ export enum SliceNames {
   updateUser = 'updateUser',
   dupr = 'dupr',
   saveAvailableTime = 'saveAvailableTime',
-  getAvailableTime = 'getAvailableTime',
   userRatigns = 'userRatigns',
+  getAvailableTime = 'getAvailableTime',
+  deleteAvailableTime = 'deleteAvailableTime',
 }
 
 export enum GameType {

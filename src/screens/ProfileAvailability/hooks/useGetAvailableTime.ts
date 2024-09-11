@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 export const useGetAvailableTime = () => {
   const dispatch = useDispatch();
 
-  const { availableData } = useSelector(
+  const { availableData, loading } = useSelector(
     state => state.reducer.getAvailableTime,
   );
 
@@ -13,5 +13,5 @@ export const useGetAvailableTime = () => {
     dispatch(getAvailableTime());
   };
 
-  return { availableData, getData };
+  return { availableData, getData, loading };
 };

@@ -16,7 +16,6 @@ import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
 import { styles } from './styles';
 import { Links } from '@constants/links';
-import { useSelector } from 'react-redux';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
