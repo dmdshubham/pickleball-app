@@ -3,7 +3,7 @@ import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import { SinglesNewsDummyList } from '../../../data/DummyDataList';
 import GameCard from '@components/GameCard';
-import { ListItemProps } from '@components/GameCard/types';
+import { GameCardProps } from '@components/GameCard/types';
 
 const SinglesNews = () => {
   const [listData, setListData] = useState(SinglesNewsDummyList);
@@ -23,7 +23,7 @@ const SinglesNews = () => {
         extraData={listData} 
         scrollEnabled={false}
         keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item } : ListItemProps) => renderNewsList(item)} />
+        renderItem={({ item } : GameCardProps) => renderNewsList(item)} />
     </View>
   );
 };

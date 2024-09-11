@@ -13,10 +13,10 @@ import {
 } from '@constants/common';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
-import { ListItemProps } from './types';
+import { GameCardProps } from './types';
 import SignUpModal from '@components/SignUpModal';
 
-const GameCard = ({ item }: ListItemProps) => {
+const GameCard = ({ item }: GameCardProps) => {
   const [showSignupModal, setShowSignupModal] = useState(false);
 
   // returns the background color for game card header with respect to gameType 

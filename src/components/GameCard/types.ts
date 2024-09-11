@@ -8,6 +8,6 @@ export interface ItemProps {
   address: string;
   players: string;
 }
-export interface ListItemProps {
+export interface GameCardProps {
   item: ItemProps;
 }

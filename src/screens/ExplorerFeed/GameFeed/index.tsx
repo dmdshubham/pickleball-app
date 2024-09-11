@@ -6,14 +6,18 @@ import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
 import { FontSizes, Fonts } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
-import ListItem from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
+import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { ListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
 import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
 import { FavouriteSelected } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
+import GameListPopup from '../components/GameListPopup';
 
 const GameFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
+  const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
+  
   const createGame = () => {}
 
   const getNearByContent = () => {
@@ -58,8 +62,12 @@ const GameFeed = () => {
         data={listData}
         keyExtractor={(item, index) => index.toString()}
         renderItem={({ item }: ListItemProps) => 
-          <ListItem 
+          <LocationCard 
             item={item} 
+            onCardPress={()=>{
+              setSelectedLocation(item)
+              setIsVisibleGamesPopup(true)
+            }}
             leftIcon={<FavouriteSelected />} 
           />
         }
@@ -67,6 +75,11 @@ const GameFeed = () => {
         ListEmptyComponent={noGameNearby}
         contentContainerStyle={styles.flatlistStyle}
       />
+      {isVisibleGamesPopup ? 
+        <GameListPopup 
+          selectedLocation={selectedLocation}
+          handleClose={()=>setIsVisibleGamesPopup(false)} 
+        /> : null}
     </View>
   );
 };

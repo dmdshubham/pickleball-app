@@ -1,18 +1,24 @@
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { RightArrow, LocationWhite, FavouriteSelected } from '@assets/images';
+import { RightArrow, LocationWhite, CloseYellow } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
-import { ListItemProps } from '../Types/types';
+import { LocationListItemProps } from '../Types/types';
 import { Labels } from '@constants/labels';
 
-const ListItem = ({ item, leftIcon }: ListItemProps) => {
+const ListItem = ({ item, leftIcon, onCardPress, isPopupHeader, onClosePress }: LocationListItemProps) => {
   const getGameCountContent = () => {
     return `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != "1" ? "s" : ""}`
   }
   
   return(
-  <View style={styles.listItemView}>
+  <TouchableOpacity 
+    style={[
+      styles.listItemView, 
+      isPopupHeader ? styles.locationCardAsHeader : styles.locationCard 
+    ]} 
+    onPress={onCardPress}
+  >
     {leftIcon ? leftIcon :  <LocationWhite />}
     <View style={styles.headingTitleView}>
       <Text
@@ -51,10 +57,16 @@ const ListItem = ({ item, leftIcon }: ListItemProps) => {
         </View>
       </View>
     </View>
+    {isPopupHeader ? 
+    <TouchableOpacity onPress={onClosePress}>
+      <CloseYellow /> 
+    </TouchableOpacity>
+    :
     <View style={styles.closeImgStyle}>
       <RightArrow />
     </View>
-  </View>
+    }
+  </TouchableOpacity>
 )};
 
 export default ListItem;
