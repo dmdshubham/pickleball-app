@@ -1,10 +1,14 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, } from '../../../constants/common';
+import { Spacing, Color, Dimension, } from '../../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
-    paddingVertical: Spacing.large3,
+    paddingTop: Spacing.large3,
     backgroundColor:Color.black,
+    flex: Dimension.xxxxSmall2,
+  },
+  listView: {
+    paddingHorizontal: Spacing.large3,
   },
   gamesNearByTitleStyle:{
     marginVertical: Spacing.large3

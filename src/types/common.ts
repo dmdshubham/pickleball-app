@@ -63,6 +63,7 @@ export interface CustomMapProps {
   showBottomSheet?: boolean;
   marker?: object;
   favCourtIds?: Array<string>;
+  isFullScreenMap: boolean
 }
 
 export interface DropDownListProps {

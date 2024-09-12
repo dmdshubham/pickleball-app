@@ -30,16 +30,18 @@ const ExploreFeed = () => {
   }
   return (
     <View style={styles.container}>
-      <Text
-        content={Labels.exploreScreen.FindNearBy}
-        fontFamily={Fonts.workSansMedium}
-        fontSize={Dimension.xSmall3}
-      />
-      <TabHeader
-        heading={Labels.exploreScreen.NearBy}
-        selectedTitle={tabName} tabSelectedItem={tabItemPress}
-        tabHeaders={[Labels.exploreScreen.Games, Labels.exploreScreen.Courts, Labels.exploreScreen.Friends]}>
-      </TabHeader>
+      <View style={styles.headerContainer}>
+        <Text
+          content={Labels.exploreScreen.FindNearBy}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={Dimension.xSmall3}
+        />
+        <TabHeader
+          heading={Labels.exploreScreen.NearBy}
+          selectedTitle={tabName} tabSelectedItem={tabItemPress}
+          tabHeaders={[Labels.exploreScreen.Games, Labels.exploreScreen.Courts, Labels.exploreScreen.Friends]}>
+        </TabHeader>
+      </View>
       {renderTabContent()}
     </View>
   );
