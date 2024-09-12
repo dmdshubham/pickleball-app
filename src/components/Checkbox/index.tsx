@@ -1,25 +1,30 @@
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
 import CheckBox from '@react-native-community/checkbox';
-import { Alignment, Color, Dimension, FlexDirection, FontSizes, Fonts } from '../../constants/common';
+import {
+  Alignment,
+  Color,
+  Dimension,
+  FlexDirection,
+  FontSizes,
+  Fonts,
+} from '../../constants/common';
 import Text from '../Text';
 
 export interface CheckBoxProp {
-    title: string
-    color?: Color
-    size?: FontSizes
-    intialState: boolean
-    testID?: string
-    callBack: (title: string, state: boolean) => void
+  title: string;
+  color?: Color;
+  size?: FontSizes;
+  intialState: boolean;
+  testID?: string;
+  callBack: (title: string, state: boolean) => void;
 }
 
 const RNCheckBox = (checkBox: CheckBoxProp) => (
-  <View
-    style={styles.checkboxContainer}
-  >
+  <View style={styles.checkboxContainer}>
     <CheckBox
       value={checkBox.intialState}
-      boxType='square'
+      boxType="square"
       onValueChange={(selected: boolean) => {
         checkBox.callBack(checkBox.title, selected);
       }}

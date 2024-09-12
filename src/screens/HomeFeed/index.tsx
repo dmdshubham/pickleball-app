@@ -7,7 +7,13 @@ import { styles } from './styles';
 import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
-import { LOGIN_WELCOME, SET_STATUS_NAVIGATOR } from '@constants/screens';
+import {
+  AUTH,
+  AUTH_NAVIGATION,
+  LOGIN_WELCOME,
+  SET_STATUS_NAVIGATOR,
+  SIGNUP_PASSWORD,
+} from '@constants/screens';
 import { RootStackParamList } from '@types/navigationTypes';
 import { useNavigation } from '@react-navigation/native';
 import MyAccount from './MyAccount';
@@ -17,6 +23,7 @@ import { storeData } from '@utils/authUtils';
 import { Keys } from '@constants/common';
 import { useSelector } from 'react-redux';
 import { AuthStatus } from '@enums/ENUM';
+import { useLogout } from './YourProfile/hooks/useLogout';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -26,6 +33,7 @@ const HomeFeed = () => {
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
+  const { logout } = useLogout();
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
@@ -40,8 +48,14 @@ const HomeFeed = () => {
   };
 
   const handleItemClick = (label: string) => {
-    if (label === AuthStatus.LOGOUT) {
+    if (label === Labels.myAccount.changePassword) {
+      navigate(AUTH, {
+        screen: SIGNUP_PASSWORD,
+        params: { email: userData?.email, changePassword: true },
+      });
+    } else if (label === AuthStatus.LOGOUT) {
       storeData(Keys.TOKEN, '');
+      logout();
       navigate(LOGIN_WELCOME);
     } else {
       setShowYourProfile(true);

@@ -270,8 +270,7 @@ export enum Position {
   absolute = 'absolute',
 }
 export enum ResizeMode {
-  conver = 'cover',
-  Cover='cover',
+  cover = 'cover',
   contain = 'contain',
 }
 export enum Fonts {
@@ -340,6 +339,7 @@ export enum Percentages {
 export enum Keys {
   LOCATION_PERMISSION = 'locationPermission',
   TOKEN = 'token',
+  EMAIL = 'email',
 }
 
 export enum Length {
@@ -388,11 +388,13 @@ export enum SliceNames {
   userRatigns = 'userRatigns',
   getAvailableTime = 'getAvailableTime',
   deleteAvailableTime = 'deleteAvailableTime',
+  changePassword = 'changePassword',
+  logout = 'logout',
 }
 
 export enum GameType {
   singles = 'Single',
   doubles = 'Doubles',
   practice = 'Practice',
-  drills = 'Drills'
+  drills = 'Drills',
 }

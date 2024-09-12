@@ -24,6 +24,8 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
     yourCourts,
     yourAvailability,
     settings,
+    logout,
+    changePassword,
   } = Labels.myAccount;
   const menuList = [
     { image: <User />, label: yourProfile },
@@ -31,9 +33,10 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
     { image: <Court />, label: yourCourts },
     { image: <CalendarBlack />, label: yourAvailability },
     { image: <Settings />, label: settings },
-    { image: <Logout />, label: 'Logout' },
+    { image: <Logout />, label: changePassword },
+    { image: <Logout />, label: logout },
   ];
-  
+
   return (
     <View style={styles.container}>
       <SafeAreaView />

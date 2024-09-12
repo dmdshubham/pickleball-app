@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
@@ -7,10 +7,7 @@ import PasswordStrengthMeter from '../components/PasswordStrengthMeter';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import SignupPasswordHeader from './SignupPasswordHeader';
 import FooterSignupLink from './FooterSignupLink';
-import { useNavigation } from '@react-navigation/native';
-import { RootStackParamList } from '../../../../types/navigationTypes';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { LOGIN_IN } from '../../../../constants/screens';
+import { BOTTOM_TAB, LOGIN_IN } from '../../../../constants/screens';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import { ButtonRole, Color } from '../../../../constants/common';
@@ -19,19 +16,24 @@ import { useSignupNavigation } from '@redux/hooks/useSignupNavigation';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
 import PasswordInput from '@components/PasswordInput';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
+import { useChangePassword } from '@redux/hooks/useChangePassword';
+import { navigate, replace } from '@utils/navUtils';
 
-type NavigationProp = StackNavigationProp<RootStackParamList>;
 
-const SignupPassword = ({ route }) => {
-  const navigation = useNavigation<NavigationProp>();
-
+const SignupPassword =    ({ route }) => {
   const [toggleEyePassword, setToggleEyePassword] = useState(true);
   const [toggleEyeConfirmPass, setToggleEyeConfirmPass] = useState(true);
+  const { changePasswordData } = useChangePassword();
+
+  useEffect(() => {
+  if(changePasswordData?.success) {
+    replace(BOTTOM_TAB)
+  }
+  },[changePasswordData]);
 
   const {
-    params: { email, firstName, surName },
+    params: { email, firstName, surName, changePassword },
   } = route;
-
   const {
     password,
     confirmPassword,
@@ -42,19 +44,31 @@ const SignupPassword = ({ route }) => {
     passwordError,
     handleSetPassword,
     handleSetConfirmPassword,
-  } = useHandleSignup({ email, firstName, surName });
+  } = useHandleSignup({ email, firstName, surName, changePassword });
 
   useSignupNavigation(data);
-  function openSignUpScreen(): void {
-    navigation.navigate(LOGIN_IN);
+
+  const openSignUpScreen = () => {
+    navigate(LOGIN_IN);
   }
 
   const handleButtonRole = () => {
-    if (password !== confirmPassword || password.length < 8) {
-      return ButtonRole.default;
+    if(changePassword  ) {
+      if(password && confirmPassword) {
+
+        return ButtonRole.primary;
+      } else {
+        return ButtonRole.default;
+      }
+
     } else {
-      return ButtonRole.primary;
-    }
+
+       if (password !== confirmPassword || password.length < 8) {
+        return ButtonRole.default;
+      } else {
+        return ButtonRole.primary;
+      }
+    } 
   };
 
   return (
@@ -76,10 +90,15 @@ const SignupPassword = ({ route }) => {
               toggleEyePassword ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
             }
             toggleEye={toggleEyePassword}
-            label={Labels.common.Password}
+            label={
+              changePassword
+                ? Labels.common.oldPassword
+                : Labels.common.Password
+            }
             error={passwordError}
           />
-          <PasswordStrengthMeter password={password} />
+          {changePassword ? null : 
+          <PasswordStrengthMeter password={password} />}
           <PasswordInput
             value={confirmPassword}
             onChangeText={handleSetConfirmPassword}
@@ -89,7 +108,11 @@ const SignupPassword = ({ route }) => {
               toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
             }
             toggleEye={toggleEyeConfirmPass}
-            label={Labels.authentication.Confirm_Password}
+            label={
+              changePassword
+                ? Labels.common.newPassword
+                : Labels.authentication.Confirm_Password
+            }
             error={inputError}
           />
           <Button

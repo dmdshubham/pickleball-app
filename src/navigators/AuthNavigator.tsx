@@ -9,6 +9,7 @@ import ProfileGameInfo from '../screens/ProfileGameInfo';
 import ProfileSetLocation from '../screens/ProfileSetLocation';
 import ProfileFavCourts from '../screens/ProfileFavCourts';
 import AppNavigator from './AppNavigator';
+
 import FinalSuccess from '@screens/FinalSuccess';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';

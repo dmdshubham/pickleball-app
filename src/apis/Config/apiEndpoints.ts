@@ -11,6 +11,7 @@ const API_ENDPOINTS = {
   GOOGLE_API: 'https://maps.googleapis.com/maps/api/geocode/json?latlng',
   POST_RATINGS: 'v1/users/ratings',
   AVAILABILITY: 'v1/users/availability',
+  CHANGE_PASSWORD: 'v1/users/change-password',
 };
 
 export default API_ENDPOINTS;
