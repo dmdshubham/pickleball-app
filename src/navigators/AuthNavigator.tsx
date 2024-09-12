@@ -17,10 +17,24 @@ import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
 import SignupAccountExist from '@screens/Authentication/Signup/SignupAccountExist';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const AuthStack = createStackNavigator();
 
 const AuthNavigator = () => {
+  const [savedStatus, setSavedStatus] = React.useState('');
+  const checkVerification = async () => {
+    let testData = await AsyncStorage.getItem('verificationScreen');
+    if(testData) {
+      setSavedStatus(testData);
+    } else {
+      setSavedStatus('');
+    }
+  };
+  checkVerification();
+
+  console.log('here->', savedStatus);
+
   return (
     <AuthStack.Navigator
       initialRouteName={screens.LOGIN_WELCOME}
@@ -45,13 +59,13 @@ const AuthNavigator = () => {
       />
       <AuthStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
       <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} />
-      <AuthStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} />
-      <AuthStack.Screen
+      {/* <AuthStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} /> */}
+      {/* <AuthStack.Screen
         name={screens.PROFILE_GAME_INFO}
         component={ProfileGameInfo}
-      />
+      /> */}
       <AuthStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
-      <AuthStack.Screen
+      {/* <AuthStack.Screen
         name={screens.PROFILE_SET_LOCATION}
         component={ProfileSetLocation}
       />
@@ -68,7 +82,7 @@ const AuthNavigator = () => {
       <AuthStack.Screen
         name={screens.PROFILE_RATING_NAVIGATION}
         component={ProfileRatingNavigator}
-      />
+      /> */}
     </AuthStack.Navigator>
   );
 };

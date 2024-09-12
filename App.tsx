@@ -15,6 +15,7 @@ import { navigate } from './src/utils/navUtils';
 
 const App = () => {
   useEffect(() => {
+    defaultCheckVerification();
     firebase.initializeApp(firebaseConfig);
 
     // Subscribe to Branch deep link events
@@ -26,13 +27,22 @@ const App = () => {
         return;
       }
 
-      if (params && params['+non_branch_link']) { // currently branch link is non branch link we should configure properly
-        const tokennumber = params['tokennumber'];
-        if (tokennumber) {
-          verifyTokenNumber(tokennumber);
+      if (params && params['+non_branch_link']) {
+        // currently branch link is non branch link we should configure properly
+        const isVerificationLink = params['+non_branch_link']
+          .toString()
+          .includes('pickleballgo://emailverification/');
+
+        if (isVerificationLink) {
+          const tokennumber = params['+non_branch_link']
+            .toString()
+            .replace('pickleballgo://emailverification/', '');
+          if (tokennumber) {
+            verifyTokenNumber(tokennumber);
+          }
+        } else {
+          console.log('No Branch deep link clicked');
         }
-      } else {
-        console.log('No Branch deep link clicked');
       }
     });
 
@@ -41,17 +51,40 @@ const App = () => {
     };
   }, []);
 
-  const verifyTokenNumber = async (tokennumber) => {
+  const defaultCheckVerification = async () => {
+    const savedVerification = await AsyncStorage.setItem(
+      'verificationScreen',
+      'false',
+    );
+    const checkVerification = await AsyncStorage.getItem('verificationScreen');
+    console.log('savedVerification', checkVerification);
+  };
+
+  const verifyTokenNumber = async tokennumber => {
     try {
-      const response = await fetch(`https://dev.pickleball.net/emailverification/${tokennumber}`);
+      const response = await fetch(
+        `https://dev.pickleball.net/emailverification/${tokennumber}`,
+      );
       const result = await response.json();
       if (result.success) {
-        navigate('VerificationSuccessScreen');
+        const savedVerification = await AsyncStorage.setItem(
+          'verificationScreen',
+          'true',
+        );
+        // navigate('VerificationSuccessScreen');
       } else {
-        navigate('VerificationErrorScreen');
+        const savedVerification = await AsyncStorage.setItem(
+          'verificationScreen',
+          'false',
+        );
+        // navigate('VerificationErrorScreen');
       }
     } catch (error) {
-      console.error('Email verification failed:', error);
+      const savedVerification = await AsyncStorage.setItem(
+        'verificationScreen',
+        'false',
+      );
+      console.log('savedVerification', savedVerification);
     }
   };
 
