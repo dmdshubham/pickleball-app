@@ -11,6 +11,7 @@ import { firebaseConfig } from './firebaseConfig'; //should be from env, will re
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import Config from 'react-native-config';
 import branch from 'react-native-branch';
+import { navigate } from './src/utils/navUtils';
 
 const App = () => {
   useEffect(() => {
@@ -25,11 +26,10 @@ const App = () => {
         return;
       }
 
-      if (params && params['+clicked_branch_link']) {
-        const tokennumber = params['tokennumber']; // Extract the tokennumber
+      if (params && params['+non_branch_link']) { // currently branch link is non branch link we should configure properly
+        const tokennumber = params['tokennumber'];
         if (tokennumber) {
-          //verifyTokenNumber(tokennumber); OR
-          //handleDeepLink(params)
+          verifyTokenNumber(tokennumber);
         }
       } else {
         console.log('No Branch deep link clicked');
@@ -41,9 +41,18 @@ const App = () => {
     };
   }, []);
 
-  const handleDeepLink = params => {
-    console.log('Handling deep link with data: ', params);
-    // Add your deep link handling logic here
+  const verifyTokenNumber = async (tokennumber) => {
+    try {
+      const response = await fetch(`https://dev.pickleball.net/emailverification/${tokennumber}`);
+      const result = await response.json();
+      if (result.success) {
+        navigate('VerificationSuccessScreen');
+      } else {
+        navigate('VerificationErrorScreen');
+      }
+    } catch (error) {
+      console.error('Email verification failed:', error);
+    }
   };
 
   return (

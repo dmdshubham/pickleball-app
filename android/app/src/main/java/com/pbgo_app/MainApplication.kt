@@ -10,6 +10,8 @@ import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.load
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.defaults.DefaultReactNativeHost
 import com.facebook.soloader.SoLoader
+import io.branch.referral.Branch
+import io.branch.rnbranch.RNBranchModule
 
 class MainApplication : Application(), ReactApplication {
 
@@ -39,5 +41,8 @@ class MainApplication : Application(), ReactApplication {
       // If you opted-in for the New Architecture, we load the native entry point for this app.
       load()
     }
+      //Branch.getAutoInstance(this)
+      //Branch.getInstance().resetUserSession()
+      RNBranchModule.getAutoInstance(this)
   }
 }
