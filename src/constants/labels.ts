@@ -66,6 +66,7 @@ export const Labels = {
     Do_Later: 'Do this later',
     Open: 'Open',
     Open_Until: 'Open until',
+    Id: 'ID',
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -185,22 +186,31 @@ export const Labels = {
       'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
     Pro_Note:
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
-    Dupr: 'DUPR',
+    Dupr: 'Loading DUPR...',
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
+    Here: 'here',
   },
   exploreScreen: {
-    NearBy: 'Find nearby',
+    FindNearBy: 'Find nearby',
     Games: 'Games',
     Courts: 'Courts',
     Friends: 'Friends',
-    GamesNearBy: '15 games nearby',
-    CourtsNearBy: '15 courts nearby',
+    Game: 'game',
+    NearBy: 'nearby',
+    NoGame: 'No games have been created near you.',
+    CreateGame: 'Create Game',
+    NoCourts: 'We don’t have any courts listed in your area.',
+    AddCourt: 'Add a court',
+    NoFriends: 'No friends have created any games near you.',
+    People: 'people',
+    WantToPlay: ' want to play pickleball',
   },
-  exploreCourtScreen: {
-    Filters: 'Filters',
-    ClearFilters: 'Clear filters',
+  gameScreen: {
+    Game: 'Game',
+    openPlay: 'Open play',
+    kiloMeter: 'km',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -222,12 +232,20 @@ export const Labels = {
     Availability_Header: 'When do you play?',
     Availability_Description:
       'Add your available time slots on the days you want to play so we can send you game requests that’ll fit into your schedule.',
+    Availability_Select_Description:
+      'Select the days and times you’ll be available, so we can send you game request that’ll fit into your schedule',
     Time_Zone: 'Time zone',
     Est: 'EST+2',
     Add_Availability: 'Add availability',
     Select_Times: 'Select times',
     Start_Time: 'Start time',
     End_Time: 'End time',
+    Alert_Select_Valid_Time_Title: 'Invalid Time Slot ',
+    Alert_Select_Another_Time_Title: 'Time Slot Already Booked',
+    Alert_Select_Valid_Time:
+      'The time slot is not a valid time range. Please select a different time."',
+    Alert_Select_Another_Time:
+      'The time slot is already booked. Please choose a different time.',
   },
   setStatus: {
     Set_Your_Status: 'Set your Status',
@@ -322,4 +340,7 @@ export const InputFieldError = {
   EMPTY_SURNAME: 'Please enter surname',
   EMPTY_HANDLE: 'Please enter handle nick name',
   VALID_EMAIL: 'Please enter valid email',
+  EMAIL_NOT_EXIST: "We don't have an account with that email",
+  EMPTY_STUDENT_EMAIL: 'Please enter student email',
+  VALID_STUDENT_EMAIL: 'Please enter valid student email',
 };

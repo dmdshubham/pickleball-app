@@ -3,6 +3,7 @@ import Nets from "@assets/images/nets";
 import PermenantLines from "@assets/images/permenantLines";
 import Surfaces from "@assets/images/surface";
 import { Community, CalendarYellow, UserYellow, Tournaments_near } from "@assets/images";
+import { GameType } from "@constants/common";
 
 export const CourtsListSetStatus = [{
   name: 'All favourite courts',
@@ -102,23 +103,24 @@ export const FilterDummyList = [
   { title: 'Gear2', isSelected: false },
 ];
 
-export const GamesNearList = [{
+export const GamesNearList = [
+  {
   title: 'Eureka Valley Rec Center',
-  gamesCount: '2 Games',
-  openPlayCount: '4 Open play',
-  distance: '2 km',
+  gamesCount: '4',
+  openPlayCount: '4',
+  distance: '2',
 },
 {
   title: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-  gamesCount: '2 Games',
-  openPlayCount: '4 Open play',
-  distance: '2 km',
+  gamesCount: '1',
+  openPlayCount: '0',
+  distance: '2',
 },
 {
   title: 'Windward Lake Club',
-  gamesCount: '2 Games',
-  openPlayCount: '4 Open play',
-  distance: '2 km',
+  gamesCount: '2',
+  openPlayCount: '4',
+  distance: '2',
 }];
 
 export const NearbyDummyList = [{
@@ -148,12 +150,29 @@ export const NewsDummyList = [{
 
 export const SinglesNewsDummyList = [
   {
-    type: 'Singles 2.0-3.0',
+    type: 'Singles', //GameType.singles create enum of game types
+    levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
     address: 'Loews Hotels Coronado Bay Resort',
     players: '3/4 players',
   },
+  {
+    type: GameType.doubles, //Doubles
+    levelRange: '2.0-3.0',
+    date: 'Sat, 13 April',
+    time: '9:00am - 10:00am',
+    address: 'Loews Hotels Coronado Bay Resort',
+    players: '3/4 players',
+  },
+  // {
+  //   type: 'Practice',
+  //   levelRange: '2.0-3.0',
+  //   date: 'Sat, 13 April',
+  //   time: '9:00am - 10:00am',
+  //   address: 'Loews Hotels Coronado Bay Resort',
+  //   players: '3/4 players',
+  // },
 ];
 
 export const SelectCourtsList = [{
@@ -262,5 +281,12 @@ export const SignUpModalList = [
     icon: <CalendarYellow /> 
   },
   
+];
+
+export const ProfileImages = [
+  'https://picsum.photos/200',
+  'https://picsum.photos/seed/picsum/200/300',
+  'https://picsum.photos/200?grayscale',
+  'https://example.com/profile4.jpg', // Max 3 will be displayed
 ];
 

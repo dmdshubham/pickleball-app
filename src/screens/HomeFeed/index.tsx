@@ -15,6 +15,8 @@ import YourProfile from './YourProfile';
 import { navigate } from '@utils/navUtils';
 import { storeData } from '@utils/authUtils';
 import { Keys } from '@constants/common';
+import { useSelector } from 'react-redux';
+import { AuthStatus } from '@enums/ENUM';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -23,6 +25,7 @@ const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.Nearby);
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
+  const { userData } = useSelector(state => state?.reducer?.getUserDetails);
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
@@ -37,7 +40,7 @@ const HomeFeed = () => {
   };
 
   const handleItemClick = (label: string) => {
-    if (label === 'Logout') {
+    if (label === AuthStatus.LOGOUT) {
       storeData(Keys.TOKEN, '');
       navigate(LOGIN_WELCOME);
     } else {
@@ -56,10 +59,11 @@ const HomeFeed = () => {
       {!showMyAccount ? (
         <View>
           <TopBar
-            title={'Camilla'}
+            title={userData?.first_name}
             statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
+            imageUrl={userData?.profile_image}
           />
           <View style={styles.headerStyle}>
             <TabHeader
@@ -87,7 +91,7 @@ const HomeFeed = () => {
           handleItemClick={handleItemClick}
         />
       ) : (
-        <YourProfile handleBack={handleBack} />
+        <YourProfile handleBack={handleBack} handleSave={handleBack} />
       )}
     </View>
   );

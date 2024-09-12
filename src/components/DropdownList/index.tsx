@@ -1,7 +1,6 @@
-import { ArrowDown, ArrowUp } from '@assets/images';
-import { DropDownListProps, ItemDataProps, ItemProps } from '@types/common';
+import { DropDownListProps } from '@types/common';
 import React, { useState, useRef } from 'react';
-import { View, Text, TouchableOpacity, FlatList, Animated } from 'react-native';
+import { View, Text, Animated } from 'react-native';
 import { styles } from './styles';
 
 const DropdownList = ({ dataList, firstItem }: DropDownListProps) => {
@@ -25,33 +24,11 @@ const DropdownList = ({ dataList, firstItem }: DropDownListProps) => {
     }
   };
 
-  const selectItem = (item: ItemDataProps) => {
-    setSelectedItem(item?.label);
-    Animated.timing(animatedHeight, {
-      toValue: 0,
-      duration: 300,
-      useNativeDriver: false,
-    }).start(() => setIsOpen(false));
-  };
   return (
     <View style={styles.container}>
-      <TouchableOpacity style={styles.dropdown} onPress={toggleDropdown}>
+      <View style={styles.dropdown}>
         <Text style={styles.selectedText}>{selectedItem}</Text>
-        {!isOpen ? <ArrowDown/> : <ArrowUp/>}
-      </TouchableOpacity>
-      {isOpen && (
-        <Animated.View style={[styles.dropdownList, { height: animatedHeight }]}>
-          <FlatList
-            data={dataList}
-            renderItem={({ item }: ItemProps) => (
-              <TouchableOpacity style={styles.dropdownItem} onPress={() => selectItem(item)}>
-                <Text style={styles.selectedText}>{item.label}</Text>
-              </TouchableOpacity>
-            )}
-            keyExtractor={(item, index) => index.toString()}
-          />
-        </Animated.View>
-      )}
+      </View>
     </View>
   );
 };

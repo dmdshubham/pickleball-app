@@ -1,4 +1,4 @@
-import { favCourtAPI } from '@apis/Services/authApiService';
+import { favCourtAPI } from '@apis/Services/favCourtsApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 

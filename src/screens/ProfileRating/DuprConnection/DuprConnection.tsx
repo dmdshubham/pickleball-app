@@ -5,7 +5,7 @@ import CommonWebView from '@components/WebView';
 import { View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import { DUPR_SUCCESS } from '@constants/screens';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, replace } from '@utils/navUtils';
 
 const DuprConnection = ({ route }) => {
   const {
@@ -13,7 +13,7 @@ const DuprConnection = ({ route }) => {
   } = route;
 
   const navigateToDuprSuccess = () => {
-    navigate(DUPR_SUCCESS);
+    replace(DUPR_SUCCESS);
   };
 
   return (

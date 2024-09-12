@@ -1,0 +1,42 @@
+import React from 'react';
+import { View, Image } from 'react-native';
+import { styles } from './styles';
+import { OverlappingProfileCirclesProps } from './type';
+
+const OverlappingProfileCircles: React.FC<OverlappingProfileCirclesProps> = ({ images, imageDimension = 32 }) => {
+  const displayImages = images.slice(0, 3);
+  const hidePercent = 80;
+  const calculateViewWidth=()=>{
+    return imageDimension + (imageDimension *(displayImages.length * (100 - hidePercent))/100)
+  }
+  return (
+    <View style={[styles.container, {width: calculateViewWidth() }]}>
+      {displayImages.map((image, index) => (
+        <View
+          key={index}
+          style={[
+            styles.imageWrapper,
+            { 
+              borderRadius: imageDimension/2,
+              marginRight: -imageDimension*hidePercent/100,
+              zIndex: 3-index,
+            },
+          ]}
+        >
+          <Image 
+            source={{ uri: image }} 
+            style={{
+              height: imageDimension,
+              width: imageDimension,
+              borderRadius: imageDimension/2,
+            }} 
+          />
+        </View>
+      ))}
+    </View>
+  );
+};
+
+
+
+export default OverlappingProfileCircles;

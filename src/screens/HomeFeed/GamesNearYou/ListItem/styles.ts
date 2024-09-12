@@ -18,18 +18,30 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.flex_end,
     alignSelf: Alignment.center
   },
-  countStyle: {
-    marginTop: Spacing.small3,
-  },
   listItemView: {
     backgroundColor: Color.greyDark,
-    borderRadius: Spacing.medium4,
     flexDirection: FlexDirection.row,
     paddingHorizontal: Spacing.medium4,
-    paddingVertical: Spacing.medium1
   },
-  listMainStyle: {
-    marginHorizontal: Spacing.medium4,
-    marginTop: Spacing.large3,
+  locationCard: {
+    borderRadius: Spacing.medium4,
+    paddingVertical: Spacing.medium1,
+
+  },
+  locationCardAsHeader:{
+    borderTopLeftRadius: Spacing.large3,
+    borderTopRightRadius: Spacing.large3,
+    paddingVertical: Spacing.large3,
+  },
+  flexDirRow: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center
+  },
+  dotSeperator: {
+    backgroundColor: Color.arcticLime,
+    height: Dimension.xxxSmall1, 
+    width: Dimension.xxxSmall1,
+    borderRadius: Dimension.xxxSmall1, 
+    marginHorizontal: Spacing.small3
   },
 });

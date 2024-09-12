@@ -1,12 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Input from '../../../../components/TextInput';
 import Button from '../../../../components/Button';
-import { useNavigation } from '@react-navigation/native';
 import { ButtonRole, Color } from '../../../../constants/common';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { RootStackParamList } from '../../../../types/navigationTypes';
 import { SIGNUP_EMAIL } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
@@ -18,15 +15,24 @@ import { styles } from './styles';
 import LoginEmailHeader from './LoginEmailHeader';
 import LoginFooterLink from './FooterLoginLink';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
-import { loginWithPassword } from '../hooks/useLoginWithPassword';
-
-type NavigationProp = StackNavigationProp<RootStackParamList>;
+import { useValidEmail } from '@redux/hooks/useValidEmail';
+import { LOGIN_WITH_PASSWORD } from '@constants/screens';
+import { InputFieldError } from '@constants/labels';
+import { navigate } from '@utils/navUtils';
 
 const Login = () => {
-  const navigation = useNavigation<NavigationProp>();
-
   const [emailVal, setEmail] = useState('');
   const [error, setError] = useState<unknown | string>(null);
+
+  const { emailLookUp, loading, data} = useValidEmail();
+
+  useEffect(()=>{
+    if (data?.found === true) {
+      navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
+    } else if (data?.found === false) {
+      setError(InputFieldError.EMAIL_NOT_EXIST);
+    }
+  },[data]);
 
   const loginWithLink = () => {
     //will raise new PR for link screen
@@ -35,12 +41,22 @@ const Login = () => {
   const openPickleball = () => openPickleballWebsite();
 
   const openSignUpScreen = () => {
-    navigation?.navigate(SIGNUP_EMAIL);
+    navigate(SIGNUP_EMAIL);
   };
 
   const handleOnChange = (value: string) => {
     setError(null);
     setEmail(value);
+  };
+
+  const handleEmailValidation = () => {
+    if (emailVal === '') {
+      setError(InputFieldError.EMPTY_EMAIL);
+    } else if (!isEmailValid(emailVal)) {
+      setError(InputFieldError.VALID_EMAIL);
+    } else {
+      emailLookUp(emailVal);
+    }
   };
 
   return (
@@ -57,9 +73,11 @@ const Login = () => {
             error={error}
           />
           <Button
-            onPress={() =>
-              loginWithPassword({ navigation, emailVal, setError })
+            onPress={() => {
+              handleEmailValidation();
             }
+          }
+            
             color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
             title={Buttons.LOGIN_WITH_PASSWORD}
             role={

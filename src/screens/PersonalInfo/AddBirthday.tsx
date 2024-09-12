@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import DatePicker from '@components/DatePicker';
 import RNCheckBox from '@components/Checkbox';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { AddBirthdayProps } from './types';
+import CheckYello from '@assets/images/checkYellow';
+import globalStyles from '@styles/globalStyles';
+import { Color } from '@constants/common';
 
 const AddBirthday = ({
   fromYourProfile,
@@ -15,6 +18,8 @@ const AddBirthday = ({
   date,
   month,
   year,
+  isChecked,
+  setIsChecked,
 }: AddBirthdayProps) => {
   const handleAgeChange = (calculatedAge: React.SetStateAction<null>) => {
     setAge(calculatedAge);
@@ -29,15 +34,22 @@ const AddBirthday = ({
         month={month}
         year={year}
       />
-      <RNCheckBox
-        title={Labels.onboarding.Step_Three_Check}
-        intialState={true}
-        callBack={() => {}}
-      />
-      <Text
-        style={styles.ageNote}
-        content={Labels.onboarding.Step_Three_Note}
-      />
+      <View style={styles.checkBoxView}>
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={() => setIsChecked(!isChecked)}
+          style={[
+            styles.check,
+            { borderColor: isChecked ? Color.arcticLime : Color.lightGrey },
+          ]}>
+          {isChecked ? <CheckYello /> : null}
+        </TouchableOpacity>
+        <Text
+          content={Labels.onboarding.Step_Three_Check}
+          style={globalStyles.secondaryText}
+        />
+      </View>
+
       {!fromYourProfile && age !== null ? (
         <View style={styles.ageContainer}>
           <Text

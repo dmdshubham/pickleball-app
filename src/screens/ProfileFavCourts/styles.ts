@@ -49,8 +49,7 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.large3,
   },
   animatedView: {
-    marginLeft: Spacing.large3,
-    marginBottom: Spacing.large2,
+    marginHorizontal: Spacing.large3,
   },
   animatedHeading: {
     fontSize: FontSizes.fontLarge6,

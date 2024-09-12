@@ -1,12 +1,21 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, 
-  Fonts, 
-  FontSizes, 
-  Percentages, Position, Spacing } from '@constants/common';
+import {
+  Alignment,
+  BorderRadius,
+  BorderWidth,
+  Color,
+  Dimension,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Percentages,
+  Position,
+  Spacing,
+} from '@constants/common';
 
 const HeightWidth = {
   profilePic: 216,
-  editIcon: 40
+  editIcon: 40,
 };
 
 export const styles = StyleSheet.create({
@@ -16,25 +25,25 @@ export const styles = StyleSheet.create({
   },
   footer: {
     marginTop: Spacing.large3,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   spaceStyle: {
     marginTop: Spacing.medium4,
-    marginBottom: Spacing.xxSmall
+    marginBottom: Spacing.xxSmall,
   },
   btnLogin: {
     position: Position.absolute,
     bottom: Spacing.large4,
     flexDirection: FlexDirection.row,
-    justifyContent: 'space-between',
-    alignSelf: Alignment.center
+    justifyContent: Alignment.space_between,
+    alignSelf: Alignment.center,
   },
   spacing16: {
-    marginRight: Spacing.medium4
+    marginRight: Spacing.medium4,
   },
   spacingBtns: {
     marginTop: Spacing.medium4,
-    marginBottom: Spacing.xxSmall
+    marginBottom: Spacing.xxSmall,
   },
   width90: {
     width: Percentages.percent90,
@@ -51,17 +60,17 @@ export const styles = StyleSheet.create({
     padding: Spacing.medium4,
     borderRadius: Spacing.medium4,
     width: Dimension.xxxxLarge2,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   profileView: {
     alignSelf: Alignment.center,
     height: HeightWidth.profilePic,
     width: HeightWidth.profilePic,
     borderRadius: HeightWidth.profilePic / 2,
-    backgroundColor: Color.white
+    backgroundColor: Color.white,
   },
   marginTop48: {
-    marginTop: Spacing.xxxLarge3
+    marginTop: Spacing.xxxLarge3,
   },
   profileEdit: {
     bottom: Percentages.percent15,
@@ -71,12 +80,12 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
     width: HeightWidth.editIcon,
     height: HeightWidth.editIcon,
-    borderRadius: HeightWidth.editIcon / 2
+    borderRadius: HeightWidth.editIcon / 2,
   },
   imageStyle: {
     height: HeightWidth.profilePic,
     width: HeightWidth.profilePic,
-    borderRadius: HeightWidth.profilePic / 2
+    borderRadius: HeightWidth.profilePic / 2,
   },
   centeredView: {
     flex: 1,
@@ -105,10 +114,10 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   width70: {
-    width: Percentages.percent70
+    width: Percentages.percent70,
   },
   paddingLeft50: {
-    paddingLeft: Spacing.xxxLarge4
+    paddingLeft: Spacing.xxxLarge4,
   },
   bottomView: {
     backgroundColor: Color.black,
@@ -118,10 +127,24 @@ export const styles = StyleSheet.create({
     position: Position.absolute,
     justifyContent: Alignment.center,
   },
-  padding24: { 
-    padding: Spacing.large3
+  padding24: {
+    padding: Spacing.large3,
   },
   marginVert: {
-    marginVertical: Spacing.large3
-  }
+    marginVertical: Spacing.large3,
+  },
+  check: {
+    marginRight: Spacing.small4,
+    height: Spacing.large3,
+    width: Spacing.large3,
+    borderColor: Color.arcticLime,
+    borderWidth: BorderWidth.small1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    borderRadius: BorderRadius.small3,
+  },
+  checkBoxView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
 });

@@ -1,32 +1,72 @@
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { RightArrow, LocationWhite } from '@assets/images';
+import { RightArrow, LocationWhite, CloseYellow } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
-import { ListItemProps } from '../Types/types';
+import { LocationListItemProps } from '../Types/types';
+import { Labels } from '@constants/labels';
 
-const ListItem = ({ item }: ListItemProps) => (
-  <View style={styles.listItemView}>
-    <LocationWhite />
+const ListItem = ({ item, leftIcon, onCardPress, isPopupHeader, onClosePress }: LocationListItemProps) => {
+  const getGameCountContent = () => {
+    return `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != "1" ? "s" : ""}`
+  }
+  
+  return(
+  <TouchableOpacity 
+    style={[
+      styles.listItemView, 
+      isPopupHeader ? styles.locationCardAsHeader : styles.locationCard 
+    ]} 
+    onPress={onCardPress}
+  >
+    {leftIcon ? leftIcon :  <LocationWhite />}
     <View style={styles.headingTitleView}>
       <Text
         content={item.title}
         fontFamily={Fonts.workSansSemiBold}
         fontSize={FontSizes.fontMedium5}
       />
-      <Text
-        content={
-          item.gamesCount + ' . ' + item.openPlayCount + ' . ' + item.distance
+      <View style={styles.flexDirRow}>
+        <Text
+          content={getGameCountContent()}
+          fontFamily={Fonts.sfProSemibold}
+          fontSize={FontSizes.fontSmall2}
+        />
+        {
+          item.openPlayCount != "0" &&
+          <View style={styles.flexDirRow}>
+            <View
+              style={styles.dotSeperator}
+            />
+            <Text
+              content={`${item.openPlayCount} ${Labels.gameScreen.openPlay}`}
+              fontFamily={Fonts.sfProSemibold}
+              fontSize={FontSizes.fontSmall2}
+            />
+          </View>
         }
-        fontFamily={Fonts.sfProSemibold}
-        fontSize={FontSizes.fontSmall2}
-        style={styles.countStyle}
-      />
+        <View style={styles.flexDirRow}>
+          <View
+            style={styles.dotSeperator}
+          />
+          <Text
+            content={`${item.distance} ${Labels.gameScreen.kiloMeter}`}
+            fontFamily={Fonts.sfProSemibold}
+            fontSize={FontSizes.fontSmall2}
+          />
+        </View>
+      </View>
     </View>
+    {isPopupHeader ? 
+    <TouchableOpacity onPress={onClosePress}>
+      <CloseYellow /> 
+    </TouchableOpacity>
+    :
     <View style={styles.closeImgStyle}>
       <RightArrow />
     </View>
-  </View>
-);
+    }
+  </TouchableOpacity>
+)};
 
 export default ListItem;

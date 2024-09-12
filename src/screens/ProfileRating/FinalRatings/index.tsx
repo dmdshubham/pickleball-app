@@ -19,25 +19,27 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const FinalRatings = () => {
   const duprData = useSelector(state => state.reducer.duprSlice);
+  const userRatings = useSelector(state => state.reducer.getUserRatingsApi);
+
   const { loading, sendRatings } = usePostRatings();
 
   const NO_RATING = 'NR';
 
   const handlePress = () => {
     const ratingData = {
-      dupr_id: duprData?.duprId,
-      id: duprData?.id,
-      refresh_token: duprData?.refreshToken,
-      user_token: duprData?.userToken,
+      dupr_id: userRatings?.dupr_id,
+      id: userRatings?.id,
+      refresh_token: userRatings?.refreshToken,
+      user_token: userRatings?.userToken,
       default_rating: Labels.ratings.Singles,
-      doubles: duprData?.stats?.doubles === NO_RATING ? 0 : duprData?.stats.doubles,
-      doubles_provisional: duprData?.stats?.doublesProvisional,
-      doubles_verified: duprData?.stats?.doublesVerified === NO_RATING ? 0 : duprData?.stats?.doublesVerified,
-      singles: duprData?.stats?.singles === NO_RATING ? 0 :duprData?.stats?.singles,
-      singles_provisional: duprData?.stats?.singlesProvisional,
-      singles_verified: duprData?.stats?.singlesVerified === NO_RATING ? 0 :duprData?.stats?.singlesVerified,
+      doubles: userRatings?.doubles === NO_RATING ? 0 : userRatings?.doubles,
+      doubles_provisional: userRatings?.doublesProvisional,
+      doubles_verified: userRatings?.doublesVerified === NO_RATING ? 0 : userRatings?.doublesVerified,
+      singles: userRatings?.singles === NO_RATING ? 0 : userRatings?.singles,
+      singles_provisional: userRatings?.singlesProvisional,
+      singles_verified: userRatings?.singlesVerified === NO_RATING ? 0 :userRatings?.singlesVerified,
     };
-    sendRatings(ratingData).then(() => navigate(PROFILE_SET_LOCATION));
+    sendRatings(ratingData).then(() =>  navigate(PROFILE_SET_LOCATION));
   };
 
   const renderHeader = () => (
@@ -59,7 +61,7 @@ const FinalRatings = () => {
     <OnboardingFooter
       onBackPress={() => goBack()}
       onNextPress={() => handlePress()}
-      role={duprData.duprId ? ButtonRole.primary : ButtonRole.default}
+      role={userRatings.duprId ? ButtonRole.primary : ButtonRole.default}
     />
   );
 

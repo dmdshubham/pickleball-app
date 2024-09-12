@@ -30,21 +30,24 @@ const RenderAvailability = (
         style={globalStyles.marginBottom8}
       />
       {item.availableTimes.length > 0
-        ? item.availableTimes.map((time: { time: string }, index: string) => (
-          <View key={index} style={styles.availabileTimeView}>
-            <Text
-              key={index}
-              content={convertTo12HourFormat(time.time)}
-              style={globalStyles.header2}
-            />
-            <TouchableOpacity
-              key={index}
-              style={styles.crossIcon}
-              onPress={() => handleRemove(item.day, index)}>
-              <CrossIcon />
-            </TouchableOpacity>
-          </View>
-        ))
+        ? item.availableTimes.map(
+            (time: { time: string }, innderIndex: string) => (
+              <View key={innderIndex} style={styles.availabileTimeView}>
+                <Text
+                  content={convertTo12HourFormat(
+                    `${time.time_from} - ${time.time_to}`,
+                  )}
+                  style={globalStyles.header2}
+                />
+                <TouchableOpacity
+                  key={innderIndex}
+                  style={styles.crossIcon}
+                  onPress={() => handleRemove(time.id)}>
+                  <CrossIcon />
+                </TouchableOpacity>
+              </View>
+            ),
+          )
         : null}
       <Button
         width={Percentages.hundred}

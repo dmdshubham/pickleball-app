@@ -9,11 +9,11 @@ import { Buttons, Labels } from '@constants/labels';
 import { FINAL_RATINGS } from '@constants/screens';
 import { styles } from './styles';
 import DuprRatingCard from '../DuprRatingCard';
-import { navigate } from '@utils/navUtils';
+import { replace } from '@utils/navUtils';
 
 const DuprSuccess = () => {
   const handleContinue = () => {
-    navigate(FINAL_RATINGS);
+    replace(FINAL_RATINGS);
   };
 
   return (
