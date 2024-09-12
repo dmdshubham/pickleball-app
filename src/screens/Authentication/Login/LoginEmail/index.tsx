@@ -24,15 +24,15 @@ const Login = () => {
   const [emailVal, setEmail] = useState('');
   const [error, setError] = useState<unknown | string>(null);
 
-  const { emailLookUp, loading, data} = useValidEmail();
+  const { emailLookUp, loading, data } = useValidEmail();
 
-  useEffect(()=>{
+  useEffect(() => {
     if (data?.found === true) {
       navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
     } else if (data?.found === false) {
       setError(InputFieldError.EMAIL_NOT_EXIST);
     }
-  },[data]);
+  }, [data]);
 
   const loginWithLink = () => {
     //will raise new PR for link screen
@@ -75,9 +75,7 @@ const Login = () => {
           <Button
             onPress={() => {
               handleEmailValidation();
-            }
-          }
-            
+            }}
             color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
             title={Buttons.LOGIN_WITH_PASSWORD}
             role={

@@ -9,21 +9,16 @@ import {
   Color,
   FontSizes,
   Fonts,
-  Keys,
   Percentages,
 } from '../../../../constants/common';
 import {
   LOGIN_IN,
   SIGNUP_EMAIL,
   BOTTOM_TAB,
-  PERSONAL_INFO,
 } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
-import {
-  openPickleballWebsite,
-  retrieveData,
-} from '../../../../utils/authUtils';
+import { openPickleballWebsite } from '../../../../utils/authUtils';
 import {
   BG_LOGIN,
   PICKLEBALL_GO,
@@ -34,18 +29,6 @@ import { styles } from './styles';
 import { navigate } from '@utils/navUtils';
 
 const LoginWelcome = () => {
-
-  React.useEffect(() => {
-    retrieveToken();
-  }, []);
-
-  const retrieveToken = async() => {
-    const token = await retrieveData(Keys.TOKEN);
-    if (token) {
-      navigate(PERSONAL_INFO);
-    }
-  };
-  
   const signUp = () => {
     navigate(SIGNUP_EMAIL);
   };
@@ -56,7 +39,7 @@ const LoginWelcome = () => {
     navigate(BOTTOM_TAB);
   };
   const openPickleball = () => openPickleballWebsite();
- 
+
   return (
     <ImageBackground image={BG_LOGIN}>
       <View style={styles.container}>

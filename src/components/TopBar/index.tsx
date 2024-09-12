@@ -17,7 +17,7 @@ interface props {
   statusPress?: () => void;
   bellIconPress?: () => void;
   navigateToMyAccount: () => void;
-  imageUrl? : string
+  imageUrl?: string;
 }
 
 const TopBar = ({
@@ -26,7 +26,7 @@ const TopBar = ({
   bellIconPress,
   availabilityText,
   navigateToMyAccount,
-  imageUrl
+  imageUrl,
 }: props) => {
   return (
     <View>
@@ -61,8 +61,8 @@ const TopBar = ({
           style={styles.userImgView}>
           {imageUrl ? (
             <Image
-              source={{uri :imageUrl}}
-              resizeMode={ResizeMode.Cover}
+              source={{ uri: imageUrl }}
+              resizeMode={ResizeMode.cover}
               style={styles.userImageUrl}
             />
           ) : (

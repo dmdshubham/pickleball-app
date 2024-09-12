@@ -5,9 +5,10 @@ import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
 import { useConnection } from '@sendbird/uikit-react-native';
 import Config from 'react-native-config';
-import { navigationRef } from '../utils/navUtils';
+import { navigationRef, replace } from '../utils/navUtils';
 import { APP, AUTH } from '@constants/screens';
-
+import { retrieveData } from '@utils/authUtils';
+import { Keys } from '@constants/common';
 const RootStack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -30,6 +31,21 @@ const RootNavigator = () => {
     connectSendbird();
   }, []);
 
+  useEffect(() => {
+    const checkLoginToken = async () => {
+      try {
+        const token = await retrieveData(Keys.TOKEN);
+        if (token) {
+          replace(APP);
+        } else {
+          replace(AUTH);
+        }
+      } catch (error) {
+      } finally {
+      }
+    };
+    checkLoginToken();
+  }, []);
   return (
     <NavigationContainer ref={navigationRef}>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>

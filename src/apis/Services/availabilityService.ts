@@ -15,7 +15,6 @@ export const getAvailableTimeAPI = async () => {
 export const deleteAvailableTimeAPI = async params => {
   const response = await deleteData(
     `${API_ENDPOINTS.AVAILABILITY}/${params.id}`,
-    params,
   );
   return response;
 };

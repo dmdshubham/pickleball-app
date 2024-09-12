@@ -49,7 +49,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
           {profilePic ? (
             <Image
               style={[styles.imageStyle, imageStyle]}
-              resizeMode={ResizeMode.conver}
+              resizeMode={ResizeMode.cover}
               source={{ uri: profilePic }}
               onLoadStart={() => setImageLoading(true)}
               onLoadEnd={() => setImageLoading(false)}
@@ -69,17 +69,19 @@ const AddProfilePic = (props: AddProfilePicProps) => {
             />
           )}
         </View>
-        {profilePic ? <TouchableOpacity
-          onPress={handleEdit}
-          style={[styles.profileEdit, profileEditStyle]}>
-          <ProfileEdit
-            size={
-              isFromYourProfile
-                ? HeightWidth.smallEditIcon
-                : HeightWidth.defaultEditIcon
-            }
-          />
-        </TouchableOpacity> : null}
+        {profilePic || isFromYourProfile ? (
+          <TouchableOpacity
+            onPress={handleEdit}
+            style={[styles.profileEdit, profileEditStyle]}>
+            <ProfileEdit
+              size={
+                isFromYourProfile
+                  ? HeightWidth.smallEditIcon
+                  : HeightWidth.defaultEditIcon
+              }
+            />
+          </TouchableOpacity>
+        ) : null}
       </View>
       <ImagePickerModal
         modalVisible={modalVisible}
