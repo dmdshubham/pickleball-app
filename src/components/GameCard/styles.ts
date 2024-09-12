@@ -15,23 +15,29 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium4,
     marginTop: Spacing.medium4,
   },
-  listImgView: {
+  cardHeaderView: {
     borderTopLeftRadius: BorderRadius.medium4,
     borderTopRightRadius: BorderRadius.medium4,
-    backgroundColor: Color.skyBlue,
-    padding: Spacing.medium4,
+    paddingHorizontal: Spacing.large2,
+    paddingVertical: Spacing.medium3,
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
   },
-  listTextView: {
+  gameTypeView: {
+    flexDirection: FlexDirection.row,
+  },
+  level: {
+    marginLeft: Spacing.small4
+  },
+  listFooterView: {
     backgroundColor: Color.greyDark,
-    flex: Spacing.xSmall1,
     borderBottomRightRadius: BorderRadius.medium4,
     borderBottomLeftRadius: BorderRadius.medium4,
-    padding: Spacing.large1,
+    paddingHorizontal: Spacing.large2,
+    paddingVertical: Spacing.medium4
   },
   dateText: {
-    marginTop: Spacing.small4,
+    marginTop: Spacing.small2,
   },
   addressText: {
     fontSize: FontSizes.fontSmall2,
@@ -52,7 +58,7 @@ export const styles = StyleSheet.create({
   },
   buttonsView: {
     flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_around,
+    justifyContent: Alignment.space_between,
     marginTop: Spacing.medium4,
   },
 });

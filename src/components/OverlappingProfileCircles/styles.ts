@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
       flexDirection: FlexDirection.row
     },
     imageWrapper: {
-      borderWidth: 2,
+      borderWidth: 1.5,
       borderColor: Color.white,
       overflow: 'hidden',
     },

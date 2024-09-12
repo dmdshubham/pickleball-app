@@ -5,10 +5,18 @@ export const styles = StyleSheet.create({
     container: {
       alignItems: Alignment.center, 
       backgroundColor: Color.greyDark,
-      borderRadius: Spacing.medium4,
       flexDirection: FlexDirection.row,
       paddingHorizontal: Spacing.medium4,
-      paddingVertical: Spacing.medium1
+    },
+    profileCard: {
+      borderRadius: Spacing.medium4,
+      paddingVertical: Spacing.medium1,
+  
+    },
+    profileCardAsHeader:{
+      borderTopLeftRadius: Spacing.large3,
+      borderTopRightRadius: Spacing.large3,
+      paddingVertical: Spacing.large3,
     },
     titleContainerStyle: {
       flexDirection: FlexDirection.row,

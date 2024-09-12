@@ -20,10 +20,18 @@ export const styles = StyleSheet.create({
   },
   listItemView: {
     backgroundColor: Color.greyDark,
-    borderRadius: Spacing.medium4,
     flexDirection: FlexDirection.row,
     paddingHorizontal: Spacing.medium4,
-    paddingVertical: Spacing.medium1
+  },
+  locationCard: {
+    borderRadius: Spacing.medium4,
+    paddingVertical: Spacing.medium1,
+
+  },
+  locationCardAsHeader:{
+    borderTopLeftRadius: Spacing.large3,
+    borderTopRightRadius: Spacing.large3,
+    paddingVertical: Spacing.large3,
   },
   flexDirRow: {
     flexDirection: FlexDirection.row,
