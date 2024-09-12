@@ -63,6 +63,7 @@ const GameFeed = () => {
 
       <FlatList
         data={listData}
+        extraData={listData}
         keyExtractor={(item, index) => index.toString()}
         renderItem={({ item }: LocationListItemProps) => 
           <LocationCard 
