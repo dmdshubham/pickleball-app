@@ -16,8 +16,10 @@ import ratingsSlice from './ratingsSlice';
 import deleteAvailableTimeSlice from '@screens/ProfileAvailability/reducers/deleteAvailableTimeSlice';
 import logoutSlice from '@screens/HomeFeed/YourProfile/reducers/logoutSlice';
 import changePasswordSlice from './changePasswordSlice';
+import authStackSlice from './authStackSlice';
 
 const rootReducer = combineReducers({
+  authStack: authStackSlice,
   courts: courtsSlice,
   login: authSlice,
   signup: signupSlice,
