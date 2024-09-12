@@ -59,6 +59,8 @@ import Logout from './logout';
 import Community from './community';
 import CalendarYellow from './calendarYellow';
 import UserYellow from './userYellow';
+import DoublesBat from './doublesBat';
+import PracticeNet from './practiceNet';
 import FilterImg from './filter';
 
 export {
@@ -121,7 +123,9 @@ export {
   Community,
   CalendarYellow,
   UserYellow,
-  FilterImg
+  DoublesBat,
+  PracticeNet,
+  FilterImg,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

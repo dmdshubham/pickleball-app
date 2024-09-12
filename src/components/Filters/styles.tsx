@@ -7,20 +7,11 @@ import {
   FlexDirection,
   Alignment,
   Dimension,
+  FontWeight,
+  FontSizes,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
-  container: {
-    backgroundColor: Color.black,
-    flexGrow: 1,
-  },
-  gamesNearByTitleStyle: {
-    // marginTop: Spacing.large2,
-  },
-  hrFlex: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
   modalView: {
     width: Percentages.hundred,
     backgroundColor: Color.black,
@@ -34,7 +25,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.6,
     shadowRadius: BorderRadius.small2,
     elevation: 5,
-    maxHeight: '90%',
+    maxHeight: Percentages.percent90,
   },
   topHeadingView: {
     backgroundColor: Color.greyDark,
@@ -45,7 +36,6 @@ export const styles = StyleSheet.create({
   },
   headingTitleView: {
     flexDirection: 'row',
-    // marginLeft: Spacing.medium4,
     flex: Spacing.xSmall1,
     alignItems: 'center',
   },
@@ -54,7 +44,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.flex_end,
   },
   countStyle: {
-    color: '#D9F518',
+    color: Color.arcticLime,
     marginTop: Spacing.small2,
   },
   flatlistStyle: {
@@ -69,12 +59,36 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.medium4,
   },
   optionWrapper: {
-    borderRadius: 24,
+    borderRadius: Spacing.large3,
     borderWidth: 1,
-    padding: Spacing.medium4,
-    margin: 6,
+    paddingHorizontal: Spacing.large2,
+    paddingVertical: Spacing.small3,
+    marginHorizontal: Spacing.small1,
+    marginVertical: Spacing.small4,
   },
   optionText: {
     color: Color.white,
+    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontLarge2,
+  },
+  sectionBlockWrapper: {
+    paddingHorizontal: Spacing.large3,
+  },
+  sectionBlock: {
+    marginBottom: Spacing.large3,
+  },
+  sectionBlockTitle: {
+    paddingTop: Spacing.large3,
+    paddingBottom: Spacing.medium2,
+  },
+  sectionBlockTitleText: {
+    color: Color.white,
+    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large3,
+  },
+  sectionBlockContent: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
   },
 });

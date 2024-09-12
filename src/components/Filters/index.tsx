@@ -1,27 +1,24 @@
 import { View, TouchableOpacity, FlatList } from 'react-native';
 import React, { useState } from 'react';
-import { Labels, Buttons } from '../../../../constants/labels';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { ADD_COURT_NAVIGATOR } from '@constants/screens';
-import { FilterImg } from '@assets/images';
+import { Labels } from '../../constants/labels';
 import globalStyles from '@styles/globalStyles';
-import Text from '../../../../components/Text';
-import { FontSizes, Fonts, Spacing, Color } from '../../../../constants/common';
+import Text from '../../components/Text';
+import { FontSizes, Fonts, Spacing, Color } from '../../constants/common';
+import { styles } from './styles';
+
 import ModalView from '@components/ModalView';
 import { ItemProps, closeButtonProps } from './types';
 import { CloseYellow } from '@assets/images';
-import { styles } from './styles';
-import { dummyData } from './data';
 
-const GamesNearYou = ({ handleClose }: closeButtonProps) => {
-  const [data, setData] = useState(dummyData);
+const Filters = ({ filterData, handleClose }: closeButtonProps) => {
+  const [data, setData] = useState(filterData);
 
   const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (
-    <View style={{ paddingVertical: 24 }}>
-      <View style={{ paddingBottom: 12 }}>
-        <Text content={title} />
+    <View style={styles.sectionBlock}>
+      <View style={styles.sectionBlockTitle}>
+        <Text content={title} style={styles.sectionBlockTitleText} />
       </View>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+      <View style={styles.sectionBlockContent}>
         {content.map((item: string, itemIndex: number) => (
           <TouchableOpacity
             onPress={() => {
@@ -35,8 +32,8 @@ const GamesNearYou = ({ handleClose }: closeButtonProps) => {
             }}
             style={[
               {
-                backgroundColor: item.isSelected ? '#572BD6' : 'transparent',
-                borderColor: item.isSelected ? '#572BD6' : Color.white,
+                backgroundColor: item.isSelected ? Color.iris : 'transparent',
+                borderColor: item.isSelected ? Color.iris : Color.white,
               },
               styles.optionWrapper,
             ]}>
@@ -76,7 +73,7 @@ const GamesNearYou = ({ handleClose }: closeButtonProps) => {
             </View>
           </View>
           <FlatList
-            style={{ paddingHorizontal: Spacing.medium1 }}
+            style={styles.sectionBlockWrapper}
             data={data}
             renderItem={({ item, index }) => (
               <SectionBlock
@@ -93,34 +90,4 @@ const GamesNearYou = ({ handleClose }: closeButtonProps) => {
   );
 };
 
-const Courts = () => {
-  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
-  const handleClose = () => setIsVisibleGamesNear(false);
-  const navigation = useNavigation<NavigationProp>();
-  return (
-    <View style={styles.container}>
-      <View style={styles.hrFlex}>
-        <Text
-          content={Labels.exploreScreen.CourtsNearBy}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontLarge2}
-          style={[
-            styles.gamesNearByTitleStyle,
-            globalStyles.header2,
-            { flexGrow: 1 },
-          ]}
-        />
-        <TouchableOpacity onPress={() => setIsVisibleGamesNear(true)}>
-          <FilterImg />
-        </TouchableOpacity>
-      </View>
-      <TouchableOpacity
-        onPress={() => navigation.navigate(ADD_COURT_NAVIGATOR)}>
-        <Text content={Buttons.ADD_COURT} />
-      </TouchableOpacity>
-      {isVisibleGamesNear ? <GamesNearYou handleClose={handleClose} /> : null}
-    </View>
-  );
-};
-
-export default Courts;
+export default Filters;
