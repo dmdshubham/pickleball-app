@@ -21,6 +21,7 @@ import { useSaveAvailableTime } from './hooks/useSaveAvailableTime';
 import { useGetAvailableTime } from './hooks/useGetAvailableTime';
 import { useDeleteAvailableTime } from './hooks/useDeleteAvailableTime';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { alertBox } from '@utils/commonUtils';
 
 const ProfileAvailability = ({
   fromAddAvailability,
@@ -75,10 +76,33 @@ const ProfileAvailability = ({
   };
 
   const saveAvailableTime = (timeDuration: string) => {
-    console.log(JSON.stringify(days));
-    console.log(timeDuration);
-    saveAvailabileTime(timeDuration);
-    setSelectTimeVisible(false);
+    const timeFrom = `${timeDuration.split('-')[0].trim()}:00`;
+    const timeTo = `${timeDuration.split('-')[1].trim()}:00`;
+    if (timeFrom === timeTo) {
+      alertBox({
+        title: Labels.availability.Alert_Select_Valid_Time_Title,
+        message: Labels.availability.Alert_Select_Valid_Time,
+      });
+    } else {
+      let duplicate = false;
+      days.map(item => {
+        item.availableTimes.map(i => {
+          i.time_from;
+          if (i.time_from === timeFrom || i.time_to === timeTo) {
+            duplicate = true;
+            alertBox({
+              title: Labels.availability.Alert_Select_Another_Time_Title,
+              message: Labels.availability.Alert_Select_Another_Time,
+            });
+          }
+        });
+      });
+
+      if (!duplicate) {
+        saveAvailabileTime(timeDuration);
+        setSelectTimeVisible(false);
+      }
+    }
   };
 
   const handleAvailability = (availableDay: string) => {

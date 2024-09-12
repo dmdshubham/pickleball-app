@@ -87,3 +87,8 @@ export interface AvailabilityProps {
   fromAddAvailability?: boolean;
   handleClose?: () => void;
 }
+
+export interface AlertBoxProps {
+  title: string;
+  message: string;
+}

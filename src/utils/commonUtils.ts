@@ -5,10 +5,11 @@ import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
-import { Court } from '../types/common';
+import { AlertBoxProps, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { isEmailValid } from './authUtils';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
+import { Alert } from 'react-native';
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -178,4 +179,8 @@ export const checkValidField = ({
     default:
       updateUserDetails();
   }
+};
+
+export const alertBox = ({ title, message }: AlertBoxProps) => {
+  return Alert.alert(title, message, [{ text: 'Ok' }]);
 };
