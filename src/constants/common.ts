@@ -373,6 +373,8 @@ export enum StepsUI {
 export const YourHandle = 'yourhandle'; // Temporary handle
 
 export enum SliceNames {
+  authRoles = 'authRoles',
+  authStack ='authStack',
   auth = 'auth',
   courts = 'courts',
   favCourt = 'favCourt',

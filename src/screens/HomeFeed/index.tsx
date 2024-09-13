@@ -22,6 +22,7 @@ import { AuthStatus } from '@enums/ENUM';
 import { removeUserToken } from '@redux/reducers/authStackSlice';
 import { persistor } from '@redux/store';
 import { removeAuthData } from '@redux/reducers/authSlice';
+import { unAuthUser } from '@redux/reducers/authRoles';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -53,6 +54,7 @@ const HomeFeed = () => {
       });
     } else if (label === AuthStatus.LOGOUT) {
       dispatch(removeUserToken());
+      dispatch(unAuthUser());
       dispatch(removeAuthData());
       persistor.purge();
     } else {
