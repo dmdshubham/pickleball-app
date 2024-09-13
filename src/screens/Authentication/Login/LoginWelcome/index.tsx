@@ -27,8 +27,11 @@ import {
 } from '../../../../assets/images';
 import { styles } from './styles';
 import { navigate } from '@utils/navUtils';
+import { useDispatch } from 'react-redux';
+import { guestUser } from '@redux/reducers/authRoles';
 
 const LoginWelcome = () => {
+  const dispatch = useDispatch();
   const signUp = () => {
     navigate(SIGNUP_EMAIL);
   };
@@ -36,7 +39,7 @@ const LoginWelcome = () => {
     navigate(LOGIN_IN);
   };
   const explorePickleball = () => {
-    navigate(BOTTOM_TAB);
+    dispatch(guestUser());
   };
   const openPickleball = () => openPickleballWebsite();
 

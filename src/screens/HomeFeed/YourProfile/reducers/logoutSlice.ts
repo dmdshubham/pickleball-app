@@ -1,12 +1,12 @@
 import { logoutAPI } from '@apis/Services/authApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { removeToken } from '@utils/storageUtils';
 
 export const logoutUser = createAsyncThunk(
   `${SliceNames.logout}/logoutUser`,
   async () => {
-    const response = await logoutAPI();
-    return response;
+    await removeToken();
   },
 );
 

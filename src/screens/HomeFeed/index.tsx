@@ -18,12 +18,13 @@ import { useNavigation } from '@react-navigation/native';
 import MyAccount from './MyAccount';
 import YourProfile from './YourProfile';
 import { navigate } from '@utils/navUtils';
-import { storeData } from '@utils/authUtils';
-import { Keys } from '@constants/common';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { AuthStatus } from '@enums/ENUM';
-import { useLogout } from './YourProfile/hooks/useLogout';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { removeUserToken } from '@redux/reducers/authStackSlice';
+import { persistor } from '@redux/store';
+import { removeAuthData } from '@redux/reducers/authSlice';
+import { unAuthUser } from '@redux/reducers/authRoles';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -33,12 +34,12 @@ const HomeFeed = () => {
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
-  const { logout } = useLogout();
   const { getUserDetailAPI } = useGetUserDetails();
 
   useEffect(() => {
     getUserDetailAPI();
   }, []);
+  const dispatch = useDispatch();
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
@@ -52,16 +53,17 @@ const HomeFeed = () => {
     setShowMyAccount(false);
   };
 
-  const handleItemClick = (label: string) => {
+  const handleItemClick = async (label: string) => {
     if (label === Labels.myAccount.changePassword) {
       navigate(AUTH, {
         screen: SIGNUP_PASSWORD,
         params: { email: userData?.email, changePassword: true },
       });
     } else if (label === AuthStatus.LOGOUT) {
-      storeData(Keys.TOKEN, '');
-      logout();
-      navigate(LOGIN_WELCOME);
+      dispatch(removeUserToken());
+      dispatch(unAuthUser());
+      dispatch(removeAuthData());
+      persistor.purge();
     } else {
       setShowYourProfile(true);
       setShowMyAccount(true);

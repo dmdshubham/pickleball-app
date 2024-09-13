@@ -17,8 +17,12 @@ import deleteAvailableTimeSlice from '@screens/ProfileAvailability/reducers/dele
 import logoutSlice from '@screens/HomeFeed/YourProfile/reducers/logoutSlice';
 import changePasswordSlice from './changePasswordSlice';
 import getGameInfoSlice from './getGameInfoSlice';
+import authStackSlice from './authStackSlice';
+import authRolesSlice from './authRoles';
 
 const rootReducer = combineReducers({
+  authRoles: authRolesSlice,
+  authStack: authStackSlice,
   courts: courtsSlice,
   login: authSlice,
   signup: signupSlice,

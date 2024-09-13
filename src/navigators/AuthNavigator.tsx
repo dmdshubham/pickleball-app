@@ -3,17 +3,8 @@ import { createStackNavigator } from '@react-navigation/stack';
 import * as screens from '../constants/screens';
 import Login from '../screens/Authentication/Login/LoginEmail';
 import LoginWithPassword from '../screens/Authentication/Login/LoginWithPassword';
-import LoginSuccess from '../screens/Authentication/Login/LoginSuccess';
 import LoginWelcome from '../screens/Authentication/Login/LoginWelcome';
-import ProfileGameInfo from '../screens/ProfileGameInfo';
-import ProfileSetLocation from '../screens/ProfileSetLocation';
-import ProfileFavCourts from '../screens/ProfileFavCourts';
 import AppNavigator from './AppNavigator';
-
-import FinalSuccess from '@screens/FinalSuccess';
-import ProfileRatingNavigator from './ProfileRatingNavigator';
-import ProfileAvailability from '@screens/ProfileAvailability';
-import PersonalInfo from '@screens/PersonalInfo';
 import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
@@ -44,32 +35,7 @@ const AuthNavigator = () => {
         name={screens.LOGIN_WITH_PASSWORD}
         component={LoginWithPassword}
       />
-      <AuthStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
       <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} />
-      <AuthStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} />
-      <AuthStack.Screen
-        name={screens.PROFILE_GAME_INFO}
-        component={ProfileGameInfo}
-      />
-      <AuthStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
-      <AuthStack.Screen
-        name={screens.PROFILE_SET_LOCATION}
-        component={ProfileSetLocation}
-      />
-      <AuthStack.Screen
-        name={screens.PROFILE_FAV_COURTS}
-        component={ProfileFavCourts}
-      />
-      <AuthStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
-
-      <AuthStack.Screen
-        name={screens.PROFILE_AVAILABILITY}
-        component={ProfileAvailability}
-      />
-      <AuthStack.Screen
-        name={screens.PROFILE_RATING_NAVIGATION}
-        component={ProfileRatingNavigator}
-      />
     </AuthStack.Navigator>
   );
 };
