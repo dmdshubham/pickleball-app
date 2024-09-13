@@ -4,6 +4,15 @@ import TabNavigator from '../navigators/TabNavigator';
 import * as screens from '../constants/screens';
 import SetStatusNavigator from './SetStatusNavigator';
 import AddCourtNavigator from './AddCourtNavigator';
+import ProfileSetLocation from '@screens/ProfileSetLocation';
+import ProfileFavCourts from '@screens/ProfileFavCourts';
+import FinalSuccess from '@screens/FinalSuccess';
+import ProfileRatingNavigator from './ProfileRatingNavigator';
+import ProfileAvailability from '@screens/ProfileAvailability';
+import LoginSuccess from '@screens/Authentication/Login/LoginSuccess';
+import LoginWelcome from '@screens/Authentication/Login/LoginWelcome';
+import PersonalInfo from '@screens/PersonalInfo';
+import ProfileGameInfo from '@screens/ProfileGameInfo';
 
 const AppStack = createStackNavigator();
 
@@ -19,6 +28,31 @@ const AppNavigator = () => {
         name={screens.ADD_COURT_NAVIGATOR}
         component={AddCourtNavigator}
       />
+      <AppStack.Screen
+        name={screens.PROFILE_SET_LOCATION}
+        component={ProfileSetLocation}
+      />
+      <AppStack.Screen
+        name={screens.PROFILE_FAV_COURTS}
+        component={ProfileFavCourts}
+      />
+      <AppStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
+
+      <AppStack.Screen
+        name={screens.PROFILE_AVAILABILITY}
+        component={ProfileAvailability}
+      />
+      <AppStack.Screen
+        name={screens.PROFILE_RATING_NAVIGATION}
+        component={ProfileRatingNavigator}
+      />
+      <AppStack.Screen name={screens.LOGIN_SUCCESS} component={LoginSuccess} />
+      <AppStack.Screen name={screens.PERSONAL_INFO} component={PersonalInfo} />
+      <AppStack.Screen
+        name={screens.PROFILE_GAME_INFO}
+        component={ProfileGameInfo}
+      />
+      <AppStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
     </AppStack.Navigator>
   );
 };

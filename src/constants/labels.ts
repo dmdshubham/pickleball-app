@@ -320,6 +320,7 @@ export const Labels = {
       'Please add your student email address to be added to your University’s Pickleball group.',
     updateYourProfile: 'Update your profile here.',
     logout: 'Logout',
+    login: 'Login',
     changePassword: 'Change Password',
   },
   addCourt: {
