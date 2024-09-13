@@ -28,7 +28,7 @@ import Tournaments_near from './tournaments_near';
 import Location_marker from './location-marker';
 import PlayButton from './play-button';
 import Pink_heart from './pink_heart';
-import Singles_bat from './singles_bat';
+import SinglesBat from './SinglesBat';
 import FavouriteSelected from './favouriteSelected';
 import FavouriteUnselected from './favouriteUnselected';
 import Search from './search';
@@ -61,6 +61,7 @@ import CalendarYellow from './calendarYellow';
 import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
+import FilterImg from './filter';
 
 export {
   ProfileEdit,
@@ -91,7 +92,7 @@ export {
   Location_marker,
   PlayButton,
   Pink_heart,
-  Singles_bat,
+  SinglesBat,
   FavouriteSelected,
   FavouriteUnselected,
   Search,
@@ -124,6 +125,7 @@ export {
   UserYellow,
   DoublesBat,
   PracticeNet,
+  FilterImg,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

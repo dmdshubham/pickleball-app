@@ -5,6 +5,7 @@
  */
 
 import { Dimensions } from 'react-native';
+import { Labels } from './labels';
 
 export enum Color {
   arcticLime = '#D9F518',
@@ -401,3 +402,36 @@ export enum GameType {
   practice = 'Practice',
   drills = 'Drills',
 }
+
+export const SkillLevelRange = [
+  {
+    label: Labels.ratings.Novice,
+    range: RatingRange.noive,
+    note: Labels.ratings.Novice_Note,
+    isSelect: false,
+  },
+  {
+    label: Labels.ratings.Intermediate,
+    range: RatingRange.intermediate,
+    note: Labels.ratings.Intermediate_Note,
+    isSelect: false,
+  },
+  {
+    label: Labels.ratings.Advanced,
+    range: RatingRange.advanced,
+    note: Labels.ratings.Advanced_Note,
+    isSelect: false,
+  },
+  {
+    label: Labels.ratings.Expert,
+    range: RatingRange.expert,
+    note: Labels.ratings.Expert_Note,
+    isSelect: false,
+  },
+  {
+    label: Labels.ratings.Pro,
+    range: RatingRange.pro,
+    note: Labels.ratings.Pro_Note,
+    isSelect: false,
+  },
+];

@@ -1,13 +1,20 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, } from '../../../constants/common';
+import { Spacing, Color, Dimension, FlexDirection, Alignment, } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
-    paddingVertical: Spacing.large3,
+    paddingTop: Spacing.large3,
     backgroundColor:Color.black,
+    flex: Dimension.xxxxSmall2,
   },
-  gamesNearByTitleStyle:{
-    marginVertical: Spacing.large3
+  listView: {
+    paddingHorizontal: Spacing.large3,
+  },
+  hrFlex: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginBottom: Spacing.large3,
+    justifyContent: Alignment.space_between,
   },
   flatlistStyle: {
     gap: Spacing.medium4,

@@ -208,11 +208,15 @@ export const Labels = {
     NoFriends: 'No friends have created any games near you.',
     People: 'people',
     WantToPlay: ' want to play pickleball',
+    CourtsNearBy: '6 courts nearby',
   },
   gameScreen: {
     Game: 'Game',
     openPlay: 'Open play',
     kiloMeter: 'km',
+    filterSkillLevel: 'Skill Level',
+    filterSkillDesc: 'Select multiple skill levels or enter a specific range.',
+    customLevelFilter: 'Custom',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -331,6 +335,10 @@ export const Labels = {
     Default_View_Subheading:
       'Tap and hold to place a marker or search for an address.',
     New_Court_Pic: 'Your new court picture',
+  },
+  exploreCourtScreen: {
+    Filters: 'Filters',
+    ClearFilters: 'Clear filters'
   },
 };
 
