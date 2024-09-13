@@ -23,7 +23,6 @@ const RootNavigator = () => {
   const { connect } = useConnection();
   // TODO: connect to sendbird User and fetch the data from API
   useEffect(() => {
-    console.log(role, 'roles');
     const connectSendbird = () => {
       connect(`${Config.USER_ID}`, {
         nickname: `${Config.NICK_NAME}`,
