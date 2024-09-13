@@ -37,14 +37,14 @@ const RootNavigator = () => {
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {
-    case AuthRoles.UNAUTH_USER:
-      return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
-    case AuthRoles.GUEST_USER:
-      return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
-    case AuthRoles.LOGGEDIN_USER:
-      return <RootStack.Screen name={APP} component={AppNavigator} />;
-    default:
-      return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
+      case AuthRoles.UNAUTH_USER:
+        return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
+      case AuthRoles.GUEST_USER:
+        return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
+      case AuthRoles.LOGGEDIN_USER:
+        return <RootStack.Screen name={APP} component={AppNavigator} />;
+      default:
+        return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
     }
   };
 
