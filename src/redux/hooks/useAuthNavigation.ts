@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
-import { BOTTOM_TAB } from '@constants/screens';
-import { Keys } from '@constants/common';
-import { storeData } from '@utils/authUtils';
 import { useDispatch } from 'react-redux';
 import { getUserDetail } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
-import { navigate } from '@utils/navUtils';
+import { setToken } from '@utils/storageUtils';
+import { setUserToken } from '@redux/reducers/authStackSlice';
+import { authUser } from '@redux/reducers/authRoles';
 
 export const useAuthNavigation = (authData: any) => {
   const dispatch = useDispatch();
@@ -12,9 +11,10 @@ export const useAuthNavigation = (authData: any) => {
   useEffect(() => {
     const handleAuthData = async () => {
       if (authData?.token) {
-        await storeData(Keys.TOKEN, authData.token);
+        await setToken(authData.token);
+        dispatch(authUser());
+        dispatch(setUserToken(authData.token));
         dispatch(getUserDetail());
-        navigate(BOTTOM_TAB);
       }
     };
     handleAuthData();

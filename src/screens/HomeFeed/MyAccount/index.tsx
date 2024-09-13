@@ -50,9 +50,10 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
         style={[globalStyles.primaryText, styles.marginBottom56]}
       />
       <FlatList
+        
         data={menuList}
         renderItem={({ item }) => MenuList(item, handleItemClick)}
-        keyExtractor={({ index }: { index: string }) => index}
+        keyExtractor={(item)=>item.label}
       />
     </View>
   );

@@ -75,6 +75,12 @@ export enum GameInfoType {
   OTHER = 'Other',
 }
 
+export enum AuthRoles {
+  GUEST_USER ='GuestUser',
+  LOGGEDIN_USER = 'LoggedInUser',
+  UNAUTH_USER = 'UnAuthUser'
+}
+
 export enum AuthStatus {
   LOGOUT = 'Logout'
 }
