@@ -36,9 +36,10 @@ import ProgressView from '@components/ProgressView';
 import RightChevron from '@assets/images/rightChevron';
 import { Color, Spacing, Steps } from '@constants/common';
 import { DefaultUserImg } from '@assets/images';
-import { removeToken } from '@utils/storageUtils';
+import { getToken, removeToken } from '@utils/storageUtils';
 import { getUserRole, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
+import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -87,6 +88,7 @@ const HomeFeed = () => {
         });
         break;
       case login:
+        dispatch(clearUserState());
         removeToken();
         dispatch(removeUserToken());
         dispatch(unAuthUser());
@@ -94,6 +96,7 @@ const HomeFeed = () => {
         persistor.purge();
         break;
       case logout:
+        dispatch(clearUserState());
         removeToken();
         dispatch(removeUserToken());
         dispatch(unAuthUser());
@@ -146,7 +149,7 @@ const HomeFeed = () => {
       default:
     }
   };
-
+ 
   return (
     <View style={styles.container}>
       {!showMyAccount ? (
@@ -158,7 +161,7 @@ const HomeFeed = () => {
             navigateToMyAccount={navigateToMyAccount}
             imageUrl={userData?.profile_image}
           />
-          {getUserRole(role) == AuthRoles.LOGGEDIN_USER ? userData?.profile_step !== Steps.Step7 ? (
+          {getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData && userData?.profile_step !== Steps.Step7 ? (
             <Card cardStyle={styles.cardView}>
               <View style={styles.stepCountView}>
                 <View>
@@ -223,3 +226,4 @@ const HomeFeed = () => {
 };
 
 export default HomeFeed;
+
