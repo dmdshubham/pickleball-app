@@ -393,6 +393,7 @@ export enum SliceNames {
   deleteAvailableTime = 'deleteAvailableTime',
   changePassword = 'changePassword',
   logout = 'logout',
+  getGameInfo = 'getGameInfo',
 }
 
 export enum GameType {

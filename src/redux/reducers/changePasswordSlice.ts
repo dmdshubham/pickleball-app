@@ -22,6 +22,11 @@ const changePasswordSlice = createSlice({
     setData: (state, action) => {
       state.changePasswordData = action.payload;
     },
+
+    resetData: state => {
+      state.changePasswordData = null;
+      state.error = null;
+    },
   },
   extraReducers: builder => {
     builder
@@ -39,5 +44,6 @@ const changePasswordSlice = createSlice({
       });
   },
 });
+export const { resetData } = changePasswordSlice.actions;
 
 export default changePasswordSlice.reducer;
