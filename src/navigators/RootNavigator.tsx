@@ -66,9 +66,7 @@ const RootNavigator = () => {
   return (
     <NavigationContainer ref={navigationRef}>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
-        {isVerifyEmail
-          ? renderScreensBasedOnRole(AuthRoles.GUEST_USER)
-          : renderScreensBasedOnRole(role)}
+        {renderScreensBasedOnRole(role)}
       </RootStack.Navigator>
     </NavigationContainer>
   );
