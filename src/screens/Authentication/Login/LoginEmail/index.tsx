@@ -19,19 +19,22 @@ import { useValidEmail } from '@redux/hooks/useValidEmail';
 import { LOGIN_WITH_PASSWORD } from '@constants/screens';
 import { InputFieldError } from '@constants/labels';
 import { navigate } from '@utils/navUtils';
+import { useDispatch } from 'react-redux';
 
 const Login = () => {
   const [emailVal, setEmail] = useState('');
   const [error, setError] = useState<unknown | string>(null);
 
-  const { emailLookUp, loading, data } = useValidEmail();
+  const { emailLookUp, loading, data, clearData } = useValidEmail();
 
+  const dispatch = useDispatch();
   useEffect(() => {
     if (data?.found === true) {
       navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
     } else if (data?.found === false) {
       setError(InputFieldError.EMAIL_NOT_EXIST);
     }
+    dispatch(clearData);
   }, [data]);
 
   const loginWithLink = () => {
