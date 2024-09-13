@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
-import { Singles_bat, DoublesBat, PracticeNet } from '@assets/images';
+import { SinglesBat, DoublesBat, PracticeNet } from '@assets/images';
 import {
   Color,
   Fonts,
@@ -18,15 +18,15 @@ const GameCardHeader = ({ item }: GameCardProps) => {
   const getGameIcon = (gameType: string) => {
     switch (gameType) {
       case GameType.singles:
-        return <Singles_bat />
+        return <SinglesBat />
       case GameType.doubles:
         return <DoublesBat />
       case GameType.practice:
         return <PracticeNet />
       case GameType.drills:
-        return <Singles_bat />
+        return <SinglesBat />
       default:
-        return <Singles_bat />
+        return <SinglesBat />
     }
   }
 
