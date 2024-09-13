@@ -1,11 +1,9 @@
 import axios, { AxiosInstance, AxiosResponse, AxiosError } from 'axios';
 import NetInfo from '@react-native-community/netinfo'; // For React Native
 import { Alert } from 'react-native';
-import { handleError } from '../Utils/utils';
 import Config from 'react-native-config';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { retrieveData } from '@utils/authUtils';
-import { Keys } from '@constants/common';
+import { getToken } from '@utils/storageUtils';
 
 const client: AxiosInstance = axios.create({
   baseURL: `${Config.BASE_URL}`,
@@ -23,7 +21,7 @@ client.interceptors.request.use(
       Alert.alert(API_ERROR_RESPONSE.NO_INTERNET);
       return Promise.reject(API_ERROR_RESPONSE.NO_INTERNET);
     }
-    const token = await retrieveData(Keys.TOKEN);
+    const token = await getToken();
     if (token) {
       config.headers.token = token;
     }
