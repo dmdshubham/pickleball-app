@@ -9,24 +9,10 @@ import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
 import SignupAccountExist from '@screens/Authentication/Signup/SignupAccountExist';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const AuthStack = createStackNavigator();
 
 const AuthNavigator = () => {
-  const [savedStatus, setSavedStatus] = React.useState('');
-  const checkVerification = async () => {
-    let testData = await AsyncStorage.getItem('verificationScreen');
-    if(testData) {
-      setSavedStatus(testData);
-    } else {
-      setSavedStatus('');
-    }
-  };
-  checkVerification();
-
-  console.log('here->', savedStatus);
-
   return (
     <AuthStack.Navigator
       initialRouteName={screens.LOGIN_WELCOME}

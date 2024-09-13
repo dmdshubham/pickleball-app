@@ -13,10 +13,10 @@ import Config from 'react-native-config';
 import branch from 'react-native-branch';
 import { navigate } from './src/utils/navUtils';
 import { PersistGate } from 'redux-persist/integration/react';
+import { storeData, retrieveData } from './src/utils/authUtils';
 
 const App = () => {
   useEffect(() => {
-    defaultCheckVerification();
     firebase.initializeApp(firebaseConfig);
 
     // Subscribe to Branch deep link events
@@ -38,6 +38,7 @@ const App = () => {
           const tokennumber = params['+non_branch_link']
             .toString()
             .replace('pickleballgo://emailverification/', '');
+
           if (tokennumber) {
             verifyTokenNumber(tokennumber);
           }
@@ -52,40 +53,23 @@ const App = () => {
     };
   }, []);
 
-  const defaultCheckVerification = async () => {
-    const savedVerification = await AsyncStorage.setItem(
-      'verificationScreen',
-      'false',
-    );
-    const checkVerification = await AsyncStorage.getItem('verificationScreen');
-    console.log('savedVerification', checkVerification);
-  };
-
   const verifyTokenNumber = async tokennumber => {
     try {
       const response = await fetch(
-        `https://dev.pickleball.net/emailverification/${tokennumber}`,
+        `https://dev-api.pbgo.io/v1/users/sso/validate-email/${tokennumber}`,
       );
       const result = await response.json();
+      console.log('Result ->', result);
       if (result.success) {
-        const savedVerification = await AsyncStorage.setItem(
-          'verificationScreen',
-          'true',
-        );
-        // navigate('VerificationSuccessScreen');
+        await storeData('verificationScreen', 'true');
+        console.log(await retrieveData('verificationScreen'));
       } else {
-        const savedVerification = await AsyncStorage.setItem(
-          'verificationScreen',
-          'false',
-        );
-        // navigate('VerificationErrorScreen');
+        await storeData('verificationScreen', 'false');
+        console.log(await retrieveData('verificationScreen'));
       }
     } catch (error) {
-      const savedVerification = await AsyncStorage.setItem(
-        'verificationScreen',
-        'false',
-      );
-      console.log('savedVerification', savedVerification);
+      await storeData('verificationScreen', 'false');
+      console.log(await retrieveData('verificationScreen'));
     }
   };
 

@@ -11,15 +11,29 @@ import { useSelector } from 'react-redux';
 import { AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import GuestNavigator from './GuestNavigator';
+import { retrieveData } from '@utils/authUtils';
 const RootStack = createStackNavigator();
 
 const RootNavigator = () => {
   const [user, setUser] = useState(null);
+  const [isVerifyEmail, setIsVerifyEmail] = useState(false);
   const state = useSelector((state: RootState) => state);
   const { role } = state.reducer.authRoles;
   const { connect } = useConnection();
   // TODO: connect to sendbird User and fetch the data from API
+
+  const emailCheck = async () => {
+    const verificationScreen = await retrieveData('verificationScreen');
+    if (verificationScreen && verificationScreen === 'true') {
+      setIsVerifyEmail(true);
+    } else {
+      setIsVerifyEmail(false);
+    }
+    console.log('isVerifyEmail', isVerifyEmail, role);
+  };
+
   useEffect(() => {
+    emailCheck();
     const connectSendbird = () => {
       connect(`${Config.USER_ID}`, {
         nickname: `${Config.NICK_NAME}`,
@@ -33,6 +47,7 @@ const RootNavigator = () => {
         });
     };
     connectSendbird();
+    console.log('isVerifyEmail', isVerifyEmail);
   }, []);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
@@ -51,7 +66,9 @@ const RootNavigator = () => {
   return (
     <NavigationContainer ref={navigationRef}>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
-        {renderScreensBasedOnRole(role)}
+        {isVerifyEmail
+          ? renderScreensBasedOnRole(AuthRoles.GUEST_USER)
+          : renderScreensBasedOnRole(role)}
       </RootStack.Navigator>
     </NavigationContainer>
   );
