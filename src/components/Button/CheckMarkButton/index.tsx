@@ -2,7 +2,13 @@ import React, { useState, useRef } from 'react';
 import { View, TouchableOpacity, Pressable } from 'react-native';
 import { faQuestion } from '@fortawesome/pro-regular-svg-icons';
 import Icon from '../../Icon';
-import { Color, FontSizes, Fonts, IconSize } from '../../../constants/common';
+import {
+  Alignment,
+  Color,
+  FontSizes,
+  Fonts,
+  IconSize,
+} from '../../../constants/common';
 import Text from '../../Text';
 import { styles } from './styles';
 import Tooltip from 'react-native-walkthrough-tooltip';
@@ -103,7 +109,11 @@ const CheckMarkButton = ({
                 : otherArray.includes(buttonName)) && styles.buttonSelected,
       ]}
       onPress={handlePress}>
-      <View style={styles.textWithIcon}>
+      <View
+        style={[
+          styles.textWithIcon,
+          !showInfo ? { justifyContent: Alignment.center } : null,
+        ]}>
         <Text
           content={buttonName}
           fontFamily={Fonts.workSansMedium}
@@ -122,8 +132,7 @@ const CheckMarkButton = ({
             placement={Labels.onboarding.TOP}
             contentStyle={styles.tooltipContent}
             arrowStyle={styles.tooltipArrow}
-            onClose={handleTooltipClose}
-          >
+            onClose={handleTooltipClose}>
             <TouchableOpacity
               ref={questionIconRef}
               style={[

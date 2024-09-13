@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { gameInfo } from '@redux/reducers/gameInfoSlice';
+import { gameInfo, resetGameInfoData } from '@redux/reducers/gameInfoSlice';
 import { GameInfoEndpointParams } from '@apis/Types';
 import { useEffect } from 'react';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
@@ -19,6 +19,7 @@ export const useGameInfo = () => {
         profile_step: Steps.Step4,
       };
       updateUserDetailAPI(params);
+      dispatch(resetGameInfoData());
     }
   }, [gameInfoData]);
 

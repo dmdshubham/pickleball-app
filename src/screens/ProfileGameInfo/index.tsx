@@ -39,6 +39,20 @@ const ProfileGameInfo = () => {
   }, []);
 
   useEffect(() => {
+    if (getGameInfoData) {
+      if (getGameInfoData?.Other) {
+        setOtherArray(getGameInfoData?.Other);
+      }
+      if (getGameInfoData?.Doubles) {
+        setDoublesArray(getGameInfoData.Doubles);
+      }
+      if (getGameInfoData?.Singles) {
+        setSinglesArray(getGameInfoData.Singles);
+      }
+    }
+  }, [getGameInfoData]);
+
+  useEffect(() => {
     if (gameInfoData === Status.SUCCESS) {
       if (
         userRatings &&

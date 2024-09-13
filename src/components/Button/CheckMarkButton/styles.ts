@@ -1,5 +1,14 @@
-import { Alignment, BorderRadius, BorderWidth, Color, Dimension, 
-  FlexDirection, Percentages, Position, Spacing } from '@constants/common';
+import {
+  Alignment,
+  BorderRadius,
+  BorderWidth,
+  Color,
+  Dimension,
+  FlexDirection,
+  Percentages,
+  Position,
+  Spacing,
+} from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -22,7 +31,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     width: Percentages.hundred,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   queIconContainer: {
     backgroundColor: Color.arcticLime,
@@ -62,5 +71,5 @@ export const styles = StyleSheet.create({
     borderTopColor: Color.white,
     borderLeftColor: Color.transparent,
     borderRightColor: Color.transparent,
-  }
+  },
 });
