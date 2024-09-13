@@ -10,7 +10,7 @@ import {
 } from '../../assets/images';
 import { MapType, Themes } from '@enums/ENUM';
 import { Court, CustomMapProps } from '../../types/common';
-import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
+import { BorderWidth, Color, Fonts, FontSizes, Percentages } from '@constants/common';
 import { styles } from './styles';
 import { View } from 'react-native';
 import Text from '@components/Text';
@@ -28,6 +28,7 @@ const CustomMap = ({
   courts,
   showBottomSheet,
   favCourtIds,
+  isFullScreenMap = false,
   ...rest
 }: CustomMapProps) => {
   const [region, setRegion] = useState({
@@ -65,7 +66,7 @@ const CustomMap = ({
   };
 
   return (
-    <View style={styles.container}>
+    <View style={{ height : isFullScreenMap ? Percentages.hundred :  Percentages.percent80 }}>
       <MapView
         {...rest}
         style={styles.mapView}

@@ -13,3 +13,7 @@ export interface SaveAvailabilityProps {
   time_from: string;
   time_to: string;
 }
+
+export interface DeleteAvailabilityProps {
+  id: string;
+}

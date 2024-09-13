@@ -1,19 +1,22 @@
 import { useEffect } from 'react';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
-import { LOGIN_SUCCESS } from '@constants/screens';
-import { RootStackParamList } from '@types/navigationTypes';
-import { Keys } from '@constants/common';
-import { storeData } from '@utils/authUtils';
-type NavigationProp = StackNavigationProp<RootStackParamList>;
+import { useDispatch } from 'react-redux';
+import { getUserDetail } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
+import { setToken } from '@utils/storageUtils';
+import { setUserToken } from '@redux/reducers/authStackSlice';
+import { authUser } from '@redux/reducers/authRoles';
 
 export const useAuthNavigation = (authData: any) => {
-  const navigation = useNavigation<NavigationProp>();
+  const dispatch = useDispatch();
 
   useEffect(() => {
-    if (authData?.token) {
-      storeData(Keys.TOKEN, authData.token);
-      navigation.navigate(LOGIN_SUCCESS);
-    }
-  }, [authData, navigation]);
+    const handleAuthData = async () => {
+      if (authData?.token) {
+        await setToken(authData.token);
+        dispatch(authUser());
+        dispatch(setUserToken(authData.token));
+        dispatch(getUserDetail());
+      }
+    };
+    handleAuthData();
+  }, [authData]);
 };

@@ -5,13 +5,16 @@ import { ToggleButtons } from "@enums/ENUM";
 import { styles } from './styles'
 
 interface ToggleButtonProps {
-    isListView: boolean
-    toggleView: () => void
+    isListView: boolean;
+    toggleView: () => void;
+    bottomPosition?: number
 }
 
-const ToggleButton = ({isListView, toggleView}: ToggleButtonProps) => {
+const ToggleButton = ({isListView, toggleView, bottomPosition = 120}: ToggleButtonProps) => {
   return (
-      <View style={styles.toggleButton}>
+      <View style={[styles.toggleButton, {
+        bottom : bottomPosition
+      }]}>
           <Button
             title={isListView ? ToggleButtons.VIEW_MAP : ToggleButtons.VIEW_LIST}
             onPress={toggleView}

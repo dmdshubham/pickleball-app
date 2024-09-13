@@ -63,6 +63,7 @@ export interface CustomMapProps {
   showBottomSheet?: boolean;
   marker?: object;
   favCourtIds?: Array<string>;
+  isFullScreenMap: boolean
 }
 
 export interface DropDownListProps {
@@ -86,4 +87,9 @@ export interface RenderSelectTimeProps {
 export interface AvailabilityProps {
   fromAddAvailability?: boolean;
   handleClose?: () => void;
+}
+
+export interface AlertBoxProps {
+  title: string;
+  message: string;
 }

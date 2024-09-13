@@ -5,10 +5,12 @@ import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
-import { Court } from '../types/common';
+import { AlertBoxProps, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { isEmailValid } from './authUtils';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
+import { Alert } from 'react-native';
+import { Color, GameType } from '@constants/common';
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -179,3 +181,24 @@ export const checkValidField = ({
       updateUserDetails();
   }
 };
+
+export const alertBox = ({ title, message }: AlertBoxProps) => {
+  return Alert.alert(title, message, [{ text: 'Ok' }]);
+};
+
+
+// returns the background color for game card header with respect to gameType 
+export const getGameBgColor = (gameType: string) => {
+  switch (gameType) {
+    case GameType.singles:
+      return Color.skyBlue
+    case GameType.doubles:
+      return Color.iris
+    case GameType.practice:
+      return Color.pink
+    case GameType.drills:
+      return Color.americanOrange
+    default:
+      return Color.skyBlue
+  }
+}

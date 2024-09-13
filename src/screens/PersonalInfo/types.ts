@@ -47,4 +47,5 @@ export interface UseHandleSignupProps {
   email: string;
   firstName: string;
   surName: string;
+  changePassword?: boolean;
 }

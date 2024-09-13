@@ -38,4 +38,5 @@ const getUserDetailsSlice = createSlice({
       });
   },
 });
+export const {clearUserState} = getUserDetailsSlice.actions;
 export default getUserDetailsSlice.reducer;

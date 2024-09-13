@@ -810,6 +810,7 @@
 				DEVELOPMENT_TEAM = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = pbgo_app/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PickleballGo;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -840,6 +841,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = A7FZ282VS8;
 				INFOPLIST_FILE = "pbgo_app/Info.plist                                                                                                                         $(SRCROOT)/GoogleService-Info-Prod.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = PickleballGo;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -871,6 +873,7 @@
 				DEVELOPMENT_TEAM = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Dev-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "PickleballGo Dev";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -902,6 +905,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = A7FZ282VS8;
 				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Dev-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "PickleballGo Dev";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -933,6 +937,7 @@
 				DEVELOPMENT_TEAM = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Stage-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "PickleballGo Stage";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -964,6 +969,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = A7FZ282VS8;
 				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Stage-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "PickleballGo Stage";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

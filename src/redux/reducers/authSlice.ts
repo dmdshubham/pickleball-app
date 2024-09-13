@@ -23,6 +23,9 @@ const authSlice = createSlice({
     setAuthData: (state, action) => {
       state.authData = action.payload;
     },
+    removeAuthData: (state) =>{
+      state.authData = null;
+    }
   },
   extraReducers: builder => {
     builder
@@ -40,5 +43,5 @@ const authSlice = createSlice({
       });
   },
 });
-
+export const { setAuthData, removeAuthData } = authSlice.actions;
 export default authSlice.reducer;

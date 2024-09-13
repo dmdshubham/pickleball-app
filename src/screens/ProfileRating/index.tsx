@@ -6,7 +6,6 @@ import { Labels } from '../../constants/labels';
 import OnboardingFooter from '../../components/Footer/Onboarding';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
-import TextWrapper from '@components/TextWrapper';
 import { ButtonRole, Color, Steps } from '@constants/common';
 import Dupr from '@assets/images/dupr';
 import Button from '@components/Button';

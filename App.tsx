@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import RootNavigator from './src/navigators/RootNavigator';
 import { Provider } from 'react-redux';
-import store from './src/redux/store';
+import store, { persistor } from './src/redux/store';
 import { SendbirdUIKitContainer } from '@sendbird/uikit-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { platformServices } from './src/services';
@@ -12,6 +12,7 @@ import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import Config from 'react-native-config';
 import branch from 'react-native-branch';
 import { navigate } from './src/utils/navUtils';
+import { PersistGate } from 'redux-persist/integration/react';
 
 const App = () => {
   useEffect(() => {
@@ -96,7 +97,9 @@ const App = () => {
       styles={{ theme: DarkUIKitTheme }}>
       <SafeAreaProvider>
         <Provider store={store}>
-          <RootNavigator />
+          <PersistGate loading={null} persistor={persistor}>
+            <RootNavigator />
+          </PersistGate>
         </Provider>
       </SafeAreaProvider>
     </SendbirdUIKitContainer>

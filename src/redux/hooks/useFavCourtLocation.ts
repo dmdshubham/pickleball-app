@@ -6,12 +6,15 @@ import {
 } from '@redux/reducers/favCourtLocationSlice';
 import { getFavCourtLocation } from '@redux/reducers/getFavCourtLocationSlice';
 import { getCourts } from '@redux/reducers/courtsSlice';
+import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import { Steps } from '@constants/common';
 
 export const useFavCourtLocation = () => {
   const dispatch = useDispatch();
   const { data, loading, error } = useSelector(
     state => state.reducer.favCourtLocation,
   );
+  const { updateUserDetailAPI } = useUpdateUserDetails();
 
   let { courts } = useSelector(state => state.reducer.courts);
   const favCourtData = useSelector(state => state.reducer.getFavCourtLocation);
@@ -30,6 +33,10 @@ export const useFavCourtLocation = () => {
   useEffect(() => {
     if (data?.favCourtUpdate) {
       getFavCourt();
+      const params = {
+        profile_step: Steps.Step6,
+      };
+      updateUserDetailAPI(params);
     }
   }, [data]);
 
