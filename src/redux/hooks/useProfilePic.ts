@@ -1,13 +1,27 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { UpdateProfileImageEndpointParams } from '@apis/Types';
-import { userProfilePic } from '@redux/reducers/profileSlice';
+import {
+  resetProfileImageData,
+  userProfilePic,
+} from '@redux/reducers/profileSlice';
+import { useEffect } from 'react';
+import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 
 export const useProfilePic = () => {
+  const { updateUserDetailAPI } = useUpdateUserDetails();
   const dispatch = useDispatch();
   const { loading, error, profilePicData } = useSelector(
     state => state.reducer.profileSlice,
-  );  
-
+  );
+  useEffect(() => {
+    if (profilePicData) {
+      const params = {
+        profile_step: 2,
+      };
+      updateUserDetailAPI(params);
+      dispatch(resetProfileImageData());
+    }
+  }, [profilePicData]);
   const updateProfilePic = (params: UpdateProfileImageEndpointParams) => {
     dispatch(userProfilePic(params));
   };

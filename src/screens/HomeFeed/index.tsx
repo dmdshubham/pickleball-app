@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import TabHeader from '@components/TabHeader';
 import { Labels } from '@constants/labels';
@@ -9,7 +9,6 @@ import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
   AUTH,
-  AUTH_NAVIGATION,
   LOGIN_WELCOME,
   SET_STATUS_NAVIGATOR,
   SIGNUP_PASSWORD,
@@ -24,6 +23,7 @@ import { Keys } from '@constants/common';
 import { useSelector } from 'react-redux';
 import { AuthStatus } from '@enums/ENUM';
 import { useLogout } from './YourProfile/hooks/useLogout';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -34,6 +34,11 @@ const HomeFeed = () => {
   const [showYourProfile, setShowYourProfile] = useState(false);
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { logout } = useLogout();
+  const { getUserDetailAPI } = useGetUserDetails();
+
+  useEffect(() => {
+    getUserDetailAPI();
+  }, []);
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);

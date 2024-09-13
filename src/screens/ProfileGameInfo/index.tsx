@@ -16,6 +16,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Status } from '@enums/ENUM';
 import { navigate } from '@utils/navUtils';
 import { useSelector } from 'react-redux';
+import { useGetGameInfo } from '@redux/hooks/useGetGameInfo';
 
 const ProfileGameInfo = () => {
   const navigation = useNavigation();
@@ -29,20 +30,27 @@ const ProfileGameInfo = () => {
   const { userRatings } = useSelector(
     state => state?.reducer?.getUserRatingsApi,
   );
-
+  const { getUserGameInfo, getGameInfoData } = useGetGameInfo();
   const handleQuestionPress = (buttonName: string) =>
     setActiveTooltip(prev => (prev === buttonName ? null : buttonName));
 
   useEffect(() => {
+    getUserGameInfo();
+  }, []);
+
+  useEffect(() => {
     if (gameInfoData === Status.SUCCESS) {
-      if (userRatings && userRatings.dupr_id && userRatings.dupr_id.length > 0) {
+      if (
+        userRatings &&
+        userRatings.dupr_id &&
+        userRatings.dupr_id.length > 0
+      ) {
         navigate(PROFILE_RATING_NAVIGATION, {
           screen: FINAL_RATINGS,
         });
       } else {
         navigate(PROFILE_RATING_NAVIGATION);
       }
-     
     }
   }, [gameInfoData]);
 

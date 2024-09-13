@@ -23,6 +23,9 @@ const profileSlice = createSlice({
     setProfileImageData: (state, action) => {
       state.profilePicData = action.payload;
     },
+    resetProfileImageData: state => {
+      state.profilePicData = null;
+    },
   },
   extraReducers: builder => {
     builder
@@ -40,5 +43,5 @@ const profileSlice = createSlice({
       });
   },
 });
-
+export const { resetProfileImageData } = profileSlice.actions;
 export default profileSlice.reducer;

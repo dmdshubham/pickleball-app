@@ -22,6 +22,9 @@ const saveAvailableTimeSlice = createSlice({
     setAvailableData: (state, action) => {
       state.data = action.payload;
     },
+    resetAvailableData: (state, action) => {
+      state.data = null;
+    },
   },
   extraReducers: builder => {
     builder
@@ -39,5 +42,6 @@ const saveAvailableTimeSlice = createSlice({
       });
   },
 });
+export const { resetAvailableData } = saveAvailableTimeSlice.actions;
 
 export default saveAvailableTimeSlice.reducer;

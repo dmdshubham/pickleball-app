@@ -16,6 +16,7 @@ import ratingsSlice from './ratingsSlice';
 import deleteAvailableTimeSlice from '@screens/ProfileAvailability/reducers/deleteAvailableTimeSlice';
 import logoutSlice from '@screens/HomeFeed/YourProfile/reducers/logoutSlice';
 import changePasswordSlice from './changePasswordSlice';
+import getGameInfoSlice from './getGameInfoSlice';
 
 const rootReducer = combineReducers({
   courts: courtsSlice,
@@ -35,6 +36,7 @@ const rootReducer = combineReducers({
   deleteAvailableTime: deleteAvailableTimeSlice,
   changePassword: changePasswordSlice,
   logoutSlice: logoutSlice,
+  getGameInfo: getGameInfoSlice,
 });
 
 export default rootReducer;
