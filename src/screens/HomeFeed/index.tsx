@@ -76,33 +76,35 @@ const HomeFeed = () => {
   };
 
   const handleItemClick = async (label: string) => {
-    
-    if (label === changePassword) {
-      navigate(SIGNUP_PASSWORD, { email: userData?.email, changePassword: true })
-    } else if (label === login) {
-      removeToken();
-
-      dispatch(removeUserToken());
-      dispatch(unAuthUser());
-      dispatch(removeAuthData());
-      persistor.purge();
-    } else if (label === logout) {
+    switch(label) {
+      case changePassword:
+        navigate(SIGNUP_PASSWORD, { email: userData?.email, changePassword: true });
+        break;
+      case login: 
       removeToken();
       dispatch(removeUserToken());
       dispatch(unAuthUser());
       dispatch(removeAuthData());
       persistor.purge();
-    }else if(label === yourProfile) {
+      break;
+      case logout: 
+      removeToken();
+      dispatch(removeUserToken());
+      dispatch(unAuthUser());
+      dispatch(removeAuthData());
+      persistor.purge();
+      break;
+      case yourProfile: 
       navigate(PERSONAL_INFO);
-
-    } else if (label === yourPickleballRating) {
-      navigate(PROFILE_RATING_NAVIGATION)
-    } else if(label === yourCourts ) {
-      navigate(PROFILE_SET_LOCATION);
-
-    } else if(label === yourAvailability) {
-      navigate(PROFILE_AVAILABILITY);
-
+      break;
+      case yourPickleballRating:
+        navigate(PROFILE_RATING_NAVIGATION)
+      break;
+      case yourCourts:
+        navigate(PROFILE_SET_LOCATION);
+        break;
+      case yourAvailability:
+        navigate(PROFILE_AVAILABILITY);
     }
   };
 
