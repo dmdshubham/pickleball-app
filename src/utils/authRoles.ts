@@ -1,4 +1,5 @@
 import { AuthRoles } from '@enums/ENUM';
+import { useSelector } from 'react-redux';
 
 type UserRole =
   | AuthRoles.GUEST_USER
@@ -18,3 +19,10 @@ export const getUserRole = (role: string): UserRole => {
     return null;
   }
 };
+
+export const useUserRole = () => {
+  const state = useSelector((state: RootState) => state);
+  const { role } = state.reducer.authRoles;
+  return role;
+};
+

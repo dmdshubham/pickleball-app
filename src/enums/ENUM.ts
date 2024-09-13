@@ -82,5 +82,6 @@ export enum AuthRoles {
 }
 
 export enum AuthStatus {
-  LOGOUT = 'Logout'
+  LOGOUT = 'Logout',
+  LOGIN = 'Login'
 }

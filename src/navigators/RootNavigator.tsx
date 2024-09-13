@@ -16,9 +16,6 @@ const RootStack = createStackNavigator();
 const RootNavigator = () => {
   const [user, setUser] = useState(null);
   const state = useSelector((state: RootState) => state);
-  const { isAuthenticated } = state.reducer.authStack
-    ? state.reducer.authStack
-    : null;
   const { role } = state.reducer.authRoles;
   const { connect } = useConnection();
   // TODO: connect to sendbird User and fetch the data from API
