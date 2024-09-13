@@ -14,6 +14,7 @@ import getAvailableTimeSlice from '@screens/ProfileAvailability/reducers/getAvai
 import saveAvailableTimeSlice from '@screens/ProfileAvailability/reducers/saveAvailableTimeSlice';
 import ratingsSlice from './ratingsSlice';
 import deleteAvailableTimeSlice from '@screens/ProfileAvailability/reducers/deleteAvailableTimeSlice';
+import newsSlice from './newsSlice';
 
 const rootReducer = combineReducers({
   courts: courtsSlice,
@@ -31,6 +32,7 @@ const rootReducer = combineReducers({
   getAvailableTime: getAvailableTimeSlice,
   getUserRatingsApi: ratingsSlice,
   deleteAvailableTime: deleteAvailableTimeSlice,
+  homeNews: newsSlice,
 });
 
 export default rootReducer;

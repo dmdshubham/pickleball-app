@@ -388,6 +388,7 @@ export enum SliceNames {
   userRatigns = 'userRatigns',
   getAvailableTime = 'getAvailableTime',
   deleteAvailableTime = 'deleteAvailableTime',
+  homeFeedNews = 'homeFeedNews',
 }
 
 export enum GameType {

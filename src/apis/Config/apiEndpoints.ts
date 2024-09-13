@@ -1,3 +1,5 @@
+const FEEDS_ENDPOINT = 'v1/feeds/data'
+
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
   EMAIL_LOOK_UP: 'v1/users/sso/user-email-lookup/',
@@ -11,6 +13,8 @@ const API_ENDPOINTS = {
   GOOGLE_API: 'https://maps.googleapis.com/maps/api/geocode/json?latlng',
   POST_RATINGS: 'v1/users/ratings',
   AVAILABILITY: 'v1/users/availability',
+  HOME_FEED_NEWS: `${FEEDS_ENDPOINT}/PBGO_Feeds`,
+  HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/PBGO_deals`
 };
 
 export default API_ENDPOINTS;

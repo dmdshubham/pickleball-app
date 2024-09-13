@@ -1,12 +1,18 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import { Image, ScrollView } from 'react-native';
 import { styles } from './styles';
 import NewsList from '../NewsList';
 import SinglesNews from '../SinglesNews';
 import { AD_DUMMY } from '@assets/images';
 import NewsVideoView from '../NewsVideoView';
+import { useHomeFeedNews } from '@redux/hooks/useHomeFeedNews';
 
 const NewsTab = () => {
+  const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
+  useEffect(()=>{
+    fetchHomeFeedNews()
+  }, [])
+
   return (
     <ScrollView style={styles.container}>
       <NewsList />
