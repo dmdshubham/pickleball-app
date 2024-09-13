@@ -1,5 +1,4 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect } from 'react';
 import { clearSignupState } from '../reducers/validEmailSlice';
 import { validateEmail } from '@redux/reducers/validEmailSlice';
 
@@ -12,12 +11,8 @@ export const useValidEmail = () => {
   const emailLookUp = (email: string) => {
     dispatch(validateEmail(email));
   };
-
-  useEffect(() => {
-    return () => {
-      dispatch(clearSignupState());
-    };
-  }, [dispatch]);
-
-  return { loading, error, emailLookUp, data };
+  const clearData = () => {
+    dispatch(clearSignupState());
+  };
+  return { loading, error, emailLookUp, data, clearData };
 };
