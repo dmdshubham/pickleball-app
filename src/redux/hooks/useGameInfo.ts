@@ -3,6 +3,7 @@ import { gameInfo } from '@redux/reducers/gameInfoSlice';
 import { GameInfoEndpointParams } from '@apis/Types';
 import { useEffect } from 'react';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import { Steps } from '@constants/common';
 
 export const useGameInfo = () => {
   const dispatch = useDispatch();
@@ -15,7 +16,7 @@ export const useGameInfo = () => {
   useEffect(() => {
     if (gameInfoData) {
       const params = {
-        profile_step: 4,
+        profile_step: Steps.Step4,
       };
       updateUserDetailAPI(params);
     }

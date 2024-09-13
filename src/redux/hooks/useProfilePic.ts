@@ -6,6 +6,7 @@ import {
 } from '@redux/reducers/profileSlice';
 import { useEffect } from 'react';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import { Steps } from '@constants/common';
 
 export const useProfilePic = () => {
   const { updateUserDetailAPI } = useUpdateUserDetails();
@@ -16,7 +17,7 @@ export const useProfilePic = () => {
   useEffect(() => {
     if (profilePicData) {
       const params = {
-        profile_step: 2,
+        profile_step: Steps.Step2,
       };
       updateUserDetailAPI(params);
       dispatch(resetProfileImageData());

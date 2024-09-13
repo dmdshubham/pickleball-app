@@ -7,6 +7,7 @@ import {
 import { getFavCourtLocation } from '@redux/reducers/getFavCourtLocationSlice';
 import { getCourts } from '@redux/reducers/courtsSlice';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import { Steps } from '@constants/common';
 
 export const useFavCourtLocation = () => {
   const dispatch = useDispatch();
@@ -33,7 +34,7 @@ export const useFavCourtLocation = () => {
     if (data?.favCourtUpdate) {
       getFavCourt();
       const params = {
-        profile_step: 6,
+        profile_step: Steps.Step6,
       };
       updateUserDetailAPI(params);
     }

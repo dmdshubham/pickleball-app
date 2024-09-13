@@ -6,6 +6,7 @@ import {
 import { SaveAvailabilityProps } from '../types';
 import { useEffect } from 'react';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import { Steps } from '@constants/common';
 
 export const useSaveAvailableTime = () => {
   const dispatch = useDispatch();
@@ -19,7 +20,7 @@ export const useSaveAvailableTime = () => {
 
   useEffect(() => {
     const params = {
-      profile_step: 7,
+      profile_step: Steps.Step7,
     };
     updateUserDetailAPI(params);
     dispatch(resetAvailableData());

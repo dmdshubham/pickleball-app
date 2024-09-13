@@ -9,7 +9,6 @@ import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
   AUTH,
-  LOGIN_WELCOME,
   SET_STATUS_NAVIGATOR,
   SIGNUP_PASSWORD,
 } from '@constants/screens';

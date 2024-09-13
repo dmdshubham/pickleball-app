@@ -83,7 +83,7 @@ const PersonalInfo = () => {
         first_name: nameVal,
         last_name: surNameVal,
         handle: nicknameVal,
-        profile_step: 1,
+        profile_step: Steps.Step1,
       };
       updateUserDetailAPI(params);
     } else if (step === StepsUI.uploadProfile && profilePic === '') {
@@ -96,7 +96,7 @@ const PersonalInfo = () => {
     } else if (step === StepsUI.birthday) {
       const params = {
         dob: dob,
-        profile_step: 3,
+        profile_step: Steps.Step3,
       };
       updateUserDetailAPI(params);
       navigate(PROFILE_GAME_INFO);
