@@ -51,10 +51,14 @@ const AddBirthday = ({
       </View>
 
       {!fromYourProfile && age !== null ? (
-        <View style={styles.ageContainer}>
+        <View style={[styles.ageContainer, !isChecked ? { width: 120 } : null]}>
           <Text
             style={styles.ageNote}
-            content={`${Labels.onboarding.Age} ${age}`}
+            content={
+              isChecked
+                ? `${Labels.onboarding.Age} ${age}`
+                : `${Labels.onboarding.Age} ${age - 5}-${age + 5}`
+            }
           />
         </View>
       ) : null}

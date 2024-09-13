@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { View, Animated } from 'react-native';
 import { styles } from './styles';
 import { ProgressModes } from '../../enums/ENUM';
+import { Color } from '@constants/common';
 
 interface CustomProgressBar {
   step: number;
@@ -14,17 +15,18 @@ interface CustomProgressBar {
 const MAX = 100;
 const MIN = 0;
 
-const CustomProgressBar = ({ 
-  step, 
-  totalSteps = 1, 
-  mode = ProgressModes.STEPPER, 
-  progress = MIN, 
-  color = 'green' // Use a simple default color for now
+const CustomProgressBar = ({
+  step,
+  totalSteps = 1,
+  mode = ProgressModes.STEPPER,
+  progress = MIN,
+  color = Color.arcticLime, // Use a simple default color for now
 }: CustomProgressBar) => {
   // Calculate progress value
-  const progressValue = mode === ProgressModes.STEPPER 
-    ? Math.max(Math.min((step / totalSteps) * MAX, MAX), MIN) 
-    : Math.max(Math.min(progress, MAX), MIN);
+  const progressValue =
+    mode === ProgressModes.STEPPER
+      ? Math.max(Math.min((step / totalSteps) * MAX, MAX), MIN)
+      : Math.max(Math.min(progress, MAX), MIN);
 
   // Create an animated value
   const animatedWidth = useRef(new Animated.Value(MIN)).current;
