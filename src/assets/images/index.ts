@@ -61,6 +61,7 @@ import CalendarYellow from './calendarYellow';
 import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
+import FilterImg from './filter';
 
 export {
   ProfileEdit,
@@ -124,6 +125,7 @@ export {
   UserYellow,
   DoublesBat,
   PracticeNet,
+  FilterImg,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

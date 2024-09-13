@@ -1,0 +1,94 @@
+import { StyleSheet } from 'react-native';
+import {
+  Color,
+  Spacing,
+  Percentages,
+  BorderRadius,
+  FlexDirection,
+  Alignment,
+  Dimension,
+  FontWeight,
+  FontSizes,
+} from '@constants/common';
+
+export const styles = StyleSheet.create({
+  modalView: {
+    width: Percentages.hundred,
+    backgroundColor: Color.black,
+    borderTopStartRadius: Spacing.large3,
+    borderTopEndRadius: Spacing.large3,
+    shadowColor: Color.black,
+    shadowOffset: {
+      width: Dimension.xxxxSmall1,
+      height: Spacing.small1,
+    },
+    shadowOpacity: 0.6,
+    shadowRadius: BorderRadius.small2,
+    elevation: 5,
+    maxHeight: Percentages.percent90,
+  },
+  topHeadingView: {
+    backgroundColor: Color.greyDark,
+    borderTopStartRadius: Spacing.large3,
+    borderTopEndRadius: Spacing.large3,
+    flexDirection: FlexDirection.row,
+    padding: Spacing.large3,
+  },
+  headingTitleView: {
+    flexDirection: FlexDirection.row,
+    flex: Spacing.xSmall1,
+    alignItems: Alignment.center,
+  },
+  closeImgStyle: {
+    width: Dimension.medium1,
+    alignItems: Alignment.flex_end,
+  },
+  countStyle: {
+    color: Color.arcticLime,
+    marginTop: Spacing.small2,
+  },
+  flatlistStyle: {
+    gap: Spacing.medium4,
+  },
+  listMainStyle: {
+    marginHorizontal: Spacing.medium4,
+    marginTop: Spacing.large3,
+  },
+  clearFiltersWrapper: {
+    flexGrow: 1,
+    marginLeft: Spacing.medium4,
+  },
+  optionWrapper: {
+    borderRadius: Spacing.large3,
+    borderWidth: 1,
+    paddingHorizontal: Spacing.large2,
+    paddingVertical: Spacing.small3,
+    marginHorizontal: Spacing.small1,
+    marginVertical: Spacing.small4,
+  },
+  optionText: {
+    color: Color.white,
+    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontLarge2,
+  },
+  sectionBlockWrapper: {
+    paddingHorizontal: Spacing.large3,
+  },
+  sectionBlock: {
+    marginBottom: Spacing.large3,
+  },
+  sectionBlockTitle: {
+    paddingTop: Spacing.large3,
+    paddingBottom: Spacing.medium2,
+  },
+  sectionBlockTitleText: {
+    color: Color.white,
+    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large3,
+  },
+  sectionBlockContent: {
+    flexDirection: FlexDirection.row,
+    flexWrap: 'wrap',
+  },
+});
