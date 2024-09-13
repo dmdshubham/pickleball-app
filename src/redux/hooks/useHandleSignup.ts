@@ -2,20 +2,30 @@ import { useState } from 'react';
 import { useSignup } from '@redux/hooks/useSignup';
 import { InputFieldError, Labels } from '@constants/labels';
 import { UseHandleSignupProps } from '@screens/PersonalInfo/types';
+import { useChangePassword } from './useChangePassword';
 
 export const useHandleSignup = ({
   email,
   firstName,
   surName,
+  changePassword,
 }: UseHandleSignupProps) => {
   const { signup, data, loading, error } = useSignup();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [inputError, setError] = useState('');
   const [passwordError, setPasswordError] = useState('');
-
+  const { changeUserPassword } = useChangePassword();
   const handleContinue = () => {
-    if (password === '') {
+    if (changePassword) {
+      const params = {
+        email: email,
+        password: confirmPassword,
+        old_password: password,
+      };
+
+      changeUserPassword(params);
+    } else if (password === '') {
       setPasswordError(InputFieldError.EMPTY_PASSWORD);
     } else if (confirmPassword === '') {
       setError(InputFieldError.EMPTY_CONFIRM_PASSWORD);

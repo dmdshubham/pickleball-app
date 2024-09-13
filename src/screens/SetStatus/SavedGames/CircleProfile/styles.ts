@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
   image: {
     width: Percentages.hundred,
     height: Percentages.hundred,
-    resizeMode: ResizeMode.conver,
+    resizeMode: ResizeMode.cover,
     borderRadius: BorderRadius.large50,
   },
 });

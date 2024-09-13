@@ -67,6 +67,8 @@ export const Labels = {
     Open: 'Open',
     Open_Until: 'Open until',
     Id: 'ID',
+    newPassword: 'New Password',
+    oldPassword: 'Old Password',
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -313,6 +315,8 @@ export const Labels = {
     addStudentNote:
       'Please add your student email address to be added to your University’s Pickleball group.',
     updateYourProfile: 'Update your profile here.',
+    logout: 'Logout',
+    changePassword: 'Change Password',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',

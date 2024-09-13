@@ -8,16 +8,13 @@ import { ButtonRole, Color, FontSizes, Fonts } from '../../../../constants/commo
 import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../../utils/authUtils';
 import { Buttons, Labels } from '../../../../constants/labels';
 import TextWrapper from '../../../../components/TextWrapper';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { BOTTOM_TAB, LOGIN_IN, PERSONAL_INFO } from '../../../../constants/screens';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
-import { replace } from '@utils/navUtils';
+import { navigate, replace } from '@utils/navUtils';
 
 const SignupSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
-
-  const navigation = useNavigation<NavigationProp>();
 
   // It will be update once deeplinking implemented 
 
@@ -43,7 +40,7 @@ const SignupSuccess = () => {
       navigateToStep1();
     }
   };
-  const navigateToStep1 = () => navigation.navigate(PERSONAL_INFO);
+  const navigateToStep1 = () => navigate(PERSONAL_INFO);
 
   const renderModalView = () => (
     <>
@@ -70,7 +67,7 @@ const SignupSuccess = () => {
         </TextWrapper>
         <Text style={[globalStyles.secondaryText, globalStyles.marginBottom8]} content={Labels.authentication.Go_To_Login_Message} />
 
-        <Button onPress={() => navigation.navigate(LOGIN_IN)} title={Buttons.GO_TO_LOGIN} role={ButtonRole.primary} />
+        <Button onPress={() => navigate(LOGIN_IN)} title={Buttons.GO_TO_LOGIN} role={ButtonRole.primary} />
         <TextWrapper style={globalStyles.footer}>
           <Text
             content={Labels.common.Do_Later}
