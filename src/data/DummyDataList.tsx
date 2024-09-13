@@ -290,3 +290,39 @@ export const ProfileImages = [
   'https://example.com/profile4.jpg', // Max 3 will be displayed
 ];
 
+export const GameFilterData = [
+  {
+    slug: 'court',
+    title: 'Courts',
+    content: [
+      { title: 'All', isSelected: true },
+      { title: 'Favourite', isSelected: false },
+    ],
+  },
+  {
+    slug: 'invite',
+    title: 'Invite',
+    content: [
+      { title: 'Public', isSelected: true },
+      { title: 'Private', isSelected: false },
+      { title: 'Open play', isSelected: false },
+    ],
+  },
+  {
+    slug: 'format',
+    title: 'Format',
+    content: [
+      { title: 'Singles', isSelected: false },
+      { title: 'Doubles', isSelected: true },
+      { title: 'Practice', isSelected: false },
+      { title: 'Drills', isSelected: false },
+    ],
+  },
+  {
+    slug: 'skillLevel',
+    title: 'Skill Level',
+    content: []
+  }
+];
+
+

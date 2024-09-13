@@ -9,6 +9,7 @@ import { styles } from './styles';
 import ModalView from '@components/ModalView';
 import { ItemProps, closeButtonProps } from './types';
 import { CloseYellow } from '@assets/images';
+import SkillRatingsFilter from './SkillRatingsFilter';
 
 const Filters = ({ filterData, handleClose }: closeButtonProps) => {
   const [data, setData] = useState(filterData);
@@ -44,6 +45,21 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
     </View>
   );
 
+  const renderFilterItem = ({ item, index }) => {
+    if(item.slug === 'skillLevel'){
+      return <SkillRatingsFilter />
+    }
+    else{
+      return(
+        <SectionBlock
+          slugIndex={index}
+          title={item.title}
+          content={item.content}
+        />
+      )
+    }
+}
+
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
@@ -75,13 +91,7 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
           <FlatList
             style={styles.sectionBlockWrapper}
             data={data}
-            renderItem={({ item, index }) => (
-              <SectionBlock
-                slugIndex={index}
-                title={item.title}
-                content={item.content}
-              />
-            )}
+            renderItem={renderFilterItem}
             keyExtractor={item => item.slug}
           />
         </View>

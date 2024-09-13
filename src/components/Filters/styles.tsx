@@ -9,6 +9,7 @@ import {
   Dimension,
   FontWeight,
   FontSizes,
+  BorderWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -90,5 +91,29 @@ export const styles = StyleSheet.create({
   sectionBlockContent: {
     flexDirection: FlexDirection.row,
     flexWrap: 'wrap',
+  },
+  levelContainer: {
+    padding: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium4,
+    marginVertical: Spacing.medium4,
+
+  },
+  toggleContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+  },
+  inputContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center
+  },
+  textInput: {
+    width: Percentages.percent45,
+    textAlign: Alignment.center,
+    fontSize: FontSizes.fontLarge6,
+    color: Color.white,
+    borderBottomWidth: BorderWidth.small1,
+    borderBottomColor: Color.spanishGray,
   },
 });

@@ -214,6 +214,9 @@ export const Labels = {
     Game: 'Game',
     openPlay: 'Open play',
     kiloMeter: 'km',
+    filterSkillLevel: 'Skill Level',
+    filterSkillDesc: 'Select multiple skill levels or enter a specific range.',
+    customLevelFilter: 'Custom',
   },
   homeFeed: {
     Nearby: 'Nearby',

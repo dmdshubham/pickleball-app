@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, FlexDirection } from '@constants/common';
+import { Alignment, Color, FlexDirection, Spacing } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -12,5 +12,6 @@ export const styles = StyleSheet.create({
   hrFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
+    paddingHorizontal: Spacing.large3
   },
 });
