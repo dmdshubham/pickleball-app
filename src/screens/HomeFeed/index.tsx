@@ -155,7 +155,7 @@ const HomeFeed = () => {
       {!showMyAccount ? (
         <View>
           <TopBar
-            title={userData?.first_name}
+            title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
             statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
