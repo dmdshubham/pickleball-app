@@ -18,16 +18,19 @@ import PasswordInput from '@components/PasswordInput';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import { useChangePassword } from '@redux/hooks/useChangePassword';
 import { navigate, replace } from '@utils/navUtils';
+import { useDispatch } from 'react-redux';
+import { resetData } from '@redux/reducers/changePasswordSlice';
 
 
 const SignupPassword =    ({ route }) => {
   const [toggleEyePassword, setToggleEyePassword] = useState(true);
   const [toggleEyeConfirmPass, setToggleEyeConfirmPass] = useState(true);
   const { changePasswordData } = useChangePassword();
-
+const dispatch = useDispatch()
   useEffect(() => {
   if(changePasswordData?.success) {
     replace(BOTTOM_TAB)
+    dispatch(resetData())
   }
   },[changePasswordData]);
 
@@ -115,15 +118,17 @@ const SignupPassword =    ({ route }) => {
             }
             error={inputError}
           />
+           {changePassword ? <PasswordStrengthMeter password={confirmPassword} />: null  
+          }
           <Button
             onPress={handleContinue}
             title={Buttons.CONTINUE}
             role={handleButtonRole()}
           />
-          <FooterSignupLink
+         {!changePassword ? <FooterSignupLink
             openPickleballWebsite={openPickleballWebsite}
             openSignUpScreen={openSignUpScreen}
-          />
+          /> : null}
         </KeyboardAvoidView>
       </View>
     </ImageBackground>

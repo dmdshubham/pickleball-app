@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import TabHeader from '@components/TabHeader';
 import { Labels } from '@constants/labels';
@@ -19,6 +19,7 @@ import YourProfile from './YourProfile';
 import { navigate } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { AuthStatus } from '@enums/ENUM';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { removeUserToken } from '@redux/reducers/authStackSlice';
 import { persistor } from '@redux/store';
 import { removeAuthData } from '@redux/reducers/authSlice';
@@ -32,6 +33,11 @@ const HomeFeed = () => {
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
+  const { getUserDetailAPI } = useGetUserDetails();
+
+  useEffect(() => {
+    getUserDetailAPI();
+  }, []);
   const dispatch = useDispatch();
 
   const tabItemPress = (itemName: string) => {
