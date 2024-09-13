@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { Labels } from '../../constants/labels';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../components/Text';
-import { FontSizes, Fonts, Spacing, Color } from '../../constants/common';
+import { FontSizes, Fonts, Color } from '../../constants/common';
 import { styles } from './styles';
 
 import ModalView from '@components/ModalView';

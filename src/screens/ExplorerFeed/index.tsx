@@ -4,10 +4,10 @@ import TabHeader from '../../components/TabHeader';
 import { Labels } from '../../constants/labels';
 import { styles } from './styles';
 import Text from '../../components/Text';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Dimension, Fonts } from '@constants/common';
 
 import GameFeed from './GameFeed';
+import Courts from './Courts';
 
 const ExploreFeed = () => {
   const [tabName, setTab] = useState(Labels.exploreScreen.Games);
@@ -21,7 +21,7 @@ const ExploreFeed = () => {
       case Labels.exploreScreen.Games:
         return <GameFeed />
       case Labels.exploreScreen.Courts:
-        return <GameFeed />
+        return <Courts />
       case Labels.exploreScreen.Courts:
         return <GameFeed />
       default:

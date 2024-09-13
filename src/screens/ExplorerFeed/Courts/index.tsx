@@ -1,4 +1,4 @@
-import { View, TouchableOpacity, FlatList } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import React, { useState } from 'react';
 import { Labels, Buttons } from '../../../constants/labels';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
@@ -23,7 +23,7 @@ const Courts = () => {
           content={Labels.exploreScreen.CourtsNearBy}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge2}
-          style={[globalStyles.header2, { flexGrow: 1 }]}
+          style={[globalStyles.header2, styles.flexGrow]}
         />
         <TouchableOpacity onPress={() => setIsVisibleGamesNear(true)}>
           <FilterImg />

@@ -35,9 +35,9 @@ export const styles = StyleSheet.create({
     padding: Spacing.large3,
   },
   headingTitleView: {
-    flexDirection: 'row',
+    flexDirection: FlexDirection.row,
     flex: Spacing.xSmall1,
-    alignItems: 'center',
+    alignItems: Alignment.center,
   },
   closeImgStyle: {
     width: Dimension.medium1,
@@ -88,7 +88,7 @@ export const styles = StyleSheet.create({
     lineHeight: Spacing.large3,
   },
   sectionBlockContent: {
-    flexDirection: 'row',
+    flexDirection: FlexDirection.row,
     flexWrap: 'wrap',
   },
 });
