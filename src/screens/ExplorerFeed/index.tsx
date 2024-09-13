@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import TabHeader from '../../components/TabHeader';
 import { Labels } from '../../constants/labels';
 import { styles } from './styles';
@@ -19,17 +19,17 @@ const ExploreFeed = () => {
   const renderTabContent = () => {
     switch (tabName) {
       case Labels.exploreScreen.Games:
-        return <GameFeed />
+        return <GameFeed />;
       case Labels.exploreScreen.Courts:
-        return <Courts />
+        return <Courts />;
       case Labels.exploreScreen.Courts:
-        return <GameFeed />
+        return <GameFeed />;
       default:
         break;
     }
   }
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.headerContainer}>
         <Text
           content={Labels.exploreScreen.FindNearBy}
@@ -43,7 +43,7 @@ const ExploreFeed = () => {
         </TabHeader>
       </View>
       {renderTabContent()}
-    </View>
+    </SafeAreaView>
   );
 };
 export default ExploreFeed;
