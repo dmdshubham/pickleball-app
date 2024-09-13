@@ -10,6 +10,8 @@ import CalendarBlack from '@assets/images/calendarBlack';
 import Settings from '@assets/images/settings';
 import { styles } from './styles';
 import MenuList from './MenuList';
+import { getUserRole, useUserRole } from '@utils/authRoles';
+import { AuthRoles } from '@enums/ENUM';
 
 interface MyAccountProps {
   handleCrossOnPress: () => void;
@@ -17,6 +19,7 @@ interface MyAccountProps {
 }
 
 const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
+  const role = useUserRole(); 
   const {
     myAccount,
     yourProfile,
@@ -26,6 +29,7 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
     settings,
     logout,
     changePassword,
+    login
   } = Labels.myAccount;
   const menuList = [
     { image: <User />, label: yourProfile },
@@ -34,7 +38,7 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
     { image: <CalendarBlack />, label: yourAvailability },
     { image: <Settings />, label: settings },
     { image: <Logout />, label: changePassword },
-    { image: <Logout />, label: logout },
+    { image: <Logout />, label: getUserRole(role) === AuthRoles.LOGGEDIN_USER ? logout : login },
   ];
 
   return (
@@ -50,7 +54,6 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
         style={[globalStyles.primaryText, styles.marginBottom56]}
       />
       <FlatList
-        
         data={menuList}
         renderItem={({ item }) => MenuList(item, handleItemClick)}
         keyExtractor={(item)=>item.label}
