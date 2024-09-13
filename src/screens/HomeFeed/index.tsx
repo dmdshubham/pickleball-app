@@ -58,6 +58,11 @@ const HomeFeed = () => {
         screen: SIGNUP_PASSWORD,
         params: { email: userData?.email, changePassword: true },
       });
+    } else if (label === AuthStatus.LOGIN) {
+      dispatch(removeUserToken());
+      dispatch(unAuthUser());
+      dispatch(removeAuthData());
+      persistor.purge();
     } else if (label === AuthStatus.LOGOUT) {
       dispatch(removeUserToken());
       dispatch(unAuthUser());
