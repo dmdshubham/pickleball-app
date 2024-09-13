@@ -85,3 +85,10 @@ export enum AuthStatus {
   LOGOUT = 'Logout',
   LOGIN = 'Login'
 }
+
+export enum FilterType {
+    SKILL_LEVELS = 'SkillLevels',
+    GAME_FORMAT = 'GameFormat',
+    GAME_INVITE_TYPE = 'GameInviteType',
+    COURTS_TYPE = 'CourtsType'
+}

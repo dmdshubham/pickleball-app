@@ -1,4 +1,4 @@
-export const dummyData = [
+export const filterCourtsData = [
   {
     slug: 'court',
     title: 'Only show courts',

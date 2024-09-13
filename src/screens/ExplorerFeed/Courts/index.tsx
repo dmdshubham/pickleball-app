@@ -8,9 +8,8 @@ import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
 import { FontSizes, Fonts } from '../../../constants/common';
 import { styles } from './styles';
-
 import Filters from '@components/Filters';
-import { dummyData } from './data';
+import { filterCourtsData } from './filterCourtsData';
 
 const Courts = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -34,7 +33,7 @@ const Courts = () => {
         <Text content={Buttons.ADD_COURT} />
       </TouchableOpacity>
       {isVisibleGamesNear ? (
-        <Filters filterData={dummyData} handleClose={handleClose} />
+        <Filters filterData={filterCourtsData} handleClose={handleClose} />
       ) : null}
     </View>
   );

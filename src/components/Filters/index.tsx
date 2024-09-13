@@ -10,6 +10,7 @@ import ModalView from '@components/ModalView';
 import { ItemProps, closeButtonProps } from './types';
 import { CloseYellow } from '@assets/images';
 import SkillRatingsFilter from './SkillRatingsFilter';
+import { FilterType } from '@enums/ENUM';
 
 const Filters = ({ filterData, handleClose }: closeButtonProps) => {
   const [data, setData] = useState(filterData);
@@ -46,7 +47,7 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
   );
 
   const renderFilterItem = ({ item, index }) => {
-    if(item.slug === 'skillLevel'){
+    if(item.slug === FilterType.SKILL_LEVELS){
       return <SkillRatingsFilter />
     }
     else{

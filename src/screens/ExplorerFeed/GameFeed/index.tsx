@@ -8,7 +8,7 @@ import { FontSizes, Fonts, Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
-import { GameFilterData, GamesNearList, ProfileImages } from '../../../data/DummyDataList';
+import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
 import { FavouriteSelected, FilterImg } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
@@ -18,6 +18,7 @@ import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import Filters from '@components/Filters';
+import { GameFilterData } from './filterGameData';
 
 const GameFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
