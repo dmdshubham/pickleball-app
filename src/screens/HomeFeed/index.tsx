@@ -149,6 +149,10 @@ const HomeFeed = () => {
       default:
     }
   };
+
+  const checkSetStatus = () =>{
+    return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
+  };
  
   return (
     <View style={styles.container}>
@@ -157,6 +161,7 @@ const HomeFeed = () => {
           <TopBar
             title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
             statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
+            disabled={checkSetStatus()}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
             imageUrl={userData?.profile_image}

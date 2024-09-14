@@ -6,7 +6,7 @@ import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { getToken } from '@utils/storageUtils';
 
 const client: AxiosInstance = axios.create({
-  baseURL: `${Config.BASE_URL}`,
+  baseURL: `${Config.BASE_URL}`, //https://dev-api.pbgo.io
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',

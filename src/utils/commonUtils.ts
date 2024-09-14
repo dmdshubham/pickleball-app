@@ -186,19 +186,18 @@ export const alertBox = ({ title, message }: AlertBoxProps) => {
   return Alert.alert(title, message, [{ text: 'Ok' }]);
 };
 
-
-// returns the background color for game card header with respect to gameType 
+// returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
     case GameType.singles:
-      return Color.skyBlue
+      return Color.skyBlue;
     case GameType.doubles:
-      return Color.iris
+      return Color.iris;
     case GameType.practice:
-      return Color.pink
+      return Color.pink;
     case GameType.drills:
-      return Color.americanOrange
+      return Color.americanOrange;
     default:
-      return Color.skyBlue
+      return Color.skyBlue;
   }
-}
+};

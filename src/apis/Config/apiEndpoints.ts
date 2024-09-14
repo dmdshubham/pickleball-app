@@ -12,6 +12,7 @@ const API_ENDPOINTS = {
   POST_RATINGS: 'v1/users/ratings',
   AVAILABILITY: 'v1/users/availability',
   CHANGE_PASSWORD: 'v1/users/change-password',
+  EMAIL_VERIFICATION:(tokennumber : string)=>`/v1/users/sso/validate-email/${tokennumber}`
 };
 
 export default API_ENDPOINTS;

@@ -11,9 +11,8 @@ import { firebaseConfig } from './firebaseConfig'; //should be from env, will re
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import Config from 'react-native-config';
 import branch from 'react-native-branch';
-import { navigate } from './src/utils/navUtils';
 import { PersistGate } from 'redux-persist/integration/react';
-import { storeData, retrieveData } from './src/utils/authUtils';
+import {emailVerification} from './src/apis/Services/authApiService';
 
 const App = () => {
   useEffect(() => {
@@ -40,7 +39,9 @@ const App = () => {
             .replace('pickleballgo://emailverification/', '');
 
           if (tokennumber) {
-            verifyTokenNumber(tokennumber);
+            // console.log(tokennumber ,"token number")
+            // storeData('emailVerificationToken', tokennumber);
+            emailVerification(tokennumber);
           }
         } else {
           console.log('No Branch deep link clicked');
@@ -53,25 +54,25 @@ const App = () => {
     };
   }, []);
 
-  const verifyTokenNumber = async tokennumber => {
-    try {
-      const response = await fetch(
-        `https://dev-api.pbgo.io/v1/users/sso/validate-email/${tokennumber}`,
-      );
-      const result = await response.json();
-      console.log('Result ->', result);
-      if (result.success) {
-        await storeData('verificationScreen', 'true');
-        console.log(await retrieveData('verificationScreen'));
-      } else {
-        await storeData('verificationScreen', 'false');
-        console.log(await retrieveData('verificationScreen'));
-      }
-    } catch (error) {
-      await storeData('verificationScreen', 'false');
-      console.log(await retrieveData('verificationScreen'));
-    }
-  };
+  // const verifyTokenNumber = async tokennumber => {
+  //   try {
+  //     const response = await fetch(
+  //       `https://dev-api.pbgo.io/v1/users/sso/validate-email/${tokennumber}`,
+  //     );
+  //     const result = await response.json();
+  //     console.log('Result ->', result);
+  //     if (result.success) {
+  //       await storeData('verificationScreen', 'true');
+  //       console.log(await retrieveData('verificationScreen'));
+  //     } else {
+  //       await storeData('verificationScreen', 'false');
+  //       console.log(await retrieveData('verificationScreen'));
+  //     }
+  //   } catch (error) {
+  //     await storeData('verificationScreen', 'false');
+  //     console.log(await retrieveData('verificationScreen'));
+  //   }
+  // };
 
   return (
     <SendbirdUIKitContainer

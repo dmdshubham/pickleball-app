@@ -394,6 +394,8 @@ export enum SliceNames {
   changePassword = 'changePassword',
   logout = 'logout',
   getGameInfo = 'getGameInfo',
+  authEmailVerification='auth/emailVerification',
+  emailVerification='emailVerification',
 }
 
 export enum GameType {

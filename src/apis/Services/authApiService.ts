@@ -10,7 +10,7 @@ export const loginAPI = async (credentials: LoginEndpointParams) => {
 };
 
 export const logoutAPI = async () => {
-  const response = await postData(API_ENDPOINTS.LOGOUT);
+  const response = await postData(API_ENDPOINTS.LOGOUT, null);
   return response;
 };
 
@@ -41,5 +41,11 @@ export const getUserRatings = async () => {
 
 export const changePasswordAPI = async (params: ChangePasswordParams) => {
   const response = await postData(API_ENDPOINTS.CHANGE_PASSWORD, params);
+  return response;
+};
+
+export const emailVerification = async (tokennumber: string) => {
+  const response = await getData(API_ENDPOINTS.EMAIL_VERIFICATION(tokennumber));
+  console.log(response,"response")
   return response;
 };
