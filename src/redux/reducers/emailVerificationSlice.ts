@@ -1,17 +1,9 @@
 import { emailVerificationAPI } from '@apis/Services/authApiService';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
-import { setToken } from '@utils/storageUtils';
-import { setUserToken } from './authStackSlice';
-import { getUserDetail } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
-import { authUser } from './authRoles';
-import { useNavigation } from '@react-navigation/native';
-import { navigate } from '@utils/navUtils';
-import { LOGIN_SUCCESS } from '@constants/screens';
-// import { validateEmail as validateEmailApi, getUserDetails } from '../api'; // assuming these are your API calls
-// Thunk for the validateEmail API call
+import { SliceNames } from '@constants/common';
+
 export const emailVerification = createAsyncThunk(
-  'auth/emailVerification',
+  `${SliceNames.emailVerify}/emailVerification`,
   async (tokennumber: string, { rejectWithValue, dispatch }) => {
     // First, validate the email
     const response = await emailVerificationAPI(tokennumber);
@@ -21,7 +13,7 @@ export const emailVerification = createAsyncThunk(
 
 // Slice for validateEmail and userDetails
 const emailVerificationSlice = createSlice({
-  name: 'emailVerification',
+  name: SliceNames.emailVerify,
   initialState: {
     loading: false,
     success: false,
