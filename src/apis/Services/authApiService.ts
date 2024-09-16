@@ -45,7 +45,8 @@ export const changePasswordAPI = async (params: ChangePasswordParams) => {
 };
 
 export const emailVerificationAPI = async (tokennumber: string) => {
-  const response = await getData(API_ENDPOINTS.EMAIL_VERIFICATION(tokennumber));
-  console.log(response,"response");
+  const response = await getData(
+    API_ENDPOINTS.EMAIL_VERIFICATION + tokennumber,
+  );
   return response;
 };

@@ -13,31 +13,10 @@ import { LOGIN_SUCCESS } from '@constants/screens';
 export const emailVerification = createAsyncThunk(
   'auth/emailVerification',
   async (tokennumber: string, { rejectWithValue, dispatch }) => {
-    try {
-      // First, validate the email
-      const response = await emailVerificationAPI(tokennumber);
-      
-      // Store response in AsyncStorage (for example, token or userId)
-    //   if (response?.token) {
-    //     await setToken(response?.token);
-    //     dispatch(setUserToken(response?.token));
-    //     dispatch(authUser());
-    //     dispatch(getUserDetail());
-    //     const navigation = useNavigation();
-    //     navigate(LOGIN_SUCCESS);
-    //   } else {
-    //     console.log('expire it.');
-    //   }
-      
-      // Now hit the userDetails API
-
-      // Store the user details in AsyncStorage (or wherever needed)
-      return response;
-    } catch (error) {
-        console.log(error);
-      return rejectWithValue(error.response?.data || error.message);
-    }
-  }
+    // First, validate the email
+    const response = await emailVerificationAPI(tokennumber);
+    return response;
+  },
 );
 
 // Slice for validateEmail and userDetails
@@ -50,16 +29,16 @@ const emailVerificationSlice = createSlice({
     userDetails: null,
   },
   reducers: {
-    resetState: (state) => {
+    resetState: state => {
       state.loading = false;
       state.success = false;
       state.error = null;
       state.userDetails = null;
     },
   },
-  extraReducers: (builder) => {
+  extraReducers: builder => {
     builder
-      .addCase(emailVerification.pending, (state) => {
+      .addCase(emailVerification.pending, state => {
         state.loading = true;
         state.success = false;
         state.error = null;
@@ -68,12 +47,12 @@ const emailVerificationSlice = createSlice({
         state.loading = false;
         state.success = true;
         state.error = null;
-        // state.userDetails = action.payload; // Store user details in state if needed
+        state.userDetails = action.payload;
       })
       .addCase(emailVerification.rejected, (state, action) => {
         state.loading = false;
         state.success = false;
-        state.error = action.payload;
+        state.error = 'validation error';
       });
   },
 });

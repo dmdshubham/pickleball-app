@@ -11,31 +11,18 @@ import { useSelector } from 'react-redux';
 import { AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import GuestNavigator from './GuestNavigator';
-import { retrieveData } from '@utils/authUtils';
-import branch from 'react-native-branch';
+import { useEmailVarification } from '@redux/hooks/useEmailVarification';
 
 const RootStack = createStackNavigator();
 
 const RootNavigator = () => {
   const [user, setUser] = useState(null);
-  const [isVerifyEmail, setIsVerifyEmail] = useState(false);
   const state = useSelector((state: RootState) => state);
   const { role } = state.reducer.authRoles;
   const { connect } = useConnection();
   // TODO: connect to sendbird User and fetch the data from API
 
-  const emailCheck = async () => {
-    const verificationScreen = await retrieveData('verificationScreen');
-    if (verificationScreen && verificationScreen === 'true') {
-      setIsVerifyEmail(true);
-    } else {
-      setIsVerifyEmail(false);
-    }
-    console.log('isVerifyEmail', isVerifyEmail, role);
-  };
-
   useEffect(() => {
-    emailCheck();
     const connectSendbird = () => {
       connect(`${Config.USER_ID}`, {
         nickname: `${Config.NICK_NAME}`,
@@ -49,43 +36,8 @@ const RootNavigator = () => {
         });
     };
     connectSendbird();
-    console.log('isVerifyEmail', isVerifyEmail);
-    // Subscribe to Branch deep link events
-    const unsubscribe = branch.subscribe(({ error, params }) => {
-      console.log('Branch deep link subscription triggered', params);
-
-      if (error) {
-        console.error('Error from Branch: ', error);
-        return;
-      }
-
-      if (params && params['+non_branch_link']) {
-        // currently branch link is non branch link we should configure properly
-        const isVerificationLink = params['+non_branch_link']
-          .toString()
-          .includes('pickleballgo://emailverification/');
-
-        if (isVerificationLink) {
-          const tokennumber = params['+non_branch_link']
-            .toString()
-            .replace('pickleballgo://emailverification/', '');
-
-          if (tokennumber) {
-            // console.log(tokennumber ,"token number")
-            // storeData('emailVerificationToken', tokennumber);
-            // emailVerification(tokennumber);
-            console.log(tokenNumber,"tokennumber")
-          }
-        } else {
-          console.log('No Branch deep link clicked');
-        }
-      }
-    });
-
-    return () => {
-      unsubscribe();
-    };
   }, []);
+  useEmailVarification();
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {

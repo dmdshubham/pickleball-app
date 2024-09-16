@@ -11,33 +11,11 @@ import { firebaseConfig } from './firebaseConfig'; //should be from env, will re
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import Config from 'react-native-config';
 import { PersistGate } from 'redux-persist/integration/react';
-import {emailVerification} from './src/apis/Services/authApiService';
 
 const App = () => {
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
   }, []);
-
-  // const verifyTokenNumber = async tokennumber => {
-  //   try {
-  //     const response = await fetch(
-  //       `https://dev-api.pbgo.io/v1/users/sso/validate-email/${tokennumber}`,
-  //     );
-  //     const result = await response.json();
-  //     console.log('Result ->', result);
-  //     if (result.success) {
-  //       await storeData('verificationScreen', 'true');
-  //       console.log(await retrieveData('verificationScreen'));
-  //     } else {
-  //       await storeData('verificationScreen', 'false');
-  //       console.log(await retrieveData('verificationScreen'));
-  //     }
-  //   } catch (error) {
-  //     await storeData('verificationScreen', 'false');
-  //     console.log(await retrieveData('verificationScreen'));
-  //   }
-  // };
-
   return (
     <SendbirdUIKitContainer
       appId={`${Config.APP_ID}`}

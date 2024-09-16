@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import {  View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
@@ -11,23 +11,12 @@ import { PERSONAL_INFO } from '../../../../constants/screens';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
 import { navigate } from '@utils/navUtils';
+import { useEmailVarification } from '@redux/hooks/useEmailVarification';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const SignupSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
-
-  // It will be update once deeplinking implemented 
-
-  // const setMyProfile = async() => {
-  //   const isLocationPermission = await requestPermission();
-  //   if(isLocationPermission === Affirmatives.NO) {
-  //     navigateToStep1();
-  //   } else if(!isLocationPermission) {
-  //     setVisibleLocationView(true);
-  //   } else {
-  //     navigateToStep1();
-  //   }
-  // };
-
+const { loading } = useEmailVarification();
   const handleMayBeLater = () => {
     setVisibleLocationView(false);
     navigateToStep1();
@@ -51,6 +40,11 @@ const SignupSuccess = () => {
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
         <Text style={globalStyles.primaryText} content={Labels.authentication.Welcome} />
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={loading}
+        />
         <TextWrapper>
           <Text
             content={Labels.authentication.Account_Created}
