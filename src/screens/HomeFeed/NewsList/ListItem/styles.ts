@@ -6,6 +6,7 @@ import {
   BorderRadius,
   FlexDirection,
   windowWidth,
+  Alignment,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -15,8 +16,9 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium3,
   },
   listImgView: {
-    backgroundColor: Color.black,
+    backgroundColor: Color.greyDark,
     width: windowWidth * 0.35,
+    height: windowWidth * 0.35,
     borderTopLeftRadius: BorderRadius.medium4,
     borderBottomLeftRadius: BorderRadius.medium4,
   },
@@ -27,8 +29,11 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: BorderRadius.medium4,
     padding: Spacing.large1,
     fontWeight: FontWeight.medium,
+    justifyContent: Alignment.center
   },
-  dateText: {
-    marginTop: Spacing.medium1,
+  dateTimeContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center, 
+      marginTop: Spacing.medium1,
   },
 });

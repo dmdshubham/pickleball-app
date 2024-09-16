@@ -4,6 +4,7 @@ import { Alert } from 'react-native';
 import Config from 'react-native-config';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { getToken } from '@utils/storageUtils';
+import { FEEDS_ENDPOINT } from './apiEndpoints';
 
 const client: AxiosInstance = axios.create({
   baseURL: `${Config.BASE_URL}`,
@@ -16,6 +17,9 @@ const client: AxiosInstance = axios.create({
 
 client.interceptors.request.use(
   async config => {
+    if(config.url && config.url?.includes(FEEDS_ENDPOINT)){ // for home feeds API, we are using different base url
+      config.baseURL = Config.FEEDS_BASE_URL
+    }
     const state = await NetInfo.fetch();
     if (!state.isConnected) {
       Alert.alert(API_ERROR_RESPONSE.NO_INTERNET);

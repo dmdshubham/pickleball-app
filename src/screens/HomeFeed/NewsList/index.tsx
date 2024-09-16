@@ -4,17 +4,41 @@ import { styles } from './styles';
 import { NewsDummyList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
 import { ListItemProps } from './Types/types';
+import NewsVideoView from '../NewsVideoView';
 
-const NewsList = () => {
-  const [listData, setListData] = useState(NewsDummyList);
+const NewsList = ({newsData}) => {
+  const [listData, setListData] = useState(newsData);
 
+  const renderNewsContent = ({item, index}) => {
+    if(item.contentType.includes('photo')){
+      return(
+        <ListItem 
+          item={{ 
+            title : item.title,
+            image: item.inAppImage,
+            date : item.date_created,
+            time: item.minutesOfRead ?? "0"
+          }
+        } />
+      )
+    }
+    else if(item.contentType.includes('video')){
+      return(
+        <NewsVideoView item={{
+          title: item.title,
+          videoUrl: item.inAppVideo
+        }} />
+      )
+    }
+     
+  }
   return (
     <View style={styles.listContainer}>
       <FlatList
         data={listData}
         extraData={listData}
         keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item }: ListItemProps) => <ListItem item={item} />}
+        renderItem={renderNewsContent}
       />
     </View>
   );

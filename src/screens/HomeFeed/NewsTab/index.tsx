@@ -1,5 +1,5 @@
-import React, {useEffect} from 'react';
-import { Image, ScrollView } from 'react-native';
+import React, {useEffect, useState} from 'react';
+import { FlatList, Image, ScrollView } from 'react-native';
 import { styles } from './styles';
 import NewsList from '../NewsList';
 import SinglesNews from '../SinglesNews';
@@ -15,10 +15,10 @@ const NewsTab = () => {
 
   return (
     <ScrollView style={styles.container}>
-      <NewsList />
-      <Image style={styles.adImg} source={AD_DUMMY} />
+      <NewsList newsData={newsData?.location?.data ?? []} />
+      {/* <Image style={styles.adImg} source={AD_DUMMY} />
       <NewsVideoView />
-      <SinglesNews />
+      <SinglesNews /> */}
     </ScrollView>
   );
 };

@@ -1,15 +1,22 @@
 import React from 'react';
 import { View, Image } from 'react-native';
 import { styles } from './styles';
-import { NEWS_DUMMY_IMG } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { ListItemProps } from '../Types/types';
+import globalStyles from '@styles/globalStyles';
+import { Labels } from '@constants/labels';
+import { formatDate, getAssetsFullUrl } from '@utils/commonUtils';
 
-const ListItem = ({ item }: ListItemProps) => (
+const ListItem = ({ item }: ListItemProps) => {
+  return(
   <View style={styles.listMainView}>
     <View style={styles.listImgView}>
-      <Image style={styles.listImgView} source={NEWS_DUMMY_IMG} />
+      <Image 
+        style={styles.listImgView} 
+        source={{uri: getAssetsFullUrl(item.image)}}
+        resizeMode='center'
+      />
     </View>
     <View style={styles.listTextView}>
       <Text
@@ -17,14 +24,22 @@ const ListItem = ({ item }: ListItemProps) => (
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontMedium3}
       />
-      <Text
-        content={item.date + ' . ' + item.time}
-        fontFamily={Fonts.sfProRegular}
-        fontSize={FontSizes.fontSmall2}
-        style={styles.dateText}
-      />
+      <View style={styles.dateTimeContainer}>
+        <Text
+          content={formatDate(item.date)}
+          fontFamily={Fonts.sfProRegular}
+          fontSize={FontSizes.fontSmall2}
+        />
+        <View style={globalStyles.dotSeperator} />
+        <Text
+          content={`${item.time}${Labels.homeFeed.MinutesRead}`}
+          fontFamily={Fonts.sfProRegular}
+          fontSize={FontSizes.fontSmall2}
+        />
+      </View>
     </View>
   </View>
 );
+}
 
 export default ListItem;

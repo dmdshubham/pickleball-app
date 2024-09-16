@@ -169,6 +169,13 @@ const globalStyles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
     zIndex: 1000,
   },
+  dotSeperator: {
+    backgroundColor: Color.arcticLime,
+    height: Dimension.xxxSmall1, 
+    width: Dimension.xxxSmall1,
+    borderRadius: Dimension.xxxSmall1, 
+    marginHorizontal: Spacing.small3,
+  },
 });
 
 export default globalStyles;

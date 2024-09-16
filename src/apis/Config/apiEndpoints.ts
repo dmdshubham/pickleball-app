@@ -1,4 +1,4 @@
-const FEEDS_ENDPOINT = 'v1/feeds/data'
+export const FEEDS_ENDPOINT = 'v1/feeds/data'
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',

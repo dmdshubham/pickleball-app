@@ -8,7 +8,7 @@ export const homeFeedNews = createAsyncThunk(
   `${SliceNames.homeFeedNews}/fetchNews`,
   async () => {
     const response = await homeFeedNewsApi();
-    return response; // Adjust according to your API response structure
+    return response;
   },
 );
 
@@ -20,8 +20,8 @@ const newsSlice = createSlice({
     error: null,
   },
   reducers: {
-    setAuthData: (state, action) => {
-      state.newsData = action.payload;
+    setNewsData: (state, action) => {
+        state.newsData = action.payload;
     },
   },
   extraReducers: builder => {
@@ -32,7 +32,7 @@ const newsSlice = createSlice({
       })
       .addCase(homeFeedNews.fulfilled, (state, action) => {
         state.loading = false;
-        newsSlice.caseReducers.setAuthData(state, action);
+        newsSlice.caseReducers.setNewsData(state, action);
       })
       .addCase(homeFeedNews.rejected, (state, action) => {
         state.loading = false;
@@ -41,4 +41,5 @@ const newsSlice = createSlice({
   },
 });
 
+export const { setNewsData } = newsSlice.actions;
 export default newsSlice.reducer;

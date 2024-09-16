@@ -11,6 +11,7 @@ import { isEmailValid } from './authUtils';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
 import { Alert } from 'react-native';
 import { Color, GameType } from '@constants/common';
+import Config from 'react-native-config';
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -201,4 +202,18 @@ export const getGameBgColor = (gameType: string) => {
     default:
       return Color.skyBlue
   }
+}
+
+// Format the date object to specific format
+export const formatDate = (dateObj: string, dateFormat: string = DATE_FORMATS.MMMDDYYYY) => {
+  const dateString = moment(dateObj).format(dateFormat);
+  return dateString
+}
+
+// Returns full url of Assets, assetId can be a CMS ID
+export const getAssetsFullUrl = (assetId?: string) => {
+  if(assetId){
+    return Config.ASSET_BASE_URL + assetId
+  }
+  return '' // default image/video url
 }

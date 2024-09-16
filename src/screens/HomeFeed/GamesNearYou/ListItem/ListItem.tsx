@@ -5,6 +5,7 @@ import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { LocationListItemProps } from '../Types/types';
 import { Labels } from '@constants/labels';
+import globalStyles from '@styles/globalStyles';
 
 const ListItem = ({ item, leftIcon, onCardPress, isPopupHeader, onClosePress }: LocationListItemProps) => {
   const getGameCountContent = () => {
@@ -36,7 +37,7 @@ const ListItem = ({ item, leftIcon, onCardPress, isPopupHeader, onClosePress }: 
           item.openPlayCount != "0" &&
           <View style={styles.flexDirRow}>
             <View
-              style={styles.dotSeperator}
+              style={globalStyles.dotSeperator}
             />
             <Text
               content={`${item.openPlayCount} ${Labels.gameScreen.openPlay}`}
@@ -47,7 +48,7 @@ const ListItem = ({ item, leftIcon, onCardPress, isPopupHeader, onClosePress }: 
         }
         <View style={styles.flexDirRow}>
           <View
-            style={styles.dotSeperator}
+            style={globalStyles.dotSeperator}
           />
           <Text
             content={`${item.distance} ${Labels.gameScreen.kiloMeter}`}

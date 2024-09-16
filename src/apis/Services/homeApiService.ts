@@ -9,7 +9,7 @@ export const homeFeedNewsApi = async () => {
     return response;
   }
   catch(errror){
-    console.log('>>>>homeFeedNewsApi error', errror)
+    console.log('homeFeedNewsApi error', errror)
   }
 };
 
