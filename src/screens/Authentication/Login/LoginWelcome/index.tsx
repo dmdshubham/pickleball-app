@@ -30,9 +30,13 @@ import { navigate } from '@utils/navUtils';
 import { useDispatch } from 'react-redux';
 import { guestUser } from '@redux/reducers/authRoles';
 import { clearSignupState } from '@redux/reducers/signupSlice';
+import { useEmailVarification } from '@redux/hooks/useEmailVarification';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
+  const { loading } = useEmailVarification();
+
   const signUp = () => {
     dispatch(clearSignupState());
     navigate(SIGNUP_EMAIL);
@@ -48,6 +52,11 @@ const LoginWelcome = () => {
   return (
     <ImageBackground image={BG_LOGIN}>
       <View style={styles.container}>
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={loading}
+        />
         <Image source={PICKLEBALL_LOGO} style={styles.alignSelf} />
         <Text
           style={globalStyles.primaryText}

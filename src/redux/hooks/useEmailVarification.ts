@@ -1,5 +1,5 @@
-import { LOGIN_SUCCESS } from '@constants/screens';
-import { authUser } from '@redux/reducers/authRoles';
+import { LOGIN_SUCCESS, LOGIN_WELCOME, SIGNUP_EMAIL } from '@constants/screens';
+import { authUser, unAuthUser } from '@redux/reducers/authRoles';
 import { setUserToken } from '@redux/reducers/authStackSlice';
 import {
   emailVerification,
@@ -35,10 +35,12 @@ export const useEmailVarification = () => {
         dispatch(setUserToken(userDetails?.token));
         dispatch(authUser());
         navigate(LOGIN_SUCCESS);
-        dispatch(resetState());
-      } else {
+      } else if (error) {
         console.log('expire it.');
+        dispatch(unAuthUser());
+        navigate(SIGNUP_EMAIL);
       }
+      dispatch(resetState());
     };
 
     navigationSuccessScreen();
