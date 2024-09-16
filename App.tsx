@@ -10,48 +10,12 @@ import { firebase } from '@react-native-firebase/messaging';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import Config from 'react-native-config';
-import branch from 'react-native-branch';
 import { PersistGate } from 'redux-persist/integration/react';
 import {emailVerification} from './src/apis/Services/authApiService';
 
 const App = () => {
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
-
-    // Subscribe to Branch deep link events
-    const unsubscribe = branch.subscribe(({ error, params }) => {
-      console.log('Branch deep link subscription triggered', params);
-
-      if (error) {
-        console.error('Error from Branch: ', error);
-        return;
-      }
-
-      if (params && params['+non_branch_link']) {
-        // currently branch link is non branch link we should configure properly
-        const isVerificationLink = params['+non_branch_link']
-          .toString()
-          .includes('pickleballgo://emailverification/');
-
-        if (isVerificationLink) {
-          const tokennumber = params['+non_branch_link']
-            .toString()
-            .replace('pickleballgo://emailverification/', '');
-
-          if (tokennumber) {
-            // console.log(tokennumber ,"token number")
-            // storeData('emailVerificationToken', tokennumber);
-            emailVerification(tokennumber);
-          }
-        } else {
-          console.log('No Branch deep link clicked');
-        }
-      }
-    });
-
-    return () => {
-      unsubscribe();
-    };
   }, []);
 
   // const verifyTokenNumber = async tokennumber => {

@@ -12,6 +12,8 @@ import { AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import GuestNavigator from './GuestNavigator';
 import { retrieveData } from '@utils/authUtils';
+import branch from 'react-native-branch';
+
 const RootStack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -48,6 +50,41 @@ const RootNavigator = () => {
     };
     connectSendbird();
     console.log('isVerifyEmail', isVerifyEmail);
+    // Subscribe to Branch deep link events
+    const unsubscribe = branch.subscribe(({ error, params }) => {
+      console.log('Branch deep link subscription triggered', params);
+
+      if (error) {
+        console.error('Error from Branch: ', error);
+        return;
+      }
+
+      if (params && params['+non_branch_link']) {
+        // currently branch link is non branch link we should configure properly
+        const isVerificationLink = params['+non_branch_link']
+          .toString()
+          .includes('pickleballgo://emailverification/');
+
+        if (isVerificationLink) {
+          const tokennumber = params['+non_branch_link']
+            .toString()
+            .replace('pickleballgo://emailverification/', '');
+
+          if (tokennumber) {
+            // console.log(tokennumber ,"token number")
+            // storeData('emailVerificationToken', tokennumber);
+            // emailVerification(tokennumber);
+            console.log(tokenNumber,"tokennumber")
+          }
+        } else {
+          console.log('No Branch deep link clicked');
+        }
+      }
+    });
+
+    return () => {
+      unsubscribe();
+    };
   }, []);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {

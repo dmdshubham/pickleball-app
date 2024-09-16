@@ -29,10 +29,12 @@ import { styles } from './styles';
 import { navigate } from '@utils/navUtils';
 import { useDispatch } from 'react-redux';
 import { guestUser } from '@redux/reducers/authRoles';
+import { clearSignupState } from '@redux/reducers/signupSlice';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
   const signUp = () => {
+    dispatch(clearSignupState());
     navigate(SIGNUP_EMAIL);
   };
   const login = () => {
