@@ -67,6 +67,8 @@ export const Labels = {
     Open: 'Open',
     Open_Until: 'Open until',
     Id: 'ID',
+    newPassword: 'New Password',
+    oldPassword: 'Old Password',
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -206,11 +208,15 @@ export const Labels = {
     NoFriends: 'No friends have created any games near you.',
     People: 'people',
     WantToPlay: ' want to play pickleball',
+    CourtsNearBy: '6 courts nearby',
   },
   gameScreen: {
     Game: 'Game',
     openPlay: 'Open play',
     kiloMeter: 'km',
+    filterSkillLevel: 'Skill Level',
+    filterSkillDesc: 'Select multiple skill levels or enter a specific range.',
+    customLevelFilter: 'Custom',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -227,6 +233,8 @@ export const Labels = {
     Open_play: 'Open play',
     Sign_Up_To_Access: 'Sign up to access all features',
     Sign_Up_To_Get_Access_To: 'Sign up to get access to:',
+    Complete_Your_Profile: 'Complete your profile',
+    Guest_User:'Guest User'
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -313,6 +321,9 @@ export const Labels = {
     addStudentNote:
       'Please add your student email address to be added to your University’s Pickleball group.',
     updateYourProfile: 'Update your profile here.',
+    logout: 'Logout',
+    login: 'Login',
+    changePassword: 'Change Password',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
@@ -325,6 +336,10 @@ export const Labels = {
     Default_View_Subheading:
       'Tap and hold to place a marker or search for an address.',
     New_Court_Pic: 'Your new court picture',
+  },
+  exploreCourtScreen: {
+    Filters: 'Filters',
+    ClearFilters: 'Clear filters'
   },
 };
 

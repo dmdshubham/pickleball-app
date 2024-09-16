@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import TabHeader from '../../components/TabHeader';
 import { Labels } from '../../constants/labels';
 import { styles } from './styles';
 import Text from '../../components/Text';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { Dimension, Fonts } from '@constants/common';
 
 import GameFeed from './GameFeed';
+import Courts from './Courts';
 
 const ExploreFeed = () => {
   const [tabName, setTab] = useState(Labels.exploreScreen.Games);
@@ -19,17 +19,17 @@ const ExploreFeed = () => {
   const renderTabContent = () => {
     switch (tabName) {
       case Labels.exploreScreen.Games:
-        return <GameFeed />
+        return <GameFeed />;
       case Labels.exploreScreen.Courts:
-        return <GameFeed />
+        return <Courts />;
       case Labels.exploreScreen.Courts:
-        return <GameFeed />
+        return <GameFeed />;
       default:
         break;
     }
   }
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <View style={styles.headerContainer}>
         <Text
           content={Labels.exploreScreen.FindNearBy}
@@ -43,7 +43,7 @@ const ExploreFeed = () => {
         </TabHeader>
       </View>
       {renderTabContent()}
-    </View>
+    </SafeAreaView>
   );
 };
 export default ExploreFeed;

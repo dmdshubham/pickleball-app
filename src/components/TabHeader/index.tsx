@@ -6,7 +6,7 @@ import { SET_STATUS } from '@constants/screens';
 
 interface TabHeaderPorps {
   selectedTitle?: string;
-  tabHeaders?: [];
+  tabHeaders?: string[];
   tabSelectedItem?: (selectedTitle: string) => void;
   screenName?: string;
   isDualButtonLayout?: boolean;

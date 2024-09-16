@@ -1,23 +1,19 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
-import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
-import { ButtonRole, Color, FontSizes, Fonts } from '../../../../constants/common';
-import { allowLocationAccess, openPickleballWebsite, requestPermission } from '../../../../utils/authUtils';
-import { Buttons, Labels } from '../../../../constants/labels';
+import { Color} from '../../../../constants/common';
+import { allowLocationAccess, openPickleballWebsite } from '../../../../utils/authUtils';
+import { Labels } from '../../../../constants/labels';
 import TextWrapper from '../../../../components/TextWrapper';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { BOTTOM_TAB, LOGIN_IN, PERSONAL_INFO } from '../../../../constants/screens';
+import { PERSONAL_INFO } from '../../../../constants/screens';
 import ModalView from '../../../../components/ModalView';
 import LocationModal from '../../../../components/LocationModal';
-import { replace } from '@utils/navUtils';
+import { navigate } from '@utils/navUtils';
 
 const SignupSuccess = () => {
   const [isVisibleLocationView,setVisibleLocationView] = useState(false);
-
-  const navigation = useNavigation<NavigationProp>();
 
   // It will be update once deeplinking implemented 
 
@@ -43,7 +39,7 @@ const SignupSuccess = () => {
       navigateToStep1();
     }
   };
-  const navigateToStep1 = () => navigation.navigate(PERSONAL_INFO);
+  const navigateToStep1 = () => navigate(PERSONAL_INFO);
 
   const renderModalView = () => (
     <>
@@ -69,21 +65,7 @@ const SignupSuccess = () => {
           />
         </TextWrapper>
         <Text style={[globalStyles.secondaryText, globalStyles.marginBottom8]} content={Labels.authentication.Go_To_Login_Message} />
-
-        <Button onPress={() => navigation.navigate(LOGIN_IN)} title={Buttons.GO_TO_LOGIN} role={ButtonRole.primary} />
         <TextWrapper style={globalStyles.footer}>
-          <Text
-            content={Labels.common.Do_Later}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium3}
-            links={[
-              {
-                text: Labels.common.Do_Later,
-                onPress: () => replace(BOTTOM_TAB),
-                style: { color: Color.arcticLime },
-              },
-            ]}
-          />
         </TextWrapper>
       </View>
       {isVisibleLocationView ? 

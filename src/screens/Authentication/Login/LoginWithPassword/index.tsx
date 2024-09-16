@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import LoginHeader from './LoginHeader';
@@ -10,7 +8,6 @@ import LoginFooterLink from './FooterLink';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import { ButtonRole, Color } from '../../../../constants/common';
-import { RootStackParamList } from '../../../../types/navigationTypes';
 import { SIGNUP_EMAIL } from '../../../../constants/screens';
 import {
   Buttons,
@@ -28,15 +25,14 @@ import { useAuth } from '@redux/hooks/useAuth';
 import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
 import PasswordInput from '@components/PasswordInput';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
-
-type NavigationProp = StackNavigationProp<RootStackParamList>;
+import { navigate } from '@utils/navUtils';
 
 const LoginWithPassword = ({ route }) => {
   const { login, loading, authData } = useAuth();
   const {
     params: { email },
   } = route;
-  const navigation = useNavigation<NavigationProp>();
+
   useAuthNavigation(authData);
 
   const [passwordVal, setPasswordVal] = useState('');
@@ -58,7 +54,7 @@ const LoginWithPassword = ({ route }) => {
   const openPickleball = () => openPickleballWebsite();
 
   const openSignUpScreen = async () => {
-    navigation?.navigate(SIGNUP_EMAIL);
+    navigate(SIGNUP_EMAIL);
   };
   const handleOnChange = value => {
     setError('');

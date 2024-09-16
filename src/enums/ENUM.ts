@@ -75,6 +75,20 @@ export enum GameInfoType {
   OTHER = 'Other',
 }
 
+export enum AuthRoles {
+  GUEST_USER ='GuestUser',
+  LOGGEDIN_USER = 'LoggedInUser',
+  UNAUTH_USER = 'UnAuthUser'
+}
+
 export enum AuthStatus {
-  LOGOUT = 'Logout'
+  LOGOUT = 'Logout',
+  LOGIN = 'Login'
+}
+
+export enum FilterType {
+    SKILL_LEVELS = 'SkillLevels',
+    GAME_FORMAT = 'GameFormat',
+    GAME_INVITE_TYPE = 'GameInviteType',
+    COURTS_TYPE = 'CourtsType'
 }

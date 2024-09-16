@@ -9,21 +9,16 @@ import {
   Color,
   FontSizes,
   Fonts,
-  Keys,
   Percentages,
 } from '../../../../constants/common';
 import {
   LOGIN_IN,
   SIGNUP_EMAIL,
   BOTTOM_TAB,
-  PERSONAL_INFO,
 } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
-import {
-  openPickleballWebsite,
-  retrieveData,
-} from '../../../../utils/authUtils';
+import { openPickleballWebsite } from '../../../../utils/authUtils';
 import {
   BG_LOGIN,
   PICKLEBALL_GO,
@@ -32,20 +27,11 @@ import {
 } from '../../../../assets/images';
 import { styles } from './styles';
 import { navigate } from '@utils/navUtils';
+import { useDispatch } from 'react-redux';
+import { guestUser } from '@redux/reducers/authRoles';
 
 const LoginWelcome = () => {
-
-  React.useEffect(() => {
-    retrieveToken();
-  }, []);
-
-  const retrieveToken = async() => {
-    const token = await retrieveData(Keys.TOKEN);
-    if (token) {
-      navigate(PERSONAL_INFO);
-    }
-  };
-  
+  const dispatch = useDispatch();
   const signUp = () => {
     navigate(SIGNUP_EMAIL);
   };
@@ -53,10 +39,10 @@ const LoginWelcome = () => {
     navigate(LOGIN_IN);
   };
   const explorePickleball = () => {
-    navigate(BOTTOM_TAB);
+    dispatch(guestUser());
   };
   const openPickleball = () => openPickleballWebsite();
- 
+
   return (
     <ImageBackground image={BG_LOGIN}>
       <View style={styles.container}>

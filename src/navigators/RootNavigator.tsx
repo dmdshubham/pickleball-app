@@ -6,12 +6,17 @@ import AppNavigator from './AppNavigator';
 import { useConnection } from '@sendbird/uikit-react-native';
 import Config from 'react-native-config';
 import { navigationRef } from '../utils/navUtils';
-import { APP, AUTH } from '@constants/screens';
-
+import { APP, AUTH, GUEST } from '@constants/screens';
+import { useSelector } from 'react-redux';
+import { AuthRoles } from '@enums/ENUM';
+import { getUserRole } from '@utils/authRoles';
+import GuestNavigator from './GuestNavigator';
 const RootStack = createStackNavigator();
 
 const RootNavigator = () => {
   const [user, setUser] = useState(null);
+  const state = useSelector((state: RootState) => state);
+  const { role } = state.reducer.authRoles;
   const { connect } = useConnection();
   // TODO: connect to sendbird User and fetch the data from API
   useEffect(() => {
@@ -30,14 +35,25 @@ const RootNavigator = () => {
     connectSendbird();
   }, []);
 
+  const renderScreensBasedOnRole = (role: AuthRoles) => {
+    switch (getUserRole(role)) {
+      case AuthRoles.UNAUTH_USER:
+        return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
+      case AuthRoles.GUEST_USER:
+        return <RootStack.Screen name={GUEST} component={GuestNavigator} />;
+      case AuthRoles.LOGGEDIN_USER:
+        return <RootStack.Screen name={APP} component={AppNavigator} />;
+      default:
+        return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
+    }
+  };
+
   return (
     <NavigationContainer ref={navigationRef}>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
-        <RootStack.Screen name={AUTH} component={AuthNavigator} />
-        <RootStack.Screen name={APP} component={AppNavigator} />
+        {renderScreensBasedOnRole(role)}
       </RootStack.Navigator>
     </NavigationContainer>
   );
 };
-
 export default RootNavigator;

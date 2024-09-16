@@ -5,6 +5,7 @@
  */
 
 import { Dimensions } from 'react-native';
+import { Labels } from './labels';
 
 export enum Color {
   arcticLime = '#D9F518',
@@ -270,8 +271,7 @@ export enum Position {
   absolute = 'absolute',
 }
 export enum ResizeMode {
-  conver = 'cover',
-  Cover='cover',
+  cover = 'cover',
   contain = 'contain',
 }
 export enum Fonts {
@@ -340,6 +340,7 @@ export enum Percentages {
 export enum Keys {
   LOCATION_PERMISSION = 'locationPermission',
   TOKEN = 'token',
+  EMAIL = 'email',
 }
 
 export enum Length {
@@ -373,6 +374,8 @@ export enum StepsUI {
 export const YourHandle = 'yourhandle'; // Temporary handle
 
 export enum SliceNames {
+  authRoles = 'authRoles',
+  authStack ='authStack',
   auth = 'auth',
   courts = 'courts',
   favCourt = 'favCourt',
@@ -389,11 +392,47 @@ export enum SliceNames {
   getAvailableTime = 'getAvailableTime',
   deleteAvailableTime = 'deleteAvailableTime',
   homeFeedNews = 'homeFeedNews',
+  changePassword = 'changePassword',
+  logout = 'logout',
+  getGameInfo = 'getGameInfo',
 }
 
 export enum GameType {
   singles = 'Single',
   doubles = 'Doubles',
   practice = 'Practice',
-  drills = 'Drills'
+  drills = 'Drills',
 }
+
+export const SkillLevelRange = [
+  {
+    label: Labels.ratings.Novice,
+    range: RatingRange.noive,
+    note: Labels.ratings.Novice_Note,
+    isSelect: false,
+  },
+  {
+    label: Labels.ratings.Intermediate,
+    range: RatingRange.intermediate,
+    note: Labels.ratings.Intermediate_Note,
+    isSelect: false,
+  },
+  {
+    label: Labels.ratings.Advanced,
+    range: RatingRange.advanced,
+    note: Labels.ratings.Advanced_Note,
+    isSelect: false,
+  },
+  {
+    label: Labels.ratings.Expert,
+    range: RatingRange.expert,
+    note: Labels.ratings.Expert_Note,
+    isSelect: false,
+  },
+  {
+    label: Labels.ratings.Pro,
+    range: RatingRange.pro,
+    note: Labels.ratings.Pro_Note,
+    isSelect: false,
+  },
+];

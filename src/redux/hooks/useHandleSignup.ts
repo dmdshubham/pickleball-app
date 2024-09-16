@@ -2,20 +2,30 @@ import { useState } from 'react';
 import { useSignup } from '@redux/hooks/useSignup';
 import { InputFieldError, Labels } from '@constants/labels';
 import { UseHandleSignupProps } from '@screens/PersonalInfo/types';
+import { useChangePassword } from './useChangePassword';
 
 export const useHandleSignup = ({
   email,
   firstName,
   surName,
+  changePassword,
 }: UseHandleSignupProps) => {
   const { signup, data, loading, error } = useSignup();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [inputError, setError] = useState('');
   const [passwordError, setPasswordError] = useState('');
-
+  const { changeUserPassword } = useChangePassword();
   const handleContinue = () => {
-    if (password === '') {
+    if (changePassword) {
+      const params = {
+        email: email,
+        password: confirmPassword,
+        old_password: password,
+      };
+
+      changeUserPassword(params);
+    } else if (password === '') {
       setPasswordError(InputFieldError.EMPTY_PASSWORD);
     } else if (confirmPassword === '') {
       setError(InputFieldError.EMPTY_CONFIRM_PASSWORD);
@@ -31,11 +41,11 @@ export const useHandleSignup = ({
         email,
         password,
         date_created: '2024-07-19T09:56:25.083Z',
-        phone_country_id: 91,
+        phone_country_id: 0,
         country_id: 231,
         state_id: 3956,
-        zip: '411220',
-        gender: 'Male',
+        zip: '00000',
+        gender: 'Z',
         dob: '1982-07-19T09:56:25.083Z',
         created_from_platform_id: 0,
         custom_url: '',

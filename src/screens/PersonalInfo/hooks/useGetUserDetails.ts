@@ -1,6 +1,7 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { getUserDetail } from '../reducers/getUserDetailsSlice';
 import { UpdateDetailProps } from '../types';
+import { getToken } from '@utils/storageUtils';
 
 export const useGetUserDetails = () => {
   const dispatch = useDispatch();
@@ -8,8 +9,11 @@ export const useGetUserDetails = () => {
     state => state.reducer.getUserDetails,
   );
 
-  const getUserDetailAPI = () => {
-    dispatch(getUserDetail());
+  const getUserDetailAPI = async () => {
+    const token = await getToken();
+    if (token) {
+      dispatch(getUserDetail());
+    }
   };
 
   const updateDetail = ({

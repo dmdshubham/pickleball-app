@@ -1,8 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Animated } from 'react-native';
-import { BorderRadius, Color, Durations, Percentages } from '../../constants/common';
 import { styles } from './styles';
 import { ProgressModes } from '../../enums/ENUM';
+import { Color } from '@constants/common';
 
 interface CustomProgressBar {
   step: number;
@@ -15,21 +15,28 @@ interface CustomProgressBar {
 const MAX = 100;
 const MIN = 0;
 
-const CustomProgressBar = ({ 
-  step, 
-  totalSteps, 
-  mode = ProgressModes.STEPPER, 
-  progress = MIN, 
-  color = Color.arcticLime 
+const CustomProgressBar = ({
+  step,
+  totalSteps = 1,
+  mode = ProgressModes.STEPPER,
+  progress = MIN,
+  color = Color.arcticLime, // Use a simple default color for now
 }: CustomProgressBar) => {
-  const progressValue = mode === ProgressModes.STEPPER ? (step / (totalSteps || 1)) * MAX : progress;
+  // Calculate progress value
+  const progressValue =
+    mode === ProgressModes.STEPPER
+      ? Math.max(Math.min((step / totalSteps) * MAX, MAX), MIN)
+      : Math.max(Math.min(progress, MAX), MIN);
+
+  // Create an animated value
   const animatedWidth = useRef(new Animated.Value(MIN)).current;
 
   useEffect(() => {
+    // Run animation on progress value update
     Animated.timing(animatedWidth, {
       toValue: progressValue,
-      duration: Durations.Low,
-      useNativeDriver: false,
+      duration: 500, // Simplified duration for debugging
+      useNativeDriver: false, // No native driver for now
     }).start();
   }, [progressValue]);
 
@@ -40,12 +47,12 @@ const CustomProgressBar = ({
           styles.progressBar,
           {
             width: animatedWidth.interpolate({
-              inputRange: [MIN, progressValue],
-              outputRange: [Percentages.zero, `${progressValue}%`],
+              inputRange: [MIN, MAX],
+              outputRange: [0, MAX], // Simplified output range
             }),
             backgroundColor: color,
-            borderTopRightRadius: progressValue >= MAX ? BorderRadius.extraSmall : BorderRadius.extraLarge,
-            borderBottomRightRadius: progressValue >= MAX ? BorderRadius.extraSmall : BorderRadius.extraLarge,
+            borderTopRightRadius: progressValue >= MAX ? 4 : 8,
+            borderBottomRightRadius: progressValue >= MAX ? 4 : 8,
           },
         ]}
       />
