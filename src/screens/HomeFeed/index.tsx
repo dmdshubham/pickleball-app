@@ -95,7 +95,7 @@ const HomeFeed = () => {
       persistor.purge();
       break;
       case yourProfile: 
-      navigate(PERSONAL_INFO);
+      setShowYourProfile(true)
       break;
       case yourPickleballRating:
         navigate(PROFILE_RATING_NAVIGATION)
