@@ -15,7 +15,6 @@ import { useDispatch, useSelector } from 'react-redux';
 export const useEmailVarification = () => {
   console.log('inside hook useEmailVarification');
 
-  const [isVerifyEmail, setIsVerifyEmail] = useState(false);
   const { userDetails, loading, error } = useSelector(
     state => state.reducer.emailVerification,
   );
@@ -37,7 +36,6 @@ export const useEmailVarification = () => {
         dispatch(setUserToken(userDetails?.token));
         dispatch(authUser());
         navigate(LOGIN_SUCCESS);
-        setIsVerifyEmail(true);
       } else if (error) {
         console.log('expire it.', error);
         dispatch(unAuthUser());
@@ -49,46 +47,40 @@ export const useEmailVarification = () => {
     navigationSuccessScreen();
   }, [userDetails, error]);
 
-  useEffect(async () => {
-    const token = await getToken();
+  useEffect(() => {
     // emailCheck();
 
     dispatch(resetState());
     // Subscribe to Branch deep link events
     const unsubscribe = branch.subscribe(({ error, params }) => {
-      if (!token) {
-        const url = 'pickleballgo://emailverification/';
-        const nonBranchLink = '+non_branch_link';
-        if (error) {
-          console.error('Error from Branch: ', error);
-          return;
-        }
+      const url = 'pickleballgo://emailverification/';
+      const nonBranchLink = '+non_branch_link';
+      if (error) {
+        console.error('Error from Branch: ', error);
+        return;
+      }
 
-        if (params && params[nonBranchLink]) {
-          const isVerificationLink = params[nonBranchLink]
-            .toString()
-            .includes(url);
+      if (params && params[nonBranchLink]) {
+        const isVerificationLink = params[nonBranchLink]
+          .toString()
+          .includes(url);
 
-          if (isVerificationLink) {
-            const tokennumber = params[nonBranchLink]
-              .toString()
-              .replace(url, '');
+        if (isVerificationLink) {
+          const tokennumber = params[nonBranchLink].toString().replace(url, '');
 
-            if (tokennumber && !isVerifyEmail) {
-              console.log('==========================');
+          if (tokennumber) {
+            console.log('==========================');
 
-              dispatch(emailVerification(tokennumber));
-            }
-          } else {
-            console.log('No Branch deep link clicked');
+            dispatch(emailVerification(tokennumber));
           }
+        } else {
+          console.log('No Branch deep link clicked');
         }
       }
     });
 
     return () => {
       unsubscribe();
-      setIsVerifyEmail(false);
     };
   }, []);
   return { loading };
