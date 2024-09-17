@@ -20,14 +20,6 @@ export const useEmailVarification = () => {
   );
 
   const dispatch = useDispatch();
-  //   const emailCheck = async () => {
-  //     const verificationScreen = await retrieveData('verificationScreen');
-  //     if (verificationScreen && verificationScreen === 'true') {
-  //       setIsVerifyEmail(true);
-  //     } else {
-  //       setIsVerifyEmail(false);
-  //     }
-  //   };
 
   useEffect(() => {
     const navigationSuccessScreen = async () => {
@@ -50,7 +42,6 @@ export const useEmailVarification = () => {
   useEffect(() => {
     // emailCheck();
 
-    dispatch(resetState());
     // Subscribe to Branch deep link events
     const unsubscribe = branch.subscribe(({ error, params }) => {
       const url = 'pickleballgo://emailverification/';

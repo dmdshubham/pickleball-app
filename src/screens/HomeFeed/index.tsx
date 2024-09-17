@@ -8,12 +8,9 @@ import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
-  AUTH,
   PERSONAL_INFO,
   PROFILE_AVAILABILITY,
-  PROFILE_FAV_COURTS,
   PROFILE_GAME_INFO,
-  PROFILE_RATING,
   PROFILE_RATING_NAVIGATION,
   PROFILE_SET_LOCATION,
   SET_STATUS_NAVIGATOR,
@@ -37,6 +34,7 @@ import RightChevron from '@assets/images/rightChevron';
 import { Color, Spacing, Steps } from '@constants/common';
 import { DefaultUserImg } from '@assets/images';
 import { removeToken } from '@utils/storageUtils';
+import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -46,6 +44,7 @@ const HomeFeed = () => {
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
+  
   const { getUserDetailAPI } = useGetUserDetails();
 
   const {
@@ -85,6 +84,7 @@ const HomeFeed = () => {
       dispatch(removeUserToken());
       dispatch(unAuthUser());
       dispatch(removeAuthData());
+      dispatch(clearUserState());
       persistor.purge();
       break;
       case logout: 
@@ -92,6 +92,7 @@ const HomeFeed = () => {
       dispatch(removeUserToken());
       dispatch(unAuthUser());
       dispatch(removeAuthData());
+      dispatch(clearUserState());
       persistor.purge();
       break;
       case yourProfile: 
