@@ -37,6 +37,8 @@ import { DefaultUserImg } from '@assets/images';
 import { removeToken } from '@utils/storageUtils';
 import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
 import SignUpModal from '@components/SignUpModal';
+import { getUserRole, useUserRole } from '@utils/authRoles';
+import { AuthRoles } from '@enums/ENUM';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -45,9 +47,12 @@ const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.Nearby);
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
+  const [showGuestModal, setShowGuestModal] = useState(false);
+  
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   
   const { getUserDetailAPI } = useGetUserDetails();
+    const role = useUserRole();
 
   const {
     yourProfile,
@@ -69,7 +74,12 @@ const HomeFeed = () => {
   };
 
   const navigateToMyAccount = () => {
-    setShowMyAccount(true);
+    if(!userData) {
+      setShowGuestModal(true)
+    }else{ 
+
+      setShowMyAccount(true);
+    }
   };
 
   const handleCrossOnPress = () => {
@@ -150,13 +160,18 @@ const HomeFeed = () => {
     replace(LOGIN_WELCOME);
   }
 
+    const checkSetStatus = () =>{
+        return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
+      };
+     
   return (
     <View style={styles.container}>
       {!showMyAccount ? (
         <View>
           <TopBar
-            title={userData?.first_name}
+            title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
             statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
+            disabled={checkSetStatus()}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
             imageUrl={userData?.profile_image}
@@ -210,7 +225,7 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
-      ) : !showYourProfile ? !userData ? <SignUpModal  handleClose={handleCrossOnPress} handleSignUp={() => handleNavigateSignup()}/> :(
+      ) : !showYourProfile ? (
         <MyAccount
           handleCrossOnPress={handleCrossOnPress}
           handleItemClick={handleItemClick}
@@ -218,6 +233,7 @@ const HomeFeed = () => {
       ) : (
         <YourProfile handleBack={handleBack} handleSave={handleBack} />
       )}
+      {showGuestModal ? <SignUpModal  handleClose={handleCrossOnPress} handleSignUp={() => handleNavigateSignup()}/> : null}
     </View>
   );
 };

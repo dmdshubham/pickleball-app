@@ -17,9 +17,11 @@ const client: AxiosInstance = axios.create({
 
 client.interceptors.request.use(
   async config => {
-    if(config.url && config.url?.includes(FEEDS_ENDPOINT)){ // for home feeds API, we are using different base url
-      config.baseURL = Config.FEEDS_BASE_URL
+    if (config.url && config.url?.includes(FEEDS_ENDPOINT)) {
+      // for home feeds API, we are using different base url
+      config.baseURL = Config.FEEDS_BASE_URL;
     }
+
     const state = await NetInfo.fetch();
     if (!state.isConnected) {
       Alert.alert(API_ERROR_RESPONSE.NO_INTERNET);
