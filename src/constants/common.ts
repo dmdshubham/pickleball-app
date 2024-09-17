@@ -398,6 +398,7 @@ export enum SliceNames {
   homeFeedDeals = 'homeFeedDeals',
   authEmailVerification = 'auth/emailVerification',
   emailVerify = 'emailVerify',
+  advertise = 'advertise',
 }
 
 export enum GameType {

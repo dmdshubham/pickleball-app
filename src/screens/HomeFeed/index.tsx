@@ -39,6 +39,7 @@ import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSli
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
+import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -53,6 +54,8 @@ const HomeFeed = () => {
   
   const { getUserDetailAPI } = useGetUserDetails();
     const role = useUserRole();
+const { getAdd, advertiseData} = useGetAdvertise()
+console.log('advertiseData');
 
   const {
     yourProfile,
@@ -66,6 +69,7 @@ const HomeFeed = () => {
 
   useEffect(() => {
     getUserDetailAPI();
+    getAdd()
   }, []);
   const dispatch = useDispatch();
 

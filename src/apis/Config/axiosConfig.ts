@@ -4,7 +4,7 @@ import { Alert } from 'react-native';
 import Config from 'react-native-config';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { getToken } from '@utils/storageUtils';
-import { FEEDS_ENDPOINT } from './apiEndpoints';
+import API_ENDPOINTS, { FEEDS_ENDPOINT } from './apiEndpoints';
 
 const client: AxiosInstance = axios.create({
   baseURL: `${Config.BASE_URL}`, //https://dev-api.pbgo.io
@@ -17,7 +17,10 @@ const client: AxiosInstance = axios.create({
 
 client.interceptors.request.use(
   async config => {
-    if (config.url && config.url?.includes(FEEDS_ENDPOINT)) {
+    if (
+      (config.url && config.url?.includes(FEEDS_ENDPOINT)) ||
+      config.url?.includes(API_ENDPOINTS.GET_ADVERTISE)
+    ) {
       // for home feeds API, we are using different base url
       config.baseURL = Config.FEEDS_BASE_URL;
     }

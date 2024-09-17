@@ -1,4 +1,6 @@
-export const FEEDS_ENDPOINT = 'v1/feeds/data'
+import { getAdvertise } from '@redux/reducers/getAdvertiseSlice';
+
+export const FEEDS_ENDPOINT = 'v1/feeds/data';
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
@@ -17,6 +19,7 @@ const API_ENDPOINTS = {
   HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/PBGO_deals`,
   CHANGE_PASSWORD: 'v1/users/change-password',
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
+  GET_ADVERTISE: 'v1/feeds/ad/adserve/773621',
 };
 
 export default API_ENDPOINTS;
