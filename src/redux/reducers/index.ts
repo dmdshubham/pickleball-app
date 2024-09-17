@@ -20,6 +20,7 @@ import changePasswordSlice from './changePasswordSlice';
 import getGameInfoSlice from './getGameInfoSlice';
 import authStackSlice from './authStackSlice';
 import authRolesSlice from './authRoles';
+import dealsSlice from './dealsSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -43,6 +44,7 @@ const rootReducer = combineReducers({
   changePassword: changePasswordSlice,
   logoutSlice: logoutSlice,
   getGameInfo: getGameInfoSlice,
+  homeDeals: dealsSlice,
 });
 
 export default rootReducer;

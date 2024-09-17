@@ -6,16 +6,29 @@ import ListItem from './ListItem/ListItem';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { ListItemProps } from './Types/types';
 
-const DealsListing = () => {
-  const [listData, setListData] = useState(DealsDummyList);
+const DealsListing = ({deals}) => {
+  const [listData, setListData] = useState(deals);
 
-  const renderListItem = (item) => {
-    return (
-      <View>
-        <ListItem item={item} />
-        <PurchaseCard item={item} />
-      </View>
-    );
+  const renderListItem = ({item}) => {
+    if(item.isSlider){ // Have multiple sliding images.
+      return(
+        <ListItem item={{
+          visitCount: "Visit 5 times", // To be calculated
+          discount: item.discount,
+          description: item.description
+        }} />
+      )
+    }
+    else{
+      return(
+        <PurchaseCard item={{
+          offerTag: item.title,
+          description: item.description,
+          purchaseAmount: item.originalPrice
+        }} />
+
+      )
+    }
   };
 
   return (
@@ -24,7 +37,7 @@ const DealsListing = () => {
         data={listData}
         extraData={listData} 
         contentContainerStyle={styles.flatlistStyle}
-        renderItem={({ item }: ListItemProps) => renderListItem(item)}
+        renderItem={renderListItem}
         keyExtractor={(item, index) => index.toString()}
       />
     </View>

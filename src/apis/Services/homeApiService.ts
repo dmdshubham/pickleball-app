@@ -14,6 +14,11 @@ export const homeFeedNewsApi = async () => {
 };
 
 export const homeFeedDealsApi = async () => {
+  try{
     const response = await getData(API_ENDPOINTS.HOME_FEED_DEALS);
     return response;
-  };
+  }
+  catch(errror){
+    console.log('homeFeedDealsApi error', errror)
+  }
+};

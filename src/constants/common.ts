@@ -395,6 +395,7 @@ export enum SliceNames {
   changePassword = 'changePassword',
   logout = 'logout',
   getGameInfo = 'getGameInfo',
+  homeFeedDeals = 'homeFeedDeals'
 }
 
 export enum GameType {

@@ -1,5 +1,4 @@
 import { homeFeedNewsApi } from '@apis/Services/homeApiService';
-import { LoginEndpointParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 

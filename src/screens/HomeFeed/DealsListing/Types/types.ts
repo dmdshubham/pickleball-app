@@ -1,11 +1,17 @@
 interface ItemProps {
-    visit: string,
+    discount?: string,
+    description: string,
+    visitCount?: string
+}
+
+export interface PurchaseCardPros {
+  item: {
+    offerTag: string,
+    PurchaseCardDiscount?: string,
+    description: string,
     discount: string,
-    address: string,
-    PurchaseCardDiscount: string,
-    purchaseItemName: string,
-    purchaseAmount: string,
-    visitCount: string
+    purchaseAmount?: string,
+  }
 }
 export interface ListItemProps {
   item: ItemProps;
