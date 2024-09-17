@@ -15,7 +15,7 @@ import {
 } from '../../../constants/common';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import { PERSONAL_INFO } from '../../../constants/screens';
+import { BOTTOM_TAB, PERSONAL_INFO } from '../../../constants/screens';
 import TextWrapper from '../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../constants/labels';
 import {
@@ -26,6 +26,7 @@ import {
 import ModalView from '../../../components/ModalView';
 import LocationModal from '../../../components/LocationModal';
 import { Affirmatives } from '@enums/ENUM';
+import { navigate } from '@utils/navUtils';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -47,7 +48,7 @@ const LoginSuccess = () => {
 
   const openPickleball = () => openPickleballWebsite();
   const doThisLater = () => {
-    //do this later
+    navigate(BOTTOM_TAB);
   };
 
   const handleMayBeLater = () => {
@@ -56,12 +57,13 @@ const LoginSuccess = () => {
   };
 
   const handleAllow = async () => {
-    if (allowLocationAccess()) {
+    if (allowLocationAccess({ navigateToStep1 })) {
       setVisibleLocationView(false);
-      navigateToStep1();
     }
   };
   const navigateToStep1 = () => {
+    console.log('inside 1111');
+
     navigation.navigate(PERSONAL_INFO);
   };
 

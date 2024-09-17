@@ -20,6 +20,12 @@ const handleRequest = async (
           'Content-Type': 'multipart/form-data',
         },
       });
+    } else if (url.includes(API_ENDPOINTS.EMAIL_VERIFICATION)) {
+      response = await request(url, params, {
+        headers: {
+          'exclude-token': true,
+        },
+      });
     } else {
       response = await request(url, params);
     }

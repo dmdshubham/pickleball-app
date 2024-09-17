@@ -4,14 +4,12 @@ import { SliceNames } from '@constants/common';
 
 export const emailVerification = createAsyncThunk(
   `${SliceNames.emailVerify}/emailVerification`,
-  async (tokennumber: string, { rejectWithValue, dispatch }) => {
-    // First, validate the email
+  async (tokennumber: string) => {
     const response = await emailVerificationAPI(tokennumber);
     return response;
   },
 );
 
-// Slice for validateEmail and userDetails
 const emailVerificationSlice = createSlice({
   name: SliceNames.emailVerify,
   initialState: {

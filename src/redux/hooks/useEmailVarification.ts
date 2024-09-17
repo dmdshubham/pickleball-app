@@ -5,28 +5,30 @@ import {
   emailVerification,
   resetState,
 } from '@redux/reducers/emailVerificationSlice';
-import { retrieveData } from '@utils/authUtils';
+// import { retrieveData } from '@utils/authUtils';
 import { navigate } from '@utils/navUtils';
-import { setToken } from '@utils/storageUtils';
+import { getToken, setToken } from '@utils/storageUtils';
 import { useEffect, useState } from 'react';
 import branch from 'react-native-branch';
 import { useDispatch, useSelector } from 'react-redux';
 
 export const useEmailVarification = () => {
+  console.log('inside hook useEmailVarification');
+
   const [isVerifyEmail, setIsVerifyEmail] = useState(false);
   const { userDetails, loading, error } = useSelector(
     state => state.reducer.emailVerification,
   );
 
   const dispatch = useDispatch();
-  const emailCheck = async () => {
-    const verificationScreen = await retrieveData('verificationScreen');
-    if (verificationScreen && verificationScreen === 'true') {
-      setIsVerifyEmail(true);
-    } else {
-      setIsVerifyEmail(false);
-    }
-  };
+  //   const emailCheck = async () => {
+  //     const verificationScreen = await retrieveData('verificationScreen');
+  //     if (verificationScreen && verificationScreen === 'true') {
+  //       setIsVerifyEmail(true);
+  //     } else {
+  //       setIsVerifyEmail(false);
+  //     }
+  //   };
 
   useEffect(() => {
     const navigationSuccessScreen = async () => {
@@ -35,8 +37,9 @@ export const useEmailVarification = () => {
         dispatch(setUserToken(userDetails?.token));
         dispatch(authUser());
         navigate(LOGIN_SUCCESS);
+        setIsVerifyEmail(true);
       } else if (error) {
-        console.log('expire it.');
+        console.log('expire it.', error);
         dispatch(unAuthUser());
         navigate(SIGNUP_EMAIL);
       }
@@ -46,36 +49,46 @@ export const useEmailVarification = () => {
     navigationSuccessScreen();
   }, [userDetails, error]);
 
-  useEffect(() => {
-    emailCheck();
+  useEffect(async () => {
+    const token = await getToken();
+    // emailCheck();
 
+    dispatch(resetState());
     // Subscribe to Branch deep link events
     const unsubscribe = branch.subscribe(({ error, params }) => {
-      const url = 'pickleballgo://emailverification/';
-      const nonBranchLink = '+non_branch_link';
-      if (error) {
-        console.error('Error from Branch: ', error);
-        return;
-      }
+      if (!token) {
+        const url = 'pickleballgo://emailverification/';
+        const nonBranchLink = '+non_branch_link';
+        if (error) {
+          console.error('Error from Branch: ', error);
+          return;
+        }
 
-      if (params && params[nonBranchLink]) {
-        const isVerificationLink = params[nonBranchLink]
-          .toString()
-          .includes(url);
+        if (params && params[nonBranchLink]) {
+          const isVerificationLink = params[nonBranchLink]
+            .toString()
+            .includes(url);
 
-        if (isVerificationLink) {
-          const tokennumber = params[nonBranchLink].toString().replace(url, '');
+          if (isVerificationLink) {
+            const tokennumber = params[nonBranchLink]
+              .toString()
+              .replace(url, '');
 
-          if (tokennumber) {
-            dispatch(emailVerification(tokennumber));
+            if (tokennumber && !isVerifyEmail) {
+              console.log('==========================');
+
+              dispatch(emailVerification(tokennumber));
+            }
+          } else {
+            console.log('No Branch deep link clicked');
           }
-        } else {
-          console.log('No Branch deep link clicked');
         }
       }
     });
+
     return () => {
       unsubscribe();
+      setIsVerifyEmail(false);
     };
   }, []);
   return { loading };
