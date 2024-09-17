@@ -59,8 +59,6 @@ export const useEmailVarification = () => {
           const tokennumber = params[nonBranchLink].toString().replace(url, '');
 
           if (tokennumber) {
-            console.log('==========================');
-
             dispatch(emailVerification(tokennumber));
           }
         } else {

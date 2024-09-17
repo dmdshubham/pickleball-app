@@ -8,6 +8,7 @@ import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
+  LOGIN_WELCOME,
   PERSONAL_INFO,
   PROFILE_AVAILABILITY,
   PROFILE_GAME_INFO,
@@ -20,7 +21,7 @@ import { RootStackParamList } from '@types/navigationTypes';
 import { useNavigation } from '@react-navigation/native';
 import MyAccount from './MyAccount';
 import YourProfile from './YourProfile';
-import { navigate } from '@utils/navUtils';
+import { navigate, replace } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { removeUserToken } from '@redux/reducers/authStackSlice';
@@ -35,6 +36,7 @@ import { Color, Spacing, Steps } from '@constants/common';
 import { DefaultUserImg } from '@assets/images';
 import { removeToken } from '@utils/storageUtils';
 import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
+import SignUpModal from '@components/SignUpModal';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -143,6 +145,11 @@ const HomeFeed = () => {
     }
   }
 
+  const handleNavigateSignup = () => {
+    handleCrossOnPress();
+    replace(LOGIN_WELCOME);
+  }
+
   return (
     <View style={styles.container}>
       {!showMyAccount ? (
@@ -203,7 +210,7 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
-      ) : !showYourProfile ? (
+      ) : !showYourProfile ? !userData ? <SignUpModal  handleClose={handleCrossOnPress} handleSignUp={() => handleNavigateSignup()}/> :(
         <MyAccount
           handleCrossOnPress={handleCrossOnPress}
           handleItemClick={handleItemClick}
