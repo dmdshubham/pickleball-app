@@ -4,16 +4,27 @@ import { styles } from './styles';
 import DealsListing from '../DealsListing';
 import FilterTags from '../FilterTags';
 import { useHomeFeedDeals } from '@redux/hooks/useHomeFeedDeals';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Color } from '@constants/common';
 
 const DealsTab = () => {
-  const { dealsData, fetchHomeFeedDeals } = useHomeFeedDeals();
+  const { dealsData, loading, fetchHomeFeedDeals } = useHomeFeedDeals();
   useEffect(()=>{
     fetchHomeFeedDeals()
   }, [])
   return (
     <View style={styles.container}>
-      <FilterTags />
-      <DealsListing deals={dealsData?.location?.data ?? []} />
+      {loading ?
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={true}
+      /> : 
+      <>
+        <FilterTags />
+        <DealsListing deals={dealsData?.location?.data ?? []} />
+      </>
+      }
     </View>
   );
 };

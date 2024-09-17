@@ -6,6 +6,8 @@ import SinglesNews from '../SinglesNews';
 import { AD_DUMMY } from '@assets/images';
 import NewsVideoView from '../NewsVideoView';
 import { useHomeFeedNews } from '@redux/hooks/useHomeFeedNews';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Color } from '@constants/common';
 
 const NewsTab = () => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
@@ -14,12 +16,16 @@ const NewsTab = () => {
   }, [])
 
   return (
-    <ScrollView style={styles.container}>
-      <NewsList newsData={newsData?.location?.data ?? []} />
-      {/* <Image style={styles.adImg} source={AD_DUMMY} />
-      <NewsVideoView />
-      <SinglesNews /> */}
-    </ScrollView>
+    <>
+     {loading ? 
+      <ActivityIndicatorComponent
+        size="large"
+        color={Color.white}
+        visible={true}
+      /> :
+        <NewsList newsData={newsData?.location?.data ?? []} />
+      }
+    </>
   );
 };
 export default NewsTab;
