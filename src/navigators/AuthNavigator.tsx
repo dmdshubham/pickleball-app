@@ -8,6 +8,7 @@ import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
 import SignupAccountExist from '@screens/Authentication/Signup/SignupAccountExist';
+import WebViewScreen from '@screens/Webview';
 
 const AuthStack = createStackNavigator();
 
@@ -35,6 +36,7 @@ const AuthNavigator = () => {
         component={LoginWithPassword}
       />
       <AuthStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} />
+      <AuthStack.Screen name={screens.WEBVIEW} component={WebViewScreen} />
     </AuthStack.Navigator>
   );
 };

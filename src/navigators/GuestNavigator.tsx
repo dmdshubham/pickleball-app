@@ -9,6 +9,7 @@ import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
 import SignupAccountExist from '@screens/Authentication/Signup/SignupAccountExist';
+import WebViewScreen from '@screens/Webview';
 
 const GuestStack = createStackNavigator();
 
@@ -35,8 +36,12 @@ const GuestNavigator = () => {
         name={screens.LOGIN_WITH_PASSWORD}
         component={LoginWithPassword}
       />
-      <GuestStack.Screen name={screens.LOGIN_WELCOME} component={LoginWelcome} />
+      <GuestStack.Screen
+        name={screens.LOGIN_WELCOME}
+        component={LoginWelcome}
+      />
       <GuestStack.Screen name={screens.BOTTOM_TAB} component={AppNavigator} />
+      <GuestStack.Screen name={screens.WEBVIEW} component={WebViewScreen} />
     </GuestStack.Navigator>
   );
 };

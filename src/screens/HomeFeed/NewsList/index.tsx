@@ -1,14 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { View, FlatList, Image, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
-import { NewsDummyList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
-import { ListItemProps } from './Types/types';
 import NewsVideoView from '../NewsVideoView';
-import { AD_DUMMY } from '@assets/images';
 import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
-import CommonWebView from '@components/WebView';
-import globalStyles from '@styles/globalStyles';
+import { navigate } from '@utils/navUtils';
+import { WEBVIEW } from '@constants/screens';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -32,7 +29,12 @@ const NewsList = ({ newsData }) => {
             }}
           />
           {advertiseData.placements.placement_1.image_url && (
-            <TouchableOpacity onPress={() => setVisibleWebview(true)}>
+            <TouchableOpacity
+              onPress={() =>
+                navigate(WEBVIEW, {
+                  url: advertiseData?.placements?.placement_1?.redirect_url,
+                })
+              }>
               <Image
                 style={styles.adImg}
                 source={{ uri: advertiseData.placements.placement_1.image_url }}
