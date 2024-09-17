@@ -1,5 +1,4 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { useEffect } from 'react';
 import { signupUser, clearSignupState } from '../reducers/signupSlice';
 
 export const useSignup = () => {
@@ -9,12 +8,6 @@ export const useSignup = () => {
   const signup = userData => {
     dispatch(signupUser(userData));
   };
-
-  useEffect(() => {
-    return () => {
-      dispatch(clearSignupState());
-    };
-  }, [dispatch]);
 
   return { loading, error, signup, data };
 };

@@ -11,6 +11,8 @@ import { useSelector } from 'react-redux';
 import { AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import GuestNavigator from './GuestNavigator';
+import { useEmailVarification } from '@redux/hooks/useEmailVarification';
+
 const RootStack = createStackNavigator();
 
 const RootNavigator = () => {
@@ -19,6 +21,7 @@ const RootNavigator = () => {
   const { role } = state.reducer.authRoles;
   const { connect } = useConnection();
   // TODO: connect to sendbird User and fetch the data from API
+
   useEffect(() => {
     const connectSendbird = () => {
       connect(`${Config.USER_ID}`, {
@@ -34,6 +37,7 @@ const RootNavigator = () => {
     };
     connectSendbird();
   }, []);
+  useEmailVarification();
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {

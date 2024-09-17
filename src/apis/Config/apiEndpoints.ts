@@ -16,6 +16,7 @@ const API_ENDPOINTS = {
   HOME_FEED_NEWS: `${FEEDS_ENDPOINT}/PBGO_Feeds`,
   HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/PBGO_deals`,
   CHANGE_PASSWORD: 'v1/users/change-password',
+  EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
 };
 
 export default API_ENDPOINTS;

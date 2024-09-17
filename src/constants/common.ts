@@ -375,7 +375,7 @@ export const YourHandle = 'yourhandle'; // Temporary handle
 
 export enum SliceNames {
   authRoles = 'authRoles',
-  authStack ='authStack',
+  authStack = 'authStack',
   auth = 'auth',
   courts = 'courts',
   favCourt = 'favCourt',
@@ -395,7 +395,9 @@ export enum SliceNames {
   changePassword = 'changePassword',
   logout = 'logout',
   getGameInfo = 'getGameInfo',
-  homeFeedDeals = 'homeFeedDeals'
+  homeFeedDeals = 'homeFeedDeals',
+  authEmailVerification = 'auth/emailVerification',
+  emailVerify = 'emailVerify',
 }
 
 export enum GameType {

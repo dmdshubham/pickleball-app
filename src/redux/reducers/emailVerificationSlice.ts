@@ -1,0 +1,51 @@
+import { emailVerificationAPI } from '@apis/Services/authApiService';
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import { SliceNames } from '@constants/common';
+
+export const emailVerification = createAsyncThunk(
+  `${SliceNames.emailVerify}/emailVerification`,
+  async (tokennumber: string) => {
+    const response = await emailVerificationAPI(tokennumber);
+    return response;
+  },
+);
+
+const emailVerificationSlice = createSlice({
+  name: SliceNames.emailVerify,
+  initialState: {
+    loading: false,
+    success: false,
+    error: null,
+    userDetails: null,
+  },
+  reducers: {
+    resetState: state => {
+      state.loading = false;
+      state.success = false;
+      state.error = null;
+      state.userDetails = null;
+    },
+  },
+  extraReducers: builder => {
+    builder
+      .addCase(emailVerification.pending, state => {
+        state.loading = true;
+        state.success = false;
+        state.error = null;
+      })
+      .addCase(emailVerification.fulfilled, (state, action) => {
+        state.loading = false;
+        state.success = true;
+        state.error = null;
+        state.userDetails = action.payload;
+      })
+      .addCase(emailVerification.rejected, (state, action) => {
+        state.loading = false;
+        state.success = false;
+        state.error = 'validation error';
+      });
+  },
+});
+
+export const { resetState } = emailVerificationSlice.actions;
+export default emailVerificationSlice.reducer;

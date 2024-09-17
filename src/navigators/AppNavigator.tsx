@@ -10,7 +10,6 @@ import FinalSuccess from '@screens/FinalSuccess';
 import ProfileRatingNavigator from './ProfileRatingNavigator';
 import ProfileAvailability from '@screens/ProfileAvailability';
 import LoginSuccess from '@screens/Authentication/Login/LoginSuccess';
-import LoginWelcome from '@screens/Authentication/Login/LoginWelcome';
 import PersonalInfo from '@screens/PersonalInfo';
 import ProfileGameInfo from '@screens/ProfileGameInfo';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';

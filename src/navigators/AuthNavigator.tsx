@@ -4,7 +4,6 @@ import * as screens from '../constants/screens';
 import Login from '../screens/Authentication/Login/LoginEmail';
 import LoginWithPassword from '../screens/Authentication/Login/LoginWithPassword';
 import LoginWelcome from '../screens/Authentication/Login/LoginWelcome';
-import AppNavigator from './AppNavigator';
 import SignupEmail from '@screens/Authentication/Signup/SignupEmail';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import SignupSuccess from '@screens/Authentication/Signup/SignupSuccess';
