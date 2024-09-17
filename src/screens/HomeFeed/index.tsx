@@ -39,7 +39,6 @@ import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSli
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
-import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -54,8 +53,6 @@ const HomeFeed = () => {
   
   const { getUserDetailAPI } = useGetUserDetails();
     const role = useUserRole();
-const { getAdd, advertiseData} = useGetAdvertise()
-console.log('advertiseData');
 
   const {
     yourProfile,
@@ -69,7 +66,6 @@ console.log('advertiseData');
 
   useEffect(() => {
     getUserDetailAPI();
-    getAdd()
   }, []);
   const dispatch = useDispatch();
 
@@ -162,6 +158,7 @@ console.log('advertiseData');
   const handleNavigateSignup = () => {
     handleCrossOnPress();
     replace(LOGIN_WELCOME);
+    dispatch(unAuthUser())
   }
 
     const checkSetStatus = () =>{

@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import { FlatList, Image, ScrollView } from 'react-native';
 import { styles } from './styles';
 import NewsList from '../NewsList';
@@ -11,20 +11,21 @@ import { Color } from '@constants/common';
 
 const NewsTab = () => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
-  useEffect(()=>{
-    fetchHomeFeedNews()
-  }, [])
+  useEffect(() => {
+    fetchHomeFeedNews();
+  }, []);
 
   return (
     <>
-     {loading ? 
-      <ActivityIndicatorComponent
-        size="large"
-        color={Color.white}
-        visible={true}
-      /> :
+      {loading ? (
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={true}
+        />
+      ) : (
         <NewsList newsData={newsData?.location?.data ?? []} />
-      }
+      )}
     </>
   );
 };

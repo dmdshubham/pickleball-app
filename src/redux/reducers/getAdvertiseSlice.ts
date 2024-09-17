@@ -36,7 +36,7 @@ const getAdvertiseSlice = createSlice({
       })
       .addCase(getAdvertise.fulfilled, (state, action) => {
         state.loading = false;
-        advertiseData.caseReducers.setadvertiseData(state, action);
+        state.advertiseData = action?.payload;
       })
       .addCase(getAdvertise.rejected, (state, action) => {
         state.loading = false;
