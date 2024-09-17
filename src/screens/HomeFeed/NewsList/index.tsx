@@ -5,10 +5,10 @@ import { NewsDummyList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
 import { ListItemProps } from './Types/types';
 import NewsVideoView from '../NewsVideoView';
-import { AD_DUMMY } from '@assets/images';
 import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 import CommonWebView from '@components/WebView';
 import globalStyles from '@styles/globalStyles';
+import { HOMEFEED_NEWS } from '@constants/enum';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -20,7 +20,7 @@ const NewsList = ({ newsData }) => {
   }, []);
 
   const renderNewsContent = ({ item, index }) => {
-    if (item.contentType.includes('photo')) {
+    if (item.contentType.includes(HOMEFEED_NEWS.PHOTO)) {
       return (
         <View>
           <ListItem
@@ -41,7 +41,7 @@ const NewsList = ({ newsData }) => {
           )}
         </View>
       );
-    } else if (item.contentType.includes('video')) {
+    } else if (item.contentType.includes(HOMEFEED_NEWS.VIDEO)) {
       return (
         <NewsVideoView
           item={{
