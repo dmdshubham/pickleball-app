@@ -19,8 +19,6 @@ export const homeFeedDealsApi = async () => {
 export const getAdvertiseApi = async () => {
   try {
     const response = await getData(API_ENDPOINTS.GET_ADVERTISE);
-    console.log('response', response);
-
     return response;
   } catch (errror) {}
 };

@@ -11,8 +11,15 @@ import { openPGAppHandle } from '@apis/Utils/utils';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 const AddInfo = (props: AddInfoProps) => {
-  const { nameVal, surNameVal, nicknameVal, setName, setSurname, setNickname } =
-    props;
+  const {
+    nameVal,
+    surNameVal,
+    nicknameVal,
+    setName,
+    setSurname,
+    setNickname,
+    nickNameError,
+  } = props;
 
   return (
     <KeyboardAvoidView>
@@ -35,6 +42,7 @@ const AddInfo = (props: AddInfoProps) => {
           onChangeText={value => setNickname(value)}
           placeholder={Placeholders.ENTER_HANDLE}
           label={Labels.onboarding.Nick_Name}
+          error={nickNameError}
           hasLink={true}
         />
         <Text

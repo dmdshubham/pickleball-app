@@ -5,6 +5,7 @@ export interface AddInfoProps {
   setName: (name: string) => void;
   setSurname: (surName: string) => void;
   setNickname: (nickName: string) => void;
+  nickNameError: string;
 }
 
 export interface AddProfilePicProps {

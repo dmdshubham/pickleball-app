@@ -66,8 +66,6 @@ const LoginSuccess = () => {
     }
   };
   const navigateToStep1 = () => {
-    console.log('inside 1111');
-
     navigation.navigate(PERSONAL_INFO);
   };
 

@@ -1,14 +1,10 @@
 import { LOGIN_SUCCESS, LOGIN_WELCOME, SIGNUP_EMAIL } from '@constants/screens';
 import { authUser, unAuthUser } from '@redux/reducers/authRoles';
 import { setUserToken } from '@redux/reducers/authStackSlice';
-import {
-  emailVerification,
-  resetState,
-} from '@redux/reducers/emailVerificationSlice';
-// import { retrieveData } from '@utils/authUtils';
+import { emailVerification } from '@redux/reducers/emailVerificationSlice';
 import { navigate } from '@utils/navUtils';
-import { getToken, setToken } from '@utils/storageUtils';
-import { useEffect, useState } from 'react';
+import { setToken } from '@utils/storageUtils';
+import { useEffect } from 'react';
 import branch from 'react-native-branch';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -26,9 +22,7 @@ export const useEmailVarification = () => {
         dispatch(setUserToken(userDetails?.token));
         dispatch(authUser());
         navigate(LOGIN_SUCCESS);
-        // dispatch(resetState());
       } else if (error) {
-        console.log('expire it.', error);
         dispatch(unAuthUser());
         navigate(SIGNUP_EMAIL);
       }
@@ -38,9 +32,6 @@ export const useEmailVarification = () => {
   }, [userDetails, error]);
 
   useEffect(() => {
-    // emailCheck();
-
-    // Subscribe to Branch deep link events
     const unsubscribe = branch.subscribe(({ error, params }) => {
       const url = 'pickleballgo://emailverification/';
       const nonBranchLink = '+non_branch_link';
@@ -56,8 +47,6 @@ export const useEmailVarification = () => {
 
         if (isVerificationLink) {
           const tokennumber = params[nonBranchLink].toString().replace(url, '');
-          console.log('userDetails?.token', userDetails?.token);
-          console.log('tokennumber', tokennumber);
 
           if (tokennumber && !userDetails?.token) {
             dispatch(emailVerification(tokennumber));
