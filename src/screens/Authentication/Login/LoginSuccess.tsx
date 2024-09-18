@@ -27,15 +27,19 @@ import ModalView from '../../../components/ModalView';
 import LocationModal from '../../../components/LocationModal';
 import { Affirmatives } from '@enums/ENUM';
 import { navigate } from '@utils/navUtils';
+import { resetState } from '@redux/reducers/emailVerificationSlice';
+import { useDispatch } from 'react-redux';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const LoginSuccess = () => {
   const [isVisibleLocationView, setVisibleLocationView] = useState(false);
   const navigation = useNavigation<NavigationProp>();
+  const dispatch = useDispatch();
   // const { first_name } = useSelector(state => state?.reducer?.getUserDetails?.userData);
   // ${first_name}
   const setMyProfile = async () => {
+    dispatch(resetState());
     const isLocationPermission = await requestPermission();
     if (isLocationPermission === Affirmatives.NO) {
       navigateToStep1();

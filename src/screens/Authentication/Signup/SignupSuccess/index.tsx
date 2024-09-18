@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import globalStyles from '../../../../styles/globalStyles';
@@ -12,7 +12,6 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const SignupSuccess = () => {
   const { loading } = useEmailVarification();
-
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>

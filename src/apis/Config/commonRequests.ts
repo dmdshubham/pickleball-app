@@ -35,7 +35,7 @@ const handleRequest = async (
       if (error?.response?.data?.error) {
         Alert.alert(error?.response?.data?.error);
       } else {
-        Alert.alert(errorMessage.INTERNAL_SERVER_ERROR);
+        // Alert.alert(errorMessage.INTERNAL_SERVER_ERROR);
       }
     }
     throw error;

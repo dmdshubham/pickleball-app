@@ -13,7 +13,6 @@ import branch from 'react-native-branch';
 import { useDispatch, useSelector } from 'react-redux';
 
 export const useEmailVarification = () => {
-
   const { userDetails, loading, error } = useSelector(
     state => state.reducer.emailVerification,
   );
@@ -27,12 +26,12 @@ export const useEmailVarification = () => {
         dispatch(setUserToken(userDetails?.token));
         dispatch(authUser());
         navigate(LOGIN_SUCCESS);
+        // dispatch(resetState());
       } else if (error) {
         console.log('expire it.', error);
         dispatch(unAuthUser());
         navigate(SIGNUP_EMAIL);
       }
-      dispatch(resetState());
     };
 
     navigationSuccessScreen();
@@ -57,8 +56,10 @@ export const useEmailVarification = () => {
 
         if (isVerificationLink) {
           const tokennumber = params[nonBranchLink].toString().replace(url, '');
+          console.log('userDetails?.token', userDetails?.token);
+          console.log('tokennumber', tokennumber);
 
-          if (tokennumber) {
+          if (tokennumber && !userDetails?.token) {
             dispatch(emailVerification(tokennumber));
           }
         } else {

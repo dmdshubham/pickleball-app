@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Input from '../../../../components/TextInput';
@@ -26,12 +26,14 @@ import {
 import { useValidEmail } from '@redux/hooks/useValidEmail';
 import { useSignupEmailNavigation } from '@redux/hooks/useSignupEmailNavigation';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
+import { resetState } from '@redux/reducers/emailVerificationSlice';
+import { useDispatch } from 'react-redux';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const SignupEmail = () => {
   const navigation = useNavigation<NavigationProp>();
-
+  const dispatch = useDispatch();
   const { emailLookUp, loading, error, data } = useValidEmail();
   const [emailVal, setEmail] = useState('');
   const [nameVal, setName] = useState('');
@@ -39,7 +41,9 @@ const SignupEmail = () => {
   const [emailError, setEmailError] = useState<unknown | string>(null);
   const [nameError, setNameError] = useState<unknown | string>(null);
   const [surNameError, setSurNameError] = useState<unknown | string>(null);
-
+  useEffect(() => {
+    dispatch(resetState());
+  }, []);
   useSignupEmailNavigation({ data, emailVal, setEmail, nameVal, surNameVal });
 
   const doSignup = async () => {
