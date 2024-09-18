@@ -21,6 +21,13 @@ export const styles = StyleSheet.create({
     width: windowWidth * 0.3,
     borderTopLeftRadius: BorderRadius.small4,
     borderBottomLeftRadius: BorderRadius.small4,
+    justifyContent: Alignment.center
+  },
+  dealImg: {
+    width: windowWidth * 0.3,
+    height: windowWidth * 0.3,
+    resizeMode: 'cover',
+    
   },
   purchaseCardTextView: {
     backgroundColor: Color.greyDark,

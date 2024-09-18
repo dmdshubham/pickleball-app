@@ -212,6 +212,10 @@ export const formatDate = (dateObj: string, dateFormat: string = DATE_FORMATS.MM
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
   if(assetId){
+    if(assetId.includes("/")){
+      const imageId = assetId.split("/").pop()
+      return Config.ASSET_BASE_URL + (imageId ?? "")
+    }
     return Config.ASSET_BASE_URL + assetId
   }
   return '' // default image/video url

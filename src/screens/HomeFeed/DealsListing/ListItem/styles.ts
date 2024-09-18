@@ -12,7 +12,6 @@ import {
 export const styles = StyleSheet.create({
   listMainView: {
     borderRadius: BorderRadius.medium4,
-    marginHorizontal: Spacing.medium3,
     backgroundColor: Color.greyDark,
   },
   listImgView: {

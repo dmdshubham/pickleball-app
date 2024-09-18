@@ -1,7 +1,8 @@
 interface ItemProps {
     discount?: string,
     description: string,
-    visitCount?: string
+    visitCount?: string,
+    images: string[];
 }
 
 export interface PurchaseCardPros {
@@ -9,8 +10,8 @@ export interface PurchaseCardPros {
     offerTag: string,
     PurchaseCardDiscount?: string,
     description: string,
-    discount: string,
     purchaseAmount?: string,
+    image: string
   }
 }
 export interface ListItemProps {

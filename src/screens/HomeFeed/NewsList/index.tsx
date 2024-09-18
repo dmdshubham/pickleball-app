@@ -6,10 +6,10 @@ import NewsVideoView from '../NewsVideoView';
 import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 import { navigate } from '@utils/navUtils';
 import { WEBVIEW } from '@constants/screens';
+import { HOMEFEED_NEWS } from '@constants/enum';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
-  const [visibleWebview, setVisibleWebview] = useState(false);
   const { getAdd, advertiseData } = useGetAdvertise();
 
   useEffect(() => {
@@ -17,7 +17,7 @@ const NewsList = ({ newsData }) => {
   }, []);
 
   const renderNewsContent = ({ item, index }) => {
-    if (item.contentType.includes('photo')) {
+    if (item.contentType.includes(HOMEFEED_NEWS.PHOTO)) {
       return (
         <View>
           <ListItem
@@ -28,7 +28,7 @@ const NewsList = ({ newsData }) => {
               time: item.minutesOfRead ?? '0',
             }}
           />
-          {advertiseData.placements.placement_1.image_url && (
+          {advertiseData && advertiseData.placements.placement_1.image_url && (
             <TouchableOpacity
               onPress={() =>
                 navigate(WEBVIEW, {
@@ -37,13 +37,13 @@ const NewsList = ({ newsData }) => {
               }>
               <Image
                 style={styles.adImg}
-                source={{ uri: advertiseData.placements.placement_1.image_url }}
+                source={{ uri: advertiseData?.placements?.placement_1?.image_url }}
               />
             </TouchableOpacity>
           )}
         </View>
       );
-    } else if (item.contentType.includes('video')) {
+    } else if (item.contentType.includes(HOMEFEED_NEWS.VIDEO)) {
       return (
         <NewsVideoView
           item={{
