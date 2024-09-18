@@ -1,12 +1,18 @@
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { Fonts, FontSizes, Spacing } from '@constants/common';
-import { ListItemProps, PurchaseCardPros } from '../Types/types';
+import { Fonts, FontSizes } from '@constants/common';
+import { PurchaseCardPros } from '../Types/types';
+import { getAssetsFullUrl } from '@utils/commonUtils';
 
 const PurchaseCard = ({ item }: PurchaseCardPros) => (
   <View style={styles.purchaseCardMainView}>
-    <View style={styles.purchaseCardImgView} />
+    <View style={styles.purchaseCardImgView} >
+      <Image
+        style={styles.dealImg}
+        source={{ uri: getAssetsFullUrl(item.image) }}
+      />
+    </View>
     <View style={styles.purchaseCardTextView}>
       <View style={styles.discountView}>
         <Text

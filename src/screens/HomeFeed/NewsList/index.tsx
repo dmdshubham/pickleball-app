@@ -28,7 +28,7 @@ const NewsList = ({ newsData }) => {
               time: item.minutesOfRead ?? '0',
             }}
           />
-          {advertiseData.placements.placement_1.image_url && (
+          {advertiseData && advertiseData.placements.placement_1.image_url && (
             <TouchableOpacity
               onPress={() =>
                 navigate(WEBVIEW, {
@@ -37,7 +37,7 @@ const NewsList = ({ newsData }) => {
               }>
               <Image
                 style={styles.adImg}
-                source={{ uri: advertiseData.placements.placement_1.image_url }}
+                source={{ uri: advertiseData?.placements?.placement_1?.image_url }}
               />
             </TouchableOpacity>
           )}
