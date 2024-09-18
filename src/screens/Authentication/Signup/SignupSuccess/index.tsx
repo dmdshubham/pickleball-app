@@ -1,56 +1,30 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
-import { Color} from '../../../../constants/common';
-import { allowLocationAccess, openPickleballWebsite } from '../../../../utils/authUtils';
+import { Color } from '../../../../constants/common';
+import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { Labels } from '../../../../constants/labels';
 import TextWrapper from '../../../../components/TextWrapper';
-import { PERSONAL_INFO } from '../../../../constants/screens';
-import ModalView from '../../../../components/ModalView';
-import LocationModal from '../../../../components/LocationModal';
-import { navigate } from '@utils/navUtils';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useSelector } from 'react-redux';
 
 const SignupSuccess = () => {
-  const [isVisibleLocationView,setVisibleLocationView] = useState(false);
-
-  // It will be update once deeplinking implemented 
-
-  // const setMyProfile = async() => {
-  //   const isLocationPermission = await requestPermission();
-  //   if(isLocationPermission === Affirmatives.NO) {
-  //     navigateToStep1();
-  //   } else if(!isLocationPermission) {
-  //     setVisibleLocationView(true);
-  //   } else {
-  //     navigateToStep1();
-  //   }
-  // };
-
-  const handleMayBeLater = () => {
-    setVisibleLocationView(false);
-    navigateToStep1();
-  };
-  
-  const handleAllow = async() => {
-    if(allowLocationAccess()) {
-      setVisibleLocationView(false);
-      navigateToStep1();
-    }
-  };
-  const navigateToStep1 = () => navigate(PERSONAL_INFO);
-
-  const renderModalView = () => (
-    <>
-      <LocationModal handleMayBeLater={handleMayBeLater} handleAllow={handleAllow}/>
-    </>
-  );
+  const { loading } = useSelector(state => state.reducer.emailVerification);
 
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
-        <Text style={globalStyles.primaryText} content={Labels.authentication.Welcome} />
+        <Text
+          style={globalStyles.primaryText}
+          content={Labels.authentication.Welcome}
+        />
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={loading}
+        />
         <TextWrapper>
           <Text
             content={Labels.authentication.Account_Created}
@@ -60,18 +34,15 @@ const SignupSuccess = () => {
                 onPress: openPickleballWebsite,
                 style: { color: Color.arcticLime },
               },
-
             ]}
           />
         </TextWrapper>
-        <Text style={[globalStyles.secondaryText, globalStyles.marginBottom8]} content={Labels.authentication.Go_To_Login_Message} />
-        <TextWrapper style={globalStyles.footer}>
-        </TextWrapper>
+        <Text
+          style={[globalStyles.secondaryText, globalStyles.marginBottom8]}
+          content={Labels.authentication.Go_To_Login_Message}
+        />
+        <TextWrapper style={globalStyles.footer} />
       </View>
-      {isVisibleLocationView ? 
-        <ModalView>
-          {renderModalView()}
-        </ModalView> : null }
     </ImageBackground>
   );
 };

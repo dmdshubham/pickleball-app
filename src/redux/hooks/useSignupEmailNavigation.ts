@@ -1,6 +1,8 @@
 import { SIGNUP_ACCOUNT_EXIST, SIGNUP_PASSWORD } from '@constants/screens';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { clearSignupState } from '@redux/reducers/validEmailSlice';
+import { navigate } from '@utils/navUtils';
 import { useEffect } from 'react';
+import { useDispatch } from 'react-redux';
 
 interface SignupEmailNavigationProps {
   data: { found: boolean };
@@ -17,20 +19,21 @@ export const useSignupEmailNavigation = ({
   nameVal,
   surNameVal,
 }: SignupEmailNavigationProps) => {
-  const navigation = useNavigation<NavigationProp>();
-
+  const dispatch = useDispatch();
   useEffect(() => {
     if (data?.found === false) {
-      navigation.navigate(SIGNUP_PASSWORD, {
+      navigate(SIGNUP_PASSWORD, {
         email: emailVal,
         firstName: nameVal,
         surName: surNameVal,
       });
     } else if (data?.found === true) {
-      navigation.navigate(SIGNUP_ACCOUNT_EXIST, {
+      navigate(SIGNUP_ACCOUNT_EXIST, {
         email: emailVal,
       });
     }
+    dispatch(clearSignupState());
+
     return () => {
       setEmail('');
     };

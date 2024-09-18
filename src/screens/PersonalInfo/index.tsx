@@ -11,7 +11,7 @@ import {
   Steps,
   StepsUI,
 } from '@constants/common';
-import { Buttons, Labels } from '@constants/labels';
+import { Buttons, InputFieldError, Labels } from '@constants/labels';
 import ProgressView from '@components/ProgressView';
 import StepHeader from '@components/StepHeader';
 import { PROFILE_GAME_INFO } from '@constants/screens';
@@ -48,6 +48,7 @@ const PersonalInfo = () => {
   const [dob, setDOB] = useState(null);
   const [step, setStep] = useState(StepsUI.personalInfo);
   const [isChecked, setIsChecked] = useState(true);
+  const [nickNameError, setNickNameError] = useState('');
 
   useEffect(() => {
     getUserDetailAPI();
@@ -68,7 +69,9 @@ const PersonalInfo = () => {
   }, [userData]);
 
   const handleNext = () => {
-    if (
+    if (nicknameVal === null || nicknameVal === '') {
+      setNickNameError(InputFieldError.EMPTY_HANDLE);
+    } else if (
       step === StepsUI.personalInfo &&
       nameVal !== '' &&
       surNameVal !== '' &&
@@ -123,6 +126,13 @@ const PersonalInfo = () => {
     }
   };
 
+  const onChangeHandle = (val: string) => {
+    {
+      setNickNameError('');
+      setNickname(val);
+    }
+  };
+
   const RenderProfileInfoSteps = () => {
     switch (step) {
       case StepsUI.personalInfo:
@@ -133,7 +143,8 @@ const PersonalInfo = () => {
             nicknameVal={nicknameVal}
             setName={setName}
             setSurname={setSurname}
-            setNickname={setNickname}
+            setNickname={val => onChangeHandle(val)}
+            nickNameError={nickNameError}
           />
         );
       case StepsUI.uploadProfile:

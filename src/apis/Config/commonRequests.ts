@@ -1,8 +1,8 @@
-import { handleError } from '@apis/Utils/utils';
 import { AxiosResponse } from 'axios';
 import client from './axiosConfig';
 import API_ENDPOINTS from './apiEndpoints';
 import { Alert } from 'react-native';
+import { errorMessage } from '@constants/errorMessage';
 
 type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 
@@ -20,13 +20,23 @@ const handleRequest = async (
           'Content-Type': 'multipart/form-data',
         },
       });
+    } else if (url.includes(API_ENDPOINTS.EMAIL_VERIFICATION)) {
+      response = await request(url, params, {
+        headers: {
+          'exclude-token': true,
+        },
+      });
     } else {
       response = await request(url, params);
     }
     return response.data;
   } catch (error) {
     if (error) {
-      Alert.alert(error?.response?.data?.error);
+      if (error?.response?.data?.error) {
+        Alert.alert(error?.response?.data?.error);
+      } else {
+        Alert.alert(errorMessage.INTERNAL_SERVER_ERROR);
+      }
     }
     throw error;
   }

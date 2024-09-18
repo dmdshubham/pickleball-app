@@ -1,35 +1,35 @@
-import { View, Image } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
-import { NEWS_DUMMY_IMG } from '@assets/images';
 import Text from '@components/Text';
-import { Fonts, FontSizes } from '@constants/common';
+import { Fonts, FontSizes, Spacing, windowWidth } from '@constants/common';
 import { ListItemProps } from '../Types/types';
+import ImageSlider from '@components/ImageSlider';
 
-const ListItem = ({ item }: ListItemProps) => (
-  <View style={styles.listMainView}>
-    <Image style={styles.listImgView} source={NEWS_DUMMY_IMG} />
-    <View style={styles.yellowBoxView}>
-      <Text
-        content={item.visitCount}
-        fontFamily={Fonts.sfProRegular}
-        fontSize={FontSizes.fontSmall2}
-        style={styles.discountText}
-      />
-    </View>
+const ListItem = ({ item }: ListItemProps) => {
+  const horizontalMargin = Spacing.medium3
+
+  const getImageWidth = () => {
+    return windowWidth - (horizontalMargin*2)
+  }
+  return(
+  <View style={[styles.listMainView, {
+    marginHorizontal: Spacing.medium3,
+  }]}>
+    <ImageSlider images={item.images} imageWidth={getImageWidth()} />
     <View style={styles.listTextView}>
       <Text
-        content={item.visit}
+        content={item.visitCount ?? ""}
         fontFamily={Fonts.sfProRegular}
         fontSize={FontSizes.fontSmall2}
       />
       <Text
-        content={item.discount}
+        content={`Get ${item.discount} off`}
         fontFamily={Fonts.workSansRegular}
         fontSize={FontSizes.fontMedium3}
         style={styles.dateText}
       />
       <Text
-        content={item.address}
+        content={item.description}
         fontFamily={Fonts.sfProRegular}
         fontSize={FontSizes.fontSmall2}
         style={styles.dateText}
@@ -37,5 +37,6 @@ const ListItem = ({ item }: ListItemProps) => (
     </View>
   </View>
 );
+}
 
 export default ListItem;

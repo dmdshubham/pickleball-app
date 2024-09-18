@@ -234,7 +234,8 @@ export const Labels = {
     Sign_Up_To_Access: 'Sign up to access all features',
     Sign_Up_To_Get_Access_To: 'Sign up to get access to:',
     Complete_Your_Profile: 'Complete your profile',
-    Guest_User:'Guest User'
+    Guest_User:'Guest User',
+    MinutesRead: 'min read'
   },
   availability: {
     Availability_Header: 'When do you play?',

@@ -43,3 +43,4 @@ export const ADD_COURT_NAVIGATOR = 'AddCourtNavigator';
 export const AUTH = 'Auth';
 export const APP = 'App';
 export const GUEST = 'Guest';
+export const WEBVIEW = 'WebView';

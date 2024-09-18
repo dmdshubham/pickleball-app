@@ -8,12 +8,12 @@ import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
-  AUTH,
+  DUPR_SUCCESS,
+  FINAL_RATINGS,
+  LOGIN_WELCOME,
   PERSONAL_INFO,
   PROFILE_AVAILABILITY,
-  PROFILE_FAV_COURTS,
   PROFILE_GAME_INFO,
-  PROFILE_RATING,
   PROFILE_RATING_NAVIGATION,
   PROFILE_SET_LOCATION,
   SET_STATUS_NAVIGATOR,
@@ -23,7 +23,7 @@ import { RootStackParamList } from '@types/navigationTypes';
 import { useNavigation } from '@react-navigation/native';
 import MyAccount from './MyAccount';
 import YourProfile from './YourProfile';
-import { navigate } from '@utils/navUtils';
+import { navigate, replace } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { removeUserToken } from '@redux/reducers/authStackSlice';
@@ -36,10 +36,12 @@ import ProgressView from '@components/ProgressView';
 import RightChevron from '@assets/images/rightChevron';
 import { Color, Spacing, Steps } from '@constants/common';
 import { DefaultUserImg } from '@assets/images';
-import { getToken, removeToken } from '@utils/storageUtils';
+import { removeToken } from '@utils/storageUtils';
+import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
+import SignUpModal from '@components/SignUpModal';
 import { getUserRole, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
-import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
+import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -48,9 +50,13 @@ const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.Nearby);
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
+  const [showGuestModal, setShowGuestModal] = useState(false);
+  
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
+  const { userRatings } = useGetUserRatings();
+  
   const { getUserDetailAPI } = useGetUserDetails();
-  const role = useUserRole();
+    const role = useUserRole();
 
   const {
     yourProfile,
@@ -59,7 +65,7 @@ const HomeFeed = () => {
     yourAvailability,
     logout,
     changePassword,
-    login,
+    login
   } = Labels.myAccount;
 
   useEffect(() => {
@@ -72,7 +78,12 @@ const HomeFeed = () => {
   };
 
   const navigateToMyAccount = () => {
-    setShowMyAccount(true);
+    if(!userData) {
+      setShowGuestModal(true)
+    }else{ 
+
+      setShowMyAccount(true);
+    }
   };
 
   const handleCrossOnPress = () => {
@@ -80,40 +91,48 @@ const HomeFeed = () => {
   };
 
   const handleItemClick = async (label: string) => {
-    switch (label) {
+    switch(label) {
       case changePassword:
-        navigate(SIGNUP_PASSWORD, {
-          email: userData?.email,
-          changePassword: true,
-        });
+        navigate(SIGNUP_PASSWORD, { email: userData?.email, changePassword: true });
         break;
-      case login:
-        dispatch(clearUserState());
-        removeToken();
-        dispatch(removeUserToken());
-        dispatch(unAuthUser());
-        dispatch(removeAuthData());
-        persistor.purge();
-        break;
-      case logout:
-        dispatch(clearUserState());
-        removeToken();
-        dispatch(removeUserToken());
-        dispatch(unAuthUser());
-        dispatch(removeAuthData());
-        persistor.purge();
-        break;
-      case yourProfile:
-        navigate(PERSONAL_INFO);
-        break;
+      case login: 
+      removeToken();
+      dispatch(removeUserToken());
+      dispatch(unAuthUser());
+      dispatch(removeAuthData());
+      dispatch(clearUserState());
+      persistor.purge();
+      break;
+      case logout: 
+      removeToken();
+      dispatch(removeUserToken());
+      dispatch(unAuthUser());
+      dispatch(removeAuthData());
+      dispatch(clearUserState());
+      persistor.purge();
+      break;
+      case yourProfile: 
+      setShowYourProfile(true)
+      break;
       case yourPickleballRating:
-        navigate(PROFILE_RATING_NAVIGATION);
-        break;
+        if (
+          userRatings &&
+          userRatings?.uuid &&
+          userRatings?.uuid.length > 0
+        ) {
+          navigate(PROFILE_RATING_NAVIGATION, {
+            screen: FINAL_RATINGS,
+          });
+        } else {
+          navigate(PROFILE_RATING_NAVIGATION);
+        }
+      
+      break;
       case yourCourts:
         navigate(PROFILE_SET_LOCATION);
         break;
       case yourAvailability:
-        navigate(PROFILE_AVAILABILITY);
+        navigate(PROFILE_AVAILABILITY, {fromMyAccount: true});
     }
   };
 
@@ -123,33 +142,45 @@ const HomeFeed = () => {
   };
 
   const handleStepNavigation = () => {
-    const step = userData?.profile_step;
-    switch (true) {
-      case step === 0:
-        navigate(PERSONAL_INFO);
-        break;
-      case step === Steps.Step1:
-        navigate(PERSONAL_INFO, { params: Steps.Step2 });
-        break;
-      case step === Steps.Step2:
-        navigate(PERSONAL_INFO, { params: Steps.Step3 });
-        break;
-      case step === Steps.Step3:
-        navigate(PROFILE_GAME_INFO);
-        break;
-      case step === Steps.Step4:
-        navigate(PROFILE_RATING_NAVIGATION);
-        break;
-      case step === Steps.Step5:
-        navigate(PROFILE_SET_LOCATION);
-        break;
-      case step === Steps.Step6:
-        navigate(PROFILE_AVAILABILITY);
-        break;
+    const step = userData?.profile_step
+    switch(true) {
+      case step === 0: 
+      navigate(PERSONAL_INFO);
+      break;
+      case step === Steps.Step1: 
+      navigate(PERSONAL_INFO, {params: Steps.Step2});
+      break;
+      case step === Steps.Step2: 
+      navigate(PERSONAL_INFO, {params: Steps.Step3});
+      break;
+      case step === Steps.Step3: 
+      navigate(PROFILE_GAME_INFO);
+      break;
+      case step === Steps.Step4: 
+      navigate(PROFILE_RATING_NAVIGATION);
+      break;
+      case step === Steps.Step5: 
+      navigate(PROFILE_SET_LOCATION);
+      break;
+      case step === Steps.Step6: 
+      navigate(PROFILE_AVAILABILITY);
+      break;
       default:
+
     }
-  };
- 
+  }
+
+  const handleNavigateSignup = () => {
+    setShowGuestModal(false)
+    handleCrossOnPress();
+    replace(LOGIN_WELCOME);
+    dispatch(unAuthUser())
+  }
+
+    const checkSetStatus = () =>{
+        return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
+      };
+     
   return (
     <View style={styles.container}>
       {!showMyAccount ? (
@@ -157,41 +188,39 @@ const HomeFeed = () => {
           <TopBar
             title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
             statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
+            disabled={checkSetStatus()}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
             imageUrl={userData?.profile_image}
           />
-          {getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData && userData?.profile_step !== Steps.Step7 ? (
-            <Card cardStyle={styles.cardView}>
-              <View style={styles.stepCountView}>
-                <View>
-                  <Text content={Labels.homeFeed.Complete_Your_Profile} />
-                  <View style={styles.innerStepView}>
-                    <DefaultUserImg
-                      color={Color.white}
-                      height={Spacing.medium4}
-                      width={Spacing.medium4}
-                    />
-                    <Text
-                      content={`${userData?.profile_step}/${Steps.Step7}`}
-                      style={styles.textStep}
-                    />
-                    <ProgressView
-                      step={userData?.profile_step}
-                      totalSteps={Steps.Step7}
-                      stepCount={true}
-                      style={styles.progressView}
-                    />
-                  </View>
+          {userData && userData?.profile_step !== Steps.Step7 ? 
+          <Card cardStyle={styles.cardView}>
+            <View style={styles.stepCountView}>
+              <View>
+                <Text content={Labels.homeFeed.Complete_Your_Profile} />
+                <View style={styles.innerStepView}>
+                  <DefaultUserImg
+                    color={Color.white}
+                    height={Spacing.medium4}
+                    width={Spacing.medium4}
+                  />
+                  <Text
+                    content={`${userData?.profile_step}/${Steps.Step7}`}
+                    style={styles.textStep}
+                  />
+                  <ProgressView
+                    step={userData?.profile_step}
+                    totalSteps={Steps.Step7}
+                    stepCount={true}
+                    style={styles.progressView}
+                  />
                 </View>
-                <TouchableOpacity
-                  onPress={handleStepNavigation}
-                  style={styles.rightArrow}>
-                  <RightChevron />
-                </TouchableOpacity>
               </View>
-            </Card>
-          ) : null :null}
+              <TouchableOpacity onPress={handleStepNavigation} style={styles.rightArrow}>
+                <RightChevron />
+              </TouchableOpacity>
+            </View>
+          </Card> : null}
 
           <View style={styles.headerStyle}>
             <TabHeader
@@ -221,9 +250,9 @@ const HomeFeed = () => {
       ) : (
         <YourProfile handleBack={handleBack} handleSave={handleBack} />
       )}
+      {showGuestModal ? <SignUpModal  handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()}/> : null}
     </View>
   );
 };
 
 export default HomeFeed;
-

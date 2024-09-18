@@ -16,7 +16,6 @@ const App = () => {
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
   }, []);
-
   return (
     <SendbirdUIKitContainer
       appId={`${Config.APP_ID}`}

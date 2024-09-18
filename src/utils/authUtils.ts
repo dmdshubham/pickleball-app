@@ -37,11 +37,12 @@ export const retrieveData = async (key: string) => {
   }
 };
 
-export const allowLocationAccess = () => {
+export const allowLocationAccess = ({ navigateToStep1 }) => {
   let isPermissionGranted = Affirmatives.NO;
   Geolocation.requestAuthorization(
     () => {
       isPermissionGranted = Affirmatives.YES;
+      navigateToStep1();
       storeData(Keys.LOCATION_PERMISSION, isPermissionGranted);
     },
     () => {
@@ -54,7 +55,7 @@ export const allowLocationAccess = () => {
             text: Buttons.CANCEL,
             style: 'cancel',
           },
-          { text: Buttons.OK },
+          { text: Buttons.OK, onPress: () => navigateToStep1() },
         ],
       );
     },

@@ -1,20 +1,66 @@
-import React, { useState } from 'react';
-import { View, FlatList } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, FlatList, Image, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
-import { NewsDummyList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
-import { ListItemProps } from './Types/types';
+import NewsVideoView from '../NewsVideoView';
+import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
+import { navigate } from '@utils/navUtils';
+import { WEBVIEW } from '@constants/screens';
+import { HOMEFEED_NEWS } from '@constants/enum';
 
-const NewsList = () => {
-  const [listData, setListData] = useState(NewsDummyList);
+const NewsList = ({ newsData }) => {
+  const [listData, setListData] = useState(newsData);
+  const { getAdd, advertiseData } = useGetAdvertise();
 
+  useEffect(() => {
+    getAdd();
+  }, []);
+
+  const renderNewsContent = ({ item, index }) => {
+    if (item.contentType.includes(HOMEFEED_NEWS.PHOTO)) {
+      return (
+        <View>
+          <ListItem
+            item={{
+              title: item.title,
+              image: item.inAppImage,
+              date: item.date_created,
+              time: item.minutesOfRead ?? '0',
+            }}
+          />
+          {advertiseData && advertiseData.placements.placement_1.image_url && (
+            <TouchableOpacity
+              onPress={() =>
+                navigate(WEBVIEW, {
+                  url: advertiseData?.placements?.placement_1?.redirect_url,
+                })
+              }>
+              <Image
+                style={styles.adImg}
+                source={{ uri: advertiseData?.placements?.placement_1?.image_url }}
+              />
+            </TouchableOpacity>
+          )}
+        </View>
+      );
+    } else if (item.contentType.includes(HOMEFEED_NEWS.VIDEO)) {
+      return (
+        <NewsVideoView
+          item={{
+            title: item.title,
+            videoUrl: item.inAppVideo,
+          }}
+        />
+      );
+    }
+  };
   return (
     <View style={styles.listContainer}>
       <FlatList
         data={listData}
         extraData={listData}
         keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item }: ListItemProps) => <ListItem item={item} />}
+        renderItem={renderNewsContent}
       />
     </View>
   );

@@ -37,11 +37,5 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center
   },
-  dotSeperator: {
-    backgroundColor: Color.arcticLime,
-    height: Dimension.xxxSmall1, 
-    width: Dimension.xxxSmall1,
-    borderRadius: Dimension.xxxSmall1, 
-    marginHorizontal: Spacing.small3
-  },
+
 });

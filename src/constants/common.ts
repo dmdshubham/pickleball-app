@@ -294,6 +294,7 @@ export enum Height {
   height50 = 50,
   height220 = 220,
   height56 = 56,
+  height150 = 150,
 }
 
 export const windowHeight = Dimensions.get('window').height;
@@ -375,7 +376,7 @@ export const YourHandle = 'yourhandle'; // Temporary handle
 
 export enum SliceNames {
   authRoles = 'authRoles',
-  authStack ='authStack',
+  authStack = 'authStack',
   auth = 'auth',
   courts = 'courts',
   favCourt = 'favCourt',
@@ -391,9 +392,14 @@ export enum SliceNames {
   userRatigns = 'userRatigns',
   getAvailableTime = 'getAvailableTime',
   deleteAvailableTime = 'deleteAvailableTime',
+  homeFeedNews = 'homeFeedNews',
   changePassword = 'changePassword',
   logout = 'logout',
   getGameInfo = 'getGameInfo',
+  homeFeedDeals = 'homeFeedDeals',
+  authEmailVerification = 'auth/emailVerification',
+  emailVerify = 'emailVerify',
+  advertise = 'advertise',
 }
 
 export enum GameType {

@@ -3,6 +3,10 @@ import { View, FlatList, TouchableOpacity } from 'react-native';
 import globalStyles from '../../styles/globalStyles';
 import { styles } from './style';
 import { SET_STATUS } from '@constants/screens';
+import DisablePickleball from '@assets/images/disablePickleball';
+import EnablePickleball from '@assets/images/enablePickleball';
+import { Spacing } from '@constants/common';
+import { Labels } from '@constants/labels';
 
 interface TabHeaderPorps {
   selectedTitle?: string;
@@ -37,20 +41,28 @@ const TabHeader = ({
             : null,
           isDualButtonLayout ? styles.tabView : null,
         ]}>
-        <Text
-          style={[
-            selectedTitle === item
-              ? globalStyles.topTabText
-              : globalStyles.topDisableTabText,
-            screenName === SET_STATUS
-              ? selectedTitle === item
-                ? styles.topTabText
-                : styles.topDisableTabText
-              : null,
-            isDualButtonLayout ? styles.textStyle : null,
-          ]}
-          content={item}
-        />
+        {item === Labels.homeFeed.News ? (
+          selectedTitle === Labels.homeFeed.News ? (
+            <EnablePickleball width={Spacing.xxxxLarge3} />
+          ) : (
+            <DisablePickleball width={Spacing.xxxxLarge3} />
+          )
+        ) : (
+          <Text
+            style={[
+              selectedTitle === item
+                ? globalStyles.topTabText
+                : globalStyles.topDisableTabText,
+              screenName === SET_STATUS
+                ? selectedTitle === item
+                  ? styles.topTabText
+                  : styles.topDisableTabText
+                : null,
+              isDualButtonLayout ? styles.textStyle : null,
+            ]}
+            content={item}
+          />
+        )}
         {screenName !== SET_STATUS ? (
           <View
             style={[

@@ -1,19 +1,20 @@
 import React, { useState, useRef } from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
-import { DUMMY_VIDEO } from '@assets/images';
-import { FontSizes, FontWeight, Fonts } from '@constants/common';
+import { FontSizes, Fonts } from '@constants/common';
 import Video, { VideoRef } from 'react-native-video';
 import Text from '@components/Text';
+import { NewsVideoPros } from './types';
+import { getAssetsFullUrl } from '@utils/commonUtils';
 
-const NewsVideoView = () => {
+const NewsVideoView = ({item}: NewsVideoPros) => {
   const videoRef = useRef<VideoRef>(null);
   const [paused, setPaused] = useState(true);
 
   return (
     <View style={styles.container}>
       <Video
-        source={DUMMY_VIDEO} // Can be a URL or a local file.
+        source={{uri: getAssetsFullUrl(item.videoUrl)}}
         ref={videoRef} // Store reference
         paused={paused}
         style={styles.backgroundVideo}
@@ -21,7 +22,7 @@ const NewsVideoView = () => {
       />
       <View style={styles.textView}>
         <Text
-          content={'Major League Pickleball Atlanta'}
+          content={item.title}
           fontFamily={Fonts.workSansRegular}
           fontSize={FontSizes.fontMedium3}
         />

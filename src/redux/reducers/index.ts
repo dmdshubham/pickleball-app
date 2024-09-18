@@ -14,11 +14,15 @@ import getAvailableTimeSlice from '@screens/ProfileAvailability/reducers/getAvai
 import saveAvailableTimeSlice from '@screens/ProfileAvailability/reducers/saveAvailableTimeSlice';
 import ratingsSlice from './ratingsSlice';
 import deleteAvailableTimeSlice from '@screens/ProfileAvailability/reducers/deleteAvailableTimeSlice';
+import newsSlice from './newsSlice';
 import logoutSlice from '@screens/HomeFeed/YourProfile/reducers/logoutSlice';
 import changePasswordSlice from './changePasswordSlice';
 import getGameInfoSlice from './getGameInfoSlice';
 import authStackSlice from './authStackSlice';
 import authRolesSlice from './authRoles';
+import dealsSlice from './dealsSlice';
+import emailVerificationSlice from './emailVerificationSlice';
+import getAdvertiseSlice from './getAdvertiseSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -38,9 +42,13 @@ const rootReducer = combineReducers({
   getAvailableTime: getAvailableTimeSlice,
   getUserRatingsApi: ratingsSlice,
   deleteAvailableTime: deleteAvailableTimeSlice,
+  homeNews: newsSlice,
   changePassword: changePasswordSlice,
   logoutSlice: logoutSlice,
   getGameInfo: getGameInfoSlice,
+  homeDeals: dealsSlice,
+  emailVerification: emailVerificationSlice,
+  getAdvertise: getAdvertiseSlice,
 });
 
 export default rootReducer;

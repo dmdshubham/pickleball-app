@@ -115,7 +115,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 2
         versionName "1.0.1"
-        missingDimensionStrategy 'react-native-camera', 'general', 'react-native-maps', 'maps' 
+        missingDimensionStrategy 'react-native-camera', 'general', 'react-native-maps', 'maps'
+        manifestPlaceholders = [branch_key: "key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7"]
     }
     signingConfigs {
         debug {
@@ -141,9 +142,11 @@ android {
 
 dependencies {
     // The version of react-native is set by the React Native Gradle Plugin
+    implementation 'io.branch.sdk.android:library:5.12.1'
     implementation("com.facebook.react:react-android")
     implementation 'com.google.firebase:firebase-analytics:21.2.0'
     implementation 'com.google.firebase:firebase-messaging:23.1.0'
+
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")

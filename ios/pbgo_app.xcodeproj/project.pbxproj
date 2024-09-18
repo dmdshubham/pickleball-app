@@ -59,6 +59,7 @@
 		F5C398F4451241EDA2F6F441 /* SF-Pro-Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DAB4B13B5B5D41F189E7CBF4 /* SF-Pro-Display-Medium.ttf */; };
 		F65F74C4C3794F868F992622 /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C1AA9D971F174C4FA3C85710 /* WorkSans-SemiBold.ttf */; };
 		FEBE4809E57C4369A07DE125 /* WorkSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 71884C36C9FD498C8BF89DF4 /* WorkSans-Bold.ttf */; };
+		FF8DE1B72C91528000DE75E0 /* pbgo_app-Dev.entitlements in Resources */ = {isa = PBXBuildFile; fileRef = FF283CB82C5B954000E2FD44 /* pbgo_app-Dev.entitlements */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -396,6 +397,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FF8DE1B72C91528000DE75E0 /* pbgo_app-Dev.entitlements in Resources */,
 				179384D62C63AD9C005D33B6 /* SF-Pro-Display-Black.ttf in Resources */,
 				1D0D1C7B2C6A93F500BA15CE /* GoogleService-Info-Dev.plist in Resources */,
 				179384D72C63AD9C005D33B6 /* SF-Pro-Display-Bold.ttf in Resources */,
@@ -887,7 +889,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AdHoc com.pickleballgo.dev";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Love Behl Dev PickleballDev";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -922,7 +924,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.dev;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "match AdHoc com.pickleballgo.dev";
+				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "Love Behl Dev PickleballDev";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};
@@ -935,12 +937,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
+				DEVELOPMENT_TEAM = A7FZ282VS8;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Stage-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "PickleballGo Stage";
@@ -957,7 +957,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.stage;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "PickleballGo Stage Adhoc";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -971,12 +970,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = A7FZ282VS8;
+				DEVELOPMENT_TEAM = A7FZ282VS8;
 				INFOPLIST_FILE = "$(SRCROOT)/pbgo_app-Stage-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "PickleballGo Stage";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -992,7 +989,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.pickleballgo.stage;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = "PickleballGo Stage Adhoc";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};

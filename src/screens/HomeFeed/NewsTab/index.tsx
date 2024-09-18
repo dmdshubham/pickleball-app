@@ -1,19 +1,32 @@
-import React from 'react';
-import { Image, ScrollView } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { FlatList, Image, ScrollView } from 'react-native';
 import { styles } from './styles';
 import NewsList from '../NewsList';
 import SinglesNews from '../SinglesNews';
 import { AD_DUMMY } from '@assets/images';
 import NewsVideoView from '../NewsVideoView';
+import { useHomeFeedNews } from '@redux/hooks/useHomeFeedNews';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Color } from '@constants/common';
 
 const NewsTab = () => {
+  const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
+  useEffect(() => {
+    fetchHomeFeedNews();
+  }, []);
+
   return (
-    <ScrollView style={styles.container}>
-      <NewsList />
-      <Image style={styles.adImg} source={AD_DUMMY} />
-      <NewsVideoView />
-      <SinglesNews />
-    </ScrollView>
+    <>
+      {loading ? (
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={true}
+        />
+      ) : (
+        <NewsList newsData={newsData?.location?.data ?? []} />
+      )}
+    </>
   );
 };
 export default NewsTab;

@@ -18,6 +18,7 @@ interface props {
   bellIconPress?: () => void;
   navigateToMyAccount: () => void;
   imageUrl?: string;
+  disabled? : boolean;
 }
 
 const TopBar = ({
@@ -27,6 +28,7 @@ const TopBar = ({
   availabilityText,
   navigateToMyAccount,
   imageUrl,
+  disabled
 }: props) => {
   return (
     <View>
@@ -42,6 +44,7 @@ const TopBar = ({
           />
           <TouchableOpacity
             onPress={statusPress}
+            disabled={disabled}
             style={styles.availabilityView}>
             <CrossBlackBg />
             <Text

@@ -1,18 +1,16 @@
 import { useEffect } from 'react';
-import { useNavigation } from '@react-navigation/native';
-import { StackNavigationProp } from '@react-navigation/stack';
 import { SIGNUP_SUCCESS } from '@constants/screens';
-import { RootStackParamList } from '@types/navigationTypes';
 import { Status } from '@enums/ENUM';
-
-type NavigationProp = StackNavigationProp<RootStackParamList>;
+import { useDispatch } from 'react-redux';
+import { clearSignupState } from '@redux/reducers/signupSlice';
+import { navigate } from '@utils/navUtils';
 
 export const useSignupNavigation = (data: any) => {
-  const navigation = useNavigation<NavigationProp>();
-
+  const dispatch = useDispatch();
   useEffect(() => {
     if (data === Status.OK) {
-      navigation.navigate(SIGNUP_SUCCESS);
+      navigate(SIGNUP_SUCCESS);
+      dispatch(clearSignupState());
     }
-  }, [data, navigation]);
+  }, [data]);
 };

@@ -8,6 +8,7 @@ export const DATE_FORMATS = {
   LONG: 'long',
   SHORT: 'short',
   NARROW: 'narrow',
+  MMMDDYYYY: 'MMM DD, YYYY'
 };
 
 export const TIME_FORMAT = {

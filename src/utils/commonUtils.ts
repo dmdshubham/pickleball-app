@@ -11,6 +11,7 @@ import { isEmailValid } from './authUtils';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
 import { Alert } from 'react-native';
 import { Color, GameType } from '@constants/common';
+import Config from 'react-native-config';
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -165,8 +166,6 @@ export const checkValidField = ({
       break;
 
     case nicknameVal === '':
-      console.log('error');
-
       setNicknameError(InputFieldError.EMPTY_HANDLE);
       break;
 
@@ -186,19 +185,40 @@ export const alertBox = ({ title, message }: AlertBoxProps) => {
   return Alert.alert(title, message, [{ text: 'Ok' }]);
 };
 
-
-// returns the background color for game card header with respect to gameType 
+// returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
     case GameType.singles:
-      return Color.skyBlue
+      return Color.skyBlue;
     case GameType.doubles:
-      return Color.iris
+      return Color.iris;
     case GameType.practice:
-      return Color.pink
+      return Color.pink;
     case GameType.drills:
-      return Color.americanOrange
+      return Color.americanOrange;
     default:
-      return Color.skyBlue
+      return Color.skyBlue;
   }
-}
+};
+
+// Format the date object to specific format
+export const formatDate = (
+  dateObj: string,
+  dateFormat: string = DATE_FORMATS.MMMDDYYYY,
+) => {
+  const dateString = moment(dateObj).format(dateFormat);
+  return dateString;
+};
+
+// Returns full url of Assets, assetId can be a CMS ID
+export const getAssetsFullUrl = (assetId?: string) => {
+  if (assetId) {
+    if (assetId.includes('/')) {
+      const imageId = assetId.split('/').pop();
+      return Config.ASSET_BASE_URL + '/' + (imageId ?? '');
+    }
+
+    return Config.ASSET_BASE_URL + '/' + assetId;
+  }
+  return ''; // default image/video url
+};
