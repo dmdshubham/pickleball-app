@@ -8,6 +8,8 @@ import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
+  DUPR_SUCCESS,
+  FINAL_RATINGS,
   LOGIN_WELCOME,
   PERSONAL_INFO,
   PROFILE_AVAILABILITY,
@@ -39,6 +41,7 @@ import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSli
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
+import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -50,6 +53,7 @@ const HomeFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
+  const { userRatings } = useGetUserRatings();
   
   const { getUserDetailAPI } = useGetUserDetails();
     const role = useUserRole();
@@ -111,13 +115,24 @@ const HomeFeed = () => {
       setShowYourProfile(true)
       break;
       case yourPickleballRating:
-        navigate(PROFILE_RATING_NAVIGATION)
+        if (
+          userRatings &&
+          userRatings?.uuid &&
+          userRatings?.uuid.length > 0
+        ) {
+          navigate(PROFILE_RATING_NAVIGATION, {
+            screen: FINAL_RATINGS,
+          });
+        } else {
+          navigate(PROFILE_RATING_NAVIGATION);
+        }
+      
       break;
       case yourCourts:
         navigate(PROFILE_SET_LOCATION);
         break;
       case yourAvailability:
-        navigate(PROFILE_AVAILABILITY);
+        navigate(PROFILE_AVAILABILITY, {fromMyAccount: true});
     }
   };
 
@@ -156,6 +171,7 @@ const HomeFeed = () => {
   }
 
   const handleNavigateSignup = () => {
+    setShowGuestModal(false)
     handleCrossOnPress();
     replace(LOGIN_WELCOME);
     dispatch(unAuthUser())
@@ -234,7 +250,7 @@ const HomeFeed = () => {
       ) : (
         <YourProfile handleBack={handleBack} handleSave={handleBack} />
       )}
-      {showGuestModal ? <SignUpModal  handleClose={handleCrossOnPress} handleSignUp={() => handleNavigateSignup()}/> : null}
+      {showGuestModal ? <SignUpModal  handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()}/> : null}
     </View>
   );
 };
