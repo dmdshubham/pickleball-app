@@ -201,22 +201,27 @@ export const getGameBgColor = (gameType: string) => {
     default:
       return Color.skyBlue;
   }
-}
+};
 
 // Format the date object to specific format
-export const formatDate = (dateObj: string, dateFormat: string = DATE_FORMATS.MMMDDYYYY) => {
+export const formatDate = (
+  dateObj: string,
+  dateFormat: string = DATE_FORMATS.MMMDDYYYY,
+) => {
   const dateString = moment(dateObj).format(dateFormat);
-  return dateString
-}
+  return dateString;
+};
 
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
-  if(assetId){
-    if(assetId.includes("/")){
-      const imageId = assetId.split("/").pop()
-      return Config.ASSET_BASE_URL + (imageId ?? "")
+  if (assetId) {
+    if (assetId.includes('/')) {
+      const imageId = assetId.split('/').pop();
+      console.log('~~~~~~~', Config.ASSET_BASE_URL + imageId);
+      return Config.ASSET_BASE_URL + '/' + (imageId ?? '');
     }
-    return Config.ASSET_BASE_URL + assetId
+
+    return Config.ASSET_BASE_URL + '/' + assetId;
   }
-  return '' // default image/video url
-}
+  return ''; // default image/video url
+};
