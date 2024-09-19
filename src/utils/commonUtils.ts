@@ -2,7 +2,7 @@ import { Days, LocationDeltas } from '@enums/ENUM';
 import Geolocation from '@react-native-community/geolocation';
 import moment from 'moment';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
-import { ApiKeys, InputFieldError, Labels } from '@constants/labels';
+import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
 import { AlertBoxProps, Court } from '../types/common';
@@ -181,8 +181,20 @@ export const checkValidField = ({
   }
 };
 
-export const alertBox = ({ title, message }: AlertBoxProps) => {
-  return Alert.alert(title, message, [{ text: 'Ok' }]);
+export const alertBox = ({
+  title,
+  message,
+  cancel,
+  onOkClick,
+}: AlertBoxProps) => {
+  if (cancel) {
+    return Alert.alert(title, message, [
+      { text: Buttons.OK, onPress: onOkClick },
+      { text: Buttons.CANCEL },
+    ]);
+  } else {
+    return Alert.alert(title, message, [{ text: Buttons.OK }]);
+  }
 };
 
 // returns the background color for game card header with respect to gameType
