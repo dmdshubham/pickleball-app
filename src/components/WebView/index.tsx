@@ -8,10 +8,11 @@ import { setDuprData } from '@redux/reducers/duprSlice';
 import { Links } from '@constants/links';
 
 interface CommonWebviewProps {
-  navigateToDuprSuccess: () => void
+  navigateToDuprSuccess: () => void;
+  url?: string;
 }
 
-const CommonWebView = ({navigateToDuprSuccess}: CommonWebviewProps) => {
+const CommonWebView = ({ navigateToDuprSuccess, url }: CommonWebviewProps) => {
   const dispatch = useDispatch();
 
   const DUPR_URL = Links.Dupr_Web_Login;
@@ -28,7 +29,7 @@ const CommonWebView = ({navigateToDuprSuccess}: CommonWebviewProps) => {
   };
   return (
     <WebView
-      source={{ uri: DUPR_URL }}
+      source={{ uri: url ? url : DUPR_URL }}
       startInLoadingState={true}
       renderLoading={() => (
         <ActivityIndicatorComponent

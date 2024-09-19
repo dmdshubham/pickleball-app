@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { SafeAreaView, TouchableOpacity, View } from 'react-native';
 import TabHeader from '@components/TabHeader';
 import { Labels } from '@constants/labels';
 import NearbyTab from './NearbyTab';
@@ -42,6 +42,10 @@ import SignUpModal from '@components/SignUpModal';
 import { getUserRole, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import CommonWebView from '@components/WebView';
+import { Links } from '@constants/links';
+import globalStyles from '@styles/globalStyles';
+import Header from '@components/Header';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -51,6 +55,7 @@ const HomeFeed = () => {
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
+  const [privacyPolicyUrl, setPrivacyPolicyUrl] = useState('');
   
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
@@ -65,7 +70,8 @@ const HomeFeed = () => {
     yourAvailability,
     logout,
     changePassword,
-    login
+    login,
+    privacyPolicy
   } = Labels.myAccount;
 
   useEffect(() => {
@@ -92,6 +98,10 @@ const HomeFeed = () => {
 
   const handleItemClick = async (label: string) => {
     switch(label) {
+      case privacyPolicy: 
+      //Pickleball_Url will be replaced with Privacy policy url once we'll got it.
+      setPrivacyPolicyUrl(Links.Pickleball_Url);
+      break;
       case changePassword:
         navigate(SIGNUP_PASSWORD, { email: userData?.email, changePassword: true });
         break;
@@ -180,11 +190,18 @@ const HomeFeed = () => {
     const checkSetStatus = () =>{
         return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
       };
-     
-  return (
-    <View style={styles.container}>
-      {!showMyAccount ? (
-        <View>
+
+      const RenderUI = () => {
+        switch(true) {
+          case privacyPolicyUrl !== '' :
+          return  <SafeAreaView style={globalStyles.flex1}>
+          <Header title={privacyPolicy}  goBack={() => setPrivacyPolicyUrl('')} />
+          <View style={globalStyles.flex1}>
+            <CommonWebView url={Links.Pickleball_Url}/>
+          </View>
+        </SafeAreaView>
+          case !showMyAccount: 
+          return <View>
           <TopBar
             title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
             statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
@@ -242,15 +259,21 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
-      ) : !showYourProfile ? (
-        <MyAccount
+        case  showMyAccount && !showYourProfile:
+          return   <MyAccount
           handleCrossOnPress={handleCrossOnPress}
           handleItemClick={handleItemClick}
         />
-      ) : (
-        <YourProfile handleBack={handleBack} handleSave={handleBack} />
-      )}
-      {showGuestModal ? <SignUpModal  handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()}/> : null}
+        case showMyAccount && showYourProfile: 
+        return  <YourProfile handleBack={handleBack} handleSave={handleBack} />
+        case showGuestModal:
+        return  <SignUpModal  handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()}/>
+        }
+      }
+     
+  return (
+    <View style={styles.container}>
+    {RenderUI()}
     </View>
   );
 };
