@@ -29,8 +29,6 @@ const TabHeader = ({
         tabSelectedItem(item);
       }
     };
-    console.log('item', item);
-
     return (
       <TouchableOpacity
         onPress={() => tabItemPress(item)}

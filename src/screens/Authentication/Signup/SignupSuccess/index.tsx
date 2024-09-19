@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import globalStyles from '../../../../styles/globalStyles';
@@ -7,11 +7,12 @@ import { Color } from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { Labels } from '../../../../constants/labels';
 import TextWrapper from '../../../../components/TextWrapper';
-import { useEmailVarification } from '@redux/hooks/useEmailVarification';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useSelector } from 'react-redux';
 
 const SignupSuccess = () => {
-  const { loading } = useEmailVarification();
+  const { loading } = useSelector(state => state.reducer.emailVerification);
+
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>

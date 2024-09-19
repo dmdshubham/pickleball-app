@@ -65,8 +65,6 @@ export const allowLocationAccess = ({ navigateToStep1 }) => {
 
 export const requestPermission = () => {
   const isLocationPermission = retrieveData(Keys.LOCATION_PERMISSION);
-  console.log();
-
   return isLocationPermission;
 };
 

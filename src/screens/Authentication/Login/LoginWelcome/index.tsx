@@ -27,15 +27,15 @@ import {
 } from '../../../../assets/images';
 import { styles } from './styles';
 import { navigate } from '@utils/navUtils';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { guestUser } from '@redux/reducers/authRoles';
 import { clearSignupState } from '@redux/reducers/signupSlice';
-import { useEmailVarification } from '@redux/hooks/useEmailVarification';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
-  const { loading } = useEmailVarification();
+
+  const { loading } = useSelector(state => state.reducer.emailVerification);
 
   const signUp = () => {
     dispatch(clearSignupState());

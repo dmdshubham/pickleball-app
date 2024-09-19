@@ -26,6 +26,7 @@ import { alertBox } from '@utils/commonUtils';
 const ProfileAvailability = ({
   fromAddAvailability,
   handleClose,
+  route,
 }: AvailabilityProps) => {
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
@@ -34,7 +35,7 @@ const ProfileAvailability = ({
   const { saveAvailability, data } = useSaveAvailableTime();
   const { deleteAvailability, deleteData } = useDeleteAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
-
+  
   const timeZoneList = TimeZoneList;
   useEffect(() => {
     getData();
@@ -165,6 +166,7 @@ const ProfileAvailability = ({
         )}
       </ScrollView>
       <View style={[globalStyles.footer, styles.footerBg]}>
+        {route?.params?.fromMyAccount ? null : 
         <OnboardingFooter
           onBackPress={() => {
             fromAddAvailability ? handleClose() : navigation.goBack();
@@ -176,7 +178,7 @@ const ProfileAvailability = ({
           }}
           backTitle={fromAddAvailability ? Buttons.CANCEL : Buttons.BACK}
           nextTitle={fromAddAvailability ? Buttons.SAVE : Buttons.NEXT}
-        />
+        /> }
       </View>
     </View>
   );

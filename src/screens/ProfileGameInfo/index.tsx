@@ -54,11 +54,7 @@ const ProfileGameInfo = () => {
 
   useEffect(() => {
     if (gameInfoData === Status.SUCCESS) {
-      if (
-        userRatings &&
-        userRatings.dupr_id &&
-        userRatings.dupr_id.length > 0
-      ) {
+      if (userRatings && userRatings?.uuid && userRatings?.uuid.length > 0) {
         navigate(PROFILE_RATING_NAVIGATION, {
           screen: FINAL_RATINGS,
         });

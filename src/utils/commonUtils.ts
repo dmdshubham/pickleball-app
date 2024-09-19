@@ -166,8 +166,6 @@ export const checkValidField = ({
       break;
 
     case nicknameVal === '':
-      console.log('error');
-
       setNicknameError(InputFieldError.EMPTY_HANDLE);
       break;
 
