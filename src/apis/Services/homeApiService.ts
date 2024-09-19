@@ -28,8 +28,6 @@ export const getZonesApi = async (zoneLimit: number) => {
   const url = `${API_ENDPOINTS.GET_ZONE}?${params}`
   try {
     const response = await getData(url);
-    console.log('response', response);
-
     return response;
   } catch (errror) {}
 };
