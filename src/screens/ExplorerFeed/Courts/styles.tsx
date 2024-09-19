@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, FlexDirection, Spacing } from '@constants/common';
+import { Alignment, Color, Dimension, FlexDirection, Spacing, windowHeight } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -14,4 +14,15 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.large3
   },
+  subContainer: {
+    marginTop: Spacing.large3,
+    flex: Dimension.xxxxSmall2,
+  },
+  listView: {
+    paddingHorizontal: Spacing.large3,
+    paddingBottom: Dimension.xxSmall1,
+  },
+  mapView: { 
+    height: windowHeight 
+  }
 });

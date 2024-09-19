@@ -3,13 +3,14 @@ import Card from '@components/Card';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
-import { styles } from '../styles';
+import { styles } from '../../../screens/ProfileFavCourts/styles';
 import { isWithinOpenHours } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
+
 interface ListItemProps {
   item: Court;
   handleToggleFavourite: (id: string) => void;
-  favCourtIds: Object;
+  favCourtIds: object;
 }
 
 const ListItem = ({
@@ -17,7 +18,7 @@ const ListItem = ({
   handleToggleFavourite,
   favCourtIds,
 }: ListItemProps) => {
-  const checkIfFav = () => favCourtIds?.includes(item.location_id)
+  const checkIfFav = () => favCourtIds?.includes(item.location_id);
   return (
     <Card cardStyle={checkIfFav() ? styles.favItemBorder : null}>
       <View style={styles.cardTextItem}>
@@ -37,24 +38,24 @@ const ListItem = ({
         </TouchableOpacity>
       </View>
       {item.open_hours ? 
-      <Text
-        content={`Opens ${item.open_hours.monday}`}
-        links={[
-          {
-            text: 'Opens',
-            onPress: () => {},
-            style: {
-              color: isWithinOpenHours(item.open_hours)
-                ? Color.arcticLime
-                : Color.white,
+        <Text
+          content={`Opens ${item.open_hours.monday}`}
+          links={[
+            {
+              text: 'Opens',
+              onPress: () => {},
+              style: {
+                color: isWithinOpenHours(item.open_hours)
+                  ? Color.arcticLime
+                  : Color.white,
+              },
             },
-          },
-        ]}
-        color={Color.white}
-        fontSize={FontSizes.fontMedium3}
-        fontFamily={Fonts.workSansMedium}
-        style={styles.opensText}
-      /> : null}
+          ]}
+          color={Color.white}
+          fontSize={FontSizes.fontMedium3}
+          fontFamily={Fonts.workSansMedium}
+          style={styles.opensText}
+        /> : null}
       {item.badges ? <Text
         content={item.badges}
         color={Color.white}
