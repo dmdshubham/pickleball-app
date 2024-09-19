@@ -23,6 +23,7 @@ import authRolesSlice from './authRoles';
 import dealsSlice from './dealsSlice';
 import emailVerificationSlice from './emailVerificationSlice';
 import getAdvertiseSlice from './getAdvertiseSlice';
+import zonesSlice from './zonesSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -49,6 +50,7 @@ const rootReducer = combineReducers({
   homeDeals: dealsSlice,
   emailVerification: emailVerificationSlice,
   getAdvertise: getAdvertiseSlice,
+  getZones: zonesSlice,
 });
 
 export default rootReducer;

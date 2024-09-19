@@ -217,7 +217,6 @@ export const getAssetsFullUrl = (assetId?: string) => {
   if (assetId) {
     if (assetId.includes('/')) {
       const imageId = assetId.split('/').pop();
-      console.log('~~~~~~~', Config.ASSET_BASE_URL + imageId);
       return Config.ASSET_BASE_URL + '/' + (imageId ?? '');
     }
 
