@@ -400,6 +400,7 @@ export enum SliceNames {
   authEmailVerification = 'auth/emailVerification',
   emailVerify = 'emailVerify',
   advertise = 'advertise',
+  zone = 'zone',
 }
 
 export enum GameType {
@@ -441,3 +442,5 @@ export const SkillLevelRange = [
     isSelect: false,
   },
 ];
+
+export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.

@@ -22,3 +22,12 @@ export const getAdvertiseApi = async () => {
     return response;
   } catch (errror) {}
 };
+
+export const getZonesApi = async (zoneLimit: number) => {
+  const params = `limit=${zoneLimit}`;
+  const url = `${API_ENDPOINTS.GET_ZONE}?${params}`
+  try {
+    const response = await getData(url);
+    return response;
+  } catch (errror) {}
+};

@@ -1,6 +1,4 @@
-import { getAdvertise } from '@redux/reducers/getAdvertiseSlice';
-
-export const FEEDS_ENDPOINT = 'v1/feeds/data';
+export const FEEDS_ENDPOINT = 'v1/feeds';
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
@@ -15,11 +13,12 @@ const API_ENDPOINTS = {
   GOOGLE_API: 'https://maps.googleapis.com/maps/api/geocode/json?latlng',
   POST_RATINGS: 'v1/users/ratings',
   AVAILABILITY: 'v1/users/availability',
-  HOME_FEED_NEWS: `${FEEDS_ENDPOINT}/PBGO_Feeds`,
-  HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/PBGO_deals`,
+  HOME_FEED_NEWS: `${FEEDS_ENDPOINT}/data/PBGO_Feeds`,
+  HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/data/PBGO_deals`,
   CHANGE_PASSWORD: 'v1/users/change-password',
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
-  GET_ADVERTISE: 'v1/feeds/ad/adserve/773621',
+  GET_ADVERTISE: `${FEEDS_ENDPOINT}/ad/adserve/773621`,
+  GET_ZONE: `${FEEDS_ENDPOINT}/ad/zones`,
 };
 
 export default API_ENDPOINTS;
