@@ -99,6 +99,7 @@ const HomeFeed = () => {
   const handleItemClick = async (label: string) => {
     switch(label) {
       case privacyPolicy: 
+      //Pickleball_Url will be replaced with Privacy policy url once we'll got it.
       setPrivacyPolicyUrl(Links.Pickleball_Url);
       break;
       case changePassword:
