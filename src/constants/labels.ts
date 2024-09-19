@@ -234,8 +234,8 @@ export const Labels = {
     Sign_Up_To_Access: 'Sign up to access all features',
     Sign_Up_To_Get_Access_To: 'Sign up to get access to:',
     Complete_Your_Profile: 'Complete your profile',
-    Guest_User:'Guest User',
-    MinutesRead: 'min read'
+    Guest_User: 'Guest User',
+    MinutesRead: 'min read',
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -308,12 +308,12 @@ export const Labels = {
     winner: 'WINNER',
   },
   myAccount: {
-    myAccount: 'My Account',
-    yourProfile: 'Your Profile',
+    myAccount: 'Manage my account',
+    yourProfile: 'Edit Profile',
     yourPickleballRating: 'Your Pickleball Rating',
     yourCourts: 'Your Courts',
     yourAvailability: 'Your Availability',
-    settings: 'Settings',
+    account: 'Account',
     personalDetails: 'Personal Details',
     birthdate: 'Birthdate',
     nickname: 'Nickname',
@@ -325,6 +325,12 @@ export const Labels = {
     logout: 'Logout',
     login: 'Login',
     changePassword: 'Change Password',
+    subscription: 'Subscription',
+    privacyPolicy: 'Privacy Policy',
+    termAndConditions: 'Terms and Conditions',
+    helpSupport: 'Help & Support',
+    deleteYourAccount: 'Delete your account',
+    logoutMessage: 'Are you sure you want to logout ?',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
@@ -340,7 +346,7 @@ export const Labels = {
   },
   exploreCourtScreen: {
     Filters: 'Filters',
-    ClearFilters: 'Clear filters'
+    ClearFilters: 'Clear filters',
   },
 };
 
