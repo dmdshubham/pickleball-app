@@ -65,6 +65,7 @@ export const Labels = {
     Password: 'Password',
     Do_Later: 'Do this later',
     Open: 'Open',
+    Opens: 'Opens',
     Open_Until: 'Open until',
     Id: 'ID',
     newPassword: 'New Password',
