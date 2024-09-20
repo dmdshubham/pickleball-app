@@ -1,31 +1,25 @@
 import Text from '@components/Text';
-import {
-  Buttons,
-  InputFieldError,
-  Labels,
-  Placeholders,
-} from '@constants/labels';
+import { Buttons, Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { SafeAreaView, ScrollView, View } from 'react-native';
 import { styles } from './styles';
-import StepHeader from '@components/StepHeader';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect, useState } from 'react';
 import Input from '@components/TextInput';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
-import { Color, YourHandle } from '@constants/common';
+import { ButtonRole, Color, YourHandle } from '@constants/common';
 import { Links } from '@constants/links';
 import { openPGAppHandle } from '@apis/Utils/utils';
-import OnboardingFooter from '@components/Footer/Onboarding';
 import { YourProfileProps } from './types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
-import { isEmailValid } from '@utils/authUtils';
 import { checkValidField } from '@utils/commonUtils';
+import Header from '@components/Header';
+import Button from '@components/Button';
+import TabHeader from '@components/TabHeader';
 
 const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
-  const { userData, loading, error, getUserDetailAPI, updateDetail } =
-    useGetUserDetails();
+  const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
   const { data, updateUserDetailAPI } = useUpdateUserDetails();
 
   const [modalVisible, setModalVisible] = useState(false);
@@ -34,10 +28,12 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
   const [surNameVal, setSurname] = useState('');
   const [nicknameVal, setNickname] = useState('');
   const [studentEmailVal, setStudentEmail] = useState('');
+  const [aboutYourSelf, setAboutYourSelf] = useState('');
   const [nameError, setNameError] = useState('');
   const [surNameError, setSurnameError] = useState('');
   const [nicknameError, setNicknameError] = useState('');
   const [studentEmailError, setStudentEmailError] = useState('');
+  const [isChecked, setIsChecked] = useState(true);
 
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
@@ -45,14 +41,7 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
 
   const [age, setAge] = useState(null);
   const [dob, setDOB] = useState(null);
-  const {
-    yourProfile,
-    personalDetails,
-    university,
-    emailExample,
-    addStudentNote,
-    updateYourProfile,
-  } = Labels.myAccount;
+  const { yourProfile, tellUsAboutYourSelf, bio } = Labels.myAccount;
   const handleEdit = () => {
     setModalVisible(true);
   };
@@ -88,6 +77,20 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
     handleSave();
   };
 
+  const handleOnSave = () => {
+    checkValidField({
+      nameVal,
+      surNameVal,
+      nicknameVal,
+      studentEmailVal,
+      setNameError,
+      setSurnameError,
+      setNicknameError,
+      setStudentEmailError,
+      updateUserDetails,
+    });
+  };
+
   const handleOnChange = (field: string, value: string) => {
     switch (true) {
       case field === Labels.onboarding.Name:
@@ -102,22 +105,18 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
         setNicknameError('');
         setNickname(value);
         break;
-      case field === university:
+      case field === aboutYourSelf:
         setStudentEmailError('');
-        setStudentEmail(value);
+        setAboutYourSelf(value);
         break;
     }
   };
   return (
-    <View style={styles.container}>
+    <View>
       <ScrollView style={styles.marginBottom90}>
         <SafeAreaView />
-        <StepHeader
-          heading={yourProfile}
-          subHeading={updateYourProfile}
-          styles={globalStyles.marginTop24}
-        />
-        <View style={styles.imageView}>
+        <Header title={yourProfile} goBack={handleBack} />
+        <View style={styles.container}>
           <AddProfilePic
             modalVisible={modalVisible}
             profilePic={profilePic}
@@ -129,96 +128,86 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
             imageStyle={styles.imageStyle}
             isFromYourProfile={true}
           />
-        </View>
-        <Text content={personalDetails} />
-        <Input
-          value={nameVal}
-          onChangeText={value => handleOnChange(Labels.onboarding.Name, value)}
-          placeholder={Placeholders.ENTER_FIRST_NAME}
-          label={Labels.onboarding.Name}
-          error={nameError}
-        />
-        <Input
-          value={surNameVal}
-          onChangeText={value =>
-            handleOnChange(Labels.onboarding.Surname, value)
-          }
-          placeholder={Placeholders.ENTER_LAST_NAME}
-          label={Labels.onboarding.Surname}
-          error={surNameError}
-        />
-        <AddBirthday
-          fromYourProfile={true}
-          age={age}
-          setAge={setAge}
-          setDOB={setDOB}
-          date={date}
-          month={month}
-          year={year}
-        />
-        <View style={globalStyles.marginBottom40} />
-        <Input
-          value={nicknameVal}
-          subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
-          onChangeText={value =>
-            handleOnChange(Labels.onboarding.Nick_Name, value)
-          }
-          placeholder={Placeholders.ENTER_HANDLE}
-          label={Labels.onboarding.Nick_Name}
-          hasLink={true}
-          error={nicknameError}
-        />
-        <Text
-          style={globalStyles.secondaryText}
-          content={Links.PBGO_App}
-          links={[
-            {
-              text: YourHandle,
-              onPress: openPGAppHandle,
-              style: { color: Color.aquaMarine1 },
-            },
-          ]}
-        />
-        <View style={globalStyles.marginBottom16} />
+          <TabHeader
+            selectedTitle={Labels.myAccount.personalInfo}
+            // tabSelectedItem={tabItemPress} // it will be changes in next PR of Player Profile section
+            tabHeaders={[
+              Labels.myAccount.personalInfo,
+              Labels.myAccount.playerProfile,
+            ]}
+          />
+          <View style={styles.marginTop24} />
+          <Input
+            value={nameVal}
+            onChangeText={value =>
+              handleOnChange(Labels.onboarding.Name, value)
+            }
+            placeholder={Placeholders.ENTER_FIRST_NAME}
+            label={Labels.onboarding.Name}
+            error={nameError}
+          />
+          <Input
+            value={surNameVal}
+            onChangeText={value =>
+              handleOnChange(Labels.onboarding.Surname, value)
+            }
+            placeholder={Placeholders.ENTER_LAST_NAME}
+            label={Labels.onboarding.Surname}
+            error={surNameError}
+          />
+          <AddBirthday
+            fromYourProfile={true}
+            age={age}
+            setAge={setAge}
+            setDOB={setDOB}
+            date={date}
+            month={month}
+            year={year}
+            isChecked={isChecked}
+            setIsChecked={setIsChecked}
+          />
+          <View style={globalStyles.marginBottom40} />
+          <Input
+            value={nicknameVal}
+            subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
+            onChangeText={value =>
+              handleOnChange(Labels.onboarding.Nick_Name, value)
+            }
+            placeholder={Placeholders.ENTER_HANDLE}
+            label={Labels.onboarding.Nick_Name}
+            hasLink={true}
+            error={nicknameError}
+          />
+          <Text
+            style={globalStyles.secondaryText}
+            content={Links.PBGO_App}
+            links={[
+              {
+                text: YourHandle,
+                onPress: openPGAppHandle,
+                style: { color: Color.aquaMarine1 },
+              },
+            ]}
+          />
+          <View style={globalStyles.marginBottom16} />
 
-        <Input
-          value={studentEmailVal}
-          subLabel={addStudentNote}
-          onChangeText={value => handleOnChange(university, value)}
-          placeholder={Placeholders.ENTER_EMAIL}
-          label={university}
-          hasLink={true}
-          error={studentEmailError}
-        />
-        <Text
-          style={globalStyles.secondaryText}
-          content={emailExample}
-          links={[
-            {
-              onPress: openPGAppHandle,
-              style: { color: Color.aquaMarine1 },
-            },
-          ]}
-        />
+          <Input
+            value={aboutYourSelf}
+            onChangeText={value => handleOnChange(aboutYourSelf, value)}
+            placeholder={tellUsAboutYourSelf}
+            label={bio}
+            error={studentEmailError}
+          />
+        </View>
       </ScrollView>
-      <OnboardingFooter
-        backTitle={Buttons.BACK}
-        nextTitle={Buttons.SAVE}
-        onBackPress={handleBack}
-        onNextPress={() =>
-          checkValidField({
-            nameVal,
-            surNameVal,
-            nicknameVal,
-            studentEmailVal,
-            setNameError,
-            setSurnameError,
-            setNicknameError,
-            setStudentEmailError,
-            updateUserDetails,
-          })
-        }
-      />
+      <View style={styles.saveStyle}>
+        <Button
+          title={Buttons.SAVE}
+          role={ButtonRole.primary}
+          color={Color.white}
+          onPress={handleOnSave}
+        />
+      </View>
     </View>
   );
 };
