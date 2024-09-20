@@ -209,7 +209,8 @@ export const Labels = {
     NoFriends: 'No friends have created any games near you.',
     People: 'people',
     WantToPlay: ' want to play pickleball',
-    CourtsNearBy: '6 courts nearby',
+    CourtsNearBy: 'courts nearby',
+    SearchNear: 'Search Near',
   },
   gameScreen: {
     Game: 'Game',
