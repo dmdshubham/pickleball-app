@@ -164,15 +164,9 @@ export const checkValidField = ({
     case surNameVal === '':
       setSurnameError(InputFieldError.EMPTY_SURNAME);
       break;
-
     case nicknameVal === '':
       setNicknameError(InputFieldError.EMPTY_HANDLE);
       break;
-
-    case studentEmailVal === '':
-      setStudentEmailError(InputFieldError.EMPTY_STUDENT_EMAIL);
-      break;
-
     case !isEmailValid(studentEmailVal):
       setStudentEmailError(InputFieldError.VALID_STUDENT_EMAIL);
       break;
