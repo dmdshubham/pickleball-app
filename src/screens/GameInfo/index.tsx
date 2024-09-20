@@ -19,20 +19,23 @@ import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { goBack } from '@utils/navUtils';
 
 const GameInfo = () => {
   const navigation = useNavigation<NavigationProp>();
 
   const gameDetails = SinglesNewsDummyList[1]
   const goingCount = 3
+  const userName = 'Abhishek Agrawal';
+  const userRatings = '3.5';
   const plusButtonClick = () => {}
   const onBackPress = () => {
-    navigation.goBack();
+    goBack()
   }
   const onJoinPress = () => {}
   const renderProfiles = () => {
     return(
-      <ProfileRatingCard ratings={"3.5"} userName='Abhishek Agrawal' />
+      <ProfileRatingCard ratings={userRatings} userName={userName} />
     )
   }
   return (

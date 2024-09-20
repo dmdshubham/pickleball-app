@@ -13,12 +13,15 @@ import { GameCardProps } from './types';
 import SignUpModal from '@components/SignUpModal';
 import GameCardHeader from './GameCardHeader';
 import GameCardDetails from './GameCardDetails';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { navigate } from '@utils/navUtils';
 
 const GameCard = ({ item, closePopup }: GameCardProps) => {
   const [showSignupModal, setShowSignupModal] = useState(false);
-  const navigation = useNavigation<NavigationProp>();
 
+  const showGameInfo = () => {
+    closePopup && closePopup()
+    navigate(screens.GAME_INFO)
+  }
   return (
     <View style={styles.listMainView}>
       <GameCardHeader item={item} />
@@ -30,10 +33,7 @@ const GameCard = ({ item, closePopup }: GameCardProps) => {
             title={Labels.homeFeed.View}
             role={ButtonRole.transparentContainerYellow}
             color={Color.white}
-            onPress={() => {
-              closePopup && closePopup()
-              navigation.navigate(screens.GAME_INFO)
-            }}
+            onPress={showGameInfo}
           />
           <Button
             width={Percentages.percent45}

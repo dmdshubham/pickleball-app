@@ -3,6 +3,7 @@ import { Image, View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { SavedGameProps } from './types';
+import { DummyUserImage } from '../../data/DummyDataList';
 
 // TODO: NEED TO replace image URL and ratings text with API data
 const ProfileRatingCard = ({ ratings, profileImage, userName }: SavedGameProps) => {
@@ -11,7 +12,7 @@ const ProfileRatingCard = ({ ratings, profileImage, userName }: SavedGameProps) 
       <View style={[styles.circle]}>
         <Image
           source={{
-            uri: profileImage ? profileImage : 'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+            uri: profileImage ? profileImage : DummyUserImage,
           }}
           style={styles.image}
         />

@@ -253,4 +253,6 @@ export const ProfileImages = [
   'https://example.com/profile4.jpg', // Max 3 will be displayed
 ];
 
+export const DummyUserImage = 'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg'
+
 
