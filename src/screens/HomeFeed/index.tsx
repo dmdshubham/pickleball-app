@@ -42,10 +42,8 @@ import SignUpModal from '@components/SignUpModal';
 import { getUserRole, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
-import CommonWebView from '@components/WebView';
 import { Links } from '@constants/links';
-import globalStyles from '@styles/globalStyles';
-import Header from '@components/Header';
+import WebPageComponent from '@screens/home/components/WebPageComponent';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -56,6 +54,7 @@ const HomeFeed = () => {
   const [showYourProfile, setShowYourProfile] = useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [privacyPolicyUrl, setPrivacyPolicyUrl] = useState('');
+  const [termAndConditionUrl, setTermAndConditionUrl] = useState('');
   
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
@@ -71,7 +70,8 @@ const HomeFeed = () => {
     logout,
     changePassword,
     login,
-    privacyPolicy
+    privacyPolicy,
+    termAndConditions
   } = Labels.myAccount;
 
   useEffect(() => {
@@ -98,9 +98,15 @@ const HomeFeed = () => {
 
   const handleItemClick = async (label: string) => {
     switch(label) {
+      case termAndConditions:
+      //Pickleball_Url will be replaced with Term and Condition url once we'll got it.
+        setPrivacyPolicyUrl('');
+        setTermAndConditionUrl(Links.Pickleball_Url);
+        break;
       case privacyPolicy: 
       //Pickleball_Url will be replaced with Privacy policy url once we'll got it.
       setPrivacyPolicyUrl(Links.Pickleball_Url);
+      setTermAndConditionUrl('');
       break;
       case changePassword:
         navigate(SIGNUP_PASSWORD, { email: userData?.email, changePassword: true });
@@ -193,13 +199,10 @@ const HomeFeed = () => {
 
       const RenderUI = () => {
         switch(true) {
+          case termAndConditionUrl !== '':
+            return  <WebPageComponent title={termAndConditions} goBack={() => setTermAndConditionUrl('')} url={Links.Pickleball_Url} />
           case privacyPolicyUrl !== '' :
-          return  <SafeAreaView style={globalStyles.flex1}>
-          <Header title={privacyPolicy}  goBack={() => setPrivacyPolicyUrl('')} />
-          <View style={globalStyles.flex1}>
-            <CommonWebView url={Links.Pickleball_Url}/>
-          </View>
-        </SafeAreaView>
+            return  <WebPageComponent title={privacyPolicy} goBack={() => setPrivacyPolicyUrl('')} url={Links.Pickleball_Url} />
           case !showMyAccount: 
           return <View>
           <TopBar
