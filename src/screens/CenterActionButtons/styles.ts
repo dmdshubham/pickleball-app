@@ -1,0 +1,28 @@
+import { StyleSheet } from 'react-native';
+import {
+  Color,
+  Spacing,
+  BorderRadius,
+  Dimension,
+  Alignment,
+  FlexDirection
+} from '@constants/common';
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: Dimension.xxxxSmall2,
+    justifyContent: Alignment.flex_end,
+  },
+  buttonContainer: {
+    flexDirection: FlexDirection.row,
+    backgroundColor: Color.arcticLime,
+    borderRadius: BorderRadius.large6,
+    padding: Spacing.medium2,
+    marginBottom: Spacing.medium4,
+    alignItems: Alignment.center,
+    height: 50,
+  },
+  buttonText: {
+    marginLeft: Spacing.medium4,
+  },
+})

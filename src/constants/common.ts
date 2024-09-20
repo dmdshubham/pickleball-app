@@ -82,6 +82,7 @@ export enum BorderRadius {
   large3 = 22,
   large4 = 24,
   large5 = 30,
+  large6 = 32,
   large50 = 50,
   extraLarge = 200,
 }
@@ -187,6 +188,7 @@ export enum IconSize {
   large2 = 20,
   large3 = 22,
   large4 = 24,
+  xlarge1 = 32,
 }
 
 export enum FlexDirection {

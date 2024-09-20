@@ -62,6 +62,8 @@ import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
 import FilterImg from './filter';
+import CreateGroup from './createGroup';
+import CrossBottom from './crossBottom';
 
 export {
   ProfileEdit,
@@ -126,6 +128,8 @@ export {
   DoublesBat,
   PracticeNet,
   FilterImg,
+  CreateGroup,
+  CrossBottom,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
