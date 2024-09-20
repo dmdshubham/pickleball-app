@@ -210,7 +210,8 @@ export const Labels = {
     NoFriends: 'No friends have created any games near you.',
     People: 'people',
     WantToPlay: ' want to play pickleball',
-    CourtsNearBy: '6 courts nearby',
+    CourtsNearBy: 'courts nearby',
+    SearchNear: 'Search Near',
   },
   gameScreen: {
     Game: 'Game',
@@ -336,6 +337,10 @@ export const Labels = {
     helpSupport: 'Help & Support',
     deleteYourAccount: 'Delete your account',
     logoutMessage: 'Are you sure you want to logout ?',
+    personalInfo: 'Personal info',
+    playerProfile: 'Player profile',
+    bio: 'Bio',
+    tellUsAboutYourSelf: 'Tell us more about yourself...',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
