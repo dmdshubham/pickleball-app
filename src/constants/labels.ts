@@ -37,6 +37,7 @@ export const Buttons = {
   DIRECTIONS: 'Directions',
   VIEW_COURT: 'View court',
   GO_TO_LOGIN: 'Go to login ',
+  JOIN: 'Join ',
 };
 
 export const Placeholders = {
@@ -218,6 +219,9 @@ export const Labels = {
     filterSkillLevel: 'Skill Level',
     filterSkillDesc: 'Select multiple skill levels or enter a specific range.',
     customLevelFilter: 'Custom',
+    Player: 'Player',
+    Going: 'Going',
+    Invited: 'Invited',
   },
   homeFeed: {
     Nearby: 'Nearby',

@@ -7,14 +7,17 @@ import {
   Percentages,
   Color,
 } from '@constants/common';
+import * as screens from '@constants/screens';
 import { Labels } from '@constants/labels';
 import { GameCardProps } from './types';
 import SignUpModal from '@components/SignUpModal';
 import GameCardHeader from './GameCardHeader';
 import GameCardDetails from './GameCardDetails';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
 
-const GameCard = ({ item }: GameCardProps) => {
+const GameCard = ({ item, closePopup }: GameCardProps) => {
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const navigation = useNavigation<NavigationProp>();
 
   return (
     <View style={styles.listMainView}>
@@ -27,7 +30,10 @@ const GameCard = ({ item }: GameCardProps) => {
             title={Labels.homeFeed.View}
             role={ButtonRole.transparentContainerYellow}
             color={Color.white}
-            onPress={() => {}}
+            onPress={() => {
+              closePopup && closePopup()
+              navigation.navigate(screens.GAME_INFO)
+            }}
           />
           <Button
             width={Percentages.percent45}
