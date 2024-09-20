@@ -1,4 +1,4 @@
-import { Color, FlexDirection } from '@constants/common';
+import { BorderWidth, Color, FlexDirection } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
       flexDirection: FlexDirection.row
     },
     imageWrapper: {
-      borderWidth: 1.5,
+      borderWidth: BorderWidth.extraSmall1,
       borderColor: Color.white,
       overflow: 'hidden',
     },
