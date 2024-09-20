@@ -6,6 +6,7 @@ import { TouchableOpacity, View } from 'react-native';
 import { styles } from '../../../screens/ProfileFavCourts/styles';
 import { isWithinOpenHours } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
+import { Labels } from '@constants/labels';
 
 interface ListItemProps {
   item: Court;
@@ -39,10 +40,10 @@ const ListItem = ({
       </View>
       {item.open_hours ? 
         <Text
-          content={`Opens ${item.open_hours.monday}`}
+          content={`${Labels.common.Opens} ${item.open_hours.monday}`}
           links={[
             {
-              text: 'Opens',
+              text: Labels.common.Opens,
               onPress: () => {},
               style: {
                 color: isWithinOpenHours(item.open_hours)
