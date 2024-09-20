@@ -1,17 +1,17 @@
 import { FlatList } from 'react-native';
-import ListItem from '../ListItem';
+import ListItem from './ListItem';
 
-interface RenderCourtDataProps {
-  filteredData: Array<Object>;
+interface CourtsListProps {
+  filteredData: Array<object>;
   handleToggleFavourite: (id: string) => void;
   favCourtIds: Array<string>;
 }
 
-const RenderCourtData = ({
+const CourtsList = ({
   filteredData,
   handleToggleFavourite,
   favCourtIds,
-}: RenderCourtDataProps) => {
+}: CourtsListProps) => {
   return (
     <FlatList
       data={filteredData}
@@ -27,4 +27,4 @@ const RenderCourtData = ({
   );
 };
 
-export default RenderCourtData;
+export default CourtsList;

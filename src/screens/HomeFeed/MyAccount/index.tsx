@@ -4,14 +4,18 @@ import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import User from '@assets/images/user';
-import Award from '@assets/images/award';
-import Court from '@assets/images/court';
-import CalendarBlack from '@assets/images/calendarBlack';
 import Settings from '@assets/images/settings';
 import { styles } from './styles';
 import MenuList from './MenuList';
-import { getUserRole, useUserRole } from '@utils/authRoles';
+import { useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
+import Frame from '@assets/images/frame';
+import PrivacyPolicy from '@assets/images/privacyPolicy';
+import TermAndCondition from '@assets/images/termAndCondition';
+import HelpAndSupport from '@assets/images/helpAndSupport';
+import Button from '@components/Button';
+import { ButtonRole, Color, Percentages } from '@constants/common';
+import { alertBox } from '@utils/commonUtils';
 
 interface MyAccountProps {
   handleCrossOnPress: () => void;
@@ -19,26 +23,26 @@ interface MyAccountProps {
 }
 
 const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
-  const role = useUserRole(); 
+  const role = useUserRole();
   const {
     myAccount,
     yourProfile,
-    yourPickleballRating,
-    yourCourts,
-    yourAvailability,
-    settings,
+    account,
     logout,
-    changePassword,
-    login
+    subscription,
+    privacyPolicy,
+    termAndConditions,
+    helpSupport,
+    deleteYourAccount,
+    logoutMessage,
   } = Labels.myAccount;
   const menuList = [
     { image: <User />, label: yourProfile },
-    { image: <Award />, label: yourPickleballRating },
-    { image: <Court />, label: yourCourts },
-    { image: <CalendarBlack />, label: yourAvailability },
-    { image: <Settings />, label: settings },
-    { image: <Logout />, label: changePassword },
-    { image: <Logout />, label: getUserRole(role) === AuthRoles.LOGGEDIN_USER ? logout : login },
+    { image: <Settings />, label: account },
+    { image: <Frame />, label: subscription },
+    { image: <PrivacyPolicy />, label: privacyPolicy },
+    { image: <TermAndCondition />, label: termAndConditions },
+    { image: <HelpAndSupport />, label: helpSupport },
   ];
 
   return (
@@ -56,8 +60,30 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
       <FlatList
         data={menuList}
         renderItem={({ item }) => MenuList(item, handleItemClick)}
-        keyExtractor={(item)=>item.label}
+        keyExtractor={item => item.label}
       />
+      <Button
+        onPress={() =>
+          alertBox({
+            title: logout,
+            message: logoutMessage,
+            cancel: true,
+            onOkClick: () => handleItemClick(logout),
+          })
+        }
+        width={Percentages.percent95}
+        title={logout}
+        role={ButtonRole.transparentContainerYellow}
+        color={Color.white}
+      />
+      <TouchableOpacity
+        style={[
+          globalStyles.marginTop16,
+          globalStyles.marginBottom40,
+          styles.deleteAccountView,
+        ]}>
+        <Text content={deleteYourAccount} style={styles.deleteAccountTxt} />
+      </TouchableOpacity>
     </View>
   );
 };

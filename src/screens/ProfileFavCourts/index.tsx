@@ -8,7 +8,7 @@ import AnimatedView from './AnimatedView';
 import CustomMap from '@components/CustomMap';
 import NoCourtData from './NoCourtData';
 import ProgressView from '@components/ProgressView';
-import RenderCourtData from './RenderCourtData';
+import CourtsList from '../../components/CourtsList';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { PROFILE_AVAILABILITY } from '@constants/screens';
@@ -91,7 +91,7 @@ const ProfileFavCourts = ({ route }) => {
         {isListView ? (
           <View style={styles.viewPadding}>
             {filteredData.length === 0 && <NoCourtData />}
-            <RenderCourtData
+            <CourtsList
               filteredData={filteredData}
               handleToggleFavourite={handleToggleFavourite}
               favCourtIds={favCourtIds}

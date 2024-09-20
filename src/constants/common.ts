@@ -446,3 +446,5 @@ export const SkillLevelRange = [
 ];
 
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
+
+export const MapRadius = 10000;
