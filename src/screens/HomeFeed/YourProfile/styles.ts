@@ -3,8 +3,11 @@ import {
   Color,
   Height,
   Percentages,
+  Position,
   Spacing,
+  windowHeight,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 import { StyleSheet } from 'react-native';
 
 const HeightWidth = {
@@ -18,7 +21,6 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.flex_start,
   },
   profileView: {
-    alignSelf: Alignment.center,
     height: HeightWidth.profilePic,
     width: HeightWidth.profilePic,
     borderRadius: HeightWidth.profilePic / 2,
@@ -28,8 +30,8 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.xxxLarge3,
   },
   profileEdit: {
-    bottom: Percentages.percent15,
-    left: Percentages.percent65,
+    bottom: Percentages.percent20,
+    left: Percentages.percent60,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     backgroundColor: Color.arcticLime,
@@ -42,5 +44,12 @@ export const styles = StyleSheet.create({
     width: HeightWidth.profilePic,
     borderRadius: HeightWidth.profilePic / 2,
   },
-  marginBottom90: { marginBottom: 90 },
+  marginBottom90: { marginBottom: 170 },
+  marginTop24: { marginTop: Spacing.large3 },
+  saveStyle: {
+    position: Position.absolute,
+    bottom: isiOS ? windowHeight / 8 : windowHeight / 30,
+    width: Percentages.percent90,
+    alignSelf: Alignment.center,
+  },
 });

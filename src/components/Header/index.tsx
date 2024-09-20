@@ -11,17 +11,19 @@ interface props {
   goBack: () => void;
 }
 
-const Header = ({title, rightText = '', goBack}: props ) => {
+const Header = ({ title, rightText = '', goBack }: props) => {
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={goBack}>
         <ArrowLeft style={globalStyles.marginRight12} />
       </TouchableOpacity>
       <Text content={title} style={[globalStyles.header2, styles.flex1]} />
-      <Text content={rightText} style={[globalStyles.header2, styles.headerTxt]} />
+      <Text
+        content={rightText}
+        style={[globalStyles.header2, styles.headerTxt]}
+      />
     </View>
   );
 };
 
 export default Header;
-
