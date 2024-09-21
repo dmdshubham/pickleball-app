@@ -62,6 +62,9 @@ import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
 import FilterImg from './filter';
+import CheckMarkLime from './checkMarkLime';
+import WebSite from './webSite';
+import Phone from './phone';
 
 export {
   ProfileEdit,
@@ -126,6 +129,9 @@ export {
   DoublesBat,
   PracticeNet,
   FilterImg,
+  CheckMarkLime,
+  WebSite,
+  Phone,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
