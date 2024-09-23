@@ -39,8 +39,8 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
-    marginTop: 24,
-    marginBottom: 8
+    marginTop: Spacing.large3,
+    marginBottom: Spacing.small4
   },
   title: {
     fontFamily: Fonts.workSansMedium,
@@ -67,7 +67,7 @@ export const styles = StyleSheet.create({
   h3:{
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
-    marginTop: 24,
+    marginTop: Spacing.large3,
   },
   bottomSpace: {
     height: Dimension.xxxLarge1,
