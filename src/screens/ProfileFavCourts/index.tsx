@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { View, SafeAreaView, Animated } from 'react-native';
+import { View, Animated } from 'react-native';
 import { useDispatch } from 'react-redux';
 import ToggleButton from '@components/Button/ToggleButton';
 import { Color, Steps } from '@constants/common';
@@ -71,8 +71,6 @@ const ProfileFavCourts = ({ route }) => {
 
   return (
     <View style={styles.container}>
-      <SafeAreaView />
-
       <View style={styles.topViewContainer}>
         <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
       </View>

@@ -15,6 +15,9 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     paddingHorizontal: Spacing.large3,
   },
+  subContainer:{
+    flex: 1
+  },
   youNotLooking: {
     color: Color.lightGrey,
     marginTop: Spacing.large2,
