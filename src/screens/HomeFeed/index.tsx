@@ -193,6 +193,8 @@ const HomeFeed = () => {
 
       const RenderUI = () => {
         switch(true) {
+          case showGuestModal:
+            return  <SignUpModal  handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()}/>
           case privacyPolicyUrl !== '' :
           return  <SafeAreaView style={globalStyles.flex1}>
           <Header title={privacyPolicy}  goBack={() => setPrivacyPolicyUrl('')} />

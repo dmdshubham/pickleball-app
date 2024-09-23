@@ -447,3 +447,13 @@ export const SkillLevelRange = [
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
 
 export const MapRadius = 10000;
+
+export const genderList = ['Male', 'Female', 'Other'];
+export const distanse = [
+  'with in 10 miles',
+  'with in 20 miles',
+  'with in 30 miles',
+];
+export const playerType = ['Women only', 'Men only', 'Men and women'];
+export const playPreference = ['Single', 'Both'];
+export const skillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];

@@ -1,0 +1,85 @@
+import DropdownList from '@components/DropdownList';
+import Text from '@components/Text';
+import {
+  distanse,
+  playerType,
+  playPreference,
+  skillLevel,
+} from '@constants/common';
+import { Labels, Placeholders } from '@constants/labels';
+import globalStyles from '@styles/globalStyles';
+import { View } from 'react-native';
+import { styles } from '../styles';
+import SearchBar from '@screens/ProfileFavCourts/SearchBar';
+import CustomMap from '@components/CustomMap';
+import { PersonalDetailsProps } from '../types';
+
+const PlayerProfile = ({ handleSearch }: PersonalDetailsProps) => {
+  return (
+    <View style={styles.paddingBottom150}>
+      <Text
+        content={Labels.myAccount.homeAddress}
+        style={[
+          globalStyles.header2,
+          globalStyles.marginTop16,
+          styles.marginBottom24,
+        ]}
+      />
+      <SearchBar
+        searchText={''}
+        handleSearch={handleSearch}
+        placeHolder={Placeholders.SEARCH}
+      />
+      <View style={styles.mapContainer}>
+        {/* Commented code will be update once API will integrate */}
+        {/* {location && ( */}
+        <CustomMap
+          // ref={customMapViewRef}
+          radius={10}
+          // location={location}
+          // marker={selectedLocation}
+          showBottomSheet={true}
+        />
+        {/* )} */}
+      </View>
+      <Text
+        content={Labels.myAccount.distanceWilling}
+        style={[globalStyles.header2, globalStyles.marginTop16]}
+      />
+      <DropdownList
+        dataList={distanse}
+        firstItem={distanse[0]}
+        fromEditProfile={true}
+      />
+      <Text
+        content={Labels.myAccount.playerType}
+        style={[globalStyles.header2, globalStyles.marginTop16]}
+      />
+      <DropdownList
+        dataList={playerType}
+        firstItem={playerType[0]}
+        fromEditProfile={true}
+      />
+      <Text
+        content={Labels.myAccount.playPreference}
+        style={[globalStyles.header2, globalStyles.marginTop16]}
+      />
+      <DropdownList
+        dataList={playPreference}
+        firstItem={playPreference[0]}
+        fromEditProfile={true}
+      />
+      <Text
+        content={Labels.myAccount.skillLevel}
+        style={[globalStyles.header2, globalStyles.marginTop16]}
+      />
+      <DropdownList
+        dataList={skillLevel}
+        firstItem={skillLevel[0]}
+        fromEditProfile={true}
+      />
+    </View>
+  );
+};
+
+export default PlayerProfile;

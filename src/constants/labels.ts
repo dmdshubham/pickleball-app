@@ -53,6 +53,7 @@ export const Placeholders = {
   SEARCH_COURT: 'Search for a court',
   PLACEHOLDER_ZERO: '0',
   SEARCH_ADDRESS: 'Search address',
+  SEARCH: 'Search...',
 };
 
 export const Labels = {
@@ -336,6 +337,12 @@ export const Labels = {
     playerProfile: 'Player profile',
     bio: 'Bio',
     tellUsAboutYourSelf: 'Tell us more about yourself...',
+    gender: 'Gender',
+    distanceWilling: 'Distance willing to travel',
+    playerType: 'Player type',
+    playPreference: 'Play preference',
+    skillLevel: 'Skill level',
+    homeAddress: 'Home Address',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',

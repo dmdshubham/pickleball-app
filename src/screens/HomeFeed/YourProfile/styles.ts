@@ -52,4 +52,9 @@ export const styles = StyleSheet.create({
     width: Percentages.percent90,
     alignSelf: Alignment.center,
   },
+  marginBottom24: { marginBottom: Spacing.large3 },
+  mapContainer: {
+    height: windowHeight / 3,
+  },
+  paddingBottom150: { paddingBottom: 150 },
 });

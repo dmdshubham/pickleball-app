@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import DatePicker from '@components/DatePicker';
-import RNCheckBox from '@components/Checkbox';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { AddBirthdayProps } from './types';
@@ -11,7 +10,6 @@ import globalStyles from '@styles/globalStyles';
 import { Color } from '@constants/common';
 
 const AddBirthday = ({
-  fromYourProfile,
   age,
   setAge,
   setDOB,
@@ -50,7 +48,7 @@ const AddBirthday = ({
         />
       </View>
 
-      {!fromYourProfile && age !== null ? (
+      {age !== null ? (
         <View style={[styles.ageContainer, !isChecked ? { width: 120 } : null]}>
           <Text
             style={styles.ageNote}
