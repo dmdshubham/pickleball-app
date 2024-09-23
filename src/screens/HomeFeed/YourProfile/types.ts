@@ -36,4 +36,6 @@ export interface PersonalDetailsProps {
 }
 export interface PersonalDetailsProps {
   handleSearch: (val: string) => void;
+  location?: string;
+  selectedLocation: (location: string) => void;
 }

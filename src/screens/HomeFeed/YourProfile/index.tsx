@@ -13,10 +13,15 @@ import Button from '@components/Button';
 import TabHeader from '@components/TabHeader';
 import PersonalDetails from './PersonalDetails';
 import PlayerProfile from './PlayerProfile';
+import { useFetchLocation } from '@hooks/useFetchLocation';
 
 const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
   const { data, updateUserDetailAPI } = useUpdateUserDetails();
+  const [selectedLocation, setSelectedLocation] = useState(null);
+
+  const [location, setLocation] = useState(null);
+  useFetchLocation({ setLocation });
 
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
@@ -161,7 +166,7 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
            bio={bio}
            studentEmailError={studentEmailError}
            nicknameVal={nicknameVal}
-          />:<PlayerProfile handleSearch={handleSearch}/>}
+          />:<PlayerProfile handleSearch={handleSearch} location={location} selectedLocation={selectedLocation}/>}
           </View>
       </ScrollView>
       <View style={styles.saveStyle}>

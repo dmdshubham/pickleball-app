@@ -13,8 +13,15 @@ import { styles } from '../styles';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import CustomMap from '@components/CustomMap';
 import { PersonalDetailsProps } from '../types';
+import { useRef } from 'react';
 
-const PlayerProfile = ({ handleSearch }: PersonalDetailsProps) => {
+const PlayerProfile = ({
+  handleSearch,
+  location,
+  selectedLocation,
+}: PersonalDetailsProps) => {
+  const customMapViewRef = useRef(null);
+
   return (
     <View style={styles.paddingBottom150}>
       <Text
@@ -31,16 +38,15 @@ const PlayerProfile = ({ handleSearch }: PersonalDetailsProps) => {
         placeHolder={Placeholders.SEARCH}
       />
       <View style={styles.mapContainer}>
-        {/* Commented code will be update once API will integrate */}
-        {/* {location && ( */}
-        <CustomMap
-          // ref={customMapViewRef}
-          radius={10}
-          // location={location}
-          // marker={selectedLocation}
-          showBottomSheet={true}
-        />
-        {/* )} */}
+        {location && (
+          <CustomMap
+            ref={customMapViewRef}
+            radius={10}
+            location={location}
+            marker={selectedLocation}
+            showBottomSheet={true}
+          />
+        )}
       </View>
       <Text
         content={Labels.myAccount.distanceWilling}
