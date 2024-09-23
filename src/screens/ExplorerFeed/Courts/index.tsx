@@ -24,10 +24,7 @@ import CustomMap from '@components/CustomMap';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-
-interface CourtsProps {
-  searchText: string;
-}
+import { CourtsProps } from './types';
 
 const Courts = ({searchText}: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
