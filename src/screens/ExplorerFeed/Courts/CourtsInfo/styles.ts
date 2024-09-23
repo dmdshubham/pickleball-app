@@ -100,26 +100,26 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large3
   },
   contactRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    padding: 10,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    padding: Spacing.medium1,
   },
   contactContent: { 
-    marginLeft: 10, 
+    marginLeft: Spacing.medium1, 
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1
   },
   amenitiesData: {
-    flexDirection: 'row',
-    marginVertical: 8,
-    alignItems: 'center',
+    flexDirection: FlexDirection.row,
+    marginVertical: Spacing.small4,
+    alignItems: Alignment.center,
   },
   amenitiesContent: {
-    marginLeft: 8,
-    fontSize: 16,
+    marginLeft: Spacing.small4,
+    fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.sfProRegular,
   },
   courtItemContainer: {
-    marginBottom: 8
+    marginBottom: Spacing.small4
   }
 });
