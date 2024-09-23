@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { Buttons, Labels } from '@constants/labels';
@@ -28,7 +27,7 @@ const AddNewCourt = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.subContainer}>
         <StepHeader
           heading={Labels.addCourt.Add_New_Court}
@@ -47,7 +46,7 @@ const AddNewCourt = () => {
         onBackPress={handleBackPress}
         onNextPress={handleNext}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 

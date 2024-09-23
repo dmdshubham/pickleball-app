@@ -7,7 +7,6 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import BottomView from '@components/BottomView';
 import { styles } from './styles';
 import { Labels } from '@constants/labels';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import CustomMap from '@components/CustomMap';
 import { SliderValues } from '@enums/ENUM';
 import { PROFILE_FAV_COURTS } from '@constants/screens';
@@ -50,7 +49,6 @@ const ProfileSetLocation = () => {
 
   return (
     <View style={styles.container}>
-      <SafeAreaView />
       <View style={styles.topViewContainer}>
         <ProgressView step={Steps.Step6} totalSteps={Steps.Step8} />
         <StepHeader heading={Labels.onboarding.Step_Six_Heading} />

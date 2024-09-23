@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import TabHeader from '../../components/TabHeader';
 import { Labels } from '../../constants/labels';
 import { styles } from './styles';
@@ -37,7 +37,7 @@ const ExploreFeed = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.headerContainer}>
         <SearchBar 
           searchText={searchText} 
@@ -51,7 +51,7 @@ const ExploreFeed = () => {
         </TabHeader>
       </View>
       {renderTabContent()}
-    </SafeAreaView>
+    </View>
   );
 };
 export default ExploreFeed;
