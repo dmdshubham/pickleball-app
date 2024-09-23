@@ -255,4 +255,22 @@ export const ProfileImages = [
 
 export const DummyUserImage = 'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg'
 
-
+export const GameMemberList = [
+  {
+    userId: 1,
+    ratings: "2.0",
+    profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+    userName: "Abhishek Agrawal",
+  },
+  {
+    userId: 2,
+    ratings: "3.0",
+    profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+    userName: "Sagar Chavan",
+  },{
+    userId: 3,
+    ratings: "2.5",
+    profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+    userName: "Lovepreet",
+  }
+]

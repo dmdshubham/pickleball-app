@@ -19,15 +19,14 @@ import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { goBack, navigate } from '@utils/navUtils';
+import { GameMemberList } from '../../data/DummyDataList';
 
 const GameInfo = ({route}) => {
   const navigation = useNavigation<NavigationProp>();
   const [isJoined, setIsJoined] = useState(false)
+  const [goingMemberList, setGoingMemberList] = useState(GameMemberList)
+  const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList)
   const { gameDetails } = route?.params
-  const goingCount = 3
-  const inVitedCount = 2
-  const userName = 'Abhishek Agrawal';
-  const userRatings = '3.5';
   const plusButtonClick = () => {}
   const onBackPress = () => {
     goBack()
@@ -38,9 +37,9 @@ const GameInfo = ({route}) => {
   }
   const inviteFriends = () => {
   }
-  const renderProfiles = () => {
+  const renderProfiles = ({item, index}) => {
     return(
-      <ProfileRatingCard ratings={userRatings} userName={userName} />
+      <ProfileRatingCard userDetails={item} />
     )
   }
   return (
@@ -60,20 +59,20 @@ const GameInfo = ({route}) => {
         </View>
         <View style={styles.flexRow}>
           <WhiteCheck />
-          <Text content={`${Labels.gameScreen.Going} (${goingCount})`} style={styles.playerCount}/>
+          <Text content={`${Labels.gameScreen.Going} (${goingMemberList.length})`} style={styles.playerCount}/>
         </View>
         <FlatList 
-          data={[1,2,3]}
+          data={goingMemberList}
           scrollEnabled={false}
           renderItem={renderProfiles}
           contentContainerStyle={styles.playerList}
         />
         <View style={styles.flexRow}>
           <WhiteClock />
-          <Text content={`${Labels.gameScreen.Invited} (${inVitedCount})`} style={styles.playerCount}/>
+          <Text content={`${Labels.gameScreen.Invited} (${invitedMemberList.length})`} style={styles.playerCount}/>
         </View>
         <FlatList 
-          data={[1,2]}
+          data={invitedMemberList}
           scrollEnabled={false}
           renderItem={renderProfiles}
           contentContainerStyle={styles.playerList}

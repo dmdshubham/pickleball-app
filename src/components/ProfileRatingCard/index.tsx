@@ -8,7 +8,14 @@ import { TouchableOpacity } from 'react-native-gesture-handler';
 import { RadioAlreadySeleted, RadioSelected, RadioUnseleted } from '@assets/images';
 
 // TODO: NEED TO replace image URL and ratings text with API data
-const ProfileRatingCard = ({ ratings, profileImage, userName, showSelector=false, isAlreadySelected=false, isSelected=false, onSelect }: SavedGameProps) => {
+const ProfileRatingCard = ({ 
+  userDetails,
+  showSelector=false, 
+  isAlreadySelected=false, 
+  isSelected=false, 
+  onSelect 
+}: SavedGameProps) => {
+  const { ratings, profileImage, userName, userId } = userDetails;
   const getSelectionIcon = () => {
     return(
       <TouchableOpacity 
