@@ -38,6 +38,7 @@ export const Buttons = {
   VIEW_COURT: 'View court',
   GO_TO_LOGIN: 'Go to login ',
   JOIN: 'Join ',
+  INVITE_FRIENDS: 'Invite friends',
 };
 
 export const Placeholders = {

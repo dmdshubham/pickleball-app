@@ -20,7 +20,9 @@ const GameCard = ({ item, closePopup }: GameCardProps) => {
 
   const showGameInfo = () => {
     closePopup && closePopup()
-    navigate(screens.GAME_INFO)
+    navigate(screens.GAME_INFO, {
+      gameDetails: item
+    })
   }
   return (
     <View style={styles.listMainView}>

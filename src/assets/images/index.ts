@@ -62,6 +62,9 @@ import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
 import FilterImg from './filter';
+import RadioSelected from './radioSelected';
+import RadioAlreadySeleted from './radioAlreadySeleted';
+import RadioUnseleted from './radioUnselected';
 
 export {
   ProfileEdit,
@@ -126,6 +129,9 @@ export {
   DoublesBat,
   PracticeNet,
   FilterImg,
+  RadioSelected,
+  RadioUnseleted,
+  RadioAlreadySeleted,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -10,7 +10,6 @@ import {
   Fonts,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
-import { SinglesNewsDummyList } from '../../data/DummyDataList';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
 import GameCardDetails from '@components/GameCard/GameCardDetails';
 import Text from '@components/Text';
@@ -19,20 +18,26 @@ import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 
-const GameInfo = () => {
+const GameInfo = ({route}) => {
   const navigation = useNavigation<NavigationProp>();
-
-  const gameDetails = SinglesNewsDummyList[1]
+  const [isJoined, setIsJoined] = useState(false)
+  const { gameDetails } = route?.params
   const goingCount = 3
+  const inVitedCount = 2
   const userName = 'Abhishek Agrawal';
   const userRatings = '3.5';
   const plusButtonClick = () => {}
   const onBackPress = () => {
     goBack()
   }
-  const onJoinPress = () => {}
+  const onJoinPress = () => {
+    // Join Game logic
+    setIsJoined(true)
+  }
+  const inviteFriends = () => {
+  }
   const renderProfiles = () => {
     return(
       <ProfileRatingCard ratings={userRatings} userName={userName} />
@@ -65,7 +70,7 @@ const GameInfo = () => {
         />
         <View style={styles.flexRow}>
           <WhiteClock />
-          <Text content={`${Labels.gameScreen.Invited} (${goingCount})`} style={styles.playerCount}/>
+          <Text content={`${Labels.gameScreen.Invited} (${inVitedCount})`} style={styles.playerCount}/>
         </View>
         <FlatList 
           data={[1,2]}
@@ -82,6 +87,14 @@ const GameInfo = () => {
         color={Color.white}
         onPress={(onBackPress)}
       />
+      {isJoined ? 
+        <Button
+          width={Percentages.percent45}
+          color={Color.chineseBlack}
+          title={Buttons.INVITE_FRIENDS}
+          role={ButtonRole.primary}
+          onPress={inviteFriends}
+        /> : 
       <Button
         width={Percentages.percent45}
         color={Color.chineseBlack}
@@ -89,6 +102,8 @@ const GameInfo = () => {
         role={ButtonRole.primary}
         onPress={onJoinPress}
       />
+      }
+      
     </View>
       
     </View>

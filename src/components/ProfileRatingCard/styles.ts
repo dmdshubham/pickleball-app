@@ -18,6 +18,7 @@ import {
     container: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
+      justifyContent: Alignment.space_between
     },
     circle: {
       width: Dimension.xSmall2,
