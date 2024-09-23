@@ -8,7 +8,6 @@ import {  CalendarImg, MapBottomImg, HomeBottomImg, Map, MessageImg, PlusBottom 
 import { Color } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import { ChatScreensStack } from './ChatScreensStack';
-import CourtsInfo from '@screens/ExplorerFeed/Courts/CourtsInfo';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => (
