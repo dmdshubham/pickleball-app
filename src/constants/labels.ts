@@ -40,6 +40,7 @@ export const Buttons = {
   JOIN: 'Join ',
   INVITE_FRIENDS: 'Invite friends',
   INVITE: 'Invite',
+  UNLIMITED: 'Unlimited',
 };
 
 export const Placeholders = {
@@ -226,6 +227,10 @@ export const Labels = {
     Player: 'Player',
     Going: 'Going',
     Invited: 'Invited',
+    maxPlayers: 'Max Players',
+    maxPlayersDesc: "Choose unlimited for any number of players or select a specific number.",
+    requireDuprAccount: "Require connected DUPR account",
+    allPlayersDuprGame: "Require all players agree to submit results to DUPR prior to game start"
   },
   homeFeed: {
     Nearby: 'Nearby',
