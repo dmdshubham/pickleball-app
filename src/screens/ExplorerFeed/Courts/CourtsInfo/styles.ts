@@ -69,57 +69,28 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     marginTop: 24,
   },
-  listItem: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    marginVertical: Spacing.small3,
-  },
-  itemText: {
-    marginLeft: Spacing.medium1,
-    justifyContent: Alignment.center,
-    fontFamily: Fonts.sfProRegular,
-    fontSize: FontSizes.fontMedium1,
-  },
-  horizontalRule: {
-    height: Dimension.xxxxSmall2,
-    backgroundColor: Color.lightGrey,
-    marginVertical: Spacing.large3,
-  },
   bottomSpace: {
     height: Dimension.xxxLarge1,
     backgroundColor: Color.black,
-  },
-  amenitiesListIconContainer: {
-    justifyContent: Alignment.center,
   },
   pencilIcon: {
     marginBottom: Spacing.large2,
   },
   map: { 
-    height: 300, 
-    marginTop: Spacing.large3
-  },
-  contactRow: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    padding: Spacing.medium1,
-  },
-  contactContent: { 
-    marginLeft: Spacing.medium1, 
-    fontFamily: Fonts.sfProRegular,
-    fontSize: FontSizes.fontMedium1
-  },
-  amenitiesData: {
-    flexDirection: FlexDirection.row,
-    marginVertical: Spacing.small4,
-    alignItems: Alignment.center,
-  },
-  amenitiesContent: {
-    marginLeft: Spacing.small4,
-    fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.sfProRegular,
+    height: 200, 
+    marginTop: Spacing.large3,
   },
   courtItemContainer: {
     marginBottom: Spacing.small4
-  }
+  },
+  showAvilibilitiesContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  marginTop32: {
+    marginTop: Spacing.xLarge3,
+  },
+  marginBottom8: {
+    marginBottom: Spacing.small4,
+  },
 });
