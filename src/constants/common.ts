@@ -88,6 +88,7 @@ export enum BorderRadius {
 
 export enum BorderWidth {
   extraSmall = 0,
+  extraSmall1 = 1.5,
   small1 = 1,
   small2 = 4,
   small3 = 6,

@@ -5,6 +5,7 @@ import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
 import {
+  Color,
   FontSizes,
   Fonts,
   MapRadius,
@@ -14,19 +15,20 @@ import { styles } from './styles';
 import Filters from '@components/Filters';
 import { filterCourtsData } from './filterCourtsData';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
-import { useSelector } from 'react-redux';
-import { useSetCourtData } from '@screens/ProfileFavCourts/hooks/useSetCourtdata';
+import { useDispatch } from 'react-redux';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import CourtsList from '@components/CourtsList';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
+import { setCourts } from '@redux/reducers/courtsSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { CourtsProps } from './types';
 
-const Courts = () => {
+const Courts = ({searchText}: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const handleClose = () => setIsVisibleGamesNear(false);
-
-  const courts = useSelector(state => state?.reducer?.courts?.courts);
 
   const {
     favCourtData,
@@ -38,11 +40,13 @@ const Courts = () => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
 
+  const dispatch = useDispatch();
+
   useEffect(() => {
     getFavCourt();
   }, []);
 
-  useSetCourtData({ setFilteredData, setFavCourtIds, courts, favCourtData });
+  const { courtsData, loading, error } = useFetchCourts(MapRadius);
 
   useFetchLocation({ setLocation });
 
@@ -58,11 +62,30 @@ const Courts = () => {
     setIsListView(prevState => !prevState);
   }, []);
 
+  useEffect(() => {
+    if (courtsData && courtsData.length > 0) {
+      setFilteredData(courtsData);
+      dispatch(setCourts(courtsData));
+    }
+  }, [courtsData, dispatch]);
+
+  useEffect(() => {
+    const courtsFilteredData = courtsData.filter(
+      court => court?.court_name?.toLowerCase().includes(searchText.toLowerCase())
+    );
+    setFilteredData(courtsFilteredData);
+  }, [searchText, courtsData]);
+
   return (
     <View style={styles.container}>
+      <ActivityIndicatorComponent
+        size="large"
+        color={Color.white}
+        visible={loading}
+      />
       <View style={styles.hrFlex}>
         <Text
-          content={Labels.exploreScreen.CourtsNearBy}
+          content={`${courtsData.length} ${Labels.exploreScreen.CourtsNearBy}`}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge2}
           style={[globalStyles.header2, styles.flexGrow]}
@@ -88,7 +111,7 @@ const Courts = () => {
             <CustomMap
               location={location}
               radius={MapRadius}
-              courts={courts}
+              courts={filteredData}
               showBottomSheet={true}
               favCourtIds={favCourtIds}
             />

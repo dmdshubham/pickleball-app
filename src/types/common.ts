@@ -96,3 +96,9 @@ export interface AlertBoxProps {
   cancel?: boolean;
   onOkClick?: () => void;
 }
+
+export interface WebPageComponentProps {
+  title: string;
+  goBack: () => void;
+  url: string;
+}

@@ -1,0 +1,59 @@
+import {
+    Alignment,
+    BorderRadius,
+    BorderWidth,
+    Color,
+    Dimension,
+    FlexDirection,
+    Fonts,
+    FontSizes,
+    Percentages,
+    Position,
+    ResizeMode,
+    Spacing,
+  } from '@constants/common';
+  import { StyleSheet } from 'react-native';
+  
+  export const styles = StyleSheet.create({
+    container: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    circle: {
+      width: Dimension.xSmall2,
+      height: Dimension.xSmall2,
+      borderRadius: BorderRadius.medium3,
+      borderWidth: BorderWidth.extraSmall1,
+      borderColor: Color.white,
+    },
+    ratingContainer: {
+      position: Position.absolute,
+      backgroundColor: Color.arcticLime,
+      bottom: 0,
+      right: -25,
+      width: Dimension.xSmall3,
+      borderRadius: BorderRadius.medium1,
+      alignItems: Alignment.center,
+      borderWidth: BorderWidth.extraSmall1,
+      borderColor: Color.greyDark,
+      paddingVertical: Spacing.xSmall1
+    },
+    ratingText: {
+      fontSize: FontSizes.fontSmall2,
+      fontFamily: Fonts.workSansMedium,
+      color: Color.chineseBlack,
+    },
+    image: {
+      width: Percentages.hundred,
+      height: Percentages.hundred,
+      resizeMode: ResizeMode.cover,
+      borderRadius: BorderRadius.medium3,
+    },
+    userName: {
+      marginLeft: Spacing.xLarge4,
+      fontSize: FontSizes.fontMedium5,
+      fontFamily: Fonts.workSansMedium,
+      color: Color.white,
+    },
+  });
+  

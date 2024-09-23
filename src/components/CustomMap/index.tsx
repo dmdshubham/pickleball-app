@@ -17,6 +17,7 @@ import Text from '@components/Text';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import { calculateDistance, getCourtAvailabilityMessage } from '@utils/commonUtils';
 import { Labels } from '@constants/labels';
+import { useSelector } from 'react-redux';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number) => 10 / (miles + 1);
@@ -42,6 +43,9 @@ const CustomMap = ({
   const [distance, setDistance] = useState<string | null>(null);
 
   const radiusInMeters = milesToMeters(radius);
+
+  const { userData } = useSelector(state => state?.reducer?.getUserDetails);
+  const userLocation = { latitude: location?.latitude, longitude: location?.longitude };
 
   useEffect(() => {
     const newDelta = milesToLatitudeDelta(radius);
@@ -79,7 +83,7 @@ const CustomMap = ({
             latitude: location?.latitude,
             longitude: location?.longitude,
           }}>
-          <UserCurrectLocation />
+          <UserCurrectLocation userProfilePicUri={userData?.profile_image} coordinate={userLocation} />
         </Marker>
         {marker && (
           <Marker

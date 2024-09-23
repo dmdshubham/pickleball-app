@@ -113,7 +113,7 @@ export const NewsDummyList = [{
 
 export const SinglesNewsDummyList = [
   {
-    type: 'Singles', //GameType.singles create enum of game types
+    type: GameType.singles, //GameType.singles create enum of game types
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',

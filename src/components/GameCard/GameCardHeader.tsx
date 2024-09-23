@@ -3,6 +3,7 @@ import { View } from 'react-native';
 import { styles } from './styles';
 import { SinglesBat, DoublesBat, PracticeNet } from '@assets/images';
 import {
+  Alignment,
   Color,
   Fonts,
   FontSizes,
@@ -12,7 +13,7 @@ import Text from '@components/Text';
 import { GameCardProps } from './types';
 import { getGameBgColor } from '@utils/commonUtils';
 
-const GameCardHeader = ({ item }: GameCardProps) => {
+const GameCardHeader = ({ item, isGameInfoHeader = false }: GameCardProps) => {
 
   // returns the icon for game card header with respect to gameType 
   const getGameIcon = (gameType: string) => {
@@ -37,8 +38,14 @@ const GameCardHeader = ({ item }: GameCardProps) => {
 
   return (
     <View style={[styles.cardHeaderView, {
-      backgroundColor: getGameBgColor(item.type)
+      backgroundColor: getGameBgColor(item.type),
+      justifyContent: isGameInfoHeader ? Alignment.flex_start : Alignment.space_between,
     }]}>
+      {isGameInfoHeader && 
+        <View style={[styles.singlesBatImg, styles.rightMargin]}>
+          {getGameIcon(item.type)}
+        </View>
+      }
       <View style={styles.gameTypeView}>
         <Text
           content={item.type}
@@ -54,9 +61,11 @@ const GameCardHeader = ({ item }: GameCardProps) => {
           style={styles.level}
         />
       </View>
-      <View style={styles.singlesBatImg}>
-        {getGameIcon(item.type)}
-      </View>
+      {!isGameInfoHeader && 
+        <View style={styles.singlesBatImg}>
+          {getGameIcon(item.type)}
+        </View>
+      }
     </View>
   );
 };
