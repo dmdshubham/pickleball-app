@@ -8,7 +8,6 @@ import {
 import {
   ArrowDown,
   ArrowUp,
-  CheckMarkLime,
   FavouriteUnselected,
 } from '@assets/images';
 import Text from '@components/Text';

@@ -29,7 +29,7 @@ const TabNavigator = () => (
       tabBarLabel: '',
     }}></Tab.Screen>
 
-    <Tab.Screen name={GAME_FEED} component={CourtsInfo} options={{
+    <Tab.Screen name={GAME_FEED} component={ExploreFeed} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.dotViewStyle}>
           <MapBottomImg style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]} />
