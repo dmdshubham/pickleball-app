@@ -49,7 +49,7 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const HomeFeed = () => {
   const navigation = useNavigation<NavigationProp>();
-  const [tabName, setTab] = useState(Labels.homeFeed.Nearby);
+  const [tabName, setTab] = useState(Labels.homeFeed.News);
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);

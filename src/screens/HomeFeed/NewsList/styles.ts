@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
+  Height,
   Percentages,
   Spacing,
   windowWidth,
@@ -10,6 +11,7 @@ import {
 export const styles = StyleSheet.create({
   listContainer: {
     marginTop: Spacing.medium1,
+    paddingBottom: Height.height250,
   },
   adImg: {
     alignSelf: Alignment.center,
@@ -18,4 +20,7 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large2,
     borderRadius: BorderRadius.small4,
   },
+  adMargin: {
+    marginBottom: Spacing.medium4,
+  }
 });
