@@ -96,5 +96,7 @@ export enum FilterType {
 export enum NewGame {
   GAME_TYPE = "GameType",
   PLAYERS = 'Players',
-  FORMAT = 'Format'
+  FORMAT = 'Format',
+  CREATEGAME = 'createGame',
+  GAMETYPE = 'gameType'
 }

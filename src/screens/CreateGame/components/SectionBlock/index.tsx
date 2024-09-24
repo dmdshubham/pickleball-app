@@ -17,7 +17,7 @@ const SectionBlock = ({ slugIndex, title, content, dataSource, setDataSource }: 
     };
 
     return (
-        <View>
+        <View key={slugIndex}>
             {title && (
                 <View style={styles.sectionBlockTitle}>
                     <Text content={title} style={styles.sectionBlockTitleText} />

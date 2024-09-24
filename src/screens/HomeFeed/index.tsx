@@ -109,10 +109,7 @@ const HomeFeed = () => {
         setTermAndConditionUrl('');
         break;
       case changePassword:
-        navigate(SIGNUP_PASSWORD, {
-          email: userData?.email,
-          changePassword: true,
-        });
+        navigate(SIGNUP_PASSWORD, { email: userData?.email, changePassword: true });
         break;
       case login:
         removeToken();
@@ -131,10 +128,14 @@ const HomeFeed = () => {
         persistor.purge();
         break;
       case yourProfile:
-        setShowYourProfile(true);
+        setShowYourProfile(true)
         break;
       case yourPickleballRating:
-        if (userRatings && userRatings?.uuid && userRatings?.uuid.length > 0) {
+        if (
+          userRatings &&
+          userRatings?.uuid &&
+          userRatings?.uuid.length > 0
+        ) {
           navigate(PROFILE_RATING_NAVIGATION, {
             screen: FINAL_RATINGS,
           });
@@ -157,7 +158,7 @@ const HomeFeed = () => {
   };
 
   const handleStepNavigation = () => {
-    const step = userData?.profile_step;
+    const step = userData?.profile_step
     switch (true) {
       case step === 0:
         navigate(PERSONAL_INFO);
@@ -181,15 +182,16 @@ const HomeFeed = () => {
         navigate(PROFILE_AVAILABILITY);
         break;
       default:
+
     }
-  };
+  }
 
   const handleNavigateSignup = () => {
-    setShowGuestModal(false);
+    setShowGuestModal(false)
     handleCrossOnPress();
     replace(LOGIN_WELCOME);
-    dispatch(unAuthUser());
-  };
+    dispatch(unAuthUser())
+  }
 
   const checkSetStatus = () => {
     return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
@@ -198,110 +200,88 @@ const HomeFeed = () => {
   const RenderUI = () => {
     switch (true) {
       case showGuestModal:
-        return (
-          <SignUpModal
-            handleClose={() => setShowGuestModal(false)}
-            handleSignUp={() => handleNavigateSignup()}
-          />
-        );
+        return <SignUpModal handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()} />
       case termAndConditionUrl !== '':
-        return (
-          <WebPageComponent
-            title={termAndConditions}
-            goBack={() => setTermAndConditionUrl('')}
-            url={Links.Pickleball_Url}
-          />
-        );
+        return <WebPageComponent title={termAndConditions} goBack={() => setTermAndConditionUrl('')} url={Links.Pickleball_Url} />
       case privacyPolicyUrl !== '':
-        return (
-          <WebPageComponent
-            title={privacyPolicy}
-            goBack={() => setPrivacyPolicyUrl('')}
-            url={Links.Pickleball_Url}
-          />
-        );
+        return <WebPageComponent title={privacyPolicy} goBack={() => setPrivacyPolicyUrl('')} url={Links.Pickleball_Url} />
       case !showMyAccount:
-        return (
-          <View>
-            <TopBar
-              title={
-                getUserRole(role) === AuthRoles.LOGGEDIN_USER
-                  ? userData?.first_name
-                  : Labels.homeFeed.Guest_User
-              }
-              statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
-              bellIconPress={() => navigation.navigate(CREATE_NEW_GAME)}
-              disabled={checkSetStatus()}
-              availabilityText={Labels.setStatus.Not_Available}
-              navigateToMyAccount={navigateToMyAccount}
-              imageUrl={userData?.profile_image}
-            />
-            {userData && userData?.profile_step !== Steps.Step7 ? (
-              <Card cardStyle={styles.cardView}>
-                <View style={styles.stepCountView}>
-                  <View>
-                    <Text content={Labels.homeFeed.Complete_Your_Profile} />
-                    <View style={styles.innerStepView}>
-                      <DefaultUserImg
-                        color={Color.white}
-                        height={Spacing.medium4}
-                        width={Spacing.medium4}
-                      />
-                      <Text
-                        content={`${userData?.profile_step}/${Steps.Step7}`}
-                        style={styles.textStep}
-                      />
-                      <ProgressView
-                        step={userData?.profile_step}
-                        totalSteps={Steps.Step7}
-                        stepCount={true}
-                        style={styles.progressView}
-                      />
-                    </View>
-                  </View>
-                  <TouchableOpacity
-                    onPress={handleStepNavigation}
-                    style={styles.rightArrow}>
-                    <RightChevron />
-                  </TouchableOpacity>
-                </View>
-              </Card>
-            ) : null}
-
-            <View style={styles.headerStyle}>
-              <TabHeader
-                selectedTitle={tabName}
-                tabSelectedItem={tabItemPress}
-                tabHeaders={[
-                  Labels.homeFeed.Nearby,
-                  Labels.homeFeed.News,
-                  Labels.homeFeed.Deals,
-                ]}
-              />
-            </View>
-
-            {tabName === Labels.homeFeed.Nearby ? (
-              <NearbyTab />
-            ) : tabName === Labels.homeFeed.News ? (
-              <NewsTab />
-            ) : (
-              tabName === Labels.homeFeed.Deals && <DealsTab />
-            )}
-          </View>
-        );
-      case showMyAccount && !showYourProfile:
-        return (
-          <MyAccount
-            handleCrossOnPress={handleCrossOnPress}
-            handleItemClick={handleItemClick}
+        return <View>
+          <TopBar
+            title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
+            statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
+            bellIconPress={() => navigation.navigate(CREATE_NEW_GAME)}
+            disabled={checkSetStatus()}
+            availabilityText={Labels.setStatus.Not_Available}
+            navigateToMyAccount={navigateToMyAccount}
+            imageUrl={userData?.profile_image}
           />
-        );
-      case showMyAccount && showYourProfile:
-        return <YourProfile handleBack={handleBack} handleSave={handleBack} />;
-    }
-  };
+          {userData && userData?.profile_step !== Steps.Step7 ?
+            <Card cardStyle={styles.cardView}>
+              <View style={styles.stepCountView}>
+                <View>
+                  <Text content={Labels.homeFeed.Complete_Your_Profile} />
+                  <View style={styles.innerStepView}>
+                    <DefaultUserImg
+                      color={Color.white}
+                      height={Spacing.medium4}
+                      width={Spacing.medium4}
+                    />
+                    <Text
+                      content={`${userData?.profile_step}/${Steps.Step7}`}
+                      style={styles.textStep}
+                    />
+                    <ProgressView
+                      step={userData?.profile_step}
+                      totalSteps={Steps.Step7}
+                      stepCount={true}
+                      style={styles.progressView}
+                    />
+                  </View>
+                </View>
+                <TouchableOpacity onPress={handleStepNavigation} style={styles.rightArrow}>
+                  <RightChevron />
+                </TouchableOpacity>
+              </View>
+            </Card> : null}
 
-  return <View style={styles.container}>{RenderUI()}</View>;
+          <View style={styles.headerStyle}>
+            <TabHeader
+              selectedTitle={tabName}
+              tabSelectedItem={tabItemPress}
+              tabHeaders={[
+                Labels.homeFeed.Nearby,
+                Labels.homeFeed.News,
+                Labels.homeFeed.Deals,
+              ]}
+            />
+          </View>
+
+          {tabName === Labels.homeFeed.Nearby ? (
+            <NearbyTab />
+          ) : tabName === Labels.homeFeed.News ? (
+            <NewsTab />
+          ) : (
+            tabName === Labels.homeFeed.Deals && <DealsTab />
+          )}
+        </View>
+      case showMyAccount && !showYourProfile:
+        return <MyAccount
+          handleCrossOnPress={handleCrossOnPress}
+          handleItemClick={handleItemClick}
+        />
+      case showMyAccount && showYourProfile:
+        return <YourProfile handleBack={handleBack} handleSave={handleBack} />
+      case showGuestModal:
+        return <SignUpModal handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()} />
+    }
+  }
+
+  return (
+    <View style={styles.container}>
+      {RenderUI()}
+    </View>
+  );
 };
 
 export default HomeFeed;

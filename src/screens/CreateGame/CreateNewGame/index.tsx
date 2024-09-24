@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, TouchableOpacity, View, SafeAreaView, ScrollView, TextInput } from 'react-native';
+import { TouchableOpacity, View, SafeAreaView, ScrollView, TextInput } from 'react-native';
 import { styles } from './styles';
 import { ButtonRole, Color, FontSizes, Fonts, InputMode } from '@constants/common';
 import { Buttons, Labels, Placeholders } from '@constants/labels';
@@ -13,6 +13,7 @@ import SelectTimeComponent from '../components/SelectTimeComponent';
 import SectionBlock from '../components/SectionBlock';
 import { CreateGameData, CreateGameTypeData } from '../../../data/createGameData';
 import { goBack } from '@utils/navUtils';
+import { NewGame } from '@enums/ENUM';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
@@ -37,11 +38,12 @@ const CreateNewGame = () => {
 
     const renderGameData = ({ item, index, type }: any) => (
         <SectionBlock
+            key={index}
             slugIndex={index}
             title={item.title}
             content={item.content}
-            dataSource={type == "gameType" ? data : createGameData}
-            setDataSource={type == "gameType" ? setData : setCreateGameData}
+            dataSource={type == NewGame.GAMETYPE ? data : createGameData}
+            setDataSource={type == NewGame.GAMETYPE ? setData : setCreateGameData}
         />
     );
 
@@ -56,13 +58,9 @@ const CreateNewGame = () => {
                         style={styles.setLoc}
                     />
 
-                    <FlatList
-                        style={styles.sectionBlockGameType}
-                        scrollEnabled={false}
-                        data={data}
-                        renderItem={({ item, index }) => renderGameData({ item, index, type: 'gameType' })}
-                        keyExtractor={item => item.slug}
-                    />
+                    {data.map((item, index) =>
+                        renderGameData({ item, index, type: NewGame.GAMETYPE })
+                    )}
 
                     <DateMonthComponent
                         setSelectedDay={setSelectedDay}
@@ -78,13 +76,9 @@ const CreateNewGame = () => {
                         setSelectedTimezone={setSelectedTimezone}
                     />
 
-                    <FlatList
-                        style={[styles.sectionBlockWrapper]}
-                        scrollEnabled={false}
-                        data={createGameData}
-                        renderItem={({ item, index }) => renderGameData({ item, index, type: 'createGame' })}
-                        keyExtractor={item => item.slug}
-                    />
+                    {createGameData.map((item, index) =>
+                        renderGameData({ item, index, type: NewGame.CREATEGAME })
+                    )}
 
                     <Text
                         content={Labels.gameScreen.maxPlayers}
@@ -148,9 +142,9 @@ const CreateNewGame = () => {
                 </ScrollView>
                 <View style={styles.footerBg}>
                     <OnboardingFooter
-                        backTitle={Buttons.CANCLE}
+                        backTitle={Buttons.CANCEL}
                         role={checkNextButton()}
-                        onBackPress={() => goBack}
+                        onBackPress={() => goBack()}
                         onNextPress={() => { }}
                     />
                 </View>
