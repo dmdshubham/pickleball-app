@@ -13,3 +13,41 @@ export interface ValidationProps {
   setStudentEmailError: (val: string) => void;
   updateUserDetails: () => void;
 }
+export interface PersonalDetailsProps {
+  personalDetailsParams: PersonalDetailsParams;
+}
+export interface PersonalDetailsParams {
+  nameVal: string;
+  nameError: string;
+  handleOnChange: (label: string, val: string) => void;
+  surNameVal: string;
+  surNameError: string;
+  age: null | string;
+  setAge: (val: string | null) => void;
+  setDOB: (val: string | null) => void;
+  date: string;
+  month: string;
+  year: string;
+  isChecked: boolean;
+  setIsChecked: (val: string) => void;
+  nicknameError: string;
+  aboutYourSelf: string;
+  tellUsAboutYourSelf: string;
+  bio: string;
+  studentEmailError: string;
+  nicknameVal: string;
+}
+export interface PersonalDetailsProps {
+  handleSearch: (val: string) => void;
+  location?: string;
+  selectedLocation: (location: string) => void;
+}
+
+export interface InputProps {
+  value: string;
+  onChangeText: (val: string) => void;
+  placeholder: string;
+  label: string;
+  error: string;
+  hasLink?: boolean;
+}

@@ -69,6 +69,7 @@ export interface CustomMapProps {
 export interface DropDownListProps {
   dataList: Array<object>;
   firstItem: string;
+  fromEditProfile?: boolean;
 }
 export interface ItemProps {
   item: ItemDataProps;

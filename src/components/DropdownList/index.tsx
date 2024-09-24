@@ -1,9 +1,17 @@
 import { DropDownListProps } from '@types/common';
 import React, { useState, useRef } from 'react';
-import { View, Text, Animated } from 'react-native';
+import { View, Animated, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
+import { FlatList } from 'react-native-gesture-handler';
+import Text from '@components/Text';
+import { ArrowDown, ArrowUp } from '@assets/images';
+import RenderItemList from './RenderItemList';
 
-const DropdownList = ({ dataList, firstItem }: DropDownListProps) => {
+const DropdownList = ({
+  dataList,
+  firstItem,
+  fromEditProfile,
+}: DropDownListProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState(firstItem);
   const animatedHeight = useRef(new Animated.Value(0)).current;
@@ -23,12 +31,32 @@ const DropdownList = ({ dataList, firstItem }: DropDownListProps) => {
       }).start();
     }
   };
-
+  const handleSelect = (item: string) => {
+    setSelectedItem(item);
+    setIsOpen(false);
+  };
   return (
-    <View style={styles.container}>
-      <View style={styles.dropdown}>
-        <Text style={styles.selectedText}>{selectedItem}</Text>
-      </View>
+    <View
+      style={[
+        styles.container,
+        fromEditProfile ? styles.editProfileStyle : null,
+        isOpen ? { zIndex: 3000 } : { zIndex: 1 },
+      ]}>
+      <TouchableOpacity
+        activeOpacity={1}
+        onPress={() => toggleDropdown()}
+        style={styles.dropdown}>
+        <Text content={selectedItem} style={styles.selectedText} />
+        {isOpen ? <ArrowUp /> : <ArrowDown />}
+      </TouchableOpacity>
+      {fromEditProfile && isOpen ? (
+        <FlatList
+          data={dataList}
+          style={styles.dropdownList}
+          keyExtractor={({ item, index }) => index + item}
+          renderItem={({ item }) => RenderItemList({ item, handleSelect })}
+        />
+      ) : null}
     </View>
   );
 };

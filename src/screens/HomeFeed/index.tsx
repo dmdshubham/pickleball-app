@@ -199,6 +199,8 @@ const HomeFeed = () => {
 
       const RenderUI = () => {
         switch(true) {
+          case showGuestModal:
+            return  <SignUpModal  handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()}/>
           case termAndConditionUrl !== '':
             return  <WebPageComponent title={termAndConditions} goBack={() => setTermAndConditionUrl('')} url={Links.Pickleball_Url} />
           case privacyPolicyUrl !== '' :

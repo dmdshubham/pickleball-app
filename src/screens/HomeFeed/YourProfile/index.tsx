@@ -1,15 +1,9 @@
-import Text from '@components/Text';
-import { Buttons, Labels, Placeholders } from '@constants/labels';
-import globalStyles from '@styles/globalStyles';
 import { ScrollView, View } from 'react-native';
+import { Buttons, Labels, Placeholders } from '@constants/labels';
 import { styles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect, useState } from 'react';
-import Input from '@components/TextInput';
-import AddBirthday from '@screens/PersonalInfo/AddBirthday';
-import { ButtonRole, Color, YourHandle } from '@constants/common';
-import { Links } from '@constants/links';
-import { openPGAppHandle } from '@apis/Utils/utils';
+import { ButtonRole, Color } from '@constants/common';
 import { YourProfileProps } from './types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
@@ -17,10 +11,17 @@ import { checkValidField } from '@utils/commonUtils';
 import Header from '@components/Header';
 import Button from '@components/Button';
 import TabHeader from '@components/TabHeader';
+import PersonalDetails from './PersonalDetails';
+import PlayerProfile from './PlayerProfile';
+import { useFetchLocation } from '@hooks/useFetchLocation';
 
 const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
   const { data, updateUserDetailAPI } = useUpdateUserDetails();
+  const [selectedLocation, setSelectedLocation] = useState(null);
+
+  const [location, setLocation] = useState(null);
+  useFetchLocation({ setLocation });
 
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
@@ -34,6 +35,7 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
   const [nicknameError, setNicknameError] = useState('');
   const [studentEmailError, setStudentEmailError] = useState('');
   const [isChecked, setIsChecked] = useState(true);
+  const [tabName, setTab] = useState(Labels.myAccount.personalInfo);
 
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
@@ -91,6 +93,9 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
     });
   };
 
+  const tabItemPress = (itemName: any) => {
+    setTab(itemName);
+  };
   const handleOnChange = (field: string, value: string) => {
     switch (true) {
       case field === Labels.onboarding.Name:
@@ -111,6 +116,31 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
         break;
     }
   };
+  const handleSearch = () => {
+    // it will handle once API integrate
+  };
+
+  const personalDetailsParams = {
+    nameVal,
+    nameError,
+    handleOnChange,
+    surNameVal,
+    surNameError,
+    age,
+    setAge,
+    setDOB,
+    date,
+    month,
+    year,
+    isChecked,
+    setIsChecked,
+    nicknameError,
+    aboutYourSelf,
+    tellUsAboutYourSelf,
+    bio,
+    studentEmailError,
+    nicknameVal,
+  };
   return (
     <View>
       <ScrollView style={styles.marginBottom90}>
@@ -128,75 +158,24 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
             isFromYourProfile={true}
           />
           <TabHeader
-            selectedTitle={Labels.myAccount.personalInfo}
-            // tabSelectedItem={tabItemPress} // it will be changes in next PR of Player Profile section
+            selectedTitle={tabName}
+            tabSelectedItem={tabItemPress} // it will be changes in next PR of Player Profile section
             tabHeaders={[
               Labels.myAccount.personalInfo,
               Labels.myAccount.playerProfile,
             ]}
           />
           <View style={styles.marginTop24} />
-          <Input
-            value={nameVal}
-            onChangeText={value =>
-              handleOnChange(Labels.onboarding.Name, value)
-            }
-            placeholder={Placeholders.ENTER_FIRST_NAME}
-            label={Labels.onboarding.Name}
-            error={nameError}
-          />
-          <Input
-            value={surNameVal}
-            onChangeText={value =>
-              handleOnChange(Labels.onboarding.Surname, value)
-            }
-            placeholder={Placeholders.ENTER_LAST_NAME}
-            label={Labels.onboarding.Surname}
-            error={surNameError}
-          />
-          <AddBirthday
-            fromYourProfile={true}
-            age={age}
-            setAge={setAge}
-            setDOB={setDOB}
-            date={date}
-            month={month}
-            year={year}
-            isChecked={isChecked}
-            setIsChecked={setIsChecked}
-          />
-          <View style={globalStyles.marginBottom40} />
-          <Input
-            value={nicknameVal}
-            subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
-            onChangeText={value =>
-              handleOnChange(Labels.onboarding.Nick_Name, value)
-            }
-            placeholder={Placeholders.ENTER_HANDLE}
-            label={Labels.onboarding.Nick_Name}
-            hasLink={true}
-            error={nicknameError}
-          />
-          <Text
-            style={globalStyles.secondaryText}
-            content={Links.PBGO_App}
-            links={[
-              {
-                text: YourHandle,
-                onPress: openPGAppHandle,
-                style: { color: Color.aquaMarine1 },
-              },
-            ]}
-          />
-          <View style={globalStyles.marginBottom16} />
 
-          <Input
-            value={aboutYourSelf}
-            onChangeText={value => handleOnChange(aboutYourSelf, value)}
-            placeholder={tellUsAboutYourSelf}
-            label={bio}
-            error={studentEmailError}
-          />
+          {tabName === Labels.myAccount.personalInfo ? (
+            <PersonalDetails personalDetailsParams={personalDetailsParams} />
+          ) : (
+            <PlayerProfile
+              handleSearch={handleSearch}
+              location={location}
+              selectedLocation={selectedLocation}
+            />
+          )}
         </View>
       </ScrollView>
       <View style={styles.saveStyle}>
