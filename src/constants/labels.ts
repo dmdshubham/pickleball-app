@@ -58,6 +58,7 @@ export const Placeholders = {
   PLACEHOLDER_ZERO: '0',
   SEARCH_ADDRESS: 'Search address',
   SEARCH: 'Search...',
+  SUPPORT: 'Enter description..',
 };
 
 export const Labels = {
@@ -228,9 +229,11 @@ export const Labels = {
     Going: 'Going',
     Invited: 'Invited',
     maxPlayers: 'Max Players',
-    maxPlayersDesc: "Choose unlimited for any number of players or select a specific number.",
-    requireDuprAccount: "Require connected DUPR account",
-    allPlayersDuprGame: "Require all players agree to submit results to DUPR prior to game start"
+    maxPlayersDesc:
+      'Choose unlimited for any number of players or select a specific number.',
+    requireDuprAccount: 'Require connected DUPR account',
+    allPlayersDuprGame:
+      'Require all players agree to submit results to DUPR prior to game start',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -357,6 +360,10 @@ export const Labels = {
     homeAddress: 'Home Address',
     emailAddress: 'Email Address',
     changePhone: 'Change phone',
+    contactUs: 'Contact us',
+    support: 'Support',
+    supportHandle: 'We will get back at you as soon as possible.',
+    howWeCanHelp: 'How can we help',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
@@ -385,8 +392,8 @@ export const Labels = {
     Friends: 'Friends',
     InviteLink: 'Invite link',
     Groups: 'Groups',
-    Invite: 'Invite'
-  }
+    Invite: 'Invite',
+  },
 };
 
 export const ApiKeys = {
