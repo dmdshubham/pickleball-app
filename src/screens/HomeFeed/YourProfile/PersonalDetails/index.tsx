@@ -1,7 +1,7 @@
 import { openPGAppHandle } from '@apis/Utils/utils';
 import DropdownList from '@components/DropdownList';
 import Text from '@components/Text';
-import { Color, genderList, YourHandle } from '@constants/common';
+import { Color, GenderList, YourHandle } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import { Links } from '@constants/links';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
@@ -53,8 +53,8 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
       />
       <Text content={Labels.myAccount.gender} style={globalStyles.header2} />
       <DropdownList
-        dataList={genderList}
-        firstItem={genderList[0]}
+        dataList={GenderList}
+        firstItem={GenderList[0]}
         fromEditProfile={true}
       />
       <AddBirthday

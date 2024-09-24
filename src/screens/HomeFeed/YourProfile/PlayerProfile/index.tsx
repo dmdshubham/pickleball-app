@@ -2,9 +2,9 @@ import DropdownList from '@components/DropdownList';
 import Text from '@components/Text';
 import {
   distanse,
-  playerType,
-  playPreference,
-  skillLevel,
+  PlayerType,
+  PlayPreference,
+  SkillLevel,
 } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
@@ -62,8 +62,8 @@ const PlayerProfile = ({
         style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <DropdownList
-        dataList={playerType}
-        firstItem={playerType[0]}
+        dataList={PlayerType}
+        firstItem={PlayerType[0]}
         fromEditProfile={true}
       />
       <Text
@@ -71,8 +71,8 @@ const PlayerProfile = ({
         style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <DropdownList
-        dataList={playPreference}
-        firstItem={playPreference[0]}
+        dataList={PlayPreference}
+        firstItem={PlayPreference[0]}
         fromEditProfile={true}
       />
       <Text
@@ -80,8 +80,8 @@ const PlayerProfile = ({
         style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <DropdownList
-        dataList={skillLevel}
-        firstItem={skillLevel[0]}
+        dataList={SkillLevel}
+        firstItem={SkillLevel[0]}
         fromEditProfile={true}
       />
     </View>
