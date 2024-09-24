@@ -119,6 +119,28 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
   const handleSearch = () => {
 // it will handle once API integrate
   }
+
+  const personalDetailsParams = {
+    nameVal,
+    nameError,
+    handleOnChange,
+    surNameVal,
+    surNameError,
+    age,
+    setAge,
+    setDOB,
+    date,
+    month,
+    year,
+    isChecked,
+    setIsChecked,
+    nicknameError,
+    aboutYourSelf,
+    tellUsAboutYourSelf,
+    bio,
+    studentEmailError,
+    nicknameVal,
+  }
   return (
     <View>
       <ScrollView style={styles.marginBottom90}>
@@ -146,26 +168,7 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
           />
           <View style={styles.marginTop24} />
 
-          {tabName === Labels.myAccount.personalInfo ?<PersonalDetails
-           nameVal={nameVal}
-           nameError={nameError}
-           handleOnChange={handleOnChange}
-           surNameVal={surNameVal}
-           surNameError={surNameError}
-           age={age}
-           setAge={setAge}
-           setDOB={setDOB}
-           date={date}
-           month={month}
-           year={year}
-           isChecked={isChecked}
-           setIsChecked={setIsChecked}
-           nicknameError={nicknameError}
-           aboutYourSelf={aboutYourSelf}
-           tellUsAboutYourSelf={tellUsAboutYourSelf}
-           bio={bio}
-           studentEmailError={studentEmailError}
-           nicknameVal={nicknameVal}
+          {tabName === Labels.myAccount.personalInfo ?<PersonalDetails personalDetailsParams={personalDetailsParams}
           />:<PlayerProfile handleSearch={handleSearch} location={location} selectedLocation={selectedLocation}/>}
           </View>
       </ScrollView>

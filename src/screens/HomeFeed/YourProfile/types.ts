@@ -14,6 +14,9 @@ export interface ValidationProps {
   updateUserDetails: () => void;
 }
 export interface PersonalDetailsProps {
+  personalDetailsParams: PersonalDetailsParams;
+}
+export interface PersonalDetailsParams {
   nameVal: string;
   nameError: string;
   handleOnChange: (label: string, val: string) => void;
@@ -38,4 +41,13 @@ export interface PersonalDetailsProps {
   handleSearch: (val: string) => void;
   location?: string;
   selectedLocation: (location: string) => void;
+}
+
+export interface InputProps {
+  value: string;
+  onChangeText: (val: string) => void;
+  placeholder: string;
+  label: string;
+  error: string;
+  hasLink?: boolean;
 }

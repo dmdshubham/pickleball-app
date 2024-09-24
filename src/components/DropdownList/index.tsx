@@ -5,7 +5,7 @@ import { styles } from './styles';
 import { FlatList } from 'react-native-gesture-handler';
 import Text from '@components/Text';
 import { ArrowDown, ArrowUp } from '@assets/images';
-import { Percentages } from '@constants/common';
+import RenderItemList from './RenderItemList';
 
 const DropdownList = ({
   dataList,
@@ -53,13 +53,8 @@ const DropdownList = ({
         <FlatList
           data={dataList}
           style={styles.dropdownList}
-          renderItem={({ item, index }) => {
-            return (
-              <TouchableOpacity onPress={() => handleSelect(item)}>
-                <Text content={item} style={styles.dropdownItem} />
-              </TouchableOpacity>
-            );
-          }}
+          keyExtractor={({ item, index }) => index + item}
+          renderItem={({ item }) => RenderItemList({ item, handleSelect })}
         />
       ) : null}
     </View>

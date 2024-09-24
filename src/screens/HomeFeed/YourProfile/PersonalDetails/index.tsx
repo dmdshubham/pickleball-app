@@ -1,7 +1,6 @@
 import { openPGAppHandle } from '@apis/Utils/utils';
 import DropdownList from '@components/DropdownList';
 import Text from '@components/Text';
-import Input from '@components/TextInput';
 import { Color, genderList, YourHandle } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import { Links } from '@constants/links';
@@ -9,38 +8,43 @@ import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import globalStyles from '@styles/globalStyles';
 import { View } from 'react-native';
 import { PersonalDetailsProps } from '../types';
+import NameInput from './InputName';
+import SurNameInput from './InputSurName';
+import NickNameInput from './InputNickName';
+import AboutYourSelfInput from './InputAboutYourSelf';
 
-const PersonalDetails = ({
-  nameVal,
-  nameError,
-  handleOnChange,
-  surNameVal,
-  surNameError,
-  age,
-  setAge,
-  setDOB,
-  date,
-  month,
-  year,
-  isChecked,
-  setIsChecked,
-  nicknameError,
-  aboutYourSelf,
-  tellUsAboutYourSelf,
-  bio,
-  studentEmailError,
-  nicknameVal,
-}: PersonalDetailsProps) => {
+const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
+  const {
+    nameVal,
+    nameError,
+    handleOnChange,
+    surNameVal,
+    surNameError,
+    age,
+    setAge,
+    setDOB,
+    date,
+    month,
+    year,
+    isChecked,
+    setIsChecked,
+    nicknameError,
+    aboutYourSelf,
+    tellUsAboutYourSelf,
+    bio,
+    studentEmailError,
+    nicknameVal,
+  } = personalDetailsParams;
   return (
     <View>
-      <Input
+      <NameInput
         value={nameVal}
         onChangeText={value => handleOnChange(Labels.onboarding.Name, value)}
         placeholder={Placeholders.ENTER_FIRST_NAME}
         label={Labels.onboarding.Name}
         error={nameError}
       />
-      <Input
+      <SurNameInput
         value={surNameVal}
         onChangeText={value => handleOnChange(Labels.onboarding.Surname, value)}
         placeholder={Placeholders.ENTER_LAST_NAME}
@@ -65,7 +69,7 @@ const PersonalDetails = ({
         setIsChecked={setIsChecked}
       />
       <View style={globalStyles.marginBottom40} />
-      <Input
+      <NickNameInput
         value={nicknameVal}
         subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
         onChangeText={value =>
@@ -88,7 +92,7 @@ const PersonalDetails = ({
         ]}
       />
       <View style={globalStyles.marginBottom16} />
-      <Input
+      <AboutYourSelfInput
         value={aboutYourSelf}
         onChangeText={value => handleOnChange(aboutYourSelf, value)}
         placeholder={tellUsAboutYourSelf}
