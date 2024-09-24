@@ -20,6 +20,8 @@ export const styles = StyleSheet.create({
   topTabItemStyle: {
     marginRight: Spacing.large3,
     marginTop: Spacing.medium4,
+    height: Spacing.xxLarge1,
+    justifyContent: Alignment.center,
   },
   selectedPurpleBg: {
     backgroundColor: Color.iris,
