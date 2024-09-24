@@ -382,7 +382,8 @@ export const Labels = {
   calendarFeed:{
     Calendar : 'Calendar',
     ViewMonth: 'View month',
-    ViewWeek: 'View week'
+    ViewWeek: 'View week',
+    Players:'players'
   },
   gameInvite: {
     SearchName: 'Search name',

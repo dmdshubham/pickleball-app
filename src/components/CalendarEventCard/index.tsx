@@ -10,8 +10,10 @@ import {
   SinglesBatCircle,
   DrillsIcon,
 } from '@assets/images';
+import { GameInfoType } from '@enums/ENUM';
 import { styles } from './styles';
 import { EventCardProps } from '../../types/common';
+import { Labels } from '@constants/labels';
 
 const CalendarEventCard = ({
   onPressShare,
@@ -29,7 +31,8 @@ const CalendarEventCard = ({
     Singles: styles.singlesBackground,
     Drills: styles.drillsBackground,
   };
-  const titleColor = eventType === 'Doubles' ? Color.white : Color.black;
+  const titleColor =
+    eventType === GameInfoType.DOUBLES ? Color.white : Color.black;
   const EventIcon: any = {
     Practice: <PracticeNet height={24} width={24} />,
     Doubles: <DoublesBatCircle />,
@@ -81,7 +84,7 @@ const CalendarEventCard = ({
                 ' ' +
                 `${participants}/4` +
                 ' ' +
-                'players'
+                Labels.calendarFeed.Players
               }
               fontSize={FontSizes.fontSmall2}
               fontFamily={Fonts.sfProMedium}

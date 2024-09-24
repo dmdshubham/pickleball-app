@@ -14,6 +14,7 @@ import { isAndroid } from '@constants/platform';
 import { FlatList } from 'react-native-gesture-handler';
 import { Labels } from '@constants/labels';
 import CalendarEventCard from '../../../components/CalendarEventCard';
+import { GameEventProps } from '../../../types/common';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -30,6 +31,34 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     );
     setShowEvents(!showEvents);
   }, [showEvents]);
+
+  const renderItem = ({
+    item,
+    index,
+  }: {
+    item: GameEventProps;
+    index: number;
+  }) => {
+    return (
+      <CalendarEventCard
+        eventLocation={item?.location}
+        eventTime={item?.game_format?.game_time}
+        eventType={item?.game_format?.game_format}
+        onPressShare={() => {}}
+        status={
+          item?.is_private
+            ? Labels.homeFeed.PrivateGame
+            : Labels.homeFeed.Public
+        }
+        gameLevel={item?.game_format?.game_level}
+        participants={3}
+        style={[
+          styles.eventCardStyle,
+          dateEvents?.length - 1 === index && styles.bottomSpacing,
+        ]}
+      />
+    );
+  };
 
   return (
     <>
@@ -55,14 +84,14 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
               </View>
             ) : null}
           </View>
-          {dateEvents?.length >= 1 && (
+          {dateEvents?.length >= 1 ? (
             <View style={styles.buttonContainer}>
               <ChevronDown strokeWidth={2} />
             </View>
-          )}
+          ) : null}
         </View>
       </TouchableOpacity>
-      {showEvents && (
+      {showEvents ? (
         <View style={styles.expandedContainer}>
           <FlatList
             contentContainerStyle={styles.cardListContainer}
@@ -71,28 +100,10 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
             data={dateEvents}
             keyExtractor={(_, index) => index.toString()}
             extraData={dateEvents}
-            renderItem={({ item, index }) => (
-              <CalendarEventCard
-                eventLocation={item?.location}
-                eventTime={item?.game_format?.game_time}
-                eventType={item?.game_format.game_format}
-                onPressShare={() => {}}
-                status={
-                  item?.is_private
-                    ? Labels.homeFeed.PrivateGame
-                    : Labels.homeFeed.Public
-                }
-                gameLevel={item?.game_format?.game_level}
-                participants={3}
-                style={[
-                  styles.eventCardStyle,
-                  dateEvents?.length - 1 === index && styles.bottomSpacing,
-                ]}
-              />
-            )}
+            renderItem={renderItem}
           />
         </View>
-      )}
+      ) : null}
     </>
   );
 };

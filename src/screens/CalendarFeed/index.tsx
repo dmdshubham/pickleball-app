@@ -87,9 +87,7 @@ const CalendarFeed = () => {
     );
   };
 
-  const itemSeparator = () => {
-    return <View style={styles.separatorLine} />;
-  };
+  const itemSeparator = () => <View style={styles.separatorLine} />;
 
   const displayWeekRange = (): string => {
     const startOfWeek = moment(currentDate).startOf(CalendarGameType.WEEK);
