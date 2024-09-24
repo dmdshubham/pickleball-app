@@ -355,6 +355,8 @@ export const Labels = {
     playPreference: 'Play preference',
     skillLevel: 'Skill level',
     homeAddress: 'Home Address',
+    emailAddress: 'Email Address',
+    changePhone: 'Change phone',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
@@ -375,7 +377,7 @@ export const Labels = {
     Business_Hrs: 'Business hours',
     Amenities: 'Amenities',
     Contact: 'Contact',
-    Getting_There: 'Getting there'
+    Getting_There: 'Getting there',
   },
   gameInvite: {
     SearchName: 'Search name',
