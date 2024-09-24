@@ -52,7 +52,7 @@ const rootReducer = combineReducers({
   emailVerification: emailVerificationSlice,
   getAdvertise: getAdvertiseSlice,
   getZones: zonesSlice,
-  calendarGame: calendarGameSlice,
+  calenderGameEvents: calendarGameSlice,
 });
 
 export default rootReducer;
