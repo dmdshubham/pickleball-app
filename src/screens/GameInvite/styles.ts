@@ -3,6 +3,7 @@ import {
     Color,
     Dimension,
     FlexDirection,
+    Height,
     Percentages,
     Position,
     Spacing,
@@ -11,7 +12,7 @@ import {
   
   export const styles = StyleSheet.create({
     container: {
-      backgroundColor: Color.greyDark,
+      backgroundColor: Color.chineseBlack,
       paddingHorizontal: Spacing.large3,
       flex: Dimension.xxxxSmall2,
     },
@@ -44,9 +45,12 @@ import {
       paddingTop: Spacing.small4,
       flexDirection: FlexDirection.row,
       justifyContent: Alignment.space_between,
-      backgroundColor: Color.greyDark,
+      backgroundColor: Color.chineseBlack,
       width: Percentages.hundred,
       alignSelf: Alignment.center,
+    },
+    footerView: {
+      height: Height.height50
     },
   });
   
