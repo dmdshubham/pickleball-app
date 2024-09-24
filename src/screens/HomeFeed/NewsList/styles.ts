@@ -11,7 +11,6 @@ import {
 export const styles = StyleSheet.create({
   listContainer: {
     marginTop: Spacing.medium1,
-    paddingBottom: Height.height250,
   },
   adImg: {
     alignSelf: Alignment.center,
@@ -22,5 +21,8 @@ export const styles = StyleSheet.create({
   },
   adMargin: {
     marginBottom: Spacing.medium4,
-  }
+  },
+  bottomHight: {
+    height: Height.height300
+  },
 });

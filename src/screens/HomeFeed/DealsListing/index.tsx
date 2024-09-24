@@ -37,15 +37,13 @@ const DealsListing = ({deals}) => {
   };
 
   return (
-    <View style={styles.listContainer}>
-      <FlatList
-        data={listData}
-        extraData={listData} 
-        contentContainerStyle={styles.flatlistStyle}
-        renderItem={renderListItem}
-        keyExtractor={(item, index) => index.toString()}
-      />
-    </View>
+    <FlatList
+      data={listData}
+      extraData={listData} 
+      contentContainerStyle={styles.flatlistStyle}
+      renderItem={renderListItem}
+      keyExtractor={(item, index) => index.toString()}
+    />
   );
 };
 export default DealsListing;

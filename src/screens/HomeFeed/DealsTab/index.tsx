@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { styles } from './styles';
 import DealsListing from '../DealsListing';
 import FilterTags from '../FilterTags';
@@ -13,7 +13,7 @@ const DealsTab = () => {
     fetchHomeFeedDeals()
   }, [])
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       {loading ?
         <ActivityIndicatorComponent
           size="large"
@@ -25,7 +25,8 @@ const DealsTab = () => {
         <DealsListing deals={dealsData?.location?.data ?? []} />
       </>
       }
-    </View>
+      <View style={styles.bottomHight} />
+    </ScrollView>
   );
 };
 export default DealsTab;
