@@ -60,7 +60,7 @@ const CourtsInfo = () => {
         <View style={styles.courtContainer}>
           {CourtInfo?.courts_availabilities?.length > 0 ? (
             <Text
-              content={`${getCourtAvailabilityMessage(CourtInfo)} • ${distance} km`}
+              content={`${getCourtAvailabilityMessage(CourtInfo)} • ${distance} ${Labels.gameScreen.kiloMeter}`}
               links={[
                 {
                   text: Labels.common.Open,
