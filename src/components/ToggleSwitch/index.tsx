@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
-import { Switch } from "react-native";
-import { Color } from "@constants/common";
+import { TouchableOpacity, View } from "react-native";
+import { Alignment, Color } from "@constants/common";
 import { ToggleSwitchProps } from "./types";
+import { BlackToggle } from "@assets/images";
+import { styles } from "./styles";
 
 const ToggleSwitch = ({onChangeToggle} : ToggleSwitchProps) => {
   const [isEnabled, setIsEnabled] = useState(false);
@@ -12,13 +14,15 @@ const ToggleSwitch = ({onChangeToggle} : ToggleSwitchProps) => {
   }, [isEnabled])
 
   return (
-    <Switch
-        trackColor={{false: Color.lightGrey, true: Color.arcticLime}}
-        thumbColor={Color.chineseBlack}
-        ios_backgroundColor={Color.arcticLime}
-        onValueChange={toggleSwitch}
-        value={isEnabled}
-      />
+    <TouchableOpacity 
+      onPress={toggleSwitch} 
+      style={[styles.toggleView,
+      {backgroundColor: isEnabled ? Color.arcticLime : Color.lightGrey}]}
+    >
+      <View style={{alignItems: isEnabled ? Alignment.flex_end : Alignment.flex_start}}>
+        <BlackToggle />
+      </View>
+    </TouchableOpacity>
   )
 }
 

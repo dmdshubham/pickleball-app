@@ -308,6 +308,104 @@ export const ProfileImages = [
   'https://example.com/profile4.jpg', // Max 3 will be displayed
 ];
 
+export const DummyUserImage = 'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg'
+
+export const GameMemberList = [
+  {
+    userId: 1,
+    ratings: "2.0",
+    profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+    userName: "Abhishek Agrawal",
+  },
+  {
+    userId: 2,
+    ratings: "3.0",
+    profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+    userName: "Sagar Chavan",
+  },{
+    userId: 3,
+    ratings: "2.5",
+    profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+    userName: "Lovepreet",
+  }
+]
+
+export const InviteFriendsList = [
+  {
+    userDetails: {
+      userId: 1,
+      ratings: "2.0",
+      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+      userName: "Abhishek Agrawal",
+    },
+    isSelected: true,
+    isAlreadySelected: false,
+  },
+  {
+    userDetails: {
+      userId: 2,
+      ratings: "3.0",
+      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+      userName: "Sagar Chavan",
+    },
+    isSelected: false,
+    isAlreadySelected: false,
+  },
+  {
+    userDetails: {
+      userId: 3,
+      ratings: "2.5",
+      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+      userName: "Lovepreet",
+    },
+    isSelected: true,
+    isAlreadySelected: true,
+  },
+  {
+    userDetails: {
+      userId: 4,
+      ratings: "5",
+      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+      userName: "Abhi",
+    },
+    isSelected: true,
+    isAlreadySelected: true,
+  },
+ 
+]
+
+export const InviteGroupList = [
+  {
+    groupName: 'Ace Bouncers',
+    groupId: '1'
+  },
+  {
+    groupName: 'Group 2',
+    groupId: '2'
+  },
+  {
+    groupName: 'Group 3',
+    groupId: '3'
+  },
+  {
+    groupName: 'Group 4',
+    groupId: '4'
+  },
+  {
+    groupName: 'Group 5',
+    groupId: '5'
+  },
+  {
+    groupName: 'Group 6',
+    groupId: '6'
+  },
+  {
+    groupName: 'Group 3',
+    groupId: '7'
+  }
+]
+
+export const GameInviteLink = 'https://pbgo.app/alsfdnsldnflksdn';
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',

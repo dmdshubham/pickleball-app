@@ -8,6 +8,7 @@ import {  CalendarImg, MapBottomImg, HomeBottomImg, Map, MessageImg, PlusBottom 
 import { Color } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import { ChatScreensStack } from './ChatScreensStack';
+import ExploreFeedNavigator from './ExploreFeedNavigator';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => (
@@ -28,7 +29,7 @@ const TabNavigator = () => (
       tabBarLabel: '',
     }}></Tab.Screen>
 
-    <Tab.Screen name={GAME_FEED} component={ExploreFeed} options={{
+    <Tab.Screen name={GAME_FEED} component={ExploreFeedNavigator} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.dotViewStyle}>
           <MapBottomImg style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]} />

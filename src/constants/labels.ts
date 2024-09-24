@@ -38,6 +38,9 @@ export const Buttons = {
   VIEW_COURT: 'View court',
   GO_TO_LOGIN: 'Go to login ',
   JOIN: 'Join ',
+  INVITE_FRIENDS: 'Invite friends',
+  INVITE: 'Invite',
+  UNLIMITED: 'Unlimited',
 };
 
 export const Placeholders = {
@@ -224,6 +227,10 @@ export const Labels = {
     Player: 'Player',
     Going: 'Going',
     Invited: 'Invited',
+    maxPlayers: 'Max Players',
+    maxPlayersDesc: "Choose unlimited for any number of players or select a specific number.",
+    requireDuprAccount: "Require connected DUPR account",
+    allPlayersDuprGame: "Require all players agree to submit results to DUPR prior to game start"
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -372,6 +379,14 @@ export const Labels = {
     Contact: 'Contact',
     Getting_There: 'Getting there',
   },
+  gameInvite: {
+    SearchName: 'Search name',
+    SearchContact: 'Search my contacts',
+    Friends: 'Friends',
+    InviteLink: 'Invite link',
+    Groups: 'Groups',
+    Invite: 'Invite'
+  }
 };
 
 export const ApiKeys = {

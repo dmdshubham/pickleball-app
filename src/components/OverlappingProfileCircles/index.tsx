@@ -2,8 +2,12 @@ import React from 'react';
 import { View, Image } from 'react-native';
 import { styles } from './styles';
 import { OverlappingProfileCirclesProps } from './type';
+import { Dimension } from '@constants/common';
 
-const OverlappingProfileCircles: React.FC<OverlappingProfileCirclesProps> = ({ images, imageDimension = 32 }) => {
+const OverlappingProfileCircles = ({ 
+  images, 
+  imageDimension = Dimension.xSmall3 
+} : OverlappingProfileCirclesProps) => {
   const displayImages = images.slice(0, 3);
   const hidePercent = 80;
   const calculateViewWidth=()=>{

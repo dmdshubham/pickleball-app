@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, Dimension, FlexDirection, Alignment, } from '@constants/common';
+import { Spacing, Color, Dimension, FlexDirection, Alignment, Percentages, } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -18,5 +18,6 @@ export const styles = StyleSheet.create({
   },
   flatlistStyle: {
     gap: Spacing.medium4,
+    height: Percentages.hundred,
   },
 });

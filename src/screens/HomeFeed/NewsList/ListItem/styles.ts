@@ -7,6 +7,8 @@ import {
   FlexDirection,
   windowWidth,
   Alignment,
+  Fonts,
+  FontSizes,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -30,6 +32,11 @@ export const styles = StyleSheet.create({
     padding: Spacing.large1,
     fontWeight: FontWeight.medium,
     justifyContent: Alignment.center
+  },
+  newsTitle: {
+    fontFamily: Fonts.workSansMedium, 
+    fontSize: FontSizes.fontMedium3, 
+    color: Color.white
   },
   dateTimeContainer: {
       flexDirection: FlexDirection.row,

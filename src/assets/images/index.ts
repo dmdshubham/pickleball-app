@@ -62,6 +62,11 @@ import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
 import FilterImg from './filter';
+import RadioSelected from './radioSelected';
+import RadioAlreadySeleted from './radioAlreadySeleted';
+import RadioUnseleted from './radioUnselected';
+import LinkIcon from './linkIcon';
+import ShareIcon from './share';
 import CheckMarkLime from './checkMarkLime';
 import WebSite from './webSite';
 import Phone from './phone';
@@ -129,6 +134,11 @@ export {
   DoublesBat,
   PracticeNet,
   FilterImg,
+  RadioSelected,
+  RadioUnseleted,
+  RadioAlreadySeleted,
+  LinkIcon,
+  ShareIcon,
   CheckMarkLime,
   WebSite,
   Phone,

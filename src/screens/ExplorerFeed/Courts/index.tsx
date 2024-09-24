@@ -104,6 +104,7 @@ const Courts = ({searchText}: CourtsProps) => {
               filteredData={filteredData}
               handleToggleFavourite={handleToggleFavourite}
               favCourtIds={favCourtIds}
+              onPressCall={true}
             />
           </View>
         ) : (

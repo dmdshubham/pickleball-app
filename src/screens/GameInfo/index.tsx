@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -10,7 +10,6 @@ import {
   Fonts,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
-import { SinglesNewsDummyList } from '../../data/DummyDataList';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
 import GameCardDetails from '@components/GameCard/GameCardDetails';
 import Text from '@components/Text';
@@ -19,20 +18,30 @@ import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { goBack, navigate } from '@utils/navUtils';
+import { GameMemberList } from '../../data/DummyDataList';
+import * as screens from '../../constants/screens';
 
-const GameInfo = () => {
+const GameInfo = ({route}) => {
   const navigation = useNavigation<NavigationProp>();
-
-  const gameDetails = SinglesNewsDummyList[1]
-  const goingCount = 3
+  const [isJoined, setIsJoined] = useState(false)
+  const [goingMemberList, setGoingMemberList] = useState(GameMemberList)
+  const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList)
+  const { gameDetails } = route?.params
   const plusButtonClick = () => {}
   const onBackPress = () => {
-    navigation.goBack();
+    goBack()
   }
-  const onJoinPress = () => {}
-  const renderProfiles = () => {
+  const onJoinPress = () => {
+    // Join Game logic
+    setIsJoined(true)
+  }
+  const inviteFriends = () => {
+    navigate(screens.GAME_INVITE)
+  }
+  const renderProfiles = ({item, index}) => {
     return(
-      <ProfileRatingCard ratings={"3.5"} userName='Abhishek Agrawal' />
+      <ProfileRatingCard userDetails={item} />
     )
   }
   return (
@@ -52,20 +61,20 @@ const GameInfo = () => {
         </View>
         <View style={styles.flexRow}>
           <WhiteCheck />
-          <Text content={`${Labels.gameScreen.Going} (${goingCount})`} style={styles.playerCount}/>
+          <Text content={`${Labels.gameScreen.Going} (${goingMemberList.length})`} style={styles.playerCount}/>
         </View>
         <FlatList 
-          data={[1,2,3]}
+          data={goingMemberList}
           scrollEnabled={false}
           renderItem={renderProfiles}
           contentContainerStyle={styles.playerList}
         />
         <View style={styles.flexRow}>
           <WhiteClock />
-          <Text content={`${Labels.gameScreen.Invited} (${goingCount})`} style={styles.playerCount}/>
+          <Text content={`${Labels.gameScreen.Invited} (${invitedMemberList.length})`} style={styles.playerCount}/>
         </View>
         <FlatList 
-          data={[1,2]}
+          data={invitedMemberList}
           scrollEnabled={false}
           renderItem={renderProfiles}
           contentContainerStyle={styles.playerList}
@@ -73,21 +82,30 @@ const GameInfo = () => {
       </View>
       <View style={styles.buttonContainer}>
         <Button
-        width={Percentages.percent45}
-        title={Buttons.BACK}
-        role={ButtonRole.transparentContainerYellow}
-        color={Color.white}
-        onPress={(onBackPress)}
-      />
-      <Button
-        width={Percentages.percent45}
-        color={Color.chineseBlack}
-        title={Buttons.JOIN}
-        role={ButtonRole.primary}
-        onPress={onJoinPress}
-      />
-    </View>
+          width={Percentages.percent45}
+          title={Buttons.BACK}
+          role={ButtonRole.transparentContainerYellow}
+          color={Color.white}
+          onPress={(onBackPress)}
+        />
+        {isJoined ? 
+        <Button
+          width={Percentages.percent45}
+          color={Color.chineseBlack}
+          title={Buttons.INVITE_FRIENDS}
+          role={ButtonRole.primary}
+          onPress={inviteFriends}
+        /> : 
+        <Button
+          width={Percentages.percent45}
+          color={Color.chineseBlack}
+          title={Buttons.JOIN}
+          role={ButtonRole.primary}
+          onPress={onJoinPress}
+        />
+      }
       
+    </View>   
     </View>
   );
 };
