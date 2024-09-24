@@ -92,6 +92,12 @@ export enum FilterType {
   GAME_INVITE_TYPE = 'GameInviteType',
   COURTS_TYPE = 'CourtsType'
 }
+export enum CalendarGameType {
+  MONTHS = 'months',
+  MONTH = 'month',
+  WEEK = 'week',
+  WEEKS = 'weeks',
+}
 
 export enum NewGame {
   GAME_TYPE = "GameType",

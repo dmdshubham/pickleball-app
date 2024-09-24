@@ -5,7 +5,6 @@ import {
   Height,
   Percentages,
   Spacing,
-  windowWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({

@@ -62,6 +62,13 @@ import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
 import FilterImg from './filter';
+import ArrowCircleLeft from './arrowCircleLeft';
+import ArrowCircleRight from './arrowCircleRight';
+import ChevronDown from './chevronDown';
+import EventShareIcon from './EventShare';
+import SinglesBatCircle from './singlesCircle';
+import DoublesBatCircle from './doublesCircle';
+import DrillsIcon from './drillsIcon';
 import RadioSelected from './radioSelected';
 import RadioAlreadySeleted from './radioAlreadySeleted';
 import RadioUnseleted from './radioUnselected';
@@ -134,6 +141,13 @@ export {
   DoublesBat,
   PracticeNet,
   FilterImg,
+  ArrowCircleLeft,
+  ArrowCircleRight,
+  ChevronDown,
+  EventShareIcon,
+  DoublesBatCircle,
+  SinglesBatCircle,
+  DrillsIcon,
   RadioSelected,
   RadioUnseleted,
   RadioAlreadySeleted,
