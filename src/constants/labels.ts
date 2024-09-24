@@ -41,6 +41,8 @@ export const Buttons = {
   INVITE_FRIENDS: 'Invite friends',
   INVITE: 'Invite',
   UNLIMITED: 'Unlimited',
+  INVITE_GROUPS: 'Invite Groups',
+  VIEW_GAME: 'View Game',
 };
 
 export const Placeholders = {
@@ -245,6 +247,8 @@ export const Labels = {
     Game_requests: 'Game requests',
     Want_to_view_games: 'Want to view games near you?',
     Private: 'Private . ',
+    PrivateGame: 'Private',
+    Public: 'Public',
     View: 'View',
     Join: 'Join',
     Open_play: 'Open play',
@@ -386,6 +390,12 @@ export const Labels = {
     Contact: 'Contact',
     Getting_There: 'Getting there',
   },
+  calendarFeed: {
+    Calendar: 'Calendar',
+    ViewMonth: 'View month',
+    ViewWeek: 'View week',
+    Players: 'players',
+  },
   gameInvite: {
     SearchName: 'Search name',
     SearchContact: 'Search my contacts',
@@ -393,6 +403,7 @@ export const Labels = {
     InviteLink: 'Invite link',
     Groups: 'Groups',
     Invite: 'Invite',
+    InviteSent: 'Your invites\nhave been sent!',
   },
 };
 

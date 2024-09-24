@@ -1,14 +1,12 @@
 import { StyleSheet } from 'react-native';
 import {
+  Height,
   Spacing,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
-  listContainer: {
-    marginTop: Spacing.medium1,
-  },
   flatlistStyle: {
-    gap: Spacing.large2,  
-    paddingBottom: Spacing.spacing550,
+    marginTop: Spacing.medium1,
+    gap: Spacing.large2,
   },
 });

@@ -400,10 +400,12 @@ export const InviteGroupList = [
     groupId: '6'
   },
   {
-    groupName: 'Group 3',
+    groupName: 'Group 7',
     groupId: '7'
   }
 ]
+
+export const InvitedMembers = ['Abhishek', 'Lovepreet']
 
 export const GameInviteLink = 'https://pbgo.app/alsfdnsldnflksdn';
 export const CourtInfo = {

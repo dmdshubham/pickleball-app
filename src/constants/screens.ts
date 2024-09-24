@@ -50,3 +50,4 @@ export const COURT_INFO = 'CourtsInfo';
 export const EXPLORE_FEED = 'ExploreFeed';
 export const COURTS = 'Courts';
 export const CREATE_NEW_GAME = 'CreateNewGame';
+export const GAME_INVITE_SUCCESS = 'GameInviteSuccess';

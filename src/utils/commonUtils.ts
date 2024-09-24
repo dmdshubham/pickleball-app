@@ -1,11 +1,11 @@
 import { Days, LocationDeltas } from '@enums/ENUM';
 import Geolocation from '@react-native-community/geolocation';
-import moment from 'moment';
+import moment, { Moment } from 'moment';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
-import { AlertBoxProps, Court } from '../types/common';
+import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { isEmailValid } from './authUtils';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
@@ -239,3 +239,40 @@ export const getAssetsFullUrl = (assetId?: string) => {
   return ''; // default image/video url
 };
 
+export const getMonthDays = (date: Moment): Moment[] => {
+  const startOfMonth = moment(date).startOf('month');
+  const endOfMonth = moment(date).endOf('month');
+  const days = [];
+  for (
+    let day = moment(startOfMonth);
+    day?.isSameOrBefore(endOfMonth);
+    day?.add(1, 'days')
+  ) {
+    days.push(moment(day));
+  }
+  return days;
+};
+
+export const getDaysInWeek = (date: Moment): Moment[] => {
+  const startOfWeek = moment(date).startOf('week');
+  const daysInWeek = [];
+  for (let i = 0; i < 7; i++) {
+    daysInWeek.push(moment(startOfWeek).add(i, 'days'));
+  }
+
+  return daysInWeek;
+};
+
+export const pushCalendarEventsToDates = (
+  dateArray: Moment[],
+  eventData: CalendarDateEvents,
+) => {
+  return dateArray.map((dateTime: any) => {
+    const formattedDate = moment(dateTime).format('YYYY-MM-DD');
+    const events = eventData[formattedDate] || [];
+    return {
+      date: dateTime,
+      events: events,
+    };
+  });
+};
