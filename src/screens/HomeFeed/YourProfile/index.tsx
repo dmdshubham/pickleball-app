@@ -3,7 +3,7 @@ import { Buttons, Labels, Placeholders } from '@constants/labels';
 import { styles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect, useState } from 'react';
-import { ButtonRole, Color } from '@constants/common';
+import { ButtonRole, Color, Steps } from '@constants/common';
 import { YourProfileProps } from './types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
@@ -74,6 +74,7 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
       handle: nicknameVal,
       dob: dob,
       student_email: studentEmailVal,
+      profile_step: Steps.Step3,
     };
     updateUserDetailAPI(params);
     handleSave();

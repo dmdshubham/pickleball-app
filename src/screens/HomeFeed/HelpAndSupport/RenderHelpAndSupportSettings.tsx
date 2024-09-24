@@ -1,17 +1,8 @@
-import { RightArrow } from '@assets/images';
 import Text from '@components/Text';
 import { TouchableOpacity, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
-import { Color, Spacing } from '@constants/common';
 import { styles } from './styles';
-
-interface RenderHelpSupportSettingsProps {
-  item: itemProps;
-}
-interface itemProps {
-  icon: any;
-  itemName: string;
-}
+import { RenderHelpSupportSettingsProps } from '@types/common';
 
 const RenderHelpAndSupportSettings = ({
   item,

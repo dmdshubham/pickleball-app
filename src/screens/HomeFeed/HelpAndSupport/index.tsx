@@ -1,6 +1,5 @@
 import Header from '@components/Header';
-import { View } from 'react-native';
-import { FlatList } from 'react-native-gesture-handler';
+import { View, FlatList } from 'react-native';
 import { Phone, WebSite } from '@assets/images';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -9,19 +8,14 @@ import { PhoneNo } from '@constants/common';
 import RenderHelpAndSupportSettings from './RenderHelpAndSupportSettings';
 import { Labels, Placeholders } from '@constants/labels';
 import { styles } from './styles';
-import NickNameInput from '../YourProfile/PersonalDetails/InputNickName';
 import SupportInput from './InputSupport';
 import { useState } from 'react';
+import { HelpAndSupportProps } from '@types/common';
 
 export const HelpAndSupportList = [
   { icon: <WebSite />, itemName: Links.Pickleball_Go_Url },
   { icon: <Phone />, itemName: PhoneNo },
 ];
-
-interface HelpAndSupportProps {
-  title: string;
-  handleGoBack: () => void;
-}
 
 const HelpAndSupport = ({ title, handleGoBack }: HelpAndSupportProps) => {
   const [supportVal, setSupportVal] = useState('');

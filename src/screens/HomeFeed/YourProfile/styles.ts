@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
   marginTop24: { marginTop: Spacing.large3 },
   saveStyle: {
     position: Position.absolute,
-    bottom: windowHeight / 30,
+    bottom: isiOS ? windowHeight / 4.5 : windowHeight / 30,
     width: Percentages.percent90,
     alignSelf: Alignment.center,
   },
