@@ -15,6 +15,7 @@ import ProfileGameInfo from '@screens/ProfileGameInfo';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import WebViewScreen from '@screens/Webview';
 import GameInfo from '@screens/GameInfo';
+import GameInvite from '@screens/GameInvite';
 
 const AppStack = createStackNavigator();
 
@@ -61,6 +62,7 @@ const AppNavigator = () => {
       />
       <AppStack.Screen name={screens.WEBVIEW} component={WebViewScreen} />
       <AppStack.Screen name={screens.GAME_INFO} component={GameInfo} />
+      <AppStack.Screen name={screens.GAME_INVITE} component={GameInvite} />
     </AppStack.Navigator>
   );
 };

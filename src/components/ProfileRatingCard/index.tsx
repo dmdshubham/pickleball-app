@@ -2,26 +2,59 @@ import React from 'react';
 import { Image, View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { SavedGameProps } from './types';
+import { FriendListProps } from './types';
+import { DummyUserImage } from '../../data/DummyDataList';
+import { TouchableOpacity } from 'react-native-gesture-handler';
+import { RadioAlreadySeleted, RadioSelected, RadioUnseleted } from '@assets/images';
+import { Color } from '@constants/common';
 
-// TODO: NEED TO replace image URL and ratings text with API data
-const ProfileRatingCard = ({ ratings, profileImage, userName }: SavedGameProps) => {
+const ProfileRatingCard = ({ 
+  userDetails,
+  showSelector=false, 
+  isAlreadySelected=false, 
+  isSelected=false, 
+  onSelect 
+}: FriendListProps) => {
+  const { ratings, profileImage, userName, userId } = userDetails;
+
+  const getSelectionIcon = () => {
+    if(isAlreadySelected){
+      return <RadioAlreadySeleted />
+    }
+    else if(isSelected){
+      return <RadioSelected />
+    }
+    else{
+      return <RadioUnseleted />  
+    }
+  }
+  
   return (
     <View style={styles.container}>
-      <View style={[styles.circle]}>
-        <Image
-          source={{
-            uri: profileImage ? profileImage : 'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-          }}
-          style={styles.image}
-        />
+      <View style={styles.container}>
+        <View style={[styles.circle]}>
+          <Image
+            source={{
+              uri: profileImage ? profileImage : DummyUserImage,
+            }}
+            style={styles.image}
+          />
           <View style={styles.ratingContainer}>
             <Text content={ratings} style={styles.ratingText} />
           </View>
+        </View>
+        {userName && 
+          <Text 
+            content={userName}
+            color={isAlreadySelected ? Color.aquaMarine1 : Color.white}
+            style={styles.userName} 
+          />
+        }
       </View>
-      {userName && 
-        <Text content={userName} style={styles.userName} />
-      }
+      {showSelector && <TouchableOpacity 
+        disabled={isAlreadySelected}
+        onPress={onSelect}
+      >{getSelectionIcon()}</TouchableOpacity>  }
     </View>
   );
 };

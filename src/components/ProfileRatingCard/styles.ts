@@ -18,6 +18,7 @@ import {
     container: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
+      justifyContent: Alignment.space_between
     },
     circle: {
       width: Dimension.xSmall2,
@@ -53,7 +54,6 @@ import {
       marginLeft: Spacing.xLarge4,
       fontSize: FontSizes.fontMedium5,
       fontFamily: Fonts.workSansMedium,
-      color: Color.white,
     },
   });
   

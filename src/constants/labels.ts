@@ -38,6 +38,8 @@ export const Buttons = {
   VIEW_COURT: 'View court',
   GO_TO_LOGIN: 'Go to login ',
   JOIN: 'Join ',
+  INVITE_FRIENDS: 'Invite friends',
+  INVITE: 'Invite',
 };
 
 export const Placeholders = {
@@ -370,6 +372,14 @@ export const Labels = {
     Contact: 'Contact',
     Getting_There: 'Getting there'
   },
+  gameInvite: {
+    SearchName: 'Search name',
+    SearchContact: 'Search my contacts',
+    Friends: 'Friends',
+    InviteLink: 'Invite link',
+    Groups: 'Groups',
+    Invite: 'Invite'
+  }
 };
 
 export const ApiKeys = {
