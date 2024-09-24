@@ -49,7 +49,8 @@ const AddBirthday = ({
       </View>
 
       {age !== null ? (
-        <View style={[styles.ageContainer, !isChecked ? { width: 120 } : null]}>
+        <View
+          style={[styles.ageContainer, !isChecked ? styles.width120 : null]}>
           <Text
             style={styles.ageNote}
             content={

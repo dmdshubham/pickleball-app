@@ -147,4 +147,5 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
+  width120: { width: 120 },
 });
