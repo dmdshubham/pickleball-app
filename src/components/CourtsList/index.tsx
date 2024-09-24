@@ -22,7 +22,7 @@ const CourtsList = ({
       keyExtractor={item => item.court_id.toString()}
       renderItem={({ item }) => (
         <TouchableOpacity
-          onPress={onPressCall ? () => navigate(COURT_INFO, { courtId: item.court_id }) : undefined}
+          onPress={onPressCall ? () => navigate(COURT_INFO, { courtId: item.court_id }) : null}
         >
           <ListItem
             item={item}
