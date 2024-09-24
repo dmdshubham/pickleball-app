@@ -17,13 +17,11 @@ import { PlusBlack } from '@assets/images';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { goBack, navigate } from '@utils/navUtils';
 import { GameMemberList } from '../../data/DummyDataList';
 import * as screens from '../../constants/screens';
 
 const GameInfo = ({route}) => {
-  const navigation = useNavigation<NavigationProp>();
   const [isJoined, setIsJoined] = useState(false)
   const [goingMemberList, setGoingMemberList] = useState(GameMemberList)
   const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList)

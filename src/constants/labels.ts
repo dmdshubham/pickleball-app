@@ -41,6 +41,8 @@ export const Buttons = {
   INVITE_FRIENDS: 'Invite friends',
   INVITE: 'Invite',
   UNLIMITED: 'Unlimited',
+  INVITE_GROUPS: 'Invite Groups',
+  VIEW_GAME: 'View Game',
 };
 
 export const Placeholders = {
@@ -393,7 +395,8 @@ export const Labels = {
     Friends: 'Friends',
     InviteLink: 'Invite link',
     Groups: 'Groups',
-    Invite: 'Invite'
+    Invite: 'Invite',
+    InviteSent: 'Your invites\nhave been sent!'
   }
 };
 

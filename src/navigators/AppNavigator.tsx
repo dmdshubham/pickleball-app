@@ -17,6 +17,7 @@ import WebViewScreen from '@screens/Webview';
 import GameInfo from '@screens/GameInfo';
 import GameInvite from '@screens/GameInvite';
 import CreateNewGame from '@screens/CreateGame/CreateNewGame';
+import GameInviteSuccess from '@screens/GameInviteSuccess';
 
 const AppStack = createStackNavigator();
 
@@ -65,6 +66,7 @@ const AppNavigator = () => {
       <AppStack.Screen name={screens.GAME_INFO} component={GameInfo} />
       <AppStack.Screen name={screens.GAME_INVITE} component={GameInvite} />
       <AppStack.Screen name={screens.CREATE_NEW_GAME} component={CreateNewGame} />
+      <AppStack.Screen name={screens.GAME_INVITE_SUCCESS} component={GameInviteSuccess} />
     </AppStack.Navigator>
   );
 };
