@@ -54,7 +54,6 @@ import {
       marginLeft: Spacing.xLarge4,
       fontSize: FontSizes.fontMedium5,
       fontFamily: Fonts.workSansMedium,
-      color: Color.white,
     },
   });
   

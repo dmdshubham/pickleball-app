@@ -20,6 +20,7 @@ import WhiteClock from '@assets/images/WhiteClock';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { goBack, navigate } from '@utils/navUtils';
 import { GameMemberList } from '../../data/DummyDataList';
+import * as screens from '../../constants/screens';
 
 const GameInfo = ({route}) => {
   const navigation = useNavigation<NavigationProp>();
@@ -36,6 +37,7 @@ const GameInfo = ({route}) => {
     setIsJoined(true)
   }
   const inviteFriends = () => {
+    navigate(screens.GAME_INVITE)
   }
   const renderProfiles = ({item, index}) => {
     return(
@@ -80,13 +82,13 @@ const GameInfo = ({route}) => {
       </View>
       <View style={styles.buttonContainer}>
         <Button
-        width={Percentages.percent45}
-        title={Buttons.BACK}
-        role={ButtonRole.transparentContainerYellow}
-        color={Color.white}
-        onPress={(onBackPress)}
-      />
-      {isJoined ? 
+          width={Percentages.percent45}
+          title={Buttons.BACK}
+          role={ButtonRole.transparentContainerYellow}
+          color={Color.white}
+          onPress={(onBackPress)}
+        />
+        {isJoined ? 
         <Button
           width={Percentages.percent45}
           color={Color.chineseBlack}
@@ -94,17 +96,16 @@ const GameInfo = ({route}) => {
           role={ButtonRole.primary}
           onPress={inviteFriends}
         /> : 
-      <Button
-        width={Percentages.percent45}
-        color={Color.chineseBlack}
-        title={Buttons.JOIN}
-        role={ButtonRole.primary}
-        onPress={onJoinPress}
-      />
+        <Button
+          width={Percentages.percent45}
+          color={Color.chineseBlack}
+          title={Buttons.JOIN}
+          role={ButtonRole.primary}
+          onPress={onJoinPress}
+        />
       }
       
-    </View>
-      
+    </View>   
     </View>
   );
 };

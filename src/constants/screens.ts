@@ -45,3 +45,4 @@ export const APP = 'App';
 export const GUEST = 'Guest';
 export const WEBVIEW = 'WebView';
 export const GAME_INFO = 'GameInfo';
+export const GAME_INVITE = 'GameInvite';

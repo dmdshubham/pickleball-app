@@ -5,7 +5,7 @@ export interface UserDetailsProps {
   userName?: string;
 }
 
-export interface SavedGameProps {
+export interface FriendListProps {
   userDetails: UserDetailsProps;
   showSelector?: boolean;
   isSelected?: boolean;

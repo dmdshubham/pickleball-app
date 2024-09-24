@@ -1,0 +1,51 @@
+import {
+    Alignment,
+    Color,
+    Dimension,
+    FlexDirection,
+    Percentages,
+    Position,
+    Spacing,
+  } from '@constants/common';
+  import { StyleSheet } from 'react-native';
+  
+  export const styles = StyleSheet.create({
+    container: {
+      backgroundColor: Color.greyDark,
+      paddingHorizontal: Spacing.large3,
+    },
+    tabContainer: {
+      alignItems: Alignment.center
+    },
+    inviteHeader: {
+      marginTop: Spacing.medium4,
+      marginBottom: Spacing.small4,
+    },
+    friendsContainer: {
+      marginTop: Spacing.large3,
+      flex: Dimension.xxxxSmall2
+    },
+    searchHeader: {
+      marginTop: Spacing.large3,
+      marginBottom: Spacing.small4,
+    },
+    playerList: {
+      gap: Spacing.medium4,
+      marginBottom: Spacing.medium4,
+    },
+    listTitle: {
+      marginVertical: Spacing.medium4
+    },
+    buttonContainer: {
+      position: Position.absolute,
+      bottom: Spacing.xxSmall,
+      paddingBottom: Spacing.small4,
+      paddingTop: Spacing.small4,
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      backgroundColor: Color.greyDark,
+      width: Percentages.hundred,
+      alignSelf: Alignment.center,
+    },
+  });
+  

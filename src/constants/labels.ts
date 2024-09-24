@@ -39,6 +39,7 @@ export const Buttons = {
   GO_TO_LOGIN: 'Go to login ',
   JOIN: 'Join ',
   INVITE_FRIENDS: 'Invite friends',
+  INVITE: 'Invite',
 };
 
 export const Placeholders = {
@@ -359,6 +360,14 @@ export const Labels = {
     Filters: 'Filters',
     ClearFilters: 'Clear filters',
   },
+  gameInvite: {
+    SearchName: 'Search name',
+    SearchContact: 'Search my contacts',
+    Friends: 'Friends',
+    InviteLink: 'Invite link',
+    Groups: 'Groups',
+    Invite: 'Invite'
+  }
 };
 
 export const ApiKeys = {

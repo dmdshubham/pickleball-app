@@ -65,7 +65,8 @@ import FilterImg from './filter';
 import RadioSelected from './radioSelected';
 import RadioAlreadySeleted from './radioAlreadySeleted';
 import RadioUnseleted from './radioUnselected';
-
+import LinkIcon from './linkIcon';
+import ShareIcon from './share';
 export {
   ProfileEdit,
   Camera,
@@ -132,6 +133,8 @@ export {
   RadioSelected,
   RadioUnseleted,
   RadioAlreadySeleted,
+  LinkIcon,
+  ShareIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

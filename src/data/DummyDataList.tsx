@@ -274,3 +274,49 @@ export const GameMemberList = [
     userName: "Lovepreet",
   }
 ]
+
+export const InviteFriendsList = [
+  {
+    userDetails: {
+      userId: 1,
+      ratings: "2.0",
+      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+      userName: "Abhishek Agrawal",
+    },
+    isSelected: true,
+    isAlreadySelected: false,
+  },
+  {
+    userDetails: {
+      userId: 2,
+      ratings: "3.0",
+      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+      userName: "Sagar Chavan",
+    },
+    isSelected: false,
+    isAlreadySelected: false,
+  },
+  {
+    userDetails: {
+      userId: 3,
+      ratings: "2.5",
+      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+      userName: "Lovepreet",
+    },
+    isSelected: true,
+    isAlreadySelected: true,
+  },
+  {
+    userDetails: {
+      userId: 4,
+      ratings: "5",
+      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
+      userName: "Abhi",
+    },
+    isSelected: true,
+    isAlreadySelected: true,
+  },
+ 
+]
+
+export const GameInviteLink = 'https://pbgo.app/alsfdnsldnflksdn';
