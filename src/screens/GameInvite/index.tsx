@@ -14,6 +14,7 @@ import Text from '@components/Text';
 import { goBack } from '@utils/navUtils';
 import TabHeader from '@components/TabHeader';
 import FriendsGameInvite from './FriendsGameInvite';
+import GroupGameInvite from './GroupGameInvite';
 
 const GameInvite = ({ }) => {
   const [tabName, setTab] = useState(Labels.gameInvite.Friends);
@@ -27,34 +28,35 @@ const GameInvite = ({ }) => {
       case Labels.gameInvite.Friends:
         return <FriendsGameInvite />;
       case Labels.gameInvite.Groups:
-        return <FriendsGameInvite />;
+        return <GroupGameInvite />;
       default:
         break;
     }
   };
 
-  const onBackPress = () => {
+  const onCancelPress = () => {
     goBack()
   }
 
-  const inviteFriends = () => {
+  const inviteFriendsOrGroup = () => {
+    // game invite API hit
   }
 
-  const renderFooter = () => (
+  const renderButtons = () => (
     <View style={styles.buttonContainer}>
       <Button
         width={Percentages.percent45}
-        title={Buttons.BACK}
+        title={Buttons.CANCEL}
         role={ButtonRole.transparentContainerYellow}
         color={Color.white}
-        onPress={(onBackPress)}
+        onPress={(onCancelPress)}
       />
       <Button
         width={Percentages.percent45}
         color={Color.chineseBlack}
         title={Buttons.INVITE}
         role={ButtonRole.primary}
-        onPress={inviteFriends}
+        onPress={inviteFriendsOrGroup}
       />
     </View>
   )
@@ -76,8 +78,9 @@ const GameInvite = ({ }) => {
           />
         </View>
         {renderTabContent()}
+        <View style={styles.footerView} />
       </ScrollView>
-    {renderFooter()}
+    {renderButtons()}
     </View>
   );
 };

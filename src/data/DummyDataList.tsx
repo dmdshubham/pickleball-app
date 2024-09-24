@@ -374,6 +374,37 @@ export const InviteFriendsList = [
  
 ]
 
+export const InviteGroupList = [
+  {
+    groupName: 'Ace Bouncers',
+    groupId: '1'
+  },
+  {
+    groupName: 'Group 2',
+    groupId: '2'
+  },
+  {
+    groupName: 'Group 3',
+    groupId: '3'
+  },
+  {
+    groupName: 'Group 4',
+    groupId: '4'
+  },
+  {
+    groupName: 'Group 5',
+    groupId: '5'
+  },
+  {
+    groupName: 'Group 6',
+    groupId: '6'
+  },
+  {
+    groupName: 'Group 3',
+    groupId: '7'
+  }
+]
+
 export const GameInviteLink = 'https://pbgo.app/alsfdnsldnflksdn';
 export const CourtInfo = {
   location_id: 12057,
