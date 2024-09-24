@@ -7,7 +7,7 @@ interface CourtsListProps {
   filteredData: Array<{ court_id: string }>;
   handleToggleFavourite: (id: string) => void;
   favCourtIds: Array<string>;
-  onPressCall: boolean;
+  onPressCall?: boolean;
 }
 
 const CourtsList = ({ 
