@@ -87,8 +87,14 @@ export enum AuthStatus {
 }
 
 export enum FilterType {
-    SKILL_LEVELS = 'SkillLevels',
-    GAME_FORMAT = 'GameFormat',
-    GAME_INVITE_TYPE = 'GameInviteType',
-    COURTS_TYPE = 'CourtsType'
+  SKILL_LEVELS = 'SkillLevels',
+  GAME_FORMAT = 'GameFormat',
+  GAME_INVITE_TYPE = 'GameInviteType',
+  COURTS_TYPE = 'CourtsType'
+}
+export enum CalendarGameType {
+  MONTHS = 'months',
+  MONTH = 'month',
+  WEEK = 'week',
+  WEEKS = 'weeks',
 }

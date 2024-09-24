@@ -1,3 +1,5 @@
+import { ViewProps } from 'react-native';
+
 interface CourtAvailability {
   ID: number;
   location_id: number;
@@ -63,7 +65,7 @@ export interface CustomMapProps {
   showBottomSheet?: boolean;
   marker?: object;
   favCourtIds?: Array<string>;
-  isFullScreenMap: boolean
+  isFullScreenMap: boolean;
 }
 
 export interface DropDownListProps {
@@ -92,4 +94,43 @@ export interface AvailabilityProps {
 export interface AlertBoxProps {
   title: string;
   message: string;
+}
+
+export interface GameEventProps {
+  id: number;
+  uuid: string;
+  is_private: boolean;
+  location: string;
+  start_date: string;
+  players_type_id: number;
+  game_format_id: number;
+  players_type: {
+    id: number;
+    player_type: string;
+  };
+  game_format: {
+    id: number;
+    game_format: string;
+    game_level: string;
+    game_time: string;
+  };
+  location_id: number;
+}
+export interface CalendarDateEvents {
+  [key: string]: GameEventProps[];
+}
+export interface EventCardProps {
+  onPressShare: () => void;
+  eventType: string;
+  eventTime: string;
+  eventLocation: string;
+  participants: number;
+  status: string;
+  gameLevel: string;
+  style?: ViewProps['style'];
+}
+
+export interface CalendarEventsItemProps {
+  date: string;
+  events: GameEventProps[];
 }

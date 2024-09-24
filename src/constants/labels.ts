@@ -228,6 +228,8 @@ export const Labels = {
     Game_requests: 'Game requests',
     Want_to_view_games: 'Want to view games near you?',
     Private: 'Private . ',
+    PrivateGame: 'Private',
+    Public: 'Public',
     View: 'View',
     Join: 'Join',
     Open_play: 'Open play',
@@ -342,6 +344,11 @@ export const Labels = {
     Filters: 'Filters',
     ClearFilters: 'Clear filters'
   },
+  calendarFeed:{
+    Calendar : 'Calendar',
+    ViewMonth: 'View month',
+    ViewWeek: 'View week'
+  }
 };
 
 export const ApiKeys = {

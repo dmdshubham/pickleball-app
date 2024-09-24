@@ -62,6 +62,13 @@ import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
 import FilterImg from './filter';
+import ArrowCircleLeft from './arrowCircleLeft';
+import ArrowCircleRight from './arrowCircleRight';
+import ChevronDown from './chevronDown';
+import EventShareIcon from './EventShare';
+import SinglesBatCircle from './singlesCircle';
+import DoublesBatCircle from './doublesCircle';
+import DrillsIcon from './drillsIcon';
 
 export {
   ProfileEdit,
@@ -126,6 +133,13 @@ export {
   DoublesBat,
   PracticeNet,
   FilterImg,
+  ArrowCircleLeft,
+  ArrowCircleRight,
+  ChevronDown,
+  EventShareIcon,
+  DoublesBatCircle,
+  SinglesBatCircle,
+  DrillsIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');
