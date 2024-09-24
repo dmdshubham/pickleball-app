@@ -17,7 +17,7 @@ import { Buttons, Labels } from '@constants/labels';
 import { useState } from 'react';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { courtItems, CourtInfo } from '../../../../data/DummyDataList';
-import { getCourtAvailabilityMessage } from '@utils/commonUtils';
+import { calculateDistance, getCourtAvailabilityMessage } from '@utils/commonUtils';
 import { Color, Fonts, FontSizes, MapRadius } from '@constants/common';
 import CustomMap from '@components/CustomMap';
 import { LocationDeltas } from '@enums/ENUM';
@@ -34,10 +34,21 @@ const CourtsInfo = () => {
     latitudeDelta: LocationDeltas.LATITUDE_DELTA,
     longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
   });
+  const [distance, setDistance] = useState<string | null>(null);
+
   const [isAvailibilityVisible, setIsAvailibilityVisible] =
     useState<boolean>(false);
 
   const navigation = useNavigation<NavigationProp>();
+
+  setDistance(
+    calculateDistance(
+      location?.latitude,
+      location?.longitude,
+      CourtInfo?.latitude,
+      CourtInfo?.longitude,
+    ),
+  );
 
   return (
     <SafeAreaView style={styles.mainContainer}>
@@ -52,7 +63,7 @@ const CourtsInfo = () => {
         <View style={styles.courtContainer}>
           {CourtInfo?.courts_availabilities?.length > 0 ? (
             <Text
-              content={`${getCourtAvailabilityMessage(CourtInfo)} • 34 km`}
+              content={`${getCourtAvailabilityMessage(CourtInfo)} • ${distance}`}
               links={[
                 {
                   text: Labels.common.Open,
@@ -113,18 +124,18 @@ const CourtsInfo = () => {
               fontFamily={Fonts.workSansMedium}
             />
             <TouchableOpacity
-              style={{ marginLeft: 8 }}
+              style={styles.marginLeft8}
               onPress={() => setIsAvailibilityVisible(!isAvailibilityVisible)}>
               {isAvailibilityVisible ? <ArrowUp /> : <ArrowDown />}
             </TouchableOpacity>
           </View>
-          {isAvailibilityVisible && (
+          {isAvailibilityVisible ? (
             <>
               {CourtInfo.courts_availabilities.map((item, index) => (
                 <CourtAvailabilities key={index} item={item} />
               ))}
             </>
-          )}
+          ) : null}
           <Text
             content={Labels.exploreCourtScreen.Amenities}
             style={[styles.h3, styles.courtItemContainer]}

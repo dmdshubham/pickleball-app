@@ -93,4 +93,7 @@ export const styles = StyleSheet.create({
   marginBottom8: {
     marginBottom: Spacing.small4,
   },
+  marginLeft8: {
+    marginLeft: 8
+  }
 });
