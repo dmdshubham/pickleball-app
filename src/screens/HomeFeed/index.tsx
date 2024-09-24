@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import TabHeader from '@components/TabHeader';
 import { Labels } from '@constants/labels';
 import NearbyTab from './NearbyTab';

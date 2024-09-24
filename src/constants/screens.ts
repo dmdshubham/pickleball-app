@@ -45,3 +45,6 @@ export const APP = 'App';
 export const GUEST = 'Guest';
 export const WEBVIEW = 'WebView';
 export const GAME_INFO = 'GameInfo';
+export const COURT_INFO = 'CourtsInfo';
+export const EXPLORE_FEED = 'ExploreFeed';
+export const COURTS = 'Courts';

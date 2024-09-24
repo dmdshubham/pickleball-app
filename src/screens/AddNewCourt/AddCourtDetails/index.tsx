@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, View, ScrollView, FlatList } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { styles } from './styles';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -52,7 +51,7 @@ const AddCourtDetails = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView style={styles.scrollStyle}>
         {locationView()}
         <UploadCourtImage />
@@ -60,7 +59,7 @@ const AddCourtDetails = () => {
         {renderCourtAmenities(Labels.addCourt.About_This_Court, aboutCourtList)}
         {renderCourtAmenities(Labels.addCourt.Amenities, amenitiesList)}
       </ScrollView>
-    </SafeAreaView>
+    </View>
   );
 };
 export default AddCourtDetails;

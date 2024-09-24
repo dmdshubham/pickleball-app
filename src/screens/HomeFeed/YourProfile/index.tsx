@@ -1,5 +1,5 @@
-import { Buttons, Labels } from '@constants/labels';
-import { SafeAreaView, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import { Buttons, Labels, Placeholders } from '@constants/labels';
 import { styles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect, useState } from 'react';
@@ -144,7 +144,6 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
   return (
     <View>
       <ScrollView style={styles.marginBottom90}>
-        <SafeAreaView />
         <Header title={yourProfile} goBack={handleBack} />
         <View style={styles.container}>
           <AddProfilePic

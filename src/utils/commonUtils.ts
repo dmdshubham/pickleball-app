@@ -13,6 +13,16 @@ import { Alert } from 'react-native';
 import { Color, GameType } from '@constants/common';
 import Config from 'react-native-config';
 
+export const dayAbbreviations = {
+  monday: 'Mon',
+  tuesday: 'Tue',
+  wednesday: 'Wed',
+  thursday: 'Thu',
+  friday: 'Fri',
+  saturday: 'Sat',
+  sunday: 'Sun',
+};
+
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
   if (password.length > 5) {
@@ -105,13 +115,13 @@ export const getCourtAvailabilityMessage = (court: Court) => {
   return '';
 };
 
-const getCurrentDay = () => {
+export const getCurrentDay = () => {
   return new Date()
     .toLocaleDateString(LANGUAGE_CODE.EN_US, { weekday: DATE_FORMATS.LONG })
     .toLowerCase();
 };
 
-const formatTime = (timeString: string) => {
+export const formatTime = (timeString: string) => {
   const [hours, minutes] = timeString.split(':');
   const date = new Date();
   date.setHours(hours, minutes);
@@ -228,3 +238,4 @@ export const getAssetsFullUrl = (assetId?: string) => {
   }
   return ''; // default image/video url
 };
+
