@@ -65,6 +65,7 @@ export enum Color {
   dimBlue = '#3b5fae',
   rgbaBlack = 'rgba(0,0,0,0.3)',
   transparentGrey = 'rgba(103, 101, 109, 0.7)',
+  Aero = '#81E1FF',
 }
 
 export enum BorderRadius {
@@ -139,6 +140,7 @@ export enum Spacing {
   xxxLarge5 = 56,
   xxxxLarge2 = 60,
   xxxxLarge3 = 80,
+  spacing150 = 150,
   spacing550 = 550,
 }
 
@@ -176,6 +178,8 @@ export enum Dimension {
   xxxLarge4 = 92,
   xxxxLarge1 = 96,
   xxxxLarge2 = 100,
+  dimension125 = 125,
+  dimension295 = 295,
 }
 
 export enum IconSize {
@@ -231,6 +235,9 @@ export enum DateFormat {
   yyyy_mm_dd = 'yyyy-mm-dd',
   YYYY_MM_DD = 'YYYY-MM-DD',
   dd_mm_yyyy = 'dd-mm-yyyy',
+  ddd_d_MMM = 'ddd, D MMM',
+  MMMM = 'MMMM',
+  MMM_D = 'MMM D',
 }
 
 export enum Alignment {
@@ -404,6 +411,7 @@ export enum SliceNames {
   emailVerify = 'emailVerify',
   advertise = 'advertise',
   zone = 'zone',
+  calendarGame = 'calendarGame',
 }
 
 export enum GameType {
