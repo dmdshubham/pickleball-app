@@ -7,10 +7,9 @@ import NearbyGridView from '../NearbyGridView';
 const NearbyTab = () => {
   return (
     <ScrollView style={styles.container}>
-      <View style={styles.innerView}>
         <NearbyGridView />
         <NearbyHorizontalList />
-      </View>
+        <View style={styles.bottomContainer} />
     </ScrollView>
   );
 };
