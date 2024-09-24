@@ -71,6 +71,7 @@ export interface CustomMapProps {
 export interface DropDownListProps {
   dataList: Array<object>;
   firstItem: string;
+  fromEditProfile?: boolean;
 }
 export interface ItemProps {
   item: ItemDataProps;
@@ -94,6 +95,14 @@ export interface AvailabilityProps {
 export interface AlertBoxProps {
   title: string;
   message: string;
+  cancel?: boolean;
+  onOkClick?: () => void;
+}
+
+export interface WebPageComponentProps {
+  title: string;
+  goBack: () => void;
+  url: string;
 }
 
 export interface GameEventProps {

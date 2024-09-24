@@ -30,7 +30,7 @@ const GameListPopup = ({ handleClose, selectedLocation }: gameListPopupProps) =>
             keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}
-            renderItem={({ item } : GameCardProps) => <GameCard item={item} />} />
+            renderItem={({ item } : GameCardProps) => <GameCard item={item} closePopup={handleClose} />} />
         </View>
       </View>
     </ModalView>

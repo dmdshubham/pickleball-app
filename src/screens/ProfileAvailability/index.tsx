@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView, Alert } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import OnboardingFooter from '../../components/Footer/Onboarding';
 import { Buttons, Labels } from '../../constants/labels';
 import { styles } from './styles';
@@ -125,7 +124,6 @@ const ProfileAvailability = ({
         color={Color.white}
         visible={loading}
       />
-      <SafeAreaView />
       {!fromAddAvailability ? (
         <ProgressView step={Steps.Step8} totalSteps={Steps.Step8} />
       ) : null}

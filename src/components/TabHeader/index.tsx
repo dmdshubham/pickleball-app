@@ -76,14 +76,12 @@ const TabHeader = ({
   };
 
   return (
-    <View>
       <FlatList
         data={tabHeaders}
         horizontal={!isDualButtonLayout}
         numColumns={isDualButtonLayout ? 2 : 0}
         renderItem={({ item, index }) => renderTabItems(item, index)}
       />
-    </View>
   );
 };
 export default TabHeader;

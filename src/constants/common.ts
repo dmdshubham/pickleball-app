@@ -89,6 +89,7 @@ export enum BorderRadius {
 
 export enum BorderWidth {
   extraSmall = 0,
+  extraSmall1 = 1.5,
   small1 = 1,
   small2 = 4,
   small3 = 6,
@@ -302,6 +303,7 @@ export enum Height {
   height220 = 220,
   height56 = 56,
   height150 = 150,
+  height250 = 250,
 }
 
 export const windowHeight = Dimensions.get('window').height;
@@ -335,6 +337,7 @@ export enum Percentages {
   percent25 = '25%',
   percent30 = '30%',
   percent15 = '15%',
+  percent60 = '60%',
   percent65 = '65%',
   percent70 = '70%',
   percent80 = '80%',
@@ -452,3 +455,15 @@ export const SkillLevelRange = [
 ];
 
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
+
+export const MapRadius = 10000;
+
+export const GenderList = ['Male', 'Female', 'Other'];
+export const distanse = [
+  'with in 10 miles',
+  'with in 20 miles',
+  'with in 30 miles',
+];
+export const PlayerType = ['Women only', 'Men only', 'Men and women'];
+export const PlayPreference = ['Single', 'Both'];
+export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];

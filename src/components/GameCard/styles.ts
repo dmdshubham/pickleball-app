@@ -22,6 +22,7 @@ export const styles = StyleSheet.create({
     paddingVertical: Spacing.medium3,
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
   },
   gameTypeView: {
     flexDirection: FlexDirection.row,
@@ -50,6 +51,9 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
+  },
+  rightMargin: {
+    marginRight: Spacing.medium4,
   },
   pinkHeartView: {
     flexDirection: FlexDirection.row,

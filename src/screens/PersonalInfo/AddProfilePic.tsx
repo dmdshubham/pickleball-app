@@ -8,6 +8,7 @@ import { ResizeMode, Color } from '@constants/common';
 import { useProfilePic } from '@redux/hooks/useProfilePic';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { profilePicUtil } from '@utils/commonUtils';
+import globalStyles from '@styles/globalStyles';
 
 const AddProfilePic = (props: AddProfilePicProps) => {
   const [imageLoading, setImageLoading] = useState(false);
@@ -44,7 +45,10 @@ const AddProfilePic = (props: AddProfilePicProps) => {
         color={Color.white}
         visible={imageLoading || loading}
       />
-      <View style={styles.marginTop48}>
+      <View
+        style={
+          isFromYourProfile ? globalStyles.marginTop24 : styles.marginTop48
+        }>
         <View style={[styles.profileView, profileViewStyle]}>
           {profilePic ? (
             <Image

@@ -1,4 +1,4 @@
-import { View, ImageBackground, FlatList, SafeAreaView } from 'react-native';
+import { View, ImageBackground, FlatList } from 'react-native';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
@@ -26,7 +26,7 @@ const AddCourtSuccess = () => {
   );
 
   return (
-    <SafeAreaView style={styles.mainContainer}>
+    <View style={styles.mainContainer}>
       <View style={styles.container}>
         <ImageBackground
           source={require('../../../assets/images/bgSavedGames.png')} // should be from prev pages or API
@@ -73,7 +73,7 @@ const AddCourtSuccess = () => {
           </LinearGradient>
         </ImageBackground>
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 

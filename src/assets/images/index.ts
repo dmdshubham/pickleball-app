@@ -69,6 +69,14 @@ import EventShareIcon from './EventShare';
 import SinglesBatCircle from './singlesCircle';
 import DoublesBatCircle from './doublesCircle';
 import DrillsIcon from './drillsIcon';
+import RadioSelected from './radioSelected';
+import RadioAlreadySeleted from './radioAlreadySeleted';
+import RadioUnseleted from './radioUnselected';
+import LinkIcon from './linkIcon';
+import ShareIcon from './share';
+import CheckMarkLime from './checkMarkLime';
+import WebSite from './webSite';
+import Phone from './phone';
 
 export {
   ProfileEdit,
@@ -139,7 +147,15 @@ export {
   EventShareIcon,
   DoublesBatCircle,
   SinglesBatCircle,
-  DrillsIcon
+  DrillsIcon,
+  RadioSelected,
+  RadioUnseleted,
+  RadioAlreadySeleted,
+  LinkIcon,
+  ShareIcon,
+  CheckMarkLime,
+  WebSite,
+  Phone,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

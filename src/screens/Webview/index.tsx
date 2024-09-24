@@ -1,5 +1,5 @@
 import React from 'react';
-import { SafeAreaView, StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { styles } from './styles';
 import Header from '@components/Header';
@@ -9,7 +9,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const WebViewScreen = ({ route }) => {
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <Header goBack={() => goBack()} />
       <WebView
         source={{ uri: route?.params?.url }}
@@ -22,7 +22,7 @@ const WebViewScreen = ({ route }) => {
           />
         )}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 

@@ -1,4 +1,14 @@
-import { Alignment, Color, FlexDirection, Fonts, FontSizes, Percentages, Position, Spacing, Thickness } from '@constants/common';
+import {
+  Alignment,
+  Color,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Percentages,
+  Position,
+  Spacing,
+  Thickness,
+} from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -15,11 +25,13 @@ export const styles = StyleSheet.create({
     borderBottomWidth: Thickness.small1,
     borderColor: Color.dimGray,
     borderRadius: Spacing.small2,
+    zIndex: 0,
   },
   selectedText: {
     fontSize: FontSizes.fontLarge2,
     color: Color.white,
-    fontFamily: Fonts.workSansMedium
+    fontFamily: Fonts.workSansMedium,
+    zIndex: 0,
   },
   dropdownList: {
     position: Position.absolute,
@@ -36,6 +48,7 @@ export const styles = StyleSheet.create({
     padding: Spacing.medium1,
     borderBottomWidth: Thickness.small1,
     borderBottomColor: Color.dimGray,
-    backgroundColor: Color.black
+    backgroundColor: Color.black,
   },
+  editProfileStyle: { width: Percentages.hundred, marginTop: 0 },
 });

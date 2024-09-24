@@ -10,6 +10,7 @@ export const useLocation = () => {
   const [long, setLong] = useState(null);
   const [city, setCity] = useState('');
   const [county, setCounty] = useState('');
+  const [zipCode, setZipCode] = useState('');
 
   useEffect(() => {
     const fetchLocation = async () => {
@@ -32,8 +33,11 @@ export const useLocation = () => {
           const state = addressComponents.find(component =>
             component.types.includes('administrative_area_level_1'),
           )?.long_name;
+          const postalCode = addressComponents.find(component => component.types.includes('postal_code'));
+          const zipCode = postalCode ? postalCode.long_name : null;
           setCity(city || '');
           setCounty(state || '');
+          setZipCode(zipCode);
         }
       } catch (error) {
         console.error('Error fetching location:', error);
@@ -42,5 +46,5 @@ export const useLocation = () => {
     fetchLocation();
   }, []);
 
-  return { location, lat, long, city, county };
+  return { location, lat, long, city, county, zipCode};
 };

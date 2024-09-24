@@ -8,6 +8,7 @@ import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
+  CREATE_NEW_GAME,
   DUPR_SUCCESS,
   FINAL_RATINGS,
   LOGIN_WELCOME,
@@ -42,21 +43,25 @@ import SignUpModal from '@components/SignUpModal';
 import { getUserRole, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import { Links } from '@constants/links';
+import WebPageComponent from '@screens/home/components/WebPageComponent';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const HomeFeed = () => {
   const navigation = useNavigation<NavigationProp>();
-  const [tabName, setTab] = useState(Labels.homeFeed.Nearby);
+  const [tabName, setTab] = useState(Labels.homeFeed.News);
   const [showMyAccount, setShowMyAccount] = useState(false);
   const [showYourProfile, setShowYourProfile] = useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
-  
+  const [privacyPolicyUrl, setPrivacyPolicyUrl] = useState('');
+  const [termAndConditionUrl, setTermAndConditionUrl] = useState('');
+
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
-  
+
   const { getUserDetailAPI } = useGetUserDetails();
-    const role = useUserRole();
+  const role = useUserRole();
 
   const {
     yourProfile,
@@ -65,7 +70,9 @@ const HomeFeed = () => {
     yourAvailability,
     logout,
     changePassword,
-    login
+    login,
+    privacyPolicy,
+    termAndConditions,
   } = Labels.myAccount;
 
   useEffect(() => {
@@ -78,10 +85,9 @@ const HomeFeed = () => {
   };
 
   const navigateToMyAccount = () => {
-    if(!userData) {
-      setShowGuestModal(true)
-    }else{ 
-
+    if (!userData) {
+      setShowGuestModal(true);
+    } else {
       setShowMyAccount(true);
     }
   };
@@ -91,29 +97,39 @@ const HomeFeed = () => {
   };
 
   const handleItemClick = async (label: string) => {
-    switch(label) {
+    switch (label) {
+      case termAndConditions:
+        //Pickleball_Url will be replaced with Term and Condition url once we'll got it.
+        setPrivacyPolicyUrl('');
+        setTermAndConditionUrl(Links.Pickleball_Url);
+        break;
+      case privacyPolicy:
+        //Pickleball_Url will be replaced with Privacy policy url once we'll got it.
+        setPrivacyPolicyUrl(Links.Pickleball_Url);
+        setTermAndConditionUrl('');
+        break;
       case changePassword:
         navigate(SIGNUP_PASSWORD, { email: userData?.email, changePassword: true });
         break;
-      case login: 
-      removeToken();
-      dispatch(removeUserToken());
-      dispatch(unAuthUser());
-      dispatch(removeAuthData());
-      dispatch(clearUserState());
-      persistor.purge();
-      break;
-      case logout: 
-      removeToken();
-      dispatch(removeUserToken());
-      dispatch(unAuthUser());
-      dispatch(removeAuthData());
-      dispatch(clearUserState());
-      persistor.purge();
-      break;
-      case yourProfile: 
-      setShowYourProfile(true)
-      break;
+      case login:
+        removeToken();
+        dispatch(removeUserToken());
+        dispatch(unAuthUser());
+        dispatch(removeAuthData());
+        dispatch(clearUserState());
+        persistor.purge();
+        break;
+      case logout:
+        removeToken();
+        dispatch(removeUserToken());
+        dispatch(unAuthUser());
+        dispatch(removeAuthData());
+        dispatch(clearUserState());
+        persistor.purge();
+        break;
+      case yourProfile:
+        setShowYourProfile(true)
+        break;
       case yourPickleballRating:
         if (
           userRatings &&
@@ -126,13 +142,13 @@ const HomeFeed = () => {
         } else {
           navigate(PROFILE_RATING_NAVIGATION);
         }
-      
-      break;
+
+        break;
       case yourCourts:
         navigate(PROFILE_SET_LOCATION);
         break;
       case yourAvailability:
-        navigate(PROFILE_AVAILABILITY, {fromMyAccount: true});
+        navigate(PROFILE_AVAILABILITY, { fromMyAccount: true });
     }
   };
 
@@ -143,28 +159,28 @@ const HomeFeed = () => {
 
   const handleStepNavigation = () => {
     const step = userData?.profile_step
-    switch(true) {
-      case step === 0: 
-      navigate(PERSONAL_INFO);
-      break;
-      case step === Steps.Step1: 
-      navigate(PERSONAL_INFO, {params: Steps.Step2});
-      break;
-      case step === Steps.Step2: 
-      navigate(PERSONAL_INFO, {params: Steps.Step3});
-      break;
-      case step === Steps.Step3: 
-      navigate(PROFILE_GAME_INFO);
-      break;
-      case step === Steps.Step4: 
-      navigate(PROFILE_RATING_NAVIGATION);
-      break;
-      case step === Steps.Step5: 
-      navigate(PROFILE_SET_LOCATION);
-      break;
-      case step === Steps.Step6: 
-      navigate(PROFILE_AVAILABILITY);
-      break;
+    switch (true) {
+      case step === 0:
+        navigate(PERSONAL_INFO);
+        break;
+      case step === Steps.Step1:
+        navigate(PERSONAL_INFO, { params: Steps.Step2 });
+        break;
+      case step === Steps.Step2:
+        navigate(PERSONAL_INFO, { params: Steps.Step3 });
+        break;
+      case step === Steps.Step3:
+        navigate(PROFILE_GAME_INFO);
+        break;
+      case step === Steps.Step4:
+        navigate(PROFILE_RATING_NAVIGATION);
+        break;
+      case step === Steps.Step5:
+        navigate(PROFILE_SET_LOCATION);
+        break;
+      case step === Steps.Step6:
+        navigate(PROFILE_AVAILABILITY);
+        break;
       default:
 
     }
@@ -177,50 +193,57 @@ const HomeFeed = () => {
     dispatch(unAuthUser())
   }
 
-    const checkSetStatus = () =>{
-        return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
-      };
-     
-  return (
-    <View style={styles.container}>
-      {!showMyAccount ? (
-        <View>
+  const checkSetStatus = () => {
+    return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
+  };
+
+  const RenderUI = () => {
+    switch (true) {
+      case showGuestModal:
+        return <SignUpModal handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()} />
+      case termAndConditionUrl !== '':
+        return <WebPageComponent title={termAndConditions} goBack={() => setTermAndConditionUrl('')} url={Links.Pickleball_Url} />
+      case privacyPolicyUrl !== '':
+        return <WebPageComponent title={privacyPolicy} goBack={() => setPrivacyPolicyUrl('')} url={Links.Pickleball_Url} />
+      case !showMyAccount:
+        return <View>
           <TopBar
             title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
             statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
+            bellIconPress={() => navigation.navigate(CREATE_NEW_GAME)}
             disabled={checkSetStatus()}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
             imageUrl={userData?.profile_image}
           />
-          {userData && userData?.profile_step !== Steps.Step7 ? 
-          <Card cardStyle={styles.cardView}>
-            <View style={styles.stepCountView}>
-              <View>
-                <Text content={Labels.homeFeed.Complete_Your_Profile} />
-                <View style={styles.innerStepView}>
-                  <DefaultUserImg
-                    color={Color.white}
-                    height={Spacing.medium4}
-                    width={Spacing.medium4}
-                  />
-                  <Text
-                    content={`${userData?.profile_step}/${Steps.Step7}`}
-                    style={styles.textStep}
-                  />
-                  <ProgressView
-                    step={userData?.profile_step}
-                    totalSteps={Steps.Step7}
-                    stepCount={true}
-                    style={styles.progressView}
-                  />
+          {userData && userData?.profile_step !== Steps.Step7 ?
+            <Card cardStyle={styles.cardView}>
+              <View style={styles.stepCountView}>
+                <View>
+                  <Text content={Labels.homeFeed.Complete_Your_Profile} />
+                  <View style={styles.innerStepView}>
+                    <DefaultUserImg
+                      color={Color.white}
+                      height={Spacing.medium4}
+                      width={Spacing.medium4}
+                    />
+                    <Text
+                      content={`${userData?.profile_step}/${Steps.Step7}`}
+                      style={styles.textStep}
+                    />
+                    <ProgressView
+                      step={userData?.profile_step}
+                      totalSteps={Steps.Step7}
+                      stepCount={true}
+                      style={styles.progressView}
+                    />
+                  </View>
                 </View>
+                <TouchableOpacity onPress={handleStepNavigation} style={styles.rightArrow}>
+                  <RightChevron />
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity onPress={handleStepNavigation} style={styles.rightArrow}>
-                <RightChevron />
-              </TouchableOpacity>
-            </View>
-          </Card> : null}
+            </Card> : null}
 
           <View style={styles.headerStyle}>
             <TabHeader
@@ -242,15 +265,21 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
-      ) : !showYourProfile ? (
-        <MyAccount
+      case showMyAccount && !showYourProfile:
+        return <MyAccount
           handleCrossOnPress={handleCrossOnPress}
           handleItemClick={handleItemClick}
         />
-      ) : (
-        <YourProfile handleBack={handleBack} handleSave={handleBack} />
-      )}
-      {showGuestModal ? <SignUpModal  handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()}/> : null}
+      case showMyAccount && showYourProfile:
+        return <YourProfile handleBack={handleBack} handleSave={handleBack} />
+      case showGuestModal:
+        return <SignUpModal handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()} />
+    }
+  }
+
+  return (
+    <View style={styles.container}>
+      {RenderUI()}
     </View>
   );
 };

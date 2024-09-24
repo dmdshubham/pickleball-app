@@ -37,6 +37,10 @@ export const Buttons = {
   DIRECTIONS: 'Directions',
   VIEW_COURT: 'View court',
   GO_TO_LOGIN: 'Go to login ',
+  JOIN: 'Join ',
+  INVITE_FRIENDS: 'Invite friends',
+  INVITE: 'Invite',
+  UNLIMITED: 'Unlimited',
 };
 
 export const Placeholders = {
@@ -53,6 +57,7 @@ export const Placeholders = {
   SEARCH_COURT: 'Search for a court',
   PLACEHOLDER_ZERO: '0',
   SEARCH_ADDRESS: 'Search address',
+  SEARCH: 'Search...',
 };
 
 export const Labels = {
@@ -65,6 +70,7 @@ export const Labels = {
     Password: 'Password',
     Do_Later: 'Do this later',
     Open: 'Open',
+    Opens: 'Opens',
     Open_Until: 'Open until',
     Id: 'ID',
     newPassword: 'New Password',
@@ -208,7 +214,8 @@ export const Labels = {
     NoFriends: 'No friends have created any games near you.',
     People: 'people',
     WantToPlay: ' want to play pickleball',
-    CourtsNearBy: '6 courts nearby',
+    CourtsNearBy: 'courts nearby',
+    SearchNear: 'Search Near',
   },
   gameScreen: {
     Game: 'Game',
@@ -217,6 +224,13 @@ export const Labels = {
     filterSkillLevel: 'Skill Level',
     filterSkillDesc: 'Select multiple skill levels or enter a specific range.',
     customLevelFilter: 'Custom',
+    Player: 'Player',
+    Going: 'Going',
+    Invited: 'Invited',
+    maxPlayers: 'Max Players',
+    maxPlayersDesc: "Choose unlimited for any number of players or select a specific number.",
+    requireDuprAccount: "Require connected DUPR account",
+    allPlayersDuprGame: "Require all players agree to submit results to DUPR prior to game start"
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -236,8 +250,8 @@ export const Labels = {
     Sign_Up_To_Access: 'Sign up to access all features',
     Sign_Up_To_Get_Access_To: 'Sign up to get access to:',
     Complete_Your_Profile: 'Complete your profile',
-    Guest_User:'Guest User',
-    MinutesRead: 'min read'
+    Guest_User: 'Guest User',
+    MinutesRead: 'min read',
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -310,12 +324,12 @@ export const Labels = {
     winner: 'WINNER',
   },
   myAccount: {
-    myAccount: 'My Account',
-    yourProfile: 'Your Profile',
+    myAccount: 'Manage my account',
+    yourProfile: 'Edit Profile',
     yourPickleballRating: 'Your Pickleball Rating',
     yourCourts: 'Your Courts',
     yourAvailability: 'Your Availability',
-    settings: 'Settings',
+    account: 'Account',
     personalDetails: 'Personal Details',
     birthdate: 'Birthdate',
     nickname: 'Nickname',
@@ -327,6 +341,22 @@ export const Labels = {
     logout: 'Logout',
     login: 'Login',
     changePassword: 'Change Password',
+    subscription: 'Subscription',
+    privacyPolicy: 'Privacy Policy',
+    termAndConditions: 'Terms and Conditions',
+    helpSupport: 'Help & Support',
+    deleteYourAccount: 'Delete your account',
+    logoutMessage: 'Are you sure you want to logout ?',
+    personalInfo: 'Personal info',
+    playerProfile: 'Player profile',
+    bio: 'Bio',
+    tellUsAboutYourSelf: 'Tell us more about yourself...',
+    gender: 'Gender',
+    distanceWilling: 'Distance willing to travel',
+    playerType: 'Player type',
+    playPreference: 'Play preference',
+    skillLevel: 'Skill level',
+    homeAddress: 'Home Address',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
@@ -342,12 +372,25 @@ export const Labels = {
   },
   exploreCourtScreen: {
     Filters: 'Filters',
-    ClearFilters: 'Clear filters'
+    ClearFilters: 'Clear filters',
+    About_This_Court: 'About this court',
+    Business_Hrs: 'Business hours',
+    Amenities: 'Amenities',
+    Contact: 'Contact',
+    Getting_There: 'Getting there'
   },
   calendarFeed:{
     Calendar : 'Calendar',
     ViewMonth: 'View month',
     ViewWeek: 'View week'
+  },
+  gameInvite: {
+    SearchName: 'Search name',
+    SearchContact: 'Search my contacts',
+    Friends: 'Friends',
+    InviteLink: 'Invite link',
+    Groups: 'Groups',
+    Invite: 'Invite'
   }
 };
 

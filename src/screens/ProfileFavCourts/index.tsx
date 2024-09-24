@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { View, SafeAreaView, Animated } from 'react-native';
+import { View, Animated } from 'react-native';
 import { useDispatch } from 'react-redux';
 import ToggleButton from '@components/Button/ToggleButton';
 import { Color, Steps } from '@constants/common';
@@ -8,7 +8,7 @@ import AnimatedView from './AnimatedView';
 import CustomMap from '@components/CustomMap';
 import NoCourtData from './NoCourtData';
 import ProgressView from '@components/ProgressView';
-import RenderCourtData from './RenderCourtData';
+import CourtsList from '../../components/CourtsList';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { PROFILE_AVAILABILITY } from '@constants/screens';
@@ -71,8 +71,6 @@ const ProfileFavCourts = ({ route }) => {
 
   return (
     <View style={styles.container}>
-      <SafeAreaView />
-
       <View style={styles.topViewContainer}>
         <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
       </View>
@@ -91,7 +89,7 @@ const ProfileFavCourts = ({ route }) => {
         {isListView ? (
           <View style={styles.viewPadding}>
             {filteredData.length === 0 && <NoCourtData />}
-            <RenderCourtData
+            <CourtsList
               filteredData={filteredData}
               handleToggleFavourite={handleToggleFavourite}
               favCourtIds={favCourtIds}

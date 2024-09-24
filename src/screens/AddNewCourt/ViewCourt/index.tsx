@@ -3,7 +3,6 @@ import {
   ImageBackground,
   TouchableOpacity,
   FlatList,
-  SafeAreaView,
 } from 'react-native';
 import { FavouriteUnselected, ProfileEdit } from '@assets/images';
 import Text from '@components/Text';
@@ -32,7 +31,7 @@ const ViewCourt = () => {
   );
 
   return (
-    <SafeAreaView style={styles.mainContainer}>
+    <View style={styles.mainContainer}>
       <View style={styles.container}>
         <ImageBackground
           source={require('../../../assets/images/bgSavedGames.png')} // should be from prev pages or API
@@ -79,7 +78,7 @@ const ViewCourt = () => {
           onNextPress={() => {}}
         />
       </View>
-    </SafeAreaView>
+    </View>
   );
 };
 

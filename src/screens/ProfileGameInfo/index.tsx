@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, SafeAreaView } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { FINAL_RATINGS, PROFILE_RATING_NAVIGATION } from '@constants/screens';
@@ -93,7 +93,6 @@ const ProfileGameInfo = () => {
 
   return (
     <View style={styles.container}>
-      <SafeAreaView />
       <ActivityIndicatorComponent
         size="large"
         color={Color.white}

@@ -76,7 +76,7 @@ export enum GameInfoType {
 }
 
 export enum AuthRoles {
-  GUEST_USER ='GuestUser',
+  GUEST_USER = 'GuestUser',
   LOGGEDIN_USER = 'LoggedInUser',
   UNAUTH_USER = 'UnAuthUser'
 }
@@ -97,4 +97,12 @@ export enum CalendarGameType {
   MONTH = 'month',
   WEEK = 'week',
   WEEKS = 'weeks',
+}
+
+export enum NewGame {
+  GAME_TYPE = "GameType",
+  PLAYERS = 'Players',
+  FORMAT = 'Format',
+  CREATEGAME = 'createGame',
+  GAMETYPE = 'gameType'
 }
