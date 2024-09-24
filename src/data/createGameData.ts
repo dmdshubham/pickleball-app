@@ -1,4 +1,4 @@
-import { FilterType, NewGame } from "@enums/ENUM";
+import { NewGame } from "@enums/ENUM";
 
 export const CreateGameData = [
   {

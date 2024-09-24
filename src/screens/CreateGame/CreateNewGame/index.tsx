@@ -1,24 +1,23 @@
 import React, { useState } from 'react';
 import { FlatList, TouchableOpacity, View, SafeAreaView, ScrollView, TextInput } from 'react-native';
 import { styles } from './styles';
-import { ButtonRole, Color, FontSizes, Fonts } from '@constants/common';
-import { Buttons, Labels } from '@constants/labels';
+import { ButtonRole, Color, FontSizes, Fonts, InputMode } from '@constants/common';
+import { Buttons, Labels, Placeholders } from '@constants/labels';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import SkillRatingsList from '@screens/ProfileRating/RatingsInfo/SkillRatingsList';
 import ToggleSwitch from '@components/ToggleSwitch';
-import { CreateGameData, CreateGameTypeData } from './createGameData';
 import DateMonthComponent from '../components/DateMonthComponent';
 import SelectTimeComponent from '../components/SelectTimeComponent';
-import { ItemProps } from './types';
-import { useNavigation } from '@react-navigation/native';
+import SectionBlock from '../components/SectionBlock';
+import { CreateGameData, CreateGameTypeData } from '../../../data/createGameData';
+import { goBack } from '@utils/navUtils';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
 
 const CreateNewGame = () => {
-    const navigation = useNavigation<any>();
     const [selectedDay, setSelectedDay] = useState('');
     const [selectedMonth, setSelectedMonth] = useState('');
     const [selectedTimezone, setSelectedTimezone] = useState('');
@@ -32,62 +31,17 @@ const CreateNewGame = () => {
 
     }
 
-    const nextButtonRole = () => {
+    const checkNextButton = () => {
         return ButtonRole.primary;
     };
 
-    const SectionBlock = ({ slugIndex, title, content, dataSource, setDataSource }: ItemProps) => (
-        <View>
-            {title && (
-                <View style={styles.sectionBlockTitle}>
-                    <Text content={title} style={styles.sectionBlockTitleText} />
-                </View>
-            )}
-            <View style={styles.sectionBlockContent}>
-                {content.map((item: any, itemIndex: number) => (
-                    <TouchableOpacity
-                        key={itemIndex}
-                        onPress={() => {
-                            const newItems = [...dataSource];
-                            newItems[slugIndex].content.forEach((item: any, index: number) => {
-                                newItems[slugIndex].content[index].isSelected = false;
-                            });
-                            newItems[slugIndex].content[itemIndex].isSelected = !newItems[slugIndex].content[itemIndex].isSelected;
-                            setDataSource(newItems);
-                        }}
-                        style={[
-                            {
-                                backgroundColor: item.isSelected ? Color.iris : Color.transparent,
-                                borderColor: item.isSelected ? Color.iris : Color.white,
-                            },
-                            styles.optionWrapper,
-                        ]}
-                    >
-                        <Text content={item.title} style={styles.optionText} />
-                    </TouchableOpacity>
-                ))}
-            </View>
-        </View>
-    );
-
-
-    const renderGameType = ({ item, index }: any) => (
+    const renderGameData = ({ item, index, type }: any) => (
         <SectionBlock
             slugIndex={index}
             title={item.title}
             content={item.content}
-            dataSource={data}
-            setDataSource={setData}
-        />
-    );
-
-    const renderGameData = ({ item, index }: any) => (
-        <SectionBlock
-            slugIndex={index}
-            title={item.title}
-            content={item.content}
-            dataSource={createGameData}
-            setDataSource={setCreateGameData}
+            dataSource={type == "gameType" ? data : createGameData}
+            setDataSource={type == "gameType" ? setData : setCreateGameData}
         />
     );
 
@@ -106,7 +60,7 @@ const CreateNewGame = () => {
                         style={styles.sectionBlockGameType}
                         scrollEnabled={false}
                         data={data}
-                        renderItem={renderGameType}
+                        renderItem={({ item, index }) => renderGameData({ item, index, type: 'gameType' })}
                         keyExtractor={item => item.slug}
                     />
 
@@ -128,7 +82,7 @@ const CreateNewGame = () => {
                         style={[styles.sectionBlockWrapper]}
                         scrollEnabled={false}
                         data={createGameData}
-                        renderItem={renderGameData}
+                        renderItem={({ item, index }) => renderGameData({ item, index, type: 'createGame' })}
                         keyExtractor={item => item.slug}
                     />
 
@@ -146,7 +100,7 @@ const CreateNewGame = () => {
                             onPress={() => setSelectedUnlimited(!selectedUnlimited)}
                             style={[
                                 {
-                                    backgroundColor: selectedUnlimited ? Color.iris : 'transparent',
+                                    backgroundColor: selectedUnlimited ? Color.iris : Color.transparent,
                                     borderColor: selectedUnlimited ? Color.iris : Color.white,
                                 },
                                 styles.optionWrapper,
@@ -157,9 +111,9 @@ const CreateNewGame = () => {
 
                         <TextInput
                             style={styles.maxPlayerInput}
-                            placeholder='0'
+                            placeholder={Placeholders.PLACEHOLDER_ZERO}
                             placeholderTextColor={Color.dimGray}
-                            keyboardType="numeric"
+                            keyboardType={InputMode.numeric}
                             value={numberOfPlayers}
                             editable={!selectedUnlimited}
                             onChangeText={(val) => setNumberOfPlayers(val)}
@@ -195,8 +149,8 @@ const CreateNewGame = () => {
                 <View style={styles.footerBg}>
                     <OnboardingFooter
                         backTitle={Buttons.CANCLE}
-                        role={nextButtonRole()}
-                        onBackPress={() => navigation.goBack()}
+                        role={checkNextButton()}
+                        onBackPress={() => goBack}
                         onNextPress={() => { }}
                     />
                 </View>

@@ -52,19 +52,11 @@ export const styles = StyleSheet.create({
   toggleContant: {
     width: windowWidth * 0.7,
   },
-  sectionBlockTitle: {
-    paddingTop: Spacing.large1,
-    paddingBottom: Spacing.small2,
-  },
   sectionBlockTitleText: {
     color: Color.white,
     fontWeight: FontWeight.medium,
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
-  },
-  sectionBlockContent: {
-    flexDirection: FlexDirection.row,
-    flexWrap: 'wrap',
   },
   optionWrapper: {
     borderRadius: Spacing.large3,

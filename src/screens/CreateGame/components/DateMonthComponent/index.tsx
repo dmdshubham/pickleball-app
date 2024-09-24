@@ -2,12 +2,11 @@ import React from 'react';
 import { View } from 'react-native';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, IconSize } from '@constants/common';
+import { Fonts, FontSizes } from '@constants/common';
 import RNPickerSelect from 'react-native-picker-select';
-import Icon from '@components/Icon';
-import { faChevronDown } from '@fortawesome/pro-regular-svg-icons';
 import moment from 'moment';
 import { pickerSelectStyles, styles } from './styles';
+import { ArrowDown } from '@assets/images';
 
 const DateMonthComponent = ({ setSelectedDay, selectedDay, setSelectedMonth, selectedMonth }: any) => {
 
@@ -25,11 +24,7 @@ const DateMonthComponent = ({ setSelectedDay, selectedDay, setSelectedMonth, sel
 
     const renderIcon = () => (
         <View style={styles.iconContainer}>
-            <Icon
-                iconName={faChevronDown}
-                size={IconSize.medium2}
-                color={Color.white}
-            />
+            <ArrowDown />
         </View>
     );
 
