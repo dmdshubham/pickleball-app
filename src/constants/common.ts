@@ -413,6 +413,8 @@ export enum SliceNames {
   advertise = 'advertise',
   zone = 'zone',
   calendarGame = 'calendarGame',
+  amenities = 'amenities',
+  netlines = 'netlines'
 }
 
 export enum GameType {

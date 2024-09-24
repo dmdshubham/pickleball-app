@@ -5,7 +5,8 @@ export interface ItemProps {
 
 export interface ListItemProps {
     item: ItemProps;
-    listData: Array<object>;
+    title: string;
+    onSelectionChange: () => void
 }
 
 export interface courtAmenitiesListProps {
