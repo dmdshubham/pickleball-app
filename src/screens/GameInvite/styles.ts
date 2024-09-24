@@ -13,6 +13,7 @@ import {
     container: {
       backgroundColor: Color.greyDark,
       paddingHorizontal: Spacing.large3,
+      flex: Dimension.xxxxSmall2,
     },
     tabContainer: {
       alignItems: Alignment.center

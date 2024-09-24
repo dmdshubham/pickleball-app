@@ -359,6 +359,11 @@ export const Labels = {
   exploreCourtScreen: {
     Filters: 'Filters',
     ClearFilters: 'Clear filters',
+    About_This_Court: 'About this court',
+    Business_Hrs: 'Business hours',
+    Amenities: 'Amenities',
+    Contact: 'Contact',
+    Getting_There: 'Getting there'
   },
   gameInvite: {
     SearchName: 'Search name',

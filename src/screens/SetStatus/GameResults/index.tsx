@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
-import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { Buttons, Labels, Placeholders } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
@@ -45,7 +45,7 @@ const GameResults = () => {
 
   return (
     <View style={styles.container}>
-      <SafeAreaView style={{ flex: 1 }}>
+      <View style={styles.subContainer}>
         <StepHeader heading={Labels.setStatus.Game_Results} />
         <Text
           content={Labels.setStatus.Game_Format}
@@ -166,7 +166,7 @@ const GameResults = () => {
           onBackPress={() => navigation.goBack()}
           onNextPress={() => navigation.navigate(SAVED_GAMES)}
         />
-      </SafeAreaView>
+      </View>
     </View>
   );
 };

@@ -1,6 +1,5 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import Text from '../../components/Text';
 import { Labels } from '../../constants/labels';
 import OnboardingFooter from '../../components/Footer/Onboarding';
@@ -25,7 +24,7 @@ const ProfileRating = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.padding24}>
         <ProgressView step={Steps.Step5} totalSteps={Steps.Step8} />
       </View>
@@ -95,7 +94,7 @@ const ProfileRating = () => {
         onBackPress={() => goBack()}
         onNextPress={() => (ButtonRole.primary ? redirectToNextScreen : null)}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 export default ProfileRating;
