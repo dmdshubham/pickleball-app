@@ -46,6 +46,7 @@ import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { Links } from '@constants/links';
 import WebPageComponent from '@screens/home/components/WebPageComponent';
 import Account from './Account';
+import HelpAndSupport from './HelpAndSupport';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -58,6 +59,7 @@ const HomeFeed = () => {
   const [privacyPolicyUrl, setPrivacyPolicyUrl] = useState('');
   const [termAndConditionUrl, setTermAndConditionUrl] = useState('');
   const [showAccount, setShowAccount] = useState(false);
+  const [showHelpAndSupport, setShowHelpAndSupport] = useState(false);
   
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
@@ -75,7 +77,8 @@ const HomeFeed = () => {
     login,
     privacyPolicy,
     termAndConditions,
-    account
+    account,
+    helpSupport
   } = Labels.myAccount;
 
   useEffect(() => {
@@ -156,10 +159,14 @@ const HomeFeed = () => {
         break;
         case account :
           setShowAccount(true);
+          break;
+          case helpSupport:
+            setShowHelpAndSupport(true);
     }
   };
 
   const handleBack = () => {
+    setShowHelpAndSupport(false);
     setShowAccount(false)
     setShowYourProfile(false);
     setShowMyAccount(true);
@@ -273,6 +280,8 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
+           case showHelpAndSupport: 
+           return  <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
          case showMyAccount && showAccount :
           return <Account title={account} handleGoBack={handleBack}/>
         case  showMyAccount && !showYourProfile:
@@ -282,7 +291,7 @@ const HomeFeed = () => {
         />
         case showMyAccount && showYourProfile: 
         return  <YourProfile handleBack={handleBack} handleSave={handleBack} />
-       
+
         }
       }
      

@@ -60,6 +60,7 @@ export const Placeholders = {
   PLACEHOLDER_ZERO: '0',
   SEARCH_ADDRESS: 'Search address',
   SEARCH: 'Search...',
+  SUPPORT: 'Enter description..',
 };
 
 export const Labels = {
@@ -230,9 +231,11 @@ export const Labels = {
     Going: 'Going',
     Invited: 'Invited',
     maxPlayers: 'Max Players',
-    maxPlayersDesc: "Choose unlimited for any number of players or select a specific number.",
-    requireDuprAccount: "Require connected DUPR account",
-    allPlayersDuprGame: "Require all players agree to submit results to DUPR prior to game start"
+    maxPlayersDesc:
+      'Choose unlimited for any number of players or select a specific number.',
+    requireDuprAccount: 'Require connected DUPR account',
+    allPlayersDuprGame:
+      'Require all players agree to submit results to DUPR prior to game start',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -361,6 +364,10 @@ export const Labels = {
     homeAddress: 'Home Address',
     emailAddress: 'Email Address',
     changePhone: 'Change phone',
+    contactUs: 'Contact us',
+    support: 'Support',
+    supportHandle: 'We will get back at you as soon as possible.',
+    howWeCanHelp: 'How can we help',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
@@ -383,11 +390,11 @@ export const Labels = {
     Contact: 'Contact',
     Getting_There: 'Getting there',
   },
-  calendarFeed:{
-    Calendar : 'Calendar',
+  calendarFeed: {
+    Calendar: 'Calendar',
     ViewMonth: 'View month',
     ViewWeek: 'View week',
-    Players:'players'
+    Players: 'players',
   },
   gameInvite: {
     SearchName: 'Search name',
@@ -396,8 +403,8 @@ export const Labels = {
     InviteLink: 'Invite link',
     Groups: 'Groups',
     Invite: 'Invite',
-    InviteSent: 'Your invites\nhave been sent!'
-  }
+    InviteSent: 'Your invites\nhave been sent!',
+  },
 };
 
 export const ApiKeys = {

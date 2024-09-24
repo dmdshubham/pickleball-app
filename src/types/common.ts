@@ -105,6 +105,18 @@ export interface WebPageComponentProps {
   url: string;
 }
 
+export interface RenderHelpSupportSettingsProps {
+  item: itemProps;
+}
+export interface itemProps {
+  icon: any;
+  itemName: string;
+}
+
+export interface HelpAndSupportProps {
+  title: string;
+  handleGoBack: () => void;
+}
 export interface GameEventProps {
   id: number;
   uuid: string;

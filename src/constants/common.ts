@@ -468,3 +468,4 @@ export const distanse = [
 export const PlayerType = ['Women only', 'Men only', 'Men and women'];
 export const PlayPreference = ['Single', 'Both'];
 export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];
+export const PhoneNo = '772 253 0099';
