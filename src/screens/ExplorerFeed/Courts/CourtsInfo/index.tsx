@@ -34,20 +34,17 @@ const CourtsInfo = () => {
     latitudeDelta: LocationDeltas.LATITUDE_DELTA,
     longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
   });
-  const [distance, setDistance] = useState<string | null>(null);
 
   const [isAvailibilityVisible, setIsAvailibilityVisible] =
     useState<boolean>(false);
 
   const navigation = useNavigation<NavigationProp>();
 
-  setDistance(
-    calculateDistance(
-      location?.latitude,
-      location?.longitude,
-      CourtInfo?.latitude,
-      CourtInfo?.longitude,
-    ),
+  const distance = calculateDistance(
+    location?.latitude,
+    location?.longitude,
+    CourtInfo?.latitude,
+    CourtInfo?.longitude,
   );
 
   return (
@@ -63,7 +60,7 @@ const CourtsInfo = () => {
         <View style={styles.courtContainer}>
           {CourtInfo?.courts_availabilities?.length > 0 ? (
             <Text
-              content={`${getCourtAvailabilityMessage(CourtInfo)} • ${distance}`}
+              content={`${getCourtAvailabilityMessage(CourtInfo)} • ${distance} km`}
               links={[
                 {
                   text: Labels.common.Open,
