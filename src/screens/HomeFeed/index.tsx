@@ -44,6 +44,7 @@ import { AuthRoles } from '@enums/ENUM';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { Links } from '@constants/links';
 import WebPageComponent from '@screens/home/components/WebPageComponent';
+import Account from './Account';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -55,6 +56,7 @@ const HomeFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [privacyPolicyUrl, setPrivacyPolicyUrl] = useState('');
   const [termAndConditionUrl, setTermAndConditionUrl] = useState('');
+  const [showAccount, setShowAccount] = useState(false);
   
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
@@ -71,7 +73,8 @@ const HomeFeed = () => {
     changePassword,
     login,
     privacyPolicy,
-    termAndConditions
+    termAndConditions,
+    account
   } = Labels.myAccount;
 
   useEffect(() => {
@@ -98,6 +101,7 @@ const HomeFeed = () => {
 
   const handleItemClick = async (label: string) => {
     switch(label) {
+      
       case termAndConditions:
       //Pickleball_Url will be replaced with Term and Condition url once we'll got it.
         setPrivacyPolicyUrl('');
@@ -149,10 +153,14 @@ const HomeFeed = () => {
         break;
       case yourAvailability:
         navigate(PROFILE_AVAILABILITY, {fromMyAccount: true});
+        break;
+        case account :
+          setShowAccount(true);
     }
   };
 
   const handleBack = () => {
+    setShowAccount(false)
     setShowYourProfile(false);
     setShowMyAccount(true);
   };
@@ -264,6 +272,8 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
+         case showMyAccount && showAccount :
+          return <Account title={account} handleGoBack={handleBack}/>
         case  showMyAccount && !showYourProfile:
           return   <MyAccount
           handleCrossOnPress={handleCrossOnPress}
@@ -271,8 +281,7 @@ const HomeFeed = () => {
         />
         case showMyAccount && showYourProfile: 
         return  <YourProfile handleBack={handleBack} handleSave={handleBack} />
-        case showGuestModal:
-        return  <SignUpModal  handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()}/>
+       
         }
       }
      
