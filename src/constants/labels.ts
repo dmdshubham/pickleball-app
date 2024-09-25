@@ -231,11 +231,12 @@ export const Labels = {
     Going: 'Going',
     Invited: 'Invited',
     maxPlayers: 'Max Players',
-    maxPlayersDesc:
-      'Choose unlimited for any number of players or select a specific number.',
-    requireDuprAccount: 'Require connected DUPR account',
-    allPlayersDuprGame:
-      'Require all players agree to submit results to DUPR prior to game start',
+    maxPlayersDesc: "Choose unlimited for any number of players or select a specific number.",
+    requireDuprAccount: "Require connected DUPR account",
+    allPlayersDuprGame: "Require all players agree to submit results to DUPR prior to game start",
+    selectCourt: "Select your court",
+    selectCourtSubHeading: "Select the court you want to play at.",
+    gameCreated: "Your game was created!"
   },
   homeFeed: {
     Nearby: 'Nearby',
