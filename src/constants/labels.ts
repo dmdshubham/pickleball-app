@@ -395,6 +395,8 @@ export const Labels = {
     Default_View_Subheading:
       'Tap and hold to place a marker or search for an address.',
     New_Court_Pic: 'Your new court picture',
+    Public: 'Public',
+    Private: 'Private'
   },
   exploreCourtScreen: {
     Filters: 'Filters',

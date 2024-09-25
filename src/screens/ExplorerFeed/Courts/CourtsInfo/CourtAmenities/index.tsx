@@ -4,11 +4,12 @@ import Text from '@components/Text';
 import { AmenitiesListProps } from '../../types';
 import { styles } from './styles';
 import { CheckMarkLime } from '@assets/images';
+import { Color } from '@constants/common';
 
 const CourtAmenities = ({ item }: AmenitiesListProps) => {
   return (
     <View style={styles.amenitiesData}>
-      <CheckMarkLime />
+      <CheckMarkLime strokColor={Color.white} />
       <Text content={item} style={styles.amenitiesContent} />
     </View>
   );

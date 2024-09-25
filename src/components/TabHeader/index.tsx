@@ -2,7 +2,7 @@ import Text from '../Text';
 import { View, FlatList, TouchableOpacity } from 'react-native';
 import globalStyles from '../../styles/globalStyles';
 import { styles } from './style';
-import { SET_STATUS } from '@constants/screens';
+import { ADD_NEW_COURT, SET_STATUS } from '@constants/screens';
 import DisablePickleball from '@assets/images/disablePickleball';
 import EnablePickleball from '@assets/images/enablePickleball';
 import { Spacing } from '@constants/common';
@@ -28,7 +28,7 @@ const TabHeader = ({
         onPress={() => tabItemPress(item)}
         style={[
           styles.topTabItemStyle,
-          screenName === SET_STATUS
+          screenName === SET_STATUS || screenName === ADD_NEW_COURT
             ? selectedTitle === item
               ? styles.selectedPurpleBg
               : styles.selectedBlackBg
