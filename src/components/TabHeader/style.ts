@@ -52,4 +52,5 @@ export const styles = StyleSheet.create({
   },
   tabView: { flex: 0.5, alignSelf: Alignment.center },
   textStyle: { textAlign: Alignment.center, paddingVertical: Spacing.small2 },
+  justifyCenter: { justifyContent: Alignment.center },
 });

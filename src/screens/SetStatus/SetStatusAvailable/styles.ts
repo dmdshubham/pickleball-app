@@ -1,9 +1,5 @@
 import { StyleSheet } from 'react-native';
-import {
-  Spacing,
-  Color,
-  Dimension
-} from '@constants/common';
+import { Spacing, Color, Dimension } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -14,5 +10,5 @@ export const styles = StyleSheet.create({
   setLoc: {
     marginTop: Dimension.xxSmall3,
     marginBottom: Spacing.large2,
-  }
+  },
 });
