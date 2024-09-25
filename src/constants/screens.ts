@@ -51,3 +51,5 @@ export const EXPLORE_FEED = 'ExploreFeed';
 export const COURTS = 'Courts';
 export const CREATE_NEW_GAME = 'CreateNewGame';
 export const GAME_INVITE_SUCCESS = 'GameInviteSuccess';
+export const NEW_GAME_COURT = 'NewGameCourt';
+export const NEW_GAME_SUCCESS = 'NewGameSuccess';

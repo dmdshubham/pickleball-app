@@ -248,6 +248,9 @@ export const Labels = {
     onFirst4Wednesday: 'On the ‘1st/2nd/3rd/4th’\nWednesday of each month',
     onSixteenth: 'On the ‘16th’ of each month',
     every2ndWednesday: 'Every 2nd week on a\nWednesday (alternate weeks)',
+    selectCourt: "Select your court",
+    selectCourtSubHeading: "Select the court you want to play at.",
+    gameCreated: "Your game was created!"
   },
   homeFeed: {
     Nearby: 'Nearby',
