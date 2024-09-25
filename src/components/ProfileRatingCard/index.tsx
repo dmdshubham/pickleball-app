@@ -7,13 +7,16 @@ import { DummyUserImage } from '../../data/DummyDataList';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { RadioAlreadySeleted, RadioSelected, RadioUnseleted } from '@assets/images';
 import { Color } from '@constants/common';
+import { Labels } from '@constants/labels';
 
 const ProfileRatingCard = ({ 
   userDetails,
   showSelector=false, 
   isAlreadySelected=false, 
   isSelected=false, 
-  onSelect 
+  onSelect,
+  canRemove=false,
+  removePlayer
 }: FriendListProps) => {
   const { ratings, profileImage, userName, userId } = userDetails;
 
@@ -55,6 +58,12 @@ const ProfileRatingCard = ({
         disabled={isAlreadySelected}
         onPress={onSelect}
       >{getSelectionIcon()}</TouchableOpacity>  }
+      {canRemove && <TouchableOpacity 
+        onPress={removePlayer}
+        style={styles.removeContainer}
+      >
+        <Text content={Labels.gameScreen.remove} />
+      </TouchableOpacity>}
     </View>
   );
 };

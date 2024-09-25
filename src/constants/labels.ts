@@ -250,7 +250,8 @@ export const Labels = {
     every2ndWednesday: 'Every 2nd week on a\nWednesday (alternate weeks)',
     selectCourt: "Select your court",
     selectCourtSubHeading: "Select the court you want to play at.",
-    gameCreated: "Your game was created!"
+    gameCreated: "Your game was created!",
+    remove: 'Remove',
   },
   homeFeed: {
     Nearby: 'Nearby',
