@@ -7,14 +7,7 @@ import DisablePickleball from '@assets/images/disablePickleball';
 import EnablePickleball from '@assets/images/enablePickleball';
 import { Spacing } from '@constants/common';
 import { Labels } from '@constants/labels';
-
-interface TabHeaderPorps {
-  selectedTitle?: string;
-  tabHeaders?: string[];
-  tabSelectedItem?: (selectedTitle: string) => void;
-  screenName?: string;
-  isDualButtonLayout?: boolean;
-}
+import { TabHeaderPorps } from './types';
 
 const TabHeader = ({
   selectedTitle,
@@ -22,8 +15,9 @@ const TabHeader = ({
   tabSelectedItem,
   screenName,
   isDualButtonLayout,
+  fromSetStatus,
 }: TabHeaderPorps) => {
-  const renderTabItems = (item: string, index: any) => {
+  const renderTabItems = (item: string) => {
     const tabItemPress = (item: string) => {
       if (tabSelectedItem) {
         tabSelectedItem(item);
@@ -40,6 +34,7 @@ const TabHeader = ({
               : styles.selectedBlackBg
             : null,
           isDualButtonLayout ? styles.tabView : null,
+          fromSetStatus ? styles.justifyCenter : null,
         ]}>
         {item === Labels.homeFeed.News ? (
           selectedTitle === Labels.homeFeed.News ? (
@@ -76,12 +71,12 @@ const TabHeader = ({
   };
 
   return (
-      <FlatList
-        data={tabHeaders}
-        horizontal={!isDualButtonLayout}
-        numColumns={isDualButtonLayout ? 2 : 0}
-        renderItem={({ item, index }) => renderTabItems(item, index)}
-      />
+    <FlatList
+      data={tabHeaders}
+      horizontal={!isDualButtonLayout}
+      numColumns={isDualButtonLayout ? 2 : 0}
+      renderItem={({ item, index }) => renderTabItems(item, index)}
+    />
   );
 };
 export default TabHeader;
