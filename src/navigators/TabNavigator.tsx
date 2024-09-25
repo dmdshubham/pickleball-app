@@ -3,14 +3,14 @@ import {  Animated, Easing, View } from 'react-native';
 import HomeFeed from '../screens/HomeFeed';
 import { HOME_FEED, GAME_FEED, CENTER_FEED, MESSAGE_FEED, CALENDAR_FEED } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import ExploreFeed from '../screens/ExplorerFeed';
-import {  CalendarImg, MapBottomImg, HomeBottomImg, Map, MessageImg, PlusBottom, CrossBottom } from '../assets/images';
+import CenterActionButtons from '@screens/CenterActionButtons';
+import CustomBottomSheet from '@components/CustomBottomSheet';
+import CalendarFeed from '@screens/CalendarFeed';
+import {  CalendarImg, MapBottomImg, HomeBottomImg, Map, MessageImg, PlusBottom } from '../assets/images';
 import { Color } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import { ChatScreensStack } from './ChatScreensStack';
-import CenterActionButtons from '@screens/CenterActionButtons';
-import CustomBottomSheet from '@components/CustomBottomSheet';
-
+import ExploreFeedNavigator from './ExploreFeedNavigator';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -51,7 +51,7 @@ const TabNavigator = () => {
       tabBarLabel: '',
     }}></Tab.Screen>
 
-    <Tab.Screen name={GAME_FEED} component={ExploreFeed} options={{
+    <Tab.Screen name={GAME_FEED} component={ExploreFeedNavigator} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.dotViewStyle}>
           <MapBottomImg style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]} />
@@ -96,7 +96,7 @@ const TabNavigator = () => {
       tabBarLabel: '',
     }}></Tab.Screen>
 
-    <Tab.Screen name={CALENDAR_FEED} component={ExploreFeed} options={{
+    <Tab.Screen name={CALENDAR_FEED} component={CalendarFeed} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.dotViewStyle}>
           <CalendarImg style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]} />

@@ -65,6 +65,7 @@ export enum Color {
   dimBlue = '#3b5fae',
   rgbaBlack = 'rgba(0,0,0,0.3)',
   transparentGrey = 'rgba(103, 101, 109, 0.7)',
+  Aero = '#81E1FF',
 }
 
 export enum BorderRadius {
@@ -89,6 +90,7 @@ export enum BorderRadius {
 
 export enum BorderWidth {
   extraSmall = 0,
+  extraSmall1 = 1.5,
   small1 = 1,
   small2 = 4,
   small3 = 6,
@@ -139,6 +141,7 @@ export enum Spacing {
   xxxLarge5 = 56,
   xxxxLarge2 = 60,
   xxxxLarge3 = 80,
+  spacing150 = 150,
   spacing550 = 550,
 }
 
@@ -176,6 +179,8 @@ export enum Dimension {
   xxxLarge4 = 92,
   xxxxLarge1 = 96,
   xxxxLarge2 = 100,
+  dimension125 = 125,
+  dimension295 = 295,
 }
 
 export enum IconSize {
@@ -232,6 +237,9 @@ export enum DateFormat {
   yyyy_mm_dd = 'yyyy-mm-dd',
   YYYY_MM_DD = 'YYYY-MM-DD',
   dd_mm_yyyy = 'dd-mm-yyyy',
+  ddd_d_MMM = 'ddd, D MMM',
+  MMMM = 'MMMM',
+  MMM_D = 'MMM D',
 }
 
 export enum Alignment {
@@ -297,6 +305,8 @@ export enum Height {
   height220 = 220,
   height56 = 56,
   height150 = 150,
+  height250 = 250,
+  height300 = 300,
 }
 
 export const windowHeight = Dimensions.get('window').height;
@@ -330,6 +340,7 @@ export enum Percentages {
   percent25 = '25%',
   percent30 = '30%',
   percent15 = '15%',
+  percent60 = '60%',
   percent65 = '65%',
   percent70 = '70%',
   percent80 = '80%',
@@ -403,6 +414,7 @@ export enum SliceNames {
   emailVerify = 'emailVerify',
   advertise = 'advertise',
   zone = 'zone',
+  calendarGame = 'calendarGame',
 }
 
 export enum GameType {
@@ -448,3 +460,46 @@ export const SkillLevelRange = [
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
 
 export const MapRadius = 10000;
+
+export const GenderList = ['Male', 'Female', 'Other'];
+export const distanse = [
+  'with in 10 miles',
+  'with in 20 miles',
+  'with in 30 miles',
+];
+export const PlayerType = ['Women only', 'Men only', 'Men and women'];
+export const PlayPreference = ['Single', 'Both'];
+export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];
+export const PhoneNo = '772 253 0099';
+
+export const InviteOtherOption = {
+    label: Labels.gameScreen.inviteOther,
+    // id can be added for API
+}
+
+export const MsgAdminOption = {
+  label: Labels.gameScreen.privateMsgAdmin,
+  // id can be added for API
+}
+
+export const GameRepeateOptions = [
+  {
+    label: Labels.gameScreen.Daily,
+    // id can be added for API
+  },
+  {
+    label: Labels.gameScreen.Weekdays,
+  },
+  {
+    label: Labels.gameScreen.onWednesday,
+  },
+  {
+    label: Labels.gameScreen.onFirst4Wednesday,
+  },
+  {
+    label: Labels.gameScreen.onSixteenth,
+  },
+  {
+    label: Labels.gameScreen.every2ndWednesday,
+  },
+]

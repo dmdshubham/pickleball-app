@@ -2,17 +2,25 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import Button from '../Button';
 import TextWrapper from '../TextWrapper';
-import { Alignment, ButtonRole, Color, FlexDirection, Percentages, Position, Spacing, percent45 } from '../../constants/common';
+import {
+  Alignment,
+  ButtonRole,
+  Color,
+  FlexDirection,
+  Percentages,
+  Position,
+  Spacing,
+} from '../../constants/common';
 import { Buttons } from '../../constants/labels';
 
 interface OnboardingFooterProps {
-    onBackPress: () => void,
-    onNextPress: () => void,
-    backTitle?: string,
-    nextTitle?: string,
-    backButtonWidth?: string
-    nextButtonWidth?: string
-    role?: ButtonRole
+  onBackPress: () => void;
+  onNextPress: () => void;
+  backTitle?: string;
+  nextTitle?: string;
+  backButtonWidth?: string;
+  nextButtonWidth?: string;
+  role?: ButtonRole;
 }
 
 const OnboardingFooter = ({
@@ -22,12 +30,12 @@ const OnboardingFooter = ({
   nextButtonWidth,
   backTitle = Buttons.BACK,
   nextTitle = Buttons.NEXT,
-  role 
+  role,
 }: OnboardingFooterProps) => {
   return (
     <View style={styles.btnLogin}>
       <Button
-        width={backButtonWidth? backButtonWidth : Percentages.percent45}
+        width={backButtonWidth ? backButtonWidth : Percentages.percent45}
         title={backTitle}
         role={ButtonRole.transparentContainerYellow}
         color={Color.white}
@@ -35,10 +43,10 @@ const OnboardingFooter = ({
       />
       <TextWrapper style={styles.spacing16} />
       <Button
-        width={nextButtonWidth? nextButtonWidth: Percentages.percent45}
+        width={nextButtonWidth ? nextButtonWidth : Percentages.percent45}
         color={Color.chineseBlack}
         title={nextTitle}
-        role={role? role : ButtonRole.primary}
+        role={role ? role : ButtonRole.primary}
         onPress={onNextPress}
       />
     </View>

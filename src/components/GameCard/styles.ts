@@ -7,6 +7,7 @@ import {
   FlexDirection,
   Alignment,
   windowHeight,
+  Dimension,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -22,6 +23,7 @@ export const styles = StyleSheet.create({
     paddingVertical: Spacing.medium3,
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
   },
   gameTypeView: {
     flexDirection: FlexDirection.row,
@@ -35,6 +37,11 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: BorderRadius.medium4,
     paddingHorizontal: Spacing.large2,
     paddingVertical: Spacing.medium4
+  },
+  editContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    height: Dimension.xSmall3,
   },
   dateText: {
     marginTop: Spacing.small2,
@@ -50,6 +57,9 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
+  },
+  rightMargin: {
+    marginRight: Spacing.medium4,
   },
   pinkHeartView: {
     flexDirection: FlexDirection.row,

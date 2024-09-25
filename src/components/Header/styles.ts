@@ -7,12 +7,12 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     backgroundColor: Color.greyDark,
     alignItems: Alignment.center,
-    paddingHorizontal: Spacing.medium2
+    paddingHorizontal: Spacing.medium2,
   },
   headerTxt: {
     color: Color.arcticLime,
   },
   flex1: {
-    flex: 1
-  }
+    flex: 1,
+  },
 });

@@ -1,17 +1,30 @@
 import { Days, LocationDeltas } from '@enums/ENUM';
 import Geolocation from '@react-native-community/geolocation';
-import moment from 'moment';
+import moment, { Moment } from 'moment';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
-import { AlertBoxProps, Court } from '../types/common';
+import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { isEmailValid } from './authUtils';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
 import { Alert } from 'react-native';
-import { Color, GameType } from '@constants/common';
+import { Color, GameType, windowHeight, windowWidth } from '@constants/common';
 import Config from 'react-native-config';
+
+const guidelineBaseWidth = 360;
+const guidelineBaseHeight = 812;
+
+export const dayAbbreviations = {
+  monday: 'Mon',
+  tuesday: 'Tue',
+  wednesday: 'Wed',
+  thursday: 'Thu',
+  friday: 'Fri',
+  saturday: 'Sat',
+  sunday: 'Sun',
+};
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -105,13 +118,13 @@ export const getCourtAvailabilityMessage = (court: Court) => {
   return '';
 };
 
-const getCurrentDay = () => {
+export const getCurrentDay = () => {
   return new Date()
     .toLocaleDateString(LANGUAGE_CODE.EN_US, { weekday: DATE_FORMATS.LONG })
     .toLowerCase();
 };
 
-const formatTime = (timeString: string) => {
+export const formatTime = (timeString: string) => {
   const [hours, minutes] = timeString.split(':');
   const date = new Date();
   date.setHours(hours, minutes);
@@ -164,15 +177,9 @@ export const checkValidField = ({
     case surNameVal === '':
       setSurnameError(InputFieldError.EMPTY_SURNAME);
       break;
-
     case nicknameVal === '':
       setNicknameError(InputFieldError.EMPTY_HANDLE);
       break;
-
-    case studentEmailVal === '':
-      setStudentEmailError(InputFieldError.EMPTY_STUDENT_EMAIL);
-      break;
-
     case !isEmailValid(studentEmailVal):
       setStudentEmailError(InputFieldError.VALID_STUDENT_EMAIL);
       break;
@@ -234,3 +241,44 @@ export const getAssetsFullUrl = (assetId?: string) => {
   }
   return ''; // default image/video url
 };
+
+export const getMonthDays = (date: Moment): Moment[] => {
+  const startOfMonth = moment(date).startOf('month');
+  const endOfMonth = moment(date).endOf('month');
+  const days = [];
+  for (
+    let day = moment(startOfMonth);
+    day?.isSameOrBefore(endOfMonth);
+    day?.add(1, 'days')
+  ) {
+    days.push(moment(day));
+  }
+  return days;
+};
+
+export const getDaysInWeek = (date: Moment): Moment[] => {
+  const startOfWeek = moment(date).startOf('week');
+  const daysInWeek = [];
+  for (let i = 0; i < 7; i++) {
+    daysInWeek.push(moment(startOfWeek).add(i, 'days'));
+  }
+
+  return daysInWeek;
+};
+
+export const pushCalendarEventsToDates = (
+  dateArray: Moment[],
+  eventData: CalendarDateEvents,
+) => {
+  return dateArray.map((dateTime: any) => {
+    const formattedDate = moment(dateTime).format('YYYY-MM-DD');
+    const events = eventData[formattedDate] || [];
+    return {
+      date: dateTime,
+      events: events,
+    };
+  });
+};
+
+export const horizontalScale = (size: number) => (windowWidth / guidelineBaseWidth) * size;
+export const verticalScale = (size: number) => (windowHeight / guidelineBaseHeight) * size;

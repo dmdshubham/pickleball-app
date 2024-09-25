@@ -24,6 +24,12 @@ export interface AddBirthdayProps {
   fromYourProfile?: boolean;
   age: string;
   setAge: (age: React.SetStateAction<null>) => void;
+  setDOB?: (dob: string) => void;
+  date: string;
+  month: string;
+  year: string;
+  isChecked: boolean;
+  setIsChecked: () => void;
 }
 
 export interface UpdateDetailProps {

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import { Buttons, Labels } from '@constants/labels';
@@ -14,6 +13,7 @@ import { ADD_COURT_SUCCESS } from '@constants/screens';
 const AddNewCourt = () => {
   const navigation = useNavigation<NavigationProp>();
   const [showMap, setShowMap] = useState(true);
+  const [autoSuggestLocation, setAutoSuggestLocation] = useState(null);
 
   const handleNext = () => {
     if (showMap) {
@@ -27,8 +27,10 @@ const AddNewCourt = () => {
     navigation.goBack();
   };
 
+  const handleAutoSuggestLocation = details => setAutoSuggestLocation(details);
+
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.subContainer}>
         <StepHeader
           heading={Labels.addCourt.Add_New_Court}
@@ -40,14 +42,18 @@ const AddNewCourt = () => {
           styles={globalStyles.width80}
         />
       </View>
-      {showMap ? <AddCourtAddress /> : <AddCourtDetails />}
+      {showMap ? (
+        <AddCourtAddress onSelectLocation={handleAutoSuggestLocation} />
+      ) : (
+        <AddCourtDetails autoSuggestLocation={autoSuggestLocation} />
+      )}
       <OnboardingFooter
         backTitle={Buttons.CANCEL}
         nextTitle={Buttons.NEXT}
         onBackPress={handleBackPress}
         onNextPress={handleNext}
       />
-    </SafeAreaView>
+    </View>
   );
 };
 

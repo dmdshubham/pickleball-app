@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
 import TextWrapper from '@components/TextWrapper';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -185,7 +184,7 @@ const PersonalInfo = () => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <View style={styles.padding24}>
         <ProgressView step={stepCount} totalSteps={Steps.Step8} />
         <StepHeader
@@ -222,7 +221,7 @@ const PersonalInfo = () => {
           />
         </View>
       ) : null}
-    </SafeAreaView>
+    </View>
   );
 };
 export default PersonalInfo;

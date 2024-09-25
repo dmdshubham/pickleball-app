@@ -40,4 +40,5 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     width: windowWidth,
   },
+  tabStyle: { height: Spacing.xxxLarge5 },
 });

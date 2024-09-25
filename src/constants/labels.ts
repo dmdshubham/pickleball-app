@@ -37,6 +37,12 @@ export const Buttons = {
   DIRECTIONS: 'Directions',
   VIEW_COURT: 'View court',
   GO_TO_LOGIN: 'Go to login ',
+  JOIN: 'Join ',
+  INVITE_FRIENDS: 'Invite friends',
+  INVITE: 'Invite',
+  UNLIMITED: 'Unlimited',
+  INVITE_GROUPS: 'Invite Groups',
+  VIEW_GAME: 'View Game',
 };
 
 export const Placeholders = {
@@ -53,6 +59,8 @@ export const Placeholders = {
   SEARCH_COURT: 'Search for a court',
   PLACEHOLDER_ZERO: '0',
   SEARCH_ADDRESS: 'Search address',
+  SEARCH: 'Search...',
+  SUPPORT: 'Enter description..',
 };
 
 export const Labels = {
@@ -209,7 +217,8 @@ export const Labels = {
     NoFriends: 'No friends have created any games near you.',
     People: 'people',
     WantToPlay: ' want to play pickleball',
-    CourtsNearBy: '6 courts nearby',
+    CourtsNearBy: 'courts nearby',
+    SearchNear: 'Search Near',
   },
   gameScreen: {
     Game: 'Game',
@@ -218,6 +227,30 @@ export const Labels = {
     filterSkillLevel: 'Skill Level',
     filterSkillDesc: 'Select multiple skill levels or enter a specific range.',
     customLevelFilter: 'Custom',
+    Player: 'Player',
+    Going: 'Going',
+    Invited: 'Invited',
+    maxPlayers: 'Max Players',
+    maxPlayersDesc:
+      'Choose unlimited for any number of players or select a specific number.',
+    requireDuprAccount: 'Require connected DUPR account',
+    allPlayersDuprGame:
+      'Require all players agree to submit results to DUPR prior to game start',
+    youAreOrganiser: 'You’re the organiser',
+    GamePermission: 'Game Permissions',
+    allowPlayerTo: 'Allow players to',
+    gameRepeate: 'Does this game repeat',
+    inviteOther: 'Invite others',
+    privateMsgAdmin: 'Private message the admins',
+    Daily: 'Daily',
+    Weekdays: 'Weekdays (Mon-Fri)',
+    onWednesday: 'Every week on a Wednesday',
+    onFirst4Wednesday: 'On the ‘1st/2nd/3rd/4th’\nWednesday of each month',
+    onSixteenth: 'On the ‘16th’ of each month',
+    every2ndWednesday: 'Every 2nd week on a\nWednesday (alternate weeks)',
+    selectCourt: "Select your court",
+    selectCourtSubHeading: "Select the court you want to play at.",
+    gameCreated: "Your game was created!"
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -229,6 +262,8 @@ export const Labels = {
     Game_requests: 'Game requests',
     Want_to_view_games: 'Want to view games near you?',
     Private: 'Private . ',
+    PrivateGame: 'Private',
+    Public: 'Public',
     View: 'View',
     Join: 'Join',
     Open_play: 'Open play',
@@ -332,6 +367,22 @@ export const Labels = {
     helpSupport: 'Help & Support',
     deleteYourAccount: 'Delete your account',
     logoutMessage: 'Are you sure you want to logout ?',
+    personalInfo: 'Personal info',
+    playerProfile: 'Player profile',
+    bio: 'Bio',
+    tellUsAboutYourSelf: 'Tell us more about yourself...',
+    gender: 'Gender',
+    distanceWilling: 'Distance willing to travel',
+    playerType: 'Player type',
+    playPreference: 'Play preference',
+    skillLevel: 'Skill level',
+    homeAddress: 'Home Address',
+    emailAddress: 'Email Address',
+    changePhone: 'Change phone',
+    contactUs: 'Contact us',
+    support: 'Support',
+    supportHandle: 'We will get back at you as soon as possible.',
+    howWeCanHelp: 'How can we help',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
@@ -344,10 +395,32 @@ export const Labels = {
     Default_View_Subheading:
       'Tap and hold to place a marker or search for an address.',
     New_Court_Pic: 'Your new court picture',
+    Public: 'Public',
+    Private: 'Private'
   },
   exploreCourtScreen: {
     Filters: 'Filters',
     ClearFilters: 'Clear filters',
+    About_This_Court: 'About this court',
+    Business_Hrs: 'Business hours',
+    Amenities: 'Amenities',
+    Contact: 'Contact',
+    Getting_There: 'Getting there',
+  },
+  calendarFeed: {
+    Calendar: 'Calendar',
+    ViewMonth: 'View month',
+    ViewWeek: 'View week',
+    Players: 'players',
+  },
+  gameInvite: {
+    SearchName: 'Search name',
+    SearchContact: 'Search my contacts',
+    Friends: 'Friends',
+    InviteLink: 'Invite link',
+    Groups: 'Groups',
+    Invite: 'Invite',
+    InviteSent: 'Your invites\nhave been sent!',
   },
 };
 

@@ -1,6 +1,5 @@
 import React from 'react';
 import { WebView } from 'react-native-webview';
-import { styles } from './styles';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Color } from '@constants/common';
 import { useDispatch } from 'react-redux';
@@ -8,7 +7,7 @@ import { setDuprData } from '@redux/reducers/duprSlice';
 import { Links } from '@constants/links';
 
 interface CommonWebviewProps {
-  navigateToDuprSuccess: () => void;
+  navigateToDuprSuccess?: () => void;
   url?: string;
 }
 
@@ -21,7 +20,7 @@ const CommonWebView = ({ navigateToDuprSuccess, url }: CommonWebviewProps) => {
     const { data } = event.nativeEvent;
     try {
       const parsedData = JSON.parse(data);
-      navigateToDuprSuccess();
+      navigateToDuprSuccess ? navigateToDuprSuccess() : null;
       dispatch(setDuprData(parsedData));
     } catch (error) {
       console.error(error);

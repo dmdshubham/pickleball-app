@@ -1,11 +1,12 @@
 import { StyleSheet } from 'react-native';
-import { Spacing } from '@constants/common';
+import { Height, Spacing } from '@constants/common';
+import { verticalScale } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   container: {
     marginTop: Spacing.large2,
   },
-  innerView: { 
-    marginBottom: 200,
-  },
+  bottomContainer: {
+    height: verticalScale(Height.height250)
+  }
 });

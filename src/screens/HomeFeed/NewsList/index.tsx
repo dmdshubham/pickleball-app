@@ -16,10 +16,10 @@ const NewsList = ({ newsData }) => {
     getAdd();
   }, []);
 
-  const renderNewsContent = ({ item, index }) => {
+  const renderNewsContent = ({ item, index }  : { item: any; index: number; }) => {
     if (item.contentType.includes(HOMEFEED_NEWS.PHOTO)) {
       return (
-        <View>
+        <>
           <ListItem
             item={{
               title: item.title,
@@ -34,14 +34,16 @@ const NewsList = ({ newsData }) => {
                 navigate(WEBVIEW, {
                   url: advertiseData?.placements?.placement_1?.redirect_url,
                 })
-              }>
+              }
+              style={styles.adMargin}
+            >
               <Image
                 style={styles.adImg}
                 source={{ uri: advertiseData?.placements?.placement_1?.image_url }}
               />
             </TouchableOpacity>
           )}
-        </View>
+        </>
       );
     } else if (item.contentType.includes(HOMEFEED_NEWS.VIDEO)) {
       return (
@@ -55,14 +57,14 @@ const NewsList = ({ newsData }) => {
     }
   };
   return (
-    <View style={styles.listContainer}>
       <FlatList
         data={listData}
         extraData={listData}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderNewsContent}
+        contentContainerStyle={styles.listContainer}
+        ListFooterComponent={<View style={styles.bottomHight} />}
       />
-    </View>
   );
 };
 export default NewsList;

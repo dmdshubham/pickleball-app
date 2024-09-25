@@ -6,7 +6,7 @@ export const GameFilterData = [
       title: 'Courts',
       content: [
         { title: 'All', isSelected: true },
-        { title: 'Favourite', isSelected: false },
+        { title: 'Favourites', isSelected: false },
       ],
     },
     {

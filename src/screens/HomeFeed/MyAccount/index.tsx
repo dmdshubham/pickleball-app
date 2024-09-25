@@ -2,7 +2,7 @@ import { CrossIcon, Logout } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
-import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { FlatList, TouchableOpacity, View } from 'react-native';
 import User from '@assets/images/user';
 import Settings from '@assets/images/settings';
 import { styles } from './styles';
@@ -47,7 +47,6 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
 
   return (
     <View style={styles.container}>
-      <SafeAreaView />
       <TouchableOpacity
         style={styles.crossIconStyle}
         onPress={handleCrossOnPress}>

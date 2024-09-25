@@ -14,6 +14,13 @@ import PersonalInfo from '@screens/PersonalInfo';
 import ProfileGameInfo from '@screens/ProfileGameInfo';
 import SignupPassword from '@screens/Authentication/Signup/SignupPassword';
 import WebViewScreen from '@screens/Webview';
+import GameInfo from '@screens/GameInfo';
+import GameInvite from '@screens/GameInvite';
+import CreateNewGame from '@screens/CreateGame/CreateNewGame';
+import GameInviteSuccess from '@screens/GameInviteSuccess';
+import NewGameCourt from '@screens/CreateGame/NewGameCourt';
+import CourtsInfo from '@screens/ExplorerFeed/Courts/CourtsInfo';
+import NewGameSuccess from '@screens/CreateGame/NewGameSuccess';
 
 const AppStack = createStackNavigator();
 
@@ -59,6 +66,13 @@ const AppNavigator = () => {
         component={SignupPassword}
       />
       <AppStack.Screen name={screens.WEBVIEW} component={WebViewScreen} />
+      <AppStack.Screen name={screens.GAME_INFO} component={GameInfo} />
+      <AppStack.Screen name={screens.GAME_INVITE} component={GameInvite} />
+      <AppStack.Screen name={screens.CREATE_NEW_GAME} component={CreateNewGame} />
+      <AppStack.Screen name={screens.GAME_INVITE_SUCCESS} component={GameInviteSuccess} />
+      <AppStack.Screen name={screens.NEW_GAME_COURT} component={NewGameCourt} />
+      <AppStack.Screen name={screens.NEW_GAME_SUCCESS} component={NewGameSuccess} />
+      <AppStack.Screen name={screens.COURT_INFO} component={CourtsInfo} />
     </AppStack.Navigator>
   );
 };

@@ -64,6 +64,21 @@ import PracticeNet from './practiceNet';
 import FilterImg from './filter';
 import CreateGroup from './createGroup';
 import CrossBottom from './crossBottom';
+import ArrowCircleLeft from './arrowCircleLeft';
+import ArrowCircleRight from './arrowCircleRight';
+import ChevronDown from './chevronDown';
+import EventShareIcon from './EventShare';
+import SinglesBatCircle from './singlesCircle';
+import DoublesBatCircle from './doublesCircle';
+import DrillsIcon from './drillsIcon';
+import RadioSelected from './radioSelected';
+import RadioAlreadySeleted from './radioAlreadySeleted';
+import RadioUnseleted from './radioUnselected';
+import LinkIcon from './linkIcon';
+import ShareIcon from './share';
+import CheckMarkLime from './checkMarkLime';
+import WebSite from './webSite';
+import Phone from './phone';
 
 export {
   ProfileEdit,
@@ -130,6 +145,21 @@ export {
   FilterImg,
   CreateGroup,
   CrossBottom,
+  ArrowCircleLeft,
+  ArrowCircleRight,
+  ChevronDown,
+  EventShareIcon,
+  DoublesBatCircle,
+  SinglesBatCircle,
+  DrillsIcon,
+  RadioSelected,
+  RadioUnseleted,
+  RadioAlreadySeleted,
+  LinkIcon,
+  ShareIcon,
+  CheckMarkLime,
+  WebSite,
+  Phone,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

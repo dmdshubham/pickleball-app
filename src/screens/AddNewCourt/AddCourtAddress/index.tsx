@@ -10,7 +10,7 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import { Color } from '@constants/common';
 
-const AddCourtAddress = () => {
+const AddCourtAddress = ({ onSelectLocation }) => {
   const customMapViewRef = useRef(null);
   const googlePlacesRef = useRef(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
@@ -30,7 +30,10 @@ const AddCourtAddress = () => {
         <GooglePlacesAutocomplete
           ref={googlePlacesRef}
           placeholder={Placeholders.SEARCH_ADDRESS}
-          onPress={(data, details = null) => handleLocationSelect(details)}
+          onPress={(data, details = null) => {
+            handleLocationSelect(details);
+            onSelectLocation(details);
+          }}
           onFail={error => {
             Alert.alert(`Error: ${error}`);
           }}

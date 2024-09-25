@@ -2,9 +2,9 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
+  Height,
   Percentages,
   Spacing,
-  windowWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -17,5 +17,11 @@ export const styles = StyleSheet.create({
     height: Spacing.xLarge3,
     marginTop: Spacing.large2,
     borderRadius: BorderRadius.small4,
+  },
+  adMargin: {
+    marginBottom: Spacing.medium4,
+  },
+  bottomHight: {
+    height: Height.height300
   },
 });
