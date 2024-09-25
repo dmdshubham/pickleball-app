@@ -12,8 +12,9 @@ import DateMonthComponent from '../components/DateMonthComponent';
 import SelectTimeComponent from '../components/SelectTimeComponent';
 import SectionBlock from '../components/SectionBlock';
 import { CreateGameData, CreateGameTypeData } from '../../../data/createGameData';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { NewGame } from '@enums/ENUM';
+import { NEW_GAME_COURT } from '@constants/screens';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
@@ -145,7 +146,7 @@ const CreateNewGame = () => {
                         backTitle={Buttons.CANCEL}
                         role={checkNextButton()}
                         onBackPress={() => goBack()}
-                        onNextPress={() => { }}
+                        onNextPress={() => navigate(NEW_GAME_COURT)}
                     />
                 </View>
             </SafeAreaView>
