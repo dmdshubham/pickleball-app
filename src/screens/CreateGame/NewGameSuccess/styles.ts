@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
         backgroundColor: Color.black,
         position: Position.absolute,
         alignSelf: Alignment.center,
-        // top: 180,
         top: Percentages.percent20,
         paddingVertical: Spacing.large3,
         paddingHorizontal: Spacing.large2,

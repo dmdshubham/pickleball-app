@@ -68,19 +68,16 @@ const NewGameCourt = () => {
     return (
         <View style={styles.container}>
             <SafeAreaView style={globalStyles.flex1}>
-
                 <Text
                     content={Labels.gameScreen.selectCourt}
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontLarge4}
                     style={globalStyles.primaryText}
                 />
-
                 <Text
                     style={[globalStyles.subHeading, styles.marginBxLarge2]}
                     content={Labels.gameScreen.selectCourtSubHeading}
                 />
-
                 <SearchBar
                     searchText={searchText}
                     handleSearch={handleSearch}
@@ -105,7 +102,6 @@ const NewGameCourt = () => {
                     fontFamily={Fonts.sfProRegular}
                     fontSize={FontSizes.fontMedium1}
                 />
-
                 <View style={styles.subContainer}>
                     {filteredData.length === 0 && <NoCourtData />}
                     <View style={styles.listView}>
@@ -117,13 +113,11 @@ const NewGameCourt = () => {
                         />
                     </View>
                 </View>
-
                 <View style={styles.footerBg}>
                     <OnboardingFooter
                         backTitle={Buttons.CANCEL}
                         role={checkNextButton()}
                         onBackPress={() => goBack()}
-                        // onNextPress={() => navigate("FinalSuccess")}
                         onNextPress={() => navigate(NEW_GAME_SUCCESS)}
                     />
                 </View>
