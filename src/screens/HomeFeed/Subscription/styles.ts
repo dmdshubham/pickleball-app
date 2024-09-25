@@ -17,7 +17,11 @@ export const styles = StyleSheet.create({
     padding: Spacing.medium4,
     alignItems: Alignment.flex_end,
   },
-  subContainer: { marginHorizontal: Spacing.large3, marginBottom: 100 },
+  subContainer: {
+    marginHorizontal: Spacing.large3,
+    marginBottom: 100,
+    marginTop: Spacing.large3,
+  },
   weeklyText: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium3,
