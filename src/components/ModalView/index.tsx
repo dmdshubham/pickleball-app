@@ -1,11 +1,10 @@
 import { Modal } from 'react-native';
 
-const ModalView = ({children}: any) => (
+const ModalView = ({ children, fromSignup }: any) => (
   <Modal
-    animationType="slide"
+    animationType={fromSignup ? 'none' : 'slide'}
     transparent={true}
-    visible={true}
-  >
+    visible={true}>
     {children}
   </Modal>
 );
