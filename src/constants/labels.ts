@@ -236,6 +236,18 @@ export const Labels = {
     requireDuprAccount: 'Require connected DUPR account',
     allPlayersDuprGame:
       'Require all players agree to submit results to DUPR prior to game start',
+    youAreOrganiser: 'You’re the organiser',
+    GamePermission: 'Game Permissions',
+    allowPlayerTo: 'Allow players to',
+    gameRepeate: 'Does this game repeat',
+    inviteOther: 'Invite others',
+    privateMsgAdmin: 'Private message the admins',
+    Daily: 'Daily',
+    Weekdays: 'Weekdays (Mon-Fri)',
+    onWednesday: 'Every week on a Wednesday',
+    onFirst4Wednesday: 'On the ‘1st/2nd/3rd/4th’\nWednesday of each month',
+    onSixteenth: 'On the ‘16th’ of each month',
+    every2ndWednesday: 'Every 2nd week on a\nWednesday (alternate weeks)',
   },
   homeFeed: {
     Nearby: 'Nearby',
