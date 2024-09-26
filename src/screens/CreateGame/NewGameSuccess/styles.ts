@@ -1,4 +1,4 @@
-import { Alignment, BorderRadius, Color, FlexDirection, Fonts, FontSizes, Percentages, Position, Spacing } from "@constants/common";
+import { Alignment, BorderRadius, Color, FlexDirection, Fonts, FontSizes, Percentages, Position, Spacing, windowHeight } from "@constants/common";
 import { isiOS } from "@constants/platform";
 import { StyleSheet } from "react-native";
 
@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
         backgroundColor: Color.black,
         position: Position.absolute,
         alignSelf: Alignment.center,
-        top: Percentages.percent20,
+        top: windowHeight * 0.20,
         paddingVertical: Spacing.large3,
         paddingHorizontal: Spacing.large2,
         borderRadius: Spacing.medium4
@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
         backgroundColor: Color.black,
         position: Position.absolute,
         alignSelf: Alignment.center,
-        bottom: isiOS ? Percentages.percent15 : Percentages.percent20,
+        bottom: isiOS ? windowHeight * 0.16 : windowHeight * 0.20,
         paddingVertical: Spacing.large3,
         paddingHorizontal: Spacing.large2,
         borderRadius: Spacing.medium4

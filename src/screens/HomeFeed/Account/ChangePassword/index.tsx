@@ -11,8 +11,9 @@ import globalStyles from '@styles/globalStyles';
 import { useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import { styles } from '../styles';
+import { ChangePasswordProps } from '../types';
 
-const ChangePassword = ({ title, handleBack }) => {
+const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
   const [password, setPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -85,7 +86,7 @@ const ChangePassword = ({ title, handleBack }) => {
         </View>
         <View style={styles.button}>
           <Button
-            title={Labels.authentication.Reset_Password}
+            title={Labels.myAccount.changePassword}
             role={ButtonRole.primary}
           />
         </View>
