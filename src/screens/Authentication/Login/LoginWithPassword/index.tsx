@@ -40,8 +40,6 @@ const LoginWithPassword = ({ route }) => {
   const [inputError, setError] = useState<unknown | string>(null);
 
   const loginWithPassword = async () => {
-    console.log('here');
-
     if (passwordVal === '') {
       setError(InputFieldError.EMPTY_PASSWORD);
     } else {
