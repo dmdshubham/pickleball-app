@@ -2,6 +2,7 @@ import {
   Alignment,
   Color,
   FlexDirection,
+  Height,
   Percentages,
   Position,
   Spacing,
@@ -19,7 +20,7 @@ export const styles = StyleSheet.create({
   },
   txtStyle: { paddingBottom: Spacing.medium1, marginLeft: Spacing.small4 },
   dividerLine: {
-    height: 1,
+    height: Height.height1,
     backgroundColor: Color.tabUnselected,
     width: Percentages.hundred,
     marginVertical: Spacing.large3,
