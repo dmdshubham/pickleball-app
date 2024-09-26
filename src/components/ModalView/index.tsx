@@ -1,11 +1,11 @@
+import { ANIMATION_TYPE } from '@constants/enum';
 import { Modal } from 'react-native';
 
-const ModalView = ({children}: any) => (
+const ModalView = ({ children, fromSignup }: any) => (
   <Modal
-    animationType="slide"
+    animationType={fromSignup ? ANIMATION_TYPE.NONE : ANIMATION_TYPE.SLIDE}
     transparent={true}
-    visible={true}
-  >
+    visible={true}>
     {children}
   </Modal>
 );

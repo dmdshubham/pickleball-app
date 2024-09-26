@@ -1,7 +1,7 @@
 import React from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
-import { SinglesBat, DoublesBat, PracticeNet } from '@assets/images';
+import { SinglesBat, DoublesBat, PracticeNet, DrillsIcon } from '@assets/images';
 import {
   Alignment,
   Color,
@@ -25,7 +25,7 @@ const GameCardHeader = ({ item, isGameInfoHeader = false }: GameCardProps) => {
       case GameType.practice:
         return <PracticeNet />
       case GameType.drills:
-        return <SinglesBat />
+        return <DrillsIcon />
       default:
         return <SinglesBat />
     }

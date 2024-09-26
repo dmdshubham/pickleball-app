@@ -84,6 +84,8 @@ export const Labels = {
     Id: 'ID',
     newPassword: 'New Password',
     oldPassword: 'Old Password',
+    currentPassword: 'Current Password',
+    confirmPassword: 'Confirm Password',
   },
   authentication: {
     Get_Started: 'Let’s get started',
@@ -254,6 +256,11 @@ export const Labels = {
     onFirst4Wednesday: 'On the ‘1st/2nd/3rd/4th’\nWednesday of each month',
     onSixteenth: 'On the ‘16th’ of each month',
     every2ndWednesday: 'Every 2nd week on a\nWednesday (alternate weeks)',
+    selectCourt: 'Select your court',
+    selectCourtSubHeading: 'Select the court you want to play at.',
+    gameCreated: 'Your game was created!',
+    remove: 'Remove',
+    editGame: 'Edit game',
     selectCourt: 'Select your court',
     selectCourtSubHeading: 'Select the court you want to play at.',
     gameCreated: 'Your game was created!',
@@ -474,4 +481,12 @@ export const InputFieldError = {
   EMAIL_NOT_EXIST: "We don't have an account with that email",
   EMPTY_STUDENT_EMAIL: 'Please enter student email',
   VALID_STUDENT_EMAIL: 'Please enter valid student email',
+};
+
+export const ActionBottons = {
+  SEND_MESSAGE: 'Send message',
+  CHECK_IN: 'Check in',
+  FIND_GAME: 'Find game',
+  CREATE_GAROUP: 'Create group',
+  CREATE_GAME: 'Create game',
 };

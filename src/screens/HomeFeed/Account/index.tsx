@@ -1,5 +1,5 @@
 import Header from '@components/Header';
-import { View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import { FlatList } from 'react-native-gesture-handler';
 import RenderAccountSettings from './RenderAccountSettings';
 import Mail from '@assets/images/mail';
@@ -18,13 +18,20 @@ interface AccountProps {
   handleGoBack: () => void;
 }
 
-const Account = ({ title, handleGoBack }: AccountProps) => {
+const Account = ({
+  title,
+  handleGoBack,
+  handleAccountSetting,
+}: AccountProps) => {
   return (
     <View>
+      <SafeAreaView />
       <Header title={title} goBack={handleGoBack} />
       <FlatList
         data={AccountSettingList}
-        renderItem={({ item }) => RenderAccountSettings({ item })}
+        renderItem={({ item }) =>
+          RenderAccountSettings({ item, handleAccountSetting })
+        }
       />
     </View>
   );

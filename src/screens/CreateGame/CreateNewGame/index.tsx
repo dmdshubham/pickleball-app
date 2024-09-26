@@ -19,7 +19,8 @@ import { NEW_GAME_COURT } from '@constants/screens';
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
 
-const CreateNewGame = () => {
+const CreateNewGame = ({ route }) => {
+    const { isEdit } = route?.params
     const [selectedDay, setSelectedDay] = useState('');
     const [selectedMonth, setSelectedMonth] = useState('');
     const [selectedTimezone, setSelectedTimezone] = useState('');
@@ -53,7 +54,7 @@ const CreateNewGame = () => {
             <SafeAreaView style={globalStyles.flex1}>
                 <ScrollView showsVerticalScrollIndicator={false}>
                     <Text
-                        content={Buttons.NEW_GAME}
+                        content={isEdit ? Labels.gameScreen.editGame : Buttons.NEW_GAME}
                         fontFamily={Fonts.workSansMedium}
                         fontSize={FontSizes.fontLarge4}
                         style={styles.setLoc}
@@ -144,9 +145,10 @@ const CreateNewGame = () => {
                 <View style={styles.footerBg}>
                     <OnboardingFooter
                         backTitle={Buttons.CANCEL}
+                        nextTitle={isEdit ? Buttons.UPDATE : Buttons.NEXT}
                         role={checkNextButton()}
                         onBackPress={() => goBack()}
-                        onNextPress={() => navigate(NEW_GAME_COURT)}
+                        onNextPress={() => isEdit ? goBack() : navigate(NEW_GAME_COURT)}
                     />
                 </View>
             </SafeAreaView>

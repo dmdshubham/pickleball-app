@@ -76,9 +76,7 @@ const Login = () => {
             error={error}
           />
           <Button
-            onPress={() => {
-              handleEmailValidation();
-            }}
+            onPress={handleEmailValidation}
             color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
             title={Buttons.LOGIN_WITH_PASSWORD}
             role={

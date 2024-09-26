@@ -1,19 +1,45 @@
-import React from 'react';
-import {  View } from 'react-native';
+import React, { useState } from 'react';
+import {  Animated, Easing, View } from 'react-native';
 import HomeFeed from '../screens/HomeFeed';
 import { HOME_FEED, GAME_FEED, CENTER_FEED, MESSAGE_FEED, CALENDAR_FEED } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import ExploreFeed from '../screens/ExplorerFeed';
+import CenterActionButtons from '@screens/CenterActionButtons';
+import CustomBottomSheet from '@components/CustomBottomSheet';
 import CalendarFeed from '@screens/CalendarFeed';
 import {  CalendarImg, MapBottomImg, HomeBottomImg, Map, MessageImg, PlusBottom } from '../assets/images';
 import { Color } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import { ChatScreensStack } from './ChatScreensStack';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
+import ChatFeed from '@screens/Chats';
 
 const Tab = createBottomTabNavigator();
-const TabNavigator = () => (
+const TabNavigator = () => {
+  const [showBottonSheet, setShowBottomSheet] = useState(false)
+  const [rotation, setRotation] = useState(new Animated.Value(0));
 
+  const rotateIcon = () => {
+    Animated.timing(rotation, {
+      toValue: 1, 
+      duration: 200,
+      easing: Easing.linear,
+      useNativeDriver: true,
+    }).start(() => {
+      setRotation(new Animated.Value(0));
+    });
+  };
+
+  const hideCenterActionButtons = () => {
+    setShowBottomSheet(false)
+  }
+
+  const rotateInterpolation = rotation.interpolate({
+    inputRange: [0, 1],
+    outputRange: ['0deg', '45deg'],
+  });
+
+  return(
+  <>
   <Tab.Navigator initialRouteName="Home" screenOptions={({ route }) => ({
     headerShown: false,
     tabBarActiveBackgroundColor: Color.transparent,
@@ -43,18 +69,29 @@ const TabNavigator = () => (
       },
     }}></Tab.Screen>
 
-    <Tab.Screen name={CENTER_FEED} component={ExploreFeed} options={{
-      tabBarIcon: ({ focused }) => (
-        <View style={styles.centerTabStyle}>
-          <View style={styles.dotViewStyle}>
+    <Tab.Screen 
+      name={CENTER_FEED} 
+      component={CenterActionButtons} 
+      options={{
+        tabBarIcon: ({ focused }) => (
+          <View style={styles.centerTabStyle}>
+            <View style={styles.dotViewStyle}>
             <PlusBottom style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.centerTab]} />
+            </View>
           </View>
-        </View>
-      ),
-      tabBarLabel: '',
-    }}></Tab.Screen>
+        ),
+        tabBarLabel: '',
+      }}
+      listeners={({navigation})=>({
+        tabPress: event => {
+          event.preventDefault();
+          rotateIcon();
+          setShowBottomSheet(prev => !prev)
+        }
+      })}
+    ></Tab.Screen>
 
-    <Tab.Screen name={MESSAGE_FEED} component={ChatScreensStack} options={{
+    <Tab.Screen name={MESSAGE_FEED} component={ChatFeed} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.dotViewStyle}>
           <MessageImg style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]} />
@@ -74,7 +111,16 @@ const TabNavigator = () => (
       tabBarLabel: '',
     }}></Tab.Screen>
         
-  </Tab.Navigator>
+ </Tab.Navigator>
+
+  <CustomBottomSheet visible={showBottonSheet} onClose={hideCenterActionButtons} >
+    <View style={{bottom: 100}}>   
+      {/* TODO: Need to set spacing and placing of action buttons */}
+      <CenterActionButtons hideCenterActionButtons={hideCenterActionButtons}/>
+    </View>
+  </CustomBottomSheet>
+  </>
 );
+}
 
 export default TabNavigator;

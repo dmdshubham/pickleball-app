@@ -60,6 +60,7 @@ const NewsList = ({ newsData }) => {
       <FlatList
         data={listData}
         extraData={listData}
+        scrollEnabled={false}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderNewsContent}
         contentContainerStyle={styles.listContainer}

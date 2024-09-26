@@ -12,7 +12,7 @@ function CheckYello(props) {
       {...props}>
       <Path
         d="M14.6 4.8l-7.7 7.7L3.4 9"
-        stroke="#D9F518"
+        stroke={props.color ?? '#D9F518'}
         strokeWidth={2}
         strokeLinecap="round"
         strokeLinejoin="round"

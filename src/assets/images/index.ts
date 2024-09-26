@@ -62,6 +62,8 @@ import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
 import FilterImg from './filter';
+import CreateGroup from './createGroup';
+import CrossBottom from './crossBottom';
 import ArrowCircleLeft from './arrowCircleLeft';
 import ArrowCircleRight from './arrowCircleRight';
 import ChevronDown from './chevronDown';
@@ -77,6 +79,8 @@ import ShareIcon from './share';
 import CheckMarkLime from './checkMarkLime';
 import WebSite from './webSite';
 import Phone from './phone';
+import UserFriends from './userFirends';
+import ChatCircleYellow from './chatCircleYellow';
 
 export {
   ProfileEdit,
@@ -141,6 +145,8 @@ export {
   DoublesBat,
   PracticeNet,
   FilterImg,
+  CreateGroup,
+  CrossBottom,
   ArrowCircleLeft,
   ArrowCircleRight,
   ChevronDown,
@@ -156,6 +162,8 @@ export {
   CheckMarkLime,
   WebSite,
   Phone,
+  UserFriends,
+  ChatCircleYellow
 };
 
 export const BG_IMAGE = require('./bgimg.png');
