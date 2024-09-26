@@ -227,6 +227,8 @@ export const Labels = {
     WantToPlay: ' want to play pickleball',
     CourtsNearBy: 'courts nearby',
     SearchNear: 'Search Near',
+    WantsToPlay: 'wants to play',
+    IsPlaying: 'is Playing',
   },
   gameScreen: {
     Game: 'Game',
