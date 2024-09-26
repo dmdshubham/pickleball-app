@@ -171,15 +171,16 @@ const globalStyles = StyleSheet.create({
   },
   dotSeperator: {
     backgroundColor: Color.arcticLime,
-    height: Dimension.xxxSmall1, 
+    height: Dimension.xxxSmall1,
     width: Dimension.xxxSmall1,
-    borderRadius: Dimension.xxxSmall1, 
+    borderRadius: Dimension.xxxSmall1,
     marginHorizontal: Spacing.small3,
   },
-  safeAreaView:{
-    flex: 1, 
-    backgroundColor: Color.black
-  }
+  safeAreaView: {
+    flex: 1,
+    backgroundColor: Color.black,
+  },
+  marginBottom24: { marginBottom: Spacing.large3 },
 });
 
 export default globalStyles;

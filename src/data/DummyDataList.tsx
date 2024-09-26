@@ -9,6 +9,7 @@ import {
   Tournaments_near,
 } from '@assets/images';
 import { GameType } from '@constants/common';
+import { Labels } from '@constants/labels';
 
 export const CourtsListSetStatus = [
   {
@@ -308,35 +309,41 @@ export const ProfileImages = [
   'https://example.com/profile4.jpg', // Max 3 will be displayed
 ];
 
-export const DummyUserImage = 'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg'
+export const DummyUserImage =
+  'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
 
 export const GameMemberList = [
   {
     userId: 1,
-    ratings: "2.0",
-    profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
-    userName: "Abhishek Agrawal",
+    ratings: '2.0',
+    profileImage:
+      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+    userName: 'Abhishek Agrawal',
   },
   {
     userId: 2,
-    ratings: "3.0",
-    profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
-    userName: "Sagar Chavan",
-  }, {
+    ratings: '3.0',
+    profileImage:
+      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+    userName: 'Sagar Chavan',
+  },
+  {
     userId: 3,
-    ratings: "2.5",
-    profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
-    userName: "Lovepreet",
-  }
-]
+    ratings: '2.5',
+    profileImage:
+      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+    userName: 'Lovepreet',
+  },
+];
 
 export const InviteFriendsList = [
   {
     userDetails: {
       userId: 1,
-      ratings: "2.0",
-      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
-      userName: "Abhishek Agrawal",
+      ratings: '2.0',
+      profileImage:
+        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+      userName: 'Abhishek Agrawal',
     },
     isSelected: true,
     isAlreadySelected: false,
@@ -344,9 +351,10 @@ export const InviteFriendsList = [
   {
     userDetails: {
       userId: 2,
-      ratings: "3.0",
-      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
-      userName: "Sagar Chavan",
+      ratings: '3.0',
+      profileImage:
+        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+      userName: 'Sagar Chavan',
     },
     isSelected: false,
     isAlreadySelected: false,
@@ -354,9 +362,10 @@ export const InviteFriendsList = [
   {
     userDetails: {
       userId: 3,
-      ratings: "2.5",
-      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
-      userName: "Lovepreet",
+      ratings: '2.5',
+      profileImage:
+        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+      userName: 'Lovepreet',
     },
     isSelected: true,
     isAlreadySelected: true,
@@ -364,48 +373,48 @@ export const InviteFriendsList = [
   {
     userDetails: {
       userId: 4,
-      ratings: "5",
-      profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
-      userName: "Abhi",
+      ratings: '5',
+      profileImage:
+        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+      userName: 'Abhi',
     },
     isSelected: true,
     isAlreadySelected: true,
   },
-
-]
+];
 
 export const InviteGroupList = [
   {
     groupName: 'Ace Bouncers',
-    groupId: '1'
+    groupId: '1',
   },
   {
     groupName: 'Group 2',
-    groupId: '2'
+    groupId: '2',
   },
   {
     groupName: 'Group 3',
-    groupId: '3'
+    groupId: '3',
   },
   {
     groupName: 'Group 4',
-    groupId: '4'
+    groupId: '4',
   },
   {
     groupName: 'Group 5',
-    groupId: '5'
+    groupId: '5',
   },
   {
     groupName: 'Group 6',
-    groupId: '6'
+    groupId: '6',
   },
   {
     groupName: 'Group 7',
-    groupId: '7'
-  }
-]
+    groupId: '7',
+  },
+];
 
-export const InvitedMembers = ['Abhishek', 'Lovepreet']
+export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 
 export const GameInviteLink = 'https://pbgo.app/alsfdnsldnflksdn';
 export const CourtInfo = {
@@ -413,11 +422,7 @@ export const CourtInfo = {
   court_name: 'Walter Reed Park',
   surface_features: [],
   net_lines: [],
-  amenities: [
-    'Restrooms',
-    'Locker Rooms',
-    'Cafeteria'
-  ],
+  amenities: ['Restrooms', 'Locker Rooms', 'Cafeteria'],
   photos_videos: null,
   created_by: 0,
   court_id: '10459',
@@ -429,8 +434,7 @@ export const CourtInfo = {
   state: 'Virginia',
   zipcode: '22204',
   country: 'United States',
-  website:
-    'https://parks.arlingtonva.us',
+  website: 'https://parks.arlingtonva.us',
   total_courts: 9,
   badges: 'Free to Play',
   latitude: 38.85794,
@@ -502,8 +506,28 @@ export const CourtInfo = {
   updated_at: '2024-06-20T17:43:12.363Z',
   deleted_at: null,
 };
-export const createdGameInfo = {
-  formate: "Doubles 2.0-3.0",
-  date: "Sat, 13 April \n9:00am - 10:00am",
-  gameDetail: "Loews Hotels Coronado Bay Resort . Private . 4 players"
-}
+
+export const SubscriptionList = [
+  { label: 'Weekly', monthly: '$12/month', totalAmt: '$3.99/week' },
+  { label: 'Yearly', monthly: '$5/month', totalAmt: '$69.99/year' },
+  { label: 'Monthly', monthly: '$9.99/mo' },
+];
+
+const { note1, note2, note3, note4, note5, note6, note7, note8 } =
+  Labels.myAccount.subscriptionScreen;
+export const PlanList = [
+  note1,
+  note2,
+  note3,
+  note4,
+  note5,
+  note6,
+  note7,
+  note8,
+];
+
+export const SubscriptionToggleBtnData = {
+  day: '7-Day',
+  trial: 'Free Trial',
+  amount: 'then $9.99/month',
+};

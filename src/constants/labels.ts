@@ -386,6 +386,26 @@ export const Labels = {
     support: 'Support',
     supportHandle: 'We will get back at you as soon as possible.',
     howWeCanHelp: 'How can we help',
+    subscriptionScreen: {
+      YourSubscription: 'Your subscription',
+      subscriptions: 'Subscriptions',
+      weekly: 'Weekly',
+      yearly: 'Yearly',
+      monthly: 'Monthly',
+      allPlansInclude: 'All plans include:',
+      note1:
+        'Get access to all locations and play games anywhere in the world.',
+      note2: 'Customise & remove ads from your feed.',
+      note3:
+        'Your games will be at the top of people’s feeds, so your games get filled faster.',
+      note4:
+        'Access to Premium articles and tips from pro players in your home feed. ',
+      note5: 'Create unlimited games at one time.(Current limit is 5)',
+      note6: 'Join unlimited groups. (Current limit is 5)',
+      note7: 'Add private courts.',
+      note8: 'Unique premium member discounts.',
+      subscribe: 'Subscribe',
+    },
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
