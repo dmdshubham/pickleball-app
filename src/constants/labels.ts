@@ -43,6 +43,7 @@ export const Buttons = {
   UNLIMITED: 'Unlimited',
   INVITE_GROUPS: 'Invite Groups',
   VIEW_GAME: 'View Game',
+  UPDATE: "Update"
 };
 
 export const Placeholders = {
@@ -250,7 +251,8 @@ export const Labels = {
     every2ndWednesday: 'Every 2nd week on a\nWednesday (alternate weeks)',
     selectCourt: "Select your court",
     selectCourtSubHeading: "Select the court you want to play at.",
-    gameCreated: "Your game was created!"
+    gameCreated: "Your game was created!",
+    editGame: "Edit game"
   },
   homeFeed: {
     Nearby: 'Nearby',
