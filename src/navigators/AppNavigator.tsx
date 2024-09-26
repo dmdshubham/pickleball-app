@@ -21,6 +21,10 @@ import GameInviteSuccess from '@screens/GameInviteSuccess';
 import NewGameCourt from '@screens/CreateGame/NewGameCourt';
 import CourtsInfo from '@screens/ExplorerFeed/Courts/CourtsInfo';
 import NewGameSuccess from '@screens/CreateGame/NewGameSuccess';
+import GroupChannelCreate from '@screens/Chats/GroupChannelCreate';
+import GroupChannel from '@screens/Chats/GroupChannel';
+import GroupChannelSettings from '@screens/Chats/GroupChannelSettings';
+import GroupChannelMembers from '@screens/Chats/GroupChannelMembers';
 
 const AppStack = createStackNavigator();
 
@@ -73,6 +77,12 @@ const AppNavigator = () => {
       <AppStack.Screen name={screens.NEW_GAME_COURT} component={NewGameCourt} />
       <AppStack.Screen name={screens.NEW_GAME_SUCCESS} component={NewGameSuccess} />
       <AppStack.Screen name={screens.COURT_INFO} component={CourtsInfo} />
+      <AppStack.Group>
+      <AppStack.Screen name={screens.GROUP_CHANNEL_CREATE} component={GroupChannelCreate} />
+      <AppStack.Screen name={screens.GROUP_CHANNEL} component={GroupChannel} />
+      <AppStack.Screen name={screens.GROUP_CHANNEL_SETTINGS} component={GroupChannelSettings} />
+      <AppStack.Screen name={screens.GROUP_CHANNEL_MEMBERS} component={GroupChannelMembers} />
+      </AppStack.Group>
     </AppStack.Navigator>
   );
 };

@@ -28,7 +28,7 @@ import { navigate, replace } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { removeUserToken } from '@redux/reducers/authStackSlice';
-import { persistor } from '@redux/store';
+import { persistor, RootState } from '@redux/store';
 import { removeAuthData } from '@redux/reducers/authSlice';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import Card from '@components/Card';
@@ -50,6 +50,7 @@ import HelpAndSupport from './HelpAndSupport';
 import Subscription from './Subscription';
 import ChangePassword from './Account/ChangePassword';
 import ChangeEmail from './Account/EmailAddress';
+import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -67,7 +68,8 @@ const HomeFeed = () => {
   const [showChangePassword, setShowChangePassword] = useState(false);
   const [showSubscription, setShowSubscription] = useState(false);
 
-  const { userData } = useSelector(state => state?.reducer?.getUserDetails);
+  const { userData } = useSelector((state: RootState) => state?.reducer?.getUserDetails);
+  const { showSignupModal } = useSelector((state: RootState) => state?.reducer?.bottomTabActions);
   const { userRatings } = useGetUserRatings();
 
   const { getUserDetailAPI } = useGetUserDetails();
@@ -91,6 +93,13 @@ const HomeFeed = () => {
   useEffect(() => {
     getUserDetailAPI();
   }, []);
+
+  useEffect(()=>{
+  if (showSignupModal) {
+  setShowGuestModal(showSignupModal)
+  }
+  },[showSignupModal])
+
   const dispatch = useDispatch();
 
   const tabItemPress = (itemName: string) => {
@@ -212,6 +221,7 @@ const HomeFeed = () => {
   const handleNavigateSignup = () => {
     setShowGuestModal(false);
     handleCrossOnPress();
+    dispatch(setShowSignupModal(false))
     replace(LOGIN_WELCOME);
     dispatch(unAuthUser());
   };
@@ -246,7 +256,7 @@ const HomeFeed = () => {
   const RenderUI = () => {
     switch (true) {
       case showGuestModal:
-        return <SignUpModal handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()} />
+        return <SignUpModal handleClose={() => {setShowGuestModal(false); dispatch(setShowSignupModal(false))}} handleSignUp={() => handleNavigateSignup()} />
       case termAndConditionUrl !== '':
         return <WebPageComponent title={termAndConditions} goBack={() => setTermAndConditionUrl('')} url={Links.Pickleball_Url} />
       case privacyPolicyUrl !== '':
