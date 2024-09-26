@@ -10,6 +10,7 @@ import { Color } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import { ChatScreensStack } from './ChatScreensStack';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
+import ChatFeed from '@screens/Chats';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => (
@@ -54,7 +55,7 @@ const TabNavigator = () => (
       tabBarLabel: '',
     }}></Tab.Screen>
 
-    <Tab.Screen name={MESSAGE_FEED} component={ChatScreensStack} options={{
+    <Tab.Screen name={MESSAGE_FEED} component={ChatFeed} options={{
       tabBarIcon: ({ focused }) => (
         <View style={styles.dotViewStyle}>
           <MessageImg style={[{ color: focused ? Color.white : Color.tabUnselected }, styles.bottomTabIcon]} />

@@ -425,6 +425,9 @@ export const Labels = {
     Invite: 'Invite',
     InviteSent: 'Your invites\nhave been sent!',
   },
+  chatFeed: {
+    Chats: 'Chats'
+  },
 };
 
 export const ApiKeys = {
