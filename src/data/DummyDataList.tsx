@@ -531,3 +531,8 @@ export const SubscriptionToggleBtnData = {
   trial: 'Free Trial',
   amount: 'then $9.99/month',
 };
+export const createdGameInfo = {
+  formate: "Doubles 2.0-3.0",
+  date: "Sat, 13 April \n9:00am - 10:00am",
+  gameDetail: "Loews Hotels Coronado Bay Resort . Private . 4 players"
+}
