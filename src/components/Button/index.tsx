@@ -1,9 +1,22 @@
 import React, { ReactNode } from 'react';
-import { Image, Pressable, Text } from 'react-native';
 import {
-  ButtonRole, Alignment,
-  ButtonSubType, Color, FontSizes, Dimension, IconSize, Spacing,
-  Fonts
+  Image,
+  Pressable,
+  PressableProps,
+  Text,
+  TextProps,
+  TouchableHighlightProps,
+} from 'react-native';
+import {
+  ButtonRole,
+  Alignment,
+  ButtonSubType,
+  Color,
+  FontSizes,
+  Dimension,
+  IconSize,
+  Spacing,
+  Fonts,
 } from '../../constants/common';
 import { getContainerStyle, getTextStyle } from './buttonStyles';
 import { IconsLibrary } from '../Icon/iconsLibrary';
@@ -11,29 +24,31 @@ import Icon from '../Icon';
 import globalStyles from '../../styles/globalStyles';
 
 interface ButtonProps {
-    bordered?: boolean;
-    disabled?: boolean;
-    fontSize?: number;
-    fontFamily?: string,
-    height?: number;
-    iconColor?: string;
-    iconName?: keyof typeof IconsLibrary;
-    iconPosition?: Alignment;
-    iconSize?: number;
-    isSelected?: boolean;
-    loading?: boolean;
-    marginHorizontal?: number;
-    marginVertical?: number;
-    onPress: () => void;
-    role?: ButtonRole;
-    round?: boolean;
-    subType?: ButtonSubType;
-    title: string;
-    color: string;
-    width?: string;
-    image?: string;
-    sideImageComponent?: ReactNode;
-    rightImageComponent?: ReactNode;
+  bordered?: boolean;
+  disabled?: boolean;
+  fontSize?: number;
+  fontFamily?: string;
+  height?: number;
+  iconColor?: string;
+  iconName?: keyof typeof IconsLibrary;
+  iconPosition?: Alignment;
+  iconSize?: number;
+  isSelected?: boolean;
+  loading?: boolean;
+  marginHorizontal?: number;
+  marginVertical?: number;
+  onPress: () => void;
+  role?: ButtonRole;
+  round?: boolean;
+  subType?: ButtonSubType;
+  title: string;
+  color: string;
+  width?: string;
+  image?: string;
+  sideImageComponent?: ReactNode;
+  rightImageComponent?: ReactNode;
+  style?: PressableProps['style'];
+  titleStyle?: TextProps['style'];
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -57,20 +72,22 @@ const Button: React.FC<ButtonProps> = ({
   width,
   image,
   sideImageComponent,
-  rightImageComponent
+  rightImageComponent,
+  style,
+  titleStyle
 }) => {
   const onPressButton = (event: any) => onPress && onPress();
   return (
     <Pressable
       onPress={onPressButton}
       disabled={disabled || loading}
-      style={[{width: width},role && getContainerStyle(role)]}
-      
-    >
+      style={[{ width: width }, role && getContainerStyle(role), style]}>
       {sideImageComponent ? sideImageComponent : null}
-      {iconName ? <Icon iconName={iconName} color='white'  role={role} /> : null}
-      {image ? <Image source={image} style={globalStyles.marginRight12} /> : null}
-      <Text style={[{color: color, }, role && getTextStyle(role)]}>
+      {iconName ? <Icon iconName={iconName} color="white" role={role} /> : null}
+      {image ? (
+        <Image source={image} style={globalStyles.marginRight12} />
+      ) : null}
+      <Text style={[{ color: color }, role && getTextStyle(role), titleStyle]}>
         {title}
       </Text>
       {rightImageComponent ? rightImageComponent : null}

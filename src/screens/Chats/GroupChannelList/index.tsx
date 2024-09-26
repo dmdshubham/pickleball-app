@@ -1,4 +1,4 @@
-import { GROUP_CHANNEL, GROUP_CHANNEL_CREATE } from '@constants/screens';
+import { GROUP_CHANNEL } from '@constants/screens';
 import { useNavigation } from '@react-navigation/native';
 import {
   createGroupChannelListFragment,
@@ -12,9 +12,8 @@ const GroupChannelList = () => {
   const navigation = useNavigation<any>();
   return (
     <GroupChannelListFragment
-      onPressCreateChannel={(channelType) => {
+      onPressCreateChannel={() => {
         // Navigate to GroupChannelCreate function.
-        navigation.navigate(GROUP_CHANNEL_CREATE, { channelType });
       }}
       onPressChannel={(channel) => {
         // Navigate to GroupChannel function.

@@ -50,3 +50,7 @@ export const COURT_INFO = 'CourtsInfo';
 export const EXPLORE_FEED = 'ExploreFeed';
 export const COURTS = 'Courts';
 export const CREATE_NEW_GAME = 'CreateNewGame';
+export const GROUP_CHAT = 'Groups';
+export const GAME_CHAT = 'Game';
+export const PRIVATE_CHAT = 'Private';
+export const DISCOVER_CHAT = 'Discover';

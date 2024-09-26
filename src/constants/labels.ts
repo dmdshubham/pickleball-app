@@ -394,7 +394,10 @@ export const Labels = {
     InviteLink: 'Invite link',
     Groups: 'Groups',
     Invite: 'Invite'
-  }
+  },
+  chatFeed: {
+    Chats: 'Chats',
+  },
 };
 
 export const ApiKeys = {
