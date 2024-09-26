@@ -1,7 +1,7 @@
 import React from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { Pink_heart } from '@assets/images';
+import { Pink_heart, ProfileEdit } from '@assets/images';
 import {
   Fonts,
   FontSizes,
@@ -9,16 +9,26 @@ import {
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { GameCardProps } from './types';
+import globalStyles from '@styles/globalStyles';
 
-const GameCardDetails = ({ item }: GameCardProps) => {
+const GameCardDetails = ({ item, editGame, canEdit }: GameCardProps) => {
 
   return (
     <>
-      <Text
-        content={item.date}
-        fontFamily={Fonts.workSansMedium}
-        fontSize={FontSizes.fontMedium5}
-      />
+      <View style={styles.editContainer}>
+        <Text
+          content={item.date}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium5}
+        />
+        {canEdit && <TouchableOpacity 
+          style={globalStyles.editPencil}
+          onPress={editGame}
+        >
+          <ProfileEdit />
+        </TouchableOpacity>
+        }
+      </View>
       <Text
         content={item.time}
         fontFamily={Fonts.sfProRegular}

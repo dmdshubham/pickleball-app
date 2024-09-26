@@ -7,6 +7,7 @@ import {
   FlexDirection,
   Alignment,
   windowHeight,
+  Dimension,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -36,6 +37,11 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: BorderRadius.medium4,
     paddingHorizontal: Spacing.large2,
     paddingVertical: Spacing.medium4
+  },
+  editContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    height: Dimension.xSmall3,
   },
   dateText: {
     marginTop: Spacing.small2,

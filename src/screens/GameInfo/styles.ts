@@ -8,16 +8,49 @@ import {
   Alignment,
   Dimension,
   Position,
+  Percentages,
+  BorderWidth,
+  ResizeMode,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
     flex: Spacing.xSmall1,
+    backgroundColor: Color.chineseBlack,
+  },
+  organiserView: {
+    flexDirection: FlexDirection.row,
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.medium2,
     backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium4,
+    marginBottom: Spacing.large3,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+  },
+  leftContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  circle: {
+    width: Dimension.xSmall2,
+    height: Dimension.xSmall2,
+    borderRadius: BorderRadius.medium3,
+    borderWidth: BorderWidth.extraSmall1,
+    borderColor: Color.white,
+  },
+  image: {
+    width: Percentages.hundred,
+    height: Percentages.hundred,
+    resizeMode: ResizeMode.cover,
+    borderRadius: BorderRadius.medium3,
+  },
+  organiserText: {
+    marginLeft: Spacing.medium4
   },
   gameDetailView: {
-    paddingHorizontal: Spacing.large2,
-    paddingVertical: Spacing.medium4
+    paddingHorizontal: Spacing.large3,
+    paddingVertical: Spacing.large3
   },
   addPlayerView: {
     flexDirection: FlexDirection.row,
@@ -52,5 +85,52 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     alignSelf: Alignment.center,
+    backgroundColor: Color.chineseBlack,
+    paddingTop: Spacing.small4,
   },
+  modalView: {
+    width: Percentages.hundred,
+    backgroundColor: Color.black,
+    borderTopStartRadius: Spacing.large3,
+    borderTopEndRadius: Spacing.large3,
+    shadowColor: Color.black,
+    shadowOffset: {
+      width: Dimension.xxxxSmall1,
+      height: Spacing.small1,
+    },
+    shadowOpacity: 0.6,
+    shadowRadius: BorderRadius.small2,
+    elevation: 5,
+    paddingBottom: Dimension.xxxLarge1,
+  },
+  permissionHeader: {
+    flexDirection: FlexDirection.row,
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.large3,
+    justifyContent: Alignment.space_between,
+    backgroundColor: Color.greyDark,
+    borderTopStartRadius: Spacing.large3,
+    borderTopEndRadius: Spacing.large3,
+  },
+  permissionBody: {
+    marginHorizontal: Spacing.large3,
+    marginTop: Spacing.medium4,
+  },
+  optionsList: {
+    gap: Spacing.medium4,
+    marginTop: Spacing.small4
+  },
+  toggleContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.medium2
+  },
+  optionView: {
+    paddingVertical: Spacing.small4
+  },
+  optionSeperator: {
+    height: Dimension.xxSmall1
+  },
+  
 });

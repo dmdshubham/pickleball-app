@@ -11,10 +11,12 @@ import {
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import Text from '@components/Text';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import TabHeader from '@components/TabHeader';
 import FriendsGameInvite from './FriendsGameInvite';
 import GroupGameInvite from './GroupGameInvite';
+import * as screens from '../../constants/screens';
+import { InvitedMembers } from '../../data/DummyDataList';
 
 const GameInvite = ({ }) => {
   const [tabName, setTab] = useState(Labels.gameInvite.Friends);
@@ -40,6 +42,10 @@ const GameInvite = ({ }) => {
 
   const inviteFriendsOrGroup = () => {
     // game invite API hit
+    navigate(screens.GAME_INVITE_SUCCESS, {
+      inviteType: tabName,
+      inviteMemberList: InvitedMembers
+    })
   }
 
   const renderButtons = () => (

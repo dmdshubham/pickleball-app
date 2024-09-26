@@ -54,3 +54,6 @@ export const GROUP_CHAT = 'Groups';
 export const GAME_CHAT = 'Game';
 export const PRIVATE_CHAT = 'Private';
 export const DISCOVER_CHAT = 'Discover';
+export const GAME_INVITE_SUCCESS = 'GameInviteSuccess';
+export const NEW_GAME_COURT = 'NewGameCourt';
+export const NEW_GAME_SUCCESS = 'NewGameSuccess';

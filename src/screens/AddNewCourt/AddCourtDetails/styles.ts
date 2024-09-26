@@ -3,6 +3,7 @@ import {
   Alignment,
   BorderRadius,
   Color,
+  Dimension,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -12,7 +13,8 @@ import {
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
-    paddingHorizontal: Spacing.medium4
+    paddingHorizontal: Spacing.medium4,
+    paddingBottom: Spacing.xxxxLarge3
   },
   locView: {
     backgroundColor: Color.greyDark,
@@ -30,6 +32,7 @@ export const styles = StyleSheet.create({
   courtName: {
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
+    marginVertical: Spacing.small4
   },
   imageView: {
     alignItems: Alignment.flex_start,
@@ -39,6 +42,10 @@ export const styles = StyleSheet.create({
   },
   scrollStyle: {
     flex: Spacing.xSmall1,
-    marginTop: -20
+    marginTop: Spacing.large2,
+  },
+  tabContainer: {
+    height: Dimension.medium4, 
+    marginVertical: Spacing.large3
   }
 });

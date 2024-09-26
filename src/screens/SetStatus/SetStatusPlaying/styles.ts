@@ -21,18 +21,18 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.large1,
     justifyContent: Alignment.space_between,
     marginTop: Spacing.large1,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   edit: {
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     backgroundColor: Color.arcticLime,
     width: Dimension.xSmall3,
-    height:  Dimension.xSmall3,
-    borderRadius:  Dimension.medium1 / 2
+    height: Dimension.xSmall3,
+    borderRadius: Dimension.medium1 / 2,
   },
-  courtTxt:{
-    flex: Spacing.xSmall1, 
-    marginHorizontal: Spacing.medium2
+  courtTxt: {
+    flex: Spacing.xSmall1,
+    marginHorizontal: Spacing.medium2,
   },
 });

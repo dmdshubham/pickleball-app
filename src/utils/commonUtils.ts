@@ -10,8 +10,11 @@ import { LANGUAGE_CODE } from '@constants/languageCode';
 import { isEmailValid } from './authUtils';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
 import { Alert } from 'react-native';
-import { Color, GameType } from '@constants/common';
+import { Color, GameType, windowHeight, windowWidth } from '@constants/common';
 import Config from 'react-native-config';
+
+const guidelineBaseWidth = 360;
+const guidelineBaseHeight = 812;
 
 export const dayAbbreviations = {
   monday: 'Mon',
@@ -276,3 +279,6 @@ export const pushCalendarEventsToDates = (
     };
   });
 };
+
+export const horizontalScale = (size: number) => (windowWidth / guidelineBaseWidth) * size;
+export const verticalScale = (size: number) => (windowHeight / guidelineBaseHeight) * size;

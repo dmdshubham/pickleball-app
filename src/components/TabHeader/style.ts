@@ -20,6 +20,8 @@ export const styles = StyleSheet.create({
   topTabItemStyle: {
     marginRight: Spacing.large3,
     marginTop: Spacing.medium4,
+    height: Spacing.xxLarge1,
+    justifyContent: Alignment.center,
   },
   selectedPurpleBg: {
     backgroundColor: Color.iris,
@@ -50,4 +52,5 @@ export const styles = StyleSheet.create({
   },
   tabView: { flex: 0.5, alignSelf: Alignment.center },
   textStyle: { textAlign: Alignment.center, paddingVertical: Spacing.small2 },
+  justifyCenter: { justifyContent: Alignment.center },
 });

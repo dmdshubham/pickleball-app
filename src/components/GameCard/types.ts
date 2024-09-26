@@ -11,5 +11,8 @@ export interface ItemProps {
 export interface GameCardProps {
   item: ItemProps;
   isGameInfoHeader?: boolean;
-  closePopup?: () => void
+  closePopup?: () => void;
+  editGame?: () => void;
+  canEdit?: boolean;
+
 }

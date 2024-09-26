@@ -306,6 +306,7 @@ export enum Height {
   height56 = 56,
   height150 = 150,
   height250 = 250,
+  height300 = 300,
 }
 
 export const windowHeight = Dimensions.get('window').height;
@@ -469,3 +470,36 @@ export const distanse = [
 export const PlayerType = ['Women only', 'Men only', 'Men and women'];
 export const PlayPreference = ['Single', 'Both'];
 export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];
+export const PhoneNo = '772 253 0099';
+
+export const InviteOtherOption = {
+    label: Labels.gameScreen.inviteOther,
+    // id can be added for API
+}
+
+export const MsgAdminOption = {
+  label: Labels.gameScreen.privateMsgAdmin,
+  // id can be added for API
+}
+
+export const GameRepeateOptions = [
+  {
+    label: Labels.gameScreen.Daily,
+    // id can be added for API
+  },
+  {
+    label: Labels.gameScreen.Weekdays,
+  },
+  {
+    label: Labels.gameScreen.onWednesday,
+  },
+  {
+    label: Labels.gameScreen.onFirst4Wednesday,
+  },
+  {
+    label: Labels.gameScreen.onSixteenth,
+  },
+  {
+    label: Labels.gameScreen.every2ndWednesday,
+  },
+]

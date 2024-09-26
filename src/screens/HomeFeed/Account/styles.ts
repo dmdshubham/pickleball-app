@@ -1,13 +1,4 @@
-import {
-  Alignment,
-  BorderWidth,
-  Color,
-  FlexDirection,
-  Fonts,
-  FontSizes,
-  Height,
-  Spacing,
-} from '@constants/common';
+import { Alignment, Color, FlexDirection, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({

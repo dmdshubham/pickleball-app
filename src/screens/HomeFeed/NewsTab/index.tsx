@@ -1,21 +1,39 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import NewsList from '../NewsList';
 import { useHomeFeedNews } from '@redux/hooks/useHomeFeedNews';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Color } from '@constants/common';
 import { useGetZones } from '@redux/hooks/useGetZones';
+import { RefreshControl, ScrollView } from 'react-native';
 
 const NewsTab = () => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
   const { zonesData, fetchZones } = useGetZones();
+  const [isRefreshing, setIsRefreshing] = useState(false);
   useEffect(() => {
     fetchHomeFeedNews();
     // fetchZones() // Need to clear the functionality to fetch Ad acc to zone ID.
   }, []);
 
+  const onRefresh = async() => {
+    setIsRefreshing(true)
+    await fetchHomeFeedNews();
+    setTimeout(() => {
+      setIsRefreshing(false)
+    }, 1000);
+  }
+
   return (
-    <>
-      {loading ? (
+    <ScrollView
+      refreshControl={
+        <RefreshControl 
+          refreshing={isRefreshing} 
+          onRefresh={onRefresh} 
+          tintColor={Color.white} 
+          colors={[Color.white]} 
+        />
+    }>
+      {loading && !isRefreshing ? (
         <ActivityIndicatorComponent
           size="large"
           color={Color.white}
@@ -24,7 +42,7 @@ const NewsTab = () => {
       ) : (
         <NewsList newsData={newsData?.location?.data ?? []} />
       )}
-    </>
+    </ScrollView>
   );
 };
 export default NewsTab;

@@ -14,7 +14,6 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     borderRadius: BorderRadius.medium4,
     overflow:'hidden',
-    marginTop: Spacing.large2,
   },
   backgroundVideo: {
     height: windowWidth * 0.5,

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 import { styles } from './styles';
 import DealsListing from '../DealsListing';
 import FilterTags from '../FilterTags';
@@ -9,12 +9,31 @@ import { Color } from '@constants/common';
 
 const DealsTab = () => {
   const { dealsData, loading, fetchHomeFeedDeals } = useHomeFeedDeals();
+  const [isRefreshing, setIsRefreshing] = useState(false);
   useEffect(()=>{
     fetchHomeFeedDeals()
   }, [])
+
+  const onRefresh = async() => {
+    setIsRefreshing(true)
+    await fetchHomeFeedDeals();
+    setTimeout(() => {
+      setIsRefreshing(false)
+    }, 1000);
+  }
   return (
-    <View style={styles.container}>
-      {loading ?
+    <ScrollView 
+      style={styles.container}
+      refreshControl={
+        <RefreshControl
+          refreshing={isRefreshing} 
+          onRefresh={onRefresh} 
+          tintColor={Color.white} 
+          colors={[Color.white]} 
+        />
+      }
+      >
+      {loading && !isRefreshing ?
         <ActivityIndicatorComponent
           size="large"
           color={Color.white}
@@ -25,7 +44,8 @@ const DealsTab = () => {
         <DealsListing deals={dealsData?.location?.data ?? []} />
       </>
       }
-    </View>
+      <View style={styles.bottomHight} />
+    </ScrollView>
   );
 };
 export default DealsTab;

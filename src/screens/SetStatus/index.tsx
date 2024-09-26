@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
 import Text from '@components/Text';
-import {
-  Fonts,
-  FontSizes,
-} from '@constants/common';
+import { Fonts, FontSizes } from '@constants/common';
 import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
@@ -32,7 +29,7 @@ const SetStatus = () => {
   };
 
   const handleSave = () => {
-    if(tabName === Labels.setStatus.available) {
+    if (tabName === Labels.setStatus.available) {
       navigation.navigate(AVAILABILITY_SET);
     }
   };
@@ -45,29 +42,32 @@ const SetStatus = () => {
         fontSize={FontSizes.fontLarge4}
         style={styles.setLoc}
       />
-      <TabHeader
-        selectedTitle={tabName}
-        tabSelectedItem={tabItemPress}
-        screenName={SET_STATUS}
-        tabHeaders={[
-          Labels.setStatus.Not_Available,
-          Labels.setStatus.available,
-          Labels.setStatus.playing,
-        ]}
-      />
-
-      {tabName === Labels.setStatus.Not_Available ?
+      <View style={styles.tabStyle}>
+        <TabHeader
+          selectedTitle={tabName}
+          tabSelectedItem={tabItemPress}
+          screenName={SET_STATUS}
+          tabHeaders={[
+            Labels.setStatus.Not_Available,
+            Labels.setStatus.available,
+            Labels.setStatus.playing,
+          ]}
+          fromSetStatus={true}
+        />
+      </View>
+      {tabName === Labels.setStatus.Not_Available ? (
         notAvailableView()
-        : tabName === Labels.setStatus.available ?
-          <SetStatusAvailable />
-          : <SetStatusPlaying />
-      }
+      ) : tabName === Labels.setStatus.available ? (
+        <SetStatusAvailable />
+      ) : (
+        <SetStatusPlaying />
+      )}
 
       <OnboardingFooter
         backTitle={Buttons.CANCEL}
         nextTitle={Buttons.SAVE}
-        onBackPress={()=>navigation.goBack()}
-        onNextPress={()=> handleSave()}
+        onBackPress={() => navigation.goBack()}
+        onNextPress={() => handleSave()}
       />
     </View>
   );

@@ -41,6 +41,9 @@ export const Buttons = {
   INVITE_FRIENDS: 'Invite friends',
   INVITE: 'Invite',
   UNLIMITED: 'Unlimited',
+  INVITE_GROUPS: 'Invite Groups',
+  VIEW_GAME: 'View Game',
+  UPDATE: "Update"
 };
 
 export const Placeholders = {
@@ -58,6 +61,7 @@ export const Placeholders = {
   PLACEHOLDER_ZERO: '0',
   SEARCH_ADDRESS: 'Search address',
   SEARCH: 'Search...',
+  SUPPORT: 'Enter description..',
 };
 
 export const Labels = {
@@ -228,9 +232,28 @@ export const Labels = {
     Going: 'Going',
     Invited: 'Invited',
     maxPlayers: 'Max Players',
-    maxPlayersDesc: "Choose unlimited for any number of players or select a specific number.",
-    requireDuprAccount: "Require connected DUPR account",
-    allPlayersDuprGame: "Require all players agree to submit results to DUPR prior to game start"
+    maxPlayersDesc:
+      'Choose unlimited for any number of players or select a specific number.',
+    requireDuprAccount: 'Require connected DUPR account',
+    allPlayersDuprGame:
+      'Require all players agree to submit results to DUPR prior to game start',
+    youAreOrganiser: 'You’re the organiser',
+    GamePermission: 'Game Permissions',
+    allowPlayerTo: 'Allow players to',
+    gameRepeate: 'Does this game repeat',
+    inviteOther: 'Invite others',
+    privateMsgAdmin: 'Private message the admins',
+    Daily: 'Daily',
+    Weekdays: 'Weekdays (Mon-Fri)',
+    onWednesday: 'Every week on a Wednesday',
+    onFirst4Wednesday: 'On the ‘1st/2nd/3rd/4th’\nWednesday of each month',
+    onSixteenth: 'On the ‘16th’ of each month',
+    every2ndWednesday: 'Every 2nd week on a\nWednesday (alternate weeks)',
+    selectCourt: "Select your court",
+    selectCourtSubHeading: "Select the court you want to play at.",
+    gameCreated: "Your game was created!",
+    remove: 'Remove',
+    editGame: "Edit game",
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -359,6 +382,10 @@ export const Labels = {
     homeAddress: 'Home Address',
     emailAddress: 'Email Address',
     changePhone: 'Change phone',
+    contactUs: 'Contact us',
+    support: 'Support',
+    supportHandle: 'We will get back at you as soon as possible.',
+    howWeCanHelp: 'How can we help',
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
@@ -371,6 +398,8 @@ export const Labels = {
     Default_View_Subheading:
       'Tap and hold to place a marker or search for an address.',
     New_Court_Pic: 'Your new court picture',
+    Public: 'Public',
+    Private: 'Private'
   },
   exploreCourtScreen: {
     Filters: 'Filters',
@@ -381,11 +410,11 @@ export const Labels = {
     Contact: 'Contact',
     Getting_There: 'Getting there',
   },
-  calendarFeed:{
-    Calendar : 'Calendar',
+  calendarFeed: {
+    Calendar: 'Calendar',
     ViewMonth: 'View month',
     ViewWeek: 'View week',
-    Players:'players'
+    Players: 'players',
   },
   gameInvite: {
     SearchName: 'Search name',
@@ -393,10 +422,11 @@ export const Labels = {
     Friends: 'Friends',
     InviteLink: 'Invite link',
     Groups: 'Groups',
-    Invite: 'Invite'
+    Invite: 'Invite',
+    InviteSent: 'Your invites\nhave been sent!',
   },
   chatFeed: {
-    Chats: 'Chats',
+    Chats: 'Chats'
   },
 };
 
