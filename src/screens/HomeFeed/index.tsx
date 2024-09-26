@@ -47,6 +47,7 @@ import { Links } from '@constants/links';
 import WebPageComponent from '@screens/home/components/WebPageComponent';
 import Account from './Account';
 import HelpAndSupport from './HelpAndSupport';
+import Subscription from './Subscription';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -60,7 +61,8 @@ const HomeFeed = () => {
   const [termAndConditionUrl, setTermAndConditionUrl] = useState('');
   const [showAccount, setShowAccount] = useState(false);
   const [showHelpAndSupport, setShowHelpAndSupport] = useState(false);
-
+  const [showSubscription, setShowSubscription] = useState(false);
+  
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
 
@@ -78,7 +80,8 @@ const HomeFeed = () => {
     privacyPolicy,
     termAndConditions,
     account,
-    helpSupport
+    helpSupport,
+    subscription
   } = Labels.myAccount;
 
   useEffect(() => {
@@ -157,11 +160,14 @@ const HomeFeed = () => {
       case yourAvailability:
         navigate(PROFILE_AVAILABILITY, { fromMyAccount: true });
         break;
-      case account:
+      case account :
         setShowAccount(true);
         break;
       case helpSupport:
         setShowHelpAndSupport(true);
+        break;
+      case subscription:
+        setShowSubscription(true)
     }
   };
 
@@ -170,6 +176,7 @@ const HomeFeed = () => {
     setShowAccount(false)
     setShowYourProfile(false);
     setShowMyAccount(true);
+    setShowSubscription(false)
   };
 
   const handleStepNavigation = () => {
@@ -280,21 +287,23 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
-      case showHelpAndSupport:
-        return <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
-      case showMyAccount && showAccount:
-        return <Account title={account} handleGoBack={handleBack} />
-      case showMyAccount && !showYourProfile:
-        return <MyAccount
+           case showHelpAndSupport: 
+           return  <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
+           case showSubscription:
+            return <Subscription title={subscription} handleBack={handleBack}/>
+         case showMyAccount && showAccount :
+          return <Account title={account} handleGoBack={handleBack}/>
+        case  showMyAccount && !showYourProfile:
+          return   <MyAccount
           handleCrossOnPress={handleCrossOnPress}
           handleItemClick={handleItemClick}
         />
-      case showMyAccount && showYourProfile:
-        return <YourProfile handleBack={handleBack} handleSave={handleBack} />
-
-    }
-  }
-
+        case showMyAccount && showYourProfile: 
+          return  <YourProfile handleBack={handleBack} handleSave={handleBack} />
+     
+        }
+      }
+     
   return (
     <View style={styles.container}>
       {RenderUI()}

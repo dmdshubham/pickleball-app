@@ -9,13 +9,9 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons, Labels } from '@constants/labels';
 import { SignUpModalList } from '../../data/DummyDataList';
 
-const SignUpModal = ({
-  handleClose,
-  handleSignUp,
-}: SignUpModalListProps) => {
-
+const SignUpModal = ({ handleClose, handleSignUp }: SignUpModalListProps) => {
   return (
-    <ModalView>
+    <ModalView fromSignup={true}>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.textView}>
@@ -36,7 +32,8 @@ const SignUpModal = ({
               keyExtractor={(item, index) => index.toString()}
               contentContainerStyle={styles.flatlistStyle}
               style={styles.listMainStyle}
-              renderItem={({ item }: ListItemProps) => <ListItem item={item} />} />
+              renderItem={({ item }: ListItemProps) => <ListItem item={item} />}
+            />
           </View>
           <OnboardingFooter
             backTitle={Buttons.BACK}
