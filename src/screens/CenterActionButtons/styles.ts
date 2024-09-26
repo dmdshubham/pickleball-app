@@ -5,7 +5,8 @@ import {
   BorderRadius,
   Dimension,
   Alignment,
-  FlexDirection
+  FlexDirection,
+  Height
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -20,7 +21,7 @@ export const styles = StyleSheet.create({
     padding: Spacing.medium2,
     marginBottom: Spacing.medium4,
     alignItems: Alignment.center,
-    height: 50,
+    height: Height.height50,
   },
   buttonText: {
     marginLeft: Spacing.medium4,
