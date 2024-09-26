@@ -180,6 +180,7 @@ export enum Dimension {
   xxxxLarge1 = 96,
   xxxxLarge2 = 100,
   dimension125 = 125,
+  dimension129 = 129,
   dimension295 = 295,
 }
 
@@ -251,6 +252,7 @@ export enum Alignment {
   space_between = 'space-between',
   space_around = 'space-around',
   flex_start = 'flex-start',
+  space_evenly='space-evenly',
 }
 
 export enum Orientation {

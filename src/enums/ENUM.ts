@@ -106,3 +106,9 @@ export enum NewGame {
   CREATEGAME = 'createGame',
   GAMETYPE = 'gameType'
 }
+export enum ChatType {
+  BUTTON = 'button',
+  TAB_PRESS = 'tabPress',
+  TAB_LONG_PRESS = 'tabLongPress',
+  GROUP = 'GROUP'
+}
