@@ -83,7 +83,7 @@ const Button: React.FC<ButtonProps> = ({
       disabled={disabled || loading}
       style={[{ width: width }, role && getContainerStyle(role), style]}>
       {sideImageComponent ? sideImageComponent : null}
-      {iconName ? <Icon iconName={iconName} color="white" role={role} /> : null}
+      {iconName ? <Icon iconName={iconName} color={Color.white} role={role} /> : null}
       {image ? (
         <Image source={image} style={globalStyles.marginRight12} />
       ) : null}
