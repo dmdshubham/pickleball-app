@@ -1,4 +1,4 @@
-import { ScrollView, View } from 'react-native';
+import { SafeAreaView, ScrollView, View } from 'react-native';
 import { Labels } from '@constants/labels';
 import Header from '@components/Header';
 import Text from '@components/Text';
@@ -18,6 +18,7 @@ import {
 const Subscription = ({ title, handleBack }: SubscriptionProps) => {
   return (
     <View>
+      <SafeAreaView />
       <Header title={title} goBack={handleBack} />
       <ScrollView style={styles.subContainer}>
         <Text
