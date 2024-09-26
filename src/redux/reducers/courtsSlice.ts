@@ -1,4 +1,4 @@
-import { getCourtAPI } from '@apis/Services/favCourtsApiService';
+import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 export const getCourts = createAsyncThunk('courts/getCourts', async params => {
