@@ -20,7 +20,8 @@ const API_ENDPOINTS = {
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
   GET_ADVERTISE: `${FEEDS_ENDPOINT}/ad/adserve/773621`,
   GET_ZONE: `${FEEDS_ENDPOINT}/ad/zones`,
-  GET_AMENITIES: `${LOCATION_ENDPOINT}/all-amenities`
+  GET_AMENITIES: `${LOCATION_ENDPOINT}/all-amenities`,
+  GET_NETLINES: `${LOCATION_ENDPOINT}/all-netlines`, // TODO: this api BE team is still modifying so will change it accordingly
 };
 
 export default API_ENDPOINTS;

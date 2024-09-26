@@ -11,6 +11,10 @@ import {
   import { StyleSheet } from 'react-native';
   
   export const styles = StyleSheet.create({
+    safeView: {
+      backgroundColor: Color.chineseBlack,
+      flex: Dimension.xxxxSmall2, 
+    },
     container: {
       backgroundColor: Color.chineseBlack,
       paddingHorizontal: Spacing.large3,

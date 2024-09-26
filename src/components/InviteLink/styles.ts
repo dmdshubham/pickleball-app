@@ -1,9 +1,7 @@
-import { Alignment, BorderRadius, BorderWidth, Color, FlexDirection, Spacing } from "@constants/common";
+import { Alignment, BorderRadius, BorderWidth, Color, FlexDirection, Percentages, Spacing } from "@constants/common";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
-    container: {
-    },
     linkContainer: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
@@ -18,7 +16,8 @@ export const styles = StyleSheet.create({
         alignItems: Alignment.center
     },
     linkText: {
-        marginLeft: Spacing.medium1,
+        marginLeft: Spacing.small4,
+        width: Percentages.percent80,
     },
     iconButton: {
       padding: Spacing.small4,

@@ -13,7 +13,7 @@ const InviteLink = ({ link }: InviteLinkProps) => {
   };
 
   return (
-    <View style={styles.container}>
+    <>
       <Text 
         content={Labels.gameInvite.InviteLink} 
         fontSize={FontSizes.fontMedium1}
@@ -27,13 +27,14 @@ const InviteLink = ({ link }: InviteLinkProps) => {
             fontSize={FontSizes.fontSmall4}
             fontFamily={Fonts.workSansRegular}
             style={styles.linkText} 
+            numberOfLines={1}
           />
         </View>
         <TouchableOpacity onPress={shareLink} style={styles.iconButton}>
           <ShareIcon />
         </TouchableOpacity>
       </View>
-    </View>
+    </>
   );
 };
 
