@@ -44,6 +44,7 @@ export const AUTH = 'Auth';
 export const APP = 'App';
 export const GUEST = 'Guest';
 export const WEBVIEW = 'WebView';
+export const CENTER_ACTION_BUTTON = 'CenterActionButton';
 export const GAME_INFO = 'GameInfo';
 export const GAME_INVITE = 'GameInvite';
 export const COURT_INFO = 'CourtsInfo';

@@ -62,6 +62,8 @@ import UserYellow from './userYellow';
 import DoublesBat from './doublesBat';
 import PracticeNet from './practiceNet';
 import FilterImg from './filter';
+import CreateGroup from './createGroup';
+import CrossBottom from './crossBottom';
 import ArrowCircleLeft from './arrowCircleLeft';
 import ArrowCircleRight from './arrowCircleRight';
 import ChevronDown from './chevronDown';
@@ -143,6 +145,8 @@ export {
   DoublesBat,
   PracticeNet,
   FilterImg,
+  CreateGroup,
+  CrossBottom,
   ArrowCircleLeft,
   ArrowCircleRight,
   ChevronDown,

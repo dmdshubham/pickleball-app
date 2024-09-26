@@ -471,3 +471,11 @@ export const InputFieldError = {
   EMPTY_STUDENT_EMAIL: 'Please enter student email',
   VALID_STUDENT_EMAIL: 'Please enter valid student email',
 };
+
+export const ActionBottons = {
+  SEND_MESSAGE: 'Send message',
+  CHECK_IN: 'Check in',
+  FIND_GAME: 'Find game',
+  CREATE_GAROUP: 'Create group',
+  CREATE_GAME: 'Create game'
+}
