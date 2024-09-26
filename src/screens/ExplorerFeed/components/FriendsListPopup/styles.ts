@@ -100,7 +100,6 @@ export const styles = StyleSheet.create({
     width: Percentages.percent70,
   },
   mainView: {
-    marginTop: Spacing.medium4,
     marginHorizontal: Spacing.medium4,
   },
   gameType: { color: Color.arcticLime },

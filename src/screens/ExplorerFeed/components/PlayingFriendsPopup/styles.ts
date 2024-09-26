@@ -98,10 +98,8 @@ export const styles = StyleSheet.create({
     lineHeight: Spacing.large3,
     color: Color.white,
     marginLeft: Spacing.medium4,
-    // width: Percentages.percent80,
   },
   mainView: {
-    marginTop: Spacing.medium4,
     marginHorizontal: Spacing.medium4,
   },
   gameType: { color: Color.arcticLime },

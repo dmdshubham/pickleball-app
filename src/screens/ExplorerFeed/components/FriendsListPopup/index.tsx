@@ -23,6 +23,7 @@ const FriendListPopup = ({ handleClose }: friendsListPopupProps) => {
             onClosePress={handleClose}
           />
           <FlatList
+            style={globalStyles.marginTop16}
             data={FirendsWantToPlayList}
             renderItem={({ item }) => RenderFriendsPlayList({ item })}
             keyExtractor={({ index }) => index + ''}

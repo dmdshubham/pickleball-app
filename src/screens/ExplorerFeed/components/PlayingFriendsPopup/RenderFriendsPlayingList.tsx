@@ -6,8 +6,6 @@ import Card from '@components/Card';
 import { Pink_heart } from '@assets/images';
 import SendButton from '@assets/images/sendButton';
 import globalStyles from '@styles/globalStyles';
-import TextWrapper from '@components/TextWrapper';
-import { Color } from '@constants/common';
 import { Labels } from '@constants/labels';
 
 const RenderFriendsPlayingList = ({ item }) => {
