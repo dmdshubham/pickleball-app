@@ -47,11 +47,11 @@ const FriendsFeed = () => {
   const getNearByContent = () => {
     switch (listData.length) {
       case 0:
-        return `No Friends Playing`
+        return `${Labels.exploreScreen.No} ${Labels.exploreScreen.FriendsPlaying}`
       case 1:
-        return `1 Friend Playing`
+        return `1 ${Labels.exploreScreen.FriendsPlaying}`
       default:
-        return `${listData.length} Friends Playing`
+        return `${listData.length} ${Labels.exploreScreen.FriendsPlaying}`
     }
   }
 
