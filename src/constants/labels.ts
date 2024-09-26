@@ -43,6 +43,7 @@ export const Buttons = {
   UNLIMITED: 'Unlimited',
   INVITE_GROUPS: 'Invite Groups',
   VIEW_GAME: 'View Game',
+  UPDATE: 'Update',
 };
 
 export const Placeholders = {
@@ -61,6 +62,11 @@ export const Placeholders = {
   SEARCH_ADDRESS: 'Search address',
   SEARCH: 'Search...',
   SUPPORT: 'Enter description..',
+  ENTER_CURRENT_PASSWORD: 'Enter your current password',
+  ENTER_CONFIRM_PASSWORD: 'Confirm your new password',
+  ENTER_NEW_PASSWORD: 'Enter your new password',
+  ENTER_NEW_EMAIL: 'Enter a new email',
+  ENTER_UNIVERSITY_EMAIL: 'Enter university email',
 };
 
 export const Labels = {
@@ -248,9 +254,11 @@ export const Labels = {
     onFirst4Wednesday: 'On the ‘1st/2nd/3rd/4th’\nWednesday of each month',
     onSixteenth: 'On the ‘16th’ of each month',
     every2ndWednesday: 'Every 2nd week on a\nWednesday (alternate weeks)',
-    selectCourt: "Select your court",
-    selectCourtSubHeading: "Select the court you want to play at.",
-    gameCreated: "Your game was created!"
+    selectCourt: 'Select your court',
+    selectCourtSubHeading: 'Select the court you want to play at.',
+    gameCreated: 'Your game was created!',
+    remove: 'Remove',
+    editGame: 'Edit game',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -383,6 +391,30 @@ export const Labels = {
     support: 'Support',
     supportHandle: 'We will get back at you as soon as possible.',
     howWeCanHelp: 'How can we help',
+    currentEmail: 'Current email',
+    egEmail: 'e.g. johndoe@mail.com',
+    changeMyEmail: 'Change my email',
+
+    subscriptionScreen: {
+      YourSubscription: 'Your subscription',
+      subscriptions: 'Subscriptions',
+      weekly: 'Weekly',
+      yearly: 'Yearly',
+      monthly: 'Monthly',
+      allPlansInclude: 'All plans include:',
+      note1:
+        'Get access to all locations and play games anywhere in the world.',
+      note2: 'Customise & remove ads from your feed.',
+      note3:
+        'Your games will be at the top of people’s feeds, so your games get filled faster.',
+      note4:
+        'Access to Premium articles and tips from pro players in your home feed. ',
+      note5: 'Create unlimited games at one time.(Current limit is 5)',
+      note6: 'Join unlimited groups. (Current limit is 5)',
+      note7: 'Add private courts.',
+      note8: 'Unique premium member discounts.',
+      subscribe: 'Subscribe',
+    },
   },
   addCourt: {
     Add_New_Court: 'Add a new court',
@@ -396,7 +428,7 @@ export const Labels = {
       'Tap and hold to place a marker or search for an address.',
     New_Court_Pic: 'Your new court picture',
     Public: 'Public',
-    Private: 'Private'
+    Private: 'Private',
   },
   exploreCourtScreen: {
     Filters: 'Filters',
@@ -421,6 +453,9 @@ export const Labels = {
     Groups: 'Groups',
     Invite: 'Invite',
     InviteSent: 'Your invites\nhave been sent!',
+  },
+  chatFeed: {
+    Chats: 'Chats',
   },
 };
 

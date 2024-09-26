@@ -47,6 +47,9 @@ import { Links } from '@constants/links';
 import WebPageComponent from '@screens/home/components/WebPageComponent';
 import Account from './Account';
 import HelpAndSupport from './HelpAndSupport';
+import Subscription from './Subscription';
+import ChangePassword from './Account/ChangePassword';
+import ChangeEmail from './Account/EmailAddress';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -60,7 +63,11 @@ const HomeFeed = () => {
   const [termAndConditionUrl, setTermAndConditionUrl] = useState('');
   const [showAccount, setShowAccount] = useState(false);
   const [showHelpAndSupport, setShowHelpAndSupport] = useState(false);
+  const [showEmailAddress, setShowEmailAddress] = useState(false);
+  const [showChangePassword, setShowChangePassword] = useState(false);
   
+  setShowEmailAddress
+setShowChangePassword
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
 
@@ -211,6 +218,16 @@ const HomeFeed = () => {
   const checkSetStatus = () => {
     return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
   };
+  const handleAccountSetting = (itemName: string) => {
+    switch (itemName) {
+      case Labels.myAccount.emailAddress:
+        setShowEmailAddress(true);
+        break;
+      case Labels.myAccount.changePassword:
+        setShowChangePassword(true);
+        break;
+    }
+  };
 
   const RenderUI = () => {
     switch (true) {
@@ -281,6 +298,11 @@ const HomeFeed = () => {
           )}
         </View>
            case showHelpAndSupport: 
+        case showEmailAddress: 
+       return <ChangeEmail title={Labels.myAccount.emailAddress} handleBack={() => setShowEmailAddress(false)} userEmail={userData?.email}/>;
+        case showChangePassword: 
+        return <ChangePassword title={changePassword} handleBack={() => setShowChangePassword(false)} />;
+           case showHelpAndSupport:
            return  <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
          case showMyAccount && showAccount :
           return <Account title={account} handleGoBack={handleBack}/>
