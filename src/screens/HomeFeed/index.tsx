@@ -48,6 +48,7 @@ import WebPageComponent from '@screens/home/components/WebPageComponent';
 import Account from './Account';
 import HelpAndSupport from './HelpAndSupport';
 import Subscription from './Subscription';
+import ChangePassword from './Account/ChangePassword';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -62,7 +63,9 @@ const HomeFeed = () => {
   const [showAccount, setShowAccount] = useState(false);
   const [showHelpAndSupport, setShowHelpAndSupport] = useState(false);
   const [showSubscription, setShowSubscription] = useState(false);
-  
+  const [showEmailAddress, setShowEmailAddress] = useState(false);
+  const [showChangePassword, setShowChangePassword] = useState(false);
+
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
 
@@ -81,7 +84,7 @@ const HomeFeed = () => {
     termAndConditions,
     account,
     helpSupport,
-    subscription
+    subscription,
   } = Labels.myAccount;
 
   useEffect(() => {
@@ -107,7 +110,6 @@ const HomeFeed = () => {
 
   const handleItemClick = async (label: string) => {
     switch (label) {
-
       case termAndConditions:
         //Pickleball_Url will be replaced with Term and Condition url once we'll got it.
         setPrivacyPolicyUrl('');
@@ -119,7 +121,10 @@ const HomeFeed = () => {
         setTermAndConditionUrl('');
         break;
       case changePassword:
-        navigate(SIGNUP_PASSWORD, { email: userData?.email, changePassword: true });
+        navigate(SIGNUP_PASSWORD, {
+          email: userData?.email,
+          changePassword: true,
+        });
         break;
       case login:
         removeToken();
@@ -138,14 +143,10 @@ const HomeFeed = () => {
         persistor.purge();
         break;
       case yourProfile:
-        setShowYourProfile(true)
+        setShowYourProfile(true);
         break;
       case yourPickleballRating:
-        if (
-          userRatings &&
-          userRatings?.uuid &&
-          userRatings?.uuid.length > 0
-        ) {
+        if (userRatings && userRatings?.uuid && userRatings?.uuid.length > 0) {
           navigate(PROFILE_RATING_NAVIGATION, {
             screen: FINAL_RATINGS,
           });
@@ -160,27 +161,27 @@ const HomeFeed = () => {
       case yourAvailability:
         navigate(PROFILE_AVAILABILITY, { fromMyAccount: true });
         break;
-      case account :
+      case account:
         setShowAccount(true);
         break;
       case helpSupport:
         setShowHelpAndSupport(true);
         break;
       case subscription:
-        setShowSubscription(true)
+        setShowSubscription(true);
     }
   };
 
   const handleBack = () => {
     setShowHelpAndSupport(false);
-    setShowAccount(false)
+    setShowAccount(false);
     setShowYourProfile(false);
     setShowMyAccount(true);
-    setShowSubscription(false)
+    setShowSubscription(false);
   };
 
   const handleStepNavigation = () => {
-    const step = userData?.profile_step
+    const step = userData?.profile_step;
     switch (true) {
       case step === 0:
         navigate(PERSONAL_INFO);
@@ -204,22 +205,35 @@ const HomeFeed = () => {
         navigate(PROFILE_AVAILABILITY);
         break;
       default:
-
     }
-  }
+  };
 
   const handleNavigateSignup = () => {
-    setShowGuestModal(false)
+    setShowGuestModal(false);
     handleCrossOnPress();
     replace(LOGIN_WELCOME);
-    dispatch(unAuthUser())
-  }
+    dispatch(unAuthUser());
+  };
 
   const checkSetStatus = () => {
     return getUserRole(role) === AuthRoles.LOGGEDIN_USER ? false : true;
   };
+  const handleAccountSetting = (itemName: string) => {
+    switch (itemName) {
+      case Labels.myAccount.emailAddress:
+        setShowEmailAddress(true);
+        break;
+      case Labels.myAccount.changePassword:
+        setShowChangePassword(true);
+        break;
+      case Labels.myAccount.changePhone:
+        setShowChangePhone(true);
+        break;
+    }
+  };
 
   const RenderUI = () => {
+   
     switch (true) {
       case showGuestModal:
         return <SignUpModal handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()} />
@@ -266,7 +280,6 @@ const HomeFeed = () => {
                 </TouchableOpacity>
               </View>
             </Card> : null}
-
           <View style={styles.headerStyle}>
             <TabHeader
               selectedTitle={tabName}
@@ -278,7 +291,6 @@ const HomeFeed = () => {
               ]}
             />
           </View>
-
           {tabName === Labels.homeFeed.Nearby ? (
             <NearbyTab />
           ) : tabName === Labels.homeFeed.News ? (
@@ -287,28 +299,25 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
-           case showHelpAndSupport: 
+        case showChangePassword: 
+        return <ChangePassword title={changePassword} handleBack={() => setShowChangePassword(false)} />;
+           case showHelpAndSupport:
            return  <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
            case showSubscription:
             return <Subscription title={subscription} handleBack={handleBack}/>
          case showMyAccount && showAccount :
-          return <Account title={account} handleGoBack={handleBack}/>
+          return <Account title={account} handleGoBack={handleBack} handleAccountSetting={handleAccountSetting}/>
         case  showMyAccount && !showYourProfile:
           return   <MyAccount
           handleCrossOnPress={handleCrossOnPress}
           handleItemClick={handleItemClick}
         />
-        case showMyAccount && showYourProfile: 
+        case showMyAccount && showYourProfile:
           return  <YourProfile handleBack={handleBack} handleSave={handleBack} />
-     
         }
-      }
-     
-  return (
-    <View style={styles.container}>
-      {RenderUI()}
-    </View>
-  );
+  };
+
+  return <View style={styles.container}>{RenderUI()}</View>;
 };
 
 export default HomeFeed;

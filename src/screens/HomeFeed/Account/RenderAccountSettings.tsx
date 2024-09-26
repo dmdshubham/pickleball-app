@@ -7,15 +7,21 @@ import { Color, Spacing } from '@constants/common';
 
 interface RenderAccountSettingsProps {
   item: itemProps;
+  handleAccountSetting: (itemName: string) => void;
 }
 interface itemProps {
   icon: any;
   itemName: string;
 }
 
-const RenderAccountSettings = ({ item }: RenderAccountSettingsProps) => {
+const RenderAccountSettings = ({
+  item,
+  handleAccountSetting,
+}: RenderAccountSettingsProps) => {
   return (
-    <TouchableOpacity style={styles.container}>
+    <TouchableOpacity
+      onPress={() => handleAccountSetting(item.itemName)}
+      style={styles.container}>
       <View style={styles.subContainer}>
         {item.icon}
         <Text
