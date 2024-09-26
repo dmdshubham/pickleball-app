@@ -1,4 +1,11 @@
-import { Alignment, Color, FlexDirection, Spacing } from '@constants/common';
+import {
+  Alignment,
+  Color,
+  FlexDirection,
+  Percentages,
+  Position,
+  Spacing,
+} from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -14,4 +21,11 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
   },
   marginLeft16: { marginLeft: Spacing.medium4 },
+  button: {
+    position: Position.absolute,
+    bottom: Spacing.large2,
+    width: Percentages.percent90,
+    alignSelf: Alignment.center,
+  },
+  viewContainer: { height: Percentages.hundred },
 });

@@ -29,6 +29,8 @@ const Login = () => {
 
   const dispatch = useDispatch();
   useEffect(() => {
+    console.log('data', data);
+
     if (data?.found === true) {
       navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
     } else if (data?.found === false) {
@@ -53,6 +55,8 @@ const Login = () => {
   };
 
   const handleEmailValidation = () => {
+    console.log('here----------');
+
     if (emailVal === '') {
       setError(InputFieldError.EMPTY_EMAIL);
     } else if (!isEmailValid(emailVal)) {
@@ -76,9 +80,7 @@ const Login = () => {
             error={error}
           />
           <Button
-            onPress={() => {
-              handleEmailValidation();
-            }}
+            onPress={handleEmailValidation}
             color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
             title={Buttons.LOGIN_WITH_PASSWORD}
             role={

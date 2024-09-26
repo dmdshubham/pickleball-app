@@ -1,6 +1,8 @@
 import { AxiosResponse } from 'axios';
 import client from './axiosConfig';
 import API_ENDPOINTS from './apiEndpoints';
+import { Alert } from 'react-native';
+import { errorMessage } from '@constants/errorMessage';
 
 type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 
@@ -29,6 +31,8 @@ const handleRequest = async (
     }
     return response.data;
   } catch (error) {
+    console.log('error', error);
+
     if (error) {
       if (error?.response?.data?.error) {
         Alert.alert(error?.response?.data?.error);

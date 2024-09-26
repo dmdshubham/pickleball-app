@@ -16,6 +16,8 @@ export const logoutAPI = async () => {
 
 export const emailLookUpAPI = async (email: string) => {
   const response = await getData(`${API_ENDPOINTS.EMAIL_LOOK_UP}${email}`);
+  console.log(response);
+
   return response;
 };
 
