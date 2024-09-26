@@ -54,10 +54,13 @@ const ProfileRatingCard = ({
           />
         }
       </View>
-      {showSelector && <TouchableOpacity 
-        disabled={isAlreadySelected}
-        onPress={onSelect}
-      >{getSelectionIcon()}</TouchableOpacity>  }
+      {showSelector && 
+        <TouchableOpacity 
+          disabled={isAlreadySelected}
+          onPress={onSelect}
+        >
+          {getSelectionIcon()}
+        </TouchableOpacity>}
       {canRemove && <TouchableOpacity 
         onPress={removePlayer}
         style={styles.removeContainer}

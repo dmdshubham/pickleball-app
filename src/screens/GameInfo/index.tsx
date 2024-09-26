@@ -125,6 +125,7 @@ const GameInfo = ({route}) => {
           </View>
           <FlatList 
             data={goingMemberList}
+            extraData={goingMemberList}
             scrollEnabled={false}
             renderItem={renderProfiles}
             contentContainerStyle={styles.playerList}
@@ -135,6 +136,7 @@ const GameInfo = ({route}) => {
           </View>
           <FlatList 
             data={invitedMemberList}
+            extraData={invitedMemberList}
             scrollEnabled={false}
             renderItem={renderProfiles}
             contentContainerStyle={styles.playerList}
