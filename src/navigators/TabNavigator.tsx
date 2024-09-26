@@ -111,10 +111,10 @@ const TabNavigator = () => {
       tabBarLabel: '',
     }}></Tab.Screen>
         
-  </Tab.Navigator>
+ </Tab.Navigator>
 
   <CustomBottomSheet visible={showBottonSheet} onClose={hideCenterActionButtons} >
-    <View style={{bottom: 100}}>
+    <View style={{bottom: 100}}>   {/* TODO: Need to set spacing */}
       <CenterActionButtons hideCenterActionButtons={hideCenterActionButtons}/>
     </View>
   </CustomBottomSheet>

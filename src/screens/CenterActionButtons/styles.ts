@@ -26,4 +26,8 @@ export const styles = StyleSheet.create({
   buttonText: {
     marginLeft: Spacing.medium4,
   },
+  messageIcon: {
+    color: Color.chineseBlack, 
+    marginRight: Dimension.xxxSmall2
+  },
 })

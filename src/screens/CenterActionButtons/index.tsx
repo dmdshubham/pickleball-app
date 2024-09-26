@@ -22,7 +22,7 @@ const CenterActionButtons = ({hideCenterActionButtons}: ActionButtonSheetProps) 
       <View style={styles.container}>
         <ActionButtonCard
           buttonText={ActionBottons.SEND_MESSAGE}
-          buttonIcon={<MessageImg style={{ color: Color.chineseBlack, marginRight: Dimension.xxxSmall2 }} />}
+          buttonIcon={<MessageImg style={styles.messageIcon} />}
           onButtonPress={sendMessage}
         />
         <ActionButtonCard
