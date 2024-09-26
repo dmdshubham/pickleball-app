@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import {
   Games_nearby,
@@ -9,10 +9,9 @@ import {
   TableList,
 } from '@assets/images';
 import { Labels } from '@constants/labels';
-import Text from '@components/Text';
-import { Dimension, FontSizes, Fonts } from '@constants/common';
 import GamesNearYou from '../GamesNearYou';
 import TournamentsNearYou from '../TournamentsNearYou';
+import NearByGridComponent from './components/NearByGridComponent';
 
 const NearbyGridView = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -23,80 +22,44 @@ const NearbyGridView = () => {
 
   const handleCloseTournaments = () => setIsVisibleTournamentsNear(false);
 
+  const getTournamentIcon = () => (
+    <View style={styles.tourImgView}>
+      <Tournaments_near />
+      <View style={styles.tableImgView}>
+        <TableList />
+      </View>
+    </View>
+  )
   return (
     <View>
       <View style={styles.squareOuterView}>
-        <TouchableOpacity
-          onPress={() => setIsVisibleGamesNear(true)}
-          style={styles.squareView}>
-          <View style={styles.imageView}>
-            <Text
-              content={'13'}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={Dimension.medium3}
-            />
-            <Games_nearby />
-          </View>
-          <Text
-            content={Labels.homeFeed.Games_near_you}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium3}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => setIsVisibleTournamentsNear(true)}
-          style={styles.squareView}>
-          <View style={styles.imageView}>
-            <Text
-              content={'3'}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={Dimension.medium3}
-            />
-            <View style={styles.tourImgView}>
-              <Tournaments_near />
-              <View style={styles.tableImgView}>
-                <TableList />
-              </View>
-            </View>
-          </View>
-          <Text
-            content={Labels.homeFeed.Tournaments_near_you}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium3}
-          />
-        </TouchableOpacity>
+        <NearByGridComponent 
+          count={'13'}
+          title={Labels.homeFeed.Games_near_you}
+          icon={<Games_nearby />}
+          onGridPress={() => setIsVisibleGamesNear(true)}
+        />
+      
+         <NearByGridComponent 
+          count={'3'}
+          title={Labels.homeFeed.Tournaments_near_you}
+          icon={getTournamentIcon()}
+          onGridPress={() => setIsVisibleTournamentsNear(true)}
+        />
       </View>
       <View style={styles.squareOuterView}>
-        <View style={styles.squareView}>
-          <View style={styles.imageView}>
-            <Text
-              content={'0'}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={Dimension.medium3}
-            />
-            <Friends_looking />
-          </View>
-          <Text
-            content={Labels.homeFeed.Friends_looking}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium3}
-          />
-        </View>
-        <View style={styles.squareView}>
-          <View style={styles.imageView}>
-            <Text
-              content={'0'}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={Dimension.medium3}
-            />
-            <Game_requests />
-          </View>
-          <Text
-            content={Labels.homeFeed.Game_requests}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium3}
-          />
-        </View>
+      <NearByGridComponent 
+          count={'0'}
+          title={Labels.homeFeed.Friends_looking}
+          icon={<Friends_looking />}
+          onGridPress={() => {}}
+        />
+       <NearByGridComponent 
+          count={'0'}
+          title={Labels.homeFeed.Game_requests}
+          icon={<Game_requests />}
+          onGridPress={() => {}}
+        />
       </View>
       {isVisibleGamesNear ? <GamesNearYou handleClose={handleClose} /> : null}
       {isVisibleTournamentsNear ? (

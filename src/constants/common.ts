@@ -179,6 +179,7 @@ export enum Dimension {
   xxxxLarge1 = 96,
   xxxxLarge2 = 100,
   dimension125 = 125,
+  dimension129 = 129,
   dimension295 = 295,
 }
 
@@ -249,6 +250,7 @@ export enum Alignment {
   space_between = 'space-between',
   space_around = 'space-around',
   flex_start = 'flex-start',
+  space_evenly='space-evenly',
 }
 
 export enum Orientation {
@@ -469,3 +471,35 @@ export const PlayerType = ['Women only', 'Men only', 'Men and women'];
 export const PlayPreference = ['Single', 'Both'];
 export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];
 export const PhoneNo = '772 253 0099';
+
+export const InviteOtherOption = {
+    label: Labels.gameScreen.inviteOther,
+    // id can be added for API
+}
+
+export const MsgAdminOption = {
+  label: Labels.gameScreen.privateMsgAdmin,
+  // id can be added for API
+}
+
+export const GameRepeateOptions = [
+  {
+    label: Labels.gameScreen.Daily,
+    // id can be added for API
+  },
+  {
+    label: Labels.gameScreen.Weekdays,
+  },
+  {
+    label: Labels.gameScreen.onWednesday,
+  },
+  {
+    label: Labels.gameScreen.onFirst4Wednesday,
+  },
+  {
+    label: Labels.gameScreen.onSixteenth,
+  },
+  {
+    label: Labels.gameScreen.every2ndWednesday,
+  },
+]

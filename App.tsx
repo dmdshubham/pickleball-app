@@ -18,12 +18,14 @@ const App = () => {
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
   }, []);
+
+  const renderHeader = () => null;
   return (
     <SendbirdUIKitContainer
       appId={`${Config.APP_ID}`}
       chatOptions={{ localCacheStorage: AsyncStorage }}
       platformServices={platformServices}
-      styles={{ theme: DarkUIKitTheme }}>
+      styles={{ theme: DarkUIKitTheme, HeaderComponent: renderHeader }}>
       <SafeAreaProvider>
         <Provider store={store}>
           <PersistGate loading={null} persistor={persistor}>
@@ -38,4 +40,3 @@ const App = () => {
 };
 
 export default App;
-

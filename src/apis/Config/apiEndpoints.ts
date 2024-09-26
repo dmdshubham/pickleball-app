@@ -1,4 +1,5 @@
 export const FEEDS_ENDPOINT = 'v1/feeds';
+export const LOCATION_ENDPOINT = 'v1/locations';
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
@@ -7,7 +8,7 @@ const API_ENDPOINTS = {
   SIGNUP: 'v1/users/sso/register',
   UPLOAD_PROFILE_IMAGE: 'v1/users/upload-profile-image',
   FAVORITE_LOCATIONS: 'v1/users/favorite-locations',
-  COURT_LOCATION_SEARCH: 'v1/locations/search',
+  COURT_LOCATION_SEARCH: `${LOCATION_ENDPOINT}/search`,
   GAME_INFO: 'v1/users/game-info',
   USERS: 'v1/users/',
   GOOGLE_API: 'https://maps.googleapis.com/maps/api/geocode/json?latlng',
@@ -19,6 +20,7 @@ const API_ENDPOINTS = {
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
   GET_ADVERTISE: `${FEEDS_ENDPOINT}/ad/adserve/773621`,
   GET_ZONE: `${FEEDS_ENDPOINT}/ad/zones`,
+  GET_AMENITIES: `${LOCATION_ENDPOINT}/all-amenities`
 };
 
 export default API_ENDPOINTS;

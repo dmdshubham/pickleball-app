@@ -43,6 +43,7 @@ export const Buttons = {
   UNLIMITED: 'Unlimited',
   INVITE_GROUPS: 'Invite Groups',
   VIEW_GAME: 'View Game',
+  UPDATE: "Update"
 };
 
 export const Placeholders = {
@@ -236,6 +237,23 @@ export const Labels = {
     requireDuprAccount: 'Require connected DUPR account',
     allPlayersDuprGame:
       'Require all players agree to submit results to DUPR prior to game start',
+    youAreOrganiser: 'You’re the organiser',
+    GamePermission: 'Game Permissions',
+    allowPlayerTo: 'Allow players to',
+    gameRepeate: 'Does this game repeat',
+    inviteOther: 'Invite others',
+    privateMsgAdmin: 'Private message the admins',
+    Daily: 'Daily',
+    Weekdays: 'Weekdays (Mon-Fri)',
+    onWednesday: 'Every week on a Wednesday',
+    onFirst4Wednesday: 'On the ‘1st/2nd/3rd/4th’\nWednesday of each month',
+    onSixteenth: 'On the ‘16th’ of each month',
+    every2ndWednesday: 'Every 2nd week on a\nWednesday (alternate weeks)',
+    selectCourt: "Select your court",
+    selectCourtSubHeading: "Select the court you want to play at.",
+    gameCreated: "Your game was created!",
+    remove: 'Remove',
+    editGame: "Edit game",
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -400,6 +418,8 @@ export const Labels = {
     Default_View_Subheading:
       'Tap and hold to place a marker or search for an address.',
     New_Court_Pic: 'Your new court picture',
+    Public: 'Public',
+    Private: 'Private'
   },
   exploreCourtScreen: {
     Filters: 'Filters',
@@ -424,6 +444,9 @@ export const Labels = {
     Groups: 'Groups',
     Invite: 'Invite',
     InviteSent: 'Your invites\nhave been sent!',
+  },
+  chatFeed: {
+    Chats: 'Chats'
   },
 };
 

@@ -106,8 +106,8 @@ const HomeFeed = () => {
   };
 
   const handleItemClick = async (label: string) => {
-    switch(label) {
-      
+    switch (label) {
+
       case termAndConditions:
         //Pickleball_Url will be replaced with Term and Condition url once we'll got it.
         setPrivacyPolicyUrl('');
@@ -158,7 +158,7 @@ const HomeFeed = () => {
         navigate(PROFILE_SET_LOCATION);
         break;
       case yourAvailability:
-        navigate(PROFILE_AVAILABILITY, {fromMyAccount: true});
+        navigate(PROFILE_AVAILABILITY, { fromMyAccount: true });
         break;
       case account :
         setShowAccount(true);
@@ -232,7 +232,7 @@ const HomeFeed = () => {
           <TopBar
             title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
             statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
-            bellIconPress={() => navigation.navigate(CREATE_NEW_GAME)}
+            bellIconPress={() => navigation.navigate(CREATE_NEW_GAME, { isEdit: false })}
             disabled={checkSetStatus()}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
