@@ -12,6 +12,7 @@ import { AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import GuestNavigator from './GuestNavigator';
 import { useEmailVarification } from '@redux/hooks/useEmailVarification';
+import { RootState } from '@redux/store';
 
 const RootStack = createStackNavigator();
 

@@ -155,3 +155,7 @@ export interface CalendarEventsItemProps {
   date: string;
   events: GameEventProps[];
 }
+export interface BottomTabBarIconProps {
+  focused: boolean;
+  TabIcon: React.ElementType;
+}
