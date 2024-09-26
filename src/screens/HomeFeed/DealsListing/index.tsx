@@ -47,6 +47,7 @@ const DealsListing = ({ deals }) => {
       data={listData}
       extraData={listData}
       contentContainerStyle={styles.flatlistStyle}
+      scrollEnabled={false}
       renderItem={renderListItem}
       keyExtractor={(item, index) => index.toString()}
     />

@@ -60,7 +60,7 @@ const HomeFeed = () => {
   const [termAndConditionUrl, setTermAndConditionUrl] = useState('');
   const [showAccount, setShowAccount] = useState(false);
   const [showHelpAndSupport, setShowHelpAndSupport] = useState(false);
-  
+
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
 
@@ -103,8 +103,8 @@ const HomeFeed = () => {
   };
 
   const handleItemClick = async (label: string) => {
-    switch(label) {
-      
+    switch (label) {
+
       case termAndConditions:
         //Pickleball_Url will be replaced with Term and Condition url once we'll got it.
         setPrivacyPolicyUrl('');
@@ -155,13 +155,13 @@ const HomeFeed = () => {
         navigate(PROFILE_SET_LOCATION);
         break;
       case yourAvailability:
-        navigate(PROFILE_AVAILABILITY, {fromMyAccount: true});
+        navigate(PROFILE_AVAILABILITY, { fromMyAccount: true });
         break;
-        case account :
-          setShowAccount(true);
-          break;
-          case helpSupport:
-            setShowHelpAndSupport(true);
+      case account:
+        setShowAccount(true);
+        break;
+      case helpSupport:
+        setShowHelpAndSupport(true);
     }
   };
 
@@ -225,7 +225,7 @@ const HomeFeed = () => {
           <TopBar
             title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
             statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
-            bellIconPress={() => navigation.navigate(CREATE_NEW_GAME)}
+            bellIconPress={() => navigation.navigate(CREATE_NEW_GAME, { isEdit: false })}
             disabled={checkSetStatus()}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
@@ -280,21 +280,21 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
-           case showHelpAndSupport: 
-           return  <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
-         case showMyAccount && showAccount :
-          return <Account title={account} handleGoBack={handleBack}/>
-        case  showMyAccount && !showYourProfile:
-          return   <MyAccount
+      case showHelpAndSupport:
+        return <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
+      case showMyAccount && showAccount:
+        return <Account title={account} handleGoBack={handleBack} />
+      case showMyAccount && !showYourProfile:
+        return <MyAccount
           handleCrossOnPress={handleCrossOnPress}
           handleItemClick={handleItemClick}
         />
-        case showMyAccount && showYourProfile: 
-        return  <YourProfile handleBack={handleBack} handleSave={handleBack} />
+      case showMyAccount && showYourProfile:
+        return <YourProfile handleBack={handleBack} handleSave={handleBack} />
 
-        }
-      }
-     
+    }
+  }
+
   return (
     <View style={styles.container}>
       {RenderUI()}
