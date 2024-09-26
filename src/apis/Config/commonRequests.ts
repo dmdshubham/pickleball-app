@@ -31,8 +31,6 @@ const handleRequest = async (
     }
     return response.data;
   } catch (error) {
-    console.log('error', error);
-
     if (error) {
       if (error?.response?.data?.error) {
         Alert.alert(error?.response?.data?.error);
