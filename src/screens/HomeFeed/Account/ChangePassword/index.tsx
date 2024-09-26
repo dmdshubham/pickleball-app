@@ -86,7 +86,7 @@ const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
         </View>
         <View style={styles.button}>
           <Button
-            title={Labels.authentication.Reset_Password}
+            title={Labels.myAccount.changePassword}
             role={ButtonRole.primary}
           />
         </View>
