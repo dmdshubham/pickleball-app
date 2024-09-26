@@ -252,7 +252,7 @@ export enum Alignment {
   space_between = 'space-between',
   space_around = 'space-around',
   flex_start = 'flex-start',
-  space_evenly='space-evenly',
+  space_evenly = 'space-evenly',
 }
 
 export enum Orientation {
@@ -303,6 +303,7 @@ export enum Fonts {
 }
 
 export enum Height {
+  height1 = 1,
   height50 = 50,
   height220 = 220,
   height56 = 56,
@@ -475,14 +476,14 @@ export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];
 export const PhoneNo = '772 253 0099';
 
 export const InviteOtherOption = {
-    label: Labels.gameScreen.inviteOther,
-    // id can be added for API
-}
+  label: Labels.gameScreen.inviteOther,
+  // id can be added for API
+};
 
 export const MsgAdminOption = {
   label: Labels.gameScreen.privateMsgAdmin,
   // id can be added for API
-}
+};
 
 export const GameRepeateOptions = [
   {
@@ -504,4 +505,4 @@ export const GameRepeateOptions = [
   {
     label: Labels.gameScreen.every2ndWednesday,
   },
-]
+];

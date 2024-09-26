@@ -49,6 +49,7 @@ import Account from './Account';
 import HelpAndSupport from './HelpAndSupport';
 import Subscription from './Subscription';
 import ChangePassword from './Account/ChangePassword';
+import ChangeEmail from './Account/EmailAddress';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -62,9 +63,9 @@ const HomeFeed = () => {
   const [termAndConditionUrl, setTermAndConditionUrl] = useState('');
   const [showAccount, setShowAccount] = useState(false);
   const [showHelpAndSupport, setShowHelpAndSupport] = useState(false);
-  const [showSubscription, setShowSubscription] = useState(false);
   const [showEmailAddress, setShowEmailAddress] = useState(false);
   const [showChangePassword, setShowChangePassword] = useState(false);
+  const [showSubscription, setShowSubscription] = useState(false);
 
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
   const { userRatings } = useGetUserRatings();
@@ -226,14 +227,11 @@ const HomeFeed = () => {
       case Labels.myAccount.changePassword:
         setShowChangePassword(true);
         break;
-      case Labels.myAccount.changePhone:
-        setShowChangePhone(true);
-        break;
     }
   };
 
   const RenderUI = () => {
-   
+
     switch (true) {
       case showGuestModal:
         return <SignUpModal handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()} />
@@ -299,22 +297,25 @@ const HomeFeed = () => {
             tabName === Labels.homeFeed.Deals && <DealsTab />
           )}
         </View>
-        case showChangePassword: 
+      case showHelpAndSupport:
+      case showEmailAddress:
+        return <ChangeEmail title={Labels.myAccount.emailAddress} handleBack={() => setShowEmailAddress(false)} userEmail={userData?.email} />;
+      case showChangePassword:
         return <ChangePassword title={changePassword} handleBack={() => setShowChangePassword(false)} />;
-           case showHelpAndSupport:
-           return  <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
-           case showSubscription:
-            return <Subscription title={subscription} handleBack={handleBack}/>
-         case showMyAccount && showAccount :
-          return <Account title={account} handleGoBack={handleBack} handleAccountSetting={handleAccountSetting}/>
-        case  showMyAccount && !showYourProfile:
-          return   <MyAccount
+      case showHelpAndSupport:
+        return <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
+      case showSubscription:
+        return <Subscription title={subscription} handleBack={handleBack} />
+      case showMyAccount && showAccount:
+        return <Account title={account} handleGoBack={handleBack} handleAccountSetting={handleAccountSetting} />
+      case showMyAccount && !showYourProfile:
+        return <MyAccount
           handleCrossOnPress={handleCrossOnPress}
           handleItemClick={handleItemClick}
         />
-        case showMyAccount && showYourProfile:
-          return  <YourProfile handleBack={handleBack} handleSave={handleBack} />
-        }
+      case showMyAccount && showYourProfile:
+        return <YourProfile handleBack={handleBack} handleSave={handleBack} />
+    }
   };
 
   return <View style={styles.container}>{RenderUI()}</View>;
