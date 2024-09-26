@@ -1,18 +1,23 @@
 import React from 'react';
 import { View, } from 'react-native';
-import ModalView from '@components/ModalView';
 import { styles } from './styles';
 import { ActionBottons } from '@constants/labels';
 import ActionButtonCard from './ActionButtonCard';
 import { CreateGroup, Location_marker, MessageImg, PickleballYellow, Search } from '@assets/images';
 import { Color, Dimension, IconSize } from '@constants/common';
+import { push } from '@utils/navUtils';
+import * as screens from '../../constants/screens';
+import { ActionButtonSheetProps } from './types';
 
-const CenterActionButtons = () => {
+const CenterActionButtons = ({hideCenterActionButtons}: ActionButtonSheetProps) => {
   const sendMessage = () => {}
   const checkIn = () => {}
   const findGame = () => {}
   const createGroup = () => {}
-  const createGame = () => { }
+  const createGame = () => {
+    hideCenterActionButtons()
+    push(screens.CREATE_NEW_GAME, { isEdit: false })
+  }
   return (
       <View style={styles.container}>
         <ActionButtonCard

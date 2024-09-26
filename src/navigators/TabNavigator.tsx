@@ -28,6 +28,10 @@ const TabNavigator = () => {
     });
   };
 
+  const hideCenterActionButtons = () => {
+    setShowBottomSheet(false)
+  }
+
   const rotateInterpolation = rotation.interpolate({
     inputRange: [0, 1],
     outputRange: ['0deg', '45deg'],
@@ -108,9 +112,9 @@ const TabNavigator = () => {
         
   </Tab.Navigator>
 
-  <CustomBottomSheet visible={showBottonSheet} onClose={()=>{setShowBottomSheet(false)}} >
+  <CustomBottomSheet visible={showBottonSheet} onClose={hideCenterActionButtons} >
     <View style={{bottom: 100}}>
-      <CenterActionButtons />
+      <CenterActionButtons hideCenterActionButtons={hideCenterActionButtons}/>
     </View>
   </CustomBottomSheet>
   </>

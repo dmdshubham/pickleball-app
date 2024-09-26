@@ -10,7 +10,7 @@ const ActionButtonCard = ({buttonText, buttonIcon, onButtonPress} : ActionButton
       style={styles.buttonContainer}
       onPress={onButtonPress}
     >
-      <View>{buttonIcon}</View>
+      {buttonIcon}
       <Text
         content={buttonText}
         color={Color.chineseBlack}

@@ -3,3 +3,7 @@ export interface ActionButtonPros {
     buttonIcon: React.ReactNode;
     onButtonPress: () => void
 }
+
+export interface ActionButtonSheetProps {
+    hideCenterActionButtons: () => void;
+}
