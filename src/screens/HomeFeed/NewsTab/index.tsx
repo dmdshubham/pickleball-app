@@ -33,7 +33,7 @@ const NewsTab = () => {
           colors={[Color.white]} 
         />
     }>
-      {loading ? (
+      {loading && !isRefreshing ? (
         <ActivityIndicatorComponent
           size="large"
           color={Color.white}

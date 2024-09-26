@@ -85,6 +85,8 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     alignSelf: Alignment.center,
+    backgroundColor: Color.chineseBlack,
+    paddingTop: Spacing.small4,
   },
   modalView: {
     width: Percentages.hundred,

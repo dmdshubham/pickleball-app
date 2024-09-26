@@ -252,7 +252,8 @@ export const Labels = {
     selectCourt: "Select your court",
     selectCourtSubHeading: "Select the court you want to play at.",
     gameCreated: "Your game was created!",
-    editGame: "Edit game"
+    remove: 'Remove',
+    editGame: "Edit game",
   },
   homeFeed: {
     Nearby: 'Nearby',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, Image, TouchableOpacity, View } from 'react-native';
+import { FlatList, Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
 import {
@@ -37,16 +37,31 @@ const GameInfo = ({ route }) => {
     // Join Game logic
     setIsJoined(true)
   }
+
+  const removePlayer = () => {
+      // Remove player logic
+  }
+
   const inviteFriends = () => {
     navigate(screens.GAME_INVITE)
   }
-  const renderProfiles = ({ item, index }) => {
-    return (
-      <ProfileRatingCard userDetails={item} />
+  const renderProfiles = ({item, index}) => {
+    return(
+      <ProfileRatingCard 
+        userDetails={item} 
+        canRemove={isSelfOrOrganiser()}
+        removePlayer={removePlayer}
+      />
     )
   }
 
-  const openGameSettings = () => {
+  const isSelfOrOrganiser = () => {
+    const isSelf = false;
+    const isOrganiser = isUserOrganiser();
+    return isSelf || isOrganiser;
+  }
+
+  const openGameSettings = ()=> {
     setShowGamePermissions(true)
   }
 
@@ -103,26 +118,30 @@ const GameInfo = ({ route }) => {
             <PlusBlack />
           </TouchableOpacity>
         </View>
-        <View style={styles.flexRow}>
-          <WhiteCheck />
-          <Text content={`${Labels.gameScreen.Going} (${goingMemberList.length})`} style={styles.playerCount} />
-        </View>
-        <FlatList
-          data={goingMemberList}
-          scrollEnabled={false}
-          renderItem={renderProfiles}
-          contentContainerStyle={styles.playerList}
-        />
-        <View style={styles.flexRow}>
-          <WhiteClock />
-          <Text content={`${Labels.gameScreen.Invited} (${invitedMemberList.length})`} style={styles.playerCount} />
-        </View>
-        <FlatList
-          data={invitedMemberList}
-          scrollEnabled={false}
-          renderItem={renderProfiles}
-          contentContainerStyle={styles.playerList}
-        />
+        <ScrollView >
+          <View style={styles.flexRow}>
+            <WhiteCheck />
+            <Text content={`${Labels.gameScreen.Going} (${goingMemberList.length})`} style={styles.playerCount}/>
+          </View>
+          <FlatList 
+            data={goingMemberList}
+            extraData={goingMemberList}
+            scrollEnabled={false}
+            renderItem={renderProfiles}
+            contentContainerStyle={styles.playerList}
+          />
+          <View style={styles.flexRow}>
+            <WhiteClock />
+            <Text content={`${Labels.gameScreen.Invited} (${invitedMemberList.length})`} style={styles.playerCount}/>
+          </View>
+          <FlatList 
+            data={invitedMemberList}
+            extraData={invitedMemberList}
+            scrollEnabled={false}
+            renderItem={renderProfiles}
+            contentContainerStyle={styles.playerList}
+          />
+        </ScrollView>
       </View>
       <View style={styles.buttonContainer}>
         <Button
