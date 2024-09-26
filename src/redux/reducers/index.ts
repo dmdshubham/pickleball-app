@@ -25,6 +25,8 @@ import emailVerificationSlice from './emailVerificationSlice';
 import getAdvertiseSlice from './getAdvertiseSlice';
 import zonesSlice from './zonesSlice';
 import calendarGameSlice from './calendarGameSlice';
+import amenities from './amenitiesSlice';
+import netlines from './netlinesSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -53,6 +55,8 @@ const rootReducer = combineReducers({
   getAdvertise: getAdvertiseSlice,
   getZones: zonesSlice,
   calenderGameEvents: calendarGameSlice,
+  amenities: amenities,
+  netlines: netlines,
 });
 
 export default rootReducer;

@@ -17,3 +17,17 @@ export const getCourtAPI = async params => {
   );
   return response;
 };
+
+export const getAmenitiesAPI = async() => {
+  const response = await getData(
+    `${API_ENDPOINTS.GET_AMENITIES}`,
+  );
+  return response;
+};
+
+export const getCourtsNetlines = async() => {
+  const response = await getData(
+    `${API_ENDPOINTS.GET_NETLINES}`,
+  );
+  return response;
+};

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   TouchableOpacity,
   View,
@@ -12,7 +12,6 @@ import Text from '@components/Text';
 import { LocMarkerWhite, ProfileEdit } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import UploadCourtImage from './UploadCourtImage';
-import { AboutCourtList, AmenitiesList } from '../../../data/DummyDataList';
 import { ListItemProps } from './Types';
 import ListItem from './ListItem';
 import CourtNameNumberView from './CourtNameNumberView';
@@ -20,10 +19,9 @@ import { courtAmenitiesListProps } from './Types';
 import TabHeader from '@components/TabHeader';
 import { ADD_NEW_COURT } from '@constants/screens';
 import { Color } from '@constants/common';
+import { useSelector } from 'react-redux';
 
 const AddCourtDetails = ({ autoSuggestLocation }: object) => {
-  const [aboutCourtList, setAboutCourtList] = useState(AboutCourtList);
-  const [amenitiesList, setAmenitiesList] = useState(AmenitiesList);
   const [selectedNumber, setSelectedNumber] = useState(0);
   const [isEditable, setIsEditable] = useState(false);
   const [courtName, setCourtName] = useState(
@@ -31,6 +29,14 @@ const AddCourtDetails = ({ autoSuggestLocation }: object) => {
   );
   const textInputRef = useRef(null);
   const [tabName, setTab] = useState(Labels.setStatus.Singles);
+  const { amenities } = useSelector(
+    state => state?.reducer?.amenities,
+  );
+  const { netlines } = useSelector(
+    state => state?.reducer?.netlines,
+  );
+  const [selectedAmenities, setSelectedAmenities] = useState([]);
+  const [selectedNetlines, setSelectedNetlines] = useState([]);
 
   const locationView = () => {
     const handleTextChange = text => {
@@ -65,6 +71,18 @@ const AddCourtDetails = ({ autoSuggestLocation }: object) => {
 
   const tabItemPress = (itemName: string) => setTab(itemName);
 
+  const handleAmenitySelection = (id, isSelected) => {
+    if (isSelected) {
+      setSelectedAmenities(prev => [...prev, id]);
+    } else {
+      setSelectedAmenities(prev => prev.filter(selectedId => selectedId !== id));
+    }
+  };
+
+  useEffect(() => {
+    // TODO: will use selected amenities while saving a new court details
+  }, [selectedAmenities]);
+
   const renderCourtAmenities = (
     title: string,
     courtAmenitiesList: courtAmenitiesListProps,
@@ -80,7 +98,7 @@ const AddCourtDetails = ({ autoSuggestLocation }: object) => {
           extraData={courtAmenitiesList}
           scrollEnabled={false}
           keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item }: ListItemProps) => <ListItem item={item} />}
+          renderItem={({ item }: ListItemProps) => <ListItem item={item} title={title} onSelectionChange={handleAmenitySelection}/>}
         />
       </View>
     );
@@ -103,10 +121,11 @@ const AddCourtDetails = ({ autoSuggestLocation }: object) => {
           />
         </View>
         <CourtNameNumberView min={0} max={49} onValueChange={(value) => setSelectedNumber(value)} />
-        {renderCourtAmenities(Labels.addCourt.About_This_Court, aboutCourtList)}
-        {renderCourtAmenities(Labels.addCourt.Amenities, amenitiesList)}
+        {renderCourtAmenities(Labels.addCourt.About_This_Court, netlines?.data)}
+        {renderCourtAmenities(Labels.addCourt.Amenities, amenities?.data)}
       </ScrollView>
     </View>
   );
 };
+
 export default AddCourtDetails;
