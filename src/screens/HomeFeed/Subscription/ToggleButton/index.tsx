@@ -5,13 +5,22 @@ import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { Color, Spacing } from '@constants/common';
 
-const ToggleButton = () => {
+const ToggleButton = ({ subscriptionToggleBtnData }) => {
   return (
     <TouchableOpacity style={styles.container}>
       <View>
-        <Text content="7-Day" style={styles.weeklyText} />
-        <Text content="Free Trial" style={globalStyles.topTabText} />
-        <Text content="then $9.99/month" style={globalStyles.secondaryText} />
+        <Text
+          content={subscriptionToggleBtnData.day}
+          style={styles.weeklyText}
+        />
+        <Text
+          content={subscriptionToggleBtnData.trial}
+          style={globalStyles.topTabText}
+        />
+        <Text
+          content={subscriptionToggleBtnData.amount}
+          style={globalStyles.secondaryText}
+        />
       </View>
       <View style={styles.checkBoxStyle}>
         <CheckYello
