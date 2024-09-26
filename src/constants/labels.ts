@@ -43,6 +43,7 @@ export const Buttons = {
   UNLIMITED: 'Unlimited',
   INVITE_GROUPS: 'Invite Groups',
   VIEW_GAME: 'View Game',
+  UPDATE: "Update"
 };
 
 export const Placeholders = {
@@ -252,6 +253,7 @@ export const Labels = {
     selectCourtSubHeading: "Select the court you want to play at.",
     gameCreated: "Your game was created!",
     remove: 'Remove',
+    editGame: "Edit game",
   },
   homeFeed: {
     Nearby: 'Nearby',
