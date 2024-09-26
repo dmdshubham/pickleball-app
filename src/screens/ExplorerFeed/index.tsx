@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import TabHeader from '../../components/TabHeader';
 import { Labels } from '../../constants/labels';
 import { styles } from './styles';
@@ -37,21 +37,23 @@ const ExploreFeed = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.headerContainer}>
-        <SearchBar 
-          searchText={searchText} 
-          handleSearch={handleSearch} 
-          placeHolder={`${Labels.exploreScreen.SearchNear} ${zipCode}`} />
+    <SafeAreaView  style={styles.container}>
+      <View style={styles.container}>
+        <View style={styles.headerContainer}>
+          <SearchBar 
+            searchText={searchText} 
+            handleSearch={handleSearch} 
+            placeHolder={`${Labels.exploreScreen.SearchNear} ${zipCode}`} />
 
-        <TabHeader
-          heading={Labels.exploreScreen.NearBy}
-          selectedTitle={tabName} tabSelectedItem={tabItemPress}
-          tabHeaders={[Labels.exploreScreen.Games, Labels.exploreScreen.Courts, Labels.exploreScreen.Friends]}>
-        </TabHeader>
+          <TabHeader
+            heading={Labels.exploreScreen.NearBy}
+            selectedTitle={tabName} tabSelectedItem={tabItemPress}
+            tabHeaders={[Labels.exploreScreen.Games, Labels.exploreScreen.Courts, Labels.exploreScreen.Friends]}>
+          </TabHeader>
+        </View>
+        {renderTabContent()}
       </View>
-      {renderTabContent()}
-    </View>
+    </SafeAreaView>
   );
 };
 export default ExploreFeed;

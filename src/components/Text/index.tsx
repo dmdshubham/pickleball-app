@@ -1,8 +1,9 @@
 import React from 'react';
 import { Text as RNText } from 'react-native';
+import { TextProps as RNTextProps } from 'react-native';
 import { Color } from '../../constants/common';
 
-interface TextProps {
+interface TextProps extends RNTextProps {
   content: string;
   fontSize?: number;
   links?: LinkText[];
@@ -24,12 +25,17 @@ const Text = ({
   color = Color.white,
   links = [],
   style,
+  ...props
 }: TextProps) => {
   
   const renderText = () => {
     if (links?.length === 0) {
       // No links, render normal text
-      return <RNText style={[{ fontSize, color, fontFamily }, style]}>{content}</RNText>;
+      return <RNText 
+        style={[{ fontSize, color, fontFamily }, style]} 
+        ellipsizeMode='tail'
+        {...props}
+        >{content}</RNText>;
     }
 
     const contentElements = [];
@@ -72,9 +78,9 @@ const Text = ({
   };
 
   return (
-    <RNText style={style}> 
+    <> 
       {renderText()}
-    </RNText>
+    </>
   );
 };
 
