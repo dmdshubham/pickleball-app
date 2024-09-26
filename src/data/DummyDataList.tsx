@@ -130,7 +130,7 @@ export const NewsDummyList = [
 
 export const SinglesNewsDummyList = [
   {
-    type: GameType.singles, //GameType.singles create enum of game types
+    type: GameType.drills,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -138,21 +138,21 @@ export const SinglesNewsDummyList = [
     players: '3/4 players',
   },
   {
-    type: GameType.doubles, //Doubles
+    type: GameType.doubles,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
     address: 'Loews Hotels Coronado Bay Resort',
     players: '3/4 players',
   },
-  // {
-  //   type: 'Practice',
-  //   levelRange: '2.0-3.0',
-  //   date: 'Sat, 13 April',
-  //   time: '9:00am - 10:00am',
-  //   address: 'Loews Hotels Coronado Bay Resort',
-  //   players: '3/4 players',
-  // },
+  {
+    type: GameType.practice,
+    levelRange: '2.0-3.0',
+    date: 'Sat, 13 April',
+    time: '9:00am - 10:00am',
+    address: 'Loews Hotels Coronado Bay Resort',
+    players: '3/4 players',
+  },
 ];
 
 export const SelectCourtsList = [
@@ -322,7 +322,7 @@ export const GameMemberList = [
     ratings: "3.0",
     profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
     userName: "Sagar Chavan",
-  },{
+  }, {
     userId: 3,
     ratings: "2.5",
     profileImage: "https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg",
@@ -371,7 +371,7 @@ export const InviteFriendsList = [
     isSelected: true,
     isAlreadySelected: true,
   },
- 
+
 ]
 
 export const InviteGroupList = [
@@ -502,3 +502,8 @@ export const CourtInfo = {
   updated_at: '2024-06-20T17:43:12.363Z',
   deleted_at: null,
 };
+export const createdGameInfo = {
+  formate: "Doubles 2.0-3.0",
+  date: "Sat, 13 April \n9:00am - 10:00am",
+  gameDetail: "Loews Hotels Coronado Bay Resort . Private . 4 players"
+}

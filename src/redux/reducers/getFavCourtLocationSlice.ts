@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { SliceNames } from '@constants/common';
-import { getFavCourtAPI } from '@apis/Services/favCourtsApiService';
+import { getFavCourtAPI } from '@apis/Services/courtsApiService';
 
 export const getFavCourtLocation = createAsyncThunk(
   `${SliceNames.getFavCourt}/getFavCourtLocation`,

@@ -14,7 +14,7 @@ const ITEM_HEIGHT = 50;
 
 export const styles = StyleSheet.create({
   container: {
-    alignSelf: Alignment.flex_start
+    width: Percentages.hundred,
   },
   courtName: {
     fontFamily: Fonts.sfProRegular,
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
     height: ITEM_HEIGHT * 3, // Visible items
     overflow: 'hidden',
     borderBottomColor: Color.dimGray,
-    borderBottomWidth: BorderWidth.small1
+    borderBottomWidth: BorderWidth.small1,
   },
   item: {
     height: ITEM_HEIGHT,
@@ -50,5 +50,9 @@ export const styles = StyleSheet.create({
   horizontalLine: {
     height: Dimension.xxxxSmall2,
     backgroundColor: Color.dimGray,
+  },
+  numberView: {
+    alignSelf: Alignment.flex_start, 
+    marginStart: Spacing.xxxLarge4
   }
 });

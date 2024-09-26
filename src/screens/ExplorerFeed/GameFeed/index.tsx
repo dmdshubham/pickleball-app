@@ -27,13 +27,13 @@ const GameFeed = () => {
   const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
-  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
+  const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
   const sliderValue = 200
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
   
   const createGame = () => {}
 
-  const handleClose = () => setIsVisibleGamesNear(false);
+  const handleClose = () => setIsVisibleGamesFilter(false);
 
   useFetchLocation({ setLocation });
 
@@ -91,7 +91,7 @@ const GameFeed = () => {
           fontSize={FontSizes.fontLarge2}
           style={ globalStyles.header2}
         />
-        <TouchableOpacity onPress={() => setIsVisibleGamesNear(true)}>
+        <TouchableOpacity onPress={() => setIsVisibleGamesFilter(true)}>
           <FilterImg />
         </TouchableOpacity>
       </View>
@@ -139,7 +139,7 @@ const GameFeed = () => {
         <FriendListPopup 
           handleClose={()=>setIsVisibleFriendsPopup(false)} 
         /> : null}
-      {isVisibleGamesNear ? (
+      {isVisibleGamesFilter ? (
         <Filters filterData={GameFilterData} handleClose={handleClose} />
       ) : null}
 

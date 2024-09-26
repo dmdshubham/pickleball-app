@@ -70,7 +70,9 @@ const CourtNameNumberView = ({ min = 0, max = 49, onValueChange } : CourtNameNum
         content={Labels.addCourt.Number}
         style={styles.courtName}
       />
-      {renderNumberView()}
+      <View style={styles.numberView}>
+        {renderNumberView()}
+      </View>
     </View>
   );
 };
