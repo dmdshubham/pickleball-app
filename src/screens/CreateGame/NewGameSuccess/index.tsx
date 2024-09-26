@@ -11,7 +11,9 @@ import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import SendButton from '@assets/images/sendButton';
 import InviteLink from '@components/InviteLink';
-import { createdGameInfo, GameInviteLink } from '../../../data/DummyDataList';
+import { createdGameInfo, GameInviteLink, SinglesNewsDummyList } from '../../../data/DummyDataList';
+import { navigate } from '@utils/navUtils';
+import { GAME_INFO } from '@constants/screens';
 
 const NewGameSuccess = () => {
 
@@ -22,6 +24,7 @@ const NewGameSuccess = () => {
     };
 
     const handleViewGame = () => {
+        navigate(GAME_INFO, { gameDetails: SinglesNewsDummyList[0] })
     };
 
     return (
