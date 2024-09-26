@@ -9,16 +9,11 @@ import { FlatList } from 'react-native-gesture-handler';
 import RenderPlanList from './RenderPlanList';
 import { SubscriptionProps } from './types';
 import { styles } from './styles';
-
-const subscriptionList = [
-  { label: 'Weekly', monthly: '$12/month', totalAmt: '$3.99/week' },
-  { label: 'Yearly', monthly: '$5/month', totalAmt: '$69.99/year' },
-  { label: 'Monthly', monthly: '$9.99/mo' },
-];
-
-const { note1, note2, note3, note4, note5, note6, note7, note8 } =
-  Labels.myAccount.subscriptionScreen;
-const planList = [note1, note2, note3, note4, note5, note6, note7, note8];
+import {
+  PlanList,
+  SubscriptionList,
+  SubscriptionToggleBtnData,
+} from '../../../data/DummyDataList';
 
 const Subscription = ({ title, handleBack }: SubscriptionProps) => {
   return (
@@ -30,13 +25,13 @@ const Subscription = ({ title, handleBack }: SubscriptionProps) => {
           style={globalStyles.primaryText}
         />
 
-        <ToggleButton />
+        <ToggleButton subscriptionToggleBtnData={SubscriptionToggleBtnData} />
         <Text
           content={Labels.myAccount.subscriptionScreen.subscriptions}
           style={[globalStyles.primaryText, globalStyles.marginBottom24]}
         />
         <FlatList
-          data={subscriptionList}
+          data={SubscriptionList}
           renderItem={({ item }) => RenderSubscriptionList({ item })}
           keyExtractor={({ index }) => index + ''}
         />
@@ -45,7 +40,7 @@ const Subscription = ({ title, handleBack }: SubscriptionProps) => {
           style={[globalStyles.header2, globalStyles.marginBottom8]}
         />
         <FlatList
-          data={planList}
+          data={PlanList}
           renderItem={({ item }) => RenderPlanList({ item })}
           keyExtractor={({ index }) => index + ''}
         />

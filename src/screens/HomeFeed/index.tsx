@@ -301,7 +301,6 @@ const HomeFeed = () => {
         </View>
         case showChangePassword: 
         return <ChangePassword title={changePassword} handleBack={() => setShowChangePassword(false)} />;
-
            case showHelpAndSupport:
            return  <HelpAndSupport title={helpSupport} handleGoBack={handleBack} />
            case showSubscription:
