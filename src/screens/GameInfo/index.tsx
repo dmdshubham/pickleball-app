@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, Image, ScrollView, TouchableOpacity, View } from 'react-native';
+import { FlatList, Image, SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
 import {
@@ -103,7 +103,7 @@ const GameInfo = ({ route }) => {
   )
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={styles.container}>
       <GameCardHeader item={gameDetails} isGameInfoHeader={true} />
       <View style={styles.gameDetailView}>
         {isUserOrganiser() && organiserSettingsView()}
@@ -169,7 +169,7 @@ const GameInfo = ({ route }) => {
         }
       </View>
       {showGamePermissions && <GamePermissionPopup handleClose={closePopup} />}
-    </View>
+    </SafeAreaView>
   );
 };
 

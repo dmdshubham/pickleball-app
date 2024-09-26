@@ -1,6 +1,5 @@
 import React from 'react';
 import { View, Image } from 'react-native';
-import { Text as RNText } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
@@ -20,9 +19,11 @@ const ListItem = ({ item }: ListItemProps) => {
         />
       </View>
       <View style={styles.listTextView}>
-        <RNText numberOfLines={3} ellipsizeMode="tail" style={styles.newsTitle}>
-          {item.title}
-        </RNText>
+        <Text 
+          content={item.title} 
+          numberOfLines={3} 
+          style={styles.newsTitle}
+        />
         <View style={styles.dateTimeContainer}>
           <Text
             content={formatDate(item.date)}

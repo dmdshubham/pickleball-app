@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { SafeAreaView, ScrollView, View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
 import {
@@ -68,6 +68,7 @@ const GameInvite = ({ }) => {
   )
 
   return (
+    <SafeAreaView style={styles.safeView}>
     <View style={styles.container} >
       <ScrollView showsVerticalScrollIndicator={false}>
         <Text
@@ -88,6 +89,7 @@ const GameInvite = ({ }) => {
       </ScrollView>
     {renderButtons()}
     </View>
+    </SafeAreaView>
   );
 };
 

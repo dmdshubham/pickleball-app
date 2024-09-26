@@ -232,8 +232,20 @@ const HomeFeed = () => {
     }
   };
 
+  const renderHomeFeedTabs = () => {
+    switch (tabName) {
+      case Labels.homeFeed.Nearby:
+        return <NearbyTab />
+      case Labels.homeFeed.News:
+        return <NewsTab />
+      case Labels.homeFeed.Deals:
+        return <DealsTab />
+      default:
+        return null
+    }
+  }
+
   const RenderUI = () => {
-   
     switch (true) {
       case showGuestModal:
         return <SignUpModal handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()} />
@@ -291,13 +303,7 @@ const HomeFeed = () => {
               ]}
             />
           </View>
-          {tabName === Labels.homeFeed.Nearby ? (
-            <NearbyTab />
-          ) : tabName === Labels.homeFeed.News ? (
-            <NewsTab />
-          ) : (
-            tabName === Labels.homeFeed.Deals && <DealsTab />
-          )}
+          {renderHomeFeedTabs()}
         </View>
         case showChangePassword: 
         return <ChangePassword title={changePassword} handleBack={() => setShowChangePassword(false)} />;
