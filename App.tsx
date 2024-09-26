@@ -11,8 +11,6 @@ import { firebaseConfig } from './firebaseConfig'; //should be from env, will re
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import Config from 'react-native-config';
 import { PersistGate } from 'redux-persist/integration/react';
-import { SafeAreaView } from 'react-native';
-import globalStyles from './src/styles/globalStyles';
 
 const App = () => {
   useEffect(() => {
@@ -29,9 +27,7 @@ const App = () => {
       <SafeAreaProvider>
         <Provider store={store}>
           <PersistGate loading={null} persistor={persistor}>
-            <SafeAreaView style={globalStyles.safeAreaView}>
-              <RootNavigator />
-            </SafeAreaView>
+            <RootNavigator />
           </PersistGate>
         </Provider>
       </SafeAreaProvider>

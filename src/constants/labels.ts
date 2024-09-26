@@ -62,6 +62,9 @@ export const Placeholders = {
   SEARCH_ADDRESS: 'Search address',
   SEARCH: 'Search...',
   SUPPORT: 'Enter description..',
+  ENTER_CURRENT_PASSWORD: 'Enter your current password',
+  ENTER_CONFIRM_PASSWORD: 'Confirm your new password',
+  ENTER_NEW_PASSWORD: 'Enter your new password',
 };
 
 export const Labels = {
@@ -79,6 +82,8 @@ export const Labels = {
     Id: 'ID',
     newPassword: 'New Password',
     oldPassword: 'Old Password',
+    currentPassword: 'Current Password',
+    confirmPassword: 'Confirm Password',
   },
   authentication: {
     Get_Started: 'Let’s get started',

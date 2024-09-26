@@ -82,7 +82,7 @@ const LoginWithPassword = ({ route }) => {
             error={inputError}
           />
           <Button
-            onPress={() => loginWithPassword()}
+            onPress={loginWithPassword}
             color={
               isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white
             }
