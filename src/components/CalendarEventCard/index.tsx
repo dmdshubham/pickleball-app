@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, Dimension, Fonts, FontSizes } from '@constants/common';
 import {
   PracticeNet,
   Pink_heart,
@@ -34,7 +34,7 @@ const CalendarEventCard = ({
   const titleColor =
     eventType === GameInfoType.DOUBLES ? Color.white : Color.black;
   const EventIcon: any = {
-    Practice: <PracticeNet height={24} width={24} />,
+    Practice: <PracticeNet height={Dimension.xxSmall2} width={Dimension.xxSmall2} />,
     Doubles: <DoublesBatCircle />,
     Singles: <SinglesBatCircle />,
     Drills: <DrillsIcon />,
@@ -56,7 +56,9 @@ const CalendarEventCard = ({
             color={titleColor}
           />
         </View>
-        {EventIcon[eventType]}
+        <View style={styles.iconContainer}>
+          {EventIcon[eventType]}
+        </View>
       </View>
       <View style={styles.bottomContainer}>
         <Text

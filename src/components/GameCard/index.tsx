@@ -14,16 +14,28 @@ import SignUpModal from '@components/SignUpModal';
 import GameCardHeader from './GameCardHeader';
 import GameCardDetails from './GameCardDetails';
 import { navigate } from '@utils/navUtils';
+import { isGuestUser } from '@utils/authRoles';
 
 const GameCard = ({ item, closePopup }: GameCardProps) => {
   const [showSignupModal, setShowSignupModal] = useState(false);
-
+  const isGuestLogin = isGuestUser()
   const showGameInfo = () => {
     closePopup && closePopup()
     navigate(screens.GAME_INFO, {
       gameDetails: item
     })
   }
+
+  const onJoinGame = () => {
+    closePopup && closePopup()
+    if(isGuestLogin)
+      setShowSignupModal(true)
+    else // join game logic
+    navigate(screens.GAME_INFO, {
+      gameDetails: item
+    })
+  }
+
   return (
     <View style={styles.listMainView}>
       <GameCardHeader item={item} />
@@ -42,13 +54,12 @@ const GameCard = ({ item, closePopup }: GameCardProps) => {
             color={Color.chineseBlack}
             title={Labels.homeFeed.Join}
             role={ButtonRole.primary}
-            onPress={() => setShowSignupModal(true)}
+            onPress={onJoinGame}
           />
         </View>
         {showSignupModal ? (
           <SignUpModal
             handleClose={() => setShowSignupModal(false)}
-            handleSignUp={() => {}}
           />
         ) : null}
       </View>

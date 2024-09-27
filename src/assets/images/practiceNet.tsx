@@ -1,19 +1,18 @@
 import * as React from "react"
-import Svg, { Rect, Path } from "react-native-svg"
+import Svg, { Path } from "react-native-svg"
 
 function PracticeNet(props) {
   return (
     <Svg
-      width={32}
-      height={33}
-      viewBox="0 0 32 33"
+      width={25}
+      height={25}
+      viewBox="0 0 25 25"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <Rect y={0.555664} width={32} height={32} rx={16} fill="#15121E" />
       <Path
-        d="M6.083 10.806v12.5M10.25 10.806v8.333M14.416 10.806v8.333M18.583 10.806v8.333M22.75 10.806v8.333M26.916 10.806v12.5M26.916 19.139H6.084M26.916 14.972H6.084M26.916 10.806H6.084"
+        d="M2.083 6.25v12.5M6.25 6.25v8.333M10.416 6.25v8.333M14.583 6.25v8.333M18.75 6.25v8.333M22.916 6.25v12.5M22.916 14.583H2.084M22.916 10.417H2.084M22.916 6.25H2.084"
         stroke="#fff"
         strokeWidth={1.5}
         strokeLinecap="round"
@@ -22,4 +21,4 @@ function PracticeNet(props) {
   )
 }
 
-export default PracticeNet;
+export default PracticeNet

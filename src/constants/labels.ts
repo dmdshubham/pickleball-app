@@ -269,7 +269,9 @@ export const Labels = {
     remove: 'Remove',
     editGame: 'Edit game',
     description: "Description",
-    descriptionText: "E.g. I’ve reserved court 2 under the name Pete Pete."
+    descriptionText: "E.g. I’ve reserved court 2 under the name Pete Pete.",
+    tomorrow: 'Tomorrow',
+    gameTime: 'at 7:00am',
   },
   homeFeed: {
     Nearby: 'Nearby',

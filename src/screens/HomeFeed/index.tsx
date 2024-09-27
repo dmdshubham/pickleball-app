@@ -248,6 +248,15 @@ const HomeFeed = () => {
     }
   }
 
+  const onPressStatus = () => {
+    if(checkSetStatus()){ // if not logged in
+      setShowGuestModal(true)
+    }
+    else{
+      navigation.navigate(SET_STATUS_NAVIGATOR)
+    }
+  }
+
   const RenderUI = () => {
     switch (true) {
       case showGuestModal:
@@ -260,9 +269,8 @@ const HomeFeed = () => {
         return <View>
           <TopBar
             title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
-            statusPress={() => navigation.navigate(SET_STATUS_NAVIGATOR)}
+            statusPress={onPressStatus}
             bellIconPress={() => navigation.navigate(CREATE_NEW_GAME, { isEdit: false })}
-            disabled={checkSetStatus()}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
             imageUrl={userData?.profile_image}

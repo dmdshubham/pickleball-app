@@ -17,25 +17,37 @@ import { PlusBlack } from '@assets/images';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
-import { goBack, navigate, push } from '@utils/navUtils';
+import { goBack, navigate, popToTop, push } from '@utils/navUtils';
 import { DummyUserImage, GameMemberList } from '../../data/DummyDataList';
 import * as screens from '../../constants/screens';
 import Settings from '@assets/images/settings';
 import GamePermissionPopup from './GamePermissionPopup';
+import SignUpModal from '@components/SignUpModal';
+import { isGuestUser } from '@utils/authRoles';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false)
   const [goingMemberList, setGoingMemberList] = useState(GameMemberList)
   const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList)
   const [showGamePermissions, setShowGamePermissions] = useState(false)
+  const isGuestLogin = isGuestUser();
   const { gameDetails } = route?.params
-  const plusButtonClick = () => { }
+  const [showSignupModal, setShowSignupModal] = useState(false);
+
+  const plusButtonClick = () => {
+    inviteFriends();
+  }
   const onBackPress = () => {
     goBack()
   }
   const onJoinPress = () => {
-    // Join Game logic
-    setIsJoined(true)
+    if(isGuestLogin){
+      setShowSignupModal(true)
+     }
+     else{
+        // Join Game logic
+        setIsJoined(true)
+     }
   }
 
   const removePlayer = () => {
@@ -45,18 +57,22 @@ const GameInfo = ({ route }) => {
   const inviteFriends = () => {
     navigate(screens.GAME_INVITE)
   }
+
+  const resetToHome = () => {
+    popToTop()
+  }
   const renderProfiles = ({item, index}) => {
     return(
       <ProfileRatingCard 
         userDetails={item} 
-        canRemove={isSelfOrOrganiser()}
+        canRemove={isSelfOrOrganiser(item.userId)}
         removePlayer={removePlayer}
       />
     )
   }
 
-  const isSelfOrOrganiser = () => {
-    const isSelf = false;
+  const isSelfOrOrganiser = (userId: string) => {
+    const isSelf = false;  // if userId is same as logged in userId.
     const isOrganiser = isUserOrganiser();
     return isSelf || isOrganiser;
   }
@@ -101,6 +117,23 @@ const GameInfo = ({ route }) => {
       </TouchableOpacity>
     </View>
   )
+
+  const getButtonTitle = () => {
+    if(isUserOrganiser())
+      return Buttons.HOME;
+    else if(isJoined)
+      return Buttons.INVITE_FRIENDS;
+    else
+      return Buttons.JOIN
+  }
+
+  const onButtonPress = () => {
+    if(isUserOrganiser())
+      resetToHome()
+    else if(isJoined)
+      inviteFriends()
+    else onJoinPress()
+  }
 
   return (
     <SafeAreaView style={styles.container}>
@@ -151,24 +184,20 @@ const GameInfo = ({ route }) => {
           color={Color.white}
           onPress={(onBackPress)}
         />
-        {isJoined ?
-          <Button
-            width={Percentages.percent45}
-            color={Color.chineseBlack}
-            title={Buttons.INVITE_FRIENDS}
-            role={ButtonRole.primary}
-            onPress={inviteFriends}
-          /> :
-          <Button
-            width={Percentages.percent45}
-            color={Color.chineseBlack}
-            title={Buttons.JOIN}
-            role={ButtonRole.primary}
-            onPress={onJoinPress}
-          />
-        }
+        <Button
+          width={Percentages.percent45}
+          color={Color.chineseBlack}
+          title={getButtonTitle()}
+          role={ButtonRole.primary}
+          onPress={onButtonPress}
+        /> 
       </View>
       {showGamePermissions && <GamePermissionPopup handleClose={closePopup} />}
+      {showSignupModal ? (
+          <SignUpModal
+            handleClose={() => setShowSignupModal(false)}
+          />
+        ) : null}
     </SafeAreaView>
   );
 };

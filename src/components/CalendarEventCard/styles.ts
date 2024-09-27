@@ -61,4 +61,13 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
+  iconContainer: {
+    height: Dimension.xSmall1,
+    width: Dimension.xSmall1,
+    borderRadius: BorderRadius.medium2,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    padding: Spacing.small2,
+    backgroundColor: Color.black,
+  },
 });
