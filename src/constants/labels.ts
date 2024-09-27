@@ -267,6 +267,8 @@ export const Labels = {
     gameCreated: 'Your game was created!',
     remove: 'Remove',
     editGame: 'Edit game',
+    description: "Description",
+    descriptionText: "E.g. I’ve reserved court 2 under the name Pete Pete."
   },
   homeFeed: {
     Nearby: 'Nearby',
