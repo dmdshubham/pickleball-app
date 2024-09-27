@@ -31,7 +31,6 @@ const Subscription = ({ title, handleBack }: SubscriptionProps) => {
           style={[globalStyles.primaryText, globalStyles.marginBottom24]}
         />
         <FlatList
-          key={'12'}
           data={SubscriptionList}
           renderItem={({ item }) => RenderSubscriptionList({ item })}
           keyExtractor={({ item, index }) => index + item}
@@ -42,7 +41,6 @@ const Subscription = ({ title, handleBack }: SubscriptionProps) => {
           style={[globalStyles.header2, globalStyles.marginBottom8]}
         />
         <FlatList
-          key={'123'}
           data={PlanList}
           renderItem={({ item }) => RenderPlanList({ item })}
           keyExtractor={({ item, index }) => index + item}
