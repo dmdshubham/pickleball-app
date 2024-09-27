@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, SafeAreaView, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import TextWrapper from '@components/TextWrapper';
 import { ButtonRole, Color, Steps } from '@constants/common';
@@ -15,6 +15,7 @@ import { PROFILE_SET_LOCATION } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import usePostRatings from '@redux/hooks/usePostRatings';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const FinalRatings = () => {
   const duprData = useSelector(state => state.reducer.duprSlice);
@@ -71,8 +72,8 @@ const FinalRatings = () => {
   );
 
   return (
-    <View style={styles.container}>
-      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+    <CommonSafeAreaView>
+      <View style={styles.container}>
         <View style={styles.subContainer}>
           {loading ? (
             <ActivityIndicatorComponent
@@ -95,8 +96,8 @@ const FinalRatings = () => {
             </>
           )}
         </View>
-      </SafeAreaView>
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 

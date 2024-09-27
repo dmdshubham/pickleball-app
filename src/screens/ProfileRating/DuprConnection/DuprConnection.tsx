@@ -1,10 +1,11 @@
 import React from 'react';
 import Header from '@components/Header';
 import CommonWebView from '@components/WebView';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import { DUPR_SUCCESS } from '@constants/screens';
 import { goBack, replace } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const DuprConnection = ({ route }) => {
   const {
@@ -19,12 +20,12 @@ const DuprConnection = ({ route }) => {
 
   return (
     <View style={globalStyles.flex1}>
-      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+      <CommonSafeAreaView>
         <Header title={title} rightText={rightText} goBack={goBack} />
         <View style={globalStyles.flex1}>
           <CommonWebView navigateToDuprSuccess={navigateToDuprSuccess} />
         </View>
-      </SafeAreaView>
+      </CommonSafeAreaView>
     </View>
   );
 };

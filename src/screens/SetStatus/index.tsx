@@ -66,7 +66,9 @@ const SetStatus = () => {
 
       <OnboardingFooter
         backTitle={Buttons.CANCEL}
-        nextTitle={Buttons.SAVE}
+        nextTitle={
+          tabName === Labels.setStatus.playing ? Buttons.CHECKIN : Buttons.SAVE
+        }
         onBackPress={() => goBack()}
         onNextPress={() => handleSave()}
       />

@@ -23,6 +23,7 @@ import { useUpdateUserDetails } from './hooks/useUpdateUserDetails';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { BOTTOM_TAB } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const PersonalInfo = () => {
   const { userData, loading, getUserDetailAPI, updateDetail } =
@@ -184,8 +185,8 @@ const PersonalInfo = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+    <CommonSafeAreaView>
+      <View style={styles.container}>
         <View style={styles.padding24}>
           <ProgressView step={stepCount} totalSteps={Steps.Step8} />
           <StepHeader
@@ -222,8 +223,8 @@ const PersonalInfo = () => {
             />
           </View>
         ) : null}
-      </SafeAreaView>
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 export default PersonalInfo;

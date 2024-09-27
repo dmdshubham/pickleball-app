@@ -18,6 +18,7 @@ import { navigate } from '@utils/navUtils';
 import { useSelector } from 'react-redux';
 import { useGetGameInfo } from '@redux/hooks/useGetGameInfo';
 import globalStyles from '@styles/globalStyles';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ProfileGameInfo = () => {
   const navigation = useNavigation();
@@ -93,8 +94,8 @@ const ProfileGameInfo = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+    <CommonSafeAreaView>
+      <View style={styles.container}>
         <ActivityIndicatorComponent
           size="large"
           color={Color.white}
@@ -250,8 +251,8 @@ const ProfileGameInfo = () => {
             onNextPress={() => nextButtonAction()}
           />
         </View>
-      </SafeAreaView>
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 

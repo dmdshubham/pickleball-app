@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import TabHeader from '@components/TabHeader';
 import { Labels } from '@constants/labels';
 import NearbyTab from './NearbyTab';
@@ -51,6 +51,7 @@ import Subscription from './Subscription';
 import ChangePassword from './Account/ChangePassword';
 import ChangeEmail from './Account/EmailAddress';
 import globalStyles from '@styles/globalStyles';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -325,7 +326,13 @@ const HomeFeed = () => {
     }
   };
 
-  return <View style={styles.container}><SafeAreaView style={globalStyles.flex1}>{RenderUI()}</SafeAreaView></View>;
+  return (
+      <CommonSafeAreaView>
+        <View style={styles.container}>
+          {RenderUI()}
+        </View>
+      </CommonSafeAreaView>
+    );
 };
 
 export default HomeFeed;

@@ -26,6 +26,7 @@ import {
   APP,
   NEW_GAME_SUCCESS,
 } from '@constants/screens';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const NewGameCourt = () => {
   const [filteredData, setFilteredData] = useState([]);
@@ -76,8 +77,8 @@ const NewGameCourt = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <SafeAreaView style={globalStyles.flex1}>
+    <CommonSafeAreaView>
+      <View style={styles.container}>
         <Text
           content={Labels.gameScreen.selectCourt}
           fontFamily={Fonts.workSansMedium}
@@ -131,8 +132,8 @@ const NewGameCourt = () => {
             onNextPress={() => navigate(NEW_GAME_SUCCESS)}
           />
         </View>
-      </SafeAreaView>
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 

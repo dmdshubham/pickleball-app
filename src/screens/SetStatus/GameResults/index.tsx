@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
-import { SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { Buttons, Labels, Placeholders } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
@@ -12,6 +12,7 @@ import StepHeader from '@components/StepHeader';
 import globalStyles from '@styles/globalStyles';
 import RenderScoreBoard from './RenderScoreBoard';
 import { ProfileEdit } from '@assets/images';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const GameResults = () => {
   const [tabName, setTab] = useState(Labels.setStatus.Singles);
@@ -44,8 +45,8 @@ const GameResults = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+    <CommonSafeAreaView>
+      <View style={styles.container}>
         <View style={styles.subContainer}>
           <StepHeader heading={Labels.setStatus.Game_Results} />
           <Text
@@ -170,8 +171,8 @@ const GameResults = () => {
             onNextPress={() => navigation.navigate(SAVED_GAMES)}
           />
         </View>
-      </SafeAreaView>
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 

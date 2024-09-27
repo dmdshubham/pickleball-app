@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import Slider from '@components/Slider';
 import Text from '@components/Text';
 import { Fonts, FontSizes, Steps } from '@constants/common';
@@ -19,6 +19,7 @@ import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import globalStyles from '@styles/globalStyles';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
@@ -49,8 +50,8 @@ const ProfileSetLocation = () => {
   }, [courtsData, dispatch]);
 
   return (
-    <View style={styles.container}>
-      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+    <CommonSafeAreaView>
+      <View style={styles.container}>
         <View style={styles.topViewContainer}>
           <ProgressView step={Steps.Step6} totalSteps={Steps.Step8} />
           <StepHeader heading={Labels.onboarding.Step_Six_Heading} />
@@ -96,8 +97,8 @@ const ProfileSetLocation = () => {
             });
           }}
         />
-      </SafeAreaView>
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 

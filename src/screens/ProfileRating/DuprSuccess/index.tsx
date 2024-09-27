@@ -1,5 +1,5 @@
 import React from 'react';
-import { SafeAreaView, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import { ButtonRole, Color } from '@constants/common';
@@ -10,6 +10,7 @@ import { FINAL_RATINGS } from '@constants/screens';
 import { styles } from './styles';
 import DuprRatingCard from '../DuprRatingCard';
 import { replace } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const DuprSuccess = () => {
   const handleContinue = () => {
@@ -17,8 +18,8 @@ const DuprSuccess = () => {
   };
 
   return (
-    <ImageBackground>
-      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+    <CommonSafeAreaView>
+      <ImageBackground>
         <ScrollView style={[globalStyles.flex1, styles.container]}>
           <DuprRatingCard />
           <View style={styles.bottomCard}>
@@ -42,8 +43,8 @@ const DuprSuccess = () => {
             />
           </View>
         </ScrollView>
-      </SafeAreaView>
-    </ImageBackground>
+      </ImageBackground>
+    </CommonSafeAreaView>
   );
 };
 

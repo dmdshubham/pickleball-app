@@ -18,6 +18,7 @@ import { useSetCourtData } from './hooks/useSetCourtdata';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import globalStyles from '@styles/globalStyles';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ProfileFavCourts = ({ route }) => {
   const { radius, courts } = route.params;
@@ -71,8 +72,8 @@ const ProfileFavCourts = ({ route }) => {
   };
 
   return (
-    <View style={styles.container}>
-      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+    <CommonSafeAreaView>
+      <View style={styles.container}>
         <View style={styles.topViewContainer}>
           <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
         </View>
@@ -120,8 +121,8 @@ const ProfileFavCourts = ({ route }) => {
             onNextPress={handleNavigation}
           />
         </View>
-      </SafeAreaView>
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 

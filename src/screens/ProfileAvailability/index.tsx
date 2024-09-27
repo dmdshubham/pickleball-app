@@ -21,6 +21,7 @@ import { useGetAvailableTime } from './hooks/useGetAvailableTime';
 import { useDeleteAvailableTime } from './hooks/useDeleteAvailableTime';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { alertBox } from '@utils/commonUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ProfileAvailability = ({
   fromAddAvailability,
@@ -118,8 +119,8 @@ const ProfileAvailability = ({
   };
 
   return (
-    <View style={styles.container}>
-      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+    <CommonSafeAreaView>
+      <View style={styles.container}>
         <ActivityIndicatorComponent
           size="large"
           color={Color.white}
@@ -180,8 +181,8 @@ const ProfileAvailability = ({
             />
           )}
         </View>
-      </SafeAreaView>
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 
