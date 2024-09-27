@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { SafeAreaView, View } from 'react-native';
 import TextWrapper from '@components/TextWrapper';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -23,6 +23,7 @@ import { useUpdateUserDetails } from './hooks/useUpdateUserDetails';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { BOTTOM_TAB } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const PersonalInfo = () => {
   const { userData, loading, getUserDetailAPI, updateDetail } =
@@ -184,44 +185,46 @@ const PersonalInfo = () => {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.padding24}>
-        <ProgressView step={stepCount} totalSteps={Steps.Step8} />
-        <StepHeader
-          heading={header}
-          subHeading={subHeader}
-          styles={[globalStyles.width80, styles.marginVert]}
-        />
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={loading}
-        />
-
-        {RenderProfileInfoSteps()}
-      </View>
-      {!modalVisible ? (
-        <View style={styles.bottomView}>
-          <Button
-            width={Percentages.percent45}
-            title={
-              step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK
-            }
-            role={ButtonRole.transparentContainerYellow}
+    <CommonSafeAreaView>
+      <View style={styles.container}>
+        <View style={styles.padding24}>
+          <ProgressView step={stepCount} totalSteps={Steps.Step8} />
+          <StepHeader
+            heading={header}
+            subHeading={subHeader}
+            styles={[globalStyles.width80, styles.marginVert]}
+          />
+          <ActivityIndicatorComponent
+            size="large"
             color={Color.white}
-            onPress={handleBackPress}
+            visible={loading}
           />
-          <TextWrapper style={styles.spacing16} />
-          <Button
-            width={Percentages.percent45}
-            color={Color.chineseBlack}
-            title={Buttons.NEXT}
-            onPress={handleNext}
-            role={nextButtonRole()}
-          />
+
+          {RenderProfileInfoSteps()}
         </View>
-      ) : null}
-    </View>
+        {!modalVisible ? (
+          <View style={styles.bottomView}>
+            <Button
+              width={Percentages.percent45}
+              title={
+                step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK
+              }
+              role={ButtonRole.transparentContainerYellow}
+              color={Color.white}
+              onPress={handleBackPress}
+            />
+            <TextWrapper style={styles.spacing16} />
+            <Button
+              width={Percentages.percent45}
+              color={Color.chineseBlack}
+              title={Buttons.NEXT}
+              onPress={handleNext}
+              role={nextButtonRole()}
+            />
+          </View>
+        ) : null}
+      </View>
+    </CommonSafeAreaView>
   );
 };
 export default PersonalInfo;

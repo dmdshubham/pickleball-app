@@ -18,7 +18,6 @@ import {
 const Subscription = ({ title, handleBack }: SubscriptionProps) => {
   return (
     <View>
-      <SafeAreaView />
       <Header title={title} goBack={handleBack} />
       <ScrollView style={styles.subContainer}>
         <Text

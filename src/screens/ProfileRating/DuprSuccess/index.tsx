@@ -10,6 +10,7 @@ import { FINAL_RATINGS } from '@constants/screens';
 import { styles } from './styles';
 import DuprRatingCard from '../DuprRatingCard';
 import { replace } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const DuprSuccess = () => {
   const handleContinue = () => {
@@ -17,31 +18,33 @@ const DuprSuccess = () => {
   };
 
   return (
-    <ImageBackground>
-      <ScrollView style={[globalStyles.flex1, styles.container]}>
-        <DuprRatingCard />
-        <View style={styles.bottomCard}>
-          <View style={styles.verticalSpacing}>
-            <View style={styles.bottomCardWidht}>
+    <CommonSafeAreaView>
+      <ImageBackground>
+        <ScrollView style={[globalStyles.flex1, styles.container]}>
+          <DuprRatingCard />
+          <View style={styles.bottomCard}>
+            <View style={styles.verticalSpacing}>
+              <View style={styles.bottomCardWidht}>
+                <Text
+                  content={Labels.ratings.Dupr_Success_Msg}
+                  style={styles.duprSuccessText}
+                />
+              </View>
               <Text
-                content={Labels.ratings.Dupr_Success_Msg}
-                style={styles.duprSuccessText}
+                content={Labels.ratings.Setup_Ac_Note}
+                style={styles.continueNote}
               />
             </View>
-            <Text
-              content={Labels.ratings.Setup_Ac_Note}
-              style={styles.continueNote}
+            <Button
+              onPress={handleContinue}
+              title={Buttons.CONTINUE}
+              role={ButtonRole.primary}
+              color={Color.arcticLime}
             />
           </View>
-          <Button
-            onPress={handleContinue}
-            title={Buttons.CONTINUE}
-            role={ButtonRole.primary}
-            color={Color.arcticLime}
-          />
-        </View>
-      </ScrollView>
-    </ImageBackground>
+        </ScrollView>
+      </ImageBackground>
+    </CommonSafeAreaView>
   );
 };
 

@@ -18,6 +18,8 @@ import { useDispatch } from 'react-redux';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import globalStyles from '@styles/globalStyles';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
@@ -48,53 +50,55 @@ const ProfileSetLocation = () => {
   }, [courtsData, dispatch]);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.topViewContainer}>
-        <ProgressView step={Steps.Step6} totalSteps={Steps.Step8} />
-        <StepHeader heading={Labels.onboarding.Step_Six_Heading} />
-      </View>
-      {location && (
-        <CustomMap
-          location={location}
-          radius={sliderValue}
-          courts={courtsData}
-          showBottomSheet={false}
-        />
-      )}
-      <BottomView>
-        <View style={styles.bottomTexts}>
-          <Text
-            content={Labels.onboarding.Step_Six_Set_Radius}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-          />
-          <Text
-            content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-          />
+    <CommonSafeAreaView>
+      <View style={styles.container}>
+        <View style={styles.topViewContainer}>
+          <ProgressView step={Steps.Step6} totalSteps={Steps.Step8} />
+          <StepHeader heading={Labels.onboarding.Step_Six_Heading} />
         </View>
+        {location && (
+          <CustomMap
+            location={location}
+            radius={sliderValue}
+            courts={courtsData}
+            showBottomSheet={false}
+          />
+        )}
+        <BottomView>
+          <View style={styles.bottomTexts}>
+            <Text
+              content={Labels.onboarding.Step_Six_Set_Radius}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+            />
+            <Text
+              content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+            />
+          </View>
 
-        <Slider
-          min={SliderValues.MIN}
-          max={SliderValues.MAX}
-          value={sliderValue}
-          onValueChange={setSliderValue}
+          <Slider
+            min={SliderValues.MIN}
+            max={SliderValues.MAX}
+            value={sliderValue}
+            onValueChange={setSliderValue}
+          />
+        </BottomView>
+
+        <OnboardingFooter
+          onBackPress={() => {
+            navigation.goBack();
+          }}
+          onNextPress={() => {
+            navigation.navigate(PROFILE_FAV_COURTS, {
+              radius: sliderValue,
+              courts: courtsData,
+            });
+          }}
         />
-      </BottomView>
-
-      <OnboardingFooter
-        onBackPress={() => {
-          navigation.goBack();
-        }}
-        onNextPress={() => {
-          navigation.navigate(PROFILE_FAV_COURTS, {
-            radius: sliderValue,
-            courts: courtsData,
-          });
-        }}
-      />
-    </View>
+      </View>
+    </CommonSafeAreaView>
   );
 };
 

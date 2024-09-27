@@ -25,7 +25,6 @@ const Account = ({
 }: AccountProps) => {
   return (
     <View>
-      <SafeAreaView />
       <Header title={title} goBack={handleGoBack} />
       <FlatList
         data={AccountSettingList}

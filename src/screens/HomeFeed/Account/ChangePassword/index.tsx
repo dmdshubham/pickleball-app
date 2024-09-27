@@ -41,7 +41,7 @@ const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
           color={Color.white}
           visible={false}
         />
-        <View style={globalStyles.imgBgContainer}>
+        <View style={styles.subView}>
           <KeyboardAvoidView>
             <PasswordInput
               value={password}
