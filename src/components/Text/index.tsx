@@ -78,9 +78,9 @@ const Text = ({
   };
 
   return (
-    <> 
+    <RNText style={style}  {...props}>
       {renderText()}
-    </>
+    </RNText>
   );
 };
 

@@ -1,31 +1,42 @@
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { RightArrow, LocationWhite, CloseYellow } from '@assets/images';
+import { RightArrow, LocationWhite, CloseYellow, FavouriteSelected, LocBlack } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { LocationListItemProps } from '../Types/types';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
+import { isGuestUser } from '@utils/authRoles';
 
 const ListItem = ({
   item,
   leftIcon,
   onCardPress,
   isPopupHeader,
-  onClosePress,
+  onClosePress
 }: LocationListItemProps) => {
+  const isGuestLogin = isGuestUser()
   const getGameCountContent = () => {
-    return `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != '1' ? 's' : ''}`;
-  };
+    return `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != "1" ? "s" : ""}`
+  }
+
+  const getLocationIcon = () => {
+    if (isGuestLogin)
+      return <LocationWhite />
+    else if (item.isFavorite)
+      return <FavouriteSelected />
+    else return <LocBlack />
+  }
 
   return (
     <TouchableOpacity
       style={[
         styles.listItemView,
-        isPopupHeader ? styles.locationCardAsHeader : styles.locationCard,
+        isPopupHeader ? styles.locationCardAsHeader : styles.locationCard
       ]}
-      onPress={onCardPress}>
-      {leftIcon ? leftIcon : <LocationWhite />}
+      onPress={onCardPress}
+    >
+      {leftIcon ? leftIcon : getLocationIcon()}
       <View style={styles.headingTitleView}>
         <Text
           content={item.title}

@@ -9,7 +9,7 @@ import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
 import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
-import { FavouriteSelected, FilterImg } from '@assets/images';
+import { FilterImg } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
 import FriendListPopup from '../components/FriendsListPopup';
@@ -73,12 +73,11 @@ const GameFeed = () => {
 
   const renderLocationCard = ({ item }: LocationListItemProps) => (
     <LocationCard 
-      item={item} 
+      item={item}
       onCardPress={()=>{
         setSelectedLocation(item)
         setIsVisibleGamesPopup(true)
       }}
-      leftIcon={<FavouriteSelected />} 
     />
   )
 

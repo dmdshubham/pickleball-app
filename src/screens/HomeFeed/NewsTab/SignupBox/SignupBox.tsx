@@ -6,8 +6,18 @@ import Button from '@components/Button';
 import { ButtonRole } from '@constants/common';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import { LOGIN_WELCOME } from '@constants/screens';
+import { replace } from '@utils/navUtils';
+import { useDispatch } from 'react-redux';
 
 const SignupBox = () => {
+  const dispatch = useDispatch();
+  const handleNavigateSignup = () => {
+    replace(LOGIN_WELCOME);
+    dispatch(unAuthUser());
+  };
+
   return (
     <View style={styles.signupBoxView}>
       <Text
@@ -17,7 +27,7 @@ const SignupBox = () => {
         style={styles.textStyle}
       />
       <Button
-        onPress={() => {}}
+        onPress={handleNavigateSignup}
         color={Color.chineseBlack}
         height={Spacing.medium1}
         title={Labels.common.Sign_Up}

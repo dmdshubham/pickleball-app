@@ -23,12 +23,11 @@ import {
   openPickleballWebsite,
   requestPermission,
 } from '../../../utils/authUtils';
-import ModalView from '../../../components/ModalView';
-import LocationModal from '../../../components/LocationModal';
 import { Affirmatives } from '@enums/ENUM';
 import { navigate } from '@utils/navUtils';
 import { resetState } from '@redux/reducers/emailVerificationSlice';
 import { useDispatch } from 'react-redux';
+import LocationModal from '@components/LocationModal';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -70,12 +69,10 @@ const LoginSuccess = () => {
   };
 
   const renderModalView = () => (
-    <>
-      <LocationModal
-        handleMayBeLater={handleMayBeLater}
-        handleAllow={handleAllow}
-      />
-    </>
+    <LocationModal
+      handleMayBeLater={handleMayBeLater}
+      handleAllow={handleAllow}
+    />
   );
 
   return (
@@ -119,9 +116,7 @@ const LoginSuccess = () => {
           />
         </TextWrapper>
       </View>
-      {isVisibleLocationView ? (
-        <ModalView>{renderModalView()}</ModalView>
-      ) : null}
+      {isVisibleLocationView ? renderModalView() : null}
     </ImageBackground>
   );
 };

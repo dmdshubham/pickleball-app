@@ -53,9 +53,7 @@ const LoginSuccess = () => {
   };
  
   const renderModalView = () => (
-    <>
-      <LocationModal handleMayBeLater={handleMayBeLater} handleAllow={handleAllow}/>
-    </>
+    <LocationModal handleMayBeLater={handleMayBeLater} handleAllow={handleAllow}/>
   );
   
   return (
@@ -89,10 +87,7 @@ const LoginSuccess = () => {
           />
         </TextWrapper>
       </View>
-      {isVisibleLocationView ? 
-        <ModalView>
-          {renderModalView()}
-        </ModalView> : null }
+      {isVisibleLocationView ? renderModalView() : null}
     </ImageBackground>
   );
 };

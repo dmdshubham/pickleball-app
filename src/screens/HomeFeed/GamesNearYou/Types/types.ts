@@ -3,6 +3,7 @@ export interface ItemProps {
   gamesCount: string;
   openPlayCount: string;
   distance: string;
+  isFavorite?: boolean
 }
 export interface LocationListItemProps {
   item: ItemProps;

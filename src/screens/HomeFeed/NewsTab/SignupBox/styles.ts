@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     padding: Spacing.medium1,
     borderRadius: BorderRadius.medium4,
     marginHorizontal: Spacing.medium2,
-    marginTop: Spacing.large2,
+    marginBottom: Spacing.medium4,
   },
   textStyle: {
     marginBottom: Spacing.medium3,

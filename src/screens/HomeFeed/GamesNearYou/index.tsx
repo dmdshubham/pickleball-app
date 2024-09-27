@@ -9,11 +9,16 @@ import globalStyles from '@styles/globalStyles';
 import { GamesNearList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
-import { closeButtonProps, ListItemProps } from './Types/types';
+import { closeButtonProps, LocationListItemProps } from './Types/types';
 
 const GamesNearYou = ({ handleClose }: closeButtonProps) => {
   const [listData, setListData] = useState(GamesNearList);
 
+  const renderLocationCard = ({ item } : LocationListItemProps) => (
+    <ListItem
+      item={item} 
+    />
+  )
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
@@ -52,7 +57,7 @@ const GamesNearYou = ({ handleClose }: closeButtonProps) => {
             keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}
-            renderItem={({ item } : ListItemProps) => <ListItem item={item} />} />
+            renderItem={renderLocationCard} />
         </View>
       </View>
     </ModalView>
