@@ -15,7 +15,7 @@ import { styles } from './styles';
 import Filters from '@components/Filters';
 import { filterCourtsData } from './filterCourtsData';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import CourtsList from '@components/CourtsList';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
@@ -25,10 +25,20 @@ import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { CourtsProps } from './types';
+import { isGuestUser } from '@utils/authRoles';
+import { navigate, replace } from '@utils/navUtils';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, LOGIN_WELCOME } from '@constants/screens';
+import SignUpModal from '@components/SignUpModal';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import { RootState } from '@redux/store';
 
 const Courts = ({searchText}: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
+  const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
+
   const handleClose = () => setIsVisibleGamesNear(false);
+
+  const isGuestLogin = isGuestUser();
 
   const {
     favCourtData,
@@ -43,10 +53,14 @@ const Courts = ({searchText}: CourtsProps) => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    getFavCourt();
+    !isGuestLogin && getFavCourt();
   }, []);
 
   const { courtsData, loading, error } = useFetchCourts(MapRadius);
+
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
 
   useFetchLocation({ setLocation });
 
@@ -76,6 +90,22 @@ const Courts = ({searchText}: CourtsProps) => {
     setFilteredData(courtsFilteredData);
   }, [searchText, courtsData]);
 
+  const addCourtPress = () => {
+    if (isGuestLogin) {
+      setShowSignUpModal(true);
+    } else {
+      navigate(ADD_COURT_NAVIGATOR, {
+        screen: ADD_NEW_COURT,
+      });
+    }
+  };
+
+  const _handleSignUp = useCallback(() => {
+    setShowSignUpModal(false);
+    replace(LOGIN_WELCOME);
+    dispatch(unAuthUser());
+  }, []);
+
   return (
     <View style={styles.container}>
       <ActivityIndicatorComponent
@@ -96,7 +126,7 @@ const Courts = ({searchText}: CourtsProps) => {
       </View>
       <View
         style={styles.subContainer}>
-        {filteredData.length === 0 && <NoCourtData />}
+        {filteredData.length === 0 && <NoCourtData addCourtPress={() => addCourtPress()}/>}
         {isListView ? (
           <View
             style={styles.listView}>
@@ -128,6 +158,12 @@ const Courts = ({searchText}: CourtsProps) => {
       ) : null}
       {isVisibleGamesNear ? (
         <Filters filterData={filterCourtsData} handleClose={handleClose} />
+      ) : null}
+      {showSignUpModal ? (
+        <SignUpModal
+          handleClose={() => setShowSignUpModal(false)}
+          handleSignUp={_handleSignUp}
+        />
       ) : null}
     </View>
   );
