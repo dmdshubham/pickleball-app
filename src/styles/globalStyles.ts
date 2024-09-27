@@ -57,6 +57,7 @@ const globalStyles = StyleSheet.create({
   imgBgContainer: {
     flexGrow: Spacing.xSmall1,
     padding: Spacing.large3,
+    justifyContent: Alignment.flex_end,
   },
   margin50: {
     marginTop: isAndroid ? Spacing.large2 : Spacing.xxSmall,
@@ -179,7 +180,6 @@ const globalStyles = StyleSheet.create({
     flex: 1,
     backgroundColor: Color.black,
   },
-  marginBottom24: { marginBottom: Spacing.large3 },
 });
 
 export default globalStyles;
