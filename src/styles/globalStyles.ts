@@ -184,7 +184,7 @@ const globalStyles = StyleSheet.create({
     marginBottom: Spacing.large3,
   },
   safeareaViewStyle: {
-    flex: 1,
+    flex: Dimension.xxxxSmall2,
     backgroundColor: Color.black,
     paddingTop: Spacing.large3,
   },

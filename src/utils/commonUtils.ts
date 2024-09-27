@@ -163,11 +163,9 @@ export const checkValidField = ({
   nameVal,
   surNameVal,
   nicknameVal,
-  studentEmailVal,
   setNameError,
   setSurnameError,
   setNicknameError,
-  setStudentEmailError,
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
@@ -179,9 +177,6 @@ export const checkValidField = ({
       break;
     case nicknameVal === '':
       setNicknameError(InputFieldError.EMPTY_HANDLE);
-      break;
-    case !isEmailValid(studentEmailVal):
-      setStudentEmailError(InputFieldError.VALID_STUDENT_EMAIL);
       break;
     default:
       updateUserDetails();
@@ -280,5 +275,7 @@ export const pushCalendarEventsToDates = (
   });
 };
 
-export const horizontalScale = (size: number) => (windowWidth / guidelineBaseWidth) * size;
-export const verticalScale = (size: number) => (windowHeight / guidelineBaseHeight) * size;
+export const horizontalScale = (size: number) =>
+  (windowWidth / guidelineBaseWidth) * size;
+export const verticalScale = (size: number) =>
+  (windowHeight / guidelineBaseHeight) * size;

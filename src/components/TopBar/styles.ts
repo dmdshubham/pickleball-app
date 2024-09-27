@@ -17,7 +17,6 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.large3,
     paddingVertical: Spacing.medium1,
-    marginTop: Spacing.xxLarge3,
   },
   availabilityTxt: {
     color: Color.black,
