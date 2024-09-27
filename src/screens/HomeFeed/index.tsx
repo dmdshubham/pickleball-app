@@ -50,7 +50,6 @@ import HelpAndSupport from './HelpAndSupport';
 import Subscription from './Subscription';
 import ChangePassword from './Account/ChangePassword';
 import ChangeEmail from './Account/EmailAddress';
-import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -69,7 +68,6 @@ const HomeFeed = () => {
   const [showSubscription, setShowSubscription] = useState(false);
 
   const { userData } = useSelector((state: RootState) => state?.reducer?.getUserDetails);
-  const { showSignupModal } = useSelector((state: RootState) => state?.reducer?.bottomTabActions);
   const { userRatings } = useGetUserRatings();
 
   const { getUserDetailAPI } = useGetUserDetails();
@@ -93,12 +91,6 @@ const HomeFeed = () => {
   useEffect(() => {
     getUserDetailAPI();
   }, []);
-
-  useEffect(()=>{
-  if (showSignupModal) {
-  setShowGuestModal(showSignupModal)
-  }
-  },[showSignupModal])
 
   const dispatch = useDispatch();
 
@@ -221,7 +213,6 @@ const HomeFeed = () => {
   const handleNavigateSignup = () => {
     setShowGuestModal(false);
     handleCrossOnPress();
-    dispatch(setShowSignupModal(false))
     replace(LOGIN_WELCOME);
     dispatch(unAuthUser());
   };
@@ -256,7 +247,7 @@ const HomeFeed = () => {
   const RenderUI = () => {
     switch (true) {
       case showGuestModal:
-        return <SignUpModal handleClose={() => {setShowGuestModal(false); dispatch(setShowSignupModal(false))}} handleSignUp={() => handleNavigateSignup()} />
+        return <SignUpModal handleClose={() => setShowGuestModal(false)} handleSignUp={() => handleNavigateSignup()} />
       case termAndConditionUrl !== '':
         return <WebPageComponent title={termAndConditions} goBack={() => setTermAndConditionUrl('')} url={Links.Pickleball_Url} />
       case privacyPolicyUrl !== '':
