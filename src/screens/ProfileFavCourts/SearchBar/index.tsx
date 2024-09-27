@@ -29,8 +29,11 @@ const SearchBar = ({
   };
 
   const onChangeText = (text: string) => {
-    const trimmedText = text.trim();
-    setSearchVal(trimmedText);
+    setSearchVal(text.replace(/^\s+/, ''));
+  };
+
+  const onSearchComplete = () => {
+    const trimmedText = searchVal.replace(/^\s+|\s+$/g, '');
     handleSearch(trimmedText);
   };
 
@@ -40,6 +43,7 @@ const SearchBar = ({
       placeholder={placeHolder}
       value={searchVal}
       onChangeText={onChangeText}
+      onSubmitEditing={onSearchComplete}
       placeholderTextColor={Color.dimGray}
       rightImageComponent={
         searchVal ? (
