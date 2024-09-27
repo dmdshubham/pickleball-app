@@ -19,7 +19,7 @@ const Subscription = ({ title, handleBack }: SubscriptionProps) => {
   return (
     <View>
       <Header title={title} goBack={handleBack} />
-      <ScrollView style={styles.subContainer}>
+      <ScrollView nestedScrollEnabled={true} style={styles.subContainer}>
         <Text
           content={Labels.myAccount.subscriptionScreen.YourSubscription}
           style={globalStyles.primaryText}
@@ -31,18 +31,22 @@ const Subscription = ({ title, handleBack }: SubscriptionProps) => {
           style={[globalStyles.primaryText, globalStyles.marginBottom24]}
         />
         <FlatList
+          key={'12'}
           data={SubscriptionList}
           renderItem={({ item }) => RenderSubscriptionList({ item })}
-          keyExtractor={({ index }) => index + ''}
+          keyExtractor={({ item, index }) => index + item}
+          scrollEnabled={false}
         />
         <Text
           content={Labels.myAccount.subscriptionScreen.allPlansInclude}
           style={[globalStyles.header2, globalStyles.marginBottom8]}
         />
         <FlatList
+          key={'123'}
           data={PlanList}
           renderItem={({ item }) => RenderPlanList({ item })}
-          keyExtractor={({ index }) => index + ''}
+          keyExtractor={({ item, index }) => index + item}
+          scrollEnabled={false}
         />
       </ScrollView>
     </View>

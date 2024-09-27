@@ -40,7 +40,7 @@ import { DefaultUserImg } from '@assets/images';
 import { removeToken } from '@utils/storageUtils';
 import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
 import SignUpModal from '@components/SignUpModal';
-import { getUserRole, useUserRole } from '@utils/authRoles';
+import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { Links } from '@constants/links';
@@ -50,7 +50,6 @@ import HelpAndSupport from './HelpAndSupport';
 import Subscription from './Subscription';
 import ChangePassword from './Account/ChangePassword';
 import ChangeEmail from './Account/EmailAddress';
-import globalStyles from '@styles/globalStyles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
@@ -90,8 +89,11 @@ const HomeFeed = () => {
     subscription,
   } = Labels.myAccount;
 
+  const isGuestLogin = isGuestUser();
   useEffect(() => {
-    getUserDetailAPI();
+    if(!isGuestLogin) {
+      getUserDetailAPI();
+    }
   }, []);
 
   const dispatch = useDispatch();

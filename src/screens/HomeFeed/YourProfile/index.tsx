@@ -112,7 +112,6 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
         setNickname(value);
         break;
       case field === aboutYourSelf:
-        setStudentEmailError('');
         setAboutYourSelf(value);
         break;
     }
