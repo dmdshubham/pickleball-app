@@ -23,7 +23,7 @@ if (isAndroid) {
 }
 
 const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
-  const [showEvents, setShowEvents] = useState<boolean>(false);
+    const [showEvents, setShowEvents] = useState<boolean>(false);
 
   const _handleDateButton = useCallback(() => {
     LayoutAnimation.configureNext(
@@ -66,7 +66,11 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
         disabled={dateEvents?.length === 0}
         activeOpacity={0.7}
         onPress={_handleDateButton}>
-        <View style={[styles.container, showEvents && styles.backgrondColor]}>
+        <View
+          style={[
+            styles.container,
+            dateEvents?.length >= 1 && showEvents && styles.backgrondColor,
+          ]}>
           <View style={styles.textWrapper}>
             <Text
               content={date}
@@ -95,7 +99,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
           ) : null}
         </View>
       </TouchableOpacity>
-      {showEvents ? (
+      {dateEvents?.length >= 1 && showEvents ? (
         <View style={styles.expandedContainer}>
           <FlatList
             contentContainerStyle={styles.cardListContainer}

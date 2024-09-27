@@ -13,7 +13,7 @@ import SendButton from '@assets/images/sendButton';
 import InviteLink from '@components/InviteLink';
 import { createdGameInfo, GameInviteLink, SinglesNewsDummyList } from '../../../data/DummyDataList';
 import { navigate } from '@utils/navUtils';
-import { GAME_INFO } from '@constants/screens';
+import { CREATE_NEW_GAME, GAME_INFO } from '@constants/screens';
 
 const NewGameSuccess = () => {
 
@@ -21,6 +21,7 @@ const NewGameSuccess = () => {
     };
 
     const handleNewGame = () => {
+        navigate(CREATE_NEW_GAME, { isEdit: false })
     };
 
     const handleViewGame = () => {

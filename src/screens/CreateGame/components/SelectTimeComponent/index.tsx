@@ -2,7 +2,6 @@ import React from 'react';
 import { View } from 'react-native';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
-import { Spacing } from '@constants/common';
 import RNPickerSelect from 'react-native-picker-select';
 import { pickerSelectStyles, styles } from './styles';
 import globalStyles from '@styles/globalStyles';
@@ -33,14 +32,13 @@ const SelectTimeComponent = ({ startTimeValue, setStartTimeValue, selectedTimezo
                     value={startTimeValue}
                     wheelProps={wheelProps}
                     textStyle={styles.timeTextStyle}
-                    containerStyle={{ height: Spacing.xxxLarge4 }}
                     onChange={(newValue) => setStartTimeValue(newValue)}
                 />
             </View>
             <View style={styles.subContainer}>
                 <Text
                     content={Labels.availability.Time_Zone}
-                    style={[globalStyles.header2, { marginBottom: Spacing.medium4 }]}
+                    style={globalStyles.header2}
                 />
                 <RNPickerSelect
                     onValueChange={value => setSelectedTimezone(value)}

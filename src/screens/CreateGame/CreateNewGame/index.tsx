@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, View, SafeAreaView, ScrollView, TextInput } from 'react-native';
 import { styles } from './styles';
-import { ButtonRole, Color, FontSizes, Fonts, InputMode } from '@constants/common';
+import { ButtonRole, Color, FontSizes, Fonts, InputMode, Spacing } from '@constants/common';
 import { Buttons, Labels, Placeholders } from '@constants/labels';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -134,13 +134,16 @@ const CreateNewGame = ({ route }) => {
 
                     <SkillRatingsList />
                     <View style={styles.toggleContainer}>
-                        <Text style={globalStyles.normalText} content={Labels.gameScreen.requireDuprAccount} />
+                        <Text style={styles.normalText} content={Labels.gameScreen.requireDuprAccount} />
                         <ToggleSwitch onChangeToggle={onChangeToggle} />
                     </View>
-                    <View style={styles.toggleContainer}>
-                        <Text style={styles.toggleContant} content={Labels.gameScreen.allPlayersDuprGame} />
+                    <View style={[styles.toggleContainer, styles.paddingVerticalLarge1]}>
+                        <Text style={styles.normalText} content={Labels.gameScreen.allPlayersDuprGame} />
                         <ToggleSwitch onChangeToggle={onChangeToggle} />
                     </View>
+                    <Text style={styles.normalText} content={Labels.gameScreen.description} />
+                    <Text style={[styles.smallLightText]} content={Labels.gameScreen.descriptionText} />
+                    <View style={styles.bottomBorder} />
                 </ScrollView>
                 <View style={styles.footerBg}>
                     <OnboardingFooter
