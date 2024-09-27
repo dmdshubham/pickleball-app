@@ -114,11 +114,15 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.sfProRegular,
     color: Color.dimGray,
-    lineHeight: Spacing.large3
+    lineHeight: Spacing.large3,
+    paddingVertical: Spacing.medium1
   },
   bottomBorder: {
     borderWidth: BorderWidth.small1,
     borderColor: Color.dimGray,
     marginBottom: Spacing.xLarge2
+  },
+  paddingVerticalLarge1: {
+    paddingVertical: Spacing.large1
   }
 });
