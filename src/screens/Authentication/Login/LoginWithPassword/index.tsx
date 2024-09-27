@@ -87,11 +87,7 @@ const LoginWithPassword = ({ route }) => {
               isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white
             }
             title={Buttons.CONTINUE}
-            role={
-              isPasswordValid(passwordVal)
-                ? ButtonRole.primary
-                : ButtonRole.default
-            }
+            role={ButtonRole.primary}
           />
           <LoginFooterLink
             openPickleball={openPickleball}
