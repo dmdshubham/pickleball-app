@@ -6,7 +6,7 @@ import { Fonts, FontSizes } from '@constants/common';
 import { LocationListItemProps } from '../Types/types';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
-import { getIsGuestUser } from '@utils/authRoles';
+import { isGuestUser } from '@utils/authRoles';
 
 const ListItem = ({
   item,
@@ -15,13 +15,13 @@ const ListItem = ({
   isPopupHeader,
   onClosePress
 }: LocationListItemProps) => {
-  const isGuestUser = getIsGuestUser()
+  const isGuestLogin = isGuestUser()
   const getGameCountContent = () => {
     return `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != "1" ? "s" : ""}`
   }
 
   const getLocationIcon = () => {
-    if (isGuestUser)
+    if (isGuestLogin)
       return <LocationWhite />
     else if (item.isFavorite)
       return <FavouriteSelected />

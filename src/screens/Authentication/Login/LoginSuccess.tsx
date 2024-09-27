@@ -116,7 +116,7 @@ const LoginSuccess = () => {
           />
         </TextWrapper>
       </View>
-      {isVisibleLocationView && renderModalView()}
+      {isVisibleLocationView ? renderModalView() : null}
     </ImageBackground>
   );
 };

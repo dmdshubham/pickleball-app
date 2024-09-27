@@ -30,17 +30,11 @@ const NewsTab = () => {
     }, 1000);
   }
 
-  const closeGrantedPopUp = () => {
-    setShowPermissionGranted(false)
-  }
+  const closeGrantedPopUp = () => { setShowPermissionGranted(false) }
 
-  const closePermissionPopUp = () => {
-    setAskLocationPermission(false)
-  }
+  const closePermissionPopUp = () => { setAskLocationPermission(false) }
 
-  const handleMayBeLater = () => {
-    closePermissionPopUp()
-  };
+  const handleMayBeLater = () => { closePermissionPopUp() };
 
   const handleAllow = async () => {
     // Allow location permission logic
@@ -58,13 +52,13 @@ const NewsTab = () => {
           colors={[Color.white]} 
         />
     }>
-      {askLocationPermission && 
+      {askLocationPermission ? 
         <LocationModal
           handleMayBeLater={handleMayBeLater}
           handleAllow={handleAllow}
-        />
+        /> : null
       }
-      {showPermissionGranted && <LocationGrantedPopup handleContinue={closeGrantedPopUp} />}
+      {showPermissionGranted ? <LocationGrantedPopup handleContinue={closeGrantedPopUp} /> : null}
       {loading && !isRefreshing ? (
         <ActivityIndicatorComponent
           size="large"

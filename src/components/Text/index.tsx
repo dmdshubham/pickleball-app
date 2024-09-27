@@ -55,7 +55,7 @@ const Text = ({
           contentElements.push(
             <RNText
               key={`link-${index}`}
-              style={[{ fontSize, fontFamily }, link.style, ]}
+              style={[{ fontSize, fontFamily }, link.style]}
               onPress={link.onPress}
             >
               {link.text}

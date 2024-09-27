@@ -44,6 +44,15 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
     { image: <HelpAndSupport />, label: helpSupport },
   ];
 
+  const logOutConfirmation = () => {
+      alertBox({
+        title: logout,
+        message: logoutMessage,
+        cancel: true,
+        onOkClick: () => handleItemClick(logout),
+      })
+  }
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
@@ -62,14 +71,7 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
           keyExtractor={item => item.label}
         />
         <Button
-          onPress={() =>
-            alertBox({
-              title: logout,
-              message: logoutMessage,
-              cancel: true,
-              onOkClick: () => handleItemClick(logout),
-            })
-          }
+          onPress={logOutConfirmation}
           width={Percentages.percent95}
           title={logout}
           role={ButtonRole.transparentContainerYellow}
