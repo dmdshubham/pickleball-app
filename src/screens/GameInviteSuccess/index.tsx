@@ -7,7 +7,7 @@ import { ButtonRole, Color, Percentages } from '../../constants/common';
 import { Buttons, Labels } from '../../constants/labels';
 import { BG_SUCCESS_IMAGE } from '../../assets/images';
 import { styles } from './styles';
-import { navigate, pop } from '@utils/navUtils';
+import { navigate, pop, popToTop } from '@utils/navUtils';
 import ImageBackground from '@components/ImageBackground';
 import CheckYello from '@assets/images/checkYellow';
 import { useRoute } from '@react-navigation/native';
@@ -18,7 +18,8 @@ const GameInviteSuccess = () => {
   const { inviteType = Labels.gameInvite.Friends, inviteMemberList = [] } = route?.params;
 
   const inviteMember = () => {
-    navigate(screens.GAME_INVITE)
+    // navigate(screens.GAME_INVITE)
+    popToTop() // TODO: Need to fix the flow.
   };
 
   const handleViewGame = () => {
@@ -26,9 +27,10 @@ const GameInviteSuccess = () => {
   };
 
   const getButtonTitle = () => {
-    if(inviteType === Labels.gameInvite.Friends)
-      return Buttons.INVITE_GROUPS
-    return Buttons.INVITE_FRIENDS
+    // if(inviteType === Labels.gameInvite.Friends)
+    //   return Buttons.INVITE_GROUPS
+    // return Buttons.INVITE_FRIENDS
+    return Buttons.HOME // TODO: Need to fix the flow.
   }
 
   const renderNames = (name: string) => (

@@ -8,8 +8,18 @@ import { SignUpModalListProps, ListItemProps } from './Types/types';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons, Labels } from '@constants/labels';
 import { SignUpModalList } from '../../data/DummyDataList';
+import { replace } from '@utils/navUtils';
+import { LOGIN_WELCOME } from '@constants/screens';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import { useDispatch } from 'react-redux';
 
 const SignUpModal = ({ handleClose, handleSignUp }: SignUpModalListProps) => {
+  const dispatch = useDispatch();
+  const onPressSignup = () => {
+    handleClose()
+    replace(LOGIN_WELCOME);
+    dispatch(unAuthUser());
+  }
   return (
     <ModalView fromSignup={true}>
       <View style={styles.centeredView}>
@@ -39,7 +49,7 @@ const SignUpModal = ({ handleClose, handleSignUp }: SignUpModalListProps) => {
             backTitle={Buttons.BACK}
             nextTitle={Buttons.SIGN_UP}
             onBackPress={handleClose}
-            onNextPress={handleSignUp}
+            onNextPress={handleSignUp ? handleSignUp : onPressSignup}
           />
         </View>
       </View>

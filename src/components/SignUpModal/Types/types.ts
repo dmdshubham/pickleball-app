@@ -9,5 +9,5 @@ export interface ListItemProps {
 }
 export interface SignUpModalListProps {
     handleClose: () => void;
-    handleSignUp: () => void;
+    handleSignUp?: () => void;
 }
