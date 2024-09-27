@@ -21,6 +21,7 @@ interface OnboardingFooterProps {
   backButtonWidth?: string;
   nextButtonWidth?: string;
   role?: ButtonRole;
+  coverFullWidth?: boolean;
 }
 
 const OnboardingFooter = ({
@@ -31,9 +32,14 @@ const OnboardingFooter = ({
   backTitle = Buttons.BACK,
   nextTitle = Buttons.NEXT,
   role,
+  coverFullWidth,
 }: OnboardingFooterProps) => {
   return (
-    <View style={styles.btnLogin}>
+    <View
+      style={[
+        styles.btnLogin,
+        coverFullWidth ? styles.coverFullWidthStyle : null,
+      ]}>
       <Button
         width={backButtonWidth ? backButtonWidth : Percentages.percent45}
         title={backTitle}
@@ -64,6 +70,11 @@ const styles = StyleSheet.create({
   },
   spacing16: {
     height: Spacing.medium4,
+  },
+  coverFullWidthStyle: {
+    width: '100%',
+    paddingVertical: 20,
+    bottom: 0,
   },
 });
 

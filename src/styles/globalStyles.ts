@@ -180,6 +180,9 @@ const globalStyles = StyleSheet.create({
     flex: 1,
     backgroundColor: Color.black,
   },
+  marginBottom24: {
+    marginBottom: Spacing.large3,
+  },
 });
 
 export default globalStyles;

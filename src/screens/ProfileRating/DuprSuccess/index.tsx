@@ -1,5 +1,5 @@
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { SafeAreaView, ScrollView, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import { ButtonRole, Color } from '@constants/common';
@@ -18,29 +18,31 @@ const DuprSuccess = () => {
 
   return (
     <ImageBackground>
-      <ScrollView style={[globalStyles.flex1, styles.container]}>
-        <DuprRatingCard />
-        <View style={styles.bottomCard}>
-          <View style={styles.verticalSpacing}>
-            <View style={styles.bottomCardWidht}>
+      <SafeAreaView style={[globalStyles.flex1, globalStyles.marginTop24]}>
+        <ScrollView style={[globalStyles.flex1, styles.container]}>
+          <DuprRatingCard />
+          <View style={styles.bottomCard}>
+            <View style={styles.verticalSpacing}>
+              <View style={styles.bottomCardWidht}>
+                <Text
+                  content={Labels.ratings.Dupr_Success_Msg}
+                  style={styles.duprSuccessText}
+                />
+              </View>
               <Text
-                content={Labels.ratings.Dupr_Success_Msg}
-                style={styles.duprSuccessText}
+                content={Labels.ratings.Setup_Ac_Note}
+                style={styles.continueNote}
               />
             </View>
-            <Text
-              content={Labels.ratings.Setup_Ac_Note}
-              style={styles.continueNote}
+            <Button
+              onPress={handleContinue}
+              title={Buttons.CONTINUE}
+              role={ButtonRole.primary}
+              color={Color.arcticLime}
             />
           </View>
-          <Button
-            onPress={handleContinue}
-            title={Buttons.CONTINUE}
-            role={ButtonRole.primary}
-            color={Color.arcticLime}
-          />
-        </View>
-      </ScrollView>
+        </ScrollView>
+      </SafeAreaView>
     </ImageBackground>
   );
 };
