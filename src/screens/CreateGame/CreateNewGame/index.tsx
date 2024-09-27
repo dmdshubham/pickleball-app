@@ -134,13 +134,16 @@ const CreateNewGame = ({ route }) => {
 
                     <SkillRatingsList />
                     <View style={styles.toggleContainer}>
-                        <Text style={globalStyles.normalText} content={Labels.gameScreen.requireDuprAccount} />
+                        <Text style={styles.normalText} content={Labels.gameScreen.requireDuprAccount} />
                         <ToggleSwitch onChangeToggle={onChangeToggle} />
                     </View>
-                    <View style={styles.toggleContainer}>
-                        <Text style={styles.toggleContant} content={Labels.gameScreen.allPlayersDuprGame} />
+                    <View style={[styles.toggleContainer, { paddingVertical: 18 }]}>
+                        <Text style={styles.normalText} content={Labels.gameScreen.allPlayersDuprGame} />
                         <ToggleSwitch onChangeToggle={onChangeToggle} />
                     </View>
+                    <Text style={styles.normalText} content={Labels.gameScreen.description} />
+                    <Text style={[styles.smallLightText, { paddingVertical: 10 }]} content={Labels.gameScreen.descriptionText} />
+                    <View style={styles.bottomBorder} />
                 </ScrollView>
                 <View style={styles.footerBg}>
                     <OnboardingFooter

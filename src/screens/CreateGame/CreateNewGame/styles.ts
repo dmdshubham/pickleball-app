@@ -10,6 +10,7 @@ import {
   Fonts,
   Percentages,
   FontWeight,
+  BorderWidth,
 } from '@constants/common';
 import { isAndroid, isiOS } from '@constants/platform';
 
@@ -49,9 +50,6 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     marginVertical: Spacing.small2
   },
-  toggleContant: {
-    width: windowWidth * 0.7,
-  },
   sectionBlockTitleText: {
     color: Color.white,
     fontWeight: FontWeight.medium,
@@ -60,7 +58,7 @@ export const styles = StyleSheet.create({
   },
   optionWrapper: {
     borderRadius: Spacing.large3,
-    borderWidth: 1,
+    borderWidth: BorderWidth.small1,
     paddingHorizontal: Spacing.large2,
     paddingVertical: Spacing.small3,
     marginHorizontal: Spacing.small1,
@@ -105,4 +103,22 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium4,
     marginVertical: Spacing.large2
   },
+  normalText: {
+    color: Color.white,
+    fontSize: FontSizes.fontSmall4,
+    lineHeight: Spacing.medium3,
+    fontFamily: Fonts.workSansMedium,
+    width: windowWidth * 0.7,
+  },
+  smallLightText: {
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.sfProRegular,
+    color: Color.dimGray,
+    lineHeight: Spacing.large3
+  },
+  bottomBorder: {
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.dimGray,
+    marginBottom: Spacing.xLarge2
+  }
 });

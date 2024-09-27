@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
         borderColor: Color.dimGray
     },
     iconContainer: {
-        paddingTop: isAndroid ? Spacing.medium4 : Spacing.large1,
+        paddingTop: isAndroid ? Spacing.medium4 : Spacing.xLarge4,
     },
     subContainer: {
         flexDirection: FlexDirection.column,
@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
 })
 
 const baseViewStyle: ViewStyle = {
-    paddingVertical: Spacing.small4,
+    paddingVertical: Spacing.xLarge1,
     borderBottomWidth: BorderWidth.small1,
     borderBottomColor: Color.gray,
     paddingRight: Spacing.xxxLarge3,
