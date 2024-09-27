@@ -5,8 +5,7 @@ import {
   Percentages,
   FlexDirection,
   Alignment,
-  Spacing,
-  BorderRadius,
+  Spacing
 } from '@constants/common';
 
 export const styles = StyleSheet.create({

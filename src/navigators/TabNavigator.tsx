@@ -1,17 +1,28 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Animated, Easing, View, TouchableOpacity } from 'react-native';
-import HomeFeed from '../screens/HomeFeed';
 import {
   HOME_FEED,
   GAME_FEED,
   CENTER_FEED,
   MESSAGE_FEED,
   CALENDAR_FEED,
+  LOGIN_WELCOME,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import CalendarFeed from '@screens/CalendarFeed';
+import ChatFeed from '@screens/Chats';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import SignUpModal from '@components/SignUpModal';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import { replace } from '@utils/navUtils';
+import { BottomTabBarIconProps } from './../types/common';
+import { Color } from '../constants/common';
+import { styles } from './TabNavigatorStyle';
+import ExploreFeedNavigator from './ExploreFeedNavigator';
+import HomeFeed from '../screens/HomeFeed';
 import {
   CalendarImg,
   MapBottomImg,
@@ -19,14 +30,6 @@ import {
   MessageImg,
   PlusBottom,
 } from '../assets/images';
-import { Color } from '../constants/common';
-import { styles } from './TabNavigatorStyle';
-import ExploreFeedNavigator from './ExploreFeedNavigator';
-import ChatFeed from '@screens/Chats';
-import { useDispatch, useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
-import { BottomTabBarIconProps } from './../types/common';
-import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -34,7 +37,8 @@ const TabNavigator = () => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
-  const [showBottonSheet, setShowBottomSheet] = useState(false);
+  const [showBottonSheet, setShowBottomSheet] = useState<boolean>(false);
+  const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [rotation, setRotation] = useState(new Animated.Value(0));
 
   const rotateIcon = () => {
@@ -55,8 +59,7 @@ const TabNavigator = () => {
       {...props}
       onPress={() => {
         if (!userData) {
-          // showModal();
-          dispatch(setShowSignupModal(true));
+          setShowSignUpModal(true);
         } else {
           props.onPress();
         }
@@ -84,6 +87,12 @@ const TabNavigator = () => {
       </View>
     </View>
   );
+
+  const _handleSignUp = useCallback(() => {
+    setShowSignUpModal(false);
+    replace(LOGIN_WELCOME);
+    dispatch(unAuthUser());
+  }, []);
 
   return (
     <>
@@ -168,6 +177,12 @@ const TabNavigator = () => {
           />
         </View>
       </CustomBottomSheet>
+      {showSignUpModal ? (
+        <SignUpModal
+          handleClose={() => setShowSignUpModal(false)}
+          handleSignUp={_handleSignUp}
+        />
+      ) : null}
     </>
   );
 };
