@@ -1,55 +1,28 @@
-import * as React from 'react';
-import Svg, { Rect, Path, SvgProps, G, Defs, ClipPath } from 'react-native-svg';
+import * as React from "react"
+import Svg, { G, Rect, Path, Defs, ClipPath } from "react-native-svg"
 
-const DrillsIcon = (props: SvgProps) => {
+function DrillsIcon(props) {
   return (
-    <Svg width="24" height="25" viewBox="0 0 24 25" fill="none" {...props}>
-      <Rect y="0.333008" width="24" height="24" rx="12" fill="#15121E" />
-      <G clip-Path="url(#clip0_2552_40028)">
-        <Rect
-          x="4.47"
-          y="7.05301"
-          width="15.06"
-          height="10.56"
-          rx="1.2"
-          stroke="white"
-          stroke-width="1.44"
-        />
-        <Path
-          d="M12 6.33301L12 18.333"
-          stroke="white"
-          stroke-width="1.44"
-          stroke-linecap="round"
-        />
-        <Path
-          d="M17.25 9.33301L17.25 15.333"
-          stroke="white"
-          stroke-width="1.44"
-        />
-        <Path
-          d="M6.75 9.33301L6.75 15.333"
-          stroke="white"
-          stroke-width="1.44"
-        />
-        <Path d="M19.5 15.333L4.5 15.333" stroke="white" stroke-width="1.44" />
-        <Path
-          d="M19.5 9.33301L4.5 9.33301"
-          stroke="white"
-          stroke-width="1.44"
-        />
+    <Svg
+      width={18}
+      height={19}
+      viewBox="0 0 18 19"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <G clipPath="url(#clip0_3116_49787)" stroke="#fff" strokeWidth={1.44}>
+        <Rect x={1.47} y={4.05301} width={15.06} height={10.56} rx={1.2} />
+        <Path d="M9 3.333v12" strokeLinecap="round" />
+        <Path d="M14.25 6.333v6M3.75 6.333v6M16.5 12.333h-15M16.5 6.333h-15" />
       </G>
       <Defs>
-        <ClipPath id="clip0_2552_40028">
-          <Rect
-            width="18"
-            height="18"
-            fill="white"
-            transform="translate(3 3.33301)"
-          />
+        <ClipPath id="clip0_3116_49787">
+          <Path fill="#fff" transform="translate(0 .333)" d="M0 0H18V18H0z" />
         </ClipPath>
       </Defs>
     </Svg>
-  );
-};
+  )
+}
 
-export default DrillsIcon;
+export default DrillsIcon

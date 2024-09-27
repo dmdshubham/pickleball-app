@@ -87,7 +87,7 @@ const GameInfo = ({ route }) => {
 
   const isUserOrganiser = () => {
     // check for login user
-    return false
+    return true
   }
 
   const onEditGame = () => {

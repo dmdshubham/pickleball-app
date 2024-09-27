@@ -5,6 +5,7 @@ import { SinglesBat, DoublesBat, PracticeNet, DrillsIcon } from '@assets/images'
 import {
   Alignment,
   Color,
+  Dimension,
   Fonts,
   FontSizes,
   GameType,
@@ -25,7 +26,7 @@ const GameCardHeader = ({ item, isGameInfoHeader = false }: GameCardProps) => {
       case GameType.practice:
         return <PracticeNet />
       case GameType.drills:
-        return <DrillsIcon />
+        return <DrillsIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
       default:
         return <SinglesBat />
     }

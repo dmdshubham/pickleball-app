@@ -10,6 +10,9 @@ import { HOMEFEED_NEWS } from '@constants/enum';
 import { isGuestUser } from '@utils/authRoles';
 
 import SignupBox from '../NewsTab/SignupBox/SignupBox';
+import GameCard from '@components/GameCard';
+import { SinglesNewsDummyList } from '../../../data/DummyDataList';
+import UpcomingGameCard from '@components/UpcomingGameCard';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -19,59 +22,69 @@ const NewsList = ({ newsData }) => {
     getAdd();
   }, []);
 
-  const renderNewsContent = ({ item, index }  : { item: any; index: number; }) => {
-    if (item.contentType.includes(HOMEFEED_NEWS.PHOTO)) {
-      return (
-        <>
-          <ListItem
-            item={{
-              title: item.title,
-              image: item.inAppImage,
-              date: item.date_created,
-              time: item.minutesOfRead ?? '0',
-            }}
+  const renderAdView = (item) => {
+    if(!item.contentType.includes(HOMEFEED_NEWS.TEXT)) // TODO: will remove this check later once we got UI for Text type
+      return(
+        <TouchableOpacity
+          onPress={() =>
+            navigate(WEBVIEW, {
+              url: advertiseData?.placements?.placement_1?.redirect_url,
+            })
+          }
+          style={styles.adMargin}
+        >
+          <Image
+            style={styles.adImg}
+            source={{ uri: advertiseData?.placements?.placement_1?.image_url }}
           />
-          {advertiseData && advertiseData.placements.placement_1.image_url && (
-            <TouchableOpacity
-              onPress={() =>
-                navigate(WEBVIEW, {
-                  url: advertiseData?.placements?.placement_1?.redirect_url,
-                })
-              }
-              style={styles.adMargin}
-            >
-              <Image
-                style={styles.adImg}
-                source={{ uri: advertiseData?.placements?.placement_1?.image_url }}
-              />
-            </TouchableOpacity>
-          )}
-        </>
-      );
-    } else if (item.contentType.includes(HOMEFEED_NEWS.VIDEO)) {
-      return (
-        <>
-          {isGuestLogin && <SignupBox />}
-          <NewsVideoView
+        </TouchableOpacity>
+      )
+    else
+      return null;
+  }
+
+  const renderNewsContent = ({ item, index }: { item: any; index: number; }) => {
+    return (
+      <>
+      { index === 0 ? <UpcomingGameCard item={SinglesNewsDummyList[1]} /> : null}
+      {item.contentType.includes(HOMEFEED_NEWS.PHOTO) ?
+        <ListItem
           item={{
             title: item.title,
-            videoUrl: item.inAppVideo,
+            image: item.inAppImage,
+            date: item.date_created,
+            time: item.minutesOfRead ?? '0',
           }}
-        />
-        </>
-      );
-    }
+        /> :
+        item.contentType.includes(HOMEFEED_NEWS.VIDEO) ?
+          <NewsVideoView
+            item={{
+              title: item.title,
+              videoUrl: item.inAppVideo,
+            }}
+          />
+          : null
+      }
+      {advertiseData && advertiseData.placements.placement_1.image_url ? (
+        renderAdView(item)
+      ): null}
+      {isGuestLogin && index === 3 ? <SignupBox /> : null} 
+      {/* TODO: placement of Signup up box to be decided */}
+
+      {isGuestLogin && index === 1 ? <GameCard item={SinglesNewsDummyList[0]} /> : null}
+      </>
+    )
   };
   return (
-      <FlatList
-        data={listData}
-        extraData={listData}
-        scrollEnabled={false}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={renderNewsContent}
-        contentContainerStyle={styles.listContainer}
-        ListFooterComponent={<View style={styles.bottomHight} />}
-      />
+    <FlatList
+      data={listData}
+      extraData={listData}
+      scrollEnabled={false}
+      keyExtractor={(item, index) => index.toString()}
+      renderItem={renderNewsContent}
+      contentContainerStyle={styles.listContainer}
+      ListFooterComponent={<View style={styles.bottomHight} />}
+    />
   );
 };
 export default NewsList;
