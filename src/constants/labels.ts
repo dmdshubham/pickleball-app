@@ -175,6 +175,8 @@ export const Labels = {
     No_Court_Note: "We don't have any courts listed in your area",
     TOP: 'top',
     Open_Email_Error: 'An error occurred',
+    Location_Grated: 'Location Access granted!',
+    Location_Grated_Desc: 'You can now find games, courts and groups near you.',
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',

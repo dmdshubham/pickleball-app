@@ -7,11 +7,14 @@ import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 import { navigate } from '@utils/navUtils';
 import { WEBVIEW } from '@constants/screens';
 import { HOMEFEED_NEWS } from '@constants/enum';
+import { getIsGuestUser } from '@utils/authRoles';
+
+import SignupBox from '../NewsTab/SignupBox/SignupBox';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
   const { getAdd, advertiseData } = useGetAdvertise();
-
+  const isGuestUser = getIsGuestUser()
   useEffect(() => {
     getAdd();
   }, []);
@@ -47,12 +50,15 @@ const NewsList = ({ newsData }) => {
       );
     } else if (item.contentType.includes(HOMEFEED_NEWS.VIDEO)) {
       return (
-        <NewsVideoView
+        <>
+          {isGuestUser && <SignupBox />}
+          <NewsVideoView
           item={{
             title: item.title,
             videoUrl: item.inAppVideo,
           }}
         />
+        </>
       );
     }
   };

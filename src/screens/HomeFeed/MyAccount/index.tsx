@@ -1,14 +1,13 @@
-import { CrossIcon, Logout } from '@assets/images';
+import { CrossIcon } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import User from '@assets/images/user';
 import Settings from '@assets/images/settings';
 import { styles } from './styles';
 import MenuList from './MenuList';
 import { useUserRole } from '@utils/authRoles';
-import { AuthRoles } from '@enums/ENUM';
 import Frame from '@assets/images/frame';
 import PrivacyPolicy from '@assets/images/privacyPolicy';
 import TermAndCondition from '@assets/images/termAndCondition';
@@ -46,44 +45,46 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
   ];
 
   return (
-    <View style={styles.container}>
-      <TouchableOpacity
-        style={styles.crossIconStyle}
-        onPress={handleCrossOnPress}>
-        <CrossIcon />
-      </TouchableOpacity>
-      <Text
-        content={myAccount}
-        style={[globalStyles.primaryText, styles.marginBottom56]}
-      />
-      <FlatList
-        data={menuList}
-        renderItem={({ item }) => MenuList(item, handleItemClick)}
-        keyExtractor={item => item.label}
-      />
-      <Button
-        onPress={() =>
-          alertBox({
-            title: logout,
-            message: logoutMessage,
-            cancel: true,
-            onOkClick: () => handleItemClick(logout),
-          })
-        }
-        width={Percentages.percent95}
-        title={logout}
-        role={ButtonRole.transparentContainerYellow}
-        color={Color.white}
-      />
-      <TouchableOpacity
-        style={[
-          globalStyles.marginTop16,
-          globalStyles.marginBottom40,
-          styles.deleteAccountView,
-        ]}>
-        <Text content={deleteYourAccount} style={styles.deleteAccountTxt} />
-      </TouchableOpacity>
-    </View>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <TouchableOpacity
+          style={styles.crossIconStyle}
+          onPress={handleCrossOnPress}>
+          <CrossIcon />
+        </TouchableOpacity>
+        <Text
+          content={myAccount}
+          style={[globalStyles.primaryText, styles.marginBottom56]}
+        />
+        <FlatList
+          data={menuList}
+          renderItem={({ item }) => MenuList(item, handleItemClick)}
+          keyExtractor={item => item.label}
+        />
+        <Button
+          onPress={() =>
+            alertBox({
+              title: logout,
+              message: logoutMessage,
+              cancel: true,
+              onOkClick: () => handleItemClick(logout),
+            })
+          }
+          width={Percentages.percent95}
+          title={logout}
+          role={ButtonRole.transparentContainerYellow}
+          color={Color.white}
+        />
+        <TouchableOpacity
+          style={[
+            globalStyles.marginTop16,
+            globalStyles.marginBottom40,
+            styles.deleteAccountView,
+          ]}>
+          <Text content={deleteYourAccount} style={styles.deleteAccountTxt} />
+        </TouchableOpacity>
+      </View>
+    </SafeAreaView>
   );
 };
 

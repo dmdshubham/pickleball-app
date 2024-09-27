@@ -85,6 +85,7 @@ export const GamesNearList = [
     gamesCount: '4',
     openPlayCount: '4',
     distance: '2',
+    isFavorite: true
   },
   {
     title: 'Santa Barbara Municipal Tennis & Pickleball Courts',

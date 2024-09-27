@@ -1,15 +1,25 @@
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { RightArrow, LocationWhite, CloseYellow } from '@assets/images';
+import { RightArrow, LocationWhite, CloseYellow, FavouriteSelected, LocBlack } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { LocationListItemProps } from '../Types/types';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
+import { getIsGuestUser } from '@utils/authRoles';
 
 const ListItem = ({ item, leftIcon, onCardPress, isPopupHeader, onClosePress }: LocationListItemProps) => {
+  const isGuestUser = getIsGuestUser()
   const getGameCountContent = () => {
     return `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != "1" ? "s" : ""}`
+  }
+
+  const getLocationIcon = () => {
+    if(isGuestUser)
+      return <LocationWhite />
+    else if(item.isFavorite)
+      return <FavouriteSelected />
+    else return <LocBlack />
   }
   
   return(
@@ -20,7 +30,7 @@ const ListItem = ({ item, leftIcon, onCardPress, isPopupHeader, onClosePress }: 
     ]} 
     onPress={onCardPress}
   >
-    {leftIcon ? leftIcon :  <LocationWhite />}
+    {leftIcon ? leftIcon :  getLocationIcon()}
     <View style={styles.headingTitleView}>
       <Text
         content={item.title}

@@ -26,3 +26,12 @@ export const useUserRole = () => {
   return role;
 };
 
+export const getIsGuestUser = () => {
+  const state = useSelector((state: RootState) => state);
+  const { role } = state.reducer.authRoles;
+  if(role === AuthRoles.GUEST_USER){
+    return true
+  }
+  return false
+}
+

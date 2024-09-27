@@ -20,7 +20,6 @@ const GameListPopup = ({ handleClose, selectedLocation }: gameListPopupProps) =>
           <LocationCard 
             item={selectedLocation} 
             onCardPress={()=>{}}
-            leftIcon={<FavouriteSelected />} 
             isPopupHeader={true}
             onClosePress={handleClose}
           />
