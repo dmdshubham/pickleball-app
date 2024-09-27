@@ -8,13 +8,13 @@ import { topTabStyles } from './styles';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { ChatType } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
-import { ChatScreensStack } from '../../../navigators/ChatScreensStack';
 import {
   GROUP_CHAT,
   GAME_CHAT,
   PRIVATE_CHAT,
   DISCOVER_CHAT,
 } from '@constants/screens';
+import GroupChannelList from '../GroupChannelList';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -90,7 +90,7 @@ const ChatTopTabs = () => {
   return (
     <View style={globalStyles.flex1}>
       <Tab.Navigator tabBar={props => <MyTabBar {...props} />}>
-        <Tab.Screen name={GROUP_CHAT} component={ChatScreensStack} />
+        <Tab.Screen name={GROUP_CHAT} component={GroupChannelList} />
         <Tab.Screen name={GAME_CHAT} component={GameChat} />
         <Tab.Screen name={PRIVATE_CHAT} component={PrivateChat} />
         <Tab.Screen name={DISCOVER_CHAT} component={DiscoverChat} />

@@ -18,6 +18,9 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.large2,
   },
+  backgrondColor:{
+    backgroundColor: Color.onyx,
+  },
   buttonContainer: {
     alignItems: Alignment.flex_end,
     flex: 0.1,

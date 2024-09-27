@@ -11,16 +11,18 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.tabBackground 
   },
   roundedViewStyle:{
-    height: Spacing.small4, 
-    width: Spacing.small4, 
+    height: Spacing.small4,
+    width: Spacing.small4,
     borderRadius: Spacing.small2,
-    marginTop: Spacing.medium1 
+    marginTop: Spacing.medium1,
+    backgroundColor: Color.transparent,
   },
   bottomTabIcon: {
     alignSelf: Alignment.center,
     height: Spacing.xLarge1,
     width: Spacing.xLarge1,
-    marginTop: Spacing.xLarge4
+    marginTop: Spacing.xLarge4,
+    color: Color.tabUnselected,
   },
   centerTab: {
     alignSelf:Alignment.center,
@@ -34,9 +36,15 @@ export const styles = StyleSheet.create({
     alignItems:Alignment.center
   },
   centerTabStyle:{
-    width: Spacing.xxxLarge5, 
-    height: Spacing.xxxLarge5, 
-    borderRadius: Spacing.xLarge1, 
-    backgroundColor: Color.arcticLime 
-  }
+    width: Spacing.xxxLarge5,
+    height: Spacing.xxxLarge5,
+    borderRadius: Spacing.xLarge1,
+    backgroundColor: Color.arcticLime
+  },
+  focusedTab: {
+    color: Color.white,
+  },
+  roundedViewFocused: {
+    backgroundColor: Color.arcticLime,
+  },
 });

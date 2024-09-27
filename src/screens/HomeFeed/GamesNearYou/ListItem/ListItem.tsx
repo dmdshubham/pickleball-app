@@ -8,76 +8,78 @@ import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { getIsGuestUser } from '@utils/authRoles';
 
-const ListItem = ({ item, leftIcon, onCardPress, isPopupHeader, onClosePress }: LocationListItemProps) => {
+const ListItem = ({
+  item,
+  leftIcon,
+  onCardPress,
+  isPopupHeader,
+  onClosePress
+}: LocationListItemProps) => {
   const isGuestUser = getIsGuestUser()
   const getGameCountContent = () => {
     return `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != "1" ? "s" : ""}`
   }
 
   const getLocationIcon = () => {
-    if(isGuestUser)
+    if (isGuestUser)
       return <LocationWhite />
-    else if(item.isFavorite)
+    else if (item.isFavorite)
       return <FavouriteSelected />
     else return <LocBlack />
   }
-  
-  return(
-  <TouchableOpacity 
-    style={[
-      styles.listItemView, 
-      isPopupHeader ? styles.locationCardAsHeader : styles.locationCard 
-    ]} 
-    onPress={onCardPress}
-  >
-    {leftIcon ? leftIcon :  getLocationIcon()}
-    <View style={styles.headingTitleView}>
-      <Text
-        content={item.title}
-        fontFamily={Fonts.workSansSemiBold}
-        fontSize={FontSizes.fontMedium5}
-      />
-      <View style={styles.flexDirRow}>
+
+  return (
+    <TouchableOpacity
+      style={[
+        styles.listItemView,
+        isPopupHeader ? styles.locationCardAsHeader : styles.locationCard
+      ]}
+      onPress={onCardPress}
+    >
+      {leftIcon ? leftIcon : getLocationIcon()}
+      <View style={styles.headingTitleView}>
         <Text
-          content={getGameCountContent()}
-          fontFamily={Fonts.sfProSemibold}
-          fontSize={FontSizes.fontSmall2}
+          content={item.title}
+          fontFamily={Fonts.workSansSemiBold}
+          fontSize={FontSizes.fontMedium5}
         />
-        {
-          item.openPlayCount != "0" &&
+        <View style={styles.flexDirRow}>
+          <Text
+            content={getGameCountContent()}
+            fontFamily={Fonts.sfProSemibold}
+            fontSize={FontSizes.fontSmall2}
+          />
+          {item.openPlayCount != '0' && (
+            <View style={styles.flexDirRow}>
+              <View style={globalStyles.dotSeperator} />
+              <Text
+                content={`${item.openPlayCount} ${Labels.gameScreen.openPlay}`}
+                fontFamily={Fonts.sfProSemibold}
+                fontSize={FontSizes.fontSmall2}
+              />
+            </View>
+          )}
           <View style={styles.flexDirRow}>
-            <View
-              style={globalStyles.dotSeperator}
-            />
+            <View style={globalStyles.dotSeperator} />
             <Text
-              content={`${item.openPlayCount} ${Labels.gameScreen.openPlay}`}
+              content={`${item.distance} ${Labels.gameScreen.kiloMeter}`}
               fontFamily={Fonts.sfProSemibold}
               fontSize={FontSizes.fontSmall2}
             />
           </View>
-        }
-        <View style={styles.flexDirRow}>
-          <View
-            style={globalStyles.dotSeperator}
-          />
-          <Text
-            content={`${item.distance} ${Labels.gameScreen.kiloMeter}`}
-            fontFamily={Fonts.sfProSemibold}
-            fontSize={FontSizes.fontSmall2}
-          />
         </View>
       </View>
-    </View>
-    {isPopupHeader ? 
-    <TouchableOpacity onPress={onClosePress}>
-      <CloseYellow /> 
+      {isPopupHeader ? (
+        <TouchableOpacity onPress={onClosePress}>
+          <CloseYellow />
+        </TouchableOpacity>
+      ) : (
+        <View style={styles.closeImgStyle}>
+          <RightArrow />
+        </View>
+      )}
     </TouchableOpacity>
-    :
-    <View style={styles.closeImgStyle}>
-      <RightArrow />
-    </View>
-    }
-  </TouchableOpacity>
-)};
+  );
+};
 
 export default ListItem;

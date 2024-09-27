@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { CalendarHeadingProps } from '../types';
 import { styles } from './styles';

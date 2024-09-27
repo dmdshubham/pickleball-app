@@ -39,9 +39,6 @@ const CalendarFeed = () => {
   const _handleChangeMonth = useCallback((increment: number): void => {
     setCurrentDate((prev: Moment) => {
       const nextMonth = moment(prev).add(increment, CalendarGameType.MONTHS);
-      if (nextMonth.year() !== moment().year()) {
-        return prev;
-      }
       return nextMonth;
     });
   }, []);
@@ -49,9 +46,6 @@ const CalendarFeed = () => {
   const _handleChangeWeek = useCallback((increment: number) => {
     setCurrentDate(prev => {
       const nextWeek = moment(prev).add(increment, CalendarGameType.WEEKS);
-      if (nextWeek.year() !== moment().year()) {
-        return prev;
-      }
       return nextWeek;
     });
   }, []);
@@ -119,6 +113,28 @@ const CalendarFeed = () => {
     calendarEventsInfo,
   );
 
+  const disablePrevious =
+    viewType === CalendarGameType.WEEK
+      ? currentDate.isSame(
+          moment().startOf(CalendarGameType.YEAR),
+          CalendarGameType.WEEK,
+        )
+      : currentDate.isSame(
+          moment().startOf(CalendarGameType.YEAR),
+          CalendarGameType.MONTH,
+        );
+
+  const disabledNext =
+    viewType === CalendarGameType.WEEK
+      ? currentDate.isSame(
+          moment().endOf(CalendarGameType.YEAR).startOf(CalendarGameType.WEEK),
+          CalendarGameType.WEEK,
+        )
+      : currentDate.isSame(
+          moment().endOf(CalendarGameType.YEAR),
+          CalendarGameType.MONTH,
+        );
+
   return (
     <SafeAreaView style={styles.safeAreaContainer}>
       <View style={styles.container}>
@@ -143,6 +159,8 @@ const CalendarFeed = () => {
             monthAndWeekText={calendarHeaderTitle}
             onPressNext={() => _handleArrowButtons(+1)}
             onPressPrevious={() => _handleArrowButtons(-1)}
+            disabledPrevious={disablePrevious}
+            disabledNext={disabledNext}
           />
           <FlatList
             nestedScrollEnabled

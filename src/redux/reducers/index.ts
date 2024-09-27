@@ -27,6 +27,7 @@ import zonesSlice from './zonesSlice';
 import calendarGameSlice from './calendarGameSlice';
 import amenities from './amenitiesSlice';
 import netlines from './netlinesSlice';
+import bottomTabActionSlice from './bottomTabActionSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -57,6 +58,7 @@ const rootReducer = combineReducers({
   calenderGameEvents: calendarGameSlice,
   amenities: amenities,
   netlines: netlines,
+  bottomTabActions : bottomTabActionSlice
 });
 
 export default rootReducer;

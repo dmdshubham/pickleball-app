@@ -9,7 +9,7 @@ import { CalendarDateProps } from '../types';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes } from '@constants/common';
-import { ChevronDown } from '@assets/images';
+import { ChevronDown, ChevronUp } from '@assets/images';
 import { isAndroid } from '@constants/platform';
 import { FlatList } from 'react-native-gesture-handler';
 import { Labels } from '@constants/labels';
@@ -66,7 +66,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
         disabled={dateEvents?.length === 0}
         activeOpacity={0.7}
         onPress={_handleDateButton}>
-        <View style={styles.container}>
+        <View style={[styles.container, showEvents && styles.backgrondColor]}>
           <View style={styles.textWrapper}>
             <Text
               content={date}
@@ -86,7 +86,11 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
           </View>
           {dateEvents?.length >= 1 ? (
             <View style={styles.buttonContainer}>
-              <ChevronDown strokeWidth={2} />
+              {showEvents ? (
+                <ChevronUp strokeWidth={2} />
+              ) : (
+                <ChevronDown strokeWidth={2} />
+              )}
             </View>
           ) : null}
         </View>

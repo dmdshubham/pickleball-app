@@ -304,6 +304,7 @@ export enum Fonts {
 
 export enum Height {
   height1 = 1,
+  height5 = 5,
   height50 = 50,
   height220 = 220,
   height56 = 56,
@@ -419,7 +420,8 @@ export enum SliceNames {
   zone = 'zone',
   calendarGame = 'calendarGame',
   amenities = 'amenities',
-  netlines = 'netlines'
+  netlines = 'netlines',
+  bottomTab = 'bottomTab'
 }
 
 export enum GameType {
