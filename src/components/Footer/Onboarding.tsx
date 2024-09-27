@@ -72,9 +72,9 @@ const styles = StyleSheet.create({
     height: Spacing.medium4,
   },
   coverFullWidthStyle: {
-    width: '100%',
-    paddingVertical: 20,
-    bottom: 0,
+    width: Percentages.hundred,
+    paddingVertical: Spacing.large2,
+    bottom: Spacing.xxSmall,
   },
 });
 
