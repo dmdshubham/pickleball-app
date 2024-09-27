@@ -5,15 +5,14 @@ import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { SET_STATUS, AVAILABILITY_SET } from '@constants/screens';
+import { SET_STATUS, AVAILABILITY_SET, GAME_RESULTS } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import SetStatusAvailable from './SetStatusAvailable';
 import SetStatusPlaying from './SetStatusPlaying';
+import { goBack, navigate } from '@utils/navUtils';
 
 const SetStatus = () => {
   const [tabName, setTab] = useState(Labels.setStatus.Not_Available);
-  const navigation = useNavigation<NavigationProp>();
 
   const tabItemPress = (itemName: string) => setTab(itemName);
 
@@ -30,7 +29,9 @@ const SetStatus = () => {
 
   const handleSave = () => {
     if (tabName === Labels.setStatus.available) {
-      navigation.navigate(AVAILABILITY_SET);
+      navigate(AVAILABILITY_SET);
+    } else if (tabName === Labels.setStatus.playing) {
+      navigate(GAME_RESULTS);
     }
   };
 
@@ -65,8 +66,10 @@ const SetStatus = () => {
 
       <OnboardingFooter
         backTitle={Buttons.CANCEL}
-        nextTitle={Buttons.SAVE}
-        onBackPress={() => navigation.goBack()}
+        nextTitle={
+          tabName === Labels.setStatus.playing ? Buttons.CHECKIN : Buttons.SAVE
+        }
+        onBackPress={() => goBack()}
         onNextPress={() => handleSave()}
       />
     </View>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { View, Animated } from 'react-native';
+import { View, Animated, SafeAreaView } from 'react-native';
 import { useDispatch } from 'react-redux';
 import ToggleButton from '@components/Button/ToggleButton';
 import { Color, Steps } from '@constants/common';
@@ -17,6 +17,8 @@ import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
 import { useSetCourtData } from './hooks/useSetCourtdata';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useFetchLocation } from '@hooks/useFetchLocation';
+import globalStyles from '@styles/globalStyles';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ProfileFavCourts = ({ route }) => {
   const { radius, courts } = route.params;
@@ -70,55 +72,57 @@ const ProfileFavCourts = ({ route }) => {
   };
 
   return (
-    <View style={styles.container}>
-      <View style={styles.topViewContainer}>
-        <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
-      </View>
-      <AnimatedView
-        scrollY={scrollY}
-        searchText={searchText}
-        handleSearch={handleSearch}
-      />
-
-      <ActivityIndicatorComponent
-        size="large"
-        color={Color.white}
-        visible={loading}
-      />
-      <View style={styles.flatListContainer}>
-        {isListView ? (
-          <View style={styles.viewPadding}>
-            {filteredData.length === 0 && <NoCourtData />}
-            <CourtsList
-              filteredData={filteredData}
-              handleToggleFavourite={handleToggleFavourite}
-              favCourtIds={favCourtIds}
-            />
-          </View>
-        ) : (
-          <View style={styles.mapStyles}>
-            <CustomMap
-              location={location}
-              radius={radius}
-              courts={courts}
-              showBottomSheet={true}
-              favCourtIds={favCourtIds}
-            />
-          </View>
-        )}
-      </View>
-      {filteredData.length > 0 ? (
-        <ToggleButton isListView={isListView} toggleView={toggleView} />
-      ) : null}
-      <View style={styles.footerContainer}>
-        <OnboardingFooter
-          onBackPress={() => {
-            navigation.goBack();
-          }}
-          onNextPress={handleNavigation}
+    <CommonSafeAreaView>
+      <View style={styles.container}>
+        <View style={styles.topViewContainer}>
+          <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
+        </View>
+        <AnimatedView
+          scrollY={scrollY}
+          searchText={searchText}
+          handleSearch={handleSearch}
         />
+
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={loading}
+        />
+        <View style={styles.flatListContainer}>
+          {isListView ? (
+            <View style={styles.viewPadding}>
+              {filteredData.length === 0 && <NoCourtData />}
+              <CourtsList
+                filteredData={filteredData}
+                handleToggleFavourite={handleToggleFavourite}
+                favCourtIds={favCourtIds}
+              />
+            </View>
+          ) : (
+            <View style={styles.mapStyles}>
+              <CustomMap
+                location={location}
+                radius={radius}
+                courts={courts}
+                showBottomSheet={true}
+                favCourtIds={favCourtIds}
+              />
+            </View>
+          )}
+        </View>
+        {filteredData.length > 0 ? (
+          <ToggleButton isListView={isListView} toggleView={toggleView} />
+        ) : null}
+        <View style={styles.footerContainer}>
+          <OnboardingFooter
+            onBackPress={() => {
+              navigation.goBack();
+            }}
+            onNextPress={handleNavigation}
+          />
+        </View>
       </View>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

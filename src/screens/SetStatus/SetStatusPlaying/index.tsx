@@ -8,24 +8,20 @@ import GameTimer from '../GameTimer';
 import { FavouriteSelected, ProfileEdit, GreyLoc } from '@assets/images';
 
 const SetStatusPlaying = () => {
-
   const [isCourtAvailable, setIsCourtAvailable] = useState(true);
   const [isLocationAvailable, setIsLocationAvailable] = useState(true);
 
   const LocationView = () => {
     return (
       <View style={styles.locContainer}>
-        {isCourtAvailable ?
-          <FavouriteSelected />
-          :
-          <GreyLoc />
-        }
+        {isCourtAvailable ? <FavouriteSelected /> : <GreyLoc />}
         <Text
-          content={isCourtAvailable ?
-            'Santa Barbara Municipal Tennis & Pickleball Courts'
-            : isLocationAvailable
-              ? Labels.setStatus.No_Court_Found
-              : Labels.setStatus.No_Location_Data
+          content={
+            isCourtAvailable
+              ? 'Santa Barbara Municipal Tennis & Pickleball Courts'
+              : isLocationAvailable
+                ? Labels.setStatus.No_Court_Found
+                : Labels.setStatus.No_Location_Data
           }
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium3}
@@ -40,7 +36,6 @@ const SetStatusPlaying = () => {
 
   return (
     <ScrollView>
-      <GameTimer />
       <Text
         content={Labels.setStatus.Location}
         fontFamily={Fonts.workSansMedium}

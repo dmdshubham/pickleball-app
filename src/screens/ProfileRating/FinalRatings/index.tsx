@@ -15,6 +15,7 @@ import { PROFILE_SET_LOCATION } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import usePostRatings from '@redux/hooks/usePostRatings';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const FinalRatings = () => {
   const duprData = useSelector(state => state.reducer.duprSlice);
@@ -33,12 +34,18 @@ const FinalRatings = () => {
       default_rating: Labels.ratings.Singles,
       doubles: userRatings?.doubles === NO_RATING ? 0 : userRatings?.doubles,
       doubles_provisional: userRatings?.doublesProvisional,
-      doubles_verified: userRatings?.doublesVerified === NO_RATING ? 0 : userRatings?.doublesVerified,
+      doubles_verified:
+        userRatings?.doublesVerified === NO_RATING
+          ? 0
+          : userRatings?.doublesVerified,
       singles: userRatings?.singles === NO_RATING ? 0 : userRatings?.singles,
       singles_provisional: userRatings?.singlesProvisional,
-      singles_verified: userRatings?.singlesVerified === NO_RATING ? 0 :userRatings?.singlesVerified,
+      singles_verified:
+        userRatings?.singlesVerified === NO_RATING
+          ? 0
+          : userRatings?.singlesVerified,
     };
-    sendRatings(ratingData).then(() =>  navigate(PROFILE_SET_LOCATION));
+    sendRatings(ratingData).then(() => navigate(PROFILE_SET_LOCATION));
   };
 
   const renderHeader = () => (
@@ -65,30 +72,32 @@ const FinalRatings = () => {
   );
 
   return (
-    <View style={styles.container}>
-      <View style={styles.subContainer}>
-        {loading ? (
-          <ActivityIndicatorComponent
-            size="large"
-            color={Color.white}
-            visible={loading}
-          />
-        ) : (
-          <>
-            <FlatList
-              data={[]}
-              renderItem={null}
-              ListHeaderComponent={renderHeader}
-              ListEmptyComponent={<RatingsInfo />}
-              contentContainerStyle={styles.scrollViewContent}
+    <CommonSafeAreaView>
+      <View style={styles.container}>
+        <View style={styles.subContainer}>
+          {loading ? (
+            <ActivityIndicatorComponent
+              size="large"
+              color={Color.white}
+              visible={loading}
             />
-            <View style={[globalStyles.footer, styles.footerBg]}>
-              {renderFooter()}
-            </View>
-          </>
-        )}
+          ) : (
+            <>
+              <FlatList
+                data={[]}
+                renderItem={null}
+                ListHeaderComponent={renderHeader}
+                ListEmptyComponent={<RatingsInfo />}
+                contentContainerStyle={styles.scrollViewContent}
+              />
+              <View style={[globalStyles.footer, styles.footerBg]}>
+                {renderFooter()}
+              </View>
+            </>
+          )}
+        </View>
       </View>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

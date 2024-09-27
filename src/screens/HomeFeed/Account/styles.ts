@@ -28,4 +28,8 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
   },
   viewContainer: { height: Percentages.hundred },
+  subView: {
+    flexGrow: Spacing.xSmall1,
+    padding: Spacing.large3,
+  },
 });

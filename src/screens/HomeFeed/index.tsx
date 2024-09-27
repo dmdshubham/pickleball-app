@@ -50,6 +50,8 @@ import HelpAndSupport from './HelpAndSupport';
 import Subscription from './Subscription';
 import ChangePassword from './Account/ChangePassword';
 import ChangeEmail from './Account/EmailAddress';
+import globalStyles from '@styles/globalStyles';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -313,7 +315,6 @@ const HomeFeed = () => {
           </View>
           {renderHomeFeedTabs()}
         </View>
-      case showHelpAndSupport:
       case showEmailAddress:
         return <ChangeEmail title={Labels.myAccount.emailAddress} handleBack={() => setShowEmailAddress(false)} userEmail={userData?.email} />;
       case showChangePassword:
@@ -334,7 +335,13 @@ const HomeFeed = () => {
     }
   };
 
-  return <View style={styles.container}>{RenderUI()}</View>;
+  return (
+      <CommonSafeAreaView>
+        <View style={styles.container}>
+          {RenderUI()}
+        </View>
+      </CommonSafeAreaView>
+    );
 };
 
 export default HomeFeed;

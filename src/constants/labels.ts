@@ -44,6 +44,7 @@ export const Buttons = {
   INVITE_GROUPS: 'Invite Groups',
   VIEW_GAME: 'View Game',
   UPDATE: 'Update',
+  CHECKIN: 'Check-in',
 };
 
 export const Placeholders = {
