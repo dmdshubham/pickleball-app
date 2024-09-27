@@ -46,7 +46,7 @@ const NewsList = ({ newsData }) => {
   const renderNewsContent = ({ item, index }: { item: any; index: number; }) => {
     return (
       <>
-      { index === 0 ? <UpcomingGameCard item={SinglesNewsDummyList[1]} /> : null}
+      {!isGuestLogin && index === 0 ? <UpcomingGameCard item={SinglesNewsDummyList[1]} /> : null}
       {item.contentType.includes(HOMEFEED_NEWS.PHOTO) ?
         <ListItem
           item={{
@@ -71,7 +71,11 @@ const NewsList = ({ newsData }) => {
       {isGuestLogin && index === 3 ? <SignupBox /> : null} 
       {/* TODO: placement of Signup up box to be decided */}
 
-      {isGuestLogin && index === 1 ? <GameCard item={SinglesNewsDummyList[0]} /> : null}
+      {!isGuestLogin && index === 3 ? 
+        <View style={styles.adMargin}>
+          <GameCard item={SinglesNewsDummyList[0]} /> 
+        </View>: null
+      }
       </>
     )
   };
