@@ -11,6 +11,7 @@ import TextWrapper from '../TextWrapper';
 import { styles } from './styles';
 import { ImagePickerProps } from './Types/Types';
 import { isiOS } from '@constants/platform';
+import { ADD_NEW_COURT } from '@constants/screens';
 
 const HeightWidth = {
   profilePic: 216,
@@ -23,7 +24,8 @@ const ImagePickerModal = ({
   profilePic,
   setModalVisible,
   setModalVisibleImgSaved,
-  hitUpdateProfileImageApi
+  hitUpdateProfileImageApi,
+  type,
 }: ImagePickerProps) => {
   const setImagePath = (image: ImageOrVideo) => {
     image?.path && setProfilePic(image.path);
@@ -54,24 +56,23 @@ const ImagePickerModal = ({
     });
   };
 
+  const renderImagePickerLabels = (type: string) => {
+    return type !== ADD_NEW_COURT
+      ? profilePic
+        ? Labels.onboarding.Change_Profile_Image
+        : Labels.onboarding.Add_Profile_Image
+      : profilePic.length > 1
+        ? Labels.addCourt.Update_Court
+        : Labels.addCourt.Add_Court;
+  };
+
   return (
-    <Modal 
-      transparent={true} 
-      animationType="slide" 
-      visible={modalVisible}
-    >
+    <Modal transparent={true} animationType="slide" visible={modalVisible}>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.uploadImages}>
             <View style={styles.width70}>
-              <Text
-                style={globalStyles.primaryText}
-                content={
-                  profilePic
-                    ? Labels.onboarding.Change_Profile_Image
-                    : Labels.onboarding.Add_Profile_Image
-                }
-              />
+              <Text style={globalStyles.primaryText} content={renderImagePickerLabels(type)} />
             </View>
             <TouchableOpacity onPress={handleClose}>
               <CrossIcon style={styles.paddingLeft50} />

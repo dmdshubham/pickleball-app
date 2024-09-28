@@ -5,6 +5,9 @@ import { ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
 import globalStyles from '@styles/globalStyles';
 import SaveCourtImageModal from '../SaveCourtImage';
+import { ADD_NEW_COURT } from '@constants/screens';
+import { profilePicUtil } from '@utils/commonUtils';
+import { useCourtPic } from '@redux/hooks/useCourtImage';
 
 const UploadCourtImage = () => {
   const handleClose = () => setModalVisible(false);
@@ -12,6 +15,13 @@ const UploadCourtImage = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [modalVisibleImgSaved, setModalVisibleImgSaved] = useState(false);
   const [isSaveClicked, setIsSaveClicked] = useState(false);
+  const { loading, updateCourtPic } = useCourtPic();
+
+  const updateCourtImageApi = async path => {
+    const params = profilePicUtil(path);
+    setCourtPic(path);
+    await updateCourtPic(params);
+  };
 
   return (
     <View style={styles.container}>
@@ -32,12 +42,15 @@ const UploadCourtImage = () => {
         profilePic={courtPic}
         setModalVisibleImgSaved={setModalVisibleImgSaved}
         setModalVisible={setModalVisible}
+        type={ADD_NEW_COURT}
+        hitUpdateProfileImageApi={updateCourtImageApi}
       />
       {modalVisibleImgSaved ? <SaveCourtImageModal
-        profilePic={courtPic}
+        courtPic={courtPic}
         setModalVisibleImgSaved={setModalVisibleImgSaved}
-        setIsSaveClicked={setIsSaveClicked}
-      /> : null}
+        setIsSaveClicked={setIsSaveClicked} 
+        modalVisibleImgSaved={false}/> : null
+      }
     </View>
   );
 };

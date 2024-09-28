@@ -1,6 +1,6 @@
 export interface SaveCourtImageProps {
     modalVisibleImgSaved: boolean,
-    profilePic: string,
+    courtPic: string,
     setModalVisibleImgSaved: (visible: boolean) => void,
     setIsSaveClicked: (visible: boolean) => void,
   }

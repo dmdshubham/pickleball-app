@@ -14,7 +14,7 @@ const handleRequest = async (
   try {
     let response = {};
 
-    if (url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE) {
+    if (url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE || url === API_ENDPOINTS.UPLOAD_COURT_IMAGE) {
       response = await request(url, params, {
         headers: {
           'Content-Type': 'multipart/form-data',
