@@ -48,8 +48,7 @@ const UploadCourtImage = () => {
       {modalVisibleImgSaved ? <SaveCourtImageModal
         courtPic={courtPic}
         setModalVisibleImgSaved={setModalVisibleImgSaved}
-        setIsSaveClicked={setIsSaveClicked} 
-        modalVisibleImgSaved={false}/> : null
+        setIsSaveClicked={setIsSaveClicked}/> : null
       }
     </View>
   );
