@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.flex_start,
   },
   selectedButton: {
-    borderColor: Color.arcticLime,
+    backgroundColor: Color.purpleBlue
   },
   unselectedButton: {
     borderColor: Color.white,
@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
     marginRight: Spacing.medium1,
   },
   selectedCircle: {
-    backgroundColor: Color.arcticLime,
+    backgroundColor: Color.eerieBlack,
   },
   unselectedCircle: {
     backgroundColor: Color.black,
