@@ -11,6 +11,7 @@ import { View } from 'react-native';
 import { ADD_COURT_SUCCESS } from '@constants/screens';
 import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlines } from '@redux/hooks/useNetlines';
+import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 
 const AddNewCourt = () => {
   const navigation = useNavigation<NavigationProp>();
@@ -18,6 +19,15 @@ const AddNewCourt = () => {
   const [autoSuggestLocation, setAutoSuggestLocation] = useState(null);
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesData } = useNetlines();
+  const [courtDetails, setCourtDetails] = useState({
+    courtName: '',
+    locationName: '',
+    selectedNumber: 0,
+    tabTitle: '',
+    amenities: [],
+  });
+
+  const { loading, sendCourtDetails } = useAddCourtDetails();
 
   const handleNext = () => {
     if (showMap) {
@@ -38,6 +48,11 @@ const AddNewCourt = () => {
 
   const handleAutoSuggestLocation = details => setAutoSuggestLocation(details);
 
+  const handleCourtDetailsChange = (newDetails) => {
+    setCourtDetails(prev => ({ ...prev, ...newDetails }));
+    sendCourtDetails(newDetails); // TODO: BE API is still not proper will integrate once everything gets ready
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.subContainer}>
@@ -54,7 +69,10 @@ const AddNewCourt = () => {
       {showMap ? (
         <AddCourtAddress onSelectLocation={handleAutoSuggestLocation} />
       ) : (
-        <AddCourtDetails autoSuggestLocation={autoSuggestLocation} />
+        <AddCourtDetails 
+          autoSuggestLocation={autoSuggestLocation}
+          onDetailsChange={handleCourtDetailsChange}
+        />
       )}
       <OnboardingFooter
         backTitle={Buttons.CANCEL}

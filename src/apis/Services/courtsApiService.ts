@@ -31,3 +31,8 @@ export const getCourtsNetlines = async() => {
   );
   return response;
 };
+
+export const postCourtDetails = async params => {
+  const response = await postData(API_ENDPOINTS.ADD_COURT, params);
+  return response;
+};
