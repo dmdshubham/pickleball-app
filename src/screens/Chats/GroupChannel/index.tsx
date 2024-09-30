@@ -6,7 +6,9 @@ import {
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
 import { GROUP_CHANNEL_LIST, GROUP_CHANNEL_SETTINGS } from '@constants/screens';
 
-const GroupChannelFragment = createGroupChannelFragment();
+const GroupChannelFragment = createGroupChannelFragment({
+  Header: () => null
+});
 
 //TODO: Need to customise this screen
 
@@ -30,10 +32,12 @@ const GroupChannel = () => {
       }}
       onPressHeaderRight={() => {
         // Navigate to GroupChannelSettings function.
-        navigation.navigate(GROUP_CHANNEL_SETTINGS, { channelUrl: params.channelUrl });
+        navigation.navigate(GROUP_CHANNEL_SETTINGS, {
+          channelUrl: params.channelUrl,
+        });
       }}
     />
   );
 };
 
-export default GroupChannel
+export default GroupChannel;
