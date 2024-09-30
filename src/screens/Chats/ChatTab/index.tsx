@@ -82,18 +82,14 @@ const MyTabBar = ({
   );
 };
 
-const GameChat = () => null;
-const PrivateChat = () => null;
-const DiscoverChat = () => null;
-
 const ChatTopTabs = () => {
   return (
     <View style={globalStyles.flex1}>
       <Tab.Navigator tabBar={props => <MyTabBar {...props} />}>
         <Tab.Screen name={GROUP_CHAT} component={GroupChannelList} />
-        <Tab.Screen name={GAME_CHAT} component={GameChat} />
-        <Tab.Screen name={PRIVATE_CHAT} component={PrivateChat} />
-        <Tab.Screen name={DISCOVER_CHAT} component={DiscoverChat} />
+        <Tab.Screen name={GAME_CHAT} component={GroupChannelList} />
+        <Tab.Screen name={PRIVATE_CHAT} component={GroupChannelList} />
+        <Tab.Screen name={DISCOVER_CHAT} component={GroupChannelList} />
       </Tab.Navigator>
     </View>
   );
