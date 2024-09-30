@@ -270,7 +270,7 @@ const HomeFeed = () => {
           <TopBar
             title={getUserRole(role) === AuthRoles.LOGGEDIN_USER ? userData?.first_name : Labels.homeFeed.Guest_User}
             statusPress={onPressStatus}
-            bellIconPress={() => navigation.navigate(CREATE_NEW_GAME, { isEdit: false })}
+            bellIconPress={() => {}}
             availabilityText={Labels.setStatus.Not_Available}
             navigateToMyAccount={navigateToMyAccount}
             imageUrl={userData?.profile_image}

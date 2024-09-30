@@ -76,10 +76,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.large3,
   },
   sectionBlock: {
-    marginBottom: Spacing.large3,
+    marginTop: Spacing.large3,
   },
   sectionBlockTitle: {
-    paddingTop: Spacing.large3,
     paddingBottom: Spacing.medium2,
   },
   sectionBlockTitleText: {
@@ -91,6 +90,9 @@ export const styles = StyleSheet.create({
   sectionBlockContent: {
     flexDirection: FlexDirection.row,
     flexWrap: 'wrap',
+  },
+  skillContainer: {
+    marginTop: Spacing.large3
   },
   levelContainer: {
     padding: Spacing.medium4,
