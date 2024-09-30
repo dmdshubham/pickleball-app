@@ -18,8 +18,9 @@ import CourtNameNumberView from './CourtNameNumberView';
 import { courtAmenitiesListProps } from './Types';
 import TabHeader from '@components/TabHeader';
 import { ADD_NEW_COURT } from '@constants/screens';
-import { Color } from '@constants/common';
+import { Color, NUMBER_OF_COURTS } from '@constants/common';
 import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const [selectedNumber, setSelectedNumber] = useState(0);
@@ -29,8 +30,8 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   );
   const textInputRef = useRef(null);
   const [tabName, setTab] = useState(Labels.setStatus.Singles);
-  const { amenities } = useSelector(state => state?.reducer?.amenities);
-  const { netlines } = useSelector(state => state?.reducer?.netlines);
+  const { amenities } = useSelector((state: RootState) => state?.reducer?.amenities);
+  const { netlines } = useSelector((state: RootState) => state?.reducer?.netlines);
   const [selectedAmenities, setSelectedAmenities] = useState([]);
   const [selectedNetlines, setSelectedNetlines] = useState([]);
   const [courtName, setCourtName] = useState('');
@@ -144,8 +145,8 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
           onChangeText={handleCourtNameChange}
         />
         <CourtNameNumberView
-          min={0}
-          max={49}
+          min={NUMBER_OF_COURTS.MIN}
+          max={NUMBER_OF_COURTS.MAX}
           onValueChange={value => {
             setSelectedNumber(value);
             updateCourtDetails({ selectedNumber: value });

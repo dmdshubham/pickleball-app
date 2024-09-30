@@ -510,3 +510,8 @@ export const GameRepeateOptions = [
     label: Labels.gameScreen.every2ndWednesday,
   },
 ];
+
+export const NUMBER_OF_COURTS = {
+  MIN: 0,
+  MAX: 49
+};
