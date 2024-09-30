@@ -17,7 +17,7 @@ import { Buttons, Labels } from '@constants/labels';
 import { useState } from 'react';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { courtItems, CourtInfo } from '../../../../data/DummyDataList';
-import { calculateDistance, getCourtAvailabilityMessage } from '@utils/commonUtils';
+import { calculateDistance, getCourtAvailabilityMessage, openMap } from '@utils/commonUtils';
 import { Color, Fonts, FontSizes, MapRadius } from '@constants/common';
 import CustomMap from '@components/CustomMap';
 import { LocationDeltas } from '@enums/ENUM';
@@ -162,7 +162,7 @@ const CourtsInfo = () => {
           backTitle={Buttons.BACK}
           nextTitle={Buttons.DIRECTIONS}
           onBackPress={() => navigation.goBack()}
-          onNextPress={() => {}}
+          onNextPress={() => openMap(CourtInfo.latitude, CourtInfo.longitude, CourtInfo.full_address)}
         />
       </View>
     </SafeAreaView>

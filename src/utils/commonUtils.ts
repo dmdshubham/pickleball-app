@@ -9,7 +9,7 @@ import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { isEmailValid } from './authUtils';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
-import { Alert } from 'react-native';
+import { Alert, Linking, Platform } from 'react-native';
 import { Color, GameType, windowHeight, windowWidth } from '@constants/common';
 import Config from 'react-native-config';
 
@@ -279,3 +279,20 @@ export const horizontalScale = (size: number) =>
   (windowWidth / guidelineBaseWidth) * size;
 export const verticalScale = (size: number) =>
   (windowHeight / guidelineBaseHeight) * size;
+
+export const openMap = (lat: number, long: number, addr: string) => {
+  const url = Platform.select({
+    ios: `maps://?q=${addr}&ll=${lat},${long}`,
+    android: `geo:${lat},${long}?q=${addr}`
+  });
+
+  Linking.canOpenURL(url)
+    .then((supported) => {
+      if (!supported) {
+        return 'Can\'t handle url: ' + url;
+      } else {
+        return Linking.openURL(url);
+      }
+    })
+    .catch((err) => console.error('An error occurred', err));
+};

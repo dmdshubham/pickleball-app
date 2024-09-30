@@ -41,7 +41,7 @@ const OutlinedButton = ({ item, title, onSelectionChange }: OutlinedButtonProps)
           isSelected ? styles.selectedCircle : styles.unselectedCircle,
         ]}
       >
-        {isSelected && <CheckMarkLime strokColor={Color.black} />}
+        {isSelected && <CheckMarkLime strokColor={Color.arcticLime} />}
       </View>
     </TouchableOpacity>
   );

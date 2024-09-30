@@ -22,6 +22,7 @@ const API_ENDPOINTS = {
   GET_ZONE: `${FEEDS_ENDPOINT}/ad/zones`,
   GET_AMENITIES: `${LOCATION_ENDPOINT}/all-amenities`,
   GET_NETLINES: `${LOCATION_ENDPOINT}/all-netlines`, // TODO: this api BE team is still modifying so will change it accordingly
+  UPLOAD_COURT_IMAGE: `${LOCATION_ENDPOINT}/upload-location-image`,
 };
 
 export default API_ENDPOINTS;
