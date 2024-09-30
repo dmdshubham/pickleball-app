@@ -15,4 +15,5 @@ export interface LocationListItemProps {
 }
 export interface closeButtonProps {
   handleClose: () => void;
+  onLocationPress: (item: ItemProps) => void;
 }
