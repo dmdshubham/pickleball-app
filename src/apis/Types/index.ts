@@ -16,3 +16,7 @@ export interface ChangePasswordParams {
   password: string;
   oldPassword: string;
 }
+
+export interface UpdateCourtImageEndpointParams {
+  file: string;
+}

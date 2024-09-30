@@ -155,6 +155,14 @@ export const SinglesNewsDummyList = [
     address: 'Loews Hotels Coronado Bay Resort',
     players: '3/4 players',
   },
+  {
+    type: GameType.singles,
+    levelRange: '2.0-3.0',
+    date: 'Sat, 13 April',
+    time: '9:00am - 10:00am',
+    address: 'Loews Hotels Coronado Bay Resort',
+    players: '3/4 players',
+  },
 ];
 
 export const SelectCourtsList = [
@@ -490,7 +498,7 @@ export const CourtInfo = {
       ID: 4,
       location_id: 2,
       court_id: 0,
-      day: 'tuesday',
+      day: 'monday',
       start_time: '12:00:00',
       end_time: '20:30:00',
       description: 'Some tournaments',

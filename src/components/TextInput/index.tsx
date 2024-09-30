@@ -1,5 +1,5 @@
 import React, { ReactNode, forwardRef } from 'react';
-import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity } from 'react-native';
+import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity, ViewStyle } from 'react-native';
 import { Alignment, Color, Dimension, FlexDirection, FontSizes, Fonts, Height, IconSize, Position, Spacing } from '../../constants/common';
 import Icon from '../Icon';
 import globalStyles from '../../styles/globalStyles';
@@ -19,6 +19,8 @@ interface InputProps extends TextInputProps {
   subLabel?: string;
   belowLink?: boolean;
   rightImageComponent?: ReactNode;
+  inputStyle?: TextInputProps['style'];
+  containerStyle?:ViewStyle
 }
 
 const Input = forwardRef<TextInput, InputProps>(({
@@ -35,16 +37,18 @@ const Input = forwardRef<TextInput, InputProps>(({
   subLabel,
   belowLink = false,
   rightImageComponent,
+  inputStyle,
+  containerStyle,
   ...props
 }, ref) => {
   return (
     <View style={belowLink ? styles.withLinkContainer : styles.container}>
       {label && <Text style={styles.label}>{label}</Text>}
       {subLabel && <Text style={[globalStyles.secondaryText, { marginBottom: Spacing.small3 }]}>{subLabel}</Text>}
-      <View style={styles.subContainer}>
+      <View style={[styles.subContainer, containerStyle]}>
         <TextInput
           ref={ref}
-          style={styles.input}
+          style={[styles.input, inputStyle]}
           onChangeText={onChangeText}
           onEndEditing={onEndEditing}
           value={value}

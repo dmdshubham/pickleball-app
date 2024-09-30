@@ -15,6 +15,8 @@ import { CreateGameData, CreateGameTypeData } from '../../../data/createGameData
 import { goBack, navigate } from '@utils/navUtils';
 import { NewGame } from '@enums/ENUM';
 import { NEW_GAME_COURT } from '@constants/screens';
+import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
+import Input from '@components/TextInput';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
@@ -29,6 +31,7 @@ const CreateNewGame = ({ route }) => {
     const [createGameData, setCreateGameData] = useState(CreateGameData);
     const [selectedUnlimited, setSelectedUnlimited] = useState(false);
     const [numberOfPlayers, setNumberOfPlayers] = useState("");
+    const [description, setDescription] = useState("");
 
     const onChangeToggle = (isEnabled: boolean) => {
 
@@ -116,23 +119,8 @@ const CreateNewGame = ({ route }) => {
                         />
                     </View>
 
-                    <Text
-                        content={Labels.gameScreen.filterSkillLevel}
-                        style={styles.sectionBlockTitleText}
-                    />
-                    <Text
-                        content={Labels.gameScreen.filterSkillDesc}
-                        style={[styles.smallText]}
-                    />
+                    <SkillRatingsFilter />
 
-                    <View style={styles.levelContainer}>
-                        <View style={styles.toggleContainer}>
-                            <Text content={Labels.gameScreen.customLevelFilter} />
-                            <ToggleSwitch onChangeToggle={onChangeToggle} />
-                        </View>
-                    </View>
-
-                    <SkillRatingsList />
                     <View style={styles.toggleContainer}>
                         <Text style={styles.normalText} content={Labels.gameScreen.requireDuprAccount} />
                         <ToggleSwitch onChangeToggle={onChangeToggle} />
@@ -141,9 +129,16 @@ const CreateNewGame = ({ route }) => {
                         <Text style={styles.normalText} content={Labels.gameScreen.allPlayersDuprGame} />
                         <ToggleSwitch onChangeToggle={onChangeToggle} />
                     </View>
-                    <Text style={styles.normalText} content={Labels.gameScreen.description} />
-                    <Text style={[styles.smallLightText]} content={Labels.gameScreen.descriptionText} />
-                    <View style={styles.bottomBorder} />
+                    <View style={styles.sectionBlockWrapper}>
+                        <Input
+                            value={description}
+                            onChangeText={value => setDescription(value)}
+                            placeholder={Labels.gameScreen.descriptionText}
+                            label={Labels.gameScreen.description}
+                            style={styles.input}
+                            multiline={true}
+                        />
+                    </View>
                 </ScrollView>
                 <View style={styles.footerBg}>
                     <OnboardingFooter

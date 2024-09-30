@@ -17,7 +17,7 @@ import {
   PlusWhite,
 } from '../../assets/images';
 import { styles } from './styles';
-import { BOTTOM_TAB } from '@constants/screens';
+import { BOTTOM_TAB, CREATE_NEW_GAME } from '@constants/screens';
 import { navigate, replace } from '@utils/navUtils';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
@@ -30,7 +30,7 @@ const FinalSuccess = () => {
   };
 
   const handleNewGame = () => {
-    // functionality will be apply in other PR
+    navigate(CREATE_NEW_GAME)
   };
 
   const handleExploreApp = () => {

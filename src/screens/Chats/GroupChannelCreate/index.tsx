@@ -1,28 +1,23 @@
 import { GROUP_CHANNEL } from '@constants/screens';
-import { useNavigation } from '@react-navigation/native';
-import {
-  createGroupChannelCreateFragment,
-} from '@sendbird/uikit-react-native';
+import { createGroupChannelCreateFragment } from '@sendbird/uikit-react-native';
+import { goBack, replace } from '@utils/navUtils';
 
 const GroupChannelCreateFragment = createGroupChannelCreateFragment();
 
 //TODO: Need to customise this screen
 
 const GroupChannelCreate = () => {
-  const navigation = useNavigation<any>();
-
   return (
     <GroupChannelCreateFragment
-      onCreateChannel={async (channel) => {
+      onCreateChannel={async channel => {
         // Navigate to GroupChannel function.
-        navigation.replace(GROUP_CHANNEL, { channelUrl: channel.url });
+        replace(GROUP_CHANNEL, { channelUrl: channel.url });
       }}
       onPressHeaderLeft={() => {
-        navigation.goBack();
+        goBack();
       }}
     />
   );
 };
 
-export default GroupChannelCreate
-
+export default GroupChannelCreate;

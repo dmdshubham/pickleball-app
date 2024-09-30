@@ -421,7 +421,8 @@ export enum SliceNames {
   calendarGame = 'calendarGame',
   amenities = 'amenities',
   netlines = 'netlines',
-  bottomTab = 'bottomTab'
+  bottomTab = 'bottomTab',
+  courtImage = 'courtImage',
 }
 
 export enum GameType {
@@ -466,7 +467,7 @@ export const SkillLevelRange = [
 
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
 
-export const MapRadius = 10000;
+export const MapRadius = 20;
 
 export const GenderList = ['Male', 'Female', 'Other'];
 export const distanse = [

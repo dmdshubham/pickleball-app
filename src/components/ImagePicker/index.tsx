@@ -11,6 +11,8 @@ import TextWrapper from '../TextWrapper';
 import { styles } from './styles';
 import { ImagePickerProps } from './Types/Types';
 import { isiOS } from '@constants/platform';
+import { ADD_NEW_COURT } from '@constants/screens';
+import { useSelector } from 'react-redux';
 
 const HeightWidth = {
   profilePic: 216,
@@ -23,8 +25,12 @@ const ImagePickerModal = ({
   profilePic,
   setModalVisible,
   setModalVisibleImgSaved,
-  hitUpdateProfileImageApi
+  hitUpdateProfileImageApi,
+  type,
 }: ImagePickerProps) => {
+  const { courtPicData } = useSelector(
+    state => state?.reducer?.courtImage,
+  );
   const setImagePath = (image: ImageOrVideo) => {
     image?.path && setProfilePic(image.path);
     setModalVisible(false);
@@ -54,24 +60,27 @@ const ImagePickerModal = ({
     });
   };
 
+  /** this function renders labels on imagepicker popups based on screen type 
+   * i.e. if Add a new court or Onboarding profile pic upload 
+   * since we are using this common component on the both screens
+  * */
+  const renderImagePickerLabels = (type: string) => {
+    return type !== ADD_NEW_COURT
+      ? profilePic
+        ? Labels.onboarding.Change_Profile_Image
+        : Labels.onboarding.Add_Profile_Image
+      : courtPicData && courtPicData.length > 1
+        ? Labels.addCourt.Update_Court
+        : Labels.addCourt.Add_Court;
+  };
+
   return (
-    <Modal 
-      transparent={true} 
-      animationType="slide" 
-      visible={modalVisible}
-    >
+    <Modal transparent={true} animationType="slide" visible={modalVisible}>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.uploadImages}>
             <View style={styles.width70}>
-              <Text
-                style={globalStyles.primaryText}
-                content={
-                  profilePic
-                    ? Labels.onboarding.Change_Profile_Image
-                    : Labels.onboarding.Add_Profile_Image
-                }
-              />
+              <Text style={globalStyles.primaryText} content={renderImagePickerLabels(type)} />
             </View>
             <TouchableOpacity onPress={handleClose}>
               <CrossIcon style={styles.paddingLeft50} />

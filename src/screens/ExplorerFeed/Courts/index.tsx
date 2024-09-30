@@ -1,16 +1,10 @@
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, RefreshControl, ScrollView } from 'react-native';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Labels } from '../../../constants/labels';
 import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
-import {
-  Color,
-  FontSizes,
-  Fonts,
-  MapRadius,
-  Spacing,
-} from '../../../constants/common';
+import { Color, FontSizes, Fonts, MapRadius, Spacing } from '../../../constants/common';
 import { styles } from './styles';
 import Filters from '@components/Filters';
 import { filterCourtsData } from './filterCourtsData';
@@ -32,36 +26,27 @@ import SignUpModal from '@components/SignUpModal';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { RootState } from '@redux/store';
 
-const Courts = ({searchText}: CourtsProps) => {
+const Courts = ({ searchText }: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
-
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const handleClose = () => setIsVisibleGamesNear(false);
-
   const isGuestLogin = isGuestUser();
-
-  const {
-    favCourtData,
-    getFavCourt,
-  } = useFavCourtLocation();
-
+  const { favCourtData, getFavCourt } = useFavCourtLocation();
   const [favCourtIds, setFavCourtIds] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
-
   const dispatch = useDispatch();
 
   useEffect(() => {
-    !isGuestLogin && getFavCourt();
+    if (!isGuestLogin) {
+      getFavCourt();
+    }
   }, []);
 
   const { courtsData, loading, error } = useFetchCourts(MapRadius);
-
-  const { userData } = useSelector(
-    (state: RootState) => state.reducer?.getUserDetails,
-  );
-
+  const { userData } = useSelector((state: RootState) => state.reducer?.getUserDetails);
   useFetchLocation({ setLocation });
 
   const handleToggleFavourite = (id: string) => {
@@ -84,8 +69,8 @@ const Courts = ({searchText}: CourtsProps) => {
   }, [courtsData, dispatch]);
 
   useEffect(() => {
-    const courtsFilteredData = courtsData.filter(
-      court => court?.court_name?.toLowerCase().includes(searchText.toLowerCase())
+    const courtsFilteredData = courtsData.filter(court =>
+      court?.court_name?.toLowerCase().includes(searchText.toLowerCase())
     );
     setFilteredData(courtsFilteredData);
   }, [searchText, courtsData]);
@@ -106,65 +91,79 @@ const Courts = ({searchText}: CourtsProps) => {
     dispatch(unAuthUser());
   }, []);
 
+  const onRefresh = async () => {
+    setIsRefreshing(true);
+    //await getFavCourt(); //TODO: will check this API not working on pull to refresh
+    setIsRefreshing(false);
+  };
+
   return (
     <View style={styles.container}>
-      <ActivityIndicatorComponent
-        size="large"
-        color={Color.white}
-        visible={loading}
+      <ActivityIndicatorComponent 
+        size="large" 
+        color={Color.white} 
+        visible={loading} 
       />
-      <View style={styles.hrFlex}>
-        <Text
-          content={`${courtsData.length} ${Labels.exploreScreen.CourtsNearBy}`}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontLarge2}
-          style={[globalStyles.header2, styles.flexGrow]}
-        />
-        <TouchableOpacity onPress={() => setIsVisibleGamesNear(true)}>
-          <FilterImg />
-        </TouchableOpacity>
-      </View>
-      <View
-        style={styles.subContainer}>
-        {filteredData.length === 0 && <NoCourtData addCourtPress={() => addCourtPress()}/>}
-        {isListView ? (
-          <View
-            style={styles.listView}>
-            <CourtsList
-              filteredData={filteredData}
-              handleToggleFavourite={handleToggleFavourite}
-              favCourtIds={favCourtIds}
-              onPressCall={true}
+      {!loading && (
+        <>
+          <View style={styles.hrFlex}>
+            <Text
+              content={`${courtsData.length} ${Labels.exploreScreen.CourtsNearBy}`}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontLarge2}
+              style={[globalStyles.header2, styles.flexGrow]}
             />
+            <TouchableOpacity onPress={() => setIsVisibleGamesNear(true)}>
+              <FilterImg />
+            </TouchableOpacity>
           </View>
-        ) : (
-          <View style={styles.mapView}>
-            <CustomMap
-              location={location}
-              radius={MapRadius}
-              courts={filteredData}
-              showBottomSheet={true}
-              favCourtIds={favCourtIds}
+          <View style={styles.subContainer}>
+            {filteredData.length === 0 && <NoCourtData addCourtPress={() => addCourtPress()} />}
+            <ScrollView
+              refreshControl={
+                <RefreshControl
+                  refreshing={isRefreshing} 
+                  onRefresh={onRefresh} 
+                  tintColor={Color.white} 
+                  colors={[Color.white]} 
+                />
+              }
+            >
+              {isListView ? (
+                <View style={styles.listView}>
+                  <CourtsList
+                    filteredData={filteredData}
+                    handleToggleFavourite={handleToggleFavourite}
+                    favCourtIds={favCourtIds}
+                    onPressCall={true}
+                  />
+                </View>
+              ) : (
+                <View style={styles.mapView}>
+                  <CustomMap
+                    location={location}
+                    radius={MapRadius}
+                    courts={filteredData}
+                    showBottomSheet={true}
+                    favCourtIds={favCourtIds}
+                  />
+                </View>
+              )}
+            </ScrollView>
+          </View>
+          {filteredData.length > 0 ? (
+            <ToggleButton
+              isListView={isListView}
+              toggleView={toggleView}
+              bottomPosition={Spacing.large2}
             />
-          </View>
-        )}
-      </View>
-      {filteredData.length > 0 ? (
-        <ToggleButton
-          isListView={isListView}
-          toggleView={toggleView}
-          bottomPosition={Spacing.large2}
-        />
-      ) : null}
-      {isVisibleGamesNear ? (
-        <Filters filterData={filterCourtsData} handleClose={handleClose} />
-      ) : null}
-      {showSignUpModal ? (
-        <SignUpModal
-          handleClose={() => setShowSignUpModal(false)}
-          handleSignUp={_handleSignUp}
-        />
-      ) : null}
+          ) : null}
+          {isVisibleGamesNear ? <Filters filterData={filterCourtsData} handleClose={handleClose} /> : null}
+          {showSignUpModal ? (
+            <SignUpModal handleClose={() => setShowSignUpModal(false)} handleSignUp={_handleSignUp} />
+          ) : null}
+        </>
+      )}
     </View>
   );
 };

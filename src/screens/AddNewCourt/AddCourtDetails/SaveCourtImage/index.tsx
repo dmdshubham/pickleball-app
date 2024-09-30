@@ -7,8 +7,7 @@ import { styles } from './styles';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { SaveCourtImageProps } from './Types/Types';
 
-const SaveCourtImageModal = ({ modalVisibleImgSaved, profilePic, setModalVisibleImgSaved, setIsSaveClicked }: SaveCourtImageProps) => {
-
+const SaveCourtImageModal = ({ modalVisibleImgSaved, courtPic, setModalVisibleImgSaved, setIsSaveClicked }: SaveCourtImageProps) => {
   return (
     <Modal
       transparent={true}
@@ -20,8 +19,8 @@ const SaveCourtImageModal = ({ modalVisibleImgSaved, profilePic, setModalVisible
           <View style={styles.uploadImages}>
             <Text style={[globalStyles.primaryText, styles.headingTxt]} content={Labels.addCourt.New_Court_Pic} />
           </View>
-          {profilePic ?
-            <Image style={styles.imageStyle} resizeMode='contain' source={{ uri: profilePic }} /> :
+          {courtPic ?
+            <Image style={styles.imageStyle} resizeMode='center' source={{ uri: courtPic }} /> :
             null}
           <OnboardingFooter
             backTitle={Buttons.CANCEL}
