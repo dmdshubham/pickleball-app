@@ -1,6 +1,6 @@
 import { GROUP_CHANNEL } from '@constants/screens';
-import { useNavigation } from '@react-navigation/native';
 import { createGroupChannelListFragment } from '@sendbird/uikit-react-native';
+import { navigate } from '@utils/navUtils';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -9,7 +9,6 @@ const GroupChannelListFragment = createGroupChannelListFragment({
 //TODO: Need to customise this screen
 
 const GroupChannelList = () => {
-  const navigation = useNavigation<any>();
   return (
     <GroupChannelListFragment
       onPressCreateChannel={() => {
@@ -17,7 +16,7 @@ const GroupChannelList = () => {
       }}
       onPressChannel={channel => {
         // Navigate to GroupChannel function.
-        navigation.navigate(GROUP_CHANNEL, { channelUrl: channel.url });
+        navigate(GROUP_CHANNEL, { channelUrl: channel.url });
       }}
       channelListQueryParams={{
         includeEmpty: true,
