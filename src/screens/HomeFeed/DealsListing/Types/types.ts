@@ -12,8 +12,10 @@ export interface PurchaseCardPros {
     description: string,
     purchaseAmount?: string,
     image: string
-  }
+  },
+  onCardPress: () => void
 }
 export interface ListItemProps {
   item: ItemProps;
+  onCardPress: () => void
 }
