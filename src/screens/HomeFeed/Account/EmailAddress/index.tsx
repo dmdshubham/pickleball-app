@@ -31,7 +31,7 @@ const ChangeEmail = ({ title, handleBack, userEmail }: ChangeEmailProps) => {
     <View style={styles.container}>
       <SafeAreaView>
         <View>
-          <Header title={Labels.myAccount.changePassword} goBack={handleBack} />
+          <Header title={Labels.myAccount.emailAddress} goBack={handleBack} />
           <ActivityIndicatorComponent
             size="large"
             color={Color.white}

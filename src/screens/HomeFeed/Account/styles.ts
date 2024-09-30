@@ -1,7 +1,10 @@
 import {
   Alignment,
   Color,
+  Dimension,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Percentages,
   Position,
   Spacing,
@@ -31,5 +34,17 @@ export const styles = StyleSheet.create({
   subView: {
     flexGrow: Spacing.xSmall1,
     padding: Spacing.large3,
+  },
+  passwordInput: {
+    width: Percentages.percent90,
+    flex: 0,
+    borderBottomWidth: 0,
+    fontSize: FontSizes.fontMedium5,
+    fontFamily: Fonts.workSansMedium,
+  },
+  inputContainer: {
+    borderBottomWidth: Dimension.xxxxSmall2,
+    borderBottomColor: Color.dimGray,
+    marginTop: Spacing.small3,
   },
 });
