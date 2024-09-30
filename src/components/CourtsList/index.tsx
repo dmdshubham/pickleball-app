@@ -20,6 +20,7 @@ const CourtsList = ({
     <FlatList
       data={filteredData}
       keyExtractor={item => item.court_id.toString()}
+      scrollEnabled={false}
       renderItem={({ item }) => (
         <TouchableOpacity
           onPress={onPressCall ? () => navigate(COURT_INFO, { courtId: item.court_id }) : null}
