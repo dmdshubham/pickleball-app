@@ -12,6 +12,7 @@ import { styles } from './styles';
 import { ImagePickerProps } from './Types/Types';
 import { isiOS } from '@constants/platform';
 import { ADD_NEW_COURT } from '@constants/screens';
+import { useSelector } from 'react-redux';
 
 const HeightWidth = {
   profilePic: 216,
@@ -27,6 +28,9 @@ const ImagePickerModal = ({
   hitUpdateProfileImageApi,
   type,
 }: ImagePickerProps) => {
+  const { courtPicData } = useSelector(
+    state => state?.reducer?.courtImage,
+  );
   const setImagePath = (image: ImageOrVideo) => {
     image?.path && setProfilePic(image.path);
     setModalVisible(false);
@@ -56,12 +60,16 @@ const ImagePickerModal = ({
     });
   };
 
+  /** this function renders labels on imagepicker popups based on screen type 
+   * i.e. if Add a new court or Onboarding profile pic upload 
+   * since we are using this common component on the both screens
+  * */
   const renderImagePickerLabels = (type: string) => {
     return type !== ADD_NEW_COURT
       ? profilePic
         ? Labels.onboarding.Change_Profile_Image
         : Labels.onboarding.Add_Profile_Image
-      : profilePic.length > 1
+      : courtPicData.length > 1
         ? Labels.addCourt.Update_Court
         : Labels.addCourt.Add_Court;
   };
