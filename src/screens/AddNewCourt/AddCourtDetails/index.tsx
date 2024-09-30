@@ -85,7 +85,7 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const handleAmenitySelection = (id, isSelected) => {
     if (isSelected) {
       setSelectedAmenities(prev => [...prev, id]);
-      updateCourtDetails({ amenities: selectedAmenities });
+      updateCourtDetails({ amenity_ids: selectedAmenities });
     } else {
       setSelectedAmenities(prev =>
         prev.filter(selectedId => selectedId !== id),

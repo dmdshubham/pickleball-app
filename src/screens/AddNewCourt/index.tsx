@@ -1,57 +1,95 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { View } from 'react-native';
+import { useSelector } from 'react-redux';
+
 import { styles } from './styles';
 import { Buttons, Labels } from '@constants/labels';
+import { ADD_COURT_SUCCESS } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import AddCourtAddress from './AddCourtAddress';
 import AddCourtDetails from './AddCourtDetails';
 import StepHeader from '@components/StepHeader';
 import globalStyles from '@styles/globalStyles';
-import { View } from 'react-native';
-import { ADD_COURT_SUCCESS } from '@constants/screens';
+
 import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlines } from '@redux/hooks/useNetlines';
 import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
+import { CourtDetails } from './AddCourtDetails/Types';
 
-const AddNewCourt = () => {
-  const navigation = useNavigation<NavigationProp>();
+const AddNewCourt: React.FC = () => {
+  const navigation = useNavigation<NavigationProp<any>>();
   const [showMap, setShowMap] = useState(true);
-  const [autoSuggestLocation, setAutoSuggestLocation] = useState(null);
+  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(null);
+
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesData } = useNetlines();
-  const [courtDetails, setCourtDetails] = useState({
+  const { loading, sendCourtDetails } = useAddCourtDetails();
+
+  const userData = useSelector((state: any) => state.reducer.getUserDetails.userData);
+
+  const [courtDetails, setCourtDetails] = useState<CourtDetails>({
     courtName: '',
     locationName: '',
     selectedNumber: 0,
     tabTitle: '',
-    amenities: [],
+    availabilities: [
+      { day: '', start_time: '', end_time: '', description: '', play_type: '' }
+    ],
+    amenity_ids: [],
+    netline_ids: [],
+    surface_feature_ids: [],
+    number_of_outdoor_courts: 0,
+    number_of_indoor_courts: 0,
+    longitude: 0,
+    latitude: 0,
+    description: '',
+    location_owner: '',
+    type: '',
+    website: '',
+    phone: '',
+    country: '',
+    zipcode: '',
+    state: '',
+    city: '',
+    street_address: '',
+    full_address: '',
+    court_name: '',
+    photos_videos: [{ photo_link: '', video_link: '', isPhotoUploaded: false, isVideoUploaded: false }]
   });
 
-  const { loading, sendCourtDetails } = useAddCourtDetails();
-
-  const handleNext = () => {
+  const handleNext = useCallback(async () => {
     if (showMap) {
       setShowMap(false);
     } else {
+      await sendCourtDetails(courtDetails);
       navigation.navigate(ADD_COURT_SUCCESS);
     }
-  };
+  }, [courtDetails, navigation, sendCourtDetails, showMap]);
 
-  const handleBackPress = () => {
+  const handleBackPress = useCallback(() => {
     navigation.goBack();
-  };
+  }, [navigation]);
 
   useEffect(() => {
     getAmenitiesData();
     getNetlinesData();
+  }, [getAmenitiesData, getNetlinesData]);
+
+  const handleAutoSuggestLocation = useCallback((details: any) => {
+    setAutoSuggestLocation(details);
   }, []);
 
-  const handleAutoSuggestLocation = details => setAutoSuggestLocation(details);
-
-  const handleCourtDetailsChange = (newDetails) => {
-    setCourtDetails(prev => ({ ...prev, ...newDetails }));
-    sendCourtDetails(newDetails); // TODO: BE API is still not proper will integrate once everything gets ready
-  };
+  const handleCourtDetailsChange = useCallback((newDetails: Partial<CourtDetails>) => {
+    setCourtDetails(prevDetails => ({
+      ...prevDetails,
+      ...newDetails,
+      longitude: autoSuggestLocation?.geometry?.location?.lng || 0,
+      latitude: autoSuggestLocation?.geometry?.location?.lat || 0,
+      location_owner: userData?.first_name || '',
+      full_address: autoSuggestLocation?.formatted_address || '',
+    }));
+  }, [autoSuggestLocation, userData]);
 
   return (
     <View style={styles.container}>
@@ -66,14 +104,16 @@ const AddNewCourt = () => {
           styles={globalStyles.width80}
         />
       </View>
+
       {showMap ? (
         <AddCourtAddress onSelectLocation={handleAutoSuggestLocation} />
       ) : (
-        <AddCourtDetails 
+        <AddCourtDetails
           autoSuggestLocation={autoSuggestLocation}
           onDetailsChange={handleCourtDetailsChange}
         />
       )}
+
       <OnboardingFooter
         backTitle={Buttons.CANCEL}
         nextTitle={Buttons.NEXT}
