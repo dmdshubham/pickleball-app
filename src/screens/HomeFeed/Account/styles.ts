@@ -37,8 +37,8 @@ export const styles = StyleSheet.create({
   },
   passwordInput: {
     width: Percentages.percent90,
-    flex: 0,
-    borderBottomWidth: 0,
+    flex: Spacing.xxSmall,
+    borderBottomWidth: Spacing.xxSmall,
     fontSize: FontSizes.fontMedium5,
     fontFamily: Fonts.workSansMedium,
   },
