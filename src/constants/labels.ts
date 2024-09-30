@@ -442,6 +442,8 @@ export const Labels = {
     New_Court_Pic: 'Your new court picture',
     Public: 'Public',
     Private: 'Private',
+    Update_Court: 'Update court image',
+    Add_Court: 'Add court image'
   },
   exploreCourtScreen: {
     Filters: 'Filters',

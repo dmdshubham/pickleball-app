@@ -11,6 +11,7 @@ import { View } from 'react-native';
 import { ADD_COURT_SUCCESS } from '@constants/screens';
 import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlines } from '@redux/hooks/useNetlines';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const AddNewCourt = () => {
   const navigation = useNavigation<NavigationProp>();
@@ -39,30 +40,32 @@ const AddNewCourt = () => {
   const handleAutoSuggestLocation = details => setAutoSuggestLocation(details);
 
   return (
-    <View style={styles.container}>
-      <View style={styles.subContainer}>
-        <StepHeader
-          heading={Labels.addCourt.Add_New_Court}
-          subHeading={
-            showMap
-              ? Labels.addCourt.Default_View_Subheading
-              : Labels.addCourt.Fill_Court_Details
-          }
-          styles={globalStyles.width80}
+    <CommonSafeAreaView>
+      <View style={styles.container}>
+        <View style={styles.subContainer}>
+          <StepHeader
+            heading={Labels.addCourt.Add_New_Court}
+            subHeading={
+              showMap
+                ? Labels.addCourt.Default_View_Subheading
+                : Labels.addCourt.Fill_Court_Details
+            }
+            styles={globalStyles.width80}
+          />
+        </View>
+        {showMap ? (
+          <AddCourtAddress onSelectLocation={handleAutoSuggestLocation} />
+        ) : (
+          <AddCourtDetails autoSuggestLocation={autoSuggestLocation} />
+        )}
+        <OnboardingFooter
+          backTitle={Buttons.CANCEL}
+          nextTitle={Buttons.NEXT}
+          onBackPress={handleBackPress}
+          onNextPress={handleNext}
         />
       </View>
-      {showMap ? (
-        <AddCourtAddress onSelectLocation={handleAutoSuggestLocation} />
-      ) : (
-        <AddCourtDetails autoSuggestLocation={autoSuggestLocation} />
-      )}
-      <OnboardingFooter
-        backTitle={Buttons.CANCEL}
-        nextTitle={Buttons.NEXT}
-        onBackPress={handleBackPress}
-        onNextPress={handleNext}
-      />
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

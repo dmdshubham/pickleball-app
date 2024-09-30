@@ -421,7 +421,8 @@ export enum SliceNames {
   calendarGame = 'calendarGame',
   amenities = 'amenities',
   netlines = 'netlines',
-  bottomTab = 'bottomTab'
+  bottomTab = 'bottomTab',
+  courtImage = 'courtImage',
 }
 
 export enum GameType {
