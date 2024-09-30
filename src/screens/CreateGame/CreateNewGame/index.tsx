@@ -15,6 +15,7 @@ import { CreateGameData, CreateGameTypeData } from '../../../data/createGameData
 import { goBack, navigate } from '@utils/navUtils';
 import { NewGame } from '@enums/ENUM';
 import { NEW_GAME_COURT } from '@constants/screens';
+import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
@@ -116,21 +117,7 @@ const CreateNewGame = ({ route }) => {
                         />
                     </View>
 
-                    <Text
-                        content={Labels.gameScreen.filterSkillLevel}
-                        style={styles.sectionBlockTitleText}
-                    />
-                    <Text
-                        content={Labels.gameScreen.filterSkillDesc}
-                        style={[styles.smallText]}
-                    />
-
-                    <View style={styles.levelContainer}>
-                        <View style={styles.toggleContainer}>
-                            <Text content={Labels.gameScreen.customLevelFilter} />
-                            <ToggleSwitch onChangeToggle={onChangeToggle} />
-                        </View>
-                    </View>
+                    <SkillRatingsFilter />
 
                     <SkillRatingsList />
                     <View style={styles.toggleContainer}>
