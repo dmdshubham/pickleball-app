@@ -20,13 +20,6 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
   },
-  courtNameInput: {
-    borderBottomColor: Color.dimGray,
-    borderBottomWidth: BorderWidth.small1,
-    paddingVertical: Spacing.medium1,
-    fontSize: FontSizes.fontLarge2,
-    marginBottom: Spacing.large3,
-  },
   numberContainer: {
     height: ITEM_HEIGHT * 3, // Visible items
     overflow: 'hidden',
