@@ -46,7 +46,7 @@ const SkillRatingsFilter = () => {
     
   )
   return (
-    <View>
+    <View style={styles.skillContainer}>
       <Text 
         content={Labels.gameScreen.filterSkillLevel}
         fontSize={FontSizes.fontMedium1}

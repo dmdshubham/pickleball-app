@@ -56,9 +56,9 @@ const TopBar = ({
             <RightAngleIcon />
           </TouchableOpacity>
         </View>
-        <TouchableOpacity style={styles.bellIconView} onPress={bellIconPress}>
+        {/* <TouchableOpacity style={styles.bellIconView} onPress={bellIconPress}>
           <BellIcon />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
         <TouchableOpacity
           onPress={() => navigateToMyAccount()}
           style={styles.userImgView}>
