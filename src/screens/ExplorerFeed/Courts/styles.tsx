@@ -21,6 +21,7 @@ export const styles = StyleSheet.create({
   listView: {
     paddingHorizontal: Spacing.large3,
     paddingBottom: Dimension.xxSmall1,
+    flex: 1
   },
   mapView: { 
     height: windowHeight 
