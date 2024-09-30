@@ -54,6 +54,7 @@ export const styles = StyleSheet.create({
   },
   mapContainer: {
     marginTop: Dimension.xxxxLarge2,
+    flex: Dimension.xxxxSmall2
   },
 });
 

@@ -69,7 +69,7 @@ const ImagePickerModal = ({
       ? profilePic
         ? Labels.onboarding.Change_Profile_Image
         : Labels.onboarding.Add_Profile_Image
-      : courtPicData.length > 1
+      : courtPicData && courtPicData.length > 1
         ? Labels.addCourt.Update_Court
         : Labels.addCourt.Add_Court;
   };
