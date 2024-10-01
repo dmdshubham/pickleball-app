@@ -67,7 +67,7 @@ export const styles = StyleSheet.create({
     width: Percentages.hundred,
     height: Percentages.hundred,
     resizeMode: ResizeMode.cover,
-    borderRadius: BorderRadius.medium3,
+    borderRadius: BorderRadius.large50,
   },
   cardContainer: {
     flexDirection: FlexDirection.row,

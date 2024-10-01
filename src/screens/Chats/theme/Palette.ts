@@ -34,7 +34,7 @@ const Palette: UIKitPalette = {
   background300: '#BDBDBD',
   background400: '#393939',
   background500: '#2C2C2C', //header bg color, button disabled, 
-  background600: '#161616', //dark theme screen bg color
+  background600: '#15121E', //dark theme screen bg color
   background700: '#000000',
 
   overlay01: 'rgba(0,0,0,0.55)',
