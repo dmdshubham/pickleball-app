@@ -15,27 +15,36 @@ import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 import { CourtDetails } from './AddCourtDetails/Types';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Color } from '@constants/common';
 
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
   const [showMap, setShowMap] = useState(true);
-  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(null);
+  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
+    null,
+  );
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
   const { loading, sendCourtDetails } = useAddCourtDetails();
-  const userData = useSelector((state: any) => state.reducer.getUserDetails.userData);
+  const userData = useSelector(
+    (state: any) => state.reducer.getUserDetails.userData,
+  );
 
   const [courtDetails, setCourtDetails] = useState<CourtDetails>({
     courtName: '',
     locationName: '',
     selectedNumber: 0,
     tabTitle: '',
-    availabilities: [{ day: '', start_time: '', end_time: '', description: '', play_type: '' }],
+    availabilities: [
+      { day: '', start_time: '', end_time: '', description: '', play_type: '' },
+    ],
     amenity_ids: [],
     netline_ids: [],
     surface_feature_ids: [],
     number_of_outdoor_courts: 0,
     number_of_indoor_courts: 0,
+    total_courts: 0,
     longitude: 0,
     latitude: 0,
     description: '',
@@ -50,7 +59,14 @@ const AddNewCourt: React.FC = () => {
     street_address: '',
     full_address: '',
     court_name: '',
-    photos_videos: [{ photo_link: '', video_link: '', isPhotoUploaded: false, isVideoUploaded: false }],
+    photos_videos: [
+      {
+        photo_link: '',
+        video_link: '',
+        isPhotoUploaded: false,
+        isVideoUploaded: false,
+      },
+    ],
   });
 
   const handleCourtDetailsChange = useCallback(
@@ -64,7 +80,7 @@ const AddNewCourt: React.FC = () => {
         full_address: autoSuggestLocation?.formatted_address || '',
       }));
     },
-    [autoSuggestLocation, userData]
+    [autoSuggestLocation, userData],
   );
 
   const handleNext = useCallback(async () => {
@@ -91,29 +107,41 @@ const AddNewCourt: React.FC = () => {
 
   return (
     <CommonSafeAreaView>
-      <View style={styles.container}>
-        <View style={styles.subContainer}>
-          <StepHeader
-            heading={Labels.addCourt.Add_New_Court}
-            subHeading={showMap ? Labels.addCourt.Default_View_Subheading : Labels.addCourt.Fill_Court_Details}
-            styles={globalStyles.width80}
+      {loading ? (
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={loading}
+        />
+      ) : (
+        <View style={styles.container}>
+          <View style={styles.subContainer}>
+            <StepHeader
+              heading={Labels.addCourt.Add_New_Court}
+              subHeading={
+                showMap
+                  ? Labels.addCourt.Default_View_Subheading
+                  : Labels.addCourt.Fill_Court_Details
+              }
+              styles={globalStyles.width80}
+            />
+          </View>
+          {showMap ? (
+            <AddCourtAddress onSelectLocation={handleAutoSuggestLocation} />
+          ) : (
+            <AddCourtDetails
+              autoSuggestLocation={autoSuggestLocation}
+              onDetailsChange={handleCourtDetailsChange}
+            />
+          )}
+          <OnboardingFooter
+            backTitle={Buttons.CANCEL}
+            nextTitle={Buttons.NEXT}
+            onBackPress={handleBackPress}
+            onNextPress={handleNext}
           />
         </View>
-        {showMap ? (
-          <AddCourtAddress onSelectLocation={handleAutoSuggestLocation} />
-        ) : (
-          <AddCourtDetails
-            autoSuggestLocation={autoSuggestLocation}
-            onDetailsChange={handleCourtDetailsChange}
-          />
-        )}
-        <OnboardingFooter
-          backTitle={Buttons.CANCEL}
-          nextTitle={Buttons.NEXT}
-          onBackPress={handleBackPress}
-          onNextPress={handleNext}
-        />
-      </View>
+      )}
     </CommonSafeAreaView>
   );
 };
