@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
   dropdown: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
-    padding: Spacing.medium1,
+    paddingVertical: Spacing.medium1,
     backgroundColor: Color.black,
     borderBottomWidth: Thickness.small1,
     borderColor: Color.dimGray,
@@ -51,4 +51,5 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
   },
   editProfileStyle: { width: Percentages.hundred, marginTop: 0 },
+  editView: { position: Position.relative, top: Spacing.xxSmall },
 });
