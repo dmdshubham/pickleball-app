@@ -53,6 +53,8 @@ const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
               }
               toggleEye={toggleEyePassword}
               label={Labels.common.currentPassword}
+              inputStyle={styles.passwordInput}
+              containerStyle={styles.inputContainer}
             />
 
             <PasswordInput
@@ -67,6 +69,8 @@ const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
               }
               toggleEye={toggleEyeConfirmPass}
               label={Labels.common.newPassword}
+              inputStyle={styles.passwordInput}
+              containerStyle={styles.inputContainer}
             />
             <PasswordStrengthMeter password={newPassword} />
             <PasswordInput
@@ -81,6 +85,8 @@ const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
               }
               toggleEye={toggleEyeConfirmPass}
               label={Labels.common.confirmPassword}
+              inputStyle={styles.passwordInput}
+              containerStyle={styles.inputContainer}
             />
           </KeyboardAvoidView>
         </View>

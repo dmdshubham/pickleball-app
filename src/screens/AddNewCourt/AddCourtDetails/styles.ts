@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Color,
   Dimension,
   FlexDirection,
@@ -29,7 +30,7 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     marginHorizontal: Spacing.medium1,
   },
-  courtName: {
+  locationName: {
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
     marginVertical: Spacing.small4
@@ -47,5 +48,16 @@ export const styles = StyleSheet.create({
   tabContainer: {
     height: Dimension.medium4, 
     marginVertical: Spacing.large3
-  }
+  },
+  courtName: {
+    fontFamily: Fonts.sfProRegular,
+    fontSize: FontSizes.fontMedium1,
+  },
+  courtNameInput: {
+    borderBottomColor: Color.dimGray,
+    borderBottomWidth: BorderWidth.small1,
+    paddingVertical: Spacing.medium1,
+    fontSize: FontSizes.fontLarge2,
+    marginBottom: Spacing.large3,
+  },
 });

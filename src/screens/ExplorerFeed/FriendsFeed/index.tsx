@@ -96,9 +96,6 @@ const FriendsFeed = () => {
           style={ globalStyles.header2}
         />
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => setIsVisibleGamesFilter(true)}>
-          <FilterImg />
-        </TouchableOpacity>
       </View>
       <FlatList
         data={listData}

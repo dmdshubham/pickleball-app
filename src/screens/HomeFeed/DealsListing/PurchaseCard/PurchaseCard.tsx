@@ -1,12 +1,15 @@
-import { Image, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { PurchaseCardPros } from '../Types/types';
 import { getAssetsFullUrl } from '@utils/commonUtils';
 
-const PurchaseCard = ({ item }: PurchaseCardPros) => (
-  <View style={styles.purchaseCardMainView}>
+const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
+  <TouchableOpacity
+    onPress={onCardPress}
+    style={styles.purchaseCardMainView}
+  >
     <View style={styles.purchaseCardImgView} >
       <Image
         style={styles.dealImg}
@@ -35,7 +38,7 @@ const PurchaseCard = ({ item }: PurchaseCardPros) => (
         style={styles.purchaseAmount}
       />
     </View>
-  </View>
+  </TouchableOpacity>
 );
 
 export default PurchaseCard;

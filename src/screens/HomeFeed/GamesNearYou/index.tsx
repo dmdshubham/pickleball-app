@@ -11,12 +11,16 @@ import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
 import { closeButtonProps, LocationListItemProps } from './Types/types';
 
-const GamesNearYou = ({ handleClose }: closeButtonProps) => {
+const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
   const [listData, setListData] = useState(GamesNearList);
 
   const renderLocationCard = ({ item } : LocationListItemProps) => (
     <ListItem
       item={item} 
+      onCardPress={()=>{
+        handleClose()
+        onLocationPress(item)
+      }}
     />
   )
   return (

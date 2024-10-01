@@ -1,0 +1,25 @@
+import { postCourtDetails } from '@apis/Services/courtsApiService';
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { useState } from 'react';
+
+const useAddCourtDetails = () => {
+  const [data, setData] = useState<any>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const sendCourtDetails = async (data: any) => {
+    setLoading(true);
+    try {
+      const response = await postCourtDetails(data);
+      setData(response);
+    } catch (err) {
+      setError(API_ERROR_RESPONSE.POST_COURT_DETAILS_ERROR);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return { data, loading, error, sendCourtDetails };
+};
+
+export default useAddCourtDetails;
