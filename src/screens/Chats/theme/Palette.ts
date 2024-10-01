@@ -4,14 +4,14 @@ import type { UIKitPalette } from './types';
 // so accordingly will replace colors with it's const vals
 
 const Palette: UIKitPalette = {
-  primary100: '#D9F518', 
+  primary100: '#D9F518',
   primary200: '#C5DF16', //primary color getting used for icons, buttons, in dark theme
   primary300: '#9AAE11', //primary color getting used for icons, buttons, in light theme, button pressed
   primary400: '#77870D',
   primary500: '#5B670A',
 
-  primaryL100: '#572BD6', 
-  primaryL200: '#4F27C3', 
+  primaryL100: '#572BD6',
+  primaryL200: '#4F27C3',
   primaryL300: '#3E1F98',
   primaryL400: '#301876',
   primaryL500: '#25125A',
@@ -34,7 +34,7 @@ const Palette: UIKitPalette = {
   background300: '#BDBDBD',
   background400: '#393939',
   background500: '#2C2C2C', //header bg color, button disabled, 
-  background600: '#161616', //dark theme screen bg color
+  background600: '#15121E', //dark theme screen bg color
   background700: '#000000',
 
   overlay01: 'rgba(0,0,0,0.55)',
