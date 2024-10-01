@@ -178,3 +178,4 @@ export const PICKLEBALL_LOGO = require('./pickleballLogo.png');
 export const BG_SUCCESS_IMAGE = require('./bgSuccessImage.jpg');
 export const NEWS_DUMMY_IMG = require('./newsDummyImg.png');
 export const BG_SAVED_GAMES = require('./bgSavedGames.png');
+export const CHAT_USER_DEFAULT_PIC = require('./chatUserDefaultProfile.png')

@@ -10,7 +10,7 @@ import Header from '@components/Header';
 import { Color, Fonts, FontSizes, Opacity, Spacing } from '@constants/common';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
-import { CheckCircle } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, CheckCircle } from '@assets/images';
 import { GROUP_CHANNEL } from '@constants/screens';
 import { goBack, replace } from '@utils/navUtils';
 import { alertBox } from '@utils/commonUtils';
@@ -26,13 +26,13 @@ const GroupChannelCreateFragment =
 const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {
   const profilePic =
     user?.plainProfileUrl === ''
-      ? Links.DEFAULT_PROFILE_PIC
-      : user?.plainProfileUrl;
+      ? CHAT_USER_DEFAULT_PIC
+      : { uri: user?.plainProfileUrl };
   return (
     <TouchableOpacity activeOpacity={Opacity.opacity7} onPress={onToggle}>
       <View style={channelCreateStyles.chatUserBar}>
         <Image
-          source={{ uri: profilePic }}
+          source={profilePic}
           style={channelCreateStyles.userProfileImage}
         />
         <View style={channelCreateStyles.nameRowContainer}>
