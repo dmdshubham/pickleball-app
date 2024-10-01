@@ -25,9 +25,9 @@ export const getAmenitiesAPI = async() => {
   return response;
 };
 
-export const getCourtsNetlines = async() => {
+export const getCourtsNetlinesSurfaces = async() => {
   const response = await getData(
-    `${API_ENDPOINTS.GET_NETLINES}`,
+    `${API_ENDPOINTS.COURT_INFO}`,
   );
   return response;
 };

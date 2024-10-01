@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   TouchableOpacity,
   View,
@@ -34,6 +34,8 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const { netlines } = useSelector((state: RootState) => state?.reducer?.netlines);
   const [selectedAmenities, setSelectedAmenities] = useState([]);
   const [selectedNetlines, setSelectedNetlines] = useState([]);
+  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState([]);
+
   const [courtName, setCourtName] = useState('');
 
   const updateCourtDetails = updatedField => {
@@ -80,41 +82,56 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
-    updateCourtDetails({ tabTitle: itemName });
+    updateCourtDetails({ type: itemName });
   };
 
   const handleAmenitySelection = (id, isSelected) => {
-    if (isSelected) {
-      setSelectedAmenities(prev => [...prev, id]);
-      updateCourtDetails({ amenity_ids: selectedAmenities });
-    } else {
-      setSelectedAmenities(prev =>
-        prev.filter(selectedId => selectedId !== id),
-      );
+    setSelectedAmenities(prev => {
+      const updatedAmenities = isSelected ? [...prev, id] : prev.filter(selectedId => selectedId !== id);
+      updateCourtDetails({ amenity_ids: updatedAmenities });
+      return updatedAmenities;
+    });
+  };
+
+  const handleNetlinesAndSurfaceSelection = (id, isSelected, type) => {
+    if (type === Labels.addCourt.About_This_Court) {
+      setSelectedNetlines(prev => {
+        const updatedNetlines = isSelected ? [...prev, id] : prev.filter(selectedId => selectedId !== id);
+        updateCourtDetails({ netline_ids: updatedNetlines });
+        return updatedNetlines;
+      });
+    } else{
+      setSelectedSurfaceFeatures(prev => {
+        const updatedSurfaceFeatures = isSelected ? [...prev, id] : prev.filter(selectedId => selectedId !== id);
+        updateCourtDetails({ surface_feature_ids: updatedSurfaceFeatures });
+        return updatedSurfaceFeatures;
+      });
     }
   };
 
-  useEffect(() => {
-    // TODO: will use selected amenities while saving a new court details
-  }, [selectedAmenities]);
-
-  const renderCourtAmenities = (
+  const renderCourtFeatures = (
     title: string,
-    courtAmenitiesList: courtAmenitiesListProps,
+    features: courtAmenitiesListProps,
   ) => {
     return (
       <View style={styles.courtAmenitiesView}>
-        <Text content={title} style={styles.locationName} />
+        {title && <Text content={title} style={styles.locationName} />}
         <FlatList
-          data={courtAmenitiesList}
-          extraData={courtAmenitiesList}
+          data={features}
+          extraData={features}
           scrollEnabled={false}
           keyExtractor={(item, index) => index.toString()}
           renderItem={({ item }: ListItemProps) => (
             <ListItem
               item={item}
               title={title}
-              onSelectionChange={handleAmenitySelection}
+              onSelectionChange={(id, isSelected) => {
+                if (title === Labels.addCourt.Amenities) {
+                  handleAmenitySelection(id, isSelected);
+                } else {
+                  handleNetlinesAndSurfaceSelection(id, isSelected, title);
+                }
+              }}
             />
           )}
         />
@@ -152,8 +169,9 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
             updateCourtDetails({ selectedNumber: value });
           }}
         />
-        {renderCourtAmenities(Labels.addCourt.About_This_Court, netlines?.data)}
-        {renderCourtAmenities(Labels.addCourt.Amenities, amenities?.data)}
+        {renderCourtFeatures(Labels.addCourt.About_This_Court, netlines?.data?.netlines)}
+        {renderCourtFeatures('', netlines?.data?.surface_features)}
+        {renderCourtFeatures(Labels.addCourt.Amenities, amenities?.data)}
       </ScrollView>
     </View>
   );

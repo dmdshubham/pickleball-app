@@ -2,7 +2,6 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { View } from 'react-native';
 import { useSelector } from 'react-redux';
-
 import { styles } from './styles';
 import { Buttons, Labels } from '@constants/labels';
 import { ADD_COURT_SUCCESS } from '@constants/screens';
@@ -12,7 +11,7 @@ import AddCourtDetails from './AddCourtDetails';
 import StepHeader from '@components/StepHeader';
 import globalStyles from '@styles/globalStyles';
 import { useAmenities } from '@redux/hooks/useAmenities';
-import { useNetlines } from '@redux/hooks/useNetlines';
+import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 import { CourtDetails } from './AddCourtDetails/Types';
@@ -20,26 +19,18 @@ import { CourtDetails } from './AddCourtDetails/Types';
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
   const [showMap, setShowMap] = useState(true);
-  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
-    null,
-  );
-
+  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(null);
   const { getAmenitiesData } = useAmenities();
-  const { getNetlinesData } = useNetlines();
+  const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
   const { loading, sendCourtDetails } = useAddCourtDetails();
-
-  const userData = useSelector(
-    (state: any) => state.reducer.getUserDetails.userData,
-  );
+  const userData = useSelector((state: any) => state.reducer.getUserDetails.userData);
 
   const [courtDetails, setCourtDetails] = useState<CourtDetails>({
     courtName: '',
     locationName: '',
     selectedNumber: 0,
     tabTitle: '',
-    availabilities: [
-      { day: '', start_time: '', end_time: '', description: '', play_type: '' },
-    ],
+    availabilities: [{ day: '', start_time: '', end_time: '', description: '', play_type: '' }],
     amenity_ids: [],
     netline_ids: [],
     surface_feature_ids: [],
@@ -59,15 +50,22 @@ const AddNewCourt: React.FC = () => {
     street_address: '',
     full_address: '',
     court_name: '',
-    photos_videos: [
-      {
-        photo_link: '',
-        video_link: '',
-        isPhotoUploaded: false,
-        isVideoUploaded: false,
-      },
-    ],
+    photos_videos: [{ photo_link: '', video_link: '', isPhotoUploaded: false, isVideoUploaded: false }],
   });
+
+  const handleCourtDetailsChange = useCallback(
+    (newDetails: Partial<CourtDetails>) => {
+      setCourtDetails(prevDetails => ({
+        ...prevDetails,
+        ...newDetails,
+        longitude: autoSuggestLocation?.geometry?.location?.lng || 0,
+        latitude: autoSuggestLocation?.geometry?.location?.lat || 0,
+        location_owner: userData?.first_name || '',
+        full_address: autoSuggestLocation?.formatted_address || '',
+      }));
+    },
+    [autoSuggestLocation, userData]
+  );
 
   const handleNext = useCallback(async () => {
     if (showMap) {
@@ -84,26 +82,12 @@ const AddNewCourt: React.FC = () => {
 
   useEffect(() => {
     getAmenitiesData();
-    getNetlinesData();
-  }, [getAmenitiesData, getNetlinesData]);
+    getNetlinesAndSurfaceData();
+  }, []);
 
   const handleAutoSuggestLocation = useCallback((details: any) => {
     setAutoSuggestLocation(details);
   }, []);
-
-  const handleCourtDetailsChange = useCallback(
-    (newDetails: Partial<CourtDetails>) => {
-      setCourtDetails(prevDetails => ({
-        ...prevDetails,
-        ...newDetails,
-        longitude: autoSuggestLocation?.geometry?.location?.lng || 0,
-        latitude: autoSuggestLocation?.geometry?.location?.lat || 0,
-        location_owner: userData?.first_name || '',
-        full_address: autoSuggestLocation?.formatted_address || '',
-      }));
-    },
-    [autoSuggestLocation, userData],
-  );
 
   return (
     <CommonSafeAreaView>
@@ -111,11 +95,7 @@ const AddNewCourt: React.FC = () => {
         <View style={styles.subContainer}>
           <StepHeader
             heading={Labels.addCourt.Add_New_Court}
-            subHeading={
-              showMap
-                ? Labels.addCourt.Default_View_Subheading
-                : Labels.addCourt.Fill_Court_Details
-            }
+            subHeading={showMap ? Labels.addCourt.Default_View_Subheading : Labels.addCourt.Fill_Court_Details}
             styles={globalStyles.width80}
           />
         </View>
@@ -127,7 +107,6 @@ const AddNewCourt: React.FC = () => {
             onDetailsChange={handleCourtDetailsChange}
           />
         )}
-
         <OnboardingFooter
           backTitle={Buttons.CANCEL}
           nextTitle={Buttons.NEXT}

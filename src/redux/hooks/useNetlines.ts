@@ -1,15 +1,15 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { getNetlines } from '../reducers/netlinesSlice';
+import { getNetlinesAndSurfaces } from '../reducers/netlinesSlice';
 
-export const useNetlines = () => {
+export const useNetlinesAndSurfaces = () => {
   const dispatch = useDispatch();
-  const { netlines, loading, error } = useSelector(
+  const { netlinesAndSurfaces, loading, error } = useSelector(
     state => state?.reducer?.netlines,
   );
 
-  const getNetlinesData = () => {
-    dispatch(getNetlines());
+  const getNetlinesAndSurfaceData = () => {
+    dispatch(getNetlinesAndSurfaces());
   };
 
-  return { getNetlinesData, netlines, loading, error };
+  return { getNetlinesAndSurfaceData, netlinesAndSurfaces, loading, error };
 };
