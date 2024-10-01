@@ -7,9 +7,14 @@ import {
   CalendarYellow,
   UserYellow,
   Tournaments_near,
+  Search,
 } from '@assets/images';
-import { GameType } from '@constants/common';
+import { ChatEnum, GameType, SliceNames } from '@constants/common';
 import { Labels } from '@constants/labels';
+import MemberIcon from '@assets/images/members';
+import ChatGameIcon from '@assets/images/chatGameIcon';
+import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
+import LeaveIcon from '@assets/images/leaveIcon';
 
 export const CourtsListSetStatus = [
   {
@@ -545,3 +550,36 @@ export const createdGameInfo = {
   date: "Sat, 13 April \n9:00am - 10:00am",
   gameDetail: "Loews Hotels Coronado Bay Resort . Private . 4 players"
 }
+export const groupChatInfo = {
+  gameLable: "New York (Official)",
+  groupDescription: "Group description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+}
+
+export const groupSettingsMenu = [
+  {
+    icon: <MemberIcon />,
+    label: Labels.chatFeed.members,
+    subtitle: Labels.chatFeed.subtitle,
+    key: ChatEnum.members
+  },
+  {
+    icon: <ChatGameIcon />,
+    label: Labels.exploreScreen.Game,
+    key: ChatEnum.game
+  },
+  {
+    icon: <ChatCourtsIcon />,
+    label: Labels.exploreScreen.Courts,
+    key: SliceNames.courts
+  },
+  {
+    icon: <Search />,
+    label: Labels.chatFeed.searchGroup,
+    key: ChatEnum.searchGroup
+  },
+  {
+    icon: <LeaveIcon />,
+    label: Labels.chatFeed.leaveGroup,
+    key: ChatEnum.leaveGroup
+  }
+];

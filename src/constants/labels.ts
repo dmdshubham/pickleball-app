@@ -474,6 +474,12 @@ export const Labels = {
   },
   chatFeed: {
     Chats: 'Chats',
+    groupInformation: "Group Information",
+    notifications: "Notifications",
+    members: "Members",
+    subtitle: "Subtitle 2",
+    searchGroup: "Search in group",
+    leaveGroup: "Leave group",
     SelectMembers: 'Select members',
     Create: 'Create',
     NoNameWithBrackets: '(No Name)',
