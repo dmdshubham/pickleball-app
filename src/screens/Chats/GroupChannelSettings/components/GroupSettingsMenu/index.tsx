@@ -1,20 +1,41 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View, FlatList } from 'react-native';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
-import { RightArrow, Search } from '@assets/images';
 import styles from './styles';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import ToggleSwitch from '@components/ToggleSwitch';
-import MemberIcon from '@assets/images/members';
-import { Color, Spacing } from '@constants/common';
-import ChatGameIcon from '@assets/images/chatGameIcon';
-import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
-import LeaveIcon from '@assets/images/leaveIcon';
+import { ChatEnum, SliceNames } from '@constants/common';
 import InviteLink from '@components/InviteLink';
-import { GameInviteLink } from '../../../../../data/DummyDataList';
+import { GameInviteLink, groupSettingsMenu } from '../../../../../data/DummyDataList';
+import MenuItem from '../MenuItem';
+import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
 
-const GroupSettingsMenu = ({ onChangeToggle, onPressMember }: any) => {
+const GroupSettingsMenu = ({ onChangeToggle, onPressMember }: GroupSettingsMenuProps) => {
+
+    const handlePress = (key: string) => {
+        switch (key) {
+            case ChatEnum.members:
+                onPressMember();
+                break;
+            case ChatEnum.game:
+                break;
+            case SliceNames.courts:
+                break;
+            case ChatEnum.searchGroup:
+                break;
+            case ChatEnum.leaveGroup:
+                break;
+            default:
+        }
+    };
+
+    const renderItem = ({ item, index }: { item: GroupSettingsMenuItem, index: number }) => (
+        <MenuItem
+            item={item}
+            handlePress={() => handlePress(item.key)}
+        />
+    );
 
     return (
         <View style={styles.menuContainer}>
@@ -28,61 +49,12 @@ const GroupSettingsMenu = ({ onChangeToggle, onPressMember }: any) => {
                 </View>
                 <ToggleSwitch onChangeToggle={onChangeToggle} />
             </View>
-            <TouchableOpacity
-                style={styles.menuItem}
-                onPress={() => onPressMember()}
-            >
-                <View style={styles.rowCenter}>
-                    <MemberIcon />
-                    <Text
-                        content={Labels.chatFeed.members}
-                        style={styles.menuTextStyle}
-                    />
-                </View>
-                <View style={styles.rowCenter}>
-                    <Text
-                        content={Labels.chatFeed.subtitle}
-                        style={styles.menuTextStyle}
-                    />
-                    <RightArrow color={Color.white} height={Spacing.large4} width={Spacing.large4} />
-                </View>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.menuItem} onPress={() => { }}>
-                <View style={styles.rowCenter}>
-                    <ChatGameIcon />
-                    <Text
-                        content={Labels.exploreScreen.Game}
-                        style={styles.menuTextStyle}
-                    />
-                </View>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.menuItem} onPress={() => { }}>
-                <View style={styles.rowCenter}>
-                    <ChatCourtsIcon />
-                    <Text
-                        content={Labels.exploreScreen.Courts}
-                        style={styles.menuTextStyle}
-                    />
-                </View>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.menuItem} onPress={() => { }}>
-                <View style={styles.rowCenter}>
-                    <Search />
-                    <Text
-                        content={Labels.chatFeed.searchGroup}
-                        style={styles.menuTextStyle}
-                    />
-                </View>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.menuItem}>
-                <View style={styles.rowCenter}>
-                    <LeaveIcon />
-                    <Text
-                        content={Labels.chatFeed.leaveGroup}
-                        style={styles.menuTextStyle}
-                    />
-                </View>
-            </TouchableOpacity>
+            <FlatList
+                data={groupSettingsMenu}
+                scrollEnabled={false}
+                keyExtractor={(item, index) => index.toString()}
+                renderItem={renderItem}
+            />
             <View style={styles.inviteLinkContainer}>
                 <InviteLink link={GameInviteLink} />
             </View>

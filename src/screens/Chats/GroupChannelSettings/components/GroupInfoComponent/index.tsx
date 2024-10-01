@@ -1,9 +1,9 @@
 import React from 'react';
 import { Image, View } from 'react-native';
-import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import { NEWS_DUMMY_IMG } from '@assets/images';
 import styles from './styles';
+import { groupChatInfo } from '../../../../../data/DummyDataList';
 
 const GroupInfoComponent = ({ channel }: any) => {
     return (
@@ -13,7 +13,7 @@ const GroupInfoComponent = ({ channel }: any) => {
                 style={styles.groupImage}
             />
             <Text
-                content={Labels.chatFeed.gameLable}
+                content={groupChatInfo.gameLable}
                 style={styles.groupName}
             />
             <Text
@@ -21,7 +21,7 @@ const GroupInfoComponent = ({ channel }: any) => {
                 style={styles.groupDetails}
             />
             <Text
-                content={Labels.chatFeed.groupDescription}
+                content={groupChatInfo.groupDescription}
                 style={styles.groupDescription}
             />
         </View>

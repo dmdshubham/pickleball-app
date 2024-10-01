@@ -3,9 +3,10 @@ import { createGroupChannelSettingsFragment, useSendbirdChat } from "@sendbird/u
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
 import { GROUP_CHANNEL_MEMBERS } from "@constants/screens";
 import { SafeAreaView } from "react-native";
-import HeaderComponent from "./components/HeaderComponent";
 import GroupInfoComponent from "./components/GroupInfoComponent";
 import GroupSettingsMenu from "./components/GroupSettingsMenu";
+import Header from "@components/Header";
+import { Buttons, Labels } from "@constants/labels";
 import styles from "./styles";
 
 const GroupChannelSettings = () => {
@@ -20,8 +21,12 @@ const GroupChannelSettings = () => {
 
   const GroupChannelSettingsFragment2 = createGroupChannelSettingsFragment({
     Header: () => (
-      <HeaderComponent
+      <Header
         goBack={() => navigation.goBack()}
+        title={Labels.chatFeed.groupInformation}
+        titleStyle={styles.title}
+        rightTextStyle={styles.editText}
+        rightText={Buttons.EDIT}
       />
     ),
     Info: () => (

@@ -1,0 +1,26 @@
+import React from 'react';
+import { TouchableOpacity, View } from 'react-native';
+import Text from '@components/Text';
+import { RightArrow } from '@assets/images';
+import { Color, Spacing } from '@constants/common';
+import styles from './styles';
+import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
+
+const MenuItem = ({ item, handlePress }: { item: GroupSettingsMenuItem, handlePress: GroupSettingsMenuProps }) => {
+
+    return (
+        <TouchableOpacity style={styles.menuItem} onPress={() => handlePress(item.key)}>
+            <View style={styles.rowCenter}>
+                {item.icon}
+                <Text content={item.label} style={styles.menuTextStyle} />
+            </View>
+            {item.subtitle && (
+                <View style={styles.rowCenter}>
+                    <Text content={item.subtitle} style={styles.menuTextStyle} />
+                    <RightArrow color={Color.white} height={Spacing.large4} width={Spacing.large4} />
+                </View>
+            )}
+        </TouchableOpacity>
+    );
+};
+export default MenuItem;

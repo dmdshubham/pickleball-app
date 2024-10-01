@@ -475,8 +475,6 @@ export const Labels = {
   chatFeed: {
     Chats: 'Chats',
     groupInformation: "Group Information",
-    gameLable: "New York (Official)",
-    groupDescription: "Group description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     notifications: "Notifications",
     members: "Members",
     subtitle: "Subtitle 2",
