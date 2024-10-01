@@ -2620,6 +2620,14 @@
     date-fns "^2.28.0"
     string.prototype.matchall "^4.0.7"
 
+"@sendbird/uikit-utils@^3.7.2":
+  version "3.7.2"
+  resolved "https://registry.yarnpkg.com/@sendbird/uikit-utils/-/uikit-utils-3.7.2.tgz#2808e3775bce44776827b249ceb4a39e3ed22d35"
+  integrity sha512-UcrgoKyT/CZ3H0c7dD8KWwjHjRn9A9QIboLbkoOqk3YuCVf7uzCzso01C//tk5opGOaagL9SHkD5zuD/so+qFw==
+  dependencies:
+    date-fns "^2.28.0"
+    string.prototype.matchall "^4.0.7"
+
 "@sideway/address@^4.1.5":
   version "4.1.5"
   resolved "https://registry.npmjs.org/@sideway/address/-/address-4.1.5.tgz"

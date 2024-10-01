@@ -1,9 +1,9 @@
-import { Alignment, Color, FlexDirection, Spacing } from '@constants/common';
+import { Alignment, Color, Dimension, FlexDirection, Opacity, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    height: 56,
+    height: Dimension.xLarge1,
     flexDirection: FlexDirection.row,
     backgroundColor: Color.greyDark,
     alignItems: Alignment.center,
@@ -13,9 +13,9 @@ export const styles = StyleSheet.create({
     color: Color.arcticLime,
   },
   flex1: {
-    flex: 1,
+    flex: Spacing.xSmall1,
   },
   disabledRight:{
-    opacity:0.5
+    opacity:Opacity.opacity5
   }
 });

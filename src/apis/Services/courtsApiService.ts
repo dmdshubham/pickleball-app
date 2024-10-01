@@ -32,6 +32,11 @@ export const getCourtsNetlines = async() => {
   return response;
 };
 
+export const postCourtDetails = async params => {
+  const response = await postData(API_ENDPOINTS.ADD_COURT, params);
+  return response;
+};
+
 export const updateCourtImageApi = async (params) => {
   const response = await postData(API_ENDPOINTS.UPLOAD_COURT_IMAGE, params);
   return response;

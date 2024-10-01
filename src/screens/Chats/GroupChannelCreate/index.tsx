@@ -7,7 +7,7 @@ import {
 } from '@sendbird/uikit-react-native';
 import { SendbirdGroupChannel, SendbirdUser } from '@sendbird/uikit-utils';
 import Header from '@components/Header';
-import { Color, Fonts, FontSizes, Spacing } from '@constants/common';
+import { Color, Fonts, FontSizes, Opacity, Spacing } from '@constants/common';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { CheckCircle } from '@assets/images';
@@ -24,7 +24,7 @@ const GroupChannelCreateFragment =
 
 const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {
   return (
-    <TouchableOpacity activeOpacity={0.7} onPress={onToggle}>
+    <TouchableOpacity activeOpacity={Opacity.opacity7} onPress={onToggle}>
       <View style={channelCreateStyles.chatUserBar}>
         <Image style={channelCreateStyles.userProfileImage} />
         <View style={channelCreateStyles.nameRowContainer}>
@@ -97,7 +97,7 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
         titleStyle={channelCreateStyles.headerTitle}
         rightTextStyle={channelCreateStyles.headerRightText}
         rightText={Labels.chatFeed.Create + ' ' + `(${selectedUsersLength})`}
-        activeOpacity={0.7}
+        activeOpacity={Opacity.opacity7}
         disabledHeaderRight={selectedUsersLength == Spacing.xxSmall}
         onPressRightText={createGroupChannel}
       />

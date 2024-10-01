@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { View, FlatList } from 'react-native';
+import { FlatList } from 'react-native';
 import { styles } from './styles';
 import ListItem from './ListItem/ListItem';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
+import { navigate } from '@utils/navUtils';
+import { WEBVIEW } from '@constants/screens';
 
 const DealsListing = ({ deals }) => {
   const [listData, setListData] = useState(deals);
@@ -14,6 +16,16 @@ const DealsListing = ({ deals }) => {
     );
     return imageArray;
   };
+
+  const openOfferDetails = (item) => {
+    const links = item?.externalLink?.blocks ?? []
+    const link = links[0]?.data?.text;
+    if(!link) return 
+    navigate(WEBVIEW, {
+      url: link
+    })
+  }
+
   const renderListItem = ({ item }) => {
     if (item.isSlider) {
       // Have multiple sliding images.
@@ -26,6 +38,7 @@ const DealsListing = ({ deals }) => {
             description: item.description,
             images: images,
           }}
+          onCardPress={()=>openOfferDetails(item)}
         />
       );
     } else {
@@ -37,6 +50,7 @@ const DealsListing = ({ deals }) => {
             purchaseAmount: item.originalPrice,
             image: item.inAppImage,
           }}
+          onCardPress={()=>openOfferDetails(item)}
         />
       );
     }

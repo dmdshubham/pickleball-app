@@ -12,3 +12,42 @@ export interface ListItemProps {
 export interface courtAmenitiesListProps {
     courtAmenitiesList: Array<ItemProps>;
 }
+
+export interface CourtDetails {
+  courtName: string;
+  locationName: string;
+  selectedNumber: number;
+  tabTitle: string;
+  availabilities: {
+    day: string;
+    start_time: string;
+    end_time: string;
+    description: string;
+    play_type: string;
+  }[];
+  amenity_ids: number[];
+  netline_ids: number[];
+  surface_feature_ids: number[];
+  number_of_outdoor_courts: number;
+  number_of_indoor_courts: number;
+  longitude: number;
+  latitude: number;
+  description: string;
+  location_owner: string;
+  type: string;
+  website: string;
+  phone: string;
+  country: string;
+  zipcode: string;
+  state: string;
+  city: string;
+  street_address: string;
+  full_address: string;
+  court_name: string;
+  photos_videos: {
+    photo_link: string;
+    video_link: string;
+    isPhotoUploaded: boolean;
+    isVideoUploaded: boolean;
+  }[];
+}

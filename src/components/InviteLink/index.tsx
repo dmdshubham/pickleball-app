@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TouchableOpacity, Linking } from 'react-native';
+import { View, TouchableOpacity, Share } from 'react-native';
 import { InviteLinkProps } from './types';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
@@ -8,8 +8,10 @@ import { Fonts, FontSizes } from '@constants/common';
 import { LinkIcon, ShareIcon } from '@assets/images';
 
 const InviteLink = ({ link }: InviteLinkProps) => {
-  const shareLink = () => {
-    Linking.openURL(link);
+  const shareLink = async() => {
+    const result = await Share.share({
+      message: link,
+    });
   };
 
   return (

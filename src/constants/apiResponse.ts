@@ -9,6 +9,7 @@ const API_ERROR_RESPONSE = {
   ERROR_BOUNDRY_DEFAULT: 'Error caught in ErrorBoundary:',
   SOMETHING_WENT_WRONG: 'Something went wrong.',
   POST_RATINGS_API_ERROR: 'Error posting ratings',
+  POST_COURT_DETAILS_ERROR: 'Error in adding court details'
 };
 
 const API_RESPONSE = {

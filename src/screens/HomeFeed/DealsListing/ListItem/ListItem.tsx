@@ -1,20 +1,23 @@
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { Fonts, FontSizes, Spacing, windowWidth } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import ImageSlider from '@components/ImageSlider';
 
-const ListItem = ({ item }: ListItemProps) => {
+const ListItem = ({ item, onCardPress }: ListItemProps) => {
   const horizontalMargin = Spacing.medium3
 
   const getImageWidth = () => {
     return windowWidth - (horizontalMargin*2)
   }
   return(
-  <View style={[styles.listMainView, {
-    marginHorizontal: Spacing.medium3,
-  }]}>
+  <TouchableOpacity 
+    onPress={onCardPress}
+    style={[styles.listMainView, {
+      marginHorizontal: Spacing.medium3,
+    }]}
+  >
     <ImageSlider images={item.images} imageWidth={getImageWidth()} />
     <View style={styles.listTextView}>
       <Text
@@ -35,7 +38,7 @@ const ListItem = ({ item }: ListItemProps) => {
         style={styles.dateText}
       />
     </View>
-  </View>
+  </TouchableOpacity>
 );
 }
 
