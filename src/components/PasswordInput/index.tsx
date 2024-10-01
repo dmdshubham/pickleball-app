@@ -1,6 +1,7 @@
 import React from 'react';
 import Input from '@components/TextInput';
 import { IconsLibrary } from '@components/Icon/iconsLibrary';
+import { TextInputProps, ViewStyle } from 'react-native';
 
 interface PasswordInputProps {
   onChangeText: (value: string) => void;
@@ -10,6 +11,8 @@ interface PasswordInputProps {
   label: string;
   placeholder: string;
   error?: string;
+  inputStyle?: TextInputProps['style'];
+  containerStyle?:ViewStyle
 }
 
 const PasswordInput = ({
@@ -20,6 +23,8 @@ const PasswordInput = ({
   label,
   placeholder,
   error,
+  inputStyle,
+  containerStyle
 }: PasswordInputProps) => {
   return (
     <Input
@@ -31,6 +36,8 @@ const PasswordInput = ({
       secureTextEntry={toggleEye}
       label={label}
       error={error}
+      inputStyle={inputStyle}
+      containerStyle={containerStyle}
     />
   );
 };

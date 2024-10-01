@@ -467,7 +467,7 @@ export const SkillLevelRange = [
 
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
 
-export const MapRadius = 10000;
+export const MapRadius = 20;
 
 export const GenderList = ['Male', 'Female', 'Other'];
 export const distanse = [
@@ -511,3 +511,8 @@ export const GameRepeateOptions = [
     label: Labels.gameScreen.every2ndWednesday,
   },
 ];
+
+export const NUMBER_OF_COURTS = {
+  MIN: 0,
+  MAX: 49
+};

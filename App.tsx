@@ -17,13 +17,12 @@ const App = () => {
     firebase.initializeApp(firebaseConfig);
   }, []);
 
-  const renderHeader = () => null;
   return (
     <SendbirdUIKitContainer
       appId={`${Config.APP_ID}`}
       chatOptions={{ localCacheStorage: AsyncStorage }}
       platformServices={platformServices}
-      styles={{ theme: DarkUIKitTheme, HeaderComponent: renderHeader }}>
+      styles={{ theme: DarkUIKitTheme}}>
       <SafeAreaProvider>
         <Provider store={store}>
           <PersistGate loading={null} persistor={persistor}>

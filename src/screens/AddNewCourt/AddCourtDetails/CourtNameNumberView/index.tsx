@@ -1,8 +1,7 @@
-import { View, TextInput, FlatList } from 'react-native';
+import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
-import { Color } from '@constants/common';
 import { useState, useRef } from 'react';
 import { CourtNameNumberViewProps } from './Types/Types';
 
@@ -57,15 +56,6 @@ const CourtNameNumberView = ({ min = 0, max = 49, onValueChange } : CourtNameNum
 
   return (
     <View style={styles.container}>
-      <Text
-        content={Labels.addCourt.Court_Name}
-        style={styles.courtName}
-      />
-      <TextInput
-        style={styles.courtNameInput}
-        placeholder={Labels.addCourt.Court_Ex}
-        placeholderTextColor={Color.dimGray}
-      />
       <Text
         content={Labels.addCourt.Number}
         style={styles.courtName}

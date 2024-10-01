@@ -18,29 +18,37 @@ import CourtNameNumberView from './CourtNameNumberView';
 import { courtAmenitiesListProps } from './Types';
 import TabHeader from '@components/TabHeader';
 import { ADD_NEW_COURT } from '@constants/screens';
-import { Color } from '@constants/common';
+import { Color, NUMBER_OF_COURTS } from '@constants/common';
 import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
-const AddCourtDetails = ({ autoSuggestLocation }: object) => {
+const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const [selectedNumber, setSelectedNumber] = useState(0);
   const [isEditable, setIsEditable] = useState(false);
-  const [courtName, setCourtName] = useState(
+  const [locationName, setLocationName] = useState(
     autoSuggestLocation?.formatted_address || '',
   );
   const textInputRef = useRef(null);
   const [tabName, setTab] = useState(Labels.setStatus.Singles);
-  const { amenities } = useSelector(
-    state => state?.reducer?.amenities,
-  );
-  const { netlines } = useSelector(
-    state => state?.reducer?.netlines,
-  );
+  const { amenities } = useSelector((state: RootState) => state?.reducer?.amenities);
+  const { netlines } = useSelector((state: RootState) => state?.reducer?.netlines);
   const [selectedAmenities, setSelectedAmenities] = useState([]);
   const [selectedNetlines, setSelectedNetlines] = useState([]);
+  const [courtName, setCourtName] = useState('');
+
+  const updateCourtDetails = updatedField => {
+    onDetailsChange(updatedField);
+  };
+
+  const handleCourtNameChange = text => {
+    setCourtName(text);
+    updateCourtDetails({ courtName: text });
+  };
 
   const locationView = () => {
     const handleTextChange = text => {
-      setCourtName(text);
+      setLocationName(text);
+      updateCourtDetails({ locationName: text });
     };
 
     const handleEditClick = () => {
@@ -49,12 +57,13 @@ const AddCourtDetails = ({ autoSuggestLocation }: object) => {
         textInputRef.current?.focus();
       }, 100);
     };
+
     return (
       <View style={styles.locView}>
         <LocMarkerWhite />
         <TextInput
           ref={textInputRef}
-          value={courtName}
+          value={locationName}
           onChangeText={handleTextChange}
           editable={isEditable}
           color={Color.white}
@@ -69,13 +78,19 @@ const AddCourtDetails = ({ autoSuggestLocation }: object) => {
     );
   };
 
-  const tabItemPress = (itemName: string) => setTab(itemName);
+  const tabItemPress = (itemName: string) => {
+    setTab(itemName);
+    updateCourtDetails({ tabTitle: itemName });
+  };
 
   const handleAmenitySelection = (id, isSelected) => {
     if (isSelected) {
       setSelectedAmenities(prev => [...prev, id]);
+      updateCourtDetails({ amenity_ids: selectedAmenities });
     } else {
-      setSelectedAmenities(prev => prev.filter(selectedId => selectedId !== id));
+      setSelectedAmenities(prev =>
+        prev.filter(selectedId => selectedId !== id),
+      );
     }
   };
 
@@ -89,16 +104,19 @@ const AddCourtDetails = ({ autoSuggestLocation }: object) => {
   ) => {
     return (
       <View style={styles.courtAmenitiesView}>
-        <Text 
-          content={title} 
-          style={styles.courtName} 
-        />
+        <Text content={title} style={styles.locationName} />
         <FlatList
           data={courtAmenitiesList}
           extraData={courtAmenitiesList}
           scrollEnabled={false}
           keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item }: ListItemProps) => <ListItem item={item} title={title} onSelectionChange={handleAmenitySelection}/>}
+          renderItem={({ item }: ListItemProps) => (
+            <ListItem
+              item={item}
+              title={title}
+              onSelectionChange={handleAmenitySelection}
+            />
+          )}
         />
       </View>
     );
@@ -114,13 +132,26 @@ const AddCourtDetails = ({ autoSuggestLocation }: object) => {
             selectedTitle={tabName}
             tabSelectedItem={tabItemPress}
             screenName={ADD_NEW_COURT}
-            tabHeaders={[
-              Labels.addCourt.Public,
-              Labels.addCourt.Private,
-            ]}
+            tabHeaders={[Labels.addCourt.Public, Labels.addCourt.Private]}
           />
         </View>
-        <CourtNameNumberView min={0} max={49} onValueChange={(value) => setSelectedNumber(value)} />
+        <Text content={Labels.addCourt.Court_Name} style={styles.courtName} />
+        <TextInput
+          style={styles.courtNameInput}
+          placeholder={Labels.addCourt.Court_Ex}
+          placeholderTextColor={Color.dimGray}
+          value={courtName}
+          color={Color.white}
+          onChangeText={handleCourtNameChange}
+        />
+        <CourtNameNumberView
+          min={NUMBER_OF_COURTS.MIN}
+          max={NUMBER_OF_COURTS.MAX}
+          onValueChange={value => {
+            setSelectedNumber(value);
+            updateCourtDetails({ selectedNumber: value });
+          }}
+        />
         {renderCourtAmenities(Labels.addCourt.About_This_Court, netlines?.data)}
         {renderCourtAmenities(Labels.addCourt.Amenities, amenities?.data)}
       </ScrollView>

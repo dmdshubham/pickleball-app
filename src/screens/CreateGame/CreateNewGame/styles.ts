@@ -11,6 +11,8 @@ import {
   Percentages,
   FontWeight,
   BorderWidth,
+  Dimension,
+  Height,
 } from '@constants/common';
 import { isAndroid, isiOS } from '@constants/platform';
 
@@ -124,5 +126,17 @@ export const styles = StyleSheet.create({
   },
   paddingVerticalLarge1: {
     paddingVertical: Spacing.large1
-  }
+  },
+  input: {
+    flex: Spacing.xSmall1,
+    borderBottomWidth: Dimension.xxxxSmall2,
+    borderBottomColor: Color.dimGray,
+    paddingBottom: Spacing.small4,
+    color: Color.white,
+    alignItems: Alignment.center,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    height: Spacing.xxxxLarge2,
+    marginTop: Spacing.large2,
+  },
 });
