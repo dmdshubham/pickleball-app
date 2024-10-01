@@ -113,3 +113,7 @@ export enum ChatType {
   TAB_LONG_PRESS = 'tabLongPress',
   GROUP = 'GROUP'
 }
+export enum CheckBoxType {
+  SQUARE = 'square',
+  CIRCLE = 'circle',
+}

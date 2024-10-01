@@ -474,6 +474,10 @@ export const Labels = {
   },
   chatFeed: {
     Chats: 'Chats',
+    SelectMembers: 'Select members',
+    Create: 'Create',
+    NoNameWithBrackets: '(No Name)',
+    ErrorCreatingGroup: 'Error creating group channel:',
   },
 };
 
