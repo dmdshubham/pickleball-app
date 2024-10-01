@@ -227,7 +227,7 @@ export const Labels = {
     AddCourt: 'Add a court',
     NoFriends: 'No friends have created any games near you.',
     People: 'people',
-    WantToPlay: ' want to play pickleball',
+    WantToPlay: 'want to play pickleball',
     CourtsNearBy: 'courts nearby',
     SearchNear: 'Search Near',
     WantsToPlay: 'wants to play',
@@ -293,6 +293,9 @@ export const Labels = {
     Complete_Your_Profile: 'Complete your profile',
     Guest_User: 'Guest User',
     MinutesRead: 'min read',
+    Friends: 'friends',
+    Playing: 'playing',
+    PlayingPickleball: 'playing pickleball',
   },
   availability: {
     Availability_Header: 'When do you play?',

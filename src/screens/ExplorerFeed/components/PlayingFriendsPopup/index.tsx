@@ -3,22 +3,22 @@ import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
-import { friendsListPopupProps } from './types';
+import { FriendsListPopupProps } from '../FriendsListPopup/types';
 import { ProfileImages } from '../../../../data/DummyDataList';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import { Labels } from '@constants/labels';
 import RenderFriendsPlayingList from './RenderFriendsPlayingList';
 import { FirendsWantToPlayList } from '@screens/ExplorerFeed/FriendsFeed/filterFriendsData';
 
-const PlayingFriendListPopup = ({ handleClose }: friendsListPopupProps) => {
+const PlayingFriendListPopup = ({ handleClose, headerTitle, headerSubTitle }: FriendsListPopupProps) => {
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
         <View style={styles.modalView}>
           <ProfileCircleHeader
             ProfileImages={ProfileImages}
-            title={Labels.exploreScreen.People}
-            subTitle={Labels.exploreScreen.WantToPlay}
+            title={headerTitle ? headerTitle : Labels.exploreScreen.People}
+            subTitle={headerSubTitle? headerSubTitle : Labels.exploreScreen.WantToPlay}
             isPopupHeader={true}
             onClosePress={handleClose}
           />
