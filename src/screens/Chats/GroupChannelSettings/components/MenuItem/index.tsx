@@ -9,17 +9,17 @@ import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
 const MenuItem = ({ item, handlePress }: { item: GroupSettingsMenuItem, handlePress: GroupSettingsMenuProps }) => {
 
     return (
-        <TouchableOpacity style={styles.menuItem} onPress={() => handlePress(item.key)}>
+        <TouchableOpacity style={styles.menuItem} onPress={() => handlePress(item?.key)}>
             <View style={styles.rowCenter}>
-                {item.icon}
-                <Text content={item.label} style={styles.menuTextStyle} />
+                {item?.icon}
+                <Text content={item?.label} style={styles.menuTextStyle} />
             </View>
-            {item.subtitle && (
+            {item?.subtitle ? (
                 <View style={styles.rowCenter}>
-                    <Text content={item.subtitle} style={styles.menuTextStyle} />
+                    <Text content={item?.subtitle} style={styles.menuTextStyle} />
                     <RightArrow color={Color.white} height={Spacing.large4} width={Spacing.large4} />
                 </View>
-            )}
+            ) : null}
         </TouchableOpacity>
     );
 };
