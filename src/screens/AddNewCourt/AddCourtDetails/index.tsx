@@ -32,9 +32,6 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const [tabName, setTab] = useState(Labels.setStatus.Singles);
   const { amenities } = useSelector((state: RootState) => state?.reducer?.amenities);
   const { netlines } = useSelector((state: RootState) => state?.reducer?.netlines);
-  const [selectedAmenities, setSelectedAmenities] = useState([]);
-  const [selectedNetlines, setSelectedNetlines] = useState([]);
-  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState([]);
 
   const [courtName, setCourtName] = useState('');
 
