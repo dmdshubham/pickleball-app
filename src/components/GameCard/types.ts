@@ -14,5 +14,6 @@ export interface GameCardProps {
   closePopup?: () => void;
   editGame?: () => void;
   canEdit?: boolean;
+  showSignupModal?: () => void
 
 }
