@@ -82,6 +82,7 @@ import Phone from './phone';
 import UserFriends from './userFirends';
 import ChatCircleYellow from './chatCircleYellow';
 import ChevronUp from './chevronUp';
+import CheckCircle from './checkCircle';
 
 export {
   ProfileEdit,
@@ -165,7 +166,8 @@ export {
   Phone,
   UserFriends,
   ChatCircleYellow,
-  ChevronUp
+  ChevronUp,
+  CheckCircle
 };
 
 export const BG_IMAGE = require('./bgimg.png');
