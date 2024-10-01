@@ -17,10 +17,10 @@ const NearbyTab = () => {
       {!isGuestLogin ?
         <View style={styles.friendsPlaying}>
           <ProfileCircleHeader
-              ProfileImages={ProfileImages}
-              title={Labels.homeFeed.Friends}
-              subTitle={Labels.homeFeed.Playing}
-              onPressHeader={()=>setIsVisibleFriendsPlayingList(true)}
+            ProfileImages={ProfileImages}
+            title={Labels.homeFeed.Friends}
+            subTitle={Labels.homeFeed.Playing}
+            onPressHeader={() => setIsVisibleFriendsPlayingList(true)}
           />
         </View> : null
       }
@@ -28,7 +28,7 @@ const NearbyTab = () => {
       <NearbyHorizontalList />
       {isVisibleFriendsPlayingList ? (
         <PlayingFriendListPopup
-          handleClose={()=>setIsVisibleFriendsPlayingList(false)}
+          handleClose={() => setIsVisibleFriendsPlayingList(false)}
           headerTitle={Labels.homeFeed.Friends}
           headerSubTitle={Labels.homeFeed.PlayingPickleball}
         />

@@ -1,4 +1,4 @@
-export interface friendsListPopupProps {
+export interface FriendsListPopupProps {
     handleClose: () => void;
     headerTitle?: string;
     headerSubTitle?: string;
