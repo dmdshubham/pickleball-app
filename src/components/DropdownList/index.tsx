@@ -52,7 +52,10 @@ const DropdownList = ({
       {fromEditProfile && isOpen ? (
         <FlatList
           data={dataList}
-          style={styles.dropdownList}
+          style={[
+            styles.dropdownList,
+            fromEditProfile ? styles.editView : null,
+          ]}
           keyExtractor={({ item, index }) => index + item}
           renderItem={({ item }) => RenderItemList({ item, handleSelect })}
         />

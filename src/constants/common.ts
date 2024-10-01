@@ -516,3 +516,15 @@ export const NUMBER_OF_COURTS = {
   MIN: 0,
   MAX: 49
 };
+export const Opacity = {
+  opacity1:0.1,
+  opacity2:0.2,
+  opacity3:0.3,
+  opacity4:0.4,
+  opacity5:0.5,
+  opacity6:0.6,
+  opacity7:0.7,
+  opacity8:0.8,
+  opacity9:0.9,
+  opacity10:1.0,
+}

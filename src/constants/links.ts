@@ -7,5 +7,5 @@ export const Links = {
     'mailto:support@example.com?subject=SendMail&body=Description',
   Dupr_Web_Login:
     'https://mydupr.com/login-external-app/Y2stMjQ0N2RkODQtZjg1MS00Y2NiLWZhMmEtNWZkOTg4ZjJkMmFi',
-  Pickleball_Go_Url: 'www.pickleballgo.com',
+  Pickleball_Go_Url: 'www.pickleballgo.com'
 };

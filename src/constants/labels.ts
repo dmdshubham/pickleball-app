@@ -481,7 +481,11 @@ export const Labels = {
     members: "Members",
     subtitle: "Subtitle 2",
     searchGroup: "Search in group",
-    leaveGroup: "Leave group"
+    leaveGroup: "Leave group",
+    SelectMembers: 'Select members',
+    Create: 'Create',
+    NoNameWithBrackets: '(No Name)',
+    ErrorCreatingGroup: 'Error creating group channel:',
   },
 };
 
