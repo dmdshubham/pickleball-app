@@ -16,6 +16,7 @@ import { goBack, replace } from '@utils/navUtils';
 import { alertBox } from '@utils/commonUtils';
 import { ChatUserListProps } from '../types';
 import { channelCreateStyles } from './styles';
+import { Links } from '@constants/links';
 
 const GroupChannelCreateFragment =
   createGroupChannelCreateFragment<SendbirdUser>({
@@ -23,10 +24,17 @@ const GroupChannelCreateFragment =
   });
 
 const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {
+  const profilePic =
+    user?.plainProfileUrl === ''
+      ? Links.DEFAULT_PROFILE_PIC
+      : user?.plainProfileUrl;
   return (
     <TouchableOpacity activeOpacity={Opacity.opacity7} onPress={onToggle}>
       <View style={channelCreateStyles.chatUserBar}>
-        <Image style={channelCreateStyles.userProfileImage} />
+        <Image
+          source={{ uri: profilePic }}
+          style={channelCreateStyles.userProfileImage}
+        />
         <View style={channelCreateStyles.nameRowContainer}>
           <Text
             content={
@@ -56,7 +64,7 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
   const navigateToBack = useCallback(() => {
     goBack();
   }, [goBack]);
-  
+
   const replaceToGroupChannelScreen = (channel: SendbirdGroupChannel) => {
     replace(GROUP_CHANNEL, { channelUrl: channel.url });
   };
