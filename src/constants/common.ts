@@ -534,5 +534,6 @@ export enum ChatEnum {
   searchGroup = 'searchGroup',
   leaveGroup = 'leaveGroup',
   members = 'members',
-  operator = 'operator'
+  operator = 'operator',
+  ban = 'ban'
 }

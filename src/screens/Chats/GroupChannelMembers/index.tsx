@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, TouchableOpacity, Image, SafeAreaView } from 'react-native';
+import { View, TouchableOpacity, Image } from 'react-native';
 import { useSendbirdChat, createGroupChannelMembersFragment } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from "@sendbird/uikit-chat-hooks";
 import { goBack } from '@utils/navUtils';
@@ -11,12 +11,19 @@ import PlusYellowHeader from '@assets/images/plusYellowHeader';
 import styles from './styles';
 import { SendbirdUser } from '@sendbird/uikit-utils';
 import Text from '@components/Text';
-import { ChatEnum } from '@constants/common';
+import { ChatEnum, Color } from '@constants/common';
+import { useBottomSheet } from '@sendbird/uikit-react-native-foundation';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const GroupChannelMembers = ({ route: { params } }: any) => {
     const { sdk } = useSendbirdChat();
     const { channel } = useGroupChannel(sdk, params.channelUrl);
     if (!channel) return null;
+    const { openSheet } = useBottomSheet();
+
+    const addNewMember = () => { }
+    const navigateToBack = () => goBack();
+    const navigateToGroupChannelInvite = () => { };
 
     const GroupChannelMembersFragment = createGroupChannelMembersFragment({
         Header: () => (
@@ -26,14 +33,23 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
                 titleStyle={styles.title}
                 rightElement={<PlusYellowHeader />}
                 disabledHeaderRight={false}
-                onPressRightText={addNewMember}
+                onPressRightText={() => { }}
             />
         )
     });
 
-    const addNewMember = () => { }
-    const navigateToBack = () => goBack();
-    const navigateToGroupChannelInvite = () => { };
+    const onMorePress = (user: SendbirdUser) => {
+        openSheet({
+            sheetItems: [
+                {
+                    title: Labels.chatFeed.Ban,
+                    titleColor: Color.red,
+                    onPress: () => channel.banUser(user, 30, ChatEnum.ban),
+                },
+                { title: Labels.chatFeed.Mute, onPress: () => channel.muteUser(user) },
+            ],
+        })
+    }
 
     const renderAllUser = (user: SendbirdUser) => {
         const profilePic = user?.plainProfileUrl === '' ? CHAT_USER_DEFAULT_PIC : { uri: user?.plainProfileUrl }
@@ -56,7 +72,8 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
                             style={styles.role}
                         />
                     )}
-                    <TouchableOpacity style={styles.moreOptionsButton}>
+                    <TouchableOpacity onPress={(user) => onMorePress(user)}
+                        style={styles.moreOptionsButton}>
                         <MoreIcon />
                     </TouchableOpacity>
                 </View>
@@ -66,14 +83,14 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
     }
 
     return (
-        <SafeAreaView style={styles.safeAreaStyle}>
+        <CommonSafeAreaView>
             <GroupChannelMembersFragment
                 channel={channel}
                 onPressHeaderLeft={navigateToBack}
                 onPressHeaderRight={navigateToGroupChannelInvite}
                 renderUser={(user) => renderAllUser(user)}
             />
-        </SafeAreaView>
+        </CommonSafeAreaView>
     );
 };
 
