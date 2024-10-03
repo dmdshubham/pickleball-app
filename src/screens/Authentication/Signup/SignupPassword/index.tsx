@@ -10,7 +10,7 @@ import FooterSignupLink from './FooterSignupLink';
 import { BOTTOM_TAB, LOGIN_IN } from '../../../../constants/screens';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
-import { ButtonRole, Color } from '../../../../constants/common';
+import { ButtonRole } from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { useSignupNavigation } from '@redux/hooks/useSignupNavigation';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
@@ -77,8 +77,6 @@ const dispatch = useDispatch()
   return (
     <ImageBackground>
       <ActivityIndicatorComponent
-        size="large"
-        color={Color.white}
         visible={loading}
       />
       <View style={globalStyles.imgBgContainer}>

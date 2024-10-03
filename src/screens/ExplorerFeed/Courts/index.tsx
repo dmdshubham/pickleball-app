@@ -1,10 +1,21 @@
-import { View, TouchableOpacity, RefreshControl, ScrollView } from 'react-native';
+import {
+  View,
+  TouchableOpacity,
+  RefreshControl,
+  ScrollView,
+} from 'react-native';
 import React, { useCallback, useEffect, useState } from 'react';
 import { Labels } from '../../../constants/labels';
 import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
-import { Color, FontSizes, Fonts, MapRadius, Spacing } from '../../../constants/common';
+import {
+  Color,
+  FontSizes,
+  Fonts,
+  MapRadius,
+  Spacing,
+} from '../../../constants/common';
 import { styles } from './styles';
 import Filters from '@components/Filters';
 import { filterCourtsData } from './filterCourtsData';
@@ -21,7 +32,11 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { CourtsProps } from './types';
 import { isGuestUser } from '@utils/authRoles';
 import { navigate, replace } from '@utils/navUtils';
-import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, LOGIN_WELCOME } from '@constants/screens';
+import {
+  ADD_COURT_NAVIGATOR,
+  ADD_NEW_COURT,
+  LOGIN_WELCOME,
+} from '@constants/screens';
 import SignUpModal from '@components/SignUpModal';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { RootState } from '@redux/store';
@@ -46,7 +61,9 @@ const Courts = ({ searchText }: CourtsProps) => {
   }, []);
 
   const { courtsData, loading, error } = useFetchCourts(MapRadius);
-  const { userData } = useSelector((state: RootState) => state.reducer?.getUserDetails);
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
   useFetchLocation({ setLocation });
 
   const handleToggleFavourite = (id: string) => {
@@ -70,7 +87,7 @@ const Courts = ({ searchText }: CourtsProps) => {
 
   useEffect(() => {
     const courtsFilteredData = courtsData.filter(court =>
-      court?.court_name?.toLowerCase().includes(searchText.toLowerCase())
+      court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
     );
     setFilteredData(courtsFilteredData);
   }, [searchText, courtsData]);
@@ -99,11 +116,7 @@ const Courts = ({ searchText }: CourtsProps) => {
 
   return (
     <View style={styles.container}>
-      <ActivityIndicatorComponent 
-        size="large" 
-        color={Color.white} 
-        visible={loading} 
-      />
+      <ActivityIndicatorComponent visible={loading} />
       {!loading && (
         <>
           <View style={styles.hrFlex}>
@@ -118,17 +131,18 @@ const Courts = ({ searchText }: CourtsProps) => {
             </TouchableOpacity>
           </View>
           <View style={styles.subContainer}>
-            {filteredData.length === 0 && <NoCourtData addCourtPress={() => addCourtPress()} />}
+            {filteredData.length === 0 && (
+              <NoCourtData addCourtPress={() => addCourtPress()} />
+            )}
             <ScrollView
               refreshControl={
                 <RefreshControl
-                  refreshing={isRefreshing} 
-                  onRefresh={onRefresh} 
-                  tintColor={Color.white} 
-                  colors={[Color.white]} 
+                  refreshing={isRefreshing}
+                  onRefresh={onRefresh}
+                  tintColor={Color.white}
+                  colors={[Color.white]}
                 />
-              }
-            >
+              }>
               {isListView ? (
                 <View style={styles.listView}>
                   <CourtsList
@@ -158,9 +172,14 @@ const Courts = ({ searchText }: CourtsProps) => {
               bottomPosition={Spacing.large2}
             />
           ) : null}
-          {isVisibleGamesNear ? <Filters filterData={filterCourtsData} handleClose={handleClose} /> : null}
+          {isVisibleGamesNear ? (
+            <Filters filterData={filterCourtsData} handleClose={handleClose} />
+          ) : null}
           {showSignUpModal ? (
-            <SignUpModal handleClose={() => setShowSignUpModal(false)} handleSignUp={_handleSignUp} />
+            <SignUpModal
+              handleClose={() => setShowSignUpModal(false)}
+              handleSignUp={_handleSignUp}
+            />
           ) : null}
         </>
       )}

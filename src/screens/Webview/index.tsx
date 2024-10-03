@@ -4,8 +4,8 @@ import { WebView } from 'react-native-webview';
 import { styles } from './styles';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
-import { Color } from '@constants/common';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Color } from '@constants/common';
 
 const WebViewScreen = ({ route }) => {
   return (
@@ -15,11 +15,7 @@ const WebViewScreen = ({ route }) => {
         source={{ uri: route?.params?.url }}
         style={styles.webview}
         renderLoading={() => (
-          <ActivityIndicatorComponent
-            size="large"
-            color={Color.black}
-            visible={true}
-          />
+          <ActivityIndicatorComponent color={Color.black} visible={true} />
         )}
       />
     </SafeAreaView>

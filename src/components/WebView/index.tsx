@@ -30,13 +30,7 @@ const CommonWebView = ({ navigateToDuprSuccess, url }: CommonWebviewProps) => {
     <WebView
       source={{ uri: url ? url : DUPR_URL }}
       startInLoadingState={true}
-      renderLoading={() => (
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={true}
-        />
-      )}
+      renderLoading={() => <ActivityIndicatorComponent visible={true} />}
       javaScriptEnabled={true}
       onMessage={onMessage} // this will listen for messages from WebView
       injectedJavaScript={`

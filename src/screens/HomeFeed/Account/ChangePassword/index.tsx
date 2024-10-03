@@ -4,7 +4,7 @@ import Header from '@components/Header';
 import { IconsLibrary } from '@components/Icon/iconsLibrary';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import PasswordInput from '@components/PasswordInput';
-import { ButtonRole, Color } from '@constants/common';
+import { ButtonRole } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import PasswordStrengthMeter from '@screens/Authentication/Signup/components/PasswordStrengthMeter';
 import { useState } from 'react';
@@ -36,11 +36,7 @@ const ChangePassword = () => {
     <CommonSafeAreaView>
       <View style={styles.viewContainer}>
         <Header title={Labels.myAccount.changePassword} goBack={goBack} />
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={false}
-        />
+        <ActivityIndicatorComponent visible={false} />
         <View style={styles.subView}>
           <KeyboardAvoidView>
             <PasswordInput

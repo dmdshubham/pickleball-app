@@ -5,7 +5,7 @@ import Header from '@components/Header';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
-import { ButtonRole, Color } from '@constants/common';
+import { ButtonRole } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { useState } from 'react';
@@ -37,11 +37,7 @@ const ChangeEmail = () => {
     <CommonSafeAreaView>
       <View>
         <Header title={Labels.myAccount.emailAddress} goBack={goBack} />
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={false}
-        />
+        <ActivityIndicatorComponent visible={false} />
         <View style={globalStyles.imgBgContainer}>
           <Text
             content={Labels.myAccount.currentEmail}

@@ -76,11 +76,7 @@ const FinalRatings = () => {
       <View style={styles.container}>
         <View style={styles.subContainer}>
           {loading ? (
-            <ActivityIndicatorComponent
-              size="large"
-              color={Color.white}
-              visible={loading}
-            />
+            <ActivityIndicatorComponent visible={loading} />
           ) : (
             <>
               <FlatList
