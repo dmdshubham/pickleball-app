@@ -52,11 +52,7 @@ const LoginWelcome = () => {
   return (
     <ImageBackground image={BG_LOGIN}>
       <View style={styles.container}>
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={loading}
-        />
+        <ActivityIndicatorComponent visible={loading} />
         <Image source={PICKLEBALL_LOGO} style={styles.alignSelf} />
         <Text
           style={globalStyles.primaryText}

@@ -7,10 +7,11 @@ import {
   Modal,
 } from 'react-native';
 import { styles } from './styles';
+import { Color, LoaderSize } from '@constants/common';
 
 interface Props {
-  size: 'small' | 'large';
-  color: string;
+  size?: 'small' | 'large';
+  color?: string;
   style?: StyleProp<ViewStyle>;
   visible: boolean;
 }
@@ -23,7 +24,10 @@ const ActivityIndicatorComponent = ({ size, color, style, visible }: Props) => {
   return (
     <Modal transparent={true} animationType="none" visible={visible}>
       <View style={[styles.container, style]}>
-        <ActivityIndicator size={size} color={color} />
+        <ActivityIndicator
+          size={size ?? LoaderSize.Large}
+          color={color ?? Color.white}
+        />
       </View>
     </Modal>
   );

@@ -20,11 +20,7 @@ const SignupSuccess = () => {
           style={globalStyles.primaryText}
           content={Labels.authentication.Welcome}
         />
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={loading}
-        />
+        <ActivityIndicatorComponent visible={loading} />
         <TextWrapper>
           <Text
             content={Labels.authentication.Account_Created}

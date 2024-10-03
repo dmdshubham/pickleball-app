@@ -108,11 +108,7 @@ const AddNewCourt: React.FC = () => {
   return (
     <CommonSafeAreaView>
       {loading ? (
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={loading}
-        />
+        <ActivityIndicatorComponent visible={loading} />
       ) : (
         <View style={styles.container}>
           <View style={styles.subContainer}>

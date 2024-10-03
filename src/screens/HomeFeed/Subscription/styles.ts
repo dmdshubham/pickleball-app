@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   },
   subContainer: {
     marginHorizontal: Spacing.large3,
-    marginBottom: 100,
+    marginBottom: Spacing.medium4,
     marginTop: Spacing.large3,
   },
   weeklyText: {
