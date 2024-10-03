@@ -14,8 +14,10 @@ import TabHeader from '@components/TabHeader';
 import PersonalDetails from './PersonalDetails';
 import PlayerProfile from './PlayerProfile';
 import { useFetchLocation } from '@hooks/useFetchLocation';
+import { goBack } from '@utils/navUtils';
+import globalStyles from '@styles/globalStyles';
 
-const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
+const YourProfile = () => {
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
   const { data, updateUserDetailAPI } = useUpdateUserDetails();
   const [selectedLocation, setSelectedLocation] = useState(null);
@@ -77,7 +79,8 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
       profile_step: Steps.Step3,
     };
     updateUserDetailAPI(params);
-    handleSave();
+    goBack();
+    // handleSave();
   };
 
   const handleOnSave = () => {
@@ -142,9 +145,9 @@ const YourProfile = ({ handleBack, handleSave }: YourProfileProps) => {
     nicknameVal,
   };
   return (
-    <SafeAreaView>
+    <SafeAreaView style={globalStyles.safeAreaView}>
       <ScrollView style={styles.marginBottom90}>
-        <Header title={yourProfile} goBack={handleBack} />
+        <Header title={yourProfile} goBack={goBack} />
         <View style={styles.container}>
           <AddProfilePic
             modalVisible={modalVisible}

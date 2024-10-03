@@ -15,13 +15,15 @@ import HelpAndSupport from '@assets/images/helpAndSupport';
 import Button from '@components/Button';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import { alertBox } from '@utils/commonUtils';
+import { goBack, navigate } from '@utils/navUtils';
+import * as screens from '../../../constants/screens';
 
 interface MyAccountProps {
   handleCrossOnPress: () => void;
   handleItemClick: (label: string) => void;
 }
 
-const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
+const MyAccount = () => {
   const role = useUserRole();
   const {
     myAccount,
@@ -44,12 +46,34 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
     { image: <HelpAndSupport />, label: helpSupport },
   ];
 
+
+  const handleItemClick = async (label: string) => {
+    switch (label) {
+      case termAndConditions:
+        break;
+      case privacyPolicy:
+      
+        break;
+     
+      case yourProfile:
+        navigate(screens.YOUR_PROFILE)
+        break;
+    
+      case account:
+        navigate(screens.ACCOUNT_SETTINGS)
+        break;
+      case helpSupport:
+        break;
+      case subscription:
+    }
+  };
+
   const logOutConfirmation = () => {
       alertBox({
         title: logout,
         message: logoutMessage,
         cancel: true,
-        onOkClick: () => handleItemClick(logout),
+        onOkClick: () => {},
       })
   }
 
@@ -58,7 +82,8 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
       <View style={styles.container}>
         <TouchableOpacity
           style={styles.crossIconStyle}
-          onPress={handleCrossOnPress}>
+          onPress={goBack}
+          >
           <CrossIcon />
         </TouchableOpacity>
         <Text

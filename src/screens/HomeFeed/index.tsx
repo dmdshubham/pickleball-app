@@ -51,6 +51,7 @@ import Subscription from './Subscription';
 import ChangePassword from './Account/ChangePassword';
 import ChangeEmail from './Account/EmailAddress';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import * as screens from '../../constants/screens';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -104,9 +105,11 @@ const HomeFeed = () => {
 
   const navigateToMyAccount = () => {
     if (!userData) {
-      setShowGuestModal(true);
+      navigate(screens.MY_ACCOUNT)
+      // setShowGuestModal(true);
     } else {
-      setShowMyAccount(true);
+      navigate(screens.MY_ACCOUNT)
+      // setShowMyAccount(true);
     }
   };
 

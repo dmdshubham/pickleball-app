@@ -1,0 +1,31 @@
+import React from 'react';
+import { createStackNavigator } from '@react-navigation/stack';
+import TabNavigator from '../navigators/TabNavigator';
+import * as screens from '../constants/screens';
+import SetStatusNavigator from './SetStatusNavigator';
+import AddCourtNavigator from './AddCourtNavigator';
+import MyAccount from '@screens/HomeFeed/MyAccount';
+import HomeFeed from '@screens/HomeFeed';
+import YourProfile from '@screens/HomeFeed/YourProfile';
+import Account from '@screens/HomeFeed/Account';
+import ChangeEmail from '@screens/HomeFeed/Account/EmailAddress';
+import ChangePassword from '@screens/HomeFeed/Account/ChangePassword';
+import Subscription from '@screens/HomeFeed/Subscription';
+
+
+const AppStack = createStackNavigator();
+
+const HomeStackNavigator = () => {
+  return (
+    <AppStack.Navigator screenOptions={{ headerShown: false }}>
+      <AppStack.Screen name={screens.HOME_FEED} component={HomeFeed} />
+      <AppStack.Screen name={screens.MY_ACCOUNT} component={MyAccount} />
+      <AppStack.Screen name={screens.YOUR_PROFILE} component={YourProfile} />
+      <AppStack.Screen name={screens.ACCOUNT_SETTINGS} component={Account} />
+      <AppStack.Screen name={screens.CHANGE_EMAIL} component={ChangeEmail} />
+      <AppStack.Screen name={screens.CHANGE_PASSWORD} component={ChangePassword} />
+    </AppStack.Navigator>
+  );
+};
+
+export default HomeStackNavigator;

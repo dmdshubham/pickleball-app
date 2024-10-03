@@ -12,8 +12,9 @@ import { useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import { styles } from './styles';
 import { ChangeEmailProps } from '../types';
+import { goBack } from '@utils/navUtils';
 
-const ChangeEmail = ({ title, handleBack, userEmail }: ChangeEmailProps) => {
+const ChangeEmail = () => {
   const [newEmail, setNewEmail] = useState('');
   const [universityEmail, setUniversityEmail] = useState('');
   const [newEmailError, setNewEmailError] = useState('');
@@ -28,73 +29,73 @@ const ChangeEmail = ({ title, handleBack, userEmail }: ChangeEmailProps) => {
   };
 
   return (
-    <View style={styles.container}>
-      <SafeAreaView>
-        <View>
-          <Header title={Labels.myAccount.emailAddress} goBack={handleBack} />
-          <ActivityIndicatorComponent
-            size="large"
-            color={Color.white}
-            visible={false}
+    <SafeAreaView style={globalStyles.safeAreaView}>
+      <View>
+        <Header title={Labels.myAccount.emailAddress} goBack={goBack} />
+        <ActivityIndicatorComponent
+          size="large"
+          color={Color.white}
+          visible={false}
+        />
+        <View style={globalStyles.imgBgContainer}>
+          <Text
+            content={Labels.myAccount.currentEmail}
+            style={[globalStyles.primaryText, globalStyles.marginBottom24]}
           />
-          <View style={globalStyles.imgBgContainer}>
+          <View style={[styles.subContainer, globalStyles.marginBottom24]}>
+            <Mail />
             <Text
-              content={Labels.myAccount.currentEmail}
-              style={[globalStyles.primaryText, globalStyles.marginBottom24]}
+              // content={userEmail}
+              content={"userEmail"}
+              style={[globalStyles.subHeading, styles.txtStyle]}
             />
-            <View style={[styles.subContainer, globalStyles.marginBottom24]}>
-              <Mail />
-              <Text
-                content={userEmail}
-                style={[globalStyles.subHeading, styles.txtStyle]}
-              />
-            </View>
-            <KeyboardAvoidView>
-              <Input
-                value={newEmail}
-                onChangeText={value => handleSetNewEmail(value)}
-                placeholder={Placeholders.ENTER_NEW_EMAIL}
-                error={newEmailError}
-                hasLink={true}
-              />
-              <Text
-                style={globalStyles.secondaryText}
-                content={Labels.myAccount.egEmail}
-              />
-              <View style={styles.dividerLine} />
-              <Text
-                content={Labels.myAccount.university}
-                style={globalStyles.primaryText}
-              />
-              <Text
-                content={Labels.myAccount.addStudentNote}
-                style={[
-                  globalStyles.secondaryText,
-                  globalStyles.marginBottom24,
-                ]}
-              />
-              <Input
-                value={universityEmail}
-                onChangeText={value => handleSetUniversityEmail(value)}
-                placeholder={Placeholders.ENTER_UNIVERSITY_EMAIL}
-                error={universityEmailError}
-                hasLink={true}
-              />
-              <Text
-                style={globalStyles.secondaryText}
-                content={Labels.myAccount.egEmail}
-              />
-            </KeyboardAvoidView>
           </View>
+          <KeyboardAvoidView>
+            <Input
+              value={newEmail}
+              onChangeText={value => handleSetNewEmail(value)}
+              placeholder={Placeholders.ENTER_NEW_EMAIL}
+              error={newEmailError}
+              hasLink={true}
+            />
+            <Text
+              style={globalStyles.secondaryText}
+              content={Labels.myAccount.egEmail}
+            />
+            <View style={styles.dividerLine} />
+            <Text
+              content={Labels.myAccount.university}
+              style={globalStyles.primaryText}
+            />
+            <Text
+              content={Labels.myAccount.addStudentNote}
+              style={[
+                globalStyles.secondaryText,
+                globalStyles.marginBottom24,
+              ]}
+            />
+            <Input
+              value={universityEmail}
+              onChangeText={value => handleSetUniversityEmail(value)}
+              placeholder={Placeholders.ENTER_UNIVERSITY_EMAIL}
+              error={universityEmailError}
+              hasLink={true}
+            />
+            <Text
+              style={globalStyles.secondaryText}
+              content={Labels.myAccount.egEmail}
+            />
+          </KeyboardAvoidView>
         </View>
-      </SafeAreaView>
+      </View>
       <View style={styles.btnStyle}>
         <Button
           title={Labels.myAccount.changeMyEmail}
           role={ButtonRole.primary}
+          onPress={()=>{}}
         />
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

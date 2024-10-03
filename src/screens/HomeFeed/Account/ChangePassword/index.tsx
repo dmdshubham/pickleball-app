@@ -12,8 +12,9 @@ import { useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import { styles } from '../styles';
 import { ChangePasswordProps } from '../types';
+import { goBack } from '@utils/navUtils';
 
-const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
+const ChangePassword = () => {
   const [password, setPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -33,9 +34,9 @@ const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
   };
 
   return (
-    <SafeAreaView>
+    <SafeAreaView style={globalStyles.safeAreaView}>
       <View style={styles.viewContainer}>
-        <Header title={title} goBack={handleBack} />
+        <Header title={Labels.myAccount.changePassword} goBack={goBack} />
         <ActivityIndicatorComponent
           size="large"
           color={Color.white}
