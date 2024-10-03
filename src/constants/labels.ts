@@ -485,6 +485,12 @@ export const Labels = {
     NoNameWithBrackets: '(No Name)',
     ErrorCreatingGroup: 'Error creating group channel:',
   },
+  paddlePassport: {
+    NewPaddleUnlocked: 'New paddle\nunlocked!',
+    FindPaddle: 'You can find this paddle\nin your passport.',
+    Passport: 'passport',
+    ShareWithFriends: 'Share this with your friends!',
+  },
 };
 
 export const ApiKeys = {

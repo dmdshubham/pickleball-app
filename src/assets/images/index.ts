@@ -83,6 +83,7 @@ import UserFriends from './userFirends';
 import ChatCircleYellow from './chatCircleYellow';
 import ChevronUp from './chevronUp';
 import CheckCircle from './checkCircle';
+import PaddleIcon from './paddleIcon';
 
 export {
   ProfileEdit,
@@ -167,7 +168,8 @@ export {
   UserFriends,
   ChatCircleYellow,
   ChevronUp,
-  CheckCircle
+  CheckCircle,
+  PaddleIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
