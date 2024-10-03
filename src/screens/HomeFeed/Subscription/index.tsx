@@ -14,11 +14,12 @@ import {
   SubscriptionList,
   SubscriptionToggleBtnData,
 } from '../../../data/DummyDataList';
+import { goBack } from '@utils/navUtils';
 
-const Subscription = ({ title, handleBack }: SubscriptionProps) => {
+const Subscription = () => {
   return (
-    <View>
-      <Header title={title} goBack={handleBack} />
+    <SafeAreaView style={globalStyles.safeAreaView}>
+      <Header title={Labels.myAccount.subscription} goBack={goBack} />
       <ScrollView nestedScrollEnabled={true} style={styles.subContainer}>
         <Text
           content={Labels.myAccount.subscriptionScreen.YourSubscription}
@@ -47,7 +48,7 @@ const Subscription = ({ title, handleBack }: SubscriptionProps) => {
           scrollEnabled={false}
         />
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 };
 

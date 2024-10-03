@@ -10,7 +10,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 const WebViewScreen = ({ route }) => {
   return (
     <SafeAreaView style={styles.container}>
-      <Header goBack={() => goBack()} />
+      <Header title={route?.params?.title} goBack={() => goBack()} />
       <WebView
         source={{ uri: route?.params?.url }}
         style={styles.webview}

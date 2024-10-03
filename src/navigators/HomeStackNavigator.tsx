@@ -11,7 +11,7 @@ import Account from '@screens/HomeFeed/Account';
 import ChangeEmail from '@screens/HomeFeed/Account/EmailAddress';
 import ChangePassword from '@screens/HomeFeed/Account/ChangePassword';
 import Subscription from '@screens/HomeFeed/Subscription';
-
+import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 
 const AppStack = createStackNavigator();
 
@@ -23,7 +23,12 @@ const HomeStackNavigator = () => {
       <AppStack.Screen name={screens.YOUR_PROFILE} component={YourProfile} />
       <AppStack.Screen name={screens.ACCOUNT_SETTINGS} component={Account} />
       <AppStack.Screen name={screens.CHANGE_EMAIL} component={ChangeEmail} />
-      <AppStack.Screen name={screens.CHANGE_PASSWORD} component={ChangePassword} />
+      <AppStack.Screen
+        name={screens.CHANGE_PASSWORD}
+        component={ChangePassword}
+      />
+      <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
+      <AppStack.Screen name={screens.SUBSCRIPTION} component={Subscription} />
     </AppStack.Navigator>
   );
 };

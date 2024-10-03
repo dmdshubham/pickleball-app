@@ -1,5 +1,5 @@
 import Header from '@components/Header';
-import { View, FlatList } from 'react-native';
+import { View, FlatList, SafeAreaView } from 'react-native';
 import { Phone, WebSite } from '@assets/images';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -11,13 +11,14 @@ import { styles } from './styles';
 import SupportInput from './InputSupport';
 import { useState } from 'react';
 import { HelpAndSupportProps } from '@types/common';
+import { goBack } from '@utils/navUtils';
 
 export const HelpAndSupportList = [
   { icon: <WebSite />, itemName: Links.Pickleball_Go_Url },
   { icon: <Phone />, itemName: PhoneNo },
 ];
 
-const HelpAndSupport = ({ title, handleGoBack }: HelpAndSupportProps) => {
+const HelpAndSupport = () => {
   const [supportVal, setSupportVal] = useState('');
   const [supportError, setSupportError] = useState('');
 
@@ -26,8 +27,8 @@ const HelpAndSupport = ({ title, handleGoBack }: HelpAndSupportProps) => {
     setSupportVal(val);
   };
   return (
-    <View>
-      <Header title={title} goBack={handleGoBack} />
+    <SafeAreaView style={globalStyles.safeAreaView}>
+      <Header title={Labels.myAccount.helpSupport} goBack={goBack} />
       <View style={styles.mainContainer}>
         <Text
           content={Labels.myAccount.contactUs}
@@ -60,7 +61,7 @@ const HelpAndSupport = ({ title, handleGoBack }: HelpAndSupportProps) => {
           content={Labels.myAccount.supportHandle}
         />
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 

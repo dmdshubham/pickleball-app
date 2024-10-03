@@ -17,14 +17,9 @@ import { ButtonRole, Color, Percentages } from '@constants/common';
 import { alertBox } from '@utils/commonUtils';
 import { goBack, navigate } from '@utils/navUtils';
 import * as screens from '../../../constants/screens';
-
-interface MyAccountProps {
-  handleCrossOnPress: () => void;
-  handleItemClick: (label: string) => void;
-}
+import { Links } from '@constants/links';
 
 const MyAccount = () => {
-  const role = useUserRole();
   const {
     myAccount,
     yourProfile,
@@ -46,44 +41,47 @@ const MyAccount = () => {
     { image: <HelpAndSupport />, label: helpSupport },
   ];
 
-
   const handleItemClick = async (label: string) => {
     switch (label) {
-      case termAndConditions:
-        break;
-      case privacyPolicy:
-      
-        break;
-     
       case yourProfile:
-        navigate(screens.YOUR_PROFILE)
+        navigate(screens.YOUR_PROFILE);
         break;
-    
       case account:
-        navigate(screens.ACCOUNT_SETTINGS)
-        break;
-      case helpSupport:
+        navigate(screens.ACCOUNT_SETTINGS);
         break;
       case subscription:
+        navigate(screens.SUBSCRIPTION);
+        break;
+      case termAndConditions:
+        navigate(screens.WEBVIEW, {
+          url: Links.Pickleball_Url,
+          title: Labels.myAccount.termAndConditions,
+        });
+        break;
+      case privacyPolicy:
+        navigate(screens.WEBVIEW, {
+          url: Links.Pickleball_Url,
+          title: Labels.myAccount.privacyPolicy,
+        });
+        break;
+      case helpSupport:
+        navigate(screens.HELP_SUPPORT);
     }
   };
 
   const logOutConfirmation = () => {
-      alertBox({
-        title: logout,
-        message: logoutMessage,
-        cancel: true,
-        onOkClick: () => {},
-      })
-  }
+    alertBox({
+      title: logout,
+      message: logoutMessage,
+      cancel: true,
+      onOkClick: () => {},
+    });
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        <TouchableOpacity
-          style={styles.crossIconStyle}
-          onPress={goBack}
-          >
+        <TouchableOpacity style={styles.crossIconStyle} onPress={goBack}>
           <CrossIcon />
         </TouchableOpacity>
         <Text
