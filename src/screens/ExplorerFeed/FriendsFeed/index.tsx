@@ -9,7 +9,7 @@ import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
 import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
-import { FavouriteSelected, FilterImg } from '@assets/images';
+import { FavouriteSelected } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
 import FriendListPopup from '../components/FriendsListPopup';
@@ -146,9 +146,9 @@ const FriendsFeed = () => {
         <Filters filterData={FriendsFilterData} handleClose={handleClose} />
       ) : null}
       {isVisibleFriendsPlayingList ? (
-                <PlayingFriendListPopup 
-                handleClose={()=>setIsVisibleFriendsPlayingList(false)} 
-              />
+        <PlayingFriendListPopup 
+          handleClose={()=>setIsVisibleFriendsPlayingList(false)} 
+        />
       ) : null}
 
     </View>

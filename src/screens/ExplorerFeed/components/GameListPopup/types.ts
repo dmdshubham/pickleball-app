@@ -2,5 +2,6 @@ import { ItemProps } from "@screens/HomeFeed/GamesNearYou/Types/types";
 
 export interface gameListPopupProps {
     handleClose: () => void;
-    selectedLocation: ItemProps
+    selectedLocation: ItemProps;
+    showSignupModal?: () => void;
   }

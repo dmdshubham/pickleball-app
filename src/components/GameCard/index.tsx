@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -10,14 +10,12 @@ import {
 import * as screens from '@constants/screens';
 import { Labels } from '@constants/labels';
 import { GameCardProps } from './types';
-import SignUpModal from '@components/SignUpModal';
 import GameCardHeader from './GameCardHeader';
 import GameCardDetails from './GameCardDetails';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
 
-const GameCard = ({ item, closePopup }: GameCardProps) => {
-  const [showSignupModal, setShowSignupModal] = useState(false);
+const GameCard = ({ item, closePopup, showSignupModal }: GameCardProps) => {
   const isGuestLogin = isGuestUser()
   const showGameInfo = () => {
     closePopup && closePopup()
@@ -29,7 +27,7 @@ const GameCard = ({ item, closePopup }: GameCardProps) => {
   const onJoinGame = () => {
     closePopup && closePopup()
     if(isGuestLogin)
-      setShowSignupModal(true)
+      showSignupModal && showSignupModal()
     else // join game logic
     navigate(screens.GAME_INFO, {
       gameDetails: item
@@ -57,11 +55,6 @@ const GameCard = ({ item, closePopup }: GameCardProps) => {
             onPress={onJoinGame}
           />
         </View>
-        {showSignupModal ? (
-          <SignUpModal
-            handleClose={() => setShowSignupModal(false)}
-          />
-        ) : null}
       </View>
     </View>
   );

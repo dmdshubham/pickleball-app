@@ -19,6 +19,7 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import Filters from '@components/Filters';
 import { GameFilterData } from './filterGameData';
+import SignUpModal from '@components/SignUpModal';
 
 const GameFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
@@ -30,7 +31,7 @@ const GameFeed = () => {
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
   const sliderValue = 200
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
-  
+  const [showGuestModal, setShowGuestModal] = useState(false);
   const createGame = () => {}
 
   const handleClose = () => setIsVisibleGamesFilter(false);
@@ -132,7 +133,8 @@ const GameFeed = () => {
       {isVisibleGamesPopup ? 
         <GameListPopup 
           selectedLocation={selectedLocation}
-          handleClose={()=>setIsVisibleGamesPopup(false)} 
+          handleClose={()=>setIsVisibleGamesPopup(false)}
+          showSignupModal={()=>setShowGuestModal(true)} 
         /> : null}
       {isVisibleFriendsPopup ? 
         <FriendListPopup 
@@ -141,7 +143,7 @@ const GameFeed = () => {
       {isVisibleGamesFilter ? (
         <Filters filterData={GameFilterData} handleClose={handleClose} />
       ) : null}
-
+      {showGuestModal ? <SignUpModal handleClose={() => setShowGuestModal(false)} /> : null}
     </View>
   );
 };
