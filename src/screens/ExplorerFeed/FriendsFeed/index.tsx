@@ -21,6 +21,7 @@ import Filters from '@components/Filters';
 import { FriendsFilterData, FriendsPlayingList } from './filterFriendsData';
 import PlayingFriendListPopup from '../components/PlayingFriendsPopup';
 import SignUpModal from '@components/SignUpModal';
+import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
@@ -89,12 +90,13 @@ const FriendsFeed = () => {
   const listViewContent = () => (
     <View style={styles.listView}>
       <View style={styles.hrFlex}>
-        <TouchableOpacity onPress={() => setIsVisibleFriendsPlayingList(true)}>
+        <OverlappingProfileCircles images={ProfileImages} />
+        <TouchableOpacity style={styles.marginLeft} onPress={() => setIsVisibleFriendsPlayingList(true)}>
         <Text
           content={getNearByContent()}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge2}
-          style={ globalStyles.header2}
+          style={globalStyles.header2}
         />
         </TouchableOpacity>
       </View>

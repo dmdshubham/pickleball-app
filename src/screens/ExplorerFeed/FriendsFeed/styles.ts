@@ -1,10 +1,17 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, Dimension, FlexDirection, Alignment, Percentages, } from '@constants/common';
+import {
+  Spacing,
+  Color,
+  Dimension,
+  FlexDirection,
+  Alignment,
+  Percentages,
+} from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
     paddingTop: Spacing.large3,
-    backgroundColor:Color.black,
+    backgroundColor: Color.black,
     flex: Dimension.xxxxSmall2,
   },
   listView: {
@@ -14,10 +21,10 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     marginBottom: Spacing.large3,
-    justifyContent: Alignment.space_between,
   },
   flatlistStyle: {
     gap: Spacing.medium4,
     height: Percentages.hundred,
   },
+  marginLeft: { marginLeft: Spacing.medium2 },
 });
