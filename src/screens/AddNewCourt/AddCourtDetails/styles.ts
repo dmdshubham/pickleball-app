@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.flex_start,
   },
   courtAmenitiesView: {
-    marginTop: 0//Spacing.large3,
+    marginTop: Spacing.xxSmall,
   },
   scrollStyle: {
     flex: Spacing.xSmall1,

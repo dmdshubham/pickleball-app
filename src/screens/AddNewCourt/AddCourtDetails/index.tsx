@@ -109,6 +109,20 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
     }
   };
 
+  const renderCourtFeaturesItem = (item, title) => (
+    <ListItem
+      item={item}
+      title={title}
+      onSelectionChange={(id, isSelected) => {
+        if (title === Labels.addCourt.Amenities) {
+          handleAmenitySelection(id, isSelected);
+        } else {
+          handleNetlinesAndSurfaceSelection(id, isSelected, title);
+        }
+      }}
+    />
+  );
+
   const renderCourtFeatures = (
     title: string,
     features: courtAmenitiesListProps,
@@ -121,19 +135,7 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
           extraData={features}
           scrollEnabled={false}
           keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item }: ListItemProps) => (
-            <ListItem
-              item={item}
-              title={title}
-              onSelectionChange={(id, isSelected) => {
-                if (title === Labels.addCourt.Amenities) {
-                  handleAmenitySelection(id, isSelected);
-                } else {
-                  handleNetlinesAndSurfaceSelection(id, isSelected, title);
-                }
-              }}
-            />
-          )}
+          renderItem={({ item }: ListItemProps) => renderCourtFeaturesItem(item, title)}
         />
       </View>
     );
