@@ -63,8 +63,8 @@ const HomeFeed = () => {
   };
 
   const navigateToMyAccount = () => {
-    if (!userData) {
-      navigate(screens.MY_ACCOUNT);
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
     } else {
       navigate(screens.MY_ACCOUNT);
     }
