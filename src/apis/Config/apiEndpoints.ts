@@ -21,7 +21,7 @@ const API_ENDPOINTS = {
   GET_ADVERTISE: `${FEEDS_ENDPOINT}/ad/adserve/773621`,
   GET_ZONE: `${FEEDS_ENDPOINT}/ad/zones`,
   GET_AMENITIES: `${LOCATION_ENDPOINT}/all-amenities`,
-  GET_NETLINES: `${LOCATION_ENDPOINT}/all-netlines`, // TODO: this api BE team is still modifying so will change it accordingly
+  COURT_INFO: `${LOCATION_ENDPOINT}/combined-court-info`,
   ADD_COURT: `${LOCATION_ENDPOINT}/createLocation`,
   UPLOAD_COURT_IMAGE: `${LOCATION_ENDPOINT}/upload-location-image`,
 };

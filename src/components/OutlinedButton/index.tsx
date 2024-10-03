@@ -33,7 +33,7 @@ const OutlinedButton = ({ item, title, onSelectionChange }: OutlinedButtonProps)
           isSelected ? styles.selectedText : styles.unselectedText,
         ]}
       >
-        {item?.name}
+        {title.length === 0 ? item.court_type : item?.name}
       </Text>
       <View
         style={[
