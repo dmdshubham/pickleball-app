@@ -535,3 +535,8 @@ export enum ChatEnum {
   leaveGroup = 'leaveGroup',
   members = 'members',
 }
+
+export enum LoaderSize {
+  Large = 'large',
+  Small = 'small',
+}
