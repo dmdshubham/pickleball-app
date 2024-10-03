@@ -13,12 +13,18 @@ import { SafeAreaView, View } from 'react-native';
 import { styles } from './styles';
 import { ChangeEmailProps } from '../types';
 import { goBack } from '@utils/navUtils';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const ChangeEmail = () => {
   const [newEmail, setNewEmail] = useState('');
   const [universityEmail, setUniversityEmail] = useState('');
   const [newEmailError, setNewEmailError] = useState('');
   const [universityEmailError, setUniversityEmailError] = useState('');
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  console.log('userData', userData);
 
   const handleSetNewEmail = (val: string) => {
     setNewEmail(val);
@@ -45,8 +51,7 @@ const ChangeEmail = () => {
           <View style={[styles.subContainer, globalStyles.marginBottom24]}>
             <Mail />
             <Text
-              // content={userEmail}
-              content={"userEmail"}
+              content={userData?.email}
               style={[globalStyles.subHeading, styles.txtStyle]}
             />
           </View>
@@ -69,10 +74,7 @@ const ChangeEmail = () => {
             />
             <Text
               content={Labels.myAccount.addStudentNote}
-              style={[
-                globalStyles.secondaryText,
-                globalStyles.marginBottom24,
-              ]}
+              style={[globalStyles.secondaryText, globalStyles.marginBottom24]}
             />
             <Input
               value={universityEmail}
@@ -92,7 +94,7 @@ const ChangeEmail = () => {
         <Button
           title={Labels.myAccount.changeMyEmail}
           role={ButtonRole.primary}
-          onPress={()=>{}}
+          onPress={() => {}}
         />
       </View>
     </SafeAreaView>

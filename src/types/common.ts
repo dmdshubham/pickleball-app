@@ -112,11 +112,6 @@ export interface itemProps {
   icon: any;
   itemName: string;
 }
-
-export interface HelpAndSupportProps {
-  title: string;
-  handleGoBack: () => void;
-}
 export interface GameEventProps {
   id: number;
   uuid: string;

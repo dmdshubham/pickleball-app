@@ -7,7 +7,6 @@ import ToggleButton from './ToggleButton';
 import RenderSubscriptionList from './RenderSubscriptionList';
 import { FlatList } from 'react-native-gesture-handler';
 import RenderPlanList from './RenderPlanList';
-import { SubscriptionProps } from './types';
 import { styles } from './styles';
 import {
   PlanList,

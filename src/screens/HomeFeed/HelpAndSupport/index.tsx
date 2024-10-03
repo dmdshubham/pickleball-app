@@ -10,7 +10,6 @@ import { Labels, Placeholders } from '@constants/labels';
 import { styles } from './styles';
 import SupportInput from './InputSupport';
 import { useState } from 'react';
-import { HelpAndSupportProps } from '@types/common';
 import { goBack } from '@utils/navUtils';
 
 export const HelpAndSupportList = [

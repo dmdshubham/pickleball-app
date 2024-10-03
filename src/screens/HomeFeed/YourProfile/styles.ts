@@ -17,9 +17,9 @@ const HeightWidth = {
 export const styles = StyleSheet.create({
   safeView: {
     flex: Dimension.xxxxSmall2,
-    backgroundColor: Color.chineseBlack
+    backgroundColor: Color.chineseBlack,
   },
-  container: { flex: 1, marginHorizontal: Spacing.large3 },
+  container: { flex: Spacing.xSmall1, marginHorizontal: Spacing.large3 },
   imageView: {
     alignItems: Alignment.flex_start,
   },
@@ -47,9 +47,9 @@ export const styles = StyleSheet.create({
     width: HeightWidth.profilePic,
     borderRadius: HeightWidth.profilePic / 2,
   },
-  marginBottom90: { 
+  marginBottom90: {
     marginBottom: 90,
-    backgroundColor: Color.black
+    backgroundColor: Color.black,
   },
   marginTop24: { marginTop: Spacing.large3 },
   saveStyle: {
