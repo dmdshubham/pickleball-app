@@ -10,7 +10,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import SignupEmailHeader from './SignupEmailHeader';
 
 import { useNavigation } from '@react-navigation/native';
-import { ButtonRole, Color } from '../../../../constants/common';
+import { ButtonRole } from '../../../../constants/common';
 import {
   isEmailValid,
   openPickleballWebsite,
@@ -78,11 +78,7 @@ const SignupEmail = () => {
 
   return (
     <ImageBackground>
-      <ActivityIndicatorComponent
-        size="large"
-        color={Color.white}
-        visible={loading}
-      />
+      <ActivityIndicatorComponent visible={loading} />
       <View style={globalStyles.imgBgContainer}>
         <KeyboardAvoidView>
           <SignupEmailHeader openPickleball={openPickleball} />

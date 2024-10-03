@@ -63,11 +63,7 @@ const LoginWithPassword = ({ route }) => {
 
   return (
     <ImageBackground>
-      <ActivityIndicatorComponent
-        size="large"
-        color={Color.white}
-        visible={loading}
-      />
+      <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <KeyboardAvoidView>
           <LoginHeader />
