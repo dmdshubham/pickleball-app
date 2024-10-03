@@ -1,16 +1,16 @@
-import { getCourtsNetlines } from '@apis/Services/courtsApiService';
+import { getCourtsNetlinesSurfaces } from '@apis/Services/courtsApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-export const getNetlines = createAsyncThunk(
+export const getNetlinesAndSurfaces = createAsyncThunk(
   `${SliceNames.netlines}/getNetlines`,
   async () => {
-    const response = await getCourtsNetlines();
+    const response = await getCourtsNetlinesSurfaces();
     return response;
   },
 );
 
-const netlinesSlice = createSlice({
+const netlinesAndSurfacesSlice = createSlice({
   name: SliceNames.netlines,
   initialState: {
     netlines: null,
@@ -24,19 +24,19 @@ const netlinesSlice = createSlice({
   },
   extraReducers: builder => {
     builder
-      .addCase(getNetlines.pending, state => {
+      .addCase(getNetlinesAndSurfaces.pending, state => {
         state.loading = true;
         state.error = null;
       })
-      .addCase(getNetlines.fulfilled, (state, action) => {
+      .addCase(getNetlinesAndSurfaces.fulfilled, (state, action) => {
         state.loading = false;
         state.netlines = action.payload;
       })
-      .addCase(getNetlines.rejected, (state, action) => {
+      .addCase(getNetlinesAndSurfaces.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });
   },
 });
 
-export default netlinesSlice.reducer;
+export default netlinesAndSurfacesSlice.reducer;

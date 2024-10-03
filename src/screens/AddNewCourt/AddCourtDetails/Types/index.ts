@@ -30,6 +30,7 @@ export interface CourtDetails {
   surface_feature_ids: number[];
   number_of_outdoor_courts: number;
   number_of_indoor_courts: number;
+  total_courts: number,
   longitude: number;
   latitude: number;
   description: string;
