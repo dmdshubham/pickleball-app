@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
     borderRadius: HeightWidth.profilePic / 2,
   },
   marginBottom90: {
-    marginBottom: 90,
+    marginBottom: Spacing.spacing90,
     backgroundColor: Color.black,
   },
   marginTop24: { marginTop: Spacing.large3 },

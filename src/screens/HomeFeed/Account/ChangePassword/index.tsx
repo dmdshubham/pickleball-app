@@ -7,12 +7,11 @@ import PasswordInput from '@components/PasswordInput';
 import { ButtonRole, Color } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import PasswordStrengthMeter from '@screens/Authentication/Signup/components/PasswordStrengthMeter';
-import globalStyles from '@styles/globalStyles';
 import { useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from '../styles';
-import { ChangePasswordProps } from '../types';
 import { goBack } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ChangePassword = () => {
   const [password, setPassword] = useState('');
@@ -34,7 +33,7 @@ const ChangePassword = () => {
   };
 
   return (
-    <SafeAreaView style={globalStyles.safeAreaView}>
+    <CommonSafeAreaView>
       <View style={styles.viewContainer}>
         <Header title={Labels.myAccount.changePassword} goBack={goBack} />
         <ActivityIndicatorComponent
@@ -98,7 +97,7 @@ const ChangePassword = () => {
           />
         </View>
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

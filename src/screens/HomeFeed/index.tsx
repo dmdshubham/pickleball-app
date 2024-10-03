@@ -40,7 +40,6 @@ type NavigationProp = StackNavigationProp<RootStackParamList>;
 const HomeFeed = () => {
   const navigation = useNavigation<NavigationProp>();
   const [tabName, setTab] = useState(Labels.homeFeed.News);
-  const [showMyAccount, setShowMyAccount] = useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
 
   const { userData } = useSelector(
@@ -66,15 +65,9 @@ const HomeFeed = () => {
   const navigateToMyAccount = () => {
     if (!userData) {
       navigate(screens.MY_ACCOUNT);
-      // setShowGuestModal(true);
     } else {
       navigate(screens.MY_ACCOUNT);
-      // setShowMyAccount(true);
     }
-  };
-
-  const handleCrossOnPress = () => {
-    setShowMyAccount(false);
   };
 
   const handleStepNavigation = () => {
@@ -107,7 +100,6 @@ const HomeFeed = () => {
 
   const handleNavigateSignup = () => {
     setShowGuestModal(false);
-    handleCrossOnPress();
     replace(LOGIN_WELCOME);
     dispatch(unAuthUser());
   };
@@ -147,7 +139,7 @@ const HomeFeed = () => {
             handleSignUp={() => handleNavigateSignup()}
           />
         );
-      case !showMyAccount:
+      default:
         return (
           <View>
             <TopBar

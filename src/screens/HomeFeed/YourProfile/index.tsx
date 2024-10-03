@@ -1,10 +1,9 @@
-import { SafeAreaView, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import { styles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect, useState } from 'react';
 import { ButtonRole, Color, Steps } from '@constants/common';
-import { YourProfileProps } from './types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { checkValidField } from '@utils/commonUtils';
@@ -15,7 +14,7 @@ import PersonalDetails from './PersonalDetails';
 import PlayerProfile from './PlayerProfile';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { goBack } from '@utils/navUtils';
-import globalStyles from '@styles/globalStyles';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const YourProfile = () => {
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
@@ -80,7 +79,6 @@ const YourProfile = () => {
     };
     updateUserDetailAPI(params);
     goBack();
-    // handleSave();
   };
 
   const handleOnSave = () => {
@@ -145,7 +143,7 @@ const YourProfile = () => {
     nicknameVal,
   };
   return (
-    <SafeAreaView style={globalStyles.safeAreaView}>
+    <CommonSafeAreaView>
       <ScrollView style={styles.marginBottom90}>
         <Header title={yourProfile} goBack={goBack} />
         <View style={styles.container}>
@@ -189,7 +187,7 @@ const YourProfile = () => {
           onPress={handleOnSave}
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

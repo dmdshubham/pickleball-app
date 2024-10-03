@@ -18,6 +18,14 @@ import { alertBox } from '@utils/commonUtils';
 import { goBack, navigate } from '@utils/navUtils';
 import * as screens from '../../../constants/screens';
 import { Links } from '@constants/links';
+import { removeToken } from '@utils/storageUtils';
+import { useDispatch } from 'react-redux';
+import { removeUserToken } from '@redux/reducers/authStackSlice';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import { removeAuthData } from '@redux/reducers/authSlice';
+import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
+import { persistor } from '@redux/store';
+import { WebPageComponentProps } from '@types/common';
 
 const MyAccount = () => {
   const {
@@ -40,6 +48,14 @@ const MyAccount = () => {
     { image: <TermAndCondition />, label: termAndConditions },
     { image: <HelpAndSupport />, label: helpSupport },
   ];
+  const dispatch = useDispatch();
+
+  const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
+    navigate(screens.WEBVIEW, {
+      url,
+      title,
+    });
+  };
 
   const handleItemClick = async (label: string) => {
     switch (label) {
@@ -53,14 +69,14 @@ const MyAccount = () => {
         navigate(screens.SUBSCRIPTION);
         break;
       case termAndConditions:
-        navigate(screens.WEBVIEW, {
-          url: Links.Pickleball_Url,
+        navigateToWebPage({
+          url: Links.Term_Condition_Url,
           title: Labels.myAccount.termAndConditions,
         });
         break;
       case privacyPolicy:
-        navigate(screens.WEBVIEW, {
-          url: Links.Pickleball_Url,
+        navigateToWebPage({
+          url: Links.Privacy_Policy_Url,
           title: Labels.myAccount.privacyPolicy,
         });
         break;
@@ -74,7 +90,14 @@ const MyAccount = () => {
       title: logout,
       message: logoutMessage,
       cancel: true,
-      onOkClick: () => {},
+      onOkClick: () => {
+        removeToken();
+        dispatch(removeUserToken());
+        dispatch(unAuthUser());
+        dispatch(removeAuthData());
+        dispatch(clearUserState());
+        persistor.purge();
+      },
     });
   };
 

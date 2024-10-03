@@ -101,7 +101,7 @@ export interface AlertBoxProps {
 
 export interface WebPageComponentProps {
   title: string;
-  goBack: () => void;
+  goBack?: () => void;
   url: string;
 }
 

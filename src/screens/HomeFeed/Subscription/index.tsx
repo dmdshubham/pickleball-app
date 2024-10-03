@@ -14,10 +14,11 @@ import {
   SubscriptionToggleBtnData,
 } from '../../../data/DummyDataList';
 import { goBack } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const Subscription = () => {
   return (
-    <SafeAreaView style={globalStyles.safeAreaView}>
+    <CommonSafeAreaView>
       <Header title={Labels.myAccount.subscription} goBack={goBack} />
       <ScrollView nestedScrollEnabled={true} style={styles.subContainer}>
         <Text
@@ -47,7 +48,7 @@ const Subscription = () => {
           scrollEnabled={false}
         />
       </ScrollView>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

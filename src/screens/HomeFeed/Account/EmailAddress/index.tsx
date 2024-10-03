@@ -9,12 +9,12 @@ import { ButtonRole, Color } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
-import { ChangeEmailProps } from '../types';
 import { goBack } from '@utils/navUtils';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ChangeEmail = () => {
   const [newEmail, setNewEmail] = useState('');
@@ -24,7 +24,6 @@ const ChangeEmail = () => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  console.log('userData', userData);
 
   const handleSetNewEmail = (val: string) => {
     setNewEmail(val);
@@ -35,7 +34,7 @@ const ChangeEmail = () => {
   };
 
   return (
-    <SafeAreaView style={globalStyles.safeAreaView}>
+    <CommonSafeAreaView>
       <View>
         <Header title={Labels.myAccount.emailAddress} goBack={goBack} />
         <ActivityIndicatorComponent
@@ -97,7 +96,7 @@ const ChangeEmail = () => {
           onPress={() => {}}
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

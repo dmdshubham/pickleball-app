@@ -1,5 +1,5 @@
 import Header from '@components/Header';
-import { View, FlatList, SafeAreaView } from 'react-native';
+import { View, FlatList } from 'react-native';
 import { Phone, WebSite } from '@assets/images';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -11,6 +11,7 @@ import { styles } from './styles';
 import SupportInput from './InputSupport';
 import { useState } from 'react';
 import { goBack } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 export const HelpAndSupportList = [
   { icon: <WebSite />, itemName: Links.Pickleball_Go_Url },
@@ -26,7 +27,7 @@ const HelpAndSupport = () => {
     setSupportVal(val);
   };
   return (
-    <SafeAreaView style={globalStyles.safeAreaView}>
+    <CommonSafeAreaView>
       <Header title={Labels.myAccount.helpSupport} goBack={goBack} />
       <View style={styles.mainContainer}>
         <Text
@@ -60,7 +61,7 @@ const HelpAndSupport = () => {
           content={Labels.myAccount.supportHandle}
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 
