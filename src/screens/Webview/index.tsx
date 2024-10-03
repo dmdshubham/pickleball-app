@@ -14,6 +14,7 @@ const WebViewScreen = ({ route }) => {
       <WebView
         source={{ uri: route?.params?.url }}
         style={styles.webview}
+        startInLoadingState
         renderLoading={() => (
           <ActivityIndicatorComponent color={Color.black} visible={true} />
         )}
