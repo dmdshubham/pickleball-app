@@ -30,6 +30,7 @@ import {
   MessageImg,
   PlusBottom,
 } from '../assets/images';
+import HomeStackNavigator from './HomeStackNavigator';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -105,7 +106,7 @@ const TabNavigator = () => {
         })}>
         <Tab.Screen
           name={HOME_FEED}
-          component={HomeFeed}
+          component={HomeStackNavigator}
           options={{
             tabBarIcon: ({ focused }) => (
               <TabBarIcon focused={focused} TabIcon={HomeBottomImg} />

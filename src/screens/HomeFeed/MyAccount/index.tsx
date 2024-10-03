@@ -7,7 +7,6 @@ import User from '@assets/images/user';
 import Settings from '@assets/images/settings';
 import { styles } from './styles';
 import MenuList from './MenuList';
-import { useUserRole } from '@utils/authRoles';
 import Frame from '@assets/images/frame';
 import PrivacyPolicy from '@assets/images/privacyPolicy';
 import TermAndCondition from '@assets/images/termAndCondition';
@@ -15,14 +14,13 @@ import HelpAndSupport from '@assets/images/helpAndSupport';
 import Button from '@components/Button';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import { alertBox } from '@utils/commonUtils';
+import { goBack, logoutUser, navigate } from '@utils/navUtils';
+import * as screens from '../../../constants/screens';
+import { Links } from '@constants/links';
+import { useDispatch } from 'react-redux';
+import { WebPageComponentProps } from '@types/common';
 
-interface MyAccountProps {
-  handleCrossOnPress: () => void;
-  handleItemClick: (label: string) => void;
-}
-
-const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
-  const role = useUserRole();
+const MyAccount = () => {
   const {
     myAccount,
     yourProfile,
@@ -43,22 +41,56 @@ const MyAccount = ({ handleCrossOnPress, handleItemClick }: MyAccountProps) => {
     { image: <TermAndCondition />, label: termAndConditions },
     { image: <HelpAndSupport />, label: helpSupport },
   ];
+  const dispatch = useDispatch();
+
+  const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
+    navigate(screens.WEBVIEW, {
+      url,
+      title,
+    });
+  };
+
+  const handleItemClick = async (label: string) => {
+    switch (label) {
+      case yourProfile:
+        navigate(screens.YOUR_PROFILE);
+        break;
+      case account:
+        navigate(screens.ACCOUNT_SETTINGS);
+        break;
+      case subscription:
+        navigate(screens.SUBSCRIPTION);
+        break;
+      case termAndConditions:
+        navigateToWebPage({
+          url: Links.Term_Condition_Url,
+          title: Labels.myAccount.termAndConditions,
+        });
+        break;
+      case privacyPolicy:
+        navigateToWebPage({
+          url: Links.Privacy_Policy_Url,
+          title: Labels.myAccount.privacyPolicy,
+        });
+        break;
+      case helpSupport:
+        navigate(screens.HELP_SUPPORT);
+    }
+  };
 
   const logOutConfirmation = () => {
-      alertBox({
-        title: logout,
-        message: logoutMessage,
-        cancel: true,
-        onOkClick: () => handleItemClick(logout),
-      })
-  }
+    alertBox({
+      title: logout,
+      message: logoutMessage,
+      cancel: true,
+      onOkClick: () => logoutUser(),
+    });
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.container}>
-        <TouchableOpacity
-          style={styles.crossIconStyle}
-          onPress={handleCrossOnPress}>
+        <TouchableOpacity style={styles.crossIconStyle} onPress={goBack}>
           <CrossIcon />
         </TouchableOpacity>
         <Text

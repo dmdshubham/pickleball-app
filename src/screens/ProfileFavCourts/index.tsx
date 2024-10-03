@@ -1,8 +1,8 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { View, Animated, SafeAreaView } from 'react-native';
+import { View, Animated } from 'react-native';
 import { useDispatch } from 'react-redux';
 import ToggleButton from '@components/Button/ToggleButton';
-import { Color, Steps } from '@constants/common';
+import { Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import AnimatedView from './AnimatedView';
 import CustomMap from '@components/CustomMap';
@@ -17,7 +17,6 @@ import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
 import { useSetCourtData } from './hooks/useSetCourtdata';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import globalStyles from '@styles/globalStyles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ProfileFavCourts = ({ route }) => {
@@ -83,11 +82,7 @@ const ProfileFavCourts = ({ route }) => {
           handleSearch={handleSearch}
         />
 
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={loading}
-        />
+        <ActivityIndicatorComponent visible={loading} />
         <View style={styles.flatListContainer}>
           {isListView ? (
             <View style={styles.viewPadding}>

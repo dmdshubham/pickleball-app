@@ -10,40 +10,36 @@ import { Color } from '@constants/common';
 const DealsTab = () => {
   const { dealsData, loading, fetchHomeFeedDeals } = useHomeFeedDeals();
   const [isRefreshing, setIsRefreshing] = useState(false);
-  useEffect(()=>{
-    fetchHomeFeedDeals()
-  }, [])
+  useEffect(() => {
+    fetchHomeFeedDeals();
+  }, []);
 
-  const onRefresh = async() => {
-    setIsRefreshing(true)
+  const onRefresh = async () => {
+    setIsRefreshing(true);
     await fetchHomeFeedDeals();
     setTimeout(() => {
-      setIsRefreshing(false)
+      setIsRefreshing(false);
     }, 1000);
-  }
+  };
   return (
-    <ScrollView 
+    <ScrollView
       style={styles.container}
       refreshControl={
         <RefreshControl
-          refreshing={isRefreshing} 
-          onRefresh={onRefresh} 
-          tintColor={Color.white} 
-          colors={[Color.white]} 
+          refreshing={isRefreshing}
+          onRefresh={onRefresh}
+          tintColor={Color.white}
+          colors={[Color.white]}
         />
-      }
-      >
-      {loading && !isRefreshing ?
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={true}
-      /> : 
-      <>
-        <FilterTags />
-        <DealsListing deals={dealsData?.location?.data ?? []} />
-      </>
-      }
+      }>
+      {loading && !isRefreshing ? (
+        <ActivityIndicatorComponent visible={true} />
+      ) : (
+        <>
+          <FilterTags />
+          <DealsListing deals={dealsData?.location?.data ?? []} />
+        </>
+      )}
       <View style={styles.bottomHight} />
     </ScrollView>
   );

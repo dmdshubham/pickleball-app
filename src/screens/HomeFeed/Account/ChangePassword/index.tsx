@@ -4,16 +4,16 @@ import Header from '@components/Header';
 import { IconsLibrary } from '@components/Icon/iconsLibrary';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import PasswordInput from '@components/PasswordInput';
-import { ButtonRole, Color } from '@constants/common';
+import { ButtonRole } from '@constants/common';
 import { Labels, Placeholders } from '@constants/labels';
 import PasswordStrengthMeter from '@screens/Authentication/Signup/components/PasswordStrengthMeter';
-import globalStyles from '@styles/globalStyles';
 import { useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from '../styles';
-import { ChangePasswordProps } from '../types';
+import { goBack } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
-const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
+const ChangePassword = () => {
   const [password, setPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -33,14 +33,10 @@ const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
   };
 
   return (
-    <SafeAreaView>
+    <CommonSafeAreaView>
       <View style={styles.viewContainer}>
-        <Header title={title} goBack={handleBack} />
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={false}
-        />
+        <Header title={Labels.myAccount.changePassword} goBack={goBack} />
+        <ActivityIndicatorComponent visible={false} />
         <View style={styles.subView}>
           <KeyboardAvoidView>
             <PasswordInput
@@ -97,7 +93,7 @@ const ChangePassword = ({ title, handleBack }: ChangePasswordProps) => {
           />
         </View>
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

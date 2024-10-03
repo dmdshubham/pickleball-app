@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import TextWrapper from '@components/TextWrapper';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -194,11 +194,7 @@ const PersonalInfo = () => {
             subHeading={subHeader}
             styles={[globalStyles.width80, styles.marginVert]}
           />
-          <ActivityIndicatorComponent
-            size="large"
-            color={Color.white}
-            visible={loading}
-          />
+          <ActivityIndicatorComponent visible={loading} />
 
           {RenderProfileInfoSteps()}
         </View>

@@ -61,8 +61,6 @@ const NewsTab = () => {
       {showPermissionGranted ? <LocationGrantedPopup handleContinue={closeGrantedPopUp} /> : null}
       {loading && !isRefreshing ? (
         <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
           visible={true}
         />
       ) : (
