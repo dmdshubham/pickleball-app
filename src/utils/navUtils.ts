@@ -1,7 +1,19 @@
-import { createNavigationContainerRef, CommonActions, NavigationAction, ParamListBase } from '@react-navigation/native';
+import {
+  createNavigationContainerRef,
+  CommonActions,
+  ParamListBase,
+} from '@react-navigation/native';
 import { StackActions } from '@react-navigation/routers';
+import { useDispatch } from 'react-redux';
+import { removeToken } from './storageUtils';
+import { removeUserToken } from '@redux/reducers/authStackSlice';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import { removeAuthData } from '@redux/reducers/authSlice';
+import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
+import { persistor } from '@redux/store';
 
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
+const dispatch = useDispatch();
 
 export function navigate(name: string, params?: object) {
   if (navigationRef.isReady()) {
@@ -21,43 +33,43 @@ export function reset(name: string, params?: object) {
       CommonActions.reset({
         index: 1,
         routes: [{ name, params }],
-      })
+      }),
     );
   }
 }
 
 export function replace(name: string, params?: object) {
   if (navigationRef.isReady()) {
-    navigationRef.dispatch(
-      StackActions.replace(name, params)
-    );
+    navigationRef.dispatch(StackActions.replace(name, params));
   }
 }
 
 export function push(name: string, params?: object) {
   if (navigationRef.isReady()) {
-    navigationRef.dispatch(
-      StackActions.push(name, params)
-    );
+    navigationRef.dispatch(StackActions.push(name, params));
   }
 }
 
 export function pop(count: number = 1) {
   if (navigationRef.isReady()) {
-    navigationRef.dispatch(
-      StackActions.pop(count)
-    );
+    navigationRef.dispatch(StackActions.pop(count));
   }
 }
 
 export function popToTop() {
   if (navigationRef.isReady()) {
-    navigationRef.dispatch(
-      StackActions.popToTop()
-    );
+    navigationRef.dispatch(StackActions.popToTop());
   }
 }
 
+export function logoutUser() {
+  removeToken();
+  dispatch(removeUserToken());
+  dispatch(unAuthUser());
+  dispatch(removeAuthData());
+  dispatch(clearUserState());
+  persistor.purge();
+}
 export default {
   navigate,
   goBack,

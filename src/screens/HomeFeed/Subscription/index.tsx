@@ -7,18 +7,19 @@ import ToggleButton from './ToggleButton';
 import RenderSubscriptionList from './RenderSubscriptionList';
 import { FlatList } from 'react-native-gesture-handler';
 import RenderPlanList from './RenderPlanList';
-import { SubscriptionProps } from './types';
 import { styles } from './styles';
 import {
   PlanList,
   SubscriptionList,
   SubscriptionToggleBtnData,
 } from '../../../data/DummyDataList';
+import { goBack } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
-const Subscription = ({ title, handleBack }: SubscriptionProps) => {
+const Subscription = () => {
   return (
-    <View>
-      <Header title={title} goBack={handleBack} />
+    <CommonSafeAreaView>
+      <Header title={Labels.myAccount.subscription} goBack={goBack} />
       <ScrollView nestedScrollEnabled={true} style={styles.subContainer}>
         <Text
           content={Labels.myAccount.subscriptionScreen.YourSubscription}
@@ -47,7 +48,7 @@ const Subscription = ({ title, handleBack }: SubscriptionProps) => {
           scrollEnabled={false}
         />
       </ScrollView>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 

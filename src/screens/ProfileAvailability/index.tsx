@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, Alert, SafeAreaView } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import OnboardingFooter from '../../components/Footer/Onboarding';
 import { Buttons, Labels } from '../../constants/labels';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { Days } from '@enums/ENUM';
-import { Color, Steps } from '@constants/common';
+import { Steps } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import DropdownList from '../../components/DropdownList';
@@ -121,11 +121,7 @@ const ProfileAvailability = ({
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={loading}
-        />
+        <ActivityIndicatorComponent visible={loading} />
         {!fromAddAvailability ? (
           <ProgressView step={Steps.Step8} totalSteps={Steps.Step8} />
         ) : null}

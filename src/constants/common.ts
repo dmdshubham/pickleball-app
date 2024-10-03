@@ -141,6 +141,7 @@ export enum Spacing {
   xxxLarge5 = 56,
   xxxxLarge2 = 60,
   xxxxLarge3 = 80,
+  spacing90 = 90,
   spacing150 = 150,
   spacing550 = 550,
 }
@@ -514,7 +515,7 @@ export const GameRepeateOptions = [
 
 export const NUMBER_OF_COURTS = {
   MIN: 0,
-  MAX: 49
+  MAX: 49,
 };
 export const Opacity = {
   opacity1: 0.1,
@@ -527,10 +528,15 @@ export const Opacity = {
   opacity8: 0.8,
   opacity9: 0.9,
   opacity10: 1.0,
-}
+};
 export enum ChatEnum {
   game = 'game',
   searchGroup = 'searchGroup',
   leaveGroup = 'leaveGroup',
-  members = 'members'
+  members = 'members',
+}
+
+export enum LoaderSize {
+  Large = 'large',
+  Small = 'small',
 }
