@@ -1,9 +1,10 @@
 export interface ActionButtonPros {
-    buttonText: string;
-    buttonIcon: React.ReactNode;
-    onButtonPress: () => void
+  buttonText: string;
+  buttonIcon: React.ReactNode;
+  onButtonPress: () => void;
 }
 
 export interface ActionButtonSheetProps {
-    hideCenterActionButtons: () => void;
+  hideCenterActionButtons: () => void;
+  showSignupModal?: () => void;
 }
