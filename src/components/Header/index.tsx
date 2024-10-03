@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import {
   TextStyle,
   TouchableOpacity,
@@ -17,8 +17,9 @@ interface props {
   titleStyle?: TextStyle;
   rightTextStyle?: TextStyle;
   activeOpacity?: TouchableOpacityProps['activeOpacity'];
-  onPressRightText?: () => {};
+  onPressRightText?: () => void;
   disabledHeaderRight?: boolean;
+  rightElement?: ReactNode
 }
 
 const Header = ({
@@ -30,6 +31,7 @@ const Header = ({
   onPressRightText,
   activeOpacity = 1,
   disabledHeaderRight = false,
+  rightElement
 }: props) => {
   return (
     <View style={styles.container}>
@@ -45,10 +47,14 @@ const Header = ({
         onPress={onPressRightText}
         style={disabledHeaderRight ? styles.disabledRight : null}
         activeOpacity={activeOpacity}>
-        <Text
-          content={rightText}
-          style={[globalStyles.header2, styles.headerTxt, rightTextStyle]}
-        />
+        {rightElement ?
+          rightElement
+          :
+          <Text
+            content={rightText}
+            style={[globalStyles.header2, styles.headerTxt, rightTextStyle]}
+          />
+        }
       </TouchableOpacity>
     </View>
   );

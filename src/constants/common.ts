@@ -353,6 +353,7 @@ export enum Percentages {
   percent10 = '10%',
   percent50 = '50%',
   percent110 = '110%',
+  percent18 = '18%',
 }
 
 export enum Keys {
@@ -532,5 +533,6 @@ export enum ChatEnum {
   game = 'game',
   searchGroup = 'searchGroup',
   leaveGroup = 'leaveGroup',
-  members = 'members'
+  members = 'members',
+  operator = 'operator'
 }

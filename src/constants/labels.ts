@@ -484,6 +484,7 @@ export const Labels = {
     Create: 'Create',
     NoNameWithBrackets: '(No Name)',
     ErrorCreatingGroup: 'Error creating group channel:',
+    Admin: "Admin"
   },
 };
 
