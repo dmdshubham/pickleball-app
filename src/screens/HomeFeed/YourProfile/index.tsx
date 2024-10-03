@@ -15,6 +15,7 @@ import PlayerProfile from './PlayerProfile';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 const YourProfile = () => {
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
@@ -144,41 +145,44 @@ const YourProfile = () => {
   };
   return (
     <CommonSafeAreaView>
-      <ScrollView style={styles.marginBottom90}>
-        <Header title={yourProfile} goBack={goBack} />
-        <View style={styles.container}>
-          <AddProfilePic
-            modalVisible={modalVisible}
-            profilePic={profilePic}
-            setProfilePic={setProfilePic}
-            setModalVisible={setModalVisible}
-            handleEdit={handleEdit}
-            profileViewStyle={styles.profileView}
-            profileEditStyle={styles.profileEdit}
-            imageStyle={styles.imageStyle}
-            isFromYourProfile={true}
-          />
-          <TabHeader
-            selectedTitle={tabName}
-            tabSelectedItem={tabItemPress} // it will be changes in next PR of Player Profile section
-            tabHeaders={[
-              Labels.myAccount.personalInfo,
-              Labels.myAccount.playerProfile,
-            ]}
-          />
-          <View style={styles.marginTop24} />
-
-          {tabName === Labels.myAccount.personalInfo ? (
-            <PersonalDetails personalDetailsParams={personalDetailsParams} />
-          ) : (
-            <PlayerProfile
-              handleSearch={handleSearch}
-              location={location}
-              selectedLocation={selectedLocation}
+      <KeyboardAvoidView>
+        <ScrollView>
+          <Header title={yourProfile} goBack={goBack} />
+          <View style={styles.container}>
+            <AddProfilePic
+              modalVisible={modalVisible}
+              profilePic={profilePic}
+              setProfilePic={setProfilePic}
+              setModalVisible={setModalVisible}
+              handleEdit={handleEdit}
+              profileViewStyle={styles.profileView}
+              profileEditStyle={styles.profileEdit}
+              imageStyle={styles.imageStyle}
+              isFromYourProfile={true}
             />
-          )}
-        </View>
-      </ScrollView>
+            <TabHeader
+              selectedTitle={tabName}
+              tabSelectedItem={tabItemPress} // it will be changes in next PR of Player Profile section
+              tabHeaders={[
+                Labels.myAccount.personalInfo,
+                Labels.myAccount.playerProfile,
+              ]}
+            />
+            <View style={styles.marginTop24} />
+
+            {tabName === Labels.myAccount.personalInfo ? (
+              <PersonalDetails personalDetailsParams={personalDetailsParams} />
+            ) : (
+              <PlayerProfile
+                handleSearch={handleSearch}
+                location={location}
+                selectedLocation={selectedLocation}
+              />
+            )}
+          </View>
+          <View style={styles.marginBottom90} />
+        </ScrollView>
+      </KeyboardAvoidView>
       <View style={styles.saveStyle}>
         <Button
           title={Buttons.SAVE}

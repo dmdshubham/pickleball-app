@@ -175,6 +175,7 @@ const TabNavigator = () => {
           {/* TODO: Need to set spacing and placing of action buttons */}
           <CenterActionButtons
             hideCenterActionButtons={hideCenterActionButtons}
+            showSignupModal={() => setShowSignUpModal(true)}
           />
         </View>
       </CustomBottomSheet>
