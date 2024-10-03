@@ -4,20 +4,22 @@ import { Phone, WebSite } from '@assets/images';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { Links } from '@constants/links';
-import { PhoneNo } from '@constants/common';
+import { ButtonRole, Color, PhoneNo } from '@constants/common';
 import RenderHelpAndSupportSettings from './RenderHelpAndSupportSettings';
-import { Labels, Placeholders } from '@constants/labels';
+import { Buttons, Labels, Placeholders } from '@constants/labels';
 import { styles } from './styles';
 import SupportInput from './InputSupport';
 import { useState } from 'react';
-import { HelpAndSupportProps } from '@types/common';
+import { goBack } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import Button from '@components/Button';
 
 export const HelpAndSupportList = [
   { icon: <WebSite />, itemName: Links.Pickleball_Go_Url },
   { icon: <Phone />, itemName: PhoneNo },
 ];
 
-const HelpAndSupport = ({ title, handleGoBack }: HelpAndSupportProps) => {
+const HelpAndSupport = () => {
   const [supportVal, setSupportVal] = useState('');
   const [supportError, setSupportError] = useState('');
 
@@ -26,8 +28,8 @@ const HelpAndSupport = ({ title, handleGoBack }: HelpAndSupportProps) => {
     setSupportVal(val);
   };
   return (
-    <View>
-      <Header title={title} goBack={handleGoBack} />
+    <CommonSafeAreaView>
+      <Header title={Labels.myAccount.helpSupport} goBack={goBack} />
       <View style={styles.mainContainer}>
         <Text
           content={Labels.myAccount.contactUs}
@@ -37,6 +39,8 @@ const HelpAndSupport = ({ title, handleGoBack }: HelpAndSupportProps) => {
           style={styles.listView}
           data={HelpAndSupportList}
           renderItem={({ item }) => RenderHelpAndSupportSettings({ item })}
+          scrollEnabled={false}
+          keyExtractor={({ item }) => item + ''}
         />
 
         <Text
@@ -60,7 +64,15 @@ const HelpAndSupport = ({ title, handleGoBack }: HelpAndSupportProps) => {
           content={Labels.myAccount.supportHandle}
         />
       </View>
-    </View>
+      <View style={styles.saveStyle}>
+        <Button
+          title={Buttons.SUBMIT}
+          role={ButtonRole.primary}
+          color={Color.white}
+          onPress={goBack}
+        />
+      </View>
+    </CommonSafeAreaView>
   );
 };
 

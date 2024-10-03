@@ -45,6 +45,7 @@ export const Buttons = {
   VIEW_GAME: 'View Game',
   UPDATE: 'Update',
   CHECKIN: 'Check-in',
+  SUBMIT: 'Submit',
 };
 
 export const Placeholders = {
@@ -268,8 +269,8 @@ export const Labels = {
     gameCreated: 'Your game was created!',
     remove: 'Remove',
     editGame: 'Edit game',
-    description: "Description",
-    descriptionText: "E.g. I’ve reserved court 2 under the name Pete Pete.",
+    description: 'Description',
+    descriptionText: 'E.g. I’ve reserved court 2 under the name Pete Pete.',
     tomorrow: 'Tomorrow',
     gameTime: 'at 7:00am',
   },
@@ -446,7 +447,7 @@ export const Labels = {
     Public: 'Public',
     Private: 'Private',
     Update_Court: 'Update court image',
-    Add_Court: 'Add court image'
+    Add_Court: 'Add court image',
   },
   exploreCourtScreen: {
     Filters: 'Filters',
@@ -474,12 +475,12 @@ export const Labels = {
   },
   chatFeed: {
     Chats: 'Chats',
-    groupInformation: "Group Information",
-    notifications: "Notifications",
-    members: "Members",
-    subtitle: "Subtitle 2",
-    searchGroup: "Search in group",
-    leaveGroup: "Leave group",
+    groupInformation: 'Group Information',
+    notifications: 'Notifications',
+    members: 'Members',
+    subtitle: 'Subtitle 2',
+    searchGroup: 'Search in group',
+    leaveGroup: 'Leave group',
     SelectMembers: 'Select members',
     Create: 'Create',
     NoNameWithBrackets: '(No Name)',

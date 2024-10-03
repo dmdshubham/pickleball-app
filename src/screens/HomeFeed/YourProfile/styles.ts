@@ -7,7 +7,6 @@ import {
   Spacing,
   windowHeight,
 } from '@constants/common';
-import { isiOS } from '@constants/platform';
 import { StyleSheet } from 'react-native';
 
 const HeightWidth = {
@@ -16,7 +15,11 @@ const HeightWidth = {
 };
 
 export const styles = StyleSheet.create({
-  container: { flex: 1, marginHorizontal: Spacing.large3 },
+  safeView: {
+    flex: Dimension.xxxxSmall2,
+    backgroundColor: Color.chineseBlack,
+  },
+  container: { flex: Spacing.xSmall1, marginHorizontal: Spacing.large3 },
   imageView: {
     alignItems: Alignment.flex_start,
   },
@@ -44,7 +47,10 @@ export const styles = StyleSheet.create({
     width: HeightWidth.profilePic,
     borderRadius: HeightWidth.profilePic / 2,
   },
-  marginBottom90: { marginBottom: 90 },
+  marginBottom90: {
+    marginBottom: Spacing.spacing90,
+    backgroundColor: Color.black,
+  },
   marginTop24: { marginTop: Spacing.large3 },
   saveStyle: {
     position: Position.absolute,

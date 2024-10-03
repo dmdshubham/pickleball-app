@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, ScrollView, SafeAreaView } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { FINAL_RATINGS, PROFILE_RATING_NAVIGATION } from '@constants/screens';
 import Text from '@components/Text';
 import { Buttons, Labels } from '@constants/labels';
-import { ButtonRole, Fonts, FontSizes, Steps, Color } from '@constants/common';
+import { ButtonRole, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import StepHeader from '@components/StepHeader';
 import ProgressView from '@components/ProgressView';
@@ -17,7 +17,6 @@ import { Status } from '@enums/ENUM';
 import { navigate } from '@utils/navUtils';
 import { useSelector } from 'react-redux';
 import { useGetGameInfo } from '@redux/hooks/useGetGameInfo';
-import globalStyles from '@styles/globalStyles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const ProfileGameInfo = () => {
@@ -96,11 +95,7 @@ const ProfileGameInfo = () => {
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
-        <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
-          visible={loading}
-        />
+        <ActivityIndicatorComponent visible={loading} />
         <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} />
         <ScrollView contentContainerStyle={styles.scrollViewContent}>
           <StepHeader

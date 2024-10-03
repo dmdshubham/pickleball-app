@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
-import { FavouriteSelected } from '@assets/images';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { gameListPopupProps } from './types';
@@ -10,9 +9,16 @@ import { GameCardProps } from '@components/GameCard/types';
 import { SinglesNewsDummyList } from '../../../../data/DummyDataList';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 
-const GameListPopup = ({ handleClose, selectedLocation }: gameListPopupProps) => {
+const GameListPopup = ({ handleClose, selectedLocation, showSignupModal }: gameListPopupProps) => {
   const [listData, setListData] = useState(SinglesNewsDummyList);
 
+  const renderGameCard = ({ item } : GameCardProps) => (
+   <GameCard 
+    item={item} 
+    closePopup={handleClose}
+    showSignupModal={showSignupModal}
+  />
+  )
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
@@ -29,7 +35,8 @@ const GameListPopup = ({ handleClose, selectedLocation }: gameListPopupProps) =>
             keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}
-            renderItem={({ item } : GameCardProps) => <GameCard item={item} closePopup={handleClose} />} />
+            renderItem={renderGameCard}
+          />
         </View>
       </View>
     </ModalView>

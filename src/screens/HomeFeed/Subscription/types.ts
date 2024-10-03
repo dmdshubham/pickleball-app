@@ -1,7 +1,3 @@
-export interface SubscriptionProps {
-  title: string;
-  handleBack: () => void;
-}
 export interface RenderPlanListProps {
   item: string;
 }

@@ -33,13 +33,14 @@ export const styles = StyleSheet.create({
   locationName: {
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
-    marginVertical: Spacing.small4
+    marginTop: Spacing.large3,
+    marginBottom: Spacing.small4
   },
   imageView: {
     alignItems: Alignment.flex_start,
   },
   courtAmenitiesView: {
-    marginTop: Spacing.large3,
+    marginTop: Spacing.xxSmall,
   },
   scrollStyle: {
     flex: Spacing.xSmall1,

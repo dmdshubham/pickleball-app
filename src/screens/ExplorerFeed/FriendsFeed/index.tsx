@@ -9,7 +9,7 @@ import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
 import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
-import { FavouriteSelected, FilterImg } from '@assets/images';
+import { FavouriteSelected } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
 import FriendListPopup from '../components/FriendsListPopup';
@@ -20,6 +20,8 @@ import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import Filters from '@components/Filters';
 import { FriendsFilterData, FriendsPlayingList } from './filterFriendsData';
 import PlayingFriendListPopup from '../components/PlayingFriendsPopup';
+import SignUpModal from '@components/SignUpModal';
+import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
@@ -27,7 +29,7 @@ const FriendsFeed = () => {
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] = useState(false);
-  
+  const [showGuestModal,setShowGuestModal] = useState(false)
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
@@ -88,12 +90,13 @@ const FriendsFeed = () => {
   const listViewContent = () => (
     <View style={styles.listView}>
       <View style={styles.hrFlex}>
-        <TouchableOpacity onPress={() => setIsVisibleFriendsPlayingList(true)}>
+        <OverlappingProfileCircles images={ProfileImages} />
+        <TouchableOpacity style={styles.marginLeft} onPress={() => setIsVisibleFriendsPlayingList(true)}>
         <Text
           content={getNearByContent()}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge2}
-          style={ globalStyles.header2}
+          style={globalStyles.header2}
         />
         </TouchableOpacity>
       </View>
@@ -137,6 +140,7 @@ const FriendsFeed = () => {
         <GameListPopup 
           selectedLocation={selectedLocation}
           handleClose={()=>setIsVisibleGamesPopup(false)} 
+          showSignupModal={()=>setShowGuestModal(true)} 
         /> : null}
       {isVisibleFriendsPopup ? 
         <FriendListPopup 
@@ -146,10 +150,11 @@ const FriendsFeed = () => {
         <Filters filterData={FriendsFilterData} handleClose={handleClose} />
       ) : null}
       {isVisibleFriendsPlayingList ? (
-                <PlayingFriendListPopup 
-                handleClose={()=>setIsVisibleFriendsPlayingList(false)} 
-              />
+        <PlayingFriendListPopup 
+          handleClose={()=>setIsVisibleFriendsPlayingList(false)} 
+        />
       ) : null}
+      {showGuestModal ? <SignUpModal handleClose={() => setShowGuestModal(false)} /> : null}
 
     </View>
   );

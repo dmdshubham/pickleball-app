@@ -2,11 +2,13 @@ import React, { useEffect, useState } from 'react';
 import NewsList from '../NewsList';
 import { useHomeFeedNews } from '@redux/hooks/useHomeFeedNews';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { Color } from '@constants/common';
+import { Color, Keys } from '@constants/common';
 import { useGetZones } from '@redux/hooks/useGetZones';
 import { RefreshControl, ScrollView } from 'react-native';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import LocationModal from '@components/LocationModal';
+import { requestPermission, storeData } from '@utils/authUtils';
+import { Affirmatives } from '@enums/ENUM';
 
 const NewsTab = () => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
@@ -14,13 +16,20 @@ const NewsTab = () => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [askLocationPermission, setAskLocationPermission] = useState(false);
   const [showPermissionGranted, setShowPermissionGranted] = useState(false);
+  
   useEffect(() => {
     fetchHomeFeedNews();
     setTimeout(() => {
-      setAskLocationPermission(true)
+      checkLocationPermission()
     }, 4000);
     // fetchZones() // Need to clear the functionality to fetch Ad acc to zone ID.
   }, []);
+
+  const checkLocationPermission = async() => {
+    const isLocationPermission = await requestPermission();
+    if(isLocationPermission !== Affirmatives.YES)
+      setAskLocationPermission(true)
+  }
 
   const onRefresh = async() => {
     setIsRefreshing(true)
@@ -38,6 +47,7 @@ const NewsTab = () => {
 
   const handleAllow = async () => {
     // Allow location permission logic
+    storeData(Keys.LOCATION_PERMISSION, Affirmatives.YES);
     closePermissionPopUp()
     setShowPermissionGranted(true)
   };
@@ -61,8 +71,6 @@ const NewsTab = () => {
       {showPermissionGranted ? <LocationGrantedPopup handleContinue={closeGrantedPopUp} /> : null}
       {loading && !isRefreshing ? (
         <ActivityIndicatorComponent
-          size="large"
-          color={Color.white}
           visible={true}
         />
       ) : (
