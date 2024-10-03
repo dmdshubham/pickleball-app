@@ -20,6 +20,7 @@ import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import Filters from '@components/Filters';
 import { FriendsFilterData, FriendsPlayingList } from './filterFriendsData';
 import PlayingFriendListPopup from '../components/PlayingFriendsPopup';
+import SignUpModal from '@components/SignUpModal';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
@@ -27,7 +28,7 @@ const FriendsFeed = () => {
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] = useState(false);
-  
+  const [showGuestModal,setShowGuestModal] = useState(false)
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
@@ -137,6 +138,7 @@ const FriendsFeed = () => {
         <GameListPopup 
           selectedLocation={selectedLocation}
           handleClose={()=>setIsVisibleGamesPopup(false)} 
+          showSignupModal={()=>setShowGuestModal(true)} 
         /> : null}
       {isVisibleFriendsPopup ? 
         <FriendListPopup 
@@ -150,6 +152,7 @@ const FriendsFeed = () => {
           handleClose={()=>setIsVisibleFriendsPlayingList(false)} 
         />
       ) : null}
+      {showGuestModal ? <SignUpModal handleClose={() => setShowGuestModal(false)} /> : null}
 
     </View>
   );
