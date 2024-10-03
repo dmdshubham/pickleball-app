@@ -7,7 +7,6 @@ import User from '@assets/images/user';
 import Settings from '@assets/images/settings';
 import { styles } from './styles';
 import MenuList from './MenuList';
-import { useUserRole } from '@utils/authRoles';
 import Frame from '@assets/images/frame';
 import PrivacyPolicy from '@assets/images/privacyPolicy';
 import TermAndCondition from '@assets/images/termAndCondition';
@@ -15,16 +14,10 @@ import HelpAndSupport from '@assets/images/helpAndSupport';
 import Button from '@components/Button';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import { alertBox } from '@utils/commonUtils';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, logoutUser, navigate } from '@utils/navUtils';
 import * as screens from '../../../constants/screens';
 import { Links } from '@constants/links';
-import { removeToken } from '@utils/storageUtils';
 import { useDispatch } from 'react-redux';
-import { removeUserToken } from '@redux/reducers/authStackSlice';
-import { unAuthUser } from '@redux/reducers/authRoles';
-import { removeAuthData } from '@redux/reducers/authSlice';
-import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
-import { persistor } from '@redux/store';
 import { WebPageComponentProps } from '@types/common';
 
 const MyAccount = () => {
@@ -90,14 +83,7 @@ const MyAccount = () => {
       title: logout,
       message: logoutMessage,
       cancel: true,
-      onOkClick: () => {
-        removeToken();
-        dispatch(removeUserToken());
-        dispatch(unAuthUser());
-        dispatch(removeAuthData());
-        dispatch(clearUserState());
-        persistor.purge();
-      },
+      onOkClick: () => logoutUser(),
     });
   };
 
