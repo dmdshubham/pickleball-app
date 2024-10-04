@@ -62,10 +62,6 @@ const ViewCourt = () => {
               style={styles.title}
               content={courtDetails[0]?.full_address}
             />
-            <TouchableOpacity
-              style={[globalStyles.editPencil, styles.pencilIcon]}>
-              <ProfileEdit />
-            </TouchableOpacity>
           </View>
 
           <View style={styles.courtInfo}>
