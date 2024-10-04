@@ -82,7 +82,6 @@ const NearbyGridView = () => {
           selectedLocation={selectedLocation}
           handleClose={()=>setIsVisibleGamesPopup(false)}
           showSignupModal={()=>setShowGuestModal(true)} 
-
         /> : null}
       {showGuestModal ? <SignUpModal handleClose={() => setShowGuestModal(false)} /> : null}
       </View>
