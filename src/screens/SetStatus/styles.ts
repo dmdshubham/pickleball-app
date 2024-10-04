@@ -28,10 +28,6 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.large4,
     paddingHorizontal: Spacing.medium1,
   },
-  youNotLooking: {
-    color: Color.lightGrey,
-    marginTop: Spacing.large2,
-  },
   buttonsView: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_around,

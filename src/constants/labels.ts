@@ -321,8 +321,8 @@ export const Labels = {
   },
   setStatus: {
     Set_Your_Status: 'Set your Status',
-    Not_Available: 'Not available',
-    available: 'Available',
+    Not_Playing: 'Not playing',
+    Want_To_Play: 'Want to play',
     playing: 'Playing',
     You_Not_Looking: 'You’re not looking to play right now.',
     Let_Others_Know:

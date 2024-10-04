@@ -154,3 +154,28 @@ export interface BottomTabBarIconProps {
   focused: boolean;
   TabIcon: React.ElementType;
 }
+
+export interface AdObject {
+  accompanied_html?: string;
+  accupixel_url?: string;
+  alt_text?: string;
+  banner_id?: string;
+  body?: string;
+  eligible_url?: string;
+  height?: string;
+  image_url?: string;
+  placement_id?: string;
+  rcb?: string;
+  rct?: string;
+  redirect_url?: string;
+  refresh_time?: string;
+  refresh_url?: string;
+  target?: string;
+  tracking_pixel?: string;
+  user_frequency_expiry?: string;
+  user_frequency_start?: string;
+  user_frequency_views?: string;
+  viewable_url?: string;
+  width?: string;
+}
+
