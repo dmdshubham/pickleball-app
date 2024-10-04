@@ -48,6 +48,7 @@ export const Buttons = {
   SUBMIT: 'Submit',
   EMAIL_SIGNIN_LINK: 'Email a sign-in link',
   RESET_PASSWORD: 'Reset Password',
+  OPEN_EMAIL_APP: 'Open email app',
 };
 
 export const Placeholders = {
@@ -495,6 +496,12 @@ export const Labels = {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
     No_Need_To_Reset: 'No need to reset your password.',
     OR: 'or',
+    Check_Your_Email: 'Check your email',
+    Email_Link_Reset_Message: 'We sent a password reset link to:',
+    Email_Example: 'cam@pepperplane.com',
+    Did_Not_Receive_Email: 'Didn’t receive the email? Click to resend',
+    Email_Link_Signin_Message: 'We sent a sign-in link link to:',
+    Click_To_Resend: 'Click to resend',
   },
 };
 
