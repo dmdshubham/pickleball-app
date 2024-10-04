@@ -583,3 +583,30 @@ export const groupSettingsMenu = [
     key: ChatEnum.leaveGroup
   }
 ];
+
+export const PaddleList = [
+  {
+    paddleId: '1',
+    location: 'Mumbai, India',
+    isUnlocked: true,
+    paddleIconLink: '',
+  },
+  {
+    paddleId: '2',
+    location: 'Jaipur, India',
+    isUnlocked: true,
+    paddleIconLink: '',
+  },
+  {
+    paddleId: '3',
+    location: 'NYC',
+    isUnlocked: false,
+    paddleIconLink: '',
+  },
+  {
+    paddleId: '4',
+    location: 'Delhi, India',
+    isUnlocked: true,
+    paddleIconLink: '',
+  },
+]

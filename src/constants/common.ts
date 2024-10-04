@@ -543,3 +543,5 @@ export enum LoaderSize {
   Large = 'large',
   Small = 'small',
 }
+
+export const PaddleSize = 148;

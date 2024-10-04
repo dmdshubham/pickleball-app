@@ -387,6 +387,8 @@ export const Labels = {
     login: 'Login',
     changePassword: 'Change Password',
     subscription: 'Subscription',
+    paddlePassport: 'Paddle Passport',
+    passport: 'Passport',
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
@@ -491,6 +493,7 @@ export const Labels = {
     FindPaddle: 'You can find this paddle\nin your passport.',
     Passport: 'passport',
     ShareWithFriends: 'Share this with your friends!',
+    YourPassport: 'Your passport',
   },
 };
 

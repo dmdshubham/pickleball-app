@@ -68,3 +68,4 @@ export const PRIVACY_POLICY = 'PrivacyPolicy';
 export const TERMS_CONDITIONS = 'TermsAndConditions';
 export const HELP_SUPPORT = 'HelpSupport';
 export const PADDLE_UNLOCKED = 'PaddleUnlocked';
+export const PADDLE_PASSPORT = 'PaddlePassport';
