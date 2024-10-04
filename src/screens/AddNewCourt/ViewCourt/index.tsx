@@ -1,3 +1,4 @@
+import { ReactNode } from 'react';
 import {
   View,
   ImageBackground,
@@ -9,11 +10,14 @@ import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
-import { courtItems } from '../../../data/DummyDataList';
 import { Buttons } from '@constants/labels';
-import { ReactNode } from 'react';
-import { Spacing } from '@constants/common';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
+import { useRoute } from '@react-navigation/native';
+import { goBack } from '@utils/navUtils';
+import { openMap } from '@utils/commonUtils';
+import { pluralizeCourt } from '../utils';
+import { CourtFeatures } from '@enums/ENUM';
+import { useDispatch, useSelector } from 'react-redux';
+import { resetCourtImageData } from '@redux/reducers/courtImageSlice';
 
 interface AmenitiesListProps {
   icon: ReactNode;
@@ -21,20 +25,31 @@ interface AmenitiesListProps {
 }
 
 const ViewCourt = () => {
-  const navigation = useNavigation<NavigationProp>();
+  const route = useRoute();
+  const { courtDetails } = route.params;
+  const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
+  const dispatch = useDispatch();
 
-  const renderAmenities = (item: AmenitiesListProps) => (
+  const renderAmenities = (item: AmenitiesListProps, type: string) => (
     <View style={styles.listItem}>
       <View style={styles.amenitiesListIconContainer}>{item.icon}</View>
-      <Text content={item.title} style={styles.itemText} />
+      <Text
+        content={type === CourtFeatures.SURFACEFEATURES  ? item?.court_type : item?.name}
+        style={styles.itemText}
+      />
     </View>
   );
+
+  const goBackToPrevScreen = () => {
+    dispatch(resetCourtImageData());
+    goBack();
+  };
 
   return (
     <View style={styles.mainContainer}>
       <View style={styles.container}>
         <ImageBackground
-          source={require('../../../assets/images/bgSavedGames.png')} // should be from prev pages or API
+          source={{ uri: courtPicData?.url }}
           style={styles.image}>
           <TouchableOpacity style={styles.favoriteIcon}>
             <FavouriteUnselected />
@@ -45,9 +60,10 @@ const ViewCourt = () => {
           <View style={styles.titleContainer}>
             <Text
               style={styles.title}
-              content={'Camilla’s Home Court'} // should be from prev pages or API
+              content={courtDetails[0]?.full_address}
             />
-            <TouchableOpacity style={[globalStyles.editPencil, styles.pencilIcon]}>
+            <TouchableOpacity
+              style={[globalStyles.editPencil, styles.pencilIcon]}>
               <ProfileEdit />
             </TouchableOpacity>
           </View>
@@ -55,15 +71,24 @@ const ViewCourt = () => {
           <View style={styles.courtInfo}>
             <Text
               style={styles.courtsCount}
-              content="2 Courts • Private" // should be from prev pages or API
+              content={`${pluralizeCourt(courtDetails[0]?.total_courts)} • ${courtDetails[0]?.type}`}
             />
           </View>
 
           <View>
             <FlatList
-              data={courtItems}
+              data={courtDetails[0]?.surface_features}
               keyExtractor={item => item.id}
-              renderItem={({ item }) => renderAmenities(item)}
+              renderItem={({ item }) =>
+                renderAmenities(item, CourtFeatures.SURFACEFEATURES )
+              }
+            />
+          </View>
+          <View>
+            <FlatList
+              data={courtDetails[0]?.net_lines}
+              keyExtractor={item => item.id}
+              renderItem={({ item }) => renderAmenities(item, CourtFeatures.NETLINES)}
             />
           </View>
 
@@ -74,8 +99,14 @@ const ViewCourt = () => {
         <OnboardingFooter
           backTitle={Buttons.BACK}
           nextTitle={Buttons.DIRECTIONS}
-          onBackPress={() => navigation.goBack()}
-          onNextPress={() => {}}
+          onBackPress={() => goBackToPrevScreen()}
+          onNextPress={() =>
+            openMap(
+              courtDetails[0]?.latitude,
+              courtDetails[0]?.longitude,
+              courtDetails[0]?.full_address,
+            )
+          }
         />
       </View>
     </View>
