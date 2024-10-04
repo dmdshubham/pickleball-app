@@ -47,7 +47,7 @@ const ProfileRatingCard = ({
         </View>
         {userName ?
           <Text
-            content={userName + 'abhishek'}
+            content={userName}
             color={isAlreadySelected ? Color.aquaMarine1 : Color.white}
             style={styles.userName}
             numberOfLines={1}
