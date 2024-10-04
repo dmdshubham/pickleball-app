@@ -9,32 +9,31 @@ import { RadioAlreadySeleted, RadioSelected, RadioUnseleted } from '@assets/imag
 import { Color } from '@constants/common';
 import { Labels } from '@constants/labels';
 
-const ProfileRatingCard = ({ 
+const ProfileRatingCard = ({
   userDetails,
-  showSelector=false, 
-  isAlreadySelected=false, 
-  isSelected=false, 
+  showSelector = false,
+  isAlreadySelected = false,
+  isSelected = false,
   onSelect,
-  canRemove=false,
+  canRemove = false,
   removePlayer
 }: FriendListProps) => {
   const { ratings, profileImage, userName, userId } = userDetails;
-
   const getSelectionIcon = () => {
-    if(isAlreadySelected){
+    if (isAlreadySelected) {
       return <RadioAlreadySeleted />
     }
-    else if(isSelected){
+    else if (isSelected) {
       return <RadioSelected />
     }
-    else{
-      return <RadioUnseleted />  
+    else {
+      return <RadioUnseleted />
     }
   }
-  
+
   return (
     <View style={styles.container}>
-      <View style={styles.container}>
+      <View style={styles.subContainer}>
         <View style={[styles.circle]}>
           <Image
             source={{
@@ -46,27 +45,31 @@ const ProfileRatingCard = ({
             <Text content={ratings} style={styles.ratingText} />
           </View>
         </View>
-        {userName && 
-          <Text 
-            content={userName}
+        {userName ?
+          <Text
+            content={userName + 'abhishek'}
             color={isAlreadySelected ? Color.aquaMarine1 : Color.white}
-            style={styles.userName} 
-          />
+            style={styles.userName}
+            numberOfLines={1}
+          /> : null
         }
       </View>
-      {showSelector && 
-        <TouchableOpacity 
+      {showSelector ?
+        <TouchableOpacity
           disabled={isAlreadySelected}
           onPress={onSelect}
         >
           {getSelectionIcon()}
-        </TouchableOpacity>}
-      {canRemove && <TouchableOpacity 
-        onPress={removePlayer}
-        style={styles.removeContainer}
-      >
-        <Text content={Labels.gameScreen.remove} />
-      </TouchableOpacity>}
+        </TouchableOpacity> : null
+      }
+      {canRemove ?
+        <TouchableOpacity
+          onPress={removePlayer}
+          style={styles.removeContainer}
+        >
+          <Text content={Labels.gameScreen.remove} />
+        </TouchableOpacity> : null
+      }
     </View>
   );
 };

@@ -14,6 +14,7 @@ import TournamentsNearYou from '../TournamentsNearYou';
 import NearByGridComponent from './components/NearByGridComponent';
 import GameListPopup from '@screens/ExplorerFeed/components/GameListPopup';
 import { GamesNearList } from '../../../data/DummyDataList';
+import SignUpModal from '@components/SignUpModal';
 
 const NearbyGridView = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -21,6 +22,7 @@ const NearbyGridView = () => {
     useState(false);
   const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
+  const [showGuestModal, setShowGuestModal] = useState(false);
   const handleClose = () => setIsVisibleGamesNear(false);
 
   const handleCloseTournaments = () => setIsVisibleTournamentsNear(false);
@@ -78,9 +80,12 @@ const NearbyGridView = () => {
        {isVisibleGamesPopup ? 
         <GameListPopup
           selectedLocation={selectedLocation}
-          handleClose={()=>setIsVisibleGamesPopup(false)} 
+          handleClose={()=>setIsVisibleGamesPopup(false)}
+          showSignupModal={()=>setShowGuestModal(true)} 
+
         /> : null}
-    </View>
+      {showGuestModal ? <SignUpModal handleClose={() => setShowGuestModal(false)} /> : null}
+      </View>
   );
 };
 export default NearbyGridView;
