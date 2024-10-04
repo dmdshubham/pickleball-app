@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { View } from 'react-native';
@@ -10,30 +10,27 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import SetStatusAvailable from './SetStatusAvailable';
 import SetStatusPlaying from './SetStatusPlaying';
 import { goBack, navigate } from '@utils/navUtils';
+import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
+import NotAvailableView from './NotAvailableView';
 
 const SetStatus = () => {
-  const [tabName, setTab] = useState(Labels.setStatus.Not_Available);
+  const [tabName, setTab] = useState(Labels.setStatus.Not_Playing);
+  const { getAdd, advertiseData } = useGetAdvertise();
+  const adData = advertiseData?.placements?.placement_1;
 
   const tabItemPress = (itemName: string) => setTab(itemName);
 
-  const notAvailableView = () => {
-    return (
-      <Text
-        content={Labels.setStatus.You_Not_Looking}
-        fontFamily={Fonts.workSansRegular}
-        fontSize={FontSizes.fontMedium1}
-        style={styles.youNotLooking}
-      />
-    );
-  };
-
   const handleSave = () => {
-    if (tabName === Labels.setStatus.available) {
+    if (tabName === Labels.setStatus.Want_To_Play) {
       navigate(AVAILABILITY_SET);
     } else if (tabName === Labels.setStatus.playing) {
       navigate(GAME_RESULTS);
     }
   };
+
+  useEffect(() => {
+    getAdd();
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -49,16 +46,16 @@ const SetStatus = () => {
           tabSelectedItem={tabItemPress}
           screenName={SET_STATUS}
           tabHeaders={[
-            Labels.setStatus.Not_Available,
-            Labels.setStatus.available,
+            Labels.setStatus.Not_Playing,
+            Labels.setStatus.Want_To_Play,
             Labels.setStatus.playing,
           ]}
           fromSetStatus={true}
         />
       </View>
-      {tabName === Labels.setStatus.Not_Available ? (
-        notAvailableView()
-      ) : tabName === Labels.setStatus.available ? (
+      {tabName === Labels.setStatus.Not_Playing ? (
+        <NotAvailableView adData={adData} />
+      ) : tabName === Labels.setStatus.Want_To_Play ? (
         <SetStatusAvailable />
       ) : (
         <SetStatusPlaying />
