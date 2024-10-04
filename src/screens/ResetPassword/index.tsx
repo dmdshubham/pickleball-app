@@ -1,8 +1,5 @@
-import React, { useState } from 'react';
-import { useValidEmail } from '@redux/hooks/useValidEmail';
-import { Buttons, InputFieldError } from '@constants/labels';
-import { isEmailValid } from '@utils/authUtils';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import React from 'react';
+import { Buttons } from '@constants/labels';
 import ImageBackground from '@components/ImageBackground';
 import { View } from 'react-native';
 import globalStyles from '@styles/globalStyles';

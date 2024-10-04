@@ -5,7 +5,6 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
-  Height,
   Percentages,
   Spacing,
 } from '@constants/common';
@@ -19,7 +18,6 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.large3,
   },
   divider: {
-    height: Height.height1,
     width: Percentages.percent40,
     backgroundColor: Color.tabUnselected,
   },
@@ -27,6 +25,7 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large3,
     alignSelf: Alignment.center,
     color: Color.arcticLime,
+    paddingBottom: Spacing.xxxLarge2,
   },
   or: {
     fontFamily: Fonts.workSansMedium,

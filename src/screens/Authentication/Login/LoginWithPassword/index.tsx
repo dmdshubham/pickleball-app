@@ -53,7 +53,7 @@ const LoginWithPassword = ({ route }) => {
 
   const openPickleball = () => openPickleballWebsite();
 
-  const openResetScreen = async () => {
+  const openResetPasswordScreen = async () => {
     navigate(RESET_PASSWORD);
   };
   const handleOnChange = value => {
@@ -87,7 +87,7 @@ const LoginWithPassword = ({ route }) => {
           />
           <LoginFooterLink
             openPickleball={openPickleball}
-            openSignUpScreen={openResetScreen}
+            openSignUpScreen={openResetPasswordScreen}
           />
         </KeyboardAvoidView>
       </View>
