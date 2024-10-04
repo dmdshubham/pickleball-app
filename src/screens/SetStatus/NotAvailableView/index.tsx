@@ -1,13 +1,14 @@
 import NotPlaying from '@assets/images/notPlaying';
 import AdView from '@components/AdView';
-import { Fonts, FontSizes } from '@constants/common';
+import { Fonts, FontSizes, Height } from '@constants/common';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import React from 'react';
 import { View, Text } from 'react-native';
 import { styles } from './styles';
+import { NotAvailableViewProps } from './types';
 
-const NotAvailableView = ({ adData }) => {
+const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
   return (
     <View style={globalStyles.flex1}>
       <Text
@@ -21,8 +22,8 @@ const NotAvailableView = ({ adData }) => {
           <AdView
             url={adData?.redirect_url}
             imageUrl={adData?.image_url}
-            height={200}
-            width={300}
+            height={Height.height200}
+            width={Height.height300}
           />
         ) : (
           <NotPlaying />
