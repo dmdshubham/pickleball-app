@@ -4,44 +4,45 @@ import { Labels } from '../../constants/labels';
 import { openPickleballWebsite } from '../../utils/authUtils';
 import Text from '../Text';
 import { LOGIN_IN, SIGNUP_EMAIL } from '../../constants/screens';
-import { Links } from '@constants/links';
+import { navigate } from '@utils/navUtils';
 
 interface FooterProps {
-  content: string,
-  navigation: any
+  content: string;
 }
 
 export const baseTextStyle: TextStyle = {
-  fontSize: FontSizes.fontSmall2, 
-  fontFamily: Fonts.sfProRegular, 
+  fontSize: FontSizes.fontSmall2,
+  fontFamily: Fonts.sfProRegular,
 };
 
-const Footer = ( { content, navigation }: FooterProps) => {
+const Footer = ({ content }: FooterProps) => {
   const openLoginScreen = () => {
-    navigation.navigate(LOGIN_IN);
+    navigate(LOGIN_IN);
   };
   const isLoginScreen = (text: string) => {
-    if(text?.includes(Labels.common.Log_In)) {
+    if (text?.includes(Labels.common.Log_In)) {
       return Labels.common.Log_In;
-    } else if(text?.includes(Labels.common.Sign_Up)) {
+    } else if (text?.includes(Labels.common.Sign_Up)) {
       return Labels.common.Sign_Up;
-    }else {
+    } else {
       return null;
     }
-
   };
   const openSignUpScreen = () => {
-    navigation.navigate(SIGNUP_EMAIL);
+    navigate(SIGNUP_EMAIL);
   };
 
-  const getActionLink = (text: string) => {    
+  const getActionLink = (text: string) => {
     if (text?.includes(Labels.common.Log_In)) {
       return {
         text: Labels.common.Log_In,
         onPress: openLoginScreen,
         style: { color: Color.arcticLime, ...baseTextStyle },
       };
-    } else if ((text?.includes(Labels.common.Sign_Up) || text?.includes(Labels.common.Log_In))) {
+    } else if (
+      text?.includes(Labels.common.Sign_Up) ||
+      text?.includes(Labels.common.Log_In)
+    ) {
       return {
         text: isLoginScreen(text),
         onPress: openSignUpScreen,
@@ -71,7 +72,7 @@ const Footer = ( { content, navigation }: FooterProps) => {
 
 const styles = StyleSheet.create({
   footerText: {
-    ...baseTextStyle
+    ...baseTextStyle,
   },
 });
 

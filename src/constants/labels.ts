@@ -46,6 +46,8 @@ export const Buttons = {
   UPDATE: 'Update',
   CHECKIN: 'Check-in',
   SUBMIT: 'Submit',
+  EMAIL_SIGNIN_LINK: 'Email a sign-in link',
+  RESET_PASSWORD: 'Reset Password',
 };
 
 export const Placeholders = {
@@ -485,9 +487,14 @@ export const Labels = {
     Create: 'Create',
     NoNameWithBrackets: '(No Name)',
     ErrorCreatingGroup: 'Error creating group channel:',
-    Admin: "Admin",
-    Mute: "Mute",
-    Ban: "Ban"
+    Admin: 'Admin',
+    Mute: 'Mute',
+    Ban: 'Ban',
+  },
+  resetPassword: {
+    Reset_Password_Header: 'Great. You’ve got a couple of options.',
+    No_Need_To_Reset: 'No need to reset your password.',
+    OR: 'or',
   },
 };
 
