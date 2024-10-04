@@ -1,4 +1,4 @@
-import API_ENDPOINTS from '@apis/Config/apiEndpoints';
+import API_ENDPOINTS, { LOCATION_ENDPOINT } from '@apis/Config/apiEndpoints';
 import { getData, postData } from '@apis/Config/commonRequests';
 
 export const favCourtAPI = async (params: Array<string>) => {
@@ -39,5 +39,12 @@ export const postCourtDetails = async params => {
 
 export const updateCourtImageApi = async (params) => {
   const response = await postData(API_ENDPOINTS.UPLOAD_COURT_IMAGE, params);
+  return response;
+};
+
+export const getLocationByID = async params => {
+  const response = await getData(
+    `${LOCATION_ENDPOINT}/${params}`,
+  );
   return response;
 };

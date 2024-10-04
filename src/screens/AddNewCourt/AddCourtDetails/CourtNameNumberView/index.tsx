@@ -5,8 +5,7 @@ import Text from '@components/Text';
 import { useState, useRef } from 'react';
 import { CourtNameNumberViewProps } from './Types/Types';
 
-const CourtNameNumberView = ({ min = 0, max = 49, onValueChange } : CourtNameNumberViewProps) => {
-
+const CourtNameNumberView = ({ min = 0, max = 49, onValueChange }: CourtNameNumberViewProps) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const flatListRef = useRef(null);
   const courtNumberList = Array.from({ length: max - min + 1 }, (_, i) => min + i);
@@ -15,7 +14,7 @@ const CourtNameNumberView = ({ min = 0, max = 49, onValueChange } : CourtNameNum
   const handleScroll = (event) => {
     const offsetY = event.nativeEvent.contentOffset.y;
     const index = Math.round(offsetY / ITEM_HEIGHT);
-    if (index !== selectedIndex) {
+    if (index !== selectedIndex && index >= 0 && index < courtNumberList.length) {
       setSelectedIndex(index);
       onValueChange(courtNumberList[index]);
     }
@@ -26,7 +25,7 @@ const CourtNameNumberView = ({ min = 0, max = 49, onValueChange } : CourtNameNum
       <View style={[styles.item]}>
         <Text
           content={item}
-          style={[styles.itemText, selectedIndex + 1 === index && styles.selectedItemText]}
+          style={[styles.itemText, selectedIndex === index && styles.selectedItemText]}
         />
       </View>
     );

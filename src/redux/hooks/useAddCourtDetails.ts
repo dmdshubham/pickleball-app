@@ -12,6 +12,7 @@ const useAddCourtDetails = () => {
     try {
       const response = await postCourtDetails(data);
       setData(response);
+      return response;
     } catch (err) {
       setError(API_ERROR_RESPONSE.POST_COURT_DETAILS_ERROR);
     } finally {

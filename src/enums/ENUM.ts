@@ -117,3 +117,8 @@ export enum CheckBoxType {
   SQUARE = 'square',
   CIRCLE = 'circle',
 }
+
+export const CourtFeatures = Object.freeze({
+  SURFACEFEATURES: 'SurfaceFeatures',
+  NETLINES: 'Netlines',
+});
