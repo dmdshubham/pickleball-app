@@ -22,7 +22,6 @@ import { BottomTabBarIconProps } from './../types/common';
 import { Color } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
-import HomeFeed from '../screens/HomeFeed';
 import {
   CalendarImg,
   MapBottomImg,

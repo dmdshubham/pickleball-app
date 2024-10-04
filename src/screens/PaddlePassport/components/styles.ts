@@ -4,6 +4,7 @@ import {
     Color,
     Dimension,
     FlexDirection,
+    Height,
     Opacity,
     Percentages,
     Spacing,
@@ -14,8 +15,9 @@ import {
   export const styles = StyleSheet.create({
     modelContainer: {
       flex: Dimension.xxxxSmall2,
-      justifyContent: Alignment.center,
+      justifyContent: Alignment.flex_end,
       alignItems: Alignment.center,
+      marginBottom: Height.height80
     },
     subContainer: {
       width: Percentages.percent95,
@@ -30,7 +32,7 @@ import {
       shadowRadius: BorderRadius.small2,
       elevation: Thickness.large1,
       padding: Spacing.large2,
-      height: 450,
+      height: Height.height400,
       alignItems: Alignment.center
     },
     title: {
@@ -55,7 +57,7 @@ import {
     imgTextContainer: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      flex: 1,
+      flex: Dimension.xxxxSmall2,
     },
     buttonContainer: {
       width: Percentages.percent95,

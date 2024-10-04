@@ -309,9 +309,11 @@ export enum Height {
   height50 = 50,
   height220 = 220,
   height56 = 56,
+  height80 = 80,
   height150 = 150,
   height250 = 250,
   height300 = 300,
+  height400 = 400,
 }
 
 export const windowHeight = Dimensions.get('window').height;

@@ -9,6 +9,7 @@ import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
   LOGIN_WELCOME,
+  MY_ACCOUNT,
   PERSONAL_INFO,
   PROFILE_AVAILABILITY,
   PROFILE_GAME_INFO,
@@ -16,8 +17,6 @@ import {
   PROFILE_SET_LOCATION,
   SET_STATUS_NAVIGATOR,
 } from '@constants/screens';
-import { RootStackParamList } from '@types/navigationTypes';
-import { useNavigation } from '@react-navigation/native';
 import { navigate, replace } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
@@ -33,12 +32,8 @@ import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import * as screens from '../../constants/screens';
-
-type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const HomeFeed = () => {
-  const navigation = useNavigation<NavigationProp>();
   const [tabName, setTab] = useState(Labels.homeFeed.News);
   const [showGuestModal, setShowGuestModal] = useState(false);
 
@@ -66,7 +61,7 @@ const HomeFeed = () => {
     if (checkSetStatus()) {
       setShowGuestModal(true);
     } else {
-      navigate(screens.MY_ACCOUNT);
+      navigate(MY_ACCOUNT);
     }
   };
 
@@ -126,7 +121,7 @@ const HomeFeed = () => {
       // if not logged in
       setShowGuestModal(true);
     } else {
-      navigation.navigate(SET_STATUS_NAVIGATOR);
+      navigate(SET_STATUS_NAVIGATOR);
     }
   };
 
