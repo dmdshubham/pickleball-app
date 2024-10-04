@@ -18,7 +18,12 @@ import {
     container: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
-      justifyContent: Alignment.space_between
+      justifyContent: Alignment.space_between,
+    },
+    subContainer: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      flex: Dimension.xxxxSmall2,
     },
     circle: {
       width: Dimension.xSmall2,
@@ -30,8 +35,8 @@ import {
     ratingContainer: {
       position: Position.absolute,
       backgroundColor: Color.arcticLime,
-      bottom: 0,
-      right: -25,
+      bottom: Dimension.xxxxSmall1,
+      right: -Dimension.xSmall1,
       width: Dimension.xSmall3,
       borderRadius: BorderRadius.medium1,
       alignItems: Alignment.center,
@@ -54,6 +59,7 @@ import {
       marginLeft: Spacing.xLarge4,
       fontSize: FontSizes.fontMedium5,
       fontFamily: Fonts.workSansMedium,
+      width: Percentages.percent75,
     },
     removeContainer: {
       paddingHorizontal: Spacing.medium4,
