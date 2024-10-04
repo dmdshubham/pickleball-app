@@ -20,7 +20,7 @@ const GameCard = ({ item, closePopup, showSignupModal }: GameCardProps) => {
   const showGameInfo = () => {
     closePopup && closePopup()
     if(isGuestLogin)
-      showSignupModal && showSignupModal()
+      showSignupModal ? showSignupModal() : null
     else
     navigate(screens.GAME_INFO, {
       gameDetails: item
@@ -30,8 +30,8 @@ const GameCard = ({ item, closePopup, showSignupModal }: GameCardProps) => {
   const onJoinGame = () => {
     closePopup && closePopup()
     if(isGuestLogin)
-      showSignupModal && showSignupModal()
-    else // join game logic
+      showSignupModal ? showSignupModal() : null
+    else // TODO: join game logic
     navigate(screens.GAME_INFO, {
       gameDetails: item
     })
