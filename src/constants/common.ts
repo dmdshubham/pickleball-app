@@ -426,6 +426,7 @@ export enum SliceNames {
   netlines = 'netlines',
   bottomTab = 'bottomTab',
   courtImage = 'courtImage',
+  userStatus = 'userStatus',
 }
 
 export enum GameType {
