@@ -11,21 +11,25 @@ import EmailLinkSigninMessage from './EmailLinkSigninMessage';
 import EmailExample from './EmailExample';
 import EmailLinkFooter from './EmailLinkFooter';
 import { ResetPasswordEmailLinkProps } from './types';
+import { navigate } from '@utils/navUtils';
+import { RESET_PASSWORD_SUCCESS } from '@constants/screens';
 
 const ResetPasswordEmailLink = ({ route }: ResetPasswordEmailLinkProps) => {
-  const {
-    params: { resetPassword },
-  } = route;
+  const { params } = route;
   return (
     <ImageBackground>
       <View style={styles.container}>
         <ResetPasswordEmailLinkHeader />
-        {resetPassword ? <EmailLinkResetMessage /> : <EmailLinkSigninMessage />}
+        {params?.resetPassword ? (
+          <EmailLinkResetMessage />
+        ) : (
+          <EmailLinkSigninMessage />
+        )}
         <TextWrapper style={styles.spaceStyle} />
         <EmailExample />
         <TextWrapper style={styles.spaceStyle} />
         <Button
-          onPress={() => {}}
+          onPress={() => navigate(RESET_PASSWORD_SUCCESS)}
           color={Color.chineseBlack}
           title={Buttons.OPEN_EMAIL_APP}
           role={ButtonRole.primary}

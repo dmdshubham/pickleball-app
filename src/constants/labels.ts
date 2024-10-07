@@ -502,6 +502,10 @@ export const Labels = {
     Did_Not_Receive_Email: 'Didn’t receive the email? Click to resend',
     Email_Link_Signin_Message: 'We sent a sign-in link link to:',
     Click_To_Resend: 'Click to resend',
+    New_Password_Header: 'Enter your new password',
+    Reset_Password_Success_Message:
+      'Your password has been successfully reset. Click the button below to continue.',
+    Email_Link_Success_Message: 'Click the button below to continue.',
   },
 };
 
@@ -520,6 +524,8 @@ export const InputFieldError = {
   EMAIL_NOT_EXIST: "We don't have an account with that email",
   EMPTY_STUDENT_EMAIL: 'Please enter student email',
   VALID_STUDENT_EMAIL: 'Please enter valid student email',
+  PASSWORD_NOT_MATCH: 'New password and confirm password do not match',
+  VALID_PASSWORD: 'Your password must be at least 8 characters long',
 };
 
 export const ActionBottons = {
