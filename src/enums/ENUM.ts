@@ -122,3 +122,8 @@ export const CourtFeatures = Object.freeze({
   SURFACEFEATURES: 'SurfaceFeatures',
   NETLINES: 'Netlines',
 });
+
+export const CourtAndTimeListType = Object.freeze({
+  TIMES: 'Times',
+  COURTS: 'Courts'
+});
