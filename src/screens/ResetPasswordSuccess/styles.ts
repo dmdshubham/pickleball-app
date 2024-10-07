@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
   },
   spaceStyle: {
     marginTop: Spacing.large3,
-    marginBottom: Spacing.large3,
+    marginBottom: Spacing.xxSmall,
   },
   contentSpace: {
     marginTop: Spacing.small4,

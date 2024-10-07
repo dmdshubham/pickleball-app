@@ -41,7 +41,7 @@ const ResetPasswordSuccess = ({ route }: ResetPasswordSuccessProps) => {
           title={Buttons.CONTINUE}
           role={ButtonRole.primary}
         />
-        <TextWrapper style={styles.spaceStyle} />
+        <TextWrapper style={[styles.spaceStyle, globalStyles.marginBottom24]} />
       </View>
     </ImageBackground>
   );
