@@ -15,11 +15,23 @@ import NotAvailableView from './NotAvailableView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
+const renderContent = (tabName: string) => {
+  switch (tabName) {
+  case Labels.setStatus.Not_Playing:
+    return <NotAvailableView adData={null} />;
+  case Labels.setStatus.Want_To_Play:
+    return <SetStatusAvailable />;
+  case Labels.setStatus.playing:
+    return <SetStatusPlaying />;
+  default:
+    return null;
+  }
+};
+
 const SetStatus = () => {
   const [tabName, setTab] = useState(Labels.setStatus.Not_Playing);
   const { getAdd, advertiseData } = useGetAdvertise();
   const adData = advertiseData?.placements?.placement_1;
-
   const { updateStatus, getStatus, loading } = useUserStatus();
 
   const handleUpdateStatus = (newStatus: string) => {
@@ -75,19 +87,12 @@ const SetStatus = () => {
               fromSetStatus={true}
             />
           </View>
-          {tabName === Labels.setStatus.Not_Playing ? (
-            <NotAvailableView adData={null} />
-          ) : tabName === Labels.setStatus.Want_To_Play ? (
-            <SetStatusAvailable />
-          ) : (
-            <SetStatusPlaying />
-          )}
-
+          {renderContent(tabName)}
           <OnboardingFooter
             backTitle={Buttons.CANCEL}
             nextTitle={
-              tabName === Labels.setStatus.playing
-                ? Buttons.CHECKIN
+              tabName === Labels.setStatus.playing 
+                ? Buttons.CHECKIN 
                 : Buttons.SAVE
             }
             onBackPress={() => goBack()}
