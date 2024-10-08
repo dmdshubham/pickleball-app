@@ -36,7 +36,8 @@ const DealsTab = () => {
         <ActivityIndicatorComponent visible={true} />
       ) : (
         <>
-          <FilterTags />
+          {/* <FilterTags /> */}
+          {/* TODO: Filter will be implemented later on.  */}
           <DealsListing deals={dealsData?.location?.data ?? []} />
         </>
       )}

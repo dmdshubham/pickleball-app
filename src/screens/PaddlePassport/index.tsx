@@ -8,20 +8,17 @@ import { styles } from './styles';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { Location_marker, PaddleIcon, PaddleLocked } from '@assets/images';
-import { Fonts, FontSizes } from '@constants/common';
+import { Fonts, FontSizes, PaddleSize } from '@constants/common';
 import { PaddleList } from '../../data/DummyDataList';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 const PaddlePassport = () => {
   const [paddleList, setPaddleList] = useState(PaddleList)
-  useEffect(() => {
-
-  }, [])
   const renderPaddle = ({ item, index }) => (
     <View style={styles.paddleContainer}>
       {
         item.isUnlocked ?
-          <PaddleLocked style={styles.paddleIcon} /> :
+          <PaddleIcon height={PaddleSize} width={PaddleSize} /> :
           <PaddleLocked style={styles.paddleIcon} />
       }
       <View style={styles.locationView}>

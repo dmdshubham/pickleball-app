@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.6,
     shadowRadius: BorderRadius.small2,
     elevation: 5,
-    paddingBottom: Dimension.xxxLarge1,
+    maxHeight: Percentages.percent90,
   },
   flatlistStyle: {
     gap: Spacing.medium4,

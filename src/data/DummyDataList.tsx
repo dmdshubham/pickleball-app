@@ -601,13 +601,13 @@ export const PaddleList = [
   {
     paddleId: '3',
     location: 'NYC',
-    isUnlocked: false,
+    isUnlocked: true,
     paddleIconLink: '',
   },
   {
     paddleId: '4',
     location: 'Delhi, India',
-    isUnlocked: true,
+    isUnlocked: false,
     paddleIconLink: '',
   },
 ]
