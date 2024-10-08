@@ -16,5 +16,7 @@ export interface SelectCourtsTimeProps {
   viewButtonClick: () => void;
   radioButtonClick: () => void;
   isToggle: boolean;
-  type?: string
+  type?: string;
+  onSelectTimes: () => void;
+  onSelectCourts: () => void;
 }

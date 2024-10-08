@@ -5,15 +5,16 @@ import SelectCourtsTimeView from '../SelectCourtsTimeView';
 import { Labels } from '@constants/labels';
 import ModalForCourtAndTimeList from '../ModalForCourtAndTimeList';
 import AddCourt from '../AddCourt';
-import { SelectCourtsList } from '../../../data/DummyDataList';
 import { useSelector } from 'react-redux';
 import { CourtAndTimeListType } from '@enums/ENUM';
 
-const SelectCourtsView = () => {
+const SelectCourtsView = ({ onSelectCourts, onTimeSelect }) => {
   const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
   const [showAddCourts, setShowAddCourts] = useState(false);
   const [isToggle, setIsToggle] = useState(true);
   const { data } = useSelector(state => state?.reducer?.getFavCourtLocation);
+  const { courts } = useSelector(state => state?.reducer?.courts);
+  const [selectedCourts, setSelectedCourts] = useState([]);
 
   const handleToggleButton = () => {
     setIsToggle(!isToggle);
@@ -23,16 +24,17 @@ const SelectCourtsView = () => {
     setShowFavouriteCourts(false);  
     setShowAddCourts(true);
   };
-  
+
   return (
     <View>
       <SelectCourtsTimeView
         heading={Labels.setStatus.Select_Courts}
-        listData={data}
+        listData={courts}
         plusButtonClick={() => setShowAddCourts(true)}
         toggleButtonClick={() => handleToggleButton()}
         viewButtonClick={() => setShowFavouriteCourts(true)}
-        radioButtonClick={() => { }}
+        onSelectCourts={onSelectCourts}
+        onTimeSelect={onTimeSelect}
         isToggle={isToggle}
         type={CourtAndTimeListType.COURTS}
       />
@@ -47,7 +49,7 @@ const SelectCourtsView = () => {
         : null}
       {showAddCourts ?
         <AddCourt
-          listData={SelectCourtsList}
+          listData={courts}
           handleClose={() => setShowAddCourts(false)}
         />
         : null}

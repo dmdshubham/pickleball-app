@@ -15,24 +15,13 @@ import NotAvailableView from './NotAvailableView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
-const renderContent = (tabName: string) => {
-  switch (tabName) {
-  case Labels.setStatus.Not_Playing:
-    return <NotAvailableView adData={null} />;
-  case Labels.setStatus.Want_To_Play:
-    return <SetStatusAvailable />;
-  case Labels.setStatus.playing:
-    return <SetStatusPlaying />;
-  default:
-    return null;
-  }
-};
-
 const SetStatus = () => {
   const [tabName, setTab] = useState(Labels.setStatus.Not_Playing);
   const { getAdd, advertiseData } = useGetAdvertise();
   const adData = advertiseData?.placements?.placement_1;
   const { updateStatus, getStatus, loading } = useUserStatus();
+  const [selectedCourts, setSelectedCourts] = useState([]);
+  const [selectedTimes, setSelectedTimes] = useState([]);
 
   const handleUpdateStatus = (newStatus: string) => {
     updateStatus({ status: newStatus });
@@ -61,6 +50,27 @@ const SetStatus = () => {
   useEffect(() => {
     getAdd();
   }, []);
+
+  const handleCourtSelection = (courts) => {
+    setSelectedCourts(courts);
+  };
+
+  const handleTimeSelection = (times) => {
+    setSelectedTimes(times);
+  };
+
+  const renderContent = (tabName: string) => {
+    switch (tabName) {
+    case Labels.setStatus.Not_Playing:
+      return <NotAvailableView adData={null} />;
+    case Labels.setStatus.Want_To_Play:
+      return <SetStatusAvailable onSelectCourts={handleCourtSelection} onTimeSelect={handleTimeSelection} />;
+    case Labels.setStatus.playing:
+      return <SetStatusPlaying />;
+    default:
+      return null;
+    }
+  };
 
   return (
     <>
@@ -91,8 +101,8 @@ const SetStatus = () => {
           <OnboardingFooter
             backTitle={Buttons.CANCEL}
             nextTitle={
-              tabName === Labels.setStatus.playing 
-                ? Buttons.CHECKIN 
+              tabName === Labels.setStatus.playing
+                ? Buttons.CHECKIN
                 : Buttons.SAVE
             }
             onBackPress={() => goBack()}

@@ -6,7 +6,7 @@ import { styles } from './styles';
 import SelectCourtsView from '../SelectCourtsView';
 import SelectTimeView from '../SelectTimeView';
 
-const SetStatusAvailable = () => {
+const SetStatusAvailable = ({onSelectCourts, onTimeSelect}) => {
 
   return (
     <ScrollView style={styles.container}>
@@ -16,7 +16,7 @@ const SetStatusAvailable = () => {
         fontSize={FontSizes.fontMedium1}
         style={styles.setLoc}
       />
-      <SelectCourtsView />
+      <SelectCourtsView onSelectCourts={onSelectCourts} onTimeSelect={onTimeSelect}/>
       <SelectTimeView />
     </ScrollView>
   );

@@ -3,21 +3,63 @@ import { Alignment, Color, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View, FlatList } from 'react-native';
 import { Labels } from '@constants/labels';
 import { styles } from './styles';
-import { PlusBlack, BlackToggle } from '@assets/images';
+import {
+  PlusBlack,
+  BlackToggle,
+  RadioAlreadySeleted,
+  RadioSelected,
+  RadioUnseleted,
+} from '@assets/images';
 import { ListItemProps, SelectCourtsTimeProps } from './Types/types.ts';
 import { convertTo12HourFormat } from '@utils/commonUtils.ts';
 import { CourtAndTimeListType } from '@enums/ENUM.ts';
+import { useEffect, useState } from 'react';
 
 const SelectCourtsTimeView = ({
   listData,
   plusButtonClick,
   toggleButtonClick,
   viewButtonClick,
-  radioButtonClick,
+  onSelectCourts,
+  onTimeSelect,
   heading,
   isToggle,
   type,
 }: SelectCourtsTimeProps) => {
+
+  const [selectedCourts, setSelectedCourts] = useState([]);
+  const [selectedTimes, setSelectedTimes] = useState([]);
+
+  // Handle court selection
+  const handleCourtSelection = (court) => {
+    const isSelected = selectedCourts.some((item) => item.court_id === court.court_id);
+
+    let updatedCourts;
+    if (isSelected) {
+      updatedCourts = selectedCourts.filter((item) => item.court_id !== court.court_id);
+    } else {
+      updatedCourts = [...selectedCourts, { court_id: court.court_id, court_name: court.court_name }];
+    }
+
+    setSelectedCourts(updatedCourts);
+    onSelectCourts(updatedCourts);
+  };
+
+  // Handle time selection
+  const handleTimeSelection = (time) => {
+    const isSelected = selectedTimes.some((item) => item.id === time.id && item.dow === time.dow);
+
+    let updatedTimes;
+    if (isSelected) {
+      updatedTimes = selectedTimes.filter((item) => item.id !== time.id || item.dow !== time.dow);
+    } else {
+      updatedTimes = [...selectedTimes, { id: time.id, dow: time.dow }];
+    }
+
+    setSelectedTimes(updatedTimes);
+    onTimeSelect(updatedTimes);
+  };
+
   // ------ Heading View ------ //
   const selectCourtsView = () => {
     return (
@@ -28,23 +70,11 @@ const SelectCourtsTimeView = ({
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium5}
           />
-          <TouchableOpacity
-            style={styles.plusIconView}
-            onPress={plusButtonClick}>
+          <TouchableOpacity style={styles.plusIconView} onPress={plusButtonClick}>
             <PlusBlack />
           </TouchableOpacity>
         </View>
         <View style={styles.horizontalLine} />
-        {heading === Labels.setStatus.Select_Courts ? (
-          <View style={styles.selectCourtsView}>
-            <Text
-              content={Labels.setStatus.Open_To_Explore}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall4}
-            />
-            {toggleButtonView()}
-          </View>
-        ) : null}
       </View>
     );
   };
@@ -58,10 +88,7 @@ const SelectCourtsTimeView = ({
           styles.toggleView,
           { backgroundColor: isToggle ? Color.arcticLime : Color.lightGrey },
         ]}>
-        <View
-          style={{
-            alignItems: isToggle ? Alignment.flex_end : Alignment.flex_start,
-          }}>
+        <View style={{ alignItems: isToggle ? Alignment.flex_end : Alignment.flex_start }}>
           <BlackToggle />
         </View>
       </TouchableOpacity>
@@ -75,7 +102,11 @@ const SelectCourtsTimeView = ({
         <View style={styles.courtListFirstItem}>
           <View style={styles.listFirstItemView}>
             <Text
-              content={type === CourtAndTimeListType.COURTS ? Labels.setStatus.All_Fav_Courts : Labels.setStatus.All_Available_Times}
+              content={
+                type === CourtAndTimeListType.COURTS
+                  ? Labels.setStatus.All_Fav_Courts
+                  : Labels.setStatus.All_Available_Times
+              }
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
             />
@@ -92,7 +123,7 @@ const SelectCourtsTimeView = ({
         </View>
         <FlatList
           data={listData}
-          extraData={listData}
+          extraData={[selectedCourts, selectedTimes]}
           renderItem={({ item, index }: ListItemProps) =>
             renderCourtTimeListItem(item, index, type)
           }
@@ -106,21 +137,30 @@ const SelectCourtsTimeView = ({
 
   // ------ List Item View ------ //
   const renderCourtTimeListItem = (item, index, type) => {
+    const isSelected =
+      type === CourtAndTimeListType.COURTS
+        ? selectedCourts.some((court) => court.court_id === item.court_id)
+        : selectedTimes.some((time) => time.id === item.id && time.dow === item.dow);
+
     return (
-      <View>
-        <View style={styles.courtListViewItem}>
-          <Text
-            content={type === CourtAndTimeListType.COURTS ? 'Palm Beach Court' : convertTo12HourFormat(
-              `${item.time_from} - ${item.time_to}`,
-            )} // TODO: for the fav courts getting IDs only so need to check with BE team for names
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-          />
-          <TouchableOpacity
-            onPress={radioButtonClick}
-            style={styles.checkButton}
-          />
-        </View>
+      <View key={index} style={styles.courtListViewItem}>
+        <Text
+          content={
+            type === CourtAndTimeListType.COURTS
+              ? item.court_name
+              : convertTo12HourFormat(`${item.time_from} - ${item.time_to}`)
+          }
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+        />
+        <TouchableOpacity
+          onPress={() =>
+            type === CourtAndTimeListType.COURTS
+              ? handleCourtSelection(item)
+              : handleTimeSelection(item)
+          }>
+          {isSelected ? <RadioSelected /> : <RadioUnseleted />}
+        </TouchableOpacity>
       </View>
     );
   };
