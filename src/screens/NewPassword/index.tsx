@@ -32,6 +32,15 @@ const NewPassword = () => {
     }
   };
 
+  const handleOnPress = () => {
+    handleResetPassword({
+      newPassword,
+      confirmPassword,
+      setNewPasswordError,
+      setConfirmPasswordError,
+    });
+  };
+
   return (
     <ImageBackground>
       <ActivityIndicatorComponent visible={false} />
@@ -70,14 +79,7 @@ const NewPassword = () => {
             error={confirmPasswordError}
           />
           <Button
-            onPress={() =>
-              handleResetPassword({
-                newPassword,
-                confirmPassword,
-                setNewPasswordError,
-                setConfirmPasswordError,
-              })
-            }
+            onPress={handleOnPress}
             title={Buttons.RESET_PASSWORD}
             role={handleButtonRole()}
           />
