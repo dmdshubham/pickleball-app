@@ -8,7 +8,7 @@ import LoginFooterLink from './FooterLink';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import { ButtonRole, Color } from '../../../../constants/common';
-import { SIGNUP_EMAIL } from '../../../../constants/screens';
+import { RESET_PASSWORD, SIGNUP_EMAIL } from '../../../../constants/screens';
 import {
   Buttons,
   InputFieldError,
@@ -53,8 +53,8 @@ const LoginWithPassword = ({ route }) => {
 
   const openPickleball = () => openPickleballWebsite();
 
-  const openSignUpScreen = async () => {
-    navigate(SIGNUP_EMAIL);
+  const openResetPasswordScreen = async () => {
+    navigate(RESET_PASSWORD);
   };
   const handleOnChange = value => {
     setError('');
@@ -87,7 +87,7 @@ const LoginWithPassword = ({ route }) => {
           />
           <LoginFooterLink
             openPickleball={openPickleball}
-            openSignUpScreen={openSignUpScreen}
+            openSignUpScreen={openResetPasswordScreen}
           />
         </KeyboardAvoidView>
       </View>

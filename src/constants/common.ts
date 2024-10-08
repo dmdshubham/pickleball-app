@@ -312,6 +312,7 @@ export enum Height {
   height56 = 56,
   height80 = 80,
   height150 = 150,
+  height200 = 200,
   height220 = 220,
   height250 = 250,
   height300 = 300,
@@ -359,6 +360,7 @@ export enum Percentages {
   percent10 = '10%',
   percent50 = '50%',
   percent110 = '110%',
+  percent18 = '18%',
 }
 
 export enum Keys {
@@ -429,6 +431,7 @@ export enum SliceNames {
   netlines = 'netlines',
   bottomTab = 'bottomTab',
   courtImage = 'courtImage',
+  userStatus = 'userStatus',
 }
 
 export enum GameType {
@@ -539,6 +542,8 @@ export enum ChatEnum {
   searchGroup = 'searchGroup',
   leaveGroup = 'leaveGroup',
   members = 'members',
+  operator = 'operator',
+  ban = 'ban'
 }
 
 export enum LoaderSize {

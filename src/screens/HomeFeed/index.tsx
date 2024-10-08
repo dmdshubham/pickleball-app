@@ -145,7 +145,7 @@ const HomeFeed = () => {
               }
               statusPress={onPressStatus}
               bellIconPress={() => {}}
-              availabilityText={Labels.setStatus.Not_Available}
+              availabilityText={Labels.setStatus.Not_Playing}
               navigateToMyAccount={navigateToMyAccount}
               imageUrl={userData?.profile_image}
             />

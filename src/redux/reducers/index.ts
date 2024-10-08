@@ -29,6 +29,7 @@ import amenities from './amenitiesSlice';
 import netlines from './netlinesSlice';
 import bottomTabActionSlice from './bottomTabActionSlice';
 import courtImage from './courtImageSlice';
+import userStatus from './statusSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -61,6 +62,7 @@ const rootReducer = combineReducers({
   netlines: netlines,
   bottomTabActions : bottomTabActionSlice,
   courtImage: courtImage,
+  userStatus: userStatus,
 });
 
 export default rootReducer;

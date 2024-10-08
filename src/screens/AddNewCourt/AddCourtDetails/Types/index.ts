@@ -14,10 +14,7 @@ export interface courtAmenitiesListProps {
 }
 
 export interface CourtDetails {
-  courtName: string;
   locationName: string;
-  selectedNumber: number;
-  tabTitle: string;
   availabilities: {
     day: string;
     start_time: string;

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   TouchableOpacity,
   View,
@@ -38,19 +38,23 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
 
   const [courtName, setCourtName] = useState('');
 
+  useEffect(() => {
+    updateCourtDetails({ locationName });
+  }, [locationName]);
+
   const updateCourtDetails = updatedField => {
     onDetailsChange(updatedField);
   };
 
   const handleCourtNameChange = text => {
     setCourtName(text);
-    updateCourtDetails({ courtName: text });
+    updateCourtDetails({ court_name: text });
   };
 
   const locationView = () => {
     const handleTextChange = text => {
       setLocationName(text);
-      updateCourtDetails({ locationName: text });
+      updateCourtDetails({ locationName: text, full_address: text });
     };
 
     const handleEditClick = () => {

@@ -16,7 +16,8 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 import { CourtDetails } from './AddCourtDetails/Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { Color } from '@constants/common';
+import { ButtonRole, Color } from '@constants/common';
+import { replace } from '@utils/navUtils';
 
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
@@ -26,16 +27,15 @@ const AddNewCourt: React.FC = () => {
   );
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
-  const { loading, sendCourtDetails } = useAddCourtDetails();
+  const { loading, sendCourtDetails, data } = useAddCourtDetails();
   const userData = useSelector(
     (state: any) => state.reducer.getUserDetails.userData,
   );
 
+  const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
+
   const [courtDetails, setCourtDetails] = useState<CourtDetails>({
-    courtName: '',
     locationName: '',
-    selectedNumber: 0,
-    tabTitle: '',
     availabilities: [
       { day: '', start_time: '', end_time: '', description: '', play_type: '' },
     ],
@@ -69,6 +69,8 @@ const AddNewCourt: React.FC = () => {
     ],
   });
 
+  const [locationId, setLocationId] = useState(0);
+
   const handleCourtDetailsChange = useCallback(
     (newDetails: Partial<CourtDetails>) => {
       setCourtDetails(prevDetails => ({
@@ -87,8 +89,13 @@ const AddNewCourt: React.FC = () => {
     if (showMap) {
       setShowMap(false);
     } else {
-      await sendCourtDetails(courtDetails);
-      navigation.navigate(ADD_COURT_SUCCESS);
+      const resp = await sendCourtDetails(courtDetails);
+      const newLocationId = resp?.data?.location_id;
+      setLocationId(newLocationId);
+      
+      setTimeout(() => {
+        replace(ADD_COURT_SUCCESS, { location_id: newLocationId });
+      }, 500);
     }
   }, [courtDetails, navigation, sendCourtDetails, showMap]);
 
@@ -100,6 +107,28 @@ const AddNewCourt: React.FC = () => {
     getAmenitiesData();
     getNetlinesAndSurfaceData();
   }, []);
+
+  const validateFields = useCallback(() => {
+    const { locationName, amenity_ids, netline_ids, surface_feature_ids, total_courts, type, court_name } = courtDetails;
+
+    if (
+      locationName.trim() &&
+      amenity_ids.length &&
+      netline_ids.length &&
+      surface_feature_ids.length &&
+      total_courts > 0 &&
+      type.trim() &&
+      court_name.trim()
+    ) {
+      setButtonRole(ButtonRole.primary);
+    } else {
+      setButtonRole(ButtonRole.default);
+    }
+  }, [courtDetails]);
+
+  useEffect(() => {
+    validateFields();
+  }, [courtDetails, validateFields]);
 
   const handleAutoSuggestLocation = useCallback((details: any) => {
     setAutoSuggestLocation(details);
@@ -132,7 +161,8 @@ const AddNewCourt: React.FC = () => {
           )}
           <OnboardingFooter
             backTitle={Buttons.CANCEL}
-            nextTitle={Buttons.NEXT}
+            nextTitle={showMap ? Buttons.NEXT : Buttons.SAVE}
+            role={showMap ? ButtonRole.primary : buttonRole}
             onBackPress={handleBackPress}
             onNextPress={handleNext}
           />
