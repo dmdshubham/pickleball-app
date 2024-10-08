@@ -7,21 +7,22 @@ import ModalForCourtAndTimeList from '../ModalForCourtAndTimeList';
 import AddCourt from '../AddCourt';
 import { useSelector } from 'react-redux';
 import { CourtAndTimeListType } from '@enums/ENUM';
+import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
 
-const SelectCourtsView = ({ onSelectCourts, onTimeSelect }) => {
+const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
   const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
   const [showAddCourts, setShowAddCourts] = useState(false);
   const [isToggle, setIsToggle] = useState(true);
+
   const { data } = useSelector(state => state?.reducer?.getFavCourtLocation);
   const { courts } = useSelector(state => state?.reducer?.courts);
-  const [selectedCourts, setSelectedCourts] = useState([]);
 
   const handleToggleButton = () => {
     setIsToggle(!isToggle);
   };
 
-  const handleEditCourt = () =>{
-    setShowFavouriteCourts(false);  
+  const handleEditCourt = () => {
+    setShowFavouriteCourts(false);
     setShowAddCourts(true);
   };
 
@@ -31,28 +32,27 @@ const SelectCourtsView = ({ onSelectCourts, onTimeSelect }) => {
         heading={Labels.setStatus.Select_Courts}
         listData={courts}
         plusButtonClick={() => setShowAddCourts(true)}
-        toggleButtonClick={() => handleToggleButton()}
+        toggleButtonClick={handleToggleButton}
         viewButtonClick={() => setShowFavouriteCourts(true)}
         onSelectCourts={onSelectCourts}
-        onTimeSelect={onTimeSelect}
         isToggle={isToggle}
         type={CourtAndTimeListType.COURTS}
       />
-      {showFavouriteCourts ?
+      {showFavouriteCourts && (
         <ModalForCourtAndTimeList
           listData={FavCourtsList}
           heading={Labels.setStatus.Fav_Courts}
           handleClose={() => setShowFavouriteCourts(false)}
-          handleEdit={() => handleEditCourt()}
+          handleEdit={handleEditCourt}
           type={CourtAndTimeListType.COURTS}
         />
-        : null}
-      {showAddCourts ?
+      )}
+      {showAddCourts && (
         <AddCourt
           listData={courts}
           handleClose={() => setShowAddCourts(false)}
         />
-        : null}
+      )}
     </View>
   );
 };

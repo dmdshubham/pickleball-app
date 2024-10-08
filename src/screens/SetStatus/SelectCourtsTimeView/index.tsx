@@ -6,14 +6,13 @@ import { styles } from './styles';
 import {
   PlusBlack,
   BlackToggle,
-  RadioAlreadySeleted,
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
 import { ListItemProps, SelectCourtsTimeProps } from './Types/types.ts';
 import { convertTo12HourFormat } from '@utils/commonUtils.ts';
 import { CourtAndTimeListType } from '@enums/ENUM.ts';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 const SelectCourtsTimeView = ({
   listData,
@@ -26,38 +25,65 @@ const SelectCourtsTimeView = ({
   isToggle,
   type,
 }: SelectCourtsTimeProps) => {
-
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
 
   // Handle court selection
-  const handleCourtSelection = (court) => {
-    const isSelected = selectedCourts.some((item) => item.court_id === court.court_id);
-
+  const handleCourtSelection = court => {
+    const isSelected = selectedCourts.some(
+      item => item.court_id === court.court_id,
+    );
     let updatedCourts;
     if (isSelected) {
-      updatedCourts = selectedCourts.filter((item) => item.court_id !== court.court_id);
+      updatedCourts = selectedCourts.filter(
+        item => item.court_id !== court.court_id,
+      );
     } else {
-      updatedCourts = [...selectedCourts, { court_id: court.court_id, court_name: court.court_name }];
+      updatedCourts = [
+        ...selectedCourts,
+        { court_id: court.court_id, court_name: court.court_name },
+      ];
     }
-
     setSelectedCourts(updatedCourts);
     onSelectCourts(updatedCourts);
   };
 
   // Handle time selection
-  const handleTimeSelection = (time) => {
-    const isSelected = selectedTimes.some((item) => item.id === time.id && item.dow === time.dow);
-
+  const handleTimeSelection = time => {
+    const isSelected = selectedTimes.some(
+      item => item.id === time.id && item.dow === time.dow,
+    );
     let updatedTimes;
     if (isSelected) {
-      updatedTimes = selectedTimes.filter((item) => item.id !== time.id || item.dow !== time.dow);
+      updatedTimes = selectedTimes.filter(
+        item => item.id !== time.id || item.dow !== time.dow,
+      );
     } else {
       updatedTimes = [...selectedTimes, { id: time.id, dow: time.dow }];
     }
-
     setSelectedTimes(updatedTimes);
     onTimeSelect(updatedTimes);
+  };
+
+  const handleSelectAll = () => {
+    if (type === CourtAndTimeListType.COURTS) {
+      const allSelected = selectedCourts.length === listData.length;
+      const updatedCourts = allSelected
+        ? []
+        : listData.map(court => ({
+            court_id: court.court_id,
+            court_name: court.court_name,
+          }));
+      setSelectedCourts(updatedCourts);
+      onSelectCourts(updatedCourts);
+    } else {
+      const allSelected = selectedTimes.length === listData.length;
+      const updatedTimes = allSelected
+        ? []
+        : listData.map(time => ({ id: time.id, dow: time.dow }));
+      setSelectedTimes(updatedTimes);
+      onTimeSelect(updatedTimes);
+    }
   };
 
   // ------ Heading View ------ //
@@ -70,7 +96,9 @@ const SelectCourtsTimeView = ({
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium5}
           />
-          <TouchableOpacity style={styles.plusIconView} onPress={plusButtonClick}>
+          <TouchableOpacity
+            style={styles.plusIconView}
+            onPress={plusButtonClick}>
             <PlusBlack />
           </TouchableOpacity>
         </View>
@@ -88,7 +116,10 @@ const SelectCourtsTimeView = ({
           styles.toggleView,
           { backgroundColor: isToggle ? Color.arcticLime : Color.lightGrey },
         ]}>
-        <View style={{ alignItems: isToggle ? Alignment.flex_end : Alignment.flex_start }}>
+        <View
+          style={{
+            alignItems: isToggle ? Alignment.flex_end : Alignment.flex_start,
+          }}>
           <BlackToggle />
         </View>
       </TouchableOpacity>
@@ -119,7 +150,20 @@ const SelectCourtsTimeView = ({
               />
             </TouchableOpacity>
           </View>
-          <TouchableOpacity style={styles.checkButton} />
+          <TouchableOpacity onPress={handleSelectAll}>
+            {/* this is to Check if all courts or times are selected, and show the icon accordingly*/}
+            {type === CourtAndTimeListType.COURTS ? (
+              selectedCourts.length === listData.length ? (
+                <RadioSelected />
+              ) : (
+                <RadioUnseleted />
+              )
+            ) : selectedTimes.length === listData.length ? (
+              <RadioSelected />
+            ) : (
+              <RadioUnseleted />
+            )}
+          </TouchableOpacity>
         </View>
         <FlatList
           data={listData}
@@ -139,9 +183,10 @@ const SelectCourtsTimeView = ({
   const renderCourtTimeListItem = (item, index, type) => {
     const isSelected =
       type === CourtAndTimeListType.COURTS
-        ? selectedCourts.some((court) => court.court_id === item.court_id)
-        : selectedTimes.some((time) => time.id === item.id && time.dow === item.dow);
-
+        ? selectedCourts.some(court => court.court_id === item.court_id)
+        : selectedTimes.some(
+            time => time.id === item.id && time.dow === item.dow,
+          );
     return (
       <View key={index} style={styles.courtListViewItem}>
         <Text

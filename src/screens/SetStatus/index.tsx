@@ -23,17 +23,9 @@ const SetStatus = () => {
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
 
-  const handleUpdateStatus = (newStatus: string) => {
-    updateStatus({ status: newStatus });
-  };
-
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
   };
-
-  useEffect(() => {
-    handleUpdateStatus(tabName);
-  }, [tabName]);
 
   useEffect(() => {
     getStatus();
@@ -41,9 +33,21 @@ const SetStatus = () => {
 
   const handleSave = () => {
     if (tabName === Labels.setStatus.Want_To_Play) {
-      navigate(AVAILABILITY_SET);
+      const preferredLocationsId = selectedCourts.map(court => Number(court?.court_id));
+      const preferredTimeId = selectedTimes.map(time => time?.id);
+  
+      const statusPayload = {
+        status: Labels.setStatus.Want_To_Play,
+        preferred_time_id: preferredTimeId,
+        preferred_locations_id: preferredLocationsId,
+      };
+
+      updateStatus(statusPayload);
+      navigate(AVAILABILITY_SET, {selectedCourts:selectedCourts, selectedTimes: selectedTimes});
     } else if (tabName === Labels.setStatus.playing) {
       navigate(GAME_RESULTS);
+    } else if (tabName === Labels.setStatus.Not_Playing) {
+      updateStatus({ status: Labels.setStatus.Not_Playing });
     }
   };
 
@@ -64,7 +68,10 @@ const SetStatus = () => {
     case Labels.setStatus.Not_Playing:
       return <NotAvailableView adData={null} />;
     case Labels.setStatus.Want_To_Play:
-      return <SetStatusAvailable onSelectCourts={handleCourtSelection} onTimeSelect={handleTimeSelection} />;
+      return <SetStatusAvailable 
+        onSelectCourts={handleCourtSelection} 
+        onTimeSelect={handleTimeSelection}
+      />;
     case Labels.setStatus.playing:
       return <SetStatusPlaying />;
     default:

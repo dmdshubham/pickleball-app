@@ -4,7 +4,7 @@ import globalStyles from '@styles/globalStyles';
 export const RenderDayTime = (item: { day: string; timeSlot: boolean }) => {
   return (
     <Text
-      content={`.  ${item.day} ${item.timeSlot}`}
+      content={`.  ${item?.dayTime?.dow} ${item.timeSlot}`}
       style={[
         globalStyles.secondaryText,
         globalStyles.marfinLeft8,

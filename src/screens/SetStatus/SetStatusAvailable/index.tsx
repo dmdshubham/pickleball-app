@@ -5,8 +5,9 @@ import { Labels } from '@constants/labels';
 import { styles } from './styles';
 import SelectCourtsView from '../SelectCourtsView';
 import SelectTimeView from '../SelectTimeView';
+import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
 
-const SetStatusAvailable = ({onSelectCourts, onTimeSelect}) => {
+const SetStatusAvailable = ({onSelectCourts, onTimeSelect}: SetStatusCallbackProps) => {
 
   return (
     <ScrollView style={styles.container}>
@@ -16,8 +17,10 @@ const SetStatusAvailable = ({onSelectCourts, onTimeSelect}) => {
         fontSize={FontSizes.fontMedium1}
         style={styles.setLoc}
       />
-      <SelectCourtsView onSelectCourts={onSelectCourts} onTimeSelect={onTimeSelect}/>
-      <SelectTimeView />
+      <SelectCourtsView 
+        onSelectCourts={onSelectCourts} 
+      />
+      <SelectTimeView onTimeSelect={onTimeSelect}/>
     </ScrollView>
   );
 };

@@ -17,6 +17,11 @@ export interface SelectCourtsTimeProps {
   radioButtonClick: () => void;
   isToggle: boolean;
   type?: string;
-  onSelectTimes: () => void;
+  onTimeSelect: () => void;
   onSelectCourts: () => void;
+}
+
+export interface SetStatusCallbackProps {
+  onTimeSelect?: () => void;
+  onSelectCourts?: () => void;
 }
