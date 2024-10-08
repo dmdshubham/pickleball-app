@@ -66,6 +66,8 @@ export enum Color {
   rgbaBlack = 'rgba(0,0,0,0.3)',
   transparentGrey = 'rgba(103, 101, 109, 0.7)',
   Aero = '#81E1FF',
+  borderColor = "#393741",
+  lightWhite = "#ADACB0"
 }
 
 export enum BorderRadius {
@@ -538,7 +540,8 @@ export enum ChatEnum {
   leaveGroup = 'leaveGroup',
   members = 'members',
   operator = 'operator',
-  ban = 'ban'
+  ban = 'ban',
+  off = 'off'
 }
 
 export enum LoaderSize {

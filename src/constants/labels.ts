@@ -490,9 +490,13 @@ export const Labels = {
     Create: 'Create',
     NoNameWithBrackets: '(No Name)',
     ErrorCreatingGroup: 'Error creating group channel:',
-    Admin: 'Admin',
-    Mute: 'Mute',
-    Ban: 'Ban',
+    Admin: "Admin",
+    Mute: "Mute",
+    Ban: "Ban",
+    PushNotifications: "Push notifications",
+    UnnamedGroup: "Unnamed Group",
+    NoMessages: "No messages yet",
+    LeaveChannel: "Leave channel"
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
