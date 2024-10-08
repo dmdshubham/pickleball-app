@@ -487,7 +487,11 @@ export const Labels = {
     ErrorCreatingGroup: 'Error creating group channel:',
     Admin: "Admin",
     Mute: "Mute",
-    Ban: "Ban"
+    Ban: "Ban",
+    PushNotifications: "Push notifications",
+    UnnamedGroup: "Unnamed Group",
+    NoMessages: "No messages yet",
+    LeaveChannel: "Leave channel"
   },
 };
 
