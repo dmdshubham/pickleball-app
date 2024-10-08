@@ -15,6 +15,7 @@ import MemberIcon from '@assets/images/members';
 import ChatGameIcon from '@assets/images/chatGameIcon';
 import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
 import LeaveIcon from '@assets/images/leaveIcon';
+import { PaddleNewsCardProps } from '@screens/PaddlePassport/types';
 
 export const CourtsListSetStatus = [
   {
@@ -610,3 +611,12 @@ export const PaddleList = [
     paddleIconLink: '',
   },
 ]
+
+export const PaddleNewsCardDetails : PaddleNewsCardProps = {
+  isOthers : true,
+  userDetails: {
+    userName: "Abhishek",
+    userId: '1',
+    imageUrl: DummyUserImage,
+  }
+}

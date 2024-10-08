@@ -494,6 +494,9 @@ export const Labels = {
     Passport: 'passport',
     ShareWithFriends: 'Share this with your friends!',
     YourPassport: 'Your passport',
+    AddedPaddle: "You've added a paddle\nto your passport.",
+    Open: 'Open',
+    FriendAddedPaddle: 'added a paddle to passport.'
   },
 };
 

@@ -11,8 +11,9 @@ import { isGuestUser } from '@utils/authRoles';
 
 import SignupBox from '../NewsTab/SignupBox/SignupBox';
 import GameCard from '@components/GameCard';
-import { SinglesNewsDummyList } from '../../../data/DummyDataList';
+import { PaddleNewsCardDetails, SinglesNewsDummyList } from '../../../data/DummyDataList';
 import UpcomingGameCard from '@components/UpcomingGameCard';
+import PaddleNewsCard from '@screens/PaddlePassport/components/PaddleNewsCard';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -46,6 +47,8 @@ const NewsList = ({ newsData }) => {
   const renderNewsContent = ({ item, index }: { item: any; index: number; }) => {
     return (
       <>
+      {!isGuestLogin && index === 0 ? <PaddleNewsCard isOthers={PaddleNewsCardDetails.isOthers} userDetails={PaddleNewsCardDetails.userDetails} /> : null}
+      {/* TODO: Condition needs to be modify according to API data */}
       {!isGuestLogin && index === 0 ? <UpcomingGameCard item={SinglesNewsDummyList[1]} /> : null}
       {item.contentType.includes(HOMEFEED_NEWS.PHOTO) ?
         <ListItem
