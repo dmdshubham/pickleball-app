@@ -392,6 +392,8 @@ export const Labels = {
     login: 'Login',
     changePassword: 'Change Password',
     subscription: 'Subscription',
+    paddlePassport: 'Paddle Passport',
+    passport: 'Passport',
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
@@ -508,6 +510,16 @@ export const Labels = {
     Did_Not_Receive_Email: 'Didn’t receive the email? Click to resend',
     Email_Link_Signin_Message: 'We sent a sign-in link link to:',
     Click_To_Resend: 'Click to resend',
+  },
+  paddlePassport: {
+    NewPaddleUnlocked: 'New paddle\nunlocked!',
+    FindPaddle: 'You can find this paddle\nin your passport.',
+    Passport: 'passport',
+    ShareWithFriends: 'Share this with your friends!',
+    YourPassport: 'Your passport',
+    AddedPaddle: "You've added a paddle\nto your passport.",
+    Open: 'Open',
+    FriendAddedPaddle: 'added a paddle to passport.'
   },
 };
 

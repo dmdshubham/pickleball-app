@@ -15,6 +15,7 @@ import MemberIcon from '@assets/images/members';
 import ChatGameIcon from '@assets/images/chatGameIcon';
 import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
 import LeaveIcon from '@assets/images/leaveIcon';
+import { PaddleNewsCardProps } from '@screens/PaddlePassport/types';
 
 export const CourtsListSetStatus = [
   {
@@ -583,3 +584,39 @@ export const groupSettingsMenu = [
     key: ChatEnum.leaveGroup
   }
 ];
+
+export const PaddleList = [
+  {
+    paddleId: '1',
+    location: 'Mumbai, India',
+    isUnlocked: true,
+    paddleIconLink: '',
+  },
+  {
+    paddleId: '2',
+    location: 'Jaipur, India',
+    isUnlocked: true,
+    paddleIconLink: '',
+  },
+  {
+    paddleId: '3',
+    location: 'NYC',
+    isUnlocked: true,
+    paddleIconLink: '',
+  },
+  {
+    paddleId: '4',
+    location: 'Delhi, India',
+    isUnlocked: false,
+    paddleIconLink: '',
+  },
+]
+
+export const PaddleNewsCardDetails : PaddleNewsCardProps = {
+  isOthers : true,
+  userDetails: {
+    userName: "Abhishek",
+    userId: '1',
+    imageUrl: DummyUserImage,
+  }
+}
