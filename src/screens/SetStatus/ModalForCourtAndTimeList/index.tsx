@@ -12,7 +12,8 @@ const ModalForCourtAndTimeList = ({
   handleClose,
   handleEdit,
   heading,
-  listData 
+  listData, 
+  type
 }: CourtAndTimeListProps) => {
 
   return (
@@ -31,7 +32,7 @@ const ModalForCourtAndTimeList = ({
               keyExtractor={(item, index) => index.toString()}
               contentContainerStyle={styles.flatlistStyle}
               style={styles.listMainStyle}
-              renderItem={({ item }: ListItemProps) => <ListItem item={item} screen={heading} />} />
+              renderItem={({ item }: ListItemProps) => <ListItem item={item} screen={heading} type={type}/>} />
           </View>
           <OnboardingFooter
             backTitle={Buttons.BACK}

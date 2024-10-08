@@ -24,6 +24,7 @@ const API_ENDPOINTS = {
   COURT_INFO: `${LOCATION_ENDPOINT}/combined-court-info`,
   ADD_COURT: `${LOCATION_ENDPOINT}/createLocation`,
   UPLOAD_COURT_IMAGE: `${LOCATION_ENDPOINT}/upload-location-image`,
+  SET_STATUS: 'v1/users/status',
 };
 
 export default API_ENDPOINTS;

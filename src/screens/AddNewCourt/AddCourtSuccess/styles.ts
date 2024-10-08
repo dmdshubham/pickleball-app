@@ -96,6 +96,7 @@ export const styles = StyleSheet.create({
   },
   facilitiesStyle: { 
     marginTop: Spacing.large2,
-    fontSize: FontSizes.fontSmall2
+    fontSize: FontSizes.fontSmall2,
+    lineHeight: Dimension.xxSmall2
   },
 });

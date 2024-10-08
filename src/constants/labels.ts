@@ -46,6 +46,9 @@ export const Buttons = {
   UPDATE: 'Update',
   CHECKIN: 'Check-in',
   SUBMIT: 'Submit',
+  EMAIL_SIGNIN_LINK: 'Email a sign-in link',
+  RESET_PASSWORD: 'Reset Password',
+  OPEN_EMAIL_APP: 'Open email app',
 };
 
 export const Placeholders = {
@@ -319,8 +322,8 @@ export const Labels = {
   },
   setStatus: {
     Set_Your_Status: 'Set your Status',
-    Not_Available: 'Not available',
-    available: 'Available',
+    Not_Playing: 'Not playing',
+    Want_To_Play: 'Want to play',
     playing: 'Playing',
     You_Not_Looking: 'You’re not looking to play right now.',
     Let_Others_Know:
@@ -362,6 +365,8 @@ export const Labels = {
     Courts: 'Courts',
     Open_Explore_New_Courts: 'Open to explore new courts',
     Days_Times: 'Days & Times',
+    All_Fav_Courts: 'All favourite courts',
+    All_Available_Times: 'All my available times'
   },
   savedGames: {
     winnerNote: 'Congrats, you won your game!',
@@ -492,6 +497,17 @@ export const Labels = {
     UnnamedGroup: "Unnamed Group",
     NoMessages: "No messages yet",
     LeaveChannel: "Leave channel"
+  },
+  resetPassword: {
+    Reset_Password_Header: 'Great. You’ve got a couple of options.',
+    No_Need_To_Reset: 'No need to reset your password.',
+    OR: 'or',
+    Check_Your_Email: 'Check your email',
+    Email_Link_Reset_Message: 'We sent a password reset link to:',
+    Email_Example: 'cam@pepperplane.com',
+    Did_Not_Receive_Email: 'Didn’t receive the email? Click to resend',
+    Email_Link_Signin_Message: 'We sent a sign-in link link to:',
+    Click_To_Resend: 'Click to resend',
   },
 };
 
