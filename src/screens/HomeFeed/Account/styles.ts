@@ -22,6 +22,7 @@ export const styles = StyleSheet.create({
   },
   subContainer: {
     flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
   },
   marginLeft16: { marginLeft: Spacing.medium4 },
   button: {

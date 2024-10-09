@@ -45,4 +45,5 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium1,
     marginTop: Spacing.large3,
   },
+  padding24: { padding: Spacing.large3 },
 });

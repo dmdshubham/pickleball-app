@@ -366,7 +366,7 @@ export const Labels = {
     Open_Explore_New_Courts: 'Open to explore new courts',
     Days_Times: 'Days & Times',
     All_Fav_Courts: 'All favourite courts',
-    All_Available_Times: 'All my available times'
+    All_Available_Times: 'All my available times',
   },
   savedGames: {
     winnerNote: 'Congrats, you won your game!',
@@ -418,6 +418,7 @@ export const Labels = {
     currentEmail: 'Current email',
     egEmail: 'e.g. johndoe@mail.com',
     changeMyEmail: 'Change my email',
+    selectLanguage: 'Select language',
 
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
@@ -492,13 +493,13 @@ export const Labels = {
     Create: 'Create',
     NoNameWithBrackets: '(No Name)',
     ErrorCreatingGroup: 'Error creating group channel:',
-    Admin: "Admin",
-    Mute: "Mute",
-    Ban: "Ban",
-    PushNotifications: "Push notifications",
-    UnnamedGroup: "Unnamed Group",
-    NoMessages: "No messages yet",
-    LeaveChannel: "Leave channel"
+    Admin: 'Admin',
+    Mute: 'Mute',
+    Ban: 'Ban',
+    PushNotifications: 'Push notifications',
+    UnnamedGroup: 'Unnamed Group',
+    NoMessages: 'No messages yet',
+    LeaveChannel: 'Leave channel',
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
