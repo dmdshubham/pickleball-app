@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     backgroundColor: Color.arcticLime,
     borderRadius: BorderRadius.large6,
-    padding: Spacing.medium2,
+    paddingHorizontal: Spacing.medium2,
     marginBottom: Spacing.medium4,
     alignItems: Alignment.center,
     height: Height.height50,

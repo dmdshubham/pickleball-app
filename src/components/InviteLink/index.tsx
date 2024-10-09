@@ -7,7 +7,7 @@ import { styles } from './styles';
 import { Fonts, FontSizes } from '@constants/common';
 import { LinkIcon, ShareIcon } from '@assets/images';
 
-const InviteLink = ({ link }: InviteLinkProps) => {
+const InviteLink = ({ link, title }: InviteLinkProps) => {
   const shareLink = async() => {
     const result = await Share.share({
       message: link,
@@ -17,7 +17,7 @@ const InviteLink = ({ link }: InviteLinkProps) => {
   return (
     <>
       <Text 
-        content={Labels.gameInvite.InviteLink} 
+        content={title ? title : Labels.gameInvite.InviteLink} 
         fontSize={FontSizes.fontMedium1}
         fontFamily={Fonts.workSansMedium}
       />

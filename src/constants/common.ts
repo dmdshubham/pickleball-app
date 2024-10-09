@@ -66,6 +66,8 @@ export enum Color {
   rgbaBlack = 'rgba(0,0,0,0.3)',
   transparentGrey = 'rgba(103, 101, 109, 0.7)',
   Aero = '#81E1FF',
+  borderColor = "#393741",
+  lightWhite = "#ADACB0"
 }
 
 export enum BorderRadius {
@@ -306,13 +308,17 @@ export enum Fonts {
 export enum Height {
   height1 = 1,
   height5 = 5,
+  height30 = 30,
+  height40 = 40,
   height50 = 50,
-  height220 = 220,
   height56 = 56,
+  height80 = 80,
   height150 = 150,
   height200 = 200,
+  height220 = 220,
   height250 = 250,
   height300 = 300,
+  height400 = 400,
 }
 
 export const windowHeight = Dimensions.get('window').height;
@@ -349,6 +355,7 @@ export enum Percentages {
   percent60 = '60%',
   percent65 = '65%',
   percent70 = '70%',
+  percent75 = '75%',
   percent80 = '80%',
   percent85 = '85%',
   percent40 = '40%',
@@ -538,10 +545,13 @@ export enum ChatEnum {
   leaveGroup = 'leaveGroup',
   members = 'members',
   operator = 'operator',
-  ban = 'ban'
+  ban = 'ban',
+  off = 'off'
 }
 
 export enum LoaderSize {
   Large = 'large',
   Small = 'small',
 }
+
+export const PaddleSize = 148;
