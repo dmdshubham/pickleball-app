@@ -38,7 +38,7 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
         isToggle={isToggle}
         type={CourtAndTimeListType.COURTS}
       />
-      {showFavouriteCourts && (
+      {showFavouriteCourts ? (
         <ModalForCourtAndTimeList
           listData={FavCourtsList}
           heading={Labels.setStatus.Fav_Courts}
@@ -46,7 +46,7 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
           handleEdit={handleEditCourt}
           type={CourtAndTimeListType.COURTS}
         />
-      )}
+      ) : null}
       {showAddCourts && (
         <AddCourt
           listData={courts}

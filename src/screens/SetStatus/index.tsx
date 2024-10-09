@@ -35,11 +35,14 @@ const SetStatus = () => {
   }, []);
 
   useEffect(() => {
-    if (status === Labels.setStatus.Want_To_Play) {
+    switch (status) {
+    case Labels.setStatus.Want_To_Play:
       setTab(Labels.setStatus.Want_To_Play);
-    } else if (status === Labels.setStatus.playing) {
+      break;
+    case Labels.setStatus.playing:
       setTab(Labels.setStatus.playing);
-    } else {
+      break;
+    default:
       setTab(Labels.setStatus.Not_Playing);
     }
   }, [status]);
