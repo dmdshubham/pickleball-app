@@ -308,13 +308,17 @@ export enum Fonts {
 export enum Height {
   height1 = 1,
   height5 = 5,
+  height30 = 30,
+  height40 = 40,
   height50 = 50,
-  height220 = 220,
   height56 = 56,
+  height80 = 80,
   height150 = 150,
   height200 = 200,
+  height220 = 220,
   height250 = 250,
   height300 = 300,
+  height400 = 400,
 }
 
 export const windowHeight = Dimensions.get('window').height;
@@ -351,6 +355,7 @@ export enum Percentages {
   percent60 = '60%',
   percent65 = '65%',
   percent70 = '70%',
+  percent75 = '75%',
   percent80 = '80%',
   percent85 = '85%',
   percent40 = '40%',
@@ -548,3 +553,5 @@ export enum LoaderSize {
   Large = 'large',
   Small = 'small',
 }
+
+export const PaddleSize = 148;

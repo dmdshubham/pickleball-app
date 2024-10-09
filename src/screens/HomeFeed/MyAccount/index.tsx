@@ -1,4 +1,4 @@
-import { CrossIcon } from '@assets/images';
+import { CrossIcon, PassportIcon } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
@@ -17,7 +17,6 @@ import { alertBox } from '@utils/commonUtils';
 import { goBack, logoutUser, navigate } from '@utils/navUtils';
 import * as screens from '../../../constants/screens';
 import { Links } from '@constants/links';
-import { useDispatch } from 'react-redux';
 import { WebPageComponentProps } from '@types/common';
 
 const MyAccount = () => {
@@ -32,16 +31,17 @@ const MyAccount = () => {
     helpSupport,
     deleteYourAccount,
     logoutMessage,
+    paddlePassport,
   } = Labels.myAccount;
   const menuList = [
     { image: <User />, label: yourProfile },
     { image: <Settings />, label: account },
     { image: <Frame />, label: subscription },
+    { image: <PassportIcon />, label: paddlePassport },
     { image: <PrivacyPolicy />, label: privacyPolicy },
     { image: <TermAndCondition />, label: termAndConditions },
     { image: <HelpAndSupport />, label: helpSupport },
   ];
-  const dispatch = useDispatch();
 
   const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
     navigate(screens.WEBVIEW, {
@@ -75,6 +75,12 @@ const MyAccount = () => {
         break;
       case helpSupport:
         navigate(screens.HELP_SUPPORT);
+        break;
+      case paddlePassport:
+        navigate(screens.PADDLE_PASSPORT);
+        break;
+      default:
+        break;
     }
   };
 
