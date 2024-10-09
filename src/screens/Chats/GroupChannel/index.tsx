@@ -1,4 +1,4 @@
-import { SafeAreaView } from 'react-native';
+import { View } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import {
   useSendbirdChat,
@@ -15,6 +15,7 @@ import Header from '@components/Header';
 import { Opacity } from '@constants/common';
 import { chatChannelStyles } from './styles';
 import { CHAT_USER_DEFAULT_PIC, InfoCircleFilled } from '@assets/images';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const GroupChannelFragment = createGroupChannelFragment({
   Header: () => null,
@@ -24,6 +25,7 @@ const GroupChannel = () => {
   const { params } = useRoute<any>();
   const { sdk } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
+  const { top } = useSafeAreaInsets();
 
   if (!channel) return null;
 
@@ -44,7 +46,7 @@ const GroupChannel = () => {
     : CHAT_USER_DEFAULT_PIC;
 
   return (
-    <SafeAreaView style={chatChannelStyles.safeAreaContainer}>
+    <View style={chatChannelStyles(top).container}>
       <Header
         goBack={goBack}
         isLeftImage
@@ -67,7 +69,7 @@ const GroupChannel = () => {
           })
         }
       />
-    </SafeAreaView>
+    </View>
   );
 };
 

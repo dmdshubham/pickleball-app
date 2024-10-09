@@ -1,6 +1,6 @@
 import { Dimensions, PixelRatio } from 'react-native';
 import type { FontAttributes, UIKitTypography } from './types';
-import { Fonts, FontSizes, FontWeight, Opacity, windowHeight, windowWidth } from '@constants/common';
+import { Fonts, FontSizes, FontWeight, Opacity, Spacing, windowHeight, windowWidth } from '@constants/common';
 
 export type UIKitTypographyOverrides = Partial<UIKitTypography> & {
   shared?: Partial<FontAttributes>;
@@ -32,7 +32,7 @@ const createTypography = (
       fontWeight: FontWeight.bold,
       fontSize: scaleFactor(FontSizes.fontMedium1),
       lineHeight: scaleFactor(FontSizes.fontMedium5),
-      letterSpacing: scaleFactor(-Opacity.opacity2),
+      letterSpacing: scaleFactor(-Spacing.spacingPoint2),
       ...overrides.h2,
       ...overrides.shared,
     },
@@ -40,7 +40,7 @@ const createTypography = (
       fontWeight: FontWeight.medium,
       fontSize: scaleFactor(FontSizes.fontMedium1),
       lineHeight: scaleFactor(FontSizes.fontLarge1),
-      letterSpacing: scaleFactor(-Opacity.opacity2),
+      letterSpacing: scaleFactor(-Spacing.spacingPoint2),
       ...overrides.subtitle1,
       ...overrides.shared,
     },
@@ -75,7 +75,7 @@ const createTypography = (
       fontWeight: FontWeight.bold,
       fontSize: scaleFactor(FontSizes.fontSmall4),
       lineHeight: scaleFactor(FontSizes.fontMedium1),
-      letterSpacing: scaleFactor(Opacity.opacity4),
+      letterSpacing: scaleFactor(Spacing.spacingPoint4),
       ...overrides.button,
       ...overrides.shared,
     },
