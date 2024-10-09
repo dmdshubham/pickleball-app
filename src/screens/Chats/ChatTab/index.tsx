@@ -15,6 +15,7 @@ import {
   DISCOVER_CHAT,
 } from '@constants/screens';
 import GroupChannelList from '../GroupChannelList';
+import DiscoverChannelList from '../DiscoverChannelList';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -89,7 +90,7 @@ const ChatTopTabs = () => {
         <Tab.Screen name={GROUP_CHAT} component={GroupChannelList} />
         <Tab.Screen name={GAME_CHAT} component={GroupChannelList} />
         <Tab.Screen name={PRIVATE_CHAT} component={GroupChannelList} />
-        <Tab.Screen name={DISCOVER_CHAT} component={GroupChannelList} />
+        <Tab.Screen name={DISCOVER_CHAT} component={DiscoverChannelList} />
       </Tab.Navigator>
     </View>
   );
