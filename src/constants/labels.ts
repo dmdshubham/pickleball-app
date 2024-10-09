@@ -366,7 +366,7 @@ export const Labels = {
     Open_Explore_New_Courts: 'Open to explore new courts',
     Days_Times: 'Days & Times',
     All_Fav_Courts: 'All favourite courts',
-    All_Available_Times: 'All my available times'
+    All_Available_Times: 'All my available times',
   },
   savedGames: {
     winnerNote: 'Congrats, you won your game!',
@@ -392,6 +392,8 @@ export const Labels = {
     login: 'Login',
     changePassword: 'Change Password',
     subscription: 'Subscription',
+    paddlePassport: 'Paddle Passport',
+    passport: 'Passport',
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
@@ -416,6 +418,7 @@ export const Labels = {
     currentEmail: 'Current email',
     egEmail: 'e.g. johndoe@mail.com',
     changeMyEmail: 'Change my email',
+    selectLanguage: 'Select language',
 
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
@@ -490,13 +493,13 @@ export const Labels = {
     Create: 'Create',
     NoNameWithBrackets: '(No Name)',
     ErrorCreatingGroup: 'Error creating group channel:',
-    Admin: "Admin",
-    Mute: "Mute",
-    Ban: "Ban",
-    PushNotifications: "Push notifications",
-    UnnamedGroup: "Unnamed Group",
-    NoMessages: "No messages yet",
-    LeaveChannel: "Leave channel"
+    Admin: 'Admin',
+    Mute: 'Mute',
+    Ban: 'Ban',
+    PushNotifications: 'Push notifications',
+    UnnamedGroup: 'Unnamed Group',
+    NoMessages: 'No messages yet',
+    LeaveChannel: 'Leave channel',
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
@@ -508,6 +511,20 @@ export const Labels = {
     Did_Not_Receive_Email: 'Didn’t receive the email? Click to resend',
     Email_Link_Signin_Message: 'We sent a sign-in link link to:',
     Click_To_Resend: 'Click to resend',
+    New_Password_Header: 'Enter your new password',
+    Reset_Password_Success_Message:
+      'Your password has been successfully reset. Click the button below to continue.',
+    Email_Link_Success_Message: 'Click the button below to continue.',
+  },
+  paddlePassport: {
+    NewPaddleUnlocked: 'New paddle\nunlocked!',
+    FindPaddle: 'You can find this paddle\nin your passport.',
+    Passport: 'passport',
+    ShareWithFriends: 'Share this with your friends!',
+    YourPassport: 'Your passport',
+    AddedPaddle: "You've added a paddle\nto your passport.",
+    Open: 'Open',
+    FriendAddedPaddle: 'added a paddle to passport.'
   },
 };
 
@@ -526,6 +543,8 @@ export const InputFieldError = {
   EMAIL_NOT_EXIST: "We don't have an account with that email",
   EMPTY_STUDENT_EMAIL: 'Please enter student email',
   VALID_STUDENT_EMAIL: 'Please enter valid student email',
+  PASSWORD_NOT_MATCH: 'New password and confirm password do not match',
+  VALID_PASSWORD: 'Your password must be at least 8 characters long',
 };
 
 export const ActionBottons = {

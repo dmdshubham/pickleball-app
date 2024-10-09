@@ -1,9 +1,6 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import TabNavigator from '../navigators/TabNavigator';
 import * as screens from '../constants/screens';
-import SetStatusNavigator from './SetStatusNavigator';
-import AddCourtNavigator from './AddCourtNavigator';
 import MyAccount from '@screens/HomeFeed/MyAccount';
 import HomeFeed from '@screens/HomeFeed';
 import YourProfile from '@screens/HomeFeed/YourProfile';
@@ -12,6 +9,9 @@ import ChangeEmail from '@screens/HomeFeed/Account/EmailAddress';
 import ChangePassword from '@screens/HomeFeed/Account/ChangePassword';
 import Subscription from '@screens/HomeFeed/Subscription';
 import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
+import SelectLanguage from '@screens/HomeFeed/SelectLanguage';
+import PaddleUnlocked from '@screens/PaddlePassport/components/PaddleUnlocked';
+import PaddlePassport from '@screens/PaddlePassport';
 
 const AppStack = createStackNavigator();
 
@@ -29,6 +29,18 @@ const HomeStackNavigator = () => {
       />
       <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
       <AppStack.Screen name={screens.SUBSCRIPTION} component={Subscription} />
+      <AppStack.Screen
+        name={screens.SELECT_LANGUAGE}
+        component={SelectLanguage}
+      />
+      <AppStack.Screen
+        name={screens.PADDLE_UNLOCKED}
+        component={PaddleUnlocked}
+      />
+      <AppStack.Screen
+        name={screens.PADDLE_PASSPORT}
+        component={PaddlePassport}
+      />
     </AppStack.Navigator>
   );
 };
