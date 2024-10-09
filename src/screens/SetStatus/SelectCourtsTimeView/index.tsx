@@ -14,6 +14,7 @@ import { convertTo12HourFormat, getShortDay } from '@utils/commonUtils.ts';
 import { CourtAndTimeListType } from '@enums/ENUM.ts';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { width } from '@fortawesome/pro-light-svg-icons/fa0';
 
 const SelectCourtsTimeView = ({
   listData,
@@ -252,6 +253,7 @@ const SelectCourtsTimeView = ({
           }
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
+          style={styles.courtName}
         />
         <TouchableOpacity
           onPress={() =>
