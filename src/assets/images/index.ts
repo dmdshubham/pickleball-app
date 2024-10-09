@@ -83,6 +83,7 @@ import UserFriends from './userFirends';
 import ChatCircleYellow from './chatCircleYellow';
 import ChevronUp from './chevronUp';
 import CheckCircle from './checkCircle';
+import InfoCircleFilled from './InfoCircleFilled';
 import PaddleIcon from './paddleIcon';
 import PassportIcon from './passportIcon';
 import PaddleLocked from './paddleLocked';
@@ -171,6 +172,7 @@ export {
   ChatCircleYellow,
   ChevronUp,
   CheckCircle,
+  InfoCircleFilled,
   PaddleIcon,
   PassportIcon,
   PaddleLocked,

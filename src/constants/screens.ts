@@ -71,6 +71,7 @@ export const PADDLE_UNLOCKED = 'PaddleUnlocked';
 export const PADDLE_PASSPORT = 'PaddlePassport';
 export const RESET_PASSWORD = 'ResetPassword';
 export const RESET_PASSWORD_EMAIL_LINK = 'ResetPasswordEmailLink';
+export const FILE_VIEWER_SCREEN = 'FileViewerScreen'
 export const SELECT_LANGUAGE = 'SelectLanguage';
 export const NEW_PASSWORD = 'NewPassword';
 export const RESET_PASSWORD_SUCCESS = 'ResetPasswordSuccess';

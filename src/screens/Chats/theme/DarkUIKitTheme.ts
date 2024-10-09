@@ -60,8 +60,8 @@ const DarkUIKitTheme = createTheme({
         dialog: {
           default: {
             none: {
-              background: palette.background500,
-              text: palette.onBackgroundDark01,
+              background: palette.background600,
+              text: palette.background50,
               message: palette.onBackgroundDark02,
               highlight: palette.primary200,
               destructive: palette.error300,
@@ -118,15 +118,27 @@ const DarkUIKitTheme = createTheme({
         dateSeparator: {
           default: {
             none: {
-              text: palette.onBackgroundDark02,
-              background: palette.overlay02,
+              text: palette.background50,
+              background: palette.background800,
             },
           },
         },
         groupChannelMessage: {
           incoming: {
             enabled: {
-              textMsg: palette.onBackgroundDark01,
+              textMsg: palette.background50,
+              textEdited: palette.onBackgroundDark02,
+              textTime: palette.onBackgroundDark03,
+              textSenderName: palette.onBackgroundDark03,
+              background: palette.background400,
+              textVoicePlaytime: palette.onBackgroundDark01,
+              voiceSpinner: palette.primary200,
+              voiceProgressTrack: palette.background400,
+              voiceActionIcon: palette.primary200,
+              voiceActionIconBackground: palette.background700,
+            },
+            pressed: {
+              textMsg: palette.background50,
               textEdited: palette.onBackgroundDark02,
               textTime: palette.onBackgroundDark03,
               textSenderName: palette.onBackgroundDark02,
@@ -137,26 +149,14 @@ const DarkUIKitTheme = createTheme({
               voiceActionIcon: palette.primary200,
               voiceActionIconBackground: palette.background700,
             },
-            pressed: {
-              textMsg: palette.onBackgroundDark01,
-              textEdited: palette.onBackgroundDark02,
-              textTime: palette.onBackgroundDark03,
-              textSenderName: palette.onBackgroundDark02,
-              background: palette.primary500,
-              textVoicePlaytime: palette.onBackgroundDark01,
-              voiceSpinner: palette.primary200,
-              voiceProgressTrack: palette.background400,
-              voiceActionIcon: palette.primary200,
-              voiceActionIconBackground: palette.background700,
-            },
           },
           outgoing: {
             enabled: {
-              textMsg: palette.onBackgroundLight01,
+              textMsg: palette.background50,
               textEdited: palette.onBackgroundLight02,
               textTime: palette.onBackgroundDark03,
               textSenderName: palette.transparent,
-              background: palette.primary200,
+              background: palette.primaryL100,
               textVoicePlaytime: palette.onBackgroundLight01,
               voiceSpinner: palette.primary300,
               voiceProgressTrack: palette.primary200,
@@ -164,11 +164,11 @@ const DarkUIKitTheme = createTheme({
               voiceActionIconBackground: palette.background700,
             },
             pressed: {
-              textMsg: palette.onBackgroundLight01,
+              textMsg: palette.background50,
               textEdited: palette.onBackgroundLight02,
               textTime: palette.onBackgroundDark03,
               textSenderName: palette.transparent,
-              background: palette.primary300,
+              background: palette.primaryL100,
               textVoicePlaytime: palette.onBackgroundLight01,
               voiceSpinner: palette.primary300,
               voiceProgressTrack: palette.primary200,
@@ -209,7 +209,7 @@ const DarkUIKitTheme = createTheme({
               highlight: palette.onBackgroundDark03,
             },
             selected: {
-              background: palette.primary500,
+              background: palette.primaryL100,
               highlight: palette.primary200,
             },
           },
@@ -219,7 +219,7 @@ const DarkUIKitTheme = createTheme({
               highlight: palette.transparent,
             },
             selected: {
-              background: palette.primary500,
+              background: palette.background800,
               highlight: palette.transparent,
             },
           },

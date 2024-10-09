@@ -1,5 +1,7 @@
 import React, { ReactNode } from 'react';
 import {
+  Image,
+  ImageProps,
   TextStyle,
   TouchableOpacity,
   TouchableOpacityProps,
@@ -9,6 +11,7 @@ import Text from '@components/Text';
 import { ArrowLeft } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
+import { Opacity } from '@constants/common';
 
 interface props {
   title: string;
@@ -20,6 +23,8 @@ interface props {
   onPressRightText?: () => void;
   disabledHeaderRight?: boolean;
   rightElement?: ReactNode
+  isLeftImage?: boolean;
+  imgUri?: ImageProps['source'];
 }
 
 const Header = ({
@@ -29,15 +34,18 @@ const Header = ({
   titleStyle,
   rightTextStyle,
   onPressRightText,
-  activeOpacity = 1,
+  activeOpacity = Opacity.opacity10,
   disabledHeaderRight = false,
-  rightElement
+  rightElement,
+  isLeftImage = false,
+  imgUri,
 }: props) => {
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={goBack}>
         <ArrowLeft style={globalStyles.marginRight12} />
       </TouchableOpacity>
+      {isLeftImage ? <Image style={styles.leftImage} source={imgUri} /> : null}
       <Text
         content={title}
         style={[globalStyles.header2, styles.flex1, titleStyle]}

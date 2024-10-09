@@ -249,6 +249,7 @@ export interface UIKitPalette {
   background500: string;
   background600: string;
   background700: string;
+  background800: string
 
   overlay01: string;
   overlay02: string;
