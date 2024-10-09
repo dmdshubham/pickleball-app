@@ -5,7 +5,12 @@ import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
-import { SET_STATUS, AVAILABILITY_SET, GAME_RESULTS } from '@constants/screens';
+import {
+  SET_STATUS,
+  AVAILABILITY_SET,
+  GAME_RESULTS,
+  HOME_FEED,
+} from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import SetStatusAvailable from './SetStatusAvailable';
 import SetStatusPlaying from './SetStatusPlaying';
@@ -14,40 +19,71 @@ import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 import NotAvailableView from './NotAvailableView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useSelector } from 'react-redux';
 
 const SetStatus = () => {
-  const [tabName, setTab] = useState(Labels.setStatus.Not_Playing);
+  const [tabName, setTab] = useState('');
   const { getAdd, advertiseData } = useGetAdvertise();
   const adData = advertiseData?.placements?.placement_1;
   const { updateStatus, getStatus, loading } = useUserStatus();
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
-
-  const tabItemPress = (itemName: string) => {
-    setTab(itemName);
-  };
+  const { status } = useSelector(state => state?.reducer?.userStatus?.status);
 
   useEffect(() => {
     getStatus();
   }, []);
 
+  useEffect(() => {
+    if (status === Labels.setStatus.Want_To_Play) {
+      setTab(Labels.setStatus.Want_To_Play);
+    } else if (status === Labels.setStatus.playing) {
+      setTab(Labels.setStatus.playing);
+    } else {
+      setTab(Labels.setStatus.Not_Playing);
+    }
+  }, [status]);
+
+  const tabItemPress = (itemName: string) => {
+    setTab(itemName);
+  };
+
   const handleSave = () => {
-    if (tabName === Labels.setStatus.Want_To_Play) {
-      const preferredLocationsId = selectedCourts.map(court => Number(court?.court_id));
+    const commonActions = (statusPayload: object, navigateTo: string) => {
+      updateStatus(statusPayload);
+      setTimeout(() => {
+        getStatus();
+        navigate(navigateTo, { selectedCourts, selectedTimes });
+      }, 1000);
+    };
+
+    switch (tabName) {
+    case Labels.setStatus.Want_To_Play:
+      const preferredLocationsId = selectedCourts.map(court =>
+        Number(court?.court_id),
+      );
       const preferredTimeId = selectedTimes.map(time => time?.id);
-  
       const statusPayload = {
         status: Labels.setStatus.Want_To_Play,
         preferred_time_id: preferredTimeId,
         preferred_locations_id: preferredLocationsId,
       };
+      commonActions(statusPayload, AVAILABILITY_SET);
+      break;
 
-      updateStatus(statusPayload);
-      navigate(AVAILABILITY_SET, {selectedCourts:selectedCourts, selectedTimes: selectedTimes});
-    } else if (tabName === Labels.setStatus.playing) {
-      navigate(GAME_RESULTS);
-    } else if (tabName === Labels.setStatus.Not_Playing) {
-      updateStatus({ status: Labels.setStatus.Not_Playing });
+    case Labels.setStatus.playing:
+      commonActions(
+        { status: Labels.setStatus.playing, playing_location_id: 10 },
+        GAME_RESULTS,
+      );
+      break;
+
+    case Labels.setStatus.Not_Playing:
+      commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
+      break;
+
+    default:
+      break;
     }
   };
 
@@ -55,23 +91,21 @@ const SetStatus = () => {
     getAdd();
   }, []);
 
-  const handleCourtSelection = (courts) => {
-    setSelectedCourts(courts);
-  };
+  const handleCourtSelection = courts => setSelectedCourts(courts);
 
-  const handleTimeSelection = (times) => {
-    setSelectedTimes(times);
-  };
-
+  const handleTimeSelection = times => setSelectedTimes(times);
+  
   const renderContent = (tabName: string) => {
     switch (tabName) {
     case Labels.setStatus.Not_Playing:
       return <NotAvailableView adData={null} />;
     case Labels.setStatus.Want_To_Play:
-      return <SetStatusAvailable 
-        onSelectCourts={handleCourtSelection} 
-        onTimeSelect={handleTimeSelection}
-      />;
+      return (
+        <SetStatusAvailable
+          onSelectCourts={handleCourtSelection}
+          onTimeSelect={handleTimeSelection}
+        />
+      );
     case Labels.setStatus.playing:
       return <SetStatusPlaying />;
     default:

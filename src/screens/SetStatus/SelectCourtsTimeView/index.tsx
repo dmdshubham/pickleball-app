@@ -10,9 +10,10 @@ import {
   RadioUnseleted,
 } from '@assets/images';
 import { ListItemProps, SelectCourtsTimeProps } from './Types/types.ts';
-import { convertTo12HourFormat } from '@utils/commonUtils.ts';
+import { convertTo12HourFormat, getShortDay } from '@utils/commonUtils.ts';
 import { CourtAndTimeListType } from '@enums/ENUM.ts';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 const SelectCourtsTimeView = ({
   listData,
@@ -27,6 +28,46 @@ const SelectCourtsTimeView = ({
 }: SelectCourtsTimeProps) => {
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
+  const { status } = useSelector(state => state?.reducer?.userStatus);
+
+  useEffect(() => {
+    if (status?.status === Labels.setStatus.Want_To_Play) {
+      // Pre-select courts
+      if (status?.preferred_locations_id) {
+        const courtsFromStore = listData
+          .filter(court =>
+            status.preferred_locations_id.includes(court.court_id),
+          )
+          .map(court => ({
+            court_id: court.court_id,
+            court_name: court.court_name,
+          }));
+        setSelectedCourts(courtsFromStore);
+        onSelectCourts && onSelectCourts(courtsFromStore);
+      }
+  
+      // Pre-select times
+      if (status?.preferred_time) {
+        const timesFromStore = listData
+          .filter(time =>
+            status.preferred_time.some(
+              t =>
+                t.dow === time.dow &&
+                t.time_from === time.time_from &&
+                t.time_to === time.time_to,
+            ),
+          )
+          .map(time => ({
+            id: time.id,
+            dow: time.dow,
+            time_from: time.time_from,
+            time_to: time.time_to,
+          }));
+        setSelectedTimes(timesFromStore);
+        onTimeSelect && onTimeSelect(timesFromStore);
+      }
+    }
+  }, [status?.preferred_locations_id, status?.preferred_time]);
 
   // Handle court selection
   const handleCourtSelection = court => {
@@ -48,19 +89,28 @@ const SelectCourtsTimeView = ({
     onSelectCourts(updatedCourts);
   };
 
-  // Handle time selection
   const handleTimeSelection = time => {
     const isSelected = selectedTimes.some(
       item => item.id === time.id && item.dow === time.dow,
     );
+  
     let updatedTimes;
     if (isSelected) {
       updatedTimes = selectedTimes.filter(
-        item => item.id !== time.id || item.dow !== time.dow,
+        item => !(item.id === time.id && item.dow === time.dow),
       );
     } else {
-      updatedTimes = [...selectedTimes, { id: time.id, dow: time.dow }];
+      updatedTimes = [
+        ...selectedTimes,
+        {
+          id: time?.id,
+          dow: time?.dow,
+          time_from: time?.time_from,
+          time_to: time?.time_to,
+        },
+      ];
     }
+  
     setSelectedTimes(updatedTimes);
     onTimeSelect(updatedTimes);
   };
@@ -80,7 +130,12 @@ const SelectCourtsTimeView = ({
       const allSelected = selectedTimes.length === listData.length;
       const updatedTimes = allSelected
         ? []
-        : listData.map(time => ({ id: time.id, dow: time.dow }));
+        : listData.map(time => ({
+            id: time?.id,
+            dow: time?.dow,
+            time_from: time?.time_from,
+            time_to: time?.time_to,
+          }));
       setSelectedTimes(updatedTimes);
       onTimeSelect(updatedTimes);
     }
@@ -193,7 +248,7 @@ const SelectCourtsTimeView = ({
           content={
             type === CourtAndTimeListType.COURTS
               ? item.court_name
-              : convertTo12HourFormat(`${item.time_from} - ${item.time_to}`)
+              : `${getShortDay(item?.dow)} ${convertTo12HourFormat(`${item.time_from} - ${item.time_to}`)}`
           }
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
