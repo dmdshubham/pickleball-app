@@ -69,3 +69,4 @@ export const TERMS_CONDITIONS = 'TermsAndConditions';
 export const HELP_SUPPORT = 'HelpSupport';
 export const RESET_PASSWORD = 'ResetPassword';
 export const RESET_PASSWORD_EMAIL_LINK = 'ResetPasswordEmailLink';
+export const FILE_VIEWER_SCREEN = 'FileViewerScreen'

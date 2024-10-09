@@ -235,6 +235,7 @@ export enum FontSizes {
   fontLarge4 = 28,
   fontLarge5 = 30,
   fontLarge6 = 32,
+  fontSize10 = 10
 }
 
 export enum DateFormat {

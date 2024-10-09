@@ -32,10 +32,11 @@ const Palette: UIKitPalette = {
   background100: '#EEEEEE',
   background200: '#E0E0E0',
   background300: '#BDBDBD',
-  background400: '#393939',
+  background400: '#393741',
   background500: '#2C2C2C', //header bg color, button disabled, 
   background600: '#15121E', //dark theme screen bg color
   background700: '#000000',
+  background800: '#2C2934',
 
   overlay01: 'rgba(0,0,0,0.55)',
   overlay02: 'rgba(0,0,0,0.32)',
@@ -51,7 +52,7 @@ const Palette: UIKitPalette = {
 
   onBackgroundDark01: 'rgba(255,255,255,0.88)', //color for heading, list item title, topbar title, gorup names, etc
   onBackgroundDark02: 'rgba(255,255,255,0.50)', //counts, dates, on/off etc
-  onBackgroundDark03: 'rgba(255,255,255,0.38)', //placeholders, times, subtitle in listitem, right side text in channels
+  onBackgroundDark03: '#ADACB0', //placeholders, times, subtitle in listitem, right side text in channels
   onBackgroundDark04: 'rgba(255,255,255,0.12)', //list item seperator, horizontal rules etc, disabled button content
 };
 

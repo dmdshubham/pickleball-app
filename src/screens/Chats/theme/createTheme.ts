@@ -1,7 +1,6 @@
 import type { UIKitColors, UIKitColorScheme, UIKitTheme } from './types';
 import Palette from './Palette';
 import createTypography, { UIKitTypographyOverrides } from './createTypography';
-import { Fonts } from '@constants/common';
 
 type Options = {
   colorScheme: UIKitTheme['colorScheme'];
@@ -23,7 +22,7 @@ const createTheme = ({
   colorScheme,
   palette = Palette,
   colors: createColors,
-  typography = { shared: { fontFamily: Fonts.workSansRegular } },
+  typography,
 }: Options): UIKitTheme => {
   let _palette = palette;
   let _colors = createColors(_palette);
