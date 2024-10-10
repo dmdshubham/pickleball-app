@@ -46,7 +46,7 @@ const SelectCourtsTimeView = ({
         setSelectedCourts(courtsFromStore);
         onSelectCourts && onSelectCourts(courtsFromStore);
       }
-  
+
       // Pre-select times
       if (status?.preferred_time) {
         const timesFromStore = listData
@@ -94,7 +94,7 @@ const SelectCourtsTimeView = ({
     const isSelected = selectedTimes.some(
       item => item.id === time.id && item.dow === time.dow,
     );
-  
+
     let updatedTimes;
     if (isSelected) {
       updatedTimes = selectedTimes.filter(
@@ -111,7 +111,7 @@ const SelectCourtsTimeView = ({
         },
       ];
     }
-  
+
     setSelectedTimes(updatedTimes);
     onTimeSelect(updatedTimes);
   };
@@ -122,9 +122,9 @@ const SelectCourtsTimeView = ({
       const updatedCourts = allSelected
         ? []
         : listData.map(court => ({
-            court_id: court.court_id,
-            court_name: court.court_name,
-          }));
+          court_id: court.court_id,
+          court_name: court.court_name,
+        }));
       setSelectedCourts(updatedCourts);
       onSelectCourts(updatedCourts);
     } else {
@@ -132,11 +132,11 @@ const SelectCourtsTimeView = ({
       const updatedTimes = allSelected
         ? []
         : listData.map(time => ({
-            id: time?.id,
-            dow: time?.dow,
-            time_from: time?.time_from,
-            time_to: time?.time_to,
-          }));
+          id: time?.id,
+          dow: time?.dow,
+          time_from: time?.time_from,
+          time_to: time?.time_to,
+        }));
       setSelectedTimes(updatedTimes);
       onTimeSelect(updatedTimes);
     }
@@ -207,18 +207,25 @@ const SelectCourtsTimeView = ({
             </TouchableOpacity>
           </View>
           <TouchableOpacity onPress={handleSelectAll}>
-            {/* this is to Check if all courts or times are selected, and show the icon accordingly*/}
-            {type === CourtAndTimeListType.COURTS ? (
-              selectedCourts.length === listData.length ? (
-                <RadioSelected />
-              ) : (
-                <RadioUnseleted />
-              )
-            ) : selectedTimes.length === listData.length ? (
-              <RadioSelected />
-            ) : (
-              <RadioUnseleted />
-            )}
+            {/* Check if all courts or times are selected, and show the icon accordingly */}
+            {(() => {
+              switch (type) {
+              case CourtAndTimeListType.COURTS:
+                return selectedCourts.length === listData?.length ? (
+                  <RadioSelected />
+                ) : (
+                  <RadioUnseleted />
+                );
+              case CourtAndTimeListType.TIMES:
+                return selectedTimes.length === listData?.length ? (
+                  <RadioSelected />
+                ) : (
+                  <RadioUnseleted />
+                );
+              default:
+                return <RadioUnseleted />;
+              }
+            })()}
           </TouchableOpacity>
         </View>
         <FlatList
@@ -241,8 +248,8 @@ const SelectCourtsTimeView = ({
       type === CourtAndTimeListType.COURTS
         ? selectedCourts.some(court => court.court_id === item.court_id)
         : selectedTimes.some(
-            time => time.id === item.id && time.dow === item.dow,
-          );
+          time => time.id === item.id && time.dow === item.dow,
+        );
     return (
       <View key={index} style={styles.courtListViewItem}>
         <Text
