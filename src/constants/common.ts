@@ -66,8 +66,8 @@ export enum Color {
   rgbaBlack = 'rgba(0,0,0,0.3)',
   transparentGrey = 'rgba(103, 101, 109, 0.7)',
   Aero = '#81E1FF',
-  borderColor = "#393741",
-  lightWhite = "#ADACB0"
+  borderColor = '#393741',
+  lightWhite = '#ADACB0',
 }
 
 export enum BorderRadius {
@@ -482,9 +482,9 @@ export const MapRadius = 20;
 
 export const GenderList = ['Male', 'Female', 'Other'];
 export const distanse = [
-  'with in 10 miles',
-  'with in 20 miles',
-  'with in 30 miles',
+  'within 10 miles',
+  'within 20 miles',
+  'within 30 miles',
 ];
 export const PlayerType = ['Women only', 'Men only', 'Men and women'];
 export const PlayPreference = ['Single', 'Both'];
@@ -546,7 +546,7 @@ export enum ChatEnum {
   members = 'members',
   operator = 'operator',
   ban = 'ban',
-  off = 'off'
+  off = 'off',
 }
 
 export enum LoaderSize {

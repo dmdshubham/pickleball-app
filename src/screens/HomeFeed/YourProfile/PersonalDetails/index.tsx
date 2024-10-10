@@ -41,17 +41,17 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
         value={nameVal}
         onChangeText={value => handleOnChange(Labels.onboarding.Name, value)}
         placeholder={Placeholders.ENTER_FIRST_NAME}
-        label={Labels.onboarding.Name}
+        label={'Labels.onboarding.Name'}
         error={nameError}
       />
       <SurNameInput
         value={surNameVal}
         onChangeText={value => handleOnChange(Labels.onboarding.Surname, value)}
         placeholder={Placeholders.ENTER_LAST_NAME}
-        label={Labels.onboarding.Surname}
+        label={'Labels.onboarding.Surname'}
         error={surNameError}
       />
-      <Text content={Labels.myAccount.gender} style={globalStyles.header2} />
+      <Text content={'Labels.myAccount.gender'} style={globalStyles.header2} />
       <DropdownList
         dataList={GenderList}
         firstItem={GenderList[0]}
@@ -71,12 +71,12 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
       <View style={globalStyles.marginBottom40} />
       <NickNameInput
         value={nicknameVal}
-        subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
+        subLabel={'Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle'}
         onChangeText={value =>
           handleOnChange(Labels.onboarding.Nick_Name, value)
         }
-        placeholder={Placeholders.ENTER_HANDLE}
-        label={Labels.onboarding.Nick_Name}
+        placeholder={'Placeholders.ENTER_HANDLE'}
+        label={'Labels.onboarding.Nick_Name'}
         hasLink={true}
         error={nicknameError}
       />

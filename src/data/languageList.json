@@ -2,41 +2,55 @@
   {
     "id": "1",
     "language": "Afrikaans",
-    "country": "Afrikaans"
+    "country": "Afrikaans",
+    "code": "af"
   },
   {
     "id": "2",
     "language": "Shqip",
-    "country": "Albanian"
+    "country": "Albanian",
+    "code": "al"
   },
   {
     "id": "3",
     "language": "Euskara",
-    "country": "Basque"
+    "country": "Basque",
+    "code": "eus"
   },
   {
     "id": "4",
     "language": "Bosanski",
-    "country": "Bosnian"
+    "country": "Bosnian",
+    "code": "ba"
   },
   {
     "id": "5",
     "language": "Catala",
-    "country": "Catalan"
+    "country": "Catalan",
+    "code": "ca"
   },
   {
     "id": "6",
     "language": "Dansk",
-    "country": "Catalan"
+    "country": "Catalan",
+    "code": "da"
   },
   {
     "id": "7",
     "language": "Dutch",
-    "country": "Netherlands"
+    "country": "Netherlands",
+    "code": "nl"
   },
   {
     "id": "8",
     "language": "English (India)",
-    "country": "English (India)"
+    "country": "English (India)",
+    "code": "en"
+  },
+  {
+    "id": "9",
+    "language": "French",
+    "country": "French",
+    "code": "fr"
   }
 ]

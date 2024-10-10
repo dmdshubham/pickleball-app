@@ -1,9 +1,29 @@
 import React, { ReactNode, forwardRef } from 'react';
-import { View, TextInput, Text, StyleSheet, TextInputProps, TouchableOpacity, ViewStyle } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, FontSizes, Fonts, Height, IconSize, Position, Spacing } from '../../constants/common';
+import {
+  View,
+  TextInput,
+  Text,
+  StyleSheet,
+  TextInputProps,
+  TouchableOpacity,
+  ViewStyle,
+} from 'react-native';
+import {
+  Alignment,
+  Color,
+  Dimension,
+  FlexDirection,
+  FontSizes,
+  Fonts,
+  Height,
+  IconSize,
+  Position,
+  Spacing,
+} from '../../constants/common';
 import Icon from '../Icon';
 import globalStyles from '../../styles/globalStyles';
 import InfoCircle from '@assets/images/info-circle';
+import { useTranslation } from 'react-i18next';
 
 interface InputProps extends TextInputProps {
   value: string;
@@ -20,59 +40,83 @@ interface InputProps extends TextInputProps {
   belowLink?: boolean;
   rightImageComponent?: ReactNode;
   inputStyle?: TextInputProps['style'];
-  containerStyle?:ViewStyle
+  containerStyle?: ViewStyle;
 }
 
-const Input = forwardRef<TextInput, InputProps>(({
-  value,
-  onChangeText,
-  onEndEditing,
-  placeholder,
-  secureTextEntry = false,
-  keyboardType = 'default',
-  label,
-  error,
-  iconName,
-  handleOnPress,
-  subLabel,
-  belowLink = false,
-  rightImageComponent,
-  inputStyle,
-  containerStyle,
-  ...props
-}, ref) => {
-  return (
-    <View style={belowLink ? styles.withLinkContainer : styles.container}>
-      {label && <Text style={styles.label}>{label}</Text>}
-      {subLabel && <Text style={[globalStyles.secondaryText, { marginBottom: Spacing.small3 }]}>{subLabel}</Text>}
-      <View style={[styles.subContainer, containerStyle]}>
-        <TextInput
-          ref={ref}
-          style={[styles.input, inputStyle]}
-          onChangeText={onChangeText}
-          onEndEditing={onEndEditing}
-          value={value}
-          placeholder={placeholder}
-          placeholderTextColor={Color.dimGray}
-          secureTextEntry={secureTextEntry}
-          keyboardType={keyboardType}
-          {...props}
-        />
-        <TouchableOpacity onPress={handleOnPress} style={styles.iconContainer}>
-          {iconName && <Icon iconName={iconName} color={Color.arcticLime} size={IconSize.medium4} />}
-        </TouchableOpacity>
-        <View style={styles.iconContainer}>
-          {rightImageComponent ? rightImageComponent : null}
+const Input = forwardRef<TextInput, InputProps>(
+  (
+    {
+      value,
+      onChangeText,
+      onEndEditing,
+      placeholder,
+      secureTextEntry = false,
+      keyboardType = 'default',
+      label,
+      error,
+      iconName,
+      handleOnPress,
+      subLabel,
+      belowLink = false,
+      rightImageComponent,
+      inputStyle,
+      containerStyle,
+      ...props
+    },
+    ref,
+  ) => {
+    const { t } = useTranslation();
+
+    return (
+      <View style={belowLink ? styles.withLinkContainer : styles.container}>
+        {label && <Text style={styles.label}>{t(label)}</Text>}
+        {subLabel && (
+          <Text
+            style={[
+              globalStyles.secondaryText,
+              { marginBottom: Spacing.small3 },
+            ]}>
+            {t(subLabel)}
+          </Text>
+        )}
+        <View style={[styles.subContainer, containerStyle]}>
+          <TextInput
+            ref={ref}
+            style={[styles.input, inputStyle]}
+            onChangeText={onChangeText}
+            onEndEditing={onEndEditing}
+            value={value}
+            placeholder={t(placeholder)}
+            placeholderTextColor={Color.dimGray}
+            secureTextEntry={secureTextEntry}
+            keyboardType={keyboardType}
+            {...props}
+          />
+          <TouchableOpacity
+            onPress={handleOnPress}
+            style={styles.iconContainer}>
+            {iconName && (
+              <Icon
+                iconName={iconName}
+                color={Color.arcticLime}
+                size={IconSize.medium4}
+              />
+            )}
+          </TouchableOpacity>
+          <View style={styles.iconContainer}>
+            {rightImageComponent ? rightImageComponent : null}
+          </View>
         </View>
+        {error && (
+          <View style={styles.errorViewStyle}>
+            <InfoCircle />
+            <Text style={styles.errorText}>{t(error)}</Text>
+          </View>
+        )}
       </View>
-      {error && 
-      <View style={styles.errorViewStyle}>
-        <InfoCircle />
-        <Text style={styles.errorText}>{error}</Text>
-      </View>}
-    </View>
-  );
-});
+    );
+  },
+);
 
 const styles = StyleSheet.create({
   container: {
@@ -108,17 +152,17 @@ const styles = StyleSheet.create({
     color: Color.lightSalmonPink,
     fontSize: FontSizes.fontSmall2,
     fontFamily: Fonts.sfProRegular,
-    marginLeft: Spacing.small3
+    marginLeft: Spacing.small3,
   },
   iconContainer: {
     position: Position.absolute,
     paddingHorizontal: Spacing.medium1,
     right: Spacing.xSmall1,
   },
-  errorViewStyle:{
+  errorViewStyle: {
     flexDirection: FlexDirection.row,
     marginTop: Spacing.medium4,
-  }
+  },
 });
 
 export default Input;

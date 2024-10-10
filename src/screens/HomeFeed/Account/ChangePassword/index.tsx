@@ -35,7 +35,7 @@ const ChangePassword = () => {
   return (
     <CommonSafeAreaView>
       <View style={styles.viewContainer}>
-        <Header title={Labels.myAccount.changePassword} goBack={goBack} />
+        <Header title={'Labels.myAccount.changePassword'} goBack={goBack} />
         <ActivityIndicatorComponent visible={false} />
         <View style={styles.subView}>
           <KeyboardAvoidView>
@@ -48,7 +48,7 @@ const ChangePassword = () => {
                 toggleEyePassword ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
               }
               toggleEye={toggleEyePassword}
-              label={Labels.common.currentPassword}
+              label={'Labels.common.currentPassword'}
               inputStyle={styles.passwordInput}
               containerStyle={styles.inputContainer}
             />
@@ -64,7 +64,7 @@ const ChangePassword = () => {
                 toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
               }
               toggleEye={toggleEyeConfirmPass}
-              label={Labels.common.newPassword}
+              label={'Labels.common.newPassword'}
               inputStyle={styles.passwordInput}
               containerStyle={styles.inputContainer}
             />
@@ -80,7 +80,7 @@ const ChangePassword = () => {
                 toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
               }
               toggleEye={toggleEyeConfirmPass}
-              label={Labels.common.confirmPassword}
+              label={'Labels.common.confirmPassword'}
               inputStyle={styles.passwordInput}
               containerStyle={styles.inputContainer}
             />
