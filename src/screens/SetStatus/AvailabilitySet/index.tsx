@@ -1,6 +1,6 @@
 import React from 'react';
-import { View } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
+import { View, FlatList } from 'react-native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import { styles } from './styles';
 import { BG_SUCCESS_IMAGE } from '@assets/images';
 import Text from '@components/Text';
@@ -9,17 +9,18 @@ import globalStyles from '@styles/globalStyles';
 import Button from '@components/Button';
 import { ButtonRole } from '@constants/common';
 import ImageBackground from '@components/ImageBackground';
-import { FlatList } from 'react-native-gesture-handler';
-import CourtName from '../../../data/courtName.json';
-import DayTime from '../../../data/dayAndTime.json';
 import { RenderCourtList } from './RenderCourtList';
 import { RenderDayTime } from './RenderDayTime';
 import { HOME_FEED } from '@constants/screens';
+import type { StackNavigationProp } from '@react-navigation/stack';
+import type { RootStackParamList } from '@navigation/types';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const AvailabilitySet = () => {
   const navigation = useNavigation<NavigationProp>();
+  const route = useRoute();
+  const { selectedCourts, selectedTimes } = route.params;
 
   return (
     <ImageBackground image={BG_SUCCESS_IMAGE}>
@@ -29,19 +30,21 @@ const AvailabilitySet = () => {
             content={Labels.setStatus.Your_Availability_Header}
             style={globalStyles.primaryText}
           />
+
           <Text content={Labels.setStatus.Courts} style={styles.courtTxt} />
           <FlatList
-            data={CourtName}
+            data={selectedCourts}
             style={globalStyles.marginTop8}
-            renderItem={({ item }) => RenderCourtList(item)}
-            keyExtractor={item => item?.courtName}
+            renderItem={({ item }) => <RenderCourtList court={item}/>}
+            keyExtractor={item => item.court_id}
           />
+
           <Text content={Labels.setStatus.Days_Times} style={styles.courtTxt} />
           <FlatList
-            data={DayTime}
+            data={selectedTimes}
             style={globalStyles.marginTop8}
-            renderItem={({ item }) => console.log("DayTime", item)}
-            keyExtractor={item => item?.day?.toString()}
+            renderItem={({ item }) => <RenderDayTime dayTime={item}/>}
+            keyExtractor={item => item.id.toString()}
           />
         </View>
 

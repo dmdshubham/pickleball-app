@@ -21,7 +21,7 @@ export const RenderCourtList = (item: {
         </View>
       )}
       <Text
-        content={item.courtName}
+        content={item?.court?.court_name}
         style={[globalStyles.secondaryText, globalStyles.marfinLeft8]}
       />
     </View>

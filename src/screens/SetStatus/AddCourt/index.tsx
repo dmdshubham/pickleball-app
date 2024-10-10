@@ -9,6 +9,7 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons, Labels } from '@constants/labels';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Color } from '@constants/common';
+import { SelectCourtsList } from '../../../data/DummyDataList';
 
 const AddCourt = ({
   handleClose,
@@ -41,7 +42,7 @@ const AddCourt = ({
               style={styles.textBottomSpace}
             />
             <SectionList
-              sections={listData}
+              sections={SelectCourtsList}
               scrollEnabled={false}
               keyExtractor={(item, index) => index}
               renderItem={({ item, section: { title } }) => <ListItem item={item} screen={title} />}

@@ -127,3 +127,13 @@ export const CourtAndTimeListType = Object.freeze({
   TIMES: 'Times',
   COURTS: 'Courts'
 });
+
+export enum BehaviourType {
+  PADDING = 'padding'
+}
+
+export enum SendBirdIconType {
+CAMERA ='camera',
+PHOTO = 'photo',
+FILE_DOCUMENT = 'file-document'
+}

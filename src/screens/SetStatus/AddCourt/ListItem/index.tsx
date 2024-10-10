@@ -15,7 +15,7 @@ const ListItem = ({ item, screen }: ListItemProps) => (
         <LocBlack />
       }
       <Text
-        content={item.name}
+        content={item?.court_name}
         fontFamily={Fonts.workSansSemiBold}
         fontSize={FontSizes.fontMedium1}
         style={styles.textStyle}
