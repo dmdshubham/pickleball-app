@@ -64,6 +64,11 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     marginVertical: Spacing.small3,
   },
+  iconImage: {
+    width: Dimension.xxSmall4,
+    height: Dimension.xxSmall2,
+    marginRight: Spacing.medium1,
+  },
   itemText: {
     marginLeft: Spacing.medium1,
     justifyContent: Alignment.center,

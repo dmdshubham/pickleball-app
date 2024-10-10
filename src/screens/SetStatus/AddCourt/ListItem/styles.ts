@@ -4,12 +4,14 @@ import {
   FlexDirection,
   Alignment,
   Dimension,
-  Color, BorderRadius, BorderWidth
+  Color, BorderRadius, BorderWidth,
+  Percentages
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   textStyle: {
     marginLeft: Spacing.medium4,
+    width: Percentages.percent90
   },
   listItemView: {
     flexDirection: FlexDirection.row,
