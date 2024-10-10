@@ -32,10 +32,15 @@ import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import * as screens from '../../constants/screens';
+import { useUserStatus } from '@redux/hooks/useUserStatus';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.News);
   const [showGuestModal, setShowGuestModal] = useState(false);
+  const { status } = useSelector(state => state?.reducer?.userStatus?.status);
+  const { getStatus } = useUserStatus();
+  const [userStatus, setUserStatus] = useState('');
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -48,8 +53,13 @@ const HomeFeed = () => {
   useEffect(() => {
     if (!isGuestLogin) {
       getUserDetailAPI();
+      getStatus();
     }
   }, []);
+
+  useEffect(() => {
+    setUserStatus(status);
+  }, [status]);
 
   const dispatch = useDispatch();
 
@@ -145,7 +155,7 @@ const HomeFeed = () => {
               }
               statusPress={onPressStatus}
               bellIconPress={() => {}}
-              availabilityText={Labels.setStatus.Not_Playing}
+              availabilityText={userStatus}
               navigateToMyAccount={navigateToMyAccount}
               imageUrl={userData?.profile_image}
             />

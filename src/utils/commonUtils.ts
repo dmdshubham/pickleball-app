@@ -296,3 +296,7 @@ export const openMap = (lat: number, long: number, addr: string) => {
     })
     .catch((err) => console.error('An error occurred', err));
 };
+
+export const getShortDay = (day: string) => {
+  return day.slice(0, 3).toUpperCase();
+};
