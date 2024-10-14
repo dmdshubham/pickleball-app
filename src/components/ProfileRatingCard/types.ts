@@ -10,7 +10,7 @@ export interface FriendListProps {
   showSelector?: boolean;
   isSelected?: boolean;
   isAlreadySelected?: boolean;
-  onSelect?: () => void;
+  onSelect?: (id: number) => void;
   canRemove?: boolean;
   removePlayer?: () => void
 }

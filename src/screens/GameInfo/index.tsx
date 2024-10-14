@@ -174,6 +174,7 @@ const GameInfo = ({ route }) => {
             renderItem={renderProfiles}
             contentContainerStyle={styles.playerList}
           />
+          <View style={styles.bottonView} />
         </ScrollView>
       </View>
       <View style={styles.buttonContainer}>
