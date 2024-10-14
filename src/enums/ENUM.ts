@@ -137,3 +137,7 @@ CAMERA ='camera',
 PHOTO = 'photo',
 FILE_DOCUMENT = 'file-document'
 }
+
+export enum SuperwallTypes {
+ CAMPAIGN_TRIGGER = 'campaign_trigger'
+}

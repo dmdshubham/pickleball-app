@@ -1,12 +1,12 @@
+import { useCallback } from 'react';
+import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import Superwall from '@superwall/react-native-superwall'
 import { CrossIcon, PassportIcon } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
-import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import User from '@assets/images/user';
 import Settings from '@assets/images/settings';
-import { styles } from './styles';
-import MenuList from './MenuList';
 import Frame from '@assets/images/frame';
 import PrivacyPolicy from '@assets/images/privacyPolicy';
 import TermAndCondition from '@assets/images/termAndCondition';
@@ -15,9 +15,12 @@ import Button from '@components/Button';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import { alertBox } from '@utils/commonUtils';
 import { goBack, logoutUser, navigate } from '@utils/navUtils';
-import * as screens from '../../../constants/screens';
 import { Links } from '@constants/links';
-import { WebPageComponentProps } from '@types/common';
+import { styles } from './styles';
+import MenuList from './MenuList';
+import * as screens from '../../../constants/screens';
+import { WebPageComponentProps } from '../../../types/common';
+import { SuperwallTypes } from '@enums/ENUM';
 
 const MyAccount = () => {
   const {
@@ -50,6 +53,10 @@ const MyAccount = () => {
     });
   };
 
+  const _handleSuperwall = useCallback(() => {
+    Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
+  }, []);
+
   const handleItemClick = async (label: string) => {
     switch (label) {
       case yourProfile:
@@ -59,7 +66,7 @@ const MyAccount = () => {
         navigate(screens.ACCOUNT_SETTINGS);
         break;
       case subscription:
-        navigate(screens.SUBSCRIPTION);
+        _handleSuperwall();
         break;
       case termAndConditions:
         navigateToWebPage({
