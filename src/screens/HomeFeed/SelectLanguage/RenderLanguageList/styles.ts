@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
   container: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
     backgroundColor: Color.greyDark,
     marginBottom: Spacing.small4,
     borderRadius: Spacing.xLarge3,
