@@ -551,10 +551,6 @@ export const createdGameInfo = {
   date: "Sat, 13 April \n9:00am - 10:00am",
   gameDetail: "Loews Hotels Coronado Bay Resort . Private . 4 players"
 }
-export const groupChatInfo = {
-  gameLable: "New York (Official)",
-  groupDescription: "Group description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-}
 
 export const groupSettingsMenu = [
   {
@@ -612,8 +608,8 @@ export const PaddleList = [
   },
 ]
 
-export const PaddleNewsCardDetails : PaddleNewsCardProps = {
-  isOthers : true,
+export const PaddleNewsCardDetails: PaddleNewsCardProps = {
+  isOthers: true,
   userDetails: {
     userName: "Abhishek",
     userId: '1',

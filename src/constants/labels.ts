@@ -500,6 +500,10 @@ export const Labels = {
     UnnamedGroup: 'Unnamed Group',
     NoMessages: 'No messages yet',
     LeaveChannel: 'Leave channel',
+    ChangeGroupName: "Change group name",
+    EnterName: "Enter Name",
+    ChangeGroupImage: "Change group image",
+    EditGroup: "Edit Group"
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
