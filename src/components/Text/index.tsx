@@ -2,6 +2,7 @@ import React from 'react';
 import { Text as RNText } from 'react-native';
 import { TextProps as RNTextProps } from 'react-native';
 import { Color } from '../../constants/common';
+import { useTranslation } from 'react-i18next';
 
 interface TextProps extends RNTextProps {
   content: string;
@@ -27,15 +28,19 @@ const Text = ({
   style,
   ...props
 }: TextProps) => {
-  
+  const { t } = useTranslation();
+
   const renderText = () => {
     if (links?.length === 0) {
       // No links, render normal text
-      return <RNText 
-        style={[{ fontSize, color, fontFamily }, style]} 
-        ellipsizeMode='tail'
-        {...props}
-        >{content}</RNText>;
+      return (
+        <RNText
+          style={[{ fontSize, color, fontFamily }, style]}
+          ellipsizeMode="tail"
+          {...props}>
+          {t(content)}
+        </RNText>
+      );
     }
 
     const contentElements = [];
@@ -47,30 +52,35 @@ const Text = ({
         if (linkIndex !== -1) {
           if (linkIndex > 0) {
             contentElements.push(
-              <RNText key={`text-before-${index}`} style={[{ fontSize, color, fontFamily }, style]}>
+              <RNText
+                key={`text-before-${index}`}
+                style={[{ fontSize, color, fontFamily }, style]}>
                 {contentToProcess?.substring(0, linkIndex)}
-              </RNText>
+              </RNText>,
             );
           }
           contentElements.push(
             <RNText
               key={`link-${index}`}
               style={[{ fontSize, fontFamily }, link.style]}
-              onPress={link.onPress}
-            >
+              onPress={link.onPress}>
               {link.text}
-            </RNText>
+            </RNText>,
           );
-          contentToProcess = contentToProcess?.substring(linkIndex + link.text?.length);
+          contentToProcess = contentToProcess?.substring(
+            linkIndex + link.text?.length,
+          );
         }
       }
     });
 
     if (contentToProcess?.length > 0) {
       contentElements.push(
-        <RNText key="text-after-last-link" style={[{ fontSize, color, fontFamily }, style]}>
+        <RNText
+          key="text-after-last-link"
+          style={[{ fontSize, color, fontFamily }, style]}>
           {contentToProcess}
-        </RNText>
+        </RNText>,
       );
     }
 
@@ -78,7 +88,7 @@ const Text = ({
   };
 
   return (
-    <RNText style={style}  {...props}>
+    <RNText style={style} {...props}>
       {renderText()}
     </RNText>
   );

@@ -1,42 +1,98 @@
 [
   {
     "id": "1",
-    "language": "Afrikaans",
-    "country": "Afrikaans"
+    "language": "English",
+    "country": "United States",
+    "code": "en"
   },
   {
     "id": "2",
-    "language": "Shqip",
-    "country": "Albanian"
+    "language": "Danish",
+    "country": "Denmark",
+    "code": "da"
   },
   {
     "id": "3",
-    "language": "Euskara",
-    "country": "Basque"
+    "language": "Dutch",
+    "country": "Netherlands",
+    "code": "nl"
   },
   {
     "id": "4",
-    "language": "Bosanski",
-    "country": "Bosnian"
+    "language": "Finnish",
+    "country": "Finland",
+    "code": "fi"
   },
   {
     "id": "5",
-    "language": "Catala",
-    "country": "Catalan"
+    "language": "French",
+    "country": "France",
+    "code": "fr"
   },
   {
     "id": "6",
-    "language": "Dansk",
-    "country": "Catalan"
+    "language": "German",
+    "country": "Germany",
+    "code": "de"
   },
   {
     "id": "7",
-    "language": "Dutch",
-    "country": "Netherlands"
+    "language": "Hindi",
+    "country": "India",
+    "code": "hi"
   },
   {
     "id": "8",
-    "language": "English (India)",
-    "country": "English (India)"
+    "language": "Japanese",
+    "country": "Japan",
+    "code": "ja"
+  },
+  {
+    "id": "9",
+    "language": "Lithuanian",
+    "country": "Lithuania",
+    "code": "lt"
+  },
+  {
+    "id": "10",
+    "language": "Spanish",
+    "country": "Spain",
+    "code": "es"
+  },
+  {
+    "id": "11",
+    "language": "Turkish",
+    "country": "Turkey",
+    "code": "tr"
+  },
+  {
+    "id": "12",
+    "language": "Portuguese",
+    "country": "Portugal",
+    "code": "pt"
+  },
+  {
+    "id": "13",
+    "language": "Czech",
+    "country": "Czech Republic",
+    "code": "cs"
+  },
+  {
+    "id": "14",
+    "language": "Filipino",
+    "country": "Philippines",
+    "code": "fil"
+  },
+  {
+    "id": "15",
+    "language": "Thai",
+    "country": "Thailand",
+    "code": "th"
+  },
+  {
+    "id": "16",
+    "language": "Slovak",
+    "country": "Slovakia",
+    "code": "sk"
   }
 ]

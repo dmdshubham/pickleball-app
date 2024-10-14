@@ -34,7 +34,9 @@ const CalendarEventCard = ({
   const titleColor =
     eventType === GameInfoType.DOUBLES ? Color.white : Color.black;
   const EventIcon: any = {
-    Practice: <PracticeNet height={Dimension.xxSmall2} width={Dimension.xxSmall2} />,
+    Practice: (
+      <PracticeNet height={Dimension.xxSmall2} width={Dimension.xxSmall2} />
+    ),
     Doubles: <DoublesBatCircle />,
     Singles: <SinglesBatCircle />,
     Drills: <DrillsIcon />,
@@ -56,9 +58,7 @@ const CalendarEventCard = ({
             color={titleColor}
           />
         </View>
-        <View style={styles.iconContainer}>
-          {EventIcon[eventType]}
-        </View>
+        <View style={styles.iconContainer}>{EventIcon[eventType]}</View>
       </View>
       <View style={styles.bottomContainer}>
         <Text

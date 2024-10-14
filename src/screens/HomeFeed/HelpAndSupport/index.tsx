@@ -29,10 +29,10 @@ const HelpAndSupport = () => {
   };
   return (
     <CommonSafeAreaView>
-      <Header title={Labels.myAccount.helpSupport} goBack={goBack} />
+      <Header title={'Labels.myAccount.helpSupport'} goBack={goBack} />
       <View style={styles.mainContainer}>
         <Text
-          content={Labels.myAccount.contactUs}
+          content={'Labels.myAccount.contactUs'}
           style={[globalStyles.primaryText, styles.marginBottom24]}
         />
         <FlatList
@@ -44,7 +44,7 @@ const HelpAndSupport = () => {
         />
 
         <Text
-          content={Labels.myAccount.support}
+          content={'Labels.myAccount.support'}
           style={[
             globalStyles.primaryText,
             globalStyles.marginTop24,
@@ -55,18 +55,18 @@ const HelpAndSupport = () => {
           value={supportVal}
           onChangeText={value => handleOnChange(value)}
           placeholder={Placeholders.SUPPORT}
-          label={Labels.myAccount.howWeCanHelp}
+          label={'Labels.myAccount.howWeCanHelp'}
           hasLink={true}
           error={supportError}
         />
         <Text
           style={globalStyles.secondaryText}
-          content={Labels.myAccount.supportHandle}
+          content={'Labels.myAccount.supportHandle'}
         />
       </View>
       <View style={styles.saveStyle}>
         <Button
-          title={Buttons.SUBMIT}
+          title={'Buttons.SUBMIT'}
           role={ButtonRole.primary}
           color={Color.white}
           onPress={goBack}

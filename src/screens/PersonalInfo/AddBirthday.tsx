@@ -43,7 +43,7 @@ const AddBirthday = ({
           {isChecked ? <CheckYello /> : null}
         </TouchableOpacity>
         <Text
-          content={Labels.onboarding.Step_Three_Check}
+          content={'Labels.onboarding.Step_Three_Check'}
           style={globalStyles.secondaryText}
         />
       </View>
