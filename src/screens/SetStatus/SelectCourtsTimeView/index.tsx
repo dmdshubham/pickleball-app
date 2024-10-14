@@ -14,10 +14,9 @@ import { convertTo12HourFormat, getShortDay } from '@utils/commonUtils.ts';
 import { CourtAndTimeListType } from '@enums/ENUM.ts';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { width } from '@fortawesome/pro-light-svg-icons/fa0';
 
 const SelectCourtsTimeView = ({
-  listData,
+  listData = [],
   plusButtonClick,
   toggleButtonClick,
   viewButtonClick,
@@ -35,8 +34,7 @@ const SelectCourtsTimeView = ({
     if (status?.status === Labels.setStatus.Want_To_Play) {
       // Pre-select courts
       if (status?.preferred_locations_id) {
-        const courtsFromStore = listData
-          .filter(court =>
+        const courtsFromStore = listData?.filter(court =>
             status.preferred_locations_id.includes(court.court_id),
           )
           .map(court => ({
@@ -49,8 +47,7 @@ const SelectCourtsTimeView = ({
 
       // Pre-select times
       if (status?.preferred_time) {
-        const timesFromStore = listData
-          .filter(time =>
+        const timesFromStore = listData?.filter(time =>
             status.preferred_time.some(
               t =>
                 t.dow === time.dow &&
@@ -72,12 +69,12 @@ const SelectCourtsTimeView = ({
 
   // Handle court selection
   const handleCourtSelection = court => {
-    const isSelected = selectedCourts.some(
+    const isSelected = selectedCourts?.some(
       item => item.court_id === court.court_id,
     );
     let updatedCourts;
     if (isSelected) {
-      updatedCourts = selectedCourts.filter(
+      updatedCourts = selectedCourts?.filter(
         item => item.court_id !== court.court_id,
       );
     } else {
@@ -91,13 +88,13 @@ const SelectCourtsTimeView = ({
   };
 
   const handleTimeSelection = time => {
-    const isSelected = selectedTimes.some(
+    const isSelected = selectedTimes?.some(
       item => item.id === time.id && item.dow === time.dow,
     );
 
     let updatedTimes;
     if (isSelected) {
-      updatedTimes = selectedTimes.filter(
+      updatedTimes = selectedTimes?.filter(
         item => !(item.id === time.id && item.dow === time.dow),
       );
     } else {
@@ -118,20 +115,20 @@ const SelectCourtsTimeView = ({
 
   const handleSelectAll = () => {
     if (type === CourtAndTimeListType.COURTS) {
-      const allSelected = selectedCourts.length === listData.length;
+      const allSelected = selectedCourts?.length === listData?.length;
       const updatedCourts = allSelected
         ? []
-        : listData.map(court => ({
+        : listData?.map(court => ({
           court_id: court.court_id,
           court_name: court.court_name,
         }));
       setSelectedCourts(updatedCourts);
       onSelectCourts(updatedCourts);
     } else {
-      const allSelected = selectedTimes.length === listData.length;
+      const allSelected = selectedTimes?.length === listData?.length;
       const updatedTimes = allSelected
         ? []
-        : listData.map(time => ({
+        : listData?.map(time => ({
           id: time?.id,
           dow: time?.dow,
           time_from: time?.time_from,
@@ -211,13 +208,13 @@ const SelectCourtsTimeView = ({
             {(() => {
               switch (type) {
               case CourtAndTimeListType.COURTS:
-                return selectedCourts.length === listData?.length ? (
+                return selectedCourts?.length === listData?.length ? (
                   <RadioSelected />
                 ) : (
                   <RadioUnseleted />
                 );
               case CourtAndTimeListType.TIMES:
-                return selectedTimes.length === listData?.length ? (
+                return selectedTimes?.length === listData?.length ? (
                   <RadioSelected />
                 ) : (
                   <RadioUnseleted />
@@ -229,7 +226,7 @@ const SelectCourtsTimeView = ({
           </TouchableOpacity>
         </View>
         <FlatList
-          data={listData}
+          data={listData || []}
           extraData={[selectedCourts, selectedTimes]}
           renderItem={({ item, index }: ListItemProps) =>
             renderCourtTimeListItem(item, index, type)
@@ -246,8 +243,8 @@ const SelectCourtsTimeView = ({
   const renderCourtTimeListItem = (item, index, type) => {
     const isSelected =
       type === CourtAndTimeListType.COURTS
-        ? selectedCourts.some(court => court.court_id === item.court_id)
-        : selectedTimes.some(
+        ? selectedCourts?.some(court => court.court_id === item.court_id)
+        : selectedTimes?.some(
           time => time.id === item.id && time.dow === item.dow,
         );
     return (

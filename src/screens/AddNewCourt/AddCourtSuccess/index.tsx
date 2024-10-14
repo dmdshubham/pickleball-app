@@ -1,4 +1,4 @@
-import { View, ImageBackground, FlatList } from 'react-native';
+import { View, Image, ImageBackground, FlatList } from 'react-native';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
@@ -17,6 +17,7 @@ import { useSelector } from 'react-redux';
 interface AmenitiesListProps {
   icon: ReactNode;
   title: string;
+  icon_url: string;
 }
 
 const AddCourtSuccess = () => {
@@ -30,13 +31,20 @@ const AddCourtSuccess = () => {
       const data = await getLocationByID(location_id);
       setCourtDetails(data.location);
     };
-
     getLocationDetails();
-  }, []);
+  }, [location_id]);
 
   const renderCombinedCourtInfo = (item: AmenitiesListProps, type: string) => (
     <View style={styles.listItem}>
-      <View style={styles.amenitiesListIconContainer}>{item.icon}</View>
+      <View style={styles.amenitiesListIconContainer}>
+        {item?.icon_url ? (
+          <Image
+            source={{ uri: item.icon_url }}
+            style={styles.iconImage}
+            resizeMode="contain"
+          />
+        ) : null}
+      </View>
       <Text
         content={type === CourtFeatures.SURFACEFEATURES ? item?.court_type : item?.name}
         style={styles.itemText}
@@ -58,14 +66,12 @@ const AddCourtSuccess = () => {
                 style={styles.title}
                 content={courtDetails[0]?.full_address}
               />
-
               <View style={styles.courtInfo}>
                 <Text
                   style={styles.courtsCount}
                   content={`${pluralizeCourt(courtDetails[0]?.total_courts)} • ${courtDetails[0]?.type}`}
                 />
               </View>
-
               <View>
                 <FlatList
                   data={courtDetails[0]?.surface_features}
@@ -82,18 +88,16 @@ const AddCourtSuccess = () => {
                   numColumns={2}
                   keyExtractor={item => item.id}
                   renderItem={({ item }) =>
-                    renderCombinedCourtInfo(item, CourtFeatures.NETLINES )
+                    renderCombinedCourtInfo(item, CourtFeatures.NETLINES)
                   }
                 />
               </View>
-
               <Text
                 style={styles.facilitiesStyle}
                 content={courtDetails[0]?.amenities
                   .map(item => item.Name)
                   .join(' • ')}
               />
-
               <View style={styles.bottomSpace}>
                 <OnboardingFooter
                   backTitle={Buttons.VIEW_COURT}
