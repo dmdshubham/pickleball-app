@@ -2619,8 +2619,6 @@
   dependencies:
     date-fns "^2.28.0"
     string.prototype.matchall "^4.0.7"
-    date-fns "^2.28.0"
-    string.prototype.matchall "^4.0.7"
 
 "@sideway/address@^4.1.5":
   version "4.1.5"
@@ -7151,11 +7149,6 @@ react-native-maps@^1.15.6:
   integrity sha512-LMp42EQ55QbIhR0LXJCm12OQ34SwhQaSPgeaWbJ8pRgllfEW/XMJ5IFYhfWUXPFQWXn1q/F74KUS+wLhySdfnw==
   dependencies:
     "@types/geojson" "^7946.0.13"
-
-react-native-mmkv@2.11.0:
-  version "2.11.0"
-  resolved "https://registry.yarnpkg.com/react-native-mmkv/-/react-native-mmkv-2.11.0.tgz#51b9985f6a5c09fe9c16d8c1861cc2901856ace1"
-  integrity sha512-28PdUHjZJmAw3q+8zJDAAdohnZMpDC7WgRUJxACOMkcmJeqS3u5cKS/lSq2bhf1CvaeIiHYHUWiyatUjMRCDQQ==
 
 react-native-pager-view@^6.4.1:
   version "6.4.1"
