@@ -87,6 +87,8 @@ import InfoCircleFilled from './InfoCircleFilled';
 import PaddleIcon from './paddleIcon';
 import PassportIcon from './passportIcon';
 import PaddleLocked from './paddleLocked';
+import DuprButton from './duprButton';
+import NoRatings from './noRatings';
 
 export {
   ProfileEdit,
@@ -176,6 +178,8 @@ export {
   PaddleIcon,
   PassportIcon,
   PaddleLocked,
+  DuprButton,
+  NoRatings,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

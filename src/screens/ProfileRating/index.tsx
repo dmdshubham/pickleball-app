@@ -1,7 +1,7 @@
 import React from 'react';
 import { ScrollView, View } from 'react-native';
 import Text from '../../components/Text';
-import { Labels } from '../../constants/labels';
+import { Buttons, Labels } from '../../constants/labels';
 import OnboardingFooter from '../../components/Footer/Onboarding';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
@@ -13,6 +13,7 @@ import { DUPR_CONNECTION, PROFILE_SET_LOCATION } from '@constants/screens';
 import ProgressView from '@components/ProgressView';
 import { navigate, goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { NoRatings } from '@assets/images';
 
 const ProfileRating = () => {
   const redirectToNextScreen = () => navigate(PROFILE_SET_LOCATION);
@@ -71,30 +72,26 @@ const ProfileRating = () => {
                 />
               </View>
             </View>
-            <Text
-              content={Labels.ratings.No_Dupr_Account}
-              style={[styles.rateYourSelfHeader, styles.marginBottom8]}
+            <Button 
+              onPress={handleConnectToDupr} 
+              title={Buttons.CREATE_DUP_ACCOUNT} 
+              role={ButtonRole.primary}
+              color={Color.white}
             />
-            <Text
-              content={Labels.ratings.Rate_Yourself_Sub_Heading}
-              links={[
-                {
-                  text: Labels.ratings.Here,
-                  onPress: () =>
-                    navigate(DUPR_CONNECTION, {
-                      uri: Links.Dupr_Url,
-                    }),
-                  style: { color: Color.arcticLime },
-                },
-              ]}
-              style={[globalStyles.secondaryText, styles.marginBottom12]}
+            <Button 
+              onPress={redirectToNextScreen} 
+              title={Buttons.DONT_HAVE_DUPR} 
+              role={ButtonRole.transparentContainerYellow}
+              color={Color.white}
+              style={globalStyles.marginTop16}
             />
+            <View style={{justifyContent:'center', padding: 24, alignItems:'center'}}><NoRatings /></View>
           </View>
         </ScrollView>
         <OnboardingFooter
-          role={ButtonRole.default}
+          role={ButtonRole.primary}
           onBackPress={() => goBack()}
-          onNextPress={() => (ButtonRole.primary ? redirectToNextScreen : null)}
+          onNextPress={() => redirectToNextScreen()}
         />
       </View>
     </CommonSafeAreaView>

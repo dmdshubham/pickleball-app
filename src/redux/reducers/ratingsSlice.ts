@@ -13,13 +13,13 @@ export const getUserRatingsApi = createAsyncThunk(
 const ratingsSlice = createSlice({
   name: SliceNames.userRatigns,
   initialState: {
-    userRatings: null,
+    userRatings: [],
     loading: false,
     error: null,
   },
   reducers: {
-    clearUserState: state => {
-      state.userRatings = null;
+    clearUserRatings: state => {
+      state.userRatings = [];
     },
   },
   extraReducers: builder => {
@@ -39,4 +39,5 @@ const ratingsSlice = createSlice({
   },
 });
 
+export const { clearUserRatings } = ratingsSlice.actions;
 export default ratingsSlice.reducer;

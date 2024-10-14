@@ -49,6 +49,8 @@ export const Buttons = {
   EMAIL_SIGNIN_LINK: 'Email a sign-in link',
   RESET_PASSWORD: 'Reset Password',
   OPEN_EMAIL_APP: 'Open email app',
+  CREATE_DUP_ACCOUNT: 'Create DUPR account',
+  DONT_HAVE_DUPR: 'I don’t have DUPR',
 };
 
 export const Placeholders = {
@@ -185,6 +187,7 @@ export const Labels = {
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',
+    Rating_Header_Success: 'Connected to DUPR',
     DUPR_Rating: 'DUPR Rating',
     Powered_By_DUPR: 'Powered by DUPR',
     No_DUPR_Ratings: 'No DUPR ratings',
@@ -212,7 +215,7 @@ export const Labels = {
       'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
     Pro_Note:
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
-    Dupr: 'Loading DUPR...',
+    Dupr: 'Dupr',
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
@@ -419,6 +422,7 @@ export const Labels = {
     egEmail: 'e.g. johndoe@mail.com',
     changeMyEmail: 'Change my email',
     selectLanguage: 'Select language',
+    connectDupr: 'Connect my DUPR',
 
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
