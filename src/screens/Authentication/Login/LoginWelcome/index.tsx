@@ -9,21 +9,18 @@ import {
   Color,
   FontSizes,
   Fonts,
+  Opacity,
   Percentages,
 } from '../../../../constants/common';
-import {
-  LOGIN_IN,
-  SIGNUP_EMAIL,
-  BOTTOM_TAB,
-} from '../../../../constants/screens';
+import { LOGIN_IN, SIGNUP_EMAIL } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import {
-  BG_LOGIN,
   PICKLEBALL_GO,
   PICKLEBALL_ICON,
   PICKLEBALL_LOGO,
+  SPLASH_IMAGE,
 } from '../../../../assets/images';
 import { styles } from './styles';
 import { navigate } from '@utils/navUtils';
@@ -50,7 +47,7 @@ const LoginWelcome = () => {
   const openPickleball = () => openPickleballWebsite();
 
   return (
-    <ImageBackground image={BG_LOGIN}>
+    <ImageBackground image={SPLASH_IMAGE} startShadow={Opacity.opacity5}>
       <View style={styles.container}>
         <ActivityIndicatorComponent visible={loading} />
         <Image source={PICKLEBALL_LOGO} style={styles.alignSelf} />
