@@ -7,6 +7,7 @@ import {
   BorderRadius,
   FlexDirection,
   Alignment,
+  Percentages,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -81,4 +82,7 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.small4, 
     lineHeight: Spacing.xLarge2,
   },
+  courtName: {
+    width: Percentages.percent90
+  }
 });

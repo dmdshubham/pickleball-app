@@ -68,6 +68,7 @@ export enum Color {
   Aero = '#81E1FF',
   borderColor = '#393741',
   lightWhite = '#ADACB0',
+  transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
 }
 
 export enum BorderRadius {
@@ -146,6 +147,9 @@ export enum Spacing {
   spacing90 = 90,
   spacing150 = 150,
   spacing550 = 550,
+  spacingPoint2 = 0.2,
+  spacingPoint4 = 0.4,
+  spacing216 = 216,
 }
 
 // Width, Height, Length
@@ -235,6 +239,7 @@ export enum FontSizes {
   fontLarge4 = 28,
   fontLarge5 = 30,
   fontLarge6 = 32,
+  fontSize10 = 10,
 }
 
 export enum DateFormat {
@@ -482,9 +487,9 @@ export const MapRadius = 20;
 
 export const GenderList = ['Male', 'Female', 'Other'];
 export const distanse = [
-  'within 10 miles',
-  'within 20 miles',
-  'within 30 miles',
+  'Within 10 miles',
+  'Within 20 miles',
+  'Within 30 miles',
 ];
 export const PlayerType = ['Women only', 'Men only', 'Men and women'];
 export const PlayPreference = ['Single', 'Both'];

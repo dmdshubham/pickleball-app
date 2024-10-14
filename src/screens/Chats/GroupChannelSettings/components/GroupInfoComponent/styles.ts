@@ -25,11 +25,6 @@ const styles = StyleSheet.create({
         fontSize: FontSizes.fontSmall2,
         color: Color.white,
         marginBottom: Spacing.small4,
-    },
-    groupDescription: {
-        fontFamily: Fonts.sfProRegular,
-        fontSize: FontSizes.fontSmall4,
-        color: Color.white
-    },
+    }
 })
 export default styles;

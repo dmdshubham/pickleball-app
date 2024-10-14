@@ -18,7 +18,6 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 const GroupChannelMembers = ({ route: { params } }: any) => {
     const { sdk } = useSendbirdChat();
     const { channel } = useGroupChannel(sdk, params.channelUrl);
-    if (!channel) return null;
     const { openSheet } = useBottomSheet();
 
     const addNewMember = () => { }

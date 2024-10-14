@@ -1,39 +1,75 @@
+import { View } from 'react-native';
 import { useRoute } from '@react-navigation/native';
 import {
   useSendbirdChat,
   createGroupChannelFragment,
 } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
-import { GROUP_CHANNEL_LIST, GROUP_CHANNEL_SETTINGS } from '@constants/screens';
+import {
+  GROUP_CHANNEL_LIST,
+  GROUP_CHANNEL_SETTINGS,
+  FILE_VIEWER_SCREEN,
+} from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
+import Header from '@components/Header';
+import { Opacity } from '@constants/common';
+import { chatChannelStyles } from './styles';
+import { CHAT_USER_DEFAULT_PIC, InfoCircleFilled } from '@assets/images';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const GroupChannelFragment = createGroupChannelFragment();
-
-//TODO: Need to customise this screen
+const GroupChannelFragment = createGroupChannelFragment({
+  Header: () => null,
+});
 
 const GroupChannel = () => {
   const { params } = useRoute<any>();
   const { sdk } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
+  const { top } = useSafeAreaInsets();
+
   if (!channel) return null;
 
+  const RightInfoIcon = <InfoCircleFilled />;
+
+  const _handPressInfo = () => {
+    navigate(GROUP_CHANNEL_SETTINGS, {
+      channelUrl: params.channelUrl,
+    });
+  };
+
+  const replaceToChannelSettingScreen = () => {
+    _handPressInfo();
+  };
+
+  const channelCover = channel?.coverUrl
+    ? { uri: channel?.coverUrl }
+    : CHAT_USER_DEFAULT_PIC;
+
   return (
-    <GroupChannelFragment
-      channel={channel}
-      onChannelDeleted={() => {
-        // Navigate to GroupChannelList function.
-        navigate(GROUP_CHANNEL_LIST);
-      }}
-      onPressHeaderLeft={() => {
-        goBack();
-      }}
-      onPressHeaderRight={() => {
-        // Navigate to GroupChannelSettings function.
-        navigate(GROUP_CHANNEL_SETTINGS, {
-          channelUrl: params.channelUrl,
-        });
-      }}
-    />
+    <View style={chatChannelStyles(top).container}>
+      <Header
+        goBack={goBack}
+        isLeftImage
+        imgUri={channelCover}
+        title={channel?.name}
+        rightElement={RightInfoIcon}
+        activeOpacity={Opacity.opacity6}
+        onPressRightText={_handPressInfo}
+      />
+      <GroupChannelFragment
+        channel={channel}
+        onChannelDeleted={() => navigate(GROUP_CHANNEL_LIST)}
+        onPressHeaderLeft={goBack}
+        onPressHeaderRight={replaceToChannelSettingScreen}
+        enableTypingIndicator
+        onPressMediaMessage={(fileMessage, deleteMessage) =>
+          navigate(FILE_VIEWER_SCREEN, {
+            serializedFileMessage: fileMessage.serialize(),
+            deleteMessage,
+          })
+        }
+      />
+    </View>
   );
 };
 

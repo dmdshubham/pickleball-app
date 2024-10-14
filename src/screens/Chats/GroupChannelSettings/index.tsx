@@ -2,12 +2,24 @@ import { useNavigation, useRoute } from "@react-navigation/native";
 import { createGroupChannelSettingsFragment, useSendbirdChat } from "@sendbird/uikit-react-native";
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
 import { GROUP_CHANNEL_MEMBERS } from "@constants/screens";
-import { SafeAreaView } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import GroupInfoComponent from "./components/GroupInfoComponent";
 import GroupSettingsMenu from "./components/GroupSettingsMenu";
 import Header from "@components/Header";
 import { Buttons, Labels } from "@constants/labels";
-import styles from "./styles";
+import styles, { HeightWidth } from "./styles";
+import CustomBottomSheet from "@components/CustomBottomSheet";
+import { useCallback, useState } from "react";
+import EditGroupNameModal from "./components/EditGroupNameModal";
+import { SendbirdGroupChannelUpdateParams, useForceUpdate } from '@sendbird/uikit-utils';
+import EditIconYellow from "@assets/images/editIconYellow";
+import CameraIconYellow from "@assets/images/cameraIconYellow";
+import Button from "@components/Button";
+import TextWrapper from "@components/TextWrapper";
+import { ButtonRole, Color, Percentages } from "@constants/common";
+import ImagePicker from 'react-native-image-crop-picker';
+import Text from "@components/Text";
+import CommonSafeAreaView from "@components/CommonSafeareaView";
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -15,7 +27,10 @@ const GroupChannelSettings = () => {
 
   const { sdk } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
-  if (!channel) { return null; }
+  const [isSheetVisible, setSheetVisible] = useState(false);
+  const [openNameModal, setOpenNameModal] = useState(false);
+  const [openImageModal, setOpenImageModal] = useState(false);
+  const forceUpdate = useForceUpdate();
 
   const onChangeToggle = () => { }
 
@@ -27,6 +42,7 @@ const GroupChannelSettings = () => {
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
         rightText={Buttons.EDIT}
+        onPressRightText={() => setSheetVisible(true)}
       />
     ),
     Info: () => (
@@ -42,9 +58,75 @@ const GroupChannelSettings = () => {
     ),
   });
 
+  const updateChannel = useCallback(
+    async (params: SendbirdGroupChannelUpdateParams) => {
+      await channel.updateChannel(params);
+      forceUpdate();
+      setOpenNameModal(false)
+    },
+    [channel],
+  );
+
+  const updatePhoto = useCallback(
+    async (params: SendbirdGroupChannelUpdateParams) => {
+      await channel.updateChannel(params);
+      forceUpdate();
+    },
+    [channel],
+  );
+
+  const changeName = (name: string) => {
+    updateChannel({ name: name })
+  }
+
+  const handleEditNameModal = () => {
+    setSheetVisible(false);
+    setOpenNameModal(true);
+  };
+
+  const handleImageModal = () => {
+    setSheetVisible(false);
+    setOpenImageModal(true);
+  };
+
+  if (!channel) {
+    return null;
+  }
+
+  const openCamerafun = async () => {
+    ImagePicker.openCamera({
+      width: HeightWidth.profilePic,
+      height: HeightWidth.profilePic,
+      cropping: true,
+      cropperCircleOverlay: true,
+    }).then(async (image) => {
+      const fileObject = {
+        uri: image.sourceURL,
+        name: image.filename,
+        type: image.mime,
+      };
+      await updatePhoto({ coverImage: fileObject });
+    })
+  }
+
+  const openPhotosfun = async () => {
+    ImagePicker.openPicker({
+      width: HeightWidth.profilePic,
+      height: HeightWidth.profilePic,
+      cropping: true,
+      cropperCircleOverlay: true,
+    }).then(async (image) => {
+      const fileObject = {
+        uri: image.sourceURL,
+        name: image.filename,
+        type: image.mime,
+      };
+      await updatePhoto({ coverImage: fileObject });
+    });
+  }
 
   return (
-    <SafeAreaView style={styles.safeAreaStyle}>
+    <CommonSafeAreaView>
       <GroupChannelSettingsFragment2
         channel={channel}
         onPressHeaderLeft={() => navigation.goBack()}
@@ -54,7 +136,70 @@ const GroupChannelSettings = () => {
       // onPressMenuNotification={navigateToGroupChannelNotificationScreen}
       // onPressMenuSearchInChannel={navigateToMessageSearchScreen}
       />
-    </SafeAreaView>
+      <CustomBottomSheet
+        visible={isSheetVisible}
+        onClose={() => setSheetVisible(false)}>
+        <View style={styles.bottomsheetView}>
+          <Text
+            content={Labels.chatFeed.EditGroup}
+            style={styles.editTitle}
+          />
+          <TouchableOpacity
+            style={styles.editOptioView}
+            onPress={handleEditNameModal}
+          >
+            <EditIconYellow />
+            <Text
+              content={Labels.chatFeed.ChangeGroupName}
+              style={styles.editSubText}
+            />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.editPhotoView}
+            onPress={handleImageModal}
+          >
+            <CameraIconYellow />
+            <Text
+              content={Labels.chatFeed.ChangeGroupImage}
+              style={styles.editSubText} />
+          </TouchableOpacity>
+        </View>
+      </CustomBottomSheet>
+
+      <EditGroupNameModal
+        visible={openNameModal}
+        onClose={() => setOpenNameModal(false)}
+        onChangeToggle={onChangeToggle}
+        saveName={(name: string) => changeName(name)}
+      />
+
+      <CustomBottomSheet
+        visible={openImageModal}
+        onClose={() => setOpenImageModal(false)}>
+        <View style={styles.bottomsheetView}>
+          <Text
+            content={Labels.chatFeed.ChangeGroupImage}
+            style={styles.editTitle}
+          />
+          <View style={styles.btnLogin}>
+            <Button
+              onPress={() => openCamerafun()}
+              width={Percentages.percent45}
+              title={Buttons.PHOTO}
+              role={ButtonRole.transparentContainerYellow}
+              color={Color.white} />
+            <TextWrapper style={styles.spacing16} />
+            <Button
+              onPress={() => openPhotosfun()}
+              width={Percentages.percent45}
+              color={Color.chineseBlack}
+              title={Buttons.UPLOAD}
+              role={ButtonRole.primary}
+            />
+          </View>
+        </View>
+      </CustomBottomSheet>
+    </CommonSafeAreaView>
   );
 };
 

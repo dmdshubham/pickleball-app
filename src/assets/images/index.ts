@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-var-requires */
-
 import ProfileEdit from './profileEdit';
 import Camera from './camera';
 import CrossIcon from './cross';
@@ -83,6 +81,7 @@ import UserFriends from './userFirends';
 import ChatCircleYellow from './chatCircleYellow';
 import ChevronUp from './chevronUp';
 import CheckCircle from './checkCircle';
+import InfoCircleFilled from './InfoCircleFilled';
 import PaddleIcon from './paddleIcon';
 import PassportIcon from './passportIcon';
 import PaddleLocked from './paddleLocked';
@@ -171,6 +170,7 @@ export {
   ChatCircleYellow,
   ChevronUp,
   CheckCircle,
+  InfoCircleFilled,
   PaddleIcon,
   PassportIcon,
   PaddleLocked,
@@ -184,4 +184,5 @@ export const PICKLEBALL_LOGO = require('./pickleballLogo.png');
 export const BG_SUCCESS_IMAGE = require('./bgSuccessImage.jpg');
 export const NEWS_DUMMY_IMG = require('./newsDummyImg.png');
 export const BG_SAVED_GAMES = require('./bgSavedGames.png');
-export const CHAT_USER_DEFAULT_PIC = require('./chatUserDefaultProfile.png')
+export const CHAT_USER_DEFAULT_PIC = require('./chatUserDefaultProfile.png');
+export const SPLASH_IMAGE = require('./splash.png');

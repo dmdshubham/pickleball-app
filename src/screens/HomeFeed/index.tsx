@@ -32,10 +32,20 @@ import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.News);
   const [showGuestModal, setShowGuestModal] = useState(false);
+  const { status } = useSelector(
+    state => state?.reducer?.userStatus?.status || '',
+  );
+  const { getStatus } = useUserStatus();
+  const [userStatus, setUserStatus] = useState('');
+  const { getFavCourt } = useFavCourtLocation();
+  const { getData } = useGetAvailableTime();
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -48,8 +58,15 @@ const HomeFeed = () => {
   useEffect(() => {
     if (!isGuestLogin) {
       getUserDetailAPI();
+      getStatus();
+      getFavCourt(); // get fav courts
+      getData(); // get availibility
     }
   }, []);
+
+  useEffect(() => {
+    setUserStatus(status);
+  }, [status]);
 
   const dispatch = useDispatch();
 
@@ -145,7 +162,7 @@ const HomeFeed = () => {
               }
               statusPress={onPressStatus}
               bellIconPress={() => {}}
-              availabilityText={Labels.setStatus.Not_Playing}
+              availabilityText={userStatus}
               navigateToMyAccount={navigateToMyAccount}
               imageUrl={userData?.profile_image}
             />

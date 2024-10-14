@@ -7,8 +7,9 @@ import ModalForCourtAndTimeList from '../ModalForCourtAndTimeList';
 import AddAvailability from '../AddTimeAvailability';
 import { useSelector } from 'react-redux';
 import { CourtAndTimeListType } from '@enums/ENUM';
+import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
 
-const SelectTimeView = () => {
+const SelectTimeView = ({onTimeSelect}: SetStatusCallbackProps) => {
   const [showTimeList, setShowTimeList] = useState(false);
   const [showAvailability, setShowAvailability] = useState(false);
   const handleClose = () => {
@@ -30,6 +31,7 @@ const SelectTimeView = () => {
         toggleButtonClick={() => { }}
         viewButtonClick={() => setShowTimeList(true)}
         radioButtonClick={() => { }}
+        onTimeSelect={onTimeSelect}
       />
       {showTimeList ?
         <ModalForCourtAndTimeList

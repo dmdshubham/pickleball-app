@@ -16,22 +16,18 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 import { CourtDetails } from './AddCourtDetails/Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { ButtonRole, Color } from '@constants/common';
+import { ButtonRole } from '@constants/common';
 import { replace } from '@utils/navUtils';
 
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
   const [showMap, setShowMap] = useState(true);
-  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
-    null,
-  );
+  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(null);
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
   const { loading, sendCourtDetails, data } = useAddCourtDetails();
-  const userData = useSelector(
-    (state: any) => state.reducer.getUserDetails.userData,
-  );
-
+  const userData = useSelector((state: any) => state.reducer.getUserDetails.userData);
+  const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
 
   const [courtDetails, setCourtDetails] = useState<CourtDetails>({
@@ -53,7 +49,7 @@ const AddNewCourt: React.FC = () => {
     website: '',
     phone: '',
     country: '',
-    zipcode: '',
+    zipcode: '00000', // time being passing a dummy value for it
     state: '',
     city: '',
     street_address: '',
@@ -71,6 +67,22 @@ const AddNewCourt: React.FC = () => {
 
   const [locationId, setLocationId] = useState(0);
 
+  // Update courtDetails when courtPicData changes
+  useEffect(() => {
+    if (courtPicData?.url) {
+      setCourtDetails(prevDetails => ({
+        ...prevDetails,
+        photos_videos: [
+          {
+            ...prevDetails.photos_videos[0],
+            photo_link: courtPicData.url,
+            isPhotoUploaded: true,
+          },
+        ],
+      }));
+    }
+  }, [courtPicData]);
+
   const handleCourtDetailsChange = useCallback(
     (newDetails: Partial<CourtDetails>) => {
       setCourtDetails(prevDetails => ({
@@ -80,6 +92,10 @@ const AddNewCourt: React.FC = () => {
         latitude: autoSuggestLocation?.geometry?.location?.lat || 0,
         location_owner: userData?.first_name || '',
         full_address: autoSuggestLocation?.formatted_address || '',
+        street_address: autoSuggestLocation?.formatted_address || '',
+        state: autoSuggestLocation?.address_components?.[3]?.short_name || '',
+        country: autoSuggestLocation?.address_components?.[2]?.short_name || '',
+        city: autoSuggestLocation?.name || '',
       }));
     },
     [autoSuggestLocation, userData],
@@ -92,7 +108,7 @@ const AddNewCourt: React.FC = () => {
       const resp = await sendCourtDetails(courtDetails);
       const newLocationId = resp?.data?.location_id;
       setLocationId(newLocationId);
-      
+
       setTimeout(() => {
         replace(ADD_COURT_SUCCESS, { location_id: newLocationId });
       }, 500);
@@ -110,7 +126,6 @@ const AddNewCourt: React.FC = () => {
 
   const validateFields = useCallback(() => {
     const { locationName, amenity_ids, netline_ids, surface_feature_ids, total_courts, type, court_name } = courtDetails;
-
     if (
       locationName.trim() &&
       amenity_ids.length &&
