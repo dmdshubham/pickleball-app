@@ -15,29 +15,29 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Language from '@assets/images/language';
 
 export const AccountSettingList = [
-  { icon: <Mail />, itemName: Labels.myAccount.emailAddress },
-  { icon: <Phone />, itemName: Labels.myAccount.changePhone },
-  { icon: <LockYellow />, itemName: Labels.myAccount.changePassword },
-  { icon: <Language />, itemName: Labels.myAccount.selectLanguage },
+  { icon: <Mail />, itemName: 'Labels.myAccount.emailAddress' },
+  { icon: <Phone />, itemName: 'Labels.myAccount.changePhone' },
+  { icon: <LockYellow />, itemName: 'Labels.myAccount.changePassword' },
+  { icon: <Language />, itemName: 'Labels.myAccount.selectLanguage' },
 ];
 
 const Account = () => {
   const handleAccountSetting = (itemName: string) => {
     switch (itemName) {
-      case Labels.myAccount.emailAddress:
+      case 'Labels.myAccount.emailAddress':
         navigate(CHANGE_EMAIL);
         break;
-      case Labels.myAccount.changePassword:
+      case 'Labels.myAccount.changePassword':
         navigate(CHANGE_PASSWORD);
         break;
-      case Labels.myAccount.selectLanguage:
+      case 'Labels.myAccount.selectLanguage':
         navigate(SELECT_LANGUAGE);
         break;
     }
   };
   return (
     <CommonSafeAreaView>
-      <Header title={Labels.myAccount.account} goBack={goBack} />
+      <Header title={'Labels.myAccount.account'} goBack={goBack} />
       <FlatList
         data={AccountSettingList}
         renderItem={({ item }) =>

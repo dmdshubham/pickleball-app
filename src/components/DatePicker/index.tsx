@@ -84,7 +84,7 @@ const DatePicker = ({
       <View style={styles.container}>
         <View style={styles.subContainer}>
           <Text
-            content={Labels.onboarding.Day}
+            content={'Labels.onboarding.Day'}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
             style={styles.textStyle}
@@ -100,7 +100,7 @@ const DatePicker = ({
         </View>
         <View style={styles.subContainer}>
           <Text
-            content={Labels.onboarding.Month}
+            content={'Labels.onboarding.Month'}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
             style={styles.textStyle}
@@ -116,7 +116,7 @@ const DatePicker = ({
         </View>
         <View style={styles.subContainer}>
           <Text
-            content={Labels.onboarding.Year}
+            content={'Labels.onboarding.Year'}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
             style={styles.textStyle}
