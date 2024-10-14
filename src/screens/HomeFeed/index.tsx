@@ -38,7 +38,7 @@ import { useUserStatus } from '@redux/hooks/useUserStatus';
 const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.News);
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const { status } = useSelector(state => state?.reducer?.userStatus?.status);
+  const { status } = useSelector(state => state?.reducer?.userStatus?.status || '');
   const { getStatus } = useUserStatus();
   const [userStatus, setUserStatus] = useState('');
 
