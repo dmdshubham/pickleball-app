@@ -20,17 +20,29 @@ import { InvitedMembers } from '../../data/DummyDataList';
 
 const GameInvite = ({ }) => {
   const [tabName, setTab] = useState(Labels.gameInvite.Friends);
-
+  const [selectedGroups, setSelectedGroups] = useState([])
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
   };
 
+  const onGroupSelect = (group) => {
+    if (selectedGroups.indexOf(group.groupId) != -1) {
+      setSelectedGroups(selectedGroups.filter((id) => id !== group.groupId));
+    } else {
+      setSelectedGroups([...selectedGroups, group.groupId])
+    }
+  }
+
+  const onFriendSelect = (frindId) => {
+   // TODO: Select Friend logic 
+  }
+
   const renderTabContent = () => {
     switch (tabName) {
       case Labels.gameInvite.Friends:
-        return <FriendsGameInvite />;
+        return <FriendsGameInvite onFriendSelect={onFriendSelect} />;
       case Labels.gameInvite.Groups:
-        return <GroupGameInvite />;
+        return <GroupGameInvite onGroupSelect={onGroupSelect} />;
       default:
         break;
     }
@@ -48,6 +60,13 @@ const GameInvite = ({ }) => {
     })
   }
 
+  const ifButtonDisabled = () => {
+    if(tabName === Labels.gameInvite.Groups){
+      return selectedGroups.length === 0
+    }
+    return false;
+  }
+
   const renderButtons = () => (
     <View style={styles.buttonContainer}>
       <Button
@@ -61,7 +80,8 @@ const GameInvite = ({ }) => {
         width={Percentages.percent45}
         color={Color.chineseBlack}
         title={Buttons.INVITE}
-        role={ButtonRole.primary}
+        role={ifButtonDisabled() ? ButtonRole.default : ButtonRole.primary}
+        disabled={ifButtonDisabled()}
         onPress={inviteFriendsOrGroup}
       />
     </View>
