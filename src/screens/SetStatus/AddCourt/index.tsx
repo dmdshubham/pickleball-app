@@ -26,11 +26,11 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
     () => [
       {
         title: Labels.setStatus.Your_Fav_Courts,
-        data: favcourts.map(court => ({ name: court.court_name, isChecked: false })),
+        data: favcourts?.map(court => ({ name: court.court_name, isChecked: false })),
       },
       {
         title: Labels.setStatus.All_Nearby_Courts,
-        data: listData.map(court => ({ name: court.court_name, isChecked: false })),
+        data: listData?.map(court => ({ name: court.court_name, isChecked: false })),
       },
     ],
     [favcourts, listData]
@@ -52,7 +52,7 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
     }
   }, [searchText, SelectCourtsList]);
 
-  const isEmpty = favcourts.length === 0 && listData.length === 0;
+  const isEmpty = favcourts?.length === 0 && listData?.length === 0;
 
   const addCourtPress = () => {
     if (isGuestLogin) {
