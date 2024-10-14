@@ -67,7 +67,8 @@ export enum Color {
   transparentGrey = 'rgba(103, 101, 109, 0.7)',
   Aero = '#81E1FF',
   borderColor = "#393741",
-  lightWhite = "#ADACB0"
+  lightWhite = "#ADACB0",
+  transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
 }
 
 export enum BorderRadius {
@@ -147,7 +148,8 @@ export enum Spacing {
   spacing150 = 150,
   spacing550 = 550,
   spacingPoint2 = 0.2,
-  spacingPoint4 = 0.4
+  spacingPoint4 = 0.4,
+  spacing216 = 216,
 }
 
 // Width, Height, Length

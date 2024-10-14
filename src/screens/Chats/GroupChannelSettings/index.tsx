@@ -2,7 +2,7 @@ import { useNavigation, useRoute } from "@react-navigation/native";
 import { createGroupChannelSettingsFragment, useSendbirdChat } from "@sendbird/uikit-react-native";
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
 import { GROUP_CHANNEL_MEMBERS } from "@constants/screens";
-import { SafeAreaView, TouchableOpacity, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import GroupInfoComponent from "./components/GroupInfoComponent";
 import GroupSettingsMenu from "./components/GroupSettingsMenu";
 import Header from "@components/Header";
@@ -16,9 +16,10 @@ import EditIconYellow from "@assets/images/editIconYellow";
 import CameraIconYellow from "@assets/images/cameraIconYellow";
 import Button from "@components/Button";
 import TextWrapper from "@components/TextWrapper";
-import { ButtonRole, Color, Percentages, Spacing } from "@constants/common";
+import { ButtonRole, Color, Percentages } from "@constants/common";
 import ImagePicker from 'react-native-image-crop-picker';
 import Text from "@components/Text";
+import CommonSafeAreaView from "@components/CommonSafeareaView";
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -125,7 +126,7 @@ const GroupChannelSettings = () => {
   }
 
   return (
-    <SafeAreaView style={styles.safeAreaStyle}>
+    <CommonSafeAreaView>
       <GroupChannelSettingsFragment2
         channel={channel}
         onPressHeaderLeft={() => navigation.goBack()}
@@ -198,7 +199,7 @@ const GroupChannelSettings = () => {
           </View>
         </View>
       </CustomBottomSheet>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

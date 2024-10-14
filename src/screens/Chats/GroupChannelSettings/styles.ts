@@ -2,7 +2,7 @@ import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Spacing, 
 import { StyleSheet } from "react-native";
 
 export const HeightWidth = {
-    profilePic: 216,
+    profilePic: Spacing.spacing216,
 };
 
 const styles = StyleSheet.create({
