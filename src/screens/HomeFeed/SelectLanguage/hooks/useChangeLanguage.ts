@@ -4,7 +4,6 @@ import * as RNLocalize from 'react-native-localize';
 
 import en from '@constants/locales/en.json';
 import fr from '@constants/locales/fr.json';
-import af from '@constants/locales/af.json';
 
 const languageDetector = {
   type: 'languageDetector',
@@ -26,7 +25,6 @@ i18n
     resources: {
       en: { translation: en },
       fr: { translation: fr },
-      af: { translation: af },
     },
     compatibilityJSON: 'v3',
     interpolation: {
