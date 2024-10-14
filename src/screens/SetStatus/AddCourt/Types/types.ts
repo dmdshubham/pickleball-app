@@ -8,4 +8,5 @@ export interface ListItemProps {
 export interface CourtListingProps {
     handleClose: () => void;
     listData: Array<object>,
+    favcourts: Array<object>,
 }

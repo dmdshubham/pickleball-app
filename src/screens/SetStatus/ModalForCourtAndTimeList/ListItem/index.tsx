@@ -19,7 +19,7 @@ const ListItem = ({ item, screen, type }: ListItemProps) => {
       <Text
         content={type === CourtAndTimeListType.TIMES ? convertTo12HourFormat(
           `${item?.time_from} - ${item?.time_to}`,
-        ): item.name}
+        ): item?.court_name}
         fontFamily={Fonts.workSansSemiBold}
         fontSize={FontSizes.fontMedium1}
         style={screen === Labels.setStatus.Fav_Courts ? styles.textStyle : {}}

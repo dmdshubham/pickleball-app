@@ -1,28 +1,23 @@
 import React from 'react';
 import { Image, View } from 'react-native';
 import Text from '@components/Text';
-import { NEWS_DUMMY_IMG } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import styles from './styles';
-import { groupChatInfo } from '../../../../../data/DummyDataList';
 
 const GroupInfoComponent = ({ channel }: any) => {
     return (
         <View style={styles.infoContainer}>
             <Image
-                source={NEWS_DUMMY_IMG}
+                source={channel?.coverUrl ? { uri: channel?.coverUrl } : CHAT_USER_DEFAULT_PIC}
                 style={styles.groupImage}
             />
             <Text
-                content={groupChatInfo.gameLable}
+                content={channel?.name}
                 style={styles.groupName}
             />
             <Text
                 content={channel.memberCount.toString()}
                 style={styles.groupDetails}
-            />
-            <Text
-                content={groupChatInfo.groupDescription}
-                style={styles.groupDescription}
             />
         </View>
     );

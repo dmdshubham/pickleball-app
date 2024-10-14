@@ -423,6 +423,8 @@ export const Labels = {
     changeMyEmail: 'Change my email',
     selectLanguage: 'Select language',
     connectDupr: 'Connect my DUPR',
+    passwordChanged: 'Password Changed',
+    passwordChangedMessage: 'Your password has been successfully changed',
 
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
@@ -504,6 +506,10 @@ export const Labels = {
     UnnamedGroup: 'Unnamed Group',
     NoMessages: 'No messages yet',
     LeaveChannel: 'Leave channel',
+    ChangeGroupName: 'Change group name',
+    EnterName: 'Enter Name',
+    ChangeGroupImage: 'Change group image',
+    EditGroup: 'Edit Group',
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
@@ -528,7 +534,7 @@ export const Labels = {
     YourPassport: 'Your passport',
     AddedPaddle: "You've added a paddle\nto your passport.",
     Open: 'Open',
-    FriendAddedPaddle: 'added a paddle to passport.'
+    FriendAddedPaddle: 'added a paddle to passport.',
   },
 };
 
@@ -539,7 +545,9 @@ export const ApiKeys = {
 export const InputFieldError = {
   EMPTY_EMAIL: 'Please enter email',
   EMPTY_PASSWORD: 'Please enter password',
+  EMPTY_CURRENT_PASSWORD: 'Please enter current password',
   EMPTY_CONFIRM_PASSWORD: 'Please enter confirm password',
+  EMPTY_NEW_PASSWORD: 'Please enter new password',
   EMPTY_NAME: 'Please enter name',
   EMPTY_SURNAME: 'Please enter surname',
   EMPTY_HANDLE: 'Please enter handle nick name',

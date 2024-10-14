@@ -4,11 +4,11 @@ import {
   ImageBackground,
   TouchableOpacity,
   FlatList,
+  Image,
 } from 'react-native';
-import { FavouriteUnselected, ProfileEdit } from '@assets/images';
+import { FavouriteUnselected } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import { Buttons } from '@constants/labels';
 import { useRoute } from '@react-navigation/native';
@@ -22,6 +22,7 @@ import { resetCourtImageData } from '@redux/reducers/courtImageSlice';
 interface AmenitiesListProps {
   icon: ReactNode;
   title: string;
+  icon_url?: string;
 }
 
 const ViewCourt = () => {
@@ -32,9 +33,17 @@ const ViewCourt = () => {
 
   const renderAmenities = (item: AmenitiesListProps, type: string) => (
     <View style={styles.listItem}>
-      <View style={styles.amenitiesListIconContainer}>{item.icon}</View>
+      <View style={styles.amenitiesListIconContainer}>
+        {item?.icon_url ? (
+          <Image
+            source={{ uri: item?.icon_url }}
+            style={styles.iconImage}
+            resizeMode="contain"
+          />
+        ) : null}
+      </View>
       <Text
-        content={type === CourtFeatures.SURFACEFEATURES  ? item?.court_type : item?.name}
+        content={type === CourtFeatures.SURFACEFEATURES ? item?.court_type : item?.name}
         style={styles.itemText}
       />
     </View>
