@@ -1,4 +1,4 @@
-import { CrossIcon, PassportIcon } from '@assets/images';
+import { CrossIcon, DuprButton, PassportIcon } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
@@ -18,9 +18,13 @@ import { goBack, logoutUser, navigate } from '@utils/navUtils';
 import * as screens from '../../../constants/screens';
 import { Links } from '@constants/links';
 import { WebPageComponentProps } from '@types/common';
+import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
+import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useTranslation } from 'react-i18next';
 
 const MyAccount = () => {
+
   const { t } = useTranslation();
 
   const menuList = [
@@ -28,6 +32,7 @@ const MyAccount = () => {
     { image: <Settings />, label: 'Labels.myAccount.account' },
     { image: <Frame />, label: 'Labels.myAccount.subscription' },
     { image: <PassportIcon />, label: 'Labels.myAccount.paddlePassport' },
+    { image: <DuprButton />, label: 'Labels.myAccount.connectDupr' },
     { image: <PrivacyPolicy />, label: 'Labels.myAccount.privacyPolicy' },
     {
       image: <TermAndCondition />,
@@ -42,6 +47,9 @@ const MyAccount = () => {
       title,
     });
   };
+
+  const userRatings = useSelector(state => state?.reducer?.getUserRatingsApi);
+  const { getUserRatings } = useGetUserRatings();
 
   const handleItemClick = async (label: string) => {
     switch (label) {
@@ -72,6 +80,15 @@ const MyAccount = () => {
       case 'Labels.myAccount.paddlePassport':
         navigate(screens.PADDLE_PASSPORT);
         break;
+      case 'Labels.myAccount.connectDupr':
+        userRatings?.userRatings?.uuid
+          ? navigate(screens.FINAL_RATINGS, { from: screens.MY_ACCOUNT })
+          : navigate(screens.DUPR_CONNECTION, {
+              title: Labels.ratings.Dupr,
+              rightText: Labels.ratings.Help,
+              from: screens.MY_ACCOUNT,
+            });
+        break;
       default:
         break;
     }
@@ -85,6 +102,10 @@ const MyAccount = () => {
       onOkClick: () => logoutUser(),
     });
   };
+
+  useEffect(() => {
+    userRatings?.dupr_id ? getUserRatings() : null;
+  }, []);
 
   return (
     <SafeAreaView style={styles.safeArea}>
