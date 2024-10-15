@@ -616,7 +616,7 @@ export const PaddleList = [
 ]
 
 export const PaddleNewsCardDetails: PaddleNewsCardProps = {
-  isOthers: true,
+  isOthers: false,
   userDetails: {
     userName: "Abhishek",
     userId: '1',
