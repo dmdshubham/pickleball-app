@@ -189,6 +189,8 @@ export enum Dimension {
   dimension125 = 125,
   dimension129 = 129,
   dimension295 = 295,
+  dimension350 = 350,
+  dimension680 = 350
 }
 
 export enum IconSize {
@@ -249,6 +251,8 @@ export enum DateFormat {
   ddd_d_MMM = 'ddd, D MMM',
   MMMM = 'MMMM',
   MMM_D = 'MMM D',
+  MMMM_YYYY = 'MMMM YYYY',
+  YYYY = 'YYYY'
 }
 
 export enum Alignment {
@@ -377,6 +381,9 @@ export enum Keys {
 }
 
 export enum Length {
+  length0 = 0,
+  length1 = 1,
+  length2 = 2,
   length5 = 5,
 }
 

@@ -1,8 +1,8 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, SafeAreaView, TouchableOpacity, FlatList } from 'react-native';
 import moment, { Moment } from 'moment';
 import { Labels } from '@constants/labels';
-import { FontSizes, Color, Fonts, DateFormat } from '@constants/common';
+import { FontSizes, Color, Fonts, DateFormat, Steps } from '@constants/common';
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
 import {
@@ -87,9 +87,9 @@ const CalendarFeed = () => {
     const startOfWeek = moment(currentDate).startOf(CalendarGameType.WEEK);
     const endOfWeek = moment(currentDate).endOf(CalendarGameType.WEEK);
     if (startOfWeek.month() === endOfWeek.month()) {
-      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)}`;
+      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)} (${endOfWeek.format(DateFormat.YYYY)})`;
     } else {
-      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)}`;
+      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)} (${endOfWeek.format(DateFormat.YYYY)})`;
     }
   };
 
@@ -101,7 +101,7 @@ const CalendarFeed = () => {
   const calendarHeaderTitle =
     viewType === CalendarGameType.WEEK
       ? displayWeekRange()
-      : currentDate?.format(DateFormat.MMMM);
+      : currentDate?.format(DateFormat.MMMM_YYYY);
 
   const arrayDateArrayType =
     viewType === CalendarGameType.WEEK
@@ -127,11 +127,16 @@ const CalendarFeed = () => {
   const disabledNext =
     viewType === CalendarGameType.WEEK
       ? currentDate.isSame(
-          moment().endOf(CalendarGameType.YEAR).startOf(CalendarGameType.WEEK),
+          moment()
+            .add(Steps.Step1, CalendarGameType.YEAR)
+            .endOf(CalendarGameType.YEAR)
+            .startOf(CalendarGameType.WEEK),
           CalendarGameType.WEEK,
         )
       : currentDate.isSame(
-          moment().endOf(CalendarGameType.YEAR),
+          moment()
+            .add(Steps.Step1, CalendarGameType.YEAR)
+            .endOf(CalendarGameType.YEAR),
           CalendarGameType.MONTH,
         );
 
