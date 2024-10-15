@@ -3,32 +3,55 @@ import { View } from 'react-native';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import { Labels } from '@constants/labels';
 import { goBack } from '@utils/navUtils';
 import { FlatList } from 'react-native-gesture-handler';
 import languageListData from '../../../data/languageList.json';
 import RenderLanguageList from './RenderLanguageList';
 import { styles } from '../styles';
+import { useTranslation } from 'react-i18next';
+import i18n from './hooks/useChangeLanguage';
+import Text from '@components/Text';
+import Button from '@components/Button';
+import { Buttons } from '@constants/labels';
+import { ButtonRole, Color } from '@constants/common';
 
 const SelectLanguage = () => {
   const [languageList, setLanguageList] = useState(languageListData);
+  const [selectedCode, setSelectedCode] = useState(null);
+  const { t } = useTranslation();
 
-  const selectItem = (language: string) => {
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+  };
+  const handleOnSave = () => {
+    changeLanguage(selectedCode);
+    goBack();
+  };
+  const selectItem = (code: string) => {
+    setSelectedCode(code);
     languageListData.forEach(item => {
-      item.isSelect = item.language === language;
+      item.isSelect = item.code === code;
     });
     setLanguageList([...languageListData]);
   };
 
   return (
     <CommonSafeAreaView>
-      <Header title={Labels.myAccount.selectLanguage} goBack={goBack} />
+      <Header title={'Labels.myAccount.selectLanguage'} goBack={goBack} />
       <View style={styles.padding24}>
         <ActivityIndicatorComponent visible={false} />
         <FlatList
           data={languageList}
           renderItem={({ item }) => RenderLanguageList({ item, selectItem })}
           keyExtractor={({ item }) => item?.id + ''}
+        />
+      </View>
+      <View style={styles.saveStyle}>
+        <Button
+          title={Buttons.SAVE}
+          role={selectedCode ? ButtonRole.primary : ButtonRole.default}
+          color={Color.white}
+          onPress={handleOnSave}
         />
       </View>
     </CommonSafeAreaView>

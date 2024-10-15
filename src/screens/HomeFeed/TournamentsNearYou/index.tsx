@@ -14,6 +14,17 @@ import { closeButtonProps, ListItemProps } from './Types/types';
 const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
   const [listData, setListData] = useState(NearbyDummyList);
 
+  const registerTournament = () => {
+    
+  }
+  const renderTournament = ({ item } : ListItemProps) => {
+    return(
+      <ListItem
+        item={item} 
+        onRegiterPress={registerTournament}
+      />
+    )
+  }
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
@@ -45,7 +56,7 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
             keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}
-            renderItem={({ item }: ListItemProps) => <ListItem item={item} />}
+            renderItem={renderTournament}
           />
         </View>
       </View>

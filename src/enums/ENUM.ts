@@ -142,3 +142,6 @@ export enum NewGroup {
   GROUP_TYPE = "GroupType",
   GROUP_FORMAT = "GroupForma",
 }
+export enum SuperwallTypes {
+  CAMPAIGN_TRIGGER = 'campaign_trigger'
+}

@@ -11,6 +11,7 @@ import {
   Percentages,
   BorderWidth,
   ResizeMode,
+  Height,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -132,5 +133,8 @@ export const styles = StyleSheet.create({
   optionSeperator: {
     height: Dimension.xxSmall1
   },
+  bottonView: {
+    height: Height.height400
+  }
   
 });

@@ -11,9 +11,11 @@ import { unAuthUser } from '@redux/reducers/authRoles';
 import { removeAuthData } from '@redux/reducers/authSlice';
 import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
 import { persistor } from '@redux/store';
+import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
 const dispatch = useDispatch();
+const { clearUserRatingsData } = useGetUserRatings();
 
 export function navigate(name: string, params?: object) {
   if (navigationRef.isReady()) {
@@ -68,6 +70,7 @@ export function logoutUser() {
   dispatch(unAuthUser());
   dispatch(removeAuthData());
   dispatch(clearUserState());
+  clearUserRatingsData();
   persistor.purge();
 }
 export default {

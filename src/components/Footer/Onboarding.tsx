@@ -22,6 +22,7 @@ interface OnboardingFooterProps {
   nextButtonWidth?: string;
   role?: ButtonRole;
   coverFullWidth?: boolean;
+  isNextDisable?: boolean;
 }
 
 const OnboardingFooter = ({
@@ -33,6 +34,7 @@ const OnboardingFooter = ({
   nextTitle = Buttons.NEXT,
   role,
   coverFullWidth,
+  isNextDisable = false
 }: OnboardingFooterProps) => {
   return (
     <View
@@ -51,6 +53,7 @@ const OnboardingFooter = ({
       <Button
         width={nextButtonWidth ? nextButtonWidth : Percentages.percent45}
         color={Color.chineseBlack}
+        disabled={isNextDisable}
         title={nextTitle}
         role={role ? role : ButtonRole.primary}
         onPress={onNextPress}

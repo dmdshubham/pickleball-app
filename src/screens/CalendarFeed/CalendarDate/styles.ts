@@ -5,8 +5,10 @@ import {
   Percentages,
   FlexDirection,
   Alignment,
-  Spacing
+  Spacing,
+  Thickness,
 } from '@constants/common';
+import { rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   container: {
@@ -17,7 +19,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.large2,
   },
-  backgrondColor:{
+  backgrondColor: {
     backgroundColor: Color.onyx,
   },
   buttonContainer: {
@@ -30,9 +32,9 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
   },
   eventCount: {
-    height: Dimension.xxSmall3,
-    width: Dimension.xxSmall3,
-    borderRadius: Dimension.xxSmall3 / 2,
+    height: rw(Dimension.xxSmall3),
+    width: rw(Dimension.xxSmall3),
+    borderRadius: rw(Dimension.xxSmall3 / Thickness.small2),
     backgroundColor: Color.arcticLime,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
@@ -51,6 +53,6 @@ export const styles = StyleSheet.create({
   },
   cardListContainer: {
     paddingBottom: Spacing.medium1,
-    paddingTop:Spacing.medium1
+    paddingTop: Spacing.medium1,
   },
 });

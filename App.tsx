@@ -1,18 +1,28 @@
 import React, { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import RootNavigator from './src/navigators/RootNavigator';
 import { Provider } from 'react-redux';
-import store, { persistor } from './src/redux/store';
+import Superwall from '@superwall/react-native-superwall';
 import { SendbirdUIKitContainer } from '@sendbird/uikit-react-native';
-import { platformServices } from './src/services';
+import Config from 'react-native-config';
+import { MMKV } from 'react-native-mmkv';
+import { PersistGate } from 'redux-persist/integration/react';
 import { firebase } from '@react-native-firebase/messaging';
+import RootNavigator from './src/navigators/RootNavigator';
+import store, { persistor } from './src/redux/store';
+import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
-import Config from 'react-native-config';
-import { PersistGate } from 'redux-persist/integration/react';
-import { MMKV } from 'react-native-mmkv';
+import { isiOS } from './src/constants/platform';
 
 const App = () => {
+
+  useEffect(() => {
+    const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
+    if (apiKey) {
+    Superwall.configure(apiKey);
+    }
+  }, []);
+
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
   }, []);

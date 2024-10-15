@@ -349,6 +349,13 @@ export const GameMemberList = [
       'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
     userName: 'Lovepreet',
   },
+  {
+    userId: 4,
+    ratings: '2.5',
+    profileImage:
+      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+    userName: 'Lovepreet',
+  },
 ];
 
 export const InviteFriendsList = [
@@ -609,7 +616,7 @@ export const PaddleList = [
 ]
 
 export const PaddleNewsCardDetails: PaddleNewsCardProps = {
-  isOthers: true,
+  isOthers: false,
   userDetails: {
     userName: "Abhishek",
     userId: '1',

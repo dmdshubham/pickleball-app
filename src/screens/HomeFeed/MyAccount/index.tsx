@@ -1,12 +1,12 @@
-import { CrossIcon, PassportIcon } from '@assets/images';
+import { useCallback } from 'react';
+import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import Superwall from '@superwall/react-native-superwall'
+import { CrossIcon, DuprButton, PassportIcon } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
-import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import User from '@assets/images/user';
 import Settings from '@assets/images/settings';
-import { styles } from './styles';
-import MenuList from './MenuList';
 import Frame from '@assets/images/frame';
 import PrivacyPolicy from '@assets/images/privacyPolicy';
 import TermAndCondition from '@assets/images/termAndCondition';
@@ -15,32 +15,33 @@ import Button from '@components/Button';
 import { ButtonRole, Color, Percentages } from '@constants/common';
 import { alertBox } from '@utils/commonUtils';
 import { goBack, logoutUser, navigate } from '@utils/navUtils';
-import * as screens from '../../../constants/screens';
 import { Links } from '@constants/links';
-import { WebPageComponentProps } from '@types/common';
+import { styles } from './styles';
+import MenuList from './MenuList';
+import * as screens from '../../../constants/screens';
+import { WebPageComponentProps } from '../../../types/common';
+import { SuperwallTypes } from '@enums/ENUM';
+import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
+import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import { useTranslation } from 'react-i18next';
 
 const MyAccount = () => {
-  const {
-    myAccount,
-    yourProfile,
-    account,
-    logout,
-    subscription,
-    privacyPolicy,
-    termAndConditions,
-    helpSupport,
-    deleteYourAccount,
-    logoutMessage,
-    paddlePassport,
-  } = Labels.myAccount;
+
+  const { t } = useTranslation();
+
   const menuList = [
-    { image: <User />, label: yourProfile },
-    { image: <Settings />, label: account },
-    { image: <Frame />, label: subscription },
-    { image: <PassportIcon />, label: paddlePassport },
-    { image: <PrivacyPolicy />, label: privacyPolicy },
-    { image: <TermAndCondition />, label: termAndConditions },
-    { image: <HelpAndSupport />, label: helpSupport },
+    { image: <User />, label: 'Labels.myAccount.yourProfile' },
+    { image: <Settings />, label: 'Labels.myAccount.account' },
+    { image: <Frame />, label: 'Labels.myAccount.subscription' },
+    { image: <PassportIcon />, label: 'Labels.myAccount.paddlePassport' },
+    { image: <DuprButton />, label: 'Labels.myAccount.connectDupr' },
+    { image: <PrivacyPolicy />, label: 'Labels.myAccount.privacyPolicy' },
+    {
+      image: <TermAndCondition />,
+      label: 'Labels.myAccount.termAndConditions',
+    },
+    { image: <HelpAndSupport />, label: 'Labels.myAccount.helpSupport' },
   ];
 
   const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
@@ -50,34 +51,49 @@ const MyAccount = () => {
     });
   };
 
+  const _handleSuperwall = useCallback(() => {
+    Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
+  }, []);
+  const userRatings = useSelector(state => state?.reducer?.getUserRatingsApi);
+  const { getUserRatings } = useGetUserRatings();
+
   const handleItemClick = async (label: string) => {
     switch (label) {
-      case yourProfile:
+      case 'Labels.myAccount.yourProfile':
         navigate(screens.YOUR_PROFILE);
         break;
-      case account:
+      case 'Labels.myAccount.account':
         navigate(screens.ACCOUNT_SETTINGS);
         break;
-      case subscription:
-        navigate(screens.SUBSCRIPTION);
+      case 'Labels.myAccount.subscription':
+        _handleSuperwall();
         break;
-      case termAndConditions:
+      case 'Labels.myAccount.termAndConditions':
         navigateToWebPage({
           url: Links.Term_Condition_Url,
-          title: Labels.myAccount.termAndConditions,
+          title: 'Labels.myAccount.termAndConditions',
         });
         break;
-      case privacyPolicy:
+      case 'Labels.myAccount.privacyPolicy':
         navigateToWebPage({
           url: Links.Privacy_Policy_Url,
-          title: Labels.myAccount.privacyPolicy,
+          title: 'Labels.myAccount.privacyPolicy',
         });
         break;
-      case helpSupport:
+      case 'Labels.myAccount.helpSupport':
         navigate(screens.HELP_SUPPORT);
         break;
-      case paddlePassport:
+      case 'Labels.myAccount.paddlePassport':
         navigate(screens.PADDLE_PASSPORT);
+        break;
+      case 'Labels.myAccount.connectDupr':
+        userRatings?.userRatings?.uuid
+          ? navigate(screens.FINAL_RATINGS, { from: screens.MY_ACCOUNT })
+          : navigate(screens.DUPR_CONNECTION, {
+              title: Labels.ratings.Dupr,
+              rightText: Labels.ratings.Help,
+              from: screens.MY_ACCOUNT,
+            });
         break;
       default:
         break;
@@ -86,12 +102,16 @@ const MyAccount = () => {
 
   const logOutConfirmation = () => {
     alertBox({
-      title: logout,
-      message: logoutMessage,
+      title: t('Labels.myAccount.logout'),
+      message: t('Labels.myAccount.logoutMessage'),
       cancel: true,
       onOkClick: () => logoutUser(),
     });
   };
+
+  useEffect(() => {
+    userRatings?.dupr_id ? getUserRatings() : null;
+  }, []);
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -100,7 +120,7 @@ const MyAccount = () => {
           <CrossIcon />
         </TouchableOpacity>
         <Text
-          content={myAccount}
+          content={'Labels.myAccount.myAccount'}
           style={[globalStyles.primaryText, styles.marginBottom56]}
         />
         <FlatList
@@ -111,7 +131,7 @@ const MyAccount = () => {
         <Button
           onPress={logOutConfirmation}
           width={Percentages.percent95}
-          title={logout}
+          title={'Labels.myAccount.logout'}
           role={ButtonRole.transparentContainerYellow}
           color={Color.white}
         />
@@ -121,7 +141,10 @@ const MyAccount = () => {
             globalStyles.marginBottom40,
             styles.deleteAccountView,
           ]}>
-          <Text content={deleteYourAccount} style={styles.deleteAccountTxt} />
+          <Text
+            content={'Labels.myAccount.deleteYourAccount'}
+            style={styles.deleteAccountTxt}
+          />
         </TouchableOpacity>
       </View>
     </SafeAreaView>

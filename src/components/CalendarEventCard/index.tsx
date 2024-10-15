@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import { Color, Dimension, Fonts, FontSizes } from '@constants/common';
+import { Color, Dimension, Fonts, FontSizes, Opacity } from '@constants/common';
 import {
   PracticeNet,
   Pink_heart,
@@ -23,6 +23,7 @@ const CalendarEventCard = ({
   participants,
   status,
   gameLevel,
+  onPressEventCard,
   style,
 }: EventCardProps) => {
   const backgroundColor: any = {
@@ -34,12 +35,15 @@ const CalendarEventCard = ({
   const titleColor =
     eventType === GameInfoType.DOUBLES ? Color.white : Color.black;
   const EventIcon: any = {
-    Practice: <PracticeNet height={Dimension.xxSmall2} width={Dimension.xxSmall2} />,
+    Practice: (
+      <PracticeNet height={Dimension.xxSmall2} width={Dimension.xxSmall2} />
+    ),
     Doubles: <DoublesBatCircle />,
     Singles: <SinglesBatCircle />,
     Drills: <DrillsIcon />,
   };
   return (
+    <TouchableOpacity onPress={onPressEventCard} activeOpacity={Opacity.opacity7}>
     <View style={[styles.cardContainer, style]}>
       <View style={[styles.cardHeader, backgroundColor[eventType]]}>
         <View style={styles.headingTextWrapper}>
@@ -56,9 +60,7 @@ const CalendarEventCard = ({
             color={titleColor}
           />
         </View>
-        <View style={styles.iconContainer}>
-          {EventIcon[eventType]}
-        </View>
+        <View style={styles.iconContainer}>{EventIcon[eventType]}</View>
       </View>
       <View style={styles.bottomContainer}>
         <Text
@@ -100,6 +102,7 @@ const CalendarEventCard = ({
         </View>
       </View>
     </View>
+    </TouchableOpacity>
   );
 };
 

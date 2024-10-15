@@ -49,6 +49,8 @@ export const Buttons = {
   EMAIL_SIGNIN_LINK: 'Email a sign-in link',
   RESET_PASSWORD: 'Reset Password',
   OPEN_EMAIL_APP: 'Open email app',
+  CREATE_DUP_ACCOUNT: 'Create DUPR account',
+  DONT_HAVE_DUPR: 'I don’t have DUPR',
 };
 
 export const Placeholders = {
@@ -185,6 +187,7 @@ export const Labels = {
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',
+    Rating_Header_Success: 'Connected to DUPR',
     DUPR_Rating: 'DUPR Rating',
     Powered_By_DUPR: 'Powered by DUPR',
     No_DUPR_Ratings: 'No DUPR ratings',
@@ -212,7 +215,7 @@ export const Labels = {
       'You’re hitting your forehands, serves, and volleys with good control over depth and speed.',
     Pro_Note:
       'You can hit all shots with a high level of ability from forehand and backhand. That means controlling spin, pace, and aim from all court positions.',
-    Dupr: 'Loading DUPR...',
+    Dupr: 'Dupr',
     Help: 'Help',
     Dupr_Success_Msg: 'Your DUPR account has connected successfully!',
     Setup_Ac_Note: 'Now you can continue to set up your PickleballGo account.',
@@ -367,6 +370,7 @@ export const Labels = {
     Days_Times: 'Days & Times',
     All_Fav_Courts: 'All favourite courts',
     All_Available_Times: 'All my available times',
+    pleaseSelect: 'Please select courts and availability.',
   },
   savedGames: {
     winnerNote: 'Congrats, you won your game!',
@@ -419,6 +423,9 @@ export const Labels = {
     egEmail: 'e.g. johndoe@mail.com',
     changeMyEmail: 'Change my email',
     selectLanguage: 'Select language',
+    connectDupr: 'Connect my DUPR',
+    passwordChanged: 'Password Changed',
+    passwordChangedMessage: 'Your password has been successfully changed',
 
     subscriptionScreen: {
       YourSubscription: 'Your subscription',
@@ -500,10 +507,10 @@ export const Labels = {
     UnnamedGroup: 'Unnamed Group',
     NoMessages: 'No messages yet',
     LeaveChannel: 'Leave channel',
-    ChangeGroupName: "Change group name",
-    EnterName: "Enter Name",
-    ChangeGroupImage: "Change group image",
-    EditGroup: "Edit Group"
+    ChangeGroupName: 'Change group name',
+    EnterName: 'Enter Name',
+    ChangeGroupImage: 'Change group image',
+    EditGroup: 'Edit Group',
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
@@ -528,7 +535,7 @@ export const Labels = {
     YourPassport: 'Your passport',
     AddedPaddle: "You've added a paddle\nto your passport.",
     Open: 'Open',
-    FriendAddedPaddle: 'added a paddle to passport.'
+    FriendAddedPaddle: 'added a paddle to passport.',
   },
   newGroup: {
     CreateNewGroup: "Create a new group",
@@ -548,7 +555,9 @@ export const ApiKeys = {
 export const InputFieldError = {
   EMPTY_EMAIL: 'Please enter email',
   EMPTY_PASSWORD: 'Please enter password',
+  EMPTY_CURRENT_PASSWORD: 'Please enter current password',
   EMPTY_CONFIRM_PASSWORD: 'Please enter confirm password',
+  EMPTY_NEW_PASSWORD: 'Please enter new password',
   EMPTY_NAME: 'Please enter name',
   EMPTY_SURNAME: 'Please enter surname',
   EMPTY_HANDLE: 'Please enter handle nick name',
