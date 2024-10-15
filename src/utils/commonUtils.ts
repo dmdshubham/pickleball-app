@@ -9,7 +9,7 @@ import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
 import { Alert, Linking, Platform, PixelRatio } from 'react-native';
-import { Color, GameType, windowHeight, windowWidth } from '@constants/common';
+import { Color, Dimension, GameType, windowHeight, windowWidth } from '@constants/common';
 import Config from 'react-native-config';
 
 const guidelineBaseWidth = 360;
@@ -301,8 +301,8 @@ export const getShortDay = (day: string) => {
 };
 
 // Base width and height to scale from (based on a standard design size, like iPhone 11 Pro - 375x812)
-const BASE_WIDTH = 350;
-const BASE_HEIGHT = 680;
+const BASE_WIDTH = Dimension.dimension350;
+const BASE_HEIGHT = Dimension.dimension680;
 
 // Function to normalize width
 export const rw = (width: number) => {
