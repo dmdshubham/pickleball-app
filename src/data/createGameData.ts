@@ -1,4 +1,4 @@
-import { NewGame } from "@enums/ENUM";
+import { NewGame, NewGroup } from "@enums/ENUM";
 
 export const CreateGameData = [
   {
@@ -26,6 +26,31 @@ export const CreateGameData = [
 export const CreateGameTypeData = [
   {
     slug: NewGame.GAME_TYPE,
+    title: '',
+    content: [
+      { title: 'Public', isSelected: false },
+      { title: 'Private', isSelected: false },
+    ],
+  }
+];
+
+export const GroupFormats = [
+  {
+    slug: NewGroup.GROUP_FORMAT,
+    title: '',
+    content: [
+      { title: 'All', isSelected: false },
+      { title: 'Singles', isSelected: false },
+      { title: 'Doubles', isSelected: false },
+      { title: 'Practice', isSelected: false },
+      { title: 'Drills', isSelected: false }
+    ],
+  }
+];
+
+export const CreateGroupTypeData = [
+  {
+    slug: NewGroup.GROUP_TYPE,
     title: '',
     content: [
       { title: 'Public', isSelected: false },

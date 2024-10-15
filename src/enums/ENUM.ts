@@ -133,11 +133,15 @@ export enum BehaviourType {
 }
 
 export enum SendBirdIconType {
-CAMERA ='camera',
-PHOTO = 'photo',
-FILE_DOCUMENT = 'file-document'
+  CAMERA = 'camera',
+  PHOTO = 'photo',
+  FILE_DOCUMENT = 'file-document'
 }
 
+export enum NewGroup {
+  GROUP_TYPE = "GroupType",
+  GROUP_FORMAT = "GroupForma",
+}
 export enum SuperwallTypes {
- CAMPAIGN_TRIGGER = 'campaign_trigger'
+  CAMPAIGN_TRIGGER = 'campaign_trigger'
 }

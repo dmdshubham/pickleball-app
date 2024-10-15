@@ -537,6 +537,15 @@ export const Labels = {
     Open: 'Open',
     FriendAddedPaddle: 'added a paddle to passport.',
   },
+  newGroup: {
+    CreateNewGroup: "Create a new group",
+    CreateGroupSubText: "Please add your group details below.",
+    GroupName: "Group Name",
+    GroupNamePlaceholder: "E.g. New York Picklers",
+    GroupDescription: "Group Description",
+    GroupDescriptionPlaceholder: "E.g. Come play a casual game with us.",
+    GroupFormats: "Formats (Optional)",
+  }
 };
 
 export const ApiKeys = {
