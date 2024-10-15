@@ -28,7 +28,8 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 const PersonalInfo = () => {
   const { userData, loading, getUserDetailAPI, updateDetail } =
     useGetUserDetails();
-  const { updateUserDetailAPI } = useUpdateUserDetails();
+  const { data, updateUserDetailAPI, clearUserStateData } =
+    useUpdateUserDetails();
 
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
@@ -52,7 +53,8 @@ const PersonalInfo = () => {
 
   useEffect(() => {
     getUserDetailAPI();
-  }, []);
+    clearUserStateData();
+  }, [data]);
 
   useEffect(() => {
     updateDetail({
@@ -66,6 +68,12 @@ const PersonalInfo = () => {
       setProfilePic,
       userData,
     });
+    if (nicknameVal !== ('' || null) && step === StepsUI.personalInfo) {
+      setStep(StepsUI.uploadProfile);
+      setStepCount(Steps.Step2);
+      setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
+      setSubHeader('Labels.onboarding.Step_Two_Subheading');
+    }
   }, [userData]);
 
   const handleNext = () => {
@@ -77,11 +85,6 @@ const PersonalInfo = () => {
       surNameVal !== '' &&
       nicknameVal !== ''
     ) {
-      setStep(StepsUI.uploadProfile);
-      setStepCount(Steps.Step2);
-      setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
-      setSubHeader('Labels.onboarding.Step_Two_Subheading');
-
       const params = {
         first_name: nameVal,
         last_name: surNameVal,

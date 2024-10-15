@@ -11,17 +11,24 @@ import { styles } from '../styles';
 import { useTranslation } from 'react-i18next';
 import i18n from './hooks/useChangeLanguage';
 import Text from '@components/Text';
+import Button from '@components/Button';
+import { Buttons } from '@constants/labels';
+import { ButtonRole, Color } from '@constants/common';
 
 const SelectLanguage = () => {
   const [languageList, setLanguageList] = useState(languageListData);
+  const [selectedCode, setSelectedCode] = useState(null);
   const { t } = useTranslation();
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
   };
-
+  const handleOnSave = () => {
+    changeLanguage(selectedCode);
+    goBack();
+  };
   const selectItem = (code: string) => {
-    changeLanguage(code);
+    setSelectedCode(code);
     languageListData.forEach(item => {
       item.isSelect = item.code === code;
     });
@@ -37,6 +44,14 @@ const SelectLanguage = () => {
           data={languageList}
           renderItem={({ item }) => RenderLanguageList({ item, selectItem })}
           keyExtractor={({ item }) => item?.id + ''}
+        />
+      </View>
+      <View style={styles.saveStyle}>
+        <Button
+          title={Buttons.SAVE}
+          role={selectedCode ? ButtonRole.primary : ButtonRole.default}
+          color={Color.white}
+          onPress={handleOnSave}
         />
       </View>
     </CommonSafeAreaView>
