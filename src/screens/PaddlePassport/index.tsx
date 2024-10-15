@@ -1,5 +1,4 @@
 import { FlatList, ScrollView, View } from 'react-native';
-import { Labels } from '@constants/labels';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';

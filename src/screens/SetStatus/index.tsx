@@ -81,7 +81,7 @@ const SetStatus = () => {
     case Labels.setStatus.playing:
       commonActions(
         { status: Labels.setStatus.playing, playing_location_id: 10 },
-        GAME_RESULTS,
+        HOME_FEED,
       );
       break;
 

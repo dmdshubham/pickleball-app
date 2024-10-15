@@ -25,6 +25,7 @@ const API_ENDPOINTS = {
   ADD_COURT: `${LOCATION_ENDPOINT}/createLocation`,
   UPLOAD_COURT_IMAGE: `${LOCATION_ENDPOINT}/upload-location-image`,
   SET_STATUS: 'v1/users/status',
+  GET_USER_PADDLES: 'v1/paddles',
 };
 
 export default API_ENDPOINTS;

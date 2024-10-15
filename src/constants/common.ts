@@ -449,6 +449,7 @@ export enum SliceNames {
   bottomTab = 'bottomTab',
   courtImage = 'courtImage',
   userStatus = 'userStatus',
+  getPaddle = 'getPaddle',
 }
 
 export enum GameType {
