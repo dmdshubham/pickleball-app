@@ -12,6 +12,8 @@ import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import SelectLanguage from '@screens/HomeFeed/SelectLanguage';
 import PaddleUnlocked from '@screens/PaddlePassport/components/PaddleUnlocked';
 import PaddlePassport from '@screens/PaddlePassport';
+import DuprConnection from '@screens/ProfileRating/DuprConnection/DuprConnection';
+import FinalRatings from '@screens/ProfileRating/FinalRatings';
 
 const AppStack = createStackNavigator();
 
@@ -40,6 +42,14 @@ const HomeStackNavigator = () => {
       <AppStack.Screen
         name={screens.PADDLE_PASSPORT}
         component={PaddlePassport}
+      />
+      <AppStack.Screen
+        name={screens.DUPR_CONNECTION}
+        component={DuprConnection}
+      />
+      <AppStack.Screen
+        name={screens.FINAL_RATINGS}
+        component={FinalRatings}
       />
     </AppStack.Navigator>
   );

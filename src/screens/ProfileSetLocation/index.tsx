@@ -16,15 +16,14 @@ import StepHeader from '@components/StepHeader';
 import { useDispatch } from 'react-redux';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
-import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { goBack, navigate } from '@utils/navUtils';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
   const [location, setLocation] = useState(null);
+
   const dispatch = useDispatch();
-  const { getUserRatings } = useGetUserRatings();
 
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
 
@@ -37,7 +36,6 @@ const ProfileSetLocation = () => {
         console.log(error);
       }
     };
-    getUserRatings();
     fetchLocation();
   }, []);
 

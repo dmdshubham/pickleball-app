@@ -6,7 +6,7 @@ import { ButtonRole, Color } from '@constants/common';
 import ImageBackground from '@components/ImageBackground';
 import Button from '@components/Button';
 import { Buttons, Labels } from '@constants/labels';
-import { FINAL_RATINGS } from '@constants/screens';
+import { DUPR_SUCCESS, FINAL_RATINGS } from '@constants/screens';
 import { styles } from './styles';
 import DuprRatingCard from '../DuprRatingCard';
 import { replace } from '@utils/navUtils';
@@ -14,7 +14,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const DuprSuccess = () => {
   const handleContinue = () => {
-    replace(FINAL_RATINGS);
+    replace(FINAL_RATINGS, {from: DUPR_SUCCESS});
   };
 
   return (
