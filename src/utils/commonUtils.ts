@@ -7,9 +7,8 @@ import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
 import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
-import { isEmailValid } from './authUtils';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
-import { Alert, Linking, Platform } from 'react-native';
+import { Alert, Linking, Platform, PixelRatio } from 'react-native';
 import { Color, GameType, windowHeight, windowWidth } from '@constants/common';
 import Config from 'react-native-config';
 
@@ -299,4 +298,28 @@ export const openMap = (lat: number, long: number, addr: string) => {
 
 export const getShortDay = (day: string) => {
   return day.slice(0, 3).toUpperCase();
+};
+
+// Base width and height to scale from (based on a standard design size, like iPhone 11 Pro - 375x812)
+const BASE_WIDTH = 350;
+const BASE_HEIGHT = 680;
+
+// Function to normalize width
+export const rw = (width: number) => {
+  return (width / BASE_WIDTH) * windowWidth;
+};
+
+// Function to normalize height
+export const rh = (height: number) => {
+  return (height / BASE_HEIGHT) * windowHeight;
+};
+
+// Function to normalize font size based on width and pixel density
+export const rf = (fontSize: number) => {
+  const scale = windowWidth / BASE_WIDTH;
+  const newSize = fontSize * scale;
+  const fs = isiOS
+  ? Math.round(PixelRatio.roundToNearestPixel(newSize))
+  : Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2;
+  return fs
 };

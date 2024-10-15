@@ -144,6 +144,7 @@ export interface EventCardProps {
   status: string;
   gameLevel: string;
   style?: ViewProps['style'];
+  onPressEventCard: () => void;
 }
 
 export interface CalendarEventsItemProps {
@@ -178,4 +179,3 @@ export interface AdObject {
   viewable_url?: string;
   width?: string;
 }
-
