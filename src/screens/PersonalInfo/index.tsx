@@ -68,7 +68,7 @@ const PersonalInfo = () => {
       setProfilePic,
       userData,
     });
-    if (nicknameVal !== ('' || null) && step === StepsUI.personalInfo) {
+    if (nicknameVal && step === StepsUI.personalInfo) {
       setStep(StepsUI.uploadProfile);
       setStepCount(Steps.Step2);
       setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
@@ -81,9 +81,9 @@ const PersonalInfo = () => {
       setNickNameError(InputFieldError.EMPTY_HANDLE);
     } else if (
       step === StepsUI.personalInfo &&
-      nameVal !== '' &&
-      surNameVal !== '' &&
-      nicknameVal !== ''
+      nameVal &&
+      surNameVal &&
+      nicknameVal
     ) {
       const params = {
         first_name: nameVal,
