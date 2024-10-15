@@ -124,6 +124,7 @@ const MyAccount = () => {
           style={[globalStyles.primaryText, styles.marginBottom56]}
         />
         <FlatList
+          style={globalStyles.marginBottom16}
           data={menuList}
           renderItem={({ item }) => MenuList(item, handleItemClick)}
           keyExtractor={item => item.label}

@@ -19,13 +19,13 @@ const ListItem = ({
   handleToggleFavourite,
   favCourtIds,
 }: ListItemProps) => {
-  
   const checkIfFav = (): boolean => {
-    return favCourtIds?.locations?.some(
+    return favCourtIds?.locations ? favCourtIds?.locations?.some(
       (location: { location_id: number }) => location.location_id === item.location_id
-    ) ?? false;
+    ) : favCourtIds?.includes(item.location_id);
   };
-    return (
+  
+  return (
     <Card cardStyle={checkIfFav() ? styles.favItemBorder : null}>
       <View style={styles.cardTextItem}>
         <Text

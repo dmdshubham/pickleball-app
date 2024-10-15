@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-import { FINAL_RATINGS, PROFILE_GAME_INFO, PROFILE_RATING_NAVIGATION } from '@constants/screens';
+import { PROFILE_SET_LOCATION } from '@constants/screens';
 import Text from '@components/Text';
 import { Buttons, Labels } from '@constants/labels';
 import { ButtonRole, Fonts, FontSizes, Steps } from '@constants/common';
@@ -28,9 +28,6 @@ const ProfileGameInfo = () => {
   const [doublesArray, setDoublesArray] = useState([]);
   const [otherArray, setOtherArray] = useState([]);
 
-  const { userRatings } = useSelector(
-    state => state?.reducer?.getUserRatingsApi,
-  );
   const { getUserGameInfo, getGameInfoData } = useGetGameInfo();
   const handleQuestionPress = (buttonName: string) =>
     setActiveTooltip(prev => (prev === buttonName ? null : buttonName));
@@ -55,16 +52,19 @@ const ProfileGameInfo = () => {
 
   useEffect(() => {
     if (gameInfoData === Status.SUCCESS) {
-      if (userRatings && userRatings?.uuid && userRatings?.uuid.length > 0) {
-        navigate(PROFILE_RATING_NAVIGATION, {
-          screen: FINAL_RATINGS,
-          params: {
-            from: PROFILE_GAME_INFO,
-          }
-        });
-      } else {
-        navigate(PROFILE_RATING_NAVIGATION);
-      }
+      // TIMEBEING commenting this flow
+      
+      // if (userRatings && userRatings?.uuid && userRatings?.uuid.length > 0) {
+      //   navigate(PROFILE_RATING_NAVIGATION, {
+      //     screen: FINAL_RATINGS,
+      //     params: {
+      //       from: PROFILE_GAME_INFO,
+      //     }
+      //   });
+      // } else {
+      //   navigate(PROFILE_RATING_NAVIGATION);
+      // }
+      navigate(PROFILE_SET_LOCATION);
     }
   }, [gameInfoData]);
 
