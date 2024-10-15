@@ -20,10 +20,13 @@ const CenterActionButtons = ({
   hideCenterActionButtons,
   showSignupModal,
 }: ActionButtonSheetProps) => {
-  const sendMessage = () => {};
-  const checkIn = () => {};
-  const findGame = () => {};
-  const createGroup = () => {};
+  const sendMessage = () => { };
+  const checkIn = () => { };
+  const findGame = () => { };
+  const createGroup = () => {
+    hideCenterActionButtons();
+    push(screens.CREATE_NEW_GROUP);
+  };
   const isGuestLogin = isGuestUser();
 
   const createGame = () => {

@@ -75,3 +75,4 @@ export const FILE_VIEWER_SCREEN = 'FileViewerScreen'
 export const SELECT_LANGUAGE = 'SelectLanguage';
 export const NEW_PASSWORD = 'NewPassword';
 export const RESET_PASSWORD_SUCCESS = 'ResetPasswordSuccess';
+export const CREATE_NEW_GROUP = 'CreateNewGroup';

@@ -26,6 +26,7 @@ import GroupChannel from '@screens/Chats/GroupChannel';
 import GroupChannelSettings from '@screens/Chats/GroupChannelSettings';
 import GroupChannelMembers from '@screens/Chats/GroupChannelMembers';
 import FileViewerScreen from '@screens/Chats/GroupChannel/FileViewerScreen';
+import CreateNewGroup from '@screens/CreateGroup/CreateNewGroup';
 
 const AppStack = createStackNavigator();
 
@@ -79,11 +80,12 @@ const AppNavigator = () => {
       <AppStack.Screen name={screens.NEW_GAME_SUCCESS} component={NewGameSuccess} />
       <AppStack.Screen name={screens.COURT_INFO} component={CourtsInfo} />
       <AppStack.Group>
-      <AppStack.Screen name={screens.GROUP_CHANNEL_CREATE} component={GroupChannelCreate} />
-      <AppStack.Screen name={screens.GROUP_CHANNEL} component={GroupChannel} />
-      <AppStack.Screen name={screens.GROUP_CHANNEL_SETTINGS} component={GroupChannelSettings} />
-      <AppStack.Screen name={screens.GROUP_CHANNEL_MEMBERS} component={GroupChannelMembers} />
-      <AppStack.Screen name={screens.FILE_VIEWER_SCREEN} component={FileViewerScreen}/>
+        <AppStack.Screen name={screens.GROUP_CHANNEL_CREATE} component={GroupChannelCreate} />
+        <AppStack.Screen name={screens.GROUP_CHANNEL} component={GroupChannel} />
+        <AppStack.Screen name={screens.GROUP_CHANNEL_SETTINGS} component={GroupChannelSettings} />
+        <AppStack.Screen name={screens.GROUP_CHANNEL_MEMBERS} component={GroupChannelMembers} />
+        <AppStack.Screen name={screens.FILE_VIEWER_SCREEN} component={FileViewerScreen} />
+        <AppStack.Screen name={screens.CREATE_NEW_GROUP} component={CreateNewGroup} />
       </AppStack.Group>
     </AppStack.Navigator>
   );
