@@ -349,6 +349,13 @@ export const GameMemberList = [
       'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
     userName: 'Lovepreet',
   },
+  {
+    userId: 4,
+    ratings: '2.5',
+    profileImage:
+      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
+    userName: 'Lovepreet',
+  },
 ];
 
 export const InviteFriendsList = [
@@ -551,10 +558,6 @@ export const createdGameInfo = {
   date: "Sat, 13 April \n9:00am - 10:00am",
   gameDetail: "Loews Hotels Coronado Bay Resort . Private . 4 players"
 }
-export const groupChatInfo = {
-  gameLable: "New York (Official)",
-  groupDescription: "Group description. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-}
 
 export const groupSettingsMenu = [
   {
@@ -612,8 +615,8 @@ export const PaddleList = [
   },
 ]
 
-export const PaddleNewsCardDetails : PaddleNewsCardProps = {
-  isOthers : true,
+export const PaddleNewsCardDetails: PaddleNewsCardProps = {
+  isOthers: false,
   userDetails: {
     userName: "Abhishek",
     userId: '1',

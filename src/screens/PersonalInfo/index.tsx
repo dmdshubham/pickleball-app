@@ -28,13 +28,14 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 const PersonalInfo = () => {
   const { userData, loading, getUserDetailAPI, updateDetail } =
     useGetUserDetails();
-  const { updateUserDetailAPI } = useUpdateUserDetails();
+  const { data, updateUserDetailAPI, clearUserStateData } =
+    useUpdateUserDetails();
 
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
   const [stepCount, setStepCount] = useState(Steps.Step1);
   const [header, setHeader] = useState(
-    Labels.onboarding.Tell_Us_About_Yourself,
+    'Labels.onboarding.Tell_Us_About_Yourself',
   );
   const [subHeader, setSubHeader] = useState('');
   const [nameVal, setName] = useState('');
@@ -52,7 +53,8 @@ const PersonalInfo = () => {
 
   useEffect(() => {
     getUserDetailAPI();
-  }, []);
+    clearUserStateData();
+  }, [data]);
 
   useEffect(() => {
     updateDetail({
@@ -66,6 +68,12 @@ const PersonalInfo = () => {
       setProfilePic,
       userData,
     });
+    if (nicknameVal && step === StepsUI.personalInfo) {
+      setStep(StepsUI.uploadProfile);
+      setStepCount(Steps.Step2);
+      setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
+      setSubHeader('Labels.onboarding.Step_Two_Subheading');
+    }
   }, [userData]);
 
   const handleNext = () => {
@@ -73,15 +81,10 @@ const PersonalInfo = () => {
       setNickNameError(InputFieldError.EMPTY_HANDLE);
     } else if (
       step === StepsUI.personalInfo &&
-      nameVal !== '' &&
-      surNameVal !== '' &&
-      nicknameVal !== ''
+      nameVal &&
+      surNameVal &&
+      nicknameVal
     ) {
-      setStep(StepsUI.uploadProfile);
-      setStepCount(Steps.Step2);
-      setHeader(Labels.onboarding.Put_A_face_To_Your_Name);
-      setSubHeader(Labels.onboarding.Step_Two_Subheading);
-
       const params = {
         first_name: nameVal,
         last_name: surNameVal,
@@ -94,8 +97,8 @@ const PersonalInfo = () => {
     } else if (step === StepsUI.uploadProfile) {
       setStep(StepsUI.birthday);
       setStepCount(Steps.Step3);
-      setSubHeader(Labels.onboarding.Step_Three_Subheading);
-      setHeader(Labels.onboarding.Step_Three_Heading);
+      setSubHeader('Labels.onboarding.Step_Three_Subheading');
+      setHeader('Labels.onboarding.Step_Three_Heading');
     } else if (step === StepsUI.birthday) {
       const params = {
         dob: dob,
@@ -114,12 +117,12 @@ const PersonalInfo = () => {
     } else if (step === StepsUI.birthday) {
       setStep(StepsUI.uploadProfile);
       setStepCount(Steps.Step2);
-      setHeader(Labels.onboarding.Put_A_face_To_Your_Name);
-      setSubHeader(Labels.onboarding.Step_Two_Subheading);
+      setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
+      setSubHeader('Labels.onboarding.Step_Two_Subheading');
     } else if (step === StepsUI.uploadProfile) {
       setStep(StepsUI.personalInfo);
       setStepCount(Steps.Step1);
-      setHeader(Labels.onboarding.Tell_Us_About_Yourself);
+      setHeader('Labels.onboarding.Tell_Us_About_Yourself');
       setSubHeader('');
     } else {
       goBack();

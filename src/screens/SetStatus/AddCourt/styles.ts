@@ -7,6 +7,7 @@ import {
   Dimension,
   Thickness,
   Alignment,
+  Position,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -55,5 +56,13 @@ export const styles = StyleSheet.create({
   sectionTitleView: { 
     marginBottom: Spacing.medium1, 
     marginTop: Spacing.large2, 
+  },
+  bottomSpace: {
+    height: Dimension.xxxLarge1,
+    backgroundColor: Color.black,
+    position: Position.absolute,
+    bottom: Percentages.zero,
+    width: Percentages.percent110,
+    paddingHorizontal: Spacing.large3
   }
 });

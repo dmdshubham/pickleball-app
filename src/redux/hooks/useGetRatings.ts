@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { getUserRatingsApi } from '../reducers/ratingsSlice';
+import { getUserRatingsApi, clearUserRatings } from '../reducers/ratingsSlice';
 
 export const useGetUserRatings = () => {
   const dispatch = useDispatch();
@@ -11,5 +11,9 @@ export const useGetUserRatings = () => {
     dispatch(getUserRatingsApi());
   };
 
-  return { userRatings, loading, error, getUserRatings };
+  const clearUserRatingsData = () => {
+    dispatch(clearUserRatings());
+  };
+
+  return { userRatings, loading, error, getUserRatings, clearUserRatingsData };
 };

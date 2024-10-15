@@ -13,14 +13,14 @@ import { PaddleList } from '../../data/DummyDataList';
 import { useState } from 'react';
 
 const PaddlePassport = () => {
-  const [paddleList, setPaddleList] = useState(PaddleList)
+  const [paddleList, setPaddleList] = useState(PaddleList);
   const renderPaddle = ({ item, index }) => (
     <View style={styles.paddleContainer}>
-      {
-        item.isUnlocked ?
-          <PaddleIcon height={PaddleSize} width={PaddleSize} /> :
-          <PaddleLocked style={styles.paddleIcon} />
-      }
+      {item.isUnlocked ? (
+        <PaddleIcon height={PaddleSize} width={PaddleSize} />
+      ) : (
+        <PaddleLocked style={styles.paddleIcon} />
+      )}
       <View style={styles.locationView}>
         <Location_marker />
         <Text
@@ -32,17 +32,16 @@ const PaddlePassport = () => {
         />
       </View>
     </View>
-  )
+  );
   return (
     <CommonSafeAreaView>
-      <Header title={Labels.myAccount.passport} goBack={goBack} />
+      <Header title={'Labels.myAccount.passport'} goBack={goBack} />
       <ScrollView
         nestedScrollEnabled={true}
         style={styles.subContainer}
-        showsVerticalScrollIndicator={false}
-      >
+        showsVerticalScrollIndicator={false}>
         <Text
-          content={Labels.paddlePassport.YourPassport}
+          content={'Labels.paddlePassport.YourPassport'}
           style={globalStyles.primaryText}
         />
         <FlatList
@@ -50,7 +49,7 @@ const PaddlePassport = () => {
           extraData={paddleList}
           renderItem={renderPaddle}
           numColumns={2}
-          keyExtractor={(item) => item.paddleId}
+          keyExtractor={item => item.paddleId}
           contentContainerStyle={styles.listContainer}
           scrollEnabled={false}
           columnWrapperStyle={styles.columnView}

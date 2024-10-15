@@ -129,7 +129,7 @@ const CheckMarkButton = ({
                 fontSize={FontSizes.fontSmall4}
               />
             }
-            placement={Labels.onboarding.TOP}
+            placement={'Labels.onboarding.TOP'}
             contentStyle={styles.tooltipContent}
             arrowStyle={styles.tooltipArrow}
             onClose={handleTooltipClose}>

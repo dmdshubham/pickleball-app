@@ -32,15 +32,20 @@ import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import * as screens from '../../constants/screens';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.News);
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const { status } = useSelector(state => state?.reducer?.userStatus?.status);
+  const { status } = useSelector(
+    state => state?.reducer?.userStatus?.status || '',
+  );
   const { getStatus } = useUserStatus();
   const [userStatus, setUserStatus] = useState('');
+  const { getFavCourt } = useFavCourtLocation();
+  const { getData } = useGetAvailableTime();
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -54,6 +59,8 @@ const HomeFeed = () => {
     if (!isGuestLogin) {
       getUserDetailAPI();
       getStatus();
+      getFavCourt(); // get fav courts
+      getData(); // get availibility
     }
   }, []);
 

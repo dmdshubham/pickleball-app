@@ -57,7 +57,7 @@ const ProfileRatingCard = ({
       {showSelector ?
         <TouchableOpacity
           disabled={isAlreadySelected}
-          onPress={onSelect}
+          onPress={()=> onSelect && onSelect(userId)}
         >
           {getSelectionIcon()}
         </TouchableOpacity> : null

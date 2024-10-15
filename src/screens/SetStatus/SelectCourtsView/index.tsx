@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { FavCourtsList } from '../../../data/DummyDataList';
 import SelectCourtsTimeView from '../SelectCourtsTimeView';
 import { Labels } from '@constants/labels';
 import ModalForCourtAndTimeList from '../ModalForCourtAndTimeList';
@@ -14,8 +13,8 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
   const [showAddCourts, setShowAddCourts] = useState(false);
   const [isToggle, setIsToggle] = useState(true);
 
-  const { data } = useSelector(state => state?.reducer?.getFavCourtLocation);
-  const { courts } = useSelector(state => state?.reducer?.courts);
+  const { locations = [] } = useSelector(state => state?.reducer?.getFavCourtLocation?.data);
+  const { courts = [] } = useSelector(state => state?.reducer?.courts);
 
   const handleToggleButton = () => {
     setIsToggle(!isToggle);
@@ -40,7 +39,7 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
       />
       {showFavouriteCourts ? (
         <ModalForCourtAndTimeList
-          listData={FavCourtsList}
+          listData={locations}
           heading={Labels.setStatus.Fav_Courts}
           handleClose={() => setShowFavouriteCourts(false)}
           handleEdit={handleEditCourt}
@@ -49,6 +48,7 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
       ) : null}
       {showAddCourts && (
         <AddCourt
+          favcourts={locations}
           listData={courts}
           handleClose={() => setShowAddCourts(false)}
         />

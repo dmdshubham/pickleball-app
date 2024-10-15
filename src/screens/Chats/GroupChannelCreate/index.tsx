@@ -23,9 +23,9 @@ const GroupChannelCreateFragment =
     Header: () => null,
   });
 
-const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {
+const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {  
   const profilePic =
-    user?.plainProfileUrl === ''
+    !user?.plainProfileUrl.includes('https')
       ? CHAT_USER_DEFAULT_PIC
       : { uri: user?.plainProfileUrl };
   return (

@@ -12,48 +12,47 @@ import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
 
 const PaddleUnlocked = () => {
-
-  const openPaddlePassport = () => {}
-  const handleContinue = () => {}
+  const openPaddlePassport = () => {};
+  const handleContinue = () => {};
   return (
     <ImageBackground image={BG_SAVED_GAMES}>
-        <View style={styles.modelContainer}>
-          <View style={styles.subContainer}>
-            <Text
-              content={Labels.paddlePassport.NewPaddleUnlocked}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge6}
-              style={styles.title}
-            />
-            <View style={styles.imgTextContainer}>
-              <PaddleIcon />
-            </View>
-            <Text
-              content={Labels.paddlePassport.FindPaddle}
-              style={[globalStyles.subHeading, styles.title]}
-              links={[
-                {
-                  text: Labels.paddlePassport.Passport,
-                  onPress: openPaddlePassport,
-                  style: { color: Color.arcticLime },
-                },
-              ]}
-            />
+      <View style={styles.modelContainer}>
+        <View style={styles.subContainer}>
+          <Text
+            content={'Labels.paddlePassport.NewPaddleUnlocked'}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge6}
+            style={styles.title}
+          />
+          <View style={styles.imgTextContainer}>
+            <PaddleIcon />
           </View>
-          <View style={styles.linkContainer}>
-            <InviteLink 
-              link={GameInviteLink}
-              title={Labels.paddlePassport.ShareWithFriends}
-            />
-          </View>
-          <View style={styles.buttonContainer}>
-            <Button
-              color={Color.chineseBlack}
-              title={Buttons.CONTINUE}
-              role={ButtonRole.primary}
-              onPress={handleContinue}
-            />
-          </View>
+          <Text
+            content={'Labels.paddlePassport.FindPaddle'}
+            style={[globalStyles.subHeading, styles.title]}
+            links={[
+              {
+                text: 'Labels.paddlePassport.Passport',
+                onPress: openPaddlePassport,
+                style: { color: Color.arcticLime },
+              },
+            ]}
+          />
+        </View>
+        <View style={styles.linkContainer}>
+          <InviteLink
+            link={GameInviteLink}
+            title={'Labels.paddlePassport.ShareWithFriends'}
+          />
+        </View>
+        <View style={styles.buttonContainer}>
+          <Button
+            color={Color.chineseBlack}
+            title={Buttons.CONTINUE}
+            role={ButtonRole.primary}
+            onPress={handleContinue}
+          />
+        </View>
       </View>
     </ImageBackground>
   );

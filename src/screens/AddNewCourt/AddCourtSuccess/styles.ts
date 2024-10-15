@@ -99,4 +99,9 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontSmall2,
     lineHeight: Dimension.xxSmall2
   },
+  iconImage: {
+    width: Dimension.xxSmall4,
+    height: Dimension.xxSmall2,
+    marginRight: Spacing.medium1,
+  },
 });

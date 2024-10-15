@@ -22,6 +22,7 @@ import { getContainerStyle, getTextStyle } from './buttonStyles';
 import { IconsLibrary } from '../Icon/iconsLibrary';
 import Icon from '../Icon';
 import globalStyles from '../../styles/globalStyles';
+import { useTranslation } from 'react-i18next';
 
 interface ButtonProps {
   bordered?: boolean;
@@ -74,8 +75,10 @@ const Button: React.FC<ButtonProps> = ({
   sideImageComponent,
   rightImageComponent,
   style,
-  titleStyle
+  titleStyle,
 }) => {
+  const { t } = useTranslation();
+
   const onPressButton = (event: any) => onPress && onPress();
   return (
     <Pressable
@@ -83,12 +86,14 @@ const Button: React.FC<ButtonProps> = ({
       disabled={disabled || loading}
       style={[{ width: width }, role && getContainerStyle(role), style]}>
       {sideImageComponent ? sideImageComponent : null}
-      {iconName ? <Icon iconName={iconName} color={Color.white} role={role} /> : null}
+      {iconName ? (
+        <Icon iconName={iconName} color={Color.white} role={role} />
+      ) : null}
       {image ? (
         <Image source={image} style={globalStyles.marginRight12} />
       ) : null}
       <Text style={[{ color: color }, role && getTextStyle(role), titleStyle]}>
-        {title}
+        {t(title)}
       </Text>
       {rightImageComponent ? rightImageComponent : null}
     </Pressable>

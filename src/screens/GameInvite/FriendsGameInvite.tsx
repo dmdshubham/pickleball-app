@@ -12,10 +12,15 @@ import { GameInviteLink, InviteFriendsList } from '../../data/DummyDataList';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import InviteLink from '@components/InviteLink';
 import { FriendListProps } from '@components/ProfileRatingCard/types';
+import { FriendsGameInviteProps } from './types';
 
-const FriendsGameInvite = ({ }) => {
+const FriendsGameInvite = ({ onFriendSelect } : FriendsGameInviteProps) => {
   const [searchText, setSearchText] = useState('');
   const [inviteFriendsList, setInviteFriendsList] = useState(InviteFriendsList)
+
+  const selectFriend = (friendId : number) => {
+    onFriendSelect(friendId)
+  }
  
   const renderProfiles = ({ item, index } : {item: FriendListProps, index: number}) => {
     return (
@@ -23,7 +28,8 @@ const FriendsGameInvite = ({ }) => {
         userDetails={item.userDetails}
         showSelector={true}
         isSelected={item.isSelected}
-        isAlreadySelected={item.isAlreadySelected} 
+        isAlreadySelected={item.isAlreadySelected}
+        onSelect={selectFriend} 
       />
     )
   }

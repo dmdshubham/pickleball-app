@@ -14,7 +14,7 @@ import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { ListItemProps } from '../Types/types';
 
-const ListItem = ({ item }: ListItemProps) => (
+const ListItem = ({ item, onRegiterPress }: ListItemProps) => (
   <View style={styles.listMainView}>
     <View style={styles.listImgView} />
     <View style={styles.listTextView}>
@@ -39,7 +39,7 @@ const ListItem = ({ item }: ListItemProps) => (
         />
       </View>
       <Button
-        onPress={() => {}}
+        onPress={()=>onRegiterPress(item)}
         color={Color.chineseBlack}
         title={Buttons.REGISTER_NOW}
         role={ButtonRole.primarySmallHeight}
