@@ -109,11 +109,7 @@ const CheckMarkButton = ({
                 : otherArray.includes(buttonName)) && styles.buttonSelected,
       ]}
       onPress={handlePress}>
-      <View
-        style={[
-          styles.textWithIcon,
-          !showInfo ? { justifyContent: Alignment.center } : null,
-        ]}>
+      <View style={[styles.textWithIcon]}>
         <Text
           content={buttonName}
           fontFamily={Fonts.workSansMedium}
