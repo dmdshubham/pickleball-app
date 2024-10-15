@@ -2,8 +2,10 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   Color,
+  Dimension,
   FlexDirection,
   Percentages,
+  Position,
   Spacing,
 } from '@constants/common';
 
@@ -47,6 +49,13 @@ export const styles = StyleSheet.create({
   },
   padding24: {
     padding: Spacing.large3,
-    marginBottom: Spacing.xxLarge3,
+    marginBottom: Spacing.spacing120,
+  },
+  saveStyle: {
+    position: Position.absolute,
+    bottom: Dimension.xxSmall3,
+    width: Percentages.percent90,
+    alignSelf: Alignment.center,
+    backgroundColor: Color.black,
   },
 });
