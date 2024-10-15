@@ -48,7 +48,8 @@ const FinalSuccess = () => {
           content={Labels.onboarding.Now_You_Can}
           style={globalStyles.subHeading}
         />
-        <View style={styles.btnLogin}>
+        {/* TIME BEING DISABLING THIS UI BUTTONS */}
+        {/* <View style={styles.btnLogin}>
           <Button
             onPress={handleNewGroup}
             sideImageComponent={<PlusWhite />}
@@ -67,7 +68,8 @@ const FinalSuccess = () => {
             role={ButtonRole.primary}
           />
           <TextWrapper style={styles.spacingBtns} />
-        </View>
+        </View> */}
+        <TextWrapper style={styles.spacingBtns} />
         <Button
           onPress={handleExploreApp}
           rightImageComponent={<ArrowRight />}
