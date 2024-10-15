@@ -13,8 +13,8 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
   const [showAddCourts, setShowAddCourts] = useState(false);
   const [isToggle, setIsToggle] = useState(true);
 
-  const { locations } = useSelector(state => state?.reducer?.getFavCourtLocation?.data);
-  const { courts } = useSelector(state => state?.reducer?.courts);
+  const { locations = [] } = useSelector(state => state?.reducer?.getFavCourtLocation?.data);
+  const { courts = [] } = useSelector(state => state?.reducer?.courts);
 
   const handleToggleButton = () => {
     setIsToggle(!isToggle);
