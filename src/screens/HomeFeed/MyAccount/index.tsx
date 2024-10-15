@@ -21,31 +21,24 @@ import { WebPageComponentProps } from '@types/common';
 import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import { useTranslation } from 'react-i18next';
 
 const MyAccount = () => {
-  const {
-    myAccount,
-    yourProfile,
-    account,
-    logout,
-    subscription,
-    privacyPolicy,
-    termAndConditions,
-    helpSupport,
-    deleteYourAccount,
-    logoutMessage,
-    paddlePassport,
-    connectDupr,
-  } = Labels.myAccount;
+
+  const { t } = useTranslation();
+
   const menuList = [
-    { image: <User />, label: yourProfile },
-    { image: <Settings />, label: account },
-    { image: <Frame />, label: subscription },
-    { image: <PassportIcon />, label: paddlePassport },
-    { image: <DuprButton />, label: connectDupr },
-    { image: <PrivacyPolicy />, label: privacyPolicy },
-    { image: <TermAndCondition />, label: termAndConditions },
-    { image: <HelpAndSupport />, label: helpSupport },
+    { image: <User />, label: 'Labels.myAccount.yourProfile' },
+    { image: <Settings />, label: 'Labels.myAccount.account' },
+    { image: <Frame />, label: 'Labels.myAccount.subscription' },
+    { image: <PassportIcon />, label: 'Labels.myAccount.paddlePassport' },
+    { image: <DuprButton />, label: 'Labels.myAccount.connectDupr' },
+    { image: <PrivacyPolicy />, label: 'Labels.myAccount.privacyPolicy' },
+    {
+      image: <TermAndCondition />,
+      label: 'Labels.myAccount.termAndConditions',
+    },
+    { image: <HelpAndSupport />, label: 'Labels.myAccount.helpSupport' },
   ];
 
   const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
@@ -60,34 +53,34 @@ const MyAccount = () => {
 
   const handleItemClick = async (label: string) => {
     switch (label) {
-      case yourProfile:
+      case 'Labels.myAccount.yourProfile':
         navigate(screens.YOUR_PROFILE);
         break;
-      case account:
+      case 'Labels.myAccount.account':
         navigate(screens.ACCOUNT_SETTINGS);
         break;
-      case subscription:
+      case 'Labels.myAccount.subscription':
         navigate(screens.SUBSCRIPTION);
         break;
-      case termAndConditions:
+      case 'Labels.myAccount.termAndConditions':
         navigateToWebPage({
           url: Links.Term_Condition_Url,
-          title: Labels.myAccount.termAndConditions,
+          title: 'Labels.myAccount.termAndConditions',
         });
         break;
-      case privacyPolicy:
+      case 'Labels.myAccount.privacyPolicy':
         navigateToWebPage({
           url: Links.Privacy_Policy_Url,
-          title: Labels.myAccount.privacyPolicy,
+          title: 'Labels.myAccount.privacyPolicy',
         });
         break;
-      case helpSupport:
+      case 'Labels.myAccount.helpSupport':
         navigate(screens.HELP_SUPPORT);
         break;
-      case paddlePassport:
+      case 'Labels.myAccount.paddlePassport':
         navigate(screens.PADDLE_PASSPORT);
         break;
-      case connectDupr:
+      case 'Labels.myAccount.connectDupr':
         userRatings?.userRatings?.uuid
           ? navigate(screens.FINAL_RATINGS, { from: screens.MY_ACCOUNT })
           : navigate(screens.DUPR_CONNECTION, {
@@ -103,8 +96,8 @@ const MyAccount = () => {
 
   const logOutConfirmation = () => {
     alertBox({
-      title: logout,
-      message: logoutMessage,
+      title: t('Labels.myAccount.logout'),
+      message: t('Labels.myAccount.logoutMessage'),
       cancel: true,
       onOkClick: () => logoutUser(),
     });
@@ -121,7 +114,7 @@ const MyAccount = () => {
           <CrossIcon />
         </TouchableOpacity>
         <Text
-          content={myAccount}
+          content={'Labels.myAccount.myAccount'}
           style={[globalStyles.primaryText, styles.marginBottom56]}
         />
         <FlatList
@@ -132,7 +125,7 @@ const MyAccount = () => {
         <Button
           onPress={logOutConfirmation}
           width={Percentages.percent95}
-          title={logout}
+          title={'Labels.myAccount.logout'}
           role={ButtonRole.transparentContainerYellow}
           color={Color.white}
         />
@@ -142,7 +135,10 @@ const MyAccount = () => {
             globalStyles.marginBottom40,
             styles.deleteAccountView,
           ]}>
-          <Text content={deleteYourAccount} style={styles.deleteAccountTxt} />
+          <Text
+            content={'Labels.myAccount.deleteYourAccount'}
+            style={styles.deleteAccountTxt}
+          />
         </TouchableOpacity>
       </View>
     </SafeAreaView>

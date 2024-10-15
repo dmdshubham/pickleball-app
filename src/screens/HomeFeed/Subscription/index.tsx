@@ -19,16 +19,16 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 const Subscription = () => {
   return (
     <CommonSafeAreaView>
-      <Header title={Labels.myAccount.subscription} goBack={goBack} />
+      <Header title={'Labels.myAccount.subscription'} goBack={goBack} />
       <ScrollView nestedScrollEnabled={true} style={styles.subContainer}>
         <Text
-          content={Labels.myAccount.subscriptionScreen.YourSubscription}
+          content={'Labels.myAccount.subscriptionScreen.YourSubscription'}
           style={globalStyles.primaryText}
         />
 
         <ToggleButton subscriptionToggleBtnData={SubscriptionToggleBtnData} />
         <Text
-          content={Labels.myAccount.subscriptionScreen.subscriptions}
+          content={'Labels.myAccount.subscriptionScreen.subscriptions'}
           style={[globalStyles.primaryText, globalStyles.marginBottom24]}
         />
         <FlatList
@@ -38,7 +38,7 @@ const Subscription = () => {
           scrollEnabled={false}
         />
         <Text
-          content={Labels.myAccount.subscriptionScreen.allPlansInclude}
+          content={'Labels.myAccount.subscriptionScreen.allPlansInclude'}
           style={[globalStyles.header2, globalStyles.marginBottom8]}
         />
         <FlatList

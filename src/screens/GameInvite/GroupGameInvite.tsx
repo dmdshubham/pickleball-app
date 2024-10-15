@@ -3,20 +3,17 @@ import { FlatList, View } from 'react-native';
 import { styles } from './styles';
 import { InviteGroupList, ProfileImages } from '../../data/DummyDataList';
 import GroupSelector from './components/GroupSelector';
-import { GroupProps } from './types';
+import { GroupGameInviteProps, GroupProps } from './types';
 
-const GroupGameInvite = ({ }) => {
+const GroupGameInvite = ({ onGroupSelect } : GroupGameInviteProps) => {
   const [inviteGroupList, setInviteGroupList] = useState(InviteGroupList)
  
-  const selectGroup = () => {
-    // Manage selected groupIds
-  }
   const renderGroups = ({ item, index } : {item: GroupProps, index: number}) => {
     return (
       <GroupSelector 
         groupProfileImages={ProfileImages}
         groupName={item.groupName}
-        onSelect={selectGroup}
+        onSelect={()=>onGroupSelect(item)}
     />
     )
   }

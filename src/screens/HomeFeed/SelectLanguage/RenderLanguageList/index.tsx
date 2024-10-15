@@ -8,7 +8,7 @@ import { RenderLanguageListProps } from '../types';
 const RenderLanguageList = ({ item, selectItem }: RenderLanguageListProps) => {
   return (
     <TouchableOpacity
-      onPress={() => selectItem(item.language)}
+      onPress={() => selectItem(item.code)}
       style={styles.container}>
       <View>
         <Text content={item.language} style={styles.languageTxt} />

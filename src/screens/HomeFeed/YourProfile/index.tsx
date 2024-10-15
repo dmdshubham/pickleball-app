@@ -37,7 +37,7 @@ const YourProfile = () => {
   const [nicknameError, setNicknameError] = useState('');
   const [studentEmailError, setStudentEmailError] = useState('');
   const [isChecked, setIsChecked] = useState(true);
-  const [tabName, setTab] = useState(Labels.myAccount.personalInfo);
+  const [tabName, setTab] = useState('Labels.myAccount.personalInfo');
 
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
@@ -45,7 +45,6 @@ const YourProfile = () => {
 
   const [age, setAge] = useState(null);
   const [dob, setDOB] = useState(null);
-  const { yourProfile, tellUsAboutYourSelf, bio } = Labels.myAccount;
   const handleEdit = () => {
     setModalVisible(true);
   };
@@ -138,8 +137,8 @@ const YourProfile = () => {
     setIsChecked,
     nicknameError,
     aboutYourSelf,
-    tellUsAboutYourSelf,
-    bio,
+    tellUsAboutYourSelf: 'Labels.myAccount.tellUsAboutYourSelf',
+    bio: 'Labels.myAccount.bio',
     studentEmailError,
     nicknameVal,
   };
@@ -147,7 +146,7 @@ const YourProfile = () => {
     <CommonSafeAreaView>
       <KeyboardAvoidView>
         <ScrollView>
-          <Header title={yourProfile} goBack={goBack} />
+          <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
           <View style={styles.container}>
             <AddProfilePic
               modalVisible={modalVisible}
@@ -164,13 +163,13 @@ const YourProfile = () => {
               selectedTitle={tabName}
               tabSelectedItem={tabItemPress} // it will be changes in next PR of Player Profile section
               tabHeaders={[
-                Labels.myAccount.personalInfo,
-                Labels.myAccount.playerProfile,
+                'Labels.myAccount.personalInfo',
+                'Labels.myAccount.playerProfile',
               ]}
             />
             <View style={styles.marginTop24} />
 
-            {tabName === Labels.myAccount.personalInfo ? (
+            {tabName === 'Labels.myAccount.personalInfo' ? (
               <PersonalDetails personalDetailsParams={personalDetailsParams} />
             ) : (
               <PlayerProfile

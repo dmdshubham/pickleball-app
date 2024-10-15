@@ -27,21 +27,21 @@ const AddInfo = (props: AddInfoProps) => {
         <Input
           value={nameVal}
           onChangeText={value => setName(value)}
-          placeholder={Placeholders.ENTER_FIRST_NAME}
-          label={Labels.onboarding.Name}
+          placeholder={'Placeholders.ENTER_FIRST_NAME'}
+          label={'Labels.onboarding.Name'}
         />
         <Input
           value={surNameVal}
           onChangeText={value => setSurname(value)}
-          placeholder={Placeholders.ENTER_LAST_NAME}
-          label={Labels.onboarding.Surname}
+          placeholder={'Placeholders.ENTER_LAST_NAME'}
+          label={'Labels.onboarding.Surname'}
         />
         <Input
           value={nicknameVal}
-          subLabel={Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle}
+          subLabel={'Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle'}
           onChangeText={value => setNickname(value)}
-          placeholder={Placeholders.ENTER_HANDLE}
-          label={Labels.onboarding.Nick_Name}
+          placeholder={'Placeholders.ENTER_HANDLE'}
+          label={'Labels.onboarding.Nick_Name'}
           error={nickNameError}
           hasLink={true}
         />

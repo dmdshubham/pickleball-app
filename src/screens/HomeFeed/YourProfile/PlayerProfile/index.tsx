@@ -25,7 +25,7 @@ const PlayerProfile = ({
   return (
     <View style={styles.paddingBottom150}>
       <Text
-        content={Labels.myAccount.homeAddress}
+        content={'Labels.myAccount.homeAddress'}
         style={[
           globalStyles.header2,
           globalStyles.marginTop16,
@@ -35,7 +35,7 @@ const PlayerProfile = ({
       <SearchBar
         searchText={''}
         handleSearch={handleSearch}
-        placeHolder={Placeholders.SEARCH}
+        placeHolder={'Placeholders.SEARCH'}
       />
       <View style={styles.mapContainer}>
         {location && (
@@ -49,7 +49,7 @@ const PlayerProfile = ({
         )}
       </View>
       <Text
-        content={Labels.myAccount.distanceWilling}
+        content={'Labels.myAccount.distanceWilling'}
         style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <DropdownList
@@ -58,7 +58,7 @@ const PlayerProfile = ({
         fromEditProfile={true}
       />
       <Text
-        content={Labels.myAccount.playerType}
+        content={'Labels.myAccount.playerType'}
         style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <DropdownList
@@ -67,7 +67,7 @@ const PlayerProfile = ({
         fromEditProfile={true}
       />
       <Text
-        content={Labels.myAccount.playPreference}
+        content={'Labels.myAccount.playPreference'}
         style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <DropdownList
@@ -76,7 +76,7 @@ const PlayerProfile = ({
         fromEditProfile={true}
       />
       <Text
-        content={Labels.myAccount.skillLevel}
+        content={'Labels.myAccount.skillLevel'}
         style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <DropdownList
