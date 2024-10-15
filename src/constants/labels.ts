@@ -367,6 +367,7 @@ export const Labels = {
     Days_Times: 'Days & Times',
     All_Fav_Courts: 'All favourite courts',
     All_Available_Times: 'All my available times',
+    pleaseSelect: 'Please select courts and availability.',
   },
   savedGames: {
     winnerNote: 'Congrats, you won your game!',

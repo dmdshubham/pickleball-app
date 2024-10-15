@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Text from '@components/Text';
-import { Fonts, FontSizes } from '@constants/common';
+import { ButtonRole, Fonts, FontSizes } from '@constants/common';
 import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
@@ -51,6 +51,10 @@ const SetStatus = () => {
     setTab(itemName);
   };
 
+  const isSaveDisable = () => {
+    return tabName === Labels.setStatus.Want_To_Play && (selectedCourts.length === 0 || selectedTimes.length === 0)
+  }
+
   const handleSave = () => {
     const commonActions = (statusPayload: object, navigateTo: string) => {
       updateStatus(statusPayload);
@@ -58,7 +62,7 @@ const SetStatus = () => {
         getStatus();
         navigate(navigateTo, { selectedCourts, selectedTimes });
       }, 1000);
-    };
+  };
 
     switch (tabName) {
     case Labels.setStatus.Want_To_Play:
@@ -143,6 +147,7 @@ const SetStatus = () => {
           </View>
           {renderContent(tabName)}
           <OnboardingFooter
+            isNextDisable={isSaveDisable()}
             backTitle={Buttons.CANCEL}
             nextTitle={
               tabName === Labels.setStatus.playing
@@ -151,6 +156,7 @@ const SetStatus = () => {
             }
             onBackPress={() => goBack()}
             onNextPress={() => handleSave()}
+            role={isSaveDisable() ? ButtonRole.default : ButtonRole.primary}
           />
         </View>
       )}
