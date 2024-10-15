@@ -3,9 +3,14 @@ import { View } from 'react-native';
 import Button from '../../components/Button';
 import globalStyles from '../../styles/globalStyles';
 import Text from '../../components/Text';
-import { ButtonRole, Color, Percentages } from '../../constants/common';
+import {
+  ButtonRole,
+  Color,
+  Opacity,
+  Percentages,
+} from '../../constants/common';
 import { Buttons, Labels } from '../../constants/labels';
-import { BG_SUCCESS_IMAGE } from '../../assets/images';
+import { BG_SUCCESS_IMAGE, INVITE_SUCCESS } from '../../assets/images';
 import { styles } from './styles';
 import { navigate, pop, popToTop } from '@utils/navUtils';
 import ImageBackground from '@components/ImageBackground';
@@ -15,39 +20,37 @@ import * as screens from '../../constants/screens';
 
 const GameInviteSuccess = () => {
   const route = useRoute();
-  const { inviteType = Labels.gameInvite.Friends, inviteMemberList = [] } = route?.params;
+  const { inviteType = Labels.gameInvite.Friends, inviteMemberList = [] } =
+    route?.params;
 
   const inviteMember = () => {
     // navigate(screens.GAME_INVITE)
-    popToTop() // TODO: Need to fix the flow.
+    popToTop(); // TODO: Need to fix the flow.
   };
 
   const handleViewGame = () => {
-    pop(2)
+    pop(2);
   };
 
   const getButtonTitle = () => {
     // if(inviteType === Labels.gameInvite.Friends)
     //   return Buttons.INVITE_GROUPS
     // return Buttons.INVITE_FRIENDS
-    return Buttons.HOME // TODO: Need to fix the flow.
-  }
+    return Buttons.HOME; // TODO: Need to fix the flow.
+  };
 
   const renderNames = (name: string) => (
-    <View 
-      style={styles.inviteName}
-      key={name}
-    >
+    <View style={styles.inviteName} key={name}>
       <CheckYello />
-      <Text
-        content={name}
-        style={[globalStyles.subHeading, styles.name]}
-      />
+      <Text content={name} style={[globalStyles.subHeading, styles.name]} />
     </View>
-  )
+  );
 
   return (
-    <ImageBackground image={BG_SUCCESS_IMAGE} shadow={'0.5'}>
+    <ImageBackground
+      image={INVITE_SUCCESS}
+      startShadow={Opacity.opacity1}
+      shadow={Opacity.opacity10}>
       <View style={styles.modalView}>
         <Text
           content={Labels.gameInvite.InviteSent}
