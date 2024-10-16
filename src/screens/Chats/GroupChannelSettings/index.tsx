@@ -146,6 +146,7 @@ const GroupChannelSettings = () => {
       <GroupChannelSettingsFragment2
         channel={channel}
         onPressHeaderLeft={() => navigation.goBack()}
+        // TODO: After connection with API
         // onPressMenuLeaveChannel={navigateToGroupChannelListScreen}
         // onPressMenuMembers={navigateToGroupChannelMembersScreen}
         // onPressMenuModeration={navigateToGroupChannelModerationScreen}
