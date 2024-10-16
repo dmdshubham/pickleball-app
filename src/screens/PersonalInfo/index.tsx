@@ -20,7 +20,6 @@ import AddBirthday from './AddBirthday';
 import globalStyles from '@styles/globalStyles';
 import { useGetUserDetails } from './hooks/useGetUserDetails';
 import { useUpdateUserDetails } from './hooks/useUpdateUserDetails';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { BOTTOM_TAB } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -52,8 +51,10 @@ const PersonalInfo = () => {
   const [nickNameError, setNickNameError] = useState('');
 
   useEffect(() => {
-    getUserDetailAPI();
-    clearUserStateData();
+    if (step === StepsUI.personalInfo) {
+      getUserDetailAPI();
+      clearUserStateData();
+    }
   }, [data]);
 
   useEffect(() => {
@@ -79,19 +80,28 @@ const PersonalInfo = () => {
   const handleNext = () => {
     if (nicknameVal === null || nicknameVal === '') {
       setNickNameError(InputFieldError.EMPTY_HANDLE);
-    } else if (
-      step === StepsUI.personalInfo &&
-      nameVal &&
-      surNameVal &&
-      nicknameVal
-    ) {
-      const params = {
-        first_name: nameVal,
-        last_name: surNameVal,
-        handle: nicknameVal,
-        profile_step: Steps.Step1,
-      };
-      updateUserDetailAPI(params);
+    } else if (step === StepsUI.personalInfo) {
+      if (
+        nameVal &&
+        surNameVal &&
+        nicknameVal &&
+        nameVal !== userData?.first_name &&
+        surNameVal !== userData?.last_name &&
+        nicknameVal !== userData?.handle
+      ) {
+        const params = {
+          first_name: nameVal,
+          last_name: surNameVal,
+          handle: nicknameVal,
+          profile_step: Steps.Step1,
+        };
+        updateUserDetailAPI(params);
+      } else {
+        setStep(StepsUI.uploadProfile);
+        setStepCount(Steps.Step2);
+        setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
+        setSubHeader('Labels.onboarding.Step_Two_Subheading');
+      }
     } else if (step === StepsUI.uploadProfile && profilePic === '') {
       setModalVisible(true);
     } else if (step === StepsUI.uploadProfile) {
@@ -130,10 +140,8 @@ const PersonalInfo = () => {
   };
 
   const onChangeHandle = (val: string) => {
-    {
-      setNickNameError('');
-      setNickname(val);
-    }
+    setNickNameError('');
+    setNickname(val);
   };
 
   const RenderProfileInfoSteps = () => {
@@ -197,7 +205,6 @@ const PersonalInfo = () => {
             subHeading={subHeader}
             styles={[globalStyles.width80, styles.marginVert]}
           />
-          <ActivityIndicatorComponent visible={loading} />
 
           {RenderProfileInfoSteps()}
         </View>
