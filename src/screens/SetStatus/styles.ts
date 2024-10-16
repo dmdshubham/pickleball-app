@@ -9,6 +9,7 @@ import {
   Alignment,
   windowWidth,
   Position,
+  Percentages,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -37,4 +38,11 @@ export const styles = StyleSheet.create({
     width: windowWidth,
   },
   tabStyle: { height: Spacing.xxxLarge5 },
+  bottomSpace: {
+    height: Dimension.xxxLarge1,
+    backgroundColor: Color.black,
+    position: Position.absolute,
+    bottom: Dimension.xxxxSmall1,
+    width: Percentages.percent110,
+  },
 });

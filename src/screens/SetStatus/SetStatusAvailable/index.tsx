@@ -10,7 +10,9 @@ import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
 const SetStatusAvailable = ({onSelectCourts, onTimeSelect}: SetStatusCallbackProps) => {
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView 
+      style={styles.container} 
+      contentContainerStyle={styles.bottom80}>
       <Text
         content={Labels.setStatus.Let_Others_Know}
         fontFamily={Fonts.workSansMedium}

@@ -11,4 +11,7 @@ export const styles = StyleSheet.create({
     marginTop: Dimension.xxSmall3,
     marginBottom: Spacing.large2,
   },
+  bottom80: {
+    paddingBottom: Spacing.xxxxLarge3
+  }
 });
