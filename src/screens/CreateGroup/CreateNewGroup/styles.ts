@@ -52,4 +52,7 @@ export const styles = StyleSheet.create({
   ratingButtonBg: {
     backgroundColor: Color.chineseBlack,
   },
+  profilePicWrapper:{
+    marginVertical: Spacing.large4
+  }
 });

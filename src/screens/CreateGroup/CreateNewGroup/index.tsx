@@ -88,7 +88,7 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
           style={styles.setLoc}
         />
 
-        <View style={{ marginVertical: Spacing.large4 }}>
+        <View style={styles.profilePicWrapper}>
           {profilePic ? (
             <Image
               style={[styles.imageStyle]}
