@@ -1,9 +1,9 @@
-import { FlatList } from 'react-native';
+import { FlatList, ViewStyle } from 'react-native';
 import { useState } from 'react';
 import { SkillLevelRange } from '@constants/common';
 import RenderRange from '../RenderRange';
 
-const SkillRatingsList = () => {
+const SkillRatingsList = ({ style }: { style: ViewStyle }) => {
   const [ratingRangeData, setRatingRangeData] = useState([...SkillLevelRange]);
 
   const onSelect = (label: string) => {
@@ -18,13 +18,14 @@ const SkillRatingsList = () => {
   };
 
   const renderItem = ({ item }) => (
-    RenderRange(
-      item.label,
-      item.range,
-      item.note,
-      onSelect,
-      item.isSelect,
-    )
+    <RenderRange
+      label={item.label}
+      range={item.range}
+      note={item.note}
+      onSelect={onSelect}
+      isSelect={item.isSelect}
+      style={style}
+    />
   );
 
   return (

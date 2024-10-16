@@ -545,6 +545,9 @@ export const Labels = {
     GroupDescription: "Group Description",
     GroupDescriptionPlaceholder: "E.g. Come play a casual game with us.",
     GroupFormats: "Formats (Optional)",
+    ChooseFavGroup:'Choose the group’s favourite courts',
+    SelectCourt:'Select the courts you play at the most.',
+    ChooseYouFavCourt:'Choose your favourite courts'
   }
 };
 
