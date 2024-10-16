@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet } from 'react-native';
+import { View, StyleSheet, ViewStyle } from 'react-native';
 import Button from '../Button';
 import TextWrapper from '../TextWrapper';
 import {
@@ -23,6 +23,7 @@ interface OnboardingFooterProps {
   role?: ButtonRole;
   coverFullWidth?: boolean;
   isNextDisable?: boolean;
+  style?:ViewStyle
 }
 
 const OnboardingFooter = ({
@@ -34,13 +35,15 @@ const OnboardingFooter = ({
   nextTitle = Buttons.NEXT,
   role,
   coverFullWidth,
-  isNextDisable = false
+  isNextDisable = false,
+  style
 }: OnboardingFooterProps) => {
   return (
     <View
       style={[
         styles.btnLogin,
         coverFullWidth ? styles.coverFullWidthStyle : null,
+        style
       ]}>
       <Button
         width={backButtonWidth ? backButtonWidth : Percentages.percent45}

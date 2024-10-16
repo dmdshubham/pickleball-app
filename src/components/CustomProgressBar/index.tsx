@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Animated } from 'react-native';
+import { View, Animated, ViewStyle } from 'react-native';
 import { styles } from './styles';
 import { ProgressModes } from '../../enums/ENUM';
 import { Color } from '@constants/common';
@@ -10,6 +10,7 @@ interface CustomProgressBar {
   mode?: string;
   progress?: number;
   color?: string;
+  style?:ViewStyle
 }
 
 const MAX = 100;
@@ -21,6 +22,7 @@ const CustomProgressBar = ({
   mode = ProgressModes.STEPPER,
   progress = MIN,
   color = Color.arcticLime, // Use a simple default color for now
+  style
 }: CustomProgressBar) => {
   // Calculate progress value
   const progressValue =
@@ -41,7 +43,7 @@ const CustomProgressBar = ({
   }, [progressValue]);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, style]}>
       <Animated.View
         style={[
           styles.progressBar,

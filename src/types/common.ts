@@ -1,4 +1,4 @@
-import { ViewProps } from 'react-native';
+import { ViewProps, ViewStyle } from 'react-native';
 
 interface CourtAvailability {
   ID: number;
@@ -66,6 +66,7 @@ export interface CustomMapProps {
   marker?: object;
   favCourtIds?: Array<string>;
   isFullScreenMap: boolean;
+  style?:ViewStyle
 }
 
 export interface DropDownListProps {

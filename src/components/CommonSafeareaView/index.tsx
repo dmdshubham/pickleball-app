@@ -1,11 +1,15 @@
+import React, { ReactNode } from 'react';
+import { SafeAreaView, ViewStyle } from 'react-native';
 import globalStyles from '@styles/globalStyles';
-import React from 'react';
-import { SafeAreaView } from 'react-native';
+interface CommonSafeAreaViewProps {
+  children: ReactNode;
+  style?: ViewStyle;
+}
 
-const CommonSafeAreaView = ({ children }) => {
+const CommonSafeAreaView = ({ children, style }: CommonSafeAreaViewProps) => {
   return (
     <>
-      <SafeAreaView style={globalStyles.safeareaViewStyle}>
+      <SafeAreaView style={[globalStyles.safeareaViewStyle, style]}>
         {children}
       </SafeAreaView>
     </>
