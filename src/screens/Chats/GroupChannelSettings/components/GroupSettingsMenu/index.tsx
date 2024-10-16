@@ -59,6 +59,7 @@ const GroupSettingsMenu = ({
       </View>
       <FlatList
         data={groupSettingsMenu}
+        extraData={groupSettingsMenu}
         scrollEnabled={false}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderItem}
