@@ -76,6 +76,14 @@ const CreateNewGroup = ({}) => {
     });
   };
 
+  const isSaveDisable = () => {
+    if (groupName && groupDescription && profilePic) {
+      return false;
+    } else {
+      return true;
+    }
+  };
+
   return (
     <View style={styles.container}>
       <CommonSafeAreaView>
@@ -152,6 +160,7 @@ const CreateNewGroup = ({}) => {
             role={checkNextButton()}
             onBackPress={() => goBack()}
             onNextPress={() => onClickNext()}
+            isNextDisable={isSaveDisable()}
           />
         </View>
       </CommonSafeAreaView>
