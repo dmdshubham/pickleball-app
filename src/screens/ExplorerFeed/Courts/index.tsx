@@ -45,14 +45,18 @@ const Courts = ({ searchText }: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const handleClose = () => setIsVisibleGamesNear(false);
-  const isGuestLogin = isGuestUser();
-  const { favCourtData, getFavCourt } = useFavCourtLocation();
   const [favCourtIds, setFavCourtIds] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const dispatch = useDispatch();
+  
+  const isGuestLogin = isGuestUser();
+  const { favCourtData, getFavCourt } = useFavCourtLocation();
+  const { courtsData, loading } = useFetchCourts(MapRadius);
+  const { userData } = useSelector((state: RootState) => state.reducer?.getUserDetails);
+  
+  useFetchLocation({ setLocation });
 
   useEffect(() => {
     if (!isGuestLogin) {
@@ -60,11 +64,19 @@ const Courts = ({ searchText }: CourtsProps) => {
     }
   }, []);
 
-  const { courtsData, loading, error } = useFetchCourts(MapRadius);
-  const { userData } = useSelector(
-    (state: RootState) => state.reducer?.getUserDetails,
-  );
-  useFetchLocation({ setLocation });
+  useEffect(() => {
+    if (courtsData && courtsData.length > 0) {
+      setFilteredData(courtsData);
+      dispatch(setCourts(courtsData));
+    }
+  }, [courtsData, dispatch]);
+
+  useEffect(() => {
+    const courtsFilteredData = courtsData.filter(court =>
+      court?.court_name?.toLowerCase().includes(searchText.toLowerCase())
+    );
+    setFilteredData(courtsFilteredData);
+  }, [searchText, courtsData]);
 
   const handleToggleFavourite = (id: string) => {
     if (favCourtIds.includes(id)) {
@@ -78,27 +90,11 @@ const Courts = ({ searchText }: CourtsProps) => {
     setIsListView(prevState => !prevState);
   }, []);
 
-  useEffect(() => {
-    if (courtsData && courtsData.length > 0) {
-      setFilteredData(courtsData);
-      dispatch(setCourts(courtsData));
-    }
-  }, [courtsData, dispatch]);
-
-  useEffect(() => {
-    const courtsFilteredData = courtsData.filter(court =>
-      court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
-    );
-    setFilteredData(courtsFilteredData);
-  }, [searchText, courtsData]);
-
   const addCourtPress = () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      navigate(ADD_COURT_NAVIGATOR, {
-        screen: ADD_NEW_COURT,
-      });
+      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
     }
   };
 
@@ -106,18 +102,19 @@ const Courts = ({ searchText }: CourtsProps) => {
     setShowSignUpModal(false);
     replace(LOGIN_WELCOME);
     dispatch(unAuthUser());
-  }, []);
+  }, [dispatch]);
 
   const onRefresh = async () => {
     setIsRefreshing(true);
-    //await getFavCourt(); //TODO: will check this API not working on pull to refresh
+    // await getFavCourt(); //TODO: will check this API not working on pull to refresh
     setIsRefreshing(false);
   };
 
   return (
     <View style={styles.container}>
-      <ActivityIndicatorComponent visible={loading} />
-      {!loading && (
+      {loading ? (
+        <ActivityIndicatorComponent visible={loading} />
+      ) : (
         <>
           <View style={styles.hrFlex}>
             <Text
@@ -131,8 +128,8 @@ const Courts = ({ searchText }: CourtsProps) => {
             </TouchableOpacity>
           </View>
           <View style={styles.subContainer}>
-            {filteredData.length === 0 && (
-              <NoCourtData addCourtPress={() => addCourtPress()} />
+            {!loading || filteredData.length === 0 && (
+              <NoCourtData addCourtPress={addCourtPress} />
             )}
             <ScrollView
               refreshControl={
@@ -142,7 +139,8 @@ const Courts = ({ searchText }: CourtsProps) => {
                   tintColor={Color.white}
                   colors={[Color.white]}
                 />
-              }>
+              }
+            >
               {isListView ? (
                 <View style={styles.listView}>
                   <CourtsList
@@ -173,7 +171,9 @@ const Courts = ({ searchText }: CourtsProps) => {
             />
           ) : null}
           {isVisibleGamesNear ? (
-            <Filters filterData={filterCourtsData} handleClose={handleClose} />
+            <Filters 
+              filterData={filterCourtsData} 
+              handleClose={() => setIsVisibleGamesNear(false)}/>
           ) : null}
           {showSignUpModal ? (
             <SignUpModal
