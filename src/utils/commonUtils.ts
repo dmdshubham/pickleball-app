@@ -264,14 +264,19 @@ export const pushCalendarEventsToDates = (
   dateArray: Moment[],
   eventData: CalendarDateEvents,
 ) => {
-  return dateArray.map((dateTime: any) => {
-    const formattedDate = moment(dateTime).format('YYYY-MM-DD');
-    const events = eventData[formattedDate] || [];
-    return {
-      date: dateTime,
-      events: events,
-    };
-  });
+  const maxDate = moment().add(30, 'days');
+  return dateArray
+    .filter((dateTime: Moment) => {
+      return dateTime.isSameOrBefore(maxDate, 'day');
+    })
+    .map((dateTime: any) => {
+      const formattedDate = moment(dateTime).format('YYYY-MM-DD');
+      const events = eventData[formattedDate] || [];
+      return {
+        date: dateTime,
+        events: events,
+      };
+    });
 };
 
 export const horizontalScale = (size: number) =>
