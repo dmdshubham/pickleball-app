@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
     height: Dimension.xxxLarge1,
     backgroundColor: Color.black,
     position: Position.absolute,
-    bottom: Percentages.zero,
+    bottom: Dimension.xxxxSmall1,
     width: Percentages.percent110,
   },
 });
