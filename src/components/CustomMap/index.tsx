@@ -70,6 +70,12 @@ const CustomMap = ({
     setSheetVisible(true);
   };
 
+  const checkIfFav = (court): boolean => {
+    return favCourtIds?.locations ? favCourtIds?.locations?.some(
+      (location: { location_id: number }) => location.location_id === court?.location_id
+    ) : favCourtIds?.includes(court?.location_id);
+  };
+
   return (
     <View
       style={[
@@ -121,7 +127,7 @@ const CustomMap = ({
                 longitude: court?.longitude,
               }}
               onPress={() => handleMarkerPress(court)}>
-              {favCourtIds?.includes(court.location_id) ? <FavouriteCourtMarker /> : <PickleballCourt />}
+              {checkIfFav(court) ? <FavouriteCourtMarker /> : <PickleballCourt />}
             </Marker>
           ))}
       </MapView>
