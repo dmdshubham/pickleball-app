@@ -28,6 +28,7 @@ import ImagePicker from 'react-native-image-crop-picker';
 import Text from '@components/Text';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { navigate } from '@utils/navUtils';
+import { leaveFromGroup } from '@utils/commonUtils';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -68,9 +69,7 @@ const GroupChannelSettings = () => {
   });
 
   const leaveGroup = () => {
-    channel
-      .leave()
-      .then(() => sdk.clearCachedMessages([channel.url]).catch(NOOP));
+    leaveFromGroup(channel, sdk);
     navigate(MESSAGE_FEED);
   };
 
