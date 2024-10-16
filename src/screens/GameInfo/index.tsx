@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { FlatList, Image, SafeAreaView, ScrollView, TouchableOpacity, View } from 'react-native';
+import {
+  FlatList,
+  Image,
+  SafeAreaView,
+  ScrollView,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
 import {
@@ -26,73 +33,74 @@ import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
 
 const GameInfo = ({ route }) => {
-  const [isJoined, setIsJoined] = useState(false)
-  const [goingMemberList, setGoingMemberList] = useState(GameMemberList)
-  const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList)
-  const [showGamePermissions, setShowGamePermissions] = useState(false)
+  const [isJoined, setIsJoined] = useState(false);
+  const [goingMemberList, setGoingMemberList] = useState(GameMemberList);
+  const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList);
+  const [showGamePermissions, setShowGamePermissions] = useState(false);
   const isGuestLogin = isGuestUser();
-  const { gameDetails } = route?.params
+  const { gameDetails } = route?.params;
   const [showSignupModal, setShowSignupModal] = useState(false);
 
   const plusButtonClick = () => {
     inviteFriends();
-  }
+  };
   const onBackPress = () => {
-    goBack()
-  }
+    goBack();
+  };
   const onJoinPress = () => {
-    if(isGuestLogin){
-      setShowSignupModal(true)
-     }
-     else{
-        // Join Game logic
-        setIsJoined(true)
-     }
-  }
+    if (isGuestLogin) {
+      setShowSignupModal(true);
+    } else {
+      // Join Game logic
+      setIsJoined(true);
+    }
+  };
 
   const removePlayer = () => {
-      // Remove player logic
-  }
+    // Remove player logic
+  };
 
   const inviteFriends = () => {
-    navigate(screens.GAME_INVITE)
-  }
+    navigate(screens.GAME_INVITE, {
+      isScreen: screens.GAME_INFO,
+    });
+  };
 
   const resetToHome = () => {
-    popToTop()
-  }
-  const renderProfiles = ({item, index}) => {
-    return(
-      <ProfileRatingCard 
-        userDetails={item} 
+    popToTop();
+  };
+  const renderProfiles = ({ item, index }) => {
+    return (
+      <ProfileRatingCard
+        userDetails={item}
         canRemove={isSelfOrOrganiser(item.userId)}
         removePlayer={removePlayer}
       />
-    )
-  }
+    );
+  };
 
   const isSelfOrOrganiser = (userId: string) => {
-    const isSelf = false;  // if userId is same as logged in userId.
+    const isSelf = false; // if userId is same as logged in userId.
     const isOrganiser = isUserOrganiser();
     return isSelf || isOrganiser;
-  }
+  };
 
-  const openGameSettings = ()=> {
-    setShowGamePermissions(true)
-  }
+  const openGameSettings = () => {
+    setShowGamePermissions(true);
+  };
 
   const closePopup = () => {
-    setShowGamePermissions(false)
-  }
+    setShowGamePermissions(false);
+  };
 
   const isUserOrganiser = () => {
     // check for login user
-    return true
-  }
+    return true;
+  };
 
   const onEditGame = () => {
-    push(screens.CREATE_NEW_GAME, { isEdit: true })
-  }
+    push(screens.CREATE_NEW_GAME, { isEdit: true });
+  };
 
   const organiserSettingsView = () => (
     <View style={styles.organiserView}>
@@ -116,47 +124,51 @@ const GameInfo = ({ route }) => {
         <Settings color={Color.arcticLime} />
       </TouchableOpacity>
     </View>
-  )
+  );
 
   const getButtonTitle = () => {
-    if(isUserOrganiser())
-      return Buttons.HOME;
-    else if(isJoined)
-      return Buttons.INVITE_FRIENDS;
-    else
-      return Buttons.JOIN
-  }
+    if (isUserOrganiser()) return Buttons.HOME;
+    else if (isJoined) return Buttons.INVITE_FRIENDS;
+    else return Buttons.JOIN;
+  };
 
   const onButtonPress = () => {
-    if(isUserOrganiser())
-      resetToHome()
-    else if(isJoined)
-      inviteFriends()
-    else onJoinPress()
-  }
+    if (isUserOrganiser()) resetToHome();
+    else if (isJoined) inviteFriends();
+    else onJoinPress();
+  };
 
   return (
     <SafeAreaView style={styles.container}>
       <GameCardHeader item={gameDetails} isGameInfoHeader={true} />
       <View style={styles.gameDetailView}>
         {isUserOrganiser() && organiserSettingsView()}
-        <GameCardDetails item={gameDetails} canEdit={isUserOrganiser()} editGame={onEditGame} />
+        <GameCardDetails
+          item={gameDetails}
+          canEdit={isUserOrganiser()}
+          editGame={onEditGame}
+        />
         <View style={styles.addPlayerView}>
           <Text
             content={Labels.gameScreen.Player}
             fontSize={FontSizes.fontMedium5}
             fontFamily={Fonts.workSansMedium}
           />
-          <TouchableOpacity style={styles.plusIconView} onPress={plusButtonClick} >
+          <TouchableOpacity
+            style={styles.plusIconView}
+            onPress={plusButtonClick}>
             <PlusBlack />
           </TouchableOpacity>
         </View>
-        <ScrollView >
+        <ScrollView>
           <View style={styles.flexRow}>
             <WhiteCheck />
-            <Text content={`${Labels.gameScreen.Going} (${goingMemberList.length})`} style={styles.playerCount}/>
+            <Text
+              content={`${Labels.gameScreen.Going} (${goingMemberList.length})`}
+              style={styles.playerCount}
+            />
           </View>
-          <FlatList 
+          <FlatList
             data={goingMemberList}
             extraData={goingMemberList}
             scrollEnabled={false}
@@ -165,9 +177,12 @@ const GameInfo = ({ route }) => {
           />
           <View style={styles.flexRow}>
             <WhiteClock />
-            <Text content={`${Labels.gameScreen.Invited} (${invitedMemberList.length})`} style={styles.playerCount}/>
+            <Text
+              content={`${Labels.gameScreen.Invited} (${invitedMemberList.length})`}
+              style={styles.playerCount}
+            />
           </View>
-          <FlatList 
+          <FlatList
             data={invitedMemberList}
             extraData={invitedMemberList}
             scrollEnabled={false}
@@ -183,7 +198,7 @@ const GameInfo = ({ route }) => {
           title={Buttons.BACK}
           role={ButtonRole.transparentContainerYellow}
           color={Color.white}
-          onPress={(onBackPress)}
+          onPress={onBackPress}
         />
         <Button
           width={Percentages.percent45}
@@ -191,14 +206,12 @@ const GameInfo = ({ route }) => {
           title={getButtonTitle()}
           role={ButtonRole.primary}
           onPress={onButtonPress}
-        /> 
+        />
       </View>
       {showGamePermissions && <GamePermissionPopup handleClose={closePopup} />}
       {showSignupModal ? (
-          <SignUpModal
-            handleClose={() => setShowSignupModal(false)}
-          />
-        ) : null}
+        <SignUpModal handleClose={() => setShowSignupModal(false)} />
+      ) : null}
     </SafeAreaView>
   );
 };

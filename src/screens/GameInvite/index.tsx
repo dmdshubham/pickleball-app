@@ -17,25 +17,28 @@ import FriendsGameInvite from './FriendsGameInvite';
 import GroupGameInvite from './GroupGameInvite';
 import * as screens from '../../constants/screens';
 import { InvitedMembers } from '../../data/DummyDataList';
+import { useRoute } from '@react-navigation/native';
 
-const GameInvite = ({ }) => {
+const GameInvite = ({}) => {
+  const route = useRoute();
+  const { isScreen } = route?.params;
   const [tabName, setTab] = useState(Labels.gameInvite.Friends);
-  const [selectedGroups, setSelectedGroups] = useState([])
+  const [selectedGroups, setSelectedGroups] = useState([]);
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
   };
 
-  const onGroupSelect = (group) => {
+  const onGroupSelect = group => {
     if (selectedGroups.indexOf(group.groupId) != -1) {
-      setSelectedGroups(selectedGroups.filter((id) => id !== group.groupId));
+      setSelectedGroups(selectedGroups.filter(id => id !== group.groupId));
     } else {
-      setSelectedGroups([...selectedGroups, group.groupId])
+      setSelectedGroups([...selectedGroups, group.groupId]);
     }
-  }
+  };
 
-  const onFriendSelect = (frindId) => {
-   // TODO: Select Friend logic 
-  }
+  const onFriendSelect = frindId => {
+    // TODO: Select Friend logic
+  };
 
   const renderTabContent = () => {
     switch (tabName) {
@@ -49,23 +52,30 @@ const GameInvite = ({ }) => {
   };
 
   const onCancelPress = () => {
-    goBack()
-  }
+    goBack();
+  };
 
   const inviteFriendsOrGroup = () => {
     // game invite API hit
-    navigate(screens.GAME_INVITE_SUCCESS, {
-      inviteType: tabName,
-      inviteMemberList: InvitedMembers
-    })
-  }
+    if (isScreen == screens.CREATE_NEW_GROUP) {
+      navigate(screens.GROUP_INVITE_SUCCESS, {
+        inviteType: tabName,
+        inviteMemberList: InvitedMembers,
+      });
+    } else {
+      navigate(screens.GAME_INVITE_SUCCESS, {
+        inviteType: tabName,
+        inviteMemberList: InvitedMembers,
+      });
+    }
+  };
 
   const ifButtonDisabled = () => {
-    if(tabName === Labels.gameInvite.Groups){
-      return selectedGroups.length === 0
+    if (tabName === Labels.gameInvite.Groups) {
+      return selectedGroups.length === 0;
     }
     return false;
-  }
+  };
 
   const renderButtons = () => (
     <View style={styles.buttonContainer}>
@@ -74,7 +84,7 @@ const GameInvite = ({ }) => {
         title={Buttons.CANCEL}
         role={ButtonRole.transparentContainerYellow}
         color={Color.white}
-        onPress={(onCancelPress)}
+        onPress={onCancelPress}
       />
       <Button
         width={Percentages.percent45}
@@ -85,30 +95,31 @@ const GameInvite = ({ }) => {
         onPress={inviteFriendsOrGroup}
       />
     </View>
-  )
+  );
 
   return (
     <SafeAreaView style={styles.safeView}>
-    <View style={styles.container} >
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <Text
-          content={Labels.gameInvite.Invite}
-          fontSize={FontSizes.fontLarge6}
-          fontFamily={Fonts.workSansMedium}
-          style={styles.inviteHeader}
-        />
-        <View style={styles.tabContainer}>
-          <TabHeader
-            heading={Labels.gameInvite.Friends}
-            selectedTitle={tabName} tabSelectedItem={tabItemPress}
-            tabHeaders={[Labels.gameInvite.Friends, Labels.gameInvite.Groups]} 
+      <View style={styles.container}>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <Text
+            content={Labels.gameInvite.Invite}
+            fontSize={FontSizes.fontLarge6}
+            fontFamily={Fonts.workSansMedium}
+            style={styles.inviteHeader}
           />
-        </View>
-        {renderTabContent()}
-        <View style={styles.footerView} />
-      </ScrollView>
-    {renderButtons()}
-    </View>
+          <View style={styles.tabContainer}>
+            <TabHeader
+              heading={Labels.gameInvite.Friends}
+              selectedTitle={tabName}
+              tabSelectedItem={tabItemPress}
+              tabHeaders={[Labels.gameInvite.Friends, Labels.gameInvite.Groups]}
+            />
+          </View>
+          {renderTabContent()}
+          <View style={styles.footerView} />
+        </ScrollView>
+        {renderButtons()}
+      </View>
     </SafeAreaView>
   );
 };

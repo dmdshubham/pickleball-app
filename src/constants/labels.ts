@@ -538,14 +538,17 @@ export const Labels = {
     FriendAddedPaddle: 'added a paddle to passport.',
   },
   newGroup: {
-    CreateNewGroup: "Create a new group",
-    CreateGroupSubText: "Please add your group details below.",
-    GroupName: "Group Name",
-    GroupNamePlaceholder: "E.g. New York Picklers",
-    GroupDescription: "Group Description",
-    GroupDescriptionPlaceholder: "E.g. Come play a casual game with us.",
-    GroupFormats: "Formats (Optional)",
-  }
+    CreateNewGroup: 'Create a new group',
+    CreateGroupSubText: 'Please add your group details below.',
+    GroupName: 'Group Name',
+    GroupNamePlaceholder: 'E.g. New York Picklers',
+    GroupDescription: 'Group Description',
+    GroupDescriptionPlaceholder: 'E.g. Come play a casual game with us.',
+    GroupFormats: 'Formats (Optional)',
+    InviteSent: 'Your group was created!',
+    InvitedLable: 'You invited:',
+    createGroupSetup: 'Now that your group is set up you can:',
+  },
 };
 
 export const ApiKeys = {
