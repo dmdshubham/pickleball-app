@@ -1,5 +1,8 @@
 import { GROUP_CHANNEL } from '@constants/screens';
-import { createGroupChannelListFragment, useSendbirdChat } from '@sendbird/uikit-react-native';
+import {
+  createGroupChannelListFragment,
+  useSendbirdChat,
+} from '@sendbird/uikit-react-native';
 import { useIIFE } from '@sendbird/uikit-utils';
 import { navigate } from '@utils/navUtils';
 import GroupList from './components/GroupList';
@@ -7,13 +10,13 @@ import GroupOptionModal from './components/GroupOptionModal';
 import { useState } from 'react';
 import { PushTriggerOption } from '@sendbird/chat';
 import { Labels } from '@constants/labels';
+import { leaveFromGroup } from '@utils/commonUtils';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
 });
 
 const GroupChannelList = () => {
-
   const { sdk } = useSendbirdChat();
   const [openModal, setOpenModal] = useState(false);
   const [muteStatus, setMuteStatus] = useState(false);
@@ -22,19 +25,17 @@ const GroupChannelList = () => {
   const onChangeToggle = async () => {
     if (selectedChannel?.myPushTriggerOption === 'off') {
       await selectedChannel.setMyPushTriggerOption(PushTriggerOption.DEFAULT);
-      setMuteStatus(true)
+      setMuteStatus(true);
     } else {
       await selectedChannel.setMyPushTriggerOption(PushTriggerOption.OFF);
-      setMuteStatus(false)
+      setMuteStatus(false);
     }
-  }
+  };
 
   const leaveChannel = () => {
-    selectedChannel.leave().then(() => {
-      sdk.clearCachedMessages([selectedChannel?.url]).catch();
-      setOpenModal(false)
-    });
-  }
+    leaveFromGroup(selectedChannel, sdk);
+    setOpenModal(false);
+  };
 
   return (
     <>
@@ -48,22 +49,29 @@ const GroupChannelList = () => {
         }}
         renderGroupChannelPreview={({ channel }) => {
           const channelName = channel?.name || Labels.chatFeed.UnnamedGroup;
-          const lastMessage = channel?.lastMessage?.message || Labels.chatFeed.NoMessages;
-          const unreadMessageCount = useIIFE(() => (channel.isEphemeral ? 0 : channel?.unreadMessageCount));
+          const lastMessage =
+            channel?.lastMessage?.message || Labels.chatFeed.NoMessages;
+          const unreadMessageCount = useIIFE(() =>
+            channel.isEphemeral ? 0 : channel?.unreadMessageCount,
+          );
           return (
             <GroupList
               channel={channel}
               channelName={channelName}
               lastMessage={lastMessage}
               unreadMessageCount={unreadMessageCount}
-              pressOnChannel={() => navigate(GROUP_CHANNEL, { channelUrl: channel?.url })}
+              pressOnChannel={() =>
+                navigate(GROUP_CHANNEL, { channelUrl: channel?.url })
+              }
               openOptionModal={() => {
-                setMuteStatus(channel?.myPushTriggerOption == "off" ? false : true),
+                setMuteStatus(
+                  channel?.myPushTriggerOption == 'off' ? false : true,
+                ),
                   setSelectedChannel(channel),
-                  setOpenModal(true)
+                  setOpenModal(true);
               }}
             />
-          )
+          );
         }}
         channelListQueryParams={{
           includeEmpty: true,
@@ -77,10 +85,7 @@ const GroupChannelList = () => {
         onChangeToggle={onChangeToggle}
         leaveChannel={leaveChannel}
         selectedChannel={selectedChannel}
-        muteStatus={muteStatus}
-      >
-
-      </GroupOptionModal>
+        muteStatus={muteStatus}></GroupOptionModal>
     </>
   );
 };

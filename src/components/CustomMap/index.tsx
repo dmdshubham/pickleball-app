@@ -30,6 +30,7 @@ const CustomMap = ({
   showBottomSheet,
   favCourtIds,
   isFullScreenMap = false,
+  style,
   ...rest
 }: CustomMapProps) => {
   const [region, setRegion] = useState({
@@ -70,7 +71,12 @@ const CustomMap = ({
   };
 
   return (
-    <View style={{ height : isFullScreenMap ? Percentages.hundred :  Percentages.percent80 }}>
+    <View
+      style={[
+        styles.container,
+        isFullScreenMap && styles.fullScreenMapStyle,
+        style,
+      ]}>
       <MapView
         {...rest}
         style={styles.mapView}

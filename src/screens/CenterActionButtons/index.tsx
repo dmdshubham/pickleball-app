@@ -25,7 +25,7 @@ const CenterActionButtons = ({
   const findGame = () => { };
   const createGroup = () => {
     hideCenterActionButtons();
-    push(screens.CREATE_NEW_GROUP);
+    push(screens.CREATE_GROUP);
   };
   const isGuestLogin = isGuestUser();
 

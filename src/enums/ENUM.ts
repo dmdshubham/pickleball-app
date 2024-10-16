@@ -145,3 +145,10 @@ export enum NewGroup {
 export enum SuperwallTypes {
   CAMPAIGN_TRIGGER = 'campaign_trigger'
 }
+
+export enum LocationCordinatesTypes {
+  latitude = 0,
+  longitude = 0,
+  longitudeDelta = 0,
+  latitudeDelta = 0,
+}

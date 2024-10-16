@@ -77,3 +77,4 @@ export const NEW_PASSWORD = 'NewPassword';
 export const RESET_PASSWORD_SUCCESS = 'ResetPasswordSuccess';
 export const CREATE_NEW_GROUP = 'CreateNewGroup';
 export const GROUP_INVITE_SUCCESS = 'GroupInviteSuccess';
+export const CREATE_GROUP = 'CreateGroup';

@@ -26,7 +26,7 @@ const ListItem = ({
   };
   
   return (
-    <Card cardStyle={checkIfFav() ? styles.favItemBorder : null}>
+    <Card cardStyle={checkIfFav() ? styles.favItemBorder : styles.defaultBorder}>
       <View style={styles.cardTextItem}>
         <Text
           content={item.court_name}

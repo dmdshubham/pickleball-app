@@ -3,7 +3,6 @@ import {
   Color,
   Dimension,
   FlexDirection,
-  Fonts,
   FontSizes,
   Percentages,
   Spacing,
@@ -62,6 +61,10 @@ export const styles = StyleSheet.create({
   },
   favItemBorder: {
     borderColor: Color.arcticLime,
+    borderWidth: BorderWidth.small1,
+  },
+  defaultBorder: {
+    borderColor: Color.greyDark,
     borderWidth: BorderWidth.small1,
   },
   mapStyles: {

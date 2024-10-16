@@ -8,6 +8,9 @@ export const styles = StyleSheet.create({
   mapView: { 
     flex: Dimension.xxxxSmall2
   },
+  fullScreenMapStyle:{
+    height: Percentages.hundred
+  },
   courtNameText:{
     width: Percentages.percent80
   },

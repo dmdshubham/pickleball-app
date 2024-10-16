@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   Color,
+  Dimension,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -79,4 +80,8 @@ export const styles = StyleSheet.create({
   padding24: {
     paddingHorizontal: Spacing.large3,
   },
+  duprWebviewContainer: {
+    margin:Spacing.medium1, 
+    flex: Dimension.xxxxSmall2
+  }
 });
