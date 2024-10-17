@@ -9,7 +9,7 @@ import {
   getMonthDays,
   getDaysInWeek,
   pushCalendarEventsToDates,
-  formatDate,
+  formatDate
 } from '@utils/commonUtils';
 import { styles } from './styles';
 import { CalendarViewTypeProps } from './types';
@@ -87,9 +87,9 @@ const CalendarFeed = () => {
     const startOfWeek = moment(currentDate).startOf(CalendarGameType.WEEK);
     const endOfWeek = moment(currentDate).endOf(CalendarGameType.WEEK);
     if (startOfWeek.month() === endOfWeek.month()) {
-      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)} (${endOfWeek.format(DateFormat.YYYY)})`;
+      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)}`;
     } else {
-      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)} (${endOfWeek.format(DateFormat.YYYY)})`;
+      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)}`;
     }
   };
 
@@ -101,7 +101,7 @@ const CalendarFeed = () => {
   const calendarHeaderTitle =
     viewType === CalendarGameType.WEEK
       ? displayWeekRange()
-      : currentDate?.format(DateFormat.MMMM_YYYY);
+      : currentDate?.format(DateFormat.MMMM);
 
   const arrayDateArrayType =
     viewType === CalendarGameType.WEEK
@@ -126,17 +126,16 @@ const CalendarFeed = () => {
 
   const disabledNext =
     viewType === CalendarGameType.WEEK
-      ? currentDate.isSame(
+      ? currentDate.isSameOrAfter(
           moment()
-            .add(Steps.Step1, CalendarGameType.YEAR)
-            .endOf(CalendarGameType.YEAR)
+            .add(1, CalendarGameType.MONTH)
             .startOf(CalendarGameType.WEEK),
           CalendarGameType.WEEK,
         )
-      : currentDate.isSame(
+      : currentDate.isSameOrAfter(
           moment()
-            .add(Steps.Step1, CalendarGameType.YEAR)
-            .endOf(CalendarGameType.YEAR),
+            .add(1, CalendarGameType.MONTH)
+            .startOf(CalendarGameType.MONTH),
           CalendarGameType.MONTH,
         );
 
