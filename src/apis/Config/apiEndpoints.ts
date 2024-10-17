@@ -25,6 +25,7 @@ const API_ENDPOINTS = {
   ADD_COURT: `${LOCATION_ENDPOINT}/createLocation`,
   UPLOAD_COURT_IMAGE: `${LOCATION_ENDPOINT}/upload-location-image`,
   SET_STATUS: 'v1/users/status',
+  NEAR_BY_TOURNAMENTS: `${FEEDS_ENDPOINT}/tournaments`,
 };
 
 export default API_ENDPOINTS;
