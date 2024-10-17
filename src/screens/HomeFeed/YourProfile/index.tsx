@@ -65,6 +65,7 @@ const YourProfile = () => {
       setProfilePic,
       setStudentEmail,
       userData,
+      setIsChecked,
     });
   }, [userData]);
 
@@ -76,6 +77,7 @@ const YourProfile = () => {
       dob: dob,
       student_email: studentEmailVal,
       profile_step: Steps.Step3,
+      display_age_consent: isChecked,
     };
     updateUserDetailAPI(params);
     goBack();
