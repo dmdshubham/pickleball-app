@@ -1,11 +1,14 @@
 import { StyleSheet } from 'react-native';
 import {
   Alignment,
+  BorderRadius,
   Color,
   Dimension,
   FlexDirection,
   FontSizes,
   Fonts,
+  Height,
+  Opacity,
   Percentages,
   Position,
   Spacing,
@@ -89,13 +92,14 @@ const globalStyles = StyleSheet.create({
     padding: Spacing.large3,
     shadowColor: Color.black,
     shadowOffset: {
-      width: 0,
-      height: 2,
+      width: Dimension.xxxxSmall1,
+      height: Spacing.small1,
     },
-    shadowOpacity: 0.25,
-    shadowRadius: 4,
-    elevation: 5,
-    paddingBottom: 80,
+    shadowOpacity: Opacity.opacity2,
+    shadowRadius: BorderRadius.small2,
+    elevation: Height.height5,
+    paddingBottom: Dimension.xxxLarge1,
+    maxHeight: Percentages.percent90
   },
   extraStyle: {
     marginBottom: Spacing.medium4,
