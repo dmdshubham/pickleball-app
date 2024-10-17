@@ -9,7 +9,14 @@ import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
 import { Alert, Linking, Platform, PixelRatio } from 'react-native';
-import { Color, DateFormat, Dimension, GameType, windowHeight, windowWidth } from '@constants/common';
+import {
+  Color,
+  Dimension,
+  GameType,
+  windowHeight,
+  windowWidth,
+  DateFormat
+} from '@constants/common';
 import Config from 'react-native-config';
 
 const guidelineBaseWidth = 360;
