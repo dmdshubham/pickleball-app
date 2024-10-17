@@ -1,4 +1,4 @@
-import { Days, LocationDeltas } from '@enums/ENUM';
+import { CalendarGameType, Days, LocationDeltas } from '@enums/ENUM';
 import Geolocation from '@react-native-community/geolocation';
 import moment, { Moment } from 'moment';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
@@ -9,7 +9,7 @@ import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
 import { Alert, Linking, Platform, PixelRatio } from 'react-native';
-import { Color, Dimension, GameType, windowHeight, windowWidth } from '@constants/common';
+import { Color, DateFormat, Dimension, GameType, windowHeight, windowWidth } from '@constants/common';
 import Config from 'react-native-config';
 
 const guidelineBaseWidth = 360;
@@ -237,13 +237,13 @@ export const getAssetsFullUrl = (assetId?: string) => {
 };
 
 export const getMonthDays = (date: Moment): Moment[] => {
-  const startOfMonth = moment(date).startOf('month');
-  const endOfMonth = moment(date).endOf('month');
+  const startOfMonth = moment(date).startOf(CalendarGameType.MONTH);
+  const endOfMonth = moment(date).endOf(CalendarGameType.MONTH);
   const days = [];
   for (
     let day = moment(startOfMonth);
     day?.isSameOrBefore(endOfMonth);
-    day?.add(1, 'days')
+    day?.add(1, CalendarGameType.DAYS)
   ) {
     days.push(moment(day));
   }
@@ -251,10 +251,10 @@ export const getMonthDays = (date: Moment): Moment[] => {
 };
 
 export const getDaysInWeek = (date: Moment): Moment[] => {
-  const startOfWeek = moment(date).startOf('week');
+  const startOfWeek = moment(date).startOf(CalendarGameType.WEEK);
   const daysInWeek = [];
   for (let i = 0; i < 7; i++) {
-    daysInWeek.push(moment(startOfWeek).add(i, 'days'));
+    daysInWeek.push(moment(startOfWeek).add(i, CalendarGameType.DAYS));
   }
 
   return daysInWeek;
@@ -264,13 +264,13 @@ export const pushCalendarEventsToDates = (
   dateArray: Moment[],
   eventData: CalendarDateEvents,
 ) => {
-  const maxDate = moment().add(30, 'days');
+  const maxDate = moment().add(30, CalendarGameType.DAYS);
   return dateArray
     .filter((dateTime: Moment) => {
-      return dateTime.isSameOrBefore(maxDate, 'day');
+      return dateTime.isSameOrBefore(maxDate, CalendarGameType.DAY);
     })
     .map((dateTime: any) => {
-      const formattedDate = moment(dateTime).format('YYYY-MM-DD');
+      const formattedDate = moment(dateTime).format(DateFormat.YYYY_MM_DD);
       const events = eventData[formattedDate] || [];
       return {
         date: dateTime,
