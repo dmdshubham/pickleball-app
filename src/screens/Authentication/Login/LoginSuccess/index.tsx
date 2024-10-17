@@ -68,7 +68,7 @@ const LoginSuccess = () => {
       <View style={styles.container}>
         <Text
           style={globalStyles.primaryText}
-          content={`${Labels.authentication.Welcome_User} ${userData.first_name}!`}
+          content={`${Labels.authentication.Welcome_User} ${userData?.first_name}!`}
         />
         <TextWrapper style={styles.contentSpace} />
         <Text
