@@ -1,18 +1,44 @@
-import { View } from 'react-native';
+import { View, ViewStyle } from 'react-native';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import CheckMarkButton from '@components/Button/CheckMarkButton';
 
-const RenderRange = (label: string, range: string, note: string, onSelect: (label: string) => void, isSelect: boolean) => {
-  
+interface RenderRangeProps {
+  label: string;
+  range: string;
+  note: string;
+  onSelect: (label: string) => void;
+  isSelect: boolean;
+  style?: ViewStyle;
+}
+
+const RenderRange = ({
+  label,
+  range,
+  note,
+  onSelect,
+  isSelect,
+  style,
+}: RenderRangeProps) => {
   return (
     <View style={globalStyles.marginBottom16}>
-      <CheckMarkButton isSelect={isSelect} buttonName={label} ratingRange={range} onSelect={() => onSelect(label)}/>
-      { isSelect ? <View style={styles.flexStyle}>
-        <Text content=".  "/>
-        <Text content={note} style={[globalStyles.secondaryText, styles.marginTop6]}/>
-      </View> : null}
+      <CheckMarkButton
+        style={style}
+        isSelect={isSelect}
+        buttonName={label}
+        ratingRange={range}
+        onSelect={() => onSelect(label)}
+      />
+      {isSelect ? (
+        <View style={styles.flexStyle}>
+          <Text content=".  " />
+          <Text
+            content={note}
+            style={[globalStyles.secondaryText, styles.marginTop6]}
+          />
+        </View>
+      ) : null}
     </View>
   );
 };

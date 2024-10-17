@@ -326,6 +326,7 @@ export enum Height {
   height56 = 56,
   height80 = 80,
   height150 = 150,
+  height170 = 170,
   height200 = 200,
   height220 = 220,
   height250 = 250,
@@ -450,6 +451,7 @@ export enum SliceNames {
   courtImage = 'courtImage',
   userStatus = 'userStatus',
   getPaddle = 'getPaddle',
+  tournament = 'tournament',
 }
 
 export enum GameType {

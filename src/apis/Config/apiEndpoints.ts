@@ -26,6 +26,7 @@ const API_ENDPOINTS = {
   UPLOAD_COURT_IMAGE: `${LOCATION_ENDPOINT}/upload-location-image`,
   SET_STATUS: 'v1/users/status',
   GET_USER_PADDLES: 'v1/paddles',
+  NEAR_BY_TOURNAMENTS: `${FEEDS_ENDPOINT}/tournaments`,
 };
 
 export default API_ENDPOINTS;

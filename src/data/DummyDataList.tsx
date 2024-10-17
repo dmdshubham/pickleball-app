@@ -91,7 +91,7 @@ export const GamesNearList = [
     gamesCount: '4',
     openPlayCount: '4',
     distance: '2',
-    isFavorite: true
+    isFavorite: true,
   },
   {
     title: 'Santa Barbara Municipal Tennis & Pickleball Courts',
@@ -520,6 +520,32 @@ export const CourtInfo = {
       updated_at: '2024-09-19T04:52:07.408Z',
       deleted_at: null,
     },
+    {
+      ID: 5,
+      location_id: 2,
+      court_id: 0,
+      day: 'thursday',
+      start_time: '12:00:00',
+      end_time: '20:30:00',
+      description: 'Some tournaments',
+      play_type: 'Openplay',
+      created_at: '2024-09-19T04:52:07.408Z',
+      updated_at: '2024-09-19T04:52:07.408Z',
+      deleted_at: null,
+    },
+    {
+      ID: 6,
+      location_id: 2,
+      court_id: 0,
+      day: 'friday',
+      start_time: '12:00:00',
+      end_time: '20:30:00',
+      description: 'Some tournaments',
+      play_type: 'Openplay',
+      created_at: '2024-09-19T04:52:07.408Z',
+      updated_at: '2024-09-19T04:52:07.408Z',
+      deleted_at: null,
+    },
   ],
   LocationAvailabilities: null,
   parent_location_id: 0,
@@ -554,38 +580,33 @@ export const SubscriptionToggleBtnData = {
   amount: 'then $9.99/month',
 };
 export const createdGameInfo = {
-  formate: "Doubles 2.0-3.0",
-  date: "Sat, 13 April \n9:00am - 10:00am",
-  gameDetail: "Loews Hotels Coronado Bay Resort . Private . 4 players"
-}
+  formate: 'Doubles 2.0-3.0',
+  date: 'Sat, 13 April \n9:00am - 10:00am',
+  gameDetail: 'Loews Hotels Coronado Bay Resort . Private . 4 players',
+};
 
 export const groupSettingsMenu = [
   {
     icon: <MemberIcon />,
     label: Labels.chatFeed.members,
     subtitle: Labels.chatFeed.subtitle,
-    key: ChatEnum.members
+    key: ChatEnum.members,
   },
   {
     icon: <ChatGameIcon />,
     label: Labels.exploreScreen.Game,
-    key: ChatEnum.game
+    key: ChatEnum.game,
   },
   {
     icon: <ChatCourtsIcon />,
     label: Labels.exploreScreen.Courts,
-    key: SliceNames.courts
-  },
-  {
-    icon: <Search />,
-    label: Labels.chatFeed.searchGroup,
-    key: ChatEnum.searchGroup
+    key: SliceNames.courts,
   },
   {
     icon: <LeaveIcon />,
     label: Labels.chatFeed.leaveGroup,
-    key: ChatEnum.leaveGroup
-  }
+    key: ChatEnum.leaveGroup,
+  },
 ];
 
 export const PaddleList = [
@@ -613,13 +634,13 @@ export const PaddleList = [
     isUnlocked: false,
     paddleIconLink: '',
   },
-]
+];
 
 export const PaddleNewsCardDetails: PaddleNewsCardProps = {
   isOthers: false,
   userDetails: {
-    userName: "Abhishek",
+    userName: 'Abhishek',
     userId: '1',
     imageUrl: DummyUserImage,
-  }
-}
+  },
+};

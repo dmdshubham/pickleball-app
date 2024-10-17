@@ -190,3 +190,7 @@ export const NEWS_DUMMY_IMG = require('./newsDummyImg.png');
 export const BG_SAVED_GAMES = require('./bgSavedGames.png');
 export const CHAT_USER_DEFAULT_PIC = require('./chatUserDefaultProfile.png');
 export const SPLASH_IMAGE = require('./splash.png');
+export const WON_GAME = require('./wonGame.png');
+export const LOST_GAME = require('./lostGame.png');
+export const AVAILABILITY_IMAGE = require('./availability.png');
+export const INVITE_SUCCESS = require('./inviteSuccess.png');

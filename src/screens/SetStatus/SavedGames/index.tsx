@@ -1,12 +1,12 @@
 import React from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
-import { Fonts, FontSizes } from '../../../constants/common';
+import { Fonts, FontSizes, Opacity } from '../../../constants/common';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
 import { Buttons, Labels } from '@constants/labels';
-import { BG_SAVED_GAMES } from '@assets/images';
+import { LOST_GAME, WON_GAME } from '@assets/images';
 import GameScore from './GameScore';
 import { SavedGameProps } from './types';
 import { HOME_FEED } from '@constants/screens';
@@ -26,7 +26,9 @@ const SavedGames = ({
   };
 
   return (
-    <ImageBackground image={BG_SAVED_GAMES}>
+    <ImageBackground
+      startShadow={Opacity.opacity1}
+      image={resultType === 'winner' ? WON_GAME : LOST_GAME}>
       <View>
         <View style={styles.modelContainer}>
           <View style={styles.subContainer}>
@@ -36,8 +38,16 @@ const SavedGames = ({
               fontSize={FontSizes.fontLarge6}
             />
             <View style={styles.imgTextContainer}>
-              <GameScore showRating={true} gameType={gameType} resultType="winner" />
-              <GameScore showRating={false} gameType={gameType} resultType="looser" />
+              <GameScore
+                showRating={true}
+                gameType={gameType}
+                resultType="winner"
+              />
+              <GameScore
+                showRating={false}
+                gameType={gameType}
+                resultType="looser"
+              />
             </View>
 
             <View style={styles.scoreContainer}>

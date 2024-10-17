@@ -35,8 +35,8 @@ const SelectCourtsTimeView = ({
       // Pre-select courts
       if (status?.preferred_locations_id) {
         const courtsFromStore = listData?.filter(court =>
-            status.preferred_locations_id.includes(court.court_id),
-          )
+          status.preferred_locations_id.includes(court.court_id),
+        )
           .map(court => ({
             court_id: court.court_id,
             court_name: court.court_name,
@@ -48,13 +48,13 @@ const SelectCourtsTimeView = ({
       // Pre-select times
       if (status?.preferred_time) {
         const timesFromStore = listData?.filter(time =>
-            status.preferred_time.some(
-              t =>
-                t.dow === time.dow &&
+          status.preferred_time.some(
+            t =>
+              t.dow === time.dow &&
                 t.time_from === time.time_from &&
                 t.time_to === time.time_to,
-            ),
-          )
+          ),
+        )
           .map(time => ({
             id: time.id,
             dow: time.dow,

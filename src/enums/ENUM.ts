@@ -97,7 +97,9 @@ export enum CalendarGameType {
   MONTH = 'month',
   WEEK = 'week',
   WEEKS = 'weeks',
-  YEAR = 'year'
+  YEAR = 'year',
+  DAYS = 'days',
+  DAY = 'day'
 }
 
 export enum NewGame {
@@ -144,4 +146,11 @@ export enum NewGroup {
 }
 export enum SuperwallTypes {
   CAMPAIGN_TRIGGER = 'campaign_trigger'
+}
+
+export enum LocationCordinatesTypes {
+  latitude = 0,
+  longitude = 0,
+  longitudeDelta = 0,
+  latitudeDelta = 0,
 }

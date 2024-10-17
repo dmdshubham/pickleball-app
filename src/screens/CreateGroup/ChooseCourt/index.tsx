@@ -1,0 +1,181 @@
+import { useCallback, useEffect, useState } from 'react';
+import { View } from 'react-native';
+import { useDispatch } from 'react-redux';
+
+import globalStyles from '@styles/globalStyles';
+import CourtsList from '@components/CourtsList';
+import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
+import { setCourts } from '@redux/reducers/courtsSlice';
+import ToggleButton from '@components/Button/ToggleButton';
+import CustomMap from '@components/CustomMap';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import OnboardingFooter from '@components/Footer/Onboarding';
+import Text from '@components/Text';
+import {
+  ButtonRole,
+  Color,
+  Fonts,
+  FontSizes,
+  Length,
+  MapRadius,
+  Spacing,
+  Steps,
+} from '@constants/common';
+import { Buttons, Labels, Placeholders } from '@constants/labels';
+import { rf } from '@utils/commonUtils';
+import SearchBar from '@screens/ProfileFavCourts/SearchBar';
+import { Location } from '../../../types/common';
+import { createGroupStyles } from '../styles';
+import { LocationCordinatesTypes } from '@enums/ENUM';
+
+const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
+  const dispatch = useDispatch();
+  const { courtsData } = useFetchCourts(MapRadius);
+  const [searchText, setSearchText] = useState<string>('');
+  const [filteredData, setFilteredData] = useState([]);
+  const [favCourtIds, setFavCourtIds] = useState<any>([]);
+  const [isListView, setIsListView] = useState(true);
+  const [location, setLocation] = useState<Location>({
+    latitude: LocationCordinatesTypes.latitude,
+    longitude: LocationCordinatesTypes.longitude,
+    longitudeDelta: LocationCordinatesTypes.longitudeDelta,
+    latitudeDelta: LocationCordinatesTypes.latitudeDelta,
+  });
+
+  useFetchLocation({ setLocation });
+
+  const handleSearch = () => {};
+
+  const handleToggleFavourite = (id: string) => {
+    if (favCourtIds.includes(id)) {
+      setFavCourtIds(favCourtIds.filter((item: any) => item !== id));
+    } else {
+      setFavCourtIds([...favCourtIds, id]);
+    }
+  };
+  useEffect(() => {
+    if (courtsData && courtsData.length > 0) {
+      setFilteredData(courtsData);
+      dispatch(setCourts(courtsData));
+    }
+  }, [courtsData, dispatch]);
+
+  const toggleView = useCallback(() => {
+    setIsListView(prevState => !prevState);
+  }, []);
+
+  const _handleBackPress = useCallback(() => {
+    setCurrentStep(Steps.Step1);
+  }, [setCurrentStep]);
+
+  const _handleNextPress = useCallback(() => {
+    setCurrentStep(Steps.Step3);
+  }, [setCurrentStep]);
+
+  const isDisabled =
+    favCourtIds?.length > Length.length0
+      ? ButtonRole.primary
+      : ButtonRole.default;
+
+  return (
+    <View style={globalStyles.flex1}>
+      <View style={createGroupStyles.topContainer}>
+        {isListView ? (
+          <>
+            <View style={createGroupStyles.chooseCourtHeader}>
+              <Text
+                fontSize={rf(FontSizes.fontLarge6)}
+                fontFamily={Fonts.workSansMedium}
+                content={Labels.newGroup.ChooseFavGroup}
+                style={createGroupStyles.chooseGroupText}
+              />
+              <Text
+                fontSize={rf(FontSizes.fontMedium1)}
+                fontFamily={Fonts.sfProRegular}
+                content={Labels.newGroup.ChooseFavGroup}
+                style={createGroupStyles.chooseGroupCourtText}
+              />
+              <SearchBar
+                searchText={searchText}
+                handleSearch={handleSearch}
+                placeHolder={Placeholders.SEARCH_COURT}
+              />
+              <Text
+                content={Labels.onboarding.Cant_Find_Court}
+                links={[
+                  {
+                    text: Labels.onboarding.Add_Court,
+                    onPress: () => {},
+                    style: { color: Color.arcticLime },
+                  },
+                ]}
+                fontFamily={Fonts.sfProRegular}
+                fontSize={FontSizes.fontMedium1}
+              />
+            </View>
+            <View style={createGroupStyles.subContainer}>
+              {filteredData.length === 0 ? <NoCourtData /> : null}
+              <View
+                style={
+                  isListView
+                    ? createGroupStyles.listView
+                    : createGroupStyles?.mapView
+                }>
+                {isListView ? (
+                  <CourtsList
+                    scrollEnabled
+                    filteredData={filteredData}
+                    handleToggleFavourite={handleToggleFavourite}
+                    favCourtIds={favCourtIds}
+                    onPressCall={true}
+                  />
+                ) : null}
+              </View>
+            </View>
+          </>
+        ) : null}
+        {!isListView ? (
+          <>
+            <Text
+              fontSize={rf(FontSizes.fontMedium5)}
+              fontFamily={Fonts.workSansMedium}
+              content={Labels.newGroup.ChooseYouFavCourt}
+              style={createGroupStyles.mapHeadingText}
+            />
+            <CustomMap
+              location={location}
+              radius={MapRadius}
+              courts={filteredData}
+              showBottomSheet={true}
+              favCourtIds={favCourtIds}
+              isFullScreenMap={true}
+              style={createGroupStyles.customMap}
+            />
+          </>
+        ) : null}
+        <ToggleButton
+          isListView={isListView}
+          toggleView={toggleView}
+          bottomPosition={Spacing.large2}
+        />
+      </View>
+      <View style={createGroupStyles.bottomContainer}>
+        <View style={createGroupStyles.footerBg}>
+          <OnboardingFooter
+            style={createGroupStyles.footerStyle}
+            coverFullWidth={true}
+            backTitle={Buttons.BACK}
+            nextTitle={Buttons.NEXT}
+            role={isDisabled}
+            isNextDisable={favCourtIds?.length === Length.length0}
+            onBackPress={_handleBackPress}
+            onNextPress={_handleNextPress}
+          />
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default ChooseFavCourt;

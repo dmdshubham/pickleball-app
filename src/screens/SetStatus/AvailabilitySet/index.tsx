@@ -2,12 +2,12 @@ import React from 'react';
 import { View, FlatList } from 'react-native';
 import { useNavigation, useRoute } from '@react-navigation/native';
 import { styles } from './styles';
-import { BG_SUCCESS_IMAGE } from '@assets/images';
+import { AVAILABILITY_IMAGE } from '@assets/images';
 import Text from '@components/Text';
 import { Buttons, Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import Button from '@components/Button';
-import { ButtonRole } from '@constants/common';
+import { ButtonRole, Opacity } from '@constants/common';
 import ImageBackground from '@components/ImageBackground';
 import { RenderCourtList } from './RenderCourtList';
 import { RenderDayTime } from './RenderDayTime';
@@ -23,7 +23,7 @@ const AvailabilitySet = () => {
   const { selectedCourts, selectedTimes } = route.params;
 
   return (
-    <ImageBackground image={BG_SUCCESS_IMAGE}>
+    <ImageBackground startShadow={Opacity.opacity1} image={AVAILABILITY_IMAGE}>
       <View style={styles.modalUpperView}>
         <View style={styles.modalView}>
           <Text
@@ -35,7 +35,7 @@ const AvailabilitySet = () => {
           <FlatList
             data={selectedCourts}
             style={globalStyles.marginTop8}
-            renderItem={({ item }) => <RenderCourtList court={item}/>}
+            renderItem={({ item }) => <RenderCourtList court={item} />}
             keyExtractor={item => item.court_id}
           />
 
@@ -43,7 +43,7 @@ const AvailabilitySet = () => {
           <FlatList
             data={selectedTimes}
             style={globalStyles.marginTop8}
-            renderItem={({ item }) => <RenderDayTime dayTime={item}/>}
+            renderItem={({ item }) => <RenderDayTime dayTime={item} />}
             keyExtractor={item => item.id.toString()}
           />
         </View>

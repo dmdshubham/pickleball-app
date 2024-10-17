@@ -30,6 +30,7 @@ const CustomMap = ({
   showBottomSheet,
   favCourtIds,
   isFullScreenMap = false,
+  style,
   ...rest
 }: CustomMapProps) => {
   const [region, setRegion] = useState({
@@ -69,8 +70,19 @@ const CustomMap = ({
     setSheetVisible(true);
   };
 
+  const checkIfFav = (court): boolean => {
+    return favCourtIds?.locations ? favCourtIds?.locations?.some(
+      (location: { location_id: number }) => location.location_id === court?.location_id
+    ) : favCourtIds?.includes(court?.location_id);
+  };
+
   return (
-    <View style={{ height : isFullScreenMap ? Percentages.hundred :  Percentages.percent80 }}>
+    <View
+      style={[
+        styles.container,
+        isFullScreenMap && styles.fullScreenMapStyle,
+        style,
+      ]}>
       <MapView
         {...rest}
         style={styles.mapView}
@@ -115,7 +127,7 @@ const CustomMap = ({
                 longitude: court?.longitude,
               }}
               onPress={() => handleMarkerPress(court)}>
-              {favCourtIds?.includes(court.location_id) ? <FavouriteCourtMarker /> : <PickleballCourt />}
+              {checkIfFav(court) ? <FavouriteCourtMarker /> : <PickleballCourt />}
             </Marker>
           ))}
       </MapView>

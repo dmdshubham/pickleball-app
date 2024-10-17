@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { TextInput, View } from "react-native";
+import { TextInput, View, ViewStyle } from "react-native";
 import Text from "@components/Text";
 import { Labels } from "@constants/labels";
 import SkillRatingsList from "@screens/ProfileRating/RatingsInfo/SkillRatingsList"
@@ -7,7 +7,7 @@ import { styles } from "./styles";
 import { Color, Fonts, FontSizes } from "@constants/common";
 import ToggleSwitch from "@components/ToggleSwitch";
 
-const SkillRatingsFilter = () => {
+const SkillRatingsFilter = ({ratingListStyle}:{ratingListStyle:ViewStyle}) => {
   const [showCustomInput, setShowCustomInput] = useState(false);
 
   const onChangeToggle = (isEnabled: boolean) => {
@@ -60,7 +60,7 @@ const SkillRatingsFilter = () => {
         color={Color.white}
       />
       {CustomLevelToggle()}
-      <SkillRatingsList />
+      <SkillRatingsList style={ratingListStyle} />
     </View>
   )
 }
