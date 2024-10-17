@@ -1,0 +1,109 @@
+import React from 'react';
+import { View } from 'react-native';
+import Button from '../../components/Button';
+import globalStyles from '../../styles/globalStyles';
+import Text from '../../components/Text';
+import {
+  ButtonRole,
+  Color,
+  Opacity,
+  Percentages,
+} from '../../constants/common';
+import { Buttons, Labels } from '../../constants/labels';
+import {
+  ArrowRight,
+  INVITE_SUCCESS,
+  PlusBlack,
+  PlusWhite,
+} from '../../assets/images';
+import { styles } from './styles';
+import { navigate, replace } from '@utils/navUtils';
+import ImageBackground from '@components/ImageBackground';
+import CheckYello from '@assets/images/checkYellow';
+import { useRoute } from '@react-navigation/native';
+import * as screens from '../../constants/screens';
+import TextWrapper from '@components/TextWrapper';
+
+const GroupInviteSuccess = () => {
+  const route = useRoute();
+  const { inviteType = Labels.gameInvite.Friends, inviteMemberList = [] } =
+    route?.params;
+
+  const renderNames = (name: string) => (
+    <View style={styles.inviteName} key={name}>
+      <CheckYello />
+      <Text content={name} style={[globalStyles.subHeading, styles.name]} />
+    </View>
+  );
+
+  const handleExploreApp = () => {
+    replace(screens.BOTTOM_TAB);
+  };
+
+  const handleNewGame = () => {
+    navigate(screens.CREATE_NEW_GAME, { isEdit: false });
+  };
+
+  const handleNewGroup = () => {
+    navigate(screens.CREATE_NEW_GROUP);
+  };
+
+  return (
+    <ImageBackground
+      image={INVITE_SUCCESS}
+      startShadow={Opacity.opacity1}
+      shadow={Opacity.opacity10}>
+      <View style={styles.modalView}>
+        <Text
+          content={Labels.newGroup.InviteSent}
+          style={globalStyles.primaryText}
+        />
+        <Text
+          content={Labels.newGroup.InvitedLable}
+          style={styles.invitedLable}
+        />
+        <View style={styles.listContainer}>
+          {inviteMemberList.map(renderNames)}
+        </View>
+      </View>
+
+      <View style={styles.secondModalView}>
+        <Text
+          style={styles.inviteLinkText}
+          content={Labels.newGroup.createGroupSetup}
+        />
+
+        <View style={styles.btnLogin}>
+          <Button
+            onPress={handleNewGroup}
+            sideImageComponent={<PlusWhite />}
+            width={Percentages.percent48}
+            title={Buttons.NEW_GROUP}
+            role={ButtonRole.transparentContainerActive}
+            color={Color.white}
+          />
+          <TextWrapper style={styles.spacing16} />
+          <Button
+            onPress={handleNewGame}
+            sideImageComponent={<PlusBlack />}
+            width={Percentages.percent48}
+            color={Color.chineseBlack}
+            title={Buttons.NEW_GAME}
+            role={ButtonRole.primary}
+          />
+          <TextWrapper style={styles.spacingBtns} />
+        </View>
+        <Button
+          onPress={handleExploreApp}
+          rightImageComponent={<ArrowRight />}
+          role={ButtonRole.transparentContainerActive}
+          color={Color.white}
+          title={Buttons.EXPLORE_APP}
+          style={styles.exploreButton}
+        />
+      </View>
+    </ImageBackground>
+  );
+};
+
+export default GroupInviteSuccess;

@@ -20,9 +20,10 @@ import Text from '@components/Text';
 import Input from '@components/TextInput';
 import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
+import { CREATE_NEW_GROUP, GAME_INVITE } from '@constants/screens';
 
 const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
   const [groupFormatdata, setGroupFormatData] = useState(GroupFormats);
@@ -69,8 +70,16 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
   const handleClose = () => setModalVisible(false);
 
   const onClickNext = useCallback(() => {
-      setCurrentStep(Steps.Step2);   
+    setCurrentStep(Steps.Step2);
   }, [setCurrentStep, Steps.Step2]);
+
+  const isSaveDisable = () => {
+    if (groupName && groupDescription && profilePic) {
+      return false;
+    } else {
+      return true;
+    }
+  };
 
   return (
     <View style={styles.container}>
@@ -146,6 +155,7 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
           role={checkNextButton()}
           onBackPress={() => goBack()}
           onNextPress={onClickNext}
+          isNextDisable={isSaveDisable()}
         />
       </View>
       <ImagePickerModal

@@ -1,25 +1,34 @@
-import { useNavigation, useRoute } from "@react-navigation/native";
-import { createGroupChannelSettingsFragment, useSendbirdChat } from "@sendbird/uikit-react-native";
+import { useNavigation, useRoute } from '@react-navigation/native';
+import {
+  createGroupChannelSettingsFragment,
+  useSendbirdChat,
+} from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
-import { GROUP_CHANNEL_MEMBERS } from "@constants/screens";
-import { TouchableOpacity, View } from "react-native";
-import GroupInfoComponent from "./components/GroupInfoComponent";
-import GroupSettingsMenu from "./components/GroupSettingsMenu";
-import Header from "@components/Header";
-import { Buttons, Labels } from "@constants/labels";
-import styles, { HeightWidth } from "./styles";
-import CustomBottomSheet from "@components/CustomBottomSheet";
-import { useCallback, useState } from "react";
-import EditGroupNameModal from "./components/EditGroupNameModal";
-import { SendbirdGroupChannelUpdateParams, useForceUpdate } from '@sendbird/uikit-utils';
-import EditIconYellow from "@assets/images/editIconYellow";
-import CameraIconYellow from "@assets/images/cameraIconYellow";
-import Button from "@components/Button";
-import TextWrapper from "@components/TextWrapper";
-import { ButtonRole, Color, Percentages } from "@constants/common";
+import { GROUP_CHANNEL_MEMBERS, MESSAGE_FEED } from '@constants/screens';
+import { TouchableOpacity, View } from 'react-native';
+import GroupInfoComponent from './components/GroupInfoComponent';
+import GroupSettingsMenu from './components/GroupSettingsMenu';
+import Header from '@components/Header';
+import { Buttons, Labels } from '@constants/labels';
+import styles, { HeightWidth } from './styles';
+import CustomBottomSheet from '@components/CustomBottomSheet';
+import { useCallback, useState } from 'react';
+import EditGroupNameModal from './components/EditGroupNameModal';
+import {
+  NOOP,
+  SendbirdGroupChannelUpdateParams,
+  useForceUpdate,
+} from '@sendbird/uikit-utils';
+import EditIconYellow from '@assets/images/editIconYellow';
+import CameraIconYellow from '@assets/images/cameraIconYellow';
+import Button from '@components/Button';
+import TextWrapper from '@components/TextWrapper';
+import { ButtonRole, Color, Percentages } from '@constants/common';
 import ImagePicker from 'react-native-image-crop-picker';
-import Text from "@components/Text";
-import CommonSafeAreaView from "@components/CommonSafeareaView";
+import Text from '@components/Text';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { navigate } from '@utils/navUtils';
+import { leaveFromGroup } from '@utils/commonUtils';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -32,7 +41,7 @@ const GroupChannelSettings = () => {
   const [openImageModal, setOpenImageModal] = useState(false);
   const forceUpdate = useForceUpdate();
 
-  const onChangeToggle = () => { }
+  const onChangeToggle = () => {};
 
   const GroupChannelSettingsFragment2 = createGroupChannelSettingsFragment({
     Header: () => (
@@ -45,24 +54,30 @@ const GroupChannelSettings = () => {
         onPressRightText={() => setSheetVisible(true)}
       />
     ),
-    Info: () => (
-      <GroupInfoComponent
-        channel={channel}
-      />
-    ),
+    Info: () => <GroupInfoComponent channel={channel} />,
     Menu: () => (
       <GroupSettingsMenu
         onChangeToggle={onChangeToggle}
-        onPressMember={() => navigation.push(GROUP_CHANNEL_MEMBERS, { channelUrl: params.channelUrl })}
+        onPressMember={() =>
+          navigation.push(GROUP_CHANNEL_MEMBERS, {
+            channelUrl: params.channelUrl,
+          })
+        }
+        onPressLeaveGroup={() => leaveGroup()}
       />
     ),
   });
+
+  const leaveGroup = () => {
+    leaveFromGroup(channel, sdk);
+    navigate(MESSAGE_FEED);
+  };
 
   const updateChannel = useCallback(
     async (params: SendbirdGroupChannelUpdateParams) => {
       await channel.updateChannel(params);
       forceUpdate();
-      setOpenNameModal(false)
+      setOpenNameModal(false);
     },
     [channel],
   );
@@ -76,8 +91,8 @@ const GroupChannelSettings = () => {
   );
 
   const changeName = (name: string) => {
-    updateChannel({ name: name })
-  }
+    updateChannel({ name: name });
+  };
 
   const handleEditNameModal = () => {
     setSheetVisible(false);
@@ -99,23 +114,7 @@ const GroupChannelSettings = () => {
       height: HeightWidth.profilePic,
       cropping: true,
       cropperCircleOverlay: true,
-    }).then(async (image) => {
-      const fileObject = {
-        uri: image.sourceURL,
-        name: image.filename,
-        type: image.mime,
-      };
-      await updatePhoto({ coverImage: fileObject });
-    })
-  }
-
-  const openPhotosfun = async () => {
-    ImagePicker.openPicker({
-      width: HeightWidth.profilePic,
-      height: HeightWidth.profilePic,
-      cropping: true,
-      cropperCircleOverlay: true,
-    }).then(async (image) => {
+    }).then(async image => {
       const fileObject = {
         uri: image.sourceURL,
         name: image.filename,
@@ -123,31 +122,44 @@ const GroupChannelSettings = () => {
       };
       await updatePhoto({ coverImage: fileObject });
     });
-  }
+  };
+
+  const openPhotosfun = async () => {
+    ImagePicker.openPicker({
+      width: HeightWidth.profilePic,
+      height: HeightWidth.profilePic,
+      cropping: true,
+      cropperCircleOverlay: true,
+    }).then(async image => {
+      const fileObject = {
+        uri: image.sourceURL,
+        name: image.filename,
+        type: image.mime,
+      };
+      await updatePhoto({ coverImage: fileObject });
+    });
+  };
 
   return (
     <CommonSafeAreaView>
       <GroupChannelSettingsFragment2
         channel={channel}
         onPressHeaderLeft={() => navigation.goBack()}
-      // onPressMenuLeaveChannel={navigateToGroupChannelListScreen}
-      // onPressMenuMembers={navigateToGroupChannelMembersScreen}
-      // onPressMenuModeration={navigateToGroupChannelModerationScreen}
-      // onPressMenuNotification={navigateToGroupChannelNotificationScreen}
-      // onPressMenuSearchInChannel={navigateToMessageSearchScreen}
+        // TODO: After connection with API
+        // onPressMenuLeaveChannel={navigateToGroupChannelListScreen}
+        // onPressMenuMembers={navigateToGroupChannelMembersScreen}
+        // onPressMenuModeration={navigateToGroupChannelModerationScreen}
+        // onPressMenuNotification={navigateToGroupChannelNotificationScreen}
+        // onPressMenuSearchInChannel={navigateToMessageSearchScreen}
       />
       <CustomBottomSheet
         visible={isSheetVisible}
         onClose={() => setSheetVisible(false)}>
         <View style={styles.bottomsheetView}>
-          <Text
-            content={Labels.chatFeed.EditGroup}
-            style={styles.editTitle}
-          />
+          <Text content={Labels.chatFeed.EditGroup} style={styles.editTitle} />
           <TouchableOpacity
             style={styles.editOptioView}
-            onPress={handleEditNameModal}
-          >
+            onPress={handleEditNameModal}>
             <EditIconYellow />
             <Text
               content={Labels.chatFeed.ChangeGroupName}
@@ -156,12 +168,12 @@ const GroupChannelSettings = () => {
           </TouchableOpacity>
           <TouchableOpacity
             style={styles.editPhotoView}
-            onPress={handleImageModal}
-          >
+            onPress={handleImageModal}>
             <CameraIconYellow />
             <Text
               content={Labels.chatFeed.ChangeGroupImage}
-              style={styles.editSubText} />
+              style={styles.editSubText}
+            />
           </TouchableOpacity>
         </View>
       </CustomBottomSheet>
@@ -187,7 +199,8 @@ const GroupChannelSettings = () => {
               width={Percentages.percent45}
               title={Buttons.PHOTO}
               role={ButtonRole.transparentContainerYellow}
-              color={Color.white} />
+              color={Color.white}
+            />
             <TextWrapper style={styles.spacing16} />
             <Button
               onPress={() => openPhotosfun()}
@@ -203,4 +216,4 @@ const GroupChannelSettings = () => {
   );
 };
 
-export default GroupChannelSettings
+export default GroupChannelSettings;

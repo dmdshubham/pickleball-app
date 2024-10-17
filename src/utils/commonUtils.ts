@@ -287,18 +287,18 @@ export const verticalScale = (size: number) =>
 export const openMap = (lat: number, long: number, addr: string) => {
   const url = Platform.select({
     ios: `maps://?q=${addr}&ll=${lat},${long}`,
-    android: `geo:${lat},${long}?q=${addr}`
+    android: `geo:${lat},${long}?q=${addr}`,
   });
 
   Linking.canOpenURL(url)
-    .then((supported) => {
+    .then(supported => {
       if (!supported) {
-        return 'Can\'t handle url: ' + url;
+        return "Can't handle url: " + url;
       } else {
         return Linking.openURL(url);
       }
     })
-    .catch((err) => console.error('An error occurred', err));
+    .catch(err => console.error('An error occurred', err));
 };
 
 export const getShortDay = (day: string) => {
@@ -324,7 +324,13 @@ export const rf = (fontSize: number) => {
   const scale = windowWidth / BASE_WIDTH;
   const newSize = fontSize * scale;
   const fs = isiOS
-  ? Math.round(PixelRatio.roundToNearestPixel(newSize))
-  : Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2;
-  return fs
+    ? Math.round(PixelRatio.roundToNearestPixel(newSize))
+    : Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2;
+  return fs;
+};
+
+export const leaveFromGroup = (channel, sdk) => {
+  channel
+    .leave()
+    .then(() => sdk.clearCachedMessages([channel.url]).catch(NOOP));
 };
