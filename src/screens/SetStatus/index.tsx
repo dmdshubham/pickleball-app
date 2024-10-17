@@ -5,11 +5,7 @@ import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
-import {
-  SET_STATUS,
-  AVAILABILITY_SET,
-  HOME_FEED,
-} from '@constants/screens';
+import { SET_STATUS, AVAILABILITY_SET, HOME_FEED } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import SetStatusAvailable from './SetStatusAvailable';
 import SetStatusPlaying from './SetStatusPlaying';
@@ -27,6 +23,8 @@ const SetStatus = () => {
   const { updateStatus, getStatus, loading } = useUserStatus();
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
+  const [selectedPlayingCourt, setSelectedPlayingCourt] = useState('');
+  const [saveDisabled, setSaveDisabled] = useState(false);
   const { status } = useSelector(state => state?.reducer?.userStatus?.status);
 
   useEffect(() => {
@@ -35,14 +33,14 @@ const SetStatus = () => {
 
   useEffect(() => {
     switch (status) {
-      case Labels.setStatus.Want_To_Play:
-        setTab(Labels.setStatus.Want_To_Play);
-        break;
-      case Labels.setStatus.playing:
-        setTab(Labels.setStatus.playing);
-        break;
-      default:
-        setTab(Labels.setStatus.Not_Playing);
+    case Labels.setStatus.Want_To_Play:
+      setTab(Labels.setStatus.Want_To_Play);
+      break;
+    case Labels.setStatus.playing:
+      setTab(Labels.setStatus.playing);
+      break;
+    default:
+      setTab(Labels.setStatus.Not_Playing);
     }
   }, [status]);
 
@@ -51,10 +49,14 @@ const SetStatus = () => {
   };
 
   const isSaveDisable = () => {
-    return (
-      tabName === Labels.setStatus.Want_To_Play &&
-      (selectedCourts.length === 0 || selectedTimes.length === 0)
-    );
+    switch (tabName) {
+    case Labels.setStatus.Want_To_Play:
+      return !selectedCourts?.length || !selectedTimes?.length;
+    case Labels.setStatus.playing:
+      return !selectedPlayingCourt;
+    default:
+      return false;
+    }
   };
 
   const handleSave = () => {
@@ -67,32 +69,32 @@ const SetStatus = () => {
     };
 
     switch (tabName) {
-      case Labels.setStatus.Want_To_Play:
-        const preferredLocationsId = selectedCourts.map(court =>
-          Number(court?.court_id),
-        );
-        const preferredTimeId = selectedTimes.map(time => time?.id);
-        const statusPayload = {
-          status: Labels.setStatus.Want_To_Play,
-          preferred_time_id: preferredTimeId,
-          preferred_locations_id: preferredLocationsId,
-        };
-        commonActions(statusPayload, AVAILABILITY_SET);
-        break;
-
-      case Labels.setStatus.playing:
-        commonActions(
-          { status: Labels.setStatus.playing, playing_location_id: 10 },
-          HOME_FEED,
-        );
-        break;
-
-      case Labels.setStatus.Not_Playing:
-        commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
-        break;
-
-      default:
-        break;
+    case Labels.setStatus.Want_To_Play:
+      const preferredLocationsId = selectedCourts.map(court =>
+        Number(court?.court_id),
+      );
+      const preferredTimeId = selectedTimes.map(time => time?.id);
+      const statusPayload = {
+        status: Labels.setStatus.Want_To_Play,
+        preferred_time_id: preferredTimeId,
+        preferred_locations_id: preferredLocationsId,
+      };
+      commonActions(statusPayload, AVAILABILITY_SET);
+      break;
+    case Labels.setStatus.playing:
+      commonActions(
+        {
+          status: Labels.setStatus.playing,
+          playing_location_id: selectedPlayingCourt?.location_id,
+        },
+        HOME_FEED,
+      );
+      break;
+    case Labels.setStatus.Not_Playing:
+      commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
+      break;
+    default:
+      break;
     }
   };
 
@@ -100,25 +102,37 @@ const SetStatus = () => {
     getAdd();
   }, []);
 
-  const handleCourtSelection = courts => setSelectedCourts(courts);
+  const handleCourtSelection = courts => {
+    setSelectedCourts(courts);
+  };
 
-  const handleTimeSelection = times => setSelectedTimes(times);
+  const handleTimeSelection = times => {
+    setSelectedTimes(times);
+  };
+
+  const handleOnCourtSelect = court => {
+    setSelectedPlayingCourt(court);
+  };
+
+  useEffect(() => {
+    setSaveDisabled(isSaveDisable());
+  }, [selectedCourts, selectedTimes, selectedPlayingCourt, tabName]);
 
   const renderContent = (tabName: string) => {
     switch (tabName) {
-      case Labels.setStatus.Not_Playing:
-        return <NotAvailableView adData={null} />;
-      case Labels.setStatus.Want_To_Play:
-        return (
-          <SetStatusAvailable
-            onSelectCourts={handleCourtSelection}
-            onTimeSelect={handleTimeSelection}
-          />
-        );
-      case Labels.setStatus.playing:
-        return <SetStatusPlaying />;
-      default:
-        return null;
+    case Labels.setStatus.Not_Playing:
+      return <NotAvailableView adData={null} />;
+    case Labels.setStatus.Want_To_Play:
+      return (
+        <SetStatusAvailable
+          onSelectCourts={handleCourtSelection}
+          onTimeSelect={handleTimeSelection}
+        />
+      );
+    case Labels.setStatus.playing:
+      return <SetStatusPlaying onCourtSelect={handleOnCourtSelect} />;
+    default:
+      return null;
     }
   };
 
@@ -150,7 +164,7 @@ const SetStatus = () => {
           {renderContent(tabName)}
           <View style={styles.bottomSpace}>
             <OnboardingFooter
-              isNextDisable={isSaveDisable()}
+              isNextDisable={saveDisabled}
               backTitle={Buttons.CANCEL}
               nextTitle={
                 tabName === Labels.setStatus.playing
@@ -159,7 +173,7 @@ const SetStatus = () => {
               }
               onBackPress={() => goBack()}
               onNextPress={() => handleSave()}
-              role={isSaveDisable() ? ButtonRole.default : ButtonRole.primary}
+              role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
             />
           </View>
         </View>
