@@ -7,11 +7,12 @@ import { useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
 import { LocBlack, RadioSelected, RadioUnseleted } from '@assets/images';
 import { SetStatusPlayingProps } from './types';
+import { RootState } from '@redux/store';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
-  const { courts } = useSelector(state => state?.reducer?.courts);
-  const [selectedCourt, setSelectedCourt] = useState(null);
-  const { status } = useSelector(state => state?.reducer?.userStatus);
+  const { courts } = useSelector((state: RootState) => state?.reducer?.courts);
+  const [selectedCourt, setSelectedCourt] = useState<string>('');
+  const { status } = useSelector((state: RootState) => state?.reducer?.userStatus);
 
   useEffect(() => {
     if (
