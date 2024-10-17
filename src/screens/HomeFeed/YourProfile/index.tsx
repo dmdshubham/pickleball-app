@@ -145,8 +145,8 @@ const YourProfile = () => {
   return (
     <CommonSafeAreaView>
       <KeyboardAvoidView>
-        <ScrollView>
-          <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
+        <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
+        <ScrollView showsHorizontalScrollIndicator={false}>
           <View style={styles.container}>
             <AddProfilePic
               modalVisible={modalVisible}
