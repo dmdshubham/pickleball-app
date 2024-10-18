@@ -64,14 +64,15 @@
     "RATINGS": "0,0",
     "SEARCH_COURT": "Rechercher un terrain",
     "PLACEHOLDER_ZERO": "0",
-    "SEARCH_ADDRESS": "Rechercher une adresse",
-    "SEARCH": "Recherche...",
-    "SUPPORT": "Entrez la description.",
-    "ENTER_CURRENT_PASSWORD": "Entrez votre mot de passe actuel",
-    "ENTER_CONFIRM_PASSWORD": "Confirmer votre nouveau mot de passe",
-    "ENTER_NEW_PASSWORD": "Entrez votre nouveau mot de passe",
-    "ENTER_NEW_EMAIL": "Entrez un nouvel e-mail",
-    "ENTER_UNIVERSITY_EMAIL": "Entrez l'e-mail de l'université"
+    "SEARCH_ADDRESS": "Search address",
+    "SEARCH": "Search...",
+    "SUPPORT": "Enter description..",
+    "ENTER_CURRENT_PASSWORD": "Enter your current password",
+    "ENTER_CONFIRM_PASSWORD": "Confirm your new password",
+    "ENTER_NEW_PASSWORD": "Enter your new password",
+    "ENTER_NEW_EMAIL": "Enter a new email",
+    "ENTER_UNIVERSITY_EMAIL": "Enter university email",
+    "SEARCH_COUNTRY_CODE": "Rechercher le code du pays"
   },
 
   "Labels": {
@@ -167,7 +168,15 @@
       "TOP": "haut",
       "Open_Email_Error": "Une erreur s'est produite",
       "Location_Grated": "Accès à la localisation accordé !",
-      "Location_Grated_Desc": "Vous pouvez maintenant trouver des jeux, des courts et des groupes près de chez vous."
+      "Location_Grated_Desc": "Vous pouvez maintenant trouver des jeux, des courts et des groupes près de chez vous.",
+      "Send_Otp_Description": "Nous vous enverrons un SMS pour vérifier votre numéro de téléphone",
+      "phoneNumber": "Numéro de téléphone",
+      "codeArriveWithin": "Le code devrait arriver dans",
+      "didNotReceiveCode": "Vous n'avez pas reçu de code ?",
+      "sendAgainCode": "Cliquez ici pour renvoyer.",
+      "continue": "Continuer",
+      "back": "Retour",
+      "searchCountryCode": "Rechercher le code du pays"
     },
     "ratings": {
       "Rating_Header": "Connecter \nPickleballGo à \nDUPR",
@@ -532,7 +541,8 @@
     "emptyStudentEmail": "Veuillez entrer l'e-mail étudiant",
     "validStudentEmail": "Veuillez entrer un e-mail étudiant valide",
     "passwordNotMatch": "Le nouveau mot de passe et le mot de passe de confirmation ne correspondent pas",
-    "validPassword": "Votre mot de passe doit comporter au moins 8 caractères"
+    "validPassword": "Votre mot de passe doit comporter au moins 8 caractères",
+    "emptyPhoneNumber": "Veuillez entrer un numéro de téléphone"
   },
   "ActionBottons": {
     "sendMessage": "Envoyer le message",

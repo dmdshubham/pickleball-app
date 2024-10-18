@@ -11,7 +11,9 @@ import {
   Percentages,
   Position,
   Spacing,
+  Thickness,
 } from '@constants/common';
+import { rf, rh, rw } from '@utils/commonUtils';
 
 const HeightWidth = {
   profilePic: 216,
@@ -148,4 +150,77 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   width120: { width: 120 },
+  rowInputWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginVertical: Spacing.small3,
+  },
+  countryCodeWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    borderBottomWidth: Thickness.small1,
+    borderColor: Color.dimGray,
+    paddingVertical: Spacing.medium1,
+  },
+  countryCodeText: {
+    marginRight: Spacing.small2,
+  },
+  phoneInputParent: {
+    marginBottom: Spacing.xxSmall,
+  },
+  phoneInputWrapper: {
+    flex: Spacing.xSmall1,
+    marginLeft: Spacing.small3,
+  },
+  errorViewStyle: {
+    flexDirection: FlexDirection.row,
+    marginVertical: Spacing.small2,
+  },
+  errorText: {
+    marginLeft: Spacing.small3,
+  },
+  codeArriveText: {
+    textAlign: Alignment.center,
+  },
+  bottomTextWrapper: {
+    marginTop: rh(Spacing.medium2),
+    alignItems: Alignment.center,
+  },
+  continueButton: {
+    height: rh(Spacing.large2),
+    marginBottom: rh(Spacing.small4),
+  },
+  enterCodeContainer: {
+    height: Percentages.percent85,
+    justifyContent: Alignment.center,
+  },
+  continueButtonWrapper: {
+    flex: Spacing.spacingPoint2,
+    justifyContent: Alignment.center,
+  },
+  topContainer: {
+    flex: Spacing.xSmall1,
+  },
+  otpContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    width: Percentages.percent80,
+    marginBottom: rh(Spacing.medium1),
+    alignSelf: Alignment.center,
+    marginTop: rh(Spacing.large2),
+  },
+  otpInput: {
+    width: rw(Dimension.medium1),
+    height: rw(Dimension.medium1),
+    borderBottomWidth: Thickness.small1,
+    borderColor: Color.aquaMarine1,
+    textAlign: Alignment.center,
+    color: Color.white,
+    fontSize: rf(FontSizes.fontLarge6),
+    fontFamily: Fonts.workSansMedium,
+    paddingVertical:Spacing.xxSmall
+  },
+  backButtonText:{
+    alignSelf:Alignment.center
+  }
 });
