@@ -8,14 +8,16 @@ import { useSelector } from 'react-redux';
 import { CourtAndTimeListType } from '@enums/ENUM';
 import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
 
-const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
+const SelectCourtsView = ({ onSelectCourts, onSaveCourts }: SetStatusCallbackProps) => {
   const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
   const [showAddCourts, setShowAddCourts] = useState(false);
   const [isToggle, setIsToggle] = useState(true);
+  const [selectedCourts, setSelectedCourts] = useState([]);
 
   const { locations = [] } = useSelector(state => state?.reducer?.getFavCourtLocation?.data);
   const { courts = [] } = useSelector(state => state?.reducer?.courts);
-
+  const { recentCourts = [] } = useSelector(state => state?.reducer?.recentCourts);
+  
   const handleToggleButton = () => {
     setIsToggle(!isToggle);
   };
@@ -23,6 +25,12 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
   const handleEditCourt = () => {
     setShowFavouriteCourts(false);
     setShowAddCourts(true);
+  };
+
+  const handleSelectCourts = (selectedCourts) => {
+    setSelectedCourts(selectedCourts);
+    onSaveCourts(selectedCourts);
+    setShowAddCourts(false);
   };
 
   return (
@@ -50,7 +58,9 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
         <AddCourt
           favcourts={locations}
           listData={courts}
+          recentCourts={recentCourts}
           handleClose={() => setShowAddCourts(false)}
+          onSaveCourts={handleSelectCourts}
         />
       )}
     </View>

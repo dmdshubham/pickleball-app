@@ -48,3 +48,10 @@ export const getLocationByID = async params => {
   );
   return response;
 };
+
+export const getRecentCourtsList = async() => {
+  const response = await getData(
+    `${API_ENDPOINTS.RECENT_COURTS}`,
+  );
+  return response;
+};

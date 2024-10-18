@@ -84,5 +84,8 @@ export const styles = StyleSheet.create({
   },
   courtName: {
     width: Percentages.percent90
+  },
+  noCourts:{ 
+    marginTop: Spacing.large1 
   }
 });

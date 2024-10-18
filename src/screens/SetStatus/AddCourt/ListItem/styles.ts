@@ -11,7 +11,7 @@ import {
 export const styles = StyleSheet.create({
   textStyle: {
     marginLeft: Spacing.medium4,
-    width: Percentages.percent90
+    width: Percentages.percent80
   },
   listItemView: {
     flexDirection: FlexDirection.row,

@@ -31,6 +31,7 @@ import bottomTabActionSlice from './bottomTabActionSlice';
 import courtImage from './courtImageSlice';
 import userStatus from './statusSlice';
 import tournamentSlice from './tournamentSlice';
+import recentCourts from './recentCourtsSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -65,6 +66,7 @@ const rootReducer = combineReducers({
   courtImage: courtImage,
   userStatus: userStatus,
   tournaments: tournamentSlice,
+  recentCourts: recentCourts,
 });
 
 export default rootReducer;
