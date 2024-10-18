@@ -8,7 +8,7 @@ export interface AddInfoProps {
   setPhoneNumber: (val: string) => void;
   phoneNumberError: string;
   onPressCode: () => void;
-  isShowModal:boolean
+  isShowModal: boolean;
 }
 
 export interface AddProfilePicProps {
@@ -44,6 +44,7 @@ export interface UpdateDetailProps {
   setMonth: (date: string | number) => void;
   setYear: (date: string | number) => void;
   userData: UserDateProps;
+  setIsChecked: (val: string | number) => void;
 }
 
 export interface UserDateProps {

@@ -78,6 +78,7 @@ const PersonalInfo = () => {
       setMonth,
       setYear,
       setProfilePic,
+      setIsChecked,
       userData,
     });
     if (phoneNumber && step === StepsUI.personalInfo) {
