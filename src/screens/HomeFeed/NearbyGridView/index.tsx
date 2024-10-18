@@ -48,7 +48,7 @@ const NearbyGridView = () => {
         />
       
          <NearByGridComponent 
-          count={tournamentData.totalRecords ?? '0'}
+          count={tournamentData?.totalRecords ?? '0'}
           title={Labels.homeFeed.Tournaments_near_you}
           icon={getTournamentIcon()}
           onGridPress={() => setIsVisibleTournamentsNear(true)}
