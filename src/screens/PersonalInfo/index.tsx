@@ -46,7 +46,6 @@ const PersonalInfo = () => {
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
-
   const [age, setAge] = useState(null);
   const [dob, setDOB] = useState(null);
   const [step, setStep] = useState(StepsUI.personalInfo);
