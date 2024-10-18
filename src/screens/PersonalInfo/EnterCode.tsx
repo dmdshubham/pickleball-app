@@ -1,5 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, KeyboardAvoidingView, TextInput, Keyboard } from 'react-native';
+import {
+  View,
+  KeyboardAvoidingView,
+  TextInput,
+  Keyboard,
+  NativeSyntheticEvent,
+  TextInputKeyPressEventData,
+} from 'react-native';
 import Text from '@components/Text';
 import {
   ButtonRole,
@@ -31,7 +38,10 @@ const EnterCode = ({
   const [timer, setTimer] = useState<number>(TimerValue.SECOND_60);
   const [isRunning, setIsRunning] = useState<boolean>(true);
 
-  const handleKeyPress = (event: any, index: number) => {
+  const handleKeyPress = (
+    event: NativeSyntheticEvent<TextInputKeyPressEventData>,
+    index: number,
+  ) => {
     if (
       event.nativeEvent.key === NativeEventKeyType.BACKLSPACE &&
       index > Length.length0 &&
