@@ -4,14 +4,14 @@ import { Alert } from 'react-native';
 
 // Utility function to handle errors in the request
 export const handleError = (error: AxiosError): Promise<AxiosError> => {
-  if (error.message === API_ERROR_RESPONSE.NO_INTERNET_CONNECTION) {
+  if (error?.message === API_ERROR_RESPONSE.NO_INTERNET_CONNECTION) {
     return Promise.reject(error);
   }
 
-  if (!error.response) {
+  if (!error?.response) {
     Alert.alert(API_ERROR_RESPONSE.SERVER_ERROR);
   } else {
-    switch (error.response.status) {
+    switch (error?.response?.status) {
       case 401:
         Alert.alert(API_ERROR_RESPONSE.ERROR_401);
         break;
@@ -20,6 +20,9 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
         break;
       case 500:
         Alert.alert(API_ERROR_RESPONSE.ERROR_500);
+        break;
+      case 412:
+        Alert.alert(API_ERROR_RESPONSE.ERROR_412);
         break;
       default:
         Alert.alert(API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE);
