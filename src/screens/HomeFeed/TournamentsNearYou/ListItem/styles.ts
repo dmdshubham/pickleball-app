@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { Color, Spacing, BorderRadius, FlexDirection, Alignment, windowWidth } from "@constants/common";
+import { Color, Spacing, BorderRadius, FlexDirection, Alignment, windowWidth, Percentages, Height } from "@constants/common";
 
 export const styles = StyleSheet.create({
   listMainStyle: {
@@ -15,14 +15,18 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.white,
     width: windowWidth * 0.3,
     borderTopLeftRadius: BorderRadius.medium4,
-    borderBottomLeftRadius: BorderRadius.medium4
+    borderBottomLeftRadius: BorderRadius.medium4,
+  },
+  tournamentLogo: {
+    height: Height.height170,
   },
   listTextView: {
     backgroundColor: Color.greyDark,
     flex: Spacing.xSmall1,
     borderTopRightRadius: BorderRadius.medium4,
     borderBottomRightRadius: BorderRadius.medium4,
-    padding: Spacing.medium1
+    paddingHorizontal: Spacing.medium1,
+    justifyContent: Alignment.center
   },
   locationView: {
     flexDirection: FlexDirection.row,
@@ -31,7 +35,7 @@ export const styles = StyleSheet.create({
   },
   locationTxt: {
     marginVertical: Spacing.medium1,
-    marginLeft: Spacing.small3
+    marginHorizontal: Spacing.small3
   },
   tournamentTitle: {
     marginTop: Spacing.small3

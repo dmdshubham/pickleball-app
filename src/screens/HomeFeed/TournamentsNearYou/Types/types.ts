@@ -3,10 +3,12 @@ interface ItemProps {
   startDate: string;
   endDate: string;
   address: string;
+  logo?: string;
+  detailUrl: string;
 }
 export interface ListItemProps {
   item: ItemProps;
-  onRegiterPress: (item: ItemProps) => void
+  onRegiterPress: (detailUrl: string) => void
 }
 export interface closeButtonProps {
   handleCloseTournaments: () => void;

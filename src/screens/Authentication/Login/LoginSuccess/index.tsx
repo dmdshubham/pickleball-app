@@ -19,9 +19,11 @@ import { resetState } from '@redux/reducers/emailVerificationSlice';
 import { useDispatch } from 'react-redux';
 import LocationModal from '@components/LocationModal';
 import { styles } from './styles';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const LoginSuccess = () => {
   const [isVisibleLocationView, setVisibleLocationView] = useState(false);
+  const { userData } = useGetUserDetails();
   const dispatch = useDispatch();
   const setMyProfile = async () => {
     dispatch(resetState());
@@ -66,7 +68,7 @@ const LoginSuccess = () => {
       <View style={styles.container}>
         <Text
           style={globalStyles.primaryText}
-          content={`${Labels.authentication.Welcome_User} !`}
+          content={`${Labels.authentication.Welcome_User} ${userData?.first_name}!`}
         />
         <TextWrapper style={styles.contentSpace} />
         <Text

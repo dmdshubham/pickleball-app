@@ -7,7 +7,7 @@ import {
   Fonts,
   FontSizes,
   Percentages,
-  Spacing
+  Spacing,
 } from '@constants/common';
 
 const ITEM_HEIGHT = 50;
@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
     height: ITEM_HEIGHT,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    width: Percentages.percent45
+    width: Spacing.spacing120,
   },
   itemText: {
     fontSize: FontSizes.fontLarge2,
@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.dimGray,
   },
   numberView: {
-    alignSelf: Alignment.flex_start, 
-    marginStart: Spacing.xxxLarge4
-  }
+    alignSelf: Alignment.flex_start,
+    marginStart: Spacing.xxxLarge4,
+  },
 });

@@ -97,7 +97,9 @@ export enum CalendarGameType {
   MONTH = 'month',
   WEEK = 'week',
   WEEKS = 'weeks',
-  YEAR = 'year'
+  YEAR = 'year',
+  DAYS = 'days',
+  DAY = 'day'
 }
 
 export enum NewGame {

@@ -15,6 +15,7 @@ import NearByGridComponent from './components/NearByGridComponent';
 import GameListPopup from '@screens/ExplorerFeed/components/GameListPopup';
 import { GamesNearList } from '../../../data/DummyDataList';
 import SignUpModal from '@components/SignUpModal';
+import { useGetTournaments } from '@redux/hooks/useGetTournaments';
 
 const NearbyGridView = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -24,6 +25,7 @@ const NearbyGridView = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const handleClose = () => setIsVisibleGamesNear(false);
+  const { tournamentData } = useGetTournaments();
 
   const handleCloseTournaments = () => setIsVisibleTournamentsNear(false);
 
@@ -46,7 +48,7 @@ const NearbyGridView = () => {
         />
       
          <NearByGridComponent 
-          count={'3'}
+          count={tournamentData.totalRecords ?? '0'}
           title={Labels.homeFeed.Tournaments_near_you}
           icon={getTournamentIcon()}
           onGridPress={() => setIsVisibleTournamentsNear(true)}
