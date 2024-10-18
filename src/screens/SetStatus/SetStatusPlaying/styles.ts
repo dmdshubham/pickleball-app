@@ -55,5 +55,10 @@ export const styles = StyleSheet.create({
     justifyContent:Alignment.center,
     alignItems: Alignment.center,
     marginLeft: -Spacing.small4
+  },
+  locationContainer: {
+    flex: Dimension.xxxxSmall2, 
+    marginTop: Spacing.medium4,
+    paddingBottom: Spacing.xxxxLarge3
   }
 });

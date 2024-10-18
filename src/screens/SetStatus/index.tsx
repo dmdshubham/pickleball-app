@@ -15,6 +15,7 @@ import NotAvailableView from './NotAvailableView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useSelector } from 'react-redux';
+import { useRecentCourts } from '@redux/hooks/useRecentCourts';
 
 const SetStatus = () => {
   const [tabName, setTab] = useState('');
@@ -27,8 +28,11 @@ const SetStatus = () => {
   const [saveDisabled, setSaveDisabled] = useState(false);
   const { status } = useSelector(state => state?.reducer?.userStatus?.status);
 
+  const { getRecentCourtsData } = useRecentCourts();
+
   useEffect(() => {
     getStatus();
+    getRecentCourtsData();
   }, []);
 
   useEffect(() => {
@@ -71,7 +75,7 @@ const SetStatus = () => {
     switch (tabName) {
     case Labels.setStatus.Want_To_Play:
       const preferredLocationsId = selectedCourts.map(court =>
-        Number(court?.court_id),
+        Number(court?.location_id),
       );
       const preferredTimeId = selectedTimes.map(time => time?.id);
       const statusPayload = {
@@ -118,6 +122,11 @@ const SetStatus = () => {
     setSaveDisabled(isSaveDisable());
   }, [selectedCourts, selectedTimes, selectedPlayingCourt, tabName]);
 
+  // TODO: need to save the states when courts selected from sectionlist
+  const handleOnSaveCourts = (courts) => {
+    //setSelectedCourts(courts);
+  };
+
   const renderContent = (tabName: string) => {
     switch (tabName) {
     case Labels.setStatus.Not_Playing:
@@ -127,6 +136,7 @@ const SetStatus = () => {
         <SetStatusAvailable
           onSelectCourts={handleCourtSelection}
           onTimeSelect={handleTimeSelection}
+          onSaveCourts={handleOnSaveCourts}
         />
       );
     case Labels.setStatus.playing:

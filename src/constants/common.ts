@@ -451,6 +451,7 @@ export enum SliceNames {
   courtImage = 'courtImage',
   userStatus = 'userStatus',
   tournament = 'tournament',
+  recentCourts = 'recentCourts',
 }
 
 export enum GameType {
