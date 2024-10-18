@@ -335,3 +335,16 @@ export const leaveFromGroup = (channel, sdk) => {
     .leave()
     .then(() => sdk.clearCachedMessages([channel.url]).catch(NOOP));
 };
+
+export const formatPhoneNumber = (input: string): string => {
+  const cleaned = input.replace(/\D/g, '');
+  const match = cleaned.match(/^(\d{1,4})(\d{1,3})(\d{3})(\d{4})$/);
+  if (match) {
+    const countryCode = match[1];
+    const areaCode = match[2];
+    const firstPart = match[3];
+    const secondPart = match[4];
+    return `+${countryCode} ${areaCode} ${firstPart} ${secondPart}`;
+  }
+  return input;
+};

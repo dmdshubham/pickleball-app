@@ -6,14 +6,16 @@ interface StepHeaderPorps {
     heading?: string,
     subHeading?: string,
     styles? : Object
+    additionalText?:string
 }
 
-const StepHeader = ({ heading, subHeading, styles }: StepHeaderPorps) => {
+const StepHeader = ({ heading, subHeading, styles, additionalText }: StepHeaderPorps) => {
   return (
     <>
       {heading ?
         <Text
           style={[globalStyles.primaryText, styles]}
+          additionalText={additionalText}
           content={heading} />
         : null}
 

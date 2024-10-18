@@ -129,7 +129,8 @@ export const CourtAndTimeListType = Object.freeze({
 });
 
 export enum BehaviourType {
-  PADDING = 'padding'
+  PADDING = 'padding',
+  HEIGHT = 'height'
 }
 
 export enum SendBirdIconType {
@@ -151,4 +152,17 @@ export enum LocationCordinatesTypes {
   longitude = 0,
   longitudeDelta = 0,
   latitudeDelta = 0,
+}
+export enum KeyboardType {
+  PHONE_PAD = 'phone-pad',
+  NUMBER_PAD = 'number-pad'
+}
+export enum NativeEventKeyType {
+  BACKLSPACE = 'Backspace'
+}
+
+export enum TimerValue {
+  SECOND_0 = 0,
+  SECOND_60 = 60,
+  MILISECOND_1 = 1000
 }

@@ -345,6 +345,7 @@ export enum Steps {
   Step6 = 6,
   Step7 = 7,
   Step8 = 8,
+  Step9 = 9
 }
 
 export enum Durations {
@@ -387,6 +388,8 @@ export enum Length {
   length0 = 0,
   length1 = 1,
   length2 = 2,
+  length3 = 3,
+  length4 = 4,
   length5 = 5,
 }
 
@@ -413,6 +416,7 @@ export enum StepsUI {
   personalInfo = 'personalInfo',
   uploadProfile = 'uploadProfile',
   birthday = 'birthday',
+  enterCode = 'enterCode'
 }
 export const YourHandle = 'yourhandle'; // Temporary handle
 

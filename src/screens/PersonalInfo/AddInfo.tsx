@@ -1,26 +1,36 @@
 import React from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { AddInfoProps } from './types';
 import Input from '@components/TextInput';
-import { Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
-import { Color, YourHandle } from '@constants/common';
-import { Links } from '@constants/links';
-import { openPGAppHandle } from '@apis/Utils/utils';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
+import {
+  Color,
+  Dimension,
+  Fonts,
+  FontSizes,
+  Opacity,
+  Thickness,
+} from '@constants/common';
+import { rf } from '@utils/commonUtils';
+import { styles } from './styles';
+import { ChevronDown, ChevronUp } from '@assets/images';
+import { KeyboardType } from '@enums/ENUM';
+import InfoCircle from '@assets/images/info-circle';
 
-const AddInfo = (props: AddInfoProps) => {
-  const {
-    nameVal,
-    surNameVal,
-    nicknameVal,
-    setName,
-    setSurname,
-    setNickname,
-    nickNameError,
-  } = props;
-
+const AddInfo = ({
+  nameVal,
+  surNameVal,
+  phoneNumberVal,
+  countryCode,
+  setName,
+  setSurname,
+  setPhoneNumber,
+  phoneNumberError,
+  onPressCode,
+  isShowModal,
+}: AddInfoProps) => {
   return (
     <KeyboardAvoidView>
       <View>
@@ -36,25 +46,65 @@ const AddInfo = (props: AddInfoProps) => {
           placeholder={'Placeholders.ENTER_LAST_NAME'}
           label={'Labels.onboarding.Surname'}
         />
-        <Input
-          value={nicknameVal}
-          subLabel={'Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle'}
-          onChangeText={value => setNickname(value)}
-          placeholder={'Placeholders.ENTER_HANDLE'}
-          label={'Labels.onboarding.Nick_Name'}
-          error={nickNameError}
-          hasLink={true}
-        />
         <Text
-          style={globalStyles.secondaryText}
-          content={Links.PBGO_App}
-          links={[
-            {
-              text: YourHandle,
-              onPress: openPGAppHandle,
-              style: { color: Color.aquaMarine1 },
-            },
-          ]}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          content="Labels.onboarding.phoneNumber"
+        />
+        <View style={styles.rowInputWrapper}>
+          <TouchableOpacity
+            onPress={onPressCode}
+            activeOpacity={Opacity.opacity8}>
+            <View style={styles.countryCodeWrapper}>
+              <Text
+                content={countryCode}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontLarge2}
+                style={styles.countryCodeText}
+              />
+              {isShowModal ? (
+                <ChevronUp
+                  pathStroke={Color.white}
+                  strokeWidth={Thickness.small2}
+                  height={Dimension.xSmall1}
+                  width={Dimension.xSmall1}
+                />
+              ) : (
+                <ChevronDown
+                  pathStroke={Color.white}
+                  strokeWidth={Thickness.small2}
+                  height={Dimension.xSmall1}
+                  width={Dimension.xSmall1}
+                />
+              )}
+            </View>
+          </TouchableOpacity>
+          <View style={styles.phoneInputWrapper}>
+            <Input
+              value={phoneNumberVal}
+              onChangeText={setPhoneNumber}
+              placeholder={'Placeholders.PHONE_NUMBER'}
+              parentStyle={styles.phoneInputParent}
+              keyboardType={KeyboardType.PHONE_PAD}
+            />
+          </View>
+        </View>
+        {phoneNumberError && (
+          <View style={styles.errorViewStyle}>
+            <InfoCircle />
+            <Text
+              color={Color.lightSalmonPink}
+              fontSize={FontSizes.fontSmall2}
+              fontFamily={Fonts.sfProRegular}
+              content={phoneNumberError}
+              style={styles.errorText}
+            />
+          </View>
+        )}
+        <Text
+          content={'Labels.onboarding.Send_Otp_Description'}
+          fontFamily={Fonts.sfProRegular}
+          fontSize={rf(FontSizes.fontSmall2)}
         />
       </View>
     </KeyboardAvoidView>

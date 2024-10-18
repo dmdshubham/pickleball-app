@@ -1,11 +1,20 @@
-import { ANIMATION_TYPE } from '@constants/enum';
 import { Modal } from 'react-native';
+import { ANIMATION_TYPE } from '@constants/enum';
+import { ModalViewProps } from '../../types/common';
 
-const ModalView = ({ children, fromSignup }: any) => (
+const ModalView = ({
+  children,
+  fromSignup,
+  transparent = true,
+  visible = true,
+  ...props
+}: ModalViewProps) => (
   <Modal
     animationType={fromSignup ? ANIMATION_TYPE.NONE : ANIMATION_TYPE.SLIDE}
-    transparent={true}
-    visible={true}>
+    transparent={transparent}
+    visible={visible}
+    {...props}
+    >
     {children}
   </Modal>
 );

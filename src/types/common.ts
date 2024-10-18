@@ -1,4 +1,5 @@
-import { ViewProps, ViewStyle } from 'react-native';
+import { ReactNode } from 'react';
+import { ModalProps, ViewProps, ViewStyle } from 'react-native';
 
 interface CourtAvailability {
   ID: number;
@@ -179,4 +180,21 @@ export interface AdObject {
   user_frequency_views?: string;
   viewable_url?: string;
   width?: string;
+}
+export interface CountryCodeProps {
+  name: string;
+  dial_code: string;
+  code: string;
+}
+export interface CountryCodePickerProps {
+  isVisible: boolean;
+  onDismiss?: ModalProps['onDismiss'];
+  onRequestClose?: ModalProps['onRequestClose'];
+  selectedCountryCode: (val:string) => void;
+}
+export interface ModalViewProps extends ModalProps {
+  transparent?: ModalProps['transparent'];
+  visible?: ModalProps['visible'];
+  children?: ReactNode;
+  fromSignup: boolean;
 }
