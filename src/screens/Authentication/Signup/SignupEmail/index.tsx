@@ -48,13 +48,13 @@ const SignupEmail = () => {
 
   const doSignup = async () => {
     if (nameVal === '') {
-      setNameError(InputFieldError.EMPTY_NAME);
+      setNameError('InputFieldError.EMPTY_NAME');
     } else if (surNameVal === '') {
-      setSurNameError(InputFieldError.EMPTY_SURNAME);
+      setSurNameError('InputFieldError.EMPTY_SURNAME');
     } else if (emailVal == '') {
-      setEmailError(InputFieldError.EMPTY_EMAIL);
+      setEmailError('InputFieldError.EMPTY_EMAIL');
     } else if (!isEmailValid(emailVal)) {
-      setEmailError(InputFieldError.VALID_EMAIL);
+      setEmailError('InputFieldError.VALID_EMAIL');
     } else {
       emailLookUp(emailVal);
     }
@@ -85,27 +85,27 @@ const SignupEmail = () => {
           <Input
             value={nameVal}
             onChangeText={value => onChangeName(value)}
-            placeholder={Placeholders.ENTER_FIRST_NAME}
-            label={Labels.onboarding.Name}
+            placeholder={'Placeholders.ENTER_FIRST_NAME'}
+            label={'Labels.onboarding.Name'}
             error={nameError}
           />
           <Input
             value={surNameVal}
             onChangeText={value => onChangeSurName(value)}
-            placeholder={Placeholders.ENTER_LAST_NAME}
-            label={Labels.onboarding.Surname}
+            placeholder={'Placeholders.ENTER_LAST_NAME'}
+            label={'Labels.onboarding.Surname'}
             error={surNameError}
           />
           <Input
             value={emailVal}
             onChangeText={value => onChangeEmail(value)}
-            placeholder={Placeholders.ENTER_EMAIL}
-            label={Labels.common.Email}
+            placeholder={'Placeholders.ENTER_EMAIL'}
+            label={'Labels.common.Email'}
             error={emailError}
           />
           <Button
             onPress={doSignup}
-            title={Buttons.CONTINUE}
+            title={'Buttons.CONTINUE'}
             role={
               isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default
             }
@@ -114,7 +114,7 @@ const SignupEmail = () => {
           <TextWrapper style={globalStyles.footer}>
             <Footer
               navigation={navigation}
-              content={Labels.common.Account_Exist}
+              content={'Labels.common.Account_Exist'}
             />
           </TextWrapper>
         </KeyboardAvoidView>

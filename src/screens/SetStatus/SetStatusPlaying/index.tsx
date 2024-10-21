@@ -37,13 +37,13 @@ const SetStatusPlaying = () => {
   return (
     <ScrollView>
       <Text
-        content={Labels.setStatus.Location}
+        content={'Labels.setStatus.Location'}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontMedium1}
         style={styles.locTxt}
       />
       <Text
-        content={Labels.setStatus.Based_On_Location}
+        content={'Labels.setStatus.Based_On_Location'}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontSmall2}
       />

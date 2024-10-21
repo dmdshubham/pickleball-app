@@ -34,14 +34,14 @@ const ProfileRating = () => {
         <ScrollView contentContainerStyle={styles.scrollViewContent}>
           <View style={styles.scrollViewInnerContent}>
             <Text
-              content={Labels.ratings.Rating_Header}
+              content={'Labels.ratings.Rating_Header'}
               style={globalStyles.primaryText}
             />
             <View style={styles.duprView}>
               <View>
                 <Dupr />
                 <Text
-                  content={Labels.ratings.Powered_By_DUPR}
+                  content={'Labels.ratings.Powered_By_DUPR'}
                   style={globalStyles.smallText}
                   links={[
                     {
@@ -57,35 +57,42 @@ const ProfileRating = () => {
               </View>
               <View style={styles.duprSubView}>
                 <Text
-                  content={Labels.ratings.DUPR_Rating}
+                  content={'Labels.ratings.DUPR_Rating'}
                   style={globalStyles.header2}
                 />
                 <Text
-                  content={Labels.ratings.No_DUPR_Ratings}
+                  content={'Labels.ratings.No_DUPR_Ratings'}
                   style={[globalStyles.secondaryText, styles.noRatingTxt]}
                 />
                 <Button
-                  title={Labels.ratings.Connect_My_DUPR}
+                  title={'Labels.ratings.Connect_My_DUPR'}
                   role={ButtonRole.duprConnectButton}
                   color={Color.white}
                   onPress={handleConnectToDupr}
                 />
               </View>
             </View>
-            <Button 
-              onPress={handleConnectToDupr} 
-              title={Buttons.CREATE_DUP_ACCOUNT} 
+            <Button
+              onPress={handleConnectToDupr}
+              title={'Buttons.CREATE_DUP_ACCOUNT'}
               role={ButtonRole.primary}
               color={Color.white}
             />
-            <Button 
-              onPress={redirectToNextScreen} 
-              title={Buttons.DONT_HAVE_DUPR} 
+            <Button
+              onPress={redirectToNextScreen}
+              title={'Buttons.DONT_HAVE_DUPR'}
               role={ButtonRole.transparentContainerYellow}
               color={Color.white}
               style={globalStyles.marginTop16}
             />
-            <View style={{justifyContent:'center', padding: 24, alignItems:'center'}}><NoRatings /></View>
+            <View
+              style={{
+                justifyContent: 'center',
+                padding: 24,
+                alignItems: 'center',
+              }}>
+              <NoRatings />
+            </View>
           </View>
         </ScrollView>
         <OnboardingFooter

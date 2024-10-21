@@ -9,11 +9,11 @@ import { Labels } from '@constants/labels';
 const LoginHeader = () => {
   return (
     <View>
-      <Text style={globalStyles.primaryText} content={Labels.common.Log_In} />
+      <Text style={globalStyles.primaryText} content={'Labels.common.Log_In'} />
       <TextWrapper style={styles.contentSpace} />
       <Text
         style={globalStyles.subHeading}
-        content={Labels.authentication.Enter_Password_Note}
+        content={'Labels.authentication.Enter_Password_Note'}
       />
       <TextWrapper style={styles.spaceStyle} />
     </View>

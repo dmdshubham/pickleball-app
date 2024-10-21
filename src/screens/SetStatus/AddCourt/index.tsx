@@ -26,14 +26,20 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
     () => [
       {
         title: Labels.setStatus.Your_Fav_Courts,
-        data: favcourts?.map(court => ({ name: court.court_name, isChecked: false })),
+        data: favcourts?.map(court => ({
+          name: court.court_name,
+          isChecked: false,
+        })),
       },
       {
         title: Labels.setStatus.All_Nearby_Courts,
-        data: listData?.map(court => ({ name: court.court_name, isChecked: false })),
+        data: listData?.map(court => ({
+          name: court.court_name,
+          isChecked: false,
+        })),
       },
     ],
-    [favcourts, listData]
+    [favcourts, listData],
   );
 
   const handleSearch = (value: string) => setSearchText(value);
@@ -45,7 +51,7 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
       const courtsFilteredData = SelectCourtsList.map(section => ({
         ...section,
         data: section.data.filter(court =>
-          court.name.toLowerCase().includes(searchText.toLowerCase())
+          court.name.toLowerCase().includes(searchText.toLowerCase()),
         ),
       }));
       setFilteredData(courtsFilteredData);
@@ -58,7 +64,7 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
     if (isGuestLogin) {
       setShowSignupModal(true);
     } else {
-      handleClose(); 
+      handleClose();
       navigate(ADD_COURT_NAVIGATOR, {
         screen: ADD_NEW_COURT,
       });
@@ -71,7 +77,7 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
         <ScrollView style={styles.modalView}>
           <View style={styles.textView}>
             <Text
-              content={Labels.setStatus.Select_Courts}
+              content={'Labels.setStatus.Select_Courts'}
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontLarge4}
               style={styles.topHeadingText}
@@ -79,10 +85,10 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
             <SearchBar
               searchText={searchText}
               handleSearch={handleSearch}
-              placeHolder={Placeholders.SEARCH_COURT}
+              placeHolder={'Placeholders.SEARCH_COURT'}
             />
             <Text
-              content={Labels.onboarding.Cant_Find_Court}
+              content={'Labels.onboarding.Cant_Find_Court'}
               links={[
                 {
                   text: Labels.onboarding.Add_Court,
@@ -121,8 +127,8 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
         </ScrollView>
         <View style={styles.bottomSpace}>
           <OnboardingFooter
-            backTitle={Buttons.CANCEL}
-            nextTitle={Buttons.SAVE}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={'Buttons.SAVE'}
             onBackPress={handleClose}
             onNextPress={() => {}}
           />

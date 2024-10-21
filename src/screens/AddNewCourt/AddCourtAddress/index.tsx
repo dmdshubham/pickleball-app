@@ -29,7 +29,7 @@ const AddCourtAddress = ({ onSelectLocation }) => {
       <View style={styles.suggestionsContainer}>
         <GooglePlacesAutocomplete
           ref={googlePlacesRef}
-          placeholder={Placeholders.SEARCH_ADDRESS}
+          placeholder={'Placeholders.SEARCH_ADDRESS'}
           onPress={(data, details = null) => {
             handleLocationSelect(details);
             onSelectLocation(details);

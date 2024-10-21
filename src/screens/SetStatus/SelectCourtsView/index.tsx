@@ -13,7 +13,9 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
   const [showAddCourts, setShowAddCourts] = useState(false);
   const [isToggle, setIsToggle] = useState(true);
 
-  const { locations = [] } = useSelector(state => state?.reducer?.getFavCourtLocation?.data);
+  const { locations = [] } = useSelector(
+    state => state?.reducer?.getFavCourtLocation?.data,
+  );
   const { courts = [] } = useSelector(state => state?.reducer?.courts);
 
   const handleToggleButton = () => {
@@ -28,7 +30,7 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
   return (
     <View>
       <SelectCourtsTimeView
-        heading={Labels.setStatus.Select_Courts}
+        heading={'Labels.setStatus.Select_Courts'}
         listData={courts}
         plusButtonClick={() => setShowAddCourts(true)}
         toggleButtonClick={handleToggleButton}
@@ -40,7 +42,7 @@ const SelectCourtsView = ({ onSelectCourts }: SetStatusCallbackProps) => {
       {showFavouriteCourts ? (
         <ModalForCourtAndTimeList
           listData={locations}
-          heading={Labels.setStatus.Fav_Courts}
+          heading={'Labels.setStatus.Fav_Courts'}
           handleClose={() => setShowFavouriteCourts(false)}
           handleEdit={handleEditCourt}
           type={CourtAndTimeListType.COURTS}

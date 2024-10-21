@@ -22,11 +22,15 @@ import { replace } from '@utils/navUtils';
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
   const [showMap, setShowMap] = useState(true);
-  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(null);
+  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
+    null,
+  );
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
   const { loading, sendCourtDetails, data } = useAddCourtDetails();
-  const userData = useSelector((state: any) => state.reducer.getUserDetails.userData);
+  const userData = useSelector(
+    (state: any) => state.reducer.getUserDetails.userData,
+  );
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
 
@@ -125,7 +129,15 @@ const AddNewCourt: React.FC = () => {
   }, []);
 
   const validateFields = useCallback(() => {
-    const { locationName, amenity_ids, netline_ids, surface_feature_ids, total_courts, type, court_name } = courtDetails;
+    const {
+      locationName,
+      amenity_ids,
+      netline_ids,
+      surface_feature_ids,
+      total_courts,
+      type,
+      court_name,
+    } = courtDetails;
     if (
       locationName.trim() &&
       amenity_ids.length &&
@@ -157,11 +169,11 @@ const AddNewCourt: React.FC = () => {
         <View style={styles.container}>
           <View style={styles.subContainer}>
             <StepHeader
-              heading={Labels.addCourt.Add_New_Court}
+              heading={'Labels.addCourt.Add_New_Court'}
               subHeading={
                 showMap
-                  ? Labels.addCourt.Default_View_Subheading
-                  : Labels.addCourt.Fill_Court_Details
+                  ? 'Labels.addCourt.Default_View_Subheading'
+                  : 'Labels.addCourt.Fill_Court_Details'
               }
               styles={globalStyles.width80}
             />
@@ -175,8 +187,8 @@ const AddNewCourt: React.FC = () => {
             />
           )}
           <OnboardingFooter
-            backTitle={Buttons.CANCEL}
-            nextTitle={showMap ? Buttons.NEXT : Buttons.SAVE}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
             role={showMap ? ButtonRole.primary : buttonRole}
             onBackPress={handleBackPress}
             onNextPress={handleNext}

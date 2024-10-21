@@ -15,7 +15,7 @@ import {
   GameType,
   windowHeight,
   windowWidth,
-  DateFormat
+  DateFormat,
 } from '@constants/common';
 import Config from 'react-native-config';
 
@@ -176,13 +176,13 @@ export const checkValidField = ({
 }: ValidationProps) => {
   switch (true) {
     case nameVal === '':
-      setNameError(InputFieldError.EMPTY_NAME);
+      setNameError('InputFieldError.EMPTY_NAME');
       break;
     case surNameVal === '':
-      setSurnameError(InputFieldError.EMPTY_SURNAME);
+      setSurnameError('InputFieldError.EMPTY_SURNAME');
       break;
     case nicknameVal === '':
-      setNicknameError(InputFieldError.EMPTY_HANDLE);
+      setNicknameError('InputFieldError.EMPTY_HANDLE');
       break;
     default:
       updateUserDetails();

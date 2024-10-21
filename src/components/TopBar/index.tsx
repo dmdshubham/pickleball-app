@@ -18,7 +18,7 @@ interface props {
   bellIconPress?: () => void;
   navigateToMyAccount: () => void;
   imageUrl?: string;
-  disabled? : boolean;
+  disabled?: boolean;
 }
 
 const TopBar = ({
@@ -28,7 +28,7 @@ const TopBar = ({
   availabilityText,
   navigateToMyAccount,
   imageUrl,
-  disabled
+  disabled,
 }: props) => {
   return (
     <View>

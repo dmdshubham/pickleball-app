@@ -40,6 +40,7 @@ import {
 import SignUpModal from '@components/SignUpModal';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { RootState } from '@redux/store';
+import { useTranslation } from 'react-i18next';
 
 const Courts = ({ searchText }: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -57,7 +58,7 @@ const Courts = ({ searchText }: CourtsProps) => {
   const { userData } = useSelector((state: RootState) => state.reducer?.getUserDetails);
   
   useFetchLocation({ setLocation });
-
+const { t } = useTranslation()
   useEffect(() => {
     if (!isGuestLogin) {
       getFavCourt();
@@ -118,7 +119,7 @@ const Courts = ({ searchText }: CourtsProps) => {
         <>
           <View style={styles.hrFlex}>
             <Text
-              content={`${courtsData.length} ${Labels.exploreScreen.CourtsNearBy}`}
+              content={`${courtsData.length} ${t('Labels.exploreScreen.CourtsNearBy')}`}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontLarge2}
               style={[globalStyles.header2, styles.flexGrow]}

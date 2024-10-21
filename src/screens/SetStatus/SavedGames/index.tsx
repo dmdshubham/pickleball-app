@@ -58,8 +58,8 @@ const SavedGames = ({
         </View>
       </View>
       <OnboardingFooter
-        backTitle={Buttons.HOME}
-        nextTitle={Buttons.PLAY_ANOTHER_GAME}
+        backTitle={'Buttons.HOME'}
+        nextTitle={'Buttons.PLAY_ANOTHER_GAME'}
         onBackPress={() => navigation.navigate(HOME_FEED)}
         onNextPress={() => {}}
         backButtonWidth={'30%'}

@@ -85,7 +85,7 @@ const dispatch = useDispatch()
           <PasswordInput
             value={password}
             onChangeText={handleSetPassword}
-            placeholder={Placeholders.ENTER_PASSWORD}
+            placeholder={'Placeholders.ENTER_PASSWORD'}
             handleOnPress={() => setToggleEyePassword(!toggleEyePassword)}
             iconName={
               toggleEyePassword ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
@@ -103,7 +103,7 @@ const dispatch = useDispatch()
           <PasswordInput
             value={confirmPassword}
             onChangeText={handleSetConfirmPassword}
-            placeholder={Placeholders.ENTER_PASSWORD}
+            placeholder={'Placeholders.ENTER_PASSWORD'}
             handleOnPress={() => setToggleEyeConfirmPass(!toggleEyeConfirmPass)}
             iconName={
               toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
@@ -120,7 +120,7 @@ const dispatch = useDispatch()
           }
           <Button
             onPress={handleContinue}
-            title={Buttons.CONTINUE}
+            title={'Buttons.CONTINUE'}
             role={handleButtonRole()}
           />
          {!changePassword ? <FooterSignupLink

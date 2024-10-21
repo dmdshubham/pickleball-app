@@ -79,7 +79,7 @@ const PersonalInfo = () => {
 
   const handleNext = () => {
     if (nicknameVal === null || nicknameVal === '') {
-      setNickNameError(InputFieldError.EMPTY_HANDLE);
+      setNickNameError('InputFieldError.EMPTY_HANDLE');
     } else if (step === StepsUI.personalInfo) {
       if (
         nameVal &&
@@ -213,7 +213,9 @@ const PersonalInfo = () => {
             <Button
               width={Percentages.percent45}
               title={
-                step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK
+                step === StepsUI.personalInfo
+                  ? 'Buttons.CANCEL'
+                  : 'Buttons.BACK'
               }
               role={ButtonRole.transparentContainerYellow}
               color={Color.white}
@@ -223,7 +225,7 @@ const PersonalInfo = () => {
             <Button
               width={Percentages.percent45}
               color={Color.chineseBlack}
-              title={Buttons.NEXT}
+              title={'Buttons.NEXT'}
               onPress={handleNext}
               role={nextButtonRole()}
             />

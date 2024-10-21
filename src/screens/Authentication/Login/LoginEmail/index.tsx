@@ -20,6 +20,7 @@ import { LOGIN_WITH_PASSWORD } from '@constants/screens';
 import { InputFieldError } from '@constants/labels';
 import { navigate } from '@utils/navUtils';
 import { useDispatch } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 
 const Login = () => {
   const [emailVal, setEmail] = useState('');
@@ -32,7 +33,7 @@ const Login = () => {
     if (data?.found === true) {
       navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
     } else if (data?.found === false) {
-      setError(InputFieldError.EMAIL_NOT_EXIST);
+      setError('InputFieldError.EMAIL_NOT_EXIST');
     }
     dispatch(clearData);
   }, [data]);
@@ -51,12 +52,12 @@ const Login = () => {
     setError(null);
     setEmail(value);
   };
-
+  const { t } = useTranslation();
   const handleEmailValidation = () => {
     if (emailVal === '') {
-      setError(InputFieldError.EMPTY_EMAIL);
+      setError('InputFieldError.EMPTY_EMAIL');
     } else if (!isEmailValid(emailVal)) {
-      setError(InputFieldError.VALID_EMAIL);
+      setError(t('InputFieldError.VALID_EMAIL'));
     } else {
       emailLookUp(emailVal);
     }
@@ -71,14 +72,14 @@ const Login = () => {
           <Input
             value={emailVal}
             onChangeText={value => handleOnChange(value)}
-            placeholder={Placeholders.ENTER_EMAIL}
-            label={Labels.common.Email}
+            placeholder={'Placeholders.ENTER_EMAIL'}
+            label={'Labels.common.Email'}
             error={error}
           />
           <Button
             onPress={handleEmailValidation}
             color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
-            title={Buttons.LOGIN_WITH_PASSWORD}
+            title={'Buttons.LOGIN_WITH_PASSWORD'}
             role={
               isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default
             }
@@ -86,7 +87,7 @@ const Login = () => {
           <TextWrapper style={styles.spaceStyle} />
           <Button
             onPress={() => loginWithLink()}
-            title={Buttons.LOGIN_WITH_LINK}
+            title={'Buttons.LOGIN_WITH_LINK'}
             role={
               isEmailValid(emailVal)
                 ? ButtonRole.transparentContainerActiveGreen

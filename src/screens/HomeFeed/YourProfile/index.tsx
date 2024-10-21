@@ -184,7 +184,7 @@ const YourProfile = () => {
       </KeyboardAvoidView>
       <View style={styles.saveStyle}>
         <Button
-          title={Buttons.SAVE}
+          title={'Buttons.SAVE'}
           role={ButtonRole.primary}
           color={Color.white}
           onPress={handleOnSave}

@@ -39,9 +39,9 @@ const ListItem = ({ item, onRegiterPress }: ListItemProps) => (
         />
       </View>
       <Button
-        onPress={()=>onRegiterPress(item)}
+        onPress={() => onRegiterPress(item)}
         color={Color.chineseBlack}
-        title={Buttons.REGISTER_NOW}
+        title={'Buttons.REGISTER_NOW'}
         role={ButtonRole.primarySmallHeight}
         width={Percentages.percent65}
       />

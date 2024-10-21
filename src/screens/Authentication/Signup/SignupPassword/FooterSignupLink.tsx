@@ -18,7 +18,7 @@ const FooterSignupLink = ({
   return (
     <TextWrapper style={styles.footer}>
       <Text
-        content={Labels.common.Account_Exist}
+        content={'Labels.common.Account_Exist'}
         style={globalStyles.secondaryText}
         links={[
           {

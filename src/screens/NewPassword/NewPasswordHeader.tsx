@@ -10,7 +10,7 @@ const NewPasswordHeader = () => {
     <View>
       <Text
         style={[globalStyles.primaryText]}
-        content={Labels.resetPassword.New_Password_Header}
+        content={'Labels.resetPassword.New_Password_Header'}
       />
       <View style={styles.headerStyle} />
     </View>

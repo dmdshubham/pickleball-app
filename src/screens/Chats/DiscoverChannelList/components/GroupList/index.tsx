@@ -7,47 +7,53 @@ import globalStyles from '@styles/globalStyles';
 import { GroupListProps } from './type';
 import { Labels } from '@constants/labels';
 import HotFavourite from '@assets/images/hotFavourite';
+import { useTranslation } from 'react-i18next';
 
-const GroupList = ({ channel, channelName, pressOnChannel }: GroupListProps) => {
-
-    return (
-        <>
-            <View style={styles.channelContainer}>
-                <View>
-                    <Image
-                        source={channel?.coverUrl ? { uri: channel?.coverUrl } : CHAT_USER_DEFAULT_PIC}
-                        style={styles.channelAvatar}
-                    />
-                    <View style={styles.hotGroupIcon}>
-                        <HotFavourite />
-                    </View>
-                </View>
-                <View style={styles.channelInfo}>
-                    <View style={styles.spaceBetweenView}>
-                        <View style={globalStyles.points}>
-                            <Text
-                                content={channelName}
-                                style={styles.channelName} />
-                        </View>
-                    </View>
-                    <View style={styles.spaceBetweenView}>
-                        <Text
-                            content={channel?.memberCount + " " + Labels.chatFeed.members}
-                            style={styles.membersCount}
-                        />
-                    </View>
-                </View>
-                <TouchableOpacity
-                    onPress={() => pressOnChannel()}
-                    style={styles.viewBox}>
-                    <Text
-                        content={Labels.homeFeed.View}
-                        style={styles.viewText}
-                    />
-                </TouchableOpacity>
+const GroupList = ({
+  channel,
+  channelName,
+  pressOnChannel,
+}: GroupListProps) => {
+  const { t } = useTranslation();
+  return (
+    <>
+      <View style={styles.channelContainer}>
+        <View>
+          <Image
+            source={
+              channel?.coverUrl
+                ? { uri: channel?.coverUrl }
+                : CHAT_USER_DEFAULT_PIC
+            }
+            style={styles.channelAvatar}
+          />
+          <View style={styles.hotGroupIcon}>
+            <HotFavourite />
+          </View>
+        </View>
+        <View style={styles.channelInfo}>
+          <View style={styles.spaceBetweenView}>
+            <View style={globalStyles.points}>
+              <Text content={channelName} style={styles.channelName} />
             </View>
-            <View style={styles.borderStyle} />
-        </>
-    );
+          </View>
+          <View style={styles.spaceBetweenView}>
+            <Text
+              content={
+                channel?.memberCount + ' ' + t('Labels.chatFeed.members')
+              }
+              style={styles.membersCount}
+            />
+          </View>
+        </View>
+        <TouchableOpacity
+          onPress={() => pressOnChannel()}
+          style={styles.viewBox}>
+          <Text content={'Labels.homeFeed.View'} style={styles.viewText} />
+        </TouchableOpacity>
+      </View>
+      <View style={styles.borderStyle} />
+    </>
+  );
 };
 export default GroupList;

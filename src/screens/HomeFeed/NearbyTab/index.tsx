@@ -10,27 +10,28 @@ import PlayingFriendListPopup from '@screens/ExplorerFeed/components/PlayingFrie
 import { isGuestUser } from '@utils/authRoles';
 
 const NearbyTab = () => {
-  const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] = useState(false);
-  const isGuestLogin = isGuestUser()
+  const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
+    useState(false);
+  const isGuestLogin = isGuestUser();
   return (
     <ScrollView style={styles.container}>
-      {!isGuestLogin ?
+      {!isGuestLogin ? (
         <View style={styles.friendsPlaying}>
           <ProfileCircleHeader
             ProfileImages={ProfileImages}
             title={Labels.homeFeed.Friends}
-            subTitle={Labels.homeFeed.Playing}
+            subTitle={'Labels.homeFeed.Playing'}
             onPressHeader={() => setIsVisibleFriendsPlayingList(true)}
           />
-        </View> : null
-      }
+        </View>
+      ) : null}
       <NearbyGridView />
       <NearbyHorizontalList />
       {isVisibleFriendsPlayingList ? (
         <PlayingFriendListPopup
           handleClose={() => setIsVisibleFriendsPlayingList(false)}
           headerTitle={Labels.homeFeed.Friends}
-          headerSubTitle={Labels.homeFeed.PlayingPickleball}
+          headerSubTitle={'Labels.homeFeed.PlayingPickleball'}
         />
       ) : null}
       <View style={styles.bottomContainer} />

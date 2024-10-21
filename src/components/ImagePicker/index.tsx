@@ -28,9 +28,7 @@ const ImagePickerModal = ({
   hitUpdateProfileImageApi,
   type,
 }: ImagePickerProps) => {
-  const { courtPicData } = useSelector(
-    state => state?.reducer?.courtImage,
-  );
+  const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const setImagePath = (image: ImageOrVideo) => {
     image?.path && setProfilePic(image.path);
     setModalVisible(false);
@@ -60,18 +58,18 @@ const ImagePickerModal = ({
     });
   };
 
-  /** this function renders labels on imagepicker popups based on screen type 
-   * i.e. if Add a new court or Onboarding profile pic upload 
+  /** this function renders labels on imagepicker popups based on screen type
+   * i.e. if Add a new court or Onboarding profile pic upload
    * since we are using this common component on the both screens
-  * */
+   * */
   const renderImagePickerLabels = (type: string) => {
     return type !== ADD_NEW_COURT
       ? profilePic
-        ? Labels.onboarding.Change_Profile_Image
-        : Labels.onboarding.Add_Profile_Image
+        ? 'Labels.onboarding.Change_Profile_Image'
+        : 'Labels.onboarding.Add_Profile_Image'
       : courtPicData && courtPicData.length > 1
-        ? Labels.addCourt.Update_Court
-        : Labels.addCourt.Add_Court;
+        ? 'Labels.addCourt.Update_Court'
+        : 'Labels.addCourt.Add_Court';
   };
 
   return (
@@ -80,7 +78,10 @@ const ImagePickerModal = ({
         <View style={styles.modalView}>
           <View style={styles.uploadImages}>
             <View style={styles.width70}>
-              <Text style={globalStyles.primaryText} content={renderImagePickerLabels(type)} />
+              <Text
+                style={globalStyles.primaryText}
+                content={renderImagePickerLabels(type)}
+              />
             </View>
             <TouchableOpacity onPress={handleClose}>
               <CrossIcon style={styles.paddingLeft50} />
@@ -91,7 +92,7 @@ const ImagePickerModal = ({
               onPress={handleOpenCamera}
               sideImageComponent={<Camera style={globalStyles.marginRight12} />}
               width={Percentages.percent45}
-              title={Buttons.PHOTO}
+              title={'Buttons.PHOTO'}
               role={ButtonRole.transparentContainerYellow}
               color={Color.white}
             />
@@ -101,7 +102,7 @@ const ImagePickerModal = ({
               sideImageComponent={<Upload style={globalStyles.marginRight12} />}
               width={Percentages.percent45}
               color={Color.chineseBlack}
-              title={Buttons.UPLOAD}
+              title={'Buttons.UPLOAD'}
               role={ButtonRole.primary}
             />
           </View>

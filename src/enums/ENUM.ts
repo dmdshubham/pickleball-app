@@ -66,7 +66,7 @@ export const Affirmatives = Object.freeze({
 
 export enum Status {
   OK = 'ok',
-  SUCCESS = 'success'
+  SUCCESS = 'success',
 }
 
 export enum GameInfoType {
@@ -78,19 +78,19 @@ export enum GameInfoType {
 export enum AuthRoles {
   GUEST_USER = 'GuestUser',
   LOGGEDIN_USER = 'LoggedInUser',
-  UNAUTH_USER = 'UnAuthUser'
+  UNAUTH_USER = 'UnAuthUser',
 }
 
 export enum AuthStatus {
   LOGOUT = 'Logout',
-  LOGIN = 'Login'
+  LOGIN = 'Login',
 }
 
 export enum FilterType {
   SKILL_LEVELS = 'SkillLevels',
   GAME_FORMAT = 'GameFormat',
   GAME_INVITE_TYPE = 'GameInviteType',
-  COURTS_TYPE = 'CourtsType'
+  COURTS_TYPE = 'CourtsType',
 }
 export enum CalendarGameType {
   MONTHS = 'months',
@@ -99,21 +99,21 @@ export enum CalendarGameType {
   WEEKS = 'weeks',
   YEAR = 'year',
   DAYS = 'days',
-  DAY = 'day'
+  DAY = 'day',
 }
 
 export enum NewGame {
-  GAME_TYPE = "GameType",
+  GAME_TYPE = 'GameType',
   PLAYERS = 'Players',
   FORMAT = 'Format',
   CREATEGAME = 'createGame',
-  GAMETYPE = 'gameType'
+  GAMETYPE = 'gameType',
 }
 export enum ChatType {
   BUTTON = 'button',
   TAB_PRESS = 'tabPress',
   TAB_LONG_PRESS = 'tabLongPress',
-  GROUP = 'GROUP'
+  GROUP = 'GROUP',
 }
 export enum CheckBoxType {
   SQUARE = 'square',
@@ -127,25 +127,25 @@ export const CourtFeatures = Object.freeze({
 
 export const CourtAndTimeListType = Object.freeze({
   TIMES: 'Times',
-  COURTS: 'Courts'
+  COURTS: 'Courts',
 });
 
 export enum BehaviourType {
-  PADDING = 'padding'
+  PADDING = 'padding',
 }
 
 export enum SendBirdIconType {
   CAMERA = 'camera',
   PHOTO = 'photo',
-  FILE_DOCUMENT = 'file-document'
+  FILE_DOCUMENT = 'file-document',
 }
 
 export enum NewGroup {
-  GROUP_TYPE = "GroupType",
-  GROUP_FORMAT = "GroupForma",
+  GROUP_TYPE = 'GroupType',
+  GROUP_FORMAT = 'GroupFormat',
 }
 export enum SuperwallTypes {
-  CAMPAIGN_TRIGGER = 'campaign_trigger'
+  CAMPAIGN_TRIGGER = 'campaign_trigger',
 }
 
 export enum LocationCordinatesTypes {

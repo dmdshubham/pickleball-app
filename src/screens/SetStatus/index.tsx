@@ -5,11 +5,7 @@ import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
-import {
-  SET_STATUS,
-  AVAILABILITY_SET,
-  HOME_FEED,
-} from '@constants/screens';
+import { SET_STATUS, AVAILABILITY_SET, HOME_FEED } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import SetStatusAvailable from './SetStatusAvailable';
 import SetStatusPlaying from './SetStatusPlaying';
@@ -35,14 +31,14 @@ const SetStatus = () => {
 
   useEffect(() => {
     switch (status) {
-      case Labels.setStatus.Want_To_Play:
-        setTab(Labels.setStatus.Want_To_Play);
+      case 'Labels.setStatus.Want_To_Play':
+        setTab('Labels.setStatus.Want_To_Play');
         break;
-      case Labels.setStatus.playing:
-        setTab(Labels.setStatus.playing);
+      case 'Labels.setStatus.playing':
+        setTab('Labels.setStatus.playing');
         break;
       default:
-        setTab(Labels.setStatus.Not_Playing);
+        setTab('Labels.setStatus.Not_Playing');
     }
   }, [status]);
 
@@ -73,7 +69,7 @@ const SetStatus = () => {
         );
         const preferredTimeId = selectedTimes.map(time => time?.id);
         const statusPayload = {
-          status: Labels.setStatus.Want_To_Play,
+          status: 'Labels.setStatus.Want_To_Play',
           preferred_time_id: preferredTimeId,
           preferred_locations_id: preferredLocationsId,
         };
@@ -82,13 +78,13 @@ const SetStatus = () => {
 
       case Labels.setStatus.playing:
         commonActions(
-          { status: Labels.setStatus.playing, playing_location_id: 10 },
+          { status: 'Labels.setStatus.playing', playing_location_id: 10 },
           HOME_FEED,
         );
         break;
 
       case Labels.setStatus.Not_Playing:
-        commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
+        commonActions({ status: 'Labels.setStatus.Not_Playing' }, HOME_FEED);
         break;
 
       default:
@@ -106,16 +102,16 @@ const SetStatus = () => {
 
   const renderContent = (tabName: string) => {
     switch (tabName) {
-      case Labels.setStatus.Not_Playing:
+      case 'Labels.setStatus.Not_Playing':
         return <NotAvailableView adData={null} />;
-      case Labels.setStatus.Want_To_Play:
+      case 'Labels.setStatus.Want_To_Play':
         return (
           <SetStatusAvailable
             onSelectCourts={handleCourtSelection}
             onTimeSelect={handleTimeSelection}
           />
         );
-      case Labels.setStatus.playing:
+      case 'Labels.setStatus.playing':
         return <SetStatusPlaying />;
       default:
         return null;
@@ -129,7 +125,7 @@ const SetStatus = () => {
       ) : (
         <View style={styles.container}>
           <Text
-            content={Labels.setStatus.Set_Your_Status}
+            content={'Labels.setStatus.Set_Your_Status'}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge4}
             style={styles.setLoc}
@@ -140,9 +136,9 @@ const SetStatus = () => {
               tabSelectedItem={tabItemPress}
               screenName={SET_STATUS}
               tabHeaders={[
-                Labels.setStatus.Not_Playing,
-                Labels.setStatus.Want_To_Play,
-                Labels.setStatus.playing,
+                'Labels.setStatus.Not_Playing',
+                'Labels.setStatus.Want_To_Play',
+                'Labels.setStatus.playing',
               ]}
               fromSetStatus={true}
             />
@@ -151,11 +147,11 @@ const SetStatus = () => {
           <View style={styles.bottomSpace}>
             <OnboardingFooter
               isNextDisable={isSaveDisable()}
-              backTitle={Buttons.CANCEL}
+              backTitle={'Buttons.CANCEL'}
               nextTitle={
                 tabName === Labels.setStatus.playing
-                  ? Buttons.CHECKIN
-                  : Buttons.SAVE
+                  ? 'Buttons.CHECKIN'
+                  : 'Buttons.SAVE'
               }
               onBackPress={() => goBack()}
               onNextPress={() => handleSave()}

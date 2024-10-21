@@ -43,7 +43,9 @@ const ViewCourt = () => {
         ) : null}
       </View>
       <Text
-        content={type === CourtFeatures.SURFACEFEATURES ? item?.court_type : item?.name}
+        content={
+          type === CourtFeatures.SURFACEFEATURES ? item?.court_type : item?.name
+        }
         style={styles.itemText}
       />
     </View>
@@ -85,7 +87,7 @@ const ViewCourt = () => {
               data={courtDetails[0]?.surface_features}
               keyExtractor={item => item.id}
               renderItem={({ item }) =>
-                renderAmenities(item, CourtFeatures.SURFACEFEATURES )
+                renderAmenities(item, CourtFeatures.SURFACEFEATURES)
               }
             />
           </View>
@@ -93,7 +95,9 @@ const ViewCourt = () => {
             <FlatList
               data={courtDetails[0]?.net_lines}
               keyExtractor={item => item.id}
-              renderItem={({ item }) => renderAmenities(item, CourtFeatures.NETLINES)}
+              renderItem={({ item }) =>
+                renderAmenities(item, CourtFeatures.NETLINES)
+              }
             />
           </View>
 
@@ -102,8 +106,8 @@ const ViewCourt = () => {
       </View>
       <View style={styles.bottomSpace}>
         <OnboardingFooter
-          backTitle={Buttons.BACK}
-          nextTitle={Buttons.DIRECTIONS}
+          backTitle={'Buttons.BACK'}
+          nextTitle={'Buttons.DIRECTIONS'}
           onBackPress={() => goBackToPrevScreen()}
           onNextPress={() =>
             openMap(

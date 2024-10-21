@@ -36,8 +36,8 @@ const TabHeader = ({
           isDualButtonLayout ? styles.tabView : null,
           fromSetStatus ? styles.justifyCenter : null,
         ]}>
-        {item === Labels.homeFeed.News ? (
-          selectedTitle === Labels.homeFeed.News ? (
+        {item === 'Labels.homeFeed.News' ? (
+          selectedTitle === 'Labels.homeFeed.News' ? (
             <EnablePickleball width={Spacing.xxxxLarge3} />
           ) : (
             <DisablePickleball width={Spacing.xxxxLarge3} />

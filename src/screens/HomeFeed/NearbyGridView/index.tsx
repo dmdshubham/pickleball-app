@@ -40,14 +40,14 @@ const NearbyGridView = () => {
       <View style={styles.squareOuterView}>
         <NearByGridComponent 
           count={'13'}
-          title={Labels.homeFeed.Games_near_you}
+          title={'Labels.homeFeed.Games_near_you'}
           icon={<Games_nearby />}
           onGridPress={() => setIsVisibleGamesNear(true)}
         />
       
          <NearByGridComponent 
           count={'3'}
-          title={Labels.homeFeed.Tournaments_near_you}
+          title={'Labels.homeFeed.Tournaments_near_you'}
           icon={getTournamentIcon()}
           onGridPress={() => setIsVisibleTournamentsNear(true)}
         />
@@ -55,13 +55,13 @@ const NearbyGridView = () => {
       <View style={styles.squareOuterView}>
       <NearByGridComponent 
           count={'0'}
-          title={Labels.homeFeed.Friends_looking}
+          title={'Labels.homeFeed.Friends_looking'}
           icon={<Friends_looking />}
           onGridPress={() => {}}
         />
        <NearByGridComponent 
           count={'0'}
-          title={Labels.homeFeed.Game_requests}
+          title={'Labels.homeFeed.Game_requests'}
           icon={<Game_requests />}
           onGridPress={() => {}}
         />
