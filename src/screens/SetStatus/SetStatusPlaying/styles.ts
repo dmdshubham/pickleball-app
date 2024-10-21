@@ -6,6 +6,7 @@ import {
   FlexDirection,
   BorderRadius,
   Alignment,
+  Percentages,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -35,4 +36,29 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     marginHorizontal: Spacing.medium2,
   },
+  flatlistStyle:{
+    gap: Spacing.small4,
+  },
+  courtName: {
+    width: Percentages.percent80,
+    marginLeft: Spacing.medium4,
+  },
+  courtListViewItem:{
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_around,
+    paddingVertical: Spacing.small3,
+    paddingRight: Spacing.medium1,
+    alignItems: Alignment.center,
+  },
+  courtNameContainer:{
+    flexDirection: FlexDirection.row,
+    justifyContent:Alignment.center,
+    alignItems: Alignment.center,
+    marginLeft: -Spacing.small4
+  },
+  locationContainer: {
+    flex: Dimension.xxxxSmall2, 
+    marginTop: Spacing.medium4,
+    paddingBottom: Spacing.xxxxLarge3
+  }
 });

@@ -24,4 +24,5 @@ export interface SelectCourtsTimeProps {
 export interface SetStatusCallbackProps {
   onTimeSelect?: () => void;
   onSelectCourts?: () => void;
+  onSaveCourts?:() => void;
 }

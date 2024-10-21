@@ -72,6 +72,8 @@
     "react-i18next": "^15.0.2",
     "react-native": "0.74.2",
     "react-native-audio-recorder-player": "^3.6.10",
+    "react-native-background-fetch": "^4.2.5",
+    "react-native-background-geolocation": "^4.17.2",
     "react-native-branch": "^6.2.2",
     "react-native-config": "^1.5.2",
     "react-native-create-thumbnail": "^2.0.0",

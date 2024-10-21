@@ -1,11 +1,14 @@
 export interface AddInfoProps {
   nameVal: string;
   surNameVal: string;
-  nicknameVal: string;
+  phoneNumberVal: string;
+  countryCode: string;
   setName: (name: string) => void;
   setSurname: (surName: string) => void;
-  setNickname: (nickName: string) => void;
-  nickNameError: string;
+  setPhoneNumber: (val: string) => void;
+  phoneNumberError: string;
+  onPressCode: () => void;
+  isShowModal: boolean;
 }
 
 export interface AddProfilePicProps {
@@ -29,18 +32,19 @@ export interface AddBirthdayProps {
   month: string;
   year: string;
   isChecked: boolean;
-  setIsChecked: () => void;
+  setIsChecked: (val:boolean) => void;
 }
 
 export interface UpdateDetailProps {
   setName: (text: string | number) => void;
   setSurname: (text: string | number) => void;
-  setNickname: (text: string | number) => void;
+  setNickname?: (text: string | number) => void;
   setDOB: (text: string | number) => void;
   setDate: (date: string | number) => void;
   setMonth: (date: string | number) => void;
   setYear: (date: string | number) => void;
   userData: UserDateProps;
+  setIsChecked: (val: boolean) => void;
 }
 
 export interface UserDateProps {
@@ -55,4 +59,11 @@ export interface UseHandleSignupProps {
   firstName: string;
   surName: string;
   changePassword?: boolean;
+}
+
+export interface EnterCodeProps {
+  onPressContinue: () => void;
+  onPressback: () => void;
+  otp: string[];
+  setOtp: React.Dispatch<React.SetStateAction<string[]>>;
 }

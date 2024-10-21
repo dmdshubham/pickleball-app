@@ -21,9 +21,11 @@ import { useDispatch } from 'react-redux';
 import LocationModal from '@components/LocationModal';
 import { styles } from './styles';
 import { useTranslation } from 'react-i18next';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const LoginSuccess = () => {
   const [isVisibleLocationView, setVisibleLocationView] = useState(false);
+  const { userData } = useGetUserDetails();
   const dispatch = useDispatch();
   const setMyProfile = async () => {
     dispatch(resetState());

@@ -10,6 +10,7 @@ import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
 const SetStatusAvailable = ({
   onSelectCourts,
   onTimeSelect,
+  onSaveCourts,
 }: SetStatusCallbackProps) => {
   return (
     <ScrollView
@@ -21,7 +22,10 @@ const SetStatusAvailable = ({
         fontSize={FontSizes.fontMedium1}
         style={styles.setLoc}
       />
-      <SelectCourtsView onSelectCourts={onSelectCourts} />
+      <SelectCourtsView
+        onSelectCourts={onSelectCourts}
+        onSaveCourts={onSaveCourts}
+      />
       <SelectTimeView onTimeSelect={onTimeSelect} />
     </ScrollView>
   );

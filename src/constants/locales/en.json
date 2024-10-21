@@ -74,7 +74,9 @@
     "ENTER_CONFIRM_PASSWORD": "Confirm your new password",
     "ENTER_NEW_PASSWORD": "Enter your new password",
     "ENTER_NEW_EMAIL": "Enter a new email",
-    "ENTER_UNIVERSITY_EMAIL": "Enter university emai'"
+    "ENTER_UNIVERSITY_EMAIL": "Enter university email",
+    "PHONE_NUMBER": "phone number",
+    "SEARCH_COUNTRY_CODE": "Search country code"
   },
 
   "Labels": {
@@ -349,7 +351,16 @@
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",
       "looserNote": "You’ll get them next time!",
-      "winner": "WINNER"
+      "winner": "WINNER",
+      "Cant_Find_Court": "Can’t find your court...",
+      "Send_Otp_Description": "We’ll send you a text to verify your phone number",
+      "phoneNumber": "Phone number",
+      "codeSentTo": "Code sent to",
+      "codeArriveWithin": "The code should arrive within",
+      "didNotReceiveCode": "Didn’t receive a code?",
+      "sendAgainCode": "Click here to send again.",
+      "continue": "Continue",
+      "back": "Back"
     },
     "myAccount": {
       "myAccount": "Manage my account",

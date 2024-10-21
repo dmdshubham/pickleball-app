@@ -9,18 +9,40 @@ import globalStyles from '@styles/globalStyles';
 import { NearbyDummyList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
-import { closeButtonProps, ListItemProps } from './Types/types';
+import { closeButtonProps } from './Types/types';
+import { useGetTournaments } from '@redux/hooks/useGetTournaments';
+import { formatDate } from '@utils/commonUtils';
+import { DATE_FORMATS } from '@constants/formats';
+import { navigate } from '@utils/navUtils';
+import { WEBVIEW } from '@constants/screens';
 
 const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
   const [listData, setListData] = useState(NearbyDummyList);
+  const { tournamentData } = useGetTournaments();
 
-  const registerTournament = () => {
-    
+  const registerTournament = (webUrl: string) => {
+    handleCloseTournaments();
+    navigate(WEBVIEW, {
+      url: webUrl,
+      title: Labels.homeFeed.Tournaments_near_you,
+    });
   }
-  const renderTournament = ({ item } : ListItemProps) => {
+
+  const getTournamentAddress = item => {
+    return `${item.LocationVenue},  ${item.LocationCity}`
+  }
+  const renderTournament = ({ item }) => {
+    const tournamentObj = {
+      title: item.Title ?? '',
+      startDate: formatDate(item.TourneyFromDate, DATE_FORMATS.DDMMM),
+      endDate: formatDate(item.TourneyToDate, DATE_FORMATS.DDMMM),
+      address: getTournamentAddress(item),
+      logo: item.Logo ?? '',
+      detailUrl: item.DetailsURL ?? ""
+    }
     return(
       <ListItem
-        item={item} 
+        item={tournamentObj} 
         onRegiterPress={registerTournament}
       />
     )
@@ -28,7 +50,7 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={styles.modalView}>
+        <View style={[globalStyles.modalView, styles.paddingZero]}>
           <View style={styles.topHeadingView}>
             <View style={styles.tourImgView}>
               <Tournaments_near />
@@ -38,7 +60,7 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
             </View>
             <View style={styles.headingTitleView}>
               <Text
-                content={'3 ' + Labels.homeFeed.Tournaments_near_you}
+                content={`${tournamentData.totalRecords} ${Labels.homeFeed.Tournaments_near_you}`}
                 fontFamily={Fonts.workSansSemiBold}
                 fontSize={FontSizes.fontMedium5}
               />
@@ -51,8 +73,8 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
           </View>
 
           <FlatList
-            data={listData}
-            extraData={listData}
+            data={tournamentData.tournaments ?? []}
+            extraData={tournamentData.tournaments ?? []}
             keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}

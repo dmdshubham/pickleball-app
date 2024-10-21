@@ -15,6 +15,7 @@ import NotAvailableView from './NotAvailableView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useSelector } from 'react-redux';
+import { useRecentCourts } from '@redux/hooks/useRecentCourts';
 
 const SetStatus = () => {
   const [tabName, setTab] = useState('');
@@ -23,10 +24,15 @@ const SetStatus = () => {
   const { updateStatus, getStatus, loading } = useUserStatus();
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
+  const [selectedPlayingCourt, setSelectedPlayingCourt] = useState('');
+  const [saveDisabled, setSaveDisabled] = useState(false);
   const { status } = useSelector(state => state?.reducer?.userStatus?.status);
+
+  const { getRecentCourtsData } = useRecentCourts();
 
   useEffect(() => {
     getStatus();
+    getRecentCourtsData();
   }, []);
 
   useEffect(() => {
@@ -47,10 +53,14 @@ const SetStatus = () => {
   };
 
   const isSaveDisable = () => {
-    return (
-      tabName === Labels.setStatus.Want_To_Play &&
-      (selectedCourts.length === 0 || selectedTimes.length === 0)
-    );
+    switch (tabName) {
+      case Labels.setStatus.Want_To_Play:
+        return !selectedCourts?.length || !selectedTimes?.length;
+      case Labels.setStatus.playing:
+        return !selectedPlayingCourt;
+      default:
+        return false;
+    }
   };
 
   const handleSave = () => {
@@ -96,9 +106,26 @@ const SetStatus = () => {
     getAdd();
   }, []);
 
-  const handleCourtSelection = courts => setSelectedCourts(courts);
+  const handleCourtSelection = courts => {
+    setSelectedCourts(courts);
+  };
 
-  const handleTimeSelection = times => setSelectedTimes(times);
+  const handleTimeSelection = times => {
+    setSelectedTimes(times);
+  };
+
+  const handleOnCourtSelect = court => {
+    setSelectedPlayingCourt(court);
+  };
+
+  useEffect(() => {
+    setSaveDisabled(isSaveDisable());
+  }, [selectedCourts, selectedTimes, selectedPlayingCourt, tabName]);
+
+  // TODO: need to save the states when courts selected from sectionlist
+  const handleOnSaveCourts = courts => {
+    //setSelectedCourts(courts);
+  };
 
   const renderContent = (tabName: string) => {
     switch (tabName) {
@@ -109,6 +136,7 @@ const SetStatus = () => {
           <SetStatusAvailable
             onSelectCourts={handleCourtSelection}
             onTimeSelect={handleTimeSelection}
+            onSaveCourts={handleOnSaveCourts}
           />
         );
       case 'Labels.setStatus.playing':
@@ -146,7 +174,7 @@ const SetStatus = () => {
           {renderContent(tabName)}
           <View style={styles.bottomSpace}>
             <OnboardingFooter
-              isNextDisable={isSaveDisable()}
+              isNextDisable={saveDisabled}
               backTitle={'Buttons.CANCEL'}
               nextTitle={
                 tabName === Labels.setStatus.playing
@@ -155,7 +183,7 @@ const SetStatus = () => {
               }
               onBackPress={() => goBack()}
               onNextPress={() => handleSave()}
-              role={isSaveDisable() ? ButtonRole.default : ButtonRole.primary}
+              role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
             />
           </View>
         </View>

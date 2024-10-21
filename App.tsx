@@ -19,15 +19,20 @@ const App = () => {
   useEffect(() => {
     const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
     if (apiKey) {
-    Superwall.configure(apiKey);
+      Superwall.configure(apiKey);
     }
   }, []);
 
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
+    // TODO: time being i am commenting this else it will triggers unnecessory bg geo location events
+    // utility function for background geolocation
+    // const cleanupBackgroundGeolocation = configureBackgroundGeolocation();
+    // Cleanup on unmount
+    // return cleanupBackgroundGeolocation;
   }, []);
 
-const mmkv = new MMKV();
+  const mmkv = new MMKV();
 
   return (
     <SendbirdUIKitContainer

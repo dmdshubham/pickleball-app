@@ -326,6 +326,7 @@ export enum Height {
   height56 = 56,
   height80 = 80,
   height150 = 150,
+  height170 = 170,
   height200 = 200,
   height220 = 220,
   height250 = 250,
@@ -345,6 +346,7 @@ export enum Steps {
   Step6 = 6,
   Step7 = 7,
   Step8 = 8,
+  Step9 = 9
 }
 
 export enum Durations {
@@ -388,6 +390,8 @@ export enum Length {
   length0 = 0,
   length1 = 1,
   length2 = 2,
+  length3 = 3,
+  length4 = 4,
   length5 = 5,
 }
 
@@ -414,6 +418,7 @@ export enum StepsUI {
   personalInfo = 'personalInfo',
   uploadProfile = 'uploadProfile',
   birthday = 'birthday',
+  enterCode = 'enterCode'
 }
 export const YourHandle = 'yourhandle'; // Temporary handle
 
@@ -450,6 +455,8 @@ export enum SliceNames {
   bottomTab = 'bottomTab',
   courtImage = 'courtImage',
   userStatus = 'userStatus',
+  tournament = 'tournament',
+  recentCourts = 'recentCourts',
 }
 
 export enum GameType {

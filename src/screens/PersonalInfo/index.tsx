@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 import TextWrapper from '@components/TextWrapper';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -23,6 +23,9 @@ import { useUpdateUserDetails } from './hooks/useUpdateUserDetails';
 import { BOTTOM_TAB } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import EnterCode from './EnterCode';
+import { formatPhoneNumber } from '@utils/commonUtils';
+import CountryCodePicker from '@components/CountryCodePicker';
 
 const PersonalInfo = () => {
   const { userData, loading, getUserDetailAPI, updateDetail } =
@@ -39,16 +42,18 @@ const PersonalInfo = () => {
   const [subHeader, setSubHeader] = useState('');
   const [nameVal, setName] = useState('');
   const [surNameVal, setSurname] = useState('');
-  const [nicknameVal, setNickname] = useState('');
+  const [phoneNumber, setPhoneNumber] = useState<string>('');
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
   const [year, setYear] = useState('');
-
   const [age, setAge] = useState(null);
   const [dob, setDOB] = useState(null);
   const [step, setStep] = useState(StepsUI.personalInfo);
   const [isChecked, setIsChecked] = useState(true);
-  const [nickNameError, setNickNameError] = useState('');
+  const [phoneNumberError, setPhoneNumberError] = useState<string>('');
+  const [countryCode, setCountryCode] = useState<string>('+1');
+  const [otp, setOtp] = useState<string[]>(['', '', '', '']);
+  const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
 
   useEffect(() => {
     if (step === StepsUI.personalInfo) {
@@ -58,50 +63,61 @@ const PersonalInfo = () => {
   }, [data]);
 
   useEffect(() => {
+    if (step !== StepsUI.enterCode) {
+      setOtp(['', '', '', '']);
+    }
+  }, [step]);
+
+  useEffect(() => {
     updateDetail({
       setName,
       setSurname,
-      setNickname,
       setDOB,
       setDate,
       setMonth,
       setYear,
       setProfilePic,
+      setIsChecked,
       userData,
     });
-    if (nicknameVal && step === StepsUI.personalInfo) {
+    if (phoneNumber && step === StepsUI.personalInfo) {
       setStep(StepsUI.uploadProfile);
-      setStepCount(Steps.Step2);
+      setStepCount(Steps.Step3);
       setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
       setSubHeader('Labels.onboarding.Step_Two_Subheading');
     }
   }, [userData]);
 
   const handleNext = () => {
-    if (nicknameVal === null || nicknameVal === '') {
-      setNickNameError('InputFieldError.EMPTY_HANDLE');
+    if (!phoneNumber) {
+      setPhoneNumberError('InputFieldError.emptyPhoneNumber');
     } else if (step === StepsUI.personalInfo) {
       if (
         nameVal &&
         surNameVal &&
-        nicknameVal &&
+        phoneNumber &&
         nameVal !== userData?.first_name &&
-        surNameVal !== userData?.last_name &&
-        nicknameVal !== userData?.handle
+        surNameVal !== userData?.last_name
+        // nicknameVal !== userData?.handle
       ) {
         const params = {
           first_name: nameVal,
           last_name: surNameVal,
-          handle: nicknameVal,
+          // handle: nicknameVal,
           profile_step: Steps.Step1,
         };
         updateUserDetailAPI(params);
       } else {
-        setStep(StepsUI.uploadProfile);
+        setStep(StepsUI.enterCode);
         setStepCount(Steps.Step2);
-        setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
-        setSubHeader('Labels.onboarding.Step_Two_Subheading');
+        setHeader('Labels.onboarding.codeSentTo');
+        setSubHeader('');
       }
+    } else if (step === StepsUI.enterCode && otp.join('')) {
+      setStep(StepsUI.uploadProfile);
+      setStepCount(Steps.Step3);
+      setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
+      setSubHeader('Labels.onboarding.Step_Two_Subheading');
     } else if (step === StepsUI.uploadProfile && profilePic === '') {
       setModalVisible(true);
     } else if (step === StepsUI.uploadProfile) {
@@ -124,6 +140,11 @@ const PersonalInfo = () => {
   const handleBackPress = () => {
     if (step === StepsUI.personalInfo) {
       navigate(BOTTOM_TAB);
+    } else if (step === StepsUI.enterCode) {
+      setStep(StepsUI.personalInfo);
+      setStepCount(Steps.Step1);
+      setHeader('Labels.onboarding.Tell_Us_About_Yourself');
+      setSubHeader('');
     } else if (step === StepsUI.birthday) {
       setStep(StepsUI.uploadProfile);
       setStepCount(Steps.Step2);
@@ -139,11 +160,6 @@ const PersonalInfo = () => {
     }
   };
 
-  const onChangeHandle = (val: string) => {
-    setNickNameError('');
-    setNickname(val);
-  };
-
   const RenderProfileInfoSteps = () => {
     switch (step) {
       case StepsUI.personalInfo:
@@ -151,11 +167,23 @@ const PersonalInfo = () => {
           <AddInfo
             nameVal={nameVal}
             surNameVal={surNameVal}
-            nicknameVal={nicknameVal}
+            phoneNumberVal={phoneNumber}
             setName={setName}
             setSurname={setSurname}
-            setNickname={val => onChangeHandle(val)}
-            nickNameError={nickNameError}
+            setPhoneNumber={setPhoneNumber}
+            phoneNumberError={phoneNumberError}
+            countryCode={countryCode}
+            onPressCode={() => setShowCountryModal(true)}
+            isShowModal={showCountryModal}
+          />
+        );
+      case StepsUI.enterCode:
+        return (
+          <EnterCode
+            onPressContinue={handleNext}
+            onPressback={handleBackPress}
+            otp={otp}
+            setOtp={setOtp}
           />
         );
       case StepsUI.uploadProfile:
@@ -187,7 +215,7 @@ const PersonalInfo = () => {
   const nextButtonRole = () => {
     if (
       step === StepsUI.personalInfo &&
-      (nameVal === '' || surNameVal === '' || nicknameVal === '')
+      (!nameVal || !surNameVal || !phoneNumber)
     ) {
       return ButtonRole.default;
     } else {
@@ -195,20 +223,28 @@ const PersonalInfo = () => {
     }
   };
 
+  const _handleToggleModal = () => {
+    setShowCountryModal(false);
+  };
+  const additionalText =
+    step === StepsUI.enterCode
+      ? `\n${formatPhoneNumber(countryCode + phoneNumber)}`
+      : '';
+
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
         <View style={styles.padding24}>
-          <ProgressView step={stepCount} totalSteps={Steps.Step8} />
+          <ProgressView step={stepCount} totalSteps={Steps.Step9} />
           <StepHeader
             heading={header}
+            additionalText={additionalText}
             subHeading={subHeader}
             styles={[globalStyles.width80, styles.marginVert]}
           />
-
           {RenderProfileInfoSteps()}
         </View>
-        {!modalVisible ? (
+        {!modalVisible && step !== StepsUI.enterCode ? (
           <View style={styles.bottomView}>
             <Button
               width={Percentages.percent45}
@@ -230,6 +266,14 @@ const PersonalInfo = () => {
               role={nextButtonRole()}
             />
           </View>
+        ) : null}
+        {showCountryModal ? (
+          <CountryCodePicker
+            selectedCountryCode={val => setCountryCode(val)}
+            onDismiss={_handleToggleModal}
+            onRequestClose={_handleToggleModal}
+            isVisible={showCountryModal}
+          />
         ) : null}
       </View>
     </CommonSafeAreaView>

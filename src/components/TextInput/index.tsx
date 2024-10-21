@@ -41,6 +41,7 @@ interface InputProps extends TextInputProps {
   rightImageComponent?: ReactNode;
   inputStyle?: TextInputProps['style'];
   containerStyle?: ViewStyle;
+  parentStyle?:ViewStyle
 }
 
 const Input = forwardRef<TextInput, InputProps>(
@@ -61,6 +62,7 @@ const Input = forwardRef<TextInput, InputProps>(
       rightImageComponent,
       inputStyle,
       containerStyle,
+      parentStyle,
       ...props
     },
     ref,
@@ -68,7 +70,7 @@ const Input = forwardRef<TextInput, InputProps>(
     const { t } = useTranslation();
 
     return (
-      <View style={belowLink ? styles.withLinkContainer : styles.container}>
+      <View style={[belowLink ? styles.withLinkContainer : styles.container, parentStyle]}>
         {label && <Text style={styles.label}>{t(label)}</Text>}
         {subLabel && (
           <Text

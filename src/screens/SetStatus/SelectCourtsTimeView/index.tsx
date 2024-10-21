@@ -14,6 +14,9 @@ import { convertTo12HourFormat, getShortDay } from '@utils/commonUtils.ts';
 import { CourtAndTimeListType } from '@enums/ENUM.ts';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import NoCourtData from '@screens/ProfileFavCourts/NoCourtData/index.tsx';
+import { navigate } from '@utils/navUtils.ts';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens.ts';
 
 const SelectCourtsTimeView = ({
   listData = [],
@@ -33,15 +36,19 @@ const SelectCourtsTimeView = ({
   useEffect(() => {
     if (status?.status === Labels.setStatus.Want_To_Play) {
       // Pre-select courts
-      if (status?.preferred_locations_id) {
+      if (status?.preferred_locations) {
+        // Filter courts from listData based on matching court_name in preferred_locations
         const courtsFromStore = listData
           ?.filter(court =>
-            status.preferred_locations_id.includes(court.court_id),
+            status.preferred_locations.some(
+              preferredCourt => preferredCourt.court_name === court.court_name,
+            ),
           )
           .map(court => ({
-            court_id: court.court_id,
-            court_name: court.court_name,
+            court_id: court?.court_id,
+            court_name: court?.court_name,
           }));
+
         setSelectedCourts(courtsFromStore);
         onSelectCourts && onSelectCourts(courtsFromStore);
       }
@@ -82,7 +89,11 @@ const SelectCourtsTimeView = ({
     } else {
       updatedCourts = [
         ...selectedCourts,
-        { court_id: court.court_id, court_name: court.court_name },
+        {
+          court_id: court?.court_id,
+          court_name: court?.court_name,
+          location_id: court?.location_id,
+        },
       ];
     }
     setSelectedCourts(updatedCourts);
@@ -123,6 +134,7 @@ const SelectCourtsTimeView = ({
         : listData?.map(court => ({
             court_id: court.court_id,
             court_name: court.court_name,
+            location_id: court?.location_id,
           }));
       setSelectedCourts(updatedCourts);
       onSelectCourts(updatedCourts);
@@ -227,18 +239,30 @@ const SelectCourtsTimeView = ({
             })()}
           </TouchableOpacity>
         </View>
-        <FlatList
-          data={listData || []}
-          extraData={[selectedCourts, selectedTimes]}
-          renderItem={({ item, index }: ListItemProps) =>
-            renderCourtTimeListItem(item, index, type)
-          }
-          keyExtractor={(item, index) => index.toString()}
-          contentContainerStyle={styles.flatlistStyle}
-          scrollEnabled={false}
-        />
+        {type === CourtAndTimeListType.COURTS && listData.length === 0 ? (
+          <View style={styles.noCourts}>
+            <NoCourtData addCourtPress={addCourtPress} />
+          </View>
+        ) : (
+          <FlatList
+            data={listData || []}
+            extraData={[selectedCourts, selectedTimes]}
+            renderItem={({ item, index }: ListItemProps) =>
+              renderCourtTimeListItem(item, index, type)
+            }
+            keyExtractor={(item, index) => index.toString()}
+            contentContainerStyle={styles.flatlistStyle}
+            scrollEnabled={false}
+          />
+        )}
       </View>
     );
+  };
+
+  const addCourtPress = () => {
+    navigate(ADD_COURT_NAVIGATOR, {
+      screen: ADD_NEW_COURT,
+    });
   };
 
   // ------ List Item View ------ //

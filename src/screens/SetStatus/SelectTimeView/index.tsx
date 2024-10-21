@@ -34,6 +34,7 @@ const SelectTimeView = ({ onTimeSelect }: SetStatusCallbackProps) => {
         viewButtonClick={() => setShowTimeList(true)}
         radioButtonClick={() => {}}
         onTimeSelect={onTimeSelect}
+        type={CourtAndTimeListType.TIMES}
       />
       {showTimeList ? (
         <ModalForCourtAndTimeList

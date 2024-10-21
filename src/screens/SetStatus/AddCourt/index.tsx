@@ -1,7 +1,7 @@
 import { View, ScrollView, SectionList } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { FontSizes, Fonts } from '@constants/common';
+import { ButtonRole, FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
 import ListItem from './ListItem';
 import { CourtListingProps } from './Types/types';
@@ -15,34 +15,82 @@ import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
 import { isGuestUser } from '@utils/authRoles';
+import { useUserStatus } from '@redux/hooks/useUserStatus';
 
-const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
+const AddCourt = ({
+  handleClose,
+  listData,
+  favcourts,
+  recentCourts,
+  onSaveCourts,
+}: CourtListingProps) => {
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const isGuestLogin = isGuestUser();
+  const [selectedCourts, setSelectedCourts] = useState([]);
+
+  const { updateStatus } = useUserStatus();
 
   // creating a section list for fav courts and nearby courts
   const SelectCourtsList = useMemo(
     () => [
       {
         title: Labels.setStatus.Your_Fav_Courts,
-        data: favcourts?.map(court => ({
-          name: court.court_name,
-          isChecked: false,
-        })),
+        data:
+          favcourts?.length > 0
+            ? favcourts.map(court => ({
+                name: court.court_name,
+                location_id: court.location_id,
+                isChecked: false,
+              }))
+            : [], // No data for favcourts
+      },
+      {
+        title: Labels.setStatus.Recent_Courts,
+        data:
+          recentCourts?.locations?.length > 0
+            ? recentCourts.locations.map(court => ({
+                name: court.court_name,
+                location_id: court.location_id,
+                isChecked: false,
+              }))
+            : [], // No data for recent courts
       },
       {
         title: Labels.setStatus.All_Nearby_Courts,
-        data: listData?.map(court => ({
-          name: court.court_name,
-          isChecked: false,
-        })),
+        data:
+          listData?.length > 0
+            ? listData.map(court => ({
+                name: court.court_name,
+                location_id: court.location_id,
+                isChecked: false,
+              }))
+            : [], // No data for listData
       },
     ],
-    [favcourts, listData],
+    [favcourts, listData, recentCourts],
   );
 
   const handleSearch = (value: string) => setSearchText(value);
+
+  // Handle selecting and deselecting courts
+  const handleSelectCourt = (courtName: string) => {
+    setSelectedCourts(prevSelected => {
+      if (prevSelected.includes(courtName)) {
+        return prevSelected.filter(court => court !== courtName);
+      }
+      return [...prevSelected, courtName];
+    });
+  };
+
+  const isSaveDisabled = selectedCourts.length === 0;
+
+  const handleSave = () => {
+    if (selectedCourts.length > 0) {
+      onSaveCourts(selectedCourts);
+      handleClose(); // Close the modal after saving
+    }
+  };
 
   useEffect(() => {
     if (searchText.trim() === '') {
@@ -109,12 +157,17 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
                 scrollEnabled={false}
                 keyExtractor={(item, index) => item.name + index}
                 renderItem={({ item, section: { title } }) => (
-                  <ListItem item={item} screen={title} />
+                  <ListItem
+                    item={item}
+                    screen={title}
+                    handleSelectCourt={handleSelectCourt}
+                    selectedCourts={selectedCourts}
+                  />
                 )}
-                renderSectionHeader={({ section: { title } }) => (
+                renderSectionHeader={({ section }) => (
                   <View style={styles.sectionTitleView}>
                     <Text
-                      content={title}
+                      content={section?.title}
                       fontFamily={Fonts.workSansSemiBold}
                       fontSize={FontSizes.fontMedium5}
                     />
@@ -130,7 +183,8 @@ const AddCourt = ({ handleClose, listData, favcourts }: CourtListingProps) => {
             backTitle={'Buttons.CANCEL'}
             nextTitle={'Buttons.SAVE'}
             onBackPress={handleClose}
-            onNextPress={() => {}}
+            onNextPress={handleSave}
+            role={isSaveDisabled ? ButtonRole.default : ButtonRole.primary}
           />
         </View>
       </View>

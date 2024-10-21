@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { styles } from './styles';
 import NearbyHorizontalList from '../NearbyHorizontalList';
@@ -8,11 +8,27 @@ import { ProfileImages } from '../../../data/DummyDataList';
 import { Labels } from '@constants/labels';
 import PlayingFriendListPopup from '@screens/ExplorerFeed/components/PlayingFriendsPopup';
 import { isGuestUser } from '@utils/authRoles';
+import { useGetTournaments } from '@redux/hooks/useGetTournaments';
+import { useFetchLocation } from '@hooks/useFetchLocation';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
     useState(false);
   const isGuestLogin = isGuestUser();
+  const { getTournaments } = useGetTournaments();
+  const radiusToSearchTournament = 100; // TODO : Distance radius will be selcted by user in player profile (API change required)
+  const [location, setLocation] = useState();
+  useFetchLocation({ setLocation });
+  useEffect(() => {
+    if (location) {
+      getTournaments(
+        location.latitude,
+        location.longitude,
+        radiusToSearchTournament,
+      );
+    }
+  }, [location]);
+
   return (
     <ScrollView style={styles.container}>
       {!isGuestLogin ? (

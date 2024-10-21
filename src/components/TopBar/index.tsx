@@ -7,9 +7,13 @@ import {
   CrossBlackBg,
   RightAngleIcon,
   DefaultUserImg,
+  CrossIcon,
+  Search,
 } from '@assets/images';
 import { styles } from './styles';
-import { Fonts, FontSizes, ResizeMode } from '@constants/common';
+import { Color, Fonts, FontSizes, ResizeMode } from '@constants/common';
+import { Labels } from '@constants/labels';
+import { isGuestUser } from '@utils/authRoles';
 
 interface props {
   title: string;
@@ -30,6 +34,8 @@ const TopBar = ({
   imageUrl,
   disabled,
 }: props) => {
+  const isGuestLogin = isGuestUser();
+
   return (
     <View>
       <View style={styles.container}>
@@ -42,19 +48,22 @@ const TopBar = ({
             fontSize={FontSizes.fontMedium1}
             content={title}
           />
-          <TouchableOpacity
-            onPress={statusPress}
-            disabled={disabled}
-            style={styles.availabilityView}>
-            <CrossBlackBg />
-            <Text
-              content={availabilityText}
-              fontFamily={Fonts.sfProRegular}
-              fontSize={FontSizes.fontSmall2}
-              style={styles.availabilityTxt}
-            />
-            <RightAngleIcon />
-          </TouchableOpacity>
+          {!isGuestLogin ? 
+            <>
+              <TouchableOpacity
+                onPress={statusPress}
+                disabled={disabled}
+                style={styles.availabilityView}>
+                {availabilityText === Labels.setStatus.Want_To_Play? <Search color={Color.black}/> : <CrossBlackBg />}
+                <Text
+                  content={availabilityText}
+                  fontFamily={Fonts.sfProRegular}
+                  fontSize={FontSizes.fontSmall2}
+                  style={styles.availabilityTxt}
+                />
+                <RightAngleIcon />
+              </TouchableOpacity>
+            </> : null}
         </View>
         {/* <TouchableOpacity style={styles.bellIconView} onPress={bellIconPress}>
           <BellIcon />
