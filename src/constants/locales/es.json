@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Spanish language",
   "Buttons": {
     "CONTINUE": "Continuar",
     "LOGIN_WITH_PASSWORD": "Iniciar sesión con contraseña",
@@ -196,7 +197,8 @@
       "Help": "Ayuda",
       "Dupr_Success_Msg": "¡Tu cuenta DUPR se ha conectado con éxito!",
       "Setup_Ac_Note": "Ahora puedes continuar configurando tu cuenta de PickleballGo.",
-      "Here": "aquí"
+      "Here": "aquí",
+      "Disconnect_Dupr": "Desconectar DUPR"
     },
     "exploreScreen": {
       "FindNearBy": "Encontrar cerca",

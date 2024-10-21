@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Finnish language",
   "Buttons": {
     "CONTINUE": "Jatka",
     "LOGIN_WITH_PASSWORD": "Kirjaudu sisään salasanalla",
@@ -196,7 +197,8 @@
       "Help": "Apua",
       "Dupr_Success_Msg": "DUPR-tilisi on yhdistetty onnistuneesti!",
       "Setup_Ac_Note": "Nyt voit jatkaa PickleballGo-tilisi asettamista.",
-      "Here": "tässä"
+      "Here": "tässä",
+      "Disconnect_Dupr": "Irrota DUPR"
     },
     "exploreScreen": {
       "FindNearBy": "Löydä lähistöltä",

@@ -5,7 +5,7 @@ import { styles } from './style';
 import { ADD_NEW_COURT, SET_STATUS } from '@constants/screens';
 import DisablePickleball from '@assets/images/disablePickleball';
 import EnablePickleball from '@assets/images/enablePickleball';
-import { Spacing } from '@constants/common';
+import { FontSizes, Spacing } from '@constants/common';
 import { Labels } from '@constants/labels';
 import { TabHeaderPorps } from './types';
 
@@ -48,12 +48,13 @@ const TabHeader = ({
               selectedTitle === item
                 ? globalStyles.topTabText
                 : globalStyles.topDisableTabText,
-              screenName === SET_STATUS
+              screenName === SET_STATUS || screenName === ADD_NEW_COURT
                 ? selectedTitle === item
                   ? styles.topTabText
                   : styles.topDisableTabText
                 : null,
               isDualButtonLayout ? styles.textStyle : null,
+              screenName === ADD_NEW_COURT ? styles.newCourtButtonText : null
             ]}
             content={item}
           />

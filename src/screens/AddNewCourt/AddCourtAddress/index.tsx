@@ -21,7 +21,8 @@ const AddCourtAddress = ({ onSelectLocation }) => {
 
   const handleClear = () => {
     setInputText('');
-    googlePlacesRef.current?.clear();
+    googlePlacesRef.current?.setAddressText('');
+    onSelectLocation(null);
   };
 
   return (
@@ -46,7 +47,12 @@ const AddCourtAddress = ({ onSelectLocation }) => {
           textInputProps={{
             placeholderTextColor: Color.dimGray,
             value: inputText,
-            onChangeText: text => setInputText(text),
+            onChangeText: text => {
+              setInputText(text);
+              if (text.length === 0) {
+                onSelectLocation(null);
+              }
+            },
           }}
           renderRightButton={() =>
             inputText ? (

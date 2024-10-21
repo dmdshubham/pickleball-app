@@ -33,6 +33,7 @@ const AddNewCourt: React.FC = () => {
   );
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
+  const [isLocationValid, setIsLocationValid] = useState<boolean>(false);
 
   const [courtDetails, setCourtDetails] = useState<CourtDetails>({
     locationName: '',
@@ -68,10 +69,8 @@ const AddNewCourt: React.FC = () => {
       },
     ],
   });
-
   const [locationId, setLocationId] = useState(0);
 
-  // Update courtDetails when courtPicData changes
   useEffect(() => {
     if (courtPicData?.url) {
       setCourtDetails(prevDetails => ({
@@ -112,7 +111,6 @@ const AddNewCourt: React.FC = () => {
       const resp = await sendCourtDetails(courtDetails);
       const newLocationId = resp?.data?.location_id;
       setLocationId(newLocationId);
-
       setTimeout(() => {
         replace(ADD_COURT_SUCCESS, { location_id: newLocationId });
       }, 500);
@@ -128,6 +126,11 @@ const AddNewCourt: React.FC = () => {
     getNetlinesAndSurfaceData();
   }, []);
 
+  useEffect(() => {
+    const isLocationValid = !!autoSuggestLocation;
+    setIsLocationValid(isLocationValid);
+  }, [autoSuggestLocation]);
+
   const validateFields = useCallback(() => {
     const {
       locationName,
@@ -138,6 +141,7 @@ const AddNewCourt: React.FC = () => {
       type,
       court_name,
     } = courtDetails;
+
     if (
       locationName.trim() &&
       amenity_ids.length &&
@@ -145,17 +149,18 @@ const AddNewCourt: React.FC = () => {
       surface_feature_ids.length &&
       total_courts > 0 &&
       type.trim() &&
-      court_name.trim()
+      court_name.trim() &&
+      isLocationValid
     ) {
       setButtonRole(ButtonRole.primary);
     } else {
       setButtonRole(ButtonRole.default);
     }
-  }, [courtDetails]);
+  }, [courtDetails, autoSuggestLocation]);
 
   useEffect(() => {
     validateFields();
-  }, [courtDetails, validateFields]);
+  }, [courtDetails, autoSuggestLocation, validateFields]);
 
   const handleAutoSuggestLocation = useCallback((details: any) => {
     setAutoSuggestLocation(details);
@@ -190,6 +195,9 @@ const AddNewCourt: React.FC = () => {
             backTitle={'Buttons.CANCEL'}
             nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
             role={showMap ? ButtonRole.primary : buttonRole}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
+            role={showMap && isLocationValid ? ButtonRole.primary : buttonRole}
             onBackPress={handleBackPress}
             onNextPress={handleNext}
           />

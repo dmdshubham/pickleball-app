@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Turkish language",
   "Buttons": {
     "CONTINUE": "Devam Et",
     "LOGIN_WITH_PASSWORD": "Şifre ile Giriş Yap",
@@ -196,7 +197,8 @@
       "Help": "Yardım",
       "Dupr_Success_Msg": "DUPR hesabınız başarıyla bağlandı!",
       "Setup_Ac_Note": "Artık PickleballGo hesabınızı ayarlamaya devam edebilirsiniz.",
-      "Here": "burada"
+      "Here": "burada",
+      "Disconnect_Dupr": "DUPR'nin bağlantısını kesin"
     },
     "exploreScreen": {
       "FindNearBy": "Yakınlarda Bulun",

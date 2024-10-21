@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Czech language",
   "Buttons": {
     "CONTINUE": "Pokračovat",
     "LOGIN_WITH_PASSWORD": "Přihlásit se heslem",
@@ -197,7 +198,9 @@
       "Help": "Pomoc",
       "Dupr_Success_Msg": "Váš účet DUPR byl úspěšně propojen!",
       "Setup_Ac_Note": "Nyní můžete pokračovat v nastavování vašeho účtu na PickleballGo.",
-      "Here": "zde"
+      "Here": "zde",
+      "Disconnect_Dupr": "Odpojte DUPR"
+
     },
     "exploreScreen": {
       "FindNearBy": "Najít v okolí",

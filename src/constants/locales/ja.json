@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Japanese language",
   "Buttons": {
     "CONTINUE": "続ける",
     "LOGIN_WITH_PASSWORD": "パスワードでログイン",
@@ -197,7 +198,8 @@
       "Help": "ヘルプ",
       "Dupr_Success_Msg": "あなたのDUPRアカウントが正常に接続されました！",
       "Setup_Ac_Note": "今、PickleballGoアカウントの設定を続けることができます。",
-      "Here": "こちら"
+      "Here": "こちら",
+      "Disconnect_Dupr": "DUPR を切断する"
     },
     "exploreScreen": {
       "FindNearBy": "近くを見つける",
