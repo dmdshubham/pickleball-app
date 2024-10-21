@@ -56,4 +56,7 @@ export const styles = StyleSheet.create({
     paddingVertical: Spacing.small2,
   },
   justifyCenter: { justifyContent: Alignment.center },
+  newCourtButtonText: {
+    fontSize: FontSizes.fontLarge2
+  }
 });

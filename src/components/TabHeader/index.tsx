@@ -54,7 +54,7 @@ const TabHeader = ({
                   : styles.topDisableTabText
                 : null,
               isDualButtonLayout ? styles.textStyle : null,
-              screenName === ADD_NEW_COURT ? {fontSize: FontSizes.fontLarge2} : null
+              screenName === ADD_NEW_COURT ? styles.newCourtButtonText : null
             ]}
             content={item}
           />
