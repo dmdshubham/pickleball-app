@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Lithuanian language",
   "Buttons": {
     "CONTINUE": "Tęsti",
     "LOGIN_WITH_PASSWORD": "Prisijungti su slaptažodžiu",
@@ -197,7 +198,8 @@
       "Help": "Pagalba",
       "Dupr_Success_Msg": "Jūsų DUPR paskyra sėkmingai prijungta!",
       "Setup_Ac_Note": "Dabar galite tęsti savo PickleballGo paskyros nustatymą.",
-      "Here": "čia"
+      "Here": "čia",
+      "Disconnect_Dupr": "Atjunkite DUPR"
     },
     "exploreScreen": {
       "FindNearBy": "Rasti šalia",

@@ -20,7 +20,7 @@ import {
 } from '../../assets/images';
 import { styles } from './styles';
 import { BOTTOM_TAB, CREATE_NEW_GAME } from '@constants/screens';
-import { navigate, replace } from '@utils/navUtils';
+import { navigate, reset } from '@utils/navUtils';
 
 const FinalSuccess = () => {
   const handleNewGroup = () => {
@@ -32,7 +32,7 @@ const FinalSuccess = () => {
   };
 
   const handleExploreApp = () => {
-    replace(BOTTOM_TAB);
+    reset(BOTTOM_TAB);
   };
 
   return (

@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Filipino language",
   "Buttons": {
     "CONTINUE": "Magpatuloy",
     "LOGIN_WITH_PASSWORD": "Mag-login gamit ang password",
@@ -197,7 +198,8 @@
       "Help": "Tulong",
       "Dupr_Success_Msg": "Matagumpay na nakakonekta ang iyong DUPR account!",
       "Setup_Ac_Note": "Ngayon, maaari kang magpatuloy sa pag-setup ng iyong PickleballGo account.",
-      "Here": "dito"
+      "Here": "dito",
+      "Disconnect_Dupr": "Idiskonekta ang DUPR"
     },
     "exploreScreen": {
       "FindNearBy": "Maghanap ng Malapit",
