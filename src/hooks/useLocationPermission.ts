@@ -3,6 +3,7 @@ import { Alert, Platform } from 'react-native';
 import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import useAppState from './useAppState';
 import { AppStateEnum } from '@enums/ENUM';
+import { Buttons, Labels } from '@constants/labels';
 
 const useLocationPermission = () => {
   const [hasPermission, setHasPermission] = useState(false);
@@ -21,9 +22,9 @@ const useLocationPermission = () => {
     } else if (result === RESULTS.DENIED || result === RESULTS.BLOCKED) {
       setHasPermission(false);
       Alert.alert(
-        'Location Permission Required',
-        'Please enable location services to continue.',
-        [{ text: 'OK' }]
+        Labels.locationAlert.Title,
+        Labels.locationAlert.Message,
+        [{ text: Buttons.OK }]
       );
     } else {
       setHasPermission(false);

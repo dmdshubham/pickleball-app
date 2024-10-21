@@ -552,6 +552,10 @@ export const Labels = {
     InvitedLable: 'You invited:',
     createGroupSetup: 'Now that your group is set up you can:',
   },
+  locationAlert: {
+    Title: 'Location Permission Required',
+    Message: 'Please enable location services to continue.'
+  }
 };
 
 export const ApiKeys = {
