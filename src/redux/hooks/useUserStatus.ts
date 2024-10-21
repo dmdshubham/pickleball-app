@@ -9,8 +9,9 @@ export const useUserStatus = () => {
     dispatch(getUserStatus());
   };
 
-  const updateStatus = (statusData) => {
-    dispatch(updateUserStatus(statusData));
+  const updateStatus = async(statusData) => {
+    let updateStatusRes = await dispatch(updateUserStatus(statusData));
+    return updateStatusRes.payload
   };
 
   const clearStatus = () => {

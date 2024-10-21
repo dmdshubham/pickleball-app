@@ -27,7 +27,6 @@ const SetStatus = () => {
   const [selectedPlayingCourt, setSelectedPlayingCourt] = useState('');
   const [saveDisabled, setSaveDisabled] = useState(false);
   const { status } = useSelector(state => state?.reducer?.userStatus?.status);
-  const { paddles } = useSelector(state => state?.reducer?.userStatus?.paddleData);
 
   const { getRecentCourtsData } = useRecentCourts();
 
@@ -49,12 +48,6 @@ const SetStatus = () => {
     }
   }, [status]);
 
-  useEffect(() => {
-    if(paddles && paddles.length){
-      navigate(PADDLE_UNLOCKED)
-    }
-  }, [paddles]);
-
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
   };
@@ -71,14 +64,15 @@ const SetStatus = () => {
   };
 
   const handleSave = () => {
-    const commonActions = (statusPayload: object, navigateTo: string) => {
-      updateStatus(statusPayload);
-      setTimeout(() => {
-        getStatus();
-        if(statusPayload.status === Labels.setStatus.playing){
-        }
-        navigate(navigateTo, { selectedCourts, selectedTimes });
-      }, 1000);
+    const commonActions = async(statusPayload: object, navigateTo: string) => {
+      const updateStatusRes = await updateStatus(statusPayload);
+      getStatus();
+      if(!updateStatusRes?.paddles || !updateStatusRes?.paddles?.length){
+          navigate(navigateTo, { selectedCourts, selectedTimes });
+      }
+      else{
+        navigate(PADDLE_UNLOCKED)
+      }
     };
 
     switch (tabName) {

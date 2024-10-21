@@ -18,12 +18,14 @@ const PaddlePassport = () => {
   }, []);
 
   useEffect(() => {
-    if (paddleData?.length) {
+    if (paddleData?.length > 0 && paddleData?.length > 5) {
       addBlankPaddles();
     }
   }, [paddleData]);
 
+  // adding blank data to end for the list
   const addBlankPaddles = () => {
+    // TODO: - Need to ask logic for it. ( Need to implement no paddle screen as well )
     let blankPaddles = [
       { isLocked: true, id: 100 },
       { isLocked: true, id: 101 },

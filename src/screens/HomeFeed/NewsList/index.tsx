@@ -44,10 +44,11 @@ const NewsList = ({ newsData }) => {
   const renderNewsContent = ({ item, index }: { item: any; index: number }) => {
     return (
       <>
-      {!isGuestLogin && index === 0 ? 
+      {!isGuestLogin && index === 0 && newsPaddle ? 
         <PaddleNewsCard 
           isOthers={false} // TODO: After Friend flow implemented, card can be shown for friends also.
           userDetails={PaddleNewsCardDetails.userDetails}
+          paddleDetails={newsPaddle}
         /> : null}
       {/* TODO: Condition needs to be modify according to API data */}
       {!isGuestLogin && index === 0 ? <UpcomingGameCard item={SinglesNewsDummyList[1]} /> : null}

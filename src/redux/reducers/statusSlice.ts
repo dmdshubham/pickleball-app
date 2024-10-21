@@ -32,6 +32,7 @@ const statusSlice = createSlice({
     },
     setPaddleData: (state, action) => {
       state.paddleData = action.payload;
+      action.payload = state.paddleData
     },
     clearPaddleData: state => {
       state.paddleData = {};

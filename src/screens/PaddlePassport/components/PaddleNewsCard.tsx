@@ -15,8 +15,9 @@ import { DefaultUserImg, PaddleIcon } from '@assets/images';
 import { PaddleNewsCardProps } from '../types';
 
 const PaddleNewsCard = (PaddleNewsCardDetails: PaddleNewsCardProps) => {
-  const { isOthers, userDetails} = PaddleNewsCardDetails;
-  const { userName, userId, imageUrl} = userDetails
+  const { isOthers, userDetails, paddleDetails} = PaddleNewsCardDetails;
+  const { userName, userId, imageUrl} = userDetails;
+  const paddleIconLink = paddleDetails?.image ?? "";
   const getTitle = () => {
     return (
       isOthers ?
@@ -82,7 +83,10 @@ const PaddleNewsCard = (PaddleNewsCardDetails: PaddleNewsCardProps) => {
       {
         !isOthers ?
           <View style={styles.whiteCircle}>
-            <PaddleIcon height={Height.height30} width={Height.height30} />
+            {paddleIconLink ? 
+              <Image source={{uri: paddleIconLink}} height={Height.height30} width={Height.height30}  />:
+              <PaddleIcon height={Height.height30} width={Height.height30} />
+           }
         </View> : null
       }
     </View>
