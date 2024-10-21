@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Hindi language",
   "Buttons": {
     "CONTINUE": "जारी रखें",
     "LOGIN_WITH_PASSWORD": "पासवर्ड के साथ लॉगिन करें",
@@ -197,7 +198,8 @@
       "Help": "मदद",
       "Dupr_Success_Msg": "आपका DUPR खाता सफलतापूर्वक कनेक्ट किया गया!",
       "Setup_Ac_Note": "अब, आप अपने PickleballGo खाते को सेट करना जारी रख सकते हैं।",
-      "Here": "यहां"
+      "Here": "यहां",
+      "Disconnect_Dupr": "DUPR को डिस्कनेक्ट करें"
     },
     "exploreScreen": {
       "FindNearBy": "निकटतम खोजें",

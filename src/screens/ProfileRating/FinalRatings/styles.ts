@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
 import {
+  Alignment,
   Color,
   Dimension,
   Percentages,
@@ -27,4 +28,9 @@ export const styles = StyleSheet.create({
     width: Percentages.hundred,
     backgroundColor: Color.black,
   },
+  disconnectDupr: {
+    justifyContent: Alignment.center, 
+    alignItems: Alignment.center, 
+    marginBottom: Spacing.large2
+  }
 });

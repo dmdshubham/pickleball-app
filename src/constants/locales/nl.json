@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Dutch language",
   "Buttons": {
     "CONTINUE": "Doorgaan",
     "LOGIN_WITH_PASSWORD": "Inloggen met wachtwoord",
@@ -196,7 +197,8 @@
       "Help": "Hulp",
       "Dupr_Success_Msg": "Je DUPR-account is succesvol verbonden!",
       "Setup_Ac_Note": "Nu kun je doorgaan met het instellen van je PickleballGo-account.",
-      "Here": "hier"
+      "Here": "hier",
+      "Disconnect_Dupr": "Ontkoppel DUPR"
     },
     "exploreScreen": {
       "FindNearBy": "Vind in de buurt",

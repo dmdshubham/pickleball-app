@@ -13,6 +13,8 @@ export const styles = StyleSheet.create({
   titleViewStyle: {
     backgroundColor: Color.white,
     marginTop: Spacing.medium1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center
   },
   mainTopBarItemStyle: {
     marginTop: Spacing.large3,
@@ -54,4 +56,7 @@ export const styles = StyleSheet.create({
     paddingVertical: Spacing.small2,
   },
   justifyCenter: { justifyContent: Alignment.center },
+  newCourtButtonText: {
+    fontSize: FontSizes.fontLarge2
+  }
 });

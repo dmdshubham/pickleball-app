@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Thai language",
   "Buttons": {
     "CONTINUE": "ดำเนินการต่อ",
     "LOGIN_WITH_PASSWORD": "เข้าสู่ระบบด้วยรหัสผ่าน",
@@ -197,7 +198,8 @@
       "Help": "ช่วยเหลือ",
       "Dupr_Success_Msg": "บัญชี DUPR ของคุณได้เชื่อมต่อเรียบร้อยแล้ว!",
       "Setup_Ac_Note": "ตอนนี้คุณสามารถดำเนินการตั้งค่าบัญชี PickleballGo ของคุณต่อได้",
-      "Here": "ที่นี่"
+      "Here": "ที่นี่",
+      "Disconnect_Dupr": "ยกเลิกการเชื่อมต่อ DUPR"
     },
     "exploreScreen": {
       "FindNearBy": "ค้นหาที่ใกล้เคียง",
