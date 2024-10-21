@@ -25,5 +25,8 @@ export const styles = StyleSheet.create({
   },
   mapView: { 
     height: windowHeight 
+  },
+  noCourtsView:{
+    marginHorizontal: Spacing.large3
   }
 });

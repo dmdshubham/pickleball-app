@@ -11,6 +11,7 @@ interface TextProps extends RNTextProps {
   style?: object;
   color?: string;
   fontFamily?: string;
+  additionalText?:string
 }
 
 interface LinkText {
@@ -21,6 +22,7 @@ interface LinkText {
 
 const Text = ({
   content,
+  additionalText='',
   fontSize,
   fontFamily,
   color = Color.white,
@@ -38,7 +40,7 @@ const Text = ({
           style={[{ fontSize, color, fontFamily }, style]}
           ellipsizeMode="tail"
           {...props}>
-          {t(content)}
+          {`${t(content)} ${additionalText}`}
         </RNText>
       );
     }

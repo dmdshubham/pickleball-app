@@ -71,7 +71,9 @@
     "ENTER_CONFIRM_PASSWORD": "Confirm your new password",
     "ENTER_NEW_PASSWORD": "Enter your new password",
     "ENTER_NEW_EMAIL": "Enter a new email",
-    "ENTER_UNIVERSITY_EMAIL": "Enter university email"
+    "ENTER_UNIVERSITY_EMAIL": "Enter university email",
+    "PHONE_NUMBER": "phone number",
+    "SEARCH_COUNTRY_CODE":"Search country code"
   },
   "Labels": {
     "common": {
@@ -160,7 +162,15 @@
       "Step_six_set_radius": "Set your travel radius",
       "Step_Seven_Heading": "Choose your favourite courts",
       "Step_Seven_Subeading": "Select the courts you play at the most.",
-      "Cant_Find_Court": "Can’t find your court..."
+      "Cant_Find_Court": "Can’t find your court...",
+      "Send_Otp_Description":"We’ll send you a text to verify your phone number",
+      "phoneNumber":"Phone number",
+      "codeSentTo":"Code sent to",
+      "codeArriveWithin":"The code should arrive within",
+      "didNotReceiveCode":"Didn’t receive a code?",
+      "sendAgainCode":"Click here to send again.",
+      "continue":"Continue",
+      "back":"Back"
     },
     "myAccount": {
       "myAccount": "Manage my account",
@@ -310,5 +320,8 @@
       "Open": "Open",
       "FriendAddedPaddle": "added a paddle to passport"
     }
+  },
+  "InputFieldError":{
+    "emptyPhoneNumber":"Please enter phone number"
   }
 }

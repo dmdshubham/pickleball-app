@@ -1,0 +1,157 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  View,
+  KeyboardAvoidingView,
+  TextInput,
+  Keyboard,
+  NativeSyntheticEvent,
+  TextInputKeyPressEventData,
+} from 'react-native';
+import Text from '@components/Text';
+import {
+  ButtonRole,
+  Color,
+  Fonts,
+  FontSizes,
+  Length,
+  Spacing,
+} from '@constants/common';
+import { rf, rh } from '@utils/commonUtils';
+import { isiOS } from '@constants/platform';
+import Button from '@components/Button';
+import {
+  BehaviourType,
+  KeyboardType,
+  NativeEventKeyType,
+  TimerValue,
+} from '@enums/ENUM';
+import { styles } from './styles';
+import { EnterCodeProps } from './types';
+
+const EnterCode = ({
+  onPressContinue,
+  onPressback,
+  otp,
+  setOtp,
+}: EnterCodeProps) => {
+  const inputRefs = useRef<(TextInput | null)[]>([]);
+  const [timer, setTimer] = useState<number>(TimerValue.SECOND_60);
+  const [isRunning, setIsRunning] = useState<boolean>(true);
+
+  const handleKeyPress = (
+    event: NativeSyntheticEvent<TextInputKeyPressEventData>,
+    index: number,
+  ) => {
+    if (
+      event.nativeEvent.key === NativeEventKeyType.BACKLSPACE &&
+      index > Length.length0 &&
+      !otp[index]
+    ) {
+      inputRefs.current[index - Length.length1]?.focus();
+    }
+  };
+
+  const handleOtpChange = (text: string, index: number) => {
+    const newOtp = [...otp];
+    newOtp[index] = text;
+    setOtp(newOtp);
+    if (text && index < Length.length3) {
+      inputRefs.current[index + Length.length1]?.focus();
+    }
+    if (index === Length.length3 && text) {
+      Keyboard.dismiss();
+    }
+  };
+
+  useEffect(() => {
+    let interval: NodeJS.Timeout | null = null;
+    if (isRunning && timer > Length.length0) {
+      interval = setInterval(() => {
+        setTimer(prevTimer => prevTimer - Length.length1);
+      }, TimerValue.MILISECOND_1);
+    } else if (timer === Length.length0) {
+      setIsRunning(false);
+    }
+    return () => {
+      if (interval) clearInterval(interval);
+    };
+  }, [isRunning, timer]);
+
+  const resetTimer = useCallback(() => {
+    setTimer(TimerValue.SECOND_60);
+    setIsRunning(true);
+  }, []);
+
+  const continueBtnRole =
+    otp.join('').length === Length.length4
+      ? ButtonRole.primary
+      : ButtonRole.default;
+
+  return (
+    <KeyboardAvoidingView
+      keyboardVerticalOffset={rh(Spacing.medium1)}
+      behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
+      <View style={styles.enterCodeContainer}>
+        <View style={styles.topContainer}>
+          <View style={styles.otpContainer}>
+            {otp.map((digit, index) => (
+              <TextInput
+                key={index}
+                ref={ref => (inputRefs.current[index] = ref)}
+                value={digit}
+                onChangeText={text => handleOtpChange(text, index)}
+                onKeyPress={event => handleKeyPress(event, index)}
+                keyboardType={KeyboardType.NUMBER_PAD}
+                maxLength={1}
+                style={styles.otpInput}
+                autoFocus={index === Length.length0} // Auto-focus on the first input
+              />
+            ))}
+          </View>
+          {timer > Length.length0 ? (
+            <Text
+              content={'Labels.onboarding.codeArriveWithin'}
+              additionalText={String(timer) + ' ' + 'Seconds'}
+              fontFamily={Fonts.sfProRegular}
+              fontSize={rf(FontSizes.fontSmall2)}
+              style={styles.codeArriveText}
+            />
+          ) : null}
+          <View style={styles.bottomTextWrapper}>
+            <Text
+              content={'Labels.onboarding.didNotReceiveCode'}
+              fontFamily={Fonts.sfProRegular}
+              fontSize={rf(FontSizes.fontSmall2)}
+            />
+            <Text
+              onPress={resetTimer}
+              content={'Labels.onboarding.sendAgainCode'}
+              fontFamily={Fonts.sfProRegular}
+              fontSize={rf(FontSizes.fontSmall2)}
+              color={Color.arcticLime}
+            />
+          </View>
+        </View>
+        <View style={styles.continueButtonWrapper}>
+          <Button
+            style={styles.continueButton}
+            role={continueBtnRole}
+            color={Color.arcticLime}
+            onPress={onPressContinue}
+            title={'Labels.onboarding.continue'}
+          />
+          <Text
+            style={styles.backButtonText}
+            content="Labels.onboarding.back"
+            onPress={onPressback}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={rf(FontSizes.fontSmall4)}
+            color={Color.arcticLime}
+          />
+        </View>
+      </View>
+    </KeyboardAvoidingView>
+  );
+};
+
+export default EnterCode;

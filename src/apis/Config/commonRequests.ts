@@ -3,6 +3,7 @@ import client from './axiosConfig';
 import API_ENDPOINTS from './apiEndpoints';
 import { Alert } from 'react-native';
 import { errorMessage } from '@constants/errorMessage';
+import { handleError } from '@apis/Utils/utils';
 
 type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 
@@ -14,7 +15,10 @@ const handleRequest = async (
   try {
     let response = {};
 
-    if (url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE || url === API_ENDPOINTS.UPLOAD_COURT_IMAGE) {
+    if (
+      url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE ||
+      url === API_ENDPOINTS.UPLOAD_COURT_IMAGE
+    ) {
       response = await request(url, params, {
         headers: {
           'Content-Type': 'multipart/form-data',
@@ -32,8 +36,10 @@ const handleRequest = async (
     return response.data;
   } catch (error) {
     if (error) {
+      console.log(error);
+
       if (error?.response?.data?.error) {
-        Alert.alert(error?.response?.data?.error);
+        handleError(error);
       } else {
         Alert.alert(errorMessage.INTERNAL_SERVER_ERROR);
       }

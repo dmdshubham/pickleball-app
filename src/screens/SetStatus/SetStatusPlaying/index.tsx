@@ -8,11 +8,19 @@ import { useEffect, useState } from 'react';
 import { LocBlack, RadioSelected, RadioUnseleted } from '@assets/images';
 import { SetStatusPlayingProps } from './types';
 import { RootState } from '@redux/store';
+import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
+import { isGuestUser } from '@utils/authRoles';
+import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
+import { navigate } from '@utils/navUtils';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const { courts } = useSelector((state: RootState) => state?.reducer?.courts);
   const [selectedCourt, setSelectedCourt] = useState<string>('');
-  const { status } = useSelector((state: RootState) => state?.reducer?.userStatus);
+  const { status } = useSelector(
+    (state: RootState) => state?.reducer?.userStatus,
+  );
+  const isGuestLogin = isGuestUser();
 
   useEffect(() => {
     if (
@@ -62,17 +70,32 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
     }
   };
 
+  const addCourtPress = () => {
+    if (isGuestLogin) {
+      setShowSignupModal(true);
+    } else {
+      navigate(ADD_COURT_NAVIGATOR, {
+        screen: ADD_NEW_COURT,
+      });
+    }
+  };
+
   const LocationView = () => {
     return (
-      <View style={{ flex: 1, marginTop: 16 }}>
-        <FlatList
-          data={courts || []}
-          extraData={selectedCourt}
-          renderItem={({ item, index }) => renderCourtTimeListItem(item, index)}
-          keyExtractor={(item, index) => index.toString()}
-          contentContainerStyle={styles.flatlistStyle}
-          scrollEnabled={false}
-        />
+      <View style={[styles.locationContainer]}>
+        {courts.length === 0 ? (
+          <NoCourtData addCourtPress={addCourtPress}/>
+        ) : (
+          <FlatList
+            data={courts || []}
+            extraData={selectedCourt}
+            renderItem={({ item, index }) =>
+              renderCourtTimeListItem(item, index)
+            }
+            keyExtractor={(item, index) => index.toString()}
+            contentContainerStyle={styles.flatlistStyle}
+          />
+        )}
       </View>
     );
   };

@@ -1,6 +1,7 @@
 const API_ERROR_RESPONSE = {
   NO_INTERNET: 'No internet connection. Please check your network settings.',
-  SERVER_ERROR: 'We had trouble connecting to the server. Please try again later.',
+  SERVER_ERROR:
+    'We had trouble connecting to the server. Please try again later.',
   ERROR_401: 'You are not authorized. Please log in again.',
   ERROR_404: 'Requested resource not found.',
   ERROR_500: 'Server error. Please try again later.',
@@ -9,11 +10,11 @@ const API_ERROR_RESPONSE = {
   ERROR_BOUNDRY_DEFAULT: 'Error caught in ErrorBoundary:',
   SOMETHING_WENT_WRONG: 'Something went wrong.',
   POST_RATINGS_API_ERROR: 'Error posting ratings',
-  POST_COURT_DETAILS_ERROR: 'Error in adding court details'
+  POST_COURT_DETAILS_ERROR: 'Error in adding court details',
+  ERROR_412:
+    'Your account is not verified, Please verify your account before login.',
 };
 
-const API_RESPONSE = {
-
-};
+const API_RESPONSE = {};
 
 export { API_RESPONSE, API_ERROR_RESPONSE };
