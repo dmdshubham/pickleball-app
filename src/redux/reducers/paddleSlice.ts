@@ -3,7 +3,7 @@ import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const getUserPaddles = createAsyncThunk(
-  `${SliceNames.getPaddle}/fetchPaddle`,
+  `${SliceNames.getPaddle}/fetchUserPaddle`,
   async () => {
     const response = await getPaddlesApi();
     return response;

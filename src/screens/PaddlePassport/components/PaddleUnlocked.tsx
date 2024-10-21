@@ -1,11 +1,11 @@
 import React, { useEffect } from 'react';
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
-import { ButtonRole, Color, Fonts, FontSizes } from '../../../constants/common';
+import { ButtonRole, Color, Fonts, FontSizes, Height } from '../../../constants/common';
 import Text from '@components/Text';
 import { styles } from './styles';
 import { Buttons } from '@constants/labels';
-import { BG_SAVED_GAMES, PaddleIcon } from '@assets/images';
+import { BG_SAVED_GAMES } from '@assets/images';
 import InviteLink from '@components/InviteLink';
 import { GameInviteLink } from '../../../data/DummyDataList';
 import Button from '@components/Button';
@@ -16,8 +16,9 @@ import { HOME_FEED } from '@constants/screens';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 
 const PaddleUnlocked = () => {
-  // const { paddles } = useSelector(state => state?.reducer?.userStatus?.paddleData);
+  const { paddles } = useSelector(state => state?.reducer?.userStatus?.paddleData);
   const { clearUnlockedPaddle } = useUserStatus();
+  const paddleIconLink = paddles[0]?.image ?? "";
   const openPaddlePassport = () => {};
   const handleContinue = () => {
     navigate(HOME_FEED)
@@ -41,7 +42,11 @@ const PaddleUnlocked = () => {
             style={styles.title}
           />
           <View style={styles.imgTextContainer}>
-            <PaddleIcon />
+            <Image 
+              source={{uri: paddleIconLink}} 
+              height={Height.height200} 
+              width={Height.height200} 
+            />
           </View>
           <Text
             content={'Labels.paddlePassport.FindPaddle'}
