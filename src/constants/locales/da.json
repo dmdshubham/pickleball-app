@@ -1,4 +1,5 @@
 {
+  "_comment": "This labels for Danish language",
   "Buttons": {
     "CONTINUE": "Fortsæt",
     "LOGIN_WITH_PASSWORD": "Log ind med kodeord",
@@ -196,7 +197,8 @@
       "Help": "Hjælp",
       "Dupr_Success_Msg": "Din DUPR-konto er blevet tilsluttet med succes!",
       "Setup_Ac_Note": "Nu kan du fortsætte med at oprette din PickleballGo-konto.",
-      "Here": "her"
+      "Here": "her",
+      "Disconnect_Dupr": "Afbryd DUPR"
     },
     "exploreScreen": {
       "FindNearBy": "Find nærliggende",

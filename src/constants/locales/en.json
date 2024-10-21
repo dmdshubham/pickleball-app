@@ -319,6 +319,9 @@
       "AddedPaddle": "You've added a paddle\nto your passport.",
       "Open": "Open",
       "FriendAddedPaddle": "added a paddle to passport"
+    },
+    "ratings":{
+      "Disconnect_Dupr": "Disconnect DUPR"
     }
   },
   "InputFieldError":{
