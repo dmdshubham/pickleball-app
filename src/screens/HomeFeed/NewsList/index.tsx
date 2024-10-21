@@ -13,12 +13,16 @@ import { PaddleNewsCardDetails, SinglesNewsDummyList } from '../../../data/Dummy
 import UpcomingGameCard from '@components/UpcomingGameCard';
 import PaddleNewsCard from '@screens/PaddlePassport/components/PaddleNewsCard';
 import AdView from '@components/AdView';
+import { useGetPaddles } from '@redux/hooks/useGetPaddles';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
   const { getAdd, advertiseData } = useGetAdvertise();
+  const { getUserRecentPaddle, newsPaddle } = useGetPaddles();
+  
   const isGuestLogin = isGuestUser();
   useEffect(() => {
+    getUserRecentPaddle();
     getAdd();
   }, []);
 
@@ -40,7 +44,11 @@ const NewsList = ({ newsData }) => {
   const renderNewsContent = ({ item, index }: { item: any; index: number }) => {
     return (
       <>
-      {!isGuestLogin && index === 0 ? <PaddleNewsCard isOthers={PaddleNewsCardDetails.isOthers} userDetails={PaddleNewsCardDetails.userDetails} /> : null}
+      {!isGuestLogin && index === 0 ? 
+        <PaddleNewsCard 
+          isOthers={false} // TODO: After Friend flow implemented, card can be shown for friends also.
+          userDetails={PaddleNewsCardDetails.userDetails}
+        /> : null}
       {/* TODO: Condition needs to be modify according to API data */}
       {!isGuestLogin && index === 0 ? <UpcomingGameCard item={SinglesNewsDummyList[1]} /> : null}
       {item.contentType.includes(HOMEFEED_NEWS.PHOTO) ?

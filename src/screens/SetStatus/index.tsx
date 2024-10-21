@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
-import { SET_STATUS, AVAILABILITY_SET, HOME_FEED } from '@constants/screens';
+import { SET_STATUS, AVAILABILITY_SET, HOME_FEED, PADDLE_UNLOCKED } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import SetStatusAvailable from './SetStatusAvailable';
 import SetStatusPlaying from './SetStatusPlaying';
@@ -26,6 +26,7 @@ const SetStatus = () => {
   const [selectedPlayingCourt, setSelectedPlayingCourt] = useState('');
   const [saveDisabled, setSaveDisabled] = useState(false);
   const { status } = useSelector(state => state?.reducer?.userStatus?.status);
+  const { paddles } = useSelector(state => state?.reducer?.userStatus?.paddleData);
 
   useEffect(() => {
     getStatus();
@@ -43,6 +44,12 @@ const SetStatus = () => {
       setTab(Labels.setStatus.Not_Playing);
     }
   }, [status]);
+
+  useEffect(() => {
+    if(paddles && paddles.length){
+      navigate(PADDLE_UNLOCKED)
+    }
+  }, [paddles]);
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
@@ -64,6 +71,8 @@ const SetStatus = () => {
       updateStatus(statusPayload);
       setTimeout(() => {
         getStatus();
+        if(statusPayload.status === Labels.setStatus.playing){
+        }
         navigate(navigateTo, { selectedCourts, selectedTimes });
       }, 1000);
     };

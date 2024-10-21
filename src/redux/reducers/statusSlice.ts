@@ -24,10 +24,17 @@ const statusSlice = createSlice({
     status: null,
     loading: false,
     error: null,
+    paddleData: {},
   },
   reducers: {
     clearStatusState: (state) => {
       state.status = null;
+    },
+    setPaddleData: (state, action) => {
+      state.paddleData = action.payload;
+    },
+    clearPaddleData: state => {
+      state.paddleData = {};
     },
   },
   extraReducers: (builder) => {
@@ -43,10 +50,22 @@ const statusSlice = createSlice({
       .addCase(getUserStatus.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload || 'Failed to fetch status';
+      })
+      .addCase(updateUserStatus.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(updateUserStatus.fulfilled, (state, action) => {
+        state.loading = false;
+        statusSlice.caseReducers.setPaddleData(state, action);
+      })
+      .addCase(updateUserStatus.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload || 'Failed to update status';
       });
   },
   
 });
 
-export const { clearStatusState } = statusSlice.actions;
+export const { clearStatusState, clearPaddleData } = statusSlice.actions;
 export default statusSlice.reducer;

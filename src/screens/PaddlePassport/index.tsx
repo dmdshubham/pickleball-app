@@ -1,35 +1,59 @@
-import { FlatList, ScrollView, View } from 'react-native';
+import { FlatList, Image, ScrollView, View } from 'react-native';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
-
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { Location_marker, PaddleIcon, PaddleLocked } from '@assets/images';
-import { Fonts, FontSizes, PaddleSize } from '@constants/common';
-import { PaddleList } from '../../data/DummyDataList';
-import { useState } from 'react';
+import { Location_marker, PaddleLocked } from '@assets/images';
+import { Fonts, FontSizes } from '@constants/common';
+import { useEffect, useState } from 'react';
+import { useGetPaddles } from '@redux/hooks/useGetPaddles';
 
 const PaddlePassport = () => {
-  const [paddleList, setPaddleList] = useState(PaddleList);
+  const [paddleList, setPaddleList] = useState([]);
+  const { getPaddles, paddleData, loading } = useGetPaddles();
+  useEffect(() => {
+    getPaddles();
+  }, []);
+
+  useEffect(() => {
+    if (paddleData?.length) {
+      addBlankPaddles();
+    }
+  }, [paddleData]);
+
+  const addBlankPaddles = () => {
+    let blankPaddles = [
+      { isLocked: true, id: 100 },
+      { isLocked: true, id: 101 },
+    ];
+    setPaddleList(prev => [...paddleData, ...blankPaddles]);
+  };
+
   const renderPaddle = ({ item, index }) => (
     <View style={styles.paddleContainer}>
-      {item.isUnlocked ? (
-        <PaddleIcon height={PaddleSize} width={PaddleSize} />
-      ) : (
+      {item.isLocked ? (
         <PaddleLocked style={styles.paddleIcon} />
-      )}
-      <View style={styles.locationView}>
-        <Location_marker />
-        <Text
-          content={item.location}
-          fontFamily={Fonts.sfProRegular}
-          fontSize={FontSizes.fontSmall2}
-          style={styles.address}
-          numberOfLines={1}
+      ) : (
+        <Image
+          source={{ uri: item.image }}
+          style={styles.paddleIcon}
+          resizeMode="contain"
         />
-      </View>
+      )}
+      {!item.isLocked ? (
+        <View style={styles.locationView}>
+          <Location_marker />
+          <Text
+            content={item.name}
+            fontFamily={Fonts.sfProRegular}
+            fontSize={FontSizes.fontSmall2}
+            style={styles.address}
+            numberOfLines={1}
+          />
+        </View>
+      ) : null}
     </View>
   );
   return (
@@ -48,11 +72,12 @@ const PaddlePassport = () => {
           extraData={paddleList}
           renderItem={renderPaddle}
           numColumns={2}
-          keyExtractor={item => item.paddleId}
+          keyExtractor={item => item.id.toString()}
           contentContainerStyle={styles.listContainer}
           scrollEnabled={false}
           columnWrapperStyle={styles.columnView}
         />
+        <View style={styles.bottomView} />
       </ScrollView>
     </CommonSafeAreaView>
   );
