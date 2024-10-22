@@ -6,9 +6,10 @@ import { styles } from './styles';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { Location_marker, PaddleLocked } from '@assets/images';
-import { Fonts, FontSizes } from '@constants/common';
+import { BlankPaddle, Fonts, FontSizes } from '@constants/common';
 import { useEffect, useState } from 'react';
 import { useGetPaddles } from '@redux/hooks/useGetPaddles';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const PaddlePassport = () => {
   const [paddleList, setPaddleList] = useState([]);
@@ -18,19 +19,17 @@ const PaddlePassport = () => {
   }, []);
 
   useEffect(() => {
-    if (paddleData?.length > 0 && paddleData?.length > 5) {
-      addBlankPaddles();
+    if (paddleData?.length >= 0 && paddleData?.length < 6) {
+      addBlankPaddles(paddleData);
     }
   }, [paddleData]);
 
   // adding blank data to end for the list
-  const addBlankPaddles = () => {
-    // TODO: - Need to ask logic for it. ( Need to implement no paddle screen as well )
-    let blankPaddles = [
-      { isLocked: true, id: 100 },
-      { isLocked: true, id: 101 },
-    ];
-    setPaddleList(prev => [...paddleData, ...blankPaddles]);
+  const addBlankPaddles = (unlockedPaddles: any) => {
+    for(let index = unlockedPaddles.length; index<6; index++){
+      unlockedPaddles = [...unlockedPaddles, BlankPaddle]
+    }
+    setPaddleList(unlockedPaddles);
   };
 
   const renderPaddle = ({ item, index }) => (
@@ -61,6 +60,9 @@ const PaddlePassport = () => {
   return (
     <CommonSafeAreaView>
       <Header title={'Labels.myAccount.passport'} goBack={goBack} />
+      {loading ? (
+        <ActivityIndicatorComponent visible={true} />
+      ) : (
       <ScrollView
         nestedScrollEnabled={true}
         style={styles.subContainer}
@@ -74,13 +76,15 @@ const PaddlePassport = () => {
           extraData={paddleList}
           renderItem={renderPaddle}
           numColumns={2}
-          keyExtractor={item => item.id.toString()}
+          keyExtractor={(item, index) => index.toString()}
           contentContainerStyle={styles.listContainer}
           scrollEnabled={false}
           columnWrapperStyle={styles.columnView}
         />
         <View style={styles.bottomView} />
       </ScrollView>
+      )
+    }
     </CommonSafeAreaView>
   );
 };
