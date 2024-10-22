@@ -107,6 +107,7 @@ const CreateNewGroup = ({
     groupName &&
     groupDescription &&
     profilePic &&
+    selectedGameFormat&&
     skillLevel.max &&
     skillLevel.min
       ? false

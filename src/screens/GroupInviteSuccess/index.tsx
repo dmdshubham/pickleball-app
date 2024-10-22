@@ -84,7 +84,7 @@ const GroupInviteSuccess = () => {
           />
           <TextWrapper style={styles.spacing16} />
           <Button
-            onPress={handleNewGame}
+            onPress={()=>{}}
             sideImageComponent={<PlusBlack />}
             width={Percentages.percent48}
             color={Color.chineseBlack}
