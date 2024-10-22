@@ -46,6 +46,7 @@ const SkillRatingsList = ({
       data={ratingRangeData}
       renderItem={renderItem}
       keyExtractor={item => item.label}
+      extraData={ratingRangeData}
     />
   );
 };
