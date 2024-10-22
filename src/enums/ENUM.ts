@@ -80,19 +80,19 @@ export enum GameInfoType {
 export enum AuthRoles {
   GUEST_USER = 'GuestUser',
   LOGGEDIN_USER = 'LoggedInUser',
-  UNAUTH_USER = 'UnAuthUser'
+  UNAUTH_USER = 'UnAuthUser',
 }
 
 export enum AuthStatus {
   LOGOUT = 'Logout',
-  LOGIN = 'Login'
+  LOGIN = 'Login',
 }
 
 export enum FilterType {
   SKILL_LEVELS = 'SkillLevels',
   GAME_FORMAT = 'GameFormat',
   GAME_INVITE_TYPE = 'GameInviteType',
-  COURTS_TYPE = 'CourtsType'
+  COURTS_TYPE = 'CourtsType',
 }
 export enum CalendarGameType {
   MONTHS = 'months',
@@ -101,15 +101,15 @@ export enum CalendarGameType {
   WEEKS = 'weeks',
   YEAR = 'year',
   DAYS = 'days',
-  DAY = 'day'
+  DAY = 'day',
 }
 
 export enum NewGame {
-  GAME_TYPE = "GameType",
+  GAME_TYPE = 'GameType',
   PLAYERS = 'Players',
   FORMAT = 'Format',
   CREATEGAME = 'createGame',
-  GAMETYPE = 'gameType'
+  GAMETYPE = 'gameType',
 }
 export enum ChatType {
   BUTTON = 'button',
@@ -129,18 +129,18 @@ export const CourtFeatures = Object.freeze({
 
 export const CourtAndTimeListType = Object.freeze({
   TIMES: 'Times',
-  COURTS: 'Courts'
+  COURTS: 'Courts',
 });
 
 export enum BehaviourType {
   PADDING = 'padding',
-  HEIGHT = 'height'
+  HEIGHT = 'height',
 }
 
 export enum SendBirdIconType {
   CAMERA = 'camera',
   PHOTO = 'photo',
-  FILE_DOCUMENT = 'file-document'
+  FILE_DOCUMENT = 'file-document',
 }
 
 export enum NewGroup {
@@ -150,7 +150,7 @@ export enum NewGroup {
   PUBLIC = 'Public'
 }
 export enum SuperwallTypes {
-  CAMPAIGN_TRIGGER = 'campaign_trigger'
+  CAMPAIGN_TRIGGER = 'campaign_trigger',
 }
 
 export enum LocationCordinatesTypes {
@@ -161,14 +161,20 @@ export enum LocationCordinatesTypes {
 }
 export enum KeyboardType {
   PHONE_PAD = 'phone-pad',
-  NUMBER_PAD = 'number-pad'
+  NUMBER_PAD = 'number-pad',
 }
 export enum NativeEventKeyType {
-  BACKLSPACE = 'Backspace'
+  BACKLSPACE = 'Backspace',
 }
 
 export enum TimerValue {
   SECOND_0 = 0,
   SECOND_60 = 60,
-  MILISECOND_1 = 1000
+  MILISECOND_1 = 1000,
 }
+
+export const AppStateEnum = Object.freeze({
+  ACTIVE: 'active',
+  BACKGROUND: 'background',
+  INACTIVE: 'inactive',
+});

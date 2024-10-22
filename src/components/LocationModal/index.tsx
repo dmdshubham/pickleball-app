@@ -8,34 +8,49 @@ import { Chat, Map, Singles } from '../../assets/images';
 import ModalView from '@components/ModalView';
 
 interface LocationModalProps {
-    handleMayBeLater: () => void 
-    handleAllow:() => void 
+  handleMayBeLater: () => void;
+  handleAllow: () => void;
 }
 
-const LocationModal = ({handleMayBeLater, handleAllow}: LocationModalProps) => {
+const LocationModal = ({
+  handleMayBeLater,
+  handleAllow,
+}: LocationModalProps) => {
   const renderPoints = (text: string, image: ReactNode) => {
     return (
-      <View style={[globalStyles.points, globalStyles.marginBottom11]} >
+      <View style={[globalStyles.points, globalStyles.marginBottom11]}>
         {image}
-        <Text content={text} style={[globalStyles.normalText, globalStyles.marfinLeft8]}/>
+        <Text
+          content={text}
+          style={[globalStyles.normalText, globalStyles.marfinLeft8]}
+        />
       </View>
     );
   };
-      
+
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
         <View style={globalStyles.modalView}>
-          <Text content={Labels.onboarding.Allow_Access_To_Your_Location} style={[globalStyles.primaryText, globalStyles.extraStyle]} />
-          <Text content={Labels.onboarding.Without_Location_Access} style={[globalStyles.subHeading, globalStyles.marginBottom16]} />
-          <Text content={Labels.onboarding.We_Use_Your_Location} style={[globalStyles.header2, globalStyles.marginBottom11]} />
-          {renderPoints(Labels.onboarding.Find_Games_Near, <Singles />)}
-          {renderPoints(Labels.onboarding.Find_Courts_Near, <Map />)}
-          {renderPoints(Labels.onboarding.Find_Groups_Chats_Near, <Chat />)}
+          <Text
+            content={'Labels.onboarding.Allow_Access_To_Your_Location'}
+            style={[globalStyles.primaryText, globalStyles.extraStyle]}
+          />
+          <Text
+            content={'Labels.onboarding.Without_Location_Access'}
+            style={[globalStyles.subHeading, globalStyles.marginBottom16]}
+          />
+          <Text
+            content={'Labels.onboarding.We_Use_Your_Location'}
+            style={[globalStyles.header2, globalStyles.marginBottom11]}
+          />
+          {renderPoints('Labels.onboarding.Find_Games_Near', <Singles />)}
+          {renderPoints('Labels.onboarding.Find_Courts_Near', <Map />)}
+          {renderPoints('Labels.onboarding.Find_Groups_Chats_Near', <Chat />)}
         </View>
         <OnboardingFooter
-          backTitle={Buttons.MAY_BE_LATER}
-          nextTitle={Buttons.ALLOW}
+          backTitle={'Buttons.MAY_BE_LATER'}
+          nextTitle={'Buttons.ALLOW'}
           onBackPress={handleMayBeLater}
           onNextPress={handleAllow}
         />
@@ -45,4 +60,3 @@ const LocationModal = ({handleMayBeLater, handleAllow}: LocationModalProps) => {
 };
 
 export default LocationModal;
-

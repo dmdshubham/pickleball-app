@@ -21,7 +21,8 @@ const AddCourtAddress = ({ onSelectLocation }) => {
 
   const handleClear = () => {
     setInputText('');
-    googlePlacesRef.current?.clear();
+    googlePlacesRef.current?.setAddressText('');
+    onSelectLocation(null);
   };
 
   return (
@@ -29,7 +30,7 @@ const AddCourtAddress = ({ onSelectLocation }) => {
       <View style={styles.suggestionsContainer}>
         <GooglePlacesAutocomplete
           ref={googlePlacesRef}
-          placeholder={Placeholders.SEARCH_ADDRESS}
+          placeholder={'Placeholders.SEARCH_ADDRESS'}
           onPress={(data, details = null) => {
             handleLocationSelect(details);
             onSelectLocation(details);
@@ -46,7 +47,12 @@ const AddCourtAddress = ({ onSelectLocation }) => {
           textInputProps={{
             placeholderTextColor: Color.dimGray,
             value: inputText,
-            onChangeText: text => setInputText(text),
+            onChangeText: text => {
+              setInputText(text);
+              if (text.length === 0) {
+                onSelectLocation(null);
+              }
+            },
           }}
           renderRightButton={() =>
             inputText ? (

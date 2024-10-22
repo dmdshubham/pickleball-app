@@ -1,40 +1,46 @@
 import React from 'react';
-import { View, Text, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, Text } from 'react-native';
 import { styles } from './styles';
 import { ProfileCircleHeaderProps } from './type';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { CloseYellow, RightArrow } from '@assets/images';
 
-const ProfileCircleHeader = ({ ProfileImages, title, subTitle, isPopupHeader, onClosePress, onPressHeader }: ProfileCircleHeaderProps) => {
+const ProfileCircleHeader = ({
+  ProfileImages,
+  title,
+  subTitle,
+  isPopupHeader,
+  onClosePress,
+  onPressHeader,
+}: ProfileCircleHeaderProps) => {
   return (
-    <TouchableOpacity 
-      style={[styles.container,
-        isPopupHeader ? styles.profileCardAsHeader : styles.profileCard
+    <TouchableOpacity
+      style={[
+        styles.container,
+        isPopupHeader ? styles.profileCardAsHeader : styles.profileCard,
       ]}
-      onPress={onPressHeader}
-    >
-      <OverlappingProfileCircles
-        images={ProfileImages}
-      />
+      onPress={onPressHeader}>
+      <OverlappingProfileCircles images={ProfileImages} />
       <View style={styles.titleContainerStyle}>
-        <Text style={styles.titleStyle}>
+        <Text
+          
+          style={styles.titleStyle}
+        >
           {`${ProfileImages.length} ${title} `}
-          <Text  style={styles.subTitleStyle}>{subTitle}</Text>
+          <Text style={styles.subTitleStyle}>{subTitle} </Text>
         </Text>
       </View>
-      {isPopupHeader ? 
-      <TouchableOpacity onPress={onClosePress}>
-        <CloseYellow /> 
-      </TouchableOpacity>
-      :
-      <View style={styles.closeImgStyle}>
-        <RightArrow />
-      </View>
-    }
+      {isPopupHeader ? (
+        <TouchableOpacity onPress={onClosePress}>
+          <CloseYellow />
+        </TouchableOpacity>
+      ) : (
+        <View style={styles.closeImgStyle}>
+          <RightArrow />
+        </View>
+      )}
     </TouchableOpacity>
   );
 };
-
-
 
 export default ProfileCircleHeader;

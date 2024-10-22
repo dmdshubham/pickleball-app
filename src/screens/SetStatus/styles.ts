@@ -15,8 +15,12 @@ import {
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.black,
-    flex: Spacing.xSmall1,
+    flexGrow: Spacing.xSmall1,
     paddingHorizontal: Spacing.large2,
+  },
+  mainContainer:{
+    backgroundColor: Color.black,
+    flex: Spacing.xSmall1,
   },
   setLoc: {
     marginTop: Dimension.xxxLarge1,

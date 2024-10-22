@@ -4,6 +4,7 @@ import {
     Color,
     Dimension,
     FlexDirection,
+    Height,
     PaddleSize,
     Spacing,
   } from '@constants/common';
@@ -15,16 +16,19 @@ import {
       paddingTop: Spacing.medium4,
     },
     listContainer: {
-      gap: Spacing.medium2,
+      marginTop: Spacing.large3,
+      gap: Spacing.large3,
     },
     paddleContainer: {
       backgroundColor: Color.greyDark,
-      marginTop: Spacing.large3,
       borderRadius: BorderRadius.medium4,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      flex: Dimension.xxxxSmall2,
+
     },
     columnView: {
-      justifyContent: Alignment.space_between,
-      // width: Percentages.hundred,
+      gap: Spacing.medium4,
     },
     paddleIcon: {
       height: PaddleSize,
@@ -40,5 +44,8 @@ import {
       marginLeft: Spacing.small2,
       maxWidth: Dimension.xxxxLarge2,
     },
+    bottomView: {
+      height: Height.height80
+    }
   });
   

@@ -6,9 +6,9 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
     flex: Spacing.xSmall1,
     paddingHorizontal: Spacing.small3,
+    marginTop: Dimension.xxSmall3,
   },
   setLoc: {
-    marginTop: Dimension.xxSmall3,
     marginBottom: Spacing.large2,
   },
   bottom80: {

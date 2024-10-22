@@ -29,6 +29,7 @@ import { Location } from '../../../types/common';
 import { createGroupStyles } from '../styles';
 import { LocationCordinatesTypes } from '@enums/ENUM';
 import { SelectedCourtTypeProps, ChooseFavCourtProps } from '../types';
+import { useTranslation } from 'react-i18next';
 
 const ChooseFavCourt = ({
   setCurrentStep,
@@ -51,6 +52,7 @@ const ChooseFavCourt = ({
     SelectedCourtTypeProps[]
   >([]);
 
+  const { t } = useTranslation();
   useFetchLocation({ setLocation });
 
   const handleSearch = () => {};
@@ -125,25 +127,25 @@ const ChooseFavCourt = ({
               <Text
                 fontSize={rf(FontSizes.fontLarge6)}
                 fontFamily={Fonts.workSansMedium}
-                content={Labels.newGroup.ChooseFavGroup}
+                content={'Labels.newGroup.ChooseFavGroup'}
                 style={createGroupStyles.chooseGroupText}
               />
               <Text
                 fontSize={rf(FontSizes.fontMedium1)}
                 fontFamily={Fonts.sfProRegular}
-                content={Labels.newGroup.ChooseFavGroup}
+                content={'Labels.newGroup.ChooseFavGroup'}
                 style={createGroupStyles.chooseGroupCourtText}
               />
               <SearchBar
                 searchText={searchText}
                 handleSearch={handleSearch}
-                placeHolder={Placeholders.SEARCH_COURT}
+                placeHolder={'Placeholders.SEARCH_COURT'}
               />
               <Text
-                content={Labels.onboarding.Cant_Find_Court}
+                content={'Labels.onboarding.Cant_Find_Court'}
                 links={[
                   {
-                    text: Labels.onboarding.Add_Court,
+                    text: t('Labels.onboarding.Add_Court'),
                     onPress: () => {},
                     style: { color: Color.arcticLime },
                   },
@@ -181,7 +183,7 @@ const ChooseFavCourt = ({
             <Text
               fontSize={rf(FontSizes.fontMedium5)}
               fontFamily={Fonts.workSansMedium}
-              content={Labels.newGroup.ChooseYouFavCourt}
+              content={'Labels.newGroup.ChooseYouFavCourt'}
               style={createGroupStyles.mapHeadingText}
             />
             <CustomMap
@@ -206,8 +208,8 @@ const ChooseFavCourt = ({
           <OnboardingFooter
             style={createGroupStyles.footerStyle}
             coverFullWidth={true}
-            backTitle={Buttons.BACK}
-            nextTitle={Buttons.NEXT}
+            backTitle={'Buttons.BACK'}
+            nextTitle={'Buttons.NEXT'}
             role={isDisabled}
             isNextDisable={favCourtIds?.length === Length.length0}
             onBackPress={_handleBackPress}

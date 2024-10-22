@@ -25,6 +25,8 @@ const API_ENDPOINTS = {
   ADD_COURT: `${LOCATION_ENDPOINT}/createLocation`,
   UPLOAD_COURT_IMAGE: `${LOCATION_ENDPOINT}/upload-location-image`,
   SET_STATUS: 'v1/users/status',
+  GET_USER_PADDLES: 'v1/paddles',
+  GET_RECENT_PADDLE: 'v1/recent-paddle',
   NEAR_BY_TOURNAMENTS: `${FEEDS_ENDPOINT}/tournaments`,
   RECENT_COURTS: 'v1/users/Recent-location',
   GAMES_DIRECTORY:'v1/games/dictionary',

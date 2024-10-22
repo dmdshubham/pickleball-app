@@ -34,7 +34,7 @@ const NewGameSuccess = () => {
     <ImageBackground image={INVITE_SUCCESS} startShadow={Opacity.opacity1}>
       <View style={styles.modalView}>
         <Text
-          content={Labels.gameScreen.gameCreated}
+          content={'Labels.gameScreen.gameCreated'}
           style={globalStyles.primaryText}
         />
         <Text content={createdGameInfo.formate} style={styles.subHeading} />
@@ -48,7 +48,7 @@ const NewGameSuccess = () => {
             onPress={handleViewGame}
             width={Percentages.percent45}
             color={Color.chineseBlack}
-            title={Labels.homeFeed.View}
+            title={'Labels.homeFeed.View'}
             role={ButtonRole.primary}
           />
           <SendButton />
@@ -63,7 +63,7 @@ const NewGameSuccess = () => {
             onPress={handleNewGroup}
             sideImageComponent={<PlusWhite />}
             width={Percentages.percent48}
-            title={Buttons.NEW_GROUP}
+            title={'Buttons.NEW_GROUP'}
             role={ButtonRole.transparentContainerActive}
             color={Color.white}
           />
@@ -73,7 +73,7 @@ const NewGameSuccess = () => {
             sideImageComponent={<PlusBlack />}
             width={Percentages.percent48}
             color={Color.chineseBlack}
-            title={Buttons.NEW_GAME}
+            title={'Buttons.NEW_GAME'}
             role={ButtonRole.primary}
           />
           <TextWrapper style={styles.spacingBtns} />

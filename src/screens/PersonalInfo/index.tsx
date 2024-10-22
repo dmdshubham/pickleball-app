@@ -90,7 +90,7 @@ const PersonalInfo = () => {
 
   const handleNext = () => {
     if (!phoneNumber) {
-      setPhoneNumberError('InputFieldError.emptyPhoneNumber');
+      setPhoneNumberError('InputFieldError.EMPTY_PHONE_NUMBER');
     } else if (step === StepsUI.personalInfo) {
       if (
         nameVal &&
@@ -249,7 +249,9 @@ const PersonalInfo = () => {
             <Button
               width={Percentages.percent45}
               title={
-                step === StepsUI.personalInfo ? Buttons.CANCEL : Buttons.BACK
+                step === StepsUI.personalInfo
+                  ? 'Buttons.CANCEL'
+                  : 'Buttons.BACK'
               }
               role={ButtonRole.transparentContainerYellow}
               color={Color.white}
@@ -259,7 +261,7 @@ const PersonalInfo = () => {
             <Button
               width={Percentages.percent45}
               color={Color.chineseBlack}
-              title={Buttons.NEXT}
+              title={'Buttons.NEXT'}
               onPress={handleNext}
               role={nextButtonRole()}
             />

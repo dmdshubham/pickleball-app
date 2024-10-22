@@ -9,17 +9,14 @@ import { useNavigation } from '@react-navigation/native';
 import { GAME_RESULTS } from '@constants/screens';
 
 interface EndGameProps {
-    handleClose: () => void;
-    endGame: () => void;
+  handleClose: () => void;
+  endGame: () => void;
 }
 
-const EndGamePopup = ({
-  handleClose, 
-  endGame
-}: EndGameProps) => {
+const EndGamePopup = ({ handleClose, endGame }: EndGameProps) => {
   const navigation = useNavigation();
 
-  const handleEndGame = () =>{
+  const handleEndGame = () => {
     endGame();
     navigation.navigate(GAME_RESULTS);
     handleClose();
@@ -31,14 +28,14 @@ const EndGamePopup = ({
         <View style={styles.modalView}>
           <View style={styles.textView}>
             <Text
-              content={Labels.setStatus.Want_End_The_Game}
+              content={'Labels.setStatus.Want_End_The_Game'}
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontLarge6}
             />
           </View>
           <OnboardingFooter
-            backTitle={Buttons.CANCEL}
-            nextTitle={Buttons.End_Game}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={'Buttons.End_Game'}
             onBackPress={handleClose}
             onNextPress={() => handleEndGame()}
           />

@@ -5,6 +5,7 @@ import { openPickleballWebsite } from '../../utils/authUtils';
 import Text from '../Text';
 import { LOGIN_IN, SIGNUP_EMAIL } from '../../constants/screens';
 import { navigate } from '@utils/navUtils';
+import { useTranslation } from 'react-i18next';
 
 interface FooterProps {
   content: string;
@@ -16,14 +17,15 @@ export const baseTextStyle: TextStyle = {
 };
 
 const Footer = ({ content }: FooterProps) => {
+  const { t } = useTranslation();
   const openLoginScreen = () => {
     navigate(LOGIN_IN);
   };
   const isLoginScreen = (text: string) => {
-    if (text?.includes(Labels.common.Log_In)) {
-      return Labels.common.Log_In;
-    } else if (text?.includes(Labels.common.Sign_Up)) {
-      return Labels.common.Sign_Up;
+    if (text?.includes(t('Labels.common.Log_In'))) {
+      return t('Labels.common.Log_In');
+    } else if (text?.includes(t('Labels.common.Sign_Up'))) {
+      return t('Labels.common.Sign_Up');
     } else {
       return null;
     }
@@ -33,15 +35,15 @@ const Footer = ({ content }: FooterProps) => {
   };
 
   const getActionLink = (text: string) => {
-    if (text?.includes(Labels.common.Log_In)) {
+    if (text?.includes(t('Labels.common.Log_In'))) {
       return {
-        text: Labels.common.Log_In,
+        text: t('Labels.common.Log_In'),
         onPress: openLoginScreen,
         style: { color: Color.arcticLime, ...baseTextStyle },
       };
     } else if (
-      text?.includes(Labels.common.Sign_Up) ||
-      text?.includes(Labels.common.Log_In)
+      text?.includes(t('Labels.common.Sign_Up')) ||
+      text?.includes(t('Labels.common.Log_In'))
     ) {
       return {
         text: isLoginScreen(text),
@@ -60,7 +62,7 @@ const Footer = ({ content }: FooterProps) => {
       style={styles.footerText}
       links={[
         {
-          text: Labels.common.Pickleball_Url,
+          text: t('Labels.common.Pickleball_Url'),
           onPress: openPickleballWebsite,
           style: { color: Color.arcticLime, ...baseTextStyle },
         },

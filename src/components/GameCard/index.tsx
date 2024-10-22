@@ -2,11 +2,7 @@ import React from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
-import {
-  ButtonRole,
-  Percentages,
-  Color,
-} from '@constants/common';
+import { ButtonRole, Percentages, Color } from '@constants/common';
 import * as screens from '@constants/screens';
 import { Labels } from '@constants/labels';
 import { GameCardProps } from './types';
@@ -16,26 +12,30 @@ import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
 
 const GameCard = ({ item, closePopup, showSignupModal }: GameCardProps) => {
-  const isGuestLogin = isGuestUser()
+  const isGuestLogin = isGuestUser();
   const showGameInfo = () => {
-    closePopup && closePopup()
-    if(isGuestLogin)
-      showSignupModal ? showSignupModal() : null
-    else
-    navigate(screens.GAME_INFO, {
-      gameDetails: item
-    })
-  }
+    closePopup && closePopup();
+    if (isGuestLogin) {
+      showSignupModal ? showSignupModal() : null;
+    } else {
+      navigate(screens.GAME_INFO, {
+        gameDetails: item,
+      });
+    }
+  };
 
   const onJoinGame = () => {
-    closePopup && closePopup()
-    if(isGuestLogin)
-      showSignupModal ? showSignupModal() : null
-    else // TODO: join game logic
-    navigate(screens.GAME_INFO, {
-      gameDetails: item
-    })
-  }
+    closePopup && closePopup();
+    if (isGuestLogin) {
+      showSignupModal ? showSignupModal() : null;
+    }
+    // TODO: join game logic
+    else {
+      navigate(screens.GAME_INFO, {
+        gameDetails: item,
+      });
+    }
+  };
 
   return (
     <View style={styles.listMainView}>
@@ -45,7 +45,7 @@ const GameCard = ({ item, closePopup, showSignupModal }: GameCardProps) => {
         <View style={styles.buttonsView}>
           <Button
             width={Percentages.percent45}
-            title={Labels.homeFeed.View}
+            title={'Labels.homeFeed.View'}
             role={ButtonRole.transparentContainerYellow}
             color={Color.white}
             onPress={showGameInfo}
@@ -53,7 +53,7 @@ const GameCard = ({ item, closePopup, showSignupModal }: GameCardProps) => {
           <Button
             width={Percentages.percent45}
             color={Color.chineseBlack}
-            title={Labels.homeFeed.Join}
+            title={'Labels.homeFeed.Join'}
             role={ButtonRole.primary}
             onPress={onJoinGame}
           />

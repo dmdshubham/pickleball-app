@@ -20,6 +20,7 @@ import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import Filters from '@components/Filters';
 import { GameFilterData } from './filterGameData';
 import SignUpModal from '@components/SignUpModal';
+import { useTranslation } from 'react-i18next';
 
 const GameFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
@@ -35,6 +36,7 @@ const GameFeed = () => {
   const createGame = () => {}
 
   const handleClose = () => setIsVisibleGamesFilter(false);
+  const { t } = useTranslation();
 
   useFetchLocation({ setLocation });
 
@@ -45,11 +47,11 @@ const GameFeed = () => {
   const getNearByContent = () => {
     switch (listData.length) {
       case 0:
-        return `No ${Labels.exploreScreen.Game}s ${Labels.exploreScreen.NearBy}`
+        return `No ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`
       case 1:
-        return `1 ${Labels.exploreScreen.Game} ${Labels.exploreScreen.NearBy}`
+        return `1 ${t('Labels.exploreScreen.Game')} ${t('Labels.exploreScreen.NearBy')}`
       default:
-        return `${listData.length} ${Labels.exploreScreen.Game}s ${Labels.exploreScreen.NearBy}`
+        return `${listData.length} ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`
     }
   }
 
@@ -57,8 +59,8 @@ const GameFeed = () => {
     return (
       <ProfileCircleHeader
         ProfileImages={ProfileImages}
-        title={Labels.exploreScreen.People}
-        subTitle={Labels.exploreScreen.WantToPlay}
+        title={t('Labels.exploreScreen.People')}
+        subTitle={t('Labels.exploreScreen.WantToPlay')}
         onPressHeader={()=>setIsVisibleFriendsPopup(true)}
       />
     )
@@ -66,8 +68,8 @@ const GameFeed = () => {
 
   const noGameNearby = () => (
     <TextButtonRow 
-      note={Labels.exploreScreen.NoGame}
-      buttonName={Labels.exploreScreen.CreateGame}
+      note={'Labels.exploreScreen.NoGame'}
+      buttonName={'Labels.exploreScreen.CreateGame'}
       onButtonPress={createGame}
     />
   )

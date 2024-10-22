@@ -53,7 +53,7 @@ const GameInviteSuccess = () => {
       shadow={Opacity.opacity10}>
       <View style={styles.modalView}>
         <Text
-          content={Labels.gameInvite.InviteSent}
+          content={'Labels.gameInvite.InviteSent'}
           style={globalStyles.primaryText}
         />
         <View style={styles.listContainer}>
@@ -71,7 +71,7 @@ const GameInviteSuccess = () => {
             onPress={handleViewGame}
             width={Percentages.percent48}
             color={Color.chineseBlack}
-            title={Buttons.VIEW_GAME}
+            title={'Buttons.VIEW_GAME'}
             role={ButtonRole.primary}
           />
         </View>

@@ -27,6 +27,7 @@ import {
   NEW_GAME_SUCCESS,
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useTranslation } from 'react-i18next';
 
 const NewGameCourt = () => {
   const [filteredData, setFilteredData] = useState([]);
@@ -34,7 +35,7 @@ const NewGameCourt = () => {
   const [searchText, setSearchText] = useState('');
 
   const dispatch = useDispatch();
-
+  const { t } = useTranslation();
   useEffect(() => {
     getFavCourt();
   }, []);
@@ -80,25 +81,25 @@ const NewGameCourt = () => {
     <CommonSafeAreaView>
       <View style={styles.container}>
         <Text
-          content={Labels.gameScreen.selectCourt}
+          content={'Labels.gameScreen.selectCourt'}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge4}
           style={globalStyles.primaryText}
         />
         <Text
           style={[globalStyles.subHeading, styles.marginBxLarge2]}
-          content={Labels.gameScreen.selectCourtSubHeading}
+          content={'Labels.gameScreen.selectCourtSubHeading'}
         />
         <SearchBar
           searchText={searchText}
           handleSearch={handleSearch}
-          placeHolder={Placeholders.SEARCH_COURT}
+          placeHolder={'Placeholders.SEARCH_COURT'}
         />
         <Text
-          content={Labels.onboarding.Cant_Find_Court}
+          content={t('Labels.onboarding.Cant_Find_Court')}
           links={[
             {
-              text: Labels.onboarding.Add_Court,
+              text: t('Labels.onboarding.Add_Court'),
               onPress: () => {
                 navigate(APP, {
                   screen: ADD_COURT_NAVIGATOR,
@@ -126,7 +127,7 @@ const NewGameCourt = () => {
         </View>
         <View style={styles.footerBg}>
           <OnboardingFooter
-            backTitle={Buttons.CANCEL}
+            backTitle={'Buttons.CANCEL'}
             role={checkNextButton()}
             onBackPress={() => goBack()}
             onNextPress={() => navigate(NEW_GAME_SUCCESS)}

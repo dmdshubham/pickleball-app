@@ -609,33 +609,6 @@ export const groupSettingsMenu = [
   },
 ];
 
-export const PaddleList = [
-  {
-    paddleId: '1',
-    location: 'Mumbai, India',
-    isUnlocked: true,
-    paddleIconLink: '',
-  },
-  {
-    paddleId: '2',
-    location: 'Jaipur, India',
-    isUnlocked: true,
-    paddleIconLink: '',
-  },
-  {
-    paddleId: '3',
-    location: 'NYC',
-    isUnlocked: true,
-    paddleIconLink: '',
-  },
-  {
-    paddleId: '4',
-    location: 'Delhi, India',
-    isUnlocked: false,
-    paddleIconLink: '',
-  },
-];
-
 export const PaddleNewsCardDetails: PaddleNewsCardProps = {
   isOthers: false,
   userDetails: {

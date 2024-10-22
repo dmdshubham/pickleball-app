@@ -51,7 +51,7 @@ const RenderAvailability = (
         : null}
       <Button
         width={Percentages.hundred}
-        title={Labels.availability.Add_Availability}
+        title={'Labels.availability.Add_Availability'}
         role={ButtonRole.transparentContainerYellow}
         color={Color.white}
         sideImageComponent={<PlusYellow />}

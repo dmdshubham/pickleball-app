@@ -117,13 +117,13 @@ const CreateNewGroup = ({
     <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <Text
-          content={Labels.newGroup.CreateNewGroup}
+          content={'Labels.newGroup.CreateNewGroup'}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge4}
           style={styles.setLoc}
         />
         <Text
-          content={Labels.newGroup.CreateGroupSubText}
+          content={'Labels.newGroup.CreateGroupSubText'}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
           style={styles.setLoc}
@@ -155,16 +155,16 @@ const CreateNewGroup = ({
           <Input
             value={groupName}
             onChangeText={value => setGroupName(value)}
-            placeholder={Labels.newGroup.GroupNamePlaceholder}
-            label={Labels.newGroup.GroupName}
+            placeholder={'Labels.newGroup.GroupNamePlaceholder'}
+            label={'Labels.newGroup.GroupName'}
             containerStyle={styles.innerInputStyle}
           />
         </View>
         <Input
           value={groupDescription}
           onChangeText={value => setGroupDescription(value)}
-          label={Labels.newGroup.GroupDescription}
-          placeholder={Labels.newGroup.GroupDescriptionPlaceholder}
+          label={'Labels.newGroup.GroupDescription'}
+          placeholder={'Labels.newGroup.GroupDescriptionPlaceholder'}
           containerStyle={styles.innerInputStyle}
         />
         <SkillRatingsFilter
@@ -172,7 +172,7 @@ const CreateNewGroup = ({
           ratingListStyle={styles.ratingButtonBg}
         />
         <Text
-          content={Labels.newGroup.GroupFormats}
+          content={'Labels.newGroup.GroupFormats'}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
           style={styles.formatText}
@@ -185,8 +185,8 @@ const CreateNewGroup = ({
         <OnboardingFooter
           style={styles.footerStyle}
           coverFullWidth={true}
-          backTitle={Buttons.CANCEL}
-          nextTitle={Buttons.NEXT}
+          backTitle={'Buttons.CANCEL'}
+          nextTitle={'Buttons.NEXT'}
           role={checkNextButton()}
           onBackPress={() => goBack()}
           onNextPress={onClickNext}

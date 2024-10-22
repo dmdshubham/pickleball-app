@@ -60,7 +60,7 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
             </View>
             <View style={styles.headingTitleView}>
               <Text
-                content={`${tournamentData.totalRecords} ${Labels.homeFeed.Tournaments_near_you}`}
+                content={`${tournamentData?.totalRecords ?? 0} ${Labels.homeFeed.Tournaments_near_you}`}
                 fontFamily={Fonts.workSansSemiBold}
                 fontSize={FontSizes.fontMedium5}
               />
@@ -73,8 +73,8 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
           </View>
 
           <FlatList
-            data={tournamentData.tournaments ?? []}
-            extraData={tournamentData.tournaments ?? []}
+            data={tournamentData?.tournaments ?? []}
+            extraData={tournamentData?.tournaments ?? []}
             keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}

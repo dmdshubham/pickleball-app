@@ -31,6 +31,7 @@ import Settings from '@assets/images/settings';
 import GamePermissionPopup from './GamePermissionPopup';
 import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
+import { useTranslation } from 'react-i18next';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -40,7 +41,7 @@ const GameInfo = ({ route }) => {
   const isGuestLogin = isGuestUser();
   const { gameDetails } = route?.params;
   const [showSignupModal, setShowSignupModal] = useState(false);
-
+  const { t } = useTranslation();
   const plusButtonClick = () => {
     inviteFriends();
   };
@@ -112,7 +113,7 @@ const GameInfo = ({ route }) => {
           />
         </View>
         <Text
-          content={Labels.gameScreen.youAreOrganiser}
+          content={'Labels.gameScreen.youAreOrganiser'}
           fontSize={FontSizes.fontMedium3}
           fontFamily={Fonts.workSansMedium}
           style={styles.organiserText}
@@ -125,15 +126,23 @@ const GameInfo = ({ route }) => {
   );
 
   const getButtonTitle = () => {
-    if (isUserOrganiser()) return Buttons.HOME;
-    else if (isJoined) return Buttons.INVITE_FRIENDS;
-    else return Buttons.JOIN;
+    if (isUserOrganiser()) {
+      return Buttons.HOME;
+    } else if (isJoined) {
+      return Buttons.INVITE_FRIENDS;
+    } else {
+      return Buttons.JOIN;
+    }
   };
 
   const onButtonPress = () => {
-    if (isUserOrganiser()) resetToHome();
-    else if (isJoined) inviteFriends();
-    else onJoinPress();
+    if (isUserOrganiser()) {
+      resetToHome();
+    } else if (isJoined) {
+      inviteFriends();
+    } else {
+      onJoinPress();
+    }
   };
 
   return (
@@ -148,7 +157,7 @@ const GameInfo = ({ route }) => {
         />
         <View style={styles.addPlayerView}>
           <Text
-            content={Labels.gameScreen.Player}
+            content={'Labels.gameScreen.Player'}
             fontSize={FontSizes.fontMedium5}
             fontFamily={Fonts.workSansMedium}
           />
@@ -162,7 +171,7 @@ const GameInfo = ({ route }) => {
           <View style={styles.flexRow}>
             <WhiteCheck />
             <Text
-              content={`${Labels.gameScreen.Going} (${goingMemberList.length})`}
+              content={`${t('Labels.gameScreen.Going')} (${goingMemberList.length})`}
               style={styles.playerCount}
             />
           </View>
@@ -176,7 +185,7 @@ const GameInfo = ({ route }) => {
           <View style={styles.flexRow}>
             <WhiteClock />
             <Text
-              content={`${Labels.gameScreen.Invited} (${invitedMemberList.length})`}
+              content={`${t('Labels.gameScreen.Invited')} (${invitedMemberList.length})`}
               style={styles.playerCount}
             />
           </View>
@@ -193,7 +202,7 @@ const GameInfo = ({ route }) => {
       <View style={styles.buttonContainer}>
         <Button
           width={Percentages.percent45}
-          title={Buttons.BACK}
+          title={'Buttons.BACK'}
           role={ButtonRole.transparentContainerYellow}
           color={Color.white}
           onPress={onBackPress}

@@ -48,7 +48,6 @@ const SelectCourtsTimeView = ({
             court_id: court?.court_id,
             court_name: court?.court_name,
           }));
-
         setSelectedCourts(courtsFromStore);
         onSelectCourts && onSelectCourts(courtsFromStore);
       }
@@ -263,7 +262,6 @@ const SelectCourtsTimeView = ({
     navigate(ADD_COURT_NAVIGATOR, {
       screen: ADD_NEW_COURT,
     });
-    
   };
 
   // ------ List Item View ------ //

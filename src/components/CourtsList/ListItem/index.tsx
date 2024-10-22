@@ -7,6 +7,7 @@ import { styles } from '../../../screens/ProfileFavCourts/styles';
 import { isWithinOpenHours } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
 import { Labels } from '@constants/labels';
+import { useTranslation } from 'react-i18next';
 
 interface ListItemProps {
   item: Court;
@@ -19,14 +20,15 @@ const ListItem = ({
   handleToggleFavourite,
   favCourtIds,
 }: ListItemProps) => {
+  const {t} = useTranslation()
   const checkIfFav = (): boolean => {
-    return favCourtIds?.locations ? favCourtIds?.locations?.some(
-      (location: { location_id: number }) => location.location_id === item.location_id
-    ) : favCourtIds?.includes(item.location_id);
+    return favCourtIds?.locations?.some(
+      (location: { location_id: number }) => {
+        location.location_id === item.location_id}
+    ) ?? false;
   };
-  
-  return (
-    <Card cardStyle={checkIfFav() ? styles.favItemBorder : styles.defaultBorder}>
+    return (
+    <Card cardStyle={checkIfFav() ? styles.favItemBorder : null}>
       <View style={styles.cardTextItem}>
         <Text
           content={item.court_name}
@@ -45,10 +47,10 @@ const ListItem = ({
       </View>
       {item.open_hours ? 
         <Text
-          content={`${Labels.common.Opens} ${item.open_hours.monday}`}
+          content={`${t('Labels.common.Opens')} ${item.open_hours.monday}`}
           links={[
             {
-              text: Labels.common.Opens,
+              text: t('Labels.common.Opens'),
               onPress: () => {},
               style: {
                 color: isWithinOpenHours(item.open_hours)

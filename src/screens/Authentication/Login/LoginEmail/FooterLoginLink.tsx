@@ -6,6 +6,7 @@ import { styles } from './styles';
 import TextWrapper from '@components/TextWrapper';
 import { Labels } from '@constants/labels';
 import { Color } from '@constants/common';
+import { useTranslation } from 'react-i18next';
 
 interface LoginFooterLinkProps {
   openPickleball: () => void;
@@ -16,20 +17,21 @@ const LoginFooterLink = ({
   openPickleball,
   openSignUpScreen,
 }: LoginFooterLinkProps) => {
+  const { t } = useTranslation();
   return (
     <View>
       <TextWrapper style={styles.footer}>
         <Text
-          content={Labels.authentication.Dont_Have_Account}
+          content={t('Labels.authentication.Dont_Have_Account')}
           style={globalStyles.secondaryText}
           links={[
             {
-              text: Labels.common.Pickleball_Url,
+              text: t('Labels.common.Pickleball_Url'),
               onPress: openPickleball,
               style: { color: Color.arcticLime },
             },
             {
-              text: Labels.common.Sign_Up,
+              text: t('Labels.common.Sign_Up'),
               onPress: openSignUpScreen,
               style: { color: Color.arcticLime },
             },

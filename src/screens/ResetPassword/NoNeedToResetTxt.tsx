@@ -6,7 +6,7 @@ import { styles } from './styles';
 const NoNeedToResetTxt = () => {
   return (
     <Text
-      content={Labels.resetPassword.Reset_Password_Header}
+      content={'Labels.resetPassword.Reset_Password_Header'}
       style={[
         globalStyles.secondaryText,
         globalStyles.marginBottom24,

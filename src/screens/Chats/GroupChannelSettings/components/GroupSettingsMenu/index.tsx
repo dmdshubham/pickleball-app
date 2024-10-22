@@ -18,6 +18,8 @@ const GroupSettingsMenu = ({
   onChangeToggle,
   onPressMember,
   onPressLeaveGroup,
+  onPressGame,
+  onPressCourts,
 }: GroupSettingsMenuProps) => {
   const handlePress = (key: string) => {
     switch (key) {
@@ -25,8 +27,10 @@ const GroupSettingsMenu = ({
         onPressMember();
         break;
       case ChatEnum.game:
+        onPressGame();
         break;
       case SliceNames.courts:
+        onPressCourts();
         break;
       case ChatEnum.leaveGroup:
         onPressLeaveGroup();
@@ -51,7 +55,7 @@ const GroupSettingsMenu = ({
             <YellowBellIcon />
           </View>
           <Text
-            content={Labels.chatFeed.notifications}
+            content={'Labels.chatFeed.notifications'}
             style={styles.menuTextStyle}
           />
         </View>

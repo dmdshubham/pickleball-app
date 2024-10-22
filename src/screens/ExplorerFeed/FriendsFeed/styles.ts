@@ -6,6 +6,8 @@ import {
   FlexDirection,
   Alignment,
   Percentages,
+  Fonts,
+  FontSizes,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -27,4 +29,8 @@ export const styles = StyleSheet.create({
     height: Percentages.hundred,
   },
   marginLeft: { marginLeft: Spacing.medium2 },
+  rnTextStyle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontLarge2,
+  },
 });

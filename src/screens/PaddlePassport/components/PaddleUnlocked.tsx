@@ -1,19 +1,46 @@
-import React from 'react';
-import { View } from 'react-native';
+import React, { useEffect } from 'react';
+import { Image, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
-import { ButtonRole, Color, Fonts, FontSizes } from '../../../constants/common';
+import {
+  ButtonRole,
+  Color,
+  Fonts,
+  FontSizes,
+  Height,
+} from '../../../constants/common';
 import Text from '@components/Text';
 import { styles } from './styles';
-import { Buttons, Labels } from '@constants/labels';
-import { BG_SAVED_GAMES, PaddleIcon } from '@assets/images';
+import { BG_SAVED_GAMES } from '@assets/images';
 import InviteLink from '@components/InviteLink';
 import { GameInviteLink } from '../../../data/DummyDataList';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
+import { useSelector } from 'react-redux';
+import { navigate } from '@utils/navUtils';
+import { HOME_FEED, PADDLE_PASSPORT } from '@constants/screens';
+import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { useTranslation } from 'react-i18next';
 
 const PaddleUnlocked = () => {
-  const openPaddlePassport = () => {};
-  const handleContinue = () => {};
+  const { t } = useTranslation();
+  const { paddles } = useSelector(
+    state => state?.reducer?.userStatus?.paddleData,
+  );
+  const { clearUnlockedPaddle } = useUserStatus();
+  const paddleIconLink = paddles[0]?.image ?? '';
+  const openPaddlePassport = () => {
+    navigate(PADDLE_PASSPORT);
+  };
+  const handleContinue = () => {
+    navigate(HOME_FEED);
+  };
+
+  useEffect(() => {
+    return () => {
+      clearUnlockedPaddle();
+    };
+  }, []);
+
   return (
     <ImageBackground image={BG_SAVED_GAMES}>
       <View style={styles.modelContainer}>
@@ -25,14 +52,18 @@ const PaddleUnlocked = () => {
             style={styles.title}
           />
           <View style={styles.imgTextContainer}>
-            <PaddleIcon />
+            <Image
+              source={{ uri: paddleIconLink }}
+              height={Height.height200}
+              width={Height.height200}
+            />
           </View>
           <Text
-            content={'Labels.paddlePassport.FindPaddle'}
+            content={t('Labels.paddlePassport.FindPaddle')}
             style={[globalStyles.subHeading, styles.title]}
             links={[
               {
-                text: 'Labels.paddlePassport.Passport',
+                text: t('Labels.paddlePassport.Passport'),
                 onPress: openPaddlePassport,
                 style: { color: Color.arcticLime },
               },
@@ -48,7 +79,7 @@ const PaddleUnlocked = () => {
         <View style={styles.buttonContainer}>
           <Button
             color={Color.chineseBlack}
-            title={Buttons.CONTINUE}
+            title={'Buttons.CONTINUE'}
             role={ButtonRole.primary}
             onPress={handleContinue}
           />
