@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
-import { SET_STATUS, AVAILABILITY_SET, HOME_FEED } from '@constants/screens';
+import { SET_STATUS, AVAILABILITY_SET, HOME_FEED, PADDLE_UNLOCKED } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import SetStatusAvailable from './SetStatusAvailable';
 import SetStatusPlaying from './SetStatusPlaying';
@@ -64,12 +64,15 @@ const SetStatus = () => {
   };
 
   const handleSave = () => {
-    const commonActions = (statusPayload: object, navigateTo: string) => {
-      updateStatus(statusPayload);
-      setTimeout(() => {
-        getStatus();
-        navigate(navigateTo, { selectedCourts, selectedTimes });
-      }, 1000);
+    const commonActions = async(statusPayload: object, navigateTo: string) => {
+      const updateStatusRes = await updateStatus(statusPayload);
+      getStatus();
+      if(!updateStatusRes?.paddles || !updateStatusRes?.paddles?.length){
+          navigate(navigateTo, { selectedCourts, selectedTimes });
+      }
+      else{
+        navigate(PADDLE_UNLOCKED)
+      }
     };
 
     switch (tabName) {

@@ -35,6 +35,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
+import { useIsFocused } from '@react-navigation/native';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState(Labels.homeFeed.News);
@@ -53,7 +54,7 @@ const HomeFeed = () => {
 
   const { getUserDetailAPI } = useGetUserDetails();
   const role = useUserRole();
-
+  const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   useEffect(() => {
     if (!isGuestLogin) {
@@ -63,6 +64,12 @@ const HomeFeed = () => {
       getData(); // get availibility
     }
   }, []);
+
+  useEffect(() => {
+    if (!isGuestLogin) {
+      getUserDetailAPI();
+    }
+  }, [isFocused]);
 
   useEffect(() => {
     setUserStatus(status);

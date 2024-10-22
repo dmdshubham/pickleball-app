@@ -168,3 +168,9 @@ export enum TimerValue {
   SECOND_60 = 60,
   MILISECOND_1 = 1000,
 }
+
+export const AppStateEnum = Object.freeze({
+  ACTIVE: 'active',
+  BACKGROUND: 'background',
+  INACTIVE: 'inactive',
+});

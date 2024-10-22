@@ -11,15 +11,16 @@ import { PaddleNewsCardProps } from '../types';
 import { useTranslation } from 'react-i18next';
 
 const PaddleNewsCard = (PaddleNewsCardDetails: PaddleNewsCardProps) => {
-  const { isOthers, userDetails } = PaddleNewsCardDetails;
+  const { isOthers, userDetails, paddleDetails } = PaddleNewsCardDetails;
   const { userName, userId, imageUrl } = userDetails;
-  const { t } = useTranslation();
-
+  const paddleIconLink = paddleDetails?.image ?? '';
   const getTitle = () => {
     return isOthers
       ? `${userName} ${Labels.paddlePassport.FriendAddedPaddle}`
       : Labels.paddlePassport.AddedPaddle;
   };
+  const { t } = useTranslation();
+
   const getOpenPassportTitle = () => {
     return isOthers
       ? `${t('Labels.paddlePassport.Open')} ${userName}'s ${t('Labels.paddlePassport.Passport')}`
@@ -68,7 +69,15 @@ const PaddleNewsCard = (PaddleNewsCardDetails: PaddleNewsCardProps) => {
       </View>
       {!isOthers ? (
         <View style={styles.whiteCircle}>
-          <PaddleIcon height={Height.height30} width={Height.height30} />
+          {paddleIconLink ? (
+            <Image
+              source={{ uri: paddleIconLink }}
+              height={Height.height30}
+              width={Height.height30}
+            />
+          ) : (
+            <PaddleIcon height={Height.height30} width={Height.height30} />
+          )}
         </View>
       ) : null}
     </View>

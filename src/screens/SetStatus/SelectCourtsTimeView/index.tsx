@@ -36,7 +36,7 @@ const SelectCourtsTimeView = ({
   useEffect(() => {
     if (status?.status === Labels.setStatus.Want_To_Play) {
       // Pre-select courts
-      if (status?.preferred_locations) {
+      if (status?.preferred_locations?.length > 0) {
         // Filter courts from listData based on matching court_name in preferred_locations
         const courtsFromStore = listData
           ?.filter(court =>
@@ -48,13 +48,12 @@ const SelectCourtsTimeView = ({
             court_id: court?.court_id,
             court_name: court?.court_name,
           }));
-
         setSelectedCourts(courtsFromStore);
         onSelectCourts && onSelectCourts(courtsFromStore);
       }
 
       // Pre-select times
-      if (status?.preferred_time) {
+      if (status?.preferred_time?.length > 0) {
         const timesFromStore = listData
           ?.filter(time =>
             status.preferred_time.some(
@@ -228,7 +227,8 @@ const SelectCourtsTimeView = ({
                     <RadioUnseleted />
                   );
                 case CourtAndTimeListType.TIMES:
-                  return selectedTimes?.length === listData?.length ? (
+                  return selectedTimes?.length > 0 &&
+                    selectedTimes?.length === listData?.length ? (
                     <RadioSelected />
                   ) : (
                     <RadioUnseleted />
