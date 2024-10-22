@@ -150,7 +150,7 @@ const SetStatus = () => {
   };
 
   return (
-    <>
+    <View style={styles.mainContainer}>
       {loading ? (
         <ActivityIndicatorComponent visible={loading} />
       ) : (
@@ -191,7 +191,7 @@ const SetStatus = () => {
           </View>
         </View>
       )}
-    </>
+    </View>
   );
 };
 
