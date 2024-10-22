@@ -26,13 +26,13 @@ export const useHandleSignup = ({
 
       changeUserPassword(params);
     } else if (password === '') {
-      setPasswordError(InputFieldError.EMPTY_PASSWORD);
+      setPasswordError('InputFieldError.EMPTY_PASSWORD');
     } else if (confirmPassword === '') {
-      setError(InputFieldError.EMPTY_CONFIRM_PASSWORD);
+      setError('InputFieldError.EMPTY_CONFIRM_PASSWORD');
     } else if (password !== confirmPassword) {
-      setError(Labels.authentication.Error_Message);
+      setError('Labels.authentication.Error_Message');
     } else if (password.length < 8) {
-      setError(Labels.authentication.Password_Length_Error);
+      setError('Labels.authentication.Password_Length_Error');
     } else {
       const params = {
         first_name: firstName,

@@ -55,11 +55,11 @@ const GroupInviteSuccess = () => {
       shadow={Opacity.opacity10}>
       <View style={styles.modalView}>
         <Text
-          content={Labels.newGroup.InviteSent}
+          content={'Labels.newGroup.InviteSent'}
           style={globalStyles.primaryText}
         />
         <Text
-          content={Labels.newGroup.InvitedLable}
+          content={'Labels.newGroup.InvitedLable'}
           style={styles.invitedLable}
         />
         <View style={styles.listContainer}>
@@ -70,7 +70,7 @@ const GroupInviteSuccess = () => {
       <View style={styles.secondModalView}>
         <Text
           style={styles.inviteLinkText}
-          content={Labels.newGroup.createGroupSetup}
+          content={'Labels.newGroup.createGroupSetup'}
         />
 
         <View style={styles.btnLogin}>
@@ -78,7 +78,7 @@ const GroupInviteSuccess = () => {
             onPress={handleNewGroup}
             sideImageComponent={<PlusWhite />}
             width={Percentages.percent48}
-            title={Buttons.NEW_GROUP}
+            title={'Buttons.NEW_GROUP'}
             role={ButtonRole.transparentContainerActive}
             color={Color.white}
           />
@@ -88,7 +88,7 @@ const GroupInviteSuccess = () => {
             sideImageComponent={<PlusBlack />}
             width={Percentages.percent48}
             color={Color.chineseBlack}
-            title={Buttons.NEW_GAME}
+            title={'Buttons.NEW_GAME'}
             role={ButtonRole.primary}
           />
           <TextWrapper style={styles.spacingBtns} />
@@ -98,7 +98,7 @@ const GroupInviteSuccess = () => {
           rightImageComponent={<ArrowRight />}
           role={ButtonRole.transparentContainerActive}
           color={Color.white}
-          title={Buttons.EXPLORE_APP}
+          title={'Buttons.EXPLORE_APP'}
           style={styles.exploreButton}
         />
       </View>

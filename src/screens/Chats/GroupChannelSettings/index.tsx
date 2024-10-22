@@ -47,10 +47,10 @@ const GroupChannelSettings = () => {
     Header: () => (
       <Header
         goBack={() => navigation.goBack()}
-        title={Labels.chatFeed.groupInformation}
+        title={'Labels.chatFeed.groupInformation'}
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
-        rightText={Buttons.EDIT}
+        rightText={'Buttons.EDIT'}
         onPressRightText={() => setSheetVisible(true)}
       />
     ),
@@ -156,13 +156,16 @@ const GroupChannelSettings = () => {
         visible={isSheetVisible}
         onClose={() => setSheetVisible(false)}>
         <View style={styles.bottomsheetView}>
-          <Text content={Labels.chatFeed.EditGroup} style={styles.editTitle} />
+          <Text
+            content={'Labels.chatFeed.EditGroup'}
+            style={styles.editTitle}
+          />
           <TouchableOpacity
             style={styles.editOptioView}
             onPress={handleEditNameModal}>
             <EditIconYellow />
             <Text
-              content={Labels.chatFeed.ChangeGroupName}
+              content={'Labels.chatFeed.ChangeGroupName'}
               style={styles.editSubText}
             />
           </TouchableOpacity>
@@ -171,7 +174,7 @@ const GroupChannelSettings = () => {
             onPress={handleImageModal}>
             <CameraIconYellow />
             <Text
-              content={Labels.chatFeed.ChangeGroupImage}
+              content={'Labels.chatFeed.ChangeGroupImage'}
               style={styles.editSubText}
             />
           </TouchableOpacity>
@@ -190,14 +193,14 @@ const GroupChannelSettings = () => {
         onClose={() => setOpenImageModal(false)}>
         <View style={styles.bottomsheetView}>
           <Text
-            content={Labels.chatFeed.ChangeGroupImage}
+            content={'Labels.chatFeed.ChangeGroupImage'}
             style={styles.editTitle}
           />
           <View style={styles.btnLogin}>
             <Button
               onPress={() => openCamerafun()}
               width={Percentages.percent45}
-              title={Buttons.PHOTO}
+              title={'Buttons.PHOTO'}
               role={ButtonRole.transparentContainerYellow}
               color={Color.white}
             />
@@ -206,7 +209,7 @@ const GroupChannelSettings = () => {
               onPress={() => openPhotosfun()}
               width={Percentages.percent45}
               color={Color.chineseBlack}
-              title={Buttons.UPLOAD}
+              title={'Buttons.UPLOAD'}
               role={ButtonRole.primary}
             />
           </View>

@@ -7,6 +7,7 @@ import SearchBar from '../SearchBar';
 import Text from '@components/Text';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, APP } from '@constants/screens';
+import { useTranslation } from 'react-i18next';
 
 interface AnimatedViewProps {
   searchText: string;
@@ -18,27 +19,28 @@ const AnimatedView = ({
   searchText,
   handleSearch,
 }: AnimatedViewProps) => {
+  const { t } = useTranslation();
   return (
     <Animated.View
       style={[{ height: getHeaderHeight(scrollY) }, styles.animatedView]}>
       <Animated.Text
         style={[styles.animatedHeading, { fontSize: getFontSize(scrollY) }]}>
-        {Labels.onboarding.Step_Seven_Heading}
+        {t('Labels.onboarding.Step_Seven_Heading')}
       </Animated.Text>
       <Animated.Text
         style={[
           styles.animatedSubHeading,
           { opacity: getTextOpacity(scrollY) },
         ]}>
-        {Labels.onboarding.Step_Seven_Subeading}
+        {t('Labels.onboarding.Step_Seven_Subeading')}
       </Animated.Text>
       <SearchBar
         searchText={searchText}
         handleSearch={handleSearch}
-        placeHolder={Placeholders.SEARCH_COURT}
+        placeHolder={'Placeholders.SEARCH_COURT'}
       />
       <Text
-        content={Labels.onboarding.Cant_Find_Court}
+        content={'Labels.onboarding.Cant_Find_Court'}
         links={[
           {
             text: Labels.onboarding.Add_Court,

@@ -47,19 +47,18 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
   );
 
   const renderFilterItem = ({ item, index }) => {
-    if(item.slug === FilterType.SKILL_LEVELS){
-      return <SkillRatingsFilter />
-    }
-    else{
-      return(
+    if (item.slug === FilterType.SKILL_LEVELS) {
+      return <SkillRatingsFilter />;
+    } else {
+      return (
         <SectionBlock
           slugIndex={index}
           title={item.title}
           content={item.content}
         />
-      )
+      );
     }
-}
+  };
 
   return (
     <ModalView>
@@ -68,14 +67,14 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
           <View style={styles.topHeadingView}>
             <View style={styles.headingTitleView}>
               <Text
-                content={Labels.exploreCourtScreen.Filters}
+                content={'Labels.exploreCourtScreen.Filters'}
                 fontFamily={Fonts.workSansSemiBold}
                 fontSize={FontSizes.fontMedium5}
               />
               <View style={styles.clearFiltersWrapper}>
                 <TouchableOpacity onPress={() => {}}>
                   <Text
-                    content={Labels.exploreCourtScreen.ClearFilters}
+                    content={'Labels.exploreCourtScreen.ClearFilters'}
                     fontFamily={Fonts.sfProSemibold}
                     fontSize={FontSizes.fontSmall4}
                     style={styles.countStyle}

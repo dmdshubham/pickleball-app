@@ -20,9 +20,9 @@ const CenterActionButtons = ({
   hideCenterActionButtons,
   showSignupModal,
 }: ActionButtonSheetProps) => {
-  const sendMessage = () => { };
-  const checkIn = () => { };
-  const findGame = () => { };
+  const sendMessage = () => {};
+  const checkIn = () => {};
+  const findGame = () => {};
   const createGroup = () => {
     hideCenterActionButtons();
     push(screens.CREATE_GROUP);
@@ -40,12 +40,12 @@ const CenterActionButtons = ({
   return (
     <View style={styles.container}>
       <ActionButtonCard
-        buttonText={ActionBottons.SEND_MESSAGE}
+        buttonText={'ActionBottons.SEND_MESSAGE'}
         buttonIcon={<MessageImg style={styles.messageIcon} />}
         onButtonPress={sendMessage}
       />
       <ActionButtonCard
-        buttonText={ActionBottons.CHECK_IN}
+        buttonText={'ActionBottons.CHECK_IN'}
         buttonIcon={
           <Location_marker
             color={Color.chineseBlack}
@@ -56,7 +56,7 @@ const CenterActionButtons = ({
         onButtonPress={checkIn}
       />
       <ActionButtonCard
-        buttonText={ActionBottons.FIND_GAME}
+        buttonText={'ActionBottons.FIND_GAME'}
         buttonIcon={
           <Search
             color={Color.chineseBlack}
@@ -67,12 +67,12 @@ const CenterActionButtons = ({
         onButtonPress={findGame}
       />
       <ActionButtonCard
-        buttonText={ActionBottons.CREATE_GAROUP}
+        buttonText={'ActionBottons.CREATE_GAROUP'}
         buttonIcon={<CreateGroup style={{ color: Color.chineseBlack }} />}
         onButtonPress={createGroup}
       />
       <ActionButtonCard
-        buttonText={ActionBottons.CREATE_GAME}
+        buttonText={'ActionBottons.CREATE_GAME'}
         buttonIcon={<PickleballYellow color={Color.chineseBlack} />}
         onButtonPress={createGame}
       />

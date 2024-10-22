@@ -14,7 +14,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const DuprSuccess = () => {
   const handleContinue = () => {
-    replace(FINAL_RATINGS, {from: DUPR_SUCCESS});
+    replace(FINAL_RATINGS, { from: DUPR_SUCCESS });
   };
 
   return (
@@ -26,18 +26,18 @@ const DuprSuccess = () => {
             <View style={styles.verticalSpacing}>
               <View style={styles.bottomCardWidht}>
                 <Text
-                  content={Labels.ratings.Dupr_Success_Msg}
+                  content={'Labels.ratings.Dupr_Success_Msg'}
                   style={styles.duprSuccessText}
                 />
               </View>
               <Text
-                content={Labels.ratings.Setup_Ac_Note}
+                content={'Labels.ratings.Setup_Ac_Note'}
                 style={styles.continueNote}
               />
             </View>
             <Button
               onPress={handleContinue}
-              title={Buttons.CONTINUE}
+              title={'Buttons.CONTINUE'}
               role={ButtonRole.primary}
               color={Color.arcticLime}
             />

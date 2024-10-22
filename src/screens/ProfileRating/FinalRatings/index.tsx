@@ -35,12 +35,12 @@ const FinalRatings = () => {
         {from !== MY_ACCOUNT ? (
           <ProgressView step={Steps.Step5} totalSteps={Steps.Step8} />
         ) : (
-          <Header title={Labels.ratings.Dupr} goBack={goBack} />
+          <Header title={'Labels.ratings.Dupr'} goBack={goBack} />
         )}
       </View>
       <TextWrapper>
         <Text
-          content={Labels.ratings.Rating_Header_Success}
+          content={'Labels.ratings.Rating_Header_Success'}
           style={globalStyles.primaryText}
         />
       </TextWrapper>

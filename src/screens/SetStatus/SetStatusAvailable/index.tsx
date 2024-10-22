@@ -7,23 +7,26 @@ import SelectCourtsView from '../SelectCourtsView';
 import SelectTimeView from '../SelectTimeView';
 import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
 
-const SetStatusAvailable = ({onSelectCourts, onTimeSelect, onSaveCourts}: SetStatusCallbackProps) => {
-
+const SetStatusAvailable = ({
+  onSelectCourts,
+  onTimeSelect,
+  onSaveCourts,
+}: SetStatusCallbackProps) => {
   return (
-    <ScrollView 
-      style={styles.container} 
+    <ScrollView
+      style={styles.container}
       contentContainerStyle={styles.bottom80}>
       <Text
-        content={Labels.setStatus.Let_Others_Know}
+        content={'Labels.setStatus.Let_Others_Know'}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontMedium1}
         style={styles.setLoc}
       />
-      <SelectCourtsView 
-        onSelectCourts={onSelectCourts} 
+      <SelectCourtsView
+        onSelectCourts={onSelectCourts}
         onSaveCourts={onSaveCourts}
       />
-      <SelectTimeView onTimeSelect={onTimeSelect}/>
+      <SelectTimeView onTimeSelect={onTimeSelect} />
     </ScrollView>
   );
 };

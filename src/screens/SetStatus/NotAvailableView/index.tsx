@@ -12,7 +12,7 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
   return (
     <View style={globalStyles.flex1}>
       <Text
-        content={Labels.setStatus.You_Not_Looking}
+        content={'Labels.setStatus.You_Not_Looking'}
         fontFamily={Fonts.workSansRegular}
         fontSize={FontSizes.fontMedium1}
         style={styles.youNotLooking}

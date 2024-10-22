@@ -41,7 +41,7 @@ const LoginWithPassword = ({ route }) => {
 
   const loginWithPassword = async () => {
     if (passwordVal === '') {
-      setError(InputFieldError.EMPTY_PASSWORD);
+      setError('InputFieldError.EMPTY_PASSWORD');
     } else {
       const params = {
         email: email,
@@ -70,11 +70,11 @@ const LoginWithPassword = ({ route }) => {
           <PasswordInput
             value={passwordVal}
             onChangeText={value => handleOnChange(value)}
-            placeholder={Placeholders.ENTER_PASSWORD}
+            placeholder={'Placeholders.ENTER_PASSWORD'}
             handleOnPress={() => setToggleEye(!toggleEye)}
             iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
             toggleEye={toggleEye}
-            label={Labels.common.Password}
+            label={'Labels.common.Password'}
             error={inputError}
           />
           <Button
@@ -82,7 +82,7 @@ const LoginWithPassword = ({ route }) => {
             color={
               isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white
             }
-            title={Buttons.CONTINUE}
+            title={'Buttons.CONTINUE'}
             role={ButtonRole.primary}
           />
           <LoginFooterLink

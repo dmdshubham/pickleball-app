@@ -23,11 +23,11 @@ const GroupChannelCreateFragment =
     Header: () => null,
   });
 
-const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {  
-  const profilePic =
-    !user?.plainProfileUrl.includes('https')
-      ? CHAT_USER_DEFAULT_PIC
-      : { uri: user?.plainProfileUrl };
+const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {
+  const profilePic = !user?.plainProfileUrl.includes('https')
+    ? CHAT_USER_DEFAULT_PIC
+    : { uri: user?.plainProfileUrl };
+
   return (
     <TouchableOpacity activeOpacity={Opacity.opacity7} onPress={onToggle}>
       <View style={channelCreateStyles.chatUserBar}>
@@ -56,7 +56,6 @@ const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {
     </TouchableOpacity>
   );
 };
-
 const GroupChannelCreate = ({ route: { params } }: any) => {
   const { sdk } = useSendbirdChat();
   const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
@@ -101,7 +100,7 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
     <SafeAreaView style={channelCreateStyles.safeAreaContiner}>
       <Header
         goBack={goBack}
-        title={Labels.chatFeed.SelectMembers}
+        title={'Labels.chatFeed.SelectMembers'}
         titleStyle={channelCreateStyles.headerTitle}
         rightTextStyle={channelCreateStyles.headerRightText}
         rightText={Labels.chatFeed.Create + ' ' + `(${selectedUsersLength})`}

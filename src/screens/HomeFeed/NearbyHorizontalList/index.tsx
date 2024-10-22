@@ -42,7 +42,7 @@ const NearbyHorizontalList = () => {
             onPress={() => {}}
             color={Color.chineseBlack}
             height={Spacing.medium1}
-            title={Buttons.REGISTER_NOW}
+            title={'Buttons.REGISTER_NOW'}
             role={ButtonRole.primarySmallHeight}
           />
         </View>

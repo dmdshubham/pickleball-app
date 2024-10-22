@@ -31,7 +31,7 @@ const ResetPasswordEmailLink = ({ route }: ResetPasswordEmailLinkProps) => {
         <Button
           onPress={() => navigate(RESET_PASSWORD_SUCCESS)}
           color={Color.chineseBlack}
-          title={Buttons.OPEN_EMAIL_APP}
+          title={'Buttons.OPEN_EMAIL_APP'}
           role={ButtonRole.primary}
         />
         <TextWrapper style={styles.spaceStyle} />

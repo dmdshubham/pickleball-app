@@ -66,7 +66,7 @@ const Text = ({
               key={`link-${index}`}
               style={[{ fontSize, fontFamily }, link.style]}
               onPress={link.onPress}>
-              {link.text}
+              {t(link.text)}
             </RNText>,
           );
           contentToProcess = contentToProcess?.substring(
@@ -81,7 +81,7 @@ const Text = ({
         <RNText
           key="text-after-last-link"
           style={[{ fontSize, color, fontFamily }, style]}>
-          {contentToProcess}
+          {t(contentToProcess)}
         </RNText>,
       );
     }

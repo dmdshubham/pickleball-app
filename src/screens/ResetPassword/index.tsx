@@ -25,7 +25,7 @@ const ResetPassword = () => {
           <ResetPasswordHeader />
           <Button
             onPress={() => navigateToResetPasswordEmailLink(false)}
-            title={Buttons.EMAIL_SIGNIN_LINK}
+            title={'Buttons.EMAIL_SIGNIN_LINK'}
             role={ButtonRole.primary}
             color={Color.black}
             style={globalStyles.marginBottom8}
@@ -34,7 +34,7 @@ const ResetPassword = () => {
           <DividerLine />
           <Button
             onPress={() => navigateToResetPasswordEmailLink(true)}
-            title={Buttons.RESET_PASSWORD}
+            title={'Buttons.RESET_PASSWORD'}
             role={ButtonRole.transparentContainerYellow}
             color={Color.white}
           />

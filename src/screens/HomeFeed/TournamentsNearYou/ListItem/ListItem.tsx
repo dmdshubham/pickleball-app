@@ -16,10 +16,10 @@ import { ListItemProps } from '../Types/types';
 const ListItem = ({ item, onRegiterPress }: ListItemProps) => (
   <View style={styles.listMainView}>
     <View style={styles.listImgView}>
-      <Image 
-        source={{uri: item.logo}}
+      <Image
+        source={{ uri: item.logo }}
         style={styles.tournamentLogo}
-        resizeMode='contain'
+        resizeMode="contain"
       />
     </View>
     <View style={styles.listTextView}>
@@ -46,9 +46,9 @@ const ListItem = ({ item, onRegiterPress }: ListItemProps) => (
         />
       </View>
       <Button
-        onPress={()=>onRegiterPress(item.detailUrl)}
+        onPress={() => onRegiterPress(item.detailUrl)}
         color={Color.chineseBlack}
-        title={Buttons.REGISTER_NOW}
+        title={'Buttons.REGISTER_NOW'}
         role={ButtonRole.primarySmallHeight}
         width={Percentages.percent65}
       />

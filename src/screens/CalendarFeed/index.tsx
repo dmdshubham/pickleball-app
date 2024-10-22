@@ -9,7 +9,7 @@ import {
   getMonthDays,
   getDaysInWeek,
   pushCalendarEventsToDates,
-  formatDate
+  formatDate,
 } from '@utils/commonUtils';
 import { styles } from './styles';
 import { CalendarViewTypeProps } from './types';
@@ -95,8 +95,8 @@ const CalendarFeed = () => {
 
   const labelSwitchText =
     viewType === CalendarGameType.WEEK
-      ? Labels.calendarFeed.ViewMonth
-      : Labels.calendarFeed.ViewWeek;
+      ? 'Labels.calendarFeed.ViewMonth'
+      : 'Labels.calendarFeed.ViewWeek';
 
   const calendarHeaderTitle =
     viewType === CalendarGameType.WEEK
@@ -147,7 +147,7 @@ const CalendarFeed = () => {
             color={Color.white}
             fontSize={FontSizes.fontLarge6}
             fontFamily={Fonts.workSansMedium}
-            content={Labels.calendarFeed.Calendar}
+            content={'Labels.calendarFeed.Calendar'}
           />
           <TouchableOpacity activeOpacity={0.6} onPress={_handleViewType}>
             <Text

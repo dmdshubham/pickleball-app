@@ -8,7 +8,7 @@ import { Fonts, FontSizes } from '@constants/common';
 import { LinkIcon, ShareIcon } from '@assets/images';
 
 const InviteLink = ({ link, title }: InviteLinkProps) => {
-  const shareLink = async() => {
+  const shareLink = async () => {
     const result = await Share.share({
       message: link,
     });
@@ -16,19 +16,19 @@ const InviteLink = ({ link, title }: InviteLinkProps) => {
 
   return (
     <>
-      <Text 
-        content={title ? title : Labels.gameInvite.InviteLink} 
+      <Text
+        content={title ? title : 'Labels.gameInvite.InviteLink'}
         fontSize={FontSizes.fontMedium1}
         fontFamily={Fonts.workSansMedium}
       />
       <View style={styles.linkContainer}>
         <View style={styles.rowCenter}>
           <LinkIcon />
-          <Text 
-            content={link} 
+          <Text
+            content={link}
             fontSize={FontSizes.fontSmall4}
             fontFamily={Fonts.workSansRegular}
-            style={styles.linkText} 
+            style={styles.linkText}
             numberOfLines={1}
           />
         </View>
@@ -39,7 +39,5 @@ const InviteLink = ({ link, title }: InviteLinkProps) => {
     </>
   );
 };
-
-
 
 export default InviteLink;

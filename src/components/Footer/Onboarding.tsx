@@ -23,7 +23,7 @@ interface OnboardingFooterProps {
   role?: ButtonRole;
   coverFullWidth?: boolean;
   isNextDisable?: boolean;
-  style?:ViewStyle
+  style?: ViewStyle;
 }
 
 const OnboardingFooter = ({
@@ -31,19 +31,19 @@ const OnboardingFooter = ({
   onNextPress,
   backButtonWidth,
   nextButtonWidth,
-  backTitle = Buttons.BACK,
-  nextTitle = Buttons.NEXT,
+  backTitle = 'Buttons.BACK',
+  nextTitle = 'Buttons.NEXT',
   role,
   coverFullWidth,
   isNextDisable = false,
-  style
+  style,
 }: OnboardingFooterProps) => {
   return (
     <View
       style={[
         styles.btnLogin,
         coverFullWidth ? styles.coverFullWidthStyle : null,
-        style
+        style,
       ]}>
       <Button
         width={backButtonWidth ? backButtonWidth : Percentages.percent45}

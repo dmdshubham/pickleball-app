@@ -8,7 +8,7 @@ const DividerLine = () => {
   return (
     <View style={styles.dividerView}>
       <HorizontalRule style={styles.divider} />
-      <Text content={Labels.resetPassword.OR} style={styles.or} />
+      <Text content={'Labels.resetPassword.OR'} style={styles.or} />
       <HorizontalRule style={styles.divider} />
     </View>
   );

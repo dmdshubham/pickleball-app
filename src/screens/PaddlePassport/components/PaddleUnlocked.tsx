@@ -69,7 +69,7 @@ const PaddleUnlocked = () => {
         <View style={styles.buttonContainer}>
           <Button
             color={Color.chineseBlack}
-            title={Buttons.CONTINUE}
+            title={'Buttons.CONTINUE'}
             role={ButtonRole.primary}
             onPress={handleContinue}
           />

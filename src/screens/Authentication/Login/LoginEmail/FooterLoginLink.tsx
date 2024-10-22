@@ -20,7 +20,7 @@ const LoginFooterLink = ({
     <View>
       <TextWrapper style={styles.footer}>
         <Text
-          content={Labels.authentication.Dont_Have_Account}
+          content={'Labels.authentication.Dont_Have_Account'}
           style={globalStyles.secondaryText}
           links={[
             {

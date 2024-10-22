@@ -39,12 +39,12 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
       <View style={styles.topContainer}>
         <View style={globalStyles.points}>
           <Text
-            content={Labels.gameScreen.tomorrow}
+            content={'Labels.gameScreen.tomorrow'}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge2}
           />
           <Text
-            content={Labels.gameScreen.gameTime} // Todo: time will come from API.
+            content={'Labels.gameScreen.gameTime'} // Todo: time will come from API.
             style={styles.textStyle}
             fontFamily={Fonts.workSansLight}
             fontSize={FontSizes.fontMedium3}
