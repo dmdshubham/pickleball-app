@@ -556,5 +556,26 @@
     "FIND_GAME": "Find game",
     "CREATE_GAROUP": "Create group",
     "CREATE_GAME": "Create game"
+  },
+  "Affirmatives": {
+    "YES": "yes",
+    "NO": "no"
+  },
+  "Status": {
+    "OK": "ok",
+    "SUCCESS": "success"
+  },
+  "CalendarGameType": {
+    "MONTHS": "months",
+    "MONTH": "month",
+    "WEEK": "week",
+    "WEEKS": "weeks",
+    "YEAR": "year",
+    "DAYS": "days",
+    "DAY": "day"
+  },
+  "ToggleButtons": {
+    "VIEW_MAP": "View Map",
+    "VIEW_LIST": "View List"
   }
 }

@@ -14,7 +14,7 @@ import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
 
 const ExploreFeed = () => {
-  const [tabName, setTab] = useState(Labels.exploreScreen.Games);
+  const [tabName, setTab] = useState('Labels.exploreScreen.Games');
   const [searchText, setSearchText] = useState('');
 
   const { zipCode } = useLocation();

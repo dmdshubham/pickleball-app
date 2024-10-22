@@ -38,6 +38,7 @@ export const styles = StyleSheet.create({
   },
   flatlistStyle:{
     gap: Spacing.small4,
+    paddingBottom: Spacing.spacing150
   },
   courtName: {
     width: Percentages.percent80,
@@ -57,8 +58,10 @@ export const styles = StyleSheet.create({
     marginLeft: -Spacing.small4
   },
   locationContainer: {
-    flex: Dimension.xxxxSmall2, 
+    flexGrow: Dimension.xxxxSmall2,
     marginTop: Spacing.medium4,
-    paddingBottom: Spacing.xxxxLarge3
+  },
+  mainContainer: {
+    flex: Dimension.xxxxSmall2
   }
 });
