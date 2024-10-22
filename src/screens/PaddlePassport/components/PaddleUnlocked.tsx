@@ -10,7 +10,6 @@ import {
 } from '../../../constants/common';
 import Text from '@components/Text';
 import { styles } from './styles';
-import { Buttons } from '@constants/labels';
 import { BG_SAVED_GAMES } from '@assets/images';
 import InviteLink from '@components/InviteLink';
 import { GameInviteLink } from '../../../data/DummyDataList';
@@ -18,7 +17,7 @@ import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
 import { useSelector } from 'react-redux';
 import { navigate } from '@utils/navUtils';
-import { HOME_FEED } from '@constants/screens';
+import { HOME_FEED, PADDLE_PASSPORT } from '@constants/screens';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useTranslation } from 'react-i18next';
 
@@ -29,7 +28,9 @@ const PaddleUnlocked = () => {
   );
   const { clearUnlockedPaddle } = useUserStatus();
   const paddleIconLink = paddles[0]?.image ?? '';
-  const openPaddlePassport = () => {};
+  const openPaddlePassport = () => {
+    navigate(PADDLE_PASSPORT);
+  };
   const handleContinue = () => {
     navigate(HOME_FEED);
   };

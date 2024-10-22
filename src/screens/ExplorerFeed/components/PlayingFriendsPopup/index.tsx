@@ -27,7 +27,7 @@ const PlayingFriendListPopup = ({
             subTitle={
               headerSubTitle
                 ? headerSubTitle
-                : 'Labels.exploreScreen.WantToPlay'
+                : t('Labels.exploreScreen.WantToPlay')
             }
             isPopupHeader={true}
             onClosePress={handleClose}

@@ -16,16 +16,19 @@ import {
       paddingTop: Spacing.medium4,
     },
     listContainer: {
-      gap: Spacing.medium2,
+      marginTop: Spacing.large3,
+      gap: Spacing.large3,
     },
     paddleContainer: {
       backgroundColor: Color.greyDark,
-      marginTop: Spacing.large3,
       borderRadius: BorderRadius.medium4,
-      justifyContent: Alignment.center
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      flex: Dimension.xxxxSmall2,
+
     },
     columnView: {
-      justifyContent: Alignment.space_between,
+      gap: Spacing.medium4,
     },
     paddleIcon: {
       height: PaddleSize,
