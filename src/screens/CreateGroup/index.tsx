@@ -34,9 +34,9 @@ const CreateGroup = () => {
     setCurrentStep(Steps.Step2);
   }, [Steps.Step2]);
 
-  const _handleGroupCreate = useCallback(async () => {
+  const _handleGroupCreate = useCallback(() => {
     setLoading(true);
-    await dispatch(postCreateGroup(createGroupParams))
+    dispatch(postCreateGroup(createGroupParams))
       .then(res => {
         if (res.meta.requestStatus === Status.FULLFILLED) {
           setCurrentStep(Steps.Step3);

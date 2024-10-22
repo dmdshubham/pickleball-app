@@ -30,9 +30,9 @@ const useCreateNewGroup = () => {
     },
   ];
 
-  const updateGroupImageApi = async (path: string) => {
+  const updateGroupImageApi = (path: string) => {
     const params = profilePicUtil(path);
-    await dispatch(getImageUploadLink(params)).then(res =>
+    dispatch(getImageUploadLink(params)).then(res =>
       setUploadImageLink(res?.payload?.url),
     );
   };
