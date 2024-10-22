@@ -53,9 +53,9 @@ const GameInvite = ({ isGroupCreate, onPressCancle }: GameInviteTypeProps) => {
 
   const onCancelPress = () => {
     if (!isGroupCreate) {
-    goBack();
-    }else{
-    onPressCancle && onPressCancle()
+      goBack();
+    } else {
+      onPressCancle && onPressCancle()
     }
   };
 
