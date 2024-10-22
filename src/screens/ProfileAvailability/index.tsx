@@ -146,6 +146,7 @@ const ProfileAvailability = ({
                 : 'Labels.availability.Availability_Select_Description'
             }
           />
+          {/* TODO: time being disabling, if required in future will enable 
           {!fromAddAvailability ? (
             <Text
               content={'Labels.availability.Time_Zone'}
@@ -158,7 +159,7 @@ const ProfileAvailability = ({
               dataList={timeZoneList}
               firstItem={timeZoneList[3].label}
             />
-          ) : null}
+          ) : null} */}
           {days.map((item, index) =>
             RenderAvailability(item, handleAvailability, handleRemove, index),
           )}
