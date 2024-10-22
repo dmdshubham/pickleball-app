@@ -4,7 +4,12 @@ import {
   useSendbirdChat,
 } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
-import { GROUP_CHANNEL_MEMBERS, MESSAGE_FEED } from '@constants/screens';
+import {
+  CHAT_GROUP_COURTS,
+  CHAT_GROUP_GAMES,
+  GROUP_CHANNEL_MEMBERS,
+  MESSAGE_FEED,
+} from '@constants/screens';
 import { TouchableOpacity, View } from 'react-native';
 import GroupInfoComponent from './components/GroupInfoComponent';
 import GroupSettingsMenu from './components/GroupSettingsMenu';
@@ -64,9 +69,19 @@ const GroupChannelSettings = () => {
           })
         }
         onPressLeaveGroup={() => leaveGroup()}
+        onPressGame={() => onPressGame()}
+        onPressCourts={() => onPressCourts()}
       />
     ),
   });
+
+  const onPressGame = () => {
+    navigate(CHAT_GROUP_GAMES);
+  };
+
+  const onPressCourts = () => {
+    navigate(CHAT_GROUP_COURTS);
+  };
 
   const leaveGroup = () => {
     leaveFromGroup(channel, sdk);
