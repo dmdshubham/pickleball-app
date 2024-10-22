@@ -456,6 +456,7 @@ export enum SliceNames {
   userStatus = 'userStatus',
   tournament = 'tournament',
   recentCourts = 'recentCourts',
+  createNewGroup = 'createNewGroup'
 }
 
 export enum GameType {

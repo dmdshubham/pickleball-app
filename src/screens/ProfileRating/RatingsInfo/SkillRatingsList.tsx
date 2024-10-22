@@ -3,10 +3,16 @@ import { useState } from 'react';
 import { SkillLevelRange } from '@constants/common';
 import RenderRange from '../RenderRange';
 
-const SkillRatingsList = ({ style }: { style: ViewStyle }) => {
+const SkillRatingsList = ({
+  selectedSkill,
+  style,
+}: {
+  selectedSkill: (val: { min: string; max: string }) => void;
+  style: ViewStyle;
+}) => {
   const [ratingRangeData, setRatingRangeData] = useState([...SkillLevelRange]);
 
-  const onSelect = (label: string) => {
+  const onSelect = (label: string, range: string) => {
     ratingRangeData.forEach(item => {
       if (item.label === label) {
         item.isSelect = !item.isSelect;
@@ -15,6 +21,13 @@ const SkillRatingsList = ({ style }: { style: ViewStyle }) => {
       }
     });
     setRatingRangeData([...ratingRangeData]);
+    const [min, max] = range.includes('-')
+      ? range.split('-').map(String)
+      : [String(range), String(range)];
+    selectedSkill({
+      min: min,
+      max: max,
+    });
   };
 
   const renderItem = ({ item }) => (
@@ -32,7 +45,7 @@ const SkillRatingsList = ({ style }: { style: ViewStyle }) => {
     <FlatList
       data={ratingRangeData}
       renderItem={renderItem}
-      keyExtractor={(item) => item.label}
+      keyExtractor={item => item.label}
     />
   );
 };

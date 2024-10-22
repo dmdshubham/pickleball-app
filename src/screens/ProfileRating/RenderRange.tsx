@@ -8,7 +8,7 @@ interface RenderRangeProps {
   label: string;
   range: string;
   note: string;
-  onSelect: (label: string) => void;
+  onSelect: (label: string, range: string) => void;
   isSelect: boolean;
   style?: ViewStyle;
 }
@@ -28,7 +28,7 @@ const RenderRange = ({
         isSelect={isSelect}
         buttonName={label}
         ratingRange={range}
-        onSelect={() => onSelect(label)}
+        onSelect={() => onSelect(label, range)}
       />
       {isSelect ? (
         <View style={styles.flexStyle}>

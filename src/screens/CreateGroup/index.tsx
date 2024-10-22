@@ -1,22 +1,81 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { createGroupStyles } from './styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { Steps } from '@constants/common';
 import CreateNewGroup from './CreateNewGroup';
 import ChooseFavCourt from './ChooseCourt';
+import GameInvite from '@screens/GameInvite';
+import { CreateGroupParamsProps } from './types';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { postCreateGroup } from '@redux/reducers/createGroupSlice';
+import { Status } from '@enums/ENUM';
 
 const CreateGroup = () => {
+  const dispatch = useDispatch<AppDispatch>();
+
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [createGroupParams, setCreateGroupParams] =
+    useState<CreateGroupParamsProps>({
+      group_name: '',
+      group_description: '',
+      group_image: '',
+      skill_min_level: '',
+      skill_max_level: '',
+      is_private: true,
+      game_formats_id: [],
+      locations: [],
+    });
+
+  const _handleInviteBackPress = useCallback(() => {
+    setCurrentStep(Steps.Step2);
+  }, [Steps.Step2]);
+
+  const _handleGroupCreate = useCallback(async () => {
+    setLoading(true);
+    await dispatch(postCreateGroup(createGroupParams))
+      .then(res => {
+        if (res.meta.requestStatus === Status.FULLFILLED) {
+          setCurrentStep(Steps.Step3);
+        }
+      })
+      .finally(() => setLoading(false));
+  }, [createGroupParams]);
 
   const renderStepContent = () => {
     switch (currentStep) {
       case Steps.Step1:
-        return <CreateNewGroup setCurrentStep={setCurrentStep} />;
+        return (
+          <CreateNewGroup
+            setPageValues={val =>
+              setCreateGroupParams(prevData => ({
+                ...prevData,
+                ...val,
+              }))
+            }
+            setCurrentStep={setCurrentStep}
+          />
+        );
       case Steps.Step2:
-        return <ChooseFavCourt setCurrentStep={setCurrentStep} />;
+        return (
+          <ChooseFavCourt
+            setSelectCourtValues={val =>
+              setCreateGroupParams(prevData => ({
+                ...prevData,
+                ...val,
+              }))
+            }
+            setCurrentStep={setCurrentStep}
+            onPressNext={_handleGroupCreate}
+          />
+        );
       case Steps.Step3:
-        return null;
+        return (
+          <GameInvite onPressCancle={_handleInviteBackPress} isGroupCreate />
+        );
       default:
         break;
     }
@@ -24,9 +83,8 @@ const CreateGroup = () => {
 
   return (
     <CommonSafeAreaView style={createGroupStyles.safeAreaContainer}>
-      <View style={createGroupStyles.container}>
-        {renderStepContent()}
-      </View>
+      <View style={createGroupStyles.container}>{renderStepContent()}</View>
+      <ActivityIndicatorComponent visible={loading} />
     </CommonSafeAreaView>
   );
 };

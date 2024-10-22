@@ -61,9 +61,7 @@ const GameInfo = ({ route }) => {
   };
 
   const inviteFriends = () => {
-    navigate(screens.GAME_INVITE, {
-      isScreen: screens.GAME_INFO,
-    });
+    navigate(screens.GAME_INVITE);
   };
 
   const resetToHome = () => {

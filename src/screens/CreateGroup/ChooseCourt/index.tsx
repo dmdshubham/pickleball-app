@@ -28,8 +28,13 @@ import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Location } from '../../../types/common';
 import { createGroupStyles } from '../styles';
 import { LocationCordinatesTypes } from '@enums/ENUM';
+import { SelectedCourtTypeProps, ChooseFavCourtProps } from '../types';
 
-const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
+const ChooseFavCourt = ({
+  setCurrentStep,
+  setSelectCourtValues,
+  onPressNext,
+}: ChooseFavCourtProps) => {
   const dispatch = useDispatch();
   const { courtsData } = useFetchCourts(MapRadius);
   const [searchText, setSearchText] = useState<string>('');
@@ -42,6 +47,9 @@ const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
     longitudeDelta: LocationCordinatesTypes.longitudeDelta,
     latitudeDelta: LocationCordinatesTypes.latitudeDelta,
   });
+  const [selectedCourts, setSelectedCourts] = useState<
+    SelectedCourtTypeProps[]
+  >([]);
 
   useFetchLocation({ setLocation });
 
@@ -51,9 +59,43 @@ const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
     if (favCourtIds.includes(id)) {
       setFavCourtIds(favCourtIds.filter((item: any) => item !== id));
     } else {
-      setFavCourtIds([...favCourtIds, id]);
+      favCourtIds?.length < Length.length5 &&
+        setFavCourtIds([...favCourtIds, id]);
     }
   };
+
+  const toggleCourtSelection = useCallback((location_id: string) => {
+    setSelectedCourts(prevSelectedCourts => {
+      const courtExists = prevSelectedCourts.find(
+        court => court.location_id === location_id,
+      );
+      let updatedCourts;
+      if (courtExists) {
+        updatedCourts = prevSelectedCourts.filter(
+          court => court.location_id !== location_id,
+        );
+      } else {
+        if (prevSelectedCourts.length >= Length.length4) {
+          return prevSelectedCourts;
+        }
+        updatedCourts = [
+          ...prevSelectedCourts,
+          { location_id, is_home_court: false },
+        ];
+      }
+      return updatedCourts.map((court, index) => ({
+        ...court,
+        is_home_court: index === Length.length0,
+      }));
+    });
+  }, []);
+
+  useEffect(() => {
+    setSelectCourtValues({
+      locations: selectedCourts,
+    });
+  }, [selectedCourts]);
+
   useEffect(() => {
     if (courtsData && courtsData.length > 0) {
       setFilteredData(courtsData);
@@ -67,11 +109,7 @@ const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
 
   const _handleBackPress = useCallback(() => {
     setCurrentStep(Steps.Step1);
-  }, [setCurrentStep]);
-
-  const _handleNextPress = useCallback(() => {
-    setCurrentStep(Steps.Step3);
-  }, [setCurrentStep]);
+  }, [setCurrentStep, Steps.Step1]);
 
   const isDisabled =
     favCourtIds?.length > Length.length0
@@ -126,7 +164,10 @@ const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
                   <CourtsList
                     scrollEnabled
                     filteredData={filteredData}
-                    handleToggleFavourite={handleToggleFavourite}
+                    handleToggleFavourite={val => {
+                      handleToggleFavourite(val);
+                      toggleCourtSelection(val);
+                    }}
                     favCourtIds={favCourtIds}
                     onPressCall={true}
                   />
@@ -170,7 +211,7 @@ const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
             role={isDisabled}
             isNextDisable={favCourtIds?.length === Length.length0}
             onBackPress={_handleBackPress}
-            onNextPress={_handleNextPress}
+            onNextPress={onPressNext}
           />
         </View>
       </View>

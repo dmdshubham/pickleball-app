@@ -1,49 +1,84 @@
-import { useState } from "react";
-import { TextInput, View, ViewStyle } from "react-native";
+import { useEffect, useState } from "react";
+import { TextInput, TextInputProps, View, ViewStyle } from "react-native";
 import Text from "@components/Text";
 import { Labels } from "@constants/labels";
-import SkillRatingsList from "@screens/ProfileRating/RatingsInfo/SkillRatingsList"
+import SkillRatingsList from "@screens/ProfileRating/RatingsInfo/SkillRatingsList";
 import { styles } from "./styles";
 import { Color, Fonts, FontSizes } from "@constants/common";
 import ToggleSwitch from "@components/ToggleSwitch";
+import { KeyboardType } from '@enums/ENUM';
 
-const SkillRatingsFilter = ({ratingListStyle}:{ratingListStyle:ViewStyle}) => {
+const SkillRatingsFilter = ({
+  ratingListStyle,
+  selectedSkillRating,
+}: {
+  ratingListStyle: ViewStyle;
+  selectedSkillRating: (val: { min?: string; max?: string }) => void;
+}) => {
   const [showCustomInput, setShowCustomInput] = useState(false);
+  const [selectedSkillRange, setSelectedSkillRange] = useState<{
+    min?: string;
+    max?: string;
+  }>();
+  const [startRange, setStartRange] = useState<string>('');
+  const [endRange, setEndRange] = useState<string>('');
+
+  useEffect(() => {
+    if (!showCustomInput && selectedSkillRange) {
+      selectedSkillRating(selectedSkillRange);
+    } else {
+      selectedSkillRating({
+        min: startRange,
+        max: endRange,
+      });
+    }
+  }, [selectedSkillRange, startRange, endRange]);
 
   const onChangeToggle = (isEnabled: boolean) => {
     setShowCustomInput(isEnabled)
   }
 
-  const InputBox = () => {
-    return(
+  const InputBox = ({ ...props }: TextInputProps) => {
+    return (
       <TextInput
-        placeholder="0"
         style={styles.textInput}
         cursorColor={Color.white}
-        keyboardType='number-pad'
+        keyboardType={KeyboardType.NUMBER_PAD}
         placeholderTextColor={Color.spanishGray}
+        {...props}
       />
     )
   }
   const CustomLevelToggle = () => (
-      <View style={styles.levelContainer}>
-        <View style={styles.toggleContainer}>
-          <Text content={Labels.gameScreen.customLevelFilter} />
-          <ToggleSwitch onChangeToggle={onChangeToggle} />
-        </View>
-        {
-          showCustomInput && 
-          <View style={styles.inputContainer}>
-            <InputBox />
-            <Text 
-              content="-" 
-              fontSize={FontSizes.fontLarge6}
-            />
-            <InputBox />
-          </View>
-        }
+    <View style={styles.levelContainer}>
+      <View style={styles.toggleContainer}>
+        <Text content={Labels.gameScreen.customLevelFilter} />
+        <ToggleSwitch onChangeToggle={onChangeToggle} />
       </View>
-    
+      {showCustomInput && (
+        <View style={styles.inputContainer}>
+          <InputBox
+            value={startRange}
+            onChangeText={val => {
+              setStartRange(val);
+              selectedSkillRating({
+                min: val,
+              });
+            }}
+          />
+          <Text content="-" fontSize={FontSizes.fontLarge6} />
+          <InputBox
+            value={endRange}
+            onChangeText={val => {
+              setEndRange(val);
+              selectedSkillRating({
+                max: val,
+              });
+            }}
+          />
+        </View>
+      )}
+    </View>
   )
   return (
     <View style={styles.skillContainer}>
@@ -60,7 +95,10 @@ const SkillRatingsFilter = ({ratingListStyle}:{ratingListStyle:ViewStyle}) => {
         color={Color.white}
       />
       {CustomLevelToggle()}
-      <SkillRatingsList style={ratingListStyle} />
+      <SkillRatingsList
+        selectedSkill={setSelectedSkillRange}
+        style={ratingListStyle}
+      />
     </View>
   )
 }

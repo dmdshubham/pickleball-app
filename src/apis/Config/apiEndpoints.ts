@@ -26,7 +26,10 @@ const API_ENDPOINTS = {
   UPLOAD_COURT_IMAGE: `${LOCATION_ENDPOINT}/upload-location-image`,
   SET_STATUS: 'v1/users/status',
   NEAR_BY_TOURNAMENTS: `${FEEDS_ENDPOINT}/tournaments`,
-  RECENT_COURTS: 'v1/users/Recent-location'
+  RECENT_COURTS: 'v1/users/Recent-location',
+  GAMES_DIRECTORY:'v1/games/dictionary',
+  UPLOAD_GROUP_IMAGE:'v1/groups/upload-image',
+  CREATE_NEW_GROUP:'v1/groups'
 };
 
 export default API_ENDPOINTS;

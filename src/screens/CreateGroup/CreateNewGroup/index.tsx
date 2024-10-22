@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { TouchableOpacity, View, ScrollView, Image } from 'react-native';
 import {
   ButtonRole,
@@ -10,28 +10,45 @@ import {
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import SectionBlock from '../components/SectionBlock';
-import {
-  CreateGroupTypeData,
-  GroupFormats,
-} from '../../../data/createGameData';
+import { CreateGroupTypeData } from '../../../data/createGameData';
 import { NewGroup } from '@enums/ENUM';
 import { styles } from './styles';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack } from '@utils/navUtils';
 import { ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
-import { CREATE_NEW_GROUP, GAME_INVITE } from '@constants/screens';
+import { CreateNewGroupProps, SelectedValueProps } from '../types';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import { useDispatch } from 'react-redux';
+import { fetchGameDirectoyInfo } from '@redux/reducers/createGroupSlice';
+import { AppDispatch } from '@redux/store';
 
-const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
-  const [groupFormatdata, setGroupFormatData] = useState(GroupFormats);
+const CreateNewGroup = ({
+  setCurrentStep,
+  setPageValues,
+}: CreateNewGroupProps) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { gameFormatInfo, updateGroupImageApi, uploadImageLink } =
+    useCreateNewGroup();
+  const [groupFormatdata, setGroupFormatData] = useState(gameFormatInfo);
   const [data, setData] = useState(CreateGroupTypeData);
-  const [groupDescription, setGroupDescription] = useState('');
-  const [groupName, setGroupName] = useState('');
-  const [modalVisible, setModalVisible] = useState(false);
-  const [profilePic, setProfilePic] = useState('');
+  const [groupDescription, setGroupDescription] = useState<string>('');
+  const [groupName, setGroupName] = useState<string>('');
+  const [modalVisible, setModalVisible] = useState<boolean>(false);
+  const [profilePic, setProfilePic] = useState<string>('');
+  const [gameType, setGameType] = useState<string>('');
+  const [selectedGameFormat, setSelectedGameFormat] = useState<number>();
+  const [skillLevel, setSkillLevel] = useState<{ min?: string; max?: string }>({
+    min: '',
+    max: '',
+  });
+
+  useEffect(() => {
+    dispatch(fetchGameDirectoyInfo());
+  }, []);
 
   const checkNextButton = () => {
     if (groupName && groupDescription && profilePic) {
@@ -41,7 +58,7 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
     }
   };
 
-  const renderGameData = ({ item, index }: any) => (
+  const renderGameType = ({ item, index }: any) => (
     <SectionBlock
       key={index}
       slugIndex={index}
@@ -49,10 +66,11 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
       content={item.content}
       dataSource={data}
       setDataSource={setData}
+      selectedValue={(val: SelectedValueProps) => setGameType(val.title)}
     />
   );
 
-  const renderGroupData = ({ item, index }: any) => (
+  const renderGameFormats = ({ item, index }: any) => (
     <SectionBlock
       key={index}
       slugIndex={index}
@@ -60,6 +78,7 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
       content={item.content}
       dataSource={groupFormatdata}
       setDataSource={setGroupFormatData}
+      selectedValue={val => setSelectedGameFormat(val.id)}
     />
   );
 
@@ -69,17 +88,29 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
 
   const handleClose = () => setModalVisible(false);
 
-  const onClickNext = useCallback(() => {
-    setCurrentStep(Steps.Step2);
-  }, [setCurrentStep, Steps.Step2]);
-
-  const isSaveDisable = () => {
-    if (groupName && groupDescription && profilePic) {
-      return false;
-    } else {
-      return true;
-    }
+  const createGameParams = {
+    group_image: uploadImageLink,
+    group_name: groupName,
+    group_description: groupDescription,
+    is_private: gameType === NewGroup.PUBLIC ? false : true,
+    game_formats_id: [selectedGameFormat],
+    skill_min_level: Number(skillLevel.min),
+    skill_max_level: Number(skillLevel.max),
   };
+
+  const onClickNext = useCallback(() => {
+    setPageValues(createGameParams);
+    setCurrentStep(Steps.Step2);
+  }, [setCurrentStep, Steps.Step2, createGameParams]);
+
+  const isButtonDisabled =
+    groupName &&
+    groupDescription &&
+    profilePic &&
+    skillLevel.max &&
+    skillLevel.min
+      ? false
+      : true;
 
   return (
     <View style={styles.container}>
@@ -116,7 +147,7 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
         </View>
 
         {data.map((item, index) =>
-          renderGameData({ item, index, type: NewGroup.GROUP_TYPE }),
+          renderGameType({ item, index, type: NewGroup.GROUP_TYPE }),
         )}
 
         <View style={styles.inputContainerStyle}>
@@ -135,7 +166,10 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
           placeholder={Labels.newGroup.GroupDescriptionPlaceholder}
           containerStyle={styles.innerInputStyle}
         />
-        <SkillRatingsFilter ratingListStyle={styles.ratingButtonBg} />
+        <SkillRatingsFilter
+          selectedSkillRating={setSkillLevel}
+          ratingListStyle={styles.ratingButtonBg}
+        />
         <Text
           content={Labels.newGroup.GroupFormats}
           fontFamily={Fonts.workSansMedium}
@@ -143,7 +177,7 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
           style={styles.formatText}
         />
         {groupFormatdata.map((item, index) =>
-          renderGroupData({ item, index, type: NewGroup.GROUP_FORMAT }),
+          renderGameFormats({ item, index, type: NewGroup.GROUP_FORMAT }),
         )}
       </ScrollView>
       <View style={styles.footerBg}>
@@ -155,7 +189,7 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
           role={checkNextButton()}
           onBackPress={() => goBack()}
           onNextPress={onClickNext}
-          isNextDisable={isSaveDisable()}
+          isNextDisable={isButtonDisabled}
         />
       </View>
       <ImagePickerModal
@@ -164,6 +198,7 @@ const CreateNewGroup = ({ setCurrentStep }: CreateNewGroupProps) => {
         setProfilePic={setProfilePic}
         profilePic={profilePic}
         setModalVisible={setModalVisible}
+        hitUpdateProfileImageApi={updateGroupImageApi}
       />
     </View>
   );
