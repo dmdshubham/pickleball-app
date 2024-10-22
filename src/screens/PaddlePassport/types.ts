@@ -6,5 +6,6 @@ interface UserDetails {
 
 export interface PaddleNewsCardProps {
   isOthers: boolean;
-  userDetails: UserDetails;
+  userDetails?: UserDetails;
+  paddleDetails?: object
 }

@@ -454,6 +454,7 @@ export enum SliceNames {
   bottomTab = 'bottomTab',
   courtImage = 'courtImage',
   userStatus = 'userStatus',
+  getPaddle = 'getPaddle',
   tournament = 'tournament',
   recentCourts = 'recentCourts',
 }
@@ -577,3 +578,5 @@ export enum LoaderSize {
 }
 
 export const PaddleSize = 148;
+
+export const BlankPaddle = { isLocked: true };

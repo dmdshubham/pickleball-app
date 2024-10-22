@@ -30,6 +30,7 @@ import netlines from './netlinesSlice';
 import bottomTabActionSlice from './bottomTabActionSlice';
 import courtImage from './courtImageSlice';
 import userStatus from './statusSlice';
+import getPaddles from './paddleSlice';
 import tournamentSlice from './tournamentSlice';
 import recentCourts from './recentCourtsSlice';
 
@@ -65,6 +66,7 @@ const rootReducer = combineReducers({
   bottomTabActions : bottomTabActionSlice,
   courtImage: courtImage,
   userStatus: userStatus,
+  getPaddles: getPaddles,
   tournaments: tournamentSlice,
   recentCourts: recentCourts,
 });
