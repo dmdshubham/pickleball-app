@@ -22,7 +22,7 @@ const NewsList = ({ newsData }) => {
   
   const isGuestLogin = isGuestUser();
   useEffect(() => {
-    getUserRecentPaddle();
+    !isGuestLogin &&  getUserRecentPaddle();
     getAdd();
   }, []);
 
