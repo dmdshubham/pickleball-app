@@ -50,14 +50,13 @@ const AddBirthday = ({
       </View>
 
       {age !== null ? (
-        <View
-          style={[styles.ageContainer, !isChecked ? styles.width120 : null]}>
+        <View style={[styles.ageContainer]}>
           <Text
             style={styles.ageNote}
             content={
               isChecked
                 ? `${t('Labels.onboarding.Age')} ${age}`
-                : `${t('Labels.onboarding.Age')} ${age - 5}-${age + 5}`
+                : `${t('Labels.onboarding.Age')} ${Number(age) >= 5 ? `${age - 5}-${age + 5}` : `0-${age + 5}`}`
             }
           />
         </View>
