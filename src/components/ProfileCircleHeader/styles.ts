@@ -31,7 +31,6 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     flex: 1,
     marginLeft: Spacing.medium4,
-    alignItems: Alignment.center,
   },
   titleStyle: {
     color: Color.arcticLime,

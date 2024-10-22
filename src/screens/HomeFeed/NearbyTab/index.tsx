@@ -36,7 +36,7 @@ const NearbyTab = () => {
           <ProfileCircleHeader
             ProfileImages={ProfileImages}
             title={t('Labels.homeFeed.Friends')}
-            subTitle={'Labels.homeFeed.Playing'}
+            subTitle={t('Labels.homeFeed.Playing')}
             onPressHeader={() => setIsVisibleFriendsPlayingList(true)}
           />
         </View>
@@ -47,7 +47,7 @@ const NearbyTab = () => {
         <PlayingFriendListPopup
           handleClose={() => setIsVisibleFriendsPlayingList(false)}
           headerTitle={t('Labels.homeFeed.Friends')}
-          headerSubTitle={'Labels.homeFeed.PlayingPickleball'}
+          headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
         />
       ) : null}
       <View style={styles.bottomContainer} />

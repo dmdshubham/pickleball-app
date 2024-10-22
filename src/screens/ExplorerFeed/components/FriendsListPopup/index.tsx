@@ -20,7 +20,7 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
           <ProfileCircleHeader
             ProfileImages={ProfileImages}
             title={t('Labels.exploreScreen.People')}
-            subTitle={'Labels.exploreScreen.WantToPlay'}
+            subTitle={t('Labels.exploreScreen.WantToPlay')}
             isPopupHeader={true}
             onClosePress={handleClose}
           />
