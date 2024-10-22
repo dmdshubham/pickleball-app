@@ -80,11 +80,22 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
     }
   };
 
-  const LocationView = () => {
-    return (
-      <View style={[styles.locationContainer]}>
+  return (
+    <View style={styles.mainContainer}>
+      <Text
+        content={Labels.setStatus.Location}
+        fontFamily={Fonts.workSansMedium}
+        fontSize={FontSizes.fontMedium1}
+        style={styles.locTxt}
+      />
+      <Text
+        content={Labels.setStatus.Based_On_Location}
+        fontFamily={Fonts.workSansMedium}
+        fontSize={FontSizes.fontSmall2}
+      />
+      <View style={styles.locationContainer}>
         {courts.length === 0 ? (
-          <NoCourtData addCourtPress={addCourtPress}/>
+          <NoCourtData addCourtPress={addCourtPress} />
         ) : (
           <FlatList
             data={courts || []}
@@ -97,24 +108,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
           />
         )}
       </View>
-    );
-  };
-
-  return (
-    <>
-      <Text
-        content={Labels.setStatus.Location}
-        fontFamily={Fonts.workSansMedium}
-        fontSize={FontSizes.fontMedium1}
-        style={styles.locTxt}
-      />
-      <Text
-        content={Labels.setStatus.Based_On_Location}
-        fontFamily={Fonts.workSansMedium}
-        fontSize={FontSizes.fontSmall2}
-      />
-      <LocationView />
-    </>
+    </View>
   );
 };
 
