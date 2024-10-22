@@ -5,11 +5,11 @@ import NearbyHorizontalList from '../NearbyHorizontalList';
 import NearbyGridView from '../NearbyGridView';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import { ProfileImages } from '../../../data/DummyDataList';
-import { Labels } from '@constants/labels';
 import PlayingFriendListPopup from '@screens/ExplorerFeed/components/PlayingFriendsPopup';
 import { isGuestUser } from '@utils/authRoles';
 import { useGetTournaments } from '@redux/hooks/useGetTournaments';
 import { useFetchLocation } from '@hooks/useFetchLocation';
+import { useTranslation } from 'react-i18next';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -28,14 +28,14 @@ const NearbyTab = () => {
       );
     }
   }, [location]);
-
+  const { t } = useTranslation();
   return (
     <ScrollView style={styles.container}>
       {!isGuestLogin ? (
         <View style={styles.friendsPlaying}>
           <ProfileCircleHeader
             ProfileImages={ProfileImages}
-            title={Labels.homeFeed.Friends}
+            title={t('Labels.homeFeed.Friends')}
             subTitle={'Labels.homeFeed.Playing'}
             onPressHeader={() => setIsVisibleFriendsPlayingList(true)}
           />
@@ -46,7 +46,7 @@ const NearbyTab = () => {
       {isVisibleFriendsPlayingList ? (
         <PlayingFriendListPopup
           handleClose={() => setIsVisibleFriendsPlayingList(false)}
-          headerTitle={Labels.homeFeed.Friends}
+          headerTitle={t('Labels.homeFeed.Friends')}
           headerSubTitle={'Labels.homeFeed.PlayingPickleball'}
         />
       ) : null}

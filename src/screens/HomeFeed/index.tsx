@@ -38,7 +38,7 @@ import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAv
 import { useIsFocused } from '@react-navigation/native';
 
 const HomeFeed = () => {
-  const [tabName, setTab] = useState(Labels.homeFeed.News);
+  const [tabName, setTab] = useState('Labels.homeFeed.News');
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { status } = useSelector(
     state => state?.reducer?.userStatus?.status || '',
