@@ -14,6 +14,7 @@ import ProgressView from '@components/ProgressView';
 import { navigate, goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { NoRatings } from '@assets/images';
+import { useTranslation } from 'react-i18next';
 
 const ProfileRating = () => {
   const redirectToNextScreen = () => navigate(PROFILE_SET_LOCATION);
@@ -24,7 +25,7 @@ const ProfileRating = () => {
       rightText: Labels.ratings.Help,
     });
   };
-
+  const { t } = useTranslation();
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
@@ -41,11 +42,11 @@ const ProfileRating = () => {
               <View>
                 <Dupr />
                 <Text
-                  content={'Labels.ratings.Powered_By_DUPR'}
+                  content={t('Labels.ratings.Powered_By_DUPR')}
                   style={globalStyles.smallText}
                   links={[
                     {
-                      text: Labels.ratings.Dupr,
+                      text: t('Labels.ratings.Dupr'),
                       onPress: () =>
                         navigate(DUPR_CONNECTION, {
                           uri: Links.Dupr_Url,

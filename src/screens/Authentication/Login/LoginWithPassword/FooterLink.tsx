@@ -7,6 +7,7 @@ import TextWrapper from '@components/TextWrapper';
 import { Labels } from '@constants/labels';
 import { Color } from '@constants/common';
 import { Links } from '@constants/links';
+import { useTranslation } from 'react-i18next';
 
 interface LoginFooterLinkProps {
   openPickleball: () => void;
@@ -17,12 +18,13 @@ const LoginFooterLink = ({
   openPickleball,
   openSignUpScreen,
 }: LoginFooterLinkProps) => {
+  const { t } = useTranslation();
   return (
     <View>
       <TextWrapper style={styles.spaceStyle} />
       <TextWrapper style={styles.footer}>
         <Text
-          content={'Labels.authentication.Reset_Password_Note'}
+          content={t('Labels.authentication.Reset_Password_Note')}
           style={globalStyles.secondaryText}
           links={[
             {
@@ -31,7 +33,7 @@ const LoginFooterLink = ({
               style: { color: Color.arcticLime },
             },
             {
-              text: Labels.authentication.Reset_Password,
+              text: t('Labels.authentication.Reset_Password'),
               onPress: openSignUpScreen,
               style: { color: Color.arcticLime },
             },

@@ -40,10 +40,10 @@ const AnimatedView = ({
         placeHolder={'Placeholders.SEARCH_COURT'}
       />
       <Text
-        content={'Labels.onboarding.Cant_Find_Court'}
+        content={t('Labels.onboarding.Cant_Find_Court')}
         links={[
           {
-            text: Labels.onboarding.Add_Court,
+            text: t('Labels.onboarding.Add_Court'),
             onPress: () => {
               navigate(APP, {
                 screen: ADD_COURT_NAVIGATOR,

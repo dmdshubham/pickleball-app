@@ -47,7 +47,7 @@ const ListItem = ({
       </View>
       {item.open_hours ? 
         <Text
-          content={`${Labels.common.Opens} ${item.open_hours.monday}`}
+          content={`${t('Labels.common.Opens')} ${item.open_hours.monday}`}
           links={[
             {
               text: t('Labels.common.Opens'),

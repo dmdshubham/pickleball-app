@@ -168,7 +168,15 @@
       "TOP": "上",
       "Open_Email_Error": "エラーが発生しました",
       "Location_Grated": "位置情報へのアクセスが許可されました！",
-      "Location_Grated_Desc": "今、あなたは近くのゲーム、コート、グループを見つけることができます。"
+      "Location_Grated_Desc": "今、あなたは近くのゲーム、コート、グループを見つけることができます。",
+      "phoneNumber": "電話番号",
+      "Send_Otp_Description": "電話番号を確認するために、テキストメッセージを送信します。",
+      "codeSentTo": "コード送信先",
+      "codeArriveWithin": "コードは到着するはずです",
+      "didNotReceiveCode": "コードを受け取っていませんか?",
+      "sendAgainCode": "再送するにはここをクリック。",
+      "continue": "続行",
+      "back": "戻る"
     },
     "ratings": {
       "Rating_Header": "PickleballGoをDUPRに接続する",
@@ -533,7 +541,8 @@
     "EMPTY_STUDENT_EMAIL": "学生のメールアドレスを入力してください",
     "VALID_STUDENT_EMAIL": "有効な学生メールアドレスを入力してください",
     "PASSWORD_NOT_MATCH": "新しいパスワードと確認用パスワードが一致しません",
-    "VALID_PASSWORD": "パスワードは8文字以上である必要があります"
+    "VALID_PASSWORD": "パスワードは8文字以上である必要があります",
+    "EMPTY_PHONE_NUMBER": "電話番号を入力してください"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "メッセージを送信",

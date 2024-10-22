@@ -26,6 +26,7 @@ import CourtFeatures from './CourtFeatures';
 import CourtContact from './CourtContact';
 import HorizontalRule from '@components/HorizontalRule';
 import CourtAmenities from './CourtAmenities';
+import { useTranslation } from 'react-i18next';
 
 const CourtsInfo = () => {
   const [location, setLocation] = useState({
@@ -34,7 +35,7 @@ const CourtsInfo = () => {
     latitudeDelta: LocationDeltas.LATITUDE_DELTA,
     longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
   });
-
+  const { t } = useTranslation();
   const [isAvailibilityVisible, setIsAvailibilityVisible] =
     useState<boolean>(false);
 
@@ -60,10 +61,10 @@ const CourtsInfo = () => {
         <View style={styles.courtContainer}>
           {CourtInfo?.courts_availabilities?.length > 0 ? (
             <Text
-              content={`${getCourtAvailabilityMessage(CourtInfo)} • ${distance} ${Labels.gameScreen.kiloMeter}`}
+              content={`${getCourtAvailabilityMessage(CourtInfo)} • ${distance} ${t('Labels.gameScreen.kiloMeter')}`}
               links={[
                 {
-                  text: Labels.common.Open,
+                  text: t('Labels.common.Open'),
                   onPress: () => {},
                   style: {
                     color: getCourtAvailabilityMessage(CourtInfo)

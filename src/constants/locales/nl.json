@@ -168,7 +168,15 @@
       "TOP": "top",
       "Open_Email_Error": "Er is een fout opgetreden",
       "Location_Grated": "Locatietoegang verleend!",
-      "Location_Grated_Desc": "Je kunt nu spellen, banen en groepen bij je in de buurt vinden."
+      "Location_Grated_Desc": "Je kunt nu spellen, banen en groepen bij je in de buurt vinden.",
+      "phoneNumber": "Telefoonnummer",
+      "Send_Otp_Description": "We sturen je een sms om je telefoonnummer te verifiëren",
+      "codeSentTo": "Code verzonden naar",
+      "codeArriveWithin": "De code zou binnen moeten arriveren",
+      "didNotReceiveCode": "Geen code ontvangen?",
+      "sendAgainCode": "Klik hier om opnieuw te verzenden.",
+      "continue": "Doorgaan",
+      "back": "Terug"
     },
     "ratings": {
       "Rating_Header": "Verbind \nPickleballGo met \nDUPR",
@@ -533,7 +541,8 @@
     "EMPTY_STUDENT_EMAIL": "Vul alstublieft een studenten-e-mailadres in",
     "VALID_STUDENT_EMAIL": "Vul alstublieft een geldig studenten-e-mailadres in",
     "PASSWORD_NOT_MATCH": "Het nieuwe wachtwoord en het bevestigingswachtwoord komen niet overeen",
-    "VALID_PASSWORD": "Uw wachtwoord moet minimaal 8 tekens lang zijn"
+    "VALID_PASSWORD": "Uw wachtwoord moet minimaal 8 tekens lang zijn",
+    "EMPTY_PHONE_NUMBER": "Voer alstublieft een telefoonnummer in"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Bericht verzenden",

@@ -1,7 +1,13 @@
 import React, { useEffect } from 'react';
 import { Image, View } from 'react-native';
 import ImageBackground from '../../../components/ImageBackground';
-import { ButtonRole, Color, Fonts, FontSizes, Height } from '../../../constants/common';
+import {
+  ButtonRole,
+  Color,
+  Fonts,
+  FontSizes,
+  Height,
+} from '../../../constants/common';
 import Text from '@components/Text';
 import { styles } from './styles';
 import { Buttons } from '@constants/labels';
@@ -14,23 +20,26 @@ import { useSelector } from 'react-redux';
 import { navigate } from '@utils/navUtils';
 import { HOME_FEED } from '@constants/screens';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { useTranslation } from 'react-i18next';
 
 const PaddleUnlocked = () => {
-  const { paddles } = useSelector(state => state?.reducer?.userStatus?.paddleData);
+  const { t } = useTranslation();
+  const { paddles } = useSelector(
+    state => state?.reducer?.userStatus?.paddleData,
+  );
   const { clearUnlockedPaddle } = useUserStatus();
-  const paddleIconLink = paddles[0]?.image ?? "";
+  const paddleIconLink = paddles[0]?.image ?? '';
   const openPaddlePassport = () => {};
   const handleContinue = () => {
-    navigate(HOME_FEED)
+    navigate(HOME_FEED);
   };
 
   useEffect(() => {
     return () => {
-      clearUnlockedPaddle()
-    }
+      clearUnlockedPaddle();
+    };
   }, []);
 
- 
   return (
     <ImageBackground image={BG_SAVED_GAMES}>
       <View style={styles.modelContainer}>
@@ -42,18 +51,18 @@ const PaddleUnlocked = () => {
             style={styles.title}
           />
           <View style={styles.imgTextContainer}>
-            <Image 
-              source={{uri: paddleIconLink}} 
-              height={Height.height200} 
-              width={Height.height200} 
+            <Image
+              source={{ uri: paddleIconLink }}
+              height={Height.height200}
+              width={Height.height200}
             />
           </View>
           <Text
-            content={'Labels.paddlePassport.FindPaddle'}
+            content={t('Labels.paddlePassport.FindPaddle')}
             style={[globalStyles.subHeading, styles.title]}
             links={[
               {
-                text: 'Labels.paddlePassport.Passport',
+                text: t('Labels.paddlePassport.Passport'),
                 onPress: openPaddlePassport,
                 style: { color: Color.arcticLime },
               },

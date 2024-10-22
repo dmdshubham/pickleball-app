@@ -5,13 +5,14 @@ import { View } from 'react-native';
 import TextWrapper from '@components/TextWrapper';
 import { Labels } from '@constants/labels';
 import { Color } from '@constants/common';
+import { useTranslation } from 'react-i18next';
 
 interface SignupEmailHeaderProps {
   openPickleball: () => void;
 }
 const SignupEmailHeader = ({ openPickleball }: SignupEmailHeaderProps) => {
   const pickleballUrl = 'Pickleball.com';
-
+  const { t } = useTranslation();
   return (
     <View>
       <Text
@@ -20,7 +21,7 @@ const SignupEmailHeader = ({ openPickleball }: SignupEmailHeaderProps) => {
       />
       <TextWrapper>
         <Text
-          content={'Labels.authentication.Signup_Email_Note'}
+          content={t('Labels.authentication.Signup_Email_Note')}
           links={[
             {
               text: pickleballUrl,
