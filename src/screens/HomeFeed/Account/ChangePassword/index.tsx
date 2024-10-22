@@ -65,15 +65,15 @@ const ChangePassword = () => {
   const { changeUserPassword } = useChangePassword();
   const handleContinue = () => {
     if (password === '') {
-      setPasswordError(InputFieldError.EMPTY_CURRENT_PASSWORD);
+      setPasswordError('InputFieldError.EMPTY_CURRENT_PASSWORD');
     } else if (newPassword === '') {
-      setConfirmPasswordError(InputFieldError.EMPTY_NEW_PASSWORD);
+      setConfirmPasswordError('InputFieldError.EMPTY_NEW_PASSWORD');
     } else if (newPassword !== confirmPassword) {
-      setConfirmPasswordError(InputFieldError.PASSWORD_NOT_MATCH);
+      setConfirmPasswordError('InputFieldError.PASSWORD_NOT_MATCH');
     } else if (newPassword.length < 8) {
-      setNewPasswordError(InputFieldError.VALID_PASSWORD);
+      setNewPasswordError('InputFieldError.VALID_PASSWORD');
     } else if (confirmPassword === '') {
-      setConfirmPasswordError(InputFieldError.EMPTY_CONFIRM_PASSWORD);
+      setConfirmPasswordError('InputFieldError.EMPTY_CONFIRM_PASSWORD');
     } else {
       const params = {
         email: userData?.email,
@@ -95,7 +95,7 @@ const ChangePassword = () => {
             <PasswordInput
               value={password}
               onChangeText={handleSetPassword}
-              placeholder={Placeholders.ENTER_CURRENT_PASSWORD}
+              placeholder={'Placeholders.ENTER_CURRENT_PASSWORD'}
               handleOnPress={() => setToggleEyePassword(!toggleEyePassword)}
               iconName={
                 toggleEyePassword ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
@@ -110,7 +110,7 @@ const ChangePassword = () => {
             <PasswordInput
               value={newPassword}
               onChangeText={handleSetNewPassword}
-              placeholder={Placeholders.ENTER_NEW_PASSWORD}
+              placeholder={'Placeholders.ENTER_NEW_PASSWORD'}
               handleOnPress={() =>
                 setToggleEyeConfirmPass(!toggleEyeConfirmPass)
               }
@@ -127,7 +127,7 @@ const ChangePassword = () => {
             <PasswordInput
               value={confirmPassword}
               onChangeText={handleSetConfirmPassword}
-              placeholder={Placeholders.ENTER_CONFIRM_PASSWORD}
+              placeholder={'Placeholders.ENTER_CONFIRM_PASSWORD'}
               handleOnPress={() =>
                 setToggleEyeConfirmPass(!toggleEyeConfirmPass)
               }
@@ -144,7 +144,7 @@ const ChangePassword = () => {
         </View>
         <View style={styles.button}>
           <Button
-            title={Labels.myAccount.changePassword}
+            title={'Labels.myAccount.changePassword'}
             role={ButtonRole.primary}
             onPress={handleContinue}
           />

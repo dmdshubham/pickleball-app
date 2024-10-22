@@ -1,16 +1,14 @@
 import React from 'react';
 import { TouchableOpacity, StyleSheet } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
 import { faTimes } from '@fortawesome/pro-regular-svg-icons';
 import { Alignment, Color, IconSize, Spacing } from '../../constants/common';
 import Icon from '../Icon';
 import { BOTTOM_TAB } from '@constants/screens';
+import { reset } from '@utils/navUtils';
 
 const CloseButton = () => {
-  const navigation = useNavigation();
-
   const handlePress = () => {
-    navigation.navigate(BOTTOM_TAB);
+    reset(BOTTOM_TAB);
   };
 
   return (

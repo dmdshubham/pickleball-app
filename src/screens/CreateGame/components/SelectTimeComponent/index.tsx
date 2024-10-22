@@ -9,48 +9,55 @@ import TimePicker from '@components/TimePicker';
 import TimeZoneList from '../../../../data/timezoneList.json';
 import { ArrowDown } from '@assets/images';
 
-const SelectTimeComponent = ({ startTimeValue, setStartTimeValue, selectedTimezone, setSelectedTimezone }: any) => {
+const SelectTimeComponent = ({
+  startTimeValue,
+  setStartTimeValue,
+  selectedTimezone,
+  setSelectedTimezone,
+}: any) => {
+  const timeZoneList = TimeZoneList;
 
-    const timeZoneList = TimeZoneList;
+  const wheelProps = {
+    wheelHeight: 90,
+    itemHeight: 32,
+  };
 
-    const wheelProps = {
-        wheelHeight: 90,
-        itemHeight: 32,
-    };
+  const renderIcon = () => (
+    <View style={styles.iconContainer}>
+      <ArrowDown />
+    </View>
+  );
 
-    const renderIcon = () => (
-        <View style={styles.iconContainer}>
-            <ArrowDown />
-        </View>
-    );
-
-    return (
-        <View style={styles.row}>
-            <View style={styles.selectSubView}>
-                <Text content={Labels.availability.Start_Time} style={globalStyles.header2} />
-                <TimePicker
-                    value={startTimeValue}
-                    wheelProps={wheelProps}
-                    textStyle={styles.timeTextStyle}
-                    onChange={(newValue) => setStartTimeValue(newValue)}
-                />
-            </View>
-            <View style={styles.subContainer}>
-                <Text
-                    content={Labels.availability.Time_Zone}
-                    style={globalStyles.header2}
-                />
-                <RNPickerSelect
-                    onValueChange={value => setSelectedTimezone(value)}
-                    items={timeZoneList}
-                    style={pickerSelectStyles}
-                    Icon={renderIcon}
-                    useNativeAndroidPickerStyle={false}
-                    placeholder={{ label: Labels.availability.Time_Zone, value: "00" }}
-                    value={selectedTimezone}
-                />
-            </View>
-        </View>
-    );
+  return (
+    <View style={styles.row}>
+      <View style={styles.selectSubView}>
+        <Text
+          content={'Labels.availability.Start_Time'}
+          style={globalStyles.header2}
+        />
+        <TimePicker
+          value={startTimeValue}
+          wheelProps={wheelProps}
+          textStyle={styles.timeTextStyle}
+          onChange={newValue => setStartTimeValue(newValue)}
+        />
+      </View>
+      <View style={styles.subContainer}>
+        <Text
+          content={'Labels.availability.Time_Zone'}
+          style={globalStyles.header2}
+        />
+        <RNPickerSelect
+          onValueChange={value => setSelectedTimezone(value)}
+          items={timeZoneList}
+          style={pickerSelectStyles}
+          Icon={renderIcon}
+          useNativeAndroidPickerStyle={false}
+          placeholder={{ label: Labels.availability.Time_Zone, value: '00' }}
+          value={selectedTimezone}
+        />
+      </View>
+    </View>
+  );
 };
 export default SelectTimeComponent;

@@ -5,16 +5,27 @@ import Text from '@components/Text';
 import { useState, useRef } from 'react';
 import { CourtNameNumberViewProps } from './Types/Types';
 
-const CourtNameNumberView = ({ min = 0, max = 49, onValueChange }: CourtNameNumberViewProps) => {
+const CourtNameNumberView = ({
+  min = 0,
+  max = 49,
+  onValueChange,
+}: CourtNameNumberViewProps) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const flatListRef = useRef(null);
-  const courtNumberList = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+  const courtNumberList = Array.from(
+    { length: max - min + 1 },
+    (_, i) => min + i,
+  );
   const ITEM_HEIGHT = 50;
 
-  const handleScroll = (event) => {
+  const handleScroll = event => {
     const offsetY = event.nativeEvent.contentOffset.y;
     const index = Math.round(offsetY / ITEM_HEIGHT);
-    if (index !== selectedIndex && index >= 0 && index < courtNumberList.length) {
+    if (
+      index !== selectedIndex &&
+      index >= 0 &&
+      index < courtNumberList.length
+    ) {
       setSelectedIndex(index);
       onValueChange(courtNumberList[index]);
     }
@@ -25,7 +36,10 @@ const CourtNameNumberView = ({ min = 0, max = 49, onValueChange }: CourtNameNumb
       <View style={[styles.item]}>
         <Text
           content={item}
-          style={[styles.itemText, selectedIndex === index && styles.selectedItemText]}
+          style={[
+            styles.itemText,
+            selectedIndex === index && styles.selectedItemText,
+          ]}
         />
       </View>
     );
@@ -37,7 +51,7 @@ const CourtNameNumberView = ({ min = 0, max = 49, onValueChange }: CourtNameNumb
         <FlatList
           ref={flatListRef}
           data={courtNumberList}
-          keyExtractor={(item) => item.toString()}
+          keyExtractor={item => item.toString()}
           renderItem={({ item, index }) => renderNumberListItem(item, index)}
           showsVerticalScrollIndicator={false}
           snapToInterval={ITEM_HEIGHT}
@@ -55,13 +69,8 @@ const CourtNameNumberView = ({ min = 0, max = 49, onValueChange }: CourtNameNumb
 
   return (
     <View style={styles.container}>
-      <Text
-        content={Labels.addCourt.Number}
-        style={styles.courtName}
-      />
-      <View style={styles.numberView}>
-        {renderNumberView()}
-      </View>
+      <Text content={'Labels.addCourt.Number'} style={styles.courtName} />
+      <View style={styles.numberView}>{renderNumberView()}</View>
     </View>
   );
 };

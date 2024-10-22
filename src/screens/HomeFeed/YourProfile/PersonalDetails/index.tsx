@@ -40,14 +40,14 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
       <NameInput
         value={nameVal}
         onChangeText={value => handleOnChange(Labels.onboarding.Name, value)}
-        placeholder={Placeholders.ENTER_FIRST_NAME}
+        placeholder={'Placeholders.ENTER_FIRST_NAME'}
         label={'Labels.onboarding.Name'}
         error={nameError}
       />
       <SurNameInput
         value={surNameVal}
         onChangeText={value => handleOnChange(Labels.onboarding.Surname, value)}
-        placeholder={Placeholders.ENTER_LAST_NAME}
+        placeholder={'Placeholders.ENTER_LAST_NAME'}
         label={'Labels.onboarding.Surname'}
         error={surNameError}
       />

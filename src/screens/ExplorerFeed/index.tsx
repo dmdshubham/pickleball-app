@@ -11,13 +11,14 @@ import { useLocation } from '@hooks/useLocation';
 import FriendsFeed from './FriendsFeed';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
+import { useTranslation } from 'react-i18next';
 
 const ExploreFeed = () => {
-  const [tabName, setTab] = useState(Labels.exploreScreen.Games);
+  const [tabName, setTab] = useState('Labels.exploreScreen.Games');
   const [searchText, setSearchText] = useState('');
 
   const { zipCode } = useLocation();
-
+  const { t } = useTranslation();
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
   };
@@ -28,11 +29,11 @@ const ExploreFeed = () => {
 
   const renderTabContent = () => {
     switch (tabName) {
-      case Labels.exploreScreen.Games:
+      case 'Labels.exploreScreen.Games':
         return <GameFeed />;
-      case Labels.exploreScreen.Courts:
+      case 'Labels.exploreScreen.Courts':
         return <Courts searchText={searchText} />;
-      case Labels.exploreScreen.Friends:
+      case 'Labels.exploreScreen.Friends':
         return <FriendsFeed />;
       default:
         break;
@@ -47,23 +48,23 @@ const ExploreFeed = () => {
             <SearchBar
               searchText={searchText}
               handleSearch={handleSearch}
-              placeHolder={`${Labels.exploreScreen.SearchNear} ${zipCode}`}
+              placeHolder={`${t('Labels.exploreScreen.SearchNear')} ${zipCode}`}
             />
           ) : (
             <Text
-              content={Labels.exploreScreen.FindNearBy}
+              content={'Labels.exploreScreen.FindNearBy'}
               style={globalStyles.primaryText}
             />
           )}
 
           <TabHeader
-            heading={Labels.exploreScreen.NearBy}
+            heading={'Labels.exploreScreen.NearBy'}
             selectedTitle={tabName}
             tabSelectedItem={tabItemPress}
             tabHeaders={[
-              Labels.exploreScreen.Games,
-              Labels.exploreScreen.Courts,
-              Labels.exploreScreen.Friends,
+              'Labels.exploreScreen.Games',
+              'Labels.exploreScreen.Courts',
+              'Labels.exploreScreen.Friends',
             ]}
           />
         </View>

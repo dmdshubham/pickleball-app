@@ -19,14 +19,14 @@ const ChatHeader = ({ onPressFriends, onPressChat }: ChatHeaderProps) => {
   return (
     <View style={chatHeaderStyle.container}>
       <Text
-        content={Labels.chatFeed.Chats}
+        content={'Labels.chatFeed.Chats'}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontLarge6}
         color={Color.white}
       />
       <View style={chatHeaderStyle.buttonsRowContainer}>
         <Button
-          title={Labels.gameInvite.Friends}
+          title={'Labels.gameInvite.Friends'}
           role={ButtonRole.transparentContainerYellow}
           onPress={onPressFriends}
           color={Color.white}
@@ -35,7 +35,7 @@ const ChatHeader = ({ onPressFriends, onPressChat }: ChatHeaderProps) => {
           titleStyle={chatHeaderStyle.friendsTitle}
         />
         <TouchableOpacity activeOpacity={0.7} onPress={onPressChat}>
-        <ChatCircleYellow />
+          <ChatCircleYellow />
         </TouchableOpacity>
       </View>
     </View>

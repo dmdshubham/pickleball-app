@@ -30,8 +30,12 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   );
   const textInputRef = useRef(null);
   const [tabName, setTab] = useState(Labels.setStatus.Singles);
-  const { amenities } = useSelector((state: RootState) => state?.reducer?.amenities);
-  const { netlines } = useSelector((state: RootState) => state?.reducer?.netlines);
+  const { amenities } = useSelector(
+    (state: RootState) => state?.reducer?.amenities,
+  );
+  const { netlines } = useSelector(
+    (state: RootState) => state?.reducer?.netlines,
+  );
   const [selectedAmenities, setSelectedAmenities] = useState([]);
   const [selectedNetlines, setSelectedNetlines] = useState([]);
   const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState([]);
@@ -91,7 +95,9 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
 
   const handleAmenitySelection = (id, isSelected) => {
     setSelectedAmenities(prev => {
-      const updatedAmenities = isSelected ? [...prev, id] : prev.filter(selectedId => selectedId !== id);
+      const updatedAmenities = isSelected
+        ? [...prev, id]
+        : prev.filter(selectedId => selectedId !== id);
       updateCourtDetails({ amenity_ids: updatedAmenities });
       return updatedAmenities;
     });
@@ -100,13 +106,17 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const handleNetlinesAndSurfaceSelection = (id, isSelected, type) => {
     if (type === Labels.addCourt.About_This_Court) {
       setSelectedNetlines(prev => {
-        const updatedNetlines = isSelected ? [...prev, id] : prev.filter(selectedId => selectedId !== id);
+        const updatedNetlines = isSelected
+          ? [...prev, id]
+          : prev.filter(selectedId => selectedId !== id);
         updateCourtDetails({ netline_ids: updatedNetlines });
         return updatedNetlines;
       });
-    } else{
+    } else {
       setSelectedSurfaceFeatures(prev => {
-        const updatedSurfaceFeatures = isSelected ? [...prev, id] : prev.filter(selectedId => selectedId !== id);
+        const updatedSurfaceFeatures = isSelected
+          ? [...prev, id]
+          : prev.filter(selectedId => selectedId !== id);
         updateCourtDetails({ surface_feature_ids: updatedSurfaceFeatures });
         return updatedSurfaceFeatures;
       });
@@ -139,7 +149,9 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
           extraData={features}
           scrollEnabled={false}
           keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item }: ListItemProps) => renderCourtFeaturesItem(item, title)}
+          renderItem={({ item }: ListItemProps) =>
+            renderCourtFeaturesItem(item, title)
+          }
         />
       </View>
     );
@@ -155,13 +167,13 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
             selectedTitle={tabName}
             tabSelectedItem={tabItemPress}
             screenName={ADD_NEW_COURT}
-            tabHeaders={[Labels.addCourt.Public, Labels.addCourt.Private]}
+            tabHeaders={['Labels.addCourt.Public', 'Labels.addCourt.Private']}
           />
         </View>
-        <Text content={Labels.addCourt.Court_Name} style={styles.courtName} />
+        <Text content={'Labels.addCourt.Court_Name'} style={styles.courtName} />
         <TextInput
           style={styles.courtNameInput}
-          placeholder={Labels.addCourt.Court_Ex}
+          placeholder={'Labels.addCourt.Court_Ex'}
           placeholderTextColor={Color.dimGray}
           value={courtName}
           color={Color.white}
@@ -175,7 +187,10 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
             updateCourtDetails({ total_courts: value });
           }}
         />
-        {renderCourtFeatures(Labels.addCourt.About_This_Court, netlines?.data?.netlines)}
+        {renderCourtFeatures(
+          Labels.addCourt.About_This_Court,
+          netlines?.data?.netlines,
+        )}
         {renderCourtFeatures('', netlines?.data?.surface_features)}
         {renderCourtFeatures(Labels.addCourt.Amenities, amenities?.data)}
       </ScrollView>

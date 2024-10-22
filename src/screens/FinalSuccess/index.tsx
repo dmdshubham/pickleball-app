@@ -20,7 +20,7 @@ import {
 } from '../../assets/images';
 import { styles } from './styles';
 import { BOTTOM_TAB, CREATE_NEW_GAME } from '@constants/screens';
-import { navigate, replace } from '@utils/navUtils';
+import { navigate, reset } from '@utils/navUtils';
 
 const FinalSuccess = () => {
   const handleNewGroup = () => {
@@ -32,7 +32,7 @@ const FinalSuccess = () => {
   };
 
   const handleExploreApp = () => {
-    replace(BOTTOM_TAB);
+    reset(BOTTOM_TAB);
   };
 
   return (
@@ -42,11 +42,11 @@ const FinalSuccess = () => {
       shadow={Opacity.opacity10}>
       <View style={styles.modalView}>
         <Text
-          content={Labels.onboarding.You_All_Set}
+          content={'Labels.onboarding.You_All_Set'}
           style={globalStyles.primaryText}
         />
         <Text
-          content={Labels.onboarding.Now_You_Can}
+          content={'Labels.onboarding.Now_You_Can'}
           style={globalStyles.subHeading}
         />
         {/* TIME BEING DISABLING THIS UI BUTTONS */}
@@ -75,7 +75,7 @@ const FinalSuccess = () => {
           onPress={handleExploreApp}
           rightImageComponent={<ArrowRight />}
           width={Percentages.hundred}
-          title={Buttons.EXPLORE_APP}
+          title={'Buttons.EXPLORE_APP'}
           role={ButtonRole.transparentContainerYellowWithRightIcon}
           color={Color.white}
         />

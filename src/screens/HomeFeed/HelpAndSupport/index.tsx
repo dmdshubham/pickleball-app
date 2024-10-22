@@ -54,7 +54,7 @@ const HelpAndSupport = () => {
         <SupportInput
           value={supportVal}
           onChangeText={value => handleOnChange(value)}
-          placeholder={Placeholders.SUPPORT}
+          placeholder={'Placeholders.SUPPORT'}
           label={'Labels.myAccount.howWeCanHelp'}
           hasLink={true}
           error={supportError}

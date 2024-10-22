@@ -18,16 +18,30 @@ import pt from '@constants/locales/pt.json';
 import sk from '@constants/locales/sk.json';
 import th from '@constants/locales/th.json';
 import tr from '@constants/locales/tr.json';
+import { retrieveData, storeData } from '@utils/authUtils';
+import { Keys } from '@constants/common';
 
 const languageDetector = {
   type: 'languageDetector',
   async: true,
-  detect: (cb: any) => {
-    const locales = RNLocalize.getLocales();
-    cb(locales[0].languageCode);
+  detect: async (cb: any) => {
+    const storedLang = await retrieveData(Keys.LANGUAGE);
+    if (storedLang) {
+      cb(storedLang);
+    } else {
+      const locales = RNLocalize.getLocales();
+      cb(locales[0].languageCode);
+    }
   },
   init: () => {},
-  cacheUserLanguage: () => {},
+  cacheUserLanguage: async (lang: string) => {
+    try {
+      // Save the selected language in AsyncStorage
+      await storeData(Keys.LANGUAGE, lang);
+    } catch (error) {
+      console.error('Error caching user language', error);
+    }
+  },
 };
 
 // i18next configuration

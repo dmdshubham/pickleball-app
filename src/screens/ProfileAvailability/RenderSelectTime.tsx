@@ -15,9 +15,16 @@ const MILLISECONDS_PER_MINUTE = 60 * 1000;
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
 
-const RenderSelectTime = ({ handleBackPress, saveAvailableTime }: RenderSelectTimeProps) => {
-  const [startTimeValue, setStartTimeValue] = useState(Date.now() % MILLISECONDS_PER_DAY);
-  const [endTimeValue, setEndTimeValue] = useState(Date.now() % MILLISECONDS_PER_DAY);
+const RenderSelectTime = ({
+  handleBackPress,
+  saveAvailableTime,
+}: RenderSelectTimeProps) => {
+  const [startTimeValue, setStartTimeValue] = useState(
+    Date.now() % MILLISECONDS_PER_DAY,
+  );
+  const [endTimeValue, setEndTimeValue] = useState(
+    Date.now() % MILLISECONDS_PER_DAY,
+  );
 
   const wheelProps = {
     wheelHeight: 90,
@@ -26,14 +33,18 @@ const RenderSelectTime = ({ handleBackPress, saveAvailableTime }: RenderSelectTi
   const [startHour, startMin] = useMemo(() => {
     return [
       Math.floor(startTimeValue / MILLISECONDS_PER_HOUR),
-      Math.floor((startTimeValue % MILLISECONDS_PER_HOUR) / MILLISECONDS_PER_MINUTE),
+      Math.floor(
+        (startTimeValue % MILLISECONDS_PER_HOUR) / MILLISECONDS_PER_MINUTE,
+      ),
       Math.floor((startTimeValue % MILLISECONDS_PER_MINUTE) / 1000),
     ];
   }, [startTimeValue]);
   const [endHour, endMin] = useMemo(() => {
     return [
       Math.floor(endTimeValue / MILLISECONDS_PER_HOUR),
-      Math.floor((endTimeValue % MILLISECONDS_PER_HOUR) / MILLISECONDS_PER_MINUTE),
+      Math.floor(
+        (endTimeValue % MILLISECONDS_PER_HOUR) / MILLISECONDS_PER_MINUTE,
+      ),
       Math.floor((endTimeValue % MILLISECONDS_PER_MINUTE) / 1000),
     ];
   }, [endTimeValue]);
@@ -51,36 +62,55 @@ const RenderSelectTime = ({ handleBackPress, saveAvailableTime }: RenderSelectTi
     <ModalView>
       <View style={styles.selectTimeContainer}>
         <View style={styles.selectView}>
-          <Text content={Labels.availability.Select_Times} style={[globalStyles.primaryText, globalStyles.marginBottom16]} />
+          <Text
+            content={'Labels.availability.Select_Times'}
+            style={[globalStyles.primaryText, globalStyles.marginBottom16]}
+          />
           <View style={styles.selectSubContainer}>
             <View style={styles.selectSubView}>
-              <Text content={Labels.availability.Start_Time} style={globalStyles.header2} />
+              <Text
+                content={'Labels.availability.Start_Time'}
+                style={globalStyles.header2}
+              />
               <TimePicker
                 value={startTimeValue}
                 wheelProps={wheelProps}
                 textStyle={styles.textStyle}
-                onChange={(newValue) => setStartTimeValue(newValue)}
+                onChange={newValue => setStartTimeValue(newValue)}
               />
             </View>
             <View style={styles.selectSubView}>
-              <Text content={Labels.availability.End_Time} style={globalStyles.header2} />
+              <Text
+                content={'Labels.availability.End_Time'}
+                style={globalStyles.header2}
+              />
 
               <TimePicker
                 value={endTimeValue}
                 wheelProps={wheelProps}
                 textStyle={styles.textStyle}
-                onChange={(newValue) => setEndTimeValue(newValue)}
+                onChange={newValue => setEndTimeValue(newValue)}
               />
             </View>
           </View>
           <View style={styles.btnLogin}>
-            <Button onPress={handleBackPress} width={Percentages.percent45} title={Buttons.CANCEL} role={ButtonRole.transparentContainerYellow} color={Color.white} />
+            <Button
+              onPress={handleBackPress}
+              width={Percentages.percent45}
+              title={'Buttons.CANCEL'}
+              role={ButtonRole.transparentContainerYellow}
+              color={Color.white}
+            />
             <TextWrapper style={styles.spacing16} />
             <Button
-              onPress={handleSaveTime} width={Percentages.percent45} color={Color.chineseBlack} title={Buttons.SAVE} role={ButtonRole.primary} />
+              onPress={handleSaveTime}
+              width={Percentages.percent45}
+              color={Color.chineseBlack}
+              title={'Buttons.SAVE'}
+              role={ButtonRole.primary}
+            />
           </View>
         </View>
-
       </View>
     </ModalView>
   );

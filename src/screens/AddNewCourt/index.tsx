@@ -22,13 +22,18 @@ import { replace } from '@utils/navUtils';
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
   const [showMap, setShowMap] = useState(true);
-  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(null);
+  const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
+    null,
+  );
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
   const { loading, sendCourtDetails, data } = useAddCourtDetails();
-  const userData = useSelector((state: any) => state.reducer.getUserDetails.userData);
+  const userData = useSelector(
+    (state: any) => state.reducer.getUserDetails.userData,
+  );
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
+  const [isLocationValid, setIsLocationValid] = useState<boolean>(false);
 
   const [courtDetails, setCourtDetails] = useState<CourtDetails>({
     locationName: '',
@@ -64,10 +69,8 @@ const AddNewCourt: React.FC = () => {
       },
     ],
   });
-
   const [locationId, setLocationId] = useState(0);
 
-  // Update courtDetails when courtPicData changes
   useEffect(() => {
     if (courtPicData?.url) {
       setCourtDetails(prevDetails => ({
@@ -108,7 +111,6 @@ const AddNewCourt: React.FC = () => {
       const resp = await sendCourtDetails(courtDetails);
       const newLocationId = resp?.data?.location_id;
       setLocationId(newLocationId);
-
       setTimeout(() => {
         replace(ADD_COURT_SUCCESS, { location_id: newLocationId });
       }, 500);
@@ -124,8 +126,22 @@ const AddNewCourt: React.FC = () => {
     getNetlinesAndSurfaceData();
   }, []);
 
+  useEffect(() => {
+    const isLocationValid = !!autoSuggestLocation;
+    setIsLocationValid(isLocationValid);
+  }, [autoSuggestLocation]);
+
   const validateFields = useCallback(() => {
-    const { locationName, amenity_ids, netline_ids, surface_feature_ids, total_courts, type, court_name } = courtDetails;
+    const {
+      locationName,
+      amenity_ids,
+      netline_ids,
+      surface_feature_ids,
+      total_courts,
+      type,
+      court_name,
+    } = courtDetails;
+
     if (
       locationName.trim() &&
       amenity_ids.length &&
@@ -133,17 +149,18 @@ const AddNewCourt: React.FC = () => {
       surface_feature_ids.length &&
       total_courts > 0 &&
       type.trim() &&
-      court_name.trim()
+      court_name.trim() &&
+      isLocationValid
     ) {
       setButtonRole(ButtonRole.primary);
     } else {
       setButtonRole(ButtonRole.default);
     }
-  }, [courtDetails]);
+  }, [courtDetails, autoSuggestLocation]);
 
   useEffect(() => {
     validateFields();
-  }, [courtDetails, validateFields]);
+  }, [courtDetails, autoSuggestLocation, validateFields]);
 
   const handleAutoSuggestLocation = useCallback((details: any) => {
     setAutoSuggestLocation(details);
@@ -157,11 +174,11 @@ const AddNewCourt: React.FC = () => {
         <View style={styles.container}>
           <View style={styles.subContainer}>
             <StepHeader
-              heading={Labels.addCourt.Add_New_Court}
+              heading={'Labels.addCourt.Add_New_Court'}
               subHeading={
                 showMap
-                  ? Labels.addCourt.Default_View_Subheading
-                  : Labels.addCourt.Fill_Court_Details
+                  ? 'Labels.addCourt.Default_View_Subheading'
+                  : 'Labels.addCourt.Fill_Court_Details'
               }
               styles={globalStyles.width80}
             />
@@ -175,9 +192,12 @@ const AddNewCourt: React.FC = () => {
             />
           )}
           <OnboardingFooter
-            backTitle={Buttons.CANCEL}
-            nextTitle={showMap ? Buttons.NEXT : Buttons.SAVE}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
             role={showMap ? ButtonRole.primary : buttonRole}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
+            role={showMap && isLocationValid ? ButtonRole.primary : buttonRole}
             onBackPress={handleBackPress}
             onNextPress={handleNext}
           />

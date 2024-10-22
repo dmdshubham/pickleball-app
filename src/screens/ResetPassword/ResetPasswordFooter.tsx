@@ -8,7 +8,7 @@ const ResetPasswordFooter = () => {
   return (
     <Text
       onPress={goBack}
-      content={Buttons.CANCEL}
+      content={'Buttons.CANCEL'}
       style={[globalStyles.secondaryText, styles.footer]}
     />
   );

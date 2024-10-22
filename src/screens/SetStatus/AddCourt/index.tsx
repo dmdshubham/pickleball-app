@@ -16,6 +16,7 @@ import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
 import { isGuestUser } from '@utils/authRoles';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { useTranslation } from 'react-i18next';
 
 const AddCourt = ({
   handleClose,
@@ -30,7 +31,7 @@ const AddCourt = ({
   const [selectedCourts, setSelectedCourts] = useState([]);
 
   const { updateStatus } = useUserStatus();
-
+  const { t } = useTranslation();
   // creating a section list for fav courts and nearby courts
   const SelectCourtsList = useMemo(
     () => [
@@ -87,7 +88,7 @@ const AddCourt = ({
 
   const handleSave = () => {
     if (selectedCourts.length > 0) {
-      onSaveCourts(selectedCourts); 
+      onSaveCourts(selectedCourts);
       handleClose(); // Close the modal after saving
     }
   };
@@ -125,7 +126,7 @@ const AddCourt = ({
         <ScrollView style={styles.modalView}>
           <View style={styles.textView}>
             <Text
-              content={Labels.setStatus.Select_Courts}
+              content={'Labels.setStatus.Select_Courts'}
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontLarge4}
               style={styles.topHeadingText}
@@ -133,13 +134,13 @@ const AddCourt = ({
             <SearchBar
               searchText={searchText}
               handleSearch={handleSearch}
-              placeHolder={Placeholders.SEARCH_COURT}
+              placeHolder={'Placeholders.SEARCH_COURT'}
             />
             <Text
-              content={Labels.onboarding.Cant_Find_Court}
+              content={t('Labels.onboarding.Cant_Find_Court')}
               links={[
                 {
-                  text: Labels.onboarding.Add_Court,
+                  text: t('Labels.onboarding.Add_Court'),
                   onPress: addCourtPress,
                   style: { color: Color.arcticLime },
                 },
@@ -157,14 +158,14 @@ const AddCourt = ({
                 scrollEnabled={false}
                 keyExtractor={(item, index) => item.name + index}
                 renderItem={({ item, section: { title } }) => (
-                  <ListItem 
-                    item={item} 
-                    screen={title} 
+                  <ListItem
+                    item={item}
+                    screen={title}
                     handleSelectCourt={handleSelectCourt}
                     selectedCourts={selectedCourts}
                   />
                 )}
-                renderSectionHeader={({ section }) => (                  
+                renderSectionHeader={({ section }) => (
                   <View style={styles.sectionTitleView}>
                     <Text
                       content={section?.title}
@@ -180,8 +181,8 @@ const AddCourt = ({
         </ScrollView>
         <View style={styles.bottomSpace}>
           <OnboardingFooter
-            backTitle={Buttons.CANCEL}
-            nextTitle={Buttons.SAVE}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={'Buttons.SAVE'}
             onBackPress={handleClose}
             onNextPress={handleSave}
             role={isSaveDisabled ? ButtonRole.default : ButtonRole.primary}

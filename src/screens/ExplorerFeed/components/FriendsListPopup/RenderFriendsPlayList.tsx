@@ -8,8 +8,10 @@ import SendButton from '@assets/images/sendButton';
 import globalStyles from '@styles/globalStyles';
 import { Color } from '@constants/common';
 import { Labels } from '@constants/labels';
+import { useTranslation } from 'react-i18next';
 
 const RenderFriendsPlayList = ({ item }) => {
+  const { t } = useTranslation();
   return (
     <View style={styles.mainView}>
       <Card>
@@ -26,7 +28,7 @@ const RenderFriendsPlayList = ({ item }) => {
             </View>
           </View>
           <Text
-            content={`${item?.name} ${Labels.exploreScreen.WantsToPlay} ${item?.gameType}`}
+            content={`${item?.name} ${t('Labels.exploreScreen.WantsToPlay')} ${item?.gameType}`}
             style={styles.nameStyle}
             links={[
               {

@@ -50,7 +50,7 @@ const ProfileSetLocation = () => {
       <View style={styles.container}>
         <View style={styles.topViewContainer}>
           <ProgressView step={Steps.Step6} totalSteps={Steps.Step8} />
-          <StepHeader heading={Labels.onboarding.Step_Six_Heading} />
+          <StepHeader heading={'Labels.onboarding.Step_Six_Heading'} />
         </View>
         {location && (
           <CustomMap
@@ -63,7 +63,7 @@ const ProfileSetLocation = () => {
         <BottomView>
           <View style={styles.bottomTexts}>
             <Text
-              content={Labels.onboarding.Step_Six_Set_Radius}
+              content={'Labels.onboarding.Step_Six_Set_Radius'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
             />

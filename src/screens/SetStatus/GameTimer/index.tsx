@@ -26,8 +26,7 @@ const GameTimer = () => {
     if (isRunning && !isPaused) {
       intervalId = setInterval(() => {
         setTime(Date.now() - startTimeRef.current);
-      }
-      , 1);
+      }, 1);
     }
     return () => clearInterval(intervalId);
   }, [isRunning, isPaused]);
@@ -56,16 +55,20 @@ const GameTimer = () => {
   };
 
   const timerToShow = () => {
-    return hours.toString().padStart(2, '0') +
-      ':' + minutes.toString().padStart(2, '0') +
-      ':' + seconds.toString().padStart(2, '0');
+    return (
+      hours.toString().padStart(2, '0') +
+      ':' +
+      minutes.toString().padStart(2, '0') +
+      ':' +
+      seconds.toString().padStart(2, '0')
+    );
   };
 
   return (
     <View style={styles.container}>
       <View style={styles.btnView}>
         <Text
-          content={Labels.setStatus.Game_Timer}
+          content={'Labels.setStatus.Game_Timer'}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
         />
@@ -77,29 +80,29 @@ const GameTimer = () => {
         />
       </View>
       <View style={styles.BtnView}>
-        {!isRunning ?
-          null
-          :
-          <TouchableOpacity onPress={() => isPaused ? resume() : pause()} style={styles.playBtn}>
+        {!isRunning ? null : (
+          <TouchableOpacity
+            onPress={() => (isPaused ? resume() : pause())}
+            style={styles.playBtn}>
             {isPaused ? <PlayIcon /> : <PauseIcon />}
           </TouchableOpacity>
-        }
+        )}
         <View style={styles.btnView}>
           <Button
-            onPress={() => isRunning ? setShowEndGamePopup(true) : start()}
+            onPress={() => (isRunning ? setShowEndGamePopup(true) : start())}
             title={!isRunning ? Buttons.START : Buttons.End_Game}
             role={ButtonRole.primary}
           />
         </View>
       </View>
-      {showEndGamePopup ?
-        <EndGamePopup endGame={stop}
+      {showEndGamePopup ? (
+        <EndGamePopup
+          endGame={stop}
           handleClose={() => setShowEndGamePopup(false)}
         />
-        : null}
+      ) : null}
     </View>
   );
 };
 
 export default GameTimer;
-

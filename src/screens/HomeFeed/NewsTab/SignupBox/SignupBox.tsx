@@ -21,7 +21,7 @@ const SignupBox = () => {
   return (
     <View style={styles.signupBoxView}>
       <Text
-        content={Labels.homeFeed.Want_to_view_games}
+        content={'Labels.homeFeed.Want_to_view_games'}
         fontFamily={Fonts.workSansRegular}
         fontSize={FontSizes.fontMedium3}
         style={styles.textStyle}
@@ -30,7 +30,7 @@ const SignupBox = () => {
         onPress={handleNavigateSignup}
         color={Color.chineseBlack}
         height={Spacing.medium1}
-        title={Labels.common.Sign_Up}
+        title={'Labels.common.Sign_Up'}
         role={ButtonRole.primary}
       />
     </View>

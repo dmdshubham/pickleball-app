@@ -6,7 +6,6 @@ import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { GamePermissionPopupProps } from './types';
 import Text from '@components/Text';
-import { Labels } from '@constants/labels';
 import { GameRepeateOptions, InviteOtherOption, MsgAdminOption } from '@constants/common';
 import SelectorWithRadio from '@components/SelectorWithRadio';
 import ToggleSwitch from '@components/ToggleSwitch';
@@ -38,7 +37,7 @@ const GamePermissionPopup = ({ handleClose } : GamePermissionPopupProps) => {
         <View style={styles.modalView} >
           <View style={styles.permissionHeader}>
             <Text
-              content={Labels.gameScreen.GamePermission}
+              content={'Labels.gameScreen.GamePermission'}
               style={globalStyles.topTabText}
             />
             <TouchableOpacity onPress={handleClose}>
@@ -47,7 +46,7 @@ const GamePermissionPopup = ({ handleClose } : GamePermissionPopupProps) => {
           </View>
           <View style={styles.permissionBody}>
             <Text
-              content={Labels.gameScreen.allowPlayerTo}
+              content={'Labels.gameScreen.allowPlayerTo'}
               style={globalStyles.subHeading}
             />
             <View style={styles.optionView}>
@@ -63,7 +62,7 @@ const GamePermissionPopup = ({ handleClose } : GamePermissionPopupProps) => {
             </View>
             <View style={styles.toggleContainer}>
               <Text 
-                content={Labels.gameScreen.gameRepeate} 
+                content={'Labels.gameScreen.gameRepeate'} 
                 style={globalStyles.subHeading}
               />
               <ToggleSwitch onChangeToggle={onChangeToggle} />
