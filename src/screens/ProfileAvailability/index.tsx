@@ -75,10 +75,10 @@ const ProfileAvailability = ({
     };
     saveAvailability(params);
   };
-
-  const saveAvailableTime = (timeDuration: string) => {
+  const saveAvailableTime = (timeDuration: string, selectedDay: string) => {
     const timeFrom = `${timeDuration.split('-')[0].trim()}:00`;
     const timeTo = `${timeDuration.split('-')[1].trim()}:00`;
+
     if (timeFrom === timeTo) {
       alertBox({
         title: Labels.availability.Alert_Select_Valid_Time_Title,
@@ -86,10 +86,12 @@ const ProfileAvailability = ({
       });
     } else {
       let duplicate = false;
-      days.map(item => {
-        item.availableTimes.map(i => {
-          i.time_from;
-          if (i.time_from === timeFrom || i.time_to === timeTo) {
+
+      const selectedDayData = days.find(item => item.day === selectedDay);
+
+      if (selectedDayData) {
+        selectedDayData.availableTimes.map(i => {
+          if (i.time_from === timeFrom && i.time_to === timeTo) {
             duplicate = true;
             alertBox({
               title: Labels.availability.Alert_Select_Another_Time_Title,
@@ -97,7 +99,7 @@ const ProfileAvailability = ({
             });
           }
         });
-      });
+      }
 
       if (!duplicate) {
         saveAvailabileTime(timeDuration);
