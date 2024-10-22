@@ -51,7 +51,7 @@ const FriendsFeed = () => {
     switch (listData.length) {
       case 0:
         const no = t('Labels.exploreScreen.No');
-        const friendsPlaying = t('Labels.exploreScreen.No');
+        const friendsPlaying = t('Labels.exploreScreen.FriendsPlaying');
         return `${no} ${friendsPlaying}`;
               case 1:
         return `1 ${t('Labels.exploreScreen.FriendsPlaying')}`

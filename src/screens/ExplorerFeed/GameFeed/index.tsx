@@ -47,11 +47,11 @@ const GameFeed = () => {
   const getNearByContent = () => {
     switch (listData.length) {
       case 0:
-        return `No ${t('Labels.exploreScreen.Game')} ${t('Labels.exploreScreen.NearBy')}`
+        return `No ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`
       case 1:
         return `1 ${t('Labels.exploreScreen.Game')} ${t('Labels.exploreScreen.NearBy')}`
       default:
-        return `${listData.length} ${t('Labels.exploreScreen.Game')} ${t('Labels.exploreScreen.NearBy')}`
+        return `${listData.length} ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`
     }
   }
 
