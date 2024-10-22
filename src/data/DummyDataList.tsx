@@ -617,3 +617,46 @@ export const PaddleNewsCardDetails: PaddleNewsCardProps = {
     imageUrl: DummyUserImage,
   },
 };
+
+export const GameDirectoryData = {
+  players_types: [
+    {
+      id: 1,
+      player_type: 'Mens',
+    },
+    {
+      id: 2,
+      player_type: 'Womens',
+    },
+    {
+      id: 3,
+      player_type: 'Mixed',
+    },
+    {
+      id: 4,
+      player_type: 'Co-ed',
+    },
+  ],
+  game_formats: [
+    {
+      id: 1,
+      game_format: 'Singles',
+    },
+    {
+      id: 2,
+      game_format: 'Skinny Singles',
+    },
+    {
+      id: 3,
+      game_format: 'Doubles',
+    },
+    {
+      id: 4,
+      game_format: 'Practice',
+    },
+    {
+      id: 5,
+      game_format: 'Drills',
+    },
+  ],
+};

@@ -67,6 +67,8 @@ export const Affirmatives = Object.freeze({
 export enum Status {
   OK = 'ok',
   SUCCESS = 'success',
+  FULLFILLED = 'fulfilled',
+  REJECTED = 'rejected'
 }
 
 export enum GameInfoType {
@@ -142,8 +144,10 @@ export enum SendBirdIconType {
 }
 
 export enum NewGroup {
-  GROUP_TYPE = 'GroupType',
-  GROUP_FORMAT = 'GroupFormat',
+  GROUP_TYPE = "GroupType",
+  GROUP_FORMAT = "GroupForma",
+  CUSTOM = 'custom',
+  PUBLIC = 'Public'
 }
 export enum SuperwallTypes {
   CAMPAIGN_TRIGGER = 'campaign_trigger',

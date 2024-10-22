@@ -75,7 +75,7 @@ const GroupInviteSuccess = () => {
 
         <View style={styles.btnLogin}>
           <Button
-            onPress={handleNewGroup}
+            onPress={() => {}}
             sideImageComponent={<PlusWhite />}
             width={Percentages.percent48}
             title={'Buttons.NEW_GROUP'}
@@ -84,7 +84,7 @@ const GroupInviteSuccess = () => {
           />
           <TextWrapper style={styles.spacing16} />
           <Button
-            onPress={handleNewGame}
+            onPress={() => {}}
             sideImageComponent={<PlusBlack />}
             width={Percentages.percent48}
             color={Color.chineseBlack}

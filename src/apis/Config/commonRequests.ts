@@ -17,7 +17,8 @@ const handleRequest = async (
 
     if (
       url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE ||
-      url === API_ENDPOINTS.UPLOAD_COURT_IMAGE
+      url === API_ENDPOINTS.UPLOAD_COURT_IMAGE || 
+      url === API_ENDPOINTS.UPLOAD_GROUP_IMAGE
     ) {
       response = await request(url, params, {
         headers: {

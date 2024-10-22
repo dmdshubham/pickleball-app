@@ -459,6 +459,7 @@ export enum SliceNames {
   getPaddle = 'getPaddle',
   tournament = 'tournament',
   recentCourts = 'recentCourts',
+  createNewGroup = 'createNewGroup'
 }
 
 export enum GameType {

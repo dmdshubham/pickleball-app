@@ -18,10 +18,10 @@ import GroupGameInvite from './GroupGameInvite';
 import * as screens from '../../constants/screens';
 import { InvitedMembers } from '../../data/DummyDataList';
 import { useRoute } from '@react-navigation/native';
+import { GameInviteTypeProps } from './types';
 
-const GameInvite = ({}) => {
+const GameInvite = ({ isGroupCreate, onPressCancle }: GameInviteTypeProps) => {
   const route = useRoute();
-  const { isScreen } = route?.params;
   const [tabName, setTab] = useState(Labels.gameInvite.Friends);
   const [selectedGroups, setSelectedGroups] = useState([]);
   const tabItemPress = (itemName: any) => {
@@ -52,12 +52,15 @@ const GameInvite = ({}) => {
   };
 
   const onCancelPress = () => {
-    goBack();
+    if (!isGroupCreate) {
+      goBack();
+    } else {
+      onPressCancle && onPressCancle()
+    }
   };
 
   const inviteFriendsOrGroup = () => {
-    // game invite API hit
-    if (isScreen == screens.CREATE_NEW_GROUP) {
+    if (isGroupCreate) {
       navigate(screens.GROUP_INVITE_SUCCESS, {
         inviteType: tabName,
         inviteMemberList: InvitedMembers,

@@ -67,7 +67,7 @@ export interface CustomMapProps {
   marker?: object;
   favCourtIds?: Array<string>;
   isFullScreenMap: boolean;
-  style?:ViewStyle
+  style?: ViewStyle;
 }
 
 export interface DropDownListProps {
@@ -197,4 +197,15 @@ export interface ModalViewProps extends ModalProps {
   visible?: ModalProps['visible'];
   children?: ReactNode;
   fromSignup: boolean;
+}
+
+export interface GameDirectoryTypeProps {
+  players_types: {
+    id: number;
+    player_type: string;
+  }[];
+  game_formats: {
+    id: number;
+    game_format: string;
+  }[];
 }
