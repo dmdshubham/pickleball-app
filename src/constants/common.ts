@@ -268,6 +268,7 @@ export enum Alignment {
   space_around = 'space-around',
   flex_start = 'flex-start',
   space_evenly = 'space-evenly',
+  baseline="baseline"
 }
 
 export enum Orientation {

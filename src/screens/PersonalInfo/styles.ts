@@ -61,8 +61,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.greyDark,
     padding: Spacing.medium4,
     borderRadius: Spacing.medium4,
-    width: Dimension.xxxxLarge2,
-    alignItems: Alignment.center,
+    alignItems:Alignment.baseline ,
+    alignSelf:Alignment.flex_start,
   },
   profileView: {
     alignSelf: Alignment.center,
