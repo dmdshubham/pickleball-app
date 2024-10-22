@@ -27,11 +27,11 @@ const AvailabilitySet = () => {
       <View style={styles.modalUpperView}>
         <View style={styles.modalView}>
           <Text
-            content={Labels.setStatus.Your_Availability_Header}
+            content={'Labels.setStatus.Your_Availability_Header'}
             style={globalStyles.primaryText}
           />
 
-          <Text content={Labels.setStatus.Courts} style={styles.courtTxt} />
+          <Text content={'Labels.setStatus.Courts'} style={styles.courtTxt} />
           <FlatList
             data={selectedCourts}
             style={globalStyles.marginTop8}
@@ -39,7 +39,10 @@ const AvailabilitySet = () => {
             keyExtractor={item => item.court_id}
           />
 
-          <Text content={Labels.setStatus.Days_Times} style={styles.courtTxt} />
+          <Text
+            content={'Labels.setStatus.Days_Times'}
+            style={styles.courtTxt}
+          />
           <FlatList
             data={selectedTimes}
             style={globalStyles.marginTop8}
@@ -50,7 +53,7 @@ const AvailabilitySet = () => {
 
         <Button
           onPress={() => navigation.navigate(HOME_FEED)}
-          title={Buttons.CONTINUE}
+          title={'Buttons.CONTINUE'}
           role={ButtonRole.primary}
         />
       </View>

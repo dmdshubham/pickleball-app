@@ -8,6 +8,7 @@ import { AddBirthdayProps } from './types';
 import CheckYello from '@assets/images/checkYellow';
 import globalStyles from '@styles/globalStyles';
 import { Color } from '@constants/common';
+import { useTranslation } from 'react-i18next';
 
 const AddBirthday = ({
   age,
@@ -22,7 +23,7 @@ const AddBirthday = ({
   const handleAgeChange = (calculatedAge: React.SetStateAction<null>) => {
     setAge(calculatedAge);
   };
-
+  const { t } = useTranslation();
   return (
     <View>
       <DatePicker
@@ -55,8 +56,8 @@ const AddBirthday = ({
             style={styles.ageNote}
             content={
               isChecked
-                ? `${Labels.onboarding.Age} ${age}`
-                : `${Labels.onboarding.Age} ${age - 5}-${age + 5}`
+                ? `${t('Labels.onboarding.Age')} ${age}`
+                : `${t('Labels.onboarding.Age')} ${age - 5}-${age + 5}`
             }
           />
         </View>

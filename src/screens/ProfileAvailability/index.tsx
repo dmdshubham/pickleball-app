@@ -135,18 +135,18 @@ const ProfileAvailability = ({
           <StepHeader
             heading={
               fromAddAvailability
-                ? Labels.setStatus.Select_Days_Times
-                : Labels.availability.Availability_Header
+                ? 'Labels.setStatus.Select_Days_Times'
+                : 'Labels.availability.Availability_Header'
             }
             subHeading={
               !availableData
-                ? Labels.availability.Availability_Description
-                : Labels.availability.Availability_Select_Description
+                ? 'Labels.availability.Availability_Description'
+                : 'Labels.availability.Availability_Select_Description'
             }
           />
           {!fromAddAvailability ? (
             <Text
-              content={Labels.availability.Time_Zone}
+              content={'Labels.availability.Time_Zone'}
               style={[globalStyles.header2, styles.marginTop24]}
             />
           ) : null}
@@ -172,8 +172,10 @@ const ProfileAvailability = ({
                   ? handleClose()
                   : navigation.navigate(FINAL_SUCCESS);
               }}
-              backTitle={fromAddAvailability ? Buttons.CANCEL : Buttons.BACK}
-              nextTitle={fromAddAvailability ? Buttons.SAVE : Buttons.NEXT}
+              backTitle={
+                fromAddAvailability ? 'Buttons.CANCEL' : 'Buttons.BACK'
+              }
+              nextTitle={fromAddAvailability ? 'Buttons.SAVE' : 'Buttons.NEXT'}
             />
           )}
         </View>

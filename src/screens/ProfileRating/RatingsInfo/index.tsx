@@ -20,7 +20,7 @@ const RatingsInfo = () => {
           styles.marginBottom8,
         ]}>
         <Text
-          content={Labels.ratings.What_Rating_Am_I}
+          content={'Labels.ratings.What_Rating_Am_I'}
           style={globalStyles.header2}
         />
         <TouchableOpacity
@@ -28,9 +28,7 @@ const RatingsInfo = () => {
           {isRatingInfoVisible ? <ArrowUp /> : <ArrowDown />}
         </TouchableOpacity>
       </View>
-      {isRatingInfoVisible && (
-        <SkillRatingsList />
-      )}
+      {isRatingInfoVisible && <SkillRatingsList />}
     </>
   );
 };

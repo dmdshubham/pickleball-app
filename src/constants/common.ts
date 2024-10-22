@@ -193,7 +193,7 @@ export enum Dimension {
   dimension129 = 129,
   dimension295 = 295,
   dimension350 = 350,
-  dimension680 = 350
+  dimension680 = 350,
 }
 
 export enum IconSize {
@@ -255,7 +255,7 @@ export enum DateFormat {
   MMMM = 'MMMM',
   MMM_D = 'MMM D',
   MMMM_YYYY = 'MMMM YYYY',
-  YYYY = 'YYYY'
+  YYYY = 'YYYY',
 }
 
 export enum Alignment {
@@ -346,7 +346,7 @@ export enum Steps {
   Step6 = 6,
   Step7 = 7,
   Step8 = 8,
-  Step9 = 9
+  Step9 = 9,
 }
 
 export enum Durations {
@@ -383,6 +383,7 @@ export enum Keys {
   LOCATION_PERMISSION = 'locationPermission',
   TOKEN = 'token',
   EMAIL = 'email',
+  LANGUAGE = 'language',
 }
 
 export enum Length {
@@ -417,7 +418,7 @@ export enum StepsUI {
   personalInfo = 'personalInfo',
   uploadProfile = 'uploadProfile',
   birthday = 'birthday',
-  enterCode = 'enterCode'
+  enterCode = 'enterCode',
 }
 export const YourHandle = 'yourhandle'; // Temporary handle
 
@@ -454,6 +455,7 @@ export enum SliceNames {
   bottomTab = 'bottomTab',
   courtImage = 'courtImage',
   userStatus = 'userStatus',
+  getPaddle = 'getPaddle',
   tournament = 'tournament',
   recentCourts = 'recentCourts',
 }
@@ -577,3 +579,5 @@ export enum LoaderSize {
 }
 
 export const PaddleSize = 148;
+
+export const BlankPaddle = { isLocked: true };

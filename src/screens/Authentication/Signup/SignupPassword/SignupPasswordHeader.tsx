@@ -10,12 +10,12 @@ const SignupPasswordHeader = () => {
     <View>
       <Text
         style={[globalStyles.primaryText]}
-        content={Labels.authentication.Secure_Account}
+        content={'Labels.authentication.Secure_Account'}
       />
       <View style={styles.headerStyle}>
         <Text
           style={globalStyles.secondaryText}
-          content={Labels.authentication.Password_Note}
+          content={'Labels.authentication.Password_Note'}
         />
       </View>
     </View>

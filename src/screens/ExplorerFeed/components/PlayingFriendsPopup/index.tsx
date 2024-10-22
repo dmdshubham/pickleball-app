@@ -9,16 +9,26 @@ import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import { Labels } from '@constants/labels';
 import RenderFriendsPlayingList from './RenderFriendsPlayingList';
 import { FirendsWantToPlayList } from '@screens/ExplorerFeed/FriendsFeed/filterFriendsData';
+import { useTranslation } from 'react-i18next';
 
-const PlayingFriendListPopup = ({ handleClose, headerTitle, headerSubTitle }: FriendsListPopupProps) => {
+const PlayingFriendListPopup = ({
+  handleClose,
+  headerTitle,
+  headerSubTitle,
+}: FriendsListPopupProps) => {
+  const { t } = useTranslation();
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
         <View style={styles.modalView}>
           <ProfileCircleHeader
             ProfileImages={ProfileImages}
-            title={headerTitle ? headerTitle : Labels.exploreScreen.People}
-            subTitle={headerSubTitle? headerSubTitle : Labels.exploreScreen.WantToPlay}
+            title={headerTitle ? headerTitle : t('Labels.exploreScreen.People')}
+            subTitle={
+              headerSubTitle
+                ? headerSubTitle
+                : 'Labels.exploreScreen.WantToPlay'
+            }
             isPopupHeader={true}
             onClosePress={handleClose}
           />

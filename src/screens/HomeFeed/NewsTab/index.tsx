@@ -33,7 +33,7 @@ const NewsTab = () => {
 
   const onRefresh = async() => {
     setIsRefreshing(true)
-    await fetchHomeFeedNews();
+    fetchHomeFeedNews();
     setTimeout(() => {
       setIsRefreshing(false)
     }, 1000);

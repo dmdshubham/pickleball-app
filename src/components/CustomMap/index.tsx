@@ -10,14 +10,24 @@ import {
 } from '../../assets/images';
 import { MapType, Themes } from '@enums/ENUM';
 import { Court, CustomMapProps } from '../../types/common';
-import { BorderWidth, Color, Fonts, FontSizes, Percentages } from '@constants/common';
+import {
+  BorderWidth,
+  Color,
+  Fonts,
+  FontSizes,
+  Percentages,
+} from '@constants/common';
 import { styles } from './styles';
 import { View } from 'react-native';
 import Text from '@components/Text';
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import { calculateDistance, getCourtAvailabilityMessage } from '@utils/commonUtils';
+import {
+  calculateDistance,
+  getCourtAvailabilityMessage,
+} from '@utils/commonUtils';
 import { Labels } from '@constants/labels';
 import { useSelector } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 const milesToLatitudeDelta = (miles: number) => 10 / (miles + 1);
@@ -33,6 +43,7 @@ const CustomMap = ({
   style,
   ...rest
 }: CustomMapProps) => {
+  const { t } = useTranslation();
   const [region, setRegion] = useState({
     latitude: location?.latitude,
     longitude: location?.longitude,
@@ -46,7 +57,10 @@ const CustomMap = ({
   const radiusInMeters = milesToMeters(radius);
 
   const { userData } = useSelector(state => state?.reducer?.getUserDetails);
-  const userLocation = { latitude: location?.latitude, longitude: location?.longitude };
+  const userLocation = {
+    latitude: location?.latitude,
+    longitude: location?.longitude,
+  };
 
   useEffect(() => {
     const newDelta = milesToLatitudeDelta(radius);
@@ -71,9 +85,12 @@ const CustomMap = ({
   };
 
   const checkIfFav = (court): boolean => {
-    return favCourtIds?.locations ? favCourtIds?.locations?.some(
-      (location: { location_id: number }) => location.location_id === court?.location_id
-    ) : favCourtIds?.includes(court?.location_id);
+    return favCourtIds?.locations
+      ? favCourtIds?.locations?.some(
+          (location: { location_id: number }) =>
+            location.location_id === court?.location_id,
+        )
+      : favCourtIds?.includes(court?.location_id);
   };
 
   return (
@@ -95,7 +112,10 @@ const CustomMap = ({
             latitude: location?.latitude,
             longitude: location?.longitude,
           }}>
-          <UserCurrectLocation userProfilePicUri={userData?.profile_image} coordinate={userLocation} />
+          <UserCurrectLocation
+            userProfilePicUri={userData?.profile_image}
+            coordinate={userLocation}
+          />
         </Marker>
         {marker && (
           <Marker
@@ -127,7 +147,11 @@ const CustomMap = ({
                 longitude: court?.longitude,
               }}
               onPress={() => handleMarkerPress(court)}>
-              {checkIfFav(court) ? <FavouriteCourtMarker /> : <PickleballCourt />}
+              {checkIfFav(court) ? (
+                <FavouriteCourtMarker />
+              ) : (
+                <PickleballCourt />
+              )}
             </Marker>
           ))}
       </MapView>
@@ -155,7 +179,7 @@ const CustomMap = ({
                 content={`${getCourtAvailabilityMessage(selectedCourt)} • ${distance} km`}
                 links={[
                   {
-                    text: Labels.common.Open,
+                    text: t('Labels.common.Open'),
                     onPress: () => {},
                     style: {
                       color: getCourtAvailabilityMessage(selectedCourt)

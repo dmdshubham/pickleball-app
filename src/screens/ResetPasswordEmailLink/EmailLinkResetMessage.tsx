@@ -6,7 +6,7 @@ const EmailLinkResetMessage = () => {
   return (
     <Text
       style={globalStyles.subHeading}
-      content={Labels.resetPassword.Email_Link_Reset_Message}
+      content={'Labels.resetPassword.Email_Link_Reset_Message'}
     />
   );
 };

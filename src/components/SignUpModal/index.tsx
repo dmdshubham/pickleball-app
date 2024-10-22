@@ -16,22 +16,22 @@ import { useDispatch } from 'react-redux';
 const SignUpModal = ({ handleClose, handleSignUp }: SignUpModalListProps) => {
   const dispatch = useDispatch();
   const onPressSignup = () => {
-    handleClose()
+    handleClose();
     replace(LOGIN_WELCOME);
     dispatch(unAuthUser());
-  }
+  };
   return (
     <ModalView fromSignup={true}>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.textView}>
             <Text
-              content={Labels.homeFeed.Sign_Up_To_Access}
+              content={'Labels.homeFeed.Sign_Up_To_Access'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontLarge6}
             />
             <Text
-              content={Labels.homeFeed.Sign_Up_To_Get_Access_To}
+              content={'Labels.homeFeed.Sign_Up_To_Get_Access_To'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.subHead}
@@ -46,8 +46,8 @@ const SignUpModal = ({ handleClose, handleSignUp }: SignUpModalListProps) => {
             />
           </View>
           <OnboardingFooter
-            backTitle={Buttons.BACK}
-            nextTitle={Buttons.SIGN_UP}
+            backTitle={'Buttons.BACK'}
+            nextTitle={'Buttons.SIGN_UP'}
             onBackPress={handleClose}
             onNextPress={handleSignUp ? handleSignUp : onPressSignup}
           />

@@ -18,9 +18,11 @@ const DuprRatingCard = () => {
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
       style={styles.gradient}>
-      <View
-        style={styles.mainConteiner}>
-        <Text content={`${Labels.common.Id}: ${duprData.duprId}`} style={styles.idText} />
+      <View style={styles.mainConteiner}>
+        <Text
+          content={`${t('Labels.common.Id')}: ${duprData.duprId}`}
+          style={styles.idText}
+        />
         <View style={styles.duprLogo}>
           <DuprLogo />
         </View>
@@ -28,14 +30,20 @@ const DuprRatingCard = () => {
       <View style={styles.innerCard}>
         <View style={[styles.subCard, styles.subCardContent]}>
           <View style={styles.doublesContainer}>
-            <Text content={Labels.setStatus.Doubles} style={styles.typeText} />
+            <Text
+              content={'Labels.setStatus.Doubles'}
+              style={styles.typeText}
+            />
             <DoublesHuman />
           </View>
           <Text content={duprData?.stats?.doubles} style={styles.ratingText} />
         </View>
         <View style={[styles.subCard, styles.secondCardContent]}>
           <View style={styles.singlesContainer}>
-            <Text content={Labels.setStatus.Singles} style={styles.typeText} />
+            <Text
+              content={'Labels.setStatus.Singles'}
+              style={styles.typeText}
+            />
             <SinglesHuman />
           </View>
           <Text content={duprData?.stats?.singles} style={styles.ratingText} />

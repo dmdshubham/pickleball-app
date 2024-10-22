@@ -20,10 +20,10 @@ const Footer = ({ content }: FooterProps) => {
     navigate(LOGIN_IN);
   };
   const isLoginScreen = (text: string) => {
-    if (text?.includes(Labels.common.Log_In)) {
-      return Labels.common.Log_In;
-    } else if (text?.includes(Labels.common.Sign_Up)) {
-      return Labels.common.Sign_Up;
+    if (text?.includes('Labels.common.Log_In')) {
+      return 'Labels.common.Log_In';
+    } else if (text?.includes('Labels.common.Sign_Up')) {
+      return 'Labels.common.Sign_Up';
     } else {
       return null;
     }
@@ -33,15 +33,15 @@ const Footer = ({ content }: FooterProps) => {
   };
 
   const getActionLink = (text: string) => {
-    if (text?.includes(Labels.common.Log_In)) {
+    if (text?.includes('Labels.common.Log_In')) {
       return {
-        text: Labels.common.Log_In,
+        text: 'Labels.common.Log_In',
         onPress: openLoginScreen,
         style: { color: Color.arcticLime, ...baseTextStyle },
       };
     } else if (
-      text?.includes(Labels.common.Sign_Up) ||
-      text?.includes(Labels.common.Log_In)
+      text?.includes('Labels.common.Sign_Up') ||
+      text?.includes('Labels.common.Log_In')
     ) {
       return {
         text: isLoginScreen(text),

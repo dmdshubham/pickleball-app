@@ -46,7 +46,9 @@ const AddCourtSuccess = () => {
         ) : null}
       </View>
       <Text
-        content={type === CourtFeatures.SURFACEFEATURES ? item?.court_type : item?.name}
+        content={
+          type === CourtFeatures.SURFACEFEATURES ? item?.court_type : item?.name
+        }
         style={styles.itemText}
       />
     </View>
@@ -100,8 +102,8 @@ const AddCourtSuccess = () => {
               />
               <View style={styles.bottomSpace}>
                 <OnboardingFooter
-                  backTitle={Buttons.VIEW_COURT}
-                  nextTitle={Buttons.NEXT}
+                  backTitle={'Buttons.VIEW_COURT'}
+                  nextTitle={'Buttons.NEXT'}
                   onBackPress={() =>
                     navigate(VIEW_COURT, { courtDetails: courtDetails })
                   }

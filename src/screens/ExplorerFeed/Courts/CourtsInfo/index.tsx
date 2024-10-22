@@ -5,11 +5,7 @@ import {
   SafeAreaView,
   ScrollView,
 } from 'react-native';
-import {
-  ArrowDown,
-  ArrowUp,
-  FavouriteUnselected,
-} from '@assets/images';
+import { ArrowDown, ArrowUp, FavouriteUnselected } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
@@ -17,7 +13,11 @@ import { Buttons, Labels } from '@constants/labels';
 import { useState } from 'react';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { courtItems, CourtInfo } from '../../../../data/DummyDataList';
-import { calculateDistance, getCourtAvailabilityMessage, openMap } from '@utils/commonUtils';
+import {
+  calculateDistance,
+  getCourtAvailabilityMessage,
+  openMap,
+} from '@utils/commonUtils';
 import { Color, Fonts, FontSizes, MapRadius } from '@constants/common';
 import CustomMap from '@components/CustomMap';
 import { LocationDeltas } from '@enums/ENUM';
@@ -90,11 +90,11 @@ const CourtsInfo = () => {
           </View>
           <HorizontalRule />
           <Text
-            content={Labels.exploreCourtScreen.About_This_Court}
+            content={'Labels.exploreCourtScreen.About_This_Court'}
             style={styles.aboutCourt}
           />
           <Text
-            content={Labels.exploreCourtScreen.Business_Hrs}
+            content={'Labels.exploreCourtScreen.Business_Hrs'}
             style={styles.h3}
           />
           <View
@@ -107,7 +107,7 @@ const CourtsInfo = () => {
               content={`${getCourtAvailabilityMessage(CourtInfo)}`}
               links={[
                 {
-                  text: Labels.common.Open,
+                  text: 'Labels.common.Open',
                   onPress: () => {},
                   style: {
                     color: getCourtAvailabilityMessage(CourtInfo)
@@ -134,17 +134,20 @@ const CourtsInfo = () => {
             </>
           ) : null}
           <Text
-            content={Labels.exploreCourtScreen.Amenities}
+            content={'Labels.exploreCourtScreen.Amenities'}
             style={[styles.h3, styles.courtItemContainer]}
           />
           {CourtInfo.amenities.map((item, index) => (
             <CourtAmenities key={index} item={item} />
           ))}
-          <Text content={Labels.exploreCourtScreen.Contact} style={styles.h3} />
+          <Text
+            content={'Labels.exploreCourtScreen.Contact'}
+            style={styles.h3}
+          />
           <CourtContact courtInfo={CourtInfo} />
           <HorizontalRule />
           <Text
-            content={Labels.exploreCourtScreen.Getting_There}
+            content={'Labels.exploreCourtScreen.Getting_There'}
             style={styles.aboutCourt}
           />
           <View style={styles.map}>
@@ -159,10 +162,16 @@ const CourtsInfo = () => {
       </ScrollView>
       <View style={styles.bottomSpace}>
         <OnboardingFooter
-          backTitle={Buttons.BACK}
-          nextTitle={Buttons.DIRECTIONS}
+          backTitle={'Buttons.BACK'}
+          nextTitle={'Buttons.DIRECTIONS'}
           onBackPress={() => navigation.goBack()}
-          onNextPress={() => openMap(CourtInfo.latitude, CourtInfo.longitude, CourtInfo.full_address)}
+          onNextPress={() =>
+            openMap(
+              CourtInfo.latitude,
+              CourtInfo.longitude,
+              CourtInfo.full_address,
+            )
+          }
         />
       </View>
     </SafeAreaView>

@@ -36,11 +36,11 @@ const ChangeEmail = () => {
   return (
     <CommonSafeAreaView>
       <View>
-        <Header title={Labels.myAccount.emailAddress} goBack={goBack} />
+        <Header title={'Labels.myAccount.emailAddress'} goBack={goBack} />
         <ActivityIndicatorComponent visible={false} />
         <View style={globalStyles.imgBgContainer}>
           <Text
-            content={Labels.myAccount.currentEmail}
+            content={'Labels.myAccount.currentEmail'}
             style={[globalStyles.primaryText, globalStyles.marginBottom24]}
           />
           <View style={[styles.subContainer, globalStyles.marginBottom24]}>
@@ -54,40 +54,40 @@ const ChangeEmail = () => {
             <Input
               value={newEmail}
               onChangeText={value => handleSetNewEmail(value)}
-              placeholder={Placeholders.ENTER_NEW_EMAIL}
+              placeholder={'Placeholders.ENTER_NEW_EMAIL'}
               error={newEmailError}
               hasLink={true}
             />
             <Text
               style={globalStyles.secondaryText}
-              content={Labels.myAccount.egEmail}
+              content={'Labels.myAccount.egEmail'}
             />
             <View style={styles.dividerLine} />
             <Text
-              content={Labels.myAccount.university}
+              content={'Labels.myAccount.university'}
               style={globalStyles.primaryText}
             />
             <Text
-              content={Labels.myAccount.addStudentNote}
+              content={'Labels.myAccount.addStudentNote'}
               style={[globalStyles.secondaryText, globalStyles.marginBottom24]}
             />
             <Input
               value={universityEmail}
               onChangeText={value => handleSetUniversityEmail(value)}
-              placeholder={Placeholders.ENTER_UNIVERSITY_EMAIL}
+              placeholder={'Placeholders.ENTER_UNIVERSITY_EMAIL'}
               error={universityEmailError}
               hasLink={true}
             />
             <Text
               style={globalStyles.secondaryText}
-              content={Labels.myAccount.egEmail}
+              content={'Labels.myAccount.egEmail'}
             />
           </KeyboardAvoidView>
         </View>
       </View>
       <View style={styles.btnStyle}>
         <Button
-          title={Labels.myAccount.changeMyEmail}
+          title={'Labels.myAccount.changeMyEmail'}
           role={ButtonRole.primary}
           onPress={() => {}}
         />
