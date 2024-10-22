@@ -31,10 +31,11 @@ import { useDispatch, useSelector } from 'react-redux';
 import { guestUser } from '@redux/reducers/authRoles';
 import { clearSignupState } from '@redux/reducers/signupSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useTranslation } from 'react-i18next';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
-
+  const { t } = useTranslation();
   const { loading } = useSelector(state => state.reducer.emailVerification);
 
   const signUp = () => {
@@ -95,11 +96,11 @@ const LoginWelcome = () => {
         />
         <TextWrapper style={styles.footer}>
           <Text
-            content={'Labels.authentication.Welcome_Footer'}
+            content={t('Labels.authentication.Welcome_Footer')}
             style={styles.footerText}
             links={[
               {
-                text: 'Labels.common.Pickleball_Url',
+                text: t('Labels.common.Pickleball_Url'),
                 onPress: openPickleball,
                 style: styles.hightlightedText,
               },

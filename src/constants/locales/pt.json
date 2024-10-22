@@ -168,7 +168,15 @@
       "TOP": "topo",
       "Open_Email_Error": "Ocorreu um erro",
       "Location_Grated": "Acesso à localização concedido!",
-      "Location_Grated_Desc": "Agora você pode encontrar jogos, quadras e grupos perto de você."
+      "Location_Grated_Desc": "Agora você pode encontrar jogos, quadras e grupos perto de você.",
+      "phoneNumber": "Número de telefone",
+      "Send_Otp_Description": "Nós enviaremos uma mensagem de texto para verificar seu número de telefone",
+      "codeSentTo": "Código enviado para",
+      "codeArriveWithin": "O código deve chegar dentro de",
+      "didNotReceiveCode": "Não recebeu o código?",
+      "sendAgainCode": "Clique aqui para enviar novamente.",
+      "continue": "Continuar",
+      "back": "Voltar"
     },
     "ratings": {
       "Rating_Header": "Conectar \nPickleballGo ao \nDUPR",
@@ -533,7 +541,8 @@
     "EMPTY_STUDENT_EMAIL": "Por favor, insira o e-mail de estudante",
     "VALID_STUDENT_EMAIL": "Por favor, insira um e-mail de estudante válido",
     "PASSWORD_NOT_MATCH": "A nova senha e a senha de confirmação não coincidem",
-    "VALID_PASSWORD": "Sua senha deve ter pelo menos 8 caracteres"
+    "VALID_PASSWORD": "Sua senha deve ter pelo menos 8 caracteres",
+    "EMPTY_PHONE_NUMBER": "Por favor, insira o número de telefone"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Enviar mensagem",

@@ -168,7 +168,15 @@
       "TOP": "tuktok",
       "Open_Email_Error": "Nagkaroon ng error",
       "Location_Grated": "Pinahintulutan ang access sa lokasyon!",
-      "Location_Grated_Desc": "Maaari ka na ngayong makahanap ng mga laro, court, at grupo malapit sa iyo."
+      "Location_Grated_Desc": "Maaari ka na ngayong makahanap ng mga laro, court, at grupo malapit sa iyo.",
+      "phoneNumber": "Numero ng telepono",
+      "Send_Otp_Description": "Magpapadala kami sa iyo ng text upang mapatunayan ang iyong numero ng telepono",
+      "codeSentTo": "Naipadala ang code sa",
+      "codeArriveWithin": "Darating dapat ang code sa loob ng",
+      "didNotReceiveCode": "Hindi nakatanggap ng code?",
+      "sendAgainCode": "I-click dito para ipadala muli.",
+      "continue": "Magpatuloy",
+      "back": "Bumalik"
     },
     "ratings": {
       "Rating_Header": "I-konekta ang \nPickleballGo sa \nDUPR",
@@ -534,7 +542,8 @@
     "EMPTY_STUDENT_EMAIL": "Mangyaring ilagay ang email ng estudyante",
     "VALID_STUDENT_EMAIL": "Mangyaring ilagay ang isang wastong email ng estudyante",
     "PASSWORD_NOT_MATCH": "Ang bagong password at ang password ng kumpirmasyon ay hindi nagmamatch",
-    "VALID_PASSWORD": "Ang iyong password ay dapat magkaroon ng hindi bababa sa 8 character"
+    "VALID_PASSWORD": "Ang iyong password ay dapat magkaroon ng hindi bababa sa 8 character",
+    "EMPTY_PHONE_NUMBER": "Paki-enter ang numero ng telepono"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Ipadala ang mensahe",

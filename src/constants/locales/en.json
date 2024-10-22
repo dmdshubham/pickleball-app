@@ -172,7 +172,15 @@
       "TOP": "top",
       "Open_Email_Error": "An error occurred",
       "Location_Grated": "Location Access granted!",
-      "Location_Grated_Desc": "You can now find games, courts and groups near you."
+      "Location_Grated_Desc": "You can now find games, courts and groups near you.",
+      "phoneNumber": "Phone number",
+      "Send_Otp_Description": "We’ll send you a text to verify your phone number",
+      "codeSentTo": "Code sent to",
+      "codeArriveWithin": "The code should arrive within",
+      "didNotReceiveCode": "Didn’t receive a code?",
+      "sendAgainCode": "Click here to send again.",
+      "continue": "Continue",
+      "back": "Back"
     },
     "ratings": {
       "Rating_Header": "Connect \nPickleballGo to \nDUPR",
@@ -547,7 +555,8 @@
     "EMPTY_STUDENT_EMAIL": "Please enter student email",
     "VALID_STUDENT_EMAIL": "Please enter valid student email",
     "PASSWORD_NOT_MATCH": "New password and confirm password do not match",
-    "VALID_PASSWORD": "Your password must be at least 8 characters long"
+    "VALID_PASSWORD": "Your password must be at least 8 characters long",
+    "EMPTY_PHONE_NUMBER": "Please enter phone number"
   },
 
   "ActionBottons": {

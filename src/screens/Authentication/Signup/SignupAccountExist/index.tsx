@@ -19,6 +19,7 @@ import { baseTextStyle } from '../../../../components/Footer';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { Links } from '@constants/links';
 import { styles } from './styles';
+import { useTranslation } from 'react-i18next';
 
 const SignupAccountExist = () => {
   const navigation = useNavigation();
@@ -26,17 +27,17 @@ const SignupAccountExist = () => {
 
   const openPickleballDotCom = () => openPickleballWebsite();
   const { email } = route.params;
-
+  const { t } = useTranslation();
   return (
     <ImageBackground>
       <View style={globalStyles.imgBgContainer}>
         <Text
           style={globalStyles.primaryText}
-          content={'Labels.authentication.Account_Exist_I'}
+          content={t('Labels.authentication.Account_Exist_I')}
         />
         <TextWrapper>
           <Text
-            content={'Labels.authentication.Account_Exist_II'}
+            content={t('Labels.authentication.Account_Exist_II')}
             links={[
               {
                 text: Links.Pickleball_Url,
@@ -57,7 +58,7 @@ const SignupAccountExist = () => {
         <TextWrapper>
           <Text
             style={globalStyles.secondaryText}
-            content={'Labels.authentication.Email_Link_Note'}
+            content={t('Labels.authentication.Email_Link_Note')}
           />
         </TextWrapper>
         <TextWrapper>
@@ -69,12 +70,12 @@ const SignupAccountExist = () => {
         </TextWrapper>
         <TextWrapper style={styles.textWrapper}>
           <Text
-            content={'Labels.authentication.No_Email_Link'}
+            content={t('Labels.authentication.No_Email_Link')}
             fontSize={FontSizes.fontSmall2}
             fontFamily={Fonts.sfProRegular}
             links={[
               {
-                text: Labels.authentication.Resend,
+                text: t('Labels.authentication.Resend'),
                 onPress: openPickleballDotCom,
                 style: styles.linkStyles,
               },

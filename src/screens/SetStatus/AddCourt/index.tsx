@@ -16,6 +16,7 @@ import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
 import { isGuestUser } from '@utils/authRoles';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
+import { useTranslation } from 'react-i18next';
 
 const AddCourt = ({
   handleClose,
@@ -30,7 +31,7 @@ const AddCourt = ({
   const [selectedCourts, setSelectedCourts] = useState([]);
 
   const { updateStatus } = useUserStatus();
-
+  const { t } = useTranslation();
   // creating a section list for fav courts and nearby courts
   const SelectCourtsList = useMemo(
     () => [
@@ -136,10 +137,10 @@ const AddCourt = ({
               placeHolder={'Placeholders.SEARCH_COURT'}
             />
             <Text
-              content={'Labels.onboarding.Cant_Find_Court'}
+              content={t('Labels.onboarding.Cant_Find_Court')}
               links={[
                 {
-                  text: Labels.onboarding.Add_Court,
+                  text: t('Labels.onboarding.Add_Court'),
                   onPress: addCourtPress,
                   style: { color: Color.arcticLime },
                 },

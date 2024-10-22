@@ -168,7 +168,15 @@
       "TOP": "viršus",
       "Open_Email_Error": "Įvyko klaida",
       "Location_Grated": "Prieiga prie vietos suteikta!",
-      "Location_Grated_Desc": "Dabar galite rasti žaidimus, aikšteles ir grupes šalia jūsų."
+      "Location_Grated_Desc": "Dabar galite rasti žaidimus, aikšteles ir grupes šalia jūsų.",
+      "phoneNumber": "Telefono numeris",
+      "Send_Otp_Description": "Mes atsiųsime jums SMS, kad patvirtintume jūsų telefono numerį",
+      "codeSentTo": "Kodas išsiųstas į",
+      "codeArriveWithin": "Kodas turėtų atvykti per",
+      "didNotReceiveCode": "Negavote kodo?",
+      "sendAgainCode": "Spustelėkite čia, kad išsiųstumėte dar kartą.",
+      "continue": "Tęsti",
+      "back": "Atgal"
     },
     "ratings": {
       "Rating_Header": "Prijungti \nPickleballGo prie \nDUPR",
@@ -534,7 +542,8 @@
     "EMPTY_STUDENT_EMAIL": "Prašome įvesti studento el. paštą",
     "VALID_STUDENT_EMAIL": "Prašome įvesti galiojantį studento el. paštą",
     "PASSWORD_NOT_MATCH": "Naujas slaptažodis ir slaptažodžio patvirtinimas nesutampa",
-    "VALID_PASSWORD": "Jūsų slaptažodis turi būti bent 8 simbolių ilgio"
+    "VALID_PASSWORD": "Jūsų slaptažodis turi būti bent 8 simbolių ilgio",
+    "EMPTY_PHONE_NUMBER": "Įveskite telefono numerį"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Siųsti žinutę",

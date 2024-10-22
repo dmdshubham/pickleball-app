@@ -27,6 +27,7 @@ import {
   NEW_GAME_SUCCESS,
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useTranslation } from 'react-i18next';
 
 const NewGameCourt = () => {
   const [filteredData, setFilteredData] = useState([]);
@@ -34,7 +35,7 @@ const NewGameCourt = () => {
   const [searchText, setSearchText] = useState('');
 
   const dispatch = useDispatch();
-
+  const { t } = useTranslation();
   useEffect(() => {
     getFavCourt();
   }, []);
@@ -95,10 +96,10 @@ const NewGameCourt = () => {
           placeHolder={'Placeholders.SEARCH_COURT'}
         />
         <Text
-          content={'Labels.onboarding.Cant_Find_Court'}
+          content={t('Labels.onboarding.Cant_Find_Court')}
           links={[
             {
-              text: Labels.onboarding.Add_Court,
+              text: t('Labels.onboarding.Add_Court'),
               onPress: () => {
                 navigate(APP, {
                   screen: ADD_COURT_NAVIGATOR,

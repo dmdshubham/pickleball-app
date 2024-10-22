@@ -167,7 +167,15 @@
       "TOP": "top",
       "Open_Email_Error": "Der opstod en fejl",
       "Location_Grated": "Placeringstilgang givet!",
-      "Location_Grated_Desc": "Du kan nu finde spil, baner og grupper nær dig."
+      "Location_Grated_Desc": "Du kan nu finde spil, baner og grupper nær dig.",
+      "phoneNumber": "Telefonnummer",
+      "Send_Otp_Description": "Vi sender dig en sms for at bekræfte dit telefonnummer",
+      "codeSentTo": "Kode sendt til",
+      "codeArriveWithin": "Koden burde komme inden for",
+      "didNotReceiveCode": "Modtog du ikke en kode?",
+      "sendAgainCode": "Klik her for at sende igen.",
+      "continue": "Fortsæt",
+      "back": "Tilbage"
     },
     "ratings": {
       "Rating_Header": "Forbind \nPickleballGo til \nDUPR",
@@ -533,7 +541,8 @@
     "EMPTY_STUDENT_EMAIL": "Indtast venligst studenter-e-mail",
     "VALID_STUDENT_EMAIL": "Indtast venligst en gyldig studenter-e-mail",
     "PASSWORD_NOT_MATCH": "Den nye adgangskode og bekræftelsesadgangskoden stemmer ikke overens",
-    "VALID_PASSWORD": "Din adgangskode skal være mindst 8 tegn lang"
+    "VALID_PASSWORD": "Din adgangskode skal være mindst 8 tegn lang",
+    "EMPTY_PHONE_NUMBER": "Indtast venligst telefonnummer"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Send besked",
