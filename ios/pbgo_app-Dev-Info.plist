@@ -77,6 +77,10 @@
 		<string>$(PRODUCT_NAME) would like to save photos to your photo library</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>$(PRODUCT_NAME) would like to access your Photo Library</string>
+		<key>NSMotionUsageDescription</key>
+		<string>$(PRODUCT_NAME) would like to access your device motion</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+		<string>$(PRODUCT_NAME) would like to access your location</string>
 		<key>UIBackgroundModes</key>
 		<array>
 			<string>fetch</string>
@@ -118,15 +122,6 @@
 		</array>
 		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false />
-		<key>NSPhotoLibraryUsageDescription</key>
-		<string>$(PRODUCT_NAME) would like to access your Photo Library</string>
-		<key>NSCameraUsageDescription</key>
-		<string>$(PRODUCT_NAME) would like to use your camera</string>
-		<key>NSMicrophoneUsageDescription</key>
-		<string>$(PRODUCT_NAME) would like to use your microphone</string>
-		<key>NSPhotoLibraryAddUsageDescription</key>
-		<string>$(PRODUCT_NAME) would like to save photos to your photo library</string>
-		<key>LSApplicationQueriesSchemes</key>
     <string>AppIcon</string>
     <key>CFBundleIconName</key>
 		<array>
