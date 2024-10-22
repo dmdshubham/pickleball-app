@@ -28,6 +28,8 @@ import GroupChannelMembers from '@screens/Chats/GroupChannelMembers';
 import FileViewerScreen from '@screens/Chats/GroupChannel/FileViewerScreen';
 import CreateGroup from '@screens/CreateGroup';
 import GroupInviteSuccess from '@screens/GroupInviteSuccess';
+import ChatGroupGames from '@screens/Chats/ChatGroupGames';
+import ChatGroupCourts from '@screens/Chats/ChatGroupCourts';
 
 const AppStack = createStackNavigator();
 
@@ -115,6 +117,14 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.GROUP_INVITE_SUCCESS}
         component={GroupInviteSuccess}
+      />
+      <AppStack.Screen
+        name={screens.CHAT_GROUP_GAMES}
+        component={ChatGroupGames}
+      />
+      <AppStack.Screen
+        name={screens.CHAT_GROUP_COURTS}
+        component={ChatGroupCourts}
       />
     </AppStack.Navigator>
   );
