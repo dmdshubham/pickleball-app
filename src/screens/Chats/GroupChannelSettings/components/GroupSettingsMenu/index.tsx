@@ -51,7 +51,7 @@ const GroupSettingsMenu = ({
             <YellowBellIcon />
           </View>
           <Text
-            content={Labels.chatFeed.notifications}
+            content={'Labels.chatFeed.notifications'}
             style={styles.menuTextStyle}
           />
         </View>

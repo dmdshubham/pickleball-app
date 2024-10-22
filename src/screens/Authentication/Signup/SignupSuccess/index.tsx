@@ -18,12 +18,12 @@ const SignupSuccess = () => {
       <View style={globalStyles.imgBgContainer}>
         <Text
           style={globalStyles.primaryText}
-          content={Labels.authentication.Welcome}
+          content={'Labels.authentication.Welcome'}
         />
         <ActivityIndicatorComponent visible={loading} />
         <TextWrapper>
           <Text
-            content={Labels.authentication.Account_Created}
+            content={'Labels.authentication.Account_Created'}
             links={[
               {
                 text: Labels.common.Pickleball_Url,
@@ -35,7 +35,7 @@ const SignupSuccess = () => {
         </TextWrapper>
         <Text
           style={[globalStyles.secondaryText, globalStyles.marginBottom8]}
-          content={Labels.authentication.Go_To_Login_Message}
+          content={'Labels.authentication.Go_To_Login_Message'}
         />
         <TextWrapper style={globalStyles.footer} />
       </View>

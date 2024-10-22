@@ -22,7 +22,7 @@ const LoginFooterLink = ({
       <TextWrapper style={styles.spaceStyle} />
       <TextWrapper style={styles.footer}>
         <Text
-          content={Labels.authentication.Reset_Password_Note}
+          content={'Labels.authentication.Reset_Password_Note'}
           style={globalStyles.secondaryText}
           links={[
             {

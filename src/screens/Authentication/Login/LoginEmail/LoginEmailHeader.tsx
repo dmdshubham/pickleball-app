@@ -13,10 +13,10 @@ interface LoginEmailHeaderProps {
 const LoginEmailHeader = ({ openPickleball }: LoginEmailHeaderProps) => {
   return (
     <View>
-      <Text style={globalStyles.primaryText} content={Labels.common.Log_In} />
+      <Text style={globalStyles.primaryText} content={'Labels.common.Log_In'} />
       <TextWrapper>
         <Text
-          content={Labels.authentication.Log_In_Note}
+          content={'Labels.authentication.Log_In_Note'}
           links={[
             {
               text: Labels.common.Pickleball_Url,

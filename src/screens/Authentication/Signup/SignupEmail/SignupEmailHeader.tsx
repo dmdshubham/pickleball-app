@@ -16,11 +16,11 @@ const SignupEmailHeader = ({ openPickleball }: SignupEmailHeaderProps) => {
     <View>
       <Text
         style={globalStyles.primaryText}
-        content={Labels.authentication.Get_Started}
+        content={'Labels.authentication.Get_Started'}
       />
       <TextWrapper>
         <Text
-          content={Labels.authentication.Signup_Email_Note}
+          content={'Labels.authentication.Signup_Email_Note'}
           links={[
             {
               text: pickleballUrl,

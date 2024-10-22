@@ -32,11 +32,11 @@ const SignupAccountExist = () => {
       <View style={globalStyles.imgBgContainer}>
         <Text
           style={globalStyles.primaryText}
-          content={Labels.authentication.Account_Exist_I}
+          content={'Labels.authentication.Account_Exist_I'}
         />
         <TextWrapper>
           <Text
-            content={Labels.authentication.Account_Exist_II}
+            content={'Labels.authentication.Account_Exist_II'}
             links={[
               {
                 text: Links.Pickleball_Url,
@@ -57,19 +57,19 @@ const SignupAccountExist = () => {
         <TextWrapper>
           <Text
             style={globalStyles.secondaryText}
-            content={Labels.authentication.Email_Link_Note}
+            content={'Labels.authentication.Email_Link_Note'}
           />
         </TextWrapper>
         <TextWrapper>
           <Button
             onPress={() => navigation.navigate(SIGNUP_EMAIL)}
-            title={Buttons.SIGNUP_NEW_AC}
+            title={'Buttons.SIGNUP_NEW_AC'}
             role={ButtonRole.primary}
           />
         </TextWrapper>
         <TextWrapper style={styles.textWrapper}>
           <Text
-            content={Labels.authentication.No_Email_Link}
+            content={'Labels.authentication.No_Email_Link'}
             fontSize={FontSizes.fontSmall2}
             fontFamily={Fonts.sfProRegular}
             links={[

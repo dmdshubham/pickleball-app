@@ -12,16 +12,16 @@ export const useHandleResetPassword = () => {
   }: HandleResetPasswordProps) => {
     switch (true) {
       case newPassword === '':
-        setNewPasswordError(InputFieldError.EMPTY_PASSWORD);
+        setNewPasswordError('InputFieldError.EMPTY_PASSWORD');
         break;
       case confirmPassword === '':
-        setConfirmPasswordError(InputFieldError.EMPTY_CONFIRM_PASSWORD);
+        setConfirmPasswordError('InputFieldError.EMPTY_CONFIRM_PASSWORD');
         break;
       case newPassword !== confirmPassword:
-        setConfirmPasswordError(InputFieldError.PASSWORD_NOT_MATCH);
+        setConfirmPasswordError('InputFieldError.PASSWORD_NOT_MATCH');
         break;
       case newPassword.length < 8:
-        setNewPasswordError(InputFieldError.VALID_PASSWORD);
+        setNewPasswordError('InputFieldError.VALID_PASSWORD');
         break;
       default:
         navigate(RESET_PASSWORD_SUCCESS, { fromResetPassword: true });

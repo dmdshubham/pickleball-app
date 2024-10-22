@@ -4,6 +4,7 @@ import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
+import { Text as RNText } from 'react-native';
 import { ButtonRole, Color } from '../../../../constants/common';
 import { BOTTOM_TAB, PERSONAL_INFO } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
@@ -19,6 +20,7 @@ import { resetState } from '@redux/reducers/emailVerificationSlice';
 import { useDispatch } from 'react-redux';
 import LocationModal from '@components/LocationModal';
 import { styles } from './styles';
+import { useTranslation } from 'react-i18next';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const LoginSuccess = () => {
@@ -36,6 +38,7 @@ const LoginSuccess = () => {
       navigateToStep1();
     }
   };
+  const { t } = useTranslation();
 
   const openPickleball = () => openPickleballWebsite();
   const doThisLater = () => {
@@ -66,14 +69,13 @@ const LoginSuccess = () => {
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <Text
-          style={globalStyles.primaryText}
-          content={`${Labels.authentication.Welcome_User} ${userData?.first_name}!`}
-        />
+        <RNText style={globalStyles.primaryText}>
+          {t('Labels.authentication.Welcome_User') + ' !'}
+        </RNText>
         <TextWrapper style={styles.contentSpace} />
         <Text
           style={globalStyles.subHeading}
-          content={Labels.authentication.Login_Success_Note}
+          content={'Labels.authentication.Login_Success_Note'}
           links={[
             {
               text: Labels.common.Pickleball_Url,
@@ -86,13 +88,13 @@ const LoginSuccess = () => {
         <Button
           onPress={() => setMyProfile()}
           color={Color.chineseBlack}
-          title={Buttons.SET_UP_PROFILE}
+          title={'Buttons.SET_UP_PROFILE'}
           role={ButtonRole.primary}
         />
         <TextWrapper style={styles.spaceStyle} />
         <TextWrapper style={styles.footer}>
           <Text
-            content={Labels.common.Do_Later}
+            content={'Labels.common.Do_Later'}
             style={styles.doThisLater}
             links={[
               {

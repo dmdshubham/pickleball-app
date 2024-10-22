@@ -12,37 +12,42 @@ import { useGetTournaments } from '@redux/hooks/useGetTournaments';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 
 const NearbyTab = () => {
-  const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] = useState(false);
-  const isGuestLogin = isGuestUser()
-  const { getTournaments } = useGetTournaments()
-  const radiusToSearchTournament = 100 // TODO : Distance radius will be selcted by user in player profile (API change required)
+  const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
+    useState(false);
+  const isGuestLogin = isGuestUser();
+  const { getTournaments } = useGetTournaments();
+  const radiusToSearchTournament = 100; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const [location, setLocation] = useState();
   useFetchLocation({ setLocation });
-  useEffect(()=>{
-    if(location){
-      getTournaments(location.latitude, location.longitude, radiusToSearchTournament);
+  useEffect(() => {
+    if (location) {
+      getTournaments(
+        location.latitude,
+        location.longitude,
+        radiusToSearchTournament,
+      );
     }
-  },[location])
+  }, [location]);
 
   return (
     <ScrollView style={styles.container}>
-      {!isGuestLogin ?
+      {!isGuestLogin ? (
         <View style={styles.friendsPlaying}>
           <ProfileCircleHeader
             ProfileImages={ProfileImages}
             title={Labels.homeFeed.Friends}
-            subTitle={Labels.homeFeed.Playing}
+            subTitle={'Labels.homeFeed.Playing'}
             onPressHeader={() => setIsVisibleFriendsPlayingList(true)}
           />
-        </View> : null
-      }
+        </View>
+      ) : null}
       <NearbyGridView />
       <NearbyHorizontalList />
       {isVisibleFriendsPlayingList ? (
         <PlayingFriendListPopup
           handleClose={() => setIsVisibleFriendsPlayingList(false)}
           headerTitle={Labels.homeFeed.Friends}
-          headerSubTitle={Labels.homeFeed.PlayingPickleball}
+          headerSubTitle={'Labels.homeFeed.PlayingPickleball'}
         />
       ) : null}
       <View style={styles.bottomContainer} />

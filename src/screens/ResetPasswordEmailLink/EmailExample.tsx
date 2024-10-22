@@ -6,7 +6,7 @@ const EmailExample = () => {
   return (
     <Text
       style={styles.emailExample}
-      content={Labels.resetPassword.Email_Example}
+      content={'Labels.resetPassword.Email_Example'}
     />
   );
 };

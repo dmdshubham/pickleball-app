@@ -52,13 +52,13 @@ const NewPassword = () => {
             onChangeText={txt =>
               handleOnchange(txt, setNewPassword, setNewPasswordError)
             }
-            placeholder={Placeholders.ENTER_NEW_PASSWORD}
+            placeholder={'Placeholders.ENTER_NEW_PASSWORD'}
             handleOnPress={() => setToggleEyePassword(!toggleEyePassword)}
             iconName={
               toggleEyePassword ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
             }
             toggleEye={toggleEyePassword}
-            label={Labels.common.newPassword}
+            label={'Labels.common.newPassword'}
             inputStyle={styles.fontSize20}
             error={newPasswordError}
           />
@@ -68,19 +68,19 @@ const NewPassword = () => {
             onChangeText={txt =>
               handleOnchange(txt, setConfirmPassword, setConfirmPasswordError)
             }
-            placeholder={Placeholders.ENTER_CONFIRM_PASSWORD}
+            placeholder={'Placeholders.ENTER_CONFIRM_PASSWORD'}
             handleOnPress={() => setToggleEyeConfirmPass(!toggleEyeConfirmPass)}
             iconName={
               toggleEyeConfirmPass ? IconsLibrary.eyeOn : IconsLibrary.eyeOff
             }
             toggleEye={toggleEyeConfirmPass}
-            label={Labels.common.newPassword}
+            label={'Labels.common.newPassword'}
             inputStyle={styles.fontSize20}
             error={confirmPasswordError}
           />
           <Button
             onPress={handleOnPress}
-            title={Buttons.RESET_PASSWORD}
+            title={'Buttons.RESET_PASSWORD'}
             role={handleButtonRole()}
           />
         </KeyboardAvoidView>

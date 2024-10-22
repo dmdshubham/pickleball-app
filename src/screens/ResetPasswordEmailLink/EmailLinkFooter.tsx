@@ -8,7 +8,7 @@ const EmailLinkFooter = () => {
   return (
     <TextWrapper style={styles.footer}>
       <Text
-        content={Labels.resetPassword.Did_Not_Receive_Email}
+        content={'Labels.resetPassword.Did_Not_Receive_Email'}
         style={globalStyles.secondaryText}
         links={[
           {

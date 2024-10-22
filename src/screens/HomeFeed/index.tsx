@@ -129,11 +129,11 @@ const HomeFeed = () => {
 
   const renderHomeFeedTabs = () => {
     switch (tabName) {
-      case Labels.homeFeed.Nearby:
+      case 'Labels.homeFeed.Nearby':
         return <NearbyTab />;
-      case Labels.homeFeed.News:
+      case 'Labels.homeFeed.News':
         return <NewsTab />;
-      case Labels.homeFeed.Deals:
+      case 'Labels.homeFeed.Deals':
         return <DealsTab />;
       default:
         return null;
@@ -165,7 +165,7 @@ const HomeFeed = () => {
               title={
                 getUserRole(role) === AuthRoles.LOGGEDIN_USER
                   ? userData?.first_name
-                  : Labels.homeFeed.Guest_User
+                  : 'Labels.homeFeed.Guest_User'
               }
               statusPress={onPressStatus}
               bellIconPress={() => {}}
@@ -177,7 +177,7 @@ const HomeFeed = () => {
               <Card cardStyle={styles.cardView}>
                 <View style={styles.stepCountView}>
                   <View>
-                    <Text content={Labels.homeFeed.Complete_Your_Profile} />
+                    <Text content={'Labels.homeFeed.Complete_Your_Profile'} />
                     <View style={styles.innerStepView}>
                       <DefaultUserImg
                         color={Color.white}
@@ -209,9 +209,9 @@ const HomeFeed = () => {
                 selectedTitle={tabName}
                 tabSelectedItem={tabItemPress}
                 tabHeaders={[
-                  Labels.homeFeed.Nearby,
-                  Labels.homeFeed.News,
-                  Labels.homeFeed.Deals,
+                  'Labels.homeFeed.Nearby',
+                  'Labels.homeFeed.News',
+                  'Labels.homeFeed.Deals',
                 ]}
               />
             </View>

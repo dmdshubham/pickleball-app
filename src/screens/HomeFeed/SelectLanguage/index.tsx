@@ -8,17 +8,13 @@ import { FlatList } from 'react-native-gesture-handler';
 import languageListData from '../../../data/languageList.json';
 import RenderLanguageList from './RenderLanguageList';
 import { styles } from '../styles';
-import { useTranslation } from 'react-i18next';
 import i18n from './hooks/useChangeLanguage';
-import Text from '@components/Text';
 import Button from '@components/Button';
-import { Buttons } from '@constants/labels';
 import { ButtonRole, Color } from '@constants/common';
 
 const SelectLanguage = () => {
   const [languageList, setLanguageList] = useState(languageListData);
   const [selectedCode, setSelectedCode] = useState(null);
-  const { t } = useTranslation();
 
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
@@ -48,7 +44,7 @@ const SelectLanguage = () => {
       </View>
       <View style={styles.saveStyle}>
         <Button
-          title={Buttons.SAVE}
+          title={'Buttons.SAVE'}
           role={selectedCode ? ButtonRole.primary : ButtonRole.default}
           color={Color.white}
           onPress={handleOnSave}

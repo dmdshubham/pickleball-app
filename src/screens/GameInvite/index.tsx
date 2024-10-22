@@ -81,7 +81,7 @@ const GameInvite = ({}) => {
     <View style={styles.buttonContainer}>
       <Button
         width={Percentages.percent45}
-        title={Buttons.CANCEL}
+        title={'Buttons.CANCEL'}
         role={ButtonRole.transparentContainerYellow}
         color={Color.white}
         onPress={onCancelPress}
@@ -89,7 +89,7 @@ const GameInvite = ({}) => {
       <Button
         width={Percentages.percent45}
         color={Color.chineseBlack}
-        title={Buttons.INVITE}
+        title={'Buttons.INVITE'}
         role={ifButtonDisabled() ? ButtonRole.default : ButtonRole.primary}
         disabled={ifButtonDisabled()}
         onPress={inviteFriendsOrGroup}
@@ -102,17 +102,20 @@ const GameInvite = ({}) => {
       <View style={styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <Text
-            content={Labels.gameInvite.Invite}
+            content={'Labels.gameInvite.Invite'}
             fontSize={FontSizes.fontLarge6}
             fontFamily={Fonts.workSansMedium}
             style={styles.inviteHeader}
           />
           <View style={styles.tabContainer}>
             <TabHeader
-              heading={Labels.gameInvite.Friends}
+              heading={'Labels.gameInvite.Friends'}
               selectedTitle={tabName}
               tabSelectedItem={tabItemPress}
-              tabHeaders={[Labels.gameInvite.Friends, Labels.gameInvite.Groups]}
+              tabHeaders={[
+                'Labels.gameInvite.Friends',
+                'Labels.gameInvite.Groups',
+              ]}
             />
           </View>
           {renderTabContent()}

@@ -53,7 +53,7 @@ const ProfileGameInfo = () => {
   useEffect(() => {
     if (gameInfoData === Status.SUCCESS) {
       // TIMEBEING commenting this flow
-      
+
       // if (userRatings && userRatings?.uuid && userRatings?.uuid.length > 0) {
       //   navigate(PROFILE_RATING_NAVIGATION, {
       //     screen: FINAL_RATINGS,
@@ -102,19 +102,19 @@ const ProfileGameInfo = () => {
         <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} />
         <ScrollView contentContainerStyle={styles.scrollViewContent}>
           <StepHeader
-            heading={Labels.onboarding.Step_Four_Heading}
-            subHeading={Labels.onboarding.Step_Four_Subheading}
+            heading={'Labels.onboarding.Step_Four_Heading'}
+            subHeading={'Labels.onboarding.Step_Four_Subheading'}
           />
           <>
             <Text
-              content={Labels.onboarding.Game_Category_Singles}
+              content={'Labels.onboarding.Game_Category_Singles'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.sectionLabel}
             />
             <View style={styles.row}>
               <CheckMarkButton
-                buttonName={Buttons.MENS}
+                buttonName={'Buttons.MENS'}
                 style={styles.rowButtons}
                 type={GameInfoType.SINGLES}
                 setSinglesArray={setSinglesArray}
@@ -125,7 +125,7 @@ const ProfileGameInfo = () => {
                 otherArray={otherArray}
               />
               <CheckMarkButton
-                buttonName={Buttons.WOMENS}
+                buttonName={'Buttons.WOMENS'}
                 style={styles.rowButtons}
                 type={GameInfoType.SINGLES}
                 setSinglesArray={setSinglesArray}
@@ -137,14 +137,14 @@ const ProfileGameInfo = () => {
               />
             </View>
             <Text
-              content={Labels.onboarding.Game_Category_Doubles}
+              content={'Labels.onboarding.Game_Category_Doubles'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.sectionLabel}
             />
             <View style={styles.row}>
               <CheckMarkButton
-                buttonName={Buttons.MENS}
+                buttonName={'Buttons.MENS'}
                 style={styles.rowButtons}
                 type={GameInfoType.DOUBLES}
                 setSinglesArray={setSinglesArray}
@@ -155,7 +155,7 @@ const ProfileGameInfo = () => {
                 otherArray={otherArray}
               />
               <CheckMarkButton
-                buttonName={Buttons.WOMENS}
+                buttonName={'Buttons.WOMENS'}
                 style={styles.rowButtons}
                 type={GameInfoType.DOUBLES}
                 setSinglesArray={setSinglesArray}
@@ -168,11 +168,11 @@ const ProfileGameInfo = () => {
             </View>
             <View style={styles.marginTopButtons}>
               <CheckMarkButton
-                buttonName={Buttons.MIXED_DOUBLES}
+                buttonName={'Buttons.MIXED_DOUBLES'}
                 style={styles.singleButton}
                 showInfo
                 activeTooltip={activeTooltip === Buttons.MIXED_DOUBLES}
-                dialogContent={Labels.onboarding.dialogContent}
+                dialogContent={'Labels.onboarding.dialogContent'}
                 onQuestionPress={() =>
                   handleQuestionPress(Buttons.MIXED_DOUBLES)
                 }
@@ -186,11 +186,11 @@ const ProfileGameInfo = () => {
               />
             </View>
             <CheckMarkButton
-              buttonName={Buttons.CO_ED_DOUBLES}
+              buttonName={'Buttons.CO_ED_DOUBLES'}
               style={styles.singleButton}
               showInfo
               activeTooltip={activeTooltip === Buttons.CO_ED_DOUBLES}
-              dialogContent={Labels.onboarding.dialogContent}
+              dialogContent={'Labels.onboarding.dialogContent'}
               onQuestionPress={() => handleQuestionPress(Buttons.CO_ED_DOUBLES)}
               type={GameInfoType.DOUBLES}
               setSinglesArray={setSinglesArray}
@@ -201,18 +201,18 @@ const ProfileGameInfo = () => {
               otherArray={otherArray}
             />
             <Text
-              content={Labels.onboarding.Game_Category_Other}
+              content={'Labels.onboarding.Game_Category_Other'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.sectionLabel}
             />
             <View style={styles.marginTopButtons}>
               <CheckMarkButton
-                buttonName={Buttons.PRACTICE}
+                buttonName={'Buttons.PRACTICE'}
                 style={styles.singleButton}
                 showInfo
                 activeTooltip={activeTooltip === Buttons.PRACTICE}
-                dialogContent={Labels.onboarding.dialogContent}
+                dialogContent={'Labels.onboarding.dialogContent'}
                 onQuestionPress={() => handleQuestionPress(Buttons.PRACTICE)}
                 type={GameInfoType.OTHER}
                 setSinglesArray={setSinglesArray}
@@ -223,11 +223,11 @@ const ProfileGameInfo = () => {
                 otherArray={otherArray}
               />
               <CheckMarkButton
-                buttonName={Buttons.DRILLS}
+                buttonName={'Buttons.DRILLS'}
                 style={styles.singleButton}
                 showInfo
                 activeTooltip={activeTooltip === Buttons.DRILLS}
-                dialogContent={Labels.onboarding.dialogContent}
+                dialogContent={'Labels.onboarding.dialogContent'}
                 onQuestionPress={() => handleQuestionPress(Buttons.DRILLS)}
                 type={GameInfoType.OTHER}
                 setSinglesArray={setSinglesArray}

@@ -80,22 +80,22 @@ const NewGameCourt = () => {
     <CommonSafeAreaView>
       <View style={styles.container}>
         <Text
-          content={Labels.gameScreen.selectCourt}
+          content={'Labels.gameScreen.selectCourt'}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge4}
           style={globalStyles.primaryText}
         />
         <Text
           style={[globalStyles.subHeading, styles.marginBxLarge2]}
-          content={Labels.gameScreen.selectCourtSubHeading}
+          content={'Labels.gameScreen.selectCourtSubHeading'}
         />
         <SearchBar
           searchText={searchText}
           handleSearch={handleSearch}
-          placeHolder={Placeholders.SEARCH_COURT}
+          placeHolder={'Placeholders.SEARCH_COURT'}
         />
         <Text
-          content={Labels.onboarding.Cant_Find_Court}
+          content={'Labels.onboarding.Cant_Find_Court'}
           links={[
             {
               text: Labels.onboarding.Add_Court,
@@ -126,7 +126,7 @@ const NewGameCourt = () => {
         </View>
         <View style={styles.footerBg}>
           <OnboardingFooter
-            backTitle={Buttons.CANCEL}
+            backTitle={'Buttons.CANCEL'}
             role={checkNextButton()}
             onBackPress={() => goBack()}
             onNextPress={() => navigate(NEW_GAME_SUCCESS)}

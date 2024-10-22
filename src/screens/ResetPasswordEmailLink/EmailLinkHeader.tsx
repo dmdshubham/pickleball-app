@@ -6,7 +6,7 @@ const ResetPasswordEmailLinkHeader = () => {
   return (
     <Text
       style={globalStyles.primaryText}
-      content={Labels.resetPassword.Check_Your_Email}
+      content={'Labels.resetPassword.Check_Your_Email'}
     />
   );
 };

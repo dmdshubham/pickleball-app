@@ -17,7 +17,7 @@ const RenderSubscriptionList = ({ item }: RenderSubscriptionListProps) => {
       </View>
 
       <Button
-        title={Labels.myAccount.subscriptionScreen.subscribe}
+        title={'Labels.myAccount.subscriptionScreen.subscribe'}
         width={120}
         role={ButtonRole.primarySmallHeight}
       />
