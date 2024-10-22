@@ -177,7 +177,8 @@
       "sendAgainCode": "Cliquez ici pour renvoyer.",
       "continue": "Continuer",
       "back": "Retour",
-      "searchCountryCode": "Rechercher le code du pays"
+      "searchCountryCode": "Rechercher le code du pays",
+      "codeSentTo": "Code envoyé à"
     },
     "ratings": {
       "Rating_Header": "Connecter \nPickleballGo à \nDUPR",
@@ -541,7 +542,8 @@
     "EMPTY_STUDENT_EMAIL": "Veuillez entrer l'e-mail étudiant",
     "VALID_STUDENT_EMAIL": "Veuillez entrer un e-mail étudiant valide",
     "PASSWORD_NOT_MATCH": "Le nouveau mot de passe et le mot de passe de confirmation ne correspondent pas",
-    "VALID_PASSWORD": "Votre mot de passe doit comporter au moins 8 caractères"
+    "VALID_PASSWORD": "Votre mot de passe doit comporter au moins 8 caractères",
+    "EMPTY_PHONE_NUMBER": "Veuillez entrer un numéro de téléphone"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Envoyer le message",

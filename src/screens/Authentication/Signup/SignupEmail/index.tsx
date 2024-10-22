@@ -28,10 +28,12 @@ import { useSignupEmailNavigation } from '@redux/hooks/useSignupEmailNavigation'
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import { resetState } from '@redux/reducers/emailVerificationSlice';
 import { useDispatch } from 'react-redux';
+import { useTranslation } from 'react-i18next';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
 const SignupEmail = () => {
+  const { t } = useTranslation();
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useDispatch();
   const { emailLookUp, loading, error, data } = useValidEmail();
@@ -114,7 +116,7 @@ const SignupEmail = () => {
           <TextWrapper style={globalStyles.footer}>
             <Footer
               navigation={navigation}
-              content={'Labels.common.Account_Exist'}
+              content={t('Labels.common.Account_Exist')}
             />
           </TextWrapper>
         </KeyboardAvoidView>

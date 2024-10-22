@@ -28,6 +28,7 @@ import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Location } from '../../../types/common';
 import { createGroupStyles } from '../styles';
 import { LocationCordinatesTypes } from '@enums/ENUM';
+import { useTranslation } from 'react-i18next';
 
 const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
   const dispatch = useDispatch();
@@ -42,7 +43,7 @@ const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
     longitudeDelta: LocationCordinatesTypes.longitudeDelta,
     latitudeDelta: LocationCordinatesTypes.latitudeDelta,
   });
-
+  const { t } = useTranslation();
   useFetchLocation({ setLocation });
 
   const handleSearch = () => {};
@@ -105,7 +106,7 @@ const ChooseFavCourt = ({ setCurrentStep }: ChooseFavCourtProps) => {
                 content={'Labels.onboarding.Cant_Find_Court'}
                 links={[
                   {
-                    text: Labels.onboarding.Add_Court,
+                    text: t('Labels.onboarding.Add_Court'),
                     onPress: () => {},
                     style: { color: Color.arcticLime },
                   },

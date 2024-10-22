@@ -90,7 +90,7 @@ const PersonalInfo = () => {
 
   const handleNext = () => {
     if (!phoneNumber) {
-      setPhoneNumberError('InputFieldError.emptyPhoneNumber');
+      setPhoneNumberError('InputFieldError.EMPTY_PHONE_NUMBER');
     } else if (step === StepsUI.personalInfo) {
       if (
         nameVal &&

@@ -168,7 +168,15 @@
       "TOP": "nahoru",
       "Open_Email_Error": "Došlo k chybě",
       "Location_Grated": "Přístup k poloze byl udělen!",
-      "Location_Grated_Desc": "Nyní můžete najít hry, hřiště a skupiny poblíž vás."
+      "Location_Grated_Desc": "Nyní můžete najít hry, hřiště a skupiny poblíž vás.",
+      "phoneNumber": "Telefonní číslo",
+      "Send_Otp_Description": "Pošleme vám zprávu pro ověření vašeho telefonního čísla",
+      "codeSentTo": "Kód odeslán na",
+      "codeArriveWithin": "Kód by měl dorazit do",
+      "didNotReceiveCode": "Nedostali jste kód?",
+      "sendAgainCode": "Klikněte zde pro opětovné odeslání.",
+      "continue": "Pokračovat",
+      "back": "Zpět"
     },
     "ratings": {
       "Rating_Header": "Propojte \nPickleballGo s \nDUPR",
@@ -200,7 +208,6 @@
       "Setup_Ac_Note": "Nyní můžete pokračovat v nastavování vašeho účtu na PickleballGo.",
       "Here": "zde",
       "Disconnect_Dupr": "Odpojte DUPR"
-
     },
     "exploreScreen": {
       "FindNearBy": "Najít v okolí",
@@ -535,7 +542,8 @@
     "EMPTY_STUDENT_EMAIL": "Prosím, zadejte studentský e-mail",
     "VALID_STUDENT_EMAIL": "Prosím, zadejte platný studentský e-mail",
     "PASSWORD_NOT_MATCH": "Nové heslo a heslo pro potvrzení se neshodují",
-    "VALID_PASSWORD": "Vaše heslo musí mít alespoň 8 znaků"
+    "VALID_PASSWORD": "Vaše heslo musí mít alespoň 8 znaků",
+    "EMPTY_PHONE_NUMBER": "Zadejte prosím telefonní číslo"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Odeslat zprávu",

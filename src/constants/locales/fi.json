@@ -167,7 +167,15 @@
       "TOP": "ylös",
       "Open_Email_Error": "Tapahtui virhe",
       "Location_Grated": "Sijaintipääsy myönnetty!",
-      "Location_Grated_Desc": "Voit nyt löytää pelejä, kenttiä ja ryhmiä lähelläsi."
+      "Location_Grated_Desc": "Voit nyt löytää pelejä, kenttiä ja ryhmiä läheltäsi.",
+      "phoneNumber": "Puhelinnumero",
+      "Send_Otp_Description": "Lähetämme sinulle tekstiviestin puhelinnumerosi vahvistamiseksi",
+      "codeSentTo": "Koodi lähetetty",
+      "codeArriveWithin": "Koodi saapuu",
+      "didNotReceiveCode": "Et saanut koodia?",
+      "sendAgainCode": "Napsauta tästä lähettääksesi uudelleen.",
+      "continue": "Jatka",
+      "back": "Takaisin"
     },
     "ratings": {
       "Rating_Header": "Yhdistä \nPickleballGo \nDUPR:iin",
@@ -532,7 +540,8 @@
     "EMPTY_STUDENT_EMAIL": "Ole hyvä ja syötä opiskelijasähköpostiosoite",
     "VALID_STUDENT_EMAIL": "Ole hyvä ja syötä voimassa oleva opiskelijasähköpostiosoite",
     "PASSWORD_NOT_MATCH": "Uusi salasana ja vahvistussalasana eivät täsmää",
-    "VALID_PASSWORD": "Salasanasi on oltava vähintään 8 merkkiä pitkä"
+    "VALID_PASSWORD": "Salasanasi on oltava vähintään 8 merkkiä pitkä",
+    "EMPTY_PHONE_NUMBER": "Anna puhelinnumero"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Lähetä viesti",

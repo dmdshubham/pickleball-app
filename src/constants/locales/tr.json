@@ -167,7 +167,15 @@
       "TOP": "üst",
       "Open_Email_Error": "Bir hata oluştu",
       "Location_Grated": "Konum erişimi verildi!",
-      "Location_Grated_Desc": "Artık yakınınızdaki oyunları, kortları ve grupları bulabilirsiniz."
+      "Location_Grated_Desc": "Artık yakınınızdaki oyunları, kortları ve grupları bulabilirsiniz.",
+      "phoneNumber": "Telefon numarası",
+      "Send_Otp_Description": "Telefon numaranızı doğrulamak için size bir mesaj göndereceğiz",
+      "codeSentTo": "Kod gönderildi",
+      "codeArriveWithin": "Kod gelmelidir",
+      "didNotReceiveCode": "Kod almadınız mı?",
+      "sendAgainCode": "Yeniden göndermek için buraya tıklayın.",
+      "continue": "Devam et",
+      "back": "Geri"
     },
     "ratings": {
       "Rating_Header": "PickleballGo'yu \nDUPR ile bağla",
@@ -533,7 +541,8 @@
     "EMPTY_STUDENT_EMAIL": "Lütfen öğrenci e-postasını girin",
     "VALID_STUDENT_EMAIL": "Lütfen geçerli bir öğrenci e-postası girin",
     "PASSWORD_NOT_MATCH": "Yeni şifre ve onay şifresi eşleşmiyor",
-    "VALID_PASSWORD": "Şifreniz en az 8 karakter olmalıdır"
+    "VALID_PASSWORD": "Şifreniz en az 8 karakter olmalıdır",
+    "EMPTY_PHONE_NUMBER": "Lütfen telefon numarasını girin"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Mesajı Gönder",

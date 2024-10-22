@@ -11,7 +11,7 @@ interface TextProps extends RNTextProps {
   style?: object;
   color?: string;
   fontFamily?: string;
-  additionalText?:string
+  additionalText?: string;
 }
 
 interface LinkText {
@@ -22,7 +22,7 @@ interface LinkText {
 
 const Text = ({
   content,
-  additionalText='',
+  additionalText = '',
   fontSize,
   fontFamily,
   color = Color.white,

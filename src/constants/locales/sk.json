@@ -167,7 +167,15 @@
       "TOP": "nahor",
       "Open_Email_Error": "Vyskytla sa chyba",
       "Location_Grated": "Prístup k polohe udelený!",
-      "Location_Grated_Desc": "Teraz môžete nájsť hry, kurty a skupiny vo vašej blízkosti."
+      "Location_Grated_Desc": "Teraz môžete nájsť hry, kurty a skupiny vo vašej blízkosti.",
+      "phoneNumber": "Telefónne číslo",
+      "Send_Otp_Description": "Pošleme vám správu na overenie vášho telefónneho čísla",
+      "codeSentTo": "Kód odoslaný na",
+      "codeArriveWithin": "Kód by mal prísť do",
+      "didNotReceiveCode": "Nedostali ste kód?",
+      "sendAgainCode": "Kliknite sem pre opätovné odoslanie.",
+      "continue": "Pokračovať",
+      "back": "Späť"
     },
     "ratings": {
       "Rating_Header": "Pripojiť \nPickleballGo k \nDUPR",
@@ -532,7 +540,8 @@
     "EMPTY_STUDENT_EMAIL": "Zadajte študentský e-mail",
     "VALID_STUDENT_EMAIL": "Zadajte platný študentský e-mail",
     "PASSWORD_NOT_MATCH": "Nové heslo a potvrdenie hesla sa nezhodujú",
-    "VALID_PASSWORD": "Vaše heslo musí mať aspoň 8 znakov"
+    "VALID_PASSWORD": "Vaše heslo musí mať aspoň 8 znakov",
+    "EMPTY_PHONE_NUMBER": "Zadajte prosím telefónne číslo"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Poslať správu",

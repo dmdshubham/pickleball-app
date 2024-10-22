@@ -168,7 +168,15 @@
       "TOP": "शीर्ष",
       "Open_Email_Error": "एक त्रुटि हुई है",
       "Location_Grated": "लोकेशन एक्सेस की अनुमति दी गई!",
-      "Location_Grated_Desc": "आप अब अपने पास के खेलों, कोर्टों और समूहों को खोज सकते हैं।"
+      "Location_Grated_Desc": "आप अब अपने पास के खेलों, कोर्टों और समूहों को खोज सकते हैं।",
+      "phoneNumber": "फ़ोन नंबर",
+      "Send_Otp_Description": "हम आपके फोन नंबर की पुष्टि के लिए आपको एक संदेश भेजेंगे",
+      "codeSentTo": "कोड भेजा गया",
+      "codeArriveWithin": "कोड के आगमन में समय लगेगा",
+      "didNotReceiveCode": "कोड प्राप्त नहीं हुआ?",
+      "sendAgainCode": "पुनः भेजने के लिए यहां क्लिक करें।",
+      "continue": "जारी रखें",
+      "back": "वापस"
     },
     "ratings": {
       "Rating_Header": "PickleballGo को \nDUPR से कनेक्ट करें",
@@ -533,7 +541,8 @@
     "EMPTY_STUDENT_EMAIL": "कृपया छात्र ई-मेल दर्ज करें",
     "VALID_STUDENT_EMAIL": "कृपया एक मान्य छात्र ई-मेल दर्ज करें",
     "PASSWORD_NOT_MATCH": "नया पासवर्ड और पासवर्ड की पुष्टि मेल नहीं खाते",
-    "VALID_PASSWORD": "आपका पासवर्ड कम से कम 8 अक्षरों का होना चाहिए"
+    "VALID_PASSWORD": "आपका पासवर्ड कम से कम 8 अक्षरों का होना चाहिए",
+    "EMPTY_PHONE_NUMBER": "कृपया फोन नंबर दर्ज करें"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "संदेश भेजें",
