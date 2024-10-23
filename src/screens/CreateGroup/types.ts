@@ -44,4 +44,46 @@ export interface SectionBlockItemProps {
   dataSource: any;
   setDataSource: any;
   selectedValue?: (val: SelectedValueProps) => void;
+  selectMultiple?: boolean;
+}
+
+export interface CourtListTypeProps {
+  amenities: [];
+  amenity_ids: null;
+  badges: string;
+  city: string;
+  country: string;
+  court_id: string;
+  court_name: string;
+  courts_availabilities: [];
+  created_at: string;
+  created_by: string;
+  custom_paddle: string;
+  deleted_at: null;
+  full_address: string;
+  latitude: number;
+  lines: string;
+  location_id: number;
+  location_owner: string;
+  longitude: number;
+  modified_by: number;
+  net_lines: [];
+  netline_ids: null;
+  nets: string;
+  number_of_indoor_courts: number;
+  number_of_outdoor_courts: number;
+  parent_location_id: number;
+  phone: string;
+  photos_videos: null;
+  state: string;
+  street_address: string;
+  surface_and_features: string;
+  surface_feature_ids: null;
+  surface_features: [];
+  timezone: string;
+  total_courts: number;
+  type: string;
+  updated_at: string;
+  website: string;
+  zipcode: string;
 }

@@ -5,13 +5,19 @@ import { ToggleSwitchProps } from "./types";
 import { BlackToggle } from "@assets/images";
 import { styles } from "./styles";
 
-const ToggleSwitch = ({onChangeToggle} : ToggleSwitchProps) => {
+const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
   const [isEnabled, setIsEnabled] = useState(false);
   const toggleSwitch = () => setIsEnabled(previousState => !previousState);
 
   useEffect(()=>{
     onChangeToggle(isEnabled)
   }, [isEnabled])
+  
+  useEffect(() => {
+    if (isToggled) {
+      setIsEnabled(isToggled);
+    }
+  }, [isToggled]);
 
   return (
     <TouchableOpacity 

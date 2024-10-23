@@ -3,7 +3,7 @@ import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import { Color } from '@constants/common';
 import { styles } from './styles';
-import { SectionBlockItemProps } from '../../types';
+import { SectionBlockItemProps, SelectedValueProps } from '../../types';
 
 const SectionBlock = ({
   slugIndex,
@@ -12,19 +12,32 @@ const SectionBlock = ({
   dataSource,
   setDataSource,
   selectedValue,
+  selectMultiple,
 }: SectionBlockItemProps) => {
-  const handleItemPress = (
-    itemIndex: number,
-    item: { title: string; isSelected: boolean; id: number },
-  ) => {
+  
+  const handleItemPress = (itemIndex: number, item: SelectedValueProps) => {
     const newItems = [...dataSource];
-    newItems[slugIndex].content.forEach((item: any, index: number) => {
-      newItems[slugIndex].content[index].isSelected = false;
-    });
-    newItems[slugIndex].content[itemIndex].isSelected =
-      !newItems[slugIndex].content[itemIndex].isSelected;
+    if (selectMultiple) {
+      newItems[slugIndex].content[itemIndex].isSelected =
+        !newItems[slugIndex].content[itemIndex].isSelected;
+
+      const selectedItems = newItems[slugIndex].content.filter(
+        (contentItem: SelectedValueProps) => contentItem.isSelected,
+      );
+      selectedValue && selectedValue(selectedItems);
+    } else {
+      newItems[slugIndex].content.forEach((contentItem: any) => {
+        contentItem.isSelected = false;
+      });
+      newItems[slugIndex].content[itemIndex].isSelected = true;
+      selectedValue &&
+        selectedValue({
+          title: item.title,
+          id: item.id,
+          isSelected: true,
+        });
+    }
     setDataSource(newItems);
-    selectedValue && selectedValue(item);
   };
 
   return (
