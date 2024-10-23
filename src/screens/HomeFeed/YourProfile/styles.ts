@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderRadius,
   Color,
   Dimension,
   Percentages,
@@ -7,6 +8,7 @@ import {
   Spacing,
   windowHeight,
 } from '@constants/common';
+import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
 import { StyleSheet } from 'react-native';
 
 const HeightWidth = {
@@ -61,6 +63,21 @@ export const styles = StyleSheet.create({
   marginBottom24: { marginBottom: Spacing.large3 },
   mapContainer: {
     height: windowHeight / 3,
+    marginTop: Spacing.large3
   },
   paddingBottom150: { paddingBottom: 150 },
+  suggestionsContainer: {
+    left: Dimension.xxxxSmall1,
+    right: Dimension.xxxxSmall1,
+    borderRadius: BorderRadius.medium2,
+    zIndex: 1,
+  },
+  autosuggestionContainer: {
+    textInputContainer: autosuggestStyle.textInputContainer,
+    textInput: autosuggestStyle.textInput,
+    listView: autosuggestStyle.listView,
+    description: autosuggestStyle.description,
+    row: autosuggestStyle.row,
+    poweredContainer: autosuggestStyle.poweredContainer,
+  },
 });

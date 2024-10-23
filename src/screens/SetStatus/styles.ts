@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
   },
   setLoc: {
-    marginTop: Dimension.xxxLarge1,
+    marginTop: Dimension.xSmall1,
     marginBottom: Spacing.small4,
   },
   topTabItemStyle: {
@@ -48,5 +48,8 @@ export const styles = StyleSheet.create({
     position: Position.absolute,
     bottom: Dimension.xxxxSmall1,
     width: Percentages.percent110,
+  },
+  crossIconStyle: { 
+    alignSelf: Alignment.flex_end, 
   },
 });
