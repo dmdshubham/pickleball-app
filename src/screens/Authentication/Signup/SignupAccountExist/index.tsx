@@ -40,7 +40,7 @@ const SignupAccountExist = () => {
             content={t('Labels.authentication.Account_Exist_II')}
             links={[
               {
-                text: Links.Pickleball_Url,
+                text: t('Labels.common.Pickleball_Url'),
                 onPress: openPickleballDotCom,
                 style: { color: Color.arcticLime },
               },
