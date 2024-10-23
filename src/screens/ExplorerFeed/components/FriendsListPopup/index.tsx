@@ -6,7 +6,6 @@ import globalStyles from '@styles/globalStyles';
 import { FriendsListPopupProps } from './types';
 import { ProfileImages } from '../../../../data/DummyDataList';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
-import { Labels } from '@constants/labels';
 import RenderFriendsPlayList from './RenderFriendsPlayList';
 import { FirendsWantToPlayList } from '@screens/ExplorerFeed/FriendsFeed/filterFriendsData';
 import { useTranslation } from 'react-i18next';

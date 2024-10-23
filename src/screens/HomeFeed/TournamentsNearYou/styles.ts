@@ -21,6 +21,7 @@ export const styles = StyleSheet.create({
     borderTopEndRadius: Spacing.large3,
     flexDirection: FlexDirection.row,
     padding: Spacing.large3,
+    alignItems: Alignment.center
   },
   headingTitleView: {
     marginLeft: Spacing.medium4,

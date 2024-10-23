@@ -96,17 +96,11 @@ const FriendsFeed = () => {
       <View style={styles.hrFlex}>
         <OverlappingProfileCircles images={ProfileImages} />
         <TouchableOpacity style={styles.marginLeft} onPress={() => setIsVisibleFriendsPlayingList(true)}>
-        {/* <Text
-          content={getNearByContent()}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontLarge2}
-          style={globalStyles.header2}
-        /> */}
-        <RNText          
-          style={[globalStyles.header2, styles.rnTextStyle]}
-        >
-          {getNearByContent()}
-        </RNText>
+          <RNText          
+            style={[globalStyles.header2, styles.rnTextStyle]}
+          >
+            {getNearByContent()}
+          </RNText>
         </TouchableOpacity>
       </View>
       <FlatList

@@ -3,9 +3,10 @@ import { View, Image } from 'react-native';
 import { styles } from './styles';
 import { OverlappingProfileCirclesProps } from './type';
 import { Dimension } from '@constants/common';
+import { ProfileImages } from '../../data/DummyDataList';
 
 const OverlappingProfileCircles = ({ 
-  images, 
+  images=ProfileImages, 
   imageDimension = Dimension.xSmall3 
 } : OverlappingProfileCirclesProps) => {
   const displayImages = images.slice(0, 3);
