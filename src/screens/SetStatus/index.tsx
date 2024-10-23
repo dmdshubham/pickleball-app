@@ -1,11 +1,16 @@
 import React, { useEffect, useState } from 'react';
 import Text from '@components/Text';
 import { ButtonRole, Fonts, FontSizes } from '@constants/common';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
-import { SET_STATUS, AVAILABILITY_SET, HOME_FEED, PADDLE_UNLOCKED } from '@constants/screens';
+import {
+  SET_STATUS,
+  AVAILABILITY_SET,
+  HOME_FEED,
+  PADDLE_UNLOCKED,
+} from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import SetStatusAvailable from './SetStatusAvailable';
 import SetStatusPlaying from './SetStatusPlaying';
@@ -16,6 +21,8 @@ import { useUserStatus } from '@redux/hooks/useUserStatus';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useSelector } from 'react-redux';
 import { useRecentCourts } from '@redux/hooks/useRecentCourts';
+import { CrossIcon } from '@assets/images';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const SetStatus = () => {
   const [tabName, setTab] = useState('');
@@ -37,14 +44,14 @@ const SetStatus = () => {
 
   useEffect(() => {
     switch (status) {
-    case Labels.setStatus.Want_To_Play:
-      setTab(Labels.setStatus.Want_To_Play);
-      break;
-    case Labels.setStatus.playing:
-      setTab(Labels.setStatus.playing);
-      break;
-    default:
-      setTab(Labels.setStatus.Not_Playing);
+      case Labels.setStatus.Want_To_Play:
+        setTab(Labels.setStatus.Want_To_Play);
+        break;
+      case Labels.setStatus.playing:
+        setTab(Labels.setStatus.playing);
+        break;
+      default:
+        setTab(Labels.setStatus.Not_Playing);
     }
   }, [status]);
 
@@ -54,54 +61,53 @@ const SetStatus = () => {
 
   const isSaveDisable = () => {
     switch (tabName) {
-    case Labels.setStatus.Want_To_Play:
-      return !selectedCourts?.length || !selectedTimes?.length;
-    case Labels.setStatus.playing:
-      return !selectedPlayingCourt;
-    default:
-      return false;
+      case Labels.setStatus.Want_To_Play:
+        return !selectedCourts?.length || !selectedTimes?.length;
+      case Labels.setStatus.playing:
+        return !selectedPlayingCourt;
+      default:
+        return false;
     }
   };
 
   const handleSave = () => {
-    const commonActions = async(statusPayload: object, navigateTo: string) => {
+    const commonActions = async (statusPayload: object, navigateTo: string) => {
       const updateStatusRes = await updateStatus(statusPayload);
       getStatus();
-      if(!updateStatusRes?.paddles || !updateStatusRes?.paddles?.length){
-          navigate(navigateTo, { selectedCourts, selectedTimes });
-      }
-      else{
+      if (!updateStatusRes?.paddles || !updateStatusRes?.paddles?.length) {
+        navigate(navigateTo, { selectedCourts, selectedTimes });
+      } else {
         navigate(PADDLE_UNLOCKED);
       }
     };
 
     switch (tabName) {
-    case Labels.setStatus.Want_To_Play:
-      const preferredLocationsId = selectedCourts.map(court =>
-        Number(court?.location_id),
-      );
-      const preferredTimeId = selectedTimes.map(time => time?.id);
-      const statusPayload = {
-        status: Labels.setStatus.Want_To_Play,
-        preferred_time_id: preferredTimeId,
-        preferred_locations_id: preferredLocationsId,
-      };
-      commonActions(statusPayload, AVAILABILITY_SET);
-      break;
-    case Labels.setStatus.playing:
-      commonActions(
-        {
-          status: Labels.setStatus.playing,
-          playing_location_id: selectedPlayingCourt?.location_id,
-        },
-        HOME_FEED,
-      );
-      break;
-    case Labels.setStatus.Not_Playing:
-      commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
-      break;
-    default:
-      break;
+      case Labels.setStatus.Want_To_Play:
+        const preferredLocationsId = selectedCourts.map(court =>
+          Number(court?.location_id),
+        );
+        const preferredTimeId = selectedTimes.map(time => time?.id);
+        const statusPayload = {
+          status: Labels.setStatus.Want_To_Play,
+          preferred_time_id: preferredTimeId,
+          preferred_locations_id: preferredLocationsId,
+        };
+        commonActions(statusPayload, AVAILABILITY_SET);
+        break;
+      case Labels.setStatus.playing:
+        commonActions(
+          {
+            status: Labels.setStatus.playing,
+            playing_location_id: selectedPlayingCourt?.location_id,
+          },
+          HOME_FEED,
+        );
+        break;
+      case Labels.setStatus.Not_Playing:
+        commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
+        break;
+      default:
+        break;
     }
   };
 
@@ -126,26 +132,26 @@ const SetStatus = () => {
   }, [selectedCourts, selectedTimes, selectedPlayingCourt, tabName]);
 
   // TODO: need to save the states when courts selected from sectionlist
-  const handleOnSaveCourts = (courts) => {
+  const handleOnSaveCourts = courts => {
     //setSelectedCourts(courts);
   };
 
   const renderContent = (tabName: string) => {
     switch (tabName) {
-    case Labels.setStatus.Not_Playing:
-      return <NotAvailableView adData={null} />;
-    case Labels.setStatus.Want_To_Play:
-      return (
-        <SetStatusAvailable
-          onSelectCourts={handleCourtSelection}
-          onTimeSelect={handleTimeSelection}
-          onSaveCourts={handleOnSaveCourts}
-        />
-      );
-    case Labels.setStatus.playing:
-      return <SetStatusPlaying onCourtSelect={handleOnCourtSelect} />;
-    default:
-      return null;
+      case Labels.setStatus.Not_Playing:
+        return <NotAvailableView adData={null} />;
+      case Labels.setStatus.Want_To_Play:
+        return (
+          <SetStatusAvailable
+            onSelectCourts={handleCourtSelection}
+            onTimeSelect={handleTimeSelection}
+            onSaveCourts={handleOnSaveCourts}
+          />
+        );
+      case Labels.setStatus.playing:
+        return <SetStatusPlaying onCourtSelect={handleOnCourtSelect} />;
+      default:
+        return null;
     }
   };
 
@@ -154,42 +160,47 @@ const SetStatus = () => {
       {loading ? (
         <ActivityIndicatorComponent visible={loading} />
       ) : (
-        <View style={styles.container}>
-          <Text
-            content={Labels.setStatus.Set_Your_Status}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontLarge4}
-            style={styles.setLoc}
-          />
-          <View style={styles.tabStyle}>
-            <TabHeader
-              selectedTitle={tabName}
-              tabSelectedItem={tabItemPress}
-              screenName={SET_STATUS}
-              tabHeaders={[
-                Labels.setStatus.Not_Playing,
-                Labels.setStatus.Want_To_Play,
-                Labels.setStatus.playing,
-              ]}
-              fromSetStatus={true}
+        <CommonSafeAreaView>
+          <View style={styles.container}>
+            <TouchableOpacity style={styles.crossIconStyle} onPress={goBack}>
+              <CrossIcon />
+            </TouchableOpacity>
+            <Text
+              content={Labels.setStatus.Set_Your_Status}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontLarge4}
+              style={styles.setLoc}
             />
+            <View style={styles.tabStyle}>
+              <TabHeader
+                selectedTitle={tabName}
+                tabSelectedItem={tabItemPress}
+                screenName={SET_STATUS}
+                tabHeaders={[
+                  Labels.setStatus.Not_Playing,
+                  Labels.setStatus.Want_To_Play,
+                  Labels.setStatus.playing,
+                ]}
+                fromSetStatus={true}
+              />
+            </View>
+            {renderContent(tabName)}
+            <View style={styles.bottomSpace}>
+              <OnboardingFooter
+                isNextDisable={saveDisabled}
+                backTitle={Buttons.CANCEL}
+                nextTitle={
+                  tabName === Labels.setStatus.playing
+                    ? Buttons.CHECKIN
+                    : Buttons.SAVE
+                }
+                onBackPress={() => goBack()}
+                onNextPress={() => handleSave()}
+                role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
+              />
+            </View>
           </View>
-          {renderContent(tabName)}
-          <View style={styles.bottomSpace}>
-            <OnboardingFooter
-              isNextDisable={saveDisabled}
-              backTitle={Buttons.CANCEL}
-              nextTitle={
-                tabName === Labels.setStatus.playing
-                  ? Buttons.CHECKIN
-                  : Buttons.SAVE
-              }
-              onBackPress={() => goBack()}
-              onNextPress={() => handleSave()}
-              role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
-            />
-          </View>
-        </View>
+        </CommonSafeAreaView>
       )}
     </View>
   );

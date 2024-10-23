@@ -81,7 +81,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.large3,
   },
   duprWebviewContainer: {
-    margin:Spacing.medium1, 
-    flex: Dimension.xxxxSmall2
+    flex: Dimension.xxxxSmall2,
+    padding: Spacing.large1
   }
 });

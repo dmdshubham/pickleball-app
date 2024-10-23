@@ -3,18 +3,20 @@ import { View, Alert, Pressable } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
 import { autosuggestStyle, styles } from './styles';
-import { Placeholders } from '@constants/labels';
 import Config from 'react-native-config';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import { Color } from '@constants/common';
+import { useTranslation } from 'react-i18next';
 
 const AddCourtAddress = ({ onSelectLocation }) => {
   const customMapViewRef = useRef(null);
   const googlePlacesRef = useRef(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [location, setLocation] = useState();
+  const { t } = useTranslation();
+
   useFetchLocation({ setLocation });
 
   const [inputText, setInputText] = useState('');
@@ -30,7 +32,7 @@ const AddCourtAddress = ({ onSelectLocation }) => {
       <View style={styles.suggestionsContainer}>
         <GooglePlacesAutocomplete
           ref={googlePlacesRef}
-          placeholder={'Placeholders.SEARCH_ADDRESS'}
+          placeholder={t('Placeholders.SEARCH_ADDRESS')}
           onPress={(data, details = null) => {
             handleLocationSelect(details);
             onSelectLocation(details);
