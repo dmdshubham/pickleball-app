@@ -210,7 +210,8 @@
       "Help": "Help",
       "Dupr_Success_Msg": "Your DUPR account has connected successfully!",
       "Setup_Ac_Note": "Now you can continue to set up your PickleballGo account.",
-      "Here": "here"
+      "Here": "here",
+      "Disconnect_Dupr": "Disconnect DUPR"
     },
     "exploreScreen": {
       "FindNearBy": "Find nearby",
