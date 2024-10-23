@@ -24,9 +24,6 @@ export const styles = StyleSheet.create({
     paddingBottom: Spacing.small4,
     maxHeight: Percentages.percent90,
   },
-  flatlistStyle: {
-    // gap: Spacing.medium4,
-  },
   listMainStyle: {
     marginTop: Spacing.medium1,
   },

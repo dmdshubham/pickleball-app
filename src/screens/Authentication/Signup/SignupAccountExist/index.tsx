@@ -42,7 +42,7 @@ const SignupAccountExist = () => {
               {
                 text: t('Labels.common.Pickleball_Url'),
                 onPress: openPickleballDotCom,
-                style: [{ color: Color.arcticLime }],
+                style: { color: Color.arcticLime },
               },
             ]}
             fontFamily={Fonts.sfProRegular}
