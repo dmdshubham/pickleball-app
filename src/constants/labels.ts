@@ -402,7 +402,7 @@ export const Labels = {
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
-    deleteYourAccount: 'Delete my account',
+    deleteMyAccount: 'Delete my account',
     logoutMessage: 'Are you sure you want to logout ?',
     personalInfo: 'Personal info',
     playerProfile: 'Player profile',

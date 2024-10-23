@@ -18,7 +18,7 @@ export const AccountSettingList = [
   { icon: <Phone />, itemName: 'Labels.myAccount.changePhone' },
   { icon: <LockYellow />, itemName: 'Labels.myAccount.changePassword' },
   { icon: <Language />, itemName: 'Labels.myAccount.selectLanguage' },
-  { icon: <LockYellow />, itemName: 'Labels.myAccount.deleteYourAccount' },
+  { icon: <LockYellow />, itemName: 'Labels.myAccount.deleteMyAccount' },
 ];
 
 const Account = () => {
