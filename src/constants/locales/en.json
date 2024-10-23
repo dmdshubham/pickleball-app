@@ -555,7 +555,7 @@
     "EMPTY_STUDENT_EMAIL": "Please enter student email",
     "VALID_STUDENT_EMAIL": "Please enter valid student email",
     "PASSWORD_NOT_MATCH": "New password and confirm password do not match",
-    "VALID_PASSWORD": "Your password must be at least 8 characters long",
+    "VALID_PASSWORD": "Password must be at least 8 characters long, contain at least one lowercase and one upper letter, contain at least one digit.",
     "EMPTY_PHONE_NUMBER": "Please enter phone number"
   },
 
