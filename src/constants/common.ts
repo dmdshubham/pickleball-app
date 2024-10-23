@@ -421,7 +421,7 @@ export enum StepsUI {
   birthday = 'birthday',
   enterCode = 'enterCode',
 }
-export const YourHandle = 'yourhandle'; // Temporary handle
+export const YourHandle = 'yourhandle'; // Temporary handle, when no nickname
 
 export enum SliceNames {
   authRoles = 'authRoles',

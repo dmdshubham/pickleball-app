@@ -135,18 +135,8 @@ const MyAccount = () => {
           title={'Labels.myAccount.logout'}
           role={ButtonRole.transparentContainerYellow}
           color={Color.white}
+          style={globalStyles.marginBottom16}
         />
-        <TouchableOpacity
-          style={[
-            globalStyles.marginTop16,
-            globalStyles.marginBottom40,
-            styles.deleteAccountView,
-          ]}>
-          <Text
-            content={'Labels.myAccount.deleteYourAccount'}
-            style={styles.deleteAccountTxt}
-          />
-        </TouchableOpacity>
       </View>
     </SafeAreaView>
   );
