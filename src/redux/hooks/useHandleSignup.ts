@@ -3,6 +3,7 @@ import { useSignup } from '@redux/hooks/useSignup';
 import { InputFieldError, Labels } from '@constants/labels';
 import { UseHandleSignupProps } from '@screens/PersonalInfo/types';
 import { useChangePassword } from './useChangePassword';
+import { isPasswordValid } from '@utils/authUtils';
 
 export const useHandleSignup = ({
   email,
@@ -27,6 +28,8 @@ export const useHandleSignup = ({
       changeUserPassword(params);
     } else if (password === '') {
       setPasswordError('InputFieldError.EMPTY_PASSWORD');
+    } else if (!isPasswordValid(password)) {
+      setPasswordError('InputFieldError.VALID_PASSWORD');
     } else if (confirmPassword === '') {
       setError('InputFieldError.EMPTY_CONFIRM_PASSWORD');
     } else if (password !== confirmPassword) {
