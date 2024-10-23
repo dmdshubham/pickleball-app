@@ -1,27 +1,41 @@
 import DropdownList from '@components/DropdownList';
 import Text from '@components/Text';
 import {
+  Color,
   distanse,
+  MapRadius,
   PlayerType,
   PlayPreference,
   SkillLevel,
 } from '@constants/common';
-import { Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
-import { View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
 import { styles } from '../styles';
-import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import CustomMap from '@components/CustomMap';
 import { PersonalDetailsProps } from '../types';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
+import { LimeGreenCrossIcon, Search } from '@assets/images';
+import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
+import Config from 'react-native-config';
+import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
+import { useTranslation } from 'react-i18next';
 
 const PlayerProfile = ({
   handleSearch,
   location,
-  selectedLocation,
 }: PersonalDetailsProps) => {
   const customMapViewRef = useRef(null);
+  const googlePlacesRef = useRef(null);
+  const { t } = useTranslation();
 
+  const [inputText, setInputText] = useState('');
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+
+  const handleClear = () => {
+    setInputText('');
+    googlePlacesRef.current?.setAddressText('');
+  };
+  
   return (
     <View style={styles.paddingBottom150}>
       <Text
@@ -29,19 +43,49 @@ const PlayerProfile = ({
         style={[
           globalStyles.header2,
           globalStyles.marginTop16,
-          styles.marginBottom24,
         ]}
       />
-      <SearchBar
-        searchText={''}
-        handleSearch={handleSearch}
-        placeHolder={'Placeholders.SEARCH'}
-      />
+      <View style={styles.suggestionsContainer}>
+        <GooglePlacesAutocomplete
+          ref={googlePlacesRef}
+          placeholder={t('Placeholders.SEARCH')}
+          onPress={(data, details = null) => {
+            handleLocationSelect(details);
+          }}
+          onFail={error => {
+            Alert.alert(`Error: ${error}`);
+          }}
+          query={{
+            key: `${Config.GOOOGLE_KEY}`,
+            language: 'en',
+          }}
+          fetchDetails={true}
+          disableScroll={true}
+          textInputProps={{
+            placeholderTextColor: Color.dimGray,
+            value: inputText,
+            onChangeText: text => {
+              setInputText(text);
+            },
+          }}
+          renderRightButton={() =>
+            inputText ? (
+              <Pressable onPress={handleClear}>
+                <LimeGreenCrossIcon />
+              </Pressable>
+            ) : (
+              <Search />
+            )
+          }
+          styles={styles.autosuggestionContainer}
+        />
+      </View>
+      
       <View style={styles.mapContainer}>
         {location && (
           <CustomMap
             ref={customMapViewRef}
-            radius={10}
+            radius={MapRadius}
             location={location}
             marker={selectedLocation}
             showBottomSheet={true}

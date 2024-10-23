@@ -21,6 +21,7 @@ import { ADD_NEW_COURT } from '@constants/screens';
 import { Color, NUMBER_OF_COURTS } from '@constants/common';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { useTranslation } from 'react-i18next';
 
 const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const [selectedNumber, setSelectedNumber] = useState(0);
@@ -39,6 +40,7 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const [selectedAmenities, setSelectedAmenities] = useState([]);
   const [selectedNetlines, setSelectedNetlines] = useState([]);
   const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState([]);
+  const { t } = useTranslation();
 
   const [courtName, setCourtName] = useState('');
 
@@ -90,7 +92,7 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
-    updateCourtDetails({ type: itemName });
+    updateCourtDetails({ type: t(itemName) });
   };
 
   const handleAmenitySelection = (id, isSelected) => {
@@ -173,7 +175,7 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
         <Text content={'Labels.addCourt.Court_Name'} style={styles.courtName} />
         <TextInput
           style={styles.courtNameInput}
-          placeholder={'Labels.addCourt.Court_Ex'}
+          placeholder={t('Labels.addCourt.Court_Ex')}
           placeholderTextColor={Color.dimGray}
           value={courtName}
           color={Color.white}

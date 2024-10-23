@@ -7,6 +7,7 @@ import {
   FavouriteSelected,
   FavouriteUnselected,
   PlaceMarker,
+  GpsCurrentLocation,
 } from '../../assets/images';
 import { MapType, Themes } from '@enums/ENUM';
 import { Court, CustomMapProps } from '../../types/common';
@@ -15,17 +16,15 @@ import {
   Color,
   Fonts,
   FontSizes,
-  Percentages,
 } from '@constants/common';
 import { styles } from './styles';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
   calculateDistance,
   getCourtAvailabilityMessage,
 } from '@utils/commonUtils';
-import { Labels } from '@constants/labels';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 
@@ -71,6 +70,16 @@ const CustomMap = ({
     }));
   }, [radius]);
 
+  // resetting the map region to user's current location
+  const resetToUserLocation = () => {
+    setRegion({
+      latitude: userLocation.latitude,
+      longitude: userLocation.longitude,
+      latitudeDelta: milesToLatitudeDelta(radius),
+      longitudeDelta: milesToLatitudeDelta(radius),
+    });
+  };
+
   const handleMarkerPress = (court: Court) => {
     setSelectedCourt(court);
     setDistance(
@@ -87,9 +96,9 @@ const CustomMap = ({
   const checkIfFav = (court): boolean => {
     return favCourtIds?.locations
       ? favCourtIds?.locations?.some(
-          (location: { location_id: number }) =>
-            location.location_id === court?.location_id,
-        )
+        (location: { location_id: number }) =>
+          location.location_id === court?.location_id,
+      )
       : favCourtIds?.includes(court?.location_id);
   };
 
@@ -155,6 +164,9 @@ const CustomMap = ({
             </Marker>
           ))}
       </MapView>
+      <TouchableOpacity style={styles.locationButton} onPress={resetToUserLocation}>
+        <GpsCurrentLocation/>
+      </TouchableOpacity>
       {isSheetVisible && showBottomSheet ? (
         <CustomBottomSheet
           visible={isSheetVisible}
