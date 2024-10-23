@@ -11,6 +11,7 @@ import { unAuthUser } from '@redux/reducers/authRoles';
 import { removeAuthData } from '@redux/reducers/authSlice';
 import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSlice';
 import { persistor } from '@redux/store';
+import { resetGameInfoData } from '@redux/reducers/getGameInfoSlice';
 
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
 const dispatch = useDispatch();
@@ -68,6 +69,7 @@ export function logoutUser() {
   dispatch(unAuthUser());
   dispatch(removeAuthData());
   dispatch(clearUserState());
+  dispatch(resetGameInfoData());
   persistor.purge();
 }
 export default {
