@@ -138,7 +138,7 @@ const CourtsInfo = () => {
             content={'Labels.exploreCourtScreen.Amenities'}
             style={[styles.h3, styles.courtItemContainer]}
           />
-          {CourtInfo.amenities.map((item, index) => (
+          {CourtInfo?.amenities?.map((item, index) => (
             <CourtAmenities key={index} item={item} />
           ))}
           <Text
@@ -151,6 +151,7 @@ const CourtsInfo = () => {
             content={'Labels.exploreCourtScreen.Getting_There'}
             style={styles.aboutCourt}
           />
+
           <View style={styles.map}>
             <CustomMap
               location={location}
