@@ -16,7 +16,7 @@ import {
   FontSizes,
   Fonts,
 } from '@constants/common';
-import { Buttons, Labels } from '@constants/labels';
+import { Buttons } from '@constants/labels';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
 import GameCardDetails from '@components/GameCard/GameCardDetails';
 import Text from '@components/Text';
@@ -43,7 +43,11 @@ const GameInfo = ({ route }) => {
   const [showSignupModal, setShowSignupModal] = useState(false);
   const { t } = useTranslation();
   const plusButtonClick = () => {
-    inviteFriends();
+    if (isGuestLogin) {
+      setShowSignupModal(true);
+    } else {
+      inviteFriends();
+    }
   };
   const onBackPress = () => {
     goBack();
@@ -93,8 +97,8 @@ const GameInfo = ({ route }) => {
   };
 
   const isUserOrganiser = () => {
-    // check for login user
-    return true;
+    // TODO: - If user created the game
+    return isGuestLogin ? false : true
   };
 
   const onEditGame = () => {
@@ -127,7 +131,7 @@ const GameInfo = ({ route }) => {
 
   const getButtonTitle = () => {
     if (isUserOrganiser()) {
-      return Buttons.HOME;
+      return Buttons.HOME; // TODO: Flow need to be confirm.
     } else if (isJoined) {
       return Buttons.INVITE_FRIENDS;
     } else {

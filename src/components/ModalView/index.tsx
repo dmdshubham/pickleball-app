@@ -4,7 +4,7 @@ import { ModalViewProps } from '../../types/common';
 
 const ModalView = ({
   children,
-  fromSignup,
+  fromSignup = false,
   transparent = true,
   visible = true,
   ...props

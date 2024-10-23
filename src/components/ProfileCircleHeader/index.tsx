@@ -22,10 +22,7 @@ const ProfileCircleHeader = ({
       onPress={onPressHeader}>
       <OverlappingProfileCircles images={ProfileImages} />
       <View style={styles.titleContainerStyle}>
-        <Text
-          
-          style={styles.titleStyle}
-        >
+        <Text style={styles.titleStyle} >
           {`${ProfileImages.length} ${title} `}
           <Text style={styles.subTitleStyle}>{subTitle} </Text>
         </Text>

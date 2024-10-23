@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { getGameInfo } from '@redux/reducers/getGameInfoSlice';
+import { getGameInfo, resetGameInfoData } from '@redux/reducers/getGameInfoSlice';
 
 export const useGetGameInfo = () => {
   const dispatch = useDispatch();
@@ -10,6 +10,9 @@ export const useGetGameInfo = () => {
   const getUserGameInfo = () => {
     dispatch(getGameInfo());
   };
+  const resetGameInfo = () => {
+    dispatch(resetGameInfoData());
+  };
 
-  return { loading, error, getGameInfoData, getUserGameInfo };
+  return { loading, error, getGameInfoData, getUserGameInfo, resetGameInfo };
 };

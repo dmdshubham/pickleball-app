@@ -87,6 +87,7 @@ import PassportIcon from './passportIcon';
 import PaddleLocked from './paddleLocked';
 import DuprButton from './duprButton';
 import NoRatings from './noRatings';
+import GpsCurrentLocation from './gpsCurrentLocation';
 
 export {
   ProfileEdit,
@@ -178,6 +179,7 @@ export {
   PaddleLocked,
   DuprButton,
   NoRatings,
+  GpsCurrentLocation,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

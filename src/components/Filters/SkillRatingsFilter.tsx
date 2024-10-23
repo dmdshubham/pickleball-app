@@ -114,7 +114,7 @@ const SkillRatingsFilter = ({
       )}
     </View>
   );
-  
+
   return (
     <View style={styles.skillContainer}>
       <Text

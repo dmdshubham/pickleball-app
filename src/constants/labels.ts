@@ -286,6 +286,8 @@ export const Labels = {
     Deals: 'Deals',
     Games_near_you: 'Games Near you',
     Tournaments_near_you: 'Tournaments Near you',
+    Tournaments: 'Tournaments',
+    NearYou: 'near you',
     Friends_looking: 'friends looking to play a game',
     Game_requests: 'Game requests',
     Want_to_view_games: 'Want to view games near you?',
@@ -303,6 +305,7 @@ export const Labels = {
     Friends: 'friends',
     Playing: 'playing',
     PlayingPickleball: 'playing pickleball',
+    newsError: 'Invalid Url'
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -401,7 +404,7 @@ export const Labels = {
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
-    deleteYourAccount: 'Delete your account',
+    deleteMyAccount: 'Delete my account',
     logoutMessage: 'Are you sure you want to logout ?',
     personalInfo: 'Personal info',
     playerProfile: 'Player profile',

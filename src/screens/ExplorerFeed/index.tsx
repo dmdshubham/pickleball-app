@@ -49,6 +49,7 @@ const ExploreFeed = () => {
               searchText={searchText}
               handleSearch={handleSearch}
               placeHolder={`${t('Labels.exploreScreen.SearchNear')} ${zipCode}`}
+              autoFocus={false}
             />
           ) : (
             <Text

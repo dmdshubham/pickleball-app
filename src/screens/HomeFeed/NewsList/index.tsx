@@ -14,6 +14,10 @@ import UpcomingGameCard from '@components/UpcomingGameCard';
 import PaddleNewsCard from '@screens/PaddlePassport/components/PaddleNewsCard';
 import AdView from '@components/AdView';
 import { useGetPaddles } from '@redux/hooks/useGetPaddles';
+import { WEBVIEW } from '@constants/screens';
+import { navigate } from '@utils/navUtils';
+import { Labels } from '@constants/labels';
+import { alertBox, isValidUrl } from '@utils/commonUtils';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -25,6 +29,22 @@ const NewsList = ({ newsData }) => {
     !isGuestLogin &&  getUserRecentPaddle();
     getAdd();
   }, []);
+
+  const openNewsDetails = (item) => {
+    const links = item?.externalLinks?.blocks ?? []
+    const link = links[0]?.data?.text;
+    if(!link || !isValidUrl(link)){
+      alertBox({
+        title: Labels.onboarding.Open_Email_Error,
+        message: Labels.homeFeed.newsError,
+      });
+      return
+    }
+    navigate(WEBVIEW, {
+      url: link,
+      title: Labels.homeFeed.News
+    })
+  }
 
   const renderAdView = item => {
     if (!item.contentType.includes(HOMEFEED_NEWS.TEXT)) {
@@ -60,6 +80,7 @@ const NewsList = ({ newsData }) => {
             date: item.date_created,
             time: item.minutesOfRead ?? '0',
           }}
+          onNewsPress={()=>openNewsDetails(item)}
         /> :
         item.contentType.includes(HOMEFEED_NEWS.VIDEO) ?
           <NewsVideoView

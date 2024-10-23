@@ -359,3 +359,8 @@ export const regex = {
   skillInput: /^(0\.[1-9]|[1-7](\.\d{0,2})?|8(\.0{0,2})?|[1-7](\.[0-9]{1,2})?)$/, 
   skillReplace: /[^0-9.]/g,
 };
+export const isValidUrl = (url: string) => {
+  const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
+  const isValidUrl = urlPattern.test(url)
+  return isValidUrl;
+}

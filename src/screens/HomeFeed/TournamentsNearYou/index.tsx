@@ -3,7 +3,7 @@ import { View, FlatList, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import { CloseYellow, Tournaments_near, TableList } from '@assets/images';
 import Text from '@components/Text';
-import { FontSizes, Fonts } from '@constants/common';
+import { Color, FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { NearbyDummyList } from '../../../data/DummyDataList';
@@ -60,9 +60,19 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
             </View>
             <View style={styles.headingTitleView}>
               <Text
-                content={`${tournamentData?.totalRecords ?? 0} ${Labels.homeFeed.Tournaments_near_you}`}
-                fontFamily={Fonts.workSansSemiBold}
+                content={`${tournamentData?.totalRecords ?? 0} ${Labels.homeFeed.Tournaments} ${Labels.homeFeed.NearYou}`}
+                fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontMedium5}
+                color={Color.arcticLime}
+                links={[
+                  {
+                    text: Labels.homeFeed.NearYou,
+                    onPress: () => {},
+                    style: {
+                      color: Color.white,
+                    },
+                  },
+                ]}
               />
             </View>
             <TouchableOpacity

@@ -21,14 +21,10 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.6,
     shadowRadius: BorderRadius.small2,
     elevation: 5,
-    paddingBottom: Dimension.xxxLarge1,
+    paddingBottom: Spacing.small4,
     maxHeight: Percentages.percent90,
   },
-  flatlistStyle: {
-    gap: Spacing.medium4,
-  },
   listMainStyle: {
-    marginHorizontal: Spacing.medium4,
-    marginTop: Spacing.large3,
+    marginTop: Spacing.medium1,
   },
 });

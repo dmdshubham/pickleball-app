@@ -15,13 +15,9 @@ const GameCard = ({ item, closePopup, showSignupModal }: GameCardProps) => {
   const isGuestLogin = isGuestUser();
   const showGameInfo = () => {
     closePopup && closePopup();
-    if (isGuestLogin) {
-      showSignupModal ? showSignupModal() : null;
-    } else {
-      navigate(screens.GAME_INFO, {
-        gameDetails: item,
-      });
-    }
+    navigate(screens.GAME_INFO, {
+      gameDetails: item,
+    });
   };
 
   const onJoinGame = () => {
