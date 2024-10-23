@@ -303,6 +303,7 @@ export const Labels = {
     Friends: 'friends',
     Playing: 'playing',
     PlayingPickleball: 'playing pickleball',
+    newsError: 'Invalid Url'
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -401,7 +402,7 @@ export const Labels = {
     privacyPolicy: 'Privacy Policy',
     termAndConditions: 'Terms and Conditions',
     helpSupport: 'Help & Support',
-    deleteYourAccount: 'Delete your account',
+    deleteYourAccount: 'Delete my account',
     logoutMessage: 'Are you sure you want to logout ?',
     personalInfo: 'Personal info',
     playerProfile: 'Player profile',

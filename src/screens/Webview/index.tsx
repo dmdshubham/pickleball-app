@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { SafeAreaView } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { styles } from './styles';
@@ -8,6 +8,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Color } from '@constants/common';
 
 const WebViewScreen = ({ route }) => {
+  const [loading, setLoading] = useState(true);
   return (
     <SafeAreaView style={styles.container}>
       <Header title={route?.params?.title} goBack={() => goBack()} />
@@ -15,8 +16,10 @@ const WebViewScreen = ({ route }) => {
         source={{ uri: route?.params?.url }}
         style={styles.webview}
         startInLoadingState
+        onLoadEnd={() => setLoading(false)}
+        onError={() => setLoading(false)}
         renderLoading={() => (
-          <ActivityIndicatorComponent color={Color.black} visible={true} />
+          <ActivityIndicatorComponent color={Color.black} visible={loading} />
         )}
       />
     </SafeAreaView>

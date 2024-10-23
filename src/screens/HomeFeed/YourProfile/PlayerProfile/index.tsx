@@ -36,6 +36,7 @@ const PlayerProfile = ({
         searchText={''}
         handleSearch={handleSearch}
         placeHolder={'Placeholders.SEARCH'}
+        autoFocus={false}
       />
       <View style={styles.mapContainer}>
         {location && (
