@@ -7,7 +7,6 @@ import { Pink_heart } from '@assets/images';
 import SendButton from '@assets/images/sendButton';
 import globalStyles from '@styles/globalStyles';
 import { Color } from '@constants/common';
-import { Labels } from '@constants/labels';
 import { useTranslation } from 'react-i18next';
 
 const RenderFriendsPlayList = ({ item }) => {

@@ -24,6 +24,7 @@ export const styles = StyleSheet.create({
     shadowRadius: BorderRadius.small2,
     elevation: 5,
     paddingBottom: Dimension.xxxLarge1,
+    height: Percentages.percent90
   },
   topHeadingView: {
     backgroundColor: Color.greyDark,

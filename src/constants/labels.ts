@@ -286,6 +286,8 @@ export const Labels = {
     Deals: 'Deals',
     Games_near_you: 'Games Near you',
     Tournaments_near_you: 'Tournaments Near you',
+    Tournaments: 'Tournaments',
+    NearYou: 'near you',
     Friends_looking: 'friends looking to play a game',
     Game_requests: 'Game requests',
     Want_to_view_games: 'Want to view games near you?',
