@@ -1,4 +1,4 @@
-import { Alignment, Dimension, FlexDirection, Percentages, Spacing, windowHeight } from '@constants/common';
+import { Alignment, BorderRadius, Color, Dimension, FlexDirection, Opacity, Percentages, Position, Spacing, windowHeight } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -27,5 +27,17 @@ export const styles = StyleSheet.create({
   bottomsheetHeading: {
     flexDirection: FlexDirection.row, 
     justifyContent: Alignment.space_between
-  }
+  },
+  locationButton: {
+    position: Position.absolute,
+    top: Spacing.large2,
+    right: Spacing.large2,
+    backgroundColor: Color.white,
+    borderRadius: BorderRadius.large4,
+    padding: Spacing.medium1,
+    shadowColor: Color.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: Opacity.opacity8,
+    elevation: 5,
+  },
 });

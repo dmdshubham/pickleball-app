@@ -12,7 +12,7 @@ const SkillRatingsFilter = ({
   selectedSkillRating,
 }: {
   ratingListStyle: ViewStyle;
-  selectedSkillRating: (val: { min?: string; max?: string }) => void;
+  selectedSkillRating?: (val: { min?: string; max?: string }) => void;
 }) => {
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [selectedSkillRange, setSelectedSkillRange] = useState<{
@@ -23,14 +23,17 @@ const SkillRatingsFilter = ({
   const [endRange, setEndRange] = useState<string>('');
 
   useEffect(() => {
-    if (!showCustomInput && selectedSkillRange) {
-      selectedSkillRating(selectedSkillRange);
-    } else {
-      selectedSkillRating({
-        min: startRange,
-        max: endRange,
-      });
+    if(selectedSkillRating){
+      if (!showCustomInput && selectedSkillRange) {
+        selectedSkillRating(selectedSkillRange);
+      } else {
+        selectedSkillRating({
+          min: startRange,
+          max: endRange,
+        });
+      }
     }
+   
   }, [selectedSkillRange, startRange, endRange]);
 
   const onChangeToggle = (isEnabled: boolean) => {

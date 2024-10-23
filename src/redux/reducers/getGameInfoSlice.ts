@@ -21,6 +21,9 @@ const getGameInfoSlice = createSlice({
     setgetGameInfoData: (state, action) => {
       state.getGameInfoData = action.payload;
     },
+    resetGameInfoData: state => {
+      state.getGameInfoData = null;
+    },
   },
   extraReducers: builder => {
     builder
@@ -41,4 +44,5 @@ const getGameInfoSlice = createSlice({
   },
 });
 
+export const { resetGameInfoData } = getGameInfoSlice.actions;
 export default getGameInfoSlice.reducer;

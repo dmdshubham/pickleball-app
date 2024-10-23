@@ -354,3 +354,9 @@ export const formatPhoneNumber = (input: string): string => {
   }
   return input;
 };
+
+export const isValidUrl = (url: string) => {
+  const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
+  const isValidUrl = urlPattern.test(url)
+  return isValidUrl;
+}

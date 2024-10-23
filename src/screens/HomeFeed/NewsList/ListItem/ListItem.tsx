@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Image } from 'react-native';
+import { View, Image, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
@@ -8,9 +8,12 @@ import globalStyles from '@styles/globalStyles';
 import { Labels } from '@constants/labels';
 import { formatDate, getAssetsFullUrl } from '@utils/commonUtils';
 
-const ListItem = ({ item }: ListItemProps) => {
+const ListItem = ({ item, onNewsPress }: ListItemProps) => {
   return (
-    <View style={styles.listMainView}>
+    <TouchableOpacity 
+      onPress={onNewsPress}
+      style={styles.listMainView}
+    >
       <View style={styles.listImgView}>
         <Image
           style={styles.listImgView}
@@ -38,7 +41,7 @@ const ListItem = ({ item }: ListItemProps) => {
           />
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 
