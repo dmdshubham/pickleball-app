@@ -79,32 +79,52 @@ const ProfileAvailability = ({
     const timeFrom = `${timeDuration.split('-')[0].trim()}:00`;
     const timeTo = `${timeDuration.split('-')[1].trim()}:00`;
 
+    // Ensure that timeFrom is not equal to timeTo
     if (timeFrom === timeTo) {
       alertBox({
         title: Labels.availability.Alert_Select_Valid_Time_Title,
         message: Labels.availability.Alert_Select_Valid_Time,
       });
-    } else {
-      let duplicate = false;
+      return;
+    }
 
-      const selectedDayData = days.find(item => item.day === selectedDay);
+    let duplicate = false;
 
-      if (selectedDayData) {
-        selectedDayData.availableTimes.map(i => {
-          if (i.time_from === timeFrom && i.time_to === timeTo) {
-            duplicate = true;
-            alertBox({
-              title: Labels.availability.Alert_Select_Another_Time_Title,
-              message: Labels.availability.Alert_Select_Another_Time,
-            });
-          }
-        });
-      }
+    // Find the selected day data
+    const selectedDayData = days.find(item => {
+      return item.day === availableDay;
+    });
 
-      if (!duplicate) {
-        saveAvailabileTime(timeDuration);
-        setSelectTimeVisible(false);
-      }
+    // Check if there is an overlap or duplicate time slot on the selected day
+    if (selectedDayData) {
+      selectedDayData.availableTimes.forEach(i => {
+        const existingTimeFrom = i.time_from;
+        const existingTimeTo = i.time_to;
+        // Convert time strings to comparable Date objects for overlap detection
+        const newTimeFrom = new Date(`1970-01-01T${timeFrom}`);
+        const newTimeTo = new Date(`1970-01-01T${timeTo}`);
+        const existingFrom = new Date(`1970-01-01T${existingTimeFrom}`);
+        const existingTo = new Date(`1970-01-01T${existingTimeTo}`);
+
+        // Check if the new time overlaps with any existing time slot
+        const isOverlap =
+          (newTimeFrom >= existingFrom && newTimeFrom < existingTo) || // Start time overlaps
+          (newTimeTo > existingFrom && newTimeTo <= existingTo) || // End time overlaps
+          (newTimeFrom <= existingFrom && newTimeTo >= existingTo); // Completely overlaps
+
+        if (isOverlap) {
+          duplicate = true;
+          alertBox({
+            title: Labels.availability.Alert_Select_Another_Time_Title,
+            message: Labels.availability.Alert_Select_Another_Time,
+          });
+        }
+      });
+    }
+
+    if (!duplicate) {
+      saveAvailabileTime(timeDuration, selectedDay);
+      setSelectTimeVisible(false);
     }
   };
 
@@ -146,7 +166,7 @@ const ProfileAvailability = ({
                 : 'Labels.availability.Availability_Select_Description'
             }
           />
-          {/* TODO: time being disabling, if required in future will enable 
+          {/* TODO: time being disabling, if required in future will enable
           {!fromAddAvailability ? (
             <Text
               content={'Labels.availability.Time_Zone'}
