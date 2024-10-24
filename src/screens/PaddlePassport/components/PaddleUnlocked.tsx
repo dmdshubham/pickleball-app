@@ -7,10 +7,11 @@ import {
   Fonts,
   FontSizes,
   Height,
+  Opacity,
 } from '../../../constants/common';
 import Text from '@components/Text';
 import { styles } from './styles';
-import { BG_SAVED_GAMES } from '@assets/images';
+import { WON_GAME } from '@assets/images';
 import InviteLink from '@components/InviteLink';
 import { GameInviteLink } from '../../../data/DummyDataList';
 import Button from '@components/Button';
@@ -27,7 +28,7 @@ const PaddleUnlocked = () => {
     state => state?.reducer?.userStatus?.paddleData,
   );
   const { clearUnlockedPaddle } = useUserStatus();
-  const paddleIconLink = paddles[0]?.image ?? '';
+  const paddleIconLink = paddles && paddles.length ? paddles[0]?.image : '';
   const openPaddlePassport = () => {
     navigate(PADDLE_PASSPORT);
   };
@@ -42,7 +43,10 @@ const PaddleUnlocked = () => {
   }, []);
 
   return (
-    <ImageBackground image={BG_SAVED_GAMES}>
+    <ImageBackground
+      startShadow={Opacity.opacity1}
+      image={WON_GAME}
+    >
       <View style={styles.modelContainer}>
         <View style={styles.subContainer}>
           <Text
