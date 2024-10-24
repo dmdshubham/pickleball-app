@@ -4,6 +4,7 @@ import {
   ButtonRole,
   FontSizes,
   Fonts,
+  Length,
   ResizeMode,
   Spacing,
   Steps,
@@ -104,8 +105,12 @@ const CreateNewGroup = ({
     group_description: groupDescription,
     is_private: gameType === NewGroup.PUBLIC ? false : true,
     game_formats_id: selectedGameFormat ?? [],
-    skill_min_level: Number(skillLevel.min?.replace('+', '')),
-    skill_max_level: Number(skillLevel.max?.replace('+', '')),
+    skill_min_level: Number(skillLevel.min?.replace('+', '')).toFixed(
+      Length.length1,
+    ),
+    skill_max_level: Number(skillLevel.max?.replace('+', '')).toFixed(
+      Length.length1,
+    ),
   };
 
   const onClickNext = useCallback(() => {

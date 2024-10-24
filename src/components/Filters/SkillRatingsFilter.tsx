@@ -62,7 +62,7 @@ const SkillRatingsFilter = ({
 
   const onChangeMaxSkill = (val: string) => {
     const filteredVal = val.replace(regex.skillReplace, '');
-    if (filteredVal && Number(filteredVal) < Number(startRange)) {
+    if (filteredVal && filteredVal?.length === Length.length3 && filteredVal < startRange) {
       alertBox({
         title: t('Alert.skillLevel'),
         message: t('Alert.maxLevelError'),
