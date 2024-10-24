@@ -26,7 +26,7 @@ const SectionBlock = ({
       );
       selectedValue && selectedValue(selectedItems);
     } else {
-      newItems[slugIndex].content.forEach((contentItem: any) => {
+      newItems[slugIndex].content.forEach((contentItem: SelectedValueProps) => {
         contentItem.isSelected = false;
       });
       newItems[slugIndex].content[itemIndex].isSelected = true;
