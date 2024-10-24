@@ -6,6 +6,7 @@ import FilterTags from '../FilterTags';
 import { useHomeFeedDeals } from '@redux/hooks/useHomeFeedDeals';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Color } from '@constants/common';
+import globalStyles from '@styles/globalStyles';
 
 const DealsTab = () => {
   const { dealsData, loading, fetchHomeFeedDeals } = useHomeFeedDeals();
@@ -33,7 +34,7 @@ const DealsTab = () => {
         />
       }>
       {loading && !isRefreshing ? (
-        <ActivityIndicatorComponent visible={true} />
+        <ActivityIndicatorComponent visible={true} style={globalStyles.indicatorOverlay} />
       ) : (
         <>
           {/* <FilterTags /> */}
