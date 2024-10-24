@@ -14,9 +14,7 @@ const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
   }, [isEnabled])
   
   useEffect(() => {
-    if (isToggled) {
       setIsEnabled(isToggled);
-    }
   }, [isToggled]);
 
   return (
