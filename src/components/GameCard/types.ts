@@ -15,5 +15,5 @@ export interface GameCardProps {
   editGame?: () => void;
   canEdit?: boolean;
   showSignupModal?: () => void
-
+  isPrivateCourt?: boolean
 }

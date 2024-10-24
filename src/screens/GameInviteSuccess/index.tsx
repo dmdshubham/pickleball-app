@@ -10,7 +10,7 @@ import {
   Percentages,
 } from '../../constants/common';
 import { Buttons, Labels } from '../../constants/labels';
-import { BG_SUCCESS_IMAGE, INVITE_SUCCESS } from '../../assets/images';
+import { INVITE_SUCCESS } from '../../assets/images';
 import { styles } from './styles';
 import { navigate, pop, popToTop } from '@utils/navUtils';
 import ImageBackground from '@components/ImageBackground';

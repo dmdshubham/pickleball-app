@@ -9,7 +9,6 @@ import { ArrowDown, ArrowUp, FavouriteUnselected } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
-import { Buttons, Labels } from '@constants/labels';
 import { useState } from 'react';
 import { NavigationProp, useNavigation } from '@react-navigation/native';
 import { courtItems, CourtInfo } from '../../../../data/DummyDataList';
@@ -52,7 +51,7 @@ const CourtsInfo = () => {
     <SafeAreaView style={styles.mainContainer}>
       <ScrollView style={styles.container}>
         <ImageBackground
-          source={require('../../../../assets/images/bgSavedGames.png')}
+          source={require('../../../../assets/images/inviteSuccess.png')}
           style={styles.image}>
           <TouchableOpacity style={styles.favoriteIcon}>
             <FavouriteUnselected />
