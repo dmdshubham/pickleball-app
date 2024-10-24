@@ -86,6 +86,7 @@ const AddInfo = ({
               placeholder={'Placeholders.PHONE_NUMBER'}
               parentStyle={styles.phoneInputParent}
               keyboardType={KeyboardType.PHONE_PAD}
+              inputStyle={styles.phoneNumber}
             />
           </View>
         </View>

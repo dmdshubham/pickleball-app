@@ -162,6 +162,7 @@ export enum LocationCordinatesTypes {
 export enum KeyboardType {
   PHONE_PAD = 'phone-pad',
   NUMBER_PAD = 'number-pad',
+  DECIMAL_PAD = 'decimal-pad'
 }
 export enum NativeEventKeyType {
   BACKLSPACE = 'Backspace',

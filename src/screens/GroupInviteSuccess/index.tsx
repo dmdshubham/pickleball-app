@@ -45,7 +45,7 @@ const GroupInviteSuccess = () => {
   };
 
   const handleNewGroup = () => {
-    navigate(screens.CREATE_NEW_GROUP);
+    navigate(screens.CREATE_GROUP);
   };
 
   return (
@@ -75,7 +75,7 @@ const GroupInviteSuccess = () => {
 
         <View style={styles.btnLogin}>
           <Button
-            onPress={() => {}}
+            onPress={handleNewGroup}
             sideImageComponent={<PlusWhite />}
             width={Percentages.percent48}
             title={'Buttons.NEW_GROUP'}
@@ -84,7 +84,7 @@ const GroupInviteSuccess = () => {
           />
           <TextWrapper style={styles.spacing16} />
           <Button
-            onPress={() => {}}
+            onPress={handleNewGame}
             sideImageComponent={<PlusBlack />}
             width={Percentages.percent48}
             color={Color.chineseBlack}

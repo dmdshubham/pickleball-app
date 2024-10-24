@@ -192,6 +192,9 @@ const globalStyles = StyleSheet.create({
     backgroundColor: Color.black,
     paddingTop: Spacing.large3,
   },
+  indicatorOverlay:{
+    backgroundColor:Color.transparent
+  }
 });
 
 export default globalStyles;

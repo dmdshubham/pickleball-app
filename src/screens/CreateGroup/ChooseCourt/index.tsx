@@ -28,7 +28,11 @@ import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Location } from '../../../types/common';
 import { createGroupStyles } from '../styles';
 import { LocationCordinatesTypes } from '@enums/ENUM';
-import { SelectedCourtTypeProps, ChooseFavCourtProps } from '../types';
+import {
+  SelectedCourtTypeProps,
+  ChooseFavCourtProps,
+  CourtListTypeProps,
+} from '../types';
 import { useTranslation } from 'react-i18next';
 
 const ChooseFavCourt = ({
@@ -39,7 +43,7 @@ const ChooseFavCourt = ({
   const dispatch = useDispatch();
   const { courtsData } = useFetchCourts(MapRadius);
   const [searchText, setSearchText] = useState<string>('');
-  const [filteredData, setFilteredData] = useState([]);
+  const [filteredData, setFilteredData] = useState<CourtListTypeProps[]>([]);
   const [favCourtIds, setFavCourtIds] = useState<any>([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState<Location>({
@@ -55,7 +59,17 @@ const ChooseFavCourt = ({
   const { t } = useTranslation();
   useFetchLocation({ setLocation });
 
-  const handleSearch = () => {};
+  const handleSearch = (text: string) => {
+    setSearchText(text);
+    if (text === '') {
+      setFilteredData(courtsData);
+    } else {
+      const filtered = courtsData?.filter(court =>
+        court?.court_name.toLowerCase().includes(text.toLowerCase()),
+      );
+      setFilteredData(filtered);
+    }
+  };
 
   const handleToggleFavourite = (id: string) => {
     if (favCourtIds.includes(id)) {

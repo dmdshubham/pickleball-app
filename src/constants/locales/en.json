@@ -587,5 +587,9 @@
   "ToggleButtons": {
     "VIEW_MAP": "View Map",
     "VIEW_LIST": "View List"
+  },
+  "Alert" :{
+    "skillLevel":"Skill Level",
+    "maxLevelError":"Max level should be grater then min level"
   }
 }

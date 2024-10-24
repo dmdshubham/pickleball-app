@@ -4,6 +4,7 @@ import {
   ButtonRole,
   FontSizes,
   Fonts,
+  Length,
   ResizeMode,
   Spacing,
   Steps,
@@ -40,7 +41,7 @@ const CreateNewGroup = ({
   const [modalVisible, setModalVisible] = useState<boolean>(false);
   const [profilePic, setProfilePic] = useState<string>('');
   const [gameType, setGameType] = useState<string>('');
-  const [selectedGameFormat, setSelectedGameFormat] = useState<number>();
+  const [selectedGameFormat, setSelectedGameFormat] = useState<number[]>([]);
   const [skillLevel, setSkillLevel] = useState<{ min?: string; max?: string }>({
     min: '',
     max: '',
@@ -56,6 +57,11 @@ const CreateNewGroup = ({
     } else {
       return ButtonRole.default;
     }
+  };
+
+  const extractIdFromArray = (val: SelectedValueProps[]) => {
+    const updatedArray = val?.map(item => item.id);
+    setSelectedGameFormat(updatedArray);
   };
 
   const renderGameType = ({ item, index }: any) => (
@@ -78,7 +84,12 @@ const CreateNewGroup = ({
       content={item.content}
       dataSource={groupFormatdata}
       setDataSource={setGroupFormatData}
-      selectedValue={val => setSelectedGameFormat(val.id)}
+      selectedValue={val => {
+        if (Array.isArray(val)) {
+          extractIdFromArray(val);
+        }
+      }}
+      selectMultiple
     />
   );
 
@@ -93,9 +104,13 @@ const CreateNewGroup = ({
     group_name: groupName,
     group_description: groupDescription,
     is_private: gameType === NewGroup.PUBLIC ? false : true,
-    game_formats_id: [selectedGameFormat],
-    skill_min_level: Number(skillLevel.min),
-    skill_max_level: Number(skillLevel.max),
+    game_formats_id: selectedGameFormat ?? [],
+    skill_min_level: Number(skillLevel.min?.replace('+', '')).toFixed(
+      Length.length1,
+    ),
+    skill_max_level: Number(skillLevel.max?.replace('+', '')).toFixed(
+      Length.length1,
+    ),
   };
 
   const onClickNext = useCallback(() => {
@@ -107,7 +122,6 @@ const CreateNewGroup = ({
     groupName &&
     groupDescription &&
     profilePic &&
-    selectedGameFormat&&
     skillLevel.max &&
     skillLevel.min
       ? false
