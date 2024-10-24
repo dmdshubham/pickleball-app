@@ -91,32 +91,30 @@ const HomeFeed = () => {
 
   const handleStepNavigation = () => {
     const step = userData?.profile_step;
-    navigate(PROFILE_AVAILABILITY);
-
-    // switch (true) {
-    //   case step === 0:
-    //     navigate(PERSONAL_INFO);
-    //     break;
-    //   case step === Steps.Step1:
-    //     navigate(PERSONAL_INFO, { params: Steps.Step2 });
-    //     break;
-    //   case step === Steps.Step2:
-    //     navigate(PERSONAL_INFO, { params: Steps.Step3 });
-    //     break;
-    //   case step === Steps.Step3:
-    //     navigate(PROFILE_GAME_INFO);
-    //     break;
-    //   case step === Steps.Step4:
-    //     navigate(PROFILE_RATING_NAVIGATION);
-    //     break;
-    //   case step === Steps.Step5:
-    //     navigate(PROFILE_SET_LOCATION);
-    //     break;
-    //   case step === Steps.Step6:
-    //     navigate(PROFILE_AVAILABILITY);
-    //     break;
-    //   default:
-    // }
+    switch (true) {
+      case step === 0:
+        navigate(PERSONAL_INFO);
+        break;
+      case step === Steps.Step1:
+        navigate(PERSONAL_INFO, { params: Steps.Step2 });
+        break;
+      case step === Steps.Step2:
+        navigate(PERSONAL_INFO, { params: Steps.Step3 });
+        break;
+      case step === Steps.Step3:
+        navigate(PROFILE_GAME_INFO);
+        break;
+      case step === Steps.Step4:
+        navigate(PROFILE_RATING_NAVIGATION);
+        break;
+      case step === Steps.Step5:
+        navigate(PROFILE_SET_LOCATION);
+        break;
+      case step === Steps.Step6:
+        navigate(PROFILE_AVAILABILITY);
+        break;
+      default:
+    }
   };
 
   const handleNavigateSignup = () => {
@@ -175,37 +173,37 @@ const HomeFeed = () => {
               navigateToMyAccount={navigateToMyAccount}
               imageUrl={userData?.profile_image}
             />
-            {/* {userData && userData?.profile_step !== Steps.Step7 ? ( */}
-            <Card cardStyle={styles.cardView}>
-              <View style={styles.stepCountView}>
-                <View>
-                  <Text content={'Labels.homeFeed.Complete_Your_Profile'} />
-                  <View style={styles.innerStepView}>
-                    <DefaultUserImg
-                      color={Color.white}
-                      height={Spacing.medium4}
-                      width={Spacing.medium4}
-                    />
-                    <Text
-                      content={`${userData?.profile_step}/${Steps.Step7}`}
-                      style={styles.textStep}
-                    />
-                    <ProgressView
-                      step={userData?.profile_step}
-                      totalSteps={Steps.Step7}
-                      stepCount={true}
-                      style={styles.progressView}
-                    />
+            {userData && userData?.profile_step !== Steps.Step7 ? (
+              <Card cardStyle={styles.cardView}>
+                <View style={styles.stepCountView}>
+                  <View>
+                    <Text content={'Labels.homeFeed.Complete_Your_Profile'} />
+                    <View style={styles.innerStepView}>
+                      <DefaultUserImg
+                        color={Color.white}
+                        height={Spacing.medium4}
+                        width={Spacing.medium4}
+                      />
+                      <Text
+                        content={`${userData?.profile_step}/${Steps.Step7}`}
+                        style={styles.textStep}
+                      />
+                      <ProgressView
+                        step={userData?.profile_step}
+                        totalSteps={Steps.Step7}
+                        stepCount={true}
+                        style={styles.progressView}
+                      />
+                    </View>
                   </View>
+                  <TouchableOpacity
+                    onPress={handleStepNavigation}
+                    style={styles.rightArrow}>
+                    <RightChevron />
+                  </TouchableOpacity>
                 </View>
-                <TouchableOpacity
-                  onPress={handleStepNavigation}
-                  style={styles.rightArrow}>
-                  <RightChevron />
-                </TouchableOpacity>
-              </View>
-            </Card>
-            {/* ) : null} */}
+              </Card>
+            ) : null}
             <View style={styles.headerStyle}>
               <TabHeader
                 selectedTitle={tabName}

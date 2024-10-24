@@ -147,7 +147,9 @@ const ProfileAvailability = ({
         {!fromAddAvailability ? (
           <ProgressView step={Steps.Step8} totalSteps={Steps.Step8} />
         ) : null}
-        <ScrollView contentContainerStyle={styles.scrollViewContent}>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollViewContent}>
           {selectTimeVisible ? (
             <RenderSelectTime
               handleBackPress={handleBackPress}
