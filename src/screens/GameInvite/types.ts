@@ -16,4 +16,5 @@ export interface FriendsGameInviteProps {
 export interface GameInviteTypeProps {
   isGroupCreate?: boolean;
   onPressCancle?: () => void;
+  onCreateGroup?:() => void
 }

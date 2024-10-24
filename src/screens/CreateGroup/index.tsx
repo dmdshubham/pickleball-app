@@ -74,7 +74,11 @@ const CreateGroup = () => {
         );
       case Steps.Step3:
         return (
-          <GameInvite onPressCancle={_handleInviteBackPress} isGroupCreate />
+          <GameInvite
+            onCreateGroup={() => setCurrentStep(Steps.Step1)}
+            onPressCancle={_handleInviteBackPress}
+            isGroupCreate
+          />
         );
       default:
         break;
