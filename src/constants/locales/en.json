@@ -210,7 +210,8 @@
       "Help": "Help",
       "Dupr_Success_Msg": "Your DUPR account has connected successfully!",
       "Setup_Ac_Note": "Now you can continue to set up your PickleballGo account.",
-      "Here": "here"
+      "Here": "here",
+      "Disconnect_Dupr": "Disconnect DUPR"
     },
     "exploreScreen": {
       "FindNearBy": "Find nearby",
@@ -393,7 +394,7 @@
       "privacyPolicy": "Privacy Policy",
       "termAndConditions": "Terms and Conditions",
       "helpSupport": "Help & Support",
-      "deleteYourAccount": "Delete your account",
+      "deleteMyAccount": "Delete my account",
       "logoutMessage": "Are you sure you want to logout ?",
       "personalInfo": "Personal info",
       "playerProfile": "Player profile",
@@ -555,7 +556,7 @@
     "EMPTY_STUDENT_EMAIL": "Please enter student email",
     "VALID_STUDENT_EMAIL": "Please enter valid student email",
     "PASSWORD_NOT_MATCH": "New password and confirm password do not match",
-    "VALID_PASSWORD": "Your password must be at least 8 characters long",
+    "VALID_PASSWORD": "Password must be at least 8 characters long, contain at least one lowercase and one uppercase letter, contain at least one digit.",
     "EMPTY_PHONE_NUMBER": "Please enter phone number"
   },
 

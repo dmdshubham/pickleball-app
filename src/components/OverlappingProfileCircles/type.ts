@@ -1,4 +1,4 @@
 export interface OverlappingProfileCirclesProps {
-    images: string[];
+    images?: string[];
     imageDimension?: number;
   }

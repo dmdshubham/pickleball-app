@@ -4,7 +4,6 @@ import RenderAccountSettings from './RenderAccountSettings';
 import Mail from '@assets/images/mail';
 import { Phone } from '@assets/images';
 import LockYellow from '@assets/images/lockYellow';
-import { Labels } from '@constants/labels';
 import { goBack, navigate } from '@utils/navUtils';
 import {
   CHANGE_EMAIL,
@@ -19,6 +18,7 @@ export const AccountSettingList = [
   { icon: <Phone />, itemName: 'Labels.myAccount.changePhone' },
   { icon: <LockYellow />, itemName: 'Labels.myAccount.changePassword' },
   { icon: <Language />, itemName: 'Labels.myAccount.selectLanguage' },
+  { icon: <LockYellow />, itemName: 'Labels.myAccount.deleteMyAccount' },
 ];
 
 const Account = () => {

@@ -4,13 +4,14 @@ import LinearGradient from 'react-native-linear-gradient';
 import { styles } from './styles';
 import { useSelector } from 'react-redux';
 import { Color } from '@constants/common';
-import { Labels } from '@constants/labels';
 import { DuprLogo } from '@assets/images';
 import DoublesHuman from '@assets/images/doublesHuman';
 import SinglesHuman from '@assets/images/singlesHuman';
+import { useTranslation } from 'react-i18next';
 
 const DuprRatingCard = () => {
   const duprData = useSelector(state => state.reducer.duprSlice);
+  const { t } = useTranslation();
 
   return (
     <LinearGradient

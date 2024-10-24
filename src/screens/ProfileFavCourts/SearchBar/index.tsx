@@ -7,18 +7,20 @@ interface SearchBarProps {
   searchText: string;
   handleSearch: (text: string) => void;
   placeHolder: string;
+  autoFocus?: boolean
 }
 
 const SearchBar = ({
   searchText,
   handleSearch,
   placeHolder,
+  autoFocus = true
 }: SearchBarProps) => {
   const searchInputRef = useRef(null);
   const [searchVal, setSearchVal] = useState(searchText);
 
   useEffect(() => {
-    if (searchInputRef.current) {
+    if (searchInputRef.current && autoFocus) {
       searchInputRef.current.focus();
     }
   }, [searchText]);

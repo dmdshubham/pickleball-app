@@ -196,7 +196,7 @@ export interface ModalViewProps extends ModalProps {
   transparent?: ModalProps['transparent'];
   visible?: ModalProps['visible'];
   children?: ReactNode;
-  fromSignup: boolean;
+  fromSignup?: boolean;
 }
 
 export interface GameDirectoryTypeProps {
