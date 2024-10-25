@@ -13,11 +13,13 @@ import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import { isiOS } from './src/constants/platform';
+import Gleap from 'react-native-gleapsdk';
 
 const App = () => {
-
   useEffect(() => {
-    const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
+    const apiKey = isiOS
+      ? Config.IOS_API_KEY_SUPERWALL
+      : Config.ANDROID_API_KEY_SUPERWALL;
     if (apiKey) {
       Superwall.configure(apiKey);
     }
@@ -25,6 +27,7 @@ const App = () => {
 
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
+    Gleap.initialize('GQq1DcWx8xz6uQ2E7yaYBoveZo9MKRmT');
     // TODO: time being i am commenting this else it will triggers unnecessory bg geo location events
     // utility function for background geolocation
     // const cleanupBackgroundGeolocation = configureBackgroundGeolocation();
@@ -39,7 +42,7 @@ const App = () => {
       appId={`${Config.APP_ID}`}
       chatOptions={{ localCacheStorage: mmkv }}
       platformServices={platformServices}
-      styles={{ theme: DarkUIKitTheme}}>
+      styles={{ theme: DarkUIKitTheme }}>
       <SafeAreaProvider>
         <Provider store={store}>
           <PersistGate loading={null} persistor={persistor}>

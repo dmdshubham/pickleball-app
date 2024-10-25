@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
-import Superwall from '@superwall/react-native-superwall'
+import Superwall from '@superwall/react-native-superwall';
 import { CrossIcon, DuprButton, PassportIcon } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
@@ -25,9 +25,9 @@ import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useTranslation } from 'react-i18next';
+import Gleap from 'react-native-gleapsdk';
 
 const MyAccount = () => {
-
   const { t } = useTranslation();
 
   const menuList = [
@@ -42,6 +42,11 @@ const MyAccount = () => {
       label: 'Labels.myAccount.termAndConditions',
     },
     { image: <HelpAndSupport />, label: 'Labels.myAccount.helpSupport' },
+    { image: <HelpAndSupport />, label: 'Labels.myAccount.faq' },
+    { image: <HelpAndSupport />, label: 'Labels.myAccount.news' },
+    { image: <HelpAndSupport />, label: 'Labels.myAccount.featureRequest' },
+    { image: <HelpAndSupport />, label: 'Labels.myAccount.reportABug' },
+    { image: <HelpAndSupport />, label: 'Labels.myAccount.askAQuestion' },
   ];
 
   const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
@@ -95,6 +100,24 @@ const MyAccount = () => {
               from: screens.MY_ACCOUNT,
             });
         break;
+      case 'Labels.myAccount.faq':
+        Gleap.openHelpCenter(false);
+        break;
+      case 'Labels.myAccount.news':
+        Gleap.openNews(false);
+        break;
+
+      case 'Labels.myAccount.featureRequest':
+        Gleap.startClassicForm('featurerequests', false);
+        break;
+
+      case 'Labels.myAccount.reportABug':
+        Gleap.startClassicForm('bugreporting', true);
+        break;
+      case 'Labels.myAccount.askAQuestion':
+        Gleap.startClassicForm('70c177fe9c19915aef12We', false);
+        break;
+
       default:
         break;
     }
