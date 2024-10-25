@@ -18,6 +18,7 @@ import {
   DateFormat,
 } from '@constants/common';
 import Config from 'react-native-config';
+import * as Sentry from '@sentry/react-native';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -363,4 +364,12 @@ export const isValidUrl = (url: string) => {
   const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
   const isValidUrl = urlPattern.test(url)
   return isValidUrl;
-}
+};
+
+export const initializeSentry = () => {
+  Sentry.init({
+    dsn: Config.SENTRY_DSN,
+    enableAutoSessionTracking: true,
+    debug: true,
+  });
+};

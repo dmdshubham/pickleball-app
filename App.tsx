@@ -14,12 +14,9 @@ import { firebaseConfig } from './firebaseConfig'; //should be from env, will re
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import { isiOS } from './src/constants/platform';
 import * as Sentry from '@sentry/react-native';
+import { initializeSentry } from './src/utils/commonUtils';
 
-Sentry.init({
-  dsn: Config.SENTRY_DSN,
-  enableAutoSessionTracking: true,
-  debug: true,
-});
+initializeSentry();
 
 const App = () => {
   useEffect(() => {
