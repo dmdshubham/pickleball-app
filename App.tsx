@@ -12,16 +12,12 @@ import store, { persistor } from './src/redux/store';
 import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
-import { isiOS } from './src/constants/platform';
+import { isAndroid, isiOS } from './src/constants/platform';
+import { Adjust, AdjustConfig } from 'react-native-adjust';
+import { AdjustOaid } from 'react-native-adjust-oaid';
 
 const App = () => {
-
-  useEffect(() => {
-    const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
-    if (apiKey) {
-      Superwall.configure(apiKey);
-    }
-  }, []);
+  console.log("${Config.ADJUST_COM_APP_TOKEN}", Config.ADJUST_COM_APP_TOKEN, Config.APP_ID);
 
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
@@ -30,6 +26,20 @@ const App = () => {
     // const cleanupBackgroundGeolocation = configureBackgroundGeolocation();
     // Cleanup on unmount
     // return cleanupBackgroundGeolocation;
+
+    /** Adjust.com SDK initialisation */
+    const adjustConfig = new AdjustConfig(`${Config.ADJUST_COM_APP_TOKEN}`, AdjustConfig.EnvironmentSandbox);
+    adjustConfig.setLogLevel(AdjustConfig.LogLevelDebug);
+    if (isAndroid) {
+      AdjustOaid.readOaid();
+    }
+    Adjust.initSdk(adjustConfig);
+
+    const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
+    if (apiKey) {
+      Superwall.configure(apiKey);
+    }
+    return Adjust.componentWillUnmount();
   }, []);
 
   const mmkv = new MMKV();
