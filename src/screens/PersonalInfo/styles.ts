@@ -222,5 +222,8 @@ export const styles = StyleSheet.create({
   },
   backButtonText:{
     alignSelf:Alignment.center
+  },
+  phoneNumber:{
+    paddingBottom:Spacing.xxSmall
   }
 });

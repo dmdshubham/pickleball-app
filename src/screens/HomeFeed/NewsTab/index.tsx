@@ -9,6 +9,8 @@ import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import LocationModal from '@components/LocationModal';
 import { requestPermission, storeData } from '@utils/authUtils';
 import { Affirmatives } from '@enums/ENUM';
+import { styles } from 'navigators/TabNavigatorStyle';
+import globalStyles from '@styles/globalStyles';
 
 const NewsTab = () => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
@@ -72,6 +74,7 @@ const NewsTab = () => {
       {loading && !isRefreshing ? (
         <ActivityIndicatorComponent
           visible={true}
+          style={globalStyles.indicatorOverlay}
         />
       ) : (
         <NewsList newsData={newsData?.location?.data ?? []} />

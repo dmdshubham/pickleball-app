@@ -158,6 +158,7 @@ const GameInfo = ({ route }) => {
           item={gameDetails}
           canEdit={isUserOrganiser()}
           editGame={onEditGame}
+          isPrivateCourt={true}
         />
         <View style={styles.addPlayerView}>
           <Text

@@ -20,7 +20,11 @@ import { InvitedMembers } from '../../data/DummyDataList';
 import { useRoute } from '@react-navigation/native';
 import { GameInviteTypeProps } from './types';
 
-const GameInvite = ({ isGroupCreate, onPressCancle }: GameInviteTypeProps) => {
+const GameInvite = ({
+  isGroupCreate,
+  onPressCancle,
+  onCreateGroup,
+}: GameInviteTypeProps) => {
   const route = useRoute();
   const [tabName, setTab] = useState(Labels.gameInvite.Friends);
   const [selectedGroups, setSelectedGroups] = useState([]);
@@ -55,7 +59,7 @@ const GameInvite = ({ isGroupCreate, onPressCancle }: GameInviteTypeProps) => {
     if (!isGroupCreate) {
       goBack();
     } else {
-      onPressCancle && onPressCancle()
+      onPressCancle && onPressCancle();
     }
   };
 
@@ -65,6 +69,7 @@ const GameInvite = ({ isGroupCreate, onPressCancle }: GameInviteTypeProps) => {
         inviteType: tabName,
         inviteMemberList: InvitedMembers,
       });
+      onCreateGroup && onCreateGroup();
     } else {
       navigate(screens.GAME_INVITE_SUCCESS, {
         inviteType: tabName,

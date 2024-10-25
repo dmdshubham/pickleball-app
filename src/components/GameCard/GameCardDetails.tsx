@@ -1,11 +1,12 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { Location_marker, Pink_heart, ProfileEdit } from '@assets/images';
+import { HomeBottomImg, Location_marker, Pink_heart, ProfileEdit } from '@assets/images';
 import {
   Color,
   Fonts,
   FontSizes,
+  Height,
 } from '@constants/common';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
@@ -14,8 +15,14 @@ import globalStyles from '@styles/globalStyles';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { isGuestUser } from '@utils/authRoles';
 
-const GameCardDetails = ({ item, editGame, canEdit }: GameCardProps) => {
+const GameCardDetails = ({ item, editGame, canEdit, isPrivateCourt = false }: GameCardProps) => {
   const isGuestLogin = isGuestUser();
+  const getCourtIcon = () => (
+    isGuestLogin ? 
+      <Location_marker color={Color.white} /> :
+      isPrivateCourt ? <HomeBottomImg height={Height.height16} width={Height.height16} /> : 
+      <Pink_heart />   // TODO: - isFavourite check will be implemented while API integration.
+  );
   return (
     <>
       <View style={styles.editContainer}>
@@ -40,10 +47,7 @@ const GameCardDetails = ({ item, editGame, canEdit }: GameCardProps) => {
         style={styles.dateText}
       />
       <View style={styles.pinkHeartView}>
-        {isGuestLogin ? 
-          <Location_marker color={Color.white} />:
-          <Pink_heart /> // TODO: - isFavourite check will be implemented while API integration.
-        }
+        {getCourtIcon()}
         <Text
           content={item.address}
           fontFamily={Fonts.sfProRegular}

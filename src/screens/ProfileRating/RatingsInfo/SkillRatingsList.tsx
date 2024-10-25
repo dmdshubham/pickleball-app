@@ -1,16 +1,28 @@
 import { FlatList, ViewStyle } from 'react-native';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { SkillLevelRange } from '@constants/common';
 import RenderRange from '../RenderRange';
 
 const SkillRatingsList = ({
   selectedSkill,
   style,
+  isToggled,
 }: {
-  selectedSkill: (val: { min: string; max: string }) => void;
+  selectedSkill: (val: { min: string; max: string } | null) => void;
+  isToggled?: boolean;
   style: ViewStyle;
 }) => {
   const [ratingRangeData, setRatingRangeData] = useState([...SkillLevelRange]);
+
+  useEffect(() => {
+    if (isToggled) {
+      ratingRangeData.forEach(item => {
+        item.isSelect = false;
+      });
+      setRatingRangeData([...ratingRangeData]);
+      selectedSkill(null);
+    }
+  }, [isToggled]);
 
   const onSelect = (label: string, range: string) => {
     ratingRangeData.forEach(item => {

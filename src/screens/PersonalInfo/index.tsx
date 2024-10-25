@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, View } from 'react-native';
+import { Alert, Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import TextWrapper from '@components/TextWrapper';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -233,49 +233,51 @@ const PersonalInfo = () => {
 
   return (
     <CommonSafeAreaView>
-      <View style={styles.container}>
-        <View style={styles.padding24}>
-          <ProgressView step={stepCount} totalSteps={Steps.Step9} />
-          <StepHeader
-            heading={header}
-            additionalText={additionalText}
-            subHeading={subHeader}
-            styles={[globalStyles.width80, styles.marginVert]}
-          />
-          {RenderProfileInfoSteps()}
-        </View>
-        {!modalVisible && step !== StepsUI.enterCode ? (
-          <View style={styles.bottomView}>
-            <Button
-              width={Percentages.percent45}
-              title={
-                step === StepsUI.personalInfo
-                  ? 'Buttons.CANCEL'
-                  : 'Buttons.BACK'
-              }
-              role={ButtonRole.transparentContainerYellow}
-              color={Color.white}
-              onPress={handleBackPress}
+      <TouchableWithoutFeedback accessible={false} onPress={Keyboard.dismiss}>
+        <View style={styles.container}>
+          <View style={styles.padding24}>
+            <ProgressView step={stepCount} totalSteps={Steps.Step9} />
+            <StepHeader
+              heading={header}
+              additionalText={additionalText}
+              subHeading={subHeader}
+              styles={[globalStyles.width80, styles.marginVert]}
             />
-            <TextWrapper style={styles.spacing16} />
-            <Button
-              width={Percentages.percent45}
-              color={Color.chineseBlack}
-              title={'Buttons.NEXT'}
-              onPress={handleNext}
-              role={nextButtonRole()}
-            />
+            {RenderProfileInfoSteps()}
           </View>
-        ) : null}
-        {showCountryModal ? (
-          <CountryCodePicker
-            selectedCountryCode={val => setCountryCode(val)}
-            onDismiss={_handleToggleModal}
-            onRequestClose={_handleToggleModal}
-            isVisible={showCountryModal}
-          />
-        ) : null}
-      </View>
+          {!modalVisible && step !== StepsUI.enterCode ? (
+            <View style={styles.bottomView}>
+              <Button
+                width={Percentages.percent45}
+                title={
+                  step === StepsUI.personalInfo
+                    ? 'Buttons.CANCEL'
+                    : 'Buttons.BACK'
+                }
+                role={ButtonRole.transparentContainerYellow}
+                color={Color.white}
+                onPress={handleBackPress}
+              />
+              <TextWrapper style={styles.spacing16} />
+              <Button
+                width={Percentages.percent45}
+                color={Color.chineseBlack}
+                title={'Buttons.NEXT'}
+                onPress={handleNext}
+                role={nextButtonRole()}
+              />
+            </View>
+          ) : null}
+          {showCountryModal ? (
+            <CountryCodePicker
+              selectedCountryCode={val => setCountryCode(val)}
+              onDismiss={_handleToggleModal}
+              onRequestClose={_handleToggleModal}
+              isVisible={showCountryModal}
+            />
+          ) : null}
+        </View>
+      </TouchableWithoutFeedback>
     </CommonSafeAreaView>
   );
 };
