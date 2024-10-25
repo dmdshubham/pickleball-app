@@ -13,7 +13,6 @@ import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import { isiOS } from './src/constants/platform';
-import Gleap from 'react-native-gleapsdk';
 
 const App = () => {
   useEffect(() => {
@@ -27,7 +26,6 @@ const App = () => {
 
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
-    Gleap.initialize('GQq1DcWx8xz6uQ2E7yaYBoveZo9MKRmT');
     // TODO: time being i am commenting this else it will triggers unnecessory bg geo location events
     // utility function for background geolocation
     // const cleanupBackgroundGeolocation = configureBackgroundGeolocation();
