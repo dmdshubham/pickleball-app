@@ -50,7 +50,7 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={[globalStyles.modalView, styles.paddingZero]}>
+        <View style={globalStyles.modalView}>
           <View style={styles.topHeadingView}>
             <View style={styles.tourImgView}>
               <Tournaments_near />

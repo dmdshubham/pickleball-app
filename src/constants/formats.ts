@@ -9,7 +9,9 @@ export const DATE_FORMATS = {
   SHORT: 'short',
   NARROW: 'narrow',
   MMMDDYYYY: 'MMM DD, YYYY',
-  DDMMM: 'DD MMM'
+  DDMMM: 'DD MMM',
+  dddDDMMMM: 'ddd, DD MMM', // Sat, 13 April
+  hmma: 'h:mma' // 9:00am
 };
 
 export const TIME_FORMAT = {

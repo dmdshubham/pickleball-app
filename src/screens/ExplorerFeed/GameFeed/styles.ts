@@ -18,6 +18,5 @@ export const styles = StyleSheet.create({
   },
   flatlistStyle: {
     gap: Spacing.medium4,
-    height: Percentages.hundred,
   },
 });

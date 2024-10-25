@@ -1,13 +1,11 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
-import { Labels } from '../../../constants/labels';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
 import { FontSizes, Fonts, Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
-import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
 import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
 import { FilterImg } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
@@ -21,19 +19,38 @@ import Filters from '@components/Filters';
 import { GameFilterData } from './filterGameData';
 import SignUpModal from '@components/SignUpModal';
 import { useTranslation } from 'react-i18next';
+import { useExploreGame } from '@redux/hooks/useExploreGame';
+import { changeApiLocationObj } from '../../../models/recentCourtsModel';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GameFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
+  const [gamesForLoc, setGamesForLoc] = useState([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
-  const sliderValue = 200
-  const { courtsData, loading, error } = useFetchCourts(sliderValue);
+  const sliderValue = 200;
+  const { courtsData, error } = useFetchCourts(sliderValue);
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const createGame = () => {}
+  const { getGameCourtList, nearByGameData, loading } = useExploreGame();
+  const radiusToSearchGame = 10; // TODO : Distance radius will be selcted by user in player profile (API change required)
+
+  useEffect(() => {
+    if (location) {
+      getGameCourtList(
+        26.479263,
+        -80.165254,
+        // location.latitude,
+        // location.longitude,
+        radiusToSearchGame,
+      );
+    }
+  }, [location]);
+
+  const createGame = () => {};
 
   const handleClose = () => setIsVisibleGamesFilter(false);
   const { t } = useTranslation();
@@ -45,15 +62,15 @@ const GameFeed = () => {
   }, []);
 
   const getNearByContent = () => {
-    switch (listData.length) {
+    switch (nearByGameData?.total_game_count) {
       case 0:
-        return `No ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`
+        return `No ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`;
       case 1:
-        return `1 ${t('Labels.exploreScreen.Game')} ${t('Labels.exploreScreen.NearBy')}`
+        return `1 ${t('Labels.exploreScreen.Game')} ${t('Labels.exploreScreen.NearBy')}`;
       default:
-        return `${listData.length} ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`
+        return `${nearByGameData?.total_game_count} ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`;
     }
-  }
+  };
 
   const locationListHeader = () => {
     return (
@@ -61,28 +78,43 @@ const GameFeed = () => {
         ProfileImages={ProfileImages}
         title={t('Labels.exploreScreen.People')}
         subTitle={t('Labels.exploreScreen.WantToPlay')}
-        onPressHeader={()=>setIsVisibleFriendsPopup(true)}
+        onPressHeader={() => setIsVisibleFriendsPopup(true)}
       />
-    )
-  }
+    );
+  };
+
+  const listFooterComponent = () => {
+    return <View style={globalStyles.listBottomView} />;
+  };
 
   const noGameNearby = () => (
-    <TextButtonRow 
+    <TextButtonRow
       note={'Labels.exploreScreen.NoGame'}
       buttonName={'Labels.exploreScreen.CreateGame'}
       onButtonPress={createGame}
     />
-  )
+  );
 
-  const renderLocationCard = ({ item }: LocationListItemProps) => (
-    <LocationCard 
-      item={item}
-      onCardPress={()=>{
-        setSelectedLocation(item)
-        setIsVisibleGamesPopup(true)
-      }}
-    />
-  )
+  const onSelectLocation = item => {
+    setSelectedLocation(changeApiLocationObj(item.location));
+    setGamesForLoc(item?.games ?? []);
+    setIsVisibleGamesPopup(true);
+  };
+
+  const renderLocationCard = ({ item }: any) => {
+    const locationDetails = {
+      ...item.location,
+      total_game_count: item?.games ? item.games.length : 0,
+    };
+    return (
+      <LocationCard
+        item={changeApiLocationObj(locationDetails)}
+        onCardPress={() => {
+          onSelectLocation(item);
+        }}
+      />
+    );
+  };
 
   const listViewContent = () => (
     <View style={styles.listView}>
@@ -91,61 +123,71 @@ const GameFeed = () => {
           content={getNearByContent()}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge2}
-          style={ globalStyles.header2}
+          style={globalStyles.header2}
         />
         <TouchableOpacity onPress={() => setIsVisibleGamesFilter(true)}>
           <FilterImg />
         </TouchableOpacity>
       </View>
       <FlatList
-        data={listData}
-        extraData={listData}
+        data={nearByGameData?.locations ?? []}
+        extraData={nearByGameData?.locations ?? []}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderLocationCard}
         ListHeaderComponent={locationListHeader}
+        ListFooterComponent={listFooterComponent}
         ListEmptyComponent={noGameNearby}
         contentContainerStyle={styles.flatlistStyle}
       />
     </View>
-  )
+  );
 
   const mapViewContent = () => {
-    return(
+    return (
       <CustomMap
         location={location}
         radius={sliderValue}
-        courts={courtsData}
+        courts={courtsData ?? []}
         showBottomSheet={true}
         favCourtIds={[]}
         isFullScreenMap={true}
       />
-    )
-  }
+    );
+  };
 
   return (
     <View style={styles.container}>
-      {isListView ? listViewContent() : mapViewContent()}
-      {listData.length > 0 ? (
-        <ToggleButton 
-          isListView={isListView} 
-          toggleView={toggleView} 
-          bottomPosition={Spacing.large3}
+      {loading ? (
+        <ActivityIndicatorComponent visible={loading} />
+      ) : (
+        <>
+          {isListView ? listViewContent() : mapViewContent()}
+          {listData.length > 0 ? (
+            <ToggleButton
+              isListView={isListView}
+              toggleView={toggleView}
+              bottomPosition={Spacing.large3}
+            />
+          ) : null}
+        </>
+      )}
+      {isVisibleGamesPopup ? (
+        <GameListPopup
+          selectedLocation={selectedLocation}
+          handleClose={() => setIsVisibleGamesPopup(false)}
+          showSignupModal={() => setShowGuestModal(true)}
+          gameList={gamesForLoc}
         />
       ) : null}
-      {isVisibleGamesPopup ? 
-        <GameListPopup 
-          selectedLocation={selectedLocation}
-          handleClose={()=>setIsVisibleGamesPopup(false)}
-          showSignupModal={()=>setShowGuestModal(true)} 
-        /> : null}
-      {isVisibleFriendsPopup ? 
-        <FriendListPopup 
-          handleClose={()=>setIsVisibleFriendsPopup(false)} 
-        /> : null}
+      {isVisibleFriendsPopup ? (
+        <FriendListPopup handleClose={() => setIsVisibleFriendsPopup(false)} />
+      ) : null}
       {isVisibleGamesFilter ? (
         <Filters filterData={GameFilterData} handleClose={handleClose} />
       ) : null}
-      {showGuestModal ? <SignUpModal handleClose={() => setShowGuestModal(false)} /> : null}
+      {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
     </View>
   );
 };
