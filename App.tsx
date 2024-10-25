@@ -17,8 +17,6 @@ import { Adjust, AdjustConfig } from 'react-native-adjust';
 import { AdjustOaid } from 'react-native-adjust-oaid';
 
 const App = () => {
-  console.log("${Config.ADJUST_COM_APP_TOKEN}", Config.ADJUST_COM_APP_TOKEN, Config.APP_ID);
-
   useEffect(() => {
     firebase.initializeApp(firebaseConfig);
     // TODO: time being i am commenting this else it will triggers unnecessory bg geo location events
@@ -39,6 +37,7 @@ const App = () => {
     if (apiKey) {
       Superwall.configure(apiKey);
     }
+
     return Adjust.componentWillUnmount();
   }, []);
 
