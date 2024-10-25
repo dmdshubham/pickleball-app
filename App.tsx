@@ -13,9 +13,15 @@ import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import { isiOS } from './src/constants/platform';
+import * as Sentry from '@sentry/react-native';
+
+Sentry.init({
+  dsn: Config.SENTRY_DSN,
+  enableAutoSessionTracking: true,
+  debug: true,
+});
 
 const App = () => {
-
   useEffect(() => {
     const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
     if (apiKey) {
@@ -51,4 +57,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default Sentry.wrap(App);
