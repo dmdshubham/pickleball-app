@@ -106,11 +106,15 @@ const GameFeed = () => {
       ...item.location,
       total_game_count: item?.games ? item.games.length : 0,
     };
+    const gameLists = {
+      location: locationDetails,
+      games: item.games
+    }
     return (
       <LocationCard
         item={changeApiLocationObj(locationDetails)}
         onCardPress={() => {
-          onSelectLocation(item);
+          onSelectLocation(gameLists);
         }}
       />
     );
