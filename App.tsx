@@ -12,9 +12,9 @@ import store, { persistor } from './src/redux/store';
 import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
-import { isAndroid, isiOS } from './src/constants/platform';
-import { Adjust, AdjustConfig } from 'react-native-adjust';
-import { AdjustOaid } from 'react-native-adjust-oaid';
+import { isiOS } from './src/constants/platform';
+import { Adjust } from 'react-native-adjust';
+import {initializeAdjustSDK } from './src/analytics/analytics';
 
 const App = () => {
   useEffect(() => {
@@ -25,13 +25,7 @@ const App = () => {
     // Cleanup on unmount
     // return cleanupBackgroundGeolocation;
 
-    /** Adjust.com SDK initialisation */
-    const adjustConfig = new AdjustConfig(`${Config.ADJUST_COM_APP_TOKEN}`, AdjustConfig.EnvironmentSandbox);
-    adjustConfig.setLogLevel(AdjustConfig.LogLevelDebug);
-    if (isAndroid) {
-      AdjustOaid.readOaid();
-    }
-    Adjust.initSdk(adjustConfig);
+    initializeAdjustSDK();
 
     const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
     if (apiKey) {

@@ -1,12 +1,24 @@
 import { Platform } from 'react-native';
-import { Adjust, AdjustEvent, AdjustAdRevenue, AdjustAppStoreSubscription } from 'react-native-adjust';
+import { Adjust, AdjustEvent, AdjustAdRevenue, AdjustAppStoreSubscription, AdjustConfig } from 'react-native-adjust';
 import DeviceInfo from 'react-native-device-info';
 import NetInfo from '@react-native-community/netinfo';
 import { DEVICE_INFO, NETWORK_INFO, TIMEZONE_INFO } from './events';
 import Config from 'react-native-config';
+import { isAndroid } from '@constants/platform';
+import { AdjustOaid } from 'react-native-adjust-oaid';
 
 // TODO: this is just common sample functions i have created
 // Once we get detailed information about events to collected will modify accordingly
+
+export const initializeAdjustSDK = () => {
+  /** Adjust.com SDK initialisation */
+  const adjustConfig = new AdjustConfig(`${Config.ADJUST_COM_APP_TOKEN}`, AdjustConfig.EnvironmentSandbox);
+  adjustConfig.setLogLevel(AdjustConfig.LogLevelDebug);
+  if (isAndroid) {
+    AdjustOaid.readOaid();
+  }
+  Adjust.initSdk(adjustConfig);
+};
 
 export const trackEvent = (token: string, key: string, value: string) => {
   const adjustEvent = new AdjustEvent(token);
