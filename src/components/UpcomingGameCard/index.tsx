@@ -21,13 +21,13 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
    // returns the icon for game card header with respect to gameType 
    const getGameIcon = (gameType: string) => {
     switch (gameType) {
-      case GameType.singles:
+      case GameType.SINGLES:
         return <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
-      case GameType.doubles:
+      case GameType.DOUBLES:
         return <DoublesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
-      case GameType.practice:
+      case GameType.PRACTICE:
         return <PracticeNet height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
-      case GameType.drills:
+      case GameType.DRILLS:
         return <DrillsIcon height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
       default:
         return <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3}  />

@@ -465,11 +465,11 @@ export enum SliceNames {
 }
 
 export enum GameType {
-  singles = 'Single', // game_format_id = 1
-  doubles = 'Doubles', // game_format_id = 3
-  practice = 'Practice', // game_format_id = 4
-  drills = 'Drills', // game_format_id = 5
-  skinnySingles = 'Skinny Singles', // Need to check UI Card, game_format_id = 2
+  SINGLES = 'Single', // game_format_id = 1
+  DOUBLES = 'Doubles', // game_format_id = 3
+  PRACTICE = 'Practice', // game_format_id = 4
+  DRILLS = 'Drills', // game_format_id = 5
+  SKINNY_SINGLES = 'Skinny Singles', // Need to check UI Card, game_format_id = 2
 }
 
 export const SkillLevelRange = [

@@ -21,7 +21,7 @@ export const validateNearByGameData = nearByGameRes => {
 
 export const changeApiGameObj = (apiGameObj: any) => {
   let gameObj: ItemProps = {
-    type: GameType.singles,
+    type: GameType.SINGLES,
     date: '',
     levelRange: '',
     time: '',
@@ -46,22 +46,22 @@ export const changeApiGameObj = (apiGameObj: any) => {
 export const getGameType = (game_format_id: number) => {
   switch (game_format_id) {
     case 1:
-      return GameType.singles;
+      return GameType.SINGLES;
+    case 2: // New games type
+      return GameType.SKINNY_SINGLES;
     case 3:
-      return GameType.doubles;
+      return GameType.DOUBLES;
     case 4:
-      return GameType.practice;
+      return GameType.PRACTICE;
     case 5:
-      return GameType.drills;
+      return GameType.DRILLS;
     default:
-      return GameType.singles;
+      return GameType.SINGLES;
   }
 };
 
 const getLevelRange = (skill_min_level: number, skill_max_level: number) =>
   `${insertDecimal(skill_min_level)}-${insertDecimal(skill_max_level)}`;
-
-
 
 const getGameDate = (start_date: string) =>
   formatDate(start_date, DATE_FORMATS.dddDDMMMM);

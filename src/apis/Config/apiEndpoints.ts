@@ -32,7 +32,7 @@ const API_ENDPOINTS = {
   RECENT_COURTS: 'v1/users/Recent-location',
 
   // Game Endpoints : 
-  GAMES_DIRECTORY:`${GAME_ENDPOINT}/dictionary`,
+  GAME_FORMATS:`${GAME_ENDPOINT}/dictionary`,
   EXPLORE_GAME:  `${GAME_ENDPOINT}/find-games`,
 
   UPLOAD_GROUP_IMAGE:'v1/groups/upload-image',

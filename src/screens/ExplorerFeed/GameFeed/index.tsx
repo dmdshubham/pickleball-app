@@ -104,7 +104,7 @@ const GameFeed = () => {
   const renderLocationCard = ({ item }: any) => {
     const locationDetails = {
       ...item.location,
-      total_game_count: item?.games ? item.games.length : 0,
+      total_game_count: item?.games ? item?.games?.length : 0,
     };
     const gameLists = {
       location: locationDetails,
@@ -166,7 +166,7 @@ const GameFeed = () => {
       ) : (
         <>
           {isListView ? listViewContent() : mapViewContent()}
-          {listData.length > 0 ? (
+          {listData?.length > 0 ? (
             <ToggleButton
               isListView={isListView}
               toggleView={toggleView}
