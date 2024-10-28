@@ -68,6 +68,6 @@ export const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
   },
   mapStyles: {
-    height: windowHeight,
+    height: Percentages.hundred,
   },
 });
