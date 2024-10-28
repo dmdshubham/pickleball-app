@@ -1,4 +1,4 @@
-import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
+import { FlatList, TouchableOpacity, View } from 'react-native';
 import { CrossIcon } from '@assets/images';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -10,6 +10,7 @@ import { styles } from './styles';
 import HelpAndSupport from '@assets/images/helpAndSupport';
 import GleapInitialization from './hooks/useGleapInitialization';
 import Config from 'react-native-config';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const Help = () => {
   GleapInitialization();
@@ -45,7 +46,7 @@ const Help = () => {
   };
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView>
       <View style={styles.container}>
         <TouchableOpacity style={styles.crossIconStyle} onPress={goBack}>
           <CrossIcon />
@@ -61,7 +62,7 @@ const Help = () => {
           keyExtractor={item => item.label}
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 
