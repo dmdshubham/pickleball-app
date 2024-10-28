@@ -18,6 +18,7 @@ import {
   DateFormat,
 } from '@constants/common';
 import Config from 'react-native-config';
+import * as Sentry from '@sentry/react-native';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -368,4 +369,12 @@ export const isValidUrl = (url: string) => {
 // Add decimal to number, fixed 1 digit after decimal
 export const insertDecimal = (num: number) => {
   return num.toFixed(1);
+};
+
+export const initializeSentry = () => {
+  Sentry.init({
+    dsn: Config.SENTRY_DSN,
+    enableAutoSessionTracking: true,
+    debug: true,
+  });
 };
