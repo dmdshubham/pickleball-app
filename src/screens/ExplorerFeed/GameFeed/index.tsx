@@ -6,7 +6,7 @@ import Text from '../../../components/Text';
 import { FontSizes, Fonts, Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
-import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
+import { ProfileImages } from '../../../data/DummyDataList';
 import { FilterImg } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
@@ -24,10 +24,9 @@ import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GameFeed = () => {
-  const [listData, setListData] = useState(GamesNearList);
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
+  const [selectedLocation, setSelectedLocation] = useState();
   const [gamesForLoc, setGamesForLoc] = useState([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
@@ -166,7 +165,7 @@ const GameFeed = () => {
       ) : (
         <>
           {isListView ? listViewContent() : mapViewContent()}
-          {listData?.length > 0 ? (
+          {nearByGameData?.total_game_count > 0 ? (
             <ToggleButton
               isListView={isListView}
               toggleView={toggleView}

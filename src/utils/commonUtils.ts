@@ -368,7 +368,7 @@ export const isValidUrl = (url: string) => {
 
 // Add decimal to number, fixed 1 digit after decimal
 export const insertDecimal = (num: number) => {
-  return num.toFixed(1);
+  return num?.toFixed(1);
 };
 
 export const initializeSentry = () => {
