@@ -112,5 +112,9 @@
 	</array>
 	<key>BranchAppDomain</key>
 	<string>auv0c.app.link</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
 </dict>
 </plist>
