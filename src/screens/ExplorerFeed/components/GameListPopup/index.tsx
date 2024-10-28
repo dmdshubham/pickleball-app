@@ -5,20 +5,20 @@ import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { gameListPopupProps } from './types';
 import GameCard from '@components/GameCard';
-import { GameCardProps } from '@components/GameCard/types';
-import { SinglesNewsDummyList } from '../../../../data/DummyDataList';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
+import { changeApiGameObj } from '../../../../models/gameModel';
 
 const GameListPopup = ({
   handleClose,
   selectedLocation,
   showSignupModal,
+  gameList = []
 }: gameListPopupProps) => {
-  const [listData, setListData] = useState(SinglesNewsDummyList);
+  const [listData, setListData] = useState(gameList);
 
-  const renderGameCard = ({ item }: GameCardProps) => (
+  const renderGameCard = ({ item }: any) => (
     <GameCard
-      item={item}
+      item={changeApiGameObj(item)}
       closePopup={handleClose}
       showSignupModal={showSignupModal}
     />
@@ -26,7 +26,7 @@ const GameListPopup = ({
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={styles.modalView}>
+        <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
           <LocationCard
             item={selectedLocation}
             onCardPress={() => {}}

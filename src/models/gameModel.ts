@@ -1,0 +1,81 @@
+import { ItemProps } from '@components/GameCard/types';
+import { GameType } from '@constants/common';
+import { DATE_FORMATS } from '@constants/formats';
+import { formatDate, insertDecimal } from '@utils/commonUtils';
+
+export interface GameResultType {
+  locations: GameLocationCollection[];
+}
+
+export interface GameLocationCollection {
+  location: any;
+  games: any;
+}
+ 
+export const validateNearByGameData = nearByGameRes => {
+  let nearByGameResult = {};
+  nearByGameResult.locations  = nearByGameRes?.locations ?? [];
+  nearByGameResult.total_game_count  = nearByGameRes?.total_game_count ?? 0;
+  return nearByGameResult;
+};
+
+export const changeApiGameObj = (apiGameObj: any) => {
+  let gameObj: ItemProps = {
+    type: GameType.SINGLES,
+    date: '',
+    levelRange: '',
+    time: '',
+    address: '',
+    players: '',
+  };
+  gameObj.type = getGameType(apiGameObj.game_format_id);
+  gameObj.date = getGameDate(apiGameObj.start_date);
+  gameObj.levelRange = getLevelRange(
+    apiGameObj.skill_min_level,
+    apiGameObj.skill_max_level,
+  );
+  gameObj.time = getGameTiming(apiGameObj.start_date, apiGameObj.end_date);
+  gameObj.address = getGameLocation(apiGameObj?.location);
+  gameObj.players = getGamePlayerData(
+    apiGameObj.joined_players,
+    apiGameObj.max_players,
+  );
+  return gameObj;
+};
+
+export const getGameType = (game_format_id: number) => {
+  switch (game_format_id) {
+    case 1:
+      return GameType.SINGLES;
+    case 2: // New games type
+      return GameType.SKINNY_SINGLES;
+    case 3:
+      return GameType.DOUBLES;
+    case 4:
+      return GameType.PRACTICE;
+    case 5:
+      return GameType.DRILLS;
+    default:
+      return GameType.SINGLES;
+  }
+};
+
+const getLevelRange = (skill_min_level: number, skill_max_level: number) =>
+  `${insertDecimal(skill_min_level)}-${insertDecimal(skill_max_level)}`;
+
+const getGameDate = (start_date: string) =>
+  formatDate(start_date, DATE_FORMATS.dddDDMMMM);
+
+const getGameTiming = (start_date: string, end_date: string) => {
+  const startTime = formatDate(start_date, DATE_FORMATS.hmma);
+  const endTime = formatDate(end_date, DATE_FORMATS.hmma);
+  return `${startTime} - ${endTime}`;
+};
+
+const getGameLocation = (location) => {
+  return location?.court_name ?? "";
+};
+
+const getGamePlayerData = (joined_player: number, max_players: number) => {
+  return `${joined_player ?? 0}/${max_players} players`;
+};

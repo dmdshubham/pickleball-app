@@ -19,13 +19,13 @@ const GameCardHeader = ({ item, isGameInfoHeader = false }: GameCardProps) => {
   // returns the icon for game card header with respect to gameType 
   const getGameIcon = (gameType: string) => {
     switch (gameType) {
-      case GameType.singles:
+      case GameType.SINGLES:
         return <SinglesBat />
-      case GameType.doubles:
+      case GameType.DOUBLES:
         return <DoublesBat />
-      case GameType.practice:
+      case GameType.PRACTICE:
         return <PracticeNet />
-      case GameType.drills:
+      case GameType.DRILLS:
         return <DrillsIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
       default:
         return <SinglesBat />
@@ -33,7 +33,7 @@ const GameCardHeader = ({ item, isGameInfoHeader = false }: GameCardProps) => {
   }
 
   const getGameTitleColor = (gameType: string) => {
-    if (gameType === GameType.doubles) return Color.white;
+    if (gameType === GameType.DOUBLES) return Color.white;
     return Color.black
   }
 

@@ -1,10 +1,8 @@
 import React, { useCallback, useState } from 'react';
-import { FlatList, SafeAreaView, TouchableOpacity, View , Text as RNText} from 'react-native';
-import { Labels } from '../../../constants/labels';
+import { FlatList, SafeAreaView, TouchableOpacity, View} from 'react-native';
 import { styles } from './styles';
-import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
-import { FontSizes, Fonts, Spacing } from '../../../constants/common';
+import { Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
@@ -18,7 +16,7 @@ import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import Filters from '@components/Filters';
-import { FriendsFilterData, FriendsPlayingList } from './filterFriendsData';
+import { FriendsFilterData } from './filterFriendsData';
 import PlayingFriendListPopup from '../components/PlayingFriendsPopup';
 import SignUpModal from '@components/SignUpModal';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
@@ -96,11 +94,11 @@ const FriendsFeed = () => {
       <View style={styles.hrFlex}>
         <OverlappingProfileCircles images={ProfileImages} />
         <TouchableOpacity style={styles.marginLeft} onPress={() => setIsVisibleFriendsPlayingList(true)}>
-          <RNText          
-            style={[globalStyles.header2, styles.rnTextStyle]}
+          <Text          
+            style={styles.rnTextStyle}
+            content={getNearByContent()}
           >
-            {getNearByContent()}
-          </RNText>
+          </Text>
         </TouchableOpacity>
       </View>
       <FlatList

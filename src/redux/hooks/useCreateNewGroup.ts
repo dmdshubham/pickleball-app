@@ -13,7 +13,7 @@ const useCreateNewGroup = () => {
   );
   const [uploadImageLink, setUploadImageLink] = useState<string>('');
 
-  const modifyGameFormatContent = gameDirectory?.game_formats.map(game => {
+  const modifyGameFormatContent = gameDirectory?.game_formats?.map(game => {
     const updatedContent = {
       id: game?.id,
       title: game.game_format,

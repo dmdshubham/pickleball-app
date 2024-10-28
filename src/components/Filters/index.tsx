@@ -21,7 +21,7 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
         <Text content={title} style={styles.sectionBlockTitleText} />
       </View>
       <View style={styles.sectionBlockContent}>
-        {content.map((item: string, itemIndex: number) => (
+        {content && content?.map((item: string, itemIndex: number) => (
           <TouchableOpacity
             onPress={() => {
               const newItems = [...data];
