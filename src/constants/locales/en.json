@@ -424,6 +424,8 @@
       "featureRequest": "Feature Request",
       "reportABug": "Report a Bug",
       "askAQuestion": "Ask a Question",
+      "subscribed": "Subscribed",
+      "subscribedToGleap": "Subscribed to gleap!",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",
