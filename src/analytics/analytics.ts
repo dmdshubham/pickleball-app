@@ -1,24 +1,12 @@
 import { Platform } from 'react-native';
-import { Adjust, AdjustEvent, AdjustAdRevenue, AdjustAppStoreSubscription, AdjustConfig } from 'react-native-adjust';
+import { Adjust, AdjustEvent, AdjustAdRevenue, AdjustAppStoreSubscription, AdjustConfig, AdjustDeeplink } from 'react-native-adjust';
 import DeviceInfo from 'react-native-device-info';
 import NetInfo from '@react-native-community/netinfo';
 import { DEVICE_INFO, NETWORK_INFO, TIMEZONE_INFO } from './events';
 import Config from 'react-native-config';
-import { isAndroid } from '@constants/platform';
-import { AdjustOaid } from 'react-native-adjust-oaid';
 
 // TODO: this is just common sample functions i have created
 // Once we get detailed information about events to collected will modify accordingly
-
-export const initializeAdjustSDK = () => {
-  /** Adjust.com SDK initialisation */
-  const adjustConfig = new AdjustConfig(`${Config.ADJUST_COM_APP_TOKEN}`, AdjustConfig.EnvironmentSandbox);
-  adjustConfig.setLogLevel(AdjustConfig.LogLevelDebug);
-  if (isAndroid) {
-    AdjustOaid.readOaid();
-  }
-  Adjust.initSdk(adjustConfig);
-};
 
 export const trackEvent = (token: string, key: string, value: string) => {
   const adjustEvent = new AdjustEvent(token);
@@ -32,6 +20,14 @@ export const trackAdRevenue = () => {
   const adjustAdRevenue = new AdjustAdRevenue('source');
   adjustAdRevenue.setRevenue(1.0, 'EUR');
   Adjust.trackAdRevenue(adjustAdRevenue);
+
+  // OR we can do it like below
+  const event = new AdjustEvent('eventtoken');
+  event.setRevenue(15.00, 'USD');
+  event.setTransactionId('trans1');
+  event.addCallbackParameter('subscription_type', 'annual');
+  event.addCallbackParameter('package', 'basic');
+  Adjust.trackEvent(event);
 };
 
 //Adjust device identifier
@@ -89,3 +85,28 @@ export const sendTimeZoneInfo = () => {
   event.addCallbackParameter(TIMEZONE_INFO.TIMEZONE, Intl.DateTimeFormat().resolvedOptions().timeZone);
   Adjust.trackEvent(event);
 };
+
+//Get attributions like Tracker token, Tracker name, Campaign, Adgroup, Creative
+export const getAttributions = () => {
+  Adjust.getAttribution((attribution) => {
+    return attribution;
+  });
+};
+
+//this is just example for trackPartnerEvent
+export const trackPartnerEvent = () => {
+  const adjustEvent = new AdjustEvent('w788qs');
+  adjustEvent.addPartnerParameter('DUMMY_KEY_1', 'DUMMY_VALUE_1');
+  adjustEvent.addPartnerParameter('DUMMY_KEY_2', 'DUMMY_VALUE_2');
+  Adjust.trackEvent(adjustEvent);
+};
+
+//ex: handleDeepLink
+const handleDeepLink = (e: object) => {
+  Adjust.processDeeplink(new AdjustDeeplink(e?.url));
+};
+
+export const unregisterAdjust = () => {
+  Adjust.componentWillUnmount();
+};
+

@@ -179,3 +179,9 @@ export const AppStateEnum = Object.freeze({
   BACKGROUND: 'background',
   INACTIVE: 'inactive',
 });
+
+export const Environments = Object.freeze({
+  DEV: 'dev',
+  STAGE: 'stage',
+  PROD: 'prod',
+});

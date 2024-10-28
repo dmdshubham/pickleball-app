@@ -13,8 +13,8 @@ import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import { isiOS } from './src/constants/platform';
-import { Adjust } from 'react-native-adjust';
-import {initializeAdjustSDK } from './src/analytics/analytics';
+import {initializeSDKs } from './src/config/sdkManager';
+import {unregisterAdjust } from './src/analytics/analytics';
 
 const App = () => {
   useEffect(() => {
@@ -25,14 +25,16 @@ const App = () => {
     // Cleanup on unmount
     // return cleanupBackgroundGeolocation;
 
-    initializeAdjustSDK();
+    initializeSDKs();
 
     const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
     if (apiKey) {
       Superwall.configure(apiKey);
     }
 
-    return Adjust.componentWillUnmount();
+    return () => {
+      unregisterAdjust();
+    };
   }, []);
 
   const mmkv = new MMKV();

@@ -1,5 +1,6 @@
 declare module 'react-native-config' {
     export interface NativeConfig {
+        ENV?: string;
         APP_ID?: string;
         USER_ID?: string;
         NICK_NAME?: string;
