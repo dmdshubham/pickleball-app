@@ -23,6 +23,7 @@ const config = {
       '@locales': `${__dirname}/src/locales`,
       '@redux': `${__dirname}/src/redux`,
       '@types': `${__dirname}/src/types`,
+      '@analytics': `${__dirname}/src/analytics`,
     },
   },
 };
