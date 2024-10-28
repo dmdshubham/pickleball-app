@@ -3,14 +3,15 @@ import { Environments } from '@enums/ENUM';
 import { Adjust, AdjustConfig } from 'react-native-adjust';
 import { AdjustOaid } from 'react-native-adjust-oaid';
 import Config from 'react-native-config';
+import Gleap from 'react-native-gleapsdk';
 
 export const initializeSDKs = () => {
   /** Adjust.com SDK initialisation */
-  const env = Config.ENV === Environments.DEV || Config.ENV === Environments.STAGE ? AdjustConfig.EnvironmentSandbox : AdjustConfig.EnvironmentProduction;
-  const adjustConfig = new AdjustConfig(
-    `${Config.ADJUST_COM_APP_TOKEN}`,
-    env,
-  );
+  const env =
+    Config.ENV === Environments.DEV || Config.ENV === Environments.STAGE
+      ? AdjustConfig.EnvironmentSandbox
+      : AdjustConfig.EnvironmentProduction;
+  const adjustConfig = new AdjustConfig(`${Config.ADJUST_COM_APP_TOKEN}`, env);
   adjustConfig.setLogLevel(AdjustConfig.LogLevelDebug);
   if (isAndroid) {
     AdjustOaid.readOaid();
@@ -19,5 +20,6 @@ export const initializeSDKs = () => {
 
   //SDK initialisation for sentry
 
-  // Gleap initialization 
+  // Gleap initialization
+  Gleap.initialize(Config.GLEAP_TOKEN + '');
 };
