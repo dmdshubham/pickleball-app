@@ -12,7 +12,7 @@ const GameListPopup = ({
   handleClose,
   selectedLocation,
   showSignupModal,
-  gameList
+  gameList = []
 }: gameListPopupProps) => {
   const [listData, setListData] = useState(gameList);
 

@@ -4,5 +4,5 @@ export interface gameListPopupProps {
     handleClose: () => void;
     selectedLocation: ItemProps;
     showSignupModal?: () => void;
-    gameList: object[]
+    gameList?: object[]
   }
