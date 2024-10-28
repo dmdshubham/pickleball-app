@@ -13,6 +13,8 @@ import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import { isiOS } from './src/constants/platform';
+import {initializeSDKs } from './src/config/sdkManager';
+import {unregisterAdjust } from './src/analytics/analytics';
 import * as Sentry from '@sentry/react-native';
 import { initializeSentry } from './src/utils/commonUtils';
 
@@ -33,6 +35,17 @@ const App = () => {
     // const cleanupBackgroundGeolocation = configureBackgroundGeolocation();
     // Cleanup on unmount
     // return cleanupBackgroundGeolocation;
+
+    initializeSDKs();
+
+    const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
+    if (apiKey) {
+      Superwall.configure(apiKey);
+    }
+
+    return () => {
+      unregisterAdjust();
+    };
   }, []);
 
   const mmkv = new MMKV();

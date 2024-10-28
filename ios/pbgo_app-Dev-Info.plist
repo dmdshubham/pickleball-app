@@ -139,4 +139,8 @@
 			<string>mailto</string>
 		</array>
 	</dict>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
 </plist>
