@@ -1,5 +1,9 @@
 package com.pickleballgo
 
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+
 import android.content.Intent
 import android.util.Log
 import com.facebook.react.ReactActivity
@@ -22,6 +26,15 @@ class MainActivity : ReactActivity() {
       Log.e("BranchError", error.message)
     }
   }
+
+  override fun onCreate(savedInstanceState: Bundle?) {
+        setTheme(R.style.SplashTheme)
+        super.onCreate(savedInstanceState)
+        // Switch to your AppTheme after a delay or once your app has initialized
+        Handler(Looper.getMainLooper()).postDelayed({
+            setTheme(R.style.AppTheme)  // Switch to the main theme after the splash
+        }, 2000)
+    }
 
   /**
    * Returns the name of the main component registered from JavaScript. This is used to schedule
