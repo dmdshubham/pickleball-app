@@ -31,10 +31,8 @@ const NearbyTab = () => {
       );
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
-        26.479263,
-        -80.165254,
-        // location.latitude,
-        // location.longitude,
+        location.latitude,
+        location.longitude,
         radiusToSearchTournament,
       );
     }

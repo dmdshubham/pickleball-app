@@ -40,10 +40,8 @@ const GameFeed = () => {
   useEffect(() => {
     if (location) {
       getGameCourtList(
-        26.479263,
-        -80.165254,
-        // location.latitude,
-        // location.longitude,
+        location.latitude,
+        location.longitude,
         radiusToSearchGame,
       );
     }
