@@ -18,8 +18,9 @@ import {unregisterAdjust } from './src/analytics/analytics';
 import * as Sentry from '@sentry/react-native';
 import { initializeSentry } from './src/utils/commonUtils';
 
+initializeSentry();
+
 const App = () => {
-  initializeSentry();
   useEffect(() => {
     const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
     if (apiKey) {
