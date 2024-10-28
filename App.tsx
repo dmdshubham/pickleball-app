@@ -22,7 +22,9 @@ initializeSentry();
 
 const App = () => {
   useEffect(() => {
-    const apiKey = isiOS ? Config.IOS_API_KEY_SUPERWALL : Config.ANDROID_API_KEY_SUPERWALL;
+    const apiKey = isiOS
+      ? Config.IOS_API_KEY_SUPERWALL
+      : Config.ANDROID_API_KEY_SUPERWALL;
     if (apiKey) {
       Superwall.configure(apiKey);
     }
@@ -55,7 +57,7 @@ const App = () => {
       appId={`${Config.APP_ID}`}
       chatOptions={{ localCacheStorage: mmkv }}
       platformServices={platformServices}
-      styles={{ theme: DarkUIKitTheme}}>
+      styles={{ theme: DarkUIKitTheme }}>
       <SafeAreaProvider>
         <Provider store={store}>
           <PersistGate loading={null} persistor={persistor}>
