@@ -63,15 +63,15 @@ const ProfileFavCourts = ({ route }) => {
   const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;
 
   const handleToggleFavourite = (id: string) => {
-    if(favCourtIds?.length){  // TODO : Fixed crash for now, but need to restore favCourtIds on goBack.
+    if (favCourtIds?.length) {
+      // TODO : Fixed crash for now, but need to restore favCourtIds on goBack.
       if (favCourtIds.includes(id)) {
         setFavCourtIds(favCourtIds.filter(item => item !== id));
       } else {
         setFavCourtIds([...favCourtIds, id]);
       }
-    }
-    else{
-      setFavCourtIds([id])
+    } else {
+      setFavCourtIds([id]);
     }
   };
 
@@ -96,6 +96,7 @@ const ProfileFavCourts = ({ route }) => {
                 filteredData={filteredData}
                 handleToggleFavourite={handleToggleFavourite}
                 favCourtIds={favCourtIds}
+                scrollEnabled
               />
             </View>
           ) : (

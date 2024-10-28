@@ -30,7 +30,8 @@
       "@navigation/*": ["navigation/*"],
       "@locales/*": ["locales/*"],
       "@redux/*": ["redux/*"],
-      "@types/*": ["types/*"]
+      "@types/*": ["types/*"],
+      "@analytics/*": ["analytics/*"]
     },
     "jsx": "react-native"
   }
