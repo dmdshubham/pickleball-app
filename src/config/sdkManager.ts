@@ -22,4 +22,5 @@ export const initializeSDKs = () => {
 
   // Gleap initialization
   Gleap.initialize(Config.GLEAP_TOKEN + '');
+  Gleap.showFeedbackButton(false);
 };
