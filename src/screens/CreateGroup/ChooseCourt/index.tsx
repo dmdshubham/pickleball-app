@@ -34,6 +34,8 @@ import {
   CourtListTypeProps,
 } from '../types';
 import { useTranslation } from 'react-i18next';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, APP } from '@constants/screens';
+import { navigate } from '@utils/navUtils';
 
 const ChooseFavCourt = ({
   setCurrentStep,
@@ -156,11 +158,18 @@ const ChooseFavCourt = ({
                 placeHolder={'Placeholders.SEARCH_COURT'}
               />
               <Text
-                content={'Labels.onboarding.Cant_Find_Court'}
+                content={t('Labels.onboarding.Cant_Find_Court')}
                 links={[
                   {
                     text: t('Labels.onboarding.Add_Court'),
-                    onPress: () => {},
+                    onPress: () => {
+                      navigate(APP, {
+                        screen: ADD_COURT_NAVIGATOR,
+                        params: {
+                          screen: ADD_NEW_COURT,
+                        },
+                      });
+                    },
                     style: { color: Color.arcticLime },
                   },
                 ]}
