@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Image, View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
@@ -32,11 +32,18 @@ import { guestUser } from '@redux/reducers/authRoles';
 import { clearSignupState } from '@redux/reducers/signupSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useTranslation } from 'react-i18next';
+import { sendDeviceInfoEvent, sendNetworkInfo, sendTimeZoneInfo } from '@analytics/analytics';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { loading } = useSelector(state => state.reducer.emailVerification);
+
+  useEffect(() => {
+    sendDeviceInfoEvent();
+    sendNetworkInfo();
+    sendTimeZoneInfo();
+  }, []);
 
   const signUp = () => {
     dispatch(clearSignupState());

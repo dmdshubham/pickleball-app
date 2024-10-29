@@ -393,7 +393,7 @@
       "passport": "Passport",
       "privacyPolicy": "Privacy Policy",
       "termAndConditions": "Terms and Conditions",
-      "helpSupport": "Help & Support",
+      "helpSupport": "Help",
       "deleteMyAccount": "Delete my account",
       "logoutMessage": "Are you sure you want to logout ?",
       "personalInfo": "Personal info",
@@ -419,7 +419,11 @@
       "connectDupr": "Connect my DUPR",
       "passwordChanged": "Password Changed",
       "passwordChangedMessage": "Your password has been successfully changed",
-
+      "faq": "Frequently Asked Questions",
+      "releaseNotes": "Release Notes",
+      "featureRequest": "Feature Request",
+      "reportABug": "Report a Bug",
+      "askAQuestion": "Ask a Question",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",
@@ -588,8 +592,8 @@
     "VIEW_MAP": "View Map",
     "VIEW_LIST": "View List"
   },
-  "Alert" :{
-    "skillLevel":"Skill Level",
-    "maxLevelError":"Max level should be grater then min level"
+  "Alert": {
+    "skillLevel": "Skill Level",
+    "maxLevelError": "Max level should be grater then min level"
   }
 }

@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
-import Superwall from '@superwall/react-native-superwall'
+import Superwall from '@superwall/react-native-superwall';
 import { CrossIcon, DuprButton, PassportIcon } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
@@ -27,7 +27,6 @@ import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useTranslation } from 'react-i18next';
 
 const MyAccount = () => {
-
   const { t } = useTranslation();
 
   const menuList = [

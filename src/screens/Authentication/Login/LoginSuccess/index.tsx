@@ -70,7 +70,8 @@ const LoginSuccess = () => {
     <ImageBackground>
       <View style={styles.container}>
         <RNText style={globalStyles.primaryText}>
-          {t('Labels.authentication.Welcome_User') + ' !'}
+          {t('Labels.authentication.Welcome_User') +
+            ` ${userData?.first_name}!`}
         </RNText>
         <TextWrapper style={styles.contentSpace} />
         <Text

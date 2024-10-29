@@ -138,7 +138,7 @@ export const NewsDummyList = [
 
 export const SinglesNewsDummyList = [
   {
-    type: GameType.drills,
+    type: GameType.DRILLS,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -146,7 +146,7 @@ export const SinglesNewsDummyList = [
     players: '3/4 players',
   },
   {
-    type: GameType.doubles,
+    type: GameType.DOUBLES,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -154,7 +154,7 @@ export const SinglesNewsDummyList = [
     players: '3/4 players',
   },
   {
-    type: GameType.practice,
+    type: GameType.PRACTICE,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -162,7 +162,7 @@ export const SinglesNewsDummyList = [
     players: '3/4 players',
   },
   {
-    type: GameType.singles,
+    type: GameType.SINGLES,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',

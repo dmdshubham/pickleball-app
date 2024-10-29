@@ -3,7 +3,8 @@ export interface ItemProps {
   gamesCount: string;
   openPlayCount: string;
   distance: string;
-  isFavorite?: boolean
+  isFavorite?: boolean;
+  games?: any[];
 }
 export interface LocationListItemProps {
   item: ItemProps;
@@ -15,5 +16,10 @@ export interface LocationListItemProps {
 }
 export interface closeButtonProps {
   handleClose: () => void;
-  onLocationPress: (item: ItemProps) => void;
+  onLocationPress: (item: courtGamesProps) => void;
+}
+
+export interface courtGamesProps{
+  location: ItemProps,
+  games: any[]
 }

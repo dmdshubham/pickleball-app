@@ -38,16 +38,16 @@ export const calculatePasswordStrength = (password: string) => {
   if (password.length > 5) {
     strength += 1;
   }
-  if (password.length > 10) {
-    strength += 1;
-  }
   if (/[A-Z]/.test(password)) {
     strength += 1;
   }
   if (/[0-9]/.test(password)) {
     strength += 1;
   }
-  if (/[^A-Za-z0-9]/.test(password)) {
+  if (/[a-z]/.test(password)) {
+    strength += 1;
+  }
+  if (/[\W_]/.test(password)) {
     strength += 1;
   }
   return strength;
@@ -202,20 +202,22 @@ export const alertBox = ({
       { text: Buttons.CANCEL },
     ]);
   } else {
-    return Alert.alert(title, message, [{ text: Buttons.OK, onPress:onOkClick }]);
+    return Alert.alert(title, message, [
+      { text: Buttons.OK, onPress: onOkClick },
+    ]);
   }
 };
 
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-    case GameType.singles:
+    case GameType.SINGLES:
       return Color.skyBlue;
-    case GameType.doubles:
+    case GameType.DOUBLES:
       return Color.iris;
-    case GameType.practice:
+    case GameType.PRACTICE:
       return Color.pink;
-    case GameType.drills:
+    case GameType.DRILLS:
       return Color.americanOrange;
     default:
       return Color.skyBlue;
@@ -357,13 +359,19 @@ export const formatPhoneNumber = (input: string): string => {
 };
 
 export const regex = {
-  skillInput: /^(0\.[1-9]|[1-7](\.\d{0,2})?|8(\.0{0,2})?|[1-7](\.[0-9]{1,2})?)$/, 
+  skillInput:
+    /^(0\.[1-9]|[1-7](\.\d{0,2})?|8(\.0{0,2})?|[1-7](\.[0-9]{1,2})?)$/,
   skillReplace: /[^0-9.]/g,
 };
 export const isValidUrl = (url: string) => {
   const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
-  const isValidUrl = urlPattern.test(url)
+  const isValidUrl = urlPattern.test(url);
   return isValidUrl;
+}
+
+// Add decimal to number, fixed 1 digit after decimal
+export const insertDecimal = (num: number) => {
+  return num?.toFixed(1);
 };
 
 export const initializeSentry = () => {

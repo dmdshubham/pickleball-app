@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, FlatList, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import { CloseYellow, PickleballYellow } from '@assets/images';
@@ -6,23 +6,35 @@ import Text from '@components/Text';
 import { FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
-import { GamesNearList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
-import { Labels } from '@constants/labels';
-import { closeButtonProps, LocationListItemProps } from './Types/types';
+import { closeButtonProps } from './Types/types';
+import { useExploreGame } from '@redux/hooks/useExploreGame';
+import { useTranslation } from 'react-i18next';
+import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 
 const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
-  const [listData, setListData] = useState(GamesNearList);
+  const { t } = useTranslation();
+  const { nearByGameData } = useExploreGame();
 
-  const renderLocationCard = ({ item } : LocationListItemProps) => (
+  const renderLocationCard = ({ item }: any) => {
+    const locationDetails = {
+      ...item.location,
+      total_game_count: item?.games ? item?.games?.length : 0,
+    };
+    const gameLists = {
+      location: locationDetails,
+      games: item.games
+    }
+    return (
     <ListItem
-      item={item} 
+      item={changeApiLocationObj(locationDetails)}
       onCardPress={()=>{
         handleClose()
-        onLocationPress(item)
+        onLocationPress(gameLists)
       }}
     />
   )
+}
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
@@ -31,22 +43,23 @@ const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
             <PickleballYellow />
             <View style={styles.headingTitleView}>
               <Text
-                content={'13 ' + Labels.homeFeed.Games_near_you}
+                content={`${nearByGameData.total_game_count} ${t('Labels.homeFeed.Games_near_you')}`}
                 fontFamily={Fonts.workSansSemiBold}
                 fontSize={FontSizes.fontMedium5}
               />
-              <Text
-                content={
-                  '6 ' +
-                  Labels.exploreScreen.Games +
-                  ' . ' +
-                  '7 ' +
-                  Labels.homeFeed.Open_play
-                }
-                fontFamily={Fonts.sfProSemibold}
-                fontSize={FontSizes.fontSmall2}
-                style={styles.countStyle}
-              />
+               <View style={styles.flexDirRow}>
+                <Text
+                  content={`${nearByGameData.total_game_count} ${t('Labels.exploreScreen.Games')}`}  // TODO: Needs to be replaced with private game count, API change required 
+                  fontFamily={Fonts.sfProSemibold}
+                  fontSize={FontSizes.fontSmall2}
+                />
+                <View style={globalStyles.dotSeperator} />
+                <Text
+                  content={`${ nearByGameData.total_game_count} ${t('Labels.homeFeed.Open_play')}`}
+                  fontFamily={Fonts.sfProSemibold}
+                  fontSize={FontSizes.fontSmall2}
+                />
+              </View>
             </View>
             <TouchableOpacity
               onPress={handleClose}
@@ -56,8 +69,8 @@ const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
           </View>
 
           <FlatList
-            data={listData}
-            extraData={listData} 
+            data={nearByGameData?.locations ?? []}
+            extraData={nearByGameData?.location ?? []} 
             keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}

@@ -89,7 +89,6 @@ const globalStyles = StyleSheet.create({
     backgroundColor: Color.black,
     borderTopStartRadius: Spacing.large3,
     borderTopEndRadius: Spacing.large3,
-    padding: Spacing.large3,
     shadowColor: Color.black,
     shadowOffset: {
       width: Dimension.xxxxSmall1,
@@ -194,6 +193,15 @@ const globalStyles = StyleSheet.create({
   },
   indicatorOverlay:{
     backgroundColor:Color.transparent
+  },
+  largePadding: {
+    padding: Spacing.large3,
+  },
+  fullHeightModal: {
+    height: Percentages.percent90
+  },
+  listBottomView: {
+    height: Dimension.xLarge2
   }
 });
 

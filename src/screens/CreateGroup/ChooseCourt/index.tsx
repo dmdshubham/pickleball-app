@@ -33,8 +33,8 @@ import {
   CourtListTypeProps,
 } from '../types';
 import { useTranslation } from 'react-i18next';
-import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, APP } from '@constants/screens';
+import { navigate } from '@utils/navUtils';
 
 const ChooseFavCourt = ({
   setCurrentStep,

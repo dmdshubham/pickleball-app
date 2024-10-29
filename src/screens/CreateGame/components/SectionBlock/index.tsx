@@ -3,7 +3,10 @@ import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import { Color } from '@constants/common';
 import { styles } from './styles';
-import { SectionBlockItemProps, SelectedValueProps } from '@screens/CreateGroup/types';
+import {
+  SectionBlockItemProps,
+  SelectedValueProps,
+} from '@screens/CreateGroup/types';
 
 const SectionBlock = ({
   slugIndex,
@@ -14,7 +17,6 @@ const SectionBlock = ({
   selectedValue,
   selectMultiple,
 }: SectionBlockItemProps) => {
-  
   const handleItemPress = (itemIndex: number, item: SelectedValueProps) => {
     const newItems = [...dataSource];
     if (selectMultiple) {
@@ -45,6 +47,25 @@ const SectionBlock = ({
       {title && (
         <View style={styles.sectionBlockTitle}>
           <Text content={title} style={styles.sectionBlockTitleText} />
+          <View style={styles.sectionBlockContent}>
+            {content &&
+              content?.map((item: any, itemIndex: number) => (
+                <TouchableOpacity
+                  key={itemIndex}
+                  onPress={() => handleItemPress(itemIndex)}
+                  style={[
+                    {
+                      backgroundColor: item.isSelected
+                        ? Color.iris
+                        : Color.transparent,
+                      borderColor: item.isSelected ? Color.iris : Color.white,
+                    },
+                    styles.optionWrapper,
+                  ]}>
+                  <Text content={item.title} style={styles.optionText} />
+                </TouchableOpacity>
+              ))}
+          </View>
         </View>
       )}
       <View style={styles.sectionBlockContent}>
