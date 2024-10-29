@@ -14,7 +14,7 @@ const SearchBar = ({
   searchText,
   handleSearch,
   placeHolder,
-  autoFocus = true,
+  autoFocus = false,
 }: SearchBarProps) => {
   const searchInputRef = useRef(null);
   const [searchVal, setSearchVal] = useState(searchText);
