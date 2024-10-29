@@ -19,7 +19,7 @@ const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
 
   return (
     <TouchableOpacity 
-      onPress={toggleSwitch} 
+      onPress={toggleSwitch}
       style={[styles.toggleView,
       {backgroundColor: isEnabled ? Color.arcticLime : Color.lightGrey}]}
     >

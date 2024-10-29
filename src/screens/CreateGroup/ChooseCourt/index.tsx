@@ -22,7 +22,6 @@ import {
   Spacing,
   Steps,
 } from '@constants/common';
-import { Buttons, Labels, Placeholders } from '@constants/labels';
 import { rf } from '@utils/commonUtils';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Location } from '../../../types/common';

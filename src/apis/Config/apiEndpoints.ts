@@ -37,6 +37,7 @@ const API_ENDPOINTS = {
 
   UPLOAD_GROUP_IMAGE:'v1/groups/upload-image',
   CREATE_NEW_GROUP:'v1/groups',
+  CREATE_NEW_GAME:'v1/games',
 };
 
 export default API_ENDPOINTS;
