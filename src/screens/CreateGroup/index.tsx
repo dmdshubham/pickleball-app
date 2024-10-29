@@ -23,8 +23,8 @@ const CreateGroup = () => {
       group_name: '',
       group_description: '',
       group_image: '',
-      skill_min_level: '',
-      skill_max_level: '',
+      skill_min_level: 0,
+      skill_max_level: 0,
       is_private: true,
       game_formats_id: [],
       locations: [],
@@ -54,6 +54,8 @@ const CreateGroup = () => {
               setCreateGroupParams(prevData => ({
                 ...prevData,
                 ...val,
+                skill_min_level: parseFloat(val.skill_min_level),
+                skill_max_level: parseFloat(val.skill_max_level),
               }))
             }
             setCurrentStep={setCurrentStep}
