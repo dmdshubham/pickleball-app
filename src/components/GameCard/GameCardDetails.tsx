@@ -58,7 +58,7 @@ const GameCardDetails = ({ item, editGame, canEdit, isPrivateCourt = false }: Ga
         />
       </View>
       <Text
-        content={t('Labels.homeFeed.Private') + item.players}
+        content={Labels.homeFeed.Private + item.players}
         fontFamily={Fonts.sfProRegular}
         fontSize={FontSizes.fontSmall2}
         style={styles.addressText}
