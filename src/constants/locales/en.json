@@ -424,8 +424,6 @@
       "featureRequest": "Feature Request",
       "reportABug": "Report a Bug",
       "askAQuestion": "Ask a Question",
-      "subscribed": "Subscribed",
-      "subscribedToGleap": "Subscribed to gleap!",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",
@@ -562,7 +560,7 @@
     "EMPTY_STUDENT_EMAIL": "Please enter student email",
     "VALID_STUDENT_EMAIL": "Please enter valid student email",
     "PASSWORD_NOT_MATCH": "New password and confirm password do not match",
-    "VALID_PASSWORD": "Password must be at least 8 characters long, contain at least one lowercase, one uppercase letter and one special character, contain at least one digit.",
+    "VALID_PASSWORD": "Password must be at least 8 characters long, contain at least one lowercase and one uppercase letter, contain at least one digit.",
     "EMPTY_PHONE_NUMBER": "Please enter phone number"
   },
 
