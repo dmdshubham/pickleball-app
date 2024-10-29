@@ -93,8 +93,8 @@ const dispatch = useDispatch()
             toggleEye={toggleEyePassword}
             label={
               changePassword
-                ? Labels.common.oldPassword
-                : Labels.common.Password
+                ? 'Labels.common.oldPassword'
+                : 'Labels.common.Password'
             }
             error={passwordError}
           />
@@ -111,8 +111,8 @@ const dispatch = useDispatch()
             toggleEye={toggleEyeConfirmPass}
             label={
               changePassword
-                ? Labels.common.newPassword
-                : Labels.authentication.Confirm_Password
+                ? 'Labels.common.newPassword'
+                : 'Labels.authentication.Confirm_Password'
             }
             error={inputError}
           />
