@@ -232,7 +232,10 @@
       "WantsToPlay": "wants to play",
       "IsPlaying": "is Playing",
       "FriendsPlaying": "Friends Playing",
-      "No": "No"
+      "No": "No",
+      "friends": "friends",
+      "friend": "friend",
+      "Playing": "playing"
     },
     "gameScreen": {
       "Game": "Game",
