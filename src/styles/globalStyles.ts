@@ -97,8 +97,8 @@ const globalStyles = StyleSheet.create({
     shadowOpacity: Opacity.opacity2,
     shadowRadius: BorderRadius.small2,
     elevation: Height.height5,
-    paddingBottom: Dimension.xxxLarge1,
-    maxHeight: Percentages.percent90
+    paddingBottom: Dimension.medium1,
+    maxHeight: Percentages.percent90,
   },
   extraStyle: {
     marginBottom: Spacing.medium4,
@@ -191,18 +191,18 @@ const globalStyles = StyleSheet.create({
     backgroundColor: Color.black,
     paddingTop: Spacing.large3,
   },
-  indicatorOverlay:{
-    backgroundColor:Color.transparent
+  indicatorOverlay: {
+    backgroundColor: Color.transparent,
   },
   largePadding: {
     padding: Spacing.large3,
   },
   fullHeightModal: {
-    height: Percentages.percent90
+    height: Percentages.percent90,
   },
   listBottomView: {
-    height: Dimension.xLarge2
-  }
+    height: Dimension.xLarge2,
+  },
 });
 
 export default globalStyles;
