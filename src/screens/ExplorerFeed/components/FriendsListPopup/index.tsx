@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, FlatList } from 'react-native';
-import { styles } from './styles';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { FriendsListPopupProps } from './types';
@@ -15,7 +14,7 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={styles.modalView}>
+        <View style={globalStyles.modalView}>
           <ProfileCircleHeader
             ProfileImages={ProfileImages}
             title={t('Labels.exploreScreen.People')}

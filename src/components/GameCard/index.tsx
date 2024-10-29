@@ -11,7 +11,7 @@ import GameCardDetails from './GameCardDetails';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
 
-const GameCard = ({ item, closePopup, showSignupModal }: GameCardProps) => {
+const GameCard = ({ item, closePopup, showSignupModal, isGameRequest }: GameCardProps) => {
   const isGuestLogin = isGuestUser();
   const showGameInfo = () => {
     closePopup && closePopup();
@@ -35,7 +35,7 @@ const GameCard = ({ item, closePopup, showSignupModal }: GameCardProps) => {
 
   return (
     <View style={styles.listMainView}>
-      <GameCardHeader item={item} />
+      <GameCardHeader item={item} isGameRequest={isGameRequest} />
       <View style={styles.listFooterView}>
         <GameCardDetails item={item} />
         <View style={styles.buttonsView}>

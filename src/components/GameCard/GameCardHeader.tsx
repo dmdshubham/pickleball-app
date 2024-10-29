@@ -14,7 +14,7 @@ import Text from '@components/Text';
 import { GameCardProps } from './types';
 import { getGameBgColor } from '@utils/commonUtils';
 
-const GameCardHeader = ({ item, isGameInfoHeader = false }: GameCardProps) => {
+const GameCardHeader = ({ item, isGameInfoHeader = false, isGameRequest = false }: GameCardProps) => {
 
   // returns the icon for game card header with respect to gameType 
   const getGameIcon = (gameType: string) => {
@@ -47,20 +47,37 @@ const GameCardHeader = ({ item, isGameInfoHeader = false }: GameCardProps) => {
           {getGameIcon(item.type)}
         </View>
       }
-      <View style={styles.gameTypeView}>
+      <View>
+        <View style={styles.gameTypeView}>
+          <Text
+            content={item.type}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge2}
+            color={getGameTitleColor(item.type)}
+          />
+          <Text
+            content={item.levelRange}
+            fontFamily={Fonts.workSansLight}
+            fontSize={FontSizes.fontLarge2}
+            color={getGameTitleColor(item.type)}
+            style={styles.level}
+          />
+        </View>
+        {/* <View style={styles.gameTypeView}>
         <Text
-          content={item.type}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontLarge2}
-          color={getGameTitleColor(item.type)}
-        />
-        <Text
-          content={item.levelRange}
-          fontFamily={Fonts.workSansLight}
-          fontSize={FontSizes.fontLarge2}
-          color={getGameTitleColor(item.type)}
-          style={styles.level}
-        />
+            content={item.type}
+            fontFamily={Fonts.sfProRegular}
+            fontSize={FontSizes.fontSmall2}
+            color={getGameTitleColor(item.type)}
+          />
+          <Text
+            content={item.levelRange}
+            fontFamily={Fonts.sfProRegular}
+            fontSize={FontSizes.fontSmall2}
+            color={getGameTitleColor(item.type)}
+            style={styles.level}
+          />
+        </View> */}
       </View>
       {!isGameInfoHeader && 
         <View style={styles.singlesBatImg}>
