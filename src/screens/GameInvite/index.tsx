@@ -26,7 +26,7 @@ const GameInvite = ({
   onCreateGroup,
 }: GameInviteTypeProps) => {
   const route = useRoute();
-  const [tabName, setTab] = useState(Labels.gameInvite.Friends);
+  const [tabName, setTab] = useState('Labels.gameInvite.Friends');
   const [selectedGroups, setSelectedGroups] = useState([]);
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
@@ -46,9 +46,9 @@ const GameInvite = ({
 
   const renderTabContent = () => {
     switch (tabName) {
-      case Labels.gameInvite.Friends:
+      case 'Labels.gameInvite.Friends':
         return <FriendsGameInvite onFriendSelect={onFriendSelect} />;
-      case Labels.gameInvite.Groups:
+      case 'Labels.gameInvite.Groups':
         return <GroupGameInvite onGroupSelect={onGroupSelect} />;
       default:
         break;
