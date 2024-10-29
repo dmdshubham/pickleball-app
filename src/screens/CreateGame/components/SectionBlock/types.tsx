@@ -4,4 +4,5 @@ export type ItemProps = {
     content: any;
     dataSource: any;
     setDataSource: any;
+    selectedValue: string;
 };

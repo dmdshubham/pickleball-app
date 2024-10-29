@@ -1,7 +1,7 @@
 import { FlatList, TouchableOpacity } from 'react-native';
 import ListItem from './ListItem';
 import { navigate } from '@utils/navUtils';
-import { COURT_INFO } from '@constants/screens';
+import { COURT_INFO, CREATE_NEW_GAME } from '@constants/screens';
 
 interface CourtsListProps {
   filteredData: Array<{ court_id: string }>;
@@ -9,6 +9,7 @@ interface CourtsListProps {
   favCourtIds: Array<string>;
   onPressCall?: boolean;
   scrollEnabled?: boolean;
+  screen?: string
 }
 
 const CourtsList = ({
@@ -17,6 +18,9 @@ const CourtsList = ({
   favCourtIds,
   onPressCall,
   scrollEnabled = false,
+  screen,
+  selectedItem,
+  setSelectedItem,
 }: CourtsListProps) => {
   return (
     <FlatList
@@ -27,7 +31,7 @@ const CourtsList = ({
       renderItem={({ item }) => (
         <TouchableOpacity
           onPress={
-            onPressCall
+            onPressCall && screen !== CREATE_NEW_GAME
               ? () => navigate(COURT_INFO, { courtId: item.court_id })
               : null
           }>
@@ -35,6 +39,9 @@ const CourtsList = ({
             item={item}
             handleToggleFavourite={handleToggleFavourite}
             favCourtIds={favCourtIds}
+            screen={screen}
+            selectedItem={selectedItem}
+            setSelectedItem={setSelectedItem}
           />
         </TouchableOpacity>
       )}

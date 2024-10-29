@@ -31,7 +31,8 @@ const API_ENDPOINTS = {
   RECENT_COURTS: 'v1/users/Recent-location',
   GAMES_DIRECTORY:'v1/games/dictionary',
   UPLOAD_GROUP_IMAGE:'v1/groups/upload-image',
-  CREATE_NEW_GROUP:'v1/groups'
+  CREATE_NEW_GROUP:'v1/groups',
+  CREATE_NEW_GAME:'v1/games',
 };
 
 export default API_ENDPOINTS;

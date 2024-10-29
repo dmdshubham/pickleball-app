@@ -24,15 +24,23 @@ import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
   APP,
+  CREATE_NEW_GAME,
   NEW_GAME_SUCCESS,
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTranslation } from 'react-i18next';
+import { useRoute } from '@react-navigation/native';
+import useCreateNewGame from '@redux/hooks/useCreateNewGame';
 
 const NewGameCourt = () => {
   const [filteredData, setFilteredData] = useState([]);
   const [favCourtIds, setFavCourtIds] = useState([]);
   const [searchText, setSearchText] = useState('');
+  const [selectedItem, setSelectedItem] = useState<number | null>(null);
+  const { sendNewGameDetails } = useCreateNewGame();
+
+  const route = useRoute();
+  const { gameData } = route.params;
 
   const dispatch = useDispatch();
   const { t } = useTranslation();
@@ -70,11 +78,20 @@ const NewGameCourt = () => {
   };
 
   const checkNextButton = () => {
-    if (favCourtIds.length > 0) {
+    if (selectedItem) {
       return ButtonRole.primary;
     } else {
       return ButtonRole.default;
     }
+  };
+
+  const nextPress = () => {
+    const updatedGameData = {
+      ...gameData,
+      location_id: selectedItem,
+    };
+    sendNewGameDetails(updatedGameData);
+    navigate(NEW_GAME_SUCCESS, { gameData: updatedGameData });
   };
 
   return (
@@ -122,6 +139,9 @@ const NewGameCourt = () => {
               handleToggleFavourite={handleToggleFavourite}
               favCourtIds={favCourtIds}
               onPressCall={true}
+              screen={CREATE_NEW_GAME}
+              selectedItem={selectedItem}
+              setSelectedItem={setSelectedItem}
             />
           </View>
         </View>
@@ -130,7 +150,7 @@ const NewGameCourt = () => {
             backTitle={'Buttons.CANCEL'}
             role={checkNextButton()}
             onBackPress={() => goBack()}
-            onNextPress={() => navigate(NEW_GAME_SUCCESS)}
+            onNextPress={() => nextPress()}
           />
         </View>
       </View>

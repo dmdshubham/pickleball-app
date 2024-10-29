@@ -139,4 +139,23 @@ export const styles = StyleSheet.create({
     height: Spacing.xxxxLarge2,
     marginTop: Spacing.large2,
   },
+  ratingButtonBg: {
+    backgroundColor: Color.chineseBlack,
+  },
+  selectSubContainer: {
+    flexDirection: FlexDirection.row,
+  },
+  selectSubView: {
+    borderBottomWidth: 1,
+    borderColor: Color.dimGray
+  },
+  textStyle: {
+    color: Color.white,
+    paddingBottom: isiOS ? 5 : 0,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: Spacing.large2
+  },
+  margin30: {
+    marginLeft: Spacing.xLarge2
+  }
 });

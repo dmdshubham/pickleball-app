@@ -22,7 +22,6 @@ import {
   Spacing,
   Steps,
 } from '@constants/common';
-import { Buttons, Labels, Placeholders } from '@constants/labels';
 import { rf } from '@utils/commonUtils';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Location } from '../../../types/common';
@@ -34,6 +33,8 @@ import {
   CourtListTypeProps,
 } from '../types';
 import { useTranslation } from 'react-i18next';
+import { navigate } from '@utils/navUtils';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, APP } from '@constants/screens';
 
 const ChooseFavCourt = ({
   setCurrentStep,
@@ -156,11 +157,18 @@ const ChooseFavCourt = ({
                 placeHolder={'Placeholders.SEARCH_COURT'}
               />
               <Text
-                content={'Labels.onboarding.Cant_Find_Court'}
+                content={t('Labels.onboarding.Cant_Find_Court')}
                 links={[
                   {
                     text: t('Labels.onboarding.Add_Court'),
-                    onPress: () => {},
+                    onPress: () => {
+                      navigate(APP, {
+                        screen: ADD_COURT_NAVIGATOR,
+                        params: {
+                          screen: ADD_NEW_COURT,
+                        },
+                      });
+                    },
                     style: { color: Color.arcticLime },
                   },
                 ]}
