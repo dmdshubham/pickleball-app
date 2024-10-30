@@ -14,5 +14,14 @@ export const styles = StyleSheet.create({
   topViewContainer: {
     paddingHorizontal: Spacing.large3,
     marginBottom: Spacing.large3
+  },
+  accessDeniedTextContainer:{
+    backgroundColor: Color.greyDark, 
+    padding:20
+  },
+  enableLocationBtnContainer:{
+    paddingTop:15,
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
   }
 });

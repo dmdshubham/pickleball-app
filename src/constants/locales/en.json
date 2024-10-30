@@ -180,7 +180,9 @@
       "didNotReceiveCode": "Didn’t receive a code?",
       "sendAgainCode": "Click here to send again.",
       "continue": "Continue",
-      "back": "Back"
+      "back": "Back",
+      "Location_Denied": "Please enable your location permission",
+      "Enable_Location_Button": "Enable Location"
     },
     "ratings": {
       "Rating_Header": "Connect \nPickleballGo to \nDUPR",

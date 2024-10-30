@@ -176,7 +176,9 @@
       "didNotReceiveCode": "कोड प्राप्त नहीं हुआ?",
       "sendAgainCode": "पुनः भेजने के लिए यहां क्लिक करें।",
       "continue": "जारी रखें",
-      "back": "वापस"
+      "back": "वापस",
+      "Location_Denied": "कृपया अपनी स्थान अनुमति सक्षम करें",
+      "Enable_Location_Button": "स्थान सक्षम करें"
     },
     "ratings": {
       "Rating_Header": "PickleballGo को \nDUPR से कनेक्ट करें",

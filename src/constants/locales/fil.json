@@ -176,7 +176,9 @@
       "didNotReceiveCode": "Hindi nakatanggap ng code?",
       "sendAgainCode": "I-click dito para ipadala muli.",
       "continue": "Magpatuloy",
-      "back": "Bumalik"
+      "back": "Bumalik",
+      "Location_Denied": "Paki-enable ang iyong pahintulot sa lokasyon",
+      "Enable_Location_Button": "I-enable ang Lokasyon"
     },
     "ratings": {
       "Rating_Header": "I-konekta ang \nPickleballGo sa \nDUPR",
