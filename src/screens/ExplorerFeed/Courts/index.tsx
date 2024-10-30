@@ -4,8 +4,7 @@ import {
   RefreshControl,
   ScrollView,
 } from 'react-native';
-import React, { useCallback, useEffect, useState } from 'react';
-import { Labels } from '../../../constants/labels';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
@@ -30,7 +29,7 @@ import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { CourtsProps } from './types';
-import { isGuestUser } from '@utils/authRoles';
+import { isGuestUser, useUserRole } from '@utils/authRoles';
 import { navigate, replace } from '@utils/navUtils';
 import {
   ADD_COURT_NAVIGATOR,
@@ -51,21 +50,34 @@ const Courts = ({ searchText }: CourtsProps) => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const dispatch = useDispatch();
-
   const isGuestLogin = isGuestUser();
-  const { favCourtData, getFavCourt } = useFavCourtLocation();
+  const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const { courtsData, loading } = useFetchCourts(MapRadius);
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
-
+  const favCourtIdsRef = useRef(favCourtIds);
   useFetchLocation({ setLocation });
-const { t } = useTranslation()
+  const { t } = useTranslation();
+  const role = useUserRole();
+
   useEffect(() => {
     if (!isGuestLogin) {
       getFavCourt();
     }
+    return () => {
+      !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
+    };
   }, []);
+
+  useEffect(() => {
+    if (favCourtData?.data?.locations) {
+      const locationIds = favCourtData.data.locations.map(
+        location => location?.location_id,
+      );
+      setFavCourtIds(locationIds);
+    }
+  }, [favCourtData]);
 
   useEffect(() => {
     if (courtsData && courtsData.length > 0) {
@@ -81,11 +93,22 @@ const { t } = useTranslation()
     setFilteredData(courtsFilteredData);
   }, [searchText, courtsData]);
 
-  const handleToggleFavourite = (id: string) => {
-    if (favCourtIds.includes(id)) {
-      setFavCourtIds(favCourtIds.filter(item => item !== id));
-    } else {
-      setFavCourtIds([...favCourtIds, id]);
+  // Sync favCourtIdsRef.current with favCourtIds whenever changes
+  useEffect(() => {
+    favCourtIdsRef.current = favCourtIds;
+  }, [favCourtIds]);
+
+  const handleToggleFavourite = id => {
+    if (isGuestLogin) {
+      setShowSignUpModal(true);
+    }else{
+      setFavCourtIds(prevFavCourtIds => {
+        if (prevFavCourtIds.includes(id)) {
+          return prevFavCourtIds.filter(item => item !== id);
+        } else {
+          return [...prevFavCourtIds, id];
+        }
+      });
     }
   };
 
@@ -109,9 +132,10 @@ const { t } = useTranslation()
 
   const onRefresh = async () => {
     setIsRefreshing(true);
-    // await getFavCourt(); //TODO: will check this API not working on pull to refresh
+    await getFavCourt();
     setIsRefreshing(false);
   };
+
   return (
     <View style={styles.container}>
       {loading ? (
