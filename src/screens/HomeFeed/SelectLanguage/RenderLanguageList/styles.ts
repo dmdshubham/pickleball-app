@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderWidth,
   Color,
   FlexDirection,
   Fonts,
@@ -47,5 +48,9 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     borderRadius: Spacing.medium1,
+  },
+  iselectedTab: {
+    borderColor: Color.arcticLime,
+    borderWidth: BorderWidth.small1,
   },
 });
