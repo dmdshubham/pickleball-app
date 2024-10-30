@@ -1,3 +1,5 @@
+import { NewGroup } from '@enums/ENUM';
+
 export interface CreateNewGroupProps {
   setCurrentStep: (val: number) => void;
   setPageValues: (val: any) => void;
@@ -22,8 +24,8 @@ export interface CreateGroupParamsProps {
   group_name: string;
   group_description: string;
   group_image: string;
-  skill_min_level: number | string;
-  skill_max_level: number | string;
+  skill_min_level: number;
+  skill_max_level: number;
   is_private: true;
   game_formats_id: Number[];
   locations: {
@@ -86,4 +88,10 @@ export interface CourtListTypeProps {
   updated_at: string;
   website: string;
   zipcode: string;
+}
+
+export interface GameTypeProps {
+  slug: NewGroup.GROUP_TYPE;
+  title: string;
+  content: { title: string; isSelected: boolean }[];
 }

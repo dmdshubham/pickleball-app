@@ -4,12 +4,10 @@ import {
   ButtonRole,
   FontSizes,
   Fonts,
-  Length,
   ResizeMode,
   Spacing,
   Steps,
 } from '@constants/common';
-import { Buttons, Labels } from '@constants/labels';
 import SectionBlock from '../components/SectionBlock';
 import { CreateGroupTypeData } from '../../../data/createGameData';
 import { NewGroup } from '@enums/ENUM';
@@ -26,6 +24,7 @@ import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { useDispatch } from 'react-redux';
 import { fetchGameDirectoyInfo } from '@redux/reducers/createGroupSlice';
 import { AppDispatch } from '@redux/store';
+import { useFocusEffect } from '@react-navigation/native';
 
 const CreateNewGroup = ({
   setCurrentStep,
@@ -34,8 +33,10 @@ const CreateNewGroup = ({
   const dispatch = useDispatch<AppDispatch>();
   const { gameFormatInfo, updateGroupImageApi, uploadImageLink } =
     useCreateNewGroup();
+
+  const gameTypeData = CreateGroupTypeData ? CreateGroupTypeData : [];
   const [groupFormatdata, setGroupFormatData] = useState(gameFormatInfo);
-  const [data, setData] = useState(CreateGroupTypeData);
+  const [data, setData] = useState(JSON.parse(JSON.stringify(gameTypeData)));
   const [groupDescription, setGroupDescription] = useState<string>('');
   const [groupName, setGroupName] = useState<string>('');
   const [modalVisible, setModalVisible] = useState<boolean>(false);
@@ -47,12 +48,25 @@ const CreateNewGroup = ({
     max: '',
   });
 
+  useFocusEffect(
+    useCallback(() => {
+      const resetData = JSON.parse(JSON.stringify(gameTypeData));
+      setData(resetData);
+    }, []),
+  );
+
   useEffect(() => {
     dispatch(fetchGameDirectoyInfo());
   }, []);
 
   const checkNextButton = () => {
-    if (groupName && groupDescription && profilePic) {
+    if (
+      groupName &&
+      groupDescription &&
+      profilePic &&
+      skillLevel.max &&
+      skillLevel.min
+    ) {
       return ButtonRole.primary;
     } else {
       return ButtonRole.default;
@@ -105,12 +119,8 @@ const CreateNewGroup = ({
     group_description: groupDescription,
     is_private: gameType === NewGroup.PUBLIC ? false : true,
     game_formats_id: selectedGameFormat ?? [],
-    skill_min_level: Number(skillLevel.min?.replace('+', '')).toFixed(
-      Length.length1,
-    ),
-    skill_max_level: Number(skillLevel.max?.replace('+', '')).toFixed(
-      Length.length1,
-    ),
+    skill_min_level: skillLevel.min?.replace('+', ''),
+    skill_max_level: skillLevel.max?.replace('+', ''),
   };
 
   const onClickNext = useCallback(() => {
@@ -119,11 +129,7 @@ const CreateNewGroup = ({
   }, [setCurrentStep, Steps.Step2, createGameParams]);
 
   const isButtonDisabled =
-    groupName &&
-    groupDescription &&
-    profilePic &&
-    skillLevel.max &&
-    skillLevel.min
+    groupName && groupName && profilePic && skillLevel.max && skillLevel.min
       ? false
       : true;
 
@@ -161,9 +167,10 @@ const CreateNewGroup = ({
           </TouchableOpacity>
         </View>
 
-        {data.map((item, index) =>
-          renderGameType({ item, index, type: NewGroup.GROUP_TYPE }),
-        )}
+        {data &&
+          data?.map((item, index) =>
+            renderGameType({ item, index, type: NewGroup.GROUP_TYPE }),
+          )}
 
         <View style={styles.inputContainerStyle}>
           <Input

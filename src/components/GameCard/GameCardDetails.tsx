@@ -14,9 +14,11 @@ import { GameCardProps } from './types';
 import globalStyles from '@styles/globalStyles';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { isGuestUser } from '@utils/authRoles';
+import { useTranslation } from 'react-i18next';
 
 const GameCardDetails = ({ item, editGame, canEdit, isPrivateCourt = false }: GameCardProps) => {
   const isGuestLogin = isGuestUser();
+  const { t } = useTranslation()
   const getCourtIcon = () => (
     isGuestLogin ? 
       <Location_marker color={Color.white} /> :

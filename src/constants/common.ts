@@ -268,7 +268,7 @@ export enum Alignment {
   space_around = 'space-around',
   flex_start = 'flex-start',
   space_evenly = 'space-evenly',
-  baseline="baseline"
+  baseline = 'baseline',
 }
 
 export enum Orientation {
@@ -374,6 +374,7 @@ export enum Percentages {
   percent75 = '75%',
   percent80 = '80%',
   percent85 = '85%',
+  percent88 = '88%',
   percent40 = '40%',
   percent10 = '10%',
   percent50 = '50%',

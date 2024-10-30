@@ -13,6 +13,7 @@ const API_ERROR_RESPONSE = {
   POST_COURT_DETAILS_ERROR: 'Error in adding court details',
   ERROR_412:
     'Your account is not verified, Please verify your account before login.',
+  POST_CREATE_GAME_API_ERROR: 'Error posting game details',
 };
 
 const API_RESPONSE = {};

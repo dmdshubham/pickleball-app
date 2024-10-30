@@ -54,7 +54,7 @@ export const styles = StyleSheet.create({
   saveStyle: {
     position: Position.absolute,
     bottom: Dimension.xxSmall3,
-    width: Percentages.percent90,
+    width: Percentages.percent88,
     alignSelf: Alignment.center,
     backgroundColor: Color.black,
   },
