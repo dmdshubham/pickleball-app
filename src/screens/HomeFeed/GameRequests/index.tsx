@@ -8,7 +8,7 @@ import GameCard from '@components/GameCard';
 import { changeApiGameObj } from '../../../models/gameModel';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import { useTranslation } from 'react-i18next';
-import { ProfileImages, SinglesNewsDummyList } from '../../../data/DummyDataList';
+import { GameMemberList, ProfileImages, SinglesNewsDummyList } from '../../../data/DummyDataList';
 
 const GameRequestPopup = ({
   handleClose,
@@ -21,6 +21,7 @@ const GameRequestPopup = ({
       item={item}
       closePopup={handleClose}
       isGameRequest={true}
+      gameRequestBy={GameMemberList[0]}
     />
   );
 

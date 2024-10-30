@@ -1,3 +1,4 @@
+import { UserDetailsProps } from "@components/ProfileRatingCard/types";
 import { GameType } from "@constants/common";
 
 export interface ItemProps {
@@ -17,4 +18,7 @@ export interface GameCardProps {
   showSignupModal?: () => void;
   isPrivateCourt?: boolean;
   isGameRequest?: boolean;
+  gameRequestBy?: UserDetailsProps; 
+  deleteGameRequest?: () => void;
+
 }

@@ -32,7 +32,7 @@ import { guestUser } from '@redux/reducers/authRoles';
 import { clearSignupState } from '@redux/reducers/signupSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useTranslation } from 'react-i18next';
-import { sendDeviceInfoEvent, sendNetworkInfo, sendTimeZoneInfo } from '@analytics/analytics';
+// import { sendDeviceInfoEvent,  sendNetworkInfo, sendTimeZoneInfo } from '@analytics/analytics';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
@@ -40,9 +40,9 @@ const LoginWelcome = () => {
   const { loading } = useSelector(state => state.reducer.emailVerification);
 
   useEffect(() => {
-    sendDeviceInfoEvent();
-    sendNetworkInfo();
-    sendTimeZoneInfo();
+    // sendDeviceInfoEvent();
+    // sendNetworkInfo();
+    // sendTimeZoneInfo();
   }, []);
 
   const signUp = () => {

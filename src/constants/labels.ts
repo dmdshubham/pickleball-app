@@ -252,6 +252,7 @@ export const Labels = {
     Player: 'Player',
     Going: 'Going',
     Invited: 'Invited',
+    InvitedYou: "invited you",
     maxPlayers: 'Max Players',
     maxPlayersDesc:
       'Choose unlimited for any number of players or select a specific number.',
