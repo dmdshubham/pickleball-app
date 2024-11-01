@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -10,12 +10,20 @@ import RenderLanguageList from './RenderLanguageList';
 import { styles } from '../styles';
 import i18n from './hooks/useChangeLanguage';
 import Button from '@components/Button';
-import { ButtonRole, Color } from '@constants/common';
+import { ButtonRole, Color, Keys } from '@constants/common';
+import { retrieveData } from '@utils/authUtils';
 
 const SelectLanguage = () => {
   const [languageList, setLanguageList] = useState(languageListData);
   const [selectedCode, setSelectedCode] = useState(null);
 
+  useEffect(() => {
+    const fetchSelectedLanguage = async () => {
+      const storedLang = await retrieveData(Keys.LANGUAGE);
+      selectItem(storedLang);
+    };
+    fetchSelectedLanguage();
+  }, []);
   const changeLanguage = (lng: string) => {
     i18n.changeLanguage(lng);
   };
