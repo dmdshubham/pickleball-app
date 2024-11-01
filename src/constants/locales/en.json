@@ -271,7 +271,8 @@
       "description": "Description",
       "descriptionText": "E.g. I’ve reserved court 2 under the name Pete Pete.",
       "tomorrow": "Tomorrow",
-      "gameTime": "at 7:00am"
+      "gameTime": "at 7:00am",
+      "players": "players"
     },
     "homeFeed": {
       "Nearby": "Nearby",
