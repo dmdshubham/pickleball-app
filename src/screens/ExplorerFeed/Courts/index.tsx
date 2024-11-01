@@ -40,6 +40,7 @@ import SignUpModal from '@components/SignUpModal';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { RootState } from '@redux/store';
 import { useTranslation } from 'react-i18next';
+import { useIsFocused } from '@react-navigation/native';
 
 const Courts = ({ searchText }: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -60,14 +61,12 @@ const Courts = ({ searchText }: CourtsProps) => {
   useFetchLocation({ setLocation });
   const { t } = useTranslation();
   const role = useUserRole();
+  const isFocused = useIsFocused();
 
   useEffect(() => {
     if (!isGuestLogin) {
       getFavCourt();
     }
-    return () => {
-      !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
-    };
   }, []);
 
   useEffect(() => {
@@ -115,6 +114,12 @@ const Courts = ({ searchText }: CourtsProps) => {
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
   }, []);
+
+  useEffect(() => {
+    if(isFocused === false) {
+      !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
+    }
+  }, [isFocused]);
 
   const addCourtPress = () => {
     if (isGuestLogin) {
