@@ -71,13 +71,13 @@ const NearbyGridView = () => {
       </View>
       <View style={styles.squareOuterView}>
         <NearByGridComponent
-          count={'0'}
+          count={isGuestLogin ? '0' : '3'}  // TODO - will remove guest user check from here, after API integration
           title={'Labels.homeFeed.Friends_looking'}
           icon={<Friends_looking />}
           onGridPress={onFriendsPlayingClick}
         />
         <NearByGridComponent
-          count={'0'}
+          count={isGuestLogin ? '0' : '4'}
           title={'Labels.homeFeed.Game_requests'}
           icon={<Game_requests />}
           onGridPress={onGameRequestClick}
