@@ -1,32 +1,27 @@
 import BottomView from '@components/BottomView';
-import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import CustomMap from '@components/CustomMap';
 import OnboardingFooter from '@components/Footer/Onboarding';
+import LocationDeniedView from '@components/LocationDeniedView';
 import ProgressView from '@components/ProgressView';
 import Slider from '@components/Slider';
 import StepHeader from '@components/StepHeader';
 import Text from '@components/Text';
-import {
-  ButtonRole,
-  Color,
-  Fonts,
-  FontSizes,
-  Percentages,
-  Steps,
-} from '@constants/common';
+import { Fonts, FontSizes, Steps } from '@constants/common';
 import { Labels } from '@constants/labels';
+import { isiOS } from '@constants/platform';
 import { PROFILE_FAV_COURTS } from '@constants/screens';
 import { SliderValues } from '@enums/ENUM';
+import useLocationPermission from '@hooks/useLocationPermission';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { goBack, navigate } from '@utils/navUtils';
 import React, { useCallback, useEffect, useState } from 'react';
-import { AppState, Linking, Platform, View } from 'react-native';
+import { Linking, View } from 'react-native';
+import { openSettings } from 'react-native-permissions';
 import { useDispatch } from 'react-redux';
 import { styles } from './styles';
-import { PERMISSIONS, check, openSettings } from 'react-native-permissions';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
@@ -36,16 +31,7 @@ const ProfileSetLocation = () => {
 
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
 
-  const checkLocationPermission = useCallback(async () => {
-    const locationPermission =
-      Platform.OS === 'ios'
-        ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE
-        : PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION;
-    const permission = await check(locationPermission);
-    if (permission === 'granted') {
-      await fetchLocation();
-    }
-  }, []);
+  const hasPermission = useLocationPermission();
 
   const fetchLocation = useCallback(async () => {
     try {
@@ -55,8 +41,10 @@ const ProfileSetLocation = () => {
   }, []);
 
   useEffect(() => {
-    checkLocationPermission();
-  }, []);
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
 
   useEffect(() => {
     if (courtsData && courtsData.length > 0) {
@@ -64,26 +52,9 @@ const ProfileSetLocation = () => {
     }
   }, [courtsData, dispatch]);
 
-  const handleAppStateChange = async nextAppState => {
-    if (nextAppState === 'active') {
-      await checkLocationPermission();
-    }
-  };
-
-  useEffect(() => {
-    const appStateListener = AppState.addEventListener(
-      'change',
-      handleAppStateChange,
-    );
-
-    return () => {
-      appStateListener.remove();
-    };
-  }, [handleAppStateChange]);
-
   const handleGoToSetting = () => {
     try {
-      if (Platform.OS === 'ios') {
+      if (isiOS) {
         Linking.openURL('app-settings:');
       } else {
         openSettings();
@@ -106,22 +77,10 @@ const ProfileSetLocation = () => {
             showBottomSheet={false}
           />
         ) : (
-          <View style={styles.accessDeniedTextContainer}>
-            <Text
-              content={'Labels.onboarding.Location_Denied'}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
-            />
-            <View style={styles.enableLocationBtnContainer}>
-              <Button
-                width={Percentages.percent48}
-                title={'Labels.onboarding.Enable_Location_Button'}
-                role={ButtonRole.transparentContainerYellow}
-                color={Color.white}
-                onPress={() => handleGoToSetting()}
-              />
-            </View>
-          </View>
+          <LocationDeniedView
+            handleGoToSetting={handleGoToSetting}
+            buttonLabel={'Labels.onboarding.Enable_Location_Button'}
+          />
         )}
         <BottomView>
           <View style={styles.bottomTexts}>
