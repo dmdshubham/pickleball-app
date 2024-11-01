@@ -155,6 +155,7 @@ const NewGameCourt = () => {
                 screen={CREATE_NEW_GAME}
                 selectedItem={selectedItem}
                 setSelectedItem={setSelectedItem}
+                scrollEnabled
               />
             </View>
           </View>
