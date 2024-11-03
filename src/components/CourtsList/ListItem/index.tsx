@@ -27,12 +27,15 @@ const ListItem = ({
   selectedItem,
   setSelectedItem,
 }: ListItemProps) => {
-  const {t} = useTranslation()
-  const checkIfFav = (): boolean => {
-    return favCourtIds?.locations?.some(
-      (location: { location_id: number }) => {
-        location?.location_id === item?.location_id}
-    ) ?? false;
+  const {t} = useTranslation();
+
+  const checkIfFav = (court): boolean => {
+    return favCourtIds?.locations
+      ? favCourtIds?.locations?.some(
+          (location: { location_id: number }) =>
+            location?.location_id === court?.location_id,
+        )
+      : favCourtIds?.includes(court?.location_id);
   };
 
   const handlePress = () => {
@@ -60,7 +63,7 @@ const ListItem = ({
           />
           {screen !== CREATE_NEW_GAME && (
             <TouchableOpacity onPress={handlePress}>
-              {checkIfFav() ? <FavouriteSelected /> : <FavouriteUnselected />}
+              {checkIfFav(item) ? <FavouriteSelected /> : <FavouriteUnselected />}
             </TouchableOpacity>
           )}
         </View>
