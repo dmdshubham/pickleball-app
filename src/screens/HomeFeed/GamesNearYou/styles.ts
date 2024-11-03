@@ -41,14 +41,15 @@ export const styles = StyleSheet.create({
     width: Dimension.medium1,
     alignItems: Alignment.flex_end,
   },
-  countStyle: {
-    marginTop: Spacing.small3,
-  },
   flatlistStyle: {
     gap: Spacing.medium4,
   },
   listMainStyle: {
     marginHorizontal: Spacing.medium4,
     marginTop: Spacing.large3,
+  },
+  flexDirRow: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center
   },
 });

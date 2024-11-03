@@ -8,12 +8,12 @@ import Account from '@screens/HomeFeed/Account';
 import ChangeEmail from '@screens/HomeFeed/Account/EmailAddress';
 import ChangePassword from '@screens/HomeFeed/Account/ChangePassword';
 import Subscription from '@screens/HomeFeed/Subscription';
-import HelpAndSupport from '@screens/HomeFeed/HelpAndSupport';
 import SelectLanguage from '@screens/HomeFeed/SelectLanguage';
 import PaddleUnlocked from '@screens/PaddlePassport/components/PaddleUnlocked';
 import PaddlePassport from '@screens/PaddlePassport';
 import DuprConnection from '@screens/ProfileRating/DuprConnection/DuprConnection';
 import FinalRatings from '@screens/ProfileRating/FinalRatings';
+import Help from '@screens/HomeFeed/Help';
 
 const AppStack = createStackNavigator();
 
@@ -29,7 +29,7 @@ const HomeStackNavigator = () => {
         name={screens.CHANGE_PASSWORD}
         component={ChangePassword}
       />
-      <AppStack.Screen name={screens.HELP_SUPPORT} component={HelpAndSupport} />
+      <AppStack.Screen name={screens.HELP_SUPPORT} component={Help} />
       <AppStack.Screen name={screens.SUBSCRIPTION} component={Subscription} />
       <AppStack.Screen
         name={screens.SELECT_LANGUAGE}
@@ -47,10 +47,7 @@ const HomeStackNavigator = () => {
         name={screens.DUPR_CONNECTION}
         component={DuprConnection}
       />
-      <AppStack.Screen
-        name={screens.FINAL_RATINGS}
-        component={FinalRatings}
-      />
+      <AppStack.Screen name={screens.FINAL_RATINGS} component={FinalRatings} />
     </AppStack.Navigator>
   );
 };

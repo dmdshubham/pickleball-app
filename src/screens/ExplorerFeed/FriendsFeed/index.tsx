@@ -1,10 +1,8 @@
 import React, { useCallback, useState } from 'react';
-import { FlatList, SafeAreaView, TouchableOpacity, View , Text as RNText} from 'react-native';
-import { Labels } from '../../../constants/labels';
+import { FlatList, SafeAreaView, TouchableOpacity, View, Text as RNText} from 'react-native';
 import { styles } from './styles';
-import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
-import { FontSizes, Fonts, Spacing } from '../../../constants/common';
+import { Color, Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
@@ -18,11 +16,12 @@ import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import Filters from '@components/Filters';
-import { FriendsFilterData, FriendsPlayingList } from './filterFriendsData';
+import { FriendsFilterData } from './filterFriendsData';
 import PlayingFriendListPopup from '../components/PlayingFriendsPopup';
 import SignUpModal from '@components/SignUpModal';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { useTranslation } from 'react-i18next';
+import globalStyles from '@styles/globalStyles';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
@@ -51,12 +50,11 @@ const FriendsFeed = () => {
     switch (listData.length) {
       case 0:
         const no = t('Labels.exploreScreen.No');
-        const friendsPlaying = t('Labels.exploreScreen.FriendsPlaying');
-        return `${no} ${friendsPlaying}`;
+        return `${no} ${t('Labels.exploreScreen.friend')} `;
               case 1:
-        return `1 ${t('Labels.exploreScreen.FriendsPlaying')}`
+        return `1 ${t('Labels.exploreScreen.friend')} `
       default:
-        return `${listData.length} ${t('Labels.exploreScreen.FriendsPlaying')}`
+        return `${listData.length} ${t('Labels.exploreScreen.friends')} `
     }
   }
 
@@ -96,11 +94,11 @@ const FriendsFeed = () => {
       <View style={styles.hrFlex}>
         <OverlappingProfileCircles images={ProfileImages} />
         <TouchableOpacity style={styles.marginLeft} onPress={() => setIsVisibleFriendsPlayingList(true)}>
-          <RNText          
-            style={[globalStyles.header2, styles.rnTextStyle]}
-          >
-            {getNearByContent()}
-          </RNText>
+         
+          <RNText style={[globalStyles.header2, {color: Color.arcticLime}]} >
+          {getNearByContent()}
+          <RNText style={globalStyles.header2}>{`${t('Labels.exploreScreen.Playing')}`} </RNText>
+        </RNText>
         </TouchableOpacity>
       </View>
       <FlatList

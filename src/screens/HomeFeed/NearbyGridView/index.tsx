@@ -8,24 +8,26 @@ import {
   Tournaments_near,
   TableList,
 } from '@assets/images';
-import { Labels } from '@constants/labels';
 import GamesNearYou from '../GamesNearYou';
 import TournamentsNearYou from '../TournamentsNearYou';
 import NearByGridComponent from './components/NearByGridComponent';
 import GameListPopup from '@screens/ExplorerFeed/components/GameListPopup';
-import { GamesNearList } from '../../../data/DummyDataList';
 import SignUpModal from '@components/SignUpModal';
 import { useGetTournaments } from '@redux/hooks/useGetTournaments';
+import { useExploreGame } from '@redux/hooks/useExploreGame';
+import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 
 const NearbyGridView = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const [isVisibleTournamentsNear, setIsVisibleTournamentsNear] =
     useState(false);
-  const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
+  const [selectedLocation, setSelectedLocation] = useState();
+  const [gamesList, setGamesList] = useState([]);
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const handleClose = () => setIsVisibleGamesNear(false);
   const { tournamentData } = useGetTournaments();
+  const { nearByGameData } = useExploreGame();
 
   const handleCloseTournaments = () => setIsVisibleTournamentsNear(false);
 
@@ -41,7 +43,7 @@ const NearbyGridView = () => {
     <View>
       <View style={styles.squareOuterView}>
         <NearByGridComponent 
-          count={'13'}
+          count={nearByGameData?.total_game_count ?? '0'}
           title={'Labels.homeFeed.Games_near_you'}
           icon={<Games_nearby />}
           onGridPress={() => setIsVisibleGamesNear(true)}
@@ -72,9 +74,10 @@ const NearbyGridView = () => {
         <GamesNearYou 
           handleClose={handleClose}
           onLocationPress={(item)=>  {
-            setSelectedLocation(item)
-            setIsVisibleGamesPopup(true)}
-          }
+            setSelectedLocation(changeApiLocationObj(item.location))
+            setGamesList(item.games)
+            setIsVisibleGamesPopup(true)
+          }}
       /> : null}
       {isVisibleTournamentsNear ? (
         <TournamentsNearYou handleCloseTournaments={handleCloseTournaments} />
@@ -84,6 +87,7 @@ const NearbyGridView = () => {
           selectedLocation={selectedLocation}
           handleClose={()=>setIsVisibleGamesPopup(false)}
           showSignupModal={()=>setShowGuestModal(true)} 
+          gameList={gamesList ?? []}
         /> : null}
       {showGuestModal ? <SignUpModal handleClose={() => setShowGuestModal(false)} /> : null}
       </View>

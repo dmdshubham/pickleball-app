@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Image, View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
@@ -9,6 +9,7 @@ import {
   Color,
   FontSizes,
   Fonts,
+  Opacity,
   Percentages,
 } from '../../../../constants/common';
 import {
@@ -24,6 +25,7 @@ import {
   PICKLEBALL_GO,
   PICKLEBALL_ICON,
   PICKLEBALL_LOGO,
+  SPLASH_IMAGE,
 } from '../../../../assets/images';
 import { styles } from './styles';
 import { navigate } from '@utils/navUtils';
@@ -32,11 +34,22 @@ import { guestUser } from '@redux/reducers/authRoles';
 import { clearSignupState } from '@redux/reducers/signupSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useTranslation } from 'react-i18next';
+import {
+  sendDeviceInfoEvent,
+  sendNetworkInfo,
+  sendTimeZoneInfo,
+} from '@analytics/analytics';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { loading } = useSelector(state => state.reducer.emailVerification);
+
+  useEffect(() => {
+    sendDeviceInfoEvent();
+    sendNetworkInfo();
+    sendTimeZoneInfo();
+  }, []);
 
   const signUp = () => {
     dispatch(clearSignupState());
@@ -51,7 +64,7 @@ const LoginWelcome = () => {
   const openPickleball = () => openPickleballWebsite();
 
   return (
-    <ImageBackground image={BG_LOGIN}>
+    <ImageBackground image={SPLASH_IMAGE} startShadow={Opacity.opacity5}>
       <View style={styles.container}>
         <ActivityIndicatorComponent visible={loading} />
         <Image source={PICKLEBALL_LOGO} style={styles.alignSelf} />

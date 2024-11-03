@@ -14,7 +14,7 @@ const LocationGrantedPopup = ({ handleContinue }: LocationModalProps) => {
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={globalStyles.modalView}>
+        <View style={[globalStyles.modalView, globalStyles.largePadding]}>
           <Text
             content={'Labels.onboarding.Location_Grated'}
             style={[globalStyles.primaryText, globalStyles.extraStyle]}

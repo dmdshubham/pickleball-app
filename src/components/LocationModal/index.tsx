@@ -31,7 +31,7 @@ const LocationModal = ({
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={globalStyles.modalView}>
+        <View style={[globalStyles.modalView, globalStyles.largePadding]}>
           <Text
             content={'Labels.onboarding.Allow_Access_To_Your_Location'}
             style={[globalStyles.primaryText, globalStyles.extraStyle]}

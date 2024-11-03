@@ -1,15 +1,16 @@
-import { FlatList, Image, ScrollView, View } from 'react-native';
+import { FlatList, Image, ScrollView, TouchableOpacity, View } from 'react-native';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { Location_marker, PaddleLocked } from '@assets/images';
 import { BlankPaddle, Fonts, FontSizes } from '@constants/common';
 import { useEffect, useState } from 'react';
 import { useGetPaddles } from '@redux/hooks/useGetPaddles';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { COURT_INFO } from '@constants/screens';
 
 const PaddlePassport = () => {
   const [paddleList, setPaddleList] = useState([]);
@@ -32,6 +33,10 @@ const PaddlePassport = () => {
     setPaddleList(unlockedPaddles);
   };
 
+  const openCourtInfo = () => {
+    navigate(COURT_INFO)
+  }
+
   const renderPaddle = ({ item, index }) => (
     <View style={styles.paddleContainer}>
       {item.isLocked ? (
@@ -44,7 +49,10 @@ const PaddlePassport = () => {
         />
       )}
       {!item.isLocked ? (
-        <View style={styles.locationView}>
+        <TouchableOpacity
+          style={styles.locationView}
+          onPress={openCourtInfo}
+        >
           <Location_marker />
           <Text
             content={item.name}
@@ -53,7 +61,7 @@ const PaddlePassport = () => {
             style={styles.address}
             numberOfLines={1}
           />
-        </View>
+        </TouchableOpacity>
       ) : null}
     </View>
   );

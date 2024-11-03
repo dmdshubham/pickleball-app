@@ -68,7 +68,7 @@ export enum Status {
   OK = 'ok',
   SUCCESS = 'success',
   FULLFILLED = 'fulfilled',
-  REJECTED = 'rejected'
+  REJECTED = 'rejected',
 }
 
 export enum GameInfoType {
@@ -144,10 +144,10 @@ export enum SendBirdIconType {
 }
 
 export enum NewGroup {
-  GROUP_TYPE = "GroupType",
-  GROUP_FORMAT = "GroupForma",
+  GROUP_TYPE = 'GroupType',
+  GROUP_FORMAT = 'GroupForma',
   CUSTOM = 'custom',
-  PUBLIC = 'Public'
+  PUBLIC = 'Public',
 }
 export enum SuperwallTypes {
   CAMPAIGN_TRIGGER = 'campaign_trigger',
@@ -162,7 +162,7 @@ export enum LocationCordinatesTypes {
 export enum KeyboardType {
   PHONE_PAD = 'phone-pad',
   NUMBER_PAD = 'number-pad',
-  DECIMAL_PAD = 'decimal-pad'
+  DECIMAL_PAD = 'decimal-pad',
 }
 export enum NativeEventKeyType {
   BACKLSPACE = 'Backspace',
@@ -178,4 +178,14 @@ export const AppStateEnum = Object.freeze({
   ACTIVE: 'active',
   BACKGROUND: 'background',
   INACTIVE: 'inactive',
+});
+
+export enum GleapInitializationEnum {
+  REGISTER_PUSH_MESSAGE_GROUP = 'registerPushMessageGroup',
+  UNREGISTER_PUSH_MESSAGE_GROUP = 'unregisterPushMessageGroup',
+}
+export const Environments = Object.freeze({
+  DEV: 'dev',
+  STAGE: 'stage',
+  PROD: 'prod',
 });

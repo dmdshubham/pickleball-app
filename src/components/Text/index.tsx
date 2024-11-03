@@ -40,7 +40,7 @@ const Text = ({
           style={[{ fontSize, color, fontFamily }, style]}
           ellipsizeMode="tail"
           {...props}>
-          {`${t(content)} ${additionalText}`}
+          {`${t(content)}${additionalText ? ' ' + additionalText : ''}`}
         </RNText>
       );
     }

@@ -10,12 +10,15 @@ import { isGuestUser } from '@utils/authRoles';
 import { useGetTournaments } from '@redux/hooks/useGetTournaments';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useTranslation } from 'react-i18next';
+import { useExploreGame } from '@redux/hooks/useExploreGame';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
     useState(false);
   const isGuestLogin = isGuestUser();
   const { getTournaments } = useGetTournaments();
+  const { getGameCourtList, loading } = useExploreGame(); // For near by Games
   const radiusToSearchTournament = 100; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const [location, setLocation] = useState();
   useFetchLocation({ setLocation });
@@ -26,31 +29,43 @@ const NearbyTab = () => {
         location.longitude,
         radiusToSearchTournament,
       );
+      getGameCourtList(
+        // TODO: Will shift this API call to popup, only count API will be hit at this page.
+        location.latitude,
+        location.longitude,
+        radiusToSearchTournament,
+      );
     }
   }, [location]);
   const { t } = useTranslation();
   return (
     <ScrollView style={styles.container}>
-      {!isGuestLogin ? (
-        <View style={styles.friendsPlaying}>
-          <ProfileCircleHeader
-            ProfileImages={ProfileImages}
-            title={t('Labels.homeFeed.Friends')}
-            subTitle={t('Labels.homeFeed.Playing')}
-            onPressHeader={() => setIsVisibleFriendsPlayingList(true)}
-          />
-        </View>
-      ) : null}
-      <NearbyGridView />
-      <NearbyHorizontalList />
-      {isVisibleFriendsPlayingList ? (
-        <PlayingFriendListPopup
-          handleClose={() => setIsVisibleFriendsPlayingList(false)}
-          headerTitle={t('Labels.homeFeed.Friends')}
-          headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
-        />
-      ) : null}
-      <View style={styles.bottomContainer} />
+      {loading ? (
+        <ActivityIndicatorComponent visible={loading} />
+      ) : (
+        <>
+          {!isGuestLogin ? (
+            <View style={styles.friendsPlaying}>
+              <ProfileCircleHeader
+                ProfileImages={ProfileImages}
+                title={t('Labels.homeFeed.Friends')}
+                subTitle={t('Labels.homeFeed.Playing')}
+                onPressHeader={() => setIsVisibleFriendsPlayingList(true)}
+              />
+            </View>
+          ) : null}
+          <NearbyGridView />
+          <NearbyHorizontalList />
+          {isVisibleFriendsPlayingList ? (
+            <PlayingFriendListPopup
+              handleClose={() => setIsVisibleFriendsPlayingList(false)}
+              headerTitle={t('Labels.homeFeed.Friends')}
+              headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
+            />
+          ) : null}
+          <View style={styles.bottomContainer} />
+        </>
+      )}
     </ScrollView>
   );
 };

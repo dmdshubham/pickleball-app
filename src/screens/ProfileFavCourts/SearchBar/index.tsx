@@ -1,20 +1,20 @@
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import Input from '@components/TextInput';
-import { Color } from '@constants/common';
+import { Color, Spacing } from '@constants/common';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable } from 'react-native';
 interface SearchBarProps {
   searchText: string;
   handleSearch: (text: string) => void;
   placeHolder: string;
-  autoFocus?: boolean
+  autoFocus?: boolean;
 }
 
 const SearchBar = ({
   searchText,
   handleSearch,
   placeHolder,
-  autoFocus = true
+  autoFocus = false,
 }: SearchBarProps) => {
   const searchInputRef = useRef(null);
   const [searchVal, setSearchVal] = useState(searchText);
@@ -31,8 +31,9 @@ const SearchBar = ({
   };
 
   const onChangeText = (text: string) => {
-    setSearchVal(text.replace(/^\s+/, ''));
-    handleSearch(text.replace(/^\s+/, ''))
+    const q = text.replace(/^\s+/, '');
+    setSearchVal(q);
+    handleSearch(q);
   };
 
   const onSearchComplete = () => {
@@ -48,6 +49,7 @@ const SearchBar = ({
       onChangeText={onChangeText}
       onSubmitEditing={onSearchComplete}
       placeholderTextColor={Color.dimGray}
+      inputStyle={{ paddingRight: Spacing.xxLarge3 }}
       rightImageComponent={
         searchVal ? (
           <Pressable onPress={clearSearch}>

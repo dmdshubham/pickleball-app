@@ -3,7 +3,7 @@ import { getData, postData } from '@apis/Config/commonRequests';
 import { CreateGroupParamsProps } from '@screens/CreateGroup/types';
 
 export const getGameDirectory = async () => {
-  const response = await getData(API_ENDPOINTS.GAMES_DIRECTORY);
+  const response = await getData(API_ENDPOINTS.GAME_FORMATS);
   return response;
 };
 

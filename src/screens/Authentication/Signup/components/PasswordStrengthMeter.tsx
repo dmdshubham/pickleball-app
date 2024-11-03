@@ -18,7 +18,7 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
   useEffect(() => {
     const strength = calculatePasswordStrength(password);
     const strengthPercent = (strength / 5) * 100;
-  
+
     setProgress(strengthPercent);
     setLabel(getStrengthLabel(strengthPercent));
     setColor(getStrengthColor(strengthPercent));
@@ -48,7 +48,12 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
     <>
       {progress > 0 ? (
         <>
-          <CustomProgressBar progress={progress} color={color} mode={ProgressModes.PROGRESSBAR} step={0} />
+          <CustomProgressBar
+            progress={progress}
+            color={color}
+            mode={ProgressModes.PROGRESSBAR}
+            step={0}
+          />
           <Text style={[styles.strengthText, { color }]}>{label}</Text>
         </>
       ) : null}

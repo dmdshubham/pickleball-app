@@ -48,7 +48,7 @@ const SectionBlock = ({
         </View>
       )}
       <View style={styles.sectionBlockContent}>
-        {content.map((item: any, itemIndex: number) => (
+        {content && content?.map((item: any, itemIndex: number) => (
           <TouchableOpacity
             key={itemIndex}
             onPress={() => handleItemPress(itemIndex, item)}

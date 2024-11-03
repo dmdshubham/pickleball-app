@@ -268,7 +268,7 @@ export enum Alignment {
   space_around = 'space-around',
   flex_start = 'flex-start',
   space_evenly = 'space-evenly',
-  baseline="baseline"
+  baseline = 'baseline',
 }
 
 export enum Orientation {
@@ -374,6 +374,7 @@ export enum Percentages {
   percent75 = '75%',
   percent80 = '80%',
   percent85 = '85%',
+  percent88 = '88%',
   percent40 = '40%',
   percent10 = '10%',
   percent50 = '50%',
@@ -460,14 +461,16 @@ export enum SliceNames {
   getPaddle = 'getPaddle',
   tournament = 'tournament',
   recentCourts = 'recentCourts',
-  createNewGroup = 'createNewGroup'
+  createNewGroup = 'createNewGroup',
+  exploreGame = 'exploreGame',
 }
 
 export enum GameType {
-  singles = 'Single',
-  doubles = 'Doubles',
-  practice = 'Practice',
-  drills = 'Drills',
+  SINGLES = 'Single', // game_format_id = 1
+  DOUBLES = 'Doubles', // game_format_id = 3
+  PRACTICE = 'Practice', // game_format_id = 4
+  DRILLS = 'Drills', // game_format_id = 5
+  SKINNY_SINGLES = 'Skinny Singles', // Need to check UI Card, game_format_id = 2
 }
 
 export const SkillLevelRange = [
