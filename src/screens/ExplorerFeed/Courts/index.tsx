@@ -67,6 +67,9 @@ const Courts = ({ searchText }: CourtsProps) => {
     if (!isGuestLogin) {
       getFavCourt();
     }
+    return () => {
+      !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
+    };
   }, []);
 
   useEffect(() => {
