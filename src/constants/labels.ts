@@ -51,6 +51,8 @@ export const Buttons = {
   OPEN_EMAIL_APP: 'Open email app',
   CREATE_DUP_ACCOUNT: 'Create DUPR account',
   DONT_HAVE_DUPR: 'I don’t have DUPR',
+  DELETE: 'Delete',
+  CONFIRM: 'Confirm'
 };
 
 export const Placeholders = {
@@ -253,6 +255,7 @@ export const Labels = {
     Player: 'Player',
     Going: 'Going',
     Invited: 'Invited',
+    InvitedYou: "invited you",
     maxPlayers: 'Max Players',
     maxPlayersDesc:
       'Choose unlimited for any number of players or select a specific number.',
