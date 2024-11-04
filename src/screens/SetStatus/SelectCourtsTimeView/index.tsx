@@ -34,55 +34,45 @@ const SelectCourtsTimeView = ({
   const { status } = useSelector(state => state?.reducer?.userStatus);
 
   useEffect(() => {
-    console.log("listData", listData);
-    console.log("status.preferred_locations:", status.preferred_locations);
-
     if (status?.status === Labels.setStatus.Want_To_Play) {
-        // Pre-select courts if preferred locations exist
-        if (status?.preferred_locations?.length > 0) {
-            // Use a filter to select courts based on court_name match in preferred_locations
-            const courtsFromStore = listData
-                ?.filter(court =>
-                    status.preferred_locations.some(
-                        preferredCourt => preferredCourt.court_name === court.court_name
-                    )
-                )
-                .map(court => ({
-                    court_id: court.court_id,
-                    court_name: court.court_name,
-                }));
 
-            console.log("courtsFromStore:", courtsFromStore);
-            if (courtsFromStore?.length > 0) {
-                onSelectCourts && onSelectCourts(courtsFromStore);
-            }
-        }
+      if (status?.preferred_locations && listData?.length > 0) {
+        // Pre-select courts by filtering listData based on preferred court names
+        const courtsFromStore = listData.filter((court) =>
+          status.preferred_locations.some(
+            (preferredCourt) => preferredCourt.court_id === court.court_id
+          )
+        ).map((court) => ({
+          court_id: court.court_id,
+          court_name: court.court_name,
+        }));
 
-        // Pre-select times if preferred times exist
-        if (status?.preferred_time?.length > 0) {
-            const timesFromStore = listData
-                ?.filter(time =>
-                    status.preferred_time.some(
-                        t =>
-                            t.dow === time.dow &&
-                            t.time_from === time.time_from &&
-                            t.time_to === time.time_to
-                    )
-                )
-                .map(time => ({
-                    id: time.id,
-                    dow: time.dow,
-                    time_from: time.time_from,
-                    time_to: time.time_to,
-                }));
+        setSelectedCourts(courtsFromStore);
+        onSelectCourts && onSelectCourts(courtsFromStore);
+      }
 
-            if (timesFromStore?.length > 0) {
-                setSelectedTimes(timesFromStore);
-                onTimeSelect && onTimeSelect(timesFromStore);
-            }
-        }
+      if (status?.preferred_time && listData?.length > 0) {
+        const timesFromStore = listData
+          .filter((time) =>
+            status.preferred_time.some(
+              (t) =>
+                t.dow === time.dow &&
+                t.time_from === time.time_from &&
+                t.time_to === time.time_to
+            )
+          )
+          .map((time) => ({
+            id: time.id,
+            dow: time.dow,
+            time_from: time.time_from,
+            time_to: time.time_to,
+          }));
+
+        setSelectedTimes(timesFromStore);
+        onTimeSelect && onTimeSelect(timesFromStore);
+      }
     }
-}, [status?.preferred_locations, status?.preferred_time, listData]);
+  }, [status?.preferred_locations, status?.preferred_time, listData]);
 
   // Handle court selection
   const handleCourtSelection = court => {
@@ -253,7 +243,7 @@ const SelectCourtsTimeView = ({
           </View>
         ) : (
           <FlatList
-            data={(listData || []).slice(0, 6)}
+            data={type === CourtAndTimeListType.COURTS? (listData || []).slice(0, 5) : listData || []}
             extraData={[selectedCourts, selectedTimes]}
             renderItem={({ item, index }: ListItemProps) =>
               renderCourtTimeListItem(item, index, type)
