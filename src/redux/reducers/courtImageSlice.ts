@@ -2,12 +2,19 @@ import { UpdateCourtImageEndpointParams } from '@apis/Types';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { updateCourtImageApi } from '@apis/Services/courtsApiService';
 import { SliceNames } from '@constants/common';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const courtPic = createAsyncThunk(
   `${SliceNames.courtImage}/courtPic`,
-  async (params: UpdateCourtImageEndpointParams) => {
-    const response = await updateCourtImageApi(params);
-    return response;
+  async (params: UpdateCourtImageEndpointParams, { rejectWithValue }) => {
+    try {
+      const response = await updateCourtImageApi(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPDATE_COURT_IMAGE)
+      return rejectWithValue(error);
+    }
   },
 );
 

@@ -13,10 +13,10 @@ import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
 import { isiOS } from './src/constants/platform';
-import {initializeSDKs } from './src/config/sdkManager';
-import {unregisterAdjust } from './src/analytics/analytics';
+import { initializeSDKs } from './src/config/sdkManager';
+import { unregisterAdjust } from './src/analytics/analytics';
 import * as Sentry from '@sentry/react-native';
-import { initializeSentry } from './src/utils/commonUtils';
+import { initializeSentry, sentryCaptureEvent } from './src/analytics/sentryAnalytics';
 
 initializeSentry();
 
@@ -39,6 +39,7 @@ const App = () => {
       unregisterAdjust();
     };
   }, []);
+  sentryCaptureEvent()
 
   const mmkv = new MMKV();
 

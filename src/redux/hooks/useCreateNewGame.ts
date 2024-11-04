@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { createNewGame } from '@apis/Services/createGameApiService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { NewGame } from '@enums/ENUM';
@@ -51,6 +53,7 @@ const useCreateNewGame = () => {
       return response;
     } catch (err) {
       setError(API_ERROR_RESPONSE.POST_CREATE_GAME_API_ERROR);
+      sentryCaptureException(error, sentryEvents.CREATE_NEW_GAME);
     } finally {
       setLoading(false);
     }

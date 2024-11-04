@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // Define a constant for the key used in AsyncStorage
@@ -7,6 +9,7 @@ export const setToken = async (token: string): Promise<void> => {
   try {
     await AsyncStorage.setItem(TOKEN_KEY, token);
   } catch (error) {
+    sentryCaptureException(error, sentryEvents.SAVE_TOKEN_ON_LOGIN);
     throw new Error('Failed to save token');
   }
 };
@@ -15,6 +18,7 @@ export const getToken = async (): Promise<string | null> => {
   try {
     return await AsyncStorage.getItem(TOKEN_KEY);
   } catch (error) {
+    sentryCaptureException(error, sentryEvents.RETRIVE_TOKEN);
     throw new Error('Failed to retrieve token');
   }
 };
@@ -23,6 +27,7 @@ export const removeToken = async (): Promise<void> => {
   try {
     await AsyncStorage.removeItem(TOKEN_KEY);
   } catch (error) {
+    sentryCaptureException(error, sentryEvents.REWOKE_TOKEN_ON_LOGOUT);
     throw new Error('Failed to remove token');
   }
 };

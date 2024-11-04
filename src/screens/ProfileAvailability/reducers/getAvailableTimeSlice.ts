@@ -1,12 +1,19 @@
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { getAvailableTimeAPI } from '@apis/Services/availabilityService';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const getAvailableTime = createAsyncThunk(
   `${SliceNames.getAvailableTime}/getAvailableTime`,
-  async () => {
-    const response = await getAvailableTimeAPI();
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getAvailableTimeAPI();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_AVAILABLE_TIME);
+      return rejectWithValue(error);
+    }
   },
 );
 
