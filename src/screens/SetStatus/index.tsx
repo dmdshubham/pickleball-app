@@ -131,9 +131,9 @@ const SetStatus = () => {
     setSaveDisabled(isSaveDisable());
   }, [selectedCourts, selectedTimes, selectedPlayingCourt, tabName]);
 
-  // TODO: need to save the states when courts selected from sectionlist
   const handleOnSaveCourts = courts => {
-    //setSelectedCourts(courts);
+    console.log("handleOnSaveCourts", courts)
+    setSelectedCourts(courts);
   };
 
   const renderContent = (tabName: string) => {
@@ -146,6 +146,7 @@ const SetStatus = () => {
             onSelectCourts={handleCourtSelection}
             onTimeSelect={handleTimeSelection}
             onSaveCourts={handleOnSaveCourts}
+            addedCourts={selectedCourts}
           />
         );
       case Labels.setStatus.playing:

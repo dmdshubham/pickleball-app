@@ -28,7 +28,9 @@ const SelectCourtsTimeView = ({
   heading,
   isToggle,
   type,
+  addedCourts,
 }: SelectCourtsTimeProps) => {
+  console.log("addedCourts", addedCourts);
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
   const { status } = useSelector(state => state?.reducer?.userStatus);

@@ -9,7 +9,7 @@ import { CourtAndTimeListType } from '@enums/ENUM';
 import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 
-const SelectCourtsView = ({ onSelectCourts, onSaveCourts }: SetStatusCallbackProps) => {
+const SelectCourtsView = ({ onSelectCourts, onSaveCourts, addedCourts }: SetStatusCallbackProps) => {
   const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
   const [showAddCourts, setShowAddCourts] = useState(false);
   const [isToggle, setIsToggle] = useState(true);
@@ -46,6 +46,7 @@ const SelectCourtsView = ({ onSelectCourts, onSaveCourts }: SetStatusCallbackPro
         onSelectCourts={onSelectCourts}
         isToggle={isToggle}
         type={CourtAndTimeListType.COURTS}
+        addedCourts={addedCourts}
       />
       {showFavouriteCourts ? (
         <ModalForCourtAndTimeList

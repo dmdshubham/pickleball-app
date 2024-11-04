@@ -45,12 +45,13 @@ const AddCourt = ({
 
   const handleSearch = (value) => setSearchText(value);
 
-  const handleSelectCourt = (courtName) => {
+  const handleSelectCourt = (court) => {
     setSelectedCourts(prevSelected => {
-      if (prevSelected.includes(courtName)) {
-        return prevSelected.filter(court => court !== courtName);
+      const exists = prevSelected.find(selectedCourt => selectedCourt.court_id === court.court_id);
+      if (exists) {
+        return prevSelected.filter(selectedCourt => selectedCourt.court_id !== court.court_id);
       }
-      return [...prevSelected, courtName];
+      return [...prevSelected, { court_id: court.court_id, court_name: court.court_name }];
     });
   };
 
@@ -126,7 +127,7 @@ const AddCourt = ({
                 renderItem={({ item }) => (
                   <ListItem
                     item={item}
-                    handleSelectCourt={handleSelectCourt}
+                    handleSelectCourt={() => handleSelectCourt(item)}
                     selectedCourts={selectedCourts}
                   />
                 )}
