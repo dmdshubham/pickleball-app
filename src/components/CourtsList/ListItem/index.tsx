@@ -27,35 +27,35 @@ const ListItem = ({
   selectedItem,
   setSelectedItem,
 }: ListItemProps) => {
-  const { t } = useTranslation();
+  const {t} = useTranslation();
 
-  const checkIfFav = (): boolean => {
-    return (
-      favCourtIds?.locations?.some(
-        (location: { location_id: number }) =>
-          location.location_id === item.location_id,
-      ) ?? false
-    );
+  const checkIfFav = (court): boolean => {
+    return favCourtIds?.locations
+      ? favCourtIds?.locations?.some(
+          (location: { location_id: number }) =>
+            location?.location_id === court?.location_id,
+        )
+      : favCourtIds?.includes(court?.location_id);
   };
 
   const handlePress = () => {
-    handleToggleFavourite(item.location_id);
+    handleToggleFavourite(item?.location_id);
   };
 
   const toggleSelectedItem = () => {
     if (screen === CREATE_NEW_GAME) {
-      setSelectedItem(selectedItem === item.location_id ? null : item.location_id);
+      setSelectedItem(selectedItem === item?.location_id ? null : item?.location_id);
     }
   };
 
-  const shouldApplyFavBorder = selectedItem === item.location_id;
+  const shouldApplyFavBorder = selectedItem === item?.location_id;
 
   return (
     <TouchableOpacity onPress={toggleSelectedItem}>
       <Card cardStyle={shouldApplyFavBorder ? styles.favItemBorder : null}>
         <View style={styles.cardTextItem}>
           <Text
-            content={item.court_name}
+            content={item?.court_name}
             color={Color.white}
             fontSize={FontSizes.fontMedium5}
             fontFamily={Fonts.workSansMedium}
@@ -63,19 +63,19 @@ const ListItem = ({
           />
           {screen !== CREATE_NEW_GAME && (
             <TouchableOpacity onPress={handlePress}>
-              {checkIfFav() ? <FavouriteSelected /> : <FavouriteUnselected />}
+              {checkIfFav(item) ? <FavouriteSelected /> : <FavouriteUnselected />}
             </TouchableOpacity>
           )}
         </View>
-        {item.open_hours ? (
+        {item?.open_hours ? (
           <Text
-            content={`${t('Labels.common.Opens')} ${item.open_hours.monday}`}
+            content={`${t('Labels.common.Opens')} ${item?.open_hours.monday}`}
             links={[
               {
                 text: t('Labels.common.Opens'),
                 onPress: () => {},
                 style: {
-                  color: isWithinOpenHours(item.open_hours)
+                  color: isWithinOpenHours(item?.open_hours)
                     ? Color.arcticLime
                     : Color.white,
                 },
@@ -87,9 +87,9 @@ const ListItem = ({
             style={styles.opensText}
           />
         ) : null}
-        {item.badges ? (
+        {item?.badges ? (
           <Text
-            content={item.badges}
+            content={item?.badges}
             color={Color.white}
             fontSize={FontSizes.fontSmall2}
             fontFamily={Fonts.sfProRegular}
