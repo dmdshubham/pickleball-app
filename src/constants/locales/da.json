@@ -175,7 +175,9 @@
       "didNotReceiveCode": "Modtog du ikke en kode?",
       "sendAgainCode": "Klik her for at sende igen.",
       "continue": "Fortsæt",
-      "back": "Tilbage"
+      "back": "Tilbage",
+      "Location_Denied": "Aktivér venligst din lokalitetstilladelse",
+      "Enable_Location_Button": "Aktivér lokalitet"
     },
     "ratings": {
       "Rating_Header": "Forbind \nPickleballGo til \nDUPR",

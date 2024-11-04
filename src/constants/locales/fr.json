@@ -178,7 +178,9 @@
       "continue": "Continuer",
       "back": "Retour",
       "searchCountryCode": "Rechercher le code du pays",
-      "codeSentTo": "Code envoyé à"
+      "codeSentTo": "Code envoyé à",
+      "Location_Denied": "Veuillez activer l'autorisation de localisation",
+      "Enable_Location_Button": "Activer la localisation"
     },
     "ratings": {
       "Rating_Header": "Connecter \nPickleballGo à \nDUPR",

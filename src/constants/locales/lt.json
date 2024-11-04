@@ -176,7 +176,9 @@
       "didNotReceiveCode": "Negavote kodo?",
       "sendAgainCode": "Spustelėkite čia, kad išsiųstumėte dar kartą.",
       "continue": "Tęsti",
-      "back": "Atgal"
+      "back": "Atgal",
+      "Location_Denied": "Prašome įjungti vietos leidimą",
+      "Enable_Location_Button": "Įjungti vietą"
     },
     "ratings": {
       "Rating_Header": "Prijungti \nPickleballGo prie \nDUPR",

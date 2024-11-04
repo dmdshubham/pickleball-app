@@ -176,7 +176,9 @@
       "didNotReceiveCode": "コードを受け取っていませんか?",
       "sendAgainCode": "再送するにはここをクリック。",
       "continue": "続行",
-      "back": "戻る"
+      "back": "戻る",
+      "Location_Denied": "位置情報の許可を有効にしてください",
+      "Enable_Location_Button": "位置情報を有効にする"
     },
     "ratings": {
       "Rating_Header": "PickleballGoをDUPRに接続する",

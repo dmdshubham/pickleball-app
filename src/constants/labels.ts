@@ -184,6 +184,7 @@ export const Labels = {
     Open_Email_Error: 'An error occurred',
     Location_Grated: 'Location Access granted!',
     Location_Grated_Desc: 'You can now find games, courts and groups near you.',
+    Location_Denied:'Please enable your location permission'
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',
