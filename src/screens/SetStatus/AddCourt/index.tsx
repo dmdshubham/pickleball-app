@@ -1,4 +1,4 @@
-import { View, ScrollView, SectionList } from 'react-native';
+import { View, FlatList, ScrollView } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { ButtonRole, FontSizes, Fonts } from '@constants/common';
@@ -9,7 +9,7 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { Buttons, Labels, Placeholders } from '@constants/labels';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Color } from '@constants/common';
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
@@ -21,61 +21,31 @@ import { useTranslation } from 'react-i18next';
 const AddCourt = ({
   handleClose,
   listData,
-  favcourts,
-  recentCourts,
   onSaveCourts,
 }: CourtListingProps) => {
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [loadingMore, setLoadingMore] = useState(false);
   const isGuestLogin = isGuestUser();
   const [selectedCourts, setSelectedCourts] = useState([]);
-
   const { updateStatus } = useUserStatus();
   const { t } = useTranslation();
-  // creating a section list for fav courts and nearby courts
-  const SelectCourtsList = useMemo(
-    () => [
-      {
-        title: Labels.setStatus.Your_Fav_Courts,
-        data:
-          favcourts?.length > 0
-            ? favcourts.map(court => ({
-                name: court.court_name,
-                location_id: court.location_id,
-                isChecked: false,
-              }))
-            : [], // No data for favcourts
-      },
-      {
-        title: Labels.setStatus.Recent_Courts,
-        data:
-          recentCourts?.locations?.length > 0
-            ? recentCourts.locations.map(court => ({
-                name: court.court_name,
-                location_id: court.location_id,
-                isChecked: false,
-              }))
-            : [], // No data for recent courts
-      },
-      {
-        title: Labels.setStatus.All_Nearby_Courts,
-        data:
-          listData?.length > 0
-            ? listData.map(court => ({
-                name: court.court_name,
-                location_id: court.location_id,
-                isChecked: false,
-              }))
-            : [], // No data for listData
-      },
-    ],
-    [favcourts, listData, recentCourts],
-  );
 
-  const handleSearch = (value: string) => setSearchText(value);
+  useEffect(() => {
+    if (searchText.trim() === '') {
+      setFilteredData(listData);
+    } else {
+      const filtered = listData.filter(court =>
+        court.court_name.toLowerCase().includes(searchText.toLowerCase())
+      );
+      setFilteredData(filtered);
+    }
+  }, [searchText, listData]);
 
-  // Handle selecting and deselecting courts
-  const handleSelectCourt = (courtName: string) => {
+  const handleSearch = (value) => setSearchText(value);
+
+  const handleSelectCourt = (courtName) => {
     setSelectedCourts(prevSelected => {
       if (prevSelected.includes(courtName)) {
         return prevSelected.filter(court => court !== courtName);
@@ -89,36 +59,33 @@ const AddCourt = ({
   const handleSave = () => {
     if (selectedCourts.length > 0) {
       onSaveCourts(selectedCourts);
-      handleClose(); // Close the modal after saving
+      handleClose();
     }
   };
 
-  useEffect(() => {
-    if (searchText.trim() === '') {
-      setFilteredData(SelectCourtsList);
-    } else {
-      const courtsFilteredData = SelectCourtsList.map(section => ({
-        ...section,
-        data: section.data.filter(court =>
-          court.name.toLowerCase().includes(searchText.toLowerCase()),
-        ),
-      }));
-      setFilteredData(courtsFilteredData);
+  const loadMoreCourts = () => {
+    if (!loadingMore) {
+      setLoadingMore(true);
+      setTimeout(() => {
+        const newPage = currentPage + 1;
+        const moreCourts = listData.slice(0, newPage * 10);
+        setFilteredData(moreCourts);
+        setCurrentPage(newPage);
+        setLoadingMore(false);
+      }, 1500); // Simulate network request
     }
-  }, [searchText, SelectCourtsList]);
-
-  const isEmpty = favcourts?.length === 0 && listData?.length === 0;
+  };
 
   const addCourtPress = () => {
     if (isGuestLogin) {
       setShowSignupModal(true);
     } else {
       handleClose();
-      navigate(ADD_COURT_NAVIGATOR, {
-        screen: ADD_NEW_COURT,
-      });
+      navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
     }
   };
+
+  const isEmpty = listData?.length === 0;
 
   return (
     <ModalView>
@@ -153,28 +120,18 @@ const AddCourt = ({
             {isEmpty ? (
               <NoCourtData addCourtPress={addCourtPress} />
             ) : (
-              <SectionList
-                sections={filteredData}
-                scrollEnabled={false}
-                keyExtractor={(item, index) => item.name + index}
-                renderItem={({ item, section: { title } }) => (
+              <FlatList
+                data={filteredData}
+                keyExtractor={(item, index) => item.location_id + index}
+                renderItem={({ item }) => (
                   <ListItem
                     item={item}
-                    screen={title}
                     handleSelectCourt={handleSelectCourt}
                     selectedCourts={selectedCourts}
                   />
                 )}
-                renderSectionHeader={({ section }) => (
-                  <View style={styles.sectionTitleView}>
-                    <Text
-                      content={section?.title}
-                      fontFamily={Fonts.workSansSemiBold}
-                      fontSize={FontSizes.fontMedium5}
-                    />
-                    <View style={styles.horizontalLine} />
-                  </View>
-                )}
+                // onEndReached={loadMoreCourts}
+                // onEndReachedThreshold={0.5}
               />
             )}
           </View>

@@ -7,6 +7,7 @@ import { ListItemProps } from '../Types/types';
 import { Labels } from '@constants/labels';
 
 const ListItem = ({ item, screen, handleSelectCourt, selectedCourts }: ListItemProps) => {
+
   return (
     <View style={styles.listItemView}>
       <View style={styles.listFirstItemView}>
@@ -16,14 +17,14 @@ const ListItem = ({ item, screen, handleSelectCourt, selectedCourts }: ListItemP
           <LocBlack />
         )}
         <Text
-          content={item?.name}
+          content={item?.court_name}
           fontFamily={Fonts.workSansSemiBold}
           fontSize={FontSizes.fontMedium1}
           style={styles.textStyle}
         />
       </View>
-      <TouchableOpacity onPress={() => handleSelectCourt(item?.name)}>
-        {selectedCourts.includes(item.name) ? <RadioSelected /> : <RadioUnseleted/>}
+      <TouchableOpacity onPress={() => handleSelectCourt(item?.court_name)}>
+        {selectedCourts.includes(item.court_name) ? <RadioSelected /> : <RadioUnseleted/>}
       </TouchableOpacity>
     </View>
   );
