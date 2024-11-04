@@ -31,13 +31,15 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTranslation } from 'react-i18next';
 import { useRoute } from '@react-navigation/native';
 import useCreateNewGame from '@redux/hooks/useCreateNewGame';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { alertBox } from '@utils/commonUtils';
 
 const NewGameCourt = () => {
   const [filteredData, setFilteredData] = useState([]);
   const [favCourtIds, setFavCourtIds] = useState([]);
   const [searchText, setSearchText] = useState('');
   const [selectedItem, setSelectedItem] = useState<number | null>(null);
-  const { sendNewGameDetails } = useCreateNewGame();
+  const { sendNewGameDetails, data, loading } = useCreateNewGame();
 
   const route = useRoute();
   const { gameData } = route.params;
@@ -49,7 +51,7 @@ const NewGameCourt = () => {
   }, []);
 
   const { favCourtData, getFavCourt } = useFavCourtLocation();
-  const { courtsData, loading, error } = useFetchCourts(MapRadius);
+  const { courtsData } = useFetchCourts(MapRadius);
 
   const handleToggleFavourite = (id: string) => {
     if (favCourtIds.includes(id)) {
@@ -85,75 +87,88 @@ const NewGameCourt = () => {
     }
   };
 
-  const nextPress = () => {
+  const nextPress = async () => {
     const updatedGameData = {
       ...gameData,
       location_id: selectedItem,
     };
-    sendNewGameDetails(updatedGameData);
-    navigate(NEW_GAME_SUCCESS, { gameData: updatedGameData });
+    try {
+      const response = await sendNewGameDetails(updatedGameData);
+      if (response) {
+        navigate(NEW_GAME_SUCCESS, { response: response });
+      } else {
+        return;
+      }
+    } catch (error) {
+      alertBox(error);
+    }
   };
 
   return (
     <CommonSafeAreaView>
-      <View style={styles.container}>
-        <Text
-          content={'Labels.gameScreen.selectCourt'}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontLarge4}
-          style={globalStyles.primaryText}
-        />
-        <Text
-          style={[globalStyles.subHeading, styles.marginBxLarge2]}
-          content={'Labels.gameScreen.selectCourtSubHeading'}
-        />
-        <SearchBar
-          searchText={searchText}
-          handleSearch={handleSearch}
-          placeHolder={'Placeholders.SEARCH_COURT'}
-        />
-        <Text
-          content={t('Labels.onboarding.Cant_Find_Court')}
-          links={[
-            {
-              text: t('Labels.onboarding.Add_Court'),
-              onPress: () => {
-                navigate(APP, {
-                  screen: ADD_COURT_NAVIGATOR,
-                  params: {
-                    screen: ADD_NEW_COURT,
-                  },
-                });
+      {loading ? (
+        <ActivityIndicatorComponent visible={loading} />
+      ) : (
+        <View style={styles.container}>
+          <Text
+            content={'Labels.gameScreen.selectCourt'}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge4}
+            style={globalStyles.primaryText}
+          />
+          <Text
+            style={[globalStyles.subHeading, styles.marginBxLarge2]}
+            content={'Labels.gameScreen.selectCourtSubHeading'}
+          />
+          <SearchBar
+            searchText={searchText}
+            handleSearch={handleSearch}
+            placeHolder={'Placeholders.SEARCH_COURT'}
+          />
+          <Text
+            content={t('Labels.onboarding.Cant_Find_Court')}
+            links={[
+              {
+                text: t('Labels.onboarding.Add_Court'),
+                onPress: () => {
+                  navigate(APP, {
+                    screen: ADD_COURT_NAVIGATOR,
+                    params: {
+                      screen: ADD_NEW_COURT,
+                    },
+                  });
+                },
+                style: { color: Color.arcticLime },
               },
-              style: { color: Color.arcticLime },
-            },
-          ]}
-          fontFamily={Fonts.sfProRegular}
-          fontSize={FontSizes.fontMedium1}
-        />
-        <View style={styles.subContainer}>
-          {filteredData.length === 0 && <NoCourtData />}
-          <View style={styles.listView}>
-            <CourtsList
-              filteredData={filteredData}
-              handleToggleFavourite={handleToggleFavourite}
-              favCourtIds={favCourtIds}
-              onPressCall={true}
-              screen={CREATE_NEW_GAME}
-              selectedItem={selectedItem}
-              setSelectedItem={setSelectedItem}
+            ]}
+            fontFamily={Fonts.sfProRegular}
+            fontSize={FontSizes.fontMedium1}
+          />
+          <View style={styles.subContainer}>
+            {filteredData.length === 0 && <NoCourtData />}
+            <View style={styles.listView}>
+              <CourtsList
+                filteredData={filteredData}
+                handleToggleFavourite={handleToggleFavourite}
+                favCourtIds={favCourtIds}
+                onPressCall={true}
+                screen={CREATE_NEW_GAME}
+                selectedItem={selectedItem}
+                setSelectedItem={setSelectedItem}
+                scrollEnabled
+              />
+            </View>
+          </View>
+          <View style={styles.footerBg}>
+            <OnboardingFooter
+              backTitle={'Buttons.CANCEL'}
+              role={checkNextButton()}
+              onBackPress={() => goBack()}
+              onNextPress={() => nextPress()}
             />
           </View>
         </View>
-        <View style={styles.footerBg}>
-          <OnboardingFooter
-            backTitle={'Buttons.CANCEL'}
-            role={checkNextButton()}
-            onBackPress={() => goBack()}
-            onNextPress={() => nextPress()}
-          />
-        </View>
-      </View>
+      )}
     </CommonSafeAreaView>
   );
 };
