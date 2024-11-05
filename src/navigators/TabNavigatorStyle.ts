@@ -4,13 +4,13 @@ import { Spacing, Alignment, Color } from '../constants/common';
 export const styles = StyleSheet.create({
   container: {
     padding: Spacing.large3,
-    backgroundColor:Color.black,
-    flexGrow:1
+    backgroundColor: Color.black,
+    flexGrow: 1,
   },
-  mainTabbarStyle:{
-    backgroundColor: Color.tabBackground 
+  mainTabbarStyle: {
+    backgroundColor: Color.tabBackground,
   },
-  roundedViewStyle:{
+  roundedViewStyle: {
     height: Spacing.small4,
     width: Spacing.small4,
     borderRadius: Spacing.small2,
@@ -25,26 +25,29 @@ export const styles = StyleSheet.create({
     color: Color.tabUnselected,
   },
   centerTab: {
-    alignSelf:Alignment.center,
+    alignSelf: Alignment.center,
     height: Spacing.xLarge1,
     width: Spacing.xLarge1,
-    marginTop:Spacing.medium3,
-    tintColor: Color.black
+    marginTop: Spacing.medium3,
+    tintColor: Color.black,
   },
   dotViewStyle: {
-    justifyContent:Alignment.center, 
-    alignItems:Alignment.center
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
   },
-  centerTabStyle:{
+  centerTabStyle: {
     width: Spacing.xxxLarge5,
     height: Spacing.xxxLarge5,
     borderRadius: Spacing.xLarge1,
-    backgroundColor: Color.arcticLime
+    backgroundColor: Color.arcticLime,
   },
   focusedTab: {
     color: Color.white,
   },
   roundedViewFocused: {
     backgroundColor: Color.arcticLime,
+  },
+  displayNone: {
+    display: 'none',
   },
 });
