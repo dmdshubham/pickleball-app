@@ -49,7 +49,7 @@ const AddCourt = ({
   useEffect(() => {
     // Pre-select courts from preferred_locations if present in listData
     const preSelectedCourts = listData.filter(court =>
-      preferred_locations.some(
+      preferred_locations?.some(
         preferred => preferred.court_id === court.court_id,
       ),
     );
@@ -65,6 +65,7 @@ const AddCourt = ({
   const handleSearch = value => setSearchText(value);
 
   const handleSelectCourt = court => {
+    console.log("handleSelectCourt", court);
     setSelectedCourts(prevSelected => {
       const exists = prevSelected.find(
         selectedCourt => selectedCourt.court_id === court.court_id,
@@ -76,7 +77,7 @@ const AddCourt = ({
       }
       return [
         ...prevSelected,
-        { court_id: court.court_id, court_name: court.court_name },
+        { court_id: court.court_id, court_name: court.court_name, location_id: court?.location_id },
       ];
     });
   };
