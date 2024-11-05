@@ -189,3 +189,9 @@ export const Environments = Object.freeze({
   STAGE: 'stage',
   PROD: 'prod',
 });
+
+export enum UseLocationEnum {
+  locality = 'locality',
+  administrative_area_level = 'administrative_area_level_1',
+  postalCode = 'postal_code',
+}

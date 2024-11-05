@@ -587,9 +587,3 @@ export enum LoaderSize {
 export const PaddleSize = 148;
 
 export const BlankPaddle = { isLocked: true };
-
-export enum UseLocationEnum {
-  locality = 'locality',
-  administrative_area_level = 'administrative_area_level_1',
-  postalCode = 'postal_code',
-}

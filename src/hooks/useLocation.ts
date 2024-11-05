@@ -3,7 +3,7 @@ import { getData } from '@apis/Config/commonRequests';
 import { useState, useEffect, useCallback } from 'react';
 import Config from 'react-native-config';
 import Geolocation from '@react-native-community/geolocation';
-import { UseLocationEnum } from '@constants/common';
+import { UseLocationEnum } from '@enums/ENUM';
 
 export const useLocation = () => {
   const [location, setLocation] = useState(null);
