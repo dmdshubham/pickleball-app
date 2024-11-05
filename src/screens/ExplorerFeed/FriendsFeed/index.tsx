@@ -34,6 +34,7 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { isiOS } from '@constants/platform';
 import { getCurrentPosition } from '@utils/commonUtils';
+import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
@@ -145,7 +146,7 @@ const FriendsFeed = () => {
   const handleGoToSetting = () => {
     try {
       if (isiOS) {
-        Linking.openURL('app-settings:');
+        Linking.openURL(OPEN_APP_SETTINGS);
       } else {
         openSettings();
       }

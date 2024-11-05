@@ -16,6 +16,7 @@ import { getCurrentPosition } from '@utils/commonUtils';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { isiOS } from '@constants/platform';
 import { openSettings } from 'react-native-permissions';
+import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 
 const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
   const { t } = useTranslation();
@@ -40,7 +41,7 @@ const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
   const handleGoToSetting = () => {
     try {
       if (isiOS) {
-        Linking.openURL('app-settings:');
+        Linking.openURL(OPEN_APP_SETTINGS);
       } else {
         openSettings();
       }
