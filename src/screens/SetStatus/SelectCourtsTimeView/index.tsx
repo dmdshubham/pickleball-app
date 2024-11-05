@@ -10,7 +10,7 @@ import {
   RadioUnseleted,
 } from '@assets/images';
 import { ListItemProps, SelectCourtsTimeProps } from './Types/types.ts';
-import { convertTo12HourFormat, getShortDay } from '@utils/commonUtils.ts';
+import { convertTo12HourFormat, getShortDay, sortItems } from '@utils/commonUtils.ts';
 import { CourtAndTimeListType } from '@enums/ENUM.ts';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
@@ -201,6 +201,7 @@ const SelectCourtsTimeView = ({
 
   // ------ List View ------ //
   const courtsTimeListView = () => {
+    const sortedListData = type === CourtAndTimeListType.COURTS ? sortItems([...listData], selectedCourts) : listData;
     return (
       <View>
         <View style={styles.courtListFirstItem}>
@@ -253,7 +254,7 @@ const SelectCourtsTimeView = ({
           <FlatList
             data={
               type === CourtAndTimeListType.COURTS
-                ? (listData || []).slice(0, 5)
+                ? (sortedListData || []).slice(0, 5)
                 : listData || []
             }
             extraData={[selectedCourts, selectedTimes]}
