@@ -33,17 +33,23 @@ import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
 import { useTranslation } from 'react-i18next';
 import { useJoinGame } from '@redux/hooks/useJoinGame';
+import { useGameSettings } from './hooks/useGameSettings';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
   const [goingMemberList, setGoingMemberList] = useState(GameMemberList);
   const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList);
   const [showGamePermissions, setShowGamePermissions] = useState(false);
+
+  const [canInviteOther, setCanInviteOther] = useState(false);
+  const [canMsgToAdmin, setCanMsgToAdmin] = useState(false);
   const isGuestLogin = isGuestUser();
-  const { gameDetails } = route?.params;
+  const { gameDetails, gameId } = route?.params;
+
   const [showSignupModal, setShowSignupModal] = useState(false);
   const { joinGameWithCode } = useJoinGame()
   const { t } = useTranslation();
+  const { gamePermission } = useGameSettings();
   const plusButtonClick = () => {
     if (isGuestLogin) {
       setShowSignupModal(true);
@@ -97,11 +103,19 @@ const GameInfo = ({ route }) => {
 
   const closePopup = () => {
     setShowGamePermissions(false);
+    requestGamePermission();
   };
-
+  const requestGamePermission = () => {
+    const params = {
+      game_id: gameId,
+      allow_invite_others: canInviteOther,
+      allow_private_message_admin: canMsgToAdmin,
+    };
+    gamePermission(params);
+  };
   const isUserOrganiser = () => {
     // TODO: - If user created the game
-    return isGuestLogin ? false : true
+    return isGuestLogin ? false : true;
   };
 
   const onEditGame = () => {
@@ -223,7 +237,15 @@ const GameInfo = ({ route }) => {
           onPress={onButtonPress}
         />
       </View>
-      {showGamePermissions && <GamePermissionPopup handleClose={closePopup} />}
+      {showGamePermissions && (
+        <GamePermissionPopup
+          canInviteOther={canInviteOther}
+          canMsgToAdmin={canMsgToAdmin}
+          setCanInviteOther={setCanInviteOther}
+          setCanMsgToAdmin={setCanMsgToAdmin}
+          handleClose={closePopup}
+        />
+      )}
       {showSignupModal ? (
         <SignUpModal handleClose={() => setShowSignupModal(false)} />
       ) : null}

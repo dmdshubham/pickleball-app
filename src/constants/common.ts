@@ -464,6 +464,7 @@ export enum SliceNames {
   createNewGroup = 'createNewGroup',
   exploreGame = 'exploreGame',
   joinGame = 'joinGame',
+  gameSetting = 'gameSetting',
 }
 
 export enum GameType {

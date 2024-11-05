@@ -10,13 +10,10 @@ import { GameRepeateOptions, InviteOtherOption, MsgAdminOption } from '@constant
 import SelectorWithRadio from '@components/SelectorWithRadio';
 import ToggleSwitch from '@components/ToggleSwitch';
 
-const GamePermissionPopup = ({ handleClose } : GamePermissionPopupProps) => {
+const GamePermissionPopup = ({ handleClose, canInviteOther, canMsgToAdmin, setCanInviteOther, setCanMsgToAdmin } : GamePermissionPopupProps) => {
   const [gameRepeateOptions, setGameRepeateOptions] = useState(GameRepeateOptions)
   const [selectedGameRepeateOption, setSelectedGameRepeateOption] = useState("")
   const [isGameRepeate, setIsGameRepeate] = useState(false)
-  const [canInviteOther, setCanInviteOther] = useState(false)
-  const [canMsgToAdmin, setCanMsgToAdmin] = useState(false)
-
   const selectRepeateOption = (item: any) => {
     setSelectedGameRepeateOption(item.label)
   }

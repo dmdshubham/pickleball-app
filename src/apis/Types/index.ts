@@ -20,3 +20,8 @@ export interface ChangePasswordParams {
 export interface UpdateCourtImageEndpointParams {
   file: string;
 }
+export interface GameSettingParams {
+  allow_invite_others: boolean;
+  allow_private_message_admin: boolean;
+  game_id: Number;
+}
