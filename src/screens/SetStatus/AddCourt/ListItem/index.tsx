@@ -10,7 +10,7 @@ const ListItem = ({ item, screen, handleSelectCourt, selectedCourts }: ListItemP
   return (
     <View style={styles.listItemView}>
       <View style={styles.listFirstItemView}>
-        {screen === Labels.setStatus.Your_Fav_Courts ? (
+        {item?.is_favorite ? (
           <FavouriteSelected />
         ) : (
           <LocBlack />
