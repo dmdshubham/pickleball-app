@@ -91,6 +91,7 @@ const AddCourt = ({
     }
   };
 
+  /** TODO: pagination changes yet to be done from BE */
   const loadMoreCourts = () => {
     if (!loadingMore) {
       setLoadingMore(true);
@@ -100,7 +101,7 @@ const AddCourt = ({
         setFilteredData(moreCourts);
         setCurrentPage(newPage);
         setLoadingMore(false);
-      }, 1500); // Simulate network request
+      }, 1500);
     }
   };
 
