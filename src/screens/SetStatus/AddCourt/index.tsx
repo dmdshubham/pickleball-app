@@ -17,6 +17,7 @@ import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
 import { isGuestUser } from '@utils/authRoles';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
 
 const AddCourt = ({
   handleClose,
@@ -29,29 +30,54 @@ const AddCourt = ({
   const [loadingMore, setLoadingMore] = useState(false);
   const isGuestLogin = isGuestUser();
   const [selectedCourts, setSelectedCourts] = useState([]);
-  const { updateStatus } = useUserStatus();
   const { t } = useTranslation();
+  const { preferred_locations } = useSelector(
+    state => state?.reducer?.userStatus?.status,
+  );
 
   useEffect(() => {
     if (searchText.trim() === '') {
       setFilteredData(listData);
     } else {
       const filtered = listData.filter(court =>
-        court.court_name.toLowerCase().includes(searchText.toLowerCase())
+        court.court_name.toLowerCase().includes(searchText.toLowerCase()),
       );
       setFilteredData(filtered);
     }
   }, [searchText, listData]);
 
-  const handleSearch = (value) => setSearchText(value);
+  useEffect(() => {
+    // Pre-select courts from preferred_locations if present in listData
+    const preSelectedCourts = listData.filter(court =>
+      preferred_locations.some(
+        preferred => preferred.court_id === court.court_id,
+      ),
+    );
 
-  const handleSelectCourt = (court) => {
+    setSelectedCourts(
+      preSelectedCourts.map(court => ({
+        court_id: court.court_id,
+        court_name: court.court_name,
+      })),
+    );
+  }, [listData, preferred_locations]);
+
+  const handleSearch = value => setSearchText(value);
+
+  const handleSelectCourt = court => {
     setSelectedCourts(prevSelected => {
-      const exists = prevSelected.find(selectedCourt => selectedCourt.court_id === court.court_id);
+      const exists = prevSelected.find(
+        selectedCourt => selectedCourt.court_id === court.court_id,
+      );
       if (exists) {
-        return prevSelected.filter(selectedCourt => selectedCourt.court_id !== court.court_id);
+        return prevSelected.filter(
+          selectedCourt => selectedCourt.court_id !== court.court_id,
+        );
       }
-      return [...prevSelected, { court_id: court.court_id, court_name: court.court_name }];
+      return [
+        ...prevSelected,
+        { court_id: court.court_id, court_name: court.court_name },
+      ];
     });
   };
 
