@@ -463,6 +463,7 @@ export enum SliceNames {
   recentCourts = 'recentCourts',
   createNewGroup = 'createNewGroup',
   exploreGame = 'exploreGame',
+  gameSetting = 'gameSetting',
 }
 
 export enum GameType {

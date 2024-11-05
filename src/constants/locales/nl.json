@@ -176,7 +176,9 @@
       "didNotReceiveCode": "Geen code ontvangen?",
       "sendAgainCode": "Klik hier om opnieuw te verzenden.",
       "continue": "Doorgaan",
-      "back": "Terug"
+      "back": "Terug",
+      "Location_Denied": "Schakel alsjeblieft je locatietoestemming in",
+      "Enable_Location_Button": "Locatie inschakelen"
     },
     "ratings": {
       "Rating_Header": "Verbind \nPickleballGo met \nDUPR",

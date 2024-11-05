@@ -1,7 +1,13 @@
 import React from 'react';
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 import { styles } from './styles';
-import { SinglesBat, DoublesBat, PracticeNet, DrillsIcon } from '@assets/images';
+import {
+  SinglesBat,
+  DoublesBat,
+  PracticeNet,
+  DrillsIcon,
+  DefaultUserImg,
+} from '@assets/images';
 import {
   Alignment,
   Color,
@@ -9,64 +15,104 @@ import {
   Fonts,
   FontSizes,
   GameType,
+  ResizeMode,
+  Spacing,
 } from '@constants/common';
 import Text from '@components/Text';
 import { GameCardProps } from './types';
 import { getGameBgColor } from '@utils/commonUtils';
+import { Labels } from '@constants/labels';
 
-const GameCardHeader = ({ item, isGameInfoHeader = false }: GameCardProps) => {
-
-  // returns the icon for game card header with respect to gameType 
+const GameCardHeader = ({
+  item,
+  isGameInfoHeader = false,
+  isGameRequest = false,
+  gameRequestBy,
+}: GameCardProps) => {
+  // returns the icon for game card header with respect to gameType
   const getGameIcon = (gameType: string) => {
     switch (gameType) {
       case GameType.SINGLES:
-        return <SinglesBat />
+        return <SinglesBat />;
       case GameType.DOUBLES:
-        return <DoublesBat />
+        return <DoublesBat />;
       case GameType.PRACTICE:
-        return <PracticeNet />
+        return <PracticeNet />;
       case GameType.DRILLS:
-        return <DrillsIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+        return (
+          <DrillsIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+        );
       default:
-        return <SinglesBat />
+        return <SinglesBat />;
     }
-  }
+  };
 
   const getGameTitleColor = (gameType: string) => {
     if (gameType === GameType.DOUBLES) return Color.white;
-    return Color.black
-  }
+    return Color.black;
+  };
+
+  const invitedBy = () => {
+    return `${gameRequestBy?.userName ?? ''} ${Labels.gameScreen.InvitedYou}`;
+  };
 
   return (
-    <View style={[styles.cardHeaderView, {
-      backgroundColor: getGameBgColor(item.type),
-      justifyContent: isGameInfoHeader ? Alignment.flex_start : Alignment.space_between,
-    }]}>
-      {isGameInfoHeader && 
+    <View
+      style={[
+        styles.cardHeaderView,
+        {
+          backgroundColor: getGameBgColor(item.type),
+          justifyContent: isGameInfoHeader
+            ? Alignment.flex_start
+            : Alignment.space_between,
+        },
+      ]}>
+      {isGameInfoHeader && (
         <View style={[styles.singlesBatImg, styles.rightMargin]}>
           {getGameIcon(item.type)}
         </View>
-      }
-      <View style={styles.gameTypeView}>
-        <Text
-          content={item.type}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontLarge2}
-          color={getGameTitleColor(item.type)}
-        />
-        <Text
-          content={item.levelRange}
-          fontFamily={Fonts.workSansLight}
-          fontSize={FontSizes.fontLarge2}
-          color={getGameTitleColor(item.type)}
-          style={styles.level}
-        />
-      </View>
-      {!isGameInfoHeader && 
-        <View style={styles.singlesBatImg}>
-          {getGameIcon(item.type)}
+      )}
+      <View>
+        <View style={styles.gameTypeView}>
+          <Text
+            content={item.type}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge2}
+            color={getGameTitleColor(item.type)}
+          />
+          <Text
+            content={item.levelRange}
+            fontFamily={Fonts.workSansLight}
+            fontSize={FontSizes.fontLarge2}
+            color={getGameTitleColor(item.type)}
+            style={styles.level}
+          />
         </View>
-      }
+        {isGameRequest ? (
+          <View style={styles.invitedView}>
+            <View style={styles.userImgView}>
+              {gameRequestBy?.profileImage ? (
+                <Image
+                  source={{ uri: gameRequestBy?.profileImage }}
+                  resizeMode={ResizeMode.cover}
+                  style={styles.userImage}
+                />
+              ) : (
+                <DefaultUserImg height={Spacing.medium2} width={Spacing.medium2} />
+              )}
+            </View>
+            <Text
+              content={invitedBy()}
+              fontFamily={Fonts.sfProRegular}
+              fontSize={FontSizes.fontSmall2}
+              color={getGameTitleColor(item.type)}
+            />
+          </View>
+        ) : null}
+      </View>
+      {!isGameInfoHeader && (
+        <View style={styles.singlesBatImg}>{getGameIcon(item.type)}</View>
+      )}
     </View>
   );
 };

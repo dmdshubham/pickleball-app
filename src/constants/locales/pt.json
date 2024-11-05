@@ -176,7 +176,9 @@
       "didNotReceiveCode": "Não recebeu o código?",
       "sendAgainCode": "Clique aqui para enviar novamente.",
       "continue": "Continuar",
-      "back": "Voltar"
+      "back": "Voltar",
+      "Location_Denied": "Por favor, habilite a permissão de localização",
+      "Enable_Location_Button": "Ativar localização"
     },
     "ratings": {
       "Rating_Header": "Conectar \nPickleballGo ao \nDUPR",

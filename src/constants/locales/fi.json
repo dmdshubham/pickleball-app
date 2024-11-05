@@ -175,7 +175,9 @@
       "didNotReceiveCode": "Et saanut koodia?",
       "sendAgainCode": "Napsauta tästä lähettääksesi uudelleen.",
       "continue": "Jatka",
-      "back": "Takaisin"
+      "back": "Takaisin",
+      "Location_Denied": "Ota sijaintilupa käyttöön",
+      "Enable_Location_Button": "Ota sijainti käyttöön"
     },
     "ratings": {
       "Rating_Header": "Yhdistä \nPickleballGo \nDUPR:iin",

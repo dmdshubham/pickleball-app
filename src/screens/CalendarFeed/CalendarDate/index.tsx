@@ -35,7 +35,7 @@ if (isAndroid) {
 }
 
 const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
-    const [showEvents, setShowEvents] = useState<boolean>(false);
+  const [showEvents, setShowEvents] = useState<boolean>(false);
 
   const _handleDateButton = useCallback(() => {
     LayoutAnimation.configureNext(
@@ -54,7 +54,10 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     return (
       <CalendarEventCard
         onPressEventCard={() =>
-          navigate(GAME_INFO, { gameDetails: SinglesNewsDummyList[0] })
+          navigate(GAME_INFO, {
+            gameDetails: SinglesNewsDummyList[0],
+            gameId: item?.id,
+          })
         }
         eventLocation={item?.location}
         eventTime={item?.game_format?.game_time}
@@ -98,7 +101,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
               <View style={styles.eventCount}>
                 <Text
                   content={String(eventCount)}
-                  additionalText=''
+                  additionalText=""
                   fontFamily={Fonts.workSansMedium}
                   fontSize={rf(FontSizes.fontSmall4)}
                   color={Color.black}

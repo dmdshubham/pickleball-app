@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   TouchableOpacity,
   View,
   SafeAreaView,
   ScrollView,
   TextInput,
+  KeyboardAvoidingView,
 } from 'react-native';
 import { styles } from './styles';
 import {
@@ -32,6 +33,7 @@ import { SelectedValueProps } from '@screens/CreateGroup/types';
 import SectionBlock from '@screens/CreateGroup/components/SectionBlock';
 import { useTranslation } from 'react-i18next';
 import TimePicker from '@components/TimePicker';
+import { isiOS } from '@constants/platform';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
@@ -92,8 +94,6 @@ const CreateNewGame = ({ route }) => {
       gameFormats &&
       skillLevel?.min &&
       skillLevel?.max &&
-      isDuprConnectionReq &&
-      isResultSubmitToDupr &&
       description
     );
   };
@@ -155,7 +155,9 @@ const CreateNewGame = ({ route }) => {
     const endHours = Math.floor(endTimeValue / MILLISECONDS_PER_HOUR)
       .toString()
       .padStart(2, '0');
-    const endMinutes = Math.floor((endTimeValue % MILLISECONDS_PER_HOUR) / 60000)
+    const endMinutes = Math.floor(
+      (endTimeValue % MILLISECONDS_PER_HOUR) / 60000,
+    )
       .toString()
       .padStart(2, '0');
 
@@ -175,148 +177,155 @@ const CreateNewGame = ({ route }) => {
       require_dupr_submit: isResultSubmitToDupr || false,
       description: description,
     };
-    navigate(NEW_GAME_COURT, {gameData: gameData});
+    navigate(NEW_GAME_COURT, { gameData: gameData });
   };
 
   return (
-    <View style={styles.container}>
-      {loading ? (
-        <ActivityIndicatorComponent visible={loading} />
-      ) : (
-        <SafeAreaView style={globalStyles.flex1}>
-          <ScrollView showsVerticalScrollIndicator={false}>
-            <Text
-              content={isEdit ? Labels.gameScreen.editGame : Buttons.NEW_GAME}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge4}
-              style={styles.setLoc}
-            />
+    <KeyboardAvoidingView
+      style={globalStyles.flex1}
+      behavior={isiOS ? 'padding' : 'height'}>
+      <View style={styles.container}>
+        {loading ? (
+          <ActivityIndicatorComponent visible={loading} />
+        ) : (
+          <SafeAreaView style={globalStyles.flex1}>
+            <ScrollView showsVerticalScrollIndicator={false}>
+              <Text
+                content={isEdit ? Labels.gameScreen.editGame : Buttons.NEW_GAME}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontLarge4}
+                style={styles.setLoc}
+              />
 
-            {data.map((item, index) =>
-              renderGameType({ item, index, type: NewGroup.GROUP_TYPE }),
-            )}
+              {data.map((item, index) =>
+                renderGameType({ item, index, type: NewGroup.GROUP_TYPE }),
+              )}
 
-            <DateMonthComponent
-              setSelectedDay={setSelectedDay}
-              selectedDay={selectedDay}
-              setSelectedMonth={setSelectedMonth}
-              selectedMonth={selectedMonth}
-            />
+              <DateMonthComponent
+                setSelectedDay={setSelectedDay}
+                selectedDay={selectedDay}
+                setSelectedMonth={setSelectedMonth}
+                selectedMonth={selectedMonth}
+              />
 
-            <View style={styles.selectSubContainer}>
-              <View style={styles.selectSubView}>
-                <Text
-                  content={'Labels.availability.Start_Time'}
-                  style={globalStyles.header2}
-                />
-                <TimePicker
-                  value={startTimeValue}
-                  wheelProps={wheelProps}
-                  textStyle={styles.textStyle}
-                  onChange={newValue => setStartTimeValue(newValue)}
+              <View style={styles.selectSubContainer}>
+                <View style={styles.selectSubView}>
+                  <Text
+                    content={'Labels.availability.Start_Time'}
+                    style={globalStyles.header2}
+                  />
+                  <TimePicker
+                    value={startTimeValue}
+                    wheelProps={wheelProps}
+                    textStyle={styles.textStyle}
+                    onChange={newValue => setStartTimeValue(newValue)}
+                  />
+                </View>
+                <View style={[styles.selectSubView, styles.margin30]}>
+                  <Text
+                    content={'Labels.availability.End_Time'}
+                    style={globalStyles.header2}
+                  />
+
+                  <TimePicker
+                    value={endTimeValue}
+                    wheelProps={wheelProps}
+                    textStyle={styles.textStyle}
+                    onChange={newValue => setEndTimeValue(newValue)}
+                  />
+                </View>
+              </View>
+
+              {createPlayerData.map((item, index) =>
+                renderPlayersTypes({ item, index, type: NewGame.GAMETYPE }),
+              )}
+
+              {createGameData.map((item, index) =>
+                renderGameFormats({ item, index, type: NewGroup.GROUP_TYPE }),
+              )}
+
+              <Text
+                content={'Labels.gameScreen.maxPlayers'}
+                style={styles.sectionBlockTitleText}
+              />
+              <Text
+                content={'Labels.gameScreen.maxPlayersDesc'}
+                style={styles.smallText}
+              />
+
+              <View style={styles.row}>
+                <TouchableOpacity
+                  onPress={() => setSelectedUnlimited(!selectedUnlimited)}
+                  style={[
+                    {
+                      backgroundColor: selectedUnlimited
+                        ? Color.iris
+                        : Color.transparent,
+                      borderColor: selectedUnlimited ? Color.iris : Color.white,
+                    },
+                    styles.optionWrapper,
+                  ]}>
+                  <Text
+                    content={'Buttons.UNLIMITED'}
+                    style={styles.optionText}
+                  />
+                </TouchableOpacity>
+
+                <TextInput
+                  style={styles.maxPlayerInput}
+                  placeholder={t('Placeholders.PLACEHOLDER_ZERO')}
+                  placeholderTextColor={Color.dimGray}
+                  keyboardType={InputMode.numeric}
+                  value={numberOfPlayers}
+                  editable={!selectedUnlimited}
+                  onChangeText={val => setNumberOfPlayers(val)}
                 />
               </View>
-              <View style={[styles.selectSubView, styles.margin30]}>
-                <Text
-                  content={'Labels.availability.End_Time'}
-                  style={globalStyles.header2}
-                />
 
-                <TimePicker
-                  value={endTimeValue}
-                  wheelProps={wheelProps}
-                  textStyle={styles.textStyle}
-                  onChange={newValue => setEndTimeValue(newValue)}
+              <SkillRatingsFilter
+                selectedSkillRating={setSkillLevel}
+                ratingListStyle={styles.ratingButtonBg}
+              />
+
+              <View style={styles.toggleContainer}>
+                <Text
+                  style={styles.normalText}
+                  content={'Labels.gameScreen.requireDuprAccount'}
+                />
+                <ToggleSwitch onChangeToggle={onRequireDuprAccountToggle} />
+              </View>
+              <View
+                style={[styles.toggleContainer, styles.paddingVerticalLarge1]}>
+                <Text
+                  style={styles.normalText}
+                  content={'Labels.gameScreen.allPlayersDuprGame'}
+                />
+                <ToggleSwitch onChangeToggle={onSubmitReportToDuprToggle} />
+              </View>
+              <View style={styles.sectionBlockWrapper}>
+                <Input
+                  value={description}
+                  onChangeText={value => setDescription(value)}
+                  placeholder={'Labels.gameScreen.descriptionText'}
+                  label={'Labels.gameScreen.description'}
+                  style={styles.input}
+                  multiline={true}
                 />
               </View>
-            </View>
-
-            {createPlayerData.map((item, index) =>
-              renderPlayersTypes({ item, index, type: NewGame.GAMETYPE }),
-            )}
-
-            {createGameData.map((item, index) =>
-              renderGameFormats({ item, index, type: NewGroup.GROUP_TYPE }),
-            )}
-
-            <Text
-              content={'Labels.gameScreen.maxPlayers'}
-              style={styles.sectionBlockTitleText}
-            />
-            <Text
-              content={'Labels.gameScreen.maxPlayersDesc'}
-              style={styles.smallText}
-            />
-
-            <View style={styles.row}>
-              <TouchableOpacity
-                onPress={() => setSelectedUnlimited(!selectedUnlimited)}
-                style={[
-                  {
-                    backgroundColor: selectedUnlimited
-                      ? Color.iris
-                      : Color.transparent,
-                    borderColor: selectedUnlimited ? Color.iris : Color.white,
-                  },
-                  styles.optionWrapper,
-                ]}>
-                <Text content={'Buttons.UNLIMITED'} style={styles.optionText} />
-              </TouchableOpacity>
-
-              <TextInput
-                style={styles.maxPlayerInput}
-                placeholder={t('Placeholders.PLACEHOLDER_ZERO')}
-                placeholderTextColor={Color.dimGray}
-                keyboardType={InputMode.numeric}
-                value={numberOfPlayers}
-                editable={!selectedUnlimited}
-                onChangeText={val => setNumberOfPlayers(val)}
+            </ScrollView>
+            <View style={styles.footerBg}>
+              <OnboardingFooter
+                backTitle={'Buttons.CANCEL'}
+                nextTitle={isEdit ? 'Buttons.UPDATE' : 'Buttons.NEXT'}
+                role={checkNextButton()}
+                onBackPress={() => goBack()}
+                onNextPress={() => (isEdit ? goBack() : onNextPress())}
               />
             </View>
-
-            <SkillRatingsFilter
-              selectedSkillRating={setSkillLevel}
-              ratingListStyle={styles.ratingButtonBg}
-            />
-
-            <View style={styles.toggleContainer}>
-              <Text
-                style={styles.normalText}
-                content={'Labels.gameScreen.requireDuprAccount'}
-              />
-              <ToggleSwitch onChangeToggle={onRequireDuprAccountToggle} />
-            </View>
-            <View
-              style={[styles.toggleContainer, styles.paddingVerticalLarge1]}>
-              <Text
-                style={styles.normalText}
-                content={'Labels.gameScreen.allPlayersDuprGame'}
-              />
-              <ToggleSwitch onChangeToggle={onSubmitReportToDuprToggle} />
-            </View>
-            <View style={styles.sectionBlockWrapper}>
-              <Input
-                value={description}
-                onChangeText={value => setDescription(value)}
-                placeholder={'Labels.gameScreen.descriptionText'}
-                label={'Labels.gameScreen.description'}
-                style={styles.input}
-                multiline={true}
-              />
-            </View>
-          </ScrollView>
-          <View style={styles.footerBg}>
-            <OnboardingFooter
-              backTitle={'Buttons.CANCEL'}
-              nextTitle={isEdit ? 'Buttons.UPDATE' : 'Buttons.NEXT'}
-              role={checkNextButton()}
-              onBackPress={() => goBack()}
-              onNextPress={() => (isEdit ? goBack() : onNextPress())}
-            />
-          </View>
-        </SafeAreaView>
-      )}
-    </View>
+          </SafeAreaView>
+        )}
+      </View>
+    </KeyboardAvoidingView>
   );
 };
 

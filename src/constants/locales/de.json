@@ -176,7 +176,9 @@
       "didNotReceiveCode": "Keinen Code erhalten?",
       "sendAgainCode": "Klicken Sie hier, um erneut zu senden.",
       "continue": "Fortsetzen",
-      "back": "Zurück"
+      "back": "Zurück",
+      "Location_Denied": "Bitte aktivieren Sie die Standortberechtigung",
+      "Enable_Location_Button": "Standort aktivieren"
     },
     "ratings": {
       "Rating_Header": "Verbinden \nPickleballGo mit \nDUPR",

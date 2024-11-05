@@ -175,7 +175,9 @@
       "didNotReceiveCode": "Kod almadınız mı?",
       "sendAgainCode": "Yeniden göndermek için buraya tıklayın.",
       "continue": "Devam et",
-      "back": "Geri"
+      "back": "Geri",
+      "Location_Denied": "Lütfen konum izninizi etkinleştirin",
+      "Enable_Location_Button": "Konumu etkinleştir"
     },
     "ratings": {
       "Rating_Header": "PickleballGo'yu \nDUPR ile bağla",

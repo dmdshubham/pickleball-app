@@ -176,17 +176,17 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
-    case nameVal === '':
-      setNameError('InputFieldError.EMPTY_NAME');
-      break;
-    case surNameVal === '':
-      setSurnameError('InputFieldError.EMPTY_SURNAME');
-      break;
-    case nicknameVal === '':
-      setNicknameError('InputFieldError.EMPTY_HANDLE');
-      break;
-    default:
-      updateUserDetails();
+  case nameVal === '':
+    setNameError('InputFieldError.EMPTY_NAME');
+    break;
+  case surNameVal === '':
+    setSurnameError('InputFieldError.EMPTY_SURNAME');
+    break;
+  case nicknameVal === '':
+    setNicknameError('InputFieldError.EMPTY_HANDLE');
+    break;
+  default:
+    updateUserDetails();
   }
 };
 
@@ -211,16 +211,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-    case GameType.SINGLES:
-      return Color.skyBlue;
-    case GameType.DOUBLES:
-      return Color.iris;
-    case GameType.PRACTICE:
-      return Color.pink;
-    case GameType.DRILLS:
-      return Color.americanOrange;
-    default:
-      return Color.skyBlue;
+  case GameType.SINGLES:
+    return Color.skyBlue;
+  case GameType.DOUBLES:
+    return Color.iris;
+  case GameType.PRACTICE:
+    return Color.pink;
+  case GameType.DRILLS:
+    return Color.americanOrange;
+  default:
+    return Color.skyBlue;
   }
 };
 
@@ -389,3 +389,25 @@ export const sortItems = (list, selectedCourts) => {
     return isBSelected - isASelected;
   });
 };
+
+// Function to format date to hh:mm AM/PM
+export function formatTimeInHhMm(dateString: string): string {
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) {
+    // Handle invalid date scenario
+    return '';
+  }
+  return new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: 'numeric',
+    hour12: true,
+  }).format(date);
+}
+
+// Extract and format start and end times
+export function getFormattedTimes(data: { start_date: string; end_date: string }) {
+  return {
+    start_time: formatTimeInHhMm(data.start_date),
+    end_time: formatTimeInHhMm(data.end_date),
+  };
+}
