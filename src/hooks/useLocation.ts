@@ -43,7 +43,7 @@ export const useLocation = () => {
 
   const startLocationWatch = useCallback(() => {
     Geolocation.setRNConfiguration({
-      enableHighAccuracy: true,
+      enableHighAccuracy: false,
       skipPermissionRequests: false,
       authorizationLevel: 'whenInUse',
     });
@@ -58,10 +58,10 @@ export const useLocation = () => {
       },
       error => {},
       {
-        enableHighAccuracy: true,
-        distanceFilter: 200, // Minimum distance between updates (in meters)
-        interval: 5000, // Minimum time between updates
-        fastestInterval: 2000,
+        enableHighAccuracy: false,
+        distanceFilter: 100, // Minimum distance between updates (in meters)
+        interval: 3000, // Minimum time between updates
+        fastestInterval: 1000,
       },
     );
 
@@ -80,7 +80,7 @@ export const useLocation = () => {
         updateLocationData(coords);
       },
       error => {},
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 },
+      { enableHighAccuracy: false, timeout: 5000, maximumAge: 1000 },
     );
   }, [updateLocationData]);
 
