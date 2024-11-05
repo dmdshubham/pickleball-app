@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react';
-import { getData } from '@apis/Config/commonRequests';
 import { useLocation } from '../../hooks/useLocation';
 import { CourtListTypeProps } from '@screens/CreateGroup/types';
-import { MapRadius } from '@constants/common';
+import { getCombinedCourts } from '@apis/Services/courtsApiService';
+import { validationDataLocations } from '../../models/combinedCourtsModel';
 
 export const useFetchCombinedCourts = () => {
   const [courtsData, setCourtsData] = useState<CourtListTypeProps[]>([]);
@@ -16,11 +16,14 @@ export const useFetchCombinedCourts = () => {
       if (lat && long && county) {
         setLoading(true);
         try {
-          const url = `https://dev-api.pbgo.io/v1/users/combined-courts?q=${county}&centre_at_lat=${lat}&centre_at_long=${long}&radius_in_meters=${MapRadius}`;
-          const courtsdata = await getData(url);
-          setCourtsData(courtsdata);
+          const params = {county,lat,long};
+          const courtsdata = await getCombinedCourts(params);
+          const validatedData = validationDataLocations(courtsdata);
+          setCourtsData(validatedData);
+          setLoading(false);
         } catch (err) {
           setError(err);
+          setLoading(false);
         } finally {
           setLoading(false);
         }

@@ -39,8 +39,8 @@ const AddCourt = ({
     if (searchText.trim() === '') {
       setFilteredData(listData);
     } else {
-      const filtered = listData.filter(court =>
-        court.court_name.toLowerCase().includes(searchText.toLowerCase()),
+      const filtered = listData?.filter(court =>
+        court?.court_name.toLowerCase().includes(searchText.toLowerCase()),
       );
       setFilteredData(filtered);
     }
@@ -48,7 +48,7 @@ const AddCourt = ({
 
   useEffect(() => {
     // Pre-select courts from preferred_locations if present in listData
-    const preSelectedCourts = listData.filter(court =>
+    const preSelectedCourts = listData?.filter(court =>
       preferred_locations?.some(
         preferred => preferred.court_id === court.court_id,
       ),
@@ -56,8 +56,8 @@ const AddCourt = ({
 
     setSelectedCourts(
       preSelectedCourts.map(court => ({
-        court_id: court.court_id,
-        court_name: court.court_name,
+        court_id: court?.court_id,
+        court_name: court?.court_name,
       })),
     );
   }, [listData, preferred_locations]);
@@ -65,19 +65,18 @@ const AddCourt = ({
   const handleSearch = value => setSearchText(value);
 
   const handleSelectCourt = court => {
-    console.log("handleSelectCourt", court);
     setSelectedCourts(prevSelected => {
       const exists = prevSelected.find(
-        selectedCourt => selectedCourt.court_id === court.court_id,
+        selectedCourt => selectedCourt?.court_id === court?.court_id,
       );
       if (exists) {
         return prevSelected.filter(
-          selectedCourt => selectedCourt.court_id !== court.court_id,
+          selectedCourt => selectedCourt?.court_id !== court?.court_id,
         );
       }
       return [
         ...prevSelected,
-        { court_id: court.court_id, court_name: court.court_name, location_id: court?.location_id },
+        { court_id: court?.court_id, court_name: court?.court_name, location_id: court?.location_id },
       ];
     });
   };
@@ -97,7 +96,7 @@ const AddCourt = ({
       setLoadingMore(true);
       setTimeout(() => {
         const newPage = currentPage + 1;
-        const moreCourts = listData.slice(0, newPage * 10);
+        const moreCourts = listData?.slice(0, newPage * 10);
         setFilteredData(moreCourts);
         setCurrentPage(newPage);
         setLoadingMore(false);

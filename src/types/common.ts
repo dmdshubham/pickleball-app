@@ -209,3 +209,19 @@ export interface GameDirectoryTypeProps {
     game_format: string;
   }[];
 }
+
+export interface LocationValidation {
+  locations: Array<{
+    court_id: string;
+    court_name: string;
+    location_id: number;
+    latitude: number;
+    longitude: number;
+    total_courts: number;
+    full_address?: string;
+    is_favorite?: boolean;
+    city?: string;
+    state?: string;
+    zipcode?: string;
+  }>;
+}
