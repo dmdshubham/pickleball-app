@@ -26,5 +26,7 @@ export const styles = StyleSheet.create({
   },
   listMainStyle: {
     marginTop: Spacing.medium1,
+    marginHorizontal: Spacing.medium4,
+    paddingTop: Spacing.medium4,
   },
 });
