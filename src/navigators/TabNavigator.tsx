@@ -37,6 +37,7 @@ import {
   PlusBottom,
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
+import { isiOS } from '@constants/platform';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -52,13 +53,13 @@ const TabNavigator = () => {
 
   useEffect(() => {
     const keyboardWillShowListener = Keyboard.addListener(
-      Platform.OS === 'ios' ? 'keyboardWillShow' : 'keyboardDidShow',
+      isiOS ? 'keyboardWillShow' : 'keyboardDidShow',
       () => {
         setKeyboardVisible(true);
       },
     );
     const keyboardWillHideListener = Keyboard.addListener(
-      Platform.OS === 'ios' ? 'keyboardWillHide' : 'keyboardDidHide',
+      isiOS ? 'keyboardWillHide' : 'keyboardDidHide',
       () => {
         setKeyboardVisible(false);
       },
