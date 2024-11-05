@@ -3,6 +3,7 @@ import { getData } from '@apis/Config/commonRequests';
 import { useState, useEffect, useCallback } from 'react';
 import Config from 'react-native-config';
 import Geolocation from '@react-native-community/geolocation';
+import { UseLocationEnum } from '@constants/common';
 
 export const useLocation = () => {
   const [location, setLocation] = useState(null);
@@ -21,25 +22,23 @@ export const useLocation = () => {
       const getAddr = `${API_ENDPOINTS.GOOGLE_API}=${position.latitude},${position.longitude}&key=${Config.GOOOGLE_KEY}`;
       const response = await getData(getAddr);
       const data = await response;
-      if (data.results.length > 0) {
-        const addressComponents = data.results[0].address_components;
+      if (data?.results?.length > 0) {
+        const addressComponents = data?.results[0]?.address_components;
         const city = addressComponents.find(component =>
-          component.types.includes('locality'),
+          component.types.includes(UseLocationEnum.locality),
         )?.long_name;
         const state = addressComponents.find(component =>
-          component.types.includes('administrative_area_level_1'),
+          component.types.includes(UseLocationEnum.administrative_area_level),
         )?.long_name;
         const postalCode = addressComponents.find(component =>
-          component.types.includes('postal_code'),
+          component.types.includes(UseLocationEnum.postalCode),
         );
         const zipCode = postalCode ? postalCode.long_name : null;
         setCity(city || '');
         setCounty(state || '');
         setZipCode(zipCode);
       }
-    } catch (error) {
-      console.error('Error fetching location:', error);
-    }
+    } catch (error) {}
   }, []);
 
   const startLocationWatch = useCallback(() => {
@@ -57,9 +56,7 @@ export const useLocation = () => {
         };
         updateLocationData(coords);
       },
-      error => {
-        console.error('Location watch error:', error);
-      },
+      error => {},
       {
         enableHighAccuracy: true,
         distanceFilter: 200, // Minimum distance between updates (in meters)
@@ -82,9 +79,7 @@ export const useLocation = () => {
         };
         updateLocationData(coords);
       },
-      error => {
-        console.error('Error getting current location:', error);
-      },
+      error => {},
       { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 },
     );
   }, [updateLocationData]);
