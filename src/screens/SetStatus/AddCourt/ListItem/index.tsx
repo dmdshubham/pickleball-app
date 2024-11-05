@@ -4,9 +4,8 @@ import { FavouriteSelected, LocBlack, RadioSelected, RadioUnseleted } from '@ass
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { ListItemProps } from '../Types/types';
-import { Labels } from '@constants/labels';
 
-const ListItem = ({ item, screen, handleSelectCourt, selectedCourts }: ListItemProps) => {
+const ListItem = ({ item, handleSelectCourt, selectedCourts }: ListItemProps) => {
   return (
     <View style={styles.listItemView}>
       <View style={styles.listFirstItemView}>

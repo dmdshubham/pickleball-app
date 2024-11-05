@@ -37,6 +37,7 @@ const SelectCourtsTimeView = ({
   useEffect(() => {
     if (addedCourts) {
       setSelectedCourts(addedCourts);
+      onSelectCourts && onSelectCourts(addedCourts); 
     }
   }, [addedCourts]);
 
@@ -53,6 +54,7 @@ const SelectCourtsTimeView = ({
           .map(court => ({
             court_id: court?.court_id,
             court_name: court?.court_name,
+            location_id: court?.location_id,
           }));
 
         setSelectedCourts(courtsFromStore);
@@ -84,14 +86,11 @@ const SelectCourtsTimeView = ({
 
   // Handle court selection
   const handleCourtSelection = court => {
-    const isSelected = selectedCourts?.some(
-      item => item.court_id === court.court_id,
-    );
+    const isSelected = selectedCourts?.some(item => item.court_id === court.court_id);
     let updatedCourts;
+  
     if (isSelected) {
-      updatedCourts = selectedCourts?.filter(
-        item => item.court_id !== court.court_id,
-      );
+      updatedCourts = selectedCourts?.filter(item => item.court_id !== court.court_id);
     } else {
       updatedCourts = [
         ...selectedCourts,
@@ -102,6 +101,7 @@ const SelectCourtsTimeView = ({
         },
       ];
     }
+  
     setSelectedCourts(updatedCourts);
     onSelectCourts(updatedCourts);
   };

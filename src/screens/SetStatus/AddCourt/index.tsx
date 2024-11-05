@@ -66,11 +66,9 @@ const AddCourt = ({
 
   const handleSelectCourt = court => {
     setSelectedCourts(prevSelected => {
-      const exists = prevSelected.find(
-        selectedCourt => selectedCourt?.court_id === court?.court_id,
-      );
+      const exists = prevSelected.some(selectedCourt => selectedCourt?.court_id === court?.court_id);
       if (exists) {
-        return prevSelected.filter(
+        return prevSelected?.filter(
           selectedCourt => selectedCourt?.court_id !== court?.court_id,
         );
       }
