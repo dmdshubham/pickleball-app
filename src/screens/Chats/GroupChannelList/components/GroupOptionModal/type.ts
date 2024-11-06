@@ -5,6 +5,6 @@ export type GroupOptionModalProps = {
     onClose: () => void;
     onChangeToggle: () => Promise<void>;
     leaveChannel: () => void;
-    selectedChannel: GroupChannel | null;
+    selectedChannel: GroupChannel | undefined;
     muteStatus: boolean;
 };

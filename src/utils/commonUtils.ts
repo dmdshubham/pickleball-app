@@ -1,14 +1,16 @@
-import { CalendarGameType, Days, LocationDeltas } from '@enums/ENUM';
-import Geolocation from '@react-native-community/geolocation';
+import { Alert, Linking, Platform, PixelRatio } from 'react-native';
 import moment, { Moment } from 'moment';
+import Geolocation from '@react-native-community/geolocation';
+import Config from 'react-native-config';
+import * as Sentry from '@sentry/react-native';
+
+import { CalendarGameType, Days, LocationDeltas } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
-import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
-import { Alert, Linking, Platform, PixelRatio } from 'react-native';
 import {
   Color,
   Dimension,
@@ -17,8 +19,7 @@ import {
   windowWidth,
   DateFormat,
 } from '@constants/common';
-import Config from 'react-native-config';
-import * as Sentry from '@sentry/react-native';
+import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;

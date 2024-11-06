@@ -499,7 +499,7 @@
       "leaveGroup": "Leave group",
       "SelectMembers": "Select members",
       "Create": "Create",
-      "NoNameWithBrackets": "'(No Name)",
+      "NoNameWithBrackets": "(No Name)",
       "ErrorCreatingGroup": "Error creating group channel:",
       "Admin": "Admin",
       "Mute": "Mute",

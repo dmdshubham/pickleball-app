@@ -16,6 +16,8 @@ import {
 } from '@constants/screens';
 import GroupChannelList from '../GroupChannelList';
 import DiscoverChannelList from '../DiscoverChannelList';
+import PrivateChannelList from '../PrivateChannelList';
+import GameChannelList from '../GameChannelList';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -88,8 +90,8 @@ const ChatTopTabs = () => {
     <View style={globalStyles.flex1}>
       <Tab.Navigator tabBar={props => <MyTabBar {...props} />}>
         <Tab.Screen name={GROUP_CHAT} component={GroupChannelList} />
-        <Tab.Screen name={GAME_CHAT} component={GroupChannelList} />
-        <Tab.Screen name={PRIVATE_CHAT} component={GroupChannelList} />
+        <Tab.Screen name={GAME_CHAT} component={GameChannelList} />
+        <Tab.Screen name={PRIVATE_CHAT} component={PrivateChannelList} />
         <Tab.Screen name={DISCOVER_CHAT} component={DiscoverChannelList} />
       </Tab.Navigator>
     </View>

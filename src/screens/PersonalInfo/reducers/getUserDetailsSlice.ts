@@ -1,6 +1,19 @@
 import { getUserDetailsAPI, loginAPI } from '@apis/Services/authApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { UserDataTypeProps } from '../../../types/common';
+
+interface UserGetUserState {
+  userData: UserDataTypeProps | null;
+  loading: boolean;
+  error: null;
+}
+
+const initialState: UserGetUserState = {
+  userData: null,
+  loading: false,
+  error: null,
+};
 
 export const getUserDetail = createAsyncThunk(
   `${SliceNames.getUser}/getUserDetail`,
@@ -12,11 +25,7 @@ export const getUserDetail = createAsyncThunk(
 
 const getUserDetailsSlice = createSlice({
   name: SliceNames.getUser,
-  initialState: {
-    userData: null,
-    loading: false,
-    error: null,
-  },
+  initialState: initialState,
   reducers: {
     clearUserState: state => {
       state.userData = null;
