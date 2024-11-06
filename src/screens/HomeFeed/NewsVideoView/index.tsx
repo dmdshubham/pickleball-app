@@ -25,6 +25,7 @@ const NewsVideoView = ({item}: NewsVideoPros) => {
           content={item.title}
           fontFamily={Fonts.workSansRegular}
           fontSize={FontSizes.fontMedium3}
+          numberOfLines={1}
         />
       </View>
     </View>

@@ -1,4 +1,4 @@
-import { BorderWidth, Color, FlexDirection } from '@constants/common';
+import { Alignment, BorderWidth, Color, Dimension, FlexDirection } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -10,4 +10,12 @@ export const styles = StyleSheet.create({
       borderColor: Color.white,
       overflow: 'hidden',
     },
+    defaultImage: {
+      alignItems: Alignment.center,
+      justifyContent: Alignment.center,
+      borderRadius: Dimension.xSmall3 /2,
+      height: Dimension.xSmall3 ,
+      width: Dimension.xSmall3,
+      backgroundColor: Color.lightGrey,
+    }
   });
