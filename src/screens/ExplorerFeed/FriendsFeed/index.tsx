@@ -90,7 +90,7 @@ const FriendsFeed = () => {
     return (
       <ProfileCircleHeader
         ProfileImages={ProfileImages}
-        title={t('Labels.exploreScreen.People')}
+        title={t('Labels.exploreScreen.friends')}
         subTitle={t('Labels.exploreScreen.WantToPlay')}
         onPressHeader={() => setIsVisibleFriendsPopup(true)}
       />
