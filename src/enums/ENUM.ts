@@ -189,3 +189,10 @@ export const Environments = Object.freeze({
   STAGE: 'stage',
   PROD: 'prod',
 });
+
+export enum KeyboardShowEnum {
+  KEYBOARD_WILL_SHOW = 'keyboardWillShow',
+  KEYBOARD_DID_SHOW = 'keyboardDidShow',
+  KEYBOARD_WILL_HIDE = 'keyboardWillHide',
+  KEYBOARD_DID_HIDE = 'keyboardDidHide',
+}
