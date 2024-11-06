@@ -8,12 +8,12 @@ import { profilePicUtil } from '@utils/commonUtils';
 
 const useCreateNewGroup = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { gameDirectory, loading } = useSelector(
+  const { gameDictionary, loading } = useSelector(
     (state: RootState) => state.reducer.createNewGroup,
   );
   const [uploadImageLink, setUploadImageLink] = useState<string>('');
 
-  const modifyGameFormatContent = gameDirectory?.game_formats?.map(game => {
+  const modifyGameFormatContent = gameDictionary?.game_formats.map(game => {
     const updatedContent = {
       id: game?.id,
       title: game.game_format,
@@ -39,7 +39,7 @@ const useCreateNewGroup = () => {
 
   return {
     loading,
-    gameDirectory,
+    gameDictionary,
     gameFormatInfo,
     updateGroupImageApi,
     uploadImageLink,

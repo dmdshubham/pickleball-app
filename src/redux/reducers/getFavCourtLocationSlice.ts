@@ -1,12 +1,19 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { SliceNames } from '@constants/common';
 import { getFavCourtAPI } from '@apis/Services/courtsApiService';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const getFavCourtLocation = createAsyncThunk(
   `${SliceNames.getFavCourt}/getFavCourtLocation`,
-  async params => {
-    const response = await getFavCourtAPI(params);
-    return response;
+  async (params, { rejectWithValue }) => {
+    try {
+      const response = await getFavCourtAPI(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_FAVORITE_COURT_LOCATION);
+      return rejectWithValue(error);
+    }
   },
 );
 

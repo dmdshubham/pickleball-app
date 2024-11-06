@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { styles } from './styles';
 import NearbyHorizontalList from '../NearbyHorizontalList';
@@ -12,6 +12,8 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useTranslation } from 'react-i18next';
 import { useExploreGame } from '@redux/hooks/useExploreGame';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import useLocationPermission from '@hooks/useLocationPermission';
+import { getCurrentPosition } from '@utils/commonUtils';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -21,7 +23,9 @@ const NearbyTab = () => {
   const { getGameCourtList, loading } = useExploreGame(); // For near by Games
   const radiusToSearchTournament = 100; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const [location, setLocation] = useState();
+
   useFetchLocation({ setLocation });
+
   useEffect(() => {
     if (location) {
       getTournaments(
@@ -37,6 +41,22 @@ const NearbyTab = () => {
       );
     }
   }, [location]);
+
+  const hasPermission = useLocationPermission();
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
+
   const { t } = useTranslation();
   return (
     <ScrollView style={styles.container}>

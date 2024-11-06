@@ -2,7 +2,7 @@ import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import { getData, postData } from '@apis/Config/commonRequests';
 import { CreateGroupParamsProps } from '@screens/CreateGroup/types';
 
-export const getGameDirectory = async () => {
+export const getGameDictionary = async () => {
   const response = await getData(API_ENDPOINTS.GAME_FORMATS);
   return response;
 };
