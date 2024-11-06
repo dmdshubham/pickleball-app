@@ -176,7 +176,9 @@
       "didNotReceiveCode": "ไม่ได้รับรหัส?",
       "sendAgainCode": "คลิกที่นี่เพื่อส่งอีกครั้ง",
       "continue": "ดำเนินการต่อ",
-      "back": "กลับ"
+      "back": "กลับ",
+      "Location_Denied": "โปรดเปิดการอนุญาตให้เข้าถึงตำแหน่งของคุณ",
+      "Enable_Location_Button": "เปิดตำแหน่ง"
     },
     "ratings": {
       "Rating_Header": "เชื่อมต่อ \nPickleballGo กับ \nDUPR",

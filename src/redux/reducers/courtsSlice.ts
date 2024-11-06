@@ -1,10 +1,20 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
-export const getCourts = createAsyncThunk('courts/getCourts', async params => {
-  const response = await getCourtAPI(params);
-  return response;
-});
+export const getCourts = createAsyncThunk(
+  'courts/getCourts',
+  async (params, { rejectWithValue }) => {
+    try {
+      const response = await getCourtAPI(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.SEARCH_COURT_LOCATION);
+      return rejectWithValue(error);
+    }
+  },
+);
 
 const initialState = {
   courts: [],

@@ -1,4 +1,4 @@
-import { Color, Dimension, FlexDirection, Spacing } from '@constants/common';
+import { Color, Dimension, FlexDirection, Spacing ,Alignment} from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -14,5 +14,14 @@ export const styles = StyleSheet.create({
   topViewContainer: {
     paddingHorizontal: Spacing.large3,
     marginBottom: Spacing.large3
+  },
+  accessDeniedTextContainer:{
+    backgroundColor: Color.greyDark, 
+    padding:Spacing.large2
+  },
+  enableLocationBtnContainer:{
+    paddingTop:Spacing.medium3,
+    flexDirection: FlexDirection.row,
+    justifyContent:Alignment.flex_end,
   }
 });

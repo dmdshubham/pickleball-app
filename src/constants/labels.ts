@@ -51,6 +51,8 @@ export const Buttons = {
   OPEN_EMAIL_APP: 'Open email app',
   CREATE_DUP_ACCOUNT: 'Create DUPR account',
   DONT_HAVE_DUPR: 'I don’t have DUPR',
+  DELETE: 'Delete',
+  CONFIRM: 'Confirm'
 };
 
 export const Placeholders = {
@@ -184,6 +186,7 @@ export const Labels = {
     Open_Email_Error: 'An error occurred',
     Location_Grated: 'Location Access granted!',
     Location_Grated_Desc: 'You can now find games, courts and groups near you.',
+    Location_Denied:'Please enable your location permission'
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',
@@ -252,6 +255,7 @@ export const Labels = {
     Player: 'Player',
     Going: 'Going',
     Invited: 'Invited',
+    InvitedYou: "invited you",
     maxPlayers: 'Max Players',
     maxPlayersDesc:
       'Choose unlimited for any number of players or select a specific number.',

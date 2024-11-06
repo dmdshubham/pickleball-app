@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { createNewGame } from '@apis/Services/createGameApiService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { NewGame } from '@enums/ENUM';
@@ -10,27 +12,22 @@ const useCreateNewGame = () => {
   const [data, setData] = useState<CreateGamesParamsProps>();
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+
   const { gameDirectory } = useSelector(
     (state: RootState) => state.reducer.createNewGroup,
   );
 
-  const modifyGameFormatContent = gameDirectory?.game_formats.map(game => {
-    const updatedContent = {
-      id: game?.id,
-      title: game.game_format,
-      isSelected: false,
-    };
-    return updatedContent;
-  });
+  const modifyGameFormatContent = gameDirectory?.game_formats.map(game => ({
+    id: game?.id,
+    title: game.game_format,
+    isSelected: false,
+  }));
 
-  const modifyPlayerFormatContent = gameDirectory?.players_types?.map(player => {
-    const updatedContent = {
-      id: player?.id,
-      title: player?.player_type,
-      isSelected: false,
-    };
-    return updatedContent;
-  });
+  const modifyPlayerFormatContent = gameDirectory?.players_types?.map(player => ({
+    id: player?.id,
+    title: player?.player_type,
+    isSelected: false,
+  }));
 
   const gameFormatInfo = [
     {
@@ -56,6 +53,7 @@ const useCreateNewGame = () => {
       return response;
     } catch (err) {
       setError(API_ERROR_RESPONSE.POST_CREATE_GAME_API_ERROR);
+      sentryCaptureException(error, sentryEvents.CREATE_NEW_GAME);
     } finally {
       setLoading(false);
     }

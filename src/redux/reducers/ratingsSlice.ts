@@ -1,12 +1,19 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { getUserRatings } from '@apis/Services/authApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const getUserRatingsApi = createAsyncThunk(
   `${SliceNames.userRatigns}/getUserRatings`,
-  async () => {
-    const response = await getUserRatings();
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getUserRatings();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_USER_RATINGS);
+      return rejectWithValue(error);
+    }
   },
 );
 

@@ -1,5 +1,12 @@
-import React, { useCallback, useState } from 'react';
-import { FlatList, SafeAreaView, TouchableOpacity, View, Text as RNText} from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  FlatList,
+  SafeAreaView,
+  TouchableOpacity,
+  View,
+  Text as RNText,
+  Linking,
+} from 'react-native';
 import { styles } from './styles';
 import Text from '../../../components/Text';
 import { Color, Spacing } from '../../../constants/common';
@@ -19,25 +26,33 @@ import Filters from '@components/Filters';
 import { FriendsFilterData } from './filterFriendsData';
 import PlayingFriendListPopup from '../components/PlayingFriendsPopup';
 import SignUpModal from '@components/SignUpModal';
+import { openSettings } from 'react-native-permissions';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { useTranslation } from 'react-i18next';
 import globalStyles from '@styles/globalStyles';
+import useLocationPermission from '@hooks/useLocationPermission';
+import LocationDeniedView from '@components/LocationDeniedView';
+import { isiOS } from '@constants/platform';
+import { getCurrentPosition } from '@utils/commonUtils';
+import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState(GamesNearList);
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
-  const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] = useState(false);
-  const [showGuestModal,setShowGuestModal] = useState(false)
+  const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
+    useState(false);
+  const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
-  const sliderValue = 200
+  const sliderValue = 200;
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
-  
-  const { t } = useTranslation()
-  const createGame = () => {}
+  const hasPermission = useLocationPermission();
+
+  const { t } = useTranslation();
+  const createGame = () => {};
 
   const handleClose = () => setIsVisibleGamesFilter(false);
 
@@ -51,13 +66,25 @@ const FriendsFeed = () => {
       case 0:
         const no = t('Labels.exploreScreen.No');
         return `${no} ${t('Labels.exploreScreen.friend')} `;
-              case 1:
-        return `1 ${t('Labels.exploreScreen.friend')} `
+      case 1:
+        return `1 ${t('Labels.exploreScreen.friend')} `;
       default:
-        return `${listData.length} ${t('Labels.exploreScreen.friends')} `
+        return `${listData.length} ${t('Labels.exploreScreen.friends')} `;
     }
-  }
+  };
 
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
 
   const locationListHeader = () => {
     return (
@@ -65,40 +92,43 @@ const FriendsFeed = () => {
         ProfileImages={ProfileImages}
         title={t('Labels.exploreScreen.People')}
         subTitle={t('Labels.exploreScreen.WantToPlay')}
-        onPressHeader={()=>setIsVisibleFriendsPopup(true)}
+        onPressHeader={() => setIsVisibleFriendsPopup(true)}
       />
-    )
-  }
+    );
+  };
 
   const noGameNearby = () => (
-    <TextButtonRow 
+    <TextButtonRow
       note={'Labels.exploreScreen.NoGame'}
       buttonName={'Labels.exploreScreen.CreateGame'}
       onButtonPress={createGame}
     />
-  )
+  );
 
   const renderLocationCard = ({ item }: LocationListItemProps) => (
-    <LocationCard 
-      item={item} 
-      onCardPress={()=>{
-        setSelectedLocation(item)
-        setIsVisibleGamesPopup(true)
+    <LocationCard
+      item={item}
+      onCardPress={() => {
+        setSelectedLocation(item);
+        setIsVisibleGamesPopup(true);
       }}
-      leftIcon={<FavouriteSelected />} 
+      leftIcon={<FavouriteSelected />}
     />
-  )
+  );
 
   const listViewContent = () => (
     <View style={styles.listView}>
       <View style={styles.hrFlex}>
         <OverlappingProfileCircles images={ProfileImages} />
-        <TouchableOpacity style={styles.marginLeft} onPress={() => setIsVisibleFriendsPlayingList(true)}>
-         
-          <RNText style={[globalStyles.header2, {color: Color.arcticLime}]} >
-          {getNearByContent()}
-          <RNText style={globalStyles.header2}>{`${t('Labels.exploreScreen.Playing')}`} </RNText>
-        </RNText>
+        <TouchableOpacity
+          style={styles.marginLeft}
+          onPress={() => setIsVisibleFriendsPlayingList(true)}>
+          <RNText style={[globalStyles.header2, { color: Color.arcticLime }]}>
+            {getNearByContent()}
+            <RNText style={globalStyles.header2}>
+              {`${t('Labels.exploreScreen.Playing')}`}{' '}
+            </RNText>
+          </RNText>
         </TouchableOpacity>
       </View>
       <FlatList
@@ -111,10 +141,20 @@ const FriendsFeed = () => {
         contentContainerStyle={styles.flatlistStyle}
       />
     </View>
-  )
+  );
+
+  const handleGoToSetting = () => {
+    try {
+      if (isiOS) {
+        Linking.openURL(OPEN_APP_SETTINGS);
+      } else {
+        openSettings();
+      }
+    } catch (error) {}
+  };
 
   const mapViewContent = () => {
-    return(
+    return location ? (
       <CustomMap
         location={location}
         radius={sliderValue}
@@ -123,40 +163,46 @@ const FriendsFeed = () => {
         favCourtIds={[]}
         isFullScreenMap={true}
       />
-    )
-  }
+    ) : (
+      <LocationDeniedView
+        handleGoToSetting={handleGoToSetting}
+        buttonLabel={'Labels.onboarding.Enable_Location_Button'}
+      />
+    );
+  };
 
   return (
     <View style={styles.container}>
-      <SafeAreaView/>
+      <SafeAreaView />
       {isListView ? listViewContent() : mapViewContent()}
       {listData.length > 0 ? (
-        <ToggleButton 
-          isListView={isListView} 
-          toggleView={toggleView} 
+        <ToggleButton
+          isListView={isListView}
+          toggleView={toggleView}
           bottomPosition={Spacing.large3}
         />
       ) : null}
-      {isVisibleGamesPopup ? 
-        <GameListPopup 
+      {isVisibleGamesPopup ? (
+        <GameListPopup
           selectedLocation={selectedLocation}
-          handleClose={()=>setIsVisibleGamesPopup(false)} 
-          showSignupModal={()=>setShowGuestModal(true)} 
-        /> : null}
-      {isVisibleFriendsPopup ? 
-        <FriendListPopup 
-          handleClose={()=>setIsVisibleFriendsPopup(false)} 
-        /> : null}
+          handleClose={() => setIsVisibleGamesPopup(false)}
+          showSignupModal={() => setShowGuestModal(true)}
+        />
+      ) : null}
+      {isVisibleFriendsPopup ? (
+        <FriendListPopup handleClose={() => setIsVisibleFriendsPopup(false)} />
+      ) : null}
       {isVisibleGamesFilter ? (
         <Filters filterData={FriendsFilterData} handleClose={handleClose} />
       ) : null}
       {isVisibleFriendsPlayingList ? (
-        <PlayingFriendListPopup 
-          handleClose={()=>setIsVisibleFriendsPlayingList(false)} 
+        <PlayingFriendListPopup
+          handleClose={() => setIsVisibleFriendsPlayingList(false)}
         />
       ) : null}
-      {showGuestModal ? <SignUpModal handleClose={() => setShowGuestModal(false)} /> : null}
-
+      {showGuestModal ? (
+        <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
     </View>
   );
 };

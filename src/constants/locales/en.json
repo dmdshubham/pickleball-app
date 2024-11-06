@@ -180,7 +180,9 @@
       "didNotReceiveCode": "Didn’t receive a code?",
       "sendAgainCode": "Click here to send again.",
       "continue": "Continue",
-      "back": "Back"
+      "back": "Back",
+      "Location_Denied": "Please enable your location permission",
+      "Enable_Location_Button": "Enable Location"
     },
     "ratings": {
       "Rating_Header": "Connect \nPickleballGo to \nDUPR",
@@ -247,6 +249,7 @@
       "Player": "Player",
       "Going": "Going",
       "Invited": "Invited",
+      "InvitedYou": "invited you",
       "maxPlayers": "Max Players",
       "maxPlayersDesc": "Choose unlimited for any number of players or select a specific number.",
       "requireDuprAccount": "Require connected DUPR account",
@@ -271,7 +274,8 @@
       "description": "Description",
       "descriptionText": "E.g. I’ve reserved court 2 under the name Pete Pete.",
       "tomorrow": "Tomorrow",
-      "gameTime": "at 7:00am"
+      "gameTime": "at 7:00am",
+      "players": "players"
     },
     "homeFeed": {
       "Nearby": "Nearby",
@@ -281,6 +285,7 @@
       "Tournaments_near_you": "Tournaments Near you",
       "Friends_looking": "friends looking to play a game",
       "Game_requests": "Game requests",
+      "Requests": "requests",
       "Want_to_view_games": "Want to view games near you?",
       "Private": "Private . ",
       "PrivateGame": "Private",

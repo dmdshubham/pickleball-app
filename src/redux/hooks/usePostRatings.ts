@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { postRatings } from '@apis/Services/ratingApiService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { useState } from 'react';
@@ -14,6 +16,7 @@ const usePostRatings = () => {
       setData(response);
     } catch (err) {
       setError(API_ERROR_RESPONSE.POST_RATINGS_API_ERROR);
+      sentryCaptureException(err, sentryEvents.ADD_USER_RATINGS);
     } finally {
       setLoading(false);
     }

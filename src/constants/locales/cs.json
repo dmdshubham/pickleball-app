@@ -176,7 +176,9 @@
       "didNotReceiveCode": "Nedostali jste kód?",
       "sendAgainCode": "Klikněte zde pro opětovné odeslání.",
       "continue": "Pokračovat",
-      "back": "Zpět"
+      "back": "Zpět",
+      "Location_Denied": "Povolte prosím přístup k poloze",
+      "Enable_Location_Button": "Povolit polohu"
     },
     "ratings": {
       "Rating_Header": "Propojte \nPickleballGo s \nDUPR",

@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import { getData } from '@apis/Config/commonRequests';
 import { useState, useEffect, useCallback } from 'react';

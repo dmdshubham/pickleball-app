@@ -1,12 +1,19 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { getCourtsNetlinesSurfaces } from '@apis/Services/courtsApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const getNetlinesAndSurfaces = createAsyncThunk(
   `${SliceNames.netlines}/getNetlines`,
-  async () => {
-    const response = await getCourtsNetlinesSurfaces();
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getCourtsNetlinesSurfaces();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_COURT_NET_LINES_SURFACES);
+      return rejectWithValue(error);
+    }
   },
 );
 

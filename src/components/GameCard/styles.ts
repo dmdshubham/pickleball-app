@@ -8,6 +8,7 @@ import {
   Alignment,
   windowHeight,
   Dimension,
+  BorderWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -70,5 +71,25 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     marginTop: Spacing.medium4,
+  },
+  invitedView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  userImgView: {
+    height: Spacing.medium3,
+    width: Spacing.medium3,
+    backgroundColor: Color.lightGrey,
+    borderRadius: BorderRadius.small4,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    marginRight: Spacing.small3,
+  },
+  userImage: {
+    height: Spacing.medium2,
+    width: Spacing.medium2,
+    borderRadius: Spacing.medium2 / 2,
   },
 });

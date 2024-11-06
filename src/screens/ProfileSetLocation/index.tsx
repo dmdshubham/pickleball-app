@@ -1,23 +1,28 @@
-import React, { useState, useEffect } from 'react';
-import { View } from 'react-native';
+import BottomView from '@components/BottomView';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import CustomMap from '@components/CustomMap';
+import OnboardingFooter from '@components/Footer/Onboarding';
+import LocationDeniedView from '@components/LocationDeniedView';
+import ProgressView from '@components/ProgressView';
 import Slider from '@components/Slider';
+import StepHeader from '@components/StepHeader';
 import Text from '@components/Text';
 import { Fonts, FontSizes, Steps } from '@constants/common';
-import OnboardingFooter from '@components/Footer/Onboarding';
-import BottomView from '@components/BottomView';
-import { styles } from './styles';
 import { Labels } from '@constants/labels';
-import CustomMap from '@components/CustomMap';
-import { SliderValues } from '@enums/ENUM';
+import { isiOS } from '@constants/platform';
 import { PROFILE_FAV_COURTS } from '@constants/screens';
-import { getCurrentPosition } from '@utils/commonUtils';
-import ProgressView from '@components/ProgressView';
-import StepHeader from '@components/StepHeader';
-import { useDispatch } from 'react-redux';
+import { SliderValues } from '@enums/ENUM';
+import useLocationPermission from '@hooks/useLocationPermission';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { getCurrentPosition } from '@utils/commonUtils';
 import { goBack, navigate } from '@utils/navUtils';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Linking, View } from 'react-native';
+import { openSettings } from 'react-native-permissions';
+import { useDispatch } from 'react-redux';
+import { styles } from './styles';
+import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
@@ -27,23 +32,36 @@ const ProfileSetLocation = () => {
 
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
 
-  useEffect(() => {
-    const fetchLocation = async () => {
-      try {
-        const position = await getCurrentPosition();
-        setLocation(position);
-      } catch (error) {
-        console.log(error);
-      }
-    };
-    fetchLocation();
+  const hasPermission = useLocationPermission();
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
   }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
 
   useEffect(() => {
     if (courtsData && courtsData.length > 0) {
       dispatch(setCourts(courtsData));
     }
   }, [courtsData, dispatch]);
+
+  const handleGoToSetting = () => {
+    try {
+      if (isiOS) {
+        Linking.openURL(OPEN_APP_SETTINGS);
+      } else {
+        openSettings();
+      }
+    } catch (error) {}
+  };
 
   return (
     <CommonSafeAreaView>
@@ -52,12 +70,17 @@ const ProfileSetLocation = () => {
           <ProgressView step={Steps.Step6} totalSteps={Steps.Step8} />
           <StepHeader heading={'Labels.onboarding.Step_Six_Heading'} />
         </View>
-        {location && (
+        {location ? (
           <CustomMap
             location={location}
             radius={sliderValue}
             courts={courtsData}
             showBottomSheet={false}
+          />
+        ) : (
+          <LocationDeniedView
+            handleGoToSetting={handleGoToSetting}
+            buttonLabel={'Labels.onboarding.Enable_Location_Button'}
           />
         )}
         <BottomView>

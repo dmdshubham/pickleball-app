@@ -1,5 +1,5 @@
-import React from 'react';
-import { View, FlatList, TouchableOpacity } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { View, FlatList, TouchableOpacity, Linking } from 'react-native';
 import { styles } from './styles';
 import { CloseYellow, PickleballYellow } from '@assets/images';
 import Text from '@components/Text';
@@ -11,10 +11,42 @@ import { closeButtonProps } from './Types/types';
 import { useExploreGame } from '@redux/hooks/useExploreGame';
 import { useTranslation } from 'react-i18next';
 import { changeApiLocationObj } from '../../../models/recentCourtsModel';
+import useLocationPermission from '@hooks/useLocationPermission';
+import { getCurrentPosition } from '@utils/commonUtils';
+import LocationDeniedView from '@components/LocationDeniedView';
+import { isiOS } from '@constants/platform';
+import { openSettings } from 'react-native-permissions';
+import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 
 const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
   const { t } = useTranslation();
   const { nearByGameData } = useExploreGame();
+  const [location, setLocation] = useState(null);
+
+  const hasPermission = useLocationPermission();
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
+
+  const handleGoToSetting = () => {
+    try {
+      if (isiOS) {
+        Linking.openURL(OPEN_APP_SETTINGS);
+      } else {
+        openSettings();
+      }
+    } catch (error) {}
+  };
 
   const renderLocationCard = ({ item }: any) => {
     const locationDetails = {
@@ -23,18 +55,18 @@ const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
     };
     const gameLists = {
       location: locationDetails,
-      games: item.games
-    }
+      games: item.games,
+    };
     return (
-    <ListItem
-      item={changeApiLocationObj(locationDetails)}
-      onCardPress={()=>{
-        handleClose()
-        onLocationPress(gameLists)
-      }}
-    />
-  )
-}
+      <ListItem
+        item={changeApiLocationObj(locationDetails)}
+        onCardPress={() => {
+          handleClose();
+          onLocationPress(gameLists);
+        }}
+      />
+    );
+  };
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
@@ -43,19 +75,19 @@ const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
             <PickleballYellow />
             <View style={styles.headingTitleView}>
               <Text
-                content={`${nearByGameData.total_game_count} ${t('Labels.homeFeed.Games_near_you')}`}
+                content={`${nearByGameData?.total_game_count || ''} ${t('Labels.homeFeed.Games_near_you')}`}
                 fontFamily={Fonts.workSansSemiBold}
                 fontSize={FontSizes.fontMedium5}
               />
-               <View style={styles.flexDirRow}>
+              <View style={styles.flexDirRow}>
                 <Text
-                  content={`${nearByGameData.total_game_count} ${t('Labels.exploreScreen.Games')}`}  // TODO: Needs to be replaced with private game count, API change required 
+                  content={`${nearByGameData?.total_game_count || ''} ${t('Labels.exploreScreen.Games')}`} // TODO: Needs to be replaced with private game count, API change required
                   fontFamily={Fonts.sfProSemibold}
                   fontSize={FontSizes.fontSmall2}
                 />
                 <View style={globalStyles.dotSeperator} />
                 <Text
-                  content={`${ nearByGameData.total_game_count} ${t('Labels.homeFeed.Open_play')}`}
+                  content={`${nearByGameData?.total_game_count || ''} ${t('Labels.homeFeed.Open_play')}`}
                   fontFamily={Fonts.sfProSemibold}
                   fontSize={FontSizes.fontSmall2}
                 />
@@ -67,14 +99,23 @@ const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
               <CloseYellow />
             </TouchableOpacity>
           </View>
+          {!location && (
+            <View style={styles.enableLocationContainer}>
+              <LocationDeniedView
+                handleGoToSetting={handleGoToSetting}
+                buttonLabel={'Labels.onboarding.Enable_Location_Button'}
+              />
+            </View>
+          )}
 
           <FlatList
             data={nearByGameData?.locations ?? []}
-            extraData={nearByGameData?.location ?? []} 
+            extraData={nearByGameData?.location ?? []}
             keyExtractor={(item, index) => index.toString()}
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}
-            renderItem={renderLocationCard} />
+            renderItem={renderLocationCard}
+          />
         </View>
       </View>
     </ModalView>

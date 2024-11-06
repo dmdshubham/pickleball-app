@@ -1,12 +1,19 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { emailLookUpAPI } from '@apis/Services/authApiService';
 import { SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 export const validateEmail = createAsyncThunk(
   `${SliceNames.validEmail}/validateEmail`,
-  async (email: string) => {
-    const response = await emailLookUpAPI(email);
-    return response;
+  async (email: string, { rejectWithValue }) => {
+    try {
+      const response = await emailLookUpAPI(email);
+      return response;
+    } catch (error) {
+      rejectWithValue(error);
+      sentryCaptureException(error, sentryEvents.EMAIL_LOOK_UP);
+    }
   },
 );
 
