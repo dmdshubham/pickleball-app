@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { getUserDetailsAPI, loginAPI } from '@apis/Services/authApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
@@ -17,9 +19,14 @@ const initialState: UserGetUserState = {
 
 export const getUserDetail = createAsyncThunk(
   `${SliceNames.getUser}/getUserDetail`,
-  async () => {
-    const response = await getUserDetailsAPI();
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getUserDetailsAPI();
+      return response;
+    } catch (error) {
+      rejectWithValue(error);
+      sentryCaptureException(error, sentryEvents.GET_USER_DETAILS);
+    }
   },
 );
 

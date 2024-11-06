@@ -7,6 +7,7 @@ import { gameListPopupProps } from './types';
 import GameCard from '@components/GameCard';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { changeApiGameObj } from '../../../../models/gameModel';
+import TextButtonRow from '@components/TextButtonRow';
 
 const GameListPopup = ({
   handleClose,
@@ -23,6 +24,17 @@ const GameListPopup = ({
       showSignupModal={showSignupModal}
     />
   );
+
+  const createGame = () => {};
+
+  const noGameNearby = () => (
+    <TextButtonRow
+      note={'Labels.exploreScreen.NoGame'}
+      buttonName={'Labels.exploreScreen.CreateGame'}
+      onButtonPress={createGame}
+    />
+  );
+
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
@@ -39,6 +51,7 @@ const GameListPopup = ({
             keyExtractor={(item, index) => index.toString()}
             style={styles.listMainStyle}
             renderItem={renderGameCard}
+            ListEmptyComponent={noGameNearby}
           />
         </View>
       </View>

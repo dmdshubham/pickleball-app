@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
   },
   titleStyle: {
     color: Color.arcticLime,
-    fontSize: FontSizes.fontMedium5,
+    fontSize: FontSizes.fontMedium1,
     fontWeight: FontWeight.medium,
     fontFamily: Fonts.workSansMedium,
   },

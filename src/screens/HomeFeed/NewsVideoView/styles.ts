@@ -16,14 +16,13 @@ export const styles = StyleSheet.create({
     overflow:'hidden',
   },
   backgroundVideo: {
-    height: windowWidth * 0.5,
+    height: windowWidth * 0.55,
   },
   textView: {
     backgroundColor: Color.purpleBlue,
     width: windowWidth * 0.9,
-    alignSelf: Alignment.center,
-    padding: Spacing.large2,
-    borderBottomEndRadius: BorderRadius.medium4,
-    borderBottomStartRadius: BorderRadius.medium4,
+    justifyContent: Alignment.center,
+    height: windowWidth * 0.15,
+    paddingHorizontal: Spacing.large2,
   },
 });

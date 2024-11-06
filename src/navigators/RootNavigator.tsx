@@ -12,6 +12,7 @@ import { getUserRole } from '@utils/authRoles';
 import GuestNavigator from './GuestNavigator';
 import { useEmailVarification } from '@redux/hooks/useEmailVarification';
 import { RootState } from '@redux/store';
+import { sentrySetUser } from '@analytics/sentryAnalytics';
 
 const RootStack = createStackNavigator();
 
@@ -21,7 +22,7 @@ const RootNavigator = () => {
   const { role } = state.reducer.authRoles;
   const { userData } = state?.reducer?.getUserDetails;
   const { connect } = useConnection();
-
+  // TODO: connect to sendbird User and fetch the data from API
   useEffect(() => {
     const connectSendbird = () => {
       connect(`${userData?.uuid}`, {
@@ -38,6 +39,7 @@ const RootNavigator = () => {
   }, [userData?.uuid, userData?.first_name, userData?.last_name]);
 
   useEmailVarification();
+  sentrySetUser(userData);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {

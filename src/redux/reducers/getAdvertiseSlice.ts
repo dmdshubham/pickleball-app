@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { loginAPI } from '@apis/Services/authApiService';
 import { getAdvertiseApi } from '@apis/Services/homeApiService';
 import { LoginEndpointParams } from '@apis/Types';
@@ -7,9 +9,14 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 // Async thunk for handling user login
 export const getAdvertise = createAsyncThunk(
   `${SliceNames.advertise}/getAdvertise`,
-  async () => {
-    const response = await getAdvertiseApi();
-    return response; // Adjust according to your API response structure
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getAdvertiseApi();
+      return response; // Adjust according to your API response structure
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_ADVERTISE);
+      return rejectWithValue(error);
+    }
   },
 );
 

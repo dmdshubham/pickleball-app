@@ -1,12 +1,19 @@
 import { emailVerificationAPI } from '@apis/Services/authApiService';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { SliceNames } from '@constants/common';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const emailVerification = createAsyncThunk(
   `${SliceNames.emailVerify}/emailVerification`,
-  async (tokennumber: string) => {
-    const response = await emailVerificationAPI(tokennumber);
-    return response;
+  async (tokennumber: string, { rejectWithValue }) => {
+    try {
+      const response = await emailVerificationAPI(tokennumber);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.EMAIL_VERIFICATION);
+      return rejectWithValue(error);
+    }
   },
 );
 

@@ -1,3 +1,7 @@
 export interface GamePermissionPopupProps {
-    handleClose: () => void
+  handleClose: () => void;
+  canInviteOther: boolean;
+  canMsgToAdmin: boolean;
+  setCanInviteOther: () => void;
+  setCanMsgToAdmin: () => void;
 }

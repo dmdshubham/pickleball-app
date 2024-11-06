@@ -52,4 +52,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center
   },
+  enableLocationContainer:{
+    marginTop: Spacing.large3,
+  }
 });

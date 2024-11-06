@@ -1,27 +1,24 @@
 import React, { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Provider } from 'react-redux';
+import { SendbirdUIKitContainer } from '@sendbird/uikit-react-native';
 import Config from 'react-native-config';
 import { MMKV } from 'react-native-mmkv';
 import { PersistGate } from 'redux-persist/integration/react';
-import Superwall from '@superwall/react-native-superwall';
-import { SendbirdUIKitContainer } from '@sendbird/uikit-react-native';
 import { firebase } from '@react-native-firebase/messaging';
 import * as Sentry from '@sentry/react-native';
 import { SendbirdGroupChannel } from '@sendbird/uikit-utils';
-
 import RootNavigator from './src/navigators/RootNavigator';
 import store, { persistor } from './src/redux/store';
 import { platformServices } from './src/services';
 import { firebaseConfig } from './firebaseConfig'; //should be from env, will refactor
 import DarkUIKitTheme from './src/screens/Chats/theme/DarkUIKitTheme';
-import { isiOS } from './src/constants/platform';
 import { initializeSDKs } from './src/config/sdkManager';
 import { unregisterAdjust } from './src/analytics/analytics';
-import { initializeSentry } from './src/utils/commonUtils';
 import { ChatEnum } from './src/constants/common';
 import { navigate } from './src/utils/navUtils';
 import * as screens from './src/constants/screens';
+import { initializeSentry } from './src/analytics/sentryAnalytics';
 
 initializeSentry();
 
@@ -34,17 +31,10 @@ const App = () => {
     // Cleanup on unmount
     // return cleanupBackgroundGeolocation;
     initializeSDKs();
-    const apiKey = isiOS
-      ? Config.IOS_API_KEY_SUPERWALL
-      : Config.ANDROID_API_KEY_SUPERWALL;
-    if (apiKey) {
-      Superwall.configure(apiKey);
-    }
     return () => {
       unregisterAdjust();
     };
   }, []);
-
   const mmkv = new MMKV();
 
   const handleCreateChannel = async (channel: SendbirdGroupChannel) => {

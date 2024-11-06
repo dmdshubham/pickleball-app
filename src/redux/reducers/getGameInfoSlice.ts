@@ -1,12 +1,19 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { gameInfoApi, getGameInfoApi } from '@apis/Services/gameInfoApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const getGameInfo = createAsyncThunk(
   `${SliceNames.getGameInfo}/getGameInfo`,
-  async () => {
-    const response = await getGameInfoApi();
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getGameInfoApi();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_GAME_INFO);
+      return rejectWithValue(error);
+    }
   },
 );
 

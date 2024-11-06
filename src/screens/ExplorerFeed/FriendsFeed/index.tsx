@@ -8,7 +8,6 @@ import {
   Linking,
 } from 'react-native';
 import { styles } from './styles';
-import Text from '../../../components/Text';
 import { Color, Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
@@ -34,9 +33,11 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { isiOS } from '@constants/platform';
 import { getCurrentPosition } from '@utils/commonUtils';
+import { isGuestUser } from '@utils/authRoles';
+import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 
 const FriendsFeed = () => {
-  const [listData, setListData] = useState(GamesNearList);
+  const [listData, setListData] = useState([]);
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
@@ -49,9 +50,15 @@ const FriendsFeed = () => {
   const sliderValue = 200;
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
   const hasPermission = useLocationPermission();
-
+  const isGuestLogin = isGuestUser();
+ 
   const { t } = useTranslation();
-  const createGame = () => {};
+
+  const inviteFriend = () => {
+    isGuestLogin ? setShowGuestModal(true) : inviteFriendPage()
+  };
+
+  const inviteFriendPage = () => {}
 
   const handleClose = () => setIsVisibleGamesFilter(false);
 
@@ -64,7 +71,7 @@ const FriendsFeed = () => {
     switch (listData.length) {
       case 0:
         const no = t('Labels.exploreScreen.No');
-        return `${no} ${t('Labels.exploreScreen.friend')} `;
+        return `${no} ${t('Labels.exploreScreen.friends')} `;
       case 1:
         return `1 ${t('Labels.exploreScreen.friend')} `;
       default:
@@ -80,27 +87,31 @@ const FriendsFeed = () => {
   }, []);
 
   useEffect(() => {
-    if (hasPermission) {
+    if (hasPermission && !isGuestLogin) {
       fetchLocation();
+      setListData(GamesNearList)
     }
   }, [hasPermission]);
 
   const locationListHeader = () => {
-    return (
-      <ProfileCircleHeader
-        ProfileImages={ProfileImages}
-        title={t('Labels.exploreScreen.People')}
-        subTitle={t('Labels.exploreScreen.WantToPlay')}
-        onPressHeader={() => setIsVisibleFriendsPopup(true)}
-      />
-    );
+    if(!isGuestLogin){
+      return (
+        <ProfileCircleHeader
+          ProfileImages={ProfileImages}
+          title={t('Labels.exploreScreen.friends')}
+          subTitle={t('Labels.exploreScreen.WantToPlay')}
+          onPressHeader={() => setIsVisibleFriendsPopup(true)}
+        />
+      );
+    }
+    return null;
   };
 
-  const noGameNearby = () => (
+  const noFriendAdded = () => (
     <TextButtonRow
-      note={'Labels.exploreScreen.NoGame'}
-      buttonName={'Labels.exploreScreen.CreateGame'}
-      onButtonPress={createGame}
+      note={'Labels.exploreScreen.NoFriendsAdded'}
+      buttonName={'Buttons.INVITE_FRIENDS'}
+      onButtonPress={inviteFriend}
     />
   );
 
@@ -118,14 +129,14 @@ const FriendsFeed = () => {
   const listViewContent = () => (
     <View style={styles.listView}>
       <View style={styles.hrFlex}>
-        <OverlappingProfileCircles images={ProfileImages} />
+        <OverlappingProfileCircles images={[]} />
         <TouchableOpacity
           style={styles.marginLeft}
           onPress={() => setIsVisibleFriendsPlayingList(true)}>
           <RNText style={[globalStyles.header2, { color: Color.arcticLime }]}>
             {getNearByContent()}
             <RNText style={globalStyles.header2}>
-              {`${t('Labels.exploreScreen.Playing')}`}{' '}
+              {t('Labels.exploreScreen.Playing')}
             </RNText>
           </RNText>
         </TouchableOpacity>
@@ -136,7 +147,7 @@ const FriendsFeed = () => {
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderLocationCard}
         ListHeaderComponent={locationListHeader}
-        ListEmptyComponent={noGameNearby}
+        ListEmptyComponent={noFriendAdded}
         contentContainerStyle={styles.flatlistStyle}
       />
     </View>
@@ -145,7 +156,7 @@ const FriendsFeed = () => {
   const handleGoToSetting = () => {
     try {
       if (isiOS) {
-        Linking.openURL('app-settings:');
+        Linking.openURL(OPEN_APP_SETTINGS);
       } else {
         openSettings();
       }

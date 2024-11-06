@@ -2,14 +2,21 @@ import { SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { validateNearByGameData } from '../../models/gameModel';
 import { getNearByGameApi } from '@apis/Services/exploreGameService';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const getNearByGame = createAsyncThunk(
   `${SliceNames.exploreGame}/getNearByGame`,
-  async params => {
-    const { latitude, longitude, distance } = params;
-    let response = await getNearByGameApi(latitude, longitude, distance);
-    response = validateNearByGameData(response)
-    return response;
+  async (params, { rejectWithValue }) => {
+    try {
+      const { latitude, longitude, distance } = params;
+      let response = await getNearByGameApi(latitude, longitude, distance);
+      response = validateNearByGameData(response);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.FIND_NEARBY_GAMES);
+      return rejectWithValue(error);
+    }
   },
 );
 

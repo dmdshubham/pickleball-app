@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { getZonesApi } from '@apis/Services/homeApiService';
 import { SliceNames, ZoneLimit } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
@@ -5,9 +7,14 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 // Async thunk for handling zones
 export const getZones = createAsyncThunk(
   `${SliceNames.zone}/getZones`,
-  async () => {
-    const response = await getZonesApi(ZoneLimit);
-    return response; 
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getZonesApi(ZoneLimit);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_ZONES);
+      return rejectWithValue(error);
+    }
   },
 );
 

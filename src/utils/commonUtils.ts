@@ -2,9 +2,8 @@ import { Alert, Linking, Platform, PixelRatio } from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
-import * as Sentry from '@sentry/react-native';
 
-import { CalendarGameType, Days, LocationDeltas } from '@enums/ENUM';
+import { CalendarGameType, LocationDeltas } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
@@ -20,6 +19,7 @@ import {
   DateFormat,
 } from '@constants/common';
 import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
+import { Days } from '../data/days';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -106,7 +106,7 @@ export const convertTo12HourFormat = (time: string) => {
 export const profilePicUtil = path => {
   const uploadImgParams = new FormData();
   uploadImgParams.append(ApiKeys.FILE, {
-    uri: isiOS ? path.replace(filePath.FILE, '') : path,
+    uri: isiOS ? path?.replace(filePath.FILE, '') : path,
     type: formats.IMAGE_JPEG,
     name: 'image.jpg',
   });
@@ -177,17 +177,17 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
-  case nameVal === '':
-    setNameError('InputFieldError.EMPTY_NAME');
-    break;
-  case surNameVal === '':
-    setSurnameError('InputFieldError.EMPTY_SURNAME');
-    break;
-  case nicknameVal === '':
-    setNicknameError('InputFieldError.EMPTY_HANDLE');
-    break;
-  default:
-    updateUserDetails();
+    case nameVal === '':
+      setNameError('InputFieldError.EMPTY_NAME');
+      break;
+    case surNameVal === '':
+      setSurnameError('InputFieldError.EMPTY_SURNAME');
+      break;
+    case nicknameVal === '':
+      setNicknameError('InputFieldError.EMPTY_HANDLE');
+      break;
+    default:
+      updateUserDetails();
   }
 };
 
@@ -212,16 +212,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-  case GameType.SINGLES:
-    return Color.skyBlue;
-  case GameType.DOUBLES:
-    return Color.iris;
-  case GameType.PRACTICE:
-    return Color.pink;
-  case GameType.DRILLS:
-    return Color.americanOrange;
-  default:
-    return Color.skyBlue;
+    case GameType.SINGLES:
+      return Color.skyBlue;
+    case GameType.DOUBLES:
+      return Color.iris;
+    case GameType.PRACTICE:
+      return Color.pink;
+    case GameType.DRILLS:
+      return Color.americanOrange;
+    default:
+      return Color.skyBlue;
   }
 };
 
@@ -368,19 +368,11 @@ export const isValidUrl = (url: string) => {
   const urlPattern = /^(https?|ftp):\/\/[^\s/$.?#].[^\s]*$/i;
   const isValidUrl = urlPattern.test(url);
   return isValidUrl;
-}
+};
 
 // Add decimal to number, fixed 1 digit after decimal
 export const insertDecimal = (num: number) => {
   return num?.toFixed(1);
-};
-
-export const initializeSentry = () => {
-  Sentry.init({
-    dsn: Config.SENTRY_DSN,
-    enableAutoSessionTracking: true,
-    debug: true,
-  });
 };
 
 // Function to format date to hh:mm AM/PM
@@ -398,7 +390,10 @@ export function formatTimeInHhMm(dateString: string): string {
 }
 
 // Extract and format start and end times
-export function getFormattedTimes(data: { start_date: string; end_date: string }) {
+export function getFormattedTimes(data: {
+  start_date: string;
+  end_date: string;
+}) {
   return {
     start_time: formatTimeInHhMm(data.start_date),
     end_time: formatTimeInHhMm(data.end_date),

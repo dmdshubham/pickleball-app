@@ -1,5 +1,12 @@
-import React, { useCallback, useState } from 'react';
-import { Animated, Easing, View, TouchableOpacity } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  Animated,
+  Easing,
+  View,
+  TouchableOpacity,
+  Keyboard,
+  Platform,
+} from 'react-native';
 import {
   HOME_FEED,
   GAME_FEED,
@@ -30,6 +37,8 @@ import {
   PlusBottom,
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
+import { isiOS } from '@constants/platform';
+import { KeyboardShowEnum } from '@enums/ENUM';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -40,6 +49,31 @@ const TabNavigator = () => {
   const [showBottonSheet, setShowBottomSheet] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [rotation, setRotation] = useState(new Animated.Value(0));
+
+  const [isKeyboardVisible, setKeyboardVisible] = useState(false);
+
+  useEffect(() => {
+    const keyboardWillShowListener = Keyboard.addListener(
+      isiOS
+        ? KeyboardShowEnum.KEYBOARD_WILL_SHOW
+        : KeyboardShowEnum.KEYBOARD_DID_SHOW,
+      () => {
+        setKeyboardVisible(true);
+      },
+    );
+    const keyboardWillHideListener = Keyboard.addListener(
+      isiOS
+        ? KeyboardShowEnum.KEYBOARD_WILL_HIDE
+        : KeyboardShowEnum.KEYBOARD_DID_HIDE,
+      () => {
+        setKeyboardVisible(false);
+      },
+    );
+    return () => {
+      keyboardWillShowListener.remove();
+      keyboardWillHideListener.remove();
+    };
+  }, []);
 
   const rotateIcon = () => {
     Animated.timing(rotation, {
@@ -76,7 +110,8 @@ const TabNavigator = () => {
     </View>
   );
   const CenterFeedIcon = ({ focused, TabIcon }: BottomTabBarIconProps) => (
-    <View style={styles.centerTabStyle}>
+    <View
+      style={[styles.centerTabStyle, isKeyboardVisible && styles.displayNone]}>
       <View style={styles.dotViewStyle}>
         <TabIcon
           style={[
@@ -102,6 +137,7 @@ const TabNavigator = () => {
           headerShown: false,
           tabBarActiveBackgroundColor: Color.transparent,
           tabBarStyle: { backgroundColor: Color.tabBackground },
+          tabBarHideOnKeyboard: true,
         })}>
         <Tab.Screen
           name={HOME_FEED}
