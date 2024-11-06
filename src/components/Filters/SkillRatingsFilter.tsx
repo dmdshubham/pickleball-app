@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
-import { TextInput, TextInputProps, View, ViewStyle } from "react-native";
-import Text from "@components/Text";
-import SkillRatingsList from "@screens/ProfileRating/RatingsInfo/SkillRatingsList";
-import { styles } from "./styles";
-import { Color, Fonts, FontSizes, Length } from "@constants/common";
-import ToggleSwitch from "@components/ToggleSwitch";
+import { useEffect, useState } from 'react';
+import { TextInput, TextInputProps, View, ViewStyle } from 'react-native';
+import Text from '@components/Text';
+import SkillRatingsList from '@screens/ProfileRating/RatingsInfo/SkillRatingsList';
+import { styles } from './styles';
+import { Color, Fonts, FontSizes, Length } from '@constants/common';
+import ToggleSwitch from '@components/ToggleSwitch';
 import { KeyboardType } from '@enums/ENUM';
 import { alertBox, regex } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
@@ -62,15 +62,6 @@ const SkillRatingsFilter = ({
 
   const onChangeMaxSkill = (val: string) => {
     const filteredVal = val.replace(regex.skillReplace, '');
-    if (filteredVal && filteredVal?.length === Length.length3 && filteredVal < startRange) {
-      alertBox({
-        title: t('Alert.skillLevel'),
-        message: t('Alert.maxLevelError'),
-        onOkClick: () => {
-          setEndRange('');
-        },
-      });
-    }
     if (filteredVal === '' || regex.skillInput.test(filteredVal)) {
       setEndRange(filteredVal);
       selectedSkillRating &&
@@ -78,6 +69,24 @@ const SkillRatingsFilter = ({
           max: filteredVal,
         });
     }
+  };
+
+  const validateRange = () => {
+    if (startRange && endRange) {
+      const minValue = parseFloat(startRange);
+      const maxValue = parseFloat(endRange);
+      if (maxValue < minValue) {
+        alertBox({
+          title: t('Alert.skillLevel'),
+          message: t('Alert.maxLevelError'),
+          onOkClick: () => {
+            setEndRange('');
+          },
+        });
+        return false;
+      }
+    }
+    return true;
   };
 
   const CustomLevelToggle = () => (
@@ -99,6 +108,7 @@ const SkillRatingsFilter = ({
             keyboardType={KeyboardType.DECIMAL_PAD}
             placeholderTextColor={Color.spanishGray}
             maxLength={Length.length3}
+            onEndEditing={validateRange}
           />
           <Text content="-" fontSize={FontSizes.fontLarge6} />
           <TextInput
@@ -109,6 +119,7 @@ const SkillRatingsFilter = ({
             keyboardType={KeyboardType.DECIMAL_PAD}
             placeholderTextColor={Color.spanishGray}
             maxLength={Length.length3}
+            onEndEditing={validateRange}
           />
         </View>
       )}
