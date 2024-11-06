@@ -1,0 +1,1 @@
+export const OPEN_APP_SETTINGS = 'app-settings:'

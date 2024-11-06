@@ -104,7 +104,7 @@ export const convertTo12HourFormat = (time: string) => {
 export const profilePicUtil = path => {
   const uploadImgParams = new FormData();
   uploadImgParams.append(ApiKeys.FILE, {
-    uri: isiOS ? path.replace(filePath.FILE, '') : path,
+    uri: isiOS ? path?.replace(filePath.FILE, '') : path,
     type: formats.IMAGE_JPEG,
     name: 'image.jpg',
   });
