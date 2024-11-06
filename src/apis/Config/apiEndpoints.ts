@@ -31,14 +31,16 @@ const API_ENDPOINTS = {
   NEAR_BY_TOURNAMENTS: `${FEEDS_ENDPOINT}/tournaments`,
   RECENT_COURTS: 'v1/users/Recent-location',
 
-  // Game Endpoints :
-  GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
+  // Game Endpoints : 
+  GAME_FORMATS:`${GAME_ENDPOINT}/dictionary`,
   EXPLORE_GAME: `${GAME_ENDPOINT}/find-games`,
+  JOIN_GAME: `${GAME_ENDPOINT}/join`,
+  CREATE_NEW_GAME: GAME_ENDPOINT,
   GAME_SETTING: `${GAME_ENDPOINT}/settings`,
 
-  UPLOAD_GROUP_IMAGE: 'v1/groups/upload-image',
-  CREATE_NEW_GROUP: 'v1/groups',
-  CREATE_NEW_GAME: 'v1/games',
+
+  UPLOAD_GROUP_IMAGE:'v1/groups/upload-image',
+  CREATE_NEW_GROUP:'v1/groups',
 };
 
 export default API_ENDPOINTS;

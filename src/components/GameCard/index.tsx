@@ -1,16 +1,16 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
 import { ButtonRole, Percentages, Color } from '@constants/common';
 import * as screens from '@constants/screens';
-import { Buttons, Labels } from '@constants/labels';
+import { Buttons } from '@constants/labels';
 import { GameCardProps } from './types';
 import GameCardHeader from './GameCardHeader';
 import GameCardDetails from './GameCardDetails';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import { GameMemberList } from '../../data/DummyDataList';
+import { useJoinGame } from '@redux/hooks/useJoinGame';
 
 const GameCard = ({
   item,
@@ -19,7 +19,9 @@ const GameCard = ({
   isGameRequest,
   gameRequestBy,
 }: GameCardProps) => {
+  const { joinGameWithCode, joinGameData, loading, gameJoiningCode } = useJoinGame()
   const isGuestLogin = isGuestUser();
+  const [isUserJoined, setIsUserJoined] = useState(false) // TODO - isAlready joined logic from backend.
   const showGameInfo = () => {
     closePopup && closePopup();
     navigate(screens.GAME_INFO, {
@@ -27,17 +29,17 @@ const GameCard = ({
     });
   };
 
+  useEffect(()=>{
+    if(joinGameData && gameJoiningCode === item.joining_code){
+      setIsUserJoined(true)
+    }
+  }, [joinGameData, loading])
+
   const onJoinGame = () => {
-    closePopup && closePopup();
     if (isGuestLogin) {
       showSignupModal ? showSignupModal() : null;
     }
-    // TODO: join game logic
-    else {
-      navigate(screens.GAME_INFO, {
-        gameDetails: item,
-      });
-    }
+    joinGameWithCode(item.joining_code)
   };
 
   const deleteGameRequest = () => {};
@@ -55,8 +57,10 @@ const GameCard = ({
       <Button
         width={Percentages.percent45}
         color={Color.chineseBlack}
-        title={'Labels.homeFeed.Join'}
+        title={isUserJoined ? 'Labels.homeFeed.Joined' : 'Labels.homeFeed.Join'}
         role={ButtonRole.primary}
+        disabled={isUserJoined}
+        loading={loading}
         onPress={onJoinGame}
       />
     </View>

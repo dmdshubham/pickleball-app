@@ -8,6 +8,7 @@ export interface ItemProps {
   time: string;
   address: string;
   players: string;
+  joining_code: string;
 }
 export interface GameCardProps {
   item: ItemProps;
