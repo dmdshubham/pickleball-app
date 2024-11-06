@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Alignment, Color } from '../constants/common';
+import { Spacing, Alignment, Color, InputMode } from '../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -48,6 +48,6 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
   },
   displayNone: {
-    display: 'none',
+    display: InputMode.none,
   },
 });
