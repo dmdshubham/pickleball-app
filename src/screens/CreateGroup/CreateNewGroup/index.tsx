@@ -22,7 +22,7 @@ import ImagePickerModal from '@components/ImagePicker';
 import { CreateNewGroupProps, SelectedValueProps } from '../types';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { useDispatch } from 'react-redux';
-import { fetchGameDirectoyInfo } from '@redux/reducers/createGroupSlice';
+import { fetchGameDictionaryInfo } from '@redux/reducers/createGroupSlice';
 import { AppDispatch } from '@redux/store';
 import { useFocusEffect } from '@react-navigation/native';
 
@@ -56,7 +56,7 @@ const CreateNewGroup = ({
   );
 
   useEffect(() => {
-    dispatch(fetchGameDirectoyInfo());
+    dispatch(fetchGameDictionaryInfo());
   }, []);
 
   const checkNextButton = () => {

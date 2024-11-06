@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { postCourtDetails } from '@apis/Services/courtsApiService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { useState } from 'react';
@@ -15,6 +17,7 @@ const useAddCourtDetails = () => {
       return response;
     } catch (err) {
       setError(API_ERROR_RESPONSE.POST_COURT_DETAILS_ERROR);
+      sentryCaptureException(err, sentryEvents.CREATE_LOCATION);
     } finally {
       setLoading(false);
     }

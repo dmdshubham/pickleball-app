@@ -2,13 +2,20 @@ import { getRecentCourtsList } from '@apis/Services/courtsApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { validationDataLocations } from '../../models/recentCourtsModel';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const getRecentCourts = createAsyncThunk(
   `${SliceNames.recentCourts}/recentCourts`,
-  async () => {
-    let response = await getRecentCourtsList();
-    response = validationDataLocations(response);
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      let response = await getRecentCourtsList();
+      response = validationDataLocations(response);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_RECENT_COURT_LIST);
+      return rejectWithValue(error);
+    }
   },
 );
 

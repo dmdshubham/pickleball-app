@@ -33,16 +33,6 @@ export const ToggleButtons = Object.freeze({
   VIEW_LIST: 'View List',
 });
 
-export const Days = [
-  { day: 'Monday', availableTimes: [] },
-  { day: 'Tuesday', availableTimes: [] },
-  { day: 'Wednesday', availableTimes: [] },
-  { day: 'Thursday', availableTimes: [] },
-  { day: 'Friday', availableTimes: [] },
-  { day: 'Saturday', availableTimes: [] },
-  { day: 'Sunday', availableTimes: [] },
-];
-
 export enum TimeType {
   hours24 = 'hours24',
   hours12 = 'hours12',
@@ -189,3 +179,14 @@ export const Environments = Object.freeze({
   STAGE: 'stage',
   PROD: 'prod',
 });
+
+export enum UseLocationEnum {
+  locality = 'locality',
+  administrative_area_level = 'administrative_area_level_1',
+  postalCode = 'postal_code',
+}
+
+export enum PlatfromType {
+  ANDROID = 'Android',
+  IOS = 'iOS',
+}

@@ -3,7 +3,7 @@ import { GameSettingParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-// Async thunk for handling user login
+// Async thunk for handling game setting
 export const gameSetting = createAsyncThunk(
   `${SliceNames.gameSetting}`,
   async (params: GameSettingParams) => {

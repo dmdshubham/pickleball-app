@@ -4,7 +4,6 @@ import OnboardingFooter from '../../components/Footer/Onboarding';
 import { Buttons, Labels } from '../../constants/labels';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-import { Days } from '@enums/ENUM';
 import { Steps } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
@@ -22,6 +21,7 @@ import { useDeleteAvailableTime } from './hooks/useDeleteAvailableTime';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { alertBox } from '@utils/commonUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { Days } from '../../data/days';
 
 const ProfileAvailability = ({
   fromAddAvailability,

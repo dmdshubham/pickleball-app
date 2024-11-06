@@ -24,7 +24,6 @@ import { CalendarGameType } from '@enums/ENUM';
 
 const CalendarFeed = () => {
   const { CalenderEventGameInfo } = useCalendarGameInfo();
-
   const [viewType, setViewType] = useState<CalendarViewTypeProps>(
     CalendarGameType.MONTH,
   );
