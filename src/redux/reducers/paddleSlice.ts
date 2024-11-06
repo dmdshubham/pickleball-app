@@ -1,20 +1,35 @@
-import { getPaddlesApi, getUserRecentPaddle } from '@apis/Services/paddleApiService';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import {
+  getPaddlesApi,
+  getUserRecentPaddle,
+} from '@apis/Services/paddleApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const getUserPaddles = createAsyncThunk(
   `${SliceNames.getPaddle}/fetchUserPaddle`,
-  async () => {
-    const response = await getPaddlesApi();
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getPaddlesApi();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_USER_PADDLES);
+      return rejectWithValue(error);
+    }
   },
 );
 
 export const getNewsPaddle = createAsyncThunk(
   `${SliceNames.getPaddle}/fetchNewsPaddle`,
-  async () => {
-    const response = await getUserRecentPaddle();
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getUserRecentPaddle();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_RECENT_PADDLES);
+      return rejectWithValue(error);
+    }
   },
 );
 

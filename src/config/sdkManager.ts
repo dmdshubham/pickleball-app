@@ -1,5 +1,7 @@
-import { isAndroid } from '@constants/platform';
+import { sentryCaptureEvent } from '@analytics/sentryAnalytics';
+import { isAndroid, isiOS } from '@constants/platform';
 import { Environments } from '@enums/ENUM';
+import Superwall from '@superwall/react-native-superwall';
 import { Adjust, AdjustConfig } from 'react-native-adjust';
 import { AdjustOaid } from 'react-native-adjust-oaid';
 import Config from 'react-native-config';
@@ -18,8 +20,17 @@ export const initializeSDKs = () => {
   }
   Adjust.initSdk(adjustConfig);
 
-  //SDK initialisation for sentry
+  //Superwall
+  const apiKey = isiOS
+    ? Config.IOS_API_KEY_SUPERWALL
+    : Config.ANDROID_API_KEY_SUPERWALL;
+  if (apiKey) {
+    Superwall.configure(apiKey);
+  }
 
+  // sentry
+  sentryCaptureEvent();
+  
   // Gleap initialization
   Gleap.initialize(Config.GLEAP_TOKEN + '');
   Gleap.showFeedbackButton(false);

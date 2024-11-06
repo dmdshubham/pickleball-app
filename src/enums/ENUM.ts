@@ -190,6 +190,17 @@ export const Environments = Object.freeze({
   PROD: 'prod',
 });
 
+export enum UseLocationEnum {
+  locality = 'locality',
+  administrative_area_level = 'administrative_area_level_1',
+  postalCode = 'postal_code',
+}
+
+export enum PlatfromType {
+  ANDROID = 'Android',
+  IOS = 'iOS',
+}
+
 export enum KeyboardShowEnum {
   KEYBOARD_WILL_SHOW = 'keyboardWillShow',
   KEYBOARD_DID_SHOW = 'keyboardDidShow',

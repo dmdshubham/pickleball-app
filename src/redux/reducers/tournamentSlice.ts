@@ -2,14 +2,25 @@ import { getNearByTournamentApi } from '@apis/Services/homeApiService';
 import { SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { validateTournamentData } from '../../models/tournamentModel';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const getNearByTournament = createAsyncThunk(
   `${SliceNames.tournament}/getNearByTournament`,
-    async (params) => {
-      const {latitude, longitude, distance} = params
-    let response = await getNearByTournamentApi(latitude, longitude, distance);
-    response = validateTournamentData(response)
-    return response;
+  async (params, { rejectWithValue }) => {
+    try {
+      const { latitude, longitude, distance } = params;
+      let response = await getNearByTournamentApi(
+        latitude,
+        longitude,
+        distance,
+      );
+      response = validateTournamentData(response);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_NEARBY_TOURNAMENTS);
+      return rejectWithValue(error);
+    }
   },
 );
 

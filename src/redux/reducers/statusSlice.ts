@@ -1,21 +1,36 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { getUserStatusAPI, updateUserStatusAPI } from '@apis/Services/statusApiService';
+import {
+  getUserStatusAPI,
+  updateUserStatusAPI,
+} from '@apis/Services/statusApiService';
 import { SliceNames } from '@constants/common';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const getUserStatus = createAsyncThunk(
   `${SliceNames.userStatus}/getStatus`,
-  async () => {
-    const response = await getUserStatusAPI();
-    return response;
-  }
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getUserStatusAPI();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_USER_STATUS);
+      return rejectWithValue(error);
+    }
+  },
 );
 
 export const updateUserStatus = createAsyncThunk(
   `${SliceNames.userStatus}/updateStatus`,
-  async (params) => {
-    const response = await updateUserStatusAPI(params);
-    return response;
-  }
+  async (params, { rejectWithValue }) => {
+    try {
+      const response = await updateUserStatusAPI(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPDATE_USER_STATUS);
+      return rejectWithValue(error);
+    }
+  },
 );
 
 const statusSlice = createSlice({

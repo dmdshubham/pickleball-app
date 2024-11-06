@@ -35,6 +35,7 @@ import tournamentSlice from './tournamentSlice';
 import recentCourts from './recentCourtsSlice';
 import createNewGroupSlice from './createGroupSlice';
 import exploreGameSlice from './exploreGameSlice';
+import joinGameSlice from './joinGameSlice';
 import gameSettingSlice from '@screens/GameInfo/reducers/gameSettingSlice';
 
 const rootReducer = combineReducers({
@@ -74,6 +75,7 @@ const rootReducer = combineReducers({
   recentCourts: recentCourts,
   createNewGroup: createNewGroupSlice,
   nearByGame: exploreGameSlice,
+  joinGame: joinGameSlice,
   gameSettingSlice: gameSettingSlice,
 });
 
