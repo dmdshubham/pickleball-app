@@ -209,3 +209,35 @@ export interface GameDirectoryTypeProps {
     game_format: string;
   }[];
 }
+export interface UserDataTypeProps {
+  created_at: string;
+  display_age_consent: boolean;
+  dob: string;
+  email: string;
+  first_name: string;
+  gender: string;
+  handle: null;
+  last_name: string;
+  paddles: null;
+  phone: string;
+  profile_image: string;
+  profile_step: number;
+  ratings: {
+    default_rating: string;
+    doubles: number;
+    doubles_provisional: false;
+    doubles_verified: number;
+    dupr_id: string;
+    id: number;
+    refresh_token: string;
+    singles: number;
+    singles_provisional: false;
+    singles_verified: number;
+    user_token: string;
+    uuid: string;
+  };
+  student_email: string;
+  updated_at: string;
+  uuid: string;
+  zip: string;
+}

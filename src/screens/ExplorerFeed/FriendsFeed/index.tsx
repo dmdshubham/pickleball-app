@@ -34,6 +34,7 @@ import LocationDeniedView from '@components/LocationDeniedView';
 import { isiOS } from '@constants/platform';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { isGuestUser } from '@utils/authRoles';
+import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
@@ -97,7 +98,7 @@ const FriendsFeed = () => {
       return (
         <ProfileCircleHeader
           ProfileImages={ProfileImages}
-          title={t('Labels.exploreScreen.People')}
+          title={t('Labels.exploreScreen.friends')}
           subTitle={t('Labels.exploreScreen.WantToPlay')}
           onPressHeader={() => setIsVisibleFriendsPopup(true)}
         />
@@ -155,7 +156,7 @@ const FriendsFeed = () => {
   const handleGoToSetting = () => {
     try {
       if (isiOS) {
-        Linking.openURL('app-settings:');
+        Linking.openURL(OPEN_APP_SETTINGS);
       } else {
         openSettings();
       }

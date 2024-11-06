@@ -40,6 +40,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
     apiGameObj.joined_players,
     apiGameObj.max_players,
   );
+  gameObj.joining_code = apiGameObj.joining_code
   return gameObj;
 };
 

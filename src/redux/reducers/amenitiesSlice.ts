@@ -1,12 +1,19 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { getAmenitiesAPI } from '@apis/Services/courtsApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const getAmenities = createAsyncThunk(
   `${SliceNames.amenities}/getAmenities`,
-  async () => {
-    const response = await getAmenitiesAPI();
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getAmenitiesAPI();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_ALL_AMENITIES);
+      return rejectWithValue(error);
+    }
   },
 );
 

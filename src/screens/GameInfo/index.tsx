@@ -32,6 +32,7 @@ import GamePermissionPopup from './GamePermissionPopup';
 import SignUpModal from '@components/SignUpModal';
 import { isGuestUser } from '@utils/authRoles';
 import { useTranslation } from 'react-i18next';
+import { useJoinGame } from '@redux/hooks/useJoinGame';
 import { useGameSettings } from './hooks/useGameSettings';
 
 const GameInfo = ({ route }) => {
@@ -46,6 +47,7 @@ const GameInfo = ({ route }) => {
   const { gameDetails, gameId } = route?.params;
 
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const { joinGameWithCode } = useJoinGame()
   const { t } = useTranslation();
   const { gamePermission } = useGameSettings();
   const plusButtonClick = () => {
@@ -62,7 +64,8 @@ const GameInfo = ({ route }) => {
     if (isGuestLogin) {
       setShowSignupModal(true);
     } else {
-      // Join Game logic
+      joinGameWithCode(gameDetails.joining_code)
+      // TODO - confirmation popup UI with Undo button
       setIsJoined(true);
     }
   };

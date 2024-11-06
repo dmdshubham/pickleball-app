@@ -34,8 +34,10 @@ const AddProfilePic = (props: AddProfilePicProps) => {
   const { loading, updateProfilePic } = useProfilePic();
 
   const hitUpdateProfileImageApi = async path => {
-    const params = profilePicUtil(path);
-    await updateProfilePic(params);
+    try {
+      const params = profilePicUtil(path);
+      await updateProfilePic(params);
+    } catch (error) {}
   };
 
   return (

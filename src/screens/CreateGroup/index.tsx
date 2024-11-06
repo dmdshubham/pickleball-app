@@ -43,7 +43,7 @@ const CreateGroup = () => {
         }
       })
       .finally(() => setLoading(false));
-  }, [createGroupParams]);
+  }, [dispatch,createGroupParams]);
 
   const renderStepContent = () => {
     switch (currentStep) {
