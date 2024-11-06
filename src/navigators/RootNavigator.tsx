@@ -4,7 +4,6 @@ import { createStackNavigator } from '@react-navigation/stack';
 import AuthNavigator from './AuthNavigator';
 import AppNavigator from './AppNavigator';
 import { useConnection } from '@sendbird/uikit-react-native';
-import Config from 'react-native-config';
 import { navigationRef } from '../utils/navUtils';
 import { APP, AUTH, GUEST } from '@constants/screens';
 import { useSelector } from 'react-redux';
@@ -26,9 +25,8 @@ const RootNavigator = () => {
   // TODO: connect to sendbird User and fetch the data from API
   useEffect(() => {
     const connectSendbird = () => {
-      connect(`${Config.USER_ID}`, {
-        nickname: `${Config.NICK_NAME}`,
-        accessToken: `${Config.ACCESS_TOKEN}`,
+      connect(`${userData?.uuid}`, {
+        nickname: `${userData?.first_name} ${userData?.last_name}`,
       })
         .then(user => {
           setUser(user);
@@ -38,7 +36,8 @@ const RootNavigator = () => {
         });
     };
     connectSendbird();
-  }, []);
+  }, [userData?.uuid, userData?.first_name, userData?.last_name]);
+
   useEmailVarification();
   sentrySetUser(userData);
 
