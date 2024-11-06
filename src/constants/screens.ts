@@ -80,3 +80,4 @@ export const GROUP_INVITE_SUCCESS = 'GroupInviteSuccess';
 export const CREATE_GROUP = 'CreateGroup';
 export const CHAT_GROUP_GAMES = 'ChatGroupGames';
 export const CHAT_GROUP_COURTS = 'ChatGroupCourts';
+export const FRIEND_LIST = 'FriendList';

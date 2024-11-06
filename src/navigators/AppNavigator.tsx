@@ -30,6 +30,7 @@ import CreateGroup from '@screens/CreateGroup';
 import GroupInviteSuccess from '@screens/GroupInviteSuccess';
 import ChatGroupGames from '@screens/Chats/ChatGroupGames';
 import ChatGroupCourts from '@screens/Chats/ChatGroupCourts';
+import FriendList from '@screens/Chats/FriendList';
 
 const AppStack = createStackNavigator();
 
@@ -112,6 +113,7 @@ const AppNavigator = () => {
           name={screens.FILE_VIEWER_SCREEN}
           component={FileViewerScreen}
         />
+        <AppStack.Screen name={screens.FRIEND_LIST} component={FriendList} />
       </AppStack.Group>
       <AppStack.Screen name={screens.CREATE_GROUP} component={CreateGroup} />
       <AppStack.Screen
