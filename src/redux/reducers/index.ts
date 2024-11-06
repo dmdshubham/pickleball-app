@@ -35,6 +35,8 @@ import tournamentSlice from './tournamentSlice';
 import recentCourts from './recentCourtsSlice';
 import createNewGroupSlice from './createGroupSlice';
 import exploreGameSlice from './exploreGameSlice';
+import joinGameSlice from './joinGameSlice';
+import gameSettingSlice from '@screens/GameInfo/reducers/gameSettingSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -65,14 +67,16 @@ const rootReducer = combineReducers({
   calenderGameEvents: calendarGameSlice,
   amenities: amenities,
   netlines: netlines,
-  bottomTabActions : bottomTabActionSlice,
+  bottomTabActions: bottomTabActionSlice,
   courtImage: courtImage,
   userStatus: userStatus,
   getPaddles: getPaddles,
   tournaments: tournamentSlice,
   recentCourts: recentCourts,
   createNewGroup: createNewGroupSlice,
-  nearByGame: exploreGameSlice
+  nearByGame: exploreGameSlice,
+  joinGame: joinGameSlice,
+  gameSettingSlice: gameSettingSlice,
 });
 
 export default rootReducer;

@@ -22,11 +22,13 @@ const PlayingFriendListPopup = ({
         <View style={styles.modalView}>
           <ProfileCircleHeader
             ProfileImages={ProfileImages}
-            title={headerTitle ? headerTitle : t('Labels.exploreScreen.People')}
+            title={
+              headerTitle ? headerTitle : t('Labels.exploreScreen.friends')
+            }
             subTitle={
               headerSubTitle
                 ? headerSubTitle
-                : t('Labels.exploreScreen.WantToPlay')
+                : t('Labels.exploreScreen.IsPlaying')
             }
             isPopupHeader={true}
             onClosePress={handleClose}

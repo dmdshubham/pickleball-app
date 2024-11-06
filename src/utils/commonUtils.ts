@@ -106,7 +106,7 @@ export const convertTo12HourFormat = (time: string) => {
 export const profilePicUtil = path => {
   const uploadImgParams = new FormData();
   uploadImgParams.append(ApiKeys.FILE, {
-    uri: isiOS ? path.replace(filePath.FILE, '') : path,
+    uri: isiOS ? path?.replace(filePath.FILE, '') : path,
     type: formats.IMAGE_JPEG,
     name: 'image.jpg',
   });
@@ -373,14 +373,6 @@ export const isValidUrl = (url: string) => {
 // Add decimal to number, fixed 1 digit after decimal
 export const insertDecimal = (num: number) => {
   return num?.toFixed(1);
-};
-
-export const initializeSentry = () => {
-  Sentry.init({
-    dsn: Config.SENTRY_DSN,
-    enableAutoSessionTracking: true,
-    debug: true,
-  });
 };
 
 // Function to format date to hh:mm AM/PM

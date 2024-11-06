@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { homeFeedNewsApi } from '@apis/Services/homeApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
@@ -5,9 +7,14 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 // Async thunk for handling user login
 export const homeFeedNews = createAsyncThunk(
   `${SliceNames.homeFeedNews}/fetchNews`,
-  async () => {
-    const response = await homeFeedNewsApi();
-    return response;
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await homeFeedNewsApi();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_HOME_FEED_NEWS);
+      return rejectWithValue(error);
+    }
   },
 );
 

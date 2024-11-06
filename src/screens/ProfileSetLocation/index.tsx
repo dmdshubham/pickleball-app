@@ -22,6 +22,7 @@ import { Linking, View } from 'react-native';
 import { openSettings } from 'react-native-permissions';
 import { useDispatch } from 'react-redux';
 import { styles } from './styles';
+import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
@@ -55,7 +56,7 @@ const ProfileSetLocation = () => {
   const handleGoToSetting = () => {
     try {
       if (isiOS) {
-        Linking.openURL('app-settings:');
+        Linking.openURL(OPEN_APP_SETTINGS);
       } else {
         openSettings();
       }

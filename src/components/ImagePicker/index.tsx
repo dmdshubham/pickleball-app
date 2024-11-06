@@ -29,10 +29,11 @@ const ImagePickerModal = ({
   type,
 }: ImagePickerProps) => {
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
+
   const setImagePath = (image: ImageOrVideo) => {
     image?.path && setProfilePic(image.path);
     setModalVisible(false);
-    let pathToSend = isiOS ? image.sourceURL : image.path;
+    let pathToSend = image?.path || image?.sourceURL;
     hitUpdateProfileImageApi(pathToSend);
     setModalVisibleImgSaved(true);
   };

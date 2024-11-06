@@ -300,6 +300,7 @@ export const Labels = {
     Public: 'Public',
     View: 'View',
     Join: 'Join',
+    Joined: 'Joined',
     Open_play: 'Open play',
     Sign_Up_To_Access: 'Sign up to access all features',
     Sign_Up_To_Get_Access_To: 'Sign up to get access to:',

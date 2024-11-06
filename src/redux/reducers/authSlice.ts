@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { loginAPI } from '@apis/Services/authApiService';
 import { LoginEndpointParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
@@ -6,9 +8,14 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 // Async thunk for handling user login
 export const loginUser = createAsyncThunk(
   `${SliceNames.auth}/loginUser`,
-  async (params: LoginEndpointParams) => {
-    const response = await loginAPI(params);
-    return response; // Adjust according to your API response structure
+  async (params: LoginEndpointParams, { rejectWithValue }) => {
+    try {
+      const response = await loginAPI(params);
+      return response; // Adjust according to your API response structure
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.LOGIN_WITH_PASSWORD);
+      return rejectWithValue(error);
+    }
   },
 );
 

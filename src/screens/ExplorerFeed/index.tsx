@@ -12,12 +12,23 @@ import FriendsFeed from './FriendsFeed';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
+import { useFocusEffect } from '@react-navigation/native';
 
 const ExploreFeed = () => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Games');
   const [searchText, setSearchText] = useState('');
 
-  const { zipCode } = useLocation();
+  const { zipCode, updateLocation } = useLocation();
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const fetchLocation = async () => {
+        await updateLocation();
+      };
+      fetchLocation();
+    }, []),
+  );
+
   const { t } = useTranslation();
   const tabItemPress = (itemName: any) => {
     setTab(itemName);

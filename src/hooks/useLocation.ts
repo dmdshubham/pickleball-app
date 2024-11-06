@@ -1,8 +1,11 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import { getData } from '@apis/Config/commonRequests';
-import { getCurrentPosition } from '@utils/commonUtils';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Config from 'react-native-config';
+import Geolocation from '@react-native-community/geolocation';
+import { UseLocationEnum } from '@enums/ENUM';
 
 export const useLocation = () => {
   const [location, setLocation] = useState(null);
@@ -12,39 +15,92 @@ export const useLocation = () => {
   const [county, setCounty] = useState('');
   const [zipCode, setZipCode] = useState('');
 
-  useEffect(() => {
-    const fetchLocation = async () => {
-      try {
-        const position = await getCurrentPosition();
-        setLocation(position);
+  const updateLocationData = useCallback(async (position: any) => {
+    try {
+      setLocation(position);
+      setLat(position?.latitude);
+      setLong(position?.longitude);
 
-        setLat(position?.latitude);
-        setLong(position?.longitude);
-
-        const getAddr = `${API_ENDPOINTS.GOOGLE_API}=${position.latitude},${position.longitude}&key=${Config.GOOOGLE_KEY}`;
-
-        const response = await getData(getAddr);
-        const data = await response;
-        if (data.results.length > 0) {
-          const addressComponents = data.results[0].address_components;
-          const city = addressComponents.find(component =>
-            component.types.includes('locality'),
-          )?.long_name;
-          const state = addressComponents.find(component =>
-            component.types.includes('administrative_area_level_1'),
-          )?.long_name;
-          const postalCode = addressComponents.find(component => component.types.includes('postal_code'));
-          const zipCode = postalCode ? postalCode.long_name : null;
-          setCity(city || '');
-          setCounty(state || '');
-          setZipCode(zipCode);
-        }
-      } catch (error) {
-        console.error('Error fetching location:', error);
+      const getAddr = `${API_ENDPOINTS.GOOGLE_API}=${position.latitude},${position.longitude}&key=${Config.GOOOGLE_KEY}`;
+      const response = await getData(getAddr);
+      const data = await response;
+      if (data?.results?.length > 0) {
+        const addressComponents = data?.results[0]?.address_components;
+        const city = addressComponents.find(component =>
+          component.types.includes(UseLocationEnum.locality),
+        )?.long_name;
+        const state = addressComponents.find(component =>
+          component.types.includes(UseLocationEnum.administrative_area_level),
+        )?.long_name;
+        const postalCode = addressComponents.find(component =>
+          component.types.includes(UseLocationEnum.postalCode),
+        );
+        const zipCode = postalCode ? postalCode.long_name : null;
+        setCity(city || '');
+        setCounty(state || '');
+        setZipCode(zipCode);
       }
-    };
-    fetchLocation();
+    } catch (error) {}
   }, []);
 
-  return { location, lat, long, city, county, zipCode};
+  const startLocationWatch = useCallback(() => {
+    Geolocation.setRNConfiguration({
+      enableHighAccuracy: false,
+      skipPermissionRequests: false,
+      authorizationLevel: 'whenInUse',
+    });
+
+    const watchId = Geolocation.watchPosition(
+      position => {
+        const coords = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        };
+        updateLocationData(coords);
+      },
+      error => {},
+      {
+        enableHighAccuracy: false,
+        distanceFilter: 100, // Minimum distance between updates (in meters)
+        interval: 3000, // Minimum time between updates
+        fastestInterval: 1000,
+      },
+    );
+
+    return () => {
+      Geolocation.clearWatch(watchId);
+    };
+  }, [updateLocationData]);
+
+  const updateLocation = useCallback(() => {
+    Geolocation.getCurrentPosition(
+      position => {
+        const coords = {
+          latitude: position.coords.latitude,
+          longitude: position.coords.longitude,
+        };
+        updateLocationData(coords);
+      },
+      error => {},
+      { enableHighAccuracy: false, timeout: 5000, maximumAge: 1000 },
+    );
+  }, [updateLocationData]);
+
+  useEffect(() => {
+    updateLocation();
+    const cleanupWatch = startLocationWatch();
+    return () => {
+      cleanupWatch();
+    };
+  }, [updateLocation, startLocationWatch]);
+
+  return {
+    location,
+    lat,
+    long,
+    city,
+    county,
+    zipCode,
+    updateLocation,
+  };
 };

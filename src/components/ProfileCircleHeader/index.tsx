@@ -4,6 +4,7 @@ import { styles } from './styles';
 import { ProfileCircleHeaderProps } from './type';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { CloseYellow, RightArrow } from '@assets/images';
+import { FontSizes } from '@constants/common';
 
 const ProfileCircleHeader = ({
   ProfileImages,
@@ -22,9 +23,20 @@ const ProfileCircleHeader = ({
       onPress={onPressHeader}>
       <OverlappingProfileCircles images={ProfileImages} />
       <View style={styles.titleContainerStyle}>
-        <Text style={styles.titleStyle} >
+        <Text
+          style={[
+            styles.titleStyle,
+            isPopupHeader ? { fontSize: FontSizes.fontMedium5 } : null,
+          ]}>
           {`${ProfileImages.length} ${title} `}
-          <Text style={styles.subTitleStyle}>{subTitle} </Text>
+          <Text
+            style={[
+              styles.titleStyle,
+              styles.subTitleStyle,
+              isPopupHeader ? { fontSize: FontSizes.fontMedium5 } : null,
+            ]}>
+            {subTitle}
+          </Text>
         </Text>
       </View>
       {isPopupHeader ? (
