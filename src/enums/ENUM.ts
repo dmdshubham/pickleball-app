@@ -189,3 +189,8 @@ export const Environments = Object.freeze({
   STAGE: 'stage',
   PROD: 'prod',
 });
+
+export enum PlatfromType {
+  ANDROID = 'Android',
+  IOS = 'iOS',
+}

@@ -1,12 +1,19 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { signupAPI } from '@apis/Services/authApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const signupUser = createAsyncThunk(
   `${SliceNames.signup}/signupUser`,
-  async params => {
-    const response = await signupAPI(params);
-    return response;
+  async (params, { rejectWithValue }) => {
+    try {
+      const response = await signupAPI(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.REGISTER_USER_ACCOUNT);
+      return rejectWithValue(error);
+    }
   },
 );
 

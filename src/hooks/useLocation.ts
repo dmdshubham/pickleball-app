@@ -1,3 +1,5 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import { getData } from '@apis/Config/commonRequests';
 import { getCurrentPosition } from '@utils/commonUtils';
@@ -41,6 +43,7 @@ export const useLocation = () => {
         }
       } catch (error) {
         console.error('Error fetching location:', error);
+        sentryCaptureException(error, sentryEvents.GET_LOCATION_DETAILS);
       }
     };
     fetchLocation();

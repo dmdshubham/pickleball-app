@@ -2,13 +2,20 @@ import { UpdateProfileImageEndpointParams } from '@apis/Types';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { updateProfileImageApi } from '@apis/Services/profileApiService';
 import { SliceNames } from '@constants/common';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 // Async thunk for handling user login
 export const userProfilePic = createAsyncThunk(
   `${SliceNames.profileImage}/userProfilePic`,
-  async (params: UpdateProfileImageEndpointParams) => {
-    const response = await updateProfileImageApi(params);
-    return response; // Adjust according to your API response structure
+  async (params: UpdateProfileImageEndpointParams, { rejectWithValue }) => {
+    try {
+      const response = await updateProfileImageApi(params);
+      return response; // Adjust according to your API response structure
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPLOAD_PROFILE_IMAGE);
+      return rejectWithValue(error);
+    }
   },
 );
 
