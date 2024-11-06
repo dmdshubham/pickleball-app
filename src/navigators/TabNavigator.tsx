@@ -38,6 +38,7 @@ import {
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
+import { KeyboardShowEnum } from '@enums/ENUM';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -53,13 +54,17 @@ const TabNavigator = () => {
 
   useEffect(() => {
     const keyboardWillShowListener = Keyboard.addListener(
-      isiOS ? 'keyboardWillShow' : 'keyboardDidShow',
+      isiOS
+        ? KeyboardShowEnum.KEYBOARD_WILL_SHOW
+        : KeyboardShowEnum.KEYBOARD_DID_SHOW,
       () => {
         setKeyboardVisible(true);
       },
     );
     const keyboardWillHideListener = Keyboard.addListener(
-      isiOS ? 'keyboardWillHide' : 'keyboardDidHide',
+      isiOS
+        ? KeyboardShowEnum.KEYBOARD_WILL_HIDE
+        : KeyboardShowEnum.KEYBOARD_DID_HIDE,
       () => {
         setKeyboardVisible(false);
       },

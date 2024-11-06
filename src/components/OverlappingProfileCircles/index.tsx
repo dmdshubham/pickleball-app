@@ -4,6 +4,7 @@ import { styles } from './styles';
 import { OverlappingProfileCirclesProps } from './type';
 import { Dimension } from '@constants/common';
 import { ProfileImages } from '../../data/DummyDataList';
+import { DefaultUserImg } from '@assets/images';
 
 const OverlappingProfileCircles = ({ 
   images=ProfileImages, 
@@ -16,7 +17,7 @@ const OverlappingProfileCircles = ({
   }
   return (
     <View style={[styles.container, {width: calculateViewWidth() }]}>
-      {displayImages.map((image, index) => (
+      {displayImages?.map((image, index) => (
         <View
           key={index}
           style={[
@@ -38,6 +39,11 @@ const OverlappingProfileCircles = ({
           />
         </View>
       ))}
+      {displayImages.length === 0 ?
+        <View style={[styles.imageWrapper, styles.defaultImage]}>
+          <DefaultUserImg  />
+        </View> : null
+      }
     </View>
   );
 };

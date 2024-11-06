@@ -25,7 +25,11 @@ const CenterActionButtons = ({
   const findGame = () => {};
   const createGroup = () => {
     hideCenterActionButtons();
-    push(screens.CREATE_GROUP);
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      push(screens.CREATE_GROUP);
+    }
   };
   const isGuestLogin = isGuestUser();
 

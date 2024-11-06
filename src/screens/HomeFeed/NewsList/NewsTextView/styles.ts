@@ -9,10 +9,10 @@ import {
 
 export const styles = StyleSheet.create({
   container: {
-    width: windowWidth * 0.9,
     alignSelf: Alignment.center,
     borderRadius: BorderRadius.medium4,
     overflow:'hidden',
+    marginBottom: Spacing.large2,
   },
   descriptionView: {
     backgroundColor: Color.greyDark,
