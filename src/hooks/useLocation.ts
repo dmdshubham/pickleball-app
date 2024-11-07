@@ -14,9 +14,11 @@ export const useLocation = () => {
   const [city, setCity] = useState('');
   const [county, setCounty] = useState('');
   const [zipCode, setZipCode] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const updateLocationData = useCallback(async (position: any) => {
     try {
+      setLoading(true);
       setLocation(position);
       setLat(position?.latitude);
       setLong(position?.longitude);
@@ -40,7 +42,10 @@ export const useLocation = () => {
         setCounty(state || '');
         setZipCode(zipCode);
       }
-    } catch (error) {}
+      setLoading(false);
+    } catch (error) {
+      setLoading(false);
+    }
   }, []);
 
   const startLocationWatch = useCallback(() => {
@@ -60,7 +65,7 @@ export const useLocation = () => {
       },
       error => {},
       {
-        enableHighAccuracy: false,
+        enableHighAccuracy: true,
         distanceFilter: 100, // Minimum distance between updates (in meters)
         interval: 3000, // Minimum time between updates
         fastestInterval: 1000,
@@ -82,7 +87,7 @@ export const useLocation = () => {
         updateLocationData(coords);
       },
       error => {},
-      { enableHighAccuracy: false, timeout: 5000, maximumAge: 1000 },
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 1000 },
     );
   }, [updateLocationData]);
 
@@ -102,5 +107,6 @@ export const useLocation = () => {
     county,
     zipCode,
     updateLocation,
+    loading,
   };
 };
