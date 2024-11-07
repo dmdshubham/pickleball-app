@@ -50,7 +50,12 @@
     "SUBMIT": "ส่ง",
     "EMAIL_SIGNIN_LINK": "ส่งลิงก์เข้าสู่ระบบทางอีเมล",
     "RESET_PASSWORD": "รีเซ็ตรหัสผ่าน",
-    "OPEN_EMAIL_APP": "เปิดแอปอีเมล"
+    "OPEN_EMAIL_APP": "เปิดแอปอีเมล",
+    "CREATE_DUP_ACCOUNT": "สร้างบัญชี DUPR",
+    "DONT_HAVE_DUPR": "ฉันไม่มี DUPR",
+    "DELETE": "ลบ",
+    "CONFIRM": "ยืนยัน",
+    "UNDO": "เลิกทำ"
   },
   "Placeholders": {
     "ENTER_EMAIL": "กรอกอีเมล",

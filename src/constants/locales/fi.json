@@ -50,7 +50,12 @@
     "SUBMIT": "Lähetä",
     "EMAIL_SIGNIN_LINK": "Lähetä yhteyslinkki sähköpostitse",
     "RESET_PASSWORD": "Palauta salasana",
-    "OPEN_EMAIL_APP": "Avaa viestisovellus"
+    "OPEN_EMAIL_APP": "Avaa viestisovellus",
+    "CREATE_DUP_ACCOUNT": "Luo DUPR-tili",
+    "DONT_HAVE_DUPR": "Minulla ei ole DUPR:ää",
+    "DELETE": "Poista",
+    "CONFIRM": "Vahvista",
+    "UNDO": "Peruuta"
   },
   "Placeholders": {
     "ENTER_EMAIL": "Anna sähköpostiosoite",

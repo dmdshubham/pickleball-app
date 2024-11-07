@@ -12,6 +12,7 @@ import {
   BorderWidth,
   ResizeMode,
   Height,
+  Thickness,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -135,6 +136,33 @@ export const styles = StyleSheet.create({
   },
   bottonView: {
     height: Height.height400
+  },
+  joinGameModal: {
+    width: Percentages.percent95,
+    backgroundColor: Color.black,
+    borderRadius: BorderRadius.medium4,
+    shadowColor: Color.black,
+    shadowOffset: {
+      width: Dimension.xxxxSmall1,
+      height: Spacing.small1,
+    },
+    shadowOpacity: 0.6,
+    shadowRadius: BorderRadius.small2,
+    elevation: Thickness.large1,
+    paddingBottom: Dimension.medium1,
+  },
+  centeredView: {
+    flex: Spacing.xSmall1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    backgroundColor: 'rgba(0, 0, 0, 0.80)',
+  },
+  textView: {
+    padding: Spacing.large3,
+    marginBottom: Spacing.medium4,
+  },
+  spaceIcon: {
+    marginLeft: Spacing.medium2
   }
   
 });

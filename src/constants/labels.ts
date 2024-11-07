@@ -52,7 +52,8 @@ export const Buttons = {
   CREATE_DUP_ACCOUNT: 'Create DUPR account',
   DONT_HAVE_DUPR: 'I don’t have DUPR',
   DELETE: 'Delete',
-  CONFIRM: 'Confirm'
+  CONFIRM: 'Confirm',
+  UNDO: 'Undo',
 };
 
 export const Placeholders = {
@@ -278,6 +279,7 @@ export const Labels = {
     selectCourt: 'Select your court',
     selectCourtSubHeading: 'Select the court you want to play at.',
     gameCreated: 'Your game was created!',
+    gameJoined: 'You’ve joined\nthe Game!',
     remove: 'Remove',
     editGame: 'Edit game',
     description: 'Description',

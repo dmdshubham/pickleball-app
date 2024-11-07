@@ -5,3 +5,8 @@ export interface GamePermissionPopupProps {
   setCanInviteOther: () => void;
   setCanMsgToAdmin: () => void;
 }
+
+export interface JoinGameSuccessProps {
+  undoJoin: () => void;
+  onContinue: () => void;
+}

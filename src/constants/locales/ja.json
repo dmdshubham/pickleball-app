@@ -50,7 +50,12 @@
     "SUBMIT": "提出",
     "EMAIL_SIGNIN_LINK": "メールでログインリンクを送信",
     "RESET_PASSWORD": "パスワードをリセット",
-    "OPEN_EMAIL_APP": "メールアプリを開く"
+    "OPEN_EMAIL_APP": "メールアプリを開く",
+    "CREATE_DUP_ACCOUNT": "DUPRアカウントを作成",
+    "DONT_HAVE_DUPR": "DUPRを持っていない",
+    "DELETE": "削除",
+    "CONFIRM": "確認",
+    "UNDO": "元に戻す"
   },
   "Placeholders": {
     "ENTER_EMAIL": "メールを入力",

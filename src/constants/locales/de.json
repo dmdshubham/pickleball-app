@@ -50,7 +50,12 @@
     "SUBMIT": "Einreichen",
     "EMAIL_SIGNIN_LINK": "Login-Link per E-Mail senden",
     "RESET_PASSWORD": "Passwort zurücksetzen",
-    "OPEN_EMAIL_APP": "E-Mail-App öffnen"
+    "OPEN_EMAIL_APP": "E-Mail-App öffnen",
+    "CREATE_DUP_ACCOUNT": "DUPR-Konto erstellen",
+    "DONT_HAVE_DUPR": "Ich habe kein DUPR",
+    "DELETE": "Löschen",
+    "CONFIRM": "Bestätigen",
+    "UNDO": "Rückgängig"
   },
   "Placeholders": {
     "ENTER_EMAIL": "E-Mail eingeben",

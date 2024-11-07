@@ -50,7 +50,12 @@
     "SUBMIT": "Pateikti",
     "EMAIL_SIGNIN_LINK": "Siųsti prisijungimo nuorodą el. paštu",
     "RESET_PASSWORD": "Atstatyti slaptažodį",
-    "OPEN_EMAIL_APP": "Atidaryti el. pašto programą"
+    "OPEN_EMAIL_APP": "Atidaryti el. pašto programą",
+    "CREATE_DUP_ACCOUNT": "Sukurti DUPR paskyrą",
+    "DONT_HAVE_DUPR": "Neturiu DUPR",
+    "DELETE": "Ištrinti",
+    "CONFIRM": "Patvirtinti",
+    "UNDO": "Anuliuoti"
   },
   "Placeholders": {
     "ENTER_EMAIL": "Įveskite el. paštą",

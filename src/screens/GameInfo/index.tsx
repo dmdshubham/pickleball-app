@@ -34,12 +34,14 @@ import { isGuestUser } from '@utils/authRoles';
 import { useTranslation } from 'react-i18next';
 import { useJoinGame } from '@redux/hooks/useJoinGame';
 import { useGameSettings } from './hooks/useGameSettings';
+import JoinGameSuccessPopup from './JoinGameSuccessPopup';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
   const [goingMemberList, setGoingMemberList] = useState(GameMemberList);
   const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList);
   const [showGamePermissions, setShowGamePermissions] = useState(false);
+  const [showJoinSuccess, setShowJoinSuccess] = useState(false);
 
   const [canInviteOther, setCanInviteOther] = useState(false);
   const [canMsgToAdmin, setCanMsgToAdmin] = useState(false);
@@ -47,7 +49,7 @@ const GameInfo = ({ route }) => {
   const { gameDetails, gameId } = route?.params;
 
   const [showSignupModal, setShowSignupModal] = useState(false);
-  const { joinGameWithCode } = useJoinGame()
+  const { joinGameWithCode } = useJoinGame();
   const { t } = useTranslation();
   const { gamePermission } = useGameSettings();
   const plusButtonClick = () => {
@@ -65,13 +67,13 @@ const GameInfo = ({ route }) => {
       setShowSignupModal(true);
     } else {
       joinGameWithCode(gameDetails.joining_code)
-      // TODO - confirmation popup UI with Undo button
       setIsJoined(true);
+      setShowJoinSuccess(true)
     }
   };
 
   const removePlayer = () => {
-    // Remove player logic
+    // TODO: Remove player logic
   };
 
   const inviteFriends = () => {
@@ -166,6 +168,15 @@ const GameInfo = ({ route }) => {
     }
   };
 
+  const continueJoinGame = () => {
+    setShowJoinSuccess(false)
+  };
+
+  const undoJoinGame = () => {
+    // TODO: undo join game API required
+    setShowJoinSuccess(false)
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <GameCardHeader item={gameDetails} isGameInfoHeader={true} />
@@ -248,6 +259,12 @@ const GameInfo = ({ route }) => {
       )}
       {showSignupModal ? (
         <SignUpModal handleClose={() => setShowSignupModal(false)} />
+      ) : null}
+      {showJoinSuccess ? (
+        <JoinGameSuccessPopup
+          onContinue={continueJoinGame}
+          undoJoin={undoJoinGame}
+        />
       ) : null}
     </SafeAreaView>
   );
