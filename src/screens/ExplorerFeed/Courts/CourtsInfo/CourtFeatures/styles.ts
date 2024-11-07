@@ -1,4 +1,4 @@
-import { Alignment, FlexDirection, Fonts, FontSizes, Spacing } from '@constants/common';
+import { Alignment, FlexDirection, Fonts, FontSizes, Height, Spacing, Width } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -7,8 +7,9 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     marginVertical: Spacing.small3,
   },
-  amenitiesListIconContainer: {
-    justifyContent: Alignment.center,
+  surfaceListIcon: {
+    height:Height.height20,
+    width:Width.width20
   },
   itemText: {
     marginLeft: Spacing.medium1,
