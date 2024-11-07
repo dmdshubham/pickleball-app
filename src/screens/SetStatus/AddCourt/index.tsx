@@ -58,7 +58,7 @@ const AddCourt = ({
       preSelectedCourts.map(court => ({
         court_id: court?.court_id,
         court_name: court?.court_name,
-        location_id: court.location_id,
+        location_id: court?.location_id,
       })),
     );
   }, [listData, preferred_locations]);
