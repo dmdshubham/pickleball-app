@@ -5,7 +5,7 @@ import { CourtListTypeProps } from '@screens/CreateGroup/types';
 
 export const useFetchCourts = (radius: number) => {
   const [courtsData, setCourtsData] = useState<CourtListTypeProps[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const { lat, long, county } = useLocation();
