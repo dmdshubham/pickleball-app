@@ -174,6 +174,7 @@ const GameInfo = ({ route }) => {
 
   const undoJoinGame = () => {
     // TODO: undo join game API required
+    setIsJoined(false);
     setShowJoinSuccess(false)
   };
 
