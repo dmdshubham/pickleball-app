@@ -103,7 +103,7 @@ const Courts = ({ searchText }: CourtsProps) => {
   const handleToggleFavourite = id => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
-    }else{
+    } else {
       setFavCourtIds(prevFavCourtIds => {
         if (prevFavCourtIds.includes(id)) {
           return prevFavCourtIds.filter(item => item !== id);
@@ -119,7 +119,7 @@ const Courts = ({ searchText }: CourtsProps) => {
   }, []);
 
   useEffect(() => {
-    if(isFocused === false) {
+    if (isFocused === false) {
       !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
     }
   }, [isFocused]);
@@ -163,9 +163,23 @@ const Courts = ({ searchText }: CourtsProps) => {
           </View>
           <View style={styles.subContainer}>
             {!loading && filteredData.length === 0 ? (
-              <View style={styles.noCourtsView}>
-                <NoCourtData addCourtPress={addCourtPress} />
-              </View>
+              <ScrollView>
+                {isListView ? (
+                  <View style={styles.noCourtsView}>
+                    <NoCourtData addCourtPress={addCourtPress} />
+                  </View>
+                ) : (
+                  <View style={styles.mapView}>
+                    <CustomMap
+                      location={location}
+                      radius={MapRadius}
+                      courts={filteredData}
+                      showBottomSheet={true}
+                      favCourtIds={favCourtIds}
+                    />
+                  </View>
+                )}
+              </ScrollView>
             ) : (
               <ScrollView
                 refreshControl={
@@ -199,13 +213,11 @@ const Courts = ({ searchText }: CourtsProps) => {
               </ScrollView>
             )}
           </View>
-          {filteredData.length > 0 ? (
-            <ToggleButton
-              isListView={isListView}
-              toggleView={toggleView}
-              bottomPosition={Spacing.large2}
-            />
-          ) : null}
+          <ToggleButton
+            isListView={isListView}
+            toggleView={toggleView}
+            bottomPosition={Spacing.large2}
+          />
           {isVisibleGamesNear ? (
             <Filters
               filterData={filterCourtsData}
