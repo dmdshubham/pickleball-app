@@ -16,6 +16,8 @@ const API_ERROR_RESPONSE = {
   POST_CREATE_GAME_API_ERROR: 'Error posting game details',
 };
 
-const API_RESPONSE = {};
+const API_RESPONSE = {
+  INCORRECT_USERNAME_PASSWORD: 'incorrect username or password'
+};
 
 export { API_RESPONSE, API_ERROR_RESPONSE };
