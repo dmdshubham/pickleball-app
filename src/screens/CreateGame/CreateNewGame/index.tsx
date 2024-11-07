@@ -93,8 +93,7 @@ const CreateNewGame = ({ route }) => {
       playerType &&
       gameFormats &&
       skillLevel?.min &&
-      skillLevel?.max &&
-      description
+      skillLevel?.max
     );
   };
 
@@ -318,6 +317,7 @@ const CreateNewGame = ({ route }) => {
                 backTitle={'Buttons.CANCEL'}
                 nextTitle={isEdit ? 'Buttons.UPDATE' : 'Buttons.NEXT'}
                 role={checkNextButton()}
+                isNextDisable={!hasAllRequiredFields()}
                 onBackPress={() => goBack()}
                 onNextPress={() => (isEdit ? goBack() : onNextPress())}
               />
