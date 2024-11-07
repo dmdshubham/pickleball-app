@@ -322,6 +322,7 @@ export enum Height {
   height1 = 1,
   height5 = 5,
   height16 = 16,
+  height20 = 20,
   height30 = 30,
   height40 = 40,
   height50 = 50,
@@ -335,6 +336,18 @@ export enum Height {
   height300 = 300,
   height400 = 400,
 }
+
+export enum Width {
+  width1 = 1,
+  width5 = 5,
+  width16 = 16,
+  width20 = 20,
+  width30= 30,
+  width40 = 40,
+  width50 = 50,
+  
+}
+
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
