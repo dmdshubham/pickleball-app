@@ -9,16 +9,24 @@ import { CourtAndTimeListType } from '@enums/ENUM';
 import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 
-const SelectCourtsView = ({ onSelectCourts, onSaveCourts, addedCourts }: SetStatusCallbackProps) => {
+const SelectCourtsView = ({
+  onSelectCourts,
+  onSaveCourts,
+  addedCourts,
+}: SetStatusCallbackProps) => {
   const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
   const [showAddCourts, setShowAddCourts] = useState(false);
   const [isToggle, setIsToggle] = useState(true);
   const [selectedCourts, setSelectedCourts] = useState([]);
 
-  const { locations = [] } = useSelector(state => state?.reducer?.getFavCourtLocation?.data);
+  const { locations = [] } = useSelector(
+    state => state?.reducer?.getFavCourtLocation?.data,
+  );
   const { courts = [] } = useSelector(state => state?.reducer?.courts);
-  const { recentCourts = [] } = useSelector(state => state?.reducer?.recentCourts);
-  const { courtsData } = useFetchCombinedCourts();
+  const { recentCourts = [] } = useSelector(
+    state => state?.reducer?.recentCourts,
+  );
+  const { courtsData, loading } = useFetchCombinedCourts();
 
   const handleToggleButton = () => {
     setIsToggle(!isToggle);
@@ -29,7 +37,7 @@ const SelectCourtsView = ({ onSelectCourts, onSaveCourts, addedCourts }: SetStat
     setShowAddCourts(true);
   };
 
-  const handleSelectCourts = (selectedCourts) => {
+  const handleSelectCourts = selectedCourts => {
     setSelectedCourts(selectedCourts);
     onSaveCourts(selectedCourts);
     setShowAddCourts(false);
@@ -47,6 +55,7 @@ const SelectCourtsView = ({ onSelectCourts, onSaveCourts, addedCourts }: SetStat
         isToggle={isToggle}
         type={CourtAndTimeListType.COURTS}
         addedCourts={addedCourts}
+        loading={loading}
       />
       {showFavouriteCourts ? (
         <ModalForCourtAndTimeList

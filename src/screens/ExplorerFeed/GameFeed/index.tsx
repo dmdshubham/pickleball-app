@@ -3,7 +3,12 @@ import { FlatList, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
-import { FontSizes, Fonts, Spacing } from '../../../constants/common';
+import {
+  FontSizes,
+  Fonts,
+  SkillLevelRange,
+  Spacing,
+} from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { ProfileImages } from '../../../data/DummyDataList';
@@ -40,7 +45,9 @@ const GameFeed = () => {
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
   const radiusToSearchGame = 10; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const isGuestLogin = isGuestUser();
-
+  const [ratingRangeData, setRatingRangeData] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
   useEffect(() => {
     if (location) {
       getGameCourtList(
@@ -115,8 +122,8 @@ const GameFeed = () => {
     };
     const gameLists = {
       location: locationDetails,
-      games: item.games
-    }
+      games: item.games,
+    };
     return (
       <LocationCard
         item={changeApiLocationObj(locationDetails)}
@@ -194,7 +201,12 @@ const GameFeed = () => {
         <FriendListPopup handleClose={() => setIsVisibleFriendsPopup(false)} />
       ) : null}
       {isVisibleGamesFilter ? (
-        <Filters filterData={GameFilterData} handleClose={handleClose} />
+        <Filters
+          filterData={GameFilterData}
+          handleClose={handleClose}
+          SkillLevelRangeData={ratingRangeData}
+          setRatingRangeData={setRatingRangeData}
+        />
       ) : null}
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
