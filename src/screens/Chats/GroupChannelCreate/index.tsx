@@ -5,18 +5,28 @@ import {
   GroupChannelType,
   useSendbirdChat,
 } from '@sendbird/uikit-react-native';
-import { SendbirdGroupChannel, SendbirdUser } from '@sendbird/uikit-utils';
+import {
+  SendbirdGroupChannel,
+  SendbirdGroupChannelCreateParams,
+  SendbirdUser,
+} from '@sendbird/uikit-utils';
+import { useTranslation } from 'react-i18next';
 import Header from '@components/Header';
-import { Color, Fonts, FontSizes, Opacity, Spacing } from '@constants/common';
+import {
+  ChatEnum,
+  Color,
+  Fonts,
+  FontSizes,
+  Opacity,
+  Spacing,
+} from '@constants/common';
 import Text from '@components/Text';
-import { Labels } from '@constants/labels';
 import { CHAT_USER_DEFAULT_PIC, CheckCircle } from '@assets/images';
 import { GROUP_CHANNEL } from '@constants/screens';
 import { goBack, replace } from '@utils/navUtils';
 import { alertBox } from '@utils/commonUtils';
 import { ChatUserListProps } from '../types';
 import { channelCreateStyles } from './styles';
-import { Links } from '@constants/links';
 
 const GroupChannelCreateFragment =
   createGroupChannelCreateFragment<SendbirdUser>({
@@ -38,8 +48,8 @@ const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {
         <View style={channelCreateStyles.nameRowContainer}>
           <Text
             content={
-              user?.nickname === ''
-                ? Labels.chatFeed.NoNameWithBrackets
+              user?.nickname === '' || user?.nickname === ' '
+                ? 'Labels.chatFeed.NoNameWithBrackets'
                 : user?.nickname
             }
             fontFamily={Fonts.workSansMedium}
@@ -57,8 +67,10 @@ const ChatUserList = ({ user, onToggle, selectedUser }: ChatUserListProps) => {
   );
 };
 const GroupChannelCreate = ({ route: { params } }: any) => {
-  const { sdk } = useSendbirdChat();
-  const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
+  const { sdk, currentUser } = useSendbirdChat();
+  const { t } = useTranslation();
+  const [selectedUsersIds, setSelectedUsersIds] = useState<string[]>([]);
+  const [selectedUsers, setSelectedUsers] = useState<SendbirdUser[]>([]);
 
   const navigateToBack = useCallback(() => {
     goBack();
@@ -70,24 +82,49 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
   const channelTypeFromGroupChannelListScreen =
     params.channelType as GroupChannelType;
 
-  const handleUserSelect = useCallback((userId: string) => {
+  const handleUserSelect = useCallback((user: SendbirdUser) => {
+    setSelectedUsersIds(prevSelectedUsers =>
+      prevSelectedUsers.includes(user?.userId)
+        ? prevSelectedUsers.filter(id => id !== user?.userId)
+        : [...prevSelectedUsers, user?.userId],
+    );
     setSelectedUsers(prevSelectedUsers =>
-      prevSelectedUsers.includes(userId)
-        ? prevSelectedUsers.filter(id => id !== userId)
-        : [...prevSelectedUsers, userId],
+      prevSelectedUsers.some(
+        selectedUser => selectedUser?.userId === user?.userId,
+      )
+        ? prevSelectedUsers.filter(
+            selectedUser => selectedUser?.userId !== user?.userId,
+          )
+        : [...prevSelectedUsers, user],
     );
   }, []);
 
   const createGroupChannel = useCallback(async () => {
     try {
-      const channel = await sdk.groupChannel.createChannel({
-        invitedUserIds: selectedUsers,
-        isDistinct: false,
-      });
-      replaceToGroupChannelScreen(channel);
+      if (selectedUsers?.length === 1 && currentUser?.userId) {
+        const params: SendbirdGroupChannelCreateParams = {
+          invitedUserIds: [currentUser?.userId, ...selectedUsersIds],
+          name: selectedUsers[0]?.nickname,
+          coverUrl: selectedUsers[0]?.plainProfileUrl,
+          isDistinct: true,
+          isDiscoverable: false,
+          isPublic: false,
+          isStrict: true,
+          operatorUserIds:[...selectedUsersIds],
+          customType: ChatEnum.PrivateChat,
+        };
+        const channel = await sdk.groupChannel.createChannel(params);
+        replaceToGroupChannelScreen(channel);
+      } else {
+        const channel = await sdk.groupChannel.createChannel({
+          invitedUserIds: selectedUsersIds,
+          isDistinct: false,
+        });
+        replaceToGroupChannelScreen(channel);
+      }
     } catch (error) {
       alertBox({
-        title: Labels.chatFeed.ErrorCreatingGroup,
+        title: t('Labels.chatFeed.ErrorCreatingGroup'),
         message: error?.toString() ?? '',
       });
     }
@@ -103,18 +140,20 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
         title={'Labels.chatFeed.SelectMembers'}
         titleStyle={channelCreateStyles.headerTitle}
         rightTextStyle={channelCreateStyles.headerRightText}
-        rightText={Labels.chatFeed.Create + ' ' + `(${selectedUsersLength})`}
+        rightText={
+          `${t('Labels.chatFeed.Create')}` + ' ' + `(${selectedUsersLength})`
+        }
         activeOpacity={Opacity.opacity7}
         disabledHeaderRight={selectedUsersLength == Spacing.xxSmall}
         onPressRightText={createGroupChannel}
       />
       <GroupChannelCreateFragment
         renderUser={(user: any) => {
-          const isChecked = selectedUsers.includes(user.userId);
+          const isChecked = selectedUsersIds.includes(user.userId);
           return (
             <ChatUserList
               selectedUser={isChecked}
-              onToggle={() => handleUserSelect(user?.userId)}
+              onToggle={() => handleUserSelect(user)}
               user={user}
             />
           );

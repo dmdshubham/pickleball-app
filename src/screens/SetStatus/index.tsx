@@ -44,14 +44,14 @@ const SetStatus = () => {
 
   useEffect(() => {
     switch (status) {
-      case Labels.setStatus.Want_To_Play:
-        setTab(Labels.setStatus.Want_To_Play);
-        break;
-      case Labels.setStatus.playing:
-        setTab(Labels.setStatus.playing);
-        break;
-      default:
-        setTab(Labels.setStatus.Not_Playing);
+    case Labels.setStatus.Want_To_Play:
+      setTab(Labels.setStatus.Want_To_Play);
+      break;
+    case Labels.setStatus.playing:
+      setTab(Labels.setStatus.playing);
+      break;
+    default:
+      setTab(Labels.setStatus.Not_Playing);
     }
   }, [status]);
 
@@ -61,12 +61,12 @@ const SetStatus = () => {
 
   const isSaveDisable = () => {
     switch (tabName) {
-      case Labels.setStatus.Want_To_Play:
-        return !selectedCourts?.length || !selectedTimes?.length;
-      case Labels.setStatus.playing:
-        return !selectedPlayingCourt;
-      default:
-        return false;
+    case Labels.setStatus.Want_To_Play:
+      return !selectedCourts?.length || !selectedTimes?.length;
+    case Labels.setStatus.playing:
+      return !selectedPlayingCourt;
+    default:
+      return false;
     }
   };
 
@@ -82,32 +82,32 @@ const SetStatus = () => {
     };
 
     switch (tabName) {
-      case Labels.setStatus.Want_To_Play:
-        const preferredLocationsId = selectedCourts.map(court =>
-          Number(court?.location_id),
-        );
-        const preferredTimeId = selectedTimes.map(time => time?.id);
-        const statusPayload = {
-          status: Labels.setStatus.Want_To_Play,
-          preferred_time_id: preferredTimeId,
-          preferred_locations_id: preferredLocationsId,
-        };
-        commonActions(statusPayload, AVAILABILITY_SET);
-        break;
-      case Labels.setStatus.playing:
-        commonActions(
-          {
-            status: Labels.setStatus.playing,
-            playing_location_id: selectedPlayingCourt?.location_id,
-          },
-          HOME_FEED,
-        );
-        break;
-      case Labels.setStatus.Not_Playing:
-        commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
-        break;
-      default:
-        break;
+    case Labels.setStatus.Want_To_Play:
+      const preferredLocationsId = selectedCourts.map(court =>
+        Number(court?.location_id),
+      );
+      const preferredTimeId = selectedTimes.map(time => time?.id);
+      const statusPayload = {
+        status: Labels.setStatus.Want_To_Play,
+        preferred_time_id: preferredTimeId,
+        preferred_locations_id: preferredLocationsId,
+      };
+      commonActions(statusPayload, AVAILABILITY_SET);
+      break;
+    case Labels.setStatus.playing:
+      commonActions(
+        {
+          status: Labels.setStatus.playing,
+          playing_location_id: selectedPlayingCourt?.location_id,
+        },
+        HOME_FEED,
+      );
+      break;
+    case Labels.setStatus.Not_Playing:
+      commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
+      break;
+    default:
+      break;
     }
   };
 
@@ -131,27 +131,25 @@ const SetStatus = () => {
     setSaveDisabled(isSaveDisable());
   }, [selectedCourts, selectedTimes, selectedPlayingCourt, tabName]);
 
-  // TODO: need to save the states when courts selected from sectionlist
-  const handleOnSaveCourts = courts => {
-    //setSelectedCourts(courts);
-  };
+  const handleOnSaveCourts = courts => setSelectedCourts(courts);
 
   const renderContent = (tabName: string) => {
     switch (tabName) {
-      case Labels.setStatus.Not_Playing:
-        return <NotAvailableView adData={null} />;
-      case Labels.setStatus.Want_To_Play:
-        return (
-          <SetStatusAvailable
-            onSelectCourts={handleCourtSelection}
-            onTimeSelect={handleTimeSelection}
-            onSaveCourts={handleOnSaveCourts}
-          />
-        );
-      case Labels.setStatus.playing:
-        return <SetStatusPlaying onCourtSelect={handleOnCourtSelect} />;
-      default:
-        return null;
+    case Labels.setStatus.Not_Playing:
+      return <NotAvailableView adData={null} />;
+    case Labels.setStatus.Want_To_Play:
+      return (
+        <SetStatusAvailable
+          onSelectCourts={handleCourtSelection}
+          onTimeSelect={handleTimeSelection}
+          onSaveCourts={handleOnSaveCourts}
+          addedCourts={selectedCourts}
+        />
+      );
+    case Labels.setStatus.playing:
+      return <SetStatusPlaying onCourtSelect={handleOnCourtSelect} />;
+    default:
+      return null;
     }
   };
 

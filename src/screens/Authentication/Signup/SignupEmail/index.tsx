@@ -17,12 +17,6 @@ import {
 } from '../../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
 import { RootStackParamList } from '../../../../types/navigationTypes';
-import {
-  Buttons,
-  InputFieldError,
-  Labels,
-  Placeholders,
-} from '../../../../constants/labels';
 import { useValidEmail } from '@redux/hooks/useValidEmail';
 import { useSignupEmailNavigation } from '@redux/hooks/useSignupEmailNavigation';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';

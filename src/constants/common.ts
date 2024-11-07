@@ -579,7 +579,8 @@ export enum ChatEnum {
   operator = 'operator',
   ban = 'ban',
   off = 'off',
-  round = 'round'
+  round = 'round',
+  PrivateChat = 'Private Chat',
 }
 
 export enum LoaderSize {
