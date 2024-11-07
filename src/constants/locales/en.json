@@ -513,7 +513,9 @@
       "ChangeGroupName": "Change group name",
       "EnterName": "Enter Name",
       "ChangeGroupImage": "Change group image",
-      "EditGroup": "Edit Group"
+      "EditGroup": "Edit Group",
+      "friends": "Friends",
+      "scanQrCode":"Scan QR code"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",

@@ -88,6 +88,7 @@ import PaddleLocked from './paddleLocked';
 import DuprButton from './duprButton';
 import NoRatings from './noRatings';
 import GpsCurrentLocation from './gpsCurrentLocation';
+import { QrScanIcon } from './qrScan';
 
 export {
   ProfileEdit,
@@ -180,6 +181,7 @@ export {
   DuprButton,
   NoRatings,
   GpsCurrentLocation,
+  QrScanIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

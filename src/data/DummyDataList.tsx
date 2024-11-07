@@ -8,6 +8,7 @@ import {
   UserYellow,
   Tournaments_near,
   Search,
+  CHAT_USER_DEFAULT_PIC,
 } from '@assets/images';
 import { ChatEnum, GameType, SliceNames } from '@constants/common';
 import { Labels } from '@constants/labels';
@@ -660,3 +661,21 @@ export const GameDirectoryData = {
     },
   ],
 };
+export const FriendsListData = [
+  {
+    name: 'Leonal Messi',
+    profileUrl: CHAT_USER_DEFAULT_PIC,
+  },
+  {
+    name: 'Critiano Ronaldo',
+    profileUrl: CHAT_USER_DEFAULT_PIC,
+  },
+  {
+    name: 'Sachin Tendulkar',
+    profileUrl: CHAT_USER_DEFAULT_PIC,
+  },
+  {
+    name: 'Ms Dhoni',
+    profileUrl: CHAT_USER_DEFAULT_PIC,
+  },
+];
