@@ -50,7 +50,7 @@
     "@react-native-clipboard/clipboard": "^1.14.1",
     "@react-native-community/checkbox": "^0.5.17",
     "@react-native-community/cli-platform-android": "13.6.9",
-    "@react-native-community/geolocation": "^3.3.0",
+    "@react-native-community/geolocation": "^3.4.0",
     "@react-native-community/netinfo": "^11.3.2",
     "@react-native-firebase/app": "^20.3.0",
     "@react-native-firebase/messaging": "^20.3.0",

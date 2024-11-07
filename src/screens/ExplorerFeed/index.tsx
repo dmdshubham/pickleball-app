@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import TabHeader from '../../components/TabHeader';
 import { Labels } from '../../constants/labels';
@@ -13,12 +13,13 @@ import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const ExploreFeed = () => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Games');
   const [searchText, setSearchText] = useState('');
 
-  const { zipCode, updateLocation } = useLocation();
+  const { zipCode, updateLocation, loading } = useLocation();
 
   useFocusEffect(
     React.useCallback(() => {
@@ -53,13 +54,14 @@ const ExploreFeed = () => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <View style={styles.headerContainer}>
           {tabName !== Labels.exploreScreen.Friends ? (
             <SearchBar
               searchText={searchText}
               handleSearch={handleSearch}
-              placeHolder={`${t('Labels.exploreScreen.SearchNear')} ${zipCode}`}
+              placeHolder={`${t('Labels.exploreScreen.SearchNear')} ${zipCode ? zipCode : ''}`}
               autoFocus={false}
             />
           ) : (
