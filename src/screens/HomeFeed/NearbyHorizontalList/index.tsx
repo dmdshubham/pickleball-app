@@ -3,15 +3,32 @@ import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import { Location_marker } from '@assets/images';
 import Button from '@components/Button';
-import { Buttons } from '@constants/labels';
 import { Color, ButtonRole } from '@constants/common';
 import { NearbyDummyList } from '../../../data/DummyDataList';
 import Text from '@components/Text';
 import { Spacing, FontSizes, Fonts } from '@constants/common';
-import { ItemProps, ListItemProps } from './Types/types';
+import { ItemProps, ListItemProps, PpaTournamentProps } from './Types/types';
+import { isGuestUser } from '@utils/authRoles';
+import { navigate } from '@utils/navUtils';
+import { WEBVIEW } from '@constants/screens';
 
-const NearbyHorizontalList = () => {
+const NearbyHorizontalList = ({showSignupModal}: PpaTournamentProps) => {
   const [listData, setListData] = useState(NearbyDummyList);
+  const isGuestLogin = isGuestUser();
+
+  const registerTournament = (webUrl: string) => {
+    isGuestLogin
+      ? showSignupModal()
+      : openWebView(webUrl)
+  };
+
+  const openWebView = (webUrl: string) => {
+    // TODO: weburl needed from API.
+    // navigate(WEBVIEW, {
+    //   url: webUrl,
+    //   title: Labels.homeFeed.Tournaments_near_you,
+    // });
+  }
 
   const renderListItems = (item: ItemProps) => {
     return (
@@ -39,7 +56,7 @@ const NearbyHorizontalList = () => {
             />
           </View>
           <Button
-            onPress={() => {}}
+            onPress={() => {registerTournament(item.address)}}
             color={Color.chineseBlack}
             height={Spacing.medium1}
             title={'Buttons.REGISTER_NOW'}
