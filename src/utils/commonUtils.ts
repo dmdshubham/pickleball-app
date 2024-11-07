@@ -402,8 +402,8 @@ export function getFormattedTimes(data: {
 
 export const sortItems = (list, selectedCourts) => {
   return list.sort((a, b) => {
-    const isASelected = selectedCourts.some(court => court.court_id === a.court_id);
-    const isBSelected = selectedCourts.some(court => court.court_id === b.court_id);
+    const isASelected = selectedCourts.some(court => court?.court_id === a?.court_id);
+    const isBSelected = selectedCourts.some(court => court?.court_id === b?.court_id);
     return isBSelected - isASelected;
   });
 };
