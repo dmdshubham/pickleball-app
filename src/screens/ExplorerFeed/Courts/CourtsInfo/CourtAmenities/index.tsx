@@ -10,7 +10,7 @@ const CourtAmenities = ({ item }: AmenitiesListProps) => {
   return (
     <View style={styles.amenitiesData}>
       <CheckMarkLime strokColor={Color.arcticLime} />
-      <Text content={item} style={styles.amenitiesContent} />
+      <Text content={item?.Name} style={styles.amenitiesContent} />
     </View>
   );
 };

@@ -9,9 +9,13 @@ import { ArrowDown, ArrowUp, FavouriteUnselected } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
-import { useState } from 'react';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { courtItems, CourtInfo } from '../../../../data/DummyDataList';
+import { useEffect, useState, useCallback, useMemo } from 'react';
+import {
+  NavigationProp,
+  RouteProp,
+  useNavigation,
+  useRoute,
+} from '@react-navigation/native';
 import {
   calculateDistance,
   getCourtAvailabilityMessage,
@@ -26,47 +30,170 @@ import CourtContact from './CourtContact';
 import HorizontalRule from '@components/HorizontalRule';
 import CourtAmenities from './CourtAmenities';
 import { useTranslation } from 'react-i18next';
+import { getLocationByID } from '@apis/Services/courtsApiService';
+import CourtNetLines from './CourtNetLines';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { CourtDetails, CourtLocation, CourtsInfoRouteParams } from '../types';
 
 const CourtsInfo = () => {
-  const [location, setLocation] = useState({
-    latitude: CourtInfo.latitude,
-    longitude: CourtInfo.longitude,
-    latitudeDelta: LocationDeltas.LATITUDE_DELTA,
-    longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
-  });
   const { t } = useTranslation();
-  const [isAvailibilityVisible, setIsAvailibilityVisible] =
-    useState<boolean>(false);
+  const navigation = useNavigation<NavigationProp<any>>();
+  const route =
+    useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
+  const { courtId } = route.params;
+  const [isLoading, setIsLoading] = useState(true);
+  const [courtDetails, setCourtDetails] = useState<CourtDetails>();
+  const [courtLocation, setCourtLocation] = useState<CourtLocation>();
+  const [currentLocation, setLocation] = useState<{
+    latitude: number;
+    longitude: number;
+  }>({
+    latitude: 0,
+    longitude: 0,
+  });
+  const [isAvailibilityVisible, setIsAvailibilityVisible] = useState(false);
+  const [distance, setDistance] = useState<number | null>(0);
 
-  const navigation = useNavigation<NavigationProp>();
+  useFetchLocation({ setLocation });
 
-  const distance = calculateDistance(
-    location?.latitude,
-    location?.longitude,
-    CourtInfo?.latitude,
-    CourtInfo?.longitude,
+  useEffect(() => {
+    const fetchLocationDetails = async () => {
+      try {
+        const data = await getLocationByID(courtId);
+        const locationData = data?.location?.[0];
+        setCourtDetails(locationData);
+        setCourtLocation({
+          latitude: locationData?.latitude,
+          longitude: locationData?.longitude,
+          latitudeDelta: LocationDeltas.LATITUDE_DELTA,
+          longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
+        });
+        setDistance(
+          calculateDistance(
+            locationData?.latitude,
+            locationData?.longitude,
+            currentLocation.latitude,
+            currentLocation.longitude,
+          ),
+        );
+      } catch {
+        // Handle error
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    fetchLocationDetails();
+  }, [courtId, currentLocation]);
+
+  const handleAvailabilityToggle = useCallback(() => {
+    setIsAvailibilityVisible(prevState => !prevState);
+  }, []);
+
+  const courtAvailabilityMessage = useMemo(
+    () => courtDetails && getCourtAvailabilityMessage(courtDetails),
+    [courtDetails],
   );
+
+  const renderAvailabilitySection = () => (
+    <>
+      {courtDetails?.courts_availabilities?.length > 0 && (
+        <View
+          style={[
+            styles.showAvilibilitiesContainer,
+            styles.marginTop32,
+            styles.marginBottom8,
+          ]}>
+          <Text
+            content={courtAvailabilityMessage}
+            links={[
+              {
+                text: 'Labels.common.Open',
+                onPress: () => {},
+                style: {
+                  color: courtAvailabilityMessage
+                    ? Color.arcticLime
+                    : Color.white,
+                },
+              },
+            ]}
+            color={Color.white}
+            fontSize={FontSizes.fontMedium3}
+            fontFamily={Fonts.workSansMedium}
+          />
+          <TouchableOpacity
+            style={styles.marginLeft8}
+            onPress={handleAvailabilityToggle}>
+            {isAvailibilityVisible ? <ArrowUp /> : <ArrowDown />}
+          </TouchableOpacity>
+        </View>
+      )}
+      {isAvailibilityVisible &&
+        courtDetails?.courts_availabilities?.map((item, index) => (
+          <CourtAvailabilities key={index} item={item} />
+        ))}
+    </>
+  );
+
+  const renderCourtFeatures = () => (
+    <View style={styles.courtItemContainer}>
+      {courtDetails?.surface_features?.map((item, index) => (
+        <CourtFeatures key={index} item={item} />
+      ))}
+      {courtDetails?.net_lines?.map((item, index) => (
+        <CourtNetLines key={index} item={item} />
+      ))}
+    </View>
+  );
+
+  const renderAmenitiesSection = () => (
+    <>
+      {courtDetails?.amenities?.length > 0 && (
+        <Text
+          content={'Labels.exploreCourtScreen.Amenities'}
+          style={[styles.h3, styles.courtItemContainer]}
+        />
+      )}
+      {courtDetails?.amenities?.map((item, index) => (
+        <CourtAmenities key={index} item={item} />
+      ))}
+    </>
+  );
+
+  if (isLoading) {
+    return (
+      <SafeAreaView style={styles.mainContainer}>
+        <ActivityIndicatorComponent visible={isLoading} />
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.mainContainer}>
       <ScrollView style={styles.container}>
         <ImageBackground
-          source={require('../../../../assets/images/inviteSuccess.png')}
+          source={
+            courtDetails?.photos_videos?.[0]?.photo_link
+              ? { uri: courtDetails.photos_videos[0].photo_link }
+              : require('../../../../assets/images/inviteSuccess.png')
+          }
           style={styles.image}>
           <TouchableOpacity style={styles.favoriteIcon}>
             <FavouriteUnselected />
           </TouchableOpacity>
         </ImageBackground>
         <View style={styles.courtContainer}>
-          {CourtInfo?.courts_availabilities?.length > 0 ? (
+          {courtDetails?.courts_availabilities?.length > 0 && (
             <Text
-              content={`${getCourtAvailabilityMessage(CourtInfo)} • ${distance} ${t('Labels.gameScreen.kiloMeter')}`}
+              content={`${courtAvailabilityMessage} • ${distance} ${t(
+                'Labels.gameScreen.kiloMeter',
+              )}`}
               links={[
                 {
                   text: t('Labels.common.Open'),
                   onPress: () => {},
                   style: {
-                    color: getCourtAvailabilityMessage(CourtInfo)
+                    color: courtAvailabilityMessage
                       ? Color.arcticLime
                       : Color.white,
                   },
@@ -76,18 +203,16 @@ const CourtsInfo = () => {
               fontSize={FontSizes.fontMedium3}
               fontFamily={Fonts.workSansMedium}
             />
-          ) : null}
+          )}
           <View style={styles.titleContainer}>
-            <Text style={styles.title} content={CourtInfo.court_name} />
+            <Text style={styles.title} content={courtDetails?.court_name} />
           </View>
-          <View style={styles.courtInfo}>
-            <Text style={styles.courtsCount} content={CourtInfo.badges} />
-          </View>
-          <View style={styles.courtItemContainer}>
-            {courtItems.map((item, index) => (
-              <View key={index}>{<CourtFeatures item={item} />}</View>
-            ))}
-          </View>
+          {courtDetails?.badges && (
+            <View style={styles.courtInfo}>
+              <Text style={styles.courtsCount} content={courtDetails.badges} />
+            </View>
+          )}
+          {renderCourtFeatures()}
           <HorizontalRule />
           <Text
             content={'Labels.exploreCourtScreen.About_This_Court'}
@@ -97,80 +222,40 @@ const CourtsInfo = () => {
             content={'Labels.exploreCourtScreen.Business_Hrs'}
             style={styles.h3}
           />
-          <View
-            style={[
-              styles.showAvilibilitiesContainer,
-              styles.marginTop32,
-              styles.marginBottom8,
-            ]}>
-            <Text
-              content={`${getCourtAvailabilityMessage(CourtInfo)}`}
-              links={[
-                {
-                  text: 'Labels.common.Open',
-                  onPress: () => {},
-                  style: {
-                    color: getCourtAvailabilityMessage(CourtInfo)
-                      ? Color.arcticLime
-                      : Color.white,
-                  },
-                },
-              ]}
-              color={Color.white}
-              fontSize={FontSizes.fontMedium3}
-              fontFamily={Fonts.workSansMedium}
-            />
-            <TouchableOpacity
-              style={styles.marginLeft8}
-              onPress={() => setIsAvailibilityVisible(!isAvailibilityVisible)}>
-              {isAvailibilityVisible ? <ArrowUp /> : <ArrowDown />}
-            </TouchableOpacity>
-          </View>
-          {isAvailibilityVisible ? (
-            <>
-              {CourtInfo.courts_availabilities.map((item, index) => (
-                <CourtAvailabilities key={index} item={item} />
-              ))}
-            </>
-          ) : null}
-          <Text
-            content={'Labels.exploreCourtScreen.Amenities'}
-            style={[styles.h3, styles.courtItemContainer]}
-          />
-          {CourtInfo?.amenities?.map((item, index) => (
-            <CourtAmenities key={index} item={item} />
-          ))}
+          {renderAvailabilitySection()}
+          {renderAmenitiesSection()}
           <Text
             content={'Labels.exploreCourtScreen.Contact'}
             style={styles.h3}
           />
-          <CourtContact courtInfo={CourtInfo} />
+          <CourtContact courtInfo={courtDetails} />
           <HorizontalRule />
           <Text
             content={'Labels.exploreCourtScreen.Getting_There'}
             style={styles.aboutCourt}
           />
-
-          <View style={styles.map}>
-            <CustomMap
-              location={location}
-              isFullScreenMap={true}
-              radius={MapRadius}
-            />
-          </View>
-          <Text content={CourtInfo.full_address} style={styles.h3} />
+          {!!courtLocation?.latitude && (
+            <View style={styles.map}>
+              <CustomMap
+                location={courtLocation}
+                isFullScreenMap
+                radius={MapRadius}
+              />
+            </View>
+          )}
+          <Text content={courtDetails?.full_address} style={styles.h3} />
         </View>
       </ScrollView>
       <View style={styles.bottomSpace}>
         <OnboardingFooter
           backTitle={'Buttons.BACK'}
           nextTitle={'Buttons.DIRECTIONS'}
-          onBackPress={() => navigation.goBack()}
+          onBackPress={navigation.goBack}
           onNextPress={() =>
             openMap(
-              CourtInfo.latitude,
-              CourtInfo.longitude,
-              CourtInfo.full_address,
+              courtDetails?.latitude,
+              courtDetails?.longitude,
+              courtDetails?.full_address,
             )
           }
         />

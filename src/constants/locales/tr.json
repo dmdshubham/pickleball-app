@@ -50,7 +50,12 @@
     "SUBMIT": "Gönder",
     "EMAIL_SIGNIN_LINK": "E-posta ile Giriş Bağlantısı Gönder",
     "RESET_PASSWORD": "Şifreyi Sıfırla",
-    "OPEN_EMAIL_APP": "E-posta Uygulamasını Aç"
+    "OPEN_EMAIL_APP": "E-posta Uygulamasını Aç",
+    "CREATE_DUP_ACCOUNT": "DUPR hesabı oluştur",
+    "DONT_HAVE_DUPR": "DUPR yok",
+    "DELETE": "Sil",
+    "CONFIRM": "Onayla",
+    "UNDO": "Geri al"
   },
   "Placeholders": {
     "ENTER_EMAIL": "E-postayı Girin",

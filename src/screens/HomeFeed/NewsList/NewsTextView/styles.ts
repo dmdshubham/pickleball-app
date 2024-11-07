@@ -6,12 +6,13 @@ import {
   windowWidth,
   Color,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 
 export const styles = StyleSheet.create({
   container: {
     alignSelf: Alignment.center,
     borderRadius: BorderRadius.medium4,
-    overflow:'hidden',
+    overflow: Overflow.HIDDEN,
     marginBottom: Spacing.large2,
   },
   descriptionView: {

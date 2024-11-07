@@ -50,7 +50,12 @@
     "SUBMIT": "Indsend",
     "EMAIL_SIGNIN_LINK": "Send login-link via e-mail",
     "RESET_PASSWORD": "Nulstil kodeord",
-    "OPEN_EMAIL_APP": "Åbn e-mail app"
+    "OPEN_EMAIL_APP": "Åbn e-mail app",
+    "CREATE_DUP_ACCOUNT": "Opret DUPR-konto",
+    "DONT_HAVE_DUPR": "Jeg har ikke DUPR",
+    "DELETE": "Slet",
+    "CONFIRM": "Bekræft",
+    "UNDO": "Fortryd"
   },
   "Placeholders": {
     "ENTER_EMAIL": "Indtast e-mail",

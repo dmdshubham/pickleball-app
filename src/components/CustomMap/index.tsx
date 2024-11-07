@@ -11,12 +11,7 @@ import {
 } from '../../assets/images';
 import { MapType, Themes } from '@enums/ENUM';
 import { Court, CustomMapProps } from '../../types/common';
-import {
-  BorderWidth,
-  Color,
-  Fonts,
-  FontSizes,
-} from '@constants/common';
+import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
 import { styles } from './styles';
 import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
@@ -44,8 +39,8 @@ const CustomMap = ({
 }: CustomMapProps) => {
   const { t } = useTranslation();
   const [region, setRegion] = useState({
-    latitude: location?.latitude,
-    longitude: location?.longitude,
+    latitude: location?.latitude ?? 0,
+    longitude: location?.longitude ?? 0,
     latitudeDelta: milesToLatitudeDelta(radius),
     longitudeDelta: milesToLatitudeDelta(radius),
   });
@@ -73,8 +68,8 @@ const CustomMap = ({
   // resetting the map region to user's current location
   const resetToUserLocation = () => {
     setRegion({
-      latitude: userLocation.latitude,
-      longitude: userLocation.longitude,
+      latitude: userLocation?.latitude ?? 0,
+      longitude: userLocation?.longitude ?? 0,
       latitudeDelta: milesToLatitudeDelta(radius),
       longitudeDelta: milesToLatitudeDelta(radius),
     });
@@ -93,12 +88,23 @@ const CustomMap = ({
     setSheetVisible(true);
   };
 
+  useEffect(() => {
+    if (marker?.latitude && marker?.longitude) {
+      setRegion({
+        latitude: marker.latitude,
+        longitude: marker.longitude,
+        latitudeDelta: milesToLatitudeDelta(radius),
+        longitudeDelta: milesToLatitudeDelta(radius),
+      });
+    }
+  }, [marker]);
+
   const checkIfFav = (court): boolean => {
     return favCourtIds?.locations
       ? favCourtIds?.locations?.some(
-        (location: { location_id: number }) =>
-          location.location_id === court?.location_id,
-      )
+          (location: { location_id: number }) =>
+            location.location_id === court?.location_id,
+        )
       : favCourtIds?.includes(court?.location_id);
   };
 
@@ -118,8 +124,8 @@ const CustomMap = ({
         mapType={MapType.HYBRID}>
         <Marker
           coordinate={{
-            latitude: location?.latitude,
-            longitude: location?.longitude,
+            latitude: location?.latitude ?? 0,
+            longitude: location?.longitude ?? 0,
           }}>
           <UserCurrectLocation
             userProfilePicUri={userData?.profile_image}
@@ -164,8 +170,10 @@ const CustomMap = ({
             </Marker>
           ))}
       </MapView>
-      <TouchableOpacity style={styles.locationButton} onPress={resetToUserLocation}>
-        <GpsCurrentLocation/>
+      <TouchableOpacity
+        style={styles.locationButton}
+        onPress={resetToUserLocation}>
+        <GpsCurrentLocation />
       </TouchableOpacity>
       {isSheetVisible && showBottomSheet ? (
         <CustomBottomSheet

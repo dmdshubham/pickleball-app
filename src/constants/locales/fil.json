@@ -50,7 +50,12 @@
     "SUBMIT": "Ipasa",
     "EMAIL_SIGNIN_LINK": "Magpadala ng link ng pag-login sa e-mail",
     "RESET_PASSWORD": "I-reset ang password",
-    "OPEN_EMAIL_APP": "Buksan ang app ng e-mail"
+    "OPEN_EMAIL_APP": "Buksan ang app ng e-mail",
+    "CREATE_DUP_ACCOUNT": "Gumawa ng DUPR account",
+    "DONT_HAVE_DUPR": "Wala akong DUPR",
+    "DELETE": "Burahin",
+    "CONFIRM": "Kumpirmahin",
+    "UNDO": "I-undo"
   },
   "Placeholders": {
     "ENTER_EMAIL": "Ilagay ang e-mail",

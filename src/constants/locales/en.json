@@ -51,7 +51,10 @@
     "RESET_PASSWORD": "Reset Password",
     "OPEN_EMAIL_APP": "Open email app",
     "CREATE_DUP_ACCOUNT": "Create DUPR account",
-    "DONT_HAVE_DUPR": "I don’t have DUP'"
+    "DONT_HAVE_DUPR": "I don’t have DUP'",
+    "DELETE": "Delete",
+    "CONFIRM": "Confirm",
+    "UNDO": "Undo"
   },
 
   "Placeholders": {
@@ -270,6 +273,7 @@
       "selectCourt": "Select your court",
       "selectCourtSubHeading": "Select the court you want to play at.",
       "gameCreated": "Your game was created!",
+      "gameJoined": "You’ve joined\nthe Game!",
       "remove": "Remove",
       "editGame": "Edit game",
       "description": "Description",

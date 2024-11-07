@@ -16,3 +16,45 @@ export interface AmenitiesListProps {
   title: string;
 }
 
+export interface SurfaceAndFeatureProps {
+  ID?:number,
+  court_type?:string,
+  TypeOfSurface?:string,
+  Status?:string,
+  Description?:string,
+  icon?:string,
+}
+
+export interface NetLinesProps {
+  id?:number,
+  name?:string,
+  net_type?:string,
+  game_type?:string,
+  brand?:string,
+  status?:string,
+  icon_url?:string,
+}
+
+export interface CourtsInfoRouteParams  {
+  courtId?: number;
+}
+
+export interface CourtLocation  {
+  latitude?: number;
+  longitude?: number;
+  latitudeDelta?: number;
+  longitudeDelta?: number;
+}
+
+export interface CourtDetails  {
+  court_name?: string;
+  badges?: string;
+  photos_videos?: { photo_link: string }[];
+  courts_availabilities?: any[];
+  surface_features?: any[];
+  net_lines?: any[];
+  amenities?: any[];
+  full_address?: string;
+  latitude?: number;
+  longitude?: number;
+}
