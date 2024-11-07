@@ -12,4 +12,5 @@ export interface ListItemProps {
 }
 export interface closeButtonProps {
   handleCloseTournaments: () => void;
+  showSignupModal: () => void;
 }
