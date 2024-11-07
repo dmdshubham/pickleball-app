@@ -39,8 +39,8 @@ const CustomMap = ({
 }: CustomMapProps) => {
   const { t } = useTranslation();
   const [region, setRegion] = useState({
-    latitude: location?.latitude,
-    longitude: location?.longitude,
+    latitude: location?.latitude ?? 0,
+    longitude: location?.longitude ?? 0,
     latitudeDelta: milesToLatitudeDelta(radius),
     longitudeDelta: milesToLatitudeDelta(radius),
   });
@@ -68,8 +68,8 @@ const CustomMap = ({
   // resetting the map region to user's current location
   const resetToUserLocation = () => {
     setRegion({
-      latitude: userLocation.latitude,
-      longitude: userLocation.longitude,
+      latitude: userLocation?.latitude ?? 0,
+      longitude: userLocation?.longitude ?? 0,
       latitudeDelta: milesToLatitudeDelta(radius),
       longitudeDelta: milesToLatitudeDelta(radius),
     });
@@ -124,8 +124,8 @@ const CustomMap = ({
         mapType={MapType.HYBRID}>
         <Marker
           coordinate={{
-            latitude: location?.latitude,
-            longitude: location?.longitude,
+            latitude: location?.latitude ?? 0,
+            longitude: location?.longitude ?? 0,
           }}>
           <UserCurrectLocation
             userProfilePicUri={userData?.profile_image}

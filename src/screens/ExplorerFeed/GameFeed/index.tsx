@@ -27,6 +27,9 @@ import { useTranslation } from 'react-i18next';
 import { useExploreGame } from '@redux/hooks/useExploreGame';
 import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { navigate } from '@utils/navUtils';
+import { isGuestUser } from '@utils/authRoles';
+import { CREATE_NEW_GAME } from '@constants/screens';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -41,6 +44,7 @@ const GameFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
   const radiusToSearchGame = 10; // TODO : Distance radius will be selcted by user in player profile (API change required)
+  const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
@@ -54,7 +58,13 @@ const GameFeed = () => {
     }
   }, [location]);
 
-  const createGame = () => {};
+  const createGame = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      navigate(CREATE_NEW_GAME, { isEdit: false });
+    }
+  };
 
   const handleClose = () => setIsVisibleGamesFilter(false);
   const { t } = useTranslation();
@@ -66,7 +76,7 @@ const GameFeed = () => {
   }, []);
 
   const getNearByContent = () => {
-    switch (nearByGameData?.total_game_count) {
+    switch (nearByGameData?.total_game_count ?? 0) {
       case 0:
         return `No ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`;
       case 1:

@@ -150,17 +150,19 @@ const Courts = ({ searchText }: CourtsProps) => {
         <ActivityIndicatorComponent visible={loading} />
       ) : (
         <>
-          <View style={styles.hrFlex}>
-            <Text
-              content={`${courtsData.length} ${t('Labels.exploreScreen.CourtsNearBy')}`}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge2}
-              style={[globalStyles.header2, styles.flexGrow]}
-            />
-            <TouchableOpacity onPress={() => setIsVisibleGamesNear(true)}>
-              <FilterImg />
-            </TouchableOpacity>
-          </View>
+          {isListView ? (
+            <View style={styles.hrFlex}>
+              <Text
+                content={`${courtsData.length} ${t('Labels.exploreScreen.CourtsNearBy')}`}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontLarge2}
+                style={[globalStyles.header2, styles.flexGrow]}
+              />
+              <TouchableOpacity onPress={() => setIsVisibleGamesNear(true)}>
+                <FilterImg />
+              </TouchableOpacity>
+            </View>
+          ) : null}
           <View style={styles.subContainer}>
             {!loading && filteredData.length === 0 ? (
               <ScrollView>
