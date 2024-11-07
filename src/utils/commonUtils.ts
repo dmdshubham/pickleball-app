@@ -399,3 +399,8 @@ export function getFormattedTimes(data: {
     end_time: formatTimeInHhMm(data.end_date),
   };
 }
+
+//generate rando userid for the dummy data user id
+export const generateUserId = () => {
+  return 'user_' + Math.random().toString(36).substr(2, 9);
+};

@@ -257,3 +257,10 @@ export interface UserDataTypeProps {
   uuid: string;
   zip: string;
 }
+
+export interface FriendListTypes {
+  name: string;
+  profileUrl?: string;
+  inviteAccepted?: boolean;
+  userId: string | number;
+}
