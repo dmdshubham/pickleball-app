@@ -197,3 +197,8 @@ export enum KeyboardShowEnum {
   KEYBOARD_WILL_HIDE = 'keyboardWillHide',
   KEYBOARD_DID_HIDE = 'keyboardDidHide',
 }
+
+export enum Overflow {
+  HIDDEN = 'hidden',
+  VISIBLE = 'visible',
+}

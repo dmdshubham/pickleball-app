@@ -63,7 +63,7 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={styles.modalView}>
+        <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
           <View style={styles.topHeadingView}>
             <View style={styles.headingTitleView}>
               <Text
