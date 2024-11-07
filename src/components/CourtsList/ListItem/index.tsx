@@ -8,7 +8,8 @@ import { styles } from '../../../screens/ProfileFavCourts/styles';
 import { isWithinOpenHours } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
 import { useTranslation } from 'react-i18next';
-import { CREATE_NEW_GAME } from '@constants/screens';
+import { COURT_INFO, CREATE_NEW_GAME } from '@constants/screens';
+import { navigate } from '@utils/navUtils';
 
 interface ListItemProps {
   item: Court;
@@ -27,7 +28,7 @@ const ListItem = ({
   selectedItem,
   setSelectedItem,
 }: ListItemProps) => {
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   const checkIfFav = (court): boolean => {
     return favCourtIds?.locations
@@ -44,7 +45,11 @@ const ListItem = ({
 
   const toggleSelectedItem = () => {
     if (screen === CREATE_NEW_GAME) {
-      setSelectedItem(selectedItem === item?.location_id ? null : item?.location_id);
+      setSelectedItem(
+        selectedItem === item?.location_id ? null : item?.location_id,
+      );
+    } else {
+      navigate(COURT_INFO, { courtId: item.location_id });
     }
   };
 
@@ -63,7 +68,11 @@ const ListItem = ({
           />
           {screen !== CREATE_NEW_GAME && (
             <TouchableOpacity onPress={handlePress}>
-              {checkIfFav(item) ? <FavouriteSelected /> : <FavouriteUnselected />}
+              {checkIfFav(item) ? (
+                <FavouriteSelected />
+              ) : (
+                <FavouriteUnselected />
+              )}
             </TouchableOpacity>
           )}
         </View>
