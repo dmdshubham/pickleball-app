@@ -21,6 +21,12 @@ const ProfileRatingCard = ({
   onSelect,
   canRemove = false,
   removePlayer,
+  showRating = true,
+  profileImageStyle,
+  nameTextStyle,
+  style,
+  isContacts = false,
+  onSelectContact,
 }: FriendListProps) => {
   const { ratings, profileImage, userName, userId } = userDetails;
   const getSelectionIcon = () => {
@@ -34,24 +40,29 @@ const ProfileRatingCard = ({
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, style]}>
       <View style={styles.subContainer}>
-        <View style={[styles.circle]}>
+        <View style={[styles.circle, profileImageStyle]}>
           <Image
             source={{
               uri: profileImage ? profileImage : DummyUserImage,
             }}
             style={styles.image}
           />
-          <View style={styles.ratingContainer}>
-            <Text content={ratings} style={styles.ratingText} />
-          </View>
+          {showRating ? (
+            <View style={styles.ratingContainer}>
+              <Text
+                content={ratings ? ratings : ''}
+                style={styles.ratingText}
+              />
+            </View>
+          ) : null}
         </View>
         {userName ? (
           <Text
             content={userName}
             color={isAlreadySelected ? Color.aquaMarine1 : Color.white}
-            style={styles.userName}
+            style={[styles.userName, nameTextStyle]}
             numberOfLines={1}
           />
         ) : null}
@@ -59,7 +70,13 @@ const ProfileRatingCard = ({
       {showSelector ? (
         <TouchableOpacity
           disabled={isAlreadySelected}
-          onPress={() => onSelect && onSelect(userId)}>
+          onPress={() => {
+            if (onSelectContact && isContacts) {
+              onSelectContact(userDetails);
+            } else {
+              onSelect && onSelect(userId);
+            }
+          }}>
           {getSelectionIcon()}
         </TouchableOpacity>
       ) : null}

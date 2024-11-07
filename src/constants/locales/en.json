@@ -519,7 +519,12 @@
       "ChangeGroupImage": "Change group image",
       "EditGroup": "Edit Group",
       "friends": "Friends",
-      "scanQrCode":"Scan QR code"
+      "scanQrCode":"Scan QR code",
+      "inviteFriends":"Invite Friends",
+      "searchMyContacts":"Search my contacts",
+      "searchName":"Search name",
+      "contacts":"Contacts",
+      "pending":"Pending"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",
