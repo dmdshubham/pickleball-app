@@ -4,10 +4,10 @@ import {
   Color,
   Dimension,
   FlexDirection,
-  Overflow,
   Percentages,
   Spacing,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium4,
     height: Dimension.dimension125,
     backgroundColor: Color.greyDark,
-    overflow: Overflow.hidden,
+    overflow: Overflow.HIDDEN,
   },
   cardHeader: {
     flexDirection: FlexDirection.row,

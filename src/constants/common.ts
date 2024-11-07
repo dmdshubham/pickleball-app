@@ -591,8 +591,3 @@ export enum LoaderSize {
 export const PaddleSize = 148;
 
 export const BlankPaddle = { isLocked: true };
-
-export enum Overflow {
-  hidden = 'hidden',
-  visible = 'visible',
-}

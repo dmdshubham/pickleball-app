@@ -5,8 +5,8 @@ import {
   Alignment,
   windowWidth,
   Color,
-  Overflow,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 
 export const styles = StyleSheet.create({
   container: {
@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     height: windowWidth * 0.7,
     alignSelf: Alignment.center,
     borderRadius: BorderRadius.medium4,
-    overflow: Overflow.hidden,
+    overflow: Overflow.HIDDEN,
   },
   backgroundVideo: {
     height: windowWidth * 0.55,

@@ -6,10 +6,10 @@ import {
   Dimension,
   Fonts,
   FontSizes,
-  Overflow,
   Percentages,
   Spacing,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 
 const ITEM_HEIGHT = 50;
 
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   },
   numberContainer: {
     height: ITEM_HEIGHT * 3, // Visible items
-    overflow: Overflow.hidden,
+    overflow: Overflow.HIDDEN,
     borderBottomColor: Color.dimGray,
     borderBottomWidth: BorderWidth.small1,
   },
