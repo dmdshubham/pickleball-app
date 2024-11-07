@@ -1,4 +1,4 @@
-import { Alignment, BorderRadius, FlexDirection } from '@constants/common';
+import { Alignment, BorderRadius, FlexDirection, Overflow } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -8,14 +8,14 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     minWidth: 120,
     height: 90,
-    overflow: 'hidden',
+    overflow: Overflow.hidden,
     borderRadius: BorderRadius.small2,
     zIndex: 100,
   },
   wheelContainer: {
     height: 60,
     minWidth: 38,
-    overflow: 'hidden',
+    overflow: Overflow.hidden,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
   },

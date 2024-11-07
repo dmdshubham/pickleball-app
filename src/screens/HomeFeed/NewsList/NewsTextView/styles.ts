@@ -5,13 +5,14 @@ import {
   Alignment,
   windowWidth,
   Color,
+  Overflow,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
     alignSelf: Alignment.center,
     borderRadius: BorderRadius.medium4,
-    overflow:'hidden',
+    overflow: Overflow.hidden,
     marginBottom: Spacing.large2,
   },
   descriptionView: {

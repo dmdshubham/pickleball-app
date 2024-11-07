@@ -472,7 +472,7 @@ export enum GameType {
   DOUBLES = 'Doubles', // game_format_id = 3
   PRACTICE = 'Practice', // game_format_id = 4
   DRILLS = 'Drills', // game_format_id = 5
-  SKINNY_SINGLES = 'Skinny Singles', // Need to check UI Card, game_format_id = 2
+  SKINNY_SINGLES = 'Skinny Singles', // removed from beta release, game_format_id = 2
 }
 
 export const SkillLevelRange = [
@@ -591,3 +591,8 @@ export enum LoaderSize {
 export const PaddleSize = 148;
 
 export const BlankPaddle = { isLocked: true };
+
+export enum Overflow {
+  hidden = 'hidden',
+  visible = 'visible',
+}

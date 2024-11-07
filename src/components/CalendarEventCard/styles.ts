@@ -4,6 +4,7 @@ import {
   Color,
   Dimension,
   FlexDirection,
+  Overflow,
   Percentages,
   Spacing,
 } from '@constants/common';
@@ -15,7 +16,7 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium4,
     height: Dimension.dimension125,
     backgroundColor: Color.greyDark,
-    overflow: 'hidden',
+    overflow: Overflow.hidden,
   },
   cardHeader: {
     flexDirection: FlexDirection.row,

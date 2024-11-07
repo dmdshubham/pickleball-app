@@ -1,4 +1,4 @@
-import { Alignment, BorderWidth, Color, Dimension, FlexDirection } from '@constants/common';
+import { Alignment, BorderWidth, Color, Dimension, FlexDirection, Overflow } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     imageWrapper: {
       borderWidth: BorderWidth.extraSmall1,
       borderColor: Color.white,
-      overflow: 'hidden',
+      overflow: Overflow.hidden,
     },
     defaultImage: {
       alignItems: Alignment.center,

@@ -5,6 +5,7 @@ import {
   Alignment,
   windowWidth,
   Color,
+  Overflow,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -13,7 +14,7 @@ export const styles = StyleSheet.create({
     height: windowWidth * 0.7,
     alignSelf: Alignment.center,
     borderRadius: BorderRadius.medium4,
-    overflow:'hidden',
+    overflow: Overflow.hidden,
   },
   backgroundVideo: {
     height: windowWidth * 0.55,

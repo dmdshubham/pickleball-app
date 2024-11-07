@@ -6,6 +6,7 @@ import {
   Dimension,
   Fonts,
   FontSizes,
+  Overflow,
   Percentages,
   Spacing,
 } from '@constants/common';
@@ -22,7 +23,7 @@ export const styles = StyleSheet.create({
   },
   numberContainer: {
     height: ITEM_HEIGHT * 3, // Visible items
-    overflow: 'hidden',
+    overflow: Overflow.hidden,
     borderBottomColor: Color.dimGray,
     borderBottomWidth: BorderWidth.small1,
   },
