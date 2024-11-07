@@ -65,10 +65,10 @@ export const useLocation = () => {
       },
       error => {},
       {
-        enableHighAccuracy: false,
-        distanceFilter: 10, // Minimum distance between updates (in meters)
-        interval: 1000, // Minimum time between updates
-        fastestInterval: 500,
+        enableHighAccuracy: true,
+        distanceFilter: 100, // Minimum distance between updates (in meters)
+        interval: 3000, // Minimum time between updates
+        fastestInterval: 1000,
       },
     );
 
