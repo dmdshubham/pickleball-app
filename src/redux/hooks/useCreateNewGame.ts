@@ -13,17 +13,17 @@ const useCreateNewGame = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  const { gameDirectory } = useSelector(
+  const { gameDictionary } = useSelector(
     (state: RootState) => state.reducer.createNewGroup,
   );
 
-  const modifyGameFormatContent = gameDirectory?.game_formats.map(game => ({
+  const modifyGameFormatContent = gameDictionary?.game_formats.map(game => ({
     id: game?.id,
     title: game.game_format,
     isSelected: false,
   }));
 
-  const modifyPlayerFormatContent = gameDirectory?.players_types?.map(player => ({
+  const modifyPlayerFormatContent = gameDictionary?.players_types?.map(player => ({
     id: player?.id,
     title: player?.player_type,
     isSelected: false,
