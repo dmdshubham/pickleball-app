@@ -8,24 +8,24 @@ const SkillRatingsList = ({
   selectedSkill,
   style,
   isToggled,
-  SkillLevelRangeData,
-  setRatingRangeData,
 }: {
   selectedSkill: (val: { min: string; max: string } | null) => void;
   isToggled?: boolean;
   style: ViewStyle;
-  SkillLevelRangeData: any;
-  setRatingRangeData: any;
 }) => {
+  const [ratingRangeData, setRatingRangeData] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
+
   useFocusEffect(
     useCallback(() => {
-      setRatingRangeData(SkillLevelRangeData);
+      setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));
     }, []),
   );
 
   useEffect(() => {
     if (isToggled) {
-      const resetData = SkillLevelRangeData.map(item => ({
+      const resetData = ratingRangeData.map(item => ({
         ...item,
         isSelect: false,
       }));
@@ -35,7 +35,7 @@ const SkillRatingsList = ({
   }, [isToggled]);
 
   const onSelect = (label: string, range: string) => {
-    const updatedData = SkillLevelRangeData.map(item => ({
+    const updatedData = ratingRangeData.map(item => ({
       ...item,
       isSelect: item.label === label ? !item.isSelect : false,
     }));
@@ -65,10 +65,10 @@ const SkillRatingsList = ({
 
   return (
     <FlatList
-      data={SkillLevelRangeData}
+      data={ratingRangeData}
       renderItem={renderItem}
       keyExtractor={item => item.label}
-      extraData={SkillLevelRangeData}
+      extraData={ratingRangeData}
     />
   );
 };
