@@ -60,8 +60,7 @@ const GameChannelList = () => {
           );
           return (
             <Fragment>
-              {channel?.memberCount >= Length.length2 &&
-              channel.customType !== ChatEnum.PrivateChat ? (
+              {channel?.customType === ChatEnum.game ? (
                 <GroupList
                   channel={channel}
                   channelName={channelName}
