@@ -12,12 +12,7 @@ import { CloseYellow } from '@assets/images';
 import SkillRatingsFilter from './SkillRatingsFilter';
 import { FilterType } from '@enums/ENUM';
 
-const Filters = ({
-  filterData,
-  handleClose,
-  SkillLevelRangeData,
-  setRatingRangeData,
-}: closeButtonProps) => {
+const Filters = ({ filterData, handleClose }: closeButtonProps) => {
   const [data, setData] = useState(filterData);
 
   const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (
@@ -65,12 +60,7 @@ const Filters = ({
 
   const renderFilterItem = ({ item, index }) => {
     if (item.slug === FilterType.SKILL_LEVELS) {
-      return (
-        <SkillRatingsFilter
-          SkillLevelRangeData={SkillLevelRangeData}
-          setRatingRangeData={setRatingRangeData}
-        />
-      );
+      return <SkillRatingsFilter />;
     } else {
       return (
         <SectionBlock
