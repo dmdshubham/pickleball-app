@@ -119,6 +119,7 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
         const channel = await sdk.groupChannel.createChannel({
           invitedUserIds: selectedUsersIds,
           isDistinct: false,
+          customType: ChatEnum.group,
         });
         replaceToGroupChannelScreen(channel);
       }

@@ -29,8 +29,6 @@ const DiscoverChannelList = () => {
           const channelName = channel?.name || Labels.chatFeed.UnnamedGroup;
           return (
             <Fragment>
-              {channel?.memberCount >= Length.length2 &&
-              channel.customType !== ChatEnum.PrivateChat ? (
                 <GroupList
                   channel={channel}
                   channelName={channelName}
@@ -38,7 +36,6 @@ const DiscoverChannelList = () => {
                     navigate(GROUP_CHANNEL, { channelUrl: channel?.url })
                   }
                 />
-              ) : null}
             </Fragment>
           );
         }}
