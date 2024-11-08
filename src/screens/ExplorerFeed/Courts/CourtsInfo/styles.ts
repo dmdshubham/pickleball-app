@@ -45,7 +45,6 @@ export const styles = StyleSheet.create({
   title: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontLarge6,
-    width: Percentages.percent80,
   },
   editIcon: {
     marginLeft: Spacing.medium1,

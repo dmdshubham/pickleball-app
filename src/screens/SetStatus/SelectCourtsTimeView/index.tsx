@@ -10,13 +10,18 @@ import {
   RadioUnseleted,
 } from '@assets/images';
 import { ListItemProps, SelectCourtsTimeProps } from './Types/types.ts';
-import { convertTo12HourFormat, getShortDay } from '@utils/commonUtils.ts';
+import {
+  convertTo12HourFormat,
+  getShortDay,
+  sortItems,
+} from '@utils/commonUtils.ts';
 import { CourtAndTimeListType } from '@enums/ENUM.ts';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData/index.tsx';
 import { navigate } from '@utils/navUtils.ts';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens.ts';
+import ActivityIndicatorComponent from '@components/ActivityIndicator/index.tsx';
 
 const SelectCourtsTimeView = ({
   listData = [],
@@ -28,35 +33,44 @@ const SelectCourtsTimeView = ({
   heading,
   isToggle,
   type,
+  addedCourts,
+  loading,
 }: SelectCourtsTimeProps) => {
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
   const { status } = useSelector(state => state?.reducer?.userStatus);
 
   useEffect(() => {
+    if (addedCourts) {
+      setSelectedCourts(addedCourts);
+      onSelectCourts && onSelectCourts(addedCourts);
+    }
+  }, [addedCourts]);
+
+  useEffect(() => {
     if (status?.status === Labels.setStatus.Want_To_Play) {
-      // Pre-select courts
-      if (status?.preferred_locations) {
-        // Filter courts from listData based on matching court_name in preferred_locations
+      if (status?.preferred_locations && listData?.length > 0) {
+        // Pre-select courts by filtering listData based on preferred court names
         const courtsFromStore = listData
-          ?.filter(court =>
-            status.preferred_locations.some(
-              preferredCourt => preferredCourt.court_name === court.court_name,
+          .filter(court =>
+            status.preferred_locations?.some(
+              preferredCourt => preferredCourt?.court_id === court?.court_id,
             ),
           )
           .map(court => ({
             court_id: court?.court_id,
             court_name: court?.court_name,
+            location_id: court?.location_id,
           }));
+
         setSelectedCourts(courtsFromStore);
         onSelectCourts && onSelectCourts(courtsFromStore);
       }
 
-      // Pre-select times
-      if (status?.preferred_time) {
+      if (status?.preferred_time && listData?.length > 0) {
         const timesFromStore = listData
-          ?.filter(time =>
-            status.preferred_time.some(
+          .filter(time =>
+            status.preferred_time?.some(
               t =>
                 t.dow === time.dow &&
                 t.time_from === time.time_from &&
@@ -69,11 +83,12 @@ const SelectCourtsTimeView = ({
             time_from: time.time_from,
             time_to: time.time_to,
           }));
+
         setSelectedTimes(timesFromStore);
         onTimeSelect && onTimeSelect(timesFromStore);
       }
     }
-  }, [status?.preferred_locations_id, status?.preferred_time]);
+  }, [status?.preferred_locations, status?.preferred_time, listData]);
 
   // Handle court selection
   const handleCourtSelection = court => {
@@ -81,6 +96,7 @@ const SelectCourtsTimeView = ({
       item => item.court_id === court.court_id,
     );
     let updatedCourts;
+
     if (isSelected) {
       updatedCourts = selectedCourts?.filter(
         item => item.court_id !== court.court_id,
@@ -95,6 +111,7 @@ const SelectCourtsTimeView = ({
         },
       ];
     }
+
     setSelectedCourts(updatedCourts);
     onSelectCourts(updatedCourts);
   };
@@ -131,10 +148,10 @@ const SelectCourtsTimeView = ({
       const updatedCourts = allSelected
         ? []
         : listData?.map(court => ({
-          court_id: court.court_id,
-          court_name: court.court_name,
-          location_id: court?.location_id,
-        }));
+            court_id: court.court_id,
+            court_name: court.court_name,
+            location_id: court?.location_id,
+          }));
       setSelectedCourts(updatedCourts);
       onSelectCourts(updatedCourts);
     } else {
@@ -142,11 +159,11 @@ const SelectCourtsTimeView = ({
       const updatedTimes = allSelected
         ? []
         : listData?.map(time => ({
-          id: time?.id,
-          dow: time?.dow,
-          time_from: time?.time_from,
-          time_to: time?.time_to,
-        }));
+            id: time?.id,
+            dow: time?.dow,
+            time_from: time?.time_from,
+            time_to: time?.time_to,
+          }));
       setSelectedTimes(updatedTimes);
       onTimeSelect(updatedTimes);
     }
@@ -194,6 +211,10 @@ const SelectCourtsTimeView = ({
 
   // ------ List View ------ //
   const courtsTimeListView = () => {
+    const sortedListData =
+      type === CourtAndTimeListType.COURTS
+        ? sortItems([...listData], selectedCourts)
+        : listData;
     return (
       <View>
         <View style={styles.courtListFirstItem}>
@@ -220,31 +241,35 @@ const SelectCourtsTimeView = ({
             {/* Check if all courts or times are selected, and show the icon accordingly */}
             {(() => {
               switch (type) {
-              case CourtAndTimeListType.COURTS:
-                return selectedCourts?.length === listData?.length ? (
-                  <RadioSelected />
-                ) : (
-                  <RadioUnseleted />
-                );
-              case CourtAndTimeListType.TIMES:
-                return selectedTimes?.length === listData?.length ? (
-                  <RadioSelected />
-                ) : (
-                  <RadioUnseleted />
-                );
-              default:
-                return <RadioUnseleted />;
+                case CourtAndTimeListType.COURTS:
+                  return selectedCourts?.length === listData?.length ? (
+                    <RadioSelected />
+                  ) : (
+                    <RadioUnseleted />
+                  );
+                case CourtAndTimeListType.TIMES:
+                  return selectedTimes?.length === listData?.length ? (
+                    <RadioSelected />
+                  ) : (
+                    <RadioUnseleted />
+                  );
+                default:
+                  return <RadioUnseleted />;
               }
             })()}
           </TouchableOpacity>
         </View>
         {type === CourtAndTimeListType.COURTS && listData.length === 0 ? (
           <View style={styles.noCourts}>
-            <NoCourtData addCourtPress={addCourtPress}/>
+            <NoCourtData addCourtPress={addCourtPress} />
           </View>
         ) : (
           <FlatList
-            data={listData || []}
+            data={
+              type === CourtAndTimeListType.COURTS
+                ? (sortedListData || []).slice(0, 5)
+                : listData || []
+            }
             extraData={[selectedCourts, selectedTimes]}
             renderItem={({ item, index }: ListItemProps) =>
               renderCourtTimeListItem(item, index, type)
@@ -270,8 +295,8 @@ const SelectCourtsTimeView = ({
       type === CourtAndTimeListType.COURTS
         ? selectedCourts?.some(court => court.court_id === item.court_id)
         : selectedTimes?.some(
-          time => time.id === item.id && time.dow === item.dow,
-        );
+            time => time.id === item.id && time.dow === item.dow,
+          );
     return (
       <View key={index} style={styles.courtListViewItem}>
         <Text
@@ -298,6 +323,7 @@ const SelectCourtsTimeView = ({
 
   return (
     <View>
+      {loading && <ActivityIndicatorComponent visible={loading} />}
       {selectCourtsView()}
       {courtsTimeListView()}
     </View>

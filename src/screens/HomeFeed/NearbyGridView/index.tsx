@@ -94,7 +94,10 @@ const NearbyGridView = () => {
         />
       ) : null}
       {isVisibleTournamentsNear ? (
-        <TournamentsNearYou handleCloseTournaments={handleCloseTournaments} />
+        <TournamentsNearYou 
+          handleCloseTournaments={handleCloseTournaments}
+          showSignupModal={() => setShowGuestModal(true)}
+        />
       ) : null}
       {isVisibleGamesPopup ? (
         <GameListPopup

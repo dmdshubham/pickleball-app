@@ -20,11 +20,7 @@ import Config from 'react-native-config';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { useTranslation } from 'react-i18next';
 
-const PlayerProfile = ({
-  handleSearch,
-  location,
-}: PersonalDetailsProps) => {
-  const customMapViewRef = useRef(null);
+const PlayerProfile = ({ handleSearch, location }: PersonalDetailsProps) => {
   const googlePlacesRef = useRef(null);
   const { t } = useTranslation();
 
@@ -35,15 +31,12 @@ const PlayerProfile = ({
     setInputText('');
     googlePlacesRef.current?.setAddressText('');
   };
-  
+
   return (
     <View style={styles.paddingBottom150}>
       <Text
         content={'Labels.myAccount.homeAddress'}
-        style={[
-          globalStyles.header2,
-          globalStyles.marginTop16,
-        ]}
+        style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <View style={styles.suggestionsContainer}>
         <GooglePlacesAutocomplete
@@ -80,11 +73,10 @@ const PlayerProfile = ({
           styles={styles.autosuggestionContainer}
         />
       </View>
-      
+
       <View style={styles.mapContainer}>
         {location && (
           <CustomMap
-            ref={customMapViewRef}
             radius={MapRadius}
             location={location}
             marker={selectedLocation}

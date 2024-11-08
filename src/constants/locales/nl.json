@@ -50,7 +50,12 @@
     "SUBMIT": "Indienen",
     "EMAIL_SIGNIN_LINK": "Stuur een inloglink per e-mail",
     "RESET_PASSWORD": "Wachtwoord opnieuw instellen",
-    "OPEN_EMAIL_APP": "Open de e-mailapp"
+    "OPEN_EMAIL_APP": "Open de e-mailapp",
+    "CREATE_DUP_ACCOUNT": "Maak een DUPR-account",
+    "DONT_HAVE_DUPR": "Ik heb geen DUPR",
+    "DELETE": "Verwijderen",
+    "CONFIRM": "Bevestigen",
+    "UNDO": "Ongedaan maken"
   },
   "Placeholders": {
     "ENTER_EMAIL": "Voer e-mail in",

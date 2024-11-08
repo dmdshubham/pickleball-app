@@ -22,10 +22,6 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
     flex: Spacing.xSmall1,
   },
-  setLoc: {
-    marginTop: Dimension.xSmall1,
-    marginBottom: Spacing.small4,
-  },
   topTabItemStyle: {
     marginRight: Spacing.medium1,
     borderWidth: BorderWidth.small1,
@@ -50,6 +46,10 @@ export const styles = StyleSheet.create({
     width: Percentages.percent110,
   },
   crossIconStyle: { 
-    alignSelf: Alignment.flex_end, 
+    justifyContent: Alignment.center, 
   },
+  headerContainer:{
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+  }
 });

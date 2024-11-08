@@ -209,6 +209,22 @@ export interface GameDirectoryTypeProps {
     game_format: string;
   }[];
 }
+
+export interface LocationValidation {
+  locations: Array<{
+    court_id: string;
+    court_name: string;
+    location_id: number;
+    latitude: number;
+    longitude: number;
+    total_courts: number;
+    full_address?: string;
+    is_favorite?: boolean;
+    city?: string;
+    state?: string;
+    zipcode?: string;
+  }>;
+}
 export interface UserDataTypeProps {
   created_at: string;
   display_age_consent: boolean;
@@ -240,4 +256,11 @@ export interface UserDataTypeProps {
   updated_at: string;
   uuid: string;
   zip: string;
+}
+
+export interface FriendListTypes {
+  name: string;
+  profileUrl?: string;
+  inviteAccepted?: boolean;
+  userId: string | number;
 }

@@ -1,14 +1,17 @@
 import React from 'react';
-import { View } from 'react-native';
+import { Image, View } from 'react-native';
 import Text from '@components/Text';
-import { AmenitiesListProps } from '../../types';
+import { SurfaceAndFeatureProps } from '../../types';
 import { styles } from './styles';
 
-const CourtFeatures = ({item}: AmenitiesListProps) => {
+const CourtFeatures = ({ item }: SurfaceAndFeatureProps) => {
   return (
     <View style={styles.listItem}>
-      <View style={styles.amenitiesListIconContainer}>{item.icon}</View>
-      <Text content={item.title} style={styles.itemText} />
+      <Image source={{ uri: item?.icon_url }} style={styles.surfaceListIcon} />
+      <Text
+        content={item?.court_type + ' ' + item?.TypeOfSurface}
+        style={styles.itemText}
+      />
     </View>
   );
 };

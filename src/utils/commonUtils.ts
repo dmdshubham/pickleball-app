@@ -1,14 +1,15 @@
-import { CalendarGameType, LocationDeltas } from '@enums/ENUM';
-import Geolocation from '@react-native-community/geolocation';
+import { Alert, Linking, Platform, PixelRatio } from 'react-native';
 import moment, { Moment } from 'moment';
+import Geolocation from '@react-native-community/geolocation';
+import Config from 'react-native-config';
+
+import { CalendarGameType, LocationDeltas } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
-import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
-import { Alert, Linking, Platform, PixelRatio } from 'react-native';
 import {
   Color,
   Dimension,
@@ -17,8 +18,7 @@ import {
   windowWidth,
   DateFormat,
 } from '@constants/common';
-import Config from 'react-native-config';
-import * as Sentry from '@sentry/react-native';
+import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
 
 const guidelineBaseWidth = 360;
@@ -316,6 +316,14 @@ export const getShortDay = (day: string) => {
   return day.slice(0, 3).toUpperCase();
 };
 
+export const sortItems = (list, selectedCourts) => {
+  return list.sort((a, b) => {
+    const isASelected = selectedCourts.some(court => court.court_id === a.court_id);
+    const isBSelected = selectedCourts.some(court => court.court_id === b.court_id);
+    return isBSelected - isASelected;
+  });
+};
+
 // Base width and height to scale from (based on a standard design size, like iPhone 11 Pro - 375x812)
 const BASE_WIDTH = Dimension.dimension350;
 const BASE_HEIGHT = Dimension.dimension680;
@@ -399,3 +407,8 @@ export function getFormattedTimes(data: {
     end_time: formatTimeInHhMm(data.end_date),
   };
 }
+
+//generate rando userid for the dummy data user id
+export const generateUserId = () => {
+  return 'user_' + Math.random().toString(36).substr(2, 9);
+};

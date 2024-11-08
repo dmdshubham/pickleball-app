@@ -7,7 +7,6 @@ import {
   CalendarYellow,
   UserYellow,
   Tournaments_near,
-  Search,
 } from '@assets/images';
 import { ChatEnum, GameType, SliceNames } from '@constants/common';
 import { Labels } from '@constants/labels';
@@ -16,6 +15,7 @@ import ChatGameIcon from '@assets/images/chatGameIcon';
 import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
 import LeaveIcon from '@assets/images/leaveIcon';
 import { PaddleNewsCardProps } from '@screens/PaddlePassport/types';
+import { generateUserId } from '@utils/commonUtils';
 
 export const CourtsListSetStatus = [
   {
@@ -660,3 +660,73 @@ export const GameDirectoryData = {
     },
   ],
 };
+export const FriendsListData = [
+  {
+    name: 'Anne Heslop',
+    profileUrl: '',
+    inviteAccepted: true,
+    userId: generateUserId(),
+  },
+];
+export const ContactsData = [
+  {
+    name: 'Cara Tyson',
+    profileUrl: '',
+    userId: generateUserId(),
+    inviteAccepted: false,
+  },
+  {
+    name: 'Karen Hudson',
+    profileUrl: '',
+    userId: generateUserId(),
+    inviteAccepted: false,
+  },
+  {
+    name: 'Peter Smith',
+    profileUrl: '',
+    userId: generateUserId(),
+    inviteAccepted: false,
+  },
+  {
+    name: 'Susan Forester',
+    profileUrl: '',
+    userId: generateUserId(),
+    inviteAccepted: false,
+  },
+  {
+    name: 'Steve Jackson',
+    profileUrl: '',
+    userId: generateUserId(),
+    inviteAccepted: false,
+  },
+  {
+    name: 'Karen Hudson',
+    profileUrl: '',
+    inviteAccepted: false,
+    userId: generateUserId(),
+  },
+  {
+    name: 'Susan Forester',
+    profileUrl: '',
+    inviteAccepted: false,
+    userId: generateUserId(),
+  },
+  {
+    name: 'Dwaine Wright',
+    profileUrl: '',
+    inviteAccepted: true,
+    userId: generateUserId(),
+  },
+  {
+    name: 'Virat Cheeku',
+    profileUrl: '',
+    inviteAccepted: false,
+    userId: generateUserId(),
+  },
+  {
+    name: 'Dhoni Thala ',
+    profileUrl: '',
+    inviteAccepted: true,
+    userId: generateUserId(),
+  },
+];

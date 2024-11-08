@@ -15,22 +15,28 @@ import { formatDate } from '@utils/commonUtils';
 import { DATE_FORMATS } from '@constants/formats';
 import { navigate } from '@utils/navUtils';
 import { WEBVIEW } from '@constants/screens';
+import { isGuestUser } from '@utils/authRoles';
 
-const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
+const TournamentsNearYou = ({
+  handleCloseTournaments,
+  showSignupModal,
+}: closeButtonProps) => {
   const [listData, setListData] = useState(NearbyDummyList);
   const { tournamentData } = useGetTournaments();
-
+  const isGuestLogin = isGuestUser();
   const registerTournament = (webUrl: string) => {
     handleCloseTournaments();
-    navigate(WEBVIEW, {
-      url: webUrl,
-      title: Labels.homeFeed.Tournaments_near_you,
-    });
-  }
+    isGuestLogin
+      ? showSignupModal()
+      : navigate(WEBVIEW, {
+          url: webUrl,
+          title: Labels.homeFeed.Tournaments_near_you,
+        });
+  };
 
   const getTournamentAddress = item => {
-    return `${item.LocationVenue},  ${item.LocationCity}`
-  }
+    return `${item.LocationVenue},  ${item.LocationCity}`;
+  };
   const renderTournament = ({ item }) => {
     const tournamentObj = {
       title: item.Title ?? '',
@@ -38,15 +44,12 @@ const TournamentsNearYou = ({ handleCloseTournaments }: closeButtonProps) => {
       endDate: formatDate(item.TourneyToDate, DATE_FORMATS.DDMMM),
       address: getTournamentAddress(item),
       logo: item.Logo ?? '',
-      detailUrl: item.DetailsURL ?? ""
-    }
-    return(
-      <ListItem
-        item={tournamentObj} 
-        onRegiterPress={registerTournament}
-      />
-    )
-  }
+      detailUrl: item.DetailsURL ?? '',
+    };
+    return (
+      <ListItem item={tournamentObj} onRegiterPress={registerTournament} />
+    );
+  };
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>

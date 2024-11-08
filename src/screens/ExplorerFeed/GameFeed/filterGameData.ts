@@ -5,7 +5,7 @@ export const GameFilterData = [
       slug: FilterType.COURTS_TYPE,
       title: 'Courts',
       content: [
-        { title: 'All', isSelected: true },
+        { title: 'All', isSelected: false },
         { title: 'Favourites', isSelected: false },
       ],
     },
@@ -13,7 +13,7 @@ export const GameFilterData = [
       slug: FilterType.GAME_INVITE_TYPE,
       title: 'Invite',
       content: [
-        { title: 'Public', isSelected: true },
+        { title: 'Public', isSelected: false },
         { title: 'Private', isSelected: false },
         { title: 'Open play', isSelected: false },
       ],
@@ -23,7 +23,7 @@ export const GameFilterData = [
       title: 'Format',
       content: [
         { title: 'Singles', isSelected: false },
-        { title: 'Doubles', isSelected: true },
+        { title: 'Doubles', isSelected: false },
         { title: 'Practice', isSelected: false },
         { title: 'Drills', isSelected: false },
       ],

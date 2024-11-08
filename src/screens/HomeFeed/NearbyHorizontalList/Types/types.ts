@@ -8,3 +8,7 @@ export interface ItemProps {
 export interface ListItemProps {
   item: ItemProps;
 }
+
+export interface PpaTournamentProps {
+  showSignupModal: () => void;
+}

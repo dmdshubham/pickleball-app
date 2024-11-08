@@ -50,7 +50,12 @@
     "SUBMIT": "Soumettre",
     "EMAIL_SIGNIN_LINK": "Envoyer un lien de connexion par e-mail",
     "RESET_PASSWORD": "Réinitialiser le mot de passe",
-    "OPEN_EMAIL_APP": "Ouvrir l'application de messagerie"
+    "OPEN_EMAIL_APP": "Ouvrir l'application de messagerie",
+    "CREATE_DUP_ACCOUNT": "Créer un compte DUPR",
+    "DONT_HAVE_DUPR": "Je n'ai pas DUPR",
+    "DELETE": "Supprimer",
+    "CONFIRM": "Confirmer",
+    "UNDO": "Annuler"
   },
   "Placeholders": {
     "ENTER_EMAIL": "Entrez l'e-mail",

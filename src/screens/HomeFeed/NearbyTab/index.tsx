@@ -14,12 +14,14 @@ import { useExploreGame } from '@redux/hooks/useExploreGame';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
+import SignUpModal from '@components/SignUpModal';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
     useState(false);
   const isGuestLogin = isGuestUser();
   const { getTournaments } = useGetTournaments();
+  const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, loading } = useExploreGame(); // For near by Games
   const radiusToSearchTournament = 100; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const [location, setLocation] = useState();
@@ -75,13 +77,18 @@ const NearbyTab = () => {
             </View>
           ) : null}
           <NearbyGridView />
-          <NearbyHorizontalList />
+          <NearbyHorizontalList
+            showSignupModal={() => setShowGuestModal(true)}
+          />
           {isVisibleFriendsPlayingList ? (
             <PlayingFriendListPopup
               handleClose={() => setIsVisibleFriendsPlayingList(false)}
               headerTitle={t('Labels.homeFeed.Friends')}
               headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
             />
+          ) : null}
+          {showGuestModal ? (
+            <SignUpModal handleClose={() => setShowGuestModal(false)} />
           ) : null}
           <View style={styles.bottomContainer} />
         </>

@@ -4,26 +4,29 @@ import { FavouriteSelected, LocBlack, RadioSelected, RadioUnseleted } from '@ass
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { ListItemProps } from '../Types/types';
-import { Labels } from '@constants/labels';
 
-const ListItem = ({ item, screen, handleSelectCourt, selectedCourts }: ListItemProps) => {
+const ListItem = ({ item, handleSelectCourt, selectedCourts }: ListItemProps) => {
   return (
     <View style={styles.listItemView}>
       <View style={styles.listFirstItemView}>
-        {screen === Labels.setStatus.Your_Fav_Courts ? (
+        {item?.is_favorite ? (
           <FavouriteSelected />
         ) : (
           <LocBlack />
         )}
         <Text
-          content={item?.name}
+          content={item?.court_name}
           fontFamily={Fonts.workSansSemiBold}
           fontSize={FontSizes.fontMedium1}
           style={styles.textStyle}
         />
       </View>
-      <TouchableOpacity onPress={() => handleSelectCourt(item?.name)}>
-        {selectedCourts.includes(item.name) ? <RadioSelected /> : <RadioUnseleted/>}
+      <TouchableOpacity onPress={() => handleSelectCourt(item)}>
+        {selectedCourts.some(court => court.court_id === item.court_id) ? (
+          <RadioSelected />
+        ) : (
+          <RadioUnseleted />
+        )}
       </TouchableOpacity>
     </View>
   );

@@ -7,17 +7,27 @@ import AddCourt from '../AddCourt';
 import { useSelector } from 'react-redux';
 import { CourtAndTimeListType } from '@enums/ENUM';
 import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
+import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 
-const SelectCourtsView = ({ onSelectCourts, onSaveCourts }: SetStatusCallbackProps) => {
+const SelectCourtsView = ({
+  onSelectCourts,
+  onSaveCourts,
+  addedCourts,
+}: SetStatusCallbackProps) => {
   const [showFavouriteCourts, setShowFavouriteCourts] = useState(false);
   const [showAddCourts, setShowAddCourts] = useState(false);
   const [isToggle, setIsToggle] = useState(true);
   const [selectedCourts, setSelectedCourts] = useState([]);
 
-  const { locations = [] } = useSelector(state => state?.reducer?.getFavCourtLocation?.data);
+  const { locations = [] } = useSelector(
+    state => state?.reducer?.getFavCourtLocation?.data,
+  );
   const { courts = [] } = useSelector(state => state?.reducer?.courts);
-  const { recentCourts = [] } = useSelector(state => state?.reducer?.recentCourts);
-  
+  const { recentCourts = [] } = useSelector(
+    state => state?.reducer?.recentCourts,
+  );
+  const { courtsData, loading } = useFetchCombinedCourts();
+
   const handleToggleButton = () => {
     setIsToggle(!isToggle);
   };
@@ -27,7 +37,7 @@ const SelectCourtsView = ({ onSelectCourts, onSaveCourts }: SetStatusCallbackPro
     setShowAddCourts(true);
   };
 
-  const handleSelectCourts = (selectedCourts) => {
+  const handleSelectCourts = selectedCourts => {
     setSelectedCourts(selectedCourts);
     onSaveCourts(selectedCourts);
     setShowAddCourts(false);
@@ -37,13 +47,15 @@ const SelectCourtsView = ({ onSelectCourts, onSaveCourts }: SetStatusCallbackPro
     <View>
       <SelectCourtsTimeView
         heading={Labels.setStatus.Select_Courts}
-        listData={courts}
+        listData={courtsData?.locations}
         plusButtonClick={() => setShowAddCourts(true)}
         toggleButtonClick={handleToggleButton}
         viewButtonClick={() => setShowFavouriteCourts(true)}
         onSelectCourts={onSelectCourts}
         isToggle={isToggle}
         type={CourtAndTimeListType.COURTS}
+        addedCourts={addedCourts}
+        loading={loading}
       />
       {showFavouriteCourts ? (
         <ModalForCourtAndTimeList
@@ -57,7 +69,7 @@ const SelectCourtsView = ({ onSelectCourts, onSaveCourts }: SetStatusCallbackPro
       {showAddCourts && (
         <AddCourt
           favcourts={locations}
-          listData={courts}
+          listData={courtsData?.locations}
           recentCourts={recentCourts}
           handleClose={() => setShowAddCourts(false)}
           onSaveCourts={handleSelectCourts}

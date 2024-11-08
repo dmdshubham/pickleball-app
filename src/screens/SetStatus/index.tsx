@@ -131,10 +131,7 @@ const SetStatus = () => {
     setSaveDisabled(isSaveDisable());
   }, [selectedCourts, selectedTimes, selectedPlayingCourt, tabName]);
 
-  // TODO: need to save the states when courts selected from sectionlist
-  const handleOnSaveCourts = courts => {
-    //setSelectedCourts(courts);
-  };
+  const handleOnSaveCourts = courts => setSelectedCourts(courts);
 
   const renderContent = (tabName: string) => {
     switch (tabName) {
@@ -146,6 +143,7 @@ const SetStatus = () => {
             onSelectCourts={handleCourtSelection}
             onTimeSelect={handleTimeSelection}
             onSaveCourts={handleOnSaveCourts}
+            addedCourts={selectedCourts}
           />
         );
       case Labels.setStatus.playing:
@@ -162,15 +160,17 @@ const SetStatus = () => {
       ) : (
         <CommonSafeAreaView>
           <View style={styles.container}>
-            <TouchableOpacity style={styles.crossIconStyle} onPress={goBack}>
-              <CrossIcon />
-            </TouchableOpacity>
-            <Text
-              content={Labels.setStatus.Set_Your_Status}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge4}
-              style={styles.setLoc}
-            />
+            <View style={styles.headerContainer}>
+              <Text
+                content={Labels.setStatus.Set_Your_Status}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontLarge4}
+              />
+              <TouchableOpacity style={styles.crossIconStyle} onPress={goBack}>
+                <CrossIcon />
+              </TouchableOpacity>
+            </View>
+
             <View style={styles.tabStyle}>
               <TabHeader
                 selectedTitle={tabName}
