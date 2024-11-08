@@ -1,4 +1,10 @@
-import { FlatList, Image, ScrollView, TouchableOpacity, View } from 'react-native';
+import {
+  FlatList,
+  Image,
+  ScrollView,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -22,20 +28,29 @@ const PaddlePassport = () => {
   useEffect(() => {
     if (paddleData?.length >= 0 && paddleData?.length < 6) {
       addBlankPaddles(paddleData);
+    } else if(paddleData?.length % 2 != 0){
+      addBlankPaddle(paddleData)
+    } else {
+      setPaddleList(paddleData);
     }
   }, [paddleData]);
 
   // adding blank data to end for the list
   const addBlankPaddles = (unlockedPaddles: any) => {
-    for(let index = unlockedPaddles.length; index<6; index++){
+    for (let index = unlockedPaddles.length; index < 6; index++) {
       unlockedPaddles = [...unlockedPaddles, BlankPaddle]
     }
     setPaddleList(unlockedPaddles);
   };
 
-  const openCourtInfo = () => {
-    navigate(COURT_INFO)
-  }
+  const addBlankPaddle = (unlockedPaddles: any) => {
+    const updatedPaddles = [...unlockedPaddles, BlankPaddle];
+    setPaddleList(updatedPaddles);
+  };
+
+  const openCourtInfo = (location_id : number) => {
+    navigate(COURT_INFO, { courtId: location_id });
+  };
 
   const renderPaddle = ({ item, index }) => (
     <View style={styles.paddleContainer}>
@@ -49,9 +64,9 @@ const PaddlePassport = () => {
         />
       )}
       {!item.isLocked ? (
-        <TouchableOpacity
-          style={styles.locationView}
-          onPress={openCourtInfo}
+        <TouchableOpacity 
+          style={styles.locationView} 
+          onPress={()=>openCourtInfo(item?.location_id)}
         >
           <Location_marker />
           <Text
@@ -71,28 +86,27 @@ const PaddlePassport = () => {
       {loading ? (
         <ActivityIndicatorComponent visible={true} />
       ) : (
-      <ScrollView
-        nestedScrollEnabled={true}
-        style={styles.subContainer}
-        showsVerticalScrollIndicator={false}>
-        <Text
-          content={'Labels.paddlePassport.YourPassport'}
-          style={globalStyles.primaryText}
-        />
-        <FlatList
-          data={paddleList}
-          extraData={paddleList}
-          renderItem={renderPaddle}
-          numColumns={2}
-          keyExtractor={(item, index) => index.toString()}
-          contentContainerStyle={styles.listContainer}
-          scrollEnabled={false}
-          columnWrapperStyle={styles.columnView}
-        />
-        <View style={styles.bottomView} />
-      </ScrollView>
-      )
-    }
+        <ScrollView
+          nestedScrollEnabled={true}
+          style={styles.subContainer}
+          showsVerticalScrollIndicator={false}>
+          <Text
+            content={'Labels.paddlePassport.YourPassport'}
+            style={globalStyles.primaryText}
+          />
+          <FlatList
+            data={paddleList}
+            extraData={paddleList}
+            renderItem={renderPaddle}
+            numColumns={2}
+            keyExtractor={(item, index) => index.toString()}
+            contentContainerStyle={styles.listContainer}
+            scrollEnabled={false}
+            columnWrapperStyle={styles.columnView}
+          />
+          <View style={styles.bottomView} />
+        </ScrollView>
+      )}
     </CommonSafeAreaView>
   );
 };
