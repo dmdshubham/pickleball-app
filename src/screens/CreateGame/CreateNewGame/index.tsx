@@ -14,6 +14,7 @@ import {
   FontSizes,
   Fonts,
   InputMode,
+  SkillLevelRange,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -73,6 +74,9 @@ const CreateNewGame = ({ route }) => {
   const [isDuprConnectionReq, setIsDuprConnectionReq] = useState(false);
   const [isResultSubmitToDupr, setIsResultSubmitToDupr] = useState(false);
   const [selectedTimezone, setSelectedTimezone] = useState('');
+  const [SkillLevelRangeData, setRatingRangeData] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
 
   const { t } = useTranslation();
 
@@ -284,6 +288,8 @@ const CreateNewGame = ({ route }) => {
               <SkillRatingsFilter
                 selectedSkillRating={setSkillLevel}
                 ratingListStyle={styles.ratingButtonBg}
+                SkillLevelRangeData={SkillLevelRangeData}
+                setRatingRangeData={setRatingRangeData}
               />
 
               <View style={styles.toggleContainer}>

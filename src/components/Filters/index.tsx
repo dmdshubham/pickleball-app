@@ -3,7 +3,12 @@ import React, { useState } from 'react';
 import { Labels } from '../../constants/labels';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../components/Text';
-import { FontSizes, Fonts, Color } from '../../constants/common';
+import {
+  FontSizes,
+  Fonts,
+  Color,
+  SkillLevelRange,
+} from '../../constants/common';
 import { styles } from './styles';
 
 import ModalView from '@components/ModalView';
@@ -12,7 +17,15 @@ import { CloseYellow } from '@assets/images';
 import SkillRatingsFilter from './SkillRatingsFilter';
 import { FilterType } from '@enums/ENUM';
 
-const Filters = ({ filterData, handleClose }: closeButtonProps) => {
+const Filters = ({
+  filterData,
+  handleClose,
+  SkillLevelRangeData,
+  setRatingRangeData,
+}: closeButtonProps) => {
+  const [skillRatingSelection, setSkillRatingSelection] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
   const [data, setData] = useState(filterData);
 
   const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (
@@ -57,10 +70,16 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
       </TouchableOpacity>
     );
   };
+  console.log(SkillLevelRangeData, '--SkillLevelRangeData--');
 
   const renderFilterItem = ({ item, index }) => {
     if (item.slug === FilterType.SKILL_LEVELS) {
-      return <SkillRatingsFilter />;
+      return (
+        <SkillRatingsFilter
+          SkillLevelRangeData={SkillLevelRangeData}
+          setRatingRangeData={setRatingRangeData}
+        />
+      );
     } else {
       return (
         <SectionBlock
