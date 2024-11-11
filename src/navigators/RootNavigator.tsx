@@ -13,12 +13,14 @@ import GuestNavigator from './GuestNavigator';
 import { useEmailVarification } from '@redux/hooks/useEmailVarification';
 import { RootState } from '@redux/store';
 import { sentrySetUser } from '@analytics/sentryAnalytics';
+import { useJoinGame } from '@redux/hooks/useJoinGame';
 
 const RootStack = createStackNavigator();
 
 const RootNavigator = () => {
   const [user, setUser] = useState(null);
   const state = useSelector((state: RootState) => state);
+  const { joinGameByCode } = useJoinGame();
   const { role } = state.reducer.authRoles;
   const { userData } = state?.reducer?.getUserDetails;
   const { connect } = useConnection();
@@ -39,6 +41,7 @@ const RootNavigator = () => {
   }, [userData?.uuid, userData?.first_name, userData?.last_name]);
 
   useEmailVarification();
+  joinGameByCode();
   sentrySetUser(userData);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {

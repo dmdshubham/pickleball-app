@@ -615,6 +615,8 @@
   },
   "Alert": {
     "skillLevel": "Skill Level",
-    "maxLevelError": "Max level should be grater then min level"
+    "maxLevelError": "Max level should be grater then min level",
+    "joinGameError":"Join Game Error",
+    "memberAlreadyExists":"Member Already Exists"
   }
 }

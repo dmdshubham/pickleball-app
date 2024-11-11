@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   TouchableOpacity,
   View,
@@ -34,6 +34,9 @@ import SectionBlock from '@screens/CreateGroup/components/SectionBlock';
 import { useTranslation } from 'react-i18next';
 import TimePicker from '@components/TimePicker';
 import { isiOS } from '@constants/platform';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { fetchGameDictionaryInfo } from '@redux/reducers/createGroupSlice';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
@@ -44,6 +47,7 @@ const wheelProps = {
 };
 
 const CreateNewGame = ({ route }) => {
+  const dispatch = useDispatch<AppDispatch>()
   const { isEdit } = route?.params;
   const [selectedDay, setSelectedDay] = useState('');
   const [selectedMonth, setSelectedMonth] = useState('');
@@ -73,6 +77,10 @@ const CreateNewGame = ({ route }) => {
   const [isDuprConnectionReq, setIsDuprConnectionReq] = useState(false);
   const [isResultSubmitToDupr, setIsResultSubmitToDupr] = useState(false);
   const [selectedTimezone, setSelectedTimezone] = useState('');
+
+  useEffect(() => {
+    dispatch(fetchGameDictionaryInfo());
+  }, []);
 
   const { t } = useTranslation();
 
