@@ -478,7 +478,8 @@ export enum SliceNames {
   exploreGame = 'exploreGame',
   joinGame = 'joinGame',
   gameSetting = 'gameSetting',
-  sendbirdChat = 'sendbirdChat'
+  sendbirdChat = 'sendbirdChat',
+  joinGroup = 'joinGroup',
 }
 
 export enum GameType {
