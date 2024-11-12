@@ -2,7 +2,7 @@ import Header from '@components/Header';
 import { FlatList } from 'react-native-gesture-handler';
 import RenderAccountSettings from './RenderAccountSettings';
 import Mail from '@assets/images/mail';
-import { Phone } from '@assets/images';
+import { DeleteAccount, Phone } from '@assets/images';
 import LockYellow from '@assets/images/lockYellow';
 import { goBack, navigate } from '@utils/navUtils';
 import {
@@ -12,16 +12,32 @@ import {
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Language from '@assets/images/language';
+import { alertBox } from '@utils/commonUtils';
+import { useTranslation } from 'react-i18next';
+import { useDeleteAccount } from './hooks/useDeleteAccount';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 export const AccountSettingList = [
   { icon: <Mail />, itemName: 'Labels.myAccount.emailAddress' },
   { icon: <Phone />, itemName: 'Labels.myAccount.changePhone' },
   { icon: <LockYellow />, itemName: 'Labels.myAccount.changePassword' },
   { icon: <Language />, itemName: 'Labels.myAccount.selectLanguage' },
-  { icon: <LockYellow />, itemName: 'Labels.myAccount.deleteMyAccount' },
+  { icon: <DeleteAccount />, itemName: 'Labels.myAccount.deleteMyAccount' },
 ];
 
 const Account = () => {
+  const { t } = useTranslation();
+  const { deleteMyAccount, loading } = useDeleteAccount();
+
+  const deleteAccountConfirmation = () => {
+    alertBox({
+      title: t('Labels.myAccount.deleteAccountHeading'),
+      message: t('Labels.myAccount.deleteAccountMessage'),
+      cancel: true,
+      onOkClick: () => deleteMyAccount(),
+    });
+  };
+
   const handleAccountSetting = (itemName: string) => {
     switch (itemName) {
       case 'Labels.myAccount.emailAddress':
@@ -33,11 +49,15 @@ const Account = () => {
       case 'Labels.myAccount.selectLanguage':
         navigate(SELECT_LANGUAGE);
         break;
+      case 'Labels.myAccount.deleteMyAccount':
+        deleteAccountConfirmation();
+        break;
     }
   };
   return (
     <CommonSafeAreaView>
       <Header title={'Labels.myAccount.account'} goBack={goBack} />
+      <ActivityIndicatorComponent visible={loading} />
       <FlatList
         data={AccountSettingList}
         renderItem={({ item }) =>
