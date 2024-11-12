@@ -69,6 +69,7 @@ export enum Color {
   borderColor = '#393741',
   lightWhite = '#ADACB0',
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
+  spanishDarkGray = '#475467',
 }
 
 export enum BorderRadius {
@@ -189,6 +190,7 @@ export enum Dimension {
   xxxLarge4 = 92,
   xxxxLarge1 = 96,
   xxxxLarge2 = 100,
+  dimension110 = 110,
   dimension125 = 125,
   dimension129 = 129,
   dimension295 = 295,
@@ -212,6 +214,7 @@ export enum IconSize {
 export enum FlexDirection {
   column = 'column',
   row = 'row',
+  wrap = 'wrap',
 }
 
 export enum FontWeight {
@@ -342,12 +345,10 @@ export enum Width {
   width5 = 5,
   width16 = 16,
   width20 = 20,
-  width30= 30,
+  width30 = 30,
   width40 = 40,
   width50 = 50,
-  
 }
-
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
@@ -478,7 +479,7 @@ export enum SliceNames {
   exploreGame = 'exploreGame',
   joinGame = 'joinGame',
   gameSetting = 'gameSetting',
-  sendbirdChat = 'sendbirdChat'
+  sendbirdChat = 'sendbirdChat',
 }
 
 export enum GameType {

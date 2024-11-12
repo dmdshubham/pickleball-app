@@ -33,6 +33,9 @@ import ChatGroupCourts from '@screens/Chats/ChatGroupCourts';
 import FriendList from '@screens/Chats/FriendList';
 import InviteFriends from '@screens/Chats/InviteFriends';
 import InviteFriendSuccess from '@screens/Chats/InviteFriendSuccess';
+import FindContacts from '@screens/Contacts/FindContacts';
+import ContactFriends from '@screens/Contacts/ContactFriends';
+import SearchFollowers from '@screens/Followers/SearchFollowers';
 
 const AppStack = createStackNavigator();
 
@@ -116,8 +119,14 @@ const AppNavigator = () => {
           component={FileViewerScreen}
         />
         <AppStack.Screen name={screens.FRIEND_LIST} component={FriendList} />
-        <AppStack.Screen name={screens.INVITE_FRIENDS} component={InviteFriends} />
-        <AppStack.Screen name={screens.INVITE_FRIEND_SUCCESS} component={InviteFriendSuccess} />
+        <AppStack.Screen
+          name={screens.INVITE_FRIENDS}
+          component={InviteFriends}
+        />
+        <AppStack.Screen
+          name={screens.INVITE_FRIEND_SUCCESS}
+          component={InviteFriendSuccess}
+        />
       </AppStack.Group>
       <AppStack.Screen name={screens.CREATE_GROUP} component={CreateGroup} />
       <AppStack.Screen
@@ -131,6 +140,15 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.CHAT_GROUP_COURTS}
         component={ChatGroupCourts}
+      />
+      <AppStack.Screen name={screens.FIND_CONTACTS} component={FindContacts} />
+      <AppStack.Screen
+        name={screens.CONTACT_FRIENDS}
+        component={ContactFriends}
+      />
+      <AppStack.Screen
+        name={screens.SEARCH_FOLLOWERS}
+        component={SearchFollowers}
       />
     </AppStack.Navigator>
   );
