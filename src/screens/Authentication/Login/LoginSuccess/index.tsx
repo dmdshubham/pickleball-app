@@ -6,7 +6,7 @@ import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { Text as RNText } from 'react-native';
 import { ButtonRole, Color } from '../../../../constants/common';
-import { BOTTOM_TAB, PERSONAL_INFO } from '../../../../constants/screens';
+import { BOTTOM_TAB, LOGIN_SUCCESS, PERSONAL_INFO } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
 import {
@@ -22,10 +22,15 @@ import LocationModal from '@components/LocationModal';
 import { styles } from './styles';
 import { useTranslation } from 'react-i18next';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const LoginSuccess = () => {
   const [isVisibleLocationView, setVisibleLocationView] = useState(false);
   const { userData } = useGetUserDetails();
+  const userProps = useUserTrackingProps();
+
   const dispatch = useDispatch();
   const setMyProfile = async () => {
     dispatch(resetState());
@@ -57,6 +62,9 @@ const LoginSuccess = () => {
   };
   const navigateToStep1 = () => {
     navigate(PERSONAL_INFO);
+    amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
+      screenName: LOGIN_SUCCESS
+    });
   };
 
   const renderModalView = () => (
