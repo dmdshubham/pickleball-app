@@ -480,6 +480,7 @@ export enum SliceNames {
   joinGame = 'joinGame',
   gameSetting = 'gameSetting',
   sendbirdChat = 'sendbirdChat',
+  deleteAccount = 'deleteAccount',
 }
 
 export enum GameType {

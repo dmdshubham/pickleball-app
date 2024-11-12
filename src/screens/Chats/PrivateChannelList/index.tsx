@@ -60,8 +60,6 @@ const PrivateChannelList = () => {
           );
           return (
             <>
-              {channel?.memberCount === Length.length2 &&
-              channel.customType === ChatEnum.PrivateChat ? (
                 <GroupList
                   channel={channel}
                   channelName={channelName}
@@ -78,13 +76,13 @@ const PrivateChannelList = () => {
                       setOpenModal(true);
                   }}
                 />
-              ) : null}
             </>
           );
         }}
         channelListQueryParams={{
           includeEmpty: true,
           includeFrozen: false,
+          customTypesFilter:[ChatEnum.PrivateChat]
         }}
       />
       <GroupOptionModal

@@ -11,7 +11,7 @@ export const initializeSentry = () => {
   Sentry.init({
     dsn: Config.SENTRY_DSN,
     enableAutoSessionTracking: true,
-    debug: true,
+    debug: false,
   });
 };
 

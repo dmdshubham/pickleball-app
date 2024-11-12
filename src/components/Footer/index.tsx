@@ -6,6 +6,9 @@ import Text from '../Text';
 import { LOGIN_IN, SIGNUP_EMAIL } from '../../constants/screens';
 import { navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 interface FooterProps {
   content: string;
@@ -18,8 +21,10 @@ export const baseTextStyle: TextStyle = {
 
 const Footer = ({ content }: FooterProps) => {
   const { t } = useTranslation();
+  const userProps = useUserTrackingProps();
   const openLoginScreen = () => {
     navigate(LOGIN_IN);
+    amplitudeTrackEvent(amplitudeEvents.LOGIN_CLICK, userProps);
   };
   const isLoginScreen = (text: string) => {
     if (text?.includes(t('Labels.common.Log_In'))) {
@@ -32,6 +37,7 @@ const Footer = ({ content }: FooterProps) => {
   };
   const openSignUpScreen = () => {
     navigate(SIGNUP_EMAIL);
+    amplitudeTrackEvent(amplitudeEvents.SIGNUP_CLICK, userProps);
   };
 
   const getActionLink = (text: string) => {

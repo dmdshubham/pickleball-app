@@ -12,6 +12,22 @@ import {
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
+  modalView: {
+    width: Percentages.hundred,
+    backgroundColor: Color.black,
+    borderTopStartRadius: Spacing.large3,
+    borderTopEndRadius: Spacing.large3,
+    shadowColor: Color.black,
+    shadowOffset: {
+      width: Dimension.xxxxSmall1,
+      height: Spacing.small1,
+    },
+    shadowOpacity: 0.6,
+    shadowRadius: BorderRadius.small2,
+    elevation: 5,
+    paddingBottom: Dimension.xxxLarge1,
+    height: Percentages.percent90
+  },
   paddingZero: {
     padding: Dimension.xxxxSmall1,
   },
@@ -77,5 +93,8 @@ export const styles = StyleSheet.create({
     position: Position.absolute, 
     bottom: Spacing.xxSmall, 
     right: Spacing.xxSmall,
+  },
+  enableLocationContainer:{
+    marginTop: Spacing.large3,
   }
 });

@@ -50,3 +50,8 @@ export const emailVerificationAPI = async (tokennumber: string) => {
   );
   return response;
 };
+
+export const deleteAccountAPI = async () => {
+  const response = await getData(API_ENDPOINTS.DELETE_ACCOUNT);
+  return response;
+};
