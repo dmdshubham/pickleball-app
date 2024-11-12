@@ -12,8 +12,10 @@ import { ContactTypes } from './types';
 import { contactsList } from '../../../data/DummyDataList';
 import { popToTop, push } from '@utils/navUtils';
 import { SEARCH_FOLLOWERS } from '@constants/screens';
+import { useTranslation } from 'react-i18next';
 
 const ContactFriends = ({}) => {
+  const { t } = useTranslation();
   const [contacts, setContacts] = useState(contactsList);
 
   const renderItem = ({ item }: { item: ContactTypes }) => (
@@ -43,14 +45,14 @@ const ContactFriends = ({}) => {
         </TouchableOpacity>
 
         <Text
-          content={Labels.contacts.playPickleball}
+          content={t('Labels.contacts.playPickleball')}
           style={styles.titleText}
         />
         <Text
           content={
-            Labels.contacts.excellent +
+            t('Labels.contacts.excellent') +
             contacts.length +
-            Labels.contacts.alreadyMemberPickleball
+            t('Labels.contacts.alreadyMemberPickleball')
           }
           style={styles.semiTitleText}
         />
@@ -68,7 +70,7 @@ const ContactFriends = ({}) => {
         <Button
           onPress={() => onContinue()}
           color={Color.chineseBlack}
-          title={Buttons.CONTINUE}
+          title={'Buttons.CONTINUE'}
           role={ButtonRole.primary}
         />
       </View>

@@ -5,8 +5,10 @@ import Text from '@components/Text';
 import { styles } from './styles';
 import SmallCloseGray from '@assets/images/SmallCrossIcon';
 import { SuggestedCardProps } from './types';
+import { useTranslation } from 'react-i18next';
 
 const SuggestedCard = ({ item, onFollow, onClose }: SuggestedCardProps) => {
+  const { t } = useTranslation();
   const getInitials = (fullName: string) => {
     const names = fullName.split(' ');
     return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
@@ -22,7 +24,7 @@ const SuggestedCard = ({ item, onFollow, onClose }: SuggestedCardProps) => {
       </View>
       <Text content={item?.name} style={styles.nameText} />
       <Text
-        content={Labels.contacts.contactAddressBook}
+        content={t('Labels.contacts.contactAddressBook')}
         style={styles.subtitleText}
         numberOfLines={1}
       />
@@ -35,8 +37,8 @@ const SuggestedCard = ({ item, onFollow, onClose }: SuggestedCardProps) => {
         <Text
           content={
             item.isFollowing
-              ? Labels.contacts.following
-              : Labels.contacts.follow
+              ? t('Labels.contacts.following')
+              : t('Labels.contacts.follow')
           }
           style={[
             styles.followButtonText,
