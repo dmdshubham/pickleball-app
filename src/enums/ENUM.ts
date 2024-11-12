@@ -59,6 +59,7 @@ export enum Status {
   SUCCESS = 'success',
   FULLFILLED = 'fulfilled',
   REJECTED = 'rejected',
+  STATUS409 = 409
 }
 
 export enum GameInfoType {
