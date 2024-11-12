@@ -23,7 +23,7 @@ const EndGamePopup = ({ handleClose, endGame }: EndGameProps) => {
   };
 
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.textView}>

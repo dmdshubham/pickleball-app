@@ -54,6 +54,8 @@ export const Buttons = {
   DELETE: 'Delete',
   CONFIRM: 'Confirm',
   UNDO: 'Undo',
+  ACCEPT: 'Accept',
+  REJECT: 'Reject',
 };
 
 export const Placeholders = {

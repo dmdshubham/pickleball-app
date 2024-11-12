@@ -29,7 +29,7 @@ const GamePermissionPopup = ({ handleClose, canInviteOther, canMsgToAdmin, setCa
   }
 
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={styles.modalView} >
           <View style={styles.permissionHeader}>

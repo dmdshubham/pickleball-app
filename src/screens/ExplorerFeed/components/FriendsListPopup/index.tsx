@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
   const { t } = useTranslation();
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={globalStyles.modalView}>
           <ProfileCircleHeader
