@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Image, View } from 'react-native';
+import { Alert, Image, Linking, Platform, View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
@@ -39,16 +39,36 @@ import {
   sendNetworkInfo,
   sendTimeZoneInfo,
 } from '@analytics/analytics';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { loading } = useSelector(state => state.reducer.emailVerification);
 
+  const requestLocationPermission = async () => {
+    const permission = Platform.select({
+      ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+      android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+    });
+    const result = await check(permission);
+    if (result === RESULTS.GRANTED) {
+      return true;
+    } else if (result === RESULTS.DENIED) {
+      const requestResult = await request(permission);
+      if (requestResult === RESULTS.GRANTED) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  };
+
   useEffect(() => {
     sendDeviceInfoEvent();
     sendNetworkInfo();
     sendTimeZoneInfo();
+    requestLocationPermission();
   }, []);
 
   const signUp = () => {

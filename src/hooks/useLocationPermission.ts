@@ -1,12 +1,12 @@
+import { AppStateEnum } from '@enums/ENUM';
 import { useEffect, useState } from 'react';
-import { Alert, Platform } from 'react-native';
+import { Platform } from 'react-native';
 import { check, PERMISSIONS, RESULTS } from 'react-native-permissions';
 import useAppState from './useAppState';
-import { AppStateEnum } from '@enums/ENUM';
-import { Buttons, Labels } from '@constants/labels';
 
 const useLocationPermission = () => {
   const [hasPermission, setHasPermission] = useState(false);
+  const [isPermissionChecked, setIsPermissionChecked] = useState(false);
   const appState = useAppState();
 
   const checkLocationPermission = async () => {
@@ -21,14 +21,10 @@ const useLocationPermission = () => {
       setHasPermission(true);
     } else if (result === RESULTS.DENIED || result === RESULTS.BLOCKED) {
       setHasPermission(false);
-      Alert.alert(
-        Labels.locationAlert.Title,
-        Labels.locationAlert.Message,
-        [{ text: Buttons.OK }]
-      );
     } else {
       setHasPermission(false);
     }
+    setIsPermissionChecked(true); // Mark that permission has been checked
   };
 
   useEffect(() => {
@@ -38,7 +34,8 @@ const useLocationPermission = () => {
     }
   }, [appState]);
 
-  return hasPermission;
+  // Return hasPermission only when permission check is completed
+  return isPermissionChecked ? hasPermission : null;
 };
 
 export default useLocationPermission;
