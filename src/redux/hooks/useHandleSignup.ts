@@ -4,6 +4,10 @@ import { InputFieldError, Labels } from '@constants/labels';
 import { UseHandleSignupProps } from '@screens/PersonalInfo/types';
 import { useChangePassword } from './useChangePassword';
 import { isPasswordValid } from '@utils/authUtils';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { SIGNUP_PASSWORD } from '@constants/screens';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 export const useHandleSignup = ({
   email,
@@ -17,6 +21,8 @@ export const useHandleSignup = ({
   const [inputError, setError] = useState('');
   const [passwordError, setPasswordError] = useState('');
   const { changeUserPassword } = useChangePassword();
+  const userProps = useUserTrackingProps();
+
   const handleContinue = () => {
     if (changePassword) {
       const params = {
@@ -55,6 +61,9 @@ export const useHandleSignup = ({
         force_recreation: true,
       };
       signup(params);
+      amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {
+        screenName: SIGNUP_PASSWORD
+      });
     }
   };
   const handleSetPassword = (value: string) => {

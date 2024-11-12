@@ -6,9 +6,10 @@ import { Adjust, AdjustConfig } from 'react-native-adjust';
 import { AdjustOaid } from 'react-native-adjust-oaid';
 import Config from 'react-native-config';
 import Gleap from 'react-native-gleapsdk';
-import { init } from '@amplitude/analytics-react-native';
+import * as amplitude from '@amplitude/analytics-react-native';
 
 export const initializeSDKs = () => {
+
   /** Adjust.com SDK initialisation */
   const env =
     Config.ENV === Environments.DEV || Config.ENV === Environments.STAGE
@@ -37,5 +38,5 @@ export const initializeSDKs = () => {
   Gleap.showFeedbackButton(false);
 
   // Amplitude SDK
-  init(`${Config.AMLITUDE_API_KEY}`);
+  amplitude.init(`${Config.AMLITUDE_API_KEY}`);
 };
