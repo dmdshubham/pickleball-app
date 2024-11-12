@@ -23,6 +23,10 @@ import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import { resetState } from '@redux/reducers/emailVerificationSlice';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { SIGNUP_EMAIL } from '@constants/screens';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -31,6 +35,7 @@ const SignupEmail = () => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useDispatch();
   const { emailLookUp, loading, error, data } = useValidEmail();
+  const userProps = useUserTrackingProps();
   const [emailVal, setEmail] = useState('');
   const [nameVal, setName] = useState('');
   const [surNameVal, setSurname] = useState('');
@@ -53,10 +58,18 @@ const SignupEmail = () => {
       setEmailError('InputFieldError.VALID_EMAIL');
     } else {
       emailLookUp(emailVal);
+      amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {
+        screenName: SIGNUP_EMAIL
+      });
     }
   };
 
-  const openPickleball = () => openPickleballWebsite();
+  const openPickleball = () => {
+    openPickleballWebsite();
+    amplitudeTrackEvent(amplitudeEvents.PICKLEBALL_URL_CLICK, userProps, {
+      screenName: SIGNUP_EMAIL
+    });
+  };
 
   const onChangeName = (value: string) => {
     setNameError('');

@@ -4,7 +4,7 @@ import ImageBackground from '../../../../components/ImageBackground';
 import Input from '../../../../components/TextInput';
 import Button from '../../../../components/Button';
 import { ButtonRole, Color } from '../../../../constants/common';
-import { SIGNUP_EMAIL } from '../../../../constants/screens';
+import { LOGIN_IN, SIGNUP_EMAIL } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import {
@@ -21,12 +21,16 @@ import { InputFieldError } from '@constants/labels';
 import { navigate } from '@utils/navUtils';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const Login = () => {
   const [emailVal, setEmail] = useState('');
   const [error, setError] = useState<unknown | string>(null);
 
   const { emailLookUp, loading, data, clearData } = useValidEmail();
+  const userProps = useUserTrackingProps();
 
   const dispatch = useDispatch();
   useEffect(() => {
@@ -42,10 +46,18 @@ const Login = () => {
     //will raise new PR for link screen
   };
 
-  const openPickleball = () => openPickleballWebsite();
+  const openPickleball = () => {
+    openPickleballWebsite();
+    amplitudeTrackEvent(amplitudeEvents.PICKLEBALL_URL_CLICK, userProps, {
+      screenName: LOGIN_IN
+    });
+  };
 
   const openSignUpScreen = () => {
     navigate(SIGNUP_EMAIL);
+    amplitudeTrackEvent(amplitudeEvents.SIGNUP_CLICK, userProps, {
+      screenName: LOGIN_IN
+    });
   };
 
   const handleOnChange = (value: string) => {
@@ -60,6 +72,9 @@ const Login = () => {
       setError(t('InputFieldError.VALID_EMAIL'));
     } else {
       emailLookUp(emailVal);
+      amplitudeTrackEvent(amplitudeEvents.LOGIN_WITH_PASSWORD, userProps, {
+        screenName: LOGIN_IN
+      });
     }
   };
 

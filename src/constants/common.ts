@@ -342,12 +342,10 @@ export enum Width {
   width5 = 5,
   width16 = 16,
   width20 = 20,
-  width30= 30,
+  width30 = 30,
   width40 = 40,
   width50 = 50,
-  
 }
-
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
@@ -478,7 +476,8 @@ export enum SliceNames {
   exploreGame = 'exploreGame',
   joinGame = 'joinGame',
   gameSetting = 'gameSetting',
-  sendbirdChat = 'sendbirdChat'
+  sendbirdChat = 'sendbirdChat',
+  deleteAccount = 'deleteAccount',
 }
 
 export enum GameType {
