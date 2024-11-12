@@ -4,6 +4,7 @@ import API_ENDPOINTS from './apiEndpoints';
 import { Alert } from 'react-native';
 import { errorMessage } from '@constants/errorMessage';
 import { handleError } from '@apis/Utils/utils';
+import { API_RESPONSE } from '@constants/apiResponse';
 
 type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
 
@@ -37,9 +38,10 @@ const handleRequest = async (
     return response.data;
   } catch (error) {
     if (error) {
-      console.log(error);
-
-      if (error?.response?.data?.error) {
+      if(error?.response?.data?.error === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
+        Alert.alert(errorMessage.INCORRECT_PASSWORD);
+      }
+      else if (error?.response?.data?.error) {
         handleError(error);
       } else {
         Alert.alert(errorMessage.INTERNAL_SERVER_ERROR);

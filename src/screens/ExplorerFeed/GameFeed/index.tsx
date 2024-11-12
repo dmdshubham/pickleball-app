@@ -3,7 +3,12 @@ import { FlatList, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
-import { FontSizes, Fonts, Spacing } from '../../../constants/common';
+import {
+  FontSizes,
+  Fonts,
+  SkillLevelRange,
+  Spacing,
+} from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { ProfileImages } from '../../../data/DummyDataList';
@@ -22,6 +27,9 @@ import { useTranslation } from 'react-i18next';
 import { useExploreGame } from '@redux/hooks/useExploreGame';
 import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { navigate } from '@utils/navUtils';
+import { isGuestUser } from '@utils/authRoles';
+import { CREATE_NEW_GAME } from '@constants/screens';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -36,7 +44,10 @@ const GameFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
   const radiusToSearchGame = 10; // TODO : Distance radius will be selcted by user in player profile (API change required)
-
+  const isGuestLogin = isGuestUser();
+  const [ratingRangeData, setRatingRangeData] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
   useEffect(() => {
     if (location) {
       getGameCourtList(
@@ -47,7 +58,13 @@ const GameFeed = () => {
     }
   }, [location]);
 
-  const createGame = () => {};
+  const createGame = () => {
+    if (isGuestLogin) {
+      setShowGuestModal(true);
+    } else {
+      navigate(CREATE_NEW_GAME, { isEdit: false });
+    }
+  };
 
   const handleClose = () => setIsVisibleGamesFilter(false);
   const { t } = useTranslation();
@@ -59,7 +76,7 @@ const GameFeed = () => {
   }, []);
 
   const getNearByContent = () => {
-    switch (nearByGameData?.total_game_count) {
+    switch (nearByGameData?.total_game_count ?? 0) {
       case 0:
         return `No ${t('Labels.exploreScreen.Game')}s ${t('Labels.exploreScreen.NearBy')}`;
       case 1:
@@ -105,8 +122,8 @@ const GameFeed = () => {
     };
     const gameLists = {
       location: locationDetails,
-      games: item.games
-    }
+      games: item.games,
+    };
     return (
       <LocationCard
         item={changeApiLocationObj(locationDetails)}
@@ -184,7 +201,12 @@ const GameFeed = () => {
         <FriendListPopup handleClose={() => setIsVisibleFriendsPopup(false)} />
       ) : null}
       {isVisibleGamesFilter ? (
-        <Filters filterData={GameFilterData} handleClose={handleClose} />
+        <Filters
+          filterData={GameFilterData}
+          handleClose={handleClose}
+          SkillLevelRangeData={ratingRangeData}
+          setRatingRangeData={setRatingRangeData}
+        />
       ) : null}
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />

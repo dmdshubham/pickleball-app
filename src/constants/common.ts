@@ -322,6 +322,7 @@ export enum Height {
   height1 = 1,
   height5 = 5,
   height16 = 16,
+  height20 = 20,
   height30 = 30,
   height40 = 40,
   height50 = 50,
@@ -335,6 +336,18 @@ export enum Height {
   height300 = 300,
   height400 = 400,
 }
+
+export enum Width {
+  width1 = 1,
+  width5 = 5,
+  width16 = 16,
+  width20 = 20,
+  width30= 30,
+  width40 = 40,
+  width50 = 50,
+  
+}
+
 
 export const windowHeight = Dimensions.get('window').height;
 export const windowWidth = Dimensions.get('window').width;
@@ -465,6 +478,7 @@ export enum SliceNames {
   exploreGame = 'exploreGame',
   joinGame = 'joinGame',
   gameSetting = 'gameSetting',
+  sendbirdChat = 'sendbirdChat'
 }
 
 export enum GameType {
@@ -472,7 +486,7 @@ export enum GameType {
   DOUBLES = 'Doubles', // game_format_id = 3
   PRACTICE = 'Practice', // game_format_id = 4
   DRILLS = 'Drills', // game_format_id = 5
-  SKINNY_SINGLES = 'Skinny Singles', // Need to check UI Card, game_format_id = 2
+  SKINNY_SINGLES = 'Skinny Singles', // removed from beta release, game_format_id = 2
 }
 
 export const SkillLevelRange = [
@@ -581,6 +595,7 @@ export enum ChatEnum {
   off = 'off',
   round = 'round',
   PrivateChat = 'Private Chat',
+  group = 'group',
 }
 
 export enum LoaderSize {

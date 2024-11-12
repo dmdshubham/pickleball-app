@@ -8,14 +8,14 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import { KeyboardType } from '@enums/ENUM';
 import { alertBox, regex } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
+import { SkillRatingProps } from './types';
 
 const SkillRatingsFilter = ({
   ratingListStyle,
   selectedSkillRating,
-}: {
-  ratingListStyle: ViewStyle;
-  selectedSkillRating?: (val: { min?: string; max?: string }) => void;
-}) => {
+  SkillLevelRangeData,
+  setRatingRangeData,
+}: SkillRatingProps) => {
   const { t } = useTranslation();
   const [showCustomInput, setShowCustomInput] = useState(false);
   const [selectedSkillRange, setSelectedSkillRange] = useState<{
@@ -145,6 +145,8 @@ const SkillRatingsFilter = ({
         isToggled={showCustomInput ? true : false}
         selectedSkill={setSelectedSkillRange}
         style={ratingListStyle}
+        SkillLevelRangeData={SkillLevelRangeData}
+        setRatingRangeData={setRatingRangeData}
       />
     </View>
   );

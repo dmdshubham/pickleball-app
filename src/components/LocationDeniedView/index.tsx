@@ -13,16 +13,18 @@ import { styles } from './styles';
 interface LocationDeniedViewProps {
   handleGoToSetting: () => void;
   buttonLabel?: string;
+  title?: string;
 }
 
 const LocationDeniedView = ({
   handleGoToSetting,
   buttonLabel = 'Labels.onboarding.Enable_Location_Button',
+  title = 'Labels.onboarding.Location_Denied',
 }: LocationDeniedViewProps) => {
   return (
     <View style={styles.accessDeniedTextContainer}>
       <Text
-        content={'Labels.onboarding.Location_Denied'}
+        content={title}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontMedium1}
       />

@@ -50,7 +50,12 @@
     "SUBMIT": "प्रस्तुत करें",
     "EMAIL_SIGNIN_LINK": "ईमेल के माध्यम से लॉगिन लिंक भेजें",
     "RESET_PASSWORD": "पासवर्ड रीसेट करें",
-    "OPEN_EMAIL_APP": "ईमेल ऐप खोलें"
+    "OPEN_EMAIL_APP": "ईमेल ऐप खोलें",
+    "CREATE_DUP_ACCOUNT": "DUPR खाता बनाएं",
+    "DONT_HAVE_DUPR": "मेरे पास DUPR नहीं है",
+    "DELETE": "हटाएं",
+    "CONFIRM": "पुष्टि करें",
+    "UNDO": "पूर्ववत करें"
   },
   "Placeholders": {
     "ENTER_EMAIL": "ईमेल दर्ज करें",

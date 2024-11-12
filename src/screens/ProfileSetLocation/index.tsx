@@ -83,27 +83,29 @@ const ProfileSetLocation = () => {
             buttonLabel={'Labels.onboarding.Enable_Location_Button'}
           />
         )}
-        <BottomView>
-          <View style={styles.bottomTexts}>
-            <Text
-              content={'Labels.onboarding.Step_Six_Set_Radius'}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
-            />
-            <Text
-              content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
-            />
-          </View>
+        {location ? (
+          <BottomView>
+            <View style={styles.bottomTexts}>
+              <Text
+                content={'Labels.onboarding.Step_Six_Set_Radius'}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+              />
+              <Text
+                content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+              />
+            </View>
 
-          <Slider
-            min={SliderValues.MIN}
-            max={SliderValues.MAX}
-            value={sliderValue}
-            onValueChange={setSliderValue}
-          />
-        </BottomView>
+            <Slider
+              min={SliderValues.MIN}
+              max={SliderValues.MAX}
+              value={sliderValue}
+              onValueChange={setSliderValue}
+            />
+          </BottomView>
+        ) : null}
 
         <OnboardingFooter
           onBackPress={() => {

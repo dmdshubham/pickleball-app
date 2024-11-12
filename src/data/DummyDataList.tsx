@@ -7,8 +7,6 @@ import {
   CalendarYellow,
   UserYellow,
   Tournaments_near,
-  Search,
-  CHAT_USER_DEFAULT_PIC,
 } from '@assets/images';
 import { ChatEnum, GameType, SliceNames } from '@constants/common';
 import { Labels } from '@constants/labels';
@@ -439,7 +437,7 @@ export const InviteGroupList = [
 
 export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 
-export const GameInviteLink = 'https://pbgo.app/alsfdnsldnflksdn';
+export const GameInviteLink = 'pickleballgo://joingame/';
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
@@ -663,19 +661,71 @@ export const GameDirectoryData = {
 };
 export const FriendsListData = [
   {
-    name: 'Leonal Messi',
-    profileUrl: CHAT_USER_DEFAULT_PIC,
+    name: 'Anne Heslop',
+    profileUrl: '',
+    inviteAccepted: true,
+    userId: 'user_1234560',
+  },
+];
+export const ContactsData = [
+  {
+    name: 'Cara Tyson',
+    profileUrl: '',
+    userId: 'user_1234561',
+    inviteAccepted: false,
   },
   {
-    name: 'Critiano Ronaldo',
-    profileUrl: CHAT_USER_DEFAULT_PIC,
+    name: 'Karen Hudson',
+    profileUrl: '',
+    userId: 'user_1234562',
+    inviteAccepted: false,
   },
   {
-    name: 'Sachin Tendulkar',
-    profileUrl: CHAT_USER_DEFAULT_PIC,
+    name: 'Peter Smith',
+    profileUrl: '',
+    userId: 'user_1234563',
+    inviteAccepted: false,
   },
   {
-    name: 'Ms Dhoni',
-    profileUrl: CHAT_USER_DEFAULT_PIC,
+    name: 'Susan Forester',
+    profileUrl: '',
+    userId: 'user_1234564',
+    inviteAccepted: false,
+  },
+  {
+    name: 'Steve Jackson',
+    profileUrl: '',
+    userId: 'user_1234565',
+    inviteAccepted: false,
+  },
+  {
+    name: 'Karen Hudson',
+    profileUrl: '',
+    inviteAccepted: false,
+    userId: 'user_1234566',
+  },
+  {
+    name: 'Susan Forester',
+    profileUrl: '',
+    inviteAccepted: false,
+    userId: 'user_1234567',
+  },
+  {
+    name: 'Dwaine Wright',
+    profileUrl: '',
+    inviteAccepted: true,
+    userId: 'user_1234568',
+  },
+  {
+    name: 'Virat Cheeku',
+    profileUrl: '',
+    inviteAccepted: false,
+    userId: 'user_1234569',
+  },
+  {
+    name: 'Dhoni Thala ',
+    profileUrl: '',
+    inviteAccepted: true,
+    userId: 'user_1234570',
   },
 ];

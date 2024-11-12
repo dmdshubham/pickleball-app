@@ -50,7 +50,12 @@
     "SUBMIT": "Odeslat",
     "EMAIL_SIGNIN_LINK": "Poslat odkaz na přihlášení e-mailem",
     "RESET_PASSWORD": "Obnovit heslo",
-    "OPEN_EMAIL_APP": "Otevřít e-mailovou aplikaci"
+    "OPEN_EMAIL_APP": "Otevřít e-mailovou aplikaci",
+    "CREATE_DUP_ACCOUNT": "Vytvořit účet DUPR",
+    "DONT_HAVE_DUPR": "Nemám DUPR",
+    "DELETE": "Smazat",
+    "CONFIRM": "Potvrdit",
+    "UNDO": "Zpět"
   },
   "Placeholders": {
     "ENTER_EMAIL": "Zadejte e-mail",

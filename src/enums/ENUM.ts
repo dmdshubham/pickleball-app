@@ -59,6 +59,7 @@ export enum Status {
   SUCCESS = 'success',
   FULLFILLED = 'fulfilled',
   REJECTED = 'rejected',
+  STATUS409 = 409
 }
 
 export enum GameInfoType {
@@ -196,4 +197,9 @@ export enum KeyboardShowEnum {
   KEYBOARD_DID_SHOW = 'keyboardDidShow',
   KEYBOARD_WILL_HIDE = 'keyboardWillHide',
   KEYBOARD_DID_HIDE = 'keyboardDidHide',
+}
+
+export enum Overflow {
+  HIDDEN = 'hidden',
+  VISIBLE = 'visible',
 }

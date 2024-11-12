@@ -3,7 +3,12 @@ import React, { useState } from 'react';
 import { Labels } from '../../constants/labels';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../components/Text';
-import { FontSizes, Fonts, Color } from '../../constants/common';
+import {
+  FontSizes,
+  Fonts,
+  Color,
+  SkillLevelRange,
+} from '../../constants/common';
 import { styles } from './styles';
 
 import ModalView from '@components/ModalView';
@@ -12,7 +17,15 @@ import { CloseYellow } from '@assets/images';
 import SkillRatingsFilter from './SkillRatingsFilter';
 import { FilterType } from '@enums/ENUM';
 
-const Filters = ({ filterData, handleClose }: closeButtonProps) => {
+const Filters = ({
+  filterData,
+  handleClose,
+  SkillLevelRangeData,
+  setRatingRangeData,
+}: closeButtonProps) => {
+  const [skillRatingSelection, setSkillRatingSelection] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
   const [data, setData] = useState(filterData);
 
   const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (
@@ -21,34 +34,52 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
         <Text content={title} style={styles.sectionBlockTitleText} />
       </View>
       <View style={styles.sectionBlockContent}>
-        {content && content?.map((item: string, itemIndex: number) => (
-          <TouchableOpacity
-            onPress={() => {
-              const newItems = [...data];
-              newItems[slugIndex].content.forEach((item, index) => {
-                newItems[slugIndex].content[index].isSelected = false;
-              });
-              newItems[slugIndex].content[itemIndex].isSelected =
-                !data[slugIndex].content[itemIndex].isSelected;
-              setData(newItems);
-            }}
-            style={[
-              {
-                backgroundColor: item.isSelected ? Color.iris : 'transparent',
-                borderColor: item.isSelected ? Color.iris : Color.white,
-              },
-              styles.optionWrapper,
-            ]}>
-            <Text content={item.title} style={styles.optionText} />
-          </TouchableOpacity>
-        ))}
+        {content ? (
+          <FlatList
+            style={styles.sectionBlockContent}
+            scrollEnabled={false}
+            data={content}
+            renderItem={item => renderFilterContent(item, slugIndex)}
+            keyExtractor={(item, index) => index.toString()}
+          />
+        ) : null}
       </View>
     </View>
   );
 
+  const renderFilterContent = ({ item, index }, slugIndex) => {
+    return (
+      <TouchableOpacity
+        onPress={() => {
+          const newItems = [...data];
+          newItems[slugIndex].content.forEach((item, index) => {
+            newItems[slugIndex].content[index].isSelected = false;
+          });
+          newItems[slugIndex].content[index].isSelected =
+            !data[slugIndex].content[index].isSelected;
+          setData(newItems);
+        }}
+        style={[
+          {
+            backgroundColor: item.isSelected ? Color.iris : 'transparent',
+            borderColor: item.isSelected ? Color.iris : Color.white,
+          },
+          styles.optionWrapper,
+        ]}>
+        <Text content={item.title} style={styles.optionText} />
+      </TouchableOpacity>
+    );
+  };
+  console.log(SkillLevelRangeData, '--SkillLevelRangeData--');
+
   const renderFilterItem = ({ item, index }) => {
     if (item.slug === FilterType.SKILL_LEVELS) {
-      return <SkillRatingsFilter />;
+      return (
+        <SkillRatingsFilter
+          SkillLevelRangeData={SkillLevelRangeData}
+          setRatingRangeData={setRatingRangeData}
+        />
+      );
     } else {
       return (
         <SectionBlock
@@ -63,7 +94,7 @@ const Filters = ({ filterData, handleClose }: closeButtonProps) => {
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={styles.modalView}>
+        <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
           <View style={styles.topHeadingView}>
             <View style={styles.headingTitleView}>
               <Text

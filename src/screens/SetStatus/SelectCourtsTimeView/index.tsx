@@ -10,13 +10,18 @@ import {
   RadioUnseleted,
 } from '@assets/images';
 import { ListItemProps, SelectCourtsTimeProps } from './Types/types.ts';
-import { convertTo12HourFormat, getShortDay, sortItems } from '@utils/commonUtils.ts';
+import {
+  convertTo12HourFormat,
+  getShortDay,
+  sortItems,
+} from '@utils/commonUtils.ts';
 import { CourtAndTimeListType } from '@enums/ENUM.ts';
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData/index.tsx';
 import { navigate } from '@utils/navUtils.ts';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens.ts';
+import ActivityIndicatorComponent from '@components/ActivityIndicator/index.tsx';
 
 const SelectCourtsTimeView = ({
   listData = [],
@@ -29,6 +34,7 @@ const SelectCourtsTimeView = ({
   isToggle,
   type,
   addedCourts,
+  loading,
 }: SelectCourtsTimeProps) => {
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
@@ -37,7 +43,7 @@ const SelectCourtsTimeView = ({
   useEffect(() => {
     if (addedCourts) {
       setSelectedCourts(addedCourts);
-      onSelectCourts && onSelectCourts(addedCourts); 
+      onSelectCourts && onSelectCourts(addedCourts);
     }
   }, [addedCourts]);
 
@@ -86,11 +92,15 @@ const SelectCourtsTimeView = ({
 
   // Handle court selection
   const handleCourtSelection = court => {
-    const isSelected = selectedCourts?.some(item => item.court_id === court.court_id);
+    const isSelected = selectedCourts?.some(
+      item => item.court_id === court.court_id,
+    );
     let updatedCourts;
-  
+
     if (isSelected) {
-      updatedCourts = selectedCourts?.filter(item => item.court_id !== court.court_id);
+      updatedCourts = selectedCourts?.filter(
+        item => item.court_id !== court.court_id,
+      );
     } else {
       updatedCourts = [
         ...selectedCourts,
@@ -101,7 +111,7 @@ const SelectCourtsTimeView = ({
         },
       ];
     }
-  
+
     setSelectedCourts(updatedCourts);
     onSelectCourts(updatedCourts);
   };
@@ -201,7 +211,10 @@ const SelectCourtsTimeView = ({
 
   // ------ List View ------ //
   const courtsTimeListView = () => {
-    const sortedListData = type === CourtAndTimeListType.COURTS ? sortItems([...listData], selectedCourts) : listData;
+    const sortedListData =
+      type === CourtAndTimeListType.COURTS
+        ? sortItems([...listData], selectedCourts)
+        : listData;
     return (
       <View>
         <View style={styles.courtListFirstItem}>
@@ -310,6 +323,7 @@ const SelectCourtsTimeView = ({
 
   return (
     <View>
+      {loading && <ActivityIndicatorComponent visible={loading} />}
       {selectCourtsView()}
       {courtsTimeListView()}
     </View>

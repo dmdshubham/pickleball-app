@@ -5,6 +5,7 @@ export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.black,
     flexGrow: 1,
+    paddingTop: Spacing.large3
   },
   flexGrow: {
     flexGrow: 1,

@@ -316,6 +316,14 @@ export const getShortDay = (day: string) => {
   return day.slice(0, 3).toUpperCase();
 };
 
+export const sortItems = (list, selectedCourts) => {
+  return list.sort((a, b) => {
+    const isASelected = selectedCourts.some(court => court.court_id === a.court_id);
+    const isBSelected = selectedCourts.some(court => court.court_id === b.court_id);
+    return isBSelected - isASelected;
+  });
+};
+
 // Base width and height to scale from (based on a standard design size, like iPhone 11 Pro - 375x812)
 const BASE_WIDTH = Dimension.dimension350;
 const BASE_HEIGHT = Dimension.dimension680;
