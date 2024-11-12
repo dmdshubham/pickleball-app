@@ -5,6 +5,7 @@ import {
   FontSizes,
   Fonts,
   ResizeMode,
+  SkillLevelRange,
   Spacing,
   Steps,
 } from '@constants/common';
@@ -47,6 +48,9 @@ const CreateNewGroup = ({
     min: '',
     max: '',
   });
+  const [ratingRangeData, setRatingRangeData] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -191,6 +195,8 @@ const CreateNewGroup = ({
         <SkillRatingsFilter
           selectedSkillRating={setSkillLevel}
           ratingListStyle={styles.ratingButtonBg}
+          SkillLevelRangeData={ratingRangeData}
+          setRatingRangeData={setRatingRangeData}
         />
         <Text
           content={'Labels.newGroup.GroupFormats'}
