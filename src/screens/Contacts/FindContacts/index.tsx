@@ -8,7 +8,7 @@ import { styles } from './styles';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
-import { push } from '@utils/navUtils';
+import { popToTop, push } from '@utils/navUtils';
 import { CONTACT_FRIENDS } from '@constants/screens';
 
 const FindContacts = ({}) => {
@@ -23,7 +23,7 @@ const FindContacts = ({}) => {
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
       <View style={styles.container}>
-        <TouchableOpacity style={styles.skipButton}>
+        <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
           <Text content={Labels.contacts.skip} style={styles.skipHeader} />
         </TouchableOpacity>
         <Text content={Labels.contacts.findFriends} style={styles.titleText} />

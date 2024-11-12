@@ -10,7 +10,7 @@ import CloseGray from '@assets/images/closeGray';
 import ContactCard from '@components/ContactCard';
 import { ContactTypes } from './types';
 import { contactsList } from '../../../data/DummyDataList';
-import { push } from '@utils/navUtils';
+import { popToTop, push } from '@utils/navUtils';
 import { SEARCH_FOLLOWERS } from '@constants/screens';
 
 const ContactFriends = ({}) => {
@@ -38,7 +38,7 @@ const ContactFriends = ({}) => {
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
       <View style={styles.container}>
-        <TouchableOpacity style={styles.skipButton}>
+        <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
           <CloseGray />
         </TouchableOpacity>
 

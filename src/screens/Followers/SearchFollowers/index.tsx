@@ -9,6 +9,7 @@ import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import SuggestedCard from '../components/SuggestedCard';
 import ContactListItem from '../components/ContactListItem';
 import { otherContacts, suggestedContacts } from '../../../data/DummyDataList';
+import { popToTop } from '@utils/navUtils';
 
 const SearchFollowers = ({}) => {
   const [searchText, setSearchText] = useState('');
@@ -51,7 +52,7 @@ const SearchFollowers = ({}) => {
   const handleSearch = () => {};
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
-      <TouchableOpacity style={styles.skipButton}>
+      <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
         <CloseGray />
       </TouchableOpacity>
       <View style={styles.searchContainer}>
