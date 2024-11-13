@@ -507,6 +507,7 @@ export const Labels = {
     subtitle: 'Subtitle 2',
     searchGroup: 'Search in group',
     leaveGroup: 'Leave group',
+    joinGroup: 'Join group',
     SelectMembers: 'Select members',
     Create: 'Create',
     NoNameWithBrackets: '(No Name)',

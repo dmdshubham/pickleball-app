@@ -601,13 +601,14 @@ export const groupSettingsMenu = [
     icon: <ChatCourtsIcon />,
     label: Labels.exploreScreen.Courts,
     key: SliceNames.courts,
-  },
-  {
-    icon: <LeaveIcon />,
-    label: Labels.chatFeed.leaveGroup,
-    key: ChatEnum.leaveGroup,
-  },
+  }
 ];
+
+export const groupLeaveOption = {
+  icon: <LeaveIcon />,
+  label: Labels.chatFeed.leaveGroup,
+  key: ChatEnum.leaveGroup,
+};
 
 export const PaddleNewsCardDetails: PaddleNewsCardProps = {
   isOthers: false,
