@@ -12,7 +12,10 @@ export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.black,
     flex: Spacing.xSmall1,
+  },
+  semiContainer: {
     paddingHorizontal: Spacing.large2,
+    flex: Spacing.xSmall1,
   },
   skipButton: {
     height: Spacing.large3,
@@ -48,5 +51,8 @@ export const styles = StyleSheet.create({
   contactsGrid: {
     marginTop: Spacing.xxxLarge4,
     paddingBottom: Spacing.xxxLarge4,
+  },
+  buttonContainer: {
+    marginBottom: Spacing.large2,
   },
 });

@@ -4,8 +4,10 @@ import Text from '@components/Text';
 import { styles } from './styles';
 import { Labels } from '@constants/labels';
 import { ContactCardProps } from './types';
+import { useTranslation } from 'react-i18next';
 
 const ContactCard = ({ item, onFollow }: ContactCardProps) => {
+  const { t } = useTranslation();
   const getInitials = (fullName: string) => {
     const names = fullName.split(' ');
     if (names.length >= 2) {
@@ -29,8 +31,8 @@ const ContactCard = ({ item, onFollow }: ContactCardProps) => {
         <Text
           content={
             item?.isFollowing
-              ? Labels.contacts.following
-              : Labels.contacts.follow
+              ? t('Labels.contacts.following')
+              : t('Labels.contacts.follow')
           }
           style={[
             styles.followButtonText,

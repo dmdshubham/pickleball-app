@@ -21,21 +21,24 @@ const FindContacts = ({}) => {
   };
 
   return (
-    <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+    <SafeAreaView style={[globalStyles.flex1, styles.mainContainer]}>
       <View style={styles.container}>
         <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
-          <Text content={Labels.contacts.skip} style={styles.skipHeader} />
+          <Text content={t('Labels.contacts.skip')} style={styles.skipHeader} />
         </TouchableOpacity>
-        <Text content={Labels.contacts.findFriends} style={styles.titleText} />
         <Text
-          content={Labels.contacts.syncContactsDesc}
+          content={t('Labels.contacts.findFriends')}
+          style={styles.titleText}
+        />
+        <Text
+          content={t('Labels.contacts.syncContactsDesc')}
           style={styles.semiTitleText}
         />
         <View style={styles.semiContainer}>
           <TextWrapper>
             <Text
               style={styles.descriptionText}
-              content={Labels.contacts.contactsUploadedToServer}
+              content={t('Labels.contacts.contactsUploadedToServer')}
               links={[
                 {
                   text: t('Labels.myAccount.privacyPolicy'),
@@ -50,6 +53,7 @@ const FindContacts = ({}) => {
             color={Color.chineseBlack}
             title={'Buttons.CONTINUE'}
             role={ButtonRole.primary}
+            style={styles.buttonContainer}
           />
         </View>
       </View>

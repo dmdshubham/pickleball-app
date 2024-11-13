@@ -567,6 +567,23 @@
       "InviteSent": "Your group was created!",
       "InvitedLable": "You invited:",
       "createGroupSetup": "Now that your group is set up you can:"
+    },
+    "contacts": {
+      "findFriends": "Find your friends and follow to play",
+      "syncContactsDesc":
+        "Sync your contacts to find friends on PickleballGo, private message, create groups and challenge to games",
+      "contactsUploadedToServer":
+        "Your contacts are uploaded to PickleballGo servers and temporarly processed to help you find friends. Your contacts are never shared with third parties. Learn more on our Privacy Policy.",
+      "skip": "Skip",
+      "follow": "Follow",
+      "playPickleball": "Let’s play pickleball!",
+      "excellent": "Excellent! ",
+      "alreadyMemberPickleball": " of your friends are already on PickleballGo.",
+      "searchPlayers": "Search by players",
+      "suggested": "Suggested",
+      "othersToFollow": "Others people to follow",
+      "contactAddressBook": "Contact from your address book",
+      "following": "Following"
     }
   },
 
