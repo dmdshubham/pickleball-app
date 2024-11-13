@@ -19,12 +19,12 @@ import {
   PlusWhite,
 } from '../../assets/images';
 import { styles } from './styles';
-import { BOTTOM_TAB, CREATE_NEW_GAME } from '@constants/screens';
+import { BOTTOM_TAB, CREATE_GROUP, CREATE_NEW_GAME } from '@constants/screens';
 import { navigate, reset } from '@utils/navUtils';
 
 const FinalSuccess = () => {
   const handleNewGroup = () => {
-    // functionality will be apply in other PR
+    navigate(CREATE_GROUP)
   };
 
   const handleNewGame = () => {

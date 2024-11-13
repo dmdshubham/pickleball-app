@@ -35,7 +35,6 @@ const NewGameSuccess = () => {
   const route = useRoute();
   const { response } = route.params;
 
-  const handleNewGroup = () => {};
 
   const gameType = response?.is_private ? 'Private' : 'Public';
   const playersCount = response?.max_players;
@@ -48,6 +47,11 @@ const NewGameSuccess = () => {
   const handleNewGame = () => {
     navigate(CREATE_NEW_GAME, { isEdit: false });
   };
+
+  const handleNewGroup = () => {
+    navigate(screens.CREATE_GROUP)
+  };
+
 
   const handleViewGame = () => {
     navigate(GAME_INFO, { gameDetails: SinglesNewsDummyList[0] });
