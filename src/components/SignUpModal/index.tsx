@@ -21,7 +21,7 @@ const SignUpModal = ({ handleClose, handleSignUp }: SignUpModalListProps) => {
     dispatch(unAuthUser());
   };
   return (
-    <ModalView fromSignup={true} onRequestClose={handleClose}>
+    <ModalView fromSignup={true}>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.textView}>
