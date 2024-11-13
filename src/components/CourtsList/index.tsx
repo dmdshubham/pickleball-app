@@ -1,13 +1,17 @@
 import { FlatList } from 'react-native';
 import ListItem from './ListItem';
+import { Court } from '../../types/common';
 
 interface CourtsListProps {
-  filteredData: Array<{ court_id: string }>;
-  handleToggleFavourite: (id: string) => void;
-  favCourtIds: Array<string>;
+  filteredData: Court[];
+  handleToggleFavourite: (id: string | number) => void;
+  favCourtIds: Array<number>;
   onPressCall?: boolean;
   scrollEnabled?: boolean;
   screen?: string;
+  selectedItem?: number | null;
+  setSelectedItem?: (id: number | null) => void;
+  isBorderSelection?:boolean
 }
 
 const CourtsList = ({
@@ -16,9 +20,9 @@ const CourtsList = ({
   favCourtIds,
   onPressCall,
   scrollEnabled = false,
-  screen,
   selectedItem,
   setSelectedItem,
+  isBorderSelection
 }: CourtsListProps) => {
   return (
     <FlatList
@@ -31,9 +35,9 @@ const CourtsList = ({
           item={item}
           handleToggleFavourite={handleToggleFavourite}
           favCourtIds={favCourtIds}
-          screen={screen}
           selectedItem={selectedItem}
           setSelectedItem={setSelectedItem}
+          isBorderSelection={isBorderSelection}
         />
       )}
     />

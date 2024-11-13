@@ -597,10 +597,15 @@ export const groupSettingsMenu = [
     key: ChatEnum.game,
   },
   {
-    icon: <ChatCourtsIcon />,
+    icon: <ChatCourtsIcon strokeWidth={2} />,
     label: Labels.exploreScreen.Courts,
     key: SliceNames.courts,
-  }
+  },
+  {
+    icon: <LeaveIcon />,
+    label: Labels.chatFeed.leaveGroup,
+    key: ChatEnum.leaveGroup,
+  },
 ];
 
 export const groupLeaveOption = {

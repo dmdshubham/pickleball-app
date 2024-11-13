@@ -205,6 +205,7 @@ const CreateNewGroup = ({
           ratingListStyle={styles.ratingButtonBg}
           SkillLevelRangeData={ratingRangeData}
           setRatingRangeData={setRatingRangeData}
+          scrollEnabled={false}
         />
         <Text
           content={'Labels.newGroup.GroupFormats'}

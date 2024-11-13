@@ -1,21 +1,15 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, FlatList } from 'react-native';
-import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import styles from './styles';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import ToggleSwitch from '@components/ToggleSwitch';
-import { ButtonRole, ChatEnum, Color, SliceNames } from '@constants/common';
-import InviteLink from '@components/InviteLink';
+import { ChatEnum, SliceNames } from '@constants/common';
 import {
-  GameInviteLink,
-  groupLeaveOption,
   groupSettingsMenu,
 } from '../../../../../data/DummyDataList';
 import MenuItem from '../MenuItem';
 import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
-import Button from '@components/Button';
-import { useJoinGroup } from '@redux/hooks/useJoinGroup';
 
 const GroupSettingsMenu = ({
   onChangeToggle,
@@ -23,10 +17,8 @@ const GroupSettingsMenu = ({
   onPressLeaveGroup,
   onPressGame,
   onPressCourts,
+  channel,
 }: GroupSettingsMenuProps) => {
-  const { joinGroupWithCode, joinGroupData, loading, groupJoiningCode } = useJoinGroup()
-  const [isUserJoined, setIsUserJoined] = useState(false) // TODO - isAlready joined logic from backend.
-  const [groupOptions, setGroupOptions] = useState(groupSettingsMenu)
   const handlePress = (key: string) => {
     switch (key) {
       case ChatEnum.members:
@@ -45,12 +37,6 @@ const GroupSettingsMenu = ({
     }
   };
 
-  const onJoinGroup = () => {
-    // joinGroupWithCode("1")  // TODO - need to replace with joining code.
-    setIsUserJoined(true)
-    setGroupOptions(prev => [...prev, groupLeaveOption]) // TODO: can add more option on join group
-  }
-
   const renderItem = ({
     item,
     index,
@@ -59,41 +45,35 @@ const GroupSettingsMenu = ({
     index: number;
   }) => <MenuItem item={item} handlePress={() => handlePress(item.key)} />;
 
+  const filteredMenuItem = groupSettingsMenu.filter(ele =>
+    channel?.myMemberState === String(ChatEnum.joined)
+      ? ele
+      : ele.label !== ChatEnum.leave_group,
+  );
+
   return (
     <View style={styles.menuContainer}>
-      {isUserJoined ?
-      <View style={styles.menuItem}>
-        <View style={styles.rowCenter}>
-          <View style={styles.notificationIconView}>
-            <YellowBellIcon />
+      {channel?.myMemberState === String(ChatEnum.joined) ? (
+        <View style={styles.menuItem}>
+          <View style={styles.rowCenter}>
+            <View style={styles.notificationIconView}>
+              <YellowBellIcon />
+            </View>
+            <Text
+              content={'Labels.chatFeed.notifications'}
+              style={styles.menuTextStyle}
+            />
           </View>
-          <Text
-            content={'Labels.chatFeed.notifications'}
-            style={styles.menuTextStyle}
-          />
+          <ToggleSwitch onChangeToggle={onChangeToggle} />
         </View>
-        <ToggleSwitch onChangeToggle={onChangeToggle} />
-      </View> : null
-      }
+      ) : null}
       <FlatList
-        data={groupOptions}
-        extraData={groupOptions}
+        data={filteredMenuItem}
+        extraData={filteredMenuItem}
         scrollEnabled={false}
-        keyExtractor={(item, index) => index.toString()}
+        keyExtractor={(_, index) => index.toString()}
         renderItem={renderItem}
       />
-      <View style={styles.inviteLinkContainer}>
-        <InviteLink link={GameInviteLink} />
-      </View>
-      {!isUserJoined ?
-      <View style={styles.bottomButton}>
-        <Button 
-          title={Labels.chatFeed.joinGroup}
-          onPress={onJoinGroup} 
-          color={Color.chineseBlack}
-          role={ButtonRole.primary}
-        />
-      </View> : null}
     </View>
   );
 };

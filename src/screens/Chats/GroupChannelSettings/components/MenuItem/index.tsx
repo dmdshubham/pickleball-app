@@ -4,14 +4,14 @@ import Text from '@components/Text';
 import { RightArrow } from '@assets/images';
 import { Color, Spacing } from '@constants/common';
 import styles from './styles';
-import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
+import { GroupSettingsMenuItem } from './types';
 
 const MenuItem = ({
   item,
   handlePress,
 }: {
   item: GroupSettingsMenuItem;
-  handlePress: GroupSettingsMenuProps;
+  handlePress: (val: string) => void;
 }) => {
   return (
     <TouchableOpacity
