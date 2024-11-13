@@ -5,12 +5,11 @@ import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { gameRequestPopupProps } from './types';
 import GameCard from '@components/GameCard';
-import { changeApiGameObj } from '../../../models/gameModel';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import { useTranslation } from 'react-i18next';
 import { GameMemberList, ProfileImages, SinglesNewsDummyList } from '../../../data/DummyDataList';
 
-const GameRequestPopup = ({
+const GameRequestPopup = ({ 
   handleClose,
 }: gameRequestPopupProps) => {
   const [listData, setListData] = useState(SinglesNewsDummyList);
@@ -39,7 +38,7 @@ const GameRequestPopup = ({
   };
 
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
           {gameRequestHeader()}
@@ -55,4 +54,5 @@ const GameRequestPopup = ({
     </ModalView>
   );
 };
+
 export default GameRequestPopup;

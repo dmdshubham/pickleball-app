@@ -10,8 +10,10 @@ import SuggestedCard from '../components/SuggestedCard';
 import ContactListItem from '../components/ContactListItem';
 import { otherContacts, suggestedContacts } from '../../../data/DummyDataList';
 import { popToTop } from '@utils/navUtils';
+import { useTranslation } from 'react-i18next';
 
 const SearchFollowers = ({}) => {
+  const { t } = useTranslation();
   const [searchText, setSearchText] = useState('');
   const [suggested, setSuggested] = useState(suggestedContacts);
   const [others, setOthers] = useState(otherContacts);
@@ -59,7 +61,7 @@ const SearchFollowers = ({}) => {
         <SearchBar
           searchText={searchText}
           handleSearch={handleSearch}
-          placeHolder={`${Labels.contacts.searchPlayers}`}
+          placeHolder={`${t('Labels.contacts.searchPlayers')}`}
           autoFocus={false}
         />
       </View>
@@ -72,7 +74,7 @@ const SearchFollowers = ({}) => {
         ListHeaderComponent={() => (
           <>
             <Text
-              content={Labels.contacts.suggested}
+              content={t('Labels.contacts.suggested')}
               style={styles.sectionTitle}
             />
             <FlatList
@@ -84,7 +86,7 @@ const SearchFollowers = ({}) => {
               contentContainerStyle={styles.cardsContainer}
             />
             <Text
-              content={Labels.contacts.othersToFollow}
+              content={t('Labels.contacts.othersToFollow')}
               style={styles.sectionTitle}
             />
           </>

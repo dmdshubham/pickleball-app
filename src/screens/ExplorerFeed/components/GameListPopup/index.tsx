@@ -36,7 +36,7 @@ const GameListPopup = ({
   );
 
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
           <LocationCard

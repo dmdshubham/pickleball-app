@@ -5,7 +5,6 @@ export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.chineseBlack,
     flex: Spacing.xSmall1,
-    paddingHorizontal: Spacing.large2,
   },
   skipButton: {
     height: Spacing.large3,
