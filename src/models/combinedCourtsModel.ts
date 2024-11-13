@@ -13,7 +13,8 @@ export const validationDataLocations = (data: LocationValidation): LocationValid
       is_favorite: location.is_favorite ?? false,
       city: location.city ?? '',
       state: location.state ?? '',
-      zipcode: location.zipcode ?? ''
+      zipcode: location.zipcode ?? '',
+      flags: location.flags ?? []
     }))
     : [];
   return data;
