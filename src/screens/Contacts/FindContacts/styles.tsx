@@ -9,8 +9,11 @@ import {
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
-  container: {
+  mainContainer: {
     backgroundColor: Color.chineseBlack,
+    flex: Spacing.xSmall1,
+  },
+  container: {
     flex: Spacing.xSmall1,
     paddingHorizontal: Spacing.large2,
   },
@@ -48,7 +51,7 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     lineHeight: Spacing.large3,
     marginTop: Spacing.medium4,
-    paddingHorizontal: Spacing.medium3,
+    paddingHorizontal: Spacing.xxLarge1,
   },
   descriptionText: {
     color: Color.aquaMarine1,
@@ -58,6 +61,9 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     lineHeight: Spacing.large3,
     marginTop: Spacing.medium4,
-    paddingHorizontal: Spacing.large3,
+    paddingHorizontal: Spacing.xxLarge1,
+  },
+  buttonContainer: {
+    marginBottom: Spacing.large2,
   },
 });

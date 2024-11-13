@@ -21,7 +21,7 @@ const FindContacts = ({}) => {
   };
 
   return (
-    <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+    <SafeAreaView style={[globalStyles.flex1, styles.mainContainer]}>
       <View style={styles.container}>
         <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
           <Text content={t('Labels.contacts.skip')} style={styles.skipHeader} />
@@ -53,6 +53,7 @@ const FindContacts = ({}) => {
             color={Color.chineseBlack}
             title={'Buttons.CONTINUE'}
             role={ButtonRole.primary}
+            style={styles.buttonContainer}
           />
         </View>
       </View>

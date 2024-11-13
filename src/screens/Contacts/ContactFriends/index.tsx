@@ -39,7 +39,7 @@ const ContactFriends = ({}) => {
 
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
-      <View style={styles.container}>
+      <View style={styles.semiContainer}>
         <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
           <CloseGray />
         </TouchableOpacity>
@@ -72,6 +72,7 @@ const ContactFriends = ({}) => {
           color={Color.chineseBlack}
           title={'Buttons.CONTINUE'}
           role={ButtonRole.primary}
+          style={styles.buttonContainer}
         />
       </View>
     </SafeAreaView>
