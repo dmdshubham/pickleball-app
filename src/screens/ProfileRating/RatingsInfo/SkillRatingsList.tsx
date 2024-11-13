@@ -14,7 +14,7 @@ const SkillRatingsList = ({
 }: {
   selectedSkill: (val: { min: string; max: string } | null) => void;
   isToggled?: boolean;
-  style: ViewStyle;
+  style?: ViewStyle;
   SkillLevelRangeData: any;
   setRatingRangeData: any;
   scrollEnabled?:boolean
