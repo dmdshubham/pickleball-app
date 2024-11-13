@@ -223,6 +223,7 @@ export interface LocationValidation {
     city?: string;
     state?: string;
     zipcode?: string;
+    flags?: Array<string>;
   }>;
 }
 export interface UserDataTypeProps {
