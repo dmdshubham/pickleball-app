@@ -40,7 +40,7 @@ const GameFeed = () => {
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
   const sliderValue = 200;
-  const { courtsData, error } = useFetchCourts(sliderValue);
+  const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
   const radiusToSearchGame = 10; // TODO : Distance radius will be selcted by user in player profile (API change required)
@@ -57,6 +57,13 @@ const GameFeed = () => {
       );
     }
   }, [location]);
+
+  useEffect(()=>{
+    if(nearByGameData && nearByGameData.locations && nearByGameData.locations.length){
+      const courtsForMap = nearByGameData.locations.map((gameLocation)=> gameLocation.location)
+      setCourtData(courtsForMap)
+    }
+  }, [nearByGameData])
 
   const createGame = () => {
     if (isGuestLogin) {
