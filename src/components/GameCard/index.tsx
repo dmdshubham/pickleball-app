@@ -70,7 +70,7 @@ const GameCard = ({
     <View style={styles.buttonsView}>
       <Button
         width={Percentages.percent45}
-        title={Buttons.DELETE}
+        title={Buttons.REJECT}
         role={ButtonRole.transparentContainerYellow}
         color={Color.white}
         onPress={deleteGameRequest}
@@ -78,7 +78,7 @@ const GameCard = ({
       <Button
         width={Percentages.percent45}
         color={Color.chineseBlack}
-        title={Buttons.CONFIRM}
+        title={Buttons.ACCEPT}
         role={ButtonRole.primary}
         onPress={confirmGameRequest}
       />

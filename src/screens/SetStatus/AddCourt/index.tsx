@@ -115,7 +115,7 @@ const AddCourt = ({
   const isEmpty = listData?.length === 0;
 
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={styles.centeredView}>
         <ScrollView style={styles.modalView}>
           <View style={styles.textView}>
