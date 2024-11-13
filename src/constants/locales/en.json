@@ -487,7 +487,8 @@
       "Calendar": "Calendar",
       "ViewMonth": "View month",
       "ViewWeek": "View week",
-      "Players": "players"
+      "Players": "players",
+      "Unlimited":"Unlimited"
     },
     "gameInvite": {
       "SearchName": "Search name",

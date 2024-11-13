@@ -256,6 +256,10 @@ export enum DateFormat {
   MMM_D = 'MMM D',
   MMMM_YYYY = 'MMMM YYYY',
   YYYY = 'YYYY',
+  MM = 'MM',
+  HH_MM_A = 'hh:mm A',
+  ddd_d_MMMM = 'ddd, D MMMM',
+
 }
 
 export enum Alignment {

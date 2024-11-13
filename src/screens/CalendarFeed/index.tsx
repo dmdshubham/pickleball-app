@@ -1,8 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, SafeAreaView, TouchableOpacity, FlatList } from 'react-native';
 import moment, { Moment } from 'moment';
-import { Labels } from '@constants/labels';
-import { FontSizes, Color, Fonts, DateFormat, Steps } from '@constants/common';
+import { FontSizes, Color, Fonts, DateFormat } from '@constants/common';
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
 import {
@@ -21,15 +20,25 @@ import {
 } from '../../types/common';
 import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
 import { CalendarGameType } from '@enums/ENUM';
+import ActivityIndicator from '@components/ActivityIndicator';
 
 const CalendarFeed = () => {
-  const { CalenderEventGameInfo } = useCalendarGameInfo();
+  const { CalenderEventGameInfo, fetchCalendarMonthEvents, loading } =
+    useCalendarGameInfo();
   const [viewType, setViewType] = useState<CalendarViewTypeProps>(
     CalendarGameType.MONTH,
   );
   const [currentDate, setCurrentDate] = useState<Moment>(moment());
-  const [calendarEventsInfo, setCalendarEventsInfo] =
-    useState<CalendarDateEvents>({});
+  const [calendarEventsInfo, setCalendarEventsInfo] = useState<
+    CalendarDateEvents[]
+  >([]);
+
+  useEffect(() => {
+    fetchCalendarMonthEvents(
+      currentDate.format(DateFormat.MM),
+      currentDate.format(DateFormat.YYYY),
+    );
+  }, []);
 
   useEffect(() => {
     setCalendarEventsInfo(CalenderEventGameInfo);
@@ -38,6 +47,10 @@ const CalendarFeed = () => {
   const _handleChangeMonth = useCallback((increment: number): void => {
     setCurrentDate((prev: Moment) => {
       const nextMonth = moment(prev).add(increment, CalendarGameType.MONTHS);
+      fetchCalendarMonthEvents(
+        nextMonth.format(DateFormat.MM),
+        nextMonth.format(DateFormat.YYYY),
+      );
       return nextMonth;
     });
   }, []);
@@ -45,6 +58,10 @@ const CalendarFeed = () => {
   const _handleChangeWeek = useCallback((increment: number) => {
     setCurrentDate(prev => {
       const nextWeek = moment(prev).add(increment, CalendarGameType.WEEKS);
+      fetchCalendarMonthEvents(
+        nextWeek.format(DateFormat.MM),
+        nextWeek.format(DateFormat.YYYY),
+      );
       return nextWeek;
     });
   }, []);
@@ -74,8 +91,8 @@ const CalendarFeed = () => {
     return (
       <CalendarDate
         date={formatDate(item?.date, DateFormat.ddd_d_MMM)}
-        eventCount={item.events.length}
-        dateEvents={item?.events}
+        eventCount={item.games.length}
+        dateEvents={item?.games}
       />
     );
   };
@@ -176,6 +193,7 @@ const CalendarFeed = () => {
           />
         </View>
       </View>
+      <ActivityIndicator visible={loading} />
     </SafeAreaView>
   );
 };

@@ -5,15 +5,17 @@ import {
   LayoutAnimation,
   UIManager,
 } from 'react-native';
+import moment from 'moment';
 import { FlatList } from 'react-native-gesture-handler';
+import { useTranslation } from 'react-i18next';
 import Text from '@components/Text';
 import {
   Color,
+  DateFormat,
   Fonts,
   FontSizes,
   Length,
   Opacity,
-  Steps,
   Thickness,
 } from '@constants/common';
 import { ChevronDown, ChevronUp } from '@assets/images';
@@ -22,11 +24,10 @@ import { Labels } from '@constants/labels';
 import { navigate } from '@utils/navUtils';
 import { GAME_INFO, MESSAGE_FEED } from '@constants/screens';
 import { rf } from '@utils/commonUtils';
-import { SinglesNewsDummyList } from '../../../data/DummyDataList';
+import { styles } from './styles';
 import CalendarEventCard from '../../../components/CalendarEventCard';
 import { GameEventProps } from '../../../types/common';
 import { CalendarDateProps } from '../types';
-import { styles } from './styles';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -36,7 +37,7 @@ if (isAndroid) {
 
 const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
   const [showEvents, setShowEvents] = useState<boolean>(false);
-
+  const { t } = useTranslation();
   const _handleDateButton = useCallback(() => {
     LayoutAnimation.configureNext(
       LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'),
@@ -51,16 +52,35 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     item: GameEventProps;
     index: number;
   }) => {
+    const startTime = item?.start_date;
+    const endTIme = item?.end_date;
+    let eventTime = `${moment(startTime).format(DateFormat.HH_MM_A)}-${moment(endTIme).format(DateFormat.HH_MM_A)}`;
+    let gameLevel = `${item?.skill_min_level.toFixed(1)}-${item?.skill_max_level.toFixed(1)}`;
+    let gamePlayers =
+      item?.max_players === Length.length0
+        ? t('Labels.calendarFeed.Unlimited') +
+          ' ' +
+          t('Labels.calendarFeed.Players')
+        : `1/${item?.max_players} ${t('Labels.calendarFeed.Players')}`;
+
     return (
       <CalendarEventCard
-        onPressEventCard={() =>
+        onPressEventCard={() => {
+          let gameDetails = {
+            type: item?.game_format?.game_format,
+            levelRange: gameLevel,
+            date: moment(item?.start_date).format(DateFormat.ddd_d_MMMM),
+            time: eventTime,
+            address: item?.location_details?.court_name,
+            players: gamePlayers,
+          };
           navigate(GAME_INFO, {
-            gameDetails: SinglesNewsDummyList[0],
+            gameDetails: gameDetails,
             gameId: item?.id,
-          })
-        }
-        eventLocation={item?.location}
-        eventTime={item?.game_format?.game_time}
+          });
+        }}
+        eventLocation={item?.location_details?.court_name}
+        eventTime={eventTime}
         eventType={item?.game_format?.game_format}
         onPressShare={() => navigate(MESSAGE_FEED)}
         status={
@@ -68,8 +88,8 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
             ? Labels.homeFeed.PrivateGame
             : Labels.homeFeed.Public
         }
-        gameLevel={item?.game_format?.game_level}
-        participants={Steps.Step3}
+        gameLevel={gameLevel}
+        participants={gamePlayers}
         style={[
           styles.eventCardStyle,
           dateEvents?.length - Length.length1 === index && styles.bottomSpacing,

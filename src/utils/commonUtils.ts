@@ -273,19 +273,19 @@ export const getDaysInWeek = (date: Moment): Moment[] => {
 
 export const pushCalendarEventsToDates = (
   dateArray: Moment[],
-  eventData: CalendarDateEvents,
+  eventData: CalendarDateEvents[],
 ) => {
   const maxDate = moment().add(30, CalendarGameType.DAYS);
   return dateArray
-    .filter((dateTime: Moment) => {
-      return dateTime.isSameOrBefore(maxDate, CalendarGameType.DAY);
-    })
-    .map((dateTime: any) => {
-      const formattedDate = moment(dateTime).format(DateFormat.YYYY_MM_DD);
-      const events = eventData[formattedDate] || [];
+    .filter((dateTime: Moment) =>
+      dateTime.isSameOrBefore(maxDate, CalendarGameType.DAY),
+    )
+    .map((dateTime: Moment) => {
+      const formattedDate = dateTime.format(DateFormat.YYYY_MM_DD);
+      const event = eventData.find(e => e.date === formattedDate);
       return {
-        date: dateTime,
-        events: events,
+        date: formattedDate,
+        games: event ? event.games : [],
       };
     });
 };

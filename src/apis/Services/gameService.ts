@@ -8,3 +8,9 @@ export const joinGameApi = async (joiningCode: string) => {
   const response = await getData(url);
   return response;
 };
+
+export const getCalendarEvents = async (month: string, year: string) => {
+  const url = `${API_ENDPOINTS.CALENDAR_EVENTS}month=${month}&year=${year}`;
+  const response = await getData(url);
+  return response;
+};
