@@ -35,6 +35,10 @@ import { isiOS } from '@constants/platform';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { isGuestUser } from '@utils/authRoles';
 import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { EXPLORE_FEED } from '@constants/screens';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
@@ -51,7 +55,8 @@ const FriendsFeed = () => {
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
   const hasPermission = useLocationPermission();
   const isGuestLogin = isGuestUser();
- 
+  const userProps = useUserTrackingProps();
+
   const { t } = useTranslation();
 
   const inviteFriend = () => {
@@ -111,7 +116,12 @@ const FriendsFeed = () => {
     <TextButtonRow
       note={'Labels.exploreScreen.NoFriendsAdded'}
       buttonName={'Buttons.INVITE_FRIENDS'}
-      onButtonPress={inviteFriend}
+      onButtonPress={() => {
+        inviteFriend();
+        amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
+          screenName: EXPLORE_FEED,
+        });
+      }}
     />
   );
 
