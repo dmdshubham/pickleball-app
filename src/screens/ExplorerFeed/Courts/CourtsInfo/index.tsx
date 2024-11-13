@@ -149,14 +149,16 @@ const CourtsInfo = () => {
   const renderAmenitiesSection = () => (
     <>
       {courtDetails?.amenities?.length > 0 && (
-        <Text
-          content={'Labels.exploreCourtScreen.Amenities'}
-          style={[styles.h3, styles.courtItemContainer]}
-        />
+        <>
+          <Text
+            content={'Labels.exploreCourtScreen.Amenities'}
+            style={[styles.h3, styles.courtItemContainer]}
+          />
+          {courtDetails?.amenities?.map((item, index) => (
+            <CourtAmenities key={index} item={item} />
+          ))}
+        </>
       )}
-      {courtDetails?.amenities?.map((item, index) => (
-        <CourtAmenities key={index} item={item} />
-      ))}
     </>
   );
 
@@ -202,6 +204,7 @@ const CourtsInfo = () => {
               color={Color.white}
               fontSize={FontSizes.fontMedium3}
               fontFamily={Fonts.workSansMedium}
+              style={styles.openTimeContainer}
             />
           )}
           <View style={styles.titleContainer}>
@@ -213,26 +216,35 @@ const CourtsInfo = () => {
             </View>
           )}
           {renderCourtFeatures()}
-          <HorizontalRule />
-          <Text
-            content={'Labels.exploreCourtScreen.About_This_Court'}
-            style={styles.aboutCourt}
-          />
-          <Text
-            content={'Labels.exploreCourtScreen.Business_Hrs'}
-            style={styles.h3}
-          />
+          {courtDetails?.courts_availabilities?.length > 0 && (
+            <>
+              <HorizontalRule />
+              <Text
+                content={'Labels.exploreCourtScreen.About_This_Court'}
+                style={styles.aboutCourt}
+              />
+              <Text
+                content={'Labels.exploreCourtScreen.Business_Hrs'}
+                style={styles.h3}
+              />
+            </>
+          )}
           {renderAvailabilitySection()}
           {renderAmenitiesSection()}
-          <Text
-            content={'Labels.exploreCourtScreen.Contact'}
-            style={styles.h3}
-          />
-          <CourtContact courtInfo={courtDetails} />
-          <HorizontalRule />
+
+          {(courtDetails?.website || courtDetails?.phone) && (
+            <>
+              <HorizontalRule />
+              <Text
+                content={'Labels.exploreCourtScreen.Contact'}
+                style={styles.contactTitle}
+              />
+              <CourtContact courtInfo={courtDetails} />
+            </>
+          )}
           <Text
             content={'Labels.exploreCourtScreen.Getting_There'}
-            style={styles.aboutCourt}
+            style={styles.mapTitle}
           />
           {!!courtLocation?.latitude && (
             <View style={styles.map}>
