@@ -16,7 +16,7 @@ const ModalForCourtAndTimeList = ({
   type,
 }: CourtAndTimeListProps) => {
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.textView}>

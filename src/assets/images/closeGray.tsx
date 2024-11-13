@@ -1,0 +1,20 @@
+import * as React from 'react';
+import Svg, { G, Path } from 'react-native-svg';
+
+const CloseGray = props => (
+  <Svg
+    width="20"
+    height="20"
+    viewBox="0 0 20 20"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg">
+    <Path
+      d="M15 5L5 15M5 5L15 15"
+      stroke="#7F7D84"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </Svg>
+);
+export default CloseGray;
