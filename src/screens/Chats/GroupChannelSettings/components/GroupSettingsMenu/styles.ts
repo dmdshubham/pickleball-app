@@ -4,6 +4,8 @@ import {
   Color,
   FlexDirection,
   Fonts,
+  Percentages,
+  Position,
   Spacing,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
@@ -45,6 +47,11 @@ const styles = StyleSheet.create({
     width: Spacing.xLarge2,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
+  },
+  bottomButton: {
+    position: Position.absolute,
+    bottom: Spacing.small2,
+    width: Percentages.hundred,
   },
 });
 
