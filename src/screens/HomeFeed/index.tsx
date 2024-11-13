@@ -8,6 +8,7 @@ import NewsTab from './NewsTab';
 import DealsTab from './DealsTab';
 import TopBar from '@components/TopBar';
 import {
+  HOME_FEED,
   LOGIN_WELCOME,
   MY_ACCOUNT,
   PERSONAL_INFO,
@@ -36,6 +37,9 @@ import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
 import { useIsFocused } from '@react-navigation/native';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.News');
@@ -56,6 +60,8 @@ const HomeFeed = () => {
   const role = useUserRole();
   const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
+  const userProps = useUserTrackingProps();
+
   useEffect(() => {
     if (!isGuestLogin) {
       getUserDetailAPI();
@@ -79,6 +85,9 @@ const HomeFeed = () => {
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
+    amplitudeTrackEvent(`${itemName} clicked`, userProps, {
+      screenName: HOME_FEED
+    });
   };
 
   const navigateToMyAccount = () => {
@@ -86,6 +95,9 @@ const HomeFeed = () => {
       setShowGuestModal(true);
     } else {
       navigate(MY_ACCOUNT);
+      amplitudeTrackEvent(amplitudeEvents.MY_ACCOUNT, userProps, {
+        screenName: HOME_FEED
+      });
     }
   };
 
@@ -115,6 +127,9 @@ const HomeFeed = () => {
         break;
       default:
     }
+    amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
+      screenName: HOME_FEED
+    });
   };
 
   const handleNavigateSignup = () => {
@@ -146,6 +161,10 @@ const HomeFeed = () => {
       setShowGuestModal(true);
     } else {
       navigate(SET_STATUS_NAVIGATOR);
+      amplitudeTrackEvent(amplitudeEvents.STATUS, userProps, {
+        screenName: HOME_FEED,
+        status: status
+      });
     }
   };
 

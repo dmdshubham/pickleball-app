@@ -1,6 +1,7 @@
 import API_ENDPOINTS, { LOCATION_ENDPOINT } from '@apis/Config/apiEndpoints';
 import { getData, postData } from '@apis/Config/commonRequests';
 import { MapRadius } from '@constants/common';
+import { calculateRadiusInMeter } from '@utils/commonUtils';
 
 export const favCourtAPI = async (params: Array<string>) => {
   const response = await postData(API_ENDPOINTS.FAVORITE_LOCATIONS, params);
@@ -14,7 +15,7 @@ export const getFavCourtAPI = async () => {
 
 export const getCourtAPI = async params => {
   const response = await getData(
-    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}${params}`,
+    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?q=${params.county}&centre_at_lat=${params.lat}&centre_at_long=${params.long}&radius_in_meters=${calculateRadiusInMeter(MapRadius)}&filter_by=city`,
   );
   return response;
 };

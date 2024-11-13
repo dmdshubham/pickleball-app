@@ -23,6 +23,9 @@ import { useSelector } from 'react-redux';
 import { useRecentCourts } from '@redux/hooks/useRecentCourts';
 import { CrossIcon } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const SetStatus = () => {
   const [tabName, setTab] = useState('');
@@ -36,6 +39,7 @@ const SetStatus = () => {
   const { status } = useSelector(state => state?.reducer?.userStatus?.status);
 
   const { getRecentCourtsData } = useRecentCourts();
+  const userProps = useUserTrackingProps();
 
   useEffect(() => {
     getStatus();
@@ -57,6 +61,9 @@ const SetStatus = () => {
 
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
+    amplitudeTrackEvent(`${itemName} clicked`, userProps, {
+      screenName: SET_STATUS
+    });
   };
 
   const isSaveDisable = () => {
@@ -79,6 +86,10 @@ const SetStatus = () => {
       } else {
         navigate(PADDLE_UNLOCKED);
       }
+      amplitudeTrackEvent(status === Labels.setStatus.playing? amplitudeEvents.CHECK_IN : amplitudeEvents.SAVE, userProps, {
+        screenName: SET_STATUS,
+        status: status
+      });
     };
 
     switch (tabName) {

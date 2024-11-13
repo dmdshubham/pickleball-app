@@ -26,6 +26,10 @@ import { useDispatch } from 'react-redux';
 import { fetchGameDictionaryInfo } from '@redux/reducers/createGroupSlice';
 import { AppDispatch } from '@redux/store';
 import { useFocusEffect } from '@react-navigation/native';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { CREATE_NEW_GROUP } from '@constants/screens';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const CreateNewGroup = ({
   setCurrentStep,
@@ -51,6 +55,7 @@ const CreateNewGroup = ({
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+  const userProps = useUserTrackingProps();
 
   useFocusEffect(
     useCallback(() => {
@@ -130,6 +135,9 @@ const CreateNewGroup = ({
   const onClickNext = useCallback(() => {
     setPageValues(createGameParams);
     setCurrentStep(Steps.Step2);
+    amplitudeTrackEvent(amplitudeEvents.CREATE_GROUP, userProps, {
+      screenName: CREATE_NEW_GROUP,
+    });
   }, [setCurrentStep, Steps.Step2, createGameParams]);
 
   const isButtonDisabled =

@@ -14,12 +14,16 @@ import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { EXPLORE_FEED } from '@constants/screens';
 
 const ExploreFeed = () => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Games');
   const [searchText, setSearchText] = useState('');
 
   const { zipCode, updateLocation, loading } = useLocation();
+  const userProps = useUserTrackingProps();
 
   useFocusEffect(
     React.useCallback(() => {
@@ -33,6 +37,9 @@ const ExploreFeed = () => {
   const { t } = useTranslation();
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
+    amplitudeTrackEvent(`${itemName} clicked`, userProps, {
+      screenName: EXPLORE_FEED
+    });
   };
 
   const handleSearch = (text: string) => {

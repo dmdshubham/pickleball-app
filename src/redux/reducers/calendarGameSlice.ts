@@ -1,22 +1,52 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { CalendarDateEvents } from '../../types/common';
-import CalendarGameJson from '../../data/calendarGame.json';
+import { calendarGameData } from '../../data/calendarGame';
 import { SliceNames } from '@constants/common';
+import { getCalendarEvents } from '@apis/Services/gameService';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 interface CalendarGameState {
-  CalenderEventGameInfo: CalendarDateEvents;
+  CalenderEventGameInfo: CalendarDateEvents[];
   loading: boolean;
 }
 
 const initialState: CalendarGameState = {
-  CalenderEventGameInfo: CalendarGameJson,
+  CalenderEventGameInfo: calendarGameData,
   loading: false,
 };
+
+export const fetchCalendarEvents = createAsyncThunk(
+  `${SliceNames.calendarGame}/fetchCalendarEvents`,
+  async (
+    options: {
+      month: string;
+      year: string;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await getCalendarEvents(options.month, options.year);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_CALENDAR_GAME_EVENTS);
+      return rejectWithValue(error);
+    }
+  },
+);
 
 const calendarGameSlice = createSlice({
   name: SliceNames.calendarGame,
   initialState,
   reducers: {},
+  extraReducers: builder => {
+    builder
+      .addCase(fetchCalendarEvents.pending, state => {})
+      .addCase(fetchCalendarEvents.fulfilled, (state, action) => {
+        state.CalenderEventGameInfo = action.payload;
+      })
+      .addCase(fetchCalendarEvents.rejected, state => {});
+  },
 });
 
 export default calendarGameSlice.reducer;

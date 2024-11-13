@@ -23,6 +23,9 @@ const NewsTab = () => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [askLocationPermission, setAskLocationPermission] = useState(false);
   const [showPermissionGranted, setShowPermissionGranted] = useState(false);
+  const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
+    useState(false);
+
   const hasPermission = useLocationPermission();
 
   const isHasPermissionCanBeCheck = useMemo(() => {
@@ -44,13 +47,18 @@ const NewsTab = () => {
       !hasPermission &&
       isLocationPermission !== Affirmatives.YES
     ) {
+      setIsLocationAccessPopupOpened(true);
       setAskLocationPermission(true);
     }
   };
 
   const checkGrantLocationPermission = async () => {
     const isLocationPermission = await requestPermission();
-    if (hasPermission && isLocationPermission !== Affirmatives.YES) {
+    if (
+      hasPermission &&
+      isLocationPermission !== Affirmatives.YES &&
+      isLocationAccessPopupOpened
+    ) {
       setTimeout(() => {
         setShowPermissionGranted(true);
       }, 1000);

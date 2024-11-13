@@ -10,6 +10,9 @@ import { Court } from '../../../types/common';
 import { useTranslation } from 'react-i18next';
 import { COURT_INFO } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 interface ListItemProps {
   item: Court;
@@ -29,6 +32,7 @@ const ListItem = ({
   isBorderSelection = false,
 }: ListItemProps) => {
   const { t } = useTranslation();
+  const userProps = useUserTrackingProps();
 
   const checkIfFav = (court: Court) => {
     return favCourtIds?.locations
@@ -41,6 +45,7 @@ const ListItem = ({
 
   const handlePress = () => {
     handleToggleFavourite(item?.location_id);
+    amplitudeTrackEvent(amplitudeEvents.FAV_CLICKED, userProps);
   };
 
   const toggleSelectedItem = () => {
@@ -52,6 +57,7 @@ const ListItem = ({
         : handleToggleFavourite(item?.location_id);
     } else {
       navigate(COURT_INFO, { courtId: item.location_id });
+      amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }
   };
 
