@@ -32,6 +32,7 @@ const API_ENDPOINTS = {
   NEAR_BY_TOURNAMENTS: `${FEEDS_ENDPOINT}/tournaments`,
   RECENT_COURTS: 'v1/users/Recent-location',
   COMBINED_COURTS: 'v1/users/combined-courts',
+  DELETE_ACCOUNT: 'v1/users/delete-account',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -39,13 +40,12 @@ const API_ENDPOINTS = {
   JOIN_GAME: `${GAME_ENDPOINT}/join`,
   CREATE_NEW_GAME: GAME_ENDPOINT,
   GAME_SETTING: `${GAME_ENDPOINT}/settings`,
+  CALENDAR_EVENTS: `${GAME_ENDPOINT}/calendar?`,
 
-  // Group Endpoints : 
-  UPLOAD_GROUP_IMAGE:`${GROUP_ENDPOINT}/upload-image`,
-  CREATE_NEW_GROUP:`${GROUP_ENDPOINT}`,
-  JOIN_GROUP:`${GROUP_ENDPOINT}/join`,
-
-  DELETE_ACCOUNT: 'v1/users/delete-account',
+  // Group Endpoints :
+  UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
+  CREATE_NEW_GROUP: `${GROUP_ENDPOINT}`,
+  JOIN_GROUP: `${GROUP_ENDPOINT}/join`,
 };
 
 export default API_ENDPOINTS;
