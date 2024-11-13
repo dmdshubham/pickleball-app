@@ -54,7 +54,7 @@ export const calculatePasswordStrength = (password: string) => {
   return strength;
 };
 
-export const calculateRadiusInMeter = (radius: number) => radius * 1609.34; // 1 mile = 1609.34 mtrs
+export const calculateRadiusInMeter = (radius: number) =>Math.round(radius * 1609.34); // 1 mile = 1609.34 mtrs
 
 export const getCurrentPosition = async () => {
   return new Promise((resolve, reject) => {

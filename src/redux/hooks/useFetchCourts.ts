@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { getData } from '@apis/Config/commonRequests';
 import { useLocation } from '../../hooks/useLocation';
 import { CourtListTypeProps } from '@screens/CreateGroup/types';
+import { getCourtAPI } from '@apis/Services/courtsApiService';
 
 export const useFetchCourts = (radius: number) => {
   const [courtsData, setCourtsData] = useState<CourtListTypeProps[]>([]);
@@ -15,12 +16,13 @@ export const useFetchCourts = (radius: number) => {
       if (lat && long && county) {
         setLoading(true);
         try {
-          //TODO: need to create a proper enpoints and call this api
-          const url = `https://dev-api.pbgo.io/v1/locations/search?q=${county}&centre_at_lat=${lat}&centre_at_long=${long}&radius_in_meters=10000&filter_by=city`;
-          const courtsdata = await getData(url);
+          const params = {county,lat,long,filter_by:'city'};
+          const courtsdata = await getCourtAPI(params);
           setCourtsData(courtsdata);
+          setLoading(false);
         } catch (err) {
           setError(err);
+          setLoading(false);
         } finally {
           setLoading(false);
         }
