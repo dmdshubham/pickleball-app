@@ -28,4 +28,5 @@ export interface SkillRatingProps {
   selectedSkillRating?: (val: { min?: string; max?: string }) => void;
   SkillLevelRangeData?: RatingRangeData;
   setRatingRangeData?: SetRatingRangeData;
+  scrollEnabled?:boolean
 }

@@ -15,6 +15,7 @@ const SkillRatingsFilter = ({
   selectedSkillRating,
   SkillLevelRangeData,
   setRatingRangeData,
+  scrollEnabled = true
 }: SkillRatingProps) => {
   const { t } = useTranslation();
   const [showCustomInput, setShowCustomInput] = useState(false);
@@ -147,6 +148,7 @@ const SkillRatingsFilter = ({
         style={ratingListStyle}
         SkillLevelRangeData={SkillLevelRangeData}
         setRatingRangeData={setRatingRangeData}
+        scrollEnabled={scrollEnabled}
       />
     </View>
   );

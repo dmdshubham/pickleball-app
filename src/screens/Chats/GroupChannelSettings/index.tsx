@@ -28,12 +28,14 @@ import EditIconYellow from '@assets/images/editIconYellow';
 import CameraIconYellow from '@assets/images/cameraIconYellow';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
-import { ButtonRole, Color, Percentages } from '@constants/common';
+import { ButtonRole, ChatEnum, Color, Percentages } from '@constants/common';
 import ImagePicker from 'react-native-image-crop-picker';
 import Text from '@components/Text';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { navigate } from '@utils/navUtils';
 import { leaveFromGroup } from '@utils/commonUtils';
+import InviteLink from '@components/InviteLink';
+import { GameInviteLink } from '../../../data/DummyDataList';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -71,6 +73,7 @@ const GroupChannelSettings = () => {
         onPressLeaveGroup={() => leaveGroup()}
         onPressGame={() => onPressGame()}
         onPressCourts={() => onPressCourts()}
+        channel={channel}
       />
     ),
   });
@@ -90,7 +93,7 @@ const GroupChannelSettings = () => {
 
   const updateChannel = useCallback(
     async (params: SendbirdGroupChannelUpdateParams) => {
-      await channel.updateChannel(params);
+      await channel?.updateChannel(params);
       forceUpdate();
       setOpenNameModal(false);
     },
@@ -99,7 +102,7 @@ const GroupChannelSettings = () => {
 
   const updatePhoto = useCallback(
     async (params: SendbirdGroupChannelUpdateParams) => {
-      await channel.updateChannel(params);
+      await channel?.updateChannel(params);
       forceUpdate();
     },
     [channel],
@@ -131,8 +134,8 @@ const GroupChannelSettings = () => {
       cropperCircleOverlay: true,
     }).then(async image => {
       const fileObject = {
-        uri: image.sourceURL,
-        name: image.filename,
+        uri: image.sourceURL ?? '',
+        name: image.filename ?? '',
         type: image.mime,
       };
       await updatePhoto({ coverImage: fileObject });
@@ -147,8 +150,8 @@ const GroupChannelSettings = () => {
       cropperCircleOverlay: true,
     }).then(async image => {
       const fileObject = {
-        uri: image.sourceURL,
-        name: image.filename,
+        uri: image.sourceURL ?? '',
+        name: image.filename ?? '',
         type: image.mime,
       };
       await updatePhoto({ coverImage: fileObject });
@@ -156,17 +159,32 @@ const GroupChannelSettings = () => {
   };
 
   return (
-    <CommonSafeAreaView>
+    <CommonSafeAreaView style={styles.safeAreaStyle}>
       <GroupChannelSettingsFragment2
         channel={channel}
         onPressHeaderLeft={() => navigation.goBack()}
         // TODO: After connection with API
-        // onPressMenuLeaveChannel={navigateToGroupChannelListScreen}
-        // onPressMenuMembers={navigateToGroupChannelMembersScreen}
-        // onPressMenuModeration={navigateToGroupChannelModerationScreen}
-        // onPressMenuNotification={navigateToGroupChannelNotificationScreen}
-        // onPressMenuSearchInChannel={navigateToMessageSearchScreen}
+        onPressMenuLeaveChannel={() => {}}
+        onPressMenuMembers={() => {}}
+        onPressMenuModeration={() => {}}
+        onPressMenuNotification={() => {}}
+        onPressMenuSearchInChannel={() => {}}
       />
+      {channel?.myMemberState === String(ChatEnum.joined) ? (
+        <View style={styles.inviteLinkContainer}>
+          <InviteLink link={GameInviteLink} />
+        </View>
+      ) : null}
+      {channel?.myMemberState === String(ChatEnum.joined) ? null : (
+        <View style={styles.bottomButton}>
+          <Button
+            title={Labels.chatFeed.joinGroup}
+            onPress={() => {}}
+            color={Color.chineseBlack}
+            role={ButtonRole.primary}
+          />
+        </View>
+      )}
       <CustomBottomSheet
         visible={isSheetVisible}
         onClose={() => setSheetVisible(false)}>

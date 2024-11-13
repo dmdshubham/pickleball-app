@@ -53,7 +53,7 @@ const NewGameCourt = () => {
   const { favCourtData, getFavCourt } = useFavCourtLocation();
   const { courtsData } = useFetchCourts(MapRadius);
 
-  const handleToggleFavourite = (id: string) => {
+  const handleToggleFavourite = (id: string | number) => {
     if (favCourtIds.includes(id)) {
       setFavCourtIds(favCourtIds.filter(item => item !== id));
     } else {
@@ -152,7 +152,7 @@ const NewGameCourt = () => {
                 handleToggleFavourite={handleToggleFavourite}
                 favCourtIds={favCourtIds}
                 onPressCall={true}
-                screen={CREATE_NEW_GAME}
+                isBorderSelection
                 selectedItem={selectedItem}
                 setSelectedItem={setSelectedItem}
                 scrollEnabled

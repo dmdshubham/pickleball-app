@@ -8,7 +8,7 @@ import { styles } from '../../../screens/ProfileFavCourts/styles';
 import { isWithinOpenHours } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
 import { useTranslation } from 'react-i18next';
-import { COURT_INFO, CREATE_NEW_GAME } from '@constants/screens';
+import { COURT_INFO } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -16,25 +16,25 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 interface ListItemProps {
   item: Court;
-  handleToggleFavourite: (id: string) => void;
-  favCourtIds: object;
-  screen?: string;
-  selectedItem: number | null;
-  setSelectedItem: (id: number | null) => void;
+  handleToggleFavourite: (id: string | number) => void;
+  favCourtIds: number[];
+  selectedItem?: number | null;
+  setSelectedItem?: (id: number | null) => void;
+  isBorderSelection?: boolean;
 }
 
 const ListItem = ({
   item,
   handleToggleFavourite,
   favCourtIds,
-  screen,
   selectedItem,
   setSelectedItem,
+  isBorderSelection = false,
 }: ListItemProps) => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
 
-  const checkIfFav = (court): boolean => {
+  const checkIfFav = (court: Court) => {
     return favCourtIds?.locations
       ? favCourtIds?.locations?.some(
           (location: { location_id: number }) =>
@@ -49,17 +49,21 @@ const ListItem = ({
   };
 
   const toggleSelectedItem = () => {
-    if (screen === CREATE_NEW_GAME) {
-      setSelectedItem(
-        selectedItem === item?.location_id ? null : item?.location_id,
-      );
+    if (isBorderSelection) {
+      setSelectedItem
+        ? setSelectedItem(
+            selectedItem === item?.location_id ? null : item?.location_id,
+          )
+        : handleToggleFavourite(item?.location_id);
     } else {
       navigate(COURT_INFO, { courtId: item.location_id });
       amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }
   };
 
-  const shouldApplyFavBorder = selectedItem === item?.location_id;
+  const shouldApplyFavBorder =
+    selectedItem === item?.location_id ||
+    favCourtIds?.includes(item?.location_id);
 
   return (
     <TouchableOpacity onPress={toggleSelectedItem}>
@@ -72,7 +76,7 @@ const ListItem = ({
             fontFamily={Fonts.workSansMedium}
             style={styles.courtNameText}
           />
-          {screen !== CREATE_NEW_GAME && (
+          {!isBorderSelection && (
             <TouchableOpacity onPress={handlePress}>
               {checkIfFav(item) ? (
                 <FavouriteSelected />
