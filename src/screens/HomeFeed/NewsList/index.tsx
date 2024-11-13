@@ -17,16 +17,19 @@ import UpcomingGameCard from '@components/UpcomingGameCard';
 import PaddleNewsCard from '@screens/PaddlePassport/components/PaddleNewsCard';
 import AdView from '@components/AdView';
 import { useGetPaddles } from '@redux/hooks/useGetPaddles';
-import { WEBVIEW } from '@constants/screens';
+import { HOME_FEED, WEBVIEW } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import { alertBox, isValidUrl } from '@utils/commonUtils';
 import NewsTextView from './NewsTextView';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
   const { getAdd, advertiseData } = useGetAdvertise();
   const { getUserRecentPaddle, newsPaddle } = useGetPaddles();
+  const userProps = useUserTrackingProps();
 
   const isGuestLogin = isGuestUser();
   useEffect(() => {
@@ -47,6 +50,9 @@ const NewsList = ({ newsData }) => {
     navigate(WEBVIEW, {
       url: link,
       title: Labels.homeFeed.News,
+    });
+    amplitudeTrackEvent(`${item} clicked`, userProps, {
+      screenName: HOME_FEED
     });
   };
 

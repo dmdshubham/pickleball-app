@@ -34,6 +34,7 @@ import { navigate, replace } from '@utils/navUtils';
 import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
+  EXPLORE_FEED,
   LOGIN_WELCOME,
 } from '@constants/screens';
 import SignUpModal from '@components/SignUpModal';
@@ -41,6 +42,9 @@ import { unAuthUser } from '@redux/reducers/authRoles';
 import { RootState } from '@redux/store';
 import { useTranslation } from 'react-i18next';
 import { useIsFocused } from '@react-navigation/native';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const Courts = ({ searchText }: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -62,6 +66,7 @@ const Courts = ({ searchText }: CourtsProps) => {
   const { t } = useTranslation();
   const role = useUserRole();
   const isFocused = useIsFocused();
+  const userProps = useUserTrackingProps();
 
   useEffect(() => {
     if (!isGuestLogin) {
@@ -130,6 +135,9 @@ const Courts = ({ searchText }: CourtsProps) => {
     } else {
       navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
     }
+    amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
+      screenName: EXPLORE_FEED
+    });
   };
 
   const _handleSignUp = useCallback(() => {
@@ -158,7 +166,12 @@ const Courts = ({ searchText }: CourtsProps) => {
                 fontSize={FontSizes.fontLarge2}
                 style={[globalStyles.header2, styles.flexGrow]}
               />
-              <TouchableOpacity onPress={() => setIsVisibleGamesNear(true)}>
+              <TouchableOpacity onPress={() => {
+                setIsVisibleGamesNear(true);
+                amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
+                  screenName: EXPLORE_FEED
+                });
+              }}>
                 <FilterImg />
               </TouchableOpacity>
             </View>

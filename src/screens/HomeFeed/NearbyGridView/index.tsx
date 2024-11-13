@@ -19,6 +19,10 @@ import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import FriendListPopup from '@screens/ExplorerFeed/components/FriendsListPopup';
 import { isGuestUser } from '@utils/authRoles';
 import GameRequestPopup from '../GameRequests';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { HOME_FEED } from '@constants/screens';
+import { useTranslation } from 'react-i18next';
 
 const NearbyGridView = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -35,6 +39,8 @@ const NearbyGridView = () => {
   const { nearByGameData } = useExploreGame();
   const isGuestLogin = isGuestUser();
   const handleCloseTournaments = () => setIsVisibleTournamentsNear(false);
+  const userProps = useUserTrackingProps();
+  const { t } = useTranslation();
 
   const getTournamentIcon = () => (
     <View style={styles.tourImgView}>
@@ -59,14 +65,25 @@ const NearbyGridView = () => {
           count={nearByGameData?.total_game_count ?? '0'}
           title={'Labels.homeFeed.Games_near_you'}
           icon={<Games_nearby />}
-          onGridPress={() => setIsVisibleGamesNear(true)}
+          onGridPress={() => {
+            setIsVisibleGamesNear(true);
+            amplitudeTrackEvent(`${t('Labels.homeFeed.Games_near_you')} clicked`, userProps, {
+              screenName: HOME_FEED
+            });
+          }}
         />
 
         <NearByGridComponent
           count={tournamentData?.totalRecords ?? '0'}
           title={'Labels.homeFeed.Tournaments_near_you'}
           icon={getTournamentIcon()}
-          onGridPress={() => setIsVisibleTournamentsNear(true)}
+          onGridPress={() => {
+            setIsVisibleTournamentsNear(true);
+            amplitudeTrackEvent(`${t('Labels.homeFeed.Tournaments_near_you')} clicked`, userProps, {
+              screenName: HOME_FEED
+            });
+          }
+          }
         />
       </View>
       <View style={styles.squareOuterView}>
@@ -74,13 +91,23 @@ const NearbyGridView = () => {
           count={isGuestLogin ? '0' : '3'}  // TODO - will remove guest user check from here, after API integration
           title={'Labels.homeFeed.Friends_looking'}
           icon={<Friends_looking />}
-          onGridPress={onFriendsPlayingClick}
+          onGridPress={() => {
+            onFriendsPlayingClick();
+            amplitudeTrackEvent(`${t('Labels.homeFeed.Friends_looking')} clicked`, userProps, {
+              screenName: HOME_FEED
+            });
+          }}
         />
         <NearByGridComponent
           count={isGuestLogin ? '0' : '4'}
           title={'Labels.homeFeed.Game_requests'}
           icon={<Game_requests />}
-          onGridPress={onGameRequestClick}
+          onGridPress={() => {
+            onGameRequestClick();
+            amplitudeTrackEvent(`${t('Labels.homeFeed.Game_requests')} clicked`, userProps, {
+              screenName: HOME_FEED
+            });
+          }}
         />
       </View>
       {isVisibleGamesNear ? (
