@@ -54,7 +54,9 @@
     "DONT_HAVE_DUPR": "I don’t have DUP'",
     "DELETE": "Delete",
     "CONFIRM": "Confirm",
-    "UNDO": "Undo"
+    "UNDO": "Undo",
+    "ACCEPT": "Accept",
+    "REJECT": "Reject"
   },
 
   "Placeholders": {
