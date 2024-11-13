@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { View, SafeAreaView, TouchableOpacity, FlatList } from 'react-native';
 import moment, { Moment } from 'moment';
-import { FontSizes, Color, Fonts, DateFormat } from '@constants/common';
+import { FontSizes, Color, Fonts, DateFormat, Opacity } from '@constants/common';
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
 import {
@@ -165,7 +165,7 @@ const CalendarFeed = () => {
             fontFamily={Fonts.workSansMedium}
             content={'Labels.calendarFeed.Calendar'}
           />
-          <TouchableOpacity activeOpacity={0.6} onPress={_handleViewType}>
+          <TouchableOpacity activeOpacity={Opacity.opacity6} onPress={_handleViewType}>
             <Text
               color={Color.arcticLime}
               fontSize={FontSizes.fontMedium1}

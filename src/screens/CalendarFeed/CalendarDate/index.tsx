@@ -22,8 +22,8 @@ import { ChevronDown, ChevronUp } from '@assets/images';
 import { isAndroid } from '@constants/platform';
 import { Labels } from '@constants/labels';
 import { navigate } from '@utils/navUtils';
-import { GAME_INFO, MESSAGE_FEED } from '@constants/screens';
-import { rf } from '@utils/commonUtils';
+import { GAME_INFO, GROUP_CHANNEL } from '@constants/screens';
+import { alertBox, rf } from '@utils/commonUtils';
 import { styles } from './styles';
 import CalendarEventCard from '../../../components/CalendarEventCard';
 import { GameEventProps } from '../../../types/common';
@@ -52,15 +52,23 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     item: GameEventProps;
     index: number;
   }) => {
+    const _handleChatNavigation = () => {
+      item?.channel_url
+        ? navigate(GROUP_CHANNEL, {
+            channelUrl: item?.channel_url,
+          })
+        : alertBox({
+            title: t('Alert.channelAccessError'),
+            message: t('Alert.cannotAccessTheChannel'),
+          });
+    };
     const startTime = item?.start_date;
     const endTIme = item?.end_date;
     let eventTime = `${moment(startTime).format(DateFormat.HH_MM_A)}-${moment(endTIme).format(DateFormat.HH_MM_A)}`;
     let gameLevel = `${item?.skill_min_level.toFixed(1)}-${item?.skill_max_level.toFixed(1)}`;
     let gamePlayers =
       item?.max_players === Length.length0
-        ? t('Labels.calendarFeed.Unlimited') +
-          ' ' +
-          t('Labels.calendarFeed.Players')
+        ? t('Labels.calendarFeed.noLimit') + ' '
         : `1/${item?.max_players} ${t('Labels.calendarFeed.Players')}`;
 
     return (
@@ -82,7 +90,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
         eventLocation={item?.location_details?.court_name}
         eventTime={eventTime}
         eventType={item?.game_format?.game_format}
-        onPressShare={() => navigate(MESSAGE_FEED)}
+        onPressShare={_handleChatNavigation}
         status={
           item?.is_private
             ? Labels.homeFeed.PrivateGame

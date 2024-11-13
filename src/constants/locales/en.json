@@ -488,7 +488,7 @@
       "ViewMonth": "View month",
       "ViewWeek": "View week",
       "Players": "players",
-      "Unlimited":"Unlimited"
+      "noLimit":"No limit"
     },
     "gameInvite": {
       "SearchName": "Search name",
@@ -621,6 +621,8 @@
     "skillLevel": "Skill Level",
     "maxLevelError": "Max level should be grater then min level",
     "joinGameError": "Join Game Error",
-    "memberAlreadyExists": "Member Already Exists"
+    "memberAlreadyExists": "Member Already Exists",
+    "cannotAccessTheChannel":"Cannot access the channel. You may not be a member.",
+    "channelAccessError":"Channel Access Error"
   }
 }
