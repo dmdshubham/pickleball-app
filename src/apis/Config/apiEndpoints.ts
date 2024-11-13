@@ -44,7 +44,7 @@ const API_ENDPOINTS = {
 
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
-  CREATE_NEW_GROUP: `${GROUP_ENDPOINT}`,
+  CREATE_NEW_GROUP: `${GROUP_ENDPOINT}/`,
   JOIN_GROUP: `${GROUP_ENDPOINT}/join`,
 };
 

@@ -3,6 +3,7 @@ import {
   BorderRadius,
   Color,
   Dimension,
+  Height,
   Percentages,
   Position,
   Spacing,
@@ -50,7 +51,7 @@ export const styles = StyleSheet.create({
     borderRadius: HeightWidth.profilePic / 2,
   },
   marginBottom90: {
-    marginBottom: Spacing.spacing90,
+    height: Height.height150,
     backgroundColor: Color.black,
   },
   marginTop24: { marginTop: Spacing.large3 },
