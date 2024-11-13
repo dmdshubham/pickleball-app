@@ -599,6 +599,8 @@ export enum ChatEnum {
   round = 'round',
   PrivateChat = 'Private Chat',
   group = 'group',
+  joined = 'joined',
+  leave_group = 'Leave group'
 }
 
 export enum LoaderSize {

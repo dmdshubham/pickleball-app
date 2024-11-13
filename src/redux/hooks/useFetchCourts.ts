@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { getData } from '@apis/Config/commonRequests';
 import { useLocation } from '../../hooks/useLocation';
-import { CourtListTypeProps } from '@screens/CreateGroup/types';
+import { Court } from '../../types/common';
 
 export const useFetchCourts = (radius: number) => {
-  const [courtsData, setCourtsData] = useState<CourtListTypeProps[]>([]);
+  const [courtsData, setCourtsData] = useState<Court[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 

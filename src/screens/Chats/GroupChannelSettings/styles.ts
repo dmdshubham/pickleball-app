@@ -1,4 +1,4 @@
-import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Spacing, windowHeight } from "@constants/common";
+import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Percentages, Position, Spacing, windowHeight } from "@constants/common";
 import { StyleSheet } from "react-native";
 
 export const HeightWidth = {
@@ -54,7 +54,21 @@ const styles = StyleSheet.create({
         marginTop: Spacing.medium1,
         flexDirection: FlexDirection.row,
         alignItems: Alignment.center
-    }
+    },
+    bottomButton: {
+        bottom: Spacing.small2,
+        width: Percentages.percent90,
+        alignSelf:Alignment.center
+      },
+      inviteLinkContainer: {
+        backgroundColor: Color.greyDark,
+        alignSelf: Alignment.center,
+        paddingVertical: Spacing.large3,
+        paddingHorizontal: Spacing.large2,
+        borderRadius: Spacing.medium4,
+        marginVertical: Spacing.medium4,
+        width:Percentages.percent90
+      },
 });
 
 export default styles;
