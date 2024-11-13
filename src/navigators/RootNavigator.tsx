@@ -13,6 +13,9 @@ import GuestNavigator from './GuestNavigator';
 import { useEmailVarification } from '@redux/hooks/useEmailVarification';
 import { RootState } from '@redux/store';
 import { sentrySetUser } from '@analytics/sentryAnalytics';
+import { useInviteGameLink } from '@redux/hooks/useInviteGameLInk';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps  from '@hooks/useUserTrackingProps';
 
 const RootStack = createStackNavigator();
 
@@ -23,6 +26,8 @@ const RootNavigator = () => {
   const { userData } = state?.reducer?.getUserDetails;
   const { connect } = useConnection();
   // TODO: connect to sendbird User and fetch the data from API
+  const userProps = useUserTrackingProps();
+
   useEffect(() => {
     const connectSendbird = () => {
       connect(`${userData?.uuid}`, {
@@ -39,6 +44,7 @@ const RootNavigator = () => {
   }, [userData?.uuid, userData?.first_name, userData?.last_name]);
 
   useEmailVarification();
+  useInviteGameLink();
   sentrySetUser(userData);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
@@ -55,7 +61,16 @@ const RootNavigator = () => {
   };
 
   return (
-    <NavigationContainer ref={navigationRef}>
+    <NavigationContainer 
+      ref={navigationRef}
+      onStateChange={() => {
+        const currentRoute = navigationRef?.current?.getCurrentRoute();
+        const currentRouteName = currentRoute?.name || '';
+        amplitudeTrackEvent(`${currentRouteName} Screen`, userProps, {
+          screenName: currentRouteName,     
+        });
+      }}
+    >
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
         {renderScreensBasedOnRole(role)}
       </RootStack.Navigator>

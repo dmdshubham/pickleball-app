@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Image, View } from 'react-native';
+import { Alert, Image, Linking, Platform, View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
@@ -16,6 +16,7 @@ import {
   LOGIN_IN,
   SIGNUP_EMAIL,
   BOTTOM_TAB,
+  LOGIN_WELCOME,
 } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
@@ -39,29 +40,67 @@ import {
   sendNetworkInfo,
   sendTimeZoneInfo,
 } from '@analytics/analytics';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { loading } = useSelector(state => state.reducer.emailVerification);
+  const userProps = useUserTrackingProps();
+
+  const requestLocationPermission = async () => {
+    const permission = Platform.select({
+      ios: PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+      android: PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+    });
+    const result = await check(permission);
+    if (result === RESULTS.GRANTED) {
+      return true;
+    } else if (result === RESULTS.DENIED) {
+      const requestResult = await request(permission);
+      if (requestResult === RESULTS.GRANTED) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  };
 
   useEffect(() => {
     sendDeviceInfoEvent();
     sendNetworkInfo();
     sendTimeZoneInfo();
+    requestLocationPermission();
   }, []);
 
   const signUp = () => {
     dispatch(clearSignupState());
     navigate(SIGNUP_EMAIL);
+    amplitudeTrackEvent(amplitudeEvents.SIGNUP_CLICK, userProps, {
+      screenName: LOGIN_WELCOME
+    });
   };
   const login = () => {
     navigate(LOGIN_IN);
+    amplitudeTrackEvent(amplitudeEvents.LOGIN_CLICK, userProps, {
+      screenName: LOGIN_WELCOME
+    });
   };
   const explorePickleball = () => {
     dispatch(guestUser());
+    amplitudeTrackEvent(amplitudeEvents.EXPLORE_PICKLEBALL, userProps, {
+      screenName: LOGIN_WELCOME
+    });
   };
-  const openPickleball = () => openPickleballWebsite();
+  const openPickleball = () => {
+    openPickleballWebsite();
+    amplitudeTrackEvent(amplitudeEvents.PICKLEBALL_URL_CLICK, userProps, {
+      screenName: LOGIN_WELCOME
+    });
+  };
 
   return (
     <ImageBackground image={SPLASH_IMAGE} startShadow={Opacity.opacity5}>

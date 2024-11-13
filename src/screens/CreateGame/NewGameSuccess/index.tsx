@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { ButtonRole, Color, Opacity, Percentages } from '@constants/common';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -19,6 +19,7 @@ import { CREATE_NEW_GAME, GAME_INFO } from '@constants/screens';
 import { useRoute } from '@react-navigation/native';
 import { getFormattedTimes } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
+import * as screens from '@constants/screens';
 
 const formatDate = (startDate: string) => {
   const date = new Date(startDate);
@@ -77,13 +78,22 @@ const NewGameSuccess = () => {
             title={'Labels.homeFeed.View'}
             role={ButtonRole.primary}
           />
-          <SendButton />
+          <TouchableOpacity
+            activeOpacity={Opacity.opacity7}
+            onPress={() => {
+              if (response?.channel_url) {
+                navigate(screens.GROUP_CHANNEL, {
+                  channelUrl: response?.channel_url,
+                });
+              }
+            }}>
+            <SendButton />
+          </TouchableOpacity>
         </View>
       </View>
 
       <View style={styles.secondModalView}>
-        <InviteLink link={GameInviteLink} />
-
+        <InviteLink link={GameInviteLink + response?.joining_code} />
         <View style={styles.btnLogin}>
           <Button
             onPress={handleNewGroup}

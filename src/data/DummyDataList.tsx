@@ -15,7 +15,6 @@ import ChatGameIcon from '@assets/images/chatGameIcon';
 import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
 import LeaveIcon from '@assets/images/leaveIcon';
 import { PaddleNewsCardProps } from '@screens/PaddlePassport/types';
-import { generateUserId } from '@utils/commonUtils';
 
 export const CourtsListSetStatus = [
   {
@@ -438,7 +437,7 @@ export const InviteGroupList = [
 
 export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 
-export const GameInviteLink = 'https://pbgo.app/alsfdnsldnflksdn';
+export const GameInviteLink = 'pickleballgo://joingame/';
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
@@ -666,68 +665,90 @@ export const FriendsListData = [
     name: 'Anne Heslop',
     profileUrl: '',
     inviteAccepted: true,
-    userId: generateUserId(),
+    userId: 'user_1234560',
   },
 ];
 export const ContactsData = [
   {
     name: 'Cara Tyson',
     profileUrl: '',
-    userId: generateUserId(),
+    userId: 'user_1234561',
     inviteAccepted: false,
   },
   {
     name: 'Karen Hudson',
     profileUrl: '',
-    userId: generateUserId(),
+    userId: 'user_1234562',
     inviteAccepted: false,
   },
   {
     name: 'Peter Smith',
     profileUrl: '',
-    userId: generateUserId(),
+    userId: 'user_1234563',
     inviteAccepted: false,
   },
   {
     name: 'Susan Forester',
     profileUrl: '',
-    userId: generateUserId(),
+    userId: 'user_1234564',
     inviteAccepted: false,
   },
   {
     name: 'Steve Jackson',
     profileUrl: '',
-    userId: generateUserId(),
+    userId: 'user_1234565',
     inviteAccepted: false,
   },
   {
     name: 'Karen Hudson',
     profileUrl: '',
     inviteAccepted: false,
-    userId: generateUserId(),
+    userId: 'user_1234566',
   },
   {
     name: 'Susan Forester',
     profileUrl: '',
     inviteAccepted: false,
-    userId: generateUserId(),
+    userId: 'user_1234567',
   },
   {
     name: 'Dwaine Wright',
     profileUrl: '',
     inviteAccepted: true,
-    userId: generateUserId(),
+    userId: 'user_1234568',
   },
   {
     name: 'Virat Cheeku',
     profileUrl: '',
     inviteAccepted: false,
-    userId: generateUserId(),
+    userId: 'user_1234569',
   },
   {
     name: 'Dhoni Thala ',
     profileUrl: '',
     inviteAccepted: true,
-    userId: generateUserId(),
+    userId: 'user_1234570',
   },
+];
+
+export const contactsList = [
+  { id: '1', name: 'Everaldo Coelho', isFollowing: false },
+  { id: '2', name: 'Pat Gaughan', isFollowing: false },
+  { id: '3', name: 'Nick Nelson', isFollowing: false },
+  { id: '4', name: 'Artur Tkur', isFollowing: false },
+];
+
+export const suggestedContacts = [
+  { id: '1', name: 'Orlando Ralph', isFollowing: false },
+  { id: '2', name: 'Jason Santerre', isFollowing: false },
+  { id: '3', name: 'Pat Gaughan', isFollowing: false },
+];
+
+export const otherContacts = [
+  { id: '4', name: 'Dwaine Wright', image: 'url', isFollowing: true },
+  { id: '5', name: 'Karen Hudson', image: 'url', isFollowing: false },
+  { id: '6', name: 'Peter Smith', image: 'url', isFollowing: false },
+  { id: '7', name: 'Nancy Kaplan', image: 'url', isFollowing: false },
+  { id: '8', name: 'Iara Lima', image: 'url', isFollowing: false },
+  { id: '9', name: 'Aydin Tokur', image: 'url', isFollowing: false },
 ];

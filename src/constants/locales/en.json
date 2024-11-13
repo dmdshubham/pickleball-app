@@ -409,6 +409,9 @@
       "termAndConditions": "Terms and Conditions",
       "helpSupport": "Help",
       "deleteMyAccount": "Delete my account",
+      "deleteAccountMessage": "Are you sure you want to delete your account?",
+      "accountDeleted": "Account Deleted",
+      "deleteAccountHeading": "Delete account",
       "logoutMessage": "Are you sure you want to logout ?",
       "personalInfo": "Personal info",
       "playerProfile": "Player profile",
@@ -519,12 +522,12 @@
       "ChangeGroupImage": "Change group image",
       "EditGroup": "Edit Group",
       "friends": "Friends",
-      "scanQrCode":"Scan QR code",
-      "inviteFriends":"Invite Friends",
-      "searchMyContacts":"Search my contacts",
-      "searchName":"Search name",
-      "contacts":"Contacts",
-      "pending":"Pending"
+      "scanQrCode": "Scan QR code",
+      "inviteFriends": "Invite Friends",
+      "searchMyContacts": "Search my contacts",
+      "searchName": "Search name",
+      "contacts": "Contacts",
+      "pending": "Pending"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",
@@ -615,6 +618,8 @@
   },
   "Alert": {
     "skillLevel": "Skill Level",
-    "maxLevelError": "Max level should be grater then min level"
+    "maxLevelError": "Max level should be grater then min level",
+    "joinGameError": "Join Game Error",
+    "memberAlreadyExists": "Member Already Exists"
   }
 }

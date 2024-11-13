@@ -187,7 +187,7 @@ export const Labels = {
     Open_Email_Error: 'An error occurred',
     Location_Grated: 'Location Access granted!',
     Location_Grated_Desc: 'You can now find games, courts and groups near you.',
-    Location_Denied:'Please enable your location permission'
+    Location_Denied: 'Please enable your location permission',
   },
   ratings: {
     Rating_Header: 'Connect \nPickleballGo to \nDUPR',
@@ -257,7 +257,7 @@ export const Labels = {
     Player: 'Player',
     Going: 'Going',
     Invited: 'Invited',
-    InvitedYou: "invited you",
+    InvitedYou: 'invited you',
     maxPlayers: 'Max Players',
     maxPlayersDesc:
       'Choose unlimited for any number of players or select a specific number.',
@@ -313,7 +313,7 @@ export const Labels = {
     Friends: 'friends',
     Playing: 'playing',
     PlayingPickleball: 'playing pickleball',
-    newsError: 'Invalid Url'
+    newsError: 'Invalid Url',
   },
   availability: {
     Availability_Header: 'When do you play?',
@@ -566,8 +566,25 @@ export const Labels = {
   },
   locationAlert: {
     Title: 'Location Permission Required',
-    Message: 'Please enable location services to continue.'
-  }
+    Message: 'Please enable location services to continue.',
+  },
+  contacts: {
+    findFriends: 'Find your friends and follow to play',
+    syncContactsDesc:
+      'Sync your contacts to find friends on PickleballGo, private message, create groups and challenge to games',
+    contactsUploadedToServer:
+      'Your contacts are uploaded to PickleballGo servers and temporarly processed to help you find friends. Your contacts are never shared with third parties. Learn more on our Privacy Policy.',
+    skip: 'Skip',
+    follow: 'Follow',
+    playPickleball: 'Let’s play pickleball!',
+    excellent: 'Excellent! ',
+    alreadyMemberPickleball: ' of your friends are already on PickleballGo.',
+    searchPlayers: 'Search by players',
+    suggested: 'Suggested',
+    othersToFollow: 'Others people to follow',
+    contactAddressBook: 'Contact from your address book',
+    following: 'Following',
+  },
 };
 
 export const ApiKeys = {

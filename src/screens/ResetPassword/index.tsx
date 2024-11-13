@@ -11,11 +11,19 @@ import ResetPasswordFooter from './ResetPasswordFooter';
 import NoNeedToResetTxt from './NoNeedToResetTxt';
 import DividerLine from './DividerLine';
 import { navigate } from '@utils/navUtils';
-import { RESET_PASSWORD_EMAIL_LINK } from '@constants/screens';
+import { RESET_PASSWORD, RESET_PASSWORD_EMAIL_LINK } from '@constants/screens';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const ResetPassword = () => {
+  const userProps = useUserTrackingProps();
+
   const navigateToResetPasswordEmailLink = (resetPassword = false) => {
     navigate(RESET_PASSWORD_EMAIL_LINK, { resetPassword: resetPassword });
+    amplitudeTrackEvent(amplitudeEvents.RESET_PASSWORD, userProps, {
+      screenName: RESET_PASSWORD
+    });
   };
 
   return (

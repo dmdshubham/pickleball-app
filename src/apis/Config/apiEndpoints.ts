@@ -33,8 +33,8 @@ const API_ENDPOINTS = {
   RECENT_COURTS: 'v1/users/Recent-location',
   COMBINED_COURTS: 'v1/users/combined-courts',
 
-  // Game Endpoints : 
-  GAME_FORMATS:`${GAME_ENDPOINT}/dictionary`,
+  // Game Endpoints :
+  GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
   EXPLORE_GAME: `${GAME_ENDPOINT}/find-games`,
   JOIN_GAME: `${GAME_ENDPOINT}/join`,
   CREATE_NEW_GAME: GAME_ENDPOINT,
@@ -44,6 +44,8 @@ const API_ENDPOINTS = {
   UPLOAD_GROUP_IMAGE:`${GROUP_ENDPOINT}/upload-image`,
   CREATE_NEW_GROUP:`${GROUP_ENDPOINT}`,
   JOIN_GROUP:`${GROUP_ENDPOINT}/join`,
+
+  DELETE_ACCOUNT: 'v1/users/delete-account',
 };
 
 export default API_ENDPOINTS;

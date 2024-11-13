@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, FlatList, TouchableOpacity } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { View, FlatList, TouchableOpacity, Linking } from 'react-native';
 import { styles } from './styles';
 import { CloseYellow, Tournaments_near, TableList } from '@assets/images';
 import Text from '@components/Text';
@@ -11,11 +11,16 @@ import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
 import { closeButtonProps } from './Types/types';
 import { useGetTournaments } from '@redux/hooks/useGetTournaments';
-import { formatDate } from '@utils/commonUtils';
+import { formatDate, getCurrentPosition } from '@utils/commonUtils';
 import { DATE_FORMATS } from '@constants/formats';
 import { navigate } from '@utils/navUtils';
 import { WEBVIEW } from '@constants/screens';
 import { isGuestUser } from '@utils/authRoles';
+import useLocationPermission from '@hooks/useLocationPermission';
+import { isiOS } from '@constants/platform';
+import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
+import { openSettings } from 'react-native-permissions';
+import LocationDeniedView from '@components/LocationDeniedView';
 
 const TournamentsNearYou = ({
   handleCloseTournaments,
@@ -24,6 +29,34 @@ const TournamentsNearYou = ({
   const [listData, setListData] = useState(NearbyDummyList);
   const { tournamentData } = useGetTournaments();
   const isGuestLogin = isGuestUser();
+
+  const [location, setLocation] = useState(null);
+
+  const hasPermission = useLocationPermission();
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
+
+  const handleGoToSetting = () => {
+    try {
+      if (isiOS) {
+        Linking.openURL(OPEN_APP_SETTINGS);
+      } else {
+        openSettings();
+      }
+    } catch (error) {}
+  };
+
   const registerTournament = (webUrl: string) => {
     handleCloseTournaments();
     isGuestLogin
@@ -53,7 +86,7 @@ const TournamentsNearYou = ({
   return (
     <ModalView>
       <View style={globalStyles.centeredView}>
-        <View style={globalStyles.modalView}>
+        <View style={styles.modalView}>
           <View style={styles.topHeadingView}>
             <View style={styles.tourImgView}>
               <Tournaments_near />
@@ -84,6 +117,15 @@ const TournamentsNearYou = ({
               <CloseYellow />
             </TouchableOpacity>
           </View>
+
+          {!location && (
+            <View style={styles.enableLocationContainer}>
+              <LocationDeniedView
+                handleGoToSetting={handleGoToSetting}
+                buttonLabel={'Labels.onboarding.Enable_Location_Button'}
+              />
+            </View>
+          )}
 
           <FlatList
             data={tournamentData?.tournaments ?? []}
