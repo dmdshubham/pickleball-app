@@ -71,19 +71,17 @@ const AddProfilePic = (props: AddProfilePicProps) => {
             />
           )}
         </View>
-        {profilePic || isFromYourProfile ? (
-          <TouchableOpacity
-            onPress={handleEdit}
-            style={[styles.profileEdit, profileEditStyle]}>
-            <ProfileEdit
-              size={
-                isFromYourProfile
-                  ? HeightWidth.smallEditIcon
-                  : HeightWidth.defaultEditIcon
-              }
-            />
-          </TouchableOpacity>
-        ) : null}
+        <TouchableOpacity
+          onPress={handleEdit}
+          style={[styles.profileEdit, profileEditStyle]}>
+          <ProfileEdit
+            size={
+              isFromYourProfile
+                ? HeightWidth.smallEditIcon
+                : HeightWidth.defaultEditIcon
+            }
+          />
+        </TouchableOpacity>
       </View>
       <ImagePickerModal
         modalVisible={modalVisible}

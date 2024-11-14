@@ -95,7 +95,7 @@ const PersonalInfo = () => {
   const handleNext = () => {
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
       screenName: PERSONAL_INFO,
-      step: step
+      step: step,
     });
     if (!phoneNumber) {
       setPhoneNumberError('InputFieldError.EMPTY_PHONE_NUMBER');
@@ -126,8 +126,6 @@ const PersonalInfo = () => {
       setStepCount(Steps.Step3);
       setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
       setSubHeader('Labels.onboarding.Step_Two_Subheading');
-    } else if (step === StepsUI.uploadProfile && profilePic === '') {
-      setModalVisible(true);
     } else if (step === StepsUI.uploadProfile) {
       setStep(StepsUI.birthday);
       setStepCount(Steps.Step3);
@@ -148,7 +146,7 @@ const PersonalInfo = () => {
   const handleBackPress = () => {
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
       screenName: PERSONAL_INFO,
-      step: step
+      step: step,
     });
     if (step === StepsUI.personalInfo) {
       navigate(BOTTOM_TAB);
