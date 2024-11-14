@@ -10,10 +10,13 @@ import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import { navigate } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
 import { leaveFromGroup } from '@utils/commonUtils';
-import { GROUP_CHANNEL } from '@constants/screens';
+import { GAME_CHAT, GROUP_CHANNEL } from '@constants/screens';
 import GroupOptionModal from '../GroupChannelList/components/GroupOptionModal';
 import GroupList from '../GroupChannelList/components/GroupList';
 import { ChatEnum, Length } from '@constants/common';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -26,6 +29,7 @@ const GameChannelList = () => {
   const [selectedChannel, setSelectedChannel] = useState<
     GroupChannel | undefined
   >();
+  const userProps = useUserTrackingProps();
 
   const onChangeToggle = async () => {
     if (selectedChannel?.myPushTriggerOption === ChatEnum.off) {
@@ -50,6 +54,9 @@ const GameChannelList = () => {
         onPressChannel={channel => {
           // Navigate to GroupChannel function.
           navigate(GROUP_CHANNEL, { channelUrl: channel?.url });
+          amplitudeTrackEvent(amplitudeEvents.CHANNEL_CLICK, userProps, {
+            screenName: GAME_CHAT,
+          });
         }}
         renderGroupChannelPreview={({ channel }) => {
           const channelName = channel?.name || Labels.chatFeed.UnnamedGroup;

@@ -34,43 +34,31 @@ const Filters = ({
         <Text content={title} style={styles.sectionBlockTitleText} />
       </View>
       <View style={styles.sectionBlockContent}>
-        {content ? (
-          <FlatList
-            style={styles.sectionBlockContent}
-            scrollEnabled={false}
-            data={content}
-            renderItem={item => renderFilterContent(item, slugIndex)}
-            keyExtractor={(item, index) => index.toString()}
-          />
-        ) : null}
+        {content &&
+          content?.map((item: string, itemIndex: number) => (
+            <TouchableOpacity
+              onPress={() => {
+                const newItems = [...data];
+                newItems[slugIndex].content.forEach((item, index) => {
+                  newItems[slugIndex].content[index].isSelected = false;
+                });
+                newItems[slugIndex].content[itemIndex].isSelected =
+                  !data[slugIndex].content[itemIndex].isSelected;
+                setData(newItems);
+              }}
+              style={[
+                {
+                  backgroundColor: item.isSelected ? Color.iris : 'transparent',
+                  borderColor: item.isSelected ? Color.iris : Color.white,
+                },
+                styles.optionWrapper,
+              ]}>
+              <Text content={item.title} style={styles.optionText} />
+            </TouchableOpacity>
+          ))}
       </View>
     </View>
   );
-
-  const renderFilterContent = ({ item, index }, slugIndex) => {
-    return (
-      <TouchableOpacity
-        onPress={() => {
-          const newItems = [...data];
-          newItems[slugIndex].content.forEach((item, index) => {
-            newItems[slugIndex].content[index].isSelected = false;
-          });
-          newItems[slugIndex].content[index].isSelected =
-            !data[slugIndex].content[index].isSelected;
-          setData(newItems);
-        }}
-        style={[
-          {
-            backgroundColor: item.isSelected ? Color.iris : 'transparent',
-            borderColor: item.isSelected ? Color.iris : Color.white,
-          },
-          styles.optionWrapper,
-        ]}>
-        <Text content={item.title} style={styles.optionText} />
-      </TouchableOpacity>
-    );
-  };
-  console.log(SkillLevelRangeData, '--SkillLevelRangeData--');
 
   const renderFilterItem = ({ item, index }) => {
     if (item.slug === FilterType.SKILL_LEVELS) {

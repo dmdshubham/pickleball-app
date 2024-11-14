@@ -35,6 +35,9 @@ import { useTranslation } from 'react-i18next';
 import { useJoinGame } from '@redux/hooks/useJoinGame';
 import { useGameSettings } from './hooks/useGameSettings';
 import JoinGameSuccessPopup from './JoinGameSuccessPopup';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -52,6 +55,8 @@ const GameInfo = ({ route }) => {
   const { joinGameWithCode } = useJoinGame();
   const { t } = useTranslation();
   const { gamePermission } = useGameSettings();
+  const userProps = useUserTrackingProps();
+
   const plusButtonClick = () => {
     if (isGuestLogin) {
       setShowSignupModal(true);
@@ -61,14 +66,21 @@ const GameInfo = ({ route }) => {
   };
   const onBackPress = () => {
     goBack();
+    amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
+      screenName: screens.GAME_INFO,
+    });
   };
   const onJoinPress = () => {
     if (isGuestLogin) {
       setShowSignupModal(true);
     } else {
-      joinGameWithCode(gameDetails.joining_code)
-      setIsJoined(true); // TODO : On Join Success
-      setShowJoinSuccess(true)
+      joinGameWithCode(gameDetails.joining_code);
+      setIsJoined(true);  // TODO : On Join Success
+      setShowJoinSuccess(true);
+      amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
+        screenName: screens.GAME_INFO,
+        joining_code: gameDetails.joining_code,
+      });
     }
   };
 
@@ -78,10 +90,16 @@ const GameInfo = ({ route }) => {
 
   const inviteFriends = () => {
     navigate(screens.GAME_INVITE);
+    amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
+      screenName: screens.GAME_INFO,
+    });
   };
 
   const resetToHome = () => {
     popToTop();
+    amplitudeTrackEvent(amplitudeEvents.RESET_TO_HOME, userProps, {
+      screenName: screens.GAME_INFO,
+    });
   };
   const renderProfiles = ({ item, index }) => {
     return (
@@ -101,6 +119,9 @@ const GameInfo = ({ route }) => {
 
   const openGameSettings = () => {
     setShowGamePermissions(true);
+    amplitudeTrackEvent(amplitudeEvents.OPEN_GAME_SETTING, userProps, {
+      screenName: screens.GAME_INFO,
+    });
   };
 
   const closePopup = () => {

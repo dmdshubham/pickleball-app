@@ -29,10 +29,14 @@ import { GameInviteLink } from '../../../data/DummyDataList';
 import { FriendListTypes } from '../../../types/common';
 import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
 import { rf } from '@utils/commonUtils';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const FriendList = () => {
   const { friendListInfo } = useSendbirdChatInfo();
   const [friendsList, setFirendsList] = useState<FriendListTypes[]>([]);
+  const userProps = useUserTrackingProps();
 
   useEffect(() => {
     setFirendsList(friendListInfo);
@@ -91,7 +95,12 @@ const FriendList = () => {
         titleStyle={friendListStyles.headerTitle}
         rightElement={<PlusYellowHeader />}
         disabledHeaderRight={false}
-        onPressRightText={() => push(screens.INVITE_FRIENDS)}
+        onPressRightText={() => {
+          push(screens.INVITE_FRIENDS);
+          amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
+            screenName: screens.FRIEND_LIST,
+          });
+        }}
       />
       <FlatList
         data={friendsList}

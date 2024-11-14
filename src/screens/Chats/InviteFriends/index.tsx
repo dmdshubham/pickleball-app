@@ -26,6 +26,9 @@ import { FriendListTypes } from '../../../types/common';
 import { ContactsData } from '../../../data/DummyDataList';
 import { selectedContactTypeProps } from '../types';
 import { inviteFriendsStyles } from './styles';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const InviteFriends = () => {
   const { setFriendListInfo, friendListInfo } = useSendbirdChatInfo();
@@ -33,6 +36,7 @@ const InviteFriends = () => {
   const [searchText, setSearchText] = useState<string>('');
   const [filteredData, setFilteredData] = useState<FriendListTypes[]>([]);
   const [contactSelected, setContactSelected] = useState<FriendListTypes[]>([]);
+  const userProps = useUserTrackingProps();
 
   useEffect(() => {
     if (ContactsData) {
@@ -75,6 +79,9 @@ const InviteFriends = () => {
     setFriendListInfo(contactSelected);
     push(screens.INVITE_FRIEND_SUCCESS, {
       inviteContactList: contactSelected,
+    });
+    amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
+      screenName: screens.INVITE_FRIENDS,
     });
   };
 

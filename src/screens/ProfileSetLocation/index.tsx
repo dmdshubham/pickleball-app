@@ -10,7 +10,7 @@ import Text from '@components/Text';
 import { Fonts, FontSizes, Steps } from '@constants/common';
 import { Labels } from '@constants/labels';
 import { isiOS } from '@constants/platform';
-import { PROFILE_FAV_COURTS } from '@constants/screens';
+import { PROFILE_FAV_COURTS, PROFILE_SET_LOCATION } from '@constants/screens';
 import { SliderValues } from '@enums/ENUM';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
@@ -23,6 +23,9 @@ import { openSettings } from 'react-native-permissions';
 import { useDispatch } from 'react-redux';
 import { styles } from './styles';
 import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
@@ -33,6 +36,7 @@ const ProfileSetLocation = () => {
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
 
   const hasPermission = useLocationPermission();
+  const userProps = useUserTrackingProps();
 
   const fetchLocation = useCallback(async () => {
     try {
@@ -110,11 +114,17 @@ const ProfileSetLocation = () => {
         <OnboardingFooter
           onBackPress={() => {
             goBack();
+            amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
+              screenName: PROFILE_SET_LOCATION,
+            });
           }}
           onNextPress={() => {
             navigate(PROFILE_FAV_COURTS, {
               radius: sliderValue,
               courts: courtsData,
+            });
+            amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
+              screenName: PROFILE_SET_LOCATION,
             });
           }}
         />
