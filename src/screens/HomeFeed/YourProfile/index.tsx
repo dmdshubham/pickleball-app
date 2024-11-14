@@ -3,10 +3,10 @@ import { Buttons, Labels } from '@constants/labels';
 import { styles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect, useState } from 'react';
-import { ButtonRole, Color, Steps } from '@constants/common';
+import { ButtonRole, Color, FontSizes, Steps } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
-import { checkValidField } from '@utils/commonUtils';
+import { checkValidField, normalizeSize } from '@utils/commonUtils';
 import Header from '@components/Header';
 import Button from '@components/Button';
 import TabHeader from '@components/TabHeader';
@@ -168,6 +168,7 @@ const YourProfile = () => {
                 'Labels.myAccount.personalInfo',
                 'Labels.myAccount.playerProfile',
               ]}
+              style={{ fontSize: normalizeSize(FontSizes.fontLarge2) }}
             />
             <View style={styles.marginTop24} />
 

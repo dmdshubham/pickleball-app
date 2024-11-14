@@ -16,6 +16,7 @@ const TabHeader = ({
   screenName,
   isDualButtonLayout,
   fromSetStatus,
+  style,
 }: TabHeaderPorps) => {
   const renderTabItems = (item: string) => {
     const tabItemPress = (item: string) => {
@@ -46,15 +47,15 @@ const TabHeader = ({
           <Text
             style={[
               selectedTitle === item
-                ? globalStyles.topTabText
-                : globalStyles.topDisableTabText,
+                ? [globalStyles.topTabText, style]
+                : [globalStyles.topDisableTabText, style],
               screenName === SET_STATUS || screenName === ADD_NEW_COURT
                 ? selectedTitle === item
                   ? styles.topTabText
                   : styles.topDisableTabText
                 : null,
               isDualButtonLayout ? styles.textStyle : null,
-              screenName === ADD_NEW_COURT ? styles.newCourtButtonText : null
+              screenName === ADD_NEW_COURT ? styles.newCourtButtonText : null,
             ]}
             content={item}
           />
