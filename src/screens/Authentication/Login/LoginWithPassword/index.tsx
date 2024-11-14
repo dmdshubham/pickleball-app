@@ -8,7 +8,7 @@ import LoginFooterLink from './FooterLink';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import { ButtonRole, Color } from '../../../../constants/common';
-import { RESET_PASSWORD, SIGNUP_EMAIL } from '../../../../constants/screens';
+import { LOGIN_WITH_PASSWORD, RESET_PASSWORD, SIGNUP_EMAIL } from '../../../../constants/screens';
 import {
   Buttons,
   InputFieldError,
@@ -26,6 +26,9 @@ import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
 import PasswordInput from '@components/PasswordInput';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import { navigate } from '@utils/navUtils';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const LoginWithPassword = ({ route }) => {
   const { login, loading, authData } = useAuth();
@@ -38,6 +41,7 @@ const LoginWithPassword = ({ route }) => {
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
   const [inputError, setError] = useState<unknown | string>(null);
+  const userProps = useUserTrackingProps();
 
   const loginWithPassword = async () => {
     if (passwordVal === '') {
@@ -48,6 +52,10 @@ const LoginWithPassword = ({ route }) => {
         password: passwordVal,
       };
       await login(params);
+      amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {
+        screenName: LOGIN_WITH_PASSWORD,
+        email: email,
+      });
     }
   };
 
@@ -55,6 +63,9 @@ const LoginWithPassword = ({ route }) => {
 
   const openResetPasswordScreen = async () => {
     navigate(RESET_PASSWORD);
+    amplitudeTrackEvent(amplitudeEvents.RESET_PASSWORD, userProps, {
+      screenName: LOGIN_WITH_PASSWORD,
+    });
   };
   const handleOnChange = value => {
     setError('');

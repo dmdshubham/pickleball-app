@@ -55,7 +55,7 @@ const AddCourt = ({
     );
 
     setSelectedCourts(
-      preSelectedCourts.map(court => ({
+      preSelectedCourts?.map(court => ({
         court_id: court?.court_id,
         court_name: court?.court_name,
         location_id: court?.location_id,
@@ -80,7 +80,7 @@ const AddCourt = ({
     });
   };
 
-  const isSaveDisabled = selectedCourts.length === 0;
+  const isSaveDisabled = !selectedCourts || selectedCourts.length === 0;
 
   const handleSave = () => {
     if (selectedCourts.length > 0) {
@@ -115,7 +115,7 @@ const AddCourt = ({
   const isEmpty = listData?.length === 0;
 
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={styles.centeredView}>
         <ScrollView style={styles.modalView}>
           <View style={styles.textView}>

@@ -25,9 +25,12 @@ import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useTranslation } from 'react-i18next';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const MyAccount = () => {
   const { t } = useTranslation();
+  const userProps = useUserTrackingProps();
 
   const menuList = [
     { image: <User />, label: 'Labels.myAccount.yourProfile' },
@@ -57,6 +60,9 @@ const MyAccount = () => {
   const { getUserRatings } = useGetUserRatings();
 
   const handleItemClick = async (label: string) => {
+    amplitudeTrackEvent(`${t(label)} clicked`, userProps, {
+      screenName: screens.MY_ACCOUNT
+    });
     switch (label) {
       case 'Labels.myAccount.yourProfile':
         navigate(screens.YOUR_PROFILE);

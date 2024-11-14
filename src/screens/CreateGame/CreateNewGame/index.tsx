@@ -25,7 +25,7 @@ import DateMonthComponent from '../components/DateMonthComponent';
 import { CreateGameTypeData } from '../../../data/createGameData';
 import { goBack, navigate } from '@utils/navUtils';
 import { NewGame, NewGroup } from '@enums/ENUM';
-import { NEW_GAME_COURT } from '@constants/screens';
+import { CREATE_NEW_GAME, NEW_GAME_COURT } from '@constants/screens';
 import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
 import Input from '@components/TextInput';
 import useCreateNewGame from '@redux/hooks/useCreateNewGame';
@@ -38,6 +38,9 @@ import { isiOS } from '@constants/platform';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { fetchGameDictionaryInfo } from '@redux/reducers/createGroupSlice';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
@@ -81,6 +84,7 @@ const CreateNewGame = ({ route }) => {
   const [SkillLevelRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+  const userProps = useUserTrackingProps();
 
   useEffect(() => {
     dispatch(fetchGameDictionaryInfo());
@@ -189,6 +193,9 @@ const CreateNewGame = ({ route }) => {
       description: description,
     };
     navigate(NEW_GAME_COURT, { gameData: gameData });
+    amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
+      screenName: CREATE_NEW_GAME,
+    });
   };
 
   return (

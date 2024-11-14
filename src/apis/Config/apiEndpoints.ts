@@ -1,6 +1,7 @@
 export const FEEDS_ENDPOINT = 'v1/feeds';
 export const LOCATION_ENDPOINT = 'v1/locations';
 export const GAME_ENDPOINT = 'v1/games';
+export const GROUP_ENDPOINT = 'v1/groups';
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
@@ -31,17 +32,20 @@ const API_ENDPOINTS = {
   NEAR_BY_TOURNAMENTS: `${FEEDS_ENDPOINT}/tournaments`,
   RECENT_COURTS: 'v1/users/Recent-location',
   COMBINED_COURTS: 'v1/users/combined-courts',
+  DELETE_ACCOUNT: 'v1/users/delete-account',
 
-  // Game Endpoints : 
-  GAME_FORMATS:`${GAME_ENDPOINT}/dictionary`,
+  // Game Endpoints :
+  GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
   EXPLORE_GAME: `${GAME_ENDPOINT}/find-games`,
   JOIN_GAME: `${GAME_ENDPOINT}/join`,
   CREATE_NEW_GAME: GAME_ENDPOINT,
   GAME_SETTING: `${GAME_ENDPOINT}/settings`,
+  CALENDAR_EVENTS: `${GAME_ENDPOINT}/calendar?`,
 
-
-  UPLOAD_GROUP_IMAGE:'v1/groups/upload-image',
-  CREATE_NEW_GROUP:'v1/groups',
+  // Group Endpoints :
+  UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
+  CREATE_NEW_GROUP: `${GROUP_ENDPOINT}/`,
+  JOIN_GROUP: `${GROUP_ENDPOINT}/join`,
 };
 
 export default API_ENDPOINTS;

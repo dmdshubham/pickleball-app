@@ -28,7 +28,7 @@ const PaddlePassport = () => {
   useEffect(() => {
     if (paddleData?.length >= 0 && paddleData?.length < 6) {
       addBlankPaddles(paddleData);
-    } else if(paddleData?.length % 2 != 0){
+    } else if(paddleData?.length && paddleData?.length % 2 != 0){
       addBlankPaddle(paddleData)
     } else {
       setPaddleList(paddleData);

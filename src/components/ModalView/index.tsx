@@ -1,22 +1,40 @@
-import { Modal } from 'react-native';
+import React from 'react';
+import { Modal, TouchableWithoutFeedback, Keyboard, View } from 'react-native';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { ModalViewProps } from '../../types/common';
+import { PanGestureHandler } from 'react-native-gesture-handler';
+import globalStyles from '@styles/globalStyles';
 
 const ModalView = ({
   children,
   fromSignup = false,
   transparent = true,
   visible = true,
-  ...props
-}: ModalViewProps) => (
-  <Modal
-    animationType={fromSignup ? ANIMATION_TYPE.NONE : ANIMATION_TYPE.SLIDE}
-    transparent={transparent}
-    visible={visible}
-    {...props}
-    >
-    {children}
-  </Modal>
-);
+  onRequestClose,
+}: ModalViewProps) => {
+  const handleGesture = event => {
+    if (event.nativeEvent.translationY > 100) {
+      onRequestClose?.();
+    }
+  };
+
+  return (
+    <Modal
+      animationType={fromSignup ? ANIMATION_TYPE.NONE : ANIMATION_TYPE.SLIDE}
+      transparent={transparent}
+      visible={visible}
+      onRequestClose={onRequestClose}>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <PanGestureHandler onGestureEvent={handleGesture}>
+          <View style={globalStyles.flex1}>
+            <TouchableWithoutFeedback onPress={onRequestClose}>
+              <View style={globalStyles.flex1}>{children}</View>
+            </TouchableWithoutFeedback>
+          </View>
+        </PanGestureHandler>
+      </TouchableWithoutFeedback>
+    </Modal>
+  );
+};
 
 export default ModalView;

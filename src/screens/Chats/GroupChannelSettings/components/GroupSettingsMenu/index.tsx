@@ -1,14 +1,11 @@
 import React from 'react';
 import { View, FlatList } from 'react-native';
-import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import styles from './styles';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import ToggleSwitch from '@components/ToggleSwitch';
 import { ChatEnum, SliceNames } from '@constants/common';
-import InviteLink from '@components/InviteLink';
 import {
-  GameInviteLink,
   groupSettingsMenu,
 } from '../../../../../data/DummyDataList';
 import MenuItem from '../MenuItem';
@@ -20,6 +17,7 @@ const GroupSettingsMenu = ({
   onPressLeaveGroup,
   onPressGame,
   onPressCourts,
+  channel,
 }: GroupSettingsMenuProps) => {
   const handlePress = (key: string) => {
     switch (key) {
@@ -47,30 +45,35 @@ const GroupSettingsMenu = ({
     index: number;
   }) => <MenuItem item={item} handlePress={() => handlePress(item.key)} />;
 
+  const filteredMenuItem = groupSettingsMenu.filter(ele =>
+    channel?.myMemberState === String(ChatEnum.joined)
+      ? ele
+      : ele.label !== ChatEnum.leave_group,
+  );
+
   return (
     <View style={styles.menuContainer}>
-      <View style={styles.menuItem}>
-        <View style={styles.rowCenter}>
-          <View style={styles.notificationIconView}>
-            <YellowBellIcon />
+      {channel?.myMemberState === String(ChatEnum.joined) ? (
+        <View style={styles.menuItem}>
+          <View style={styles.rowCenter}>
+            <View style={styles.notificationIconView}>
+              <YellowBellIcon />
+            </View>
+            <Text
+              content={'Labels.chatFeed.notifications'}
+              style={styles.menuTextStyle}
+            />
           </View>
-          <Text
-            content={'Labels.chatFeed.notifications'}
-            style={styles.menuTextStyle}
-          />
+          <ToggleSwitch onChangeToggle={onChangeToggle} />
         </View>
-        <ToggleSwitch onChangeToggle={onChangeToggle} />
-      </View>
+      ) : null}
       <FlatList
-        data={groupSettingsMenu}
-        extraData={groupSettingsMenu}
+        data={filteredMenuItem}
+        extraData={filteredMenuItem}
         scrollEnabled={false}
-        keyExtractor={(item, index) => index.toString()}
+        keyExtractor={(_, index) => index.toString()}
         renderItem={renderItem}
       />
-      <View style={styles.inviteLinkContainer}>
-        <InviteLink link={GameInviteLink} />
-      </View>
     </View>
   );
 };

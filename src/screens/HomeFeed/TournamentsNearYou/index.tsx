@@ -84,7 +84,7 @@ const TournamentsNearYou = ({
     );
   };
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleCloseTournaments}>
       <View style={globalStyles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.topHeadingView}>

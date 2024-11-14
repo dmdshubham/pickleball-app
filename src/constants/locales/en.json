@@ -54,7 +54,9 @@
     "DONT_HAVE_DUPR": "I don’t have DUP'",
     "DELETE": "Delete",
     "CONFIRM": "Confirm",
-    "UNDO": "Undo"
+    "UNDO": "Undo",
+    "ACCEPT": "Accept",
+    "REJECT": "Reject"
   },
 
   "Placeholders": {
@@ -409,6 +411,9 @@
       "termAndConditions": "Terms and Conditions",
       "helpSupport": "Help",
       "deleteMyAccount": "Delete my account",
+      "deleteAccountMessage": "Are you sure you want to delete your account?",
+      "accountDeleted": "Account Deleted",
+      "deleteAccountHeading": "Delete account",
       "logoutMessage": "Are you sure you want to logout ?",
       "personalInfo": "Personal info",
       "playerProfile": "Player profile",
@@ -484,7 +489,8 @@
       "Calendar": "Calendar",
       "ViewMonth": "View month",
       "ViewWeek": "View week",
-      "Players": "players"
+      "Players": "players",
+      "noLimit":"No limit"
     },
     "gameInvite": {
       "SearchName": "Search name",
@@ -519,12 +525,12 @@
       "ChangeGroupImage": "Change group image",
       "EditGroup": "Edit Group",
       "friends": "Friends",
-      "scanQrCode":"Scan QR code",
-      "inviteFriends":"Invite Friends",
-      "searchMyContacts":"Search my contacts",
-      "searchName":"Search name",
-      "contacts":"Contacts",
-      "pending":"Pending"
+      "scanQrCode": "Scan QR code",
+      "inviteFriends": "Invite Friends",
+      "searchMyContacts": "Search my contacts",
+      "searchName": "Search name",
+      "contacts": "Contacts",
+      "pending": "Pending"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",
@@ -564,6 +570,23 @@
       "InviteSent": "Your group was created!",
       "InvitedLable": "You invited:",
       "createGroupSetup": "Now that your group is set up you can:"
+    },
+    "contacts": {
+      "findFriends": "Find your friends and follow to play",
+      "syncContactsDesc":
+        "Sync your contacts to find friends on PickleballGo, private message, create groups and challenge to games",
+      "contactsUploadedToServer":
+        "Your contacts are uploaded to PickleballGo servers and temporarly processed to help you find friends. Your contacts are never shared with third parties. Learn more on our Privacy Policy.",
+      "skip": "Skip",
+      "follow": "Follow",
+      "playPickleball": "Let’s play pickleball!",
+      "excellent": "Excellent! ",
+      "alreadyMemberPickleball": " of your friends are already on PickleballGo.",
+      "searchPlayers": "Search by players",
+      "suggested": "Suggested",
+      "othersToFollow": "Others people to follow",
+      "contactAddressBook": "Contact from your address book",
+      "following": "Following"
     }
   },
 
@@ -616,7 +639,9 @@
   "Alert": {
     "skillLevel": "Skill Level",
     "maxLevelError": "Max level should be grater then min level",
-    "joinGameError":"Join Game Error",
-    "memberAlreadyExists":"Member Already Exists"
+    "joinGameError": "Join Game Error",
+    "memberAlreadyExists": "Member Already Exists",
+    "cannotAccessTheChannel":"Cannot access the channel. You may not be a member.",
+    "channelAccessError":"Channel Access Error"
   }
 }

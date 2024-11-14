@@ -13,8 +13,6 @@ import {
 import { GameInfoType } from '@enums/ENUM';
 import { styles } from './styles';
 import { EventCardProps } from '../../types/common';
-import { Labels } from '@constants/labels';
-import { useTranslation } from 'react-i18next';
 
 const CalendarEventCard = ({
   onPressShare,
@@ -43,7 +41,6 @@ const CalendarEventCard = ({
     Singles: <SinglesBatCircle />,
     Drills: <DrillsIcon />,
   };
-  const { t } = useTranslation();
   return (
     <TouchableOpacity
       onPress={onPressEventCard}
@@ -82,18 +79,11 @@ const CalendarEventCard = ({
                   fontSize={FontSizes.fontSmall2}
                   fontFamily={Fonts.sfProMedium}
                   color={Color.white}
+                  numberOfLines={1}
                 />
               </View>
               <Text
-                content={
-                  status +
-                  ' ' +
-                  '\u00B7' +
-                  ' ' +
-                  `${participants}/4` +
-                  ' ' +
-                  t('Labels.calendarFeed.Players')
-                }
+                content={status + ' ' + '\u00B7' + ' ' + participants}
                 fontSize={FontSizes.fontSmall2}
                 fontFamily={Fonts.sfProMedium}
                 color={Color.white}

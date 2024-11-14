@@ -13,7 +13,7 @@ import {
 import { Buttons, InputFieldError, Labels } from '@constants/labels';
 import ProgressView from '@components/ProgressView';
 import StepHeader from '@components/StepHeader';
-import { PROFILE_GAME_INFO } from '@constants/screens';
+import { PERSONAL_INFO, PROFILE_GAME_INFO } from '@constants/screens';
 import AddInfo from './AddInfo';
 import AddProfilePic from './AddProfilePic';
 import AddBirthday from './AddBirthday';
@@ -26,6 +26,9 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import EnterCode from './EnterCode';
 import { formatPhoneNumber } from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const PersonalInfo = () => {
   const { userData, loading, getUserDetailAPI, updateDetail } =
@@ -54,6 +57,7 @@ const PersonalInfo = () => {
   const [countryCode, setCountryCode] = useState<string>('+1');
   const [otp, setOtp] = useState<string[]>(['', '', '', '']);
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
+  const userProps = useUserTrackingProps();
 
   useEffect(() => {
     if (step === StepsUI.personalInfo) {
@@ -89,6 +93,10 @@ const PersonalInfo = () => {
   }, [userData]);
 
   const handleNext = () => {
+    amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
+      screenName: PERSONAL_INFO,
+      step: step
+    });
     if (!phoneNumber) {
       setPhoneNumberError('InputFieldError.EMPTY_PHONE_NUMBER');
     } else if (step === StepsUI.personalInfo) {

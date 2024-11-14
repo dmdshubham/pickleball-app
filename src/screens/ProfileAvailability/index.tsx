@@ -11,7 +11,7 @@ import DropdownList from '../../components/DropdownList';
 import TimeZoneList from '../../data/timezoneList.json';
 import StepHeader from '@components/StepHeader';
 import ProgressView from '@components/ProgressView';
-import { FINAL_SUCCESS } from '@constants/screens';
+import { FINAL_SUCCESS, PROFILE_AVAILABILITY } from '@constants/screens';
 import RenderSelectTime from './RenderSelectTime';
 import RenderAvailability from './RenderAvailability';
 import { AvailabilityProps } from '@types/common';
@@ -22,6 +22,9 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { alertBox } from '@utils/commonUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { Days } from '../../data/days';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const ProfileAvailability = ({
   fromAddAvailability,
@@ -35,6 +38,7 @@ const ProfileAvailability = ({
   const { saveAvailability, data } = useSaveAvailableTime();
   const { deleteAvailability, deleteData } = useDeleteAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
+  const userProps = useUserTrackingProps();
 
   const timeZoneList = TimeZoneList;
   useEffect(() => {
@@ -193,6 +197,9 @@ const ProfileAvailability = ({
                 fromAddAvailability ? handleClose() : navigation.goBack();
               }}
               onNextPress={() => {
+                amplitudeTrackEvent(amplitudeEvents.PROFILE_AVAILIBILITY, userProps, {
+                  screenName: PROFILE_AVAILABILITY,
+                });
                 fromAddAvailability
                   ? handleClose()
                   : navigation.navigate(FINAL_SUCCESS);

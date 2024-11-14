@@ -97,6 +97,7 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
         onChangeText={value => handleOnChange(aboutYourSelf, value)}
         placeholder={tellUsAboutYourSelf}
         label={bio}
+        error={""}
       />
     </View>
   );

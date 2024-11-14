@@ -117,9 +117,10 @@ export interface itemProps {
 export interface GameEventProps {
   id: number;
   uuid: string;
+  description: string;
   is_private: boolean;
-  location: string;
   start_date: string;
+  end_date: string;
   players_type_id: number;
   game_format_id: number;
   players_type: {
@@ -129,20 +130,50 @@ export interface GameEventProps {
   game_format: {
     id: number;
     game_format: string;
-    game_level: string;
-    game_time: string;
   };
   location_id: number;
+  max_players: number;
+  skill_min_level: number;
+  skill_max_level: number;
+  joining_code: string;
+  require_dupr_account: boolean;
+  require_dupr_submit: boolean;
+  allow_invite_others: boolean;
+  allow_private_message_admin: boolean;
+  location_details: {
+    location_id: number;
+    court_name: string;
+    court_id: string;
+    full_address: string;
+    street_address: string;
+    city: string;
+    state: string;
+    zipcode: string;
+    country: string;
+    total_courts: number;
+    latitude: number;
+    longitude: number;
+    distance_from_user_loc: number;
+    is_favorite: boolean;
+    timezone: string;
+    number_of_indoor_courts: number;
+    number_of_outdoor_courts: number;
+    open_play_count: number;
+    type: string;
+    flags: null;
+  };
+  channel_url: string;
 }
 export interface CalendarDateEvents {
-  [key: string]: GameEventProps[];
+  date: string;
+  games: GameEventProps[];
 }
 export interface EventCardProps {
   onPressShare: () => void;
   eventType: string;
   eventTime: string;
   eventLocation: string;
-  participants: number;
+  participants: string;
   status: string;
   gameLevel: string;
   style?: ViewProps['style'];
@@ -151,7 +182,7 @@ export interface EventCardProps {
 
 export interface CalendarEventsItemProps {
   date: string;
-  events: GameEventProps[];
+  games: GameEventProps[];
 }
 export interface BottomTabBarIconProps {
   focused: boolean;
@@ -223,6 +254,7 @@ export interface LocationValidation {
     city?: string;
     state?: string;
     zipcode?: string;
+    flags?: Array<string>;
   }>;
 }
 export interface UserDataTypeProps {

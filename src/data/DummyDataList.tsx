@@ -597,7 +597,7 @@ export const groupSettingsMenu = [
     key: ChatEnum.game,
   },
   {
-    icon: <ChatCourtsIcon />,
+    icon: <ChatCourtsIcon strokeWidth={2} />,
     label: Labels.exploreScreen.Courts,
     key: SliceNames.courts,
   },
@@ -607,6 +607,12 @@ export const groupSettingsMenu = [
     key: ChatEnum.leaveGroup,
   },
 ];
+
+export const groupLeaveOption = {
+  icon: <LeaveIcon />,
+  label: Labels.chatFeed.leaveGroup,
+  key: ChatEnum.leaveGroup,
+};
 
 export const PaddleNewsCardDetails: PaddleNewsCardProps = {
   isOthers: false,
@@ -728,4 +734,26 @@ export const ContactsData = [
     inviteAccepted: true,
     userId: 'user_1234570',
   },
+];
+
+export const contactsList = [
+  { id: '1', name: 'Everaldo Coelho', isFollowing: false },
+  { id: '2', name: 'Pat Gaughan', isFollowing: false },
+  { id: '3', name: 'Nick Nelson', isFollowing: false },
+  { id: '4', name: 'Artur Tkur', isFollowing: false },
+];
+
+export const suggestedContacts = [
+  { id: '1', name: 'Orlando Ralph', isFollowing: false },
+  { id: '2', name: 'Jason Santerre', isFollowing: false },
+  { id: '3', name: 'Pat Gaughan', isFollowing: false },
+];
+
+export const otherContacts = [
+  { id: '4', name: 'Dwaine Wright', image: 'url', isFollowing: true },
+  { id: '5', name: 'Karen Hudson', image: 'url', isFollowing: false },
+  { id: '6', name: 'Peter Smith', image: 'url', isFollowing: false },
+  { id: '7', name: 'Nancy Kaplan', image: 'url', isFollowing: false },
+  { id: '8', name: 'Iara Lima', image: 'url', isFollowing: false },
+  { id: '9', name: 'Aydin Tokur', image: 'url', isFollowing: false },
 ];

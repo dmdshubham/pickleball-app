@@ -89,7 +89,7 @@ import DuprButton from './duprButton';
 import NoRatings from './noRatings';
 import GpsCurrentLocation from './gpsCurrentLocation';
 import { QrScanIcon } from './qrScan';
-
+import DeleteAccount from './deleteAccount';
 export {
   ProfileEdit,
   Camera,
@@ -181,7 +181,8 @@ export {
   DuprButton,
   NoRatings,
   GpsCurrentLocation,
-  QrScanIcon
+  QrScanIcon,
+  DeleteAccount,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

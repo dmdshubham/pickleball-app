@@ -15,6 +15,9 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { HOME_FEED } from '@constants/screens';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -25,6 +28,8 @@ const NearbyTab = () => {
   const { getGameCourtList, loading } = useExploreGame(); // For near by Games
   const radiusToSearchTournament = 100; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const [location, setLocation] = useState();
+  const userProps = useUserTrackingProps();
+  const { t } = useTranslation();
 
   useFetchLocation({ setLocation });
 
@@ -59,7 +64,6 @@ const NearbyTab = () => {
     }
   }, [hasPermission]);
 
-  const { t } = useTranslation();
   return (
     <ScrollView style={styles.container}>
       {loading ? (
@@ -72,7 +76,12 @@ const NearbyTab = () => {
                 ProfileImages={ProfileImages}
                 title={t('Labels.homeFeed.Friends')}
                 subTitle={t('Labels.homeFeed.Playing')}
-                onPressHeader={() => setIsVisibleFriendsPlayingList(true)}
+                onPressHeader={() => {
+                  amplitudeTrackEvent(`${t('Labels.homeFeed.Friends')} ${t('Labels.homeFeed.Playing')} clicked`, userProps, {
+                    screenName: HOME_FEED
+                  });
+                  setIsVisibleFriendsPlayingList(true);
+                }}
               />
             </View>
           ) : null}

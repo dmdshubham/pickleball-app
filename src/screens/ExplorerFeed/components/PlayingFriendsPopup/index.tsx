@@ -17,7 +17,7 @@ const PlayingFriendListPopup = ({
 }: FriendsListPopupProps) => {
   const { t } = useTranslation();
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={styles.modalView}>
           <ProfileCircleHeader

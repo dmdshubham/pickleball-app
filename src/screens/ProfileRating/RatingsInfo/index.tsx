@@ -6,11 +6,18 @@ import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useState } from 'react';
 import SkillRatingsList from './SkillRatingsList';
+import { SkillLevelRange } from '@constants/common';
 
 const RatingsInfo = () => {
   const [isRatingInfoVisible, setIsRatingInfoVisible] =
     useState<boolean>(false);
-
+  const [SkillLevelRangeData, setRatingRangeData] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
+  const [selectedSkillRange, setSelectedSkillRange] = useState<{
+    min?: string;
+    max?: string;
+  } | null>();
   return (
     <>
       <View
@@ -28,7 +35,12 @@ const RatingsInfo = () => {
           {isRatingInfoVisible ? <ArrowUp /> : <ArrowDown />}
         </TouchableOpacity>
       </View>
-      {isRatingInfoVisible && <SkillRatingsList />}
+      {isRatingInfoVisible && 
+        <SkillRatingsList  
+          SkillLevelRangeData={SkillLevelRangeData}
+          setRatingRangeData={setRatingRangeData} 
+          selectedSkill={setSelectedSkillRange}
+          />}
     </>
   );
 };

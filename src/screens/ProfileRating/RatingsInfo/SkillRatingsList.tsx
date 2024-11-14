@@ -10,12 +10,14 @@ const SkillRatingsList = ({
   isToggled,
   SkillLevelRangeData,
   setRatingRangeData,
+  scrollEnabled = true
 }: {
   selectedSkill: (val: { min: string; max: string } | null) => void;
   isToggled?: boolean;
-  style: ViewStyle;
+  style?: ViewStyle;
   SkillLevelRangeData: any;
   setRatingRangeData: any;
+  scrollEnabled?:boolean
 }) => {
   // const [ratingRangeData, setRatingRangeData] = useState(initialSelection);
 
@@ -68,6 +70,7 @@ const SkillRatingsList = ({
 
   return (
     <FlatList
+      scrollEnabled={scrollEnabled}
       data={SkillLevelRangeData}
       renderItem={renderItem}
       keyExtractor={item => item.label}

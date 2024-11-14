@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { useSelector } from 'react-redux';
 import { styles } from './styles';
 import { Buttons, Labels } from '@constants/labels';
-import { ADD_COURT_SUCCESS } from '@constants/screens';
+import { ADD_COURT_SUCCESS, ADD_NEW_COURT } from '@constants/screens';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import AddCourtAddress from './AddCourtAddress';
 import AddCourtDetails from './AddCourtDetails';
@@ -18,6 +18,9 @@ import { CourtDetails } from './AddCourtDetails/Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { ButtonRole } from '@constants/common';
 import { replace } from '@utils/navUtils';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
@@ -34,6 +37,7 @@ const AddNewCourt: React.FC = () => {
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
   const [isLocationValid, setIsLocationValid] = useState<boolean>(false);
+  const userProps = useUserTrackingProps();
 
   const [courtDetails, setCourtDetails] = useState<CourtDetails>({
     locationName: '',
@@ -113,6 +117,10 @@ const AddNewCourt: React.FC = () => {
       setLocationId(newLocationId);
       setTimeout(() => {
         replace(ADD_COURT_SUCCESS, { location_id: newLocationId });
+        amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
+          screenName: ADD_NEW_COURT,
+          locationId: newLocationId,
+        });
       }, 500);
     }
   }, [courtDetails, navigation, sendCourtDetails, showMap]);
