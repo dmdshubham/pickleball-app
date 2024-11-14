@@ -412,10 +412,9 @@ export function getFormattedTimes(data: {
     end_time: formatTimeInHhMm(data.end_date),
   };
 }
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 // based on iphone 5s's scale
-const scale = SCREEN_WIDTH / 400;
+const scale = windowWidth / 400;
 
 export function normalizeSize(size: number) {
   const newSize = size * scale;
