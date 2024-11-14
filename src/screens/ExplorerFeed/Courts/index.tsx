@@ -13,6 +13,7 @@ import {
   FontSizes,
   Fonts,
   MapRadius,
+  SkillLevelRange,
   Spacing,
 } from '../../../constants/common';
 import { styles } from './styles';
@@ -62,6 +63,9 @@ const Courts = ({ searchText }: CourtsProps) => {
   const { t } = useTranslation();
   const role = useUserRole();
   const isFocused = useIsFocused();
+  const [ratingRangeData, setRatingRangeData] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
 
   useEffect(() => {
     if (!isGuestLogin) {
@@ -224,6 +228,8 @@ const Courts = ({ searchText }: CourtsProps) => {
             <Filters
               filterData={filterCourtsData}
               handleClose={() => setIsVisibleGamesNear(false)}
+              SkillLevelRangeData={ratingRangeData}
+              setRatingRangeData={setRatingRangeData}
             />
           ) : null}
           {showSignUpModal ? (
