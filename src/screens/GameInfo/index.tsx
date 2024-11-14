@@ -67,7 +67,7 @@ const GameInfo = ({ route }) => {
       setShowSignupModal(true);
     } else {
       joinGameWithCode(gameDetails.joining_code)
-      setIsJoined(true);
+      setIsJoined(true); // TODO : On Join Success
       setShowJoinSuccess(true)
     }
   };

@@ -10,7 +10,9 @@ export const useJoinGame = () => {
   );
 
   const joinGameWithCode = (joiningCode: string) => {
-    dispatch(joinGame(joiningCode));
+    if(joiningCode){
+      dispatch(joinGame(joiningCode));
+    }
   };
 
   return {
