@@ -6,10 +6,11 @@ import { Fonts, FontSizes } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 
 const ListItem = ({ item, handleSelectCourt, selectedCourts }: ListItemProps) => {
+  const isFavorite = item?.flags?.includes('favorite');
   return (
     <View style={styles.listItemView}>
       <View style={styles.listFirstItemView}>
-        {item?.is_favorite ? (
+        {isFavorite ? (
           <FavouriteSelected />
         ) : (
           <LocBlack />

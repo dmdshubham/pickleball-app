@@ -29,7 +29,10 @@ import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import { CREATE_NEW_GAME } from '@constants/screens';
+import { CREATE_NEW_GAME, EXPLORE_FEED } from '@constants/screens';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -48,6 +51,8 @@ const GameFeed = () => {
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+  const userProps = useUserTrackingProps();
+
   useEffect(() => {
     if (location) {
       getGameCourtList(
@@ -71,6 +76,9 @@ const GameFeed = () => {
     } else {
       navigate(CREATE_NEW_GAME, { isEdit: false });
     }
+    amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
+      screenName: EXPLORE_FEED
+    });
   };
 
   const handleClose = () => setIsVisibleGamesFilter(false);
@@ -120,6 +128,9 @@ const GameFeed = () => {
     setSelectedLocation(changeApiLocationObj(item.location));
     setGamesForLoc(item?.games ?? []);
     setIsVisibleGamesPopup(true);
+    amplitudeTrackEvent(`${item} clicked`, userProps, {
+      screenName: EXPLORE_FEED
+    });
   };
 
   const renderLocationCard = ({ item }: any) => {
@@ -150,7 +161,12 @@ const GameFeed = () => {
           fontSize={FontSizes.fontLarge2}
           style={globalStyles.header2}
         />
-        <TouchableOpacity onPress={() => setIsVisibleGamesFilter(true)}>
+        <TouchableOpacity onPress={() => {
+          setIsVisibleGamesFilter(true);
+          amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
+            screenName: EXPLORE_FEED
+          });
+        }}>
           <FilterImg />
         </TouchableOpacity>
       </View>

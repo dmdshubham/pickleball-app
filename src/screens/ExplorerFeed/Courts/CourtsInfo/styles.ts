@@ -39,8 +39,6 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
-    marginTop: Spacing.large3,
-    marginBottom: Spacing.small4
   },
   title: {
     fontFamily: Fonts.workSansMedium,
@@ -52,7 +50,6 @@ export const styles = StyleSheet.create({
   courtInfo: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginBottom: Spacing.large3,
     marginTop: Spacing.small4,
   },
   courtsCount: {
@@ -80,6 +77,7 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large3,
   },
   courtItemContainer: {
+    marginTop: Spacing.small4,
     marginBottom: Spacing.small4
   },
   showAvilibilitiesContainer: {
@@ -94,5 +92,18 @@ export const styles = StyleSheet.create({
   },
   marginLeft8: {
     marginLeft: 8
+  },
+  contactTitle:{
+    fontFamily: Fonts.sfProRegular,
+    fontSize: FontSizes.fontMedium1,
+  },
+  mapTitle:{
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium5,
+    marginTop: Spacing.medium1,
+  },
+  openTimeContainer:{
+    marginBottom: Spacing.small4
   }
+
 });

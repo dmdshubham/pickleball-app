@@ -24,17 +24,21 @@ import {
 } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
-import { Location } from '../../../types/common';
+import { Court, Location } from '../../../types/common';
 import { createGroupStyles } from '../styles';
 import { LocationCordinatesTypes } from '@enums/ENUM';
 import {
   SelectedCourtTypeProps,
   ChooseFavCourtProps,
-  CourtListTypeProps,
 } from '../types';
 import { useTranslation } from 'react-i18next';
-import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, APP } from '@constants/screens';
+import {
+  ADD_COURT_NAVIGATOR,
+  ADD_NEW_COURT,
+  APP
+} from '@constants/screens';
 import { navigate } from '@utils/navUtils';
+import ActivityIndicator from '@components/ActivityIndicator';
 
 const ChooseFavCourt = ({
   setCurrentStep,
@@ -42,9 +46,9 @@ const ChooseFavCourt = ({
   onPressNext,
 }: ChooseFavCourtProps) => {
   const dispatch = useDispatch();
-  const { courtsData } = useFetchCourts(MapRadius);
+  const { courtsData, loading } = useFetchCourts(MapRadius);
   const [searchText, setSearchText] = useState<string>('');
-  const [filteredData, setFilteredData] = useState<CourtListTypeProps[]>([]);
+  const [filteredData, setFilteredData] = useState<Court[]>([]);
   const [favCourtIds, setFavCourtIds] = useState<any>([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState<Location>({
@@ -72,7 +76,7 @@ const ChooseFavCourt = ({
     }
   };
 
-  const handleToggleFavourite = (id: string) => {
+  const handleToggleFavourite = (id: number | string) => {
     if (favCourtIds.includes(id)) {
       setFavCourtIds(favCourtIds.filter((item: any) => item !== id));
     } else {
@@ -81,7 +85,7 @@ const ChooseFavCourt = ({
     }
   };
 
-  const toggleCourtSelection = useCallback((location_id: string) => {
+  const toggleCourtSelection = useCallback((location_id: string | number) => {
     setSelectedCourts(prevSelectedCourts => {
       const courtExists = prevSelectedCourts.find(
         court => court.location_id === location_id,
@@ -184,7 +188,7 @@ const ChooseFavCourt = ({
                     ? createGroupStyles.listView
                     : createGroupStyles?.mapView
                 }>
-                {isListView ? (
+                {!loading && isListView ? (
                   <CourtsList
                     scrollEnabled
                     filteredData={filteredData}
@@ -194,8 +198,11 @@ const ChooseFavCourt = ({
                     }}
                     favCourtIds={favCourtIds}
                     onPressCall={true}
+                    isBorderSelection={true}
                   />
-                ) : null}
+                ) : (
+                  <ActivityIndicator visible={loading} />
+                )}
               </View>
             </View>
           </>

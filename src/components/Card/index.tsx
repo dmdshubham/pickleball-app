@@ -1,9 +1,9 @@
 import { BorderRadius, Color, Spacing } from '@constants/common';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, ViewStyle } from 'react-native';
 
 interface CardProps {
     children?: React.ReactNode,
-    cardStyle?: Object
+    cardStyle?: ViewStyle | null
   }
 
 const Card = ({ children, cardStyle }: CardProps) => {

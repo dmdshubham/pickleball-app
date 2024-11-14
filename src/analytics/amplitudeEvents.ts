@@ -60,6 +60,7 @@ export const amplitudeEvents = {
   FRIENDS_WANT_TO_PLAY: 'Friends want to play',
   SEND_MESSAGE: 'Send Message',
   CHECK_IN: 'Check in',
+  SAVE: 'Save',
   FIND_GAME: 'Find Game',
   CREATE_GROUP: 'Create Group',
   CREATE_GAME: 'Create Game',
@@ -74,5 +75,9 @@ export const amplitudeEvents = {
   NEXT_CLICK: 'Next Clicked',
   CANCLE_CLICK: 'Cancel Clicked',
   BACK_CLICK: 'Back Clicked',
-  CROSS_CLICK: 'Cross Clicked'
+  CROSS_CLICK: 'Cross Clicked',
+  ADD_COURT: 'Add Court Clicked',
+  FAV_CLICKED: 'Favourite Clicked',
+  INVITE_FRIENDS: 'Invite Friedns Clicked',
+  PROFILE_AVAILIBILITY: 'Profile Availibility'
 };

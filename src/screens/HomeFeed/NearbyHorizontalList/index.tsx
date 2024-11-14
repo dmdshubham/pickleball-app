@@ -10,13 +10,20 @@ import { Spacing, FontSizes, Fonts } from '@constants/common';
 import { ItemProps, ListItemProps, PpaTournamentProps } from './Types/types';
 import { isGuestUser } from '@utils/authRoles';
 import { navigate } from '@utils/navUtils';
-import { WEBVIEW } from '@constants/screens';
+import { HOME_FEED, WEBVIEW } from '@constants/screens';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const NearbyHorizontalList = ({showSignupModal}: PpaTournamentProps) => {
   const [listData, setListData] = useState(NearbyDummyList);
   const isGuestLogin = isGuestUser();
+  const userProps = useUserTrackingProps();
 
   const registerTournament = (webUrl: string) => {
+    amplitudeTrackEvent(amplitudeEvents.REGISTER_NOW, userProps, {
+      screenName: HOME_FEED
+    });
     isGuestLogin
       ? showSignupModal()
       : openWebView(webUrl)

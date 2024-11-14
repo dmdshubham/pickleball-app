@@ -15,11 +15,17 @@ import { push } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
 import { isGuestUser } from '@utils/authRoles';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { useTranslation } from 'react-i18next';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
   showSignupModal,
 }: ActionButtonSheetProps) => {
+  const { t } = useTranslation();
+  const userProps = useUserTrackingProps();
+
   const sendMessage = () => {};
   const checkIn = () => {
     hideCenterActionButtons();
@@ -49,7 +55,10 @@ const CenterActionButtons = ({
       <ActionButtonCard
         buttonText={'ActionBottons.SEND_MESSAGE'}
         buttonIcon={<MessageImg style={styles.messageIcon} />}
-        onButtonPress={sendMessage}
+        onButtonPress={() => {
+          sendMessage();
+          amplitudeTrackEvent(`${t('ActionBottons.SEND_MESSAGE')} clicked`, userProps);
+        }}
       />
       <ActionButtonCard
         buttonText={'ActionBottons.CHECK_IN'}
@@ -60,7 +69,10 @@ const CenterActionButtons = ({
             width={IconSize.xlarge1}
           />
         }
-        onButtonPress={checkIn}
+        onButtonPress={() => {
+          checkIn();
+          amplitudeTrackEvent(`${t('ActionBottons.CHECK_IN')} clicked`, userProps);
+        }}
       />
       <ActionButtonCard
         buttonText={'ActionBottons.FIND_GAME'}
@@ -71,17 +83,26 @@ const CenterActionButtons = ({
             width={IconSize.xlarge1}
           />
         }
-        onButtonPress={findGame}
+        onButtonPress={() => {
+          findGame;
+          amplitudeTrackEvent(`${t('ActionBottons.FIND_GAME')} clicked`, userProps);
+        }}
       />
       <ActionButtonCard
         buttonText={'ActionBottons.CREATE_GAROUP'}
         buttonIcon={<CreateGroup style={{ color: Color.chineseBlack }} />}
-        onButtonPress={createGroup}
+        onButtonPress={() => {
+          createGroup();
+          amplitudeTrackEvent(`${t('ActionBottons.CREATE_GAROUP')} clicked`, userProps);
+        }}
       />
       <ActionButtonCard
         buttonText={'ActionBottons.CREATE_GAME'}
         buttonIcon={<PickleballYellow color={Color.chineseBlack} />}
-        onButtonPress={createGame}
+        onButtonPress={() => {
+          createGame();
+          amplitudeTrackEvent(`${t('ActionBottons.CREATE_GAME')} clicked`, userProps);
+        }}
       />
     </View>
   );
