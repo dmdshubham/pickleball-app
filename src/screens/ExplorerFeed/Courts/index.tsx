@@ -13,6 +13,7 @@ import {
   FontSizes,
   Fonts,
   MapRadius,
+  SkillLevelRange,
   Spacing,
 } from '../../../constants/common';
 import { styles } from './styles';
@@ -67,6 +68,9 @@ const Courts = ({ searchText }: CourtsProps) => {
   const role = useUserRole();
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
+  const [ratingRangeData, setRatingRangeData] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
 
   useEffect(() => {
     if (!isGuestLogin) {
@@ -136,7 +140,7 @@ const Courts = ({ searchText }: CourtsProps) => {
       navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
     }
     amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
-      screenName: EXPLORE_FEED
+      screenName: EXPLORE_FEED,
     });
   };
 
@@ -166,12 +170,13 @@ const Courts = ({ searchText }: CourtsProps) => {
                 fontSize={FontSizes.fontLarge2}
                 style={[globalStyles.header2, styles.flexGrow]}
               />
-              <TouchableOpacity onPress={() => {
-                setIsVisibleGamesNear(true);
-                amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
-                  screenName: EXPLORE_FEED
-                });
-              }}>
+              <TouchableOpacity
+                onPress={() => {
+                  setIsVisibleGamesNear(true);
+                  amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
+                    screenName: EXPLORE_FEED,
+                  });
+                }}>
                 <FilterImg />
               </TouchableOpacity>
             </View>
@@ -237,6 +242,8 @@ const Courts = ({ searchText }: CourtsProps) => {
             <Filters
               filterData={filterCourtsData}
               handleClose={() => setIsVisibleGamesNear(false)}
+              SkillLevelRangeData={ratingRangeData}
+              setRatingRangeData={setRatingRangeData}
             />
           ) : null}
           {showSignUpModal ? (
