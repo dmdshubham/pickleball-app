@@ -23,11 +23,15 @@ import CheckYello from '@assets/images/checkYellow';
 import { useRoute } from '@react-navigation/native';
 import * as screens from '../../constants/screens';
 import TextWrapper from '@components/TextWrapper';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const GroupInviteSuccess = () => {
   const route = useRoute();
   const { inviteType = Labels.gameInvite.Friends, inviteMemberList = [] } =
     route?.params;
+  const userProps = useUserTrackingProps();
 
   const renderNames = (name: string) => (
     <View style={styles.inviteName} key={name}>
@@ -38,14 +42,23 @@ const GroupInviteSuccess = () => {
 
   const handleExploreApp = () => {
     replace(screens.BOTTOM_TAB);
+    amplitudeTrackEvent(amplitudeEvents.EXPLORE_PICKLEBALL, userProps, {
+      screenName: screens.GROUP_INVITE_SUCCESS,
+    });
   };
 
   const handleNewGame = () => {
     navigate(screens.CREATE_NEW_GAME, { isEdit: false });
+    amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
+      screenName: screens.GROUP_INVITE_SUCCESS,
+    });
   };
 
   const handleNewGroup = () => {
     navigate(screens.CREATE_GROUP);
+    amplitudeTrackEvent(amplitudeEvents.CREATE_GROUP, userProps, {
+      screenName: screens.GROUP_INVITE_SUCCESS,
+    });
   };
 
   return (

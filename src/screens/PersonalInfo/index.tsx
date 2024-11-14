@@ -146,6 +146,10 @@ const PersonalInfo = () => {
     setModalVisible(true);
   };
   const handleBackPress = () => {
+    amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
+      screenName: PERSONAL_INFO,
+      step: step
+    });
     if (step === StepsUI.personalInfo) {
       navigate(BOTTOM_TAB);
     } else if (step === StepsUI.enterCode) {

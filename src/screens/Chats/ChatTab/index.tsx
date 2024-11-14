@@ -13,11 +13,15 @@ import {
   GAME_CHAT,
   PRIVATE_CHAT,
   DISCOVER_CHAT,
+  MESSAGE_FEED,
 } from '@constants/screens';
 import GroupChannelList from '../GroupChannelList';
 import DiscoverChannelList from '../DiscoverChannelList';
 import PrivateChannelList from '../PrivateChannelList';
 import GameChannelList from '../GameChannelList';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -26,6 +30,8 @@ const MyTabBar = ({
   descriptors,
   navigation,
 }: MaterialTopTabBarProps) => {
+  const userProps = useUserTrackingProps();
+
   return (
     <View style={topTabStyles.tabWrapper}>
       {state.routes.map((route, index) => {
@@ -49,6 +55,10 @@ const MyTabBar = ({
           if (!isFocused && !event.defaultPrevented) {
             navigation.navigate(route.name);
           }
+          amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
+            screenName: MESSAGE_FEED,
+            route: route.name,
+          });
         };
 
         const onLongPress = () => {

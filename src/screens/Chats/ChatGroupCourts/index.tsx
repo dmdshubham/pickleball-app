@@ -12,12 +12,16 @@ import { useDispatch } from 'react-redux';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
-import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, CHAT_GROUP_COURTS } from '@constants/screens';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const ChatGroupCourts = () => {
   const [filteredData, setFilteredData] = useState([]);
   const [favCourtIds, setFavCourtIds] = useState([]);
   const { courtsData, loading, error } = useFetchCourts(MapRadius);
+  const userProps = useUserTrackingProps();
 
   const dispatch = useDispatch();
 
@@ -38,6 +42,9 @@ const ChatGroupCourts = () => {
 
   const addCourtPress = () => {
     navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
+    amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
+      screenName: CHAT_GROUP_COURTS,
+    });
   };
 
   return (

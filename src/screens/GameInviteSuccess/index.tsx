@@ -17,19 +17,29 @@ import ImageBackground from '@components/ImageBackground';
 import CheckYello from '@assets/images/checkYellow';
 import { useRoute } from '@react-navigation/native';
 import * as screens from '../../constants/screens';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const GameInviteSuccess = () => {
   const route = useRoute();
+  const userProps = useUserTrackingProps();
   const { inviteType = Labels.gameInvite.Friends, inviteMemberList = [] } =
     route?.params;
 
   const inviteMember = () => {
     // navigate(screens.GAME_INVITE)
     popToTop(); // TODO: Need to fix the flow.
+    amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
+      screenName: screens.GAME_INVITE_SUCCESS,
+    });
   };
 
   const handleViewGame = () => {
     pop(2);
+    amplitudeTrackEvent(amplitudeEvents.VIEW_GAME, userProps, {
+      screenName: screens.GAME_INVITE_SUCCESS,
+    });
   };
 
   const getButtonTitle = () => {
