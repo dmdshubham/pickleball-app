@@ -80,17 +80,17 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
         hasLink={true}
         error={nicknameError}
       />
-        <Text
-          style={globalStyles.secondaryText}
-          content={Links.PBGO_App + (nicknameVal || YourHandle)}
-          links={[
-            {
-              text: nicknameVal || YourHandle,
-              onPress: openPGAppHandle,
-              style: { color: Color.aquaMarine1 },
-            },
-          ]}
-        />
+      <Text
+        style={globalStyles.secondaryText}
+        content={Links.PBGO_App + '/' + (nicknameVal || YourHandle)}
+        links={[
+          {
+            text: '/' + (nicknameVal || YourHandle),
+            onPress: openPGAppHandle,
+            style: { color: Color.aquaMarine1 },
+          },
+        ]}
+      />
       <View style={globalStyles.marginBottom16} />
       <AboutYourSelfInput
         value={aboutYourSelf}
