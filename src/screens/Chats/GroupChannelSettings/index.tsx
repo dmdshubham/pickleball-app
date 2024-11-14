@@ -8,6 +8,7 @@ import {
   CHAT_GROUP_COURTS,
   CHAT_GROUP_GAMES,
   GROUP_CHANNEL_MEMBERS,
+  GROUP_CHANNEL_SETTINGS,
   MESSAGE_FEED,
 } from '@constants/screens';
 import { TouchableOpacity, View } from 'react-native';
@@ -36,6 +37,9 @@ import { navigate } from '@utils/navUtils';
 import { leaveFromGroup } from '@utils/commonUtils';
 import InviteLink from '@components/InviteLink';
 import { GameInviteLink } from '../../../data/DummyDataList';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -47,6 +51,7 @@ const GroupChannelSettings = () => {
   const [openNameModal, setOpenNameModal] = useState(false);
   const [openImageModal, setOpenImageModal] = useState(false);
   const forceUpdate = useForceUpdate();
+  const userProps = useUserTrackingProps();
 
   const onChangeToggle = () => {};
 
@@ -80,15 +85,24 @@ const GroupChannelSettings = () => {
 
   const onPressGame = () => {
     navigate(CHAT_GROUP_GAMES);
+    amplitudeTrackEvent(amplitudeEvents.CHAT_GROUP_GAMES, userProps, {
+      screenName: GROUP_CHANNEL_SETTINGS,
+    });
   };
 
   const onPressCourts = () => {
     navigate(CHAT_GROUP_COURTS);
+    amplitudeTrackEvent(amplitudeEvents.CHAT_GROUP_COURTS, userProps, {
+      screenName: GROUP_CHANNEL_SETTINGS,
+    });
   };
 
   const leaveGroup = () => {
     leaveFromGroup(channel, sdk);
     navigate(MESSAGE_FEED);
+    amplitudeTrackEvent(amplitudeEvents.LEAVE_CHANNEL, userProps, {
+      screenName: GROUP_CHANNEL_SETTINGS,
+    });
   };
 
   const updateChannel = useCallback(
@@ -98,6 +112,7 @@ const GroupChannelSettings = () => {
       setOpenNameModal(false);
     },
     [channel],
+    
   );
 
   const updatePhoto = useCallback(
@@ -110,6 +125,10 @@ const GroupChannelSettings = () => {
 
   const changeName = (name: string) => {
     updateChannel({ name: name });
+    amplitudeTrackEvent(amplitudeEvents.CHANNEL_NAME_CHANGE, userProps, {
+      screenName: GROUP_CHANNEL_SETTINGS,
+      name:name
+    });
   };
 
   const handleEditNameModal = () => {

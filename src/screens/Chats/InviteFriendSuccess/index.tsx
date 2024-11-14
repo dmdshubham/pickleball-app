@@ -13,6 +13,9 @@ import globalStyles from '../../../styles/globalStyles';
 import { inviteSuccessStyles } from './styles';
 import { BG_IMAGE } from '../../../assets/images';
 import { RootStackParamList } from '../../../types/navigationTypes';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 type InviteFriendScreenProps = RouteProp<
   RootStackParamList,
@@ -22,9 +25,13 @@ type InviteFriendScreenProps = RouteProp<
 const InviteFriendSuccess = () => {
   const route = useRoute<InviteFriendScreenProps>();
   const { inviteContactList } = route?.params;
+  const userProps = useUserTrackingProps();
 
   const _handleContinueButton = () => {
     navigate(screens.FRIEND_LIST);
+    amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {
+      screenName: screens.INVITE_FRIEND_SUCCESS,
+    });
   };
 
   return (

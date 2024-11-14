@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-import { PROFILE_SET_LOCATION } from '@constants/screens';
+import { GAME_INFO, PROFILE_GAME_INFO, PROFILE_SET_LOCATION } from '@constants/screens';
 import Text from '@components/Text';
 import { Buttons, Labels } from '@constants/labels';
 import { ButtonRole, Fonts, FontSizes, Steps } from '@constants/common';
@@ -18,6 +18,9 @@ import { navigate } from '@utils/navUtils';
 import { useSelector } from 'react-redux';
 import { useGetGameInfo } from '@redux/hooks/useGetGameInfo';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const ProfileGameInfo = () => {
   const navigation = useNavigation();
@@ -27,6 +30,7 @@ const ProfileGameInfo = () => {
   const [singlesArray, setSinglesArray] = useState([]);
   const [doublesArray, setDoublesArray] = useState([]);
   const [otherArray, setOtherArray] = useState([]);
+  const userProps = useUserTrackingProps();
 
   const { getUserGameInfo, getGameInfoData } = useGetGameInfo();
   const handleQuestionPress = (buttonName: string) =>
@@ -81,6 +85,9 @@ const ProfileGameInfo = () => {
       };
       await postGameInfo(params);
     }
+    amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
+      screenName: PROFILE_GAME_INFO,
+    });
   };
 
   const nextButtonRole = () => {
@@ -245,6 +252,9 @@ const ProfileGameInfo = () => {
             role={nextButtonRole()}
             onBackPress={() => {
               navigation.goBack();
+              amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
+                screenName: PROFILE_GAME_INFO,
+              });
             }}
             onNextPress={() => nextButtonAction()}
           />
