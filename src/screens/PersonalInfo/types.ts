@@ -32,7 +32,7 @@ export interface AddBirthdayProps {
   month: string;
   year: string;
   isChecked: boolean;
-  setIsChecked: (val:boolean) => void;
+  setIsChecked: (val: boolean) => void;
 }
 
 export interface UpdateDetailProps {
@@ -66,4 +66,11 @@ export interface EnterCodeProps {
   onPressback: () => void;
   otp: string[];
   setOtp: React.Dispatch<React.SetStateAction<string[]>>;
+}
+
+export interface PersonalInfoProps {
+  route: ParamsProps;
+}
+export interface ParamsProps {
+  params: { navigateToStep: number };
 }

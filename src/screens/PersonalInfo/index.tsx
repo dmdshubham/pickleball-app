@@ -29,8 +29,9 @@ import CountryCodePicker from '@components/CountryCodePicker';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { PersonalInfoProps } from './types';
 
-const PersonalInfo = () => {
+const PersonalInfo = ({ route }: PersonalInfoProps) => {
   const { userData, loading, getUserDetailAPI, updateDetail } =
     useGetUserDetails();
   const { data, updateUserDetailAPI, clearUserStateData } =
@@ -58,7 +59,17 @@ const PersonalInfo = () => {
   const [otp, setOtp] = useState<string[]>(['', '', '', '']);
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const userProps = useUserTrackingProps();
-
+  useEffect(() => {
+    const navigateToStep = route?.params?.navigateToStep;
+    if (navigateToStep) {
+      setStepCount(navigateToStep);
+      if (navigateToStep === 3) {
+        setStep(StepsUI.birthday);
+      } else if (navigateToStep === 2) {
+        setStep(StepsUI.uploadProfile);
+      }
+    }
+  }, [route]);
   useEffect(() => {
     if (step === StepsUI.personalInfo) {
       getUserDetailAPI();

@@ -86,7 +86,7 @@ const HomeFeed = () => {
   const tabItemPress = (itemName: string) => {
     setTab(itemName);
     amplitudeTrackEvent(`${itemName} clicked`, userProps, {
-      screenName: HOME_FEED
+      screenName: HOME_FEED,
     });
   };
 
@@ -96,7 +96,7 @@ const HomeFeed = () => {
     } else {
       navigate(MY_ACCOUNT);
       amplitudeTrackEvent(amplitudeEvents.MY_ACCOUNT, userProps, {
-        screenName: HOME_FEED
+        screenName: HOME_FEED,
       });
     }
   };
@@ -108,10 +108,10 @@ const HomeFeed = () => {
         navigate(PERSONAL_INFO);
         break;
       case step === Steps.Step1:
-        navigate(PERSONAL_INFO, { params: Steps.Step2 });
+        navigate(PERSONAL_INFO, { navigateToStep: Steps.Step2 });
         break;
       case step === Steps.Step2:
-        navigate(PERSONAL_INFO, { params: Steps.Step3 });
+        navigate(PERSONAL_INFO, { navigateToStep: Steps.Step3 });
         break;
       case step === Steps.Step3:
         navigate(PROFILE_GAME_INFO);
@@ -128,7 +128,7 @@ const HomeFeed = () => {
       default:
     }
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
-      screenName: HOME_FEED
+      screenName: HOME_FEED,
     });
   };
 
@@ -163,7 +163,7 @@ const HomeFeed = () => {
       navigate(SET_STATUS_NAVIGATOR);
       amplitudeTrackEvent(amplitudeEvents.STATUS, userProps, {
         screenName: HOME_FEED,
-        status: status
+        status: status,
       });
     }
   };
