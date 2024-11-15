@@ -1,12 +1,12 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { getAvailableTime } from '../reducers/getAvailableTimeSlice';
-import { useEffect } from 'react';
+import { AppDispatch, RootState } from '@redux/store';
 
 export const useGetAvailableTime = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const { availableData, loading } = useSelector(
-    state => state.reducer.getAvailableTime,
+    (state: RootState) => state.reducer.getAvailableTime,
   );
 
   const getData = () => {
