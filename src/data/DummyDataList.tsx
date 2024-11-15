@@ -316,12 +316,7 @@ export const SignUpModalList = [
   },
 ];
 
-export const ProfileImages = [
-  'https://picsum.photos/200',
-  'https://picsum.photos/seed/picsum/200/300',
-  'https://picsum.photos/200?grayscale',
-  'https://example.com/profile4.jpg', // Max 3 will be displayed
-];
+export const ProfileImages = ['', '',''];
 
 export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';

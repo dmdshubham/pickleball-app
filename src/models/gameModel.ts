@@ -27,6 +27,9 @@ export const changeApiGameObj = (apiGameObj: any) => {
     time: '',
     address: '',
     players: '',
+    is_joined: false,
+    is_private: false,
+    is_favorite: false,
   };
   gameObj.type = getGameType(apiGameObj.game_format_id);
   gameObj.date = getGameDate(apiGameObj.start_date);
@@ -37,10 +40,14 @@ export const changeApiGameObj = (apiGameObj: any) => {
   gameObj.time = getGameTiming(apiGameObj.start_date, apiGameObj.end_date);
   gameObj.address = getGameLocation(apiGameObj?.location);
   gameObj.players = getGamePlayerData(
-    apiGameObj.joined_players,
+    apiGameObj.how_many_joined,
     apiGameObj.max_players,
   );
   gameObj.joining_code = apiGameObj.joining_code
+  gameObj.is_joined = apiGameObj.is_joined
+  gameObj.is_private = apiGameObj.is_private
+  gameObj.players_profile_pic = apiGameObj.players_profile_pic ?? []
+  // gameObj.is_favorite = apiGameObj.is_favorite  // TODO: API key required.
   return gameObj;
 };
 
