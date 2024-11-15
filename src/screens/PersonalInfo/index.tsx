@@ -29,9 +29,14 @@ import CountryCodePicker from '@components/CountryCodePicker';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { PersonalInfoProps } from './types';
+import { RouteProp, useRoute } from '@react-navigation/native';
+import { RootStackParamList } from '../../types/navigationTypes';
 
-const PersonalInfo = ({ route }: PersonalInfoProps) => {
+type PersonalInfoRouteProps = RouteProp<RootStackParamList, 'PersonalInfo'>;
+
+const PersonalInfo = () => {
+  const route = useRoute<PersonalInfoRouteProps>();
+
   const { userData, loading, getUserDetailAPI, updateDetail } =
     useGetUserDetails();
   const { data, updateUserDetailAPI, clearUserStateData } =
@@ -63,9 +68,9 @@ const PersonalInfo = ({ route }: PersonalInfoProps) => {
     const navigateToStep = route?.params?.navigateToStep;
     if (navigateToStep) {
       setStepCount(navigateToStep);
-      if (navigateToStep === 3) {
+      if (navigateToStep === Steps.Step3) {
         setStep(StepsUI.birthday);
-      } else if (navigateToStep === 2) {
+      } else if (navigateToStep === Steps.Step2) {
         setStep(StepsUI.uploadProfile);
       }
     }

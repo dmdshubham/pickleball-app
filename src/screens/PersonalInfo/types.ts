@@ -67,10 +67,3 @@ export interface EnterCodeProps {
   otp: string[];
   setOtp: React.Dispatch<React.SetStateAction<string[]>>;
 }
-
-export interface PersonalInfoProps {
-  route: ParamsProps;
-}
-export interface ParamsProps {
-  params: { navigateToStep: number };
-}
