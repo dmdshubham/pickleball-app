@@ -5,12 +5,7 @@ import {
   SafeAreaView,
   ScrollView,
 } from 'react-native';
-import {
-  ArrowDown,
-  ArrowUp,
-  DEFAULT_COURT_IMAGE,
-  FavouriteUnselected,
-} from '@assets/images';
+import { ArrowDown, ArrowUp, FavouriteUnselected } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
@@ -40,6 +35,15 @@ import CourtNetLines from './CourtNetLines';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { CourtDetails, CourtLocation, CourtsInfoRouteParams } from '../types';
+import DefaultCourt1 from '@assets/images/defaultCourt1';
+import DefaultCourt2 from '@assets/images/defaultCourt2';
+import DefaultCourt3 from '@assets/images/defaultCourt3';
+
+const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
+const getRandomSVG = () => {
+  const randomIndex = Math.floor(Math.random() * randomSVG.length);
+  return randomSVG[randomIndex];
+};
 
 const CourtsInfo = () => {
   const { t } = useTranslation();
@@ -167,6 +171,8 @@ const CourtsInfo = () => {
     </>
   );
 
+  const RandomSVG = useMemo(() => getRandomSVG(), [courtId]);
+
   if (isLoading) {
     return (
       <SafeAreaView style={styles.mainContainer}>
@@ -178,17 +184,23 @@ const CourtsInfo = () => {
   return (
     <SafeAreaView style={styles.mainContainer}>
       <ScrollView style={styles.container}>
-        <ImageBackground
-          source={
-            courtDetails?.photos_videos?.[0]?.photo_link
-              ? { uri: courtDetails.photos_videos[0].photo_link }
-              : DEFAULT_COURT_IMAGE
-          }
-          style={styles.image}>
-          <TouchableOpacity style={styles.favoriteIcon}>
-            <FavouriteUnselected />
-          </TouchableOpacity>
-        </ImageBackground>
+        {courtDetails?.photos_videos?.[0]?.photo_link ? (
+          <ImageBackground
+            source={{ uri: courtDetails.photos_videos[0].photo_link }}
+            style={styles.image}>
+            <TouchableOpacity style={styles.favoriteIcon}>
+              <FavouriteUnselected />
+            </TouchableOpacity>
+          </ImageBackground>
+        ) : (
+          <View>
+            <RandomSVG />
+            <TouchableOpacity style={styles.favoriteIcon}>
+              <FavouriteUnselected />
+            </TouchableOpacity>
+          </View>
+        )}
+
         <View style={styles.courtContainer}>
           {courtDetails?.courts_availabilities?.length > 0 && (
             <Text
