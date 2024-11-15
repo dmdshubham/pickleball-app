@@ -20,6 +20,7 @@ import {
 } from '@constants/common';
 import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
+import { DummyUserImage } from '../data/DummyDataList';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -245,7 +246,7 @@ export const getAssetsFullUrl = (assetId?: string) => {
 
     return Config.ASSET_BASE_URL + '/' + assetId;
   }
-  return ''; // default image/video url
+  return DummyUserImage;
 };
 
 export const getMonthDays = (date: Moment): Moment[] => {

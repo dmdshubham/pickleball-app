@@ -39,7 +39,7 @@ const GameCardDetails = ({ item, editGame, canEdit, isPrivateCourt = false }: Ga
         >
           <ProfileEdit />
         </TouchableOpacity>:
-        <OverlappingProfileCircles  />
+        <OverlappingProfileCircles images={item.players_profile_pic} />
         }
       </View>
       <Text

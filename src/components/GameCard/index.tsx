@@ -21,7 +21,7 @@ const GameCard = ({
 }: GameCardProps) => {
   const { joinGameWithCode, joinGameData, loading, gameJoiningCode } = useJoinGame()
   const isGuestLogin = isGuestUser();
-  const [isUserJoined, setIsUserJoined] = useState(false) // TODO - isAlready joined logic from backend.
+  const [isUserJoined, setIsUserJoined] = useState(item.is_joined)
   const showGameInfo = () => {
     closePopup && closePopup();
     navigate(screens.GAME_INFO, {
@@ -38,8 +38,9 @@ const GameCard = ({
   const onJoinGame = () => {
     if (isGuestLogin) {
       showSignupModal ? showSignupModal() : null;
+    } else {
+      joinGameWithCode(item.joining_code)
     }
-    joinGameWithCode(item.joining_code)
   };
 
   const deleteGameRequest = () => {};
