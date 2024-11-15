@@ -108,10 +108,10 @@ const HomeFeed = () => {
         navigate(PERSONAL_INFO);
         break;
       case step === Steps.Step1:
-        navigate(PERSONAL_INFO, { params: Steps.Step2 });
+        navigate(PERSONAL_INFO, { navigateToStep: Steps.Step2 });
         break;
       case step === Steps.Step2:
-        navigate(PERSONAL_INFO, { params: Steps.Step3 });
+        navigate(PERSONAL_INFO, { navigateToStep: Steps.Step3 });
         break;
       case step === Steps.Step3:
         navigate(PROFILE_GAME_INFO);
