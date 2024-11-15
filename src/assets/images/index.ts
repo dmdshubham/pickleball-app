@@ -196,4 +196,3 @@ export const WON_GAME = require('./wonGame.png');
 export const LOST_GAME = require('./lostGame.png');
 export const AVAILABILITY_IMAGE = require('./availability.png');
 export const INVITE_SUCCESS = require('./inviteSuccess.png');
-export const DEFAULT_COURT_IMAGE=require('./defaultCourt.png');
