@@ -12,6 +12,7 @@ export interface ItemProps {
   is_joined?: boolean;
   is_private?: boolean;
   is_favorite?: boolean;
+  players_profile_pic?: any
 }
 export interface GameCardProps {
   item: ItemProps;
