@@ -5,7 +5,12 @@ import {
   SafeAreaView,
   ScrollView,
 } from 'react-native';
-import { ArrowDown, ArrowUp, FavouriteUnselected } from '@assets/images';
+import {
+  ArrowDown,
+  ArrowUp,
+  DEFAULT_COURT_IMAGE,
+  FavouriteUnselected,
+} from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
@@ -177,7 +182,7 @@ const CourtsInfo = () => {
           source={
             courtDetails?.photos_videos?.[0]?.photo_link
               ? { uri: courtDetails.photos_videos[0].photo_link }
-              : require('../../../../assets/images/inviteSuccess.png')
+              : DEFAULT_COURT_IMAGE
           }
           style={styles.image}>
           <TouchableOpacity style={styles.favoriteIcon}>
@@ -242,18 +247,21 @@ const CourtsInfo = () => {
               <CourtContact courtInfo={courtDetails} />
             </>
           )}
-          <Text
-            content={'Labels.exploreCourtScreen.Getting_There'}
-            style={styles.mapTitle}
-          />
+
           {!!courtLocation?.latitude && (
-            <View style={styles.map}>
-              <CustomMap
-                location={courtLocation}
-                isFullScreenMap
-                radius={MapRadius}
+            <>
+              <Text
+                content={'Labels.exploreCourtScreen.Getting_There'}
+                style={styles.mapTitle}
               />
-            </View>
+              <View style={styles.map}>
+                <CustomMap
+                  location={courtLocation}
+                  isFullScreenMap
+                  radius={MapRadius}
+                />
+              </View>
+            </>
           )}
           <Text content={courtDetails?.full_address} style={styles.h3} />
         </View>
