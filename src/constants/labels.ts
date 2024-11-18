@@ -332,7 +332,7 @@ export const Labels = {
     Alert_Select_Valid_Time_Title: 'Invalid Time Slot ',
     Alert_Select_Another_Time_Title: 'Time Slot Already Booked',
     Alert_Select_Valid_Time:
-      'The time slot is not a valid time range. Please select a different time."',
+      'The time slot is not a valid time range. Please select a different time.',
     Alert_Select_Another_Time:
       'The time slot is already booked. Please choose a different time.',
   },
