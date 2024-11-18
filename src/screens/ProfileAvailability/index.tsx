@@ -26,6 +26,7 @@ import { Days } from '../../data/days';
 import TimeZoneList from '../../data/timezoneList.json';
 import { styles } from './styles'
 import { goBack, navigate } from '@utils/navUtils';
+import {useTranslation} from 'react-i18next'
 
 const ProfileAvailability = ({
   fromAddAvailability,
@@ -39,6 +40,7 @@ const ProfileAvailability = ({
   const { deleteAvailability, deleteData } = useDeleteAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
   const userProps = useUserTrackingProps();
+  const {t} = useTranslation()
 
   const timeZoneList = TimeZoneList;
   useEffect(() => {
@@ -86,8 +88,8 @@ const ProfileAvailability = ({
     // Ensure that timeFrom is not equal to timeTo
     if (timeFrom === timeTo) {
       alertBox({
-        title: Labels.availability.Alert_Select_Valid_Time_Title,
-        message: Labels.availability.Alert_Select_Valid_Time,
+        title: t('Labels.availability.Alert_Select_Valid_Time_Title'),
+        message: t('Labels.availability.Alert_Select_Valid_Time'),
       });
       return;
     }
