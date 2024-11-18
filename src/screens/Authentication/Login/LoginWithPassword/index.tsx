@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { View } from 'react-native';
 
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -8,7 +8,11 @@ import LoginFooterLink from './FooterLink';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import { ButtonRole, Color } from '../../../../constants/common';
-import { LOGIN_WITH_PASSWORD, RESET_PASSWORD, SIGNUP_EMAIL } from '../../../../constants/screens';
+import {
+  LOGIN_WITH_PASSWORD,
+  RESET_PASSWORD,
+  SIGNUP_EMAIL,
+} from '../../../../constants/screens';
 import {
   Buttons,
   InputFieldError,
@@ -23,12 +27,12 @@ import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
 import { styles } from './styles';
 import { useAuth } from '@redux/hooks/useAuth';
 import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
-import PasswordInput from '@components/PasswordInput';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import { navigate } from '@utils/navUtils';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import PasswordInput from '@components/PasswordInput';
 
 const LoginWithPassword = ({ route }) => {
   const { login, loading, authData } = useAuth();
@@ -38,12 +42,15 @@ const LoginWithPassword = ({ route }) => {
 
   useAuthNavigation(authData);
 
+  const passwordInputRef = useRef(null);
+
   const [passwordVal, setPasswordVal] = useState('');
   const [toggleEye, setToggleEye] = useState(true);
   const [inputError, setError] = useState<unknown | string>(null);
   const userProps = useUserTrackingProps();
 
   const loginWithPassword = async () => {
+    passwordInputRef.current?.blur();
     if (passwordVal === '') {
       setError('InputFieldError.EMPTY_PASSWORD');
     } else {
@@ -79,6 +86,7 @@ const LoginWithPassword = ({ route }) => {
         <KeyboardAvoidView>
           <LoginHeader />
           <PasswordInput
+            ref={passwordInputRef}
             value={passwordVal}
             onChangeText={value => handleOnChange(value)}
             placeholder={'Placeholders.ENTER_PASSWORD'}
