@@ -8,13 +8,17 @@ import {
   UserYellow,
   Tournaments_near,
 } from '@assets/images';
-import { ChatEnum, GameType, SliceNames } from '@constants/common';
+import { ChatEnum, GameType, ProfileEnum, SliceNames } from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
 import ChatGameIcon from '@assets/images/chatGameIcon';
 import ChatCourtsIcon from '@assets/images/chatCourtsIcon';
 import LeaveIcon from '@assets/images/leaveIcon';
 import { PaddleNewsCardProps } from '@screens/PaddlePassport/types';
+import ShareYellowIcon from '@assets/images/ShareYellowIcon';
+import UnfollowIcon from '@assets/images/unfollowIcon';
+import BlockIcon from '@assets/images/blockIcon';
+import ReportIcon from '@assets/images/reportIcon';
 
 export const CourtsListSetStatus = [
   {
@@ -756,4 +760,75 @@ export const otherContacts = [
   { id: '7', name: 'Nancy Kaplan', image: 'url', isFollowing: false },
   { id: '8', name: 'Iara Lima', image: 'url', isFollowing: false },
   { id: '9', name: 'Aydin Tokur', image: 'url', isFollowing: false },
+];
+
+export const ProfileActivityData = [
+  {
+    title: 'Ballard Community Center',
+    openPlayCount: 1,
+    gamesCount: 4,
+    distance: '2km',
+    isFavorite: false,
+  },
+  {
+    title: 'Ballard Community Center',
+    openPlayCount: 1,
+    gamesCount: 4,
+    distance: '2km',
+    isFavorite: false,
+  },
+];
+
+export const ProfileUserData = {
+  name: 'Karen Hudson',
+  country: 'New York, USA',
+  matches: '57',
+  followers: '14',
+  following: '32',
+};
+
+export const profileMoreOptionData = [
+  {
+    id: '1',
+    icon: <ShareYellowIcon />,
+    label: Labels.contacts.share,
+    key: ProfileEnum.share,
+  },
+  {
+    id: '2',
+    icon: <UnfollowIcon />,
+    label: Labels.contacts.unfollow,
+    key: ProfileEnum.unfollow,
+  },
+  {
+    id: '3',
+    icon: <BlockIcon />,
+    label: Labels.contacts.block,
+    key: ProfileEnum.block,
+  },
+  {
+    id: '4',
+    icon: <ReportIcon />,
+    label: Labels.contacts.report,
+    key: ProfileEnum.report,
+  },
+];
+
+export const ReportUserReason = [
+  {
+    id: '1',
+    label: Labels.contacts.inappropriateBehaviour,
+  },
+  {
+    id: '2',
+    label: Labels.contacts.harassment,
+  },
+  {
+    id: '3',
+    label: Labels.contacts.spam,
+  },
+  {
+    id: '4',
+    label: Labels.contacts.otherReport,
+  },
 ];

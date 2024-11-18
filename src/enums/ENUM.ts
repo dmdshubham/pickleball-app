@@ -59,7 +59,7 @@ export enum Status {
   SUCCESS = 'success',
   FULLFILLED = 'fulfilled',
   REJECTED = 'rejected',
-  STATUS409 = 409
+  STATUS409 = 409,
 }
 
 export enum GameInfoType {
@@ -202,4 +202,9 @@ export enum KeyboardShowEnum {
 export enum Overflow {
   HIDDEN = 'hidden',
   VISIBLE = 'visible',
+}
+
+export enum UserProfileEnum {
+  ACTIVITIES = 'Activities',
+  PADDLES = 'Paddles',
 }

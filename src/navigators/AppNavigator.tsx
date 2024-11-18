@@ -36,6 +36,7 @@ import InviteFriendSuccess from '@screens/Chats/InviteFriendSuccess';
 import FindContacts from '@screens/Contacts/FindContacts';
 import ContactFriends from '@screens/Contacts/ContactFriends';
 import SearchFollowers from '@screens/Followers/SearchFollowers';
+import UserProfile from '@screens/UserProfile';
 
 const AppStack = createStackNavigator();
 
@@ -150,6 +151,7 @@ const AppNavigator = () => {
         name={screens.SEARCH_FOLLOWERS}
         component={SearchFollowers}
       />
+      <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
     </AppStack.Navigator>
   );
 };

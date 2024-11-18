@@ -6,7 +6,11 @@ import { styles } from './styles';
 import { ContactListItemProps } from './types';
 import { useTranslation } from 'react-i18next';
 
-const ContactListItem = ({ contact, onFollow }: ContactListItemProps) => {
+const ContactListItem = ({
+  contact,
+  onFollow,
+  onPressUser,
+}: ContactListItemProps) => {
   const { t } = useTranslation();
   const getInitials = (fullName: string) => {
     const names = fullName.split(' ');
@@ -14,7 +18,9 @@ const ContactListItem = ({ contact, onFollow }: ContactListItemProps) => {
   };
 
   return (
-    <View style={styles.listItemContainer}>
+    <TouchableOpacity
+      onPress={() => onPressUser()}
+      style={styles.listItemContainer}>
       <View style={styles.initialsCircle}>
         <Text content={getInitials(contact.name)} style={styles.initialsText} />
       </View>
@@ -37,7 +43,7 @@ const ContactListItem = ({ contact, onFollow }: ContactListItemProps) => {
           ]}
         />
       </TouchableOpacity>
-    </View>
+    </TouchableOpacity>
   );
 };
 
