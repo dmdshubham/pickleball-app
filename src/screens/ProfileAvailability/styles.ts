@@ -100,5 +100,12 @@ export const styles = StyleSheet.create({
     height: 80, 
     width: Percentages.hundred, 
     backgroundColor: Color.black
+  },
+  absoluteModalContainer:{
+    height:Percentages.hundred,
+    width:Percentages.hundred,
+    justifyContent:Alignment.center,
+    position:Position.absolute,
+    zIndex:Spacing.xSmall1,
   }
 });

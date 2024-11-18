@@ -6,7 +6,7 @@ import ModalView from '@components/ModalView';
 import ListItem from './ListItem';
 import { CourtAndTimeListProps, ListItemProps } from './Types/types';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { Buttons } from '@constants/labels';
+import { CourtAndTimeListType } from '@enums/ENUM';
 
 const ModalForCourtAndTimeList = ({
   handleClose,
@@ -25,16 +25,36 @@ const ModalForCourtAndTimeList = ({
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontLarge4}
             />
-            <FlatList
-              data={listData}
-              extraData={listData}
-              keyExtractor={(item, index) => index.toString()}
-              contentContainerStyle={styles.flatlistStyle}
-              style={styles.listMainStyle}
-              renderItem={({ item }: ListItemProps) => (
-                <ListItem item={item} screen={heading} type={type} />
-              )}
-            />
+            {type === CourtAndTimeListType.COURTS && listData.length === 0 ? (
+              <View style={styles.noCourts}>
+                <Text
+                  content='Labels.setStatus.No_Fav_Courts'
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontMedium1}
+                  style={styles.noteText}
+                />
+              </View>
+            ) : type === CourtAndTimeListType.TIMES && listData.length === 0 ? (
+              <View style={styles.noTimes}>
+                <Text
+                  content='Labels.setStatus.No_Availibilities'
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontMedium1}
+                  style={styles.noteText}
+                />
+              </View>
+            ) : (
+              <FlatList
+                data={listData}
+                extraData={listData}
+                keyExtractor={(item, index) => index.toString()}
+                contentContainerStyle={styles.flatlistStyle}
+                style={styles.listMainStyle}
+                renderItem={({ item }: ListItemProps) => (
+                  <ListItem item={item} screen={heading} type={type} />
+                )}
+              />
+            )}
           </View>
           <OnboardingFooter
             backTitle={'Buttons.BACK'}

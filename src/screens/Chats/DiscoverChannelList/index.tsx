@@ -1,4 +1,4 @@
-import { GROUP_CHANNEL } from '@constants/screens';
+import { DISCOVER_CHAT, GROUP_CHANNEL } from '@constants/screens';
 import {
   createGroupChannelListFragment,
   useSendbirdChat,
@@ -8,6 +8,9 @@ import GroupList from './components/GroupList';
 import { Labels } from '@constants/labels';
 import { Fragment } from 'react';
 import { ChatEnum, Length } from '@constants/common';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const GroupChannelListFragment = createGroupChannelListFragment({
   Header: () => null,
@@ -15,6 +18,8 @@ const GroupChannelListFragment = createGroupChannelListFragment({
 
 const DiscoverChannelList = () => {
   const { sdk } = useSendbirdChat();
+  const userProps = useUserTrackingProps();
+
   return (
     <>
       <GroupChannelListFragment
@@ -24,18 +29,27 @@ const DiscoverChannelList = () => {
         onPressChannel={channel => {
           // Navigate to GroupChannel function.
           navigate(GROUP_CHANNEL, { channelUrl: channel?.url });
+          amplitudeTrackEvent(amplitudeEvents.CHANNEL_CLICK, userProps, {
+            screenName: DISCOVER_CHAT,
+            channelUrl:  channel?.url,
+          });
         }}
         renderGroupChannelPreview={({ channel }) => {
           const channelName = channel?.name || Labels.chatFeed.UnnamedGroup;
           return (
             <Fragment>
-                <GroupList
-                  channel={channel}
-                  channelName={channelName}
-                  pressOnChannel={() =>
-                    navigate(GROUP_CHANNEL, { channelUrl: channel?.url })
-                  }
-                />
+              <GroupList
+                channel={channel}
+                channelName={channelName}
+                pressOnChannel={() => {
+                  navigate(GROUP_CHANNEL, { channelUrl: channel?.url });
+                  amplitudeTrackEvent(amplitudeEvents.DISCOVER_CHANNEL_CLICK, userProps, {
+                    screenName: DISCOVER_CHAT,
+                    channelName: channelName,
+                  });
+                }
+                }
+              />
             </Fragment>
           );
         }}

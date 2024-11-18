@@ -79,5 +79,19 @@ export const amplitudeEvents = {
   ADD_COURT: 'Add Court Clicked',
   FAV_CLICKED: 'Favourite Clicked',
   INVITE_FRIENDS: 'Invite Friedns Clicked',
-  PROFILE_AVAILIBILITY: 'Profile Availibility'
+  PROFILE_AVAILIBILITY: 'Profile Availibility',
+  VIEW_GAME: 'View Game',
+  OPEN_GAME_SETTING: 'Open Game Setting',
+  RESET_TO_HOME: 'Reset To Home',
+  CREATE_CHAT_GROUP: 'CREATE CHAT GROUP',
+  DISCOVER_CHANNEL_CLICK: 'Discover Channel Clicked',
+  CHANNEL_CLICK: 'Channel Clicked',
+  INFO_CLICK: 'Info Clicked',
+  CHANNEL_SETTINGS: 'Channel Settings Clicked',
+  PRIVATE_GROUP: 'Private Group Created',
+  LEAVE_CHANNEL: 'Leave Channel',
+  MORE_CLICK: 'More Clicked',
+  CHAT_GROUP_COURTS: 'Chat Group Courts Clicked',
+  CHAT_GROUP_GAMES: 'Chat Group Games Clicked',
+  CHANNEL_NAME_CHANGE: 'Channel Name Change Clicked'
 };

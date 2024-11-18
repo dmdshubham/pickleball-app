@@ -9,6 +9,7 @@ import {
   GROUP_CHANNEL_LIST,
   GROUP_CHANNEL_SETTINGS,
   FILE_VIEWER_SCREEN,
+  GROUP_CHANNEL,
 } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import Header from '@components/Header';
@@ -16,6 +17,9 @@ import { Opacity } from '@constants/common';
 import { chatChannelStyles } from './styles';
 import { CHAT_USER_DEFAULT_PIC, InfoCircleFilled } from '@assets/images';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const GroupChannelFragment = createGroupChannelFragment({
   Header: () => null,
@@ -26,6 +30,7 @@ const GroupChannel = () => {
   const { sdk } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
   const { top } = useSafeAreaInsets();
+  const userProps = useUserTrackingProps();
 
   if (!channel) return null;
 
@@ -35,10 +40,16 @@ const GroupChannel = () => {
     navigate(GROUP_CHANNEL_SETTINGS, {
       channelUrl: params.channelUrl,
     });
+    amplitudeTrackEvent(amplitudeEvents.INFO_CLICK, userProps, {
+      screenName: GROUP_CHANNEL,
+    });
   };
 
   const replaceToChannelSettingScreen = () => {
     _handPressInfo();
+    amplitudeTrackEvent(amplitudeEvents.CHANNEL_SETTINGS, userProps, {
+      screenName: GROUP_CHANNEL,
+    });
   };
 
   const channelCover = channel?.coverUrl

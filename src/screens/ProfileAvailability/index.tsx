@@ -1,30 +1,31 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
-import OnboardingFooter from '../../components/Footer/Onboarding';
-import { Buttons, Labels } from '../../constants/labels';
-import { styles } from './styles';
-import { useNavigation } from '@react-navigation/native';
 import { Steps } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
-import Text from '@components/Text';
-import DropdownList from '../../components/DropdownList';
-import TimeZoneList from '../../data/timezoneList.json';
+// TODO: time being disabling, if required in future will enable
+// import Text from '@components/Text';
+// import DropdownList from '../../components/DropdownList';
 import StepHeader from '@components/StepHeader';
 import ProgressView from '@components/ProgressView';
 import { FINAL_SUCCESS, PROFILE_AVAILABILITY } from '@constants/screens';
-import RenderSelectTime from './RenderSelectTime';
-import RenderAvailability from './RenderAvailability';
-import { AvailabilityProps } from '@types/common';
-import { useSaveAvailableTime } from './hooks/useSaveAvailableTime';
-import { useGetAvailableTime } from './hooks/useGetAvailableTime';
-import { useDeleteAvailableTime } from './hooks/useDeleteAvailableTime';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { alertBox } from '@utils/commonUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { Days } from '../../data/days';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import RenderSelectTime from './RenderSelectTime';
+import RenderAvailability from './RenderAvailability';
+import { AvailabilityProps } from '../../types/common';
+import { useSaveAvailableTime } from './hooks/useSaveAvailableTime';
+import { useGetAvailableTime } from './hooks/useGetAvailableTime';
+import { useDeleteAvailableTime } from './hooks/useDeleteAvailableTime';
+import OnboardingFooter from '../../components/Footer/Onboarding';
+import { Labels } from '../../constants/labels';
+import { Days } from '../../data/days';
+import TimeZoneList from '../../data/timezoneList.json';
+import { styles } from './styles'
+import { goBack, navigate } from '@utils/navUtils';
 
 const ProfileAvailability = ({
   fromAddAvailability,
@@ -34,7 +35,6 @@ const ProfileAvailability = ({
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
   const [days, setDays] = useState(Days);
-  const navigation = useNavigation();
   const { saveAvailability, data } = useSaveAvailableTime();
   const { deleteAvailability, deleteData } = useDeleteAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
@@ -146,8 +146,14 @@ const ProfileAvailability = ({
 
   return (
     <CommonSafeAreaView>
+      {loading && (
+        <ActivityIndicatorComponent
+          withModal={false}
+          visible={loading}
+          style={styles.absoluteModalContainer}
+        />
+      )}
       <View style={styles.container}>
-        <ActivityIndicatorComponent visible={loading} />
         {!fromAddAvailability ? (
           <ProgressView step={Steps.Step8} totalSteps={Steps.Step8} />
         ) : null}
@@ -194,15 +200,15 @@ const ProfileAvailability = ({
           {route?.params?.fromMyAccount ? null : (
             <OnboardingFooter
               onBackPress={() => {
-                fromAddAvailability ? handleClose() : navigation.goBack();
+                fromAddAvailability ? handleClose && handleClose() : goBack();
               }}
               onNextPress={() => {
                 amplitudeTrackEvent(amplitudeEvents.PROFILE_AVAILIBILITY, userProps, {
                   screenName: PROFILE_AVAILABILITY,
                 });
                 fromAddAvailability
-                  ? handleClose()
-                  : navigation.navigate(FINAL_SUCCESS);
+                  ? handleClose && handleClose()
+                  : navigate(FINAL_SUCCESS);
               }}
               backTitle={
                 fromAddAvailability ? 'Buttons.CANCEL' : 'Buttons.BACK'

@@ -29,8 +29,14 @@ import CountryCodePicker from '@components/CountryCodePicker';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { RouteProp, useRoute } from '@react-navigation/native';
+import { RootStackParamList } from '../../types/navigationTypes';
+
+type PersonalInfoRouteProps = RouteProp<RootStackParamList, 'PersonalInfo'>;
 
 const PersonalInfo = () => {
+  const route = useRoute<PersonalInfoRouteProps>();
+
   const { userData, loading, getUserDetailAPI, updateDetail } =
     useGetUserDetails();
   const { data, updateUserDetailAPI, clearUserStateData } =
@@ -58,7 +64,17 @@ const PersonalInfo = () => {
   const [otp, setOtp] = useState<string[]>(['', '', '', '']);
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const userProps = useUserTrackingProps();
-
+  useEffect(() => {
+    const navigateToStep = route?.params?.navigateToStep;
+    if (navigateToStep) {
+      setStepCount(navigateToStep);
+      if (navigateToStep === Steps.Step3) {
+        setStep(StepsUI.birthday);
+      } else if (navigateToStep === Steps.Step2) {
+        setStep(StepsUI.uploadProfile);
+      }
+    }
+  }, [route]);
   useEffect(() => {
     if (step === StepsUI.personalInfo) {
       getUserDetailAPI();
@@ -95,7 +111,7 @@ const PersonalInfo = () => {
   const handleNext = () => {
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
       screenName: PERSONAL_INFO,
-      step: step
+      step: step,
     });
     if (!phoneNumber) {
       setPhoneNumberError('InputFieldError.EMPTY_PHONE_NUMBER');
@@ -126,8 +142,6 @@ const PersonalInfo = () => {
       setStepCount(Steps.Step3);
       setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
       setSubHeader('Labels.onboarding.Step_Two_Subheading');
-    } else if (step === StepsUI.uploadProfile && profilePic === '') {
-      setModalVisible(true);
     } else if (step === StepsUI.uploadProfile) {
       setStep(StepsUI.birthday);
       setStepCount(Steps.Step3);
@@ -146,6 +160,10 @@ const PersonalInfo = () => {
     setModalVisible(true);
   };
   const handleBackPress = () => {
+    amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
+      screenName: PERSONAL_INFO,
+      step: step,
+    });
     if (step === StepsUI.personalInfo) {
       navigate(BOTTOM_TAB);
     } else if (step === StepsUI.enterCode) {

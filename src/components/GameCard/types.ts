@@ -9,6 +9,10 @@ export interface ItemProps {
   address: string;
   players: string;
   joining_code: string;
+  is_joined?: boolean;
+  is_private?: boolean;
+  is_favorite?: boolean;
+  players_profile_pic?: any
 }
 export interface GameCardProps {
   item: ItemProps;

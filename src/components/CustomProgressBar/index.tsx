@@ -10,10 +10,10 @@ interface CustomProgressBar {
   mode?: string;
   progress?: number;
   color?: string;
-  style?:ViewStyle
+  style?: ViewStyle;
 }
 
-const MAX = 100;
+const MAX = 200;
 const MIN = 0;
 
 const CustomProgressBar = ({
@@ -22,7 +22,7 @@ const CustomProgressBar = ({
   mode = ProgressModes.STEPPER,
   progress = MIN,
   color = Color.arcticLime, // Use a simple default color for now
-  style
+  style,
 }: CustomProgressBar) => {
   // Calculate progress value
   const progressValue =

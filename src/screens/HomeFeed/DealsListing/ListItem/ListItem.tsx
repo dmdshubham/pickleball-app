@@ -12,14 +12,16 @@ const ListItem = ({ item, onCardPress }: ListItemProps) => {
     return windowWidth - (horizontalMargin*2)
   }
   return(
-  <TouchableOpacity 
-    onPress={onCardPress}
+  <View 
     style={[styles.listMainView, {
       marginHorizontal: Spacing.medium3,
     }]}
   >
     <ImageSlider images={item.images} imageWidth={getImageWidth()} />
-    <View style={styles.listTextView}>
+    <TouchableOpacity
+      style={styles.listTextView}
+      onPress={onCardPress}
+    >
       <Text
         content={item.visitCount ?? ""}
         fontFamily={Fonts.sfProRegular}
@@ -37,8 +39,8 @@ const ListItem = ({ item, onCardPress }: ListItemProps) => {
         fontSize={FontSizes.fontSmall2}
         style={styles.dateText}
       />
-    </View>
-  </TouchableOpacity>
+    </TouchableOpacity>
+  </View>
 );
 }
 

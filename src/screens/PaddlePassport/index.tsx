@@ -16,10 +16,14 @@ import { BlankPaddle, Fonts, FontSizes } from '@constants/common';
 import { useEffect, useState } from 'react';
 import { useGetPaddles } from '@redux/hooks/useGetPaddles';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { COURT_INFO } from '@constants/screens';
+import { COURT_INFO, PADDLE_PASSPORT } from '@constants/screens';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const PaddlePassport = () => {
   const [paddleList, setPaddleList] = useState([]);
+  const userProps = useUserTrackingProps();
   const { getPaddles, paddleData, loading } = useGetPaddles();
   useEffect(() => {
     getPaddles();
@@ -66,7 +70,12 @@ const PaddlePassport = () => {
       {!item.isLocked ? (
         <TouchableOpacity 
           style={styles.locationView} 
-          onPress={()=>openCourtInfo(item?.location_id)}
+          onPress={()=> {
+            openCourtInfo(item?.location_id);
+            amplitudeTrackEvent(`${item.name} clicked`, userProps, {
+              screenName: PADDLE_PASSPORT,
+            });
+          }}
         >
           <Location_marker />
           <Text
