@@ -56,7 +56,8 @@
     "CONFIRM": "Confirm",
     "UNDO": "Undo",
     "ACCEPT": "Accept",
-    "REJECT": "Reject"
+    "REJECT": "Reject",
+    "FIND_NEARBY_GAMES": "Find Nearby Games"
   },
 
   "Placeholders": {
@@ -371,7 +372,10 @@
       "Days_Times": "Days & Times",
       "All_Fav_Courts": "All favourite courts",
       "All_Available_Times": "All my available times",
-      "pleaseSelect": "Please select courts and availability."
+      "pleaseSelect": "Please select courts and availability.",
+      "No_Fav_Courts": "No favourite courts",
+      "No_Availibilities": "No availabilities",
+      "Add_Availibilities_Note": "Please click + icon to add availabilities."
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",

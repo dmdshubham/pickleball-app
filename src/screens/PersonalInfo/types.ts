@@ -32,7 +32,7 @@ export interface AddBirthdayProps {
   month: string;
   year: string;
   isChecked: boolean;
-  setIsChecked: (val:boolean) => void;
+  setIsChecked: (val: boolean) => void;
 }
 
 export interface UpdateDetailProps {

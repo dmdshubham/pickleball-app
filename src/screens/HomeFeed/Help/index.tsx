@@ -1,9 +1,6 @@
-import { FlatList, TouchableOpacity, View } from 'react-native';
-import { CrossIcon } from '@assets/images';
-import Text from '@components/Text';
+import { FlatList, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
-import { useEffect } from 'react';
 import Gleap from 'react-native-gleapsdk';
 import MenuList from '../MyAccount/MenuList';
 import { styles } from './styles';
@@ -11,6 +8,7 @@ import HelpAndSupport from '@assets/images/helpAndSupport';
 import GleapInitialization from './hooks/useGleapInitialization';
 import Config from 'react-native-config';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import Header from '@components/Header';
 
 const Help = () => {
   GleapInitialization();
@@ -47,14 +45,8 @@ const Help = () => {
 
   return (
     <CommonSafeAreaView>
+      <Header title={'Labels.myAccount.helpSupport'} goBack={goBack} />
       <View style={styles.container}>
-        <TouchableOpacity style={styles.crossIconStyle} onPress={goBack}>
-          <CrossIcon />
-        </TouchableOpacity>
-        <Text
-          content={'Labels.myAccount.helpSupport'}
-          style={[globalStyles.primaryText, styles.marginBottom56]}
-        />
         <FlatList
           style={globalStyles.marginBottom16}
           data={menuList}

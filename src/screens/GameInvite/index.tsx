@@ -19,6 +19,9 @@ import * as screens from '../../constants/screens';
 import { InvitedMembers } from '../../data/DummyDataList';
 import { useRoute } from '@react-navigation/native';
 import { GameInviteTypeProps } from './types';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const GameInvite = ({
   isGroupCreate,
@@ -28,8 +31,13 @@ const GameInvite = ({
   const route = useRoute();
   const [tabName, setTab] = useState('Labels.gameInvite.Friends');
   const [selectedGroups, setSelectedGroups] = useState([]);
+  const userProps = useUserTrackingProps();
+
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
+    amplitudeTrackEvent(`${itemName} clicked`, userProps, {
+      screenName: screens.GAME_INVITE,
+    });
   };
 
   const onGroupSelect = group => {
@@ -61,6 +69,9 @@ const GameInvite = ({
     } else {
       onPressCancle && onPressCancle();
     }
+    amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
+      screenName: screens.GAME_INVITE,
+    });
   };
 
   const inviteFriendsOrGroup = () => {
@@ -76,6 +87,10 @@ const GameInvite = ({
         inviteMemberList: InvitedMembers,
       });
     }
+    amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
+      screenName: screens.GAME_INVITE,
+      inviteType: tabName,
+    });
   };
 
   const ifButtonDisabled = () => {

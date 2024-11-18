@@ -17,11 +17,16 @@ import Text from '@components/Text';
 import { ChatEnum, Color } from '@constants/common';
 import { useBottomSheet } from '@sendbird/uikit-react-native-foundation';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { GROUP_CHANNEL_MEMBERS } from '@constants/screens';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const GroupChannelMembers = ({ route: { params } }: any) => {
   const { sdk } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
   const { openSheet } = useBottomSheet();
+  const userProps = useUserTrackingProps();
 
   const addNewMember = () => {};
   const navigateToBack = () => goBack();
@@ -50,6 +55,9 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
         },
         { title: Labels.chatFeed.Mute, onPress: () => channel.muteUser(user) },
       ],
+    });
+    amplitudeTrackEvent(amplitudeEvents.MORE_CLICK, userProps, {
+      screenName: GROUP_CHANNEL_MEMBERS,
     });
   };
 

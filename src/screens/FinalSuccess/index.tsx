@@ -19,10 +19,15 @@ import {
   PlusWhite,
 } from '../../assets/images';
 import { styles } from './styles';
-import { BOTTOM_TAB, CREATE_GROUP, CREATE_NEW_GAME } from '@constants/screens';
+import { BOTTOM_TAB, CREATE_GROUP, CREATE_NEW_GAME, FINAL_SUCCESS } from '@constants/screens';
 import { navigate, reset } from '@utils/navUtils';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const FinalSuccess = () => {
+  const userProps = useUserTrackingProps();
+
   const handleNewGroup = () => {
     navigate(CREATE_GROUP)
   };
@@ -33,6 +38,9 @@ const FinalSuccess = () => {
 
   const handleExploreApp = () => {
     reset(BOTTOM_TAB);
+    amplitudeTrackEvent(amplitudeEvents.EXPLORE_PICKLEBALL, userProps, {
+      screenName: FINAL_SUCCESS,
+    });
   };
 
   return (

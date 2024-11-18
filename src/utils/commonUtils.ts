@@ -1,4 +1,4 @@
-import { Alert, Linking, Platform, PixelRatio } from 'react-native';
+import { Alert, Linking, Platform, PixelRatio, Dimensions } from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
@@ -20,6 +20,7 @@ import {
 } from '@constants/common';
 import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
+import { DummyUserImage } from '../data/DummyDataList';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -54,7 +55,8 @@ export const calculatePasswordStrength = (password: string) => {
   return strength;
 };
 
-export const calculateRadiusInMeter = (radius: number) =>Math.round(radius * 1609.34); // 1 mile = 1609.34 mtrs
+export const calculateRadiusInMeter = (radius: number) =>
+  Math.round(radius * 1609.34); // 1 mile = 1609.34 mtrs
 
 export const getCurrentPosition = async () => {
   return new Promise((resolve, reject) => {
@@ -244,7 +246,7 @@ export const getAssetsFullUrl = (assetId?: string) => {
 
     return Config.ASSET_BASE_URL + '/' + assetId;
   }
-  return ''; // default image/video url
+  return DummyUserImage;
 };
 
 export const getMonthDays = (date: Moment): Moment[] => {
@@ -318,8 +320,12 @@ export const getShortDay = (day: string) => {
 
 export const sortItems = (list, selectedCourts) => {
   return list.sort((a, b) => {
-    const isASelected = selectedCourts.some(court => court.court_id === a.court_id);
-    const isBSelected = selectedCourts.some(court => court.court_id === b.court_id);
+    const isASelected = selectedCourts.some(
+      court => court.court_id === a.court_id,
+    );
+    const isBSelected = selectedCourts.some(
+      court => court.court_id === b.court_id,
+    );
     return isBSelected - isASelected;
   });
 };
@@ -406,4 +412,16 @@ export function getFormattedTimes(data: {
     start_time: formatTimeInHhMm(data.start_date),
     end_time: formatTimeInHhMm(data.end_date),
   };
+}
+
+// based on iphone 5s's scale
+const scale = windowWidth / 400;
+
+export function normalizeSize(size: number) {
+  const newSize = size * scale;
+  if (Platform.OS === 'ios') {
+    return Math.round(PixelRatio.roundToNearestPixel(newSize));
+  } else {
+    return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2;
+  }
 }

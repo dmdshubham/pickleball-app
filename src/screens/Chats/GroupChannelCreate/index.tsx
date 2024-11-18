@@ -22,11 +22,14 @@ import {
 } from '@constants/common';
 import Text from '@components/Text';
 import { CHAT_USER_DEFAULT_PIC, CheckCircle } from '@assets/images';
-import { GROUP_CHANNEL } from '@constants/screens';
+import { GROUP_CHANNEL, GROUP_CHANNEL_CREATE } from '@constants/screens';
 import { goBack, replace } from '@utils/navUtils';
 import { alertBox } from '@utils/commonUtils';
 import { ChatUserListProps } from '../types';
 import { channelCreateStyles } from './styles';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const GroupChannelCreateFragment =
   createGroupChannelCreateFragment<SendbirdUser>({
@@ -71,6 +74,7 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
   const { t } = useTranslation();
   const [selectedUsersIds, setSelectedUsersIds] = useState<string[]>([]);
   const [selectedUsers, setSelectedUsers] = useState<SendbirdUser[]>([]);
+  const userProps = useUserTrackingProps();
 
   const navigateToBack = useCallback(() => {
     goBack();
@@ -115,6 +119,10 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
         };
         const channel = await sdk.groupChannel.createChannel(params);
         replaceToGroupChannelScreen(channel);
+        amplitudeTrackEvent(amplitudeEvents.PRIVATE_GROUP, userProps, {
+          screenName: GROUP_CHANNEL_CREATE,
+          channel:channel
+        });
       } else {
         const channel = await sdk.groupChannel.createChannel({
           invitedUserIds: selectedUsersIds,
@@ -122,6 +130,10 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
           customType: ChatEnum.group,
         });
         replaceToGroupChannelScreen(channel);
+        amplitudeTrackEvent(amplitudeEvents.CREATE_CHAT_GROUP, userProps, {
+          screenName: GROUP_CHANNEL_CREATE,
+          channel:channel
+        });
       }
     } catch (error) {
       alertBox({

@@ -11,13 +11,16 @@ import ProgressView from '@components/ProgressView';
 import CourtsList from '../../components/CourtsList';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-import { PROFILE_AVAILABILITY } from '@constants/screens';
+import { PROFILE_AVAILABILITY, PROFILE_FAV_COURTS, PROFILE_SET_LOCATION } from '@constants/screens';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
 import { useSetCourtData } from './hooks/useSetCourtdata';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const ProfileFavCourts = ({ route }) => {
   const { radius, courts } = route.params;
@@ -36,6 +39,7 @@ const ProfileFavCourts = ({ route }) => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const navigation = useNavigation();
+  const userProps = useUserTrackingProps();
 
   useEffect(() => {
     getFavCourt();
@@ -48,6 +52,9 @@ const ProfileFavCourts = ({ route }) => {
   const handleNavigation = () => {
     toggleFavourite(favCourtIds);
     navigation.navigate(PROFILE_AVAILABILITY);
+    amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
+      screenName: PROFILE_FAV_COURTS,
+    });
   };
 
   const toggleView = useCallback(() => {
@@ -118,6 +125,9 @@ const ProfileFavCourts = ({ route }) => {
           <OnboardingFooter
             onBackPress={() => {
               navigation.goBack();
+              amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
+                screenName: PROFILE_FAV_COURTS,
+              });
             }}
             onNextPress={handleNavigation}
           />

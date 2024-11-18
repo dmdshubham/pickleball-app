@@ -148,10 +148,10 @@ const SelectCourtsTimeView = ({
       const updatedCourts = allSelected
         ? []
         : listData?.map(court => ({
-            court_id: court.court_id,
-            court_name: court.court_name,
-            location_id: court?.location_id,
-          }));
+          court_id: court.court_id,
+          court_name: court.court_name,
+          location_id: court?.location_id,
+        }));
       setSelectedCourts(updatedCourts);
       onSelectCourts(updatedCourts);
     } else {
@@ -159,11 +159,11 @@ const SelectCourtsTimeView = ({
       const updatedTimes = allSelected
         ? []
         : listData?.map(time => ({
-            id: time?.id,
-            dow: time?.dow,
-            time_from: time?.time_from,
-            time_to: time?.time_to,
-          }));
+          id: time?.id,
+          dow: time?.dow,
+          time_from: time?.time_from,
+          time_to: time?.time_to,
+        }));
       setSelectedTimes(updatedTimes);
       onTimeSelect(updatedTimes);
     }
@@ -210,11 +210,13 @@ const SelectCourtsTimeView = ({
   };
 
   // ------ List View ------ //
+  // eslint-disable-next-line complexity
   const courtsTimeListView = () => {
     const sortedListData =
       type === CourtAndTimeListType.COURTS
         ? sortItems([...listData], selectedCourts)
         : listData;
+
     return (
       <View>
         <View style={styles.courtListFirstItem}>
@@ -228,12 +230,17 @@ const SelectCourtsTimeView = ({
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
             />
-            <TouchableOpacity onPress={viewButtonClick}>
+            <TouchableOpacity
+              onPress={() => {
+                viewButtonClick();            
+              }}
+            >
               <Text
                 content={Labels.homeFeed.View}
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontSmall4}
                 style={styles.viewText}
+                color={Color.arcticLime}
               />
             </TouchableOpacity>
           </View>
@@ -241,27 +248,37 @@ const SelectCourtsTimeView = ({
             {/* Check if all courts or times are selected, and show the icon accordingly */}
             {(() => {
               switch (type) {
-                case CourtAndTimeListType.COURTS:
-                  return selectedCourts?.length === listData?.length ? (
-                    <RadioSelected />
-                  ) : (
-                    <RadioUnseleted />
-                  );
-                case CourtAndTimeListType.TIMES:
-                  return selectedTimes?.length === listData?.length ? (
-                    <RadioSelected />
-                  ) : (
-                    <RadioUnseleted />
-                  );
-                default:
-                  return <RadioUnseleted />;
+              case CourtAndTimeListType.COURTS:
+                return listData?.length > 0 && selectedCourts?.length === listData?.length ? (
+                  <RadioSelected />
+                ) : (
+                  <RadioUnseleted />
+                );
+              case CourtAndTimeListType.TIMES:
+                return listData?.length > 0 && selectedTimes?.length === listData?.length ? (
+                  <RadioSelected />
+                ) : (
+                  <RadioUnseleted />
+                );
+              default:
+                return <RadioUnseleted />;
               }
             })()}
           </TouchableOpacity>
         </View>
+        {/* Conditional rendering for no data */}
         {type === CourtAndTimeListType.COURTS && listData.length === 0 ? (
           <View style={styles.noCourts}>
             <NoCourtData addCourtPress={addCourtPress} />
+          </View>
+        ) : type === CourtAndTimeListType.TIMES && listData.length === 0 ? (
+          <View style={styles.noTimes}>
+            <Text
+              content='Labels.setStatus.Add_Availibilities_Note'
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              style={styles.noteText}
+            />
           </View>
         ) : (
           <FlatList
@@ -295,8 +312,8 @@ const SelectCourtsTimeView = ({
       type === CourtAndTimeListType.COURTS
         ? selectedCourts?.some(court => court.court_id === item.court_id)
         : selectedTimes?.some(
-            time => time.id === item.id && time.dow === item.dow,
-          );
+          time => time.id === item.id && time.dow === item.dow,
+        );
     return (
       <View key={index} style={styles.courtListViewItem}>
         <Text
