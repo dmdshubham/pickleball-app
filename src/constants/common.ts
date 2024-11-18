@@ -121,6 +121,7 @@ export enum Spacing {
   xSmall1 = 1,
   small1 = 2,
   small2 = 4,
+  small5 = 5,
   small3 = 6,
   small4 = 8,
   medium1 = 10,
