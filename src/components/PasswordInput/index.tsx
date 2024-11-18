@@ -1,44 +1,52 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import Input from '@components/TextInput';
 import { IconsLibrary } from '@components/Icon/iconsLibrary';
-import { TextInputProps, ViewStyle } from 'react-native';
+import { TextInput, TextInputProps, ViewStyle } from 'react-native';
 
 interface PasswordInputProps {
   onChangeText: (value: string) => void;
-  handleOnPress: (eye: boolean) => void;
+  handleOnPress: () => void; // Simplified to a void function
   toggleEye: boolean;
   value: string;
   label: string;
   placeholder: string;
   error?: string;
   inputStyle?: TextInputProps['style'];
-  containerStyle?:ViewStyle
+  containerStyle?: ViewStyle;
 }
 
-const PasswordInput = ({
-  onChangeText,
-  handleOnPress,
-  toggleEye,
-  value,
-  label,
-  placeholder,
-  error,
-  inputStyle,
-  containerStyle
-}: PasswordInputProps) => {
-  return (
-    <Input
-      value={value}
-      onChangeText={value => onChangeText(value)}
-      placeholder={placeholder}
-      handleOnPress={() => handleOnPress(!toggleEye)}
-      iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
-      secureTextEntry={toggleEye}
-      label={label}
-      error={error}
-      inputStyle={inputStyle}
-      containerStyle={containerStyle}
-    />
-  );
-};
+// Ensure the ref is forwarded and typed properly
+const PasswordInput = forwardRef<TextInput, PasswordInputProps>(
+  (
+    {
+      onChangeText,
+      handleOnPress,
+      toggleEye,
+      value,
+      label,
+      placeholder,
+      error,
+      inputStyle,
+      containerStyle,
+    },
+    ref,
+  ) => {
+    return (
+      <Input
+        ref={ref} // Forward the ref to the underlying TextInput
+        value={value}
+        onChangeText={onChangeText}
+        placeholder={placeholder}
+        handleOnPress={handleOnPress} // Directly use the function
+        iconName={toggleEye ? IconsLibrary.eyeOn : IconsLibrary.eyeOff}
+        secureTextEntry={toggleEye}
+        label={label}
+        error={error}
+        inputStyle={inputStyle}
+        containerStyle={containerStyle}
+      />
+    );
+  },
+);
+
 export default PasswordInput;
