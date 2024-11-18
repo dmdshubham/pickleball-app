@@ -16,6 +16,7 @@ import { useChangePassword } from '@redux/hooks/useChangePassword';
 import { useDispatch, useSelector } from 'react-redux';
 import { alertBox } from '@utils/commonUtils';
 import { resetData } from '@redux/reducers/changePasswordSlice';
+import { isPasswordValid } from '@utils/authUtils';
 
 const ChangePassword = () => {
   const [password, setPassword] = useState('');
@@ -68,6 +69,8 @@ const ChangePassword = () => {
       setPasswordError('InputFieldError.EMPTY_CURRENT_PASSWORD');
     } else if (newPassword === '') {
       setConfirmPasswordError('InputFieldError.EMPTY_NEW_PASSWORD');
+    } else if (!isPasswordValid(newPassword)) {
+      setNewPasswordError('InputFieldError.VALID_PASSWORD');
     } else if (newPassword !== confirmPassword) {
       setConfirmPasswordError('InputFieldError.PASSWORD_NOT_MATCH');
     } else if (newPassword.length < 8) {
