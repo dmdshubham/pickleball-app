@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
   View,
@@ -41,6 +41,7 @@ import { fetchGameDictionaryInfo } from '@redux/reducers/createGroupSlice';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useFocusEffect } from '@react-navigation/native';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
@@ -51,7 +52,7 @@ const wheelProps = {
 };
 
 const CreateNewGame = ({ route }) => {
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useDispatch<AppDispatch>();
   const { isEdit } = route?.params;
   const [selectedDay, setSelectedDay] = useState('');
   const [selectedMonth, setSelectedMonth] = useState('');
@@ -70,7 +71,8 @@ const CreateNewGame = ({ route }) => {
     min: '',
     max: '',
   });
-  const [data, setData] = useState(CreateGameTypeData);
+  const gameTypeData = CreateGameTypeData ? CreateGameTypeData : [];
+  const [data, setData] = useState(gameTypeData);
   const [createGameData, setCreateGameData] = useState(gameFormatInfo);
   const [createPlayerData, setGamePlayerData] = useState(gamePlayerInfo);
   const [gameType, setGameType] = useState<string>('');
@@ -85,6 +87,13 @@ const CreateNewGame = ({ route }) => {
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
   const userProps = useUserTrackingProps();
+
+  useFocusEffect(
+    useCallback(() => {
+      const resetData = JSON.parse(JSON.stringify(gameTypeData));
+      setData(resetData);
+    }, []),
+  );
 
   useEffect(() => {
     dispatch(fetchGameDictionaryInfo());
