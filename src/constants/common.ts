@@ -120,6 +120,7 @@ export enum Spacing {
   xSmall1 = 1,
   small1 = 2,
   small2 = 4,
+  small5 = 5,
   small3 = 6,
   small4 = 8,
   medium1 = 10,
@@ -263,7 +264,6 @@ export enum DateFormat {
   MM = 'MM',
   HH_MM_A = 'hh:mm A',
   ddd_d_MMMM = 'ddd, D MMMM',
-
 }
 
 export enum Alignment {
@@ -605,7 +605,7 @@ export enum ChatEnum {
   PrivateChat = 'Private Chat',
   group = 'group',
   joined = 'joined',
-  leave_group = 'Leave group'
+  leave_group = 'Leave group',
 }
 
 export enum LoaderSize {
