@@ -5,7 +5,7 @@ import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import ImageBackground from '@components/ImageBackground';
-import { INVITE_SUCCESS, PlusBlack, PlusWhite } from '@assets/images';
+import { ArrowRight, INVITE_SUCCESS, PlusBlack, PlusWhite } from '@assets/images';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import SendButton from '@assets/images/sendButton';
@@ -28,7 +28,7 @@ const formatDate = (startDate: string) => {
 };
 
 const formatSkillLevel = (level: number): string => {
-  return level % 1 === 0 ? `${level}.0` : level.toString();
+  return level % 1 === 0 ? `${level}.0` : level?.toString();
 };
 
 const NewGameSuccess = () => {
@@ -118,6 +118,18 @@ const NewGameSuccess = () => {
           />
           <TextWrapper style={styles.spacingBtns} />
         </View>
+        <Button
+          onPress={() => {
+            navigate(screens.HOME_FEED, {
+              screen: 'Nearby',
+            });
+          }}
+          rightImageComponent={<ArrowRight />}
+          width={Percentages.hundred}
+          title={'Buttons.FIND_NEARBY_GAMES'}
+          role={ButtonRole.transparentContainerYellowWithRightIcon}
+          color={Color.white}
+        />
       </View>
     </ImageBackground>
   );

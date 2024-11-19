@@ -56,7 +56,8 @@
     "CONFIRM": "Confirm",
     "UNDO": "Undo",
     "ACCEPT": "Accept",
-    "REJECT": "Reject"
+    "REJECT": "Reject",
+    "FIND_NEARBY_GAMES": "Find nearby games"
   },
 
   "Placeholders": {
