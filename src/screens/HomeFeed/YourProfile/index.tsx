@@ -8,6 +8,7 @@ import {
   Color,
   FontSizes,
   GenderPrefix,
+  Spacing,
   Steps,
 } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
@@ -156,7 +157,7 @@ const YourProfile = () => {
   return (
     <CommonSafeAreaView>
       <ActivityIndicatorComponent visible={loading}/>
-      <KeyboardAvoidView>
+      <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
         <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
         <ScrollView showsHorizontalScrollIndicator={false}>
           <View style={styles.container}>

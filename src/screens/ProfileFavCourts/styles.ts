@@ -1,4 +1,5 @@
 import {
+  Alignment,
   BorderWidth,
   Color,
   Dimension,
@@ -35,8 +36,14 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: 'space-between',
   },
+  openUntilContainer:{
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
   opensText: {
     marginTop: Spacing.medium2,
+    paddingBottom: Dimension.xxxSmall2,
+    paddingRight :Dimension.xxxSmall2,
   },
   courtNameText: {
     width: Percentages.percent80,
