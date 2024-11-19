@@ -86,3 +86,4 @@ export const INVITE_FRIEND_SUCCESS = 'InviteFriendsSuccess';
 export const FIND_CONTACTS = 'FindContacts';
 export const CONTACT_FRIENDS = 'ContactFriends';
 export const SEARCH_FOLLOWERS = 'SearchFollowers';
+export const USER_PROFILE = 'UserProfile';

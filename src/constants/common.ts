@@ -96,6 +96,7 @@ export enum BorderWidth {
   extraSmall = 0,
   extraSmall1 = 1.5,
   small1 = 1,
+  extraSmall3 = 3,
   small2 = 4,
   small3 = 6,
   small4 = 8,
@@ -120,6 +121,7 @@ export enum Spacing {
   xSmall1 = 1,
   small1 = 2,
   small2 = 4,
+  small5 = 5,
   small3 = 6,
   small4 = 8,
   medium1 = 10,
@@ -193,6 +195,7 @@ export enum Dimension {
   dimension110 = 110,
   dimension125 = 125,
   dimension129 = 129,
+  dimension200 = 200,
   dimension295 = 295,
   dimension350 = 350,
   dimension680 = 350,
@@ -262,7 +265,6 @@ export enum DateFormat {
   MM = 'MM',
   HH_MM_A = 'hh:mm A',
   ddd_d_MMMM = 'ddd, D MMMM',
-
 }
 
 export enum Alignment {
@@ -604,7 +606,7 @@ export enum ChatEnum {
   PrivateChat = 'Private Chat',
   group = 'group',
   joined = 'joined',
-  leave_group = 'Leave group'
+  leave_group = 'Leave group',
 }
 
 export enum LoaderSize {
@@ -615,3 +617,10 @@ export enum LoaderSize {
 export const PaddleSize = 148;
 
 export const BlankPaddle = { isLocked: true };
+
+export enum ProfileEnum {
+  share = 'share',
+  unfollow = 'unfollow',
+  block = 'block',
+  report = 'report',
+}

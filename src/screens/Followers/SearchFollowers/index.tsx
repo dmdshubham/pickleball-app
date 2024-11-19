@@ -9,8 +9,9 @@ import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import SuggestedCard from '../components/SuggestedCard';
 import ContactListItem from '../components/ContactListItem';
 import { otherContacts, suggestedContacts } from '../../../data/DummyDataList';
-import { popToTop } from '@utils/navUtils';
+import { navigate, popToTop } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
+import { USER_PROFILE } from '@constants/screens';
 
 const SearchFollowers = ({}) => {
   const { t } = useTranslation();
@@ -36,18 +37,20 @@ const SearchFollowers = ({}) => {
     }
   };
 
-  const renderSuggestedItem = ({ item }) => (
+  const renderSuggestedItem = ({ item }: any) => (
     <SuggestedCard
       item={item}
       onFollow={() => handleFollow(item.id, 'suggested')}
+      onPressUser={() => navigate(USER_PROFILE)}
       onClose={() => {}}
     />
   );
 
-  const renderContactItem = ({ item }) => (
+  const renderContactItem = ({ item }: any) => (
     <ContactListItem
       contact={item}
       onFollow={() => handleFollow(item.id, 'others')}
+      onPressUser={() => navigate(USER_PROFILE)}
     />
   );
 

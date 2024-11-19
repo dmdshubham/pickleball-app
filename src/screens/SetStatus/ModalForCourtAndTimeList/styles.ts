@@ -28,6 +28,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.6,
     shadowRadius: BorderRadius.small2,
     elevation: Thickness.large1,
+    minHeight: Dimension.dimension200,
   },
   flatlistStyle: {
     gap: Spacing.medium4,
@@ -38,5 +39,15 @@ export const styles = StyleSheet.create({
   },
   textView: {
     padding: Spacing.large3
-  }
+  },
+  noCourts:{ 
+    marginTop: Spacing.large1 
+  },
+  noTimes: {
+    justifyContent: Alignment.center,
+    marginTop: Spacing.large2
+  },
+  noteText: {
+    color: Color.dimGray,
+  },
 });

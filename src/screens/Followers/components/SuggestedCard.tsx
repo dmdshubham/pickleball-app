@@ -7,7 +7,12 @@ import SmallCloseGray from '@assets/images/SmallCrossIcon';
 import { SuggestedCardProps } from './types';
 import { useTranslation } from 'react-i18next';
 
-const SuggestedCard = ({ item, onFollow, onClose }: SuggestedCardProps) => {
+const SuggestedCard = ({
+  item,
+  onFollow,
+  onClose,
+  onPressUser,
+}: SuggestedCardProps) => {
   const { t } = useTranslation();
   const getInitials = (fullName: string) => {
     const names = fullName.split(' ');
@@ -15,7 +20,9 @@ const SuggestedCard = ({ item, onFollow, onClose }: SuggestedCardProps) => {
   };
 
   return (
-    <View style={styles.cardContainer}>
+    <TouchableOpacity
+      onPress={() => onPressUser()}
+      style={styles.cardContainer}>
       <TouchableOpacity style={styles.closeButton} onPress={onClose}>
         <SmallCloseGray />
       </TouchableOpacity>
@@ -46,7 +53,7 @@ const SuggestedCard = ({ item, onFollow, onClose }: SuggestedCardProps) => {
           ]}
         />
       </TouchableOpacity>
-    </View>
+    </TouchableOpacity>
   );
 };
 

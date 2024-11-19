@@ -27,9 +27,9 @@ const ModalView = ({
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <PanGestureHandler onGestureEvent={handleGesture}>
           <View style={globalStyles.flex1}>
-            <TouchableWithoutFeedback onPress={onRequestClose}>
+            {/* <TouchableWithoutFeedback onPress={onRequestClose}>  // Commenting due to scroll issue   */}
               <View style={globalStyles.flex1}>{children}</View>
-            </TouchableWithoutFeedback>
+            {/* </TouchableWithoutFeedback> */}
           </View>
         </PanGestureHandler>
       </TouchableWithoutFeedback>

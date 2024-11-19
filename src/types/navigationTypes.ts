@@ -6,6 +6,7 @@ export type RootStackParamList = {
   InviteFriendSuccess: {
     inviteContactList: FriendListTypes[];
   };
+  PersonalInfo: { navigateToStep: number };
 };
 
 export interface NavigationProps {

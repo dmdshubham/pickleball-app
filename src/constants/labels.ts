@@ -332,7 +332,7 @@ export const Labels = {
     Alert_Select_Valid_Time_Title: 'Invalid Time Slot ',
     Alert_Select_Another_Time_Title: 'Time Slot Already Booked',
     Alert_Select_Valid_Time:
-      'The time slot is not a valid time range. Please select a different time."',
+      'The time slot is not a valid time range. Please select a different time.',
     Alert_Select_Another_Time:
       'The time slot is already booked. Please choose a different time.',
   },
@@ -586,6 +586,26 @@ export const Labels = {
     othersToFollow: 'Others people to follow',
     contactAddressBook: 'Contact from your address book',
     following: 'Following',
+    profile: 'Profile',
+    share: 'Share',
+    unfollow: 'Unfollow',
+    block: 'Block',
+    report: 'Report',
+    confirmAction: 'Are you sure you want to {action} this user?',
+    inappropriateBehaviour: 'Inappropriate Behaviour',
+    harassment: 'Harassment or Bullying',
+    spam: 'Spam or Fake Profile',
+    otherReport: 'Other',
+    reportMainText:
+      'Help us keep our community safe and positive. Please select the reason for reporting this user:',
+    reportSemiText:
+      'Your report will be reviewed by our team. Thank you for helping us improve the PickleballGo experience.',
+    reportHeaderText: 'Report this user',
+    followers: 'Followers',
+    matches: 'Matches',
+    message: 'Message',
+    activities: 'Activities',
+    paddles: 'Paddles',
   },
 };
 

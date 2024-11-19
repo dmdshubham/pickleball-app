@@ -78,7 +78,6 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center
   },
   viewText: {
-    color: Color.arcticLime, 
     marginLeft: Spacing.small4, 
     lineHeight: Spacing.xLarge2,
   },
@@ -87,5 +86,19 @@ export const styles = StyleSheet.create({
   },
   noCourts:{ 
     marginTop: Spacing.large1 
-  }
+  },
+  noTimes: {
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    paddingVertical: Spacing.large1,
+  },
+  noteText: {
+    color: Color.dimGray,
+    textAlign: Alignment.center,
+  },
+  viewTextDisabled: {
+    color: Color.dimGray, 
+    marginLeft: Spacing.small4, 
+    lineHeight: Spacing.xLarge2,
+  },
 });
