@@ -263,7 +263,6 @@ export enum DateFormat {
   MM = 'MM',
   HH_MM_A = 'hh:mm A',
   ddd_d_MMMM = 'ddd, D MMMM',
-
 }
 
 export enum Alignment {
@@ -542,7 +541,7 @@ export const distanse = [
 ];
 export const PlayerType = ['Women only', 'Men only', 'Men and women'];
 export const PlayPreference = ['Single', 'Both'];
-export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];
+export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced']; // It will be removed if it is not used in the future.
 export const PhoneNo = '772 253 0099';
 
 export const InviteOtherOption = {
@@ -605,7 +604,7 @@ export enum ChatEnum {
   PrivateChat = 'Private Chat',
   group = 'group',
   joined = 'joined',
-  leave_group = 'Leave group'
+  leave_group = 'Leave group',
 }
 
 export enum LoaderSize {

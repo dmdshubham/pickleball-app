@@ -64,9 +64,9 @@ export const styles = StyleSheet.create({
   marginBottom24: { marginBottom: Spacing.large3 },
   mapContainer: {
     height: windowHeight / 3,
-    marginTop: Spacing.large3
+    marginTop: Spacing.large3,
   },
-  paddingBottom150: { paddingBottom: 150 },
+  paddingBottom150: { paddingBottom: Spacing.large3 },
   suggestionsContainer: {
     left: Dimension.xxxxSmall1,
     right: Dimension.xxxxSmall1,
