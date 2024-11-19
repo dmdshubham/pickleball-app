@@ -89,7 +89,9 @@ const GameInfo = ({ route }) => {
   };
 
   const inviteFriends = () => {
-    navigate(screens.GAME_INVITE);
+    navigate(screens.GAME_INVITE, {
+      gameInviteCode : "",  // TODO: get game API integration pending 
+    });
     amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
       screenName: screens.GAME_INFO,
     });
