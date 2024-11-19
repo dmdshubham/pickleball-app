@@ -40,6 +40,10 @@
 	<string>$(PRODUCT_NAME) would like to access your device motion</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to access your location</string>
+  <key>com.apple.developer.associated-domains</key>
+  <array>
+      <string>applinks:pickleball.go.link</string>
+  </array>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

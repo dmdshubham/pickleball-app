@@ -16,6 +16,8 @@ import { sentrySetUser } from '@analytics/sentryAnalytics';
 import { useInviteGameLink } from '@redux/hooks/useInviteGameLInk';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps  from '@hooks/useUserTrackingProps';
+import { Adjust } from 'react-native-adjust';
+import { Linking } from 'react-native';
 
 const RootStack = createStackNavigator();
 
@@ -59,6 +61,23 @@ const RootNavigator = () => {
         return <RootStack.Screen name={AUTH} component={AuthNavigator} />;
     }
   };
+
+  useEffect(() => {
+    const handleOpenURL = async (event) => {
+      const { url } = event;
+      console.log("handleOpenURL::", url);
+      try {
+        Adjust.processAndResolveDeeplink(url, (resolvedLink) => {
+          console.log('Resolved Adjust Link:', resolvedLink);
+        });
+      } catch (error) {
+        console.error('Error processing Adjust deep link:', error);
+      }
+    };
+  
+    Linking.addEventListener('url', handleOpenURL);
+    return () => Linking.removeAllListeners('url');
+  }, []);
 
   return (
     <NavigationContainer 
