@@ -3,6 +3,7 @@
 import { getData, patchData, postData } from '@apis/Config/commonRequests';
 import { ChangePasswordParams, LoginEndpointParams } from '../Types';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
+import { UpdateUserDetailsApiPropType } from '@screens/PersonalInfo/types';
 
 export const loginAPI = async (credentials: LoginEndpointParams) => {
   const response = await postData(API_ENDPOINTS.LOGIN, credentials);
@@ -29,7 +30,7 @@ export const getUserDetailsAPI = async () => {
   return response;
 };
 
-export const updateUserDetailsAPI = async params => {
+export const updateUserDetailsAPI = async (params: UpdateUserDetailsApiPropType) => {
   const response = await patchData(API_ENDPOINTS.USERS, params);
   return response;
 };

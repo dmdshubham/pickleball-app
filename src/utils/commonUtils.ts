@@ -172,10 +172,8 @@ export const calculateDistance = (
 export const checkValidField = ({
   nameVal,
   surNameVal,
-  nicknameVal,
   setNameError,
   setSurnameError,
-  setNicknameError,
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
@@ -184,9 +182,6 @@ export const checkValidField = ({
       break;
     case surNameVal === '':
       setSurnameError('InputFieldError.EMPTY_SURNAME');
-      break;
-    case nicknameVal === '':
-      setNicknameError('InputFieldError.EMPTY_HANDLE');
       break;
     default:
       updateUserDetails();

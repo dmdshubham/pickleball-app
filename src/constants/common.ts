@@ -624,3 +624,15 @@ export enum ProfileEnum {
   block = 'block',
   report = 'report',
 }
+
+export const GenderPrefix = {
+  Male: 'M',
+  Female: 'F',
+  Other: 'O',
+};
+
+export const GenderFromPrefix = {
+  M: 'Male',
+  F: 'Female',
+  O: 'Other',
+};
