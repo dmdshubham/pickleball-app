@@ -61,7 +61,7 @@ const MyAccount = () => {
 
   const handleItemClick = async (label: string) => {
     amplitudeTrackEvent(`${t(label)} clicked`, userProps, {
-      screenName: screens.MY_ACCOUNT
+      screenName: screens.MY_ACCOUNT,
     });
     switch (label) {
       case 'Labels.myAccount.yourProfile':

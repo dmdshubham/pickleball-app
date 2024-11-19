@@ -3,7 +3,13 @@ import { Buttons, Labels } from '@constants/labels';
 import { styles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect, useState } from 'react';
-import { ButtonRole, Color, FontSizes, Steps } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  FontSizes,
+  Spacing,
+  Steps,
+} from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { checkValidField, normalizeSize } from '@utils/commonUtils';
@@ -146,7 +152,7 @@ const YourProfile = () => {
   };
   return (
     <CommonSafeAreaView>
-      <KeyboardAvoidView>
+      <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
         <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
         <ScrollView showsHorizontalScrollIndicator={false}>
           <View style={styles.container}>

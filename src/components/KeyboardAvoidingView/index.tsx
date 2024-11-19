@@ -4,13 +4,17 @@ import { KeyboardAvoidingView } from 'react-native';
 
 interface KeyboardAvoidProps {
   children?: React.ReactNode;
+  keyboardVerticalOffset100?: Number;
 }
 
-const KeyboardAvoidView = ({ children }: KeyboardAvoidProps) => {
+const KeyboardAvoidView = ({
+  children,
+  keyboardVerticalOffset100,
+}: KeyboardAvoidProps) => {
   return (
     <KeyboardAvoidingView
       behavior={isiOS ? 'padding' : 'position'}
-      keyboardVerticalOffset={isiOS ? 0 : 20}>
+      keyboardVerticalOffset={isiOS ? 0 : (keyboardVerticalOffset100 ?? 20)}>
       {children}
     </KeyboardAvoidingView>
   );
