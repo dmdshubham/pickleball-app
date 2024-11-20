@@ -15,6 +15,7 @@ import {
   Color,
   FontSizes,
   Fonts,
+  Steps,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
@@ -38,6 +39,7 @@ import JoinGameSuccessPopup from './JoinGameSuccessPopup';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import GameInvite from '@screens/GameInvite';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -50,13 +52,13 @@ const GameInfo = ({ route }) => {
   const [canMsgToAdmin, setCanMsgToAdmin] = useState(false);
   const isGuestLogin = isGuestUser();
   const { gameDetails, gameId } = route?.params;
+  const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
 
   const [showSignupModal, setShowSignupModal] = useState(false);
   const { joinGameWithCode } = useJoinGame();
   const { t } = useTranslation();
   const { gamePermission } = useGameSettings();
   const userProps = useUserTrackingProps();
-
   const plusButtonClick = () => {
     if (isGuestLogin) {
       setShowSignupModal(true);
@@ -89,9 +91,7 @@ const GameInfo = ({ route }) => {
   };
 
   const inviteFriends = () => {
-    navigate(screens.GAME_INVITE, {
-      gameInviteCode : "",  // TODO: get game API integration pending 
-    });
+    setCurrentStep(Steps.Step2);
     amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
       screenName: screens.GAME_INFO,
     });
@@ -192,105 +192,130 @@ const GameInfo = ({ route }) => {
   };
 
   const continueJoinGame = () => {
-    setShowJoinSuccess(false)
+    setShowJoinSuccess(false);
   };
 
   const undoJoinGame = () => {
     // TODO: undo join game API required
     setIsJoined(false);
-    setShowJoinSuccess(false)
+    setShowJoinSuccess(false);
+  };
+
+  const _handleInviteBackPress = () => {
+    setCurrentStep(Steps.Step1);
+  };
+
+  const gameInfoUI = () => {
+    return (
+      <>
+        <GameCardHeader item={gameDetails} isGameInfoHeader={true} />
+        <View style={styles.gameDetailView}>
+          {isUserOrganiser() && organiserSettingsView()}
+          <GameCardDetails
+            item={gameDetails}
+            canEdit={isUserOrganiser()}
+            editGame={onEditGame}
+            isPrivateCourt={true}
+          />
+          <View style={styles.addPlayerView}>
+            <Text
+              content={'Labels.gameScreen.Player'}
+              fontSize={FontSizes.fontMedium5}
+              fontFamily={Fonts.workSansMedium}
+            />
+            <TouchableOpacity
+              style={styles.plusIconView}
+              onPress={plusButtonClick}>
+              <PlusBlack />
+            </TouchableOpacity>
+          </View>
+          <ScrollView>
+            <View style={styles.flexRow}>
+              <WhiteCheck />
+              <Text
+                content={`${t('Labels.gameScreen.Going')} (${goingMemberList.length})`}
+                style={styles.playerCount}
+              />
+            </View>
+            <FlatList
+              data={goingMemberList}
+              extraData={goingMemberList}
+              scrollEnabled={false}
+              renderItem={renderProfiles}
+              contentContainerStyle={styles.playerList}
+            />
+            <View style={styles.flexRow}>
+              <WhiteClock />
+              <Text
+                content={`${t('Labels.gameScreen.Invited')} (${invitedMemberList.length})`}
+                style={styles.playerCount}
+              />
+            </View>
+            <FlatList
+              data={invitedMemberList}
+              extraData={invitedMemberList}
+              scrollEnabled={false}
+              renderItem={renderProfiles}
+              contentContainerStyle={styles.playerList}
+            />
+            <View style={styles.bottonView} />
+          </ScrollView>
+        </View>
+        <View style={styles.buttonContainer}>
+          <Button
+            width={Percentages.percent45}
+            title={'Buttons.BACK'}
+            role={ButtonRole.transparentContainerYellow}
+            color={Color.white}
+            onPress={onBackPress}
+          />
+          <Button
+            width={Percentages.percent45}
+            color={Color.chineseBlack}
+            title={getButtonTitle()}
+            role={ButtonRole.primary}
+            onPress={onButtonPress}
+          />
+        </View>
+        {showGamePermissions && (
+          <GamePermissionPopup
+            canInviteOther={canInviteOther}
+            canMsgToAdmin={canMsgToAdmin}
+            setCanInviteOther={setCanInviteOther}
+            setCanMsgToAdmin={setCanMsgToAdmin}
+            handleClose={closePopup}
+          />
+        )}
+        {showSignupModal ? (
+          <SignUpModal handleClose={() => setShowSignupModal(false)} />
+        ) : null}
+        {showJoinSuccess ? (
+          <JoinGameSuccessPopup
+            onContinue={continueJoinGame}
+            undoJoin={undoJoinGame}
+          />
+        ) : null}
+      </>
+    );
+  };
+
+  const renderStepContent = () => {
+    switch (currentStep) {
+      case Steps.Step1:
+        return gameInfoUI();
+      case Steps.Step2:
+        return (
+          <GameInvite
+            onCreateGroup={() => setCurrentStep(Steps.Step1)}
+            onPressCancle={_handleInviteBackPress}
+            joiningCode={gameDetails.joining_code}
+          />
+        );
+    }
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <GameCardHeader item={gameDetails} isGameInfoHeader={true} />
-      <View style={styles.gameDetailView}>
-        {isUserOrganiser() && organiserSettingsView()}
-        <GameCardDetails
-          item={gameDetails}
-          canEdit={isUserOrganiser()}
-          editGame={onEditGame}
-          isPrivateCourt={true}
-        />
-        <View style={styles.addPlayerView}>
-          <Text
-            content={'Labels.gameScreen.Player'}
-            fontSize={FontSizes.fontMedium5}
-            fontFamily={Fonts.workSansMedium}
-          />
-          <TouchableOpacity
-            style={styles.plusIconView}
-            onPress={plusButtonClick}>
-            <PlusBlack />
-          </TouchableOpacity>
-        </View>
-        <ScrollView>
-          <View style={styles.flexRow}>
-            <WhiteCheck />
-            <Text
-              content={`${t('Labels.gameScreen.Going')} (${goingMemberList.length})`}
-              style={styles.playerCount}
-            />
-          </View>
-          <FlatList
-            data={goingMemberList}
-            extraData={goingMemberList}
-            scrollEnabled={false}
-            renderItem={renderProfiles}
-            contentContainerStyle={styles.playerList}
-          />
-          <View style={styles.flexRow}>
-            <WhiteClock />
-            <Text
-              content={`${t('Labels.gameScreen.Invited')} (${invitedMemberList.length})`}
-              style={styles.playerCount}
-            />
-          </View>
-          <FlatList
-            data={invitedMemberList}
-            extraData={invitedMemberList}
-            scrollEnabled={false}
-            renderItem={renderProfiles}
-            contentContainerStyle={styles.playerList}
-          />
-          <View style={styles.bottonView} />
-        </ScrollView>
-      </View>
-      <View style={styles.buttonContainer}>
-        <Button
-          width={Percentages.percent45}
-          title={'Buttons.BACK'}
-          role={ButtonRole.transparentContainerYellow}
-          color={Color.white}
-          onPress={onBackPress}
-        />
-        <Button
-          width={Percentages.percent45}
-          color={Color.chineseBlack}
-          title={getButtonTitle()}
-          role={ButtonRole.primary}
-          onPress={onButtonPress}
-        />
-      </View>
-      {showGamePermissions && (
-        <GamePermissionPopup
-          canInviteOther={canInviteOther}
-          canMsgToAdmin={canMsgToAdmin}
-          setCanInviteOther={setCanInviteOther}
-          setCanMsgToAdmin={setCanMsgToAdmin}
-          handleClose={closePopup}
-        />
-      )}
-      {showSignupModal ? (
-        <SignUpModal handleClose={() => setShowSignupModal(false)} />
-      ) : null}
-      {showJoinSuccess ? (
-        <JoinGameSuccessPopup
-          onContinue={continueJoinGame}
-          undoJoin={undoJoinGame}
-        />
-      ) : null}
-    </SafeAreaView>
+    <SafeAreaView style={styles.container}>{renderStepContent()}</SafeAreaView>
   );
 };
 

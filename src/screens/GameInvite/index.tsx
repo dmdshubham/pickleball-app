@@ -33,7 +33,6 @@ const GameInvite = ({
   const [tabName, setTab] = useState('Labels.gameInvite.Friends');
   const [selectedGroups, setSelectedGroups] = useState([]);
   const userProps = useUserTrackingProps();
-  const {gameInviteCode = ''} = route.params;
 
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
@@ -58,7 +57,7 @@ const GameInvite = ({
     if(isGroupCreate){
       return `${GroupInviteLink}${joiningCode}`
     }
-    return `${GameInviteLink}${gameInviteCode}`
+    return `${GameInviteLink}${joiningCode}`
   }
 
   const renderTabContent = () => {
@@ -73,11 +72,7 @@ const GameInvite = ({
   };
 
   const onCancelPress = () => {
-    if (!isGroupCreate) {
-      goBack();
-    } else {
-      onPressCancle && onPressCancle();
-    }
+    onPressCancle && onPressCancle();
     amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
       screenName: screens.GAME_INVITE,
     });
