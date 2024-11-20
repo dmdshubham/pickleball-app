@@ -5,11 +5,9 @@ export interface YourProfileProps {
 export interface ValidationProps {
   nameVal: string;
   surNameVal: string;
-  nicknameVal: string;
   studentEmailVal: string;
   setNameError: (val: string) => void;
   setSurnameError: (val: string) => void;
-  setNicknameError: (val: string) => void;
   setStudentEmailError: (val: string) => void;
   updateUserDetails: () => void;
 }
@@ -36,6 +34,8 @@ export interface PersonalDetailsParams {
   bio: string;
   studentEmailError: string;
   nicknameVal: string;
+  gender:string
+  setGender?:(val:String)=> void
 }
 export interface PersonalDetailsProps {
   handleSearch: (val: string) => void;
