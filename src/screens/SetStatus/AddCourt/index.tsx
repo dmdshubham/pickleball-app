@@ -161,8 +161,8 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
                   )}
                   onEndReached={loadMoreCourts}
                   onEndReachedThreshold={0.8}
-                  ListFooterComponent={renderFooter} // Add the footer loader here
-                  onScrollBeginDrag={() => setHasScrolled(true)} // Track scrolling
+                  ListFooterComponent={renderFooter}
+                  onScrollBeginDrag={() => setHasScrolled(true)}
                 />
               )}
             </View>
