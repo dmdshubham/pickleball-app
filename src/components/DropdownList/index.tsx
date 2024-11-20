@@ -62,10 +62,7 @@ const DropdownList = ({
       {fromEditProfile && isOpen ? (
         <FlatList
           data={dataList}
-          style={[
-            styles.dropdownList,
-            fromEditProfile ? styles.editView : null,
-          ]}
+          style={[fromEditProfile ? styles.editView : null]}
           keyExtractor={(_, index) => index?.toString()}
           renderItem={({ item }) => RenderItemList({ item, handleSelect })}
           scrollEnabled={scrollEnabled}
