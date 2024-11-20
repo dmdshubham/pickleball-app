@@ -35,7 +35,6 @@ const NewGameSuccess = () => {
   const route = useRoute();
   const { response } = route.params;
 
-
   const gameType = response?.is_private ? 'Private' : 'Public';
   const playersCount = response?.max_players;
   const formattedDate = formatDate(response?.start_date);
@@ -51,7 +50,6 @@ const NewGameSuccess = () => {
   const handleNewGroup = () => {
     navigate(screens.CREATE_GROUP)
   };
-
 
   const handleViewGame = () => {
     navigate(GAME_INFO, { gameDetails: SinglesNewsDummyList[0] });
@@ -121,7 +119,7 @@ const NewGameSuccess = () => {
         <Button
           onPress={() => {
             navigate(screens.HOME_FEED, {
-              screen: 'Nearby',
+              screen: t('Labels.homeFeed.Nearby'),
             });
           }}
           rightImageComponent={<ArrowRight />}
