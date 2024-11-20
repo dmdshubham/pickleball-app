@@ -49,14 +49,14 @@ const Login = () => {
   const openPickleball = () => {
     openPickleballWebsite();
     amplitudeTrackEvent(amplitudeEvents.PICKLEBALL_URL_CLICK, userProps, {
-      screenName: LOGIN_IN
+      screenName: LOGIN_IN,
     });
   };
 
   const openSignUpScreen = () => {
     navigate(SIGNUP_EMAIL);
     amplitudeTrackEvent(amplitudeEvents.SIGNUP_CLICK, userProps, {
-      screenName: LOGIN_IN
+      screenName: LOGIN_IN,
     });
   };
 
@@ -73,7 +73,7 @@ const Login = () => {
     } else {
       emailLookUp(emailVal);
       amplitudeTrackEvent(amplitudeEvents.LOGIN_WITH_PASSWORD, userProps, {
-        screenName: LOGIN_IN
+        screenName: LOGIN_IN,
       });
     }
   };

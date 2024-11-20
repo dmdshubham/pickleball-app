@@ -1,5 +1,11 @@
-import React from 'react';
-import { TouchableOpacity, View, SafeAreaView } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import {
+  TouchableOpacity,
+  View,
+  SafeAreaView,
+  PermissionsAndroid,
+  Platform,
+} from 'react-native';
 import { ButtonRole, Color } from '@constants/common';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -10,9 +16,53 @@ import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
 import { popToTop, push } from '@utils/navUtils';
 import { CONTACT_FRIENDS } from '@constants/screens';
+import Contacts from 'react-native-contacts';
 
 const FindContacts = ({}) => {
   const { t } = useTranslation();
+  const [contacts, setContacts] = useState<string[]>([]);
+
+  useEffect(() => {
+    requestPermission();
+  }, []);
+
+  const requestPermission = async () => {
+    try {
+      if (Platform.OS === 'ios') {
+        const permission = await Contacts.requestPermission();
+        if (permission === 'authorized') {
+          syncContact();
+        } else {
+          console.log('Permission denied');
+        }
+      } else {
+        const permission = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.READ_CONTACTS,
+        );
+        if (permission === PermissionsAndroid.RESULTS.GRANTED) {
+          syncContact();
+        } else {
+          console.log('Permission denied');
+        }
+      }
+    } catch (error) {
+      console.error('Permission request error:', error);
+    }
+  };
+
+  const syncContact = () => {
+    Contacts.getAll()
+      .then(contacts => {
+        const mobileNumbers = contacts
+          .flatMap(contact => contact.phoneNumbers)
+          .filter(phone => phone.label === 'mobile')
+          .map(phone => phone.number);
+        setContacts(mobileNumbers);
+      })
+      .catch(e => {
+        console.log(e);
+      });
+  };
 
   const openPrivecyPolicy = () => {};
 

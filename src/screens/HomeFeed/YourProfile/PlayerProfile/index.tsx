@@ -6,7 +6,6 @@ import {
   MapRadius,
   PlayerType,
   PlayPreference,
-  SkillLevel,
 } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import { Alert, Pressable, View } from 'react-native';
@@ -109,15 +108,6 @@ const PlayerProfile = ({ handleSearch, location }: PersonalDetailsProps) => {
       <DropdownList
         dataList={PlayPreference}
         firstItem={PlayPreference[0]}
-        fromEditProfile={true}
-      />
-      <Text
-        content={'Labels.myAccount.skillLevel'}
-        style={[globalStyles.header2, globalStyles.marginTop16]}
-      />
-      <DropdownList
-        dataList={SkillLevel}
-        firstItem={SkillLevel[0]}
         fromEditProfile={true}
       />
     </View>
