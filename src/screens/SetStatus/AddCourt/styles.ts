@@ -29,7 +29,9 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.6,
     shadowRadius: BorderRadius.small2,
     elevation: Thickness.large1,
-    marginTop: Spacing.xxxLarge4
+    marginTop: Spacing.xxxLarge4,
+    flex: Spacing.xSmall1,
+    paddingBottom: Spacing.spacing150,
   },
   flatlistStyle: {
     gap: Spacing.medium4,
@@ -64,5 +66,15 @@ export const styles = StyleSheet.create({
     bottom: Percentages.zero,
     width: Percentages.percent110,
     paddingHorizontal: Spacing.large3
-  }
+  },
+  footerLoader: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 10,  // Adjust padding as needed
+  },
+  footerText: {
+    fontSize: 16,
+    color: Color.dimGray,  // Change this to any color you prefer
+    marginTop: 5,  // Add some space between spinner and text
+  },
 });
