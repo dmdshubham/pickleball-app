@@ -1,12 +1,20 @@
 import { updateUserDetailsAPI } from '@apis/Services/authApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { UpdateUserDetailsApiPropType } from '../types';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const updateUserDetail = createAsyncThunk(
   `${SliceNames.updateUser}/updateUserDetail`,
-  async params => {
-    const response = await updateUserDetailsAPI(params);
-    return response;
+  async (params: UpdateUserDetailsApiPropType, { rejectWithValue }) => {
+    try {
+      const response = await updateUserDetailsAPI(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPDATE_USER_DETAILS)
+      return rejectWithValue(error);
+    }
   },
 );
 
