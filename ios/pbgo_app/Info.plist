@@ -40,6 +40,8 @@
 	<string>$(PRODUCT_NAME) would like to access your device motion</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to access your location</string>
+	<key>NSContactsUsageDescription</key>
+	<string>$(PRODUCT_NAME) need access to your contacts to help you find friends using the app.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
