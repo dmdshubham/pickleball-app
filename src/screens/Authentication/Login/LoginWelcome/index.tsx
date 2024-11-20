@@ -80,25 +80,25 @@ const LoginWelcome = () => {
     dispatch(clearSignupState());
     navigate(SIGNUP_EMAIL);
     amplitudeTrackEvent(amplitudeEvents.SIGNUP_CLICK, userProps, {
-      screenName: LOGIN_WELCOME
+      screenName: LOGIN_WELCOME,
     });
   };
   const login = () => {
     navigate(LOGIN_IN);
     amplitudeTrackEvent(amplitudeEvents.LOGIN_CLICK, userProps, {
-      screenName: LOGIN_WELCOME
+      screenName: LOGIN_WELCOME,
     });
   };
   const explorePickleball = () => {
     dispatch(guestUser());
     amplitudeTrackEvent(amplitudeEvents.EXPLORE_PICKLEBALL, userProps, {
-      screenName: LOGIN_WELCOME
+      screenName: LOGIN_WELCOME,
     });
   };
   const openPickleball = () => {
     openPickleballWebsite();
     amplitudeTrackEvent(amplitudeEvents.PICKLEBALL_URL_CLICK, userProps, {
-      screenName: LOGIN_WELCOME
+      screenName: LOGIN_WELCOME,
     });
   };
 
@@ -115,9 +115,7 @@ const LoginWelcome = () => {
         <TextWrapper>
           <Text
             content={'Labels.authentication.Welcome_Note'}
-            fontFamily={Fonts.sfProRegular}
-            fontSize={FontSizes.fontMedium1}
-            color={Color.white}
+            style={[globalStyles.subHeading, styles.paddingHorizontal5]}
           />
         </TextWrapper>
         <View style={styles.btnLogin}>

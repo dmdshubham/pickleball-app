@@ -121,6 +121,7 @@ export enum Spacing {
   xSmall1 = 1,
   small1 = 2,
   small2 = 4,
+  small5 = 5,
   small3 = 6,
   small4 = 8,
   medium1 = 10,
@@ -147,6 +148,7 @@ export enum Spacing {
   xxxxLarge2 = 60,
   xxxxLarge3 = 80,
   spacing90 = 90,
+  spacing100 = 100,
   spacing105 = 105,
   spacing120 = 120,
   spacing150 = 150,
@@ -542,7 +544,7 @@ export const distanse = [
 ];
 export const PlayerType = ['Women only', 'Men only', 'Men and women'];
 export const PlayPreference = ['Single', 'Both'];
-export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];
+export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced']; // It will be removed if it is not used in the future.
 export const PhoneNo = '772 253 0099';
 
 export const InviteOtherOption = {

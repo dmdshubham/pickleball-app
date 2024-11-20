@@ -1,11 +1,15 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { FavouriteUnselected, FavouriteSelected } from '@assets/images';
 import Card from '@components/Card';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from '../../../screens/ProfileFavCourts/styles';
-import { isWithinOpenHours } from '@utils/commonUtils';
+import {
+  convertMeterToKM,
+  getCourtAvailabilityMessage,
+  isWithinOpenHours,
+} from '@utils/commonUtils';
 import { Court } from '../../../types/common';
 import { useTranslation } from 'react-i18next';
 import { COURT_INFO } from '@constants/screens';
@@ -65,6 +69,11 @@ const ListItem = ({
     selectedItem === item?.location_id ||
     favCourtIds?.includes(item?.location_id);
 
+  const courtAvailabilityMessage = useMemo(
+    () => item && getCourtAvailabilityMessage(item),
+    [item],
+  );
+
   return (
     <TouchableOpacity onPress={toggleSelectedItem}>
       <Card cardStyle={shouldApplyFavBorder ? styles.favItemBorder : null}>
@@ -86,26 +95,41 @@ const ListItem = ({
             </TouchableOpacity>
           )}
         </View>
-        {item?.open_hours ? (
-          <Text
-            content={`${t('Labels.common.Opens')} ${item?.open_hours.monday}`}
-            links={[
-              {
-                text: t('Labels.common.Opens'),
-                onPress: () => {},
-                style: {
-                  color: isWithinOpenHours(item?.open_hours)
-                    ? Color.arcticLime
-                    : Color.white,
+        <View style={styles.openUntilContainer}>
+          {item?.courts_availabilities?.length > 0 && (
+            <Text
+              content={`${courtAvailabilityMessage}`}
+              links={[
+                {
+                  text: t('Labels.common.Open'),
+                  onPress: () => {},
+                  style: {
+                    color: courtAvailabilityMessage
+                      ? Color.arcticLime
+                      : Color.white,
+                  },
                 },
-              },
-            ]}
-            color={Color.white}
-            fontSize={FontSizes.fontMedium3}
-            fontFamily={Fonts.workSansMedium}
-            style={styles.opensText}
-          />
-        ) : null}
+              ]}
+              color={Color.white}
+              fontSize={FontSizes.fontMedium3}
+              fontFamily={Fonts.workSansMedium}
+              style={styles.opensText}
+            />
+          )}
+
+          {item?.distance_from_loc && (
+            <Text
+              content={`• ${convertMeterToKM(item?.distance_from_loc)} ${t(
+                'Labels.gameScreen.kiloMeter',
+              )}`}
+              color={Color.white}
+              fontSize={FontSizes.fontMedium3}
+              fontFamily={Fonts.workSansMedium}
+              style={styles.opensText}
+            />
+          )}
+        </View>
+
         {item?.badges ? (
           <Text
             content={item?.badges}
