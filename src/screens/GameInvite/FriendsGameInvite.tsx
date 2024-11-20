@@ -2,19 +2,18 @@ import React, { useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { styles } from './styles';
 import { FontSizes, Fonts } from '@constants/common';
-import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import ProfileRatingCard from '@components/ProfileRatingCard';
-import { GameInviteLink, InviteFriendsList } from '../../data/DummyDataList';
+import { InviteFriendsList } from '../../data/DummyDataList';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import InviteLink from '@components/InviteLink';
 import { FriendListProps } from '@components/ProfileRatingCard/types';
 import { FriendsGameInviteProps } from './types';
 
-const FriendsGameInvite = ({ onFriendSelect }: FriendsGameInviteProps) => {
+const FriendsGameInvite = ({ onFriendSelect, inviteLink }: FriendsGameInviteProps) => {
   const [searchText, setSearchText] = useState('');
   const [inviteFriendsList, setInviteFriendsList] = useState(InviteFriendsList);
-
+  // TODO : Need to pass invitationCode
   const selectFriend = (friendId: number) => {
     onFriendSelect(friendId);
   };
@@ -52,7 +51,7 @@ const FriendsGameInvite = ({ onFriendSelect }: FriendsGameInviteProps) => {
 
   return (
     <View style={styles.friendsContainer}>
-      <InviteLink link={GameInviteLink} />
+      <InviteLink link={inviteLink ?? ""} />  
       <Text
         content={'Labels.gameInvite.SearchContact'}
         fontSize={FontSizes.fontMedium1}

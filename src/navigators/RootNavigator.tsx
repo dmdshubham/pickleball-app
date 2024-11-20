@@ -14,6 +14,7 @@ import { useEmailVarification } from '@redux/hooks/useEmailVarification';
 import { RootState } from '@redux/store';
 import { sentrySetUser } from '@analytics/sentryAnalytics';
 import { useInviteGameLink } from '@redux/hooks/useInviteGameLInk';
+import { useInviteGroupLink } from '@redux/hooks/useInviteGroupLInk';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps  from '@hooks/useUserTrackingProps';
 
@@ -45,6 +46,7 @@ const RootNavigator = () => {
 
   useEmailVarification();
   useInviteGameLink();
+  useInviteGroupLink()
   sentrySetUser(userData);
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {

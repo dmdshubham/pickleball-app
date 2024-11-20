@@ -437,6 +437,7 @@ export const InviteGroupList = [
 export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 
 export const GameInviteLink = 'pickleballgo://joingame/';
+export const GroupInviteLink = 'pickleballgo://joinGroup/';
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
