@@ -5,7 +5,7 @@ import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import ImageBackground from '@components/ImageBackground';
-import { INVITE_SUCCESS, PlusBlack, PlusWhite } from '@assets/images';
+import { ArrowRight, INVITE_SUCCESS, PlusBlack, PlusWhite } from '@assets/images';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import SendButton from '@assets/images/sendButton';
@@ -28,13 +28,12 @@ const formatDate = (startDate: string) => {
 };
 
 const formatSkillLevel = (level: number): string => {
-  return level % 1 === 0 ? `${level}.0` : level.toString();
+  return level % 1 === 0 ? `${level}.0` : level?.toString();
 };
 
 const NewGameSuccess = () => {
   const route = useRoute();
   const { response } = route.params;
-
 
   const gameType = response?.is_private ? 'Private' : 'Public';
   const playersCount = response?.max_players;
@@ -51,7 +50,6 @@ const NewGameSuccess = () => {
   const handleNewGroup = () => {
     navigate(screens.CREATE_GROUP)
   };
-
 
   const handleViewGame = () => {
     navigate(GAME_INFO, { gameDetails: SinglesNewsDummyList[0] });
@@ -118,6 +116,18 @@ const NewGameSuccess = () => {
           />
           <TextWrapper style={styles.spacingBtns} />
         </View>
+        <Button
+          onPress={() => {
+            navigate(screens.HOME_FEED, {
+              screen: t('Labels.homeFeed.Nearby'),
+            });
+          }}
+          rightImageComponent={<ArrowRight />}
+          width={Percentages.hundred}
+          title={'Buttons.FIND_NEARBY_GAMES'}
+          role={ButtonRole.transparentContainerYellowWithRightIcon}
+          color={Color.white}
+        />
       </View>
     </ImageBackground>
   );
