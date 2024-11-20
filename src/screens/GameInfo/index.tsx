@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   FlatList,
   Image,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   View,
@@ -25,7 +24,7 @@ import { PlusBlack } from '@assets/images';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
-import { goBack, navigate, popToTop, push } from '@utils/navUtils';
+import { goBack, popToTop, push } from '@utils/navUtils';
 import { DummyUserImage, GameMemberList } from '../../data/DummyDataList';
 import * as screens from '../../constants/screens';
 import Settings from '@assets/images/settings';
@@ -40,6 +39,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import GameInvite from '@screens/GameInvite';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -315,7 +315,7 @@ const GameInfo = ({ route }) => {
   };
 
   return (
-    <SafeAreaView style={styles.container}>{renderStepContent()}</SafeAreaView>
+    <CommonSafeAreaView style={styles.container}>{renderStepContent()}</CommonSafeAreaView>
   );
 };
 

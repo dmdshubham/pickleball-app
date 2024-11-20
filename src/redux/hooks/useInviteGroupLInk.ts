@@ -33,8 +33,6 @@ export const useInviteGroupLink = () => {
             });
           }
         });
-      } else {
-        console.log(errorMessage.NO_BRANCH_DEEP_LINK_CLICKED);
       }
     }
   };
@@ -42,7 +40,6 @@ export const useInviteGroupLink = () => {
   useEffect(() => {
     const unsubscribe = branch.subscribe(({ error, params }) => {
       if (error) {
-        console.error(errorMessage.ERROR_FROM_BRANCH, error);
         return;
       }
       handleBranchLink(params);
