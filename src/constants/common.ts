@@ -608,6 +608,7 @@ export enum ChatEnum {
   group = 'group',
   joined = 'joined',
   leave_group = 'Leave group',
+  court = 'court',
 }
 
 export enum LoaderSize {
