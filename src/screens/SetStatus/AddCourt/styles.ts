@@ -31,7 +31,6 @@ export const styles = StyleSheet.create({
     elevation: Thickness.large1,
     marginTop: Spacing.xxxLarge4,
     flex: Spacing.xSmall1,
-    paddingBottom: Spacing.spacing150,
   },
   flatlistStyle: {
     gap: Spacing.medium4,
@@ -46,6 +45,9 @@ export const styles = StyleSheet.create({
   },
   textBottomSpace: {
     marginBottom: Spacing.large3
+  },
+  flatlistContainer:{
+    paddingBottom: Spacing.spacing150
   },
   horizontalLine: {
     height: Dimension.xxxxSmall2,

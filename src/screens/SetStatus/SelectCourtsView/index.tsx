@@ -68,9 +68,6 @@ const SelectCourtsView = ({
       ) : null}
       {showAddCourts && (
         <AddCourt
-          favcourts={locations}
-          listData={courtsData?.locations}
-          recentCourts={recentCourts}
           handleClose={() => setShowAddCourts(false)}
           onSaveCourts={handleSelectCourts}
         />

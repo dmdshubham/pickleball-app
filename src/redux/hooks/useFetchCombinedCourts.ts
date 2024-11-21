@@ -5,40 +5,37 @@ import { validationDataLocations } from '../../models/combinedCourtsModel';
 
 export const useFetchCombinedCourts = () => {
   const [courtsData, setCourtsData] = useState({ locations: [] });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [page, setPage] = useState(1);  // Track current page
+  const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [page, setPage] = useState(0);
   const { lat, long, county } = useLocation();
 
   const fetchCourtsData = async (page) => {
     if (lat && long && county) {
-      setLoading(true);
+      if (page === 0) setLoading(true);
+      else setLoadingMore(true);
+
       try {
         const params = { county, lat, long };
         const data = await getCombinedCourts(params, page);
         const validatedData = validationDataLocations(data);
 
         setCourtsData(prevData => ({
-          locations: [...prevData.locations, ...validatedData.locations],  // Append new data
+          locations: [...prevData.locations, ...validatedData.locations],
         }));
-        setLoading(false);
       } catch (err) {
-        setError(err);
+        console.error('Error fetching courts data:', err);
+        setLoadingMore(false);
+      } finally {
         setLoading(false);
+        setLoadingMore(false);
       }
     }
   };
 
   const loadMoreCourts = () => {
     if (!loadingMore) {
-      setLoadingMore(true);
-      setPage(prevPage => {
-        const newPage = prevPage + 1;
-        fetchCourtsData(newPage);
-        return newPage;
-      });
-      setLoadingMore(false);
+      setPage(prevPage => prevPage + 1);
     }
   };
 
@@ -51,6 +48,6 @@ export const useFetchCombinedCourts = () => {
     loading,
     loadMoreCourts,
     loadingMore,
-    error,
   };
 };
+

@@ -22,7 +22,6 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
-  const [hasScrolled, setHasScrolled] = useState(false);
   const isGuestLogin = isGuestUser();
   const [selectedCourts, setSelectedCourts] = useState([]);
   const { t } = useTranslation();
@@ -151,7 +150,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
               ) : (
                 <FlatList
                   data={filteredData}
-                  keyExtractor={(item, index) => item.location_id + index}
+                  keyExtractor={() => Math.random().toString()}
                   renderItem={({ item }) => (
                     <ListItem
                       item={item}
@@ -162,7 +161,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
                   onEndReached={loadMoreCourts}
                   onEndReachedThreshold={0.8}
                   ListFooterComponent={renderFooter}
-                  onScrollBeginDrag={() => setHasScrolled(true)}
+                  contentContainerStyle={styles.flatlistContainer}
                 />
               )}
             </View>
