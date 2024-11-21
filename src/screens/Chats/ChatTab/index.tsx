@@ -1,10 +1,9 @@
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, ScrollView } from 'react-native';
 import {
   createMaterialTopTabNavigator,
   MaterialTopTabBarProps,
 } from '@react-navigation/material-top-tabs';
 import Text from '@components/Text';
-import { topTabStyles } from './styles';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { ChatType } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
@@ -14,6 +13,7 @@ import {
   PRIVATE_CHAT,
   DISCOVER_CHAT,
   MESSAGE_FEED,
+  COURT_CHAT,
 } from '@constants/screens';
 import GroupChannelList from '../GroupChannelList';
 import DiscoverChannelList from '../DiscoverChannelList';
@@ -22,6 +22,8 @@ import GameChannelList from '../GameChannelList';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { topTabStyles } from './styles';
+import CourtChannelList from '../CourtChannelList';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -34,63 +36,68 @@ const MyTabBar = ({
 
   return (
     <View style={topTabStyles.tabWrapper}>
-      {state.routes.map((route, index) => {
-        const { options } = descriptors[route.key];
-        const label =
-          options.tabBarLabel !== undefined
-            ? options.tabBarLabel
-            : options.title !== undefined
-              ? options.title
-              : route.name;
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={topTabStyles.scrollContent}>
+        {state.routes.map((route, index) => {
+          const { options } = descriptors[route.key];
+          const label =
+            options.tabBarLabel !== undefined
+              ? options.tabBarLabel
+              : options.title !== undefined
+                ? options.title
+                : route.name;
 
-        const isFocused = state.index === index;
+          const isFocused = state.index === index;
 
-        const onPress = () => {
-          const event = navigation.emit({
-            type: ChatType.TAB_PRESS,
-            target: route.key,
-            canPreventDefault: true,
-          });
+          const onPress = () => {
+            const event = navigation.emit({
+              type: ChatType.TAB_PRESS,
+              target: route.key,
+              canPreventDefault: true,
+            });
 
-          if (!isFocused && !event.defaultPrevented) {
-            navigation.navigate(route.name);
-          }
-          amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
-            screenName: MESSAGE_FEED,
-            route: route.name,
-          });
-        };
+            if (!isFocused && !event.defaultPrevented) {
+              navigation.navigate(route.name);
+            }
+            amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
+              screenName: MESSAGE_FEED,
+              route: route.name,
+            });
+          };
 
-        const onLongPress = () => {
-          navigation.emit({
-            type: ChatType.TAB_LONG_PRESS,
-            target: route.key,
-          });
-        };
+          const onLongPress = () => {
+            navigation.emit({
+              type: ChatType.TAB_LONG_PRESS,
+              target: route.key,
+            });
+          };
 
-        const labelColor = isFocused ? Color.white : Color.aquaMarine1;
-        return (
-          <TouchableOpacity
-            key={index}
-            accessibilityRole={ChatType.BUTTON}
-            accessibilityState={isFocused ? { selected: true } : {}}
-            accessibilityLabel={options.tabBarAccessibilityLabel}
-            testID={options.tabBarTestID}
-            onPress={onPress}
-            style={[
-              topTabStyles.topTabButton,
-              isFocused && topTabStyles.topTabBottomBar,
-            ]}
-            onLongPress={onLongPress}>
-            <Text
-              content={String(label)}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium3}
-              color={labelColor}
-            />
-          </TouchableOpacity>
-        );
-      })}
+          const labelColor = isFocused ? Color.white : Color.aquaMarine1;
+          return (
+            <TouchableOpacity
+              key={index}
+              accessibilityRole={ChatType.BUTTON}
+              accessibilityState={isFocused ? { selected: true } : {}}
+              accessibilityLabel={options.tabBarAccessibilityLabel}
+              testID={options.tabBarTestID}
+              onPress={onPress}
+              style={[
+                topTabStyles.topTabButton,
+                isFocused && topTabStyles.topTabBottomBar,
+              ]}
+              onLongPress={onLongPress}>
+              <Text
+                content={String(label)}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium3}
+                color={labelColor}
+              />
+            </TouchableOpacity>
+          );
+        })}
+      </ScrollView>
     </View>
   );
 };
@@ -98,9 +105,12 @@ const MyTabBar = ({
 const ChatTopTabs = () => {
   return (
     <View style={globalStyles.flex1}>
-      <Tab.Navigator tabBar={props => <MyTabBar {...props} />}>
+      <Tab.Navigator
+        screenOptions={{ tabBarScrollEnabled: true }}
+        tabBar={props => <MyTabBar {...props} />}>
         <Tab.Screen name={GROUP_CHAT} component={GroupChannelList} />
         <Tab.Screen name={GAME_CHAT} component={GameChannelList} />
+        <Tab.Screen name={COURT_CHAT} component={CourtChannelList} />
         <Tab.Screen name={PRIVATE_CHAT} component={PrivateChannelList} />
         <Tab.Screen name={DISCOVER_CHAT} component={DiscoverChannelList} />
       </Tab.Navigator>

@@ -1,19 +1,8 @@
-import {
-  Alignment,
-  Color,
-  Dimension,
-  FlexDirection,
-  Spacing,
-  Thickness,
-} from '@constants/common';
+import { Color, Dimension, Spacing, Thickness } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const topTabStyles = StyleSheet.create({
   tabWrapper: {
-    paddingHorizontal: Dimension.xSmall1,
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
     paddingBottom: Dimension.xSmall1,
     borderBottomColor: Color.lightGrey,
     borderBottomWidth: Dimension.xxxxSmall2,
@@ -25,5 +14,9 @@ export const topTabStyles = StyleSheet.create({
   },
   topTabButton: {
     paddingBottom: Spacing.small4,
+    paddingHorizontal: Spacing.medium1,
+  },
+  scrollContent: {
+    paddingHorizontal: Spacing.medium4,
   },
 });

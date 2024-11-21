@@ -87,3 +87,4 @@ export const FIND_CONTACTS = 'FindContacts';
 export const CONTACT_FRIENDS = 'ContactFriends';
 export const SEARCH_FOLLOWERS = 'SearchFollowers';
 export const USER_PROFILE = 'UserProfile';
+export const COURT_CHAT = 'Court';
