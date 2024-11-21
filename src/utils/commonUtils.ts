@@ -21,6 +21,7 @@ import {
 import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
 import { DummyUserImage } from '../data/DummyDataList';
+import * as Localize from 'react-native-localize';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -420,5 +421,32 @@ export function normalizeSize(size: number) {
     return Math.round(PixelRatio.roundToNearestPixel(newSize));
   } else {
     return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2;
+  }
+}
+
+function convertMeters(valueInMeters: number, countryCode: string): string {
+  const METERS_TO_KILOMETERS = 0.001;
+  const METERS_TO_MILES = 0.000621371;
+
+  const countriesUsingMiles = ['US', 'GB', 'LR', 'MM'];
+  const usesMiles = countriesUsingMiles.includes(countryCode);
+
+  if (usesMiles) {
+    const valueInMiles = valueInMeters * METERS_TO_MILES;
+    return `${valueInMiles.toFixed(2)} miles`;
+  } else {
+    const valueInKilometers = valueInMeters * METERS_TO_KILOMETERS;
+    return `${valueInKilometers.toFixed(2)} km`;
+  }
+}
+
+export function getConvertedDistance(meters: number): string {
+  try {
+    // Get the user's country code synchronously
+    const countryCode = Localize.getCountry(); // No async needed
+    return convertMeters(meters, countryCode);
+  } catch (error) {
+    // Default to kilometers
+    return `${(meters * 0.001).toFixed(2)} km`;
   }
 }
