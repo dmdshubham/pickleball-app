@@ -75,7 +75,8 @@ const YourProfile = () => {
       userData,
       setIsChecked,
       setGender,
-      setAboutYourSelf
+      setAboutYourSelf,
+      setNickname,
     });
   }, [userData]);
 
@@ -88,6 +89,7 @@ const YourProfile = () => {
       display_age_consent: isChecked,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
       bio: aboutYourSelf ?? '',
+      handle: nicknameVal,
     };
     updateUserDetailAPI(params);
     goBack();
@@ -156,7 +158,7 @@ const YourProfile = () => {
   };
   return (
     <CommonSafeAreaView>
-      <ActivityIndicatorComponent visible={loading}/>
+      <ActivityIndicatorComponent visible={loading} />
       <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
         <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
         <ScrollView showsHorizontalScrollIndicator={false}>

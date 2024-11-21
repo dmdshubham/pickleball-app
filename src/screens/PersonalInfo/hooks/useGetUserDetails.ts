@@ -21,7 +21,7 @@ export const useGetUserDetails = () => {
   const updateDetail = ({
     setName,
     setSurname,
-    //setNickname, // TODO: COMMENTED BECAUSE IT GIVES ERROR IN PERSONAL INFO PAGE
+    setNickname,
     setDOB,
     setDate,
     setMonth,
@@ -37,7 +37,7 @@ export const useGetUserDetails = () => {
 
     setName(userData?.first_name);
     setSurname(userData?.last_name);
-    //setNickname(userData?.handle); // TODO: COMMENTED BECAUSE IT GIVES ERROR IN PERSONAL INFO PAGE
+    setNickname(userData?.handle);
     setDOB(userData?.dob);
     setProfilePic && setProfilePic(userData?.profile_image);
     setIsChecked(userData?.display_age_consent);
