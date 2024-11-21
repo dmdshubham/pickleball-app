@@ -9,7 +9,9 @@ interface RenderItemListProps {
 
 const RenderItemList = ({ item, handleSelect }: RenderItemListProps) => {
   return (
-    <TouchableOpacity onPress={() => handleSelect(item)}>
+    <TouchableOpacity
+      style={styles.itemStyle}
+      onPress={() => handleSelect(item)}>
       <Text content={item} style={styles.dropdownItem} />
     </TouchableOpacity>
   );

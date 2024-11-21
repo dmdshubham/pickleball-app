@@ -1,5 +1,5 @@
 import { DropDownListProps } from '@types/common';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { View, Animated, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import { FlatList } from 'react-native-gesture-handler';
@@ -11,10 +11,19 @@ const DropdownList = ({
   dataList,
   firstItem,
   fromEditProfile,
+  scrollEnabled,
+  selectedGender,
 }: DropDownListProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedItem, setSelectedItem] = useState(firstItem);
+  const [selectedItem, setSelectedItem] = useState<string>('');
   const animatedHeight = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => {
+    if (firstItem) {
+      setSelectedItem(firstItem);
+    }
+  }, [firstItem]);
+
   const toggleDropdown = () => {
     if (isOpen) {
       Animated.timing(animatedHeight, {
@@ -32,6 +41,7 @@ const DropdownList = ({
     }
   };
   const handleSelect = (item: string) => {
+    selectedGender && selectedGender(item);
     setSelectedItem(item);
     setIsOpen(false);
   };
@@ -52,12 +62,10 @@ const DropdownList = ({
       {fromEditProfile && isOpen ? (
         <FlatList
           data={dataList}
-          style={[
-            styles.dropdownList,
-            fromEditProfile ? styles.editView : null,
-          ]}
-          keyExtractor={({ item, index }) => index + item}
+          style={[fromEditProfile ? styles.editView : null]}
+          keyExtractor={(_, index) => index?.toString()}
           renderItem={({ item }) => RenderItemList({ item, handleSelect })}
+          scrollEnabled={scrollEnabled}
         />
       ) : null}
     </View>

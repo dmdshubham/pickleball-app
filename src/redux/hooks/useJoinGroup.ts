@@ -1,11 +1,12 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
+import { AppDispatch, RootState } from '@redux/store';
 
 export const useJoinGroup = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const { loading, error, joinGroupData, groupJoiningCode } = useSelector(
-    state => state.reducer.joinGroup,
+    (state: RootState) => state.reducer.joinGroup,
   );
 
   const joinGroupWithCode = (joiningCode: string) => {

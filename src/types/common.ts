@@ -74,6 +74,8 @@ export interface DropDownListProps {
   dataList: Array<object>;
   firstItem: string;
   fromEditProfile?: boolean;
+  scrollEnabled?: boolean;
+  selectedGender?: (val: string) => void;
 }
 export interface ItemProps {
   item: ItemDataProps;

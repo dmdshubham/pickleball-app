@@ -60,10 +60,10 @@ const FriendsFeed = () => {
   const { t } = useTranslation();
 
   const inviteFriend = () => {
-    isGuestLogin ? setShowGuestModal(true) : inviteFriendPage()
+    isGuestLogin ? setShowGuestModal(true) : inviteFriendPage();
   };
 
-  const inviteFriendPage = () => {}
+  const inviteFriendPage = () => {};
 
   const handleClose = () => setIsVisibleGamesFilter(false);
 
@@ -94,12 +94,12 @@ const FriendsFeed = () => {
   useEffect(() => {
     if (hasPermission && !isGuestLogin) {
       fetchLocation();
-      setListData(GamesNearList)
+      setListData(GamesNearList);
     }
   }, [hasPermission]);
 
   const locationListHeader = () => {
-    if(!isGuestLogin){
+    if (!isGuestLogin) {
       return (
         <ProfileCircleHeader
           ProfileImages={ProfileImages}

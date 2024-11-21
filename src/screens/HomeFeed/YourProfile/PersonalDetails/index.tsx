@@ -34,7 +34,9 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
     bio,
     studentEmailError,
     nicknameVal,
-  } = personalDetailsParams;
+    gender,
+    setGender,
+  } = personalDetailsParams;  
   return (
     <View>
       <NameInput
@@ -54,8 +56,10 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
       <Text content={'Labels.myAccount.gender'} style={globalStyles.header2} />
       <DropdownList
         dataList={GenderList}
-        firstItem={GenderList[0]}
+        firstItem={gender}
         fromEditProfile={true}
+        scrollEnabled={false}
+        selectedGender={val => setGender && setGender(val)}
       />
       <AddBirthday
         fromYourProfile={true}

@@ -202,12 +202,16 @@ const AddNewCourt: React.FC = () => {
           <OnboardingFooter
             backTitle={'Buttons.CANCEL'}
             nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
-            role={showMap ? ButtonRole.primary : buttonRole}
-            backTitle={'Buttons.CANCEL'}
-            nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
             role={showMap && isLocationValid ? ButtonRole.primary : buttonRole}
             onBackPress={handleBackPress}
             onNextPress={handleNext}
+            isNextDisable={
+              showMap && isLocationValid
+                ? false
+                : buttonRole == ButtonRole.default
+                  ? true
+                  : false
+            }
           />
         </View>
       )}

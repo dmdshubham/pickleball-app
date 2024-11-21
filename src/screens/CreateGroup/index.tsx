@@ -18,6 +18,7 @@ const CreateGroup = () => {
 
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
   const [loading, setLoading] = useState<boolean>(false);
+  const [joiningCode, setJoiningCode] = useState<string>("");
   const [createGroupParams, setCreateGroupParams] =
     useState<CreateGroupParamsProps>({
       group_name: '',
@@ -40,6 +41,7 @@ const CreateGroup = () => {
       .then(res => {
         if (res.meta.requestStatus === Status.FULLFILLED) {
           setCurrentStep(Steps.Step3);
+          setJoiningCode(res?.payload?.joining_code ?? "")
         }
       })
       .finally(() => setLoading(false));
@@ -80,6 +82,7 @@ const CreateGroup = () => {
             onCreateGroup={() => setCurrentStep(Steps.Step1)}
             onPressCancle={_handleInviteBackPress}
             isGroupCreate
+            joiningCode={joiningCode}
           />
         );
       default:

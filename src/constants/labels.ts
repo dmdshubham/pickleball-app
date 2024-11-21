@@ -56,6 +56,7 @@ export const Buttons = {
   UNDO: 'Undo',
   ACCEPT: 'Accept',
   REJECT: 'Reject',
+  CLOSE: 'Close',
 };
 
 export const Placeholders = {
@@ -596,16 +597,18 @@ export const Labels = {
     harassment: 'Harassment or Bullying',
     spam: 'Spam or Fake Profile',
     otherReport: 'Other',
-    reportMainText:
-      'Help us keep our community safe and positive. Please select the reason for reporting this user:',
-    reportSemiText:
-      'Your report will be reviewed by our team. Thank you for helping us improve the PickleballGo experience.',
+    reportMainText: 'Please enter the reason for this report',
     reportHeaderText: 'Report this user',
     followers: 'Followers',
     matches: 'Matches',
     message: 'Message',
     activities: 'Activities',
     paddles: 'Paddles',
+    reason: 'Reason',
+    enterReason: 'enter a reason',
+    reportSubmitted: 'Report Submitted',
+    receivedReport:
+      'Your report has been received. Our team will review it and take appropriate action if necessary.',
   },
 };
 
