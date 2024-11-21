@@ -65,7 +65,7 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
-    marginTop: Spacing.medium3,
+    marginTop: Spacing.large2,
   },
   reasonContainer: {
     backgroundColor: Color.greyDark,
@@ -87,5 +87,15 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium5,
     lineHeight: Spacing.large3,
+  },
+  innerInputStyle: {
+    marginTop: Spacing.medium1,
+  },
+  parentInputStyle: {
+    marginTop: Spacing.large2,
+  },
+  reportSuccessView: {
+    alignSelf: Alignment.center,
+    marginBottom: Spacing.large2,
   },
 });

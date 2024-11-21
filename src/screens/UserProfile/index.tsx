@@ -20,6 +20,7 @@ import ReportUserModal from './component/ReportUserModal';
 import { ProfileActivityData, ProfileUserData } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
+import ReportSuccessModal from './component/ReportSuccessModal';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
@@ -27,12 +28,16 @@ const UserProfile = ({}) => {
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
   const [reportModal, setReportModal] = useState(false);
+  const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
   const [paddleList, setPaddleList] = useState([{}, {}]);
 
   const onPressShare = () => {};
   const unfollowUser = () => {};
-  const reportUser = () => {};
+  const reportUser = () => {
+    setReportModal(false);
+    setReportSuccessModal(true);
+  };
 
   const onPressUnfollow = () => {
     setSheetVisible(false);
@@ -225,6 +230,11 @@ const UserProfile = ({}) => {
         isSheetVisible={reportModal}
         setSheetVisible={setReportModal}
         reportUser={reportUser}
+      />
+
+      <ReportSuccessModal
+        isSheetVisible={reportSuccessModal}
+        setSheetVisible={setReportSuccessModal}
       />
     </SafeAreaView>
   );
