@@ -208,3 +208,10 @@ export enum UserProfileEnum {
   ACTIVITIES = 'Activities',
   PADDLES = 'Paddles',
 }
+
+export enum RequestMethodsEnum {
+  GET = 'GET',
+  POST = 'POST',
+  PATCH = 'PATCH',
+  DELETE = 'DELETE',
+}

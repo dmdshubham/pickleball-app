@@ -66,4 +66,11 @@ export interface EnterCodeProps {
   onPressback: () => void;
   otp: string[];
   setOtp: React.Dispatch<React.SetStateAction<string[]>>;
+  resendOtp: () => void;
+  restartTimer?:boolean;
+}
+export interface StepOneProfileParams {
+  first_name: string,
+  last_name: string,
+  profile_step: number,
 }

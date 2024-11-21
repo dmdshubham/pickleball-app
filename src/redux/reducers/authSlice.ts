@@ -1,9 +1,40 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { loginAPI } from '@apis/Services/authApiService';
+import {
+  loginAPI,
+  countryCodeList,
+  sendVerificationCode,
+  confirmVerificationCode,
+} from '@apis/Services/authApiService';
 import { LoginEndpointParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+
+interface AuthSliceInterface {
+  loading: boolean;
+  authData: null;
+  error: string | undefined |null;
+  CountryCodeList: {
+    abbreviation: string;
+    id: string;
+    international_country_calling_code: string;
+    title: string;
+    state_title: string;
+    zip_code_title: string;
+    system_text_number_id: string;
+    abbreviation_2_digit: string;
+    display_order: string;
+    is_enabled: boolean;
+    region_type: string;
+  }[];
+}
+
+const AuthSliceInitialState: AuthSliceInterface = {
+  loading: false,
+  authData: null,
+  error: null,
+  CountryCodeList: [],
+};
 
 // Async thunk for handling user login
 export const loginUser = createAsyncThunk(
@@ -18,14 +49,62 @@ export const loginUser = createAsyncThunk(
     }
   },
 );
+export const getCoutryCodeList = createAsyncThunk(
+  `${SliceNames.auth}/getCoutryCodeList`,
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await countryCodeList();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_COUNTRY_CODE_LIST);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const postSendVerificationCode = createAsyncThunk(
+  `${SliceNames.auth}/postSendVerificationCode`,
+  async (
+    options: {
+      phone: string;
+      calling_code: string;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await sendVerificationCode(options);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.SEND_VERIFICATION_CODE);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const postConfirmVerificationCode = createAsyncThunk(
+  `${SliceNames.auth}/postConfirmVerificationCode`,
+  async (
+    options: {
+      phone: string;
+      calling_code: string;
+      code: string;
+      phone_country_id: number;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await confirmVerificationCode(options);
+      return response; // Adjust according to your API response structure
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.CONFIRM_VERIFICATION_CODE);
+      return rejectWithValue(error);
+    }
+  },
+);
 
 const authSlice = createSlice({
   name: SliceNames.auth,
-  initialState: {
-    authData: null,
-    loading: false,
-    error: null,
-  },
+  initialState: AuthSliceInitialState,
   reducers: {
     setAuthData: (state, action) => {
       state.authData = action.payload;
@@ -45,6 +124,18 @@ const authSlice = createSlice({
         authSlice.caseReducers.setAuthData(state, action);
       })
       .addCase(loginUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+      builder
+      .addCase(getCoutryCodeList.pending, state => {
+        state.loading = true;
+      })
+      .addCase(getCoutryCodeList.fulfilled, (state, action) => {
+        state.loading = false;
+        state.CountryCodeList = action.payload?.results?.countries
+      })
+      .addCase(getCoutryCodeList.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });

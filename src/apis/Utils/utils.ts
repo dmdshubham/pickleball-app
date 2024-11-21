@@ -1,3 +1,5 @@
+import client from '@apis/Config/axiosConfig';
+import { RequestFunction } from '@apis/Config/commonRequests';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { AxiosError } from 'axios';
 import { Alert } from 'react-native';
@@ -33,4 +35,18 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
 
 export const openPGAppHandle = () => {
   //will handle in upcoming PR
+};
+
+export const requestMethod = (request: RequestFunction) => {
+  let method;
+  request === client.get
+    ? (method = 'GET')
+    : request === client.post
+      ? (method = 'POST')
+      : request === client.patch
+        ? (method = 'PATCH')
+        : request === client.delete
+          ? (method = 'DELETE')
+          : (method = 'UNKNOWN');
+  return method;
 };
