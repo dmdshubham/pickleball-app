@@ -62,6 +62,7 @@ const CourtNameNumberView = ({
             offset: ITEM_HEIGHT * index,
             index,
           })}
+          nestedScrollEnabled={true}
         />
       </View>
     );
