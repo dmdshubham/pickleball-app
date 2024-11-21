@@ -34,7 +34,11 @@ import ImagePicker from 'react-native-image-crop-picker';
 import Text from '@components/Text';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { navigate } from '@utils/navUtils';
-import { leaveFromGroup } from '@utils/commonUtils';
+import {
+  getChannelName,
+  getChannelProfileUrl,
+  leaveFromGroup,
+} from '@utils/commonUtils';
 import InviteLink from '@components/InviteLink';
 import { GameInviteLink } from '../../../data/DummyDataList';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -45,7 +49,7 @@ const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
   const { params } = useRoute<any>();
 
-  const { sdk } = useSendbirdChat();
+  const { sdk, currentUser } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [openNameModal, setOpenNameModal] = useState(false);
@@ -54,19 +58,36 @@ const GroupChannelSettings = () => {
   const userProps = useUserTrackingProps();
 
   const onChangeToggle = () => {};
-
+  const privateChannelName = getChannelName(channel, currentUser?.userId);
+  const privateChannelProfile = getChannelProfileUrl(
+    channel,
+    currentUser?.userId,
+  );
   const GroupChannelSettingsFragment2 = createGroupChannelSettingsFragment({
     Header: () => (
       <Header
         goBack={() => navigation.goBack()}
-        title={'Labels.chatFeed.groupInformation'}
+        title={
+          channel?.customType === ChatEnum.PrivateChat
+            ? privateChannelName
+            :  channel?.name
+        }
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
         rightText={'Buttons.EDIT'}
         onPressRightText={() => setSheetVisible(true)}
       />
     ),
-    Info: () => <GroupInfoComponent channel={channel} />,
+    Info: () => (
+      <GroupInfoComponent
+        channelName={channel?.customType === ChatEnum.PrivateChat
+          ? privateChannelName
+          :  channel?.name}
+        channelCover={ channel?.customType === ChatEnum.PrivateChat
+          ? privateChannelProfile
+          :  channel?.coverUrl}
+      />
+    ),
     Menu: () => (
       <GroupSettingsMenu
         onChangeToggle={onChangeToggle}

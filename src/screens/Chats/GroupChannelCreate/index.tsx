@@ -108,8 +108,7 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
       if (selectedUsers?.length === 1 && currentUser?.userId) {
         const params: SendbirdGroupChannelCreateParams = {
           invitedUserIds: [currentUser?.userId, ...selectedUsersIds],
-          name: selectedUsers[0]?.nickname,
-          coverUrl: selectedUsers[0]?.plainProfileUrl,
+          name: ChatEnum.PrivateChat,
           isDistinct: true,
           isDiscoverable: false,
           isPublic: false,
