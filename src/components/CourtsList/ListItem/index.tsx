@@ -7,6 +7,7 @@ import { TouchableOpacity, View } from 'react-native';
 import { styles } from '../../../screens/ProfileFavCourts/styles';
 import {
   convertMeterToKM,
+  getConvertedDistance,
   getCourtAvailabilityMessage,
   isWithinOpenHours,
 } from '@utils/commonUtils';
@@ -116,12 +117,9 @@ const ListItem = ({
               style={styles.opensText}
             />
           )}
-
           {item?.distance_from_loc && (
             <Text
-              content={`• ${convertMeterToKM(item?.distance_from_loc)} ${t(
-                'Labels.gameScreen.kiloMeter',
-              )}`}
+              content={`• ${getConvertedDistance(item.distance_from_loc)}`}
               color={Color.white}
               fontSize={FontSizes.fontMedium3}
               fontFamily={Fonts.workSansMedium}
