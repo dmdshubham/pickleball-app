@@ -320,7 +320,7 @@ export const SignUpModalList = [
   },
 ];
 
-export const ProfileImages = ['', '',''];
+export const ProfileImages = ['', '', ''];
 
 export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
@@ -807,24 +807,5 @@ export const profileMoreOptionData = [
     icon: <ReportIcon />,
     label: Labels.contacts.report,
     key: ProfileEnum.report,
-  },
-];
-
-export const ReportUserReason = [
-  {
-    id: '1',
-    label: Labels.contacts.inappropriateBehaviour,
-  },
-  {
-    id: '2',
-    label: Labels.contacts.harassment,
-  },
-  {
-    id: '3',
-    label: Labels.contacts.spam,
-  },
-  {
-    id: '4',
-    label: Labels.contacts.otherReport,
   },
 ];
