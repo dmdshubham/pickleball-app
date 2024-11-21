@@ -15,18 +15,16 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
-const NearbyHorizontalList = ({showSignupModal}: PpaTournamentProps) => {
+const NearbyHorizontalList = ({ showSignupModal }: PpaTournamentProps) => {
   const [listData, setListData] = useState(NearbyDummyList);
   const isGuestLogin = isGuestUser();
   const userProps = useUserTrackingProps();
 
   const registerTournament = (webUrl: string) => {
     amplitudeTrackEvent(amplitudeEvents.REGISTER_NOW, userProps, {
-      screenName: HOME_FEED
+      screenName: HOME_FEED,
     });
-    isGuestLogin
-      ? showSignupModal()
-      : openWebView(webUrl)
+    isGuestLogin ? showSignupModal() : openWebView(webUrl);
   };
 
   const openWebView = (webUrl: string) => {
@@ -35,7 +33,7 @@ const NearbyHorizontalList = ({showSignupModal}: PpaTournamentProps) => {
     //   url: webUrl,
     //   title: Labels.homeFeed.Tournaments_near_you,
     // });
-  }
+  };
 
   const renderListItems = (item: ItemProps) => {
     return (
@@ -63,7 +61,9 @@ const NearbyHorizontalList = ({showSignupModal}: PpaTournamentProps) => {
             />
           </View>
           <Button
-            onPress={() => {registerTournament(item.address)}}
+            onPress={() => {
+              registerTournament(item.address);
+            }}
             color={Color.chineseBlack}
             height={Spacing.medium1}
             title={'Buttons.REGISTER_NOW'}

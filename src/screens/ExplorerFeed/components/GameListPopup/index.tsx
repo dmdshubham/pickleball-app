@@ -8,14 +8,20 @@ import GameCard from '@components/GameCard';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { changeApiGameObj } from '../../../../models/gameModel';
 import TextButtonRow from '@components/TextButtonRow';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import { isGuestUser } from '@utils/authRoles';
+import { push } from '@utils/navUtils';
+import * as screens from '../../../../constants/screens';
 
 const GameListPopup = ({
   handleClose,
   selectedLocation,
   showSignupModal,
-  gameList = []
+  gameList = [],
 }: gameListPopupProps) => {
   const [listData, setListData] = useState(gameList);
+  const isGuestLogin = isGuestUser();
 
   const renderGameCard = ({ item }: any) => (
     <GameCard
@@ -25,7 +31,14 @@ const GameListPopup = ({
     />
   );
 
-  const createGame = () => {};
+  const createGame = () => {
+    handleClose();
+    if (isGuestLogin) {
+      showSignupModal;
+    } else {
+      push(screens.CREATE_NEW_GAME, { isEdit: false });
+    }
+  };
 
   const noGameNearby = () => (
     <TextButtonRow
