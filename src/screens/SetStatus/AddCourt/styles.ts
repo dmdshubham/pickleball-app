@@ -69,14 +69,4 @@ export const styles = StyleSheet.create({
     width: Percentages.percent110,
     paddingHorizontal: Spacing.large3
   },
-  footerLoader: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 10,  // Adjust padding as needed
-  },
-  footerText: {
-    fontSize: 16,
-    color: Color.dimGray,  // Change this to any color you prefer
-    marginTop: 5,  // Add some space between spinner and text
-  },
 });

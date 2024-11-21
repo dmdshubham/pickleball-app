@@ -8,6 +8,7 @@ export const useFetchCombinedCourts = () => {
   const [loading, setLoading] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const [page, setPage] = useState(0);
+  const [hasMoreData, setHasMoreData] = useState(true);
   const { lat, long, county } = useLocation();
 
   const fetchCourtsData = async (page) => {
@@ -20,12 +21,16 @@ export const useFetchCombinedCourts = () => {
         const data = await getCombinedCourts(params, page);
         const validatedData = validationDataLocations(data);
 
-        setCourtsData(prevData => ({
-          locations: [...prevData.locations, ...validatedData.locations],
-        }));
+        if (validatedData.locations.length === 0) {
+          setHasMoreData(false);
+        } else {
+          setCourtsData(prevData => ({
+            locations: [...prevData.locations, ...validatedData.locations],
+          }));
+        }
       } catch (err) {
         console.error('Error fetching courts data:', err);
-        setLoadingMore(false);
+        setHasMoreData(false);
       } finally {
         setLoading(false);
         setLoadingMore(false);
@@ -34,7 +39,7 @@ export const useFetchCombinedCourts = () => {
   };
 
   const loadMoreCourts = () => {
-    if (!loadingMore) {
+    if (!loadingMore && hasMoreData) {
       setPage(prevPage => prevPage + 1);
     }
   };
@@ -48,6 +53,6 @@ export const useFetchCombinedCourts = () => {
     loading,
     loadMoreCourts,
     loadingMore,
+    hasMoreData,
   };
 };
-

@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import PaginationFooter from '@components/PaginationFooter';
 
 const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const [searchText, setSearchText] = useState('');
@@ -29,7 +30,8 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
     state => state?.reducer?.userStatus?.status,
   );
 
-  const { courtsData, loading, loadMoreCourts, loadingMore } = useFetchCombinedCourts();
+  const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
+    useFetchCombinedCourts();
   const listData = courtsData?.locations;
 
   useEffect(() => {
@@ -102,16 +104,6 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
 
   const isEmpty = listData?.length === 0;
 
-  // Footer loader component to show when loading more data
-  const renderFooter = () => {
-    return loadingMore ? (
-      <View style={styles.footerLoader}>
-        <ActivityIndicator size="large" color={Color.arcticLime} />
-        <Text content="Loading more..." style={styles.footerText} />
-      </View>
-    ) : null;
-  };
-
   return (
     <ModalView onRequestClose={handleClose}>
       {loading ? (
@@ -159,8 +151,8 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
                     />
                   )}
                   onEndReached={loadMoreCourts}
-                  onEndReachedThreshold={0.8}
-                  ListFooterComponent={renderFooter}
+                  onEndReachedThreshold={1}
+                  ListFooterComponent={() => loadingMore && hasMoreData ? <PaginationFooter/> : null}
                   contentContainerStyle={styles.flatlistContainer}
                 />
               )}
