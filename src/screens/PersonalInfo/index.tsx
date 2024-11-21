@@ -25,7 +25,7 @@ import { BOTTOM_TAB } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import EnterCode from './EnterCode';
-import { formatPhoneNumber } from '@utils/commonUtils';
+import { alertBox, formatPhoneNumber } from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -36,8 +36,9 @@ import { useAuth } from '@redux/hooks/useAuth';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { CountryCodeListProps } from '../../types/common';
 import { Status } from '@enums/ENUM';
-import { StepOneProfileParams } from './types';
+import { ConfirmOtpParamsTypes, StepOneProfileParams } from './types';
 import { defaultCountryObj } from '../../data/DummyDataList';
+import { useTranslation } from 'react-i18next';
 
 type PersonalInfoRouteProps = RouteProp<RootStackParamList, 'PersonalInfo'>;
 
@@ -56,6 +57,7 @@ const PersonalInfo = () => {
     useGetUserDetails();
   const { data, updateUserDetailAPI, clearUserStateData } =
     useUpdateUserDetails();
+  const { t } = useTranslation();
 
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
@@ -75,7 +77,8 @@ const PersonalInfo = () => {
   const [step, setStep] = useState(StepsUI.personalInfo);
   const [isChecked, setIsChecked] = useState(true);
   const [phoneNumberError, setPhoneNumberError] = useState<string>('');
-  const [selectedCountry, setSelectedCountry] = useState<CountryCodeListProps>(defaultCountryObj);
+  const [selectedCountry, setSelectedCountry] =
+    useState<CountryCodeListProps>(defaultCountryObj);
   const [otp, setOtp] = useState<string[]>(['', '', '', '', '', '']);
   const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
@@ -108,10 +111,8 @@ const PersonalInfo = () => {
   }, [step]);
 
   useEffect(() => {
-    if(step === StepsUI.personalInfo){
-      fetchCountryCodeList();
-    }
-  }, [step]);
+    fetchCountryCodeList();
+  }, []);
 
   useEffect(() => {
     updateDetail({
@@ -162,6 +163,25 @@ const PersonalInfo = () => {
       .finally(() => setIsLoading(false));
   };
 
+  const _handleConfirmOtp = (apiParams: ConfirmOtpParamsTypes) => {
+    setIsLoading(true);
+    dispatch(postConfirmVerificationCode(apiParams))
+      .then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          setStep(StepsUI.uploadProfile);
+          setStepCount(Steps.Step3);
+          setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
+          setSubHeader('Labels.onboarding.Step_Two_Subheading');
+        } else {
+          alertBox({
+            title: t('Alert.otpErrorTitle'),
+            message: t('Alert.otpErrorMessage'),
+          });
+        }
+      })
+      .finally(() => setIsLoading(false));
+  };
+
   const handleNext = () => {
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
       screenName: PERSONAL_INFO,
@@ -192,17 +212,7 @@ const PersonalInfo = () => {
         code: otp.join(''),
         phone_country_id: Number(selectedCountry?.id),
       };
-      setIsLoading(true);
-      dispatch(postConfirmVerificationCode(confirmOtpParams))
-        .then(response => {
-          if (response?.meta?.requestStatus === Status.FULLFILLED) {
-            setStep(StepsUI.uploadProfile);
-            setStepCount(Steps.Step3);
-            setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
-            setSubHeader('Labels.onboarding.Step_Two_Subheading');
-          }
-        })
-        .finally(() => setIsLoading(false));
+      _handleConfirmOtp(confirmOtpParams);
     } else if (step === StepsUI.uploadProfile) {
       setStep(StepsUI.birthday);
       setStepCount(Steps.Step3);
