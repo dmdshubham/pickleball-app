@@ -208,6 +208,7 @@ const AddNewCourt: React.FC = () => {
             role={showMap && isLocationValid ? ButtonRole.primary : buttonRole}
             onBackPress={handleBackPress}
             onNextPress={handleNext}
+            isNextDisable={buttonRole == ButtonRole.default ? true : false}
           />
         </View>
       )}
