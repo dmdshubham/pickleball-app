@@ -53,8 +53,7 @@ const PersonalInfo = () => {
     postConfirmVerificationCode,
   } = useAuth();
 
-  const { userData, loading, getUserDetailAPI, updateDetail } =
-    useGetUserDetails();
+  const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
   const { data, updateUserDetailAPI, clearUserStateData } =
     useUpdateUserDetails();
   const { t } = useTranslation();
@@ -96,13 +95,14 @@ const PersonalInfo = () => {
         setStep(StepsUI.uploadProfile);
       }
     }
-  }, [route]);
+  }, [route?.params?.navigateToStep]);
+
   useEffect(() => {
     if (step === StepsUI.personalInfo) {
       getUserDetailAPI();
       clearUserStateData();
     }
-  }, [data]);
+  }, [step]);
 
   useEffect(() => {
     if (step !== StepsUI.enterCode) {
@@ -126,7 +126,16 @@ const PersonalInfo = () => {
       setIsChecked,
       userData,
     });
-    if (phoneNumber && step === StepsUI.personalInfo) {
+    if (userData?.phone) {
+      setPhoneNumber(userData?.phone);
+    }
+    if (userData?.phone_country_id) {
+      let updatedCountry = CountryCodeList.filter(
+        item => Number(item.id) === userData?.phone_country_id,
+      );
+      setSelectedCountry(updatedCountry[0]);
+    }
+    if (userData?.phone && step === StepsUI.personalInfo) {
       setStep(StepsUI.uploadProfile);
       setStepCount(Steps.Step3);
       setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
@@ -168,6 +177,7 @@ const PersonalInfo = () => {
     dispatch(postConfirmVerificationCode(apiParams))
       .then(response => {
         if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          setIsLoading(false);
           setStep(StepsUI.uploadProfile);
           setStepCount(Steps.Step3);
           setHeader('Labels.onboarding.Put_A_face_To_Your_Name');

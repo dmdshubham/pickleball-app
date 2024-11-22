@@ -305,6 +305,7 @@ export interface UserDataTypeProps {
   updated_at: string;
   uuid: string;
   zip: string;
+  phone_country_id: number;
 }
 
 export interface FriendListTypes {
