@@ -14,6 +14,7 @@ import { styles } from './styles';
 import { Color, Fonts, FontSizes, ResizeMode } from '@constants/common';
 import { Labels } from '@constants/labels';
 import { isGuestUser } from '@utils/authRoles';
+import UserXIcon from '@assets/images/userX';
 
 interface props {
   title: string;
@@ -40,7 +41,7 @@ const TopBar = ({
     <View>
       <View style={styles.container}>
         <View style={styles.leftIconImg}>
-          <BatBall />
+          <UserXIcon/>
         </View>
         <View style={styles.centerView}>
           <Text
