@@ -102,6 +102,9 @@ const PersonalInfo = () => {
       getUserDetailAPI();
       clearUserStateData();
     }
+    if (step === StepsUI.uploadProfile) {
+      setIsLoading(false)
+    }
   }, [step]);
 
   useEffect(() => {
@@ -177,7 +180,6 @@ const PersonalInfo = () => {
     dispatch(postConfirmVerificationCode(apiParams))
       .then(response => {
         if (response?.meta?.requestStatus === Status.FULLFILLED) {
-          setIsLoading(false);
           setStep(StepsUI.uploadProfile);
           setStepCount(Steps.Step3);
           setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
