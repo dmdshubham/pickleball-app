@@ -230,6 +230,8 @@ export interface ModalViewProps extends ModalProps {
   visible?: ModalProps['visible'];
   children?: ReactNode;
   fromSignup?: boolean;
+  animation?:ModalProps['animationType']
+  onRequestClose?:() => void
 }
 
 export interface GameDirectoryTypeProps {
