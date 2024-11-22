@@ -16,11 +16,19 @@ const GroupList = ({
   lastMessage,
   pressOnChannel,
   openOptionModal,
+  channelCoverUrl,
 }: GroupListProps) => {
   const { STRINGS } = useLocalization();
-  const channelUrl = channel?.coverUrl.includes('https')
-    ? { uri: channel?.coverUrl }
+  
+  let imageUrl =
+    channel?.customType === ChatEnum.PrivateChat
+      ? channelCoverUrl
+      : channel?.coverUrl;
+
+  const channelUrl = imageUrl?.includes('https')
+    ? { uri: imageUrl }
     : CHAT_USER_DEFAULT_PIC;
+    
   return (
     <>
       <Pressable

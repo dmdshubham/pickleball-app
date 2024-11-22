@@ -40,8 +40,7 @@ const App = () => {
   const handleCreateChannel = async (channel: SendbirdGroupChannel) => {
     try {
       await channel.updateChannel({
-        name: channel?.members[1].nickname,
-        coverUrl: channel?.members[1]?.plainProfileUrl,
+        name: ChatEnum.PrivateChat,
         isDistinct: true,
         isDiscoverable: false,
         isPublic: false,
