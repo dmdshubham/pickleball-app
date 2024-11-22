@@ -2,6 +2,7 @@ import { Alert, Linking, Platform, PixelRatio, Dimensions } from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
+import type { GroupChannel } from '@sendbird/chat/groupChannel';
 
 import { CalendarGameType, LocationDeltas } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
@@ -450,3 +451,21 @@ export function getConvertedDistance(meters: number): string {
     return `${(meters * 0.001).toFixed(2)} km`;
   }
 }
+export const getChannelName = (
+  channel: GroupChannel | undefined,
+  currentUserId?: string,
+) => {
+  const members = channel?.members.filter(
+    member => member?.userId !== currentUserId,
+  );
+  return members && members?.length > 0 ? members[0]?.nickname : 'Private Chat';
+};
+export const getChannelProfileUrl = (
+  channel: GroupChannel | undefined,
+  currentUserId?: string,
+) => {
+  const members = channel?.members.filter(
+    member => member?.userId !== currentUserId,
+  );
+  return members && members?.length > 0 ? members[0]?.plainProfileUrl : '';
+};
