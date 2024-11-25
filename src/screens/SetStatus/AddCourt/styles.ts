@@ -29,7 +29,8 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.6,
     shadowRadius: BorderRadius.small2,
     elevation: Thickness.large1,
-    marginTop: Spacing.xxxLarge4
+    marginTop: Spacing.xxxLarge4,
+    flex: Spacing.xSmall1,
   },
   flatlistStyle: {
     gap: Spacing.medium4,
@@ -44,6 +45,9 @@ export const styles = StyleSheet.create({
   },
   textBottomSpace: {
     marginBottom: Spacing.large3
+  },
+  flatlistContainer:{
+    paddingBottom: Spacing.spacing150
   },
   horizontalLine: {
     height: Dimension.xxxxSmall2,
@@ -64,5 +68,5 @@ export const styles = StyleSheet.create({
     bottom: Percentages.zero,
     width: Percentages.percent110,
     paddingHorizontal: Spacing.large3
-  }
+  },
 });

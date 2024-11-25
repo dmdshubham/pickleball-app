@@ -58,9 +58,10 @@ export const getRecentCourtsList = async() => {
   return response;
 };
 
-export const getCombinedCourts = async params => {
+export const getCombinedCourts = async (params, page = 1, limit = 15) => {
+  const radius = calculateRadiusInMeter(MapRadius);
   const response = await getData(
-    `${API_ENDPOINTS.COMBINED_COURTS}?q=${params.county}&centre_at_lat=${params.lat}&centre_at_long=${params.long}&radius_in_meters=${MapRadius}`,
+    `${API_ENDPOINTS.COMBINED_COURTS}?q=${params.county}&centre_at_lat=${params.lat}&centre_at_long=${params.long}&radius_in_meters=${radius}&page=${page}&limit=${limit}`,
   );
   return response;
 };

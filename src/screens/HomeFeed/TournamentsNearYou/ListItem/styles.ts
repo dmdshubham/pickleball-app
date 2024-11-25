@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     borderBottomLeftRadius: BorderRadius.medium4,
   },
   tournamentLogo: {
-    height: Height.height170,
+    height: Height.height150,
   },
   listTextView: {
     backgroundColor: Color.greyDark,
@@ -31,7 +31,6 @@ export const styles = StyleSheet.create({
   locationView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginBottom: Spacing.small3
   },
   locationTxt: {
     marginVertical: Spacing.medium1,

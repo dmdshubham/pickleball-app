@@ -1,12 +1,14 @@
-import { View, FlatList } from 'react-native';
+import { View, FlatList, TouchableOpacity, ImageBackground } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { FontSizes, Fonts } from '@constants/common';
+import { Color, Dimension, FontSizes, Fonts, Opacity } from '@constants/common';
 import ModalView from '@components/ModalView';
 import ListItem from './ListItem';
 import { CourtAndTimeListProps, ListItemProps } from './Types/types';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { CourtAndTimeListType } from '@enums/ENUM';
+import { ANIMATION_TYPE } from '@constants/enum';
+import { CrossIcon, TRANSPARENT_BG } from '@assets/images';
 
 const ModalForCourtAndTimeList = ({
   handleClose,
@@ -16,15 +18,20 @@ const ModalForCourtAndTimeList = ({
   type,
 }: CourtAndTimeListProps) => {
   return (
-    <ModalView onRequestClose={handleClose}>
-      <View style={styles.centeredView}>
+    <ModalView onRequestClose={handleClose} animationType={ANIMATION_TYPE.FADE}>
+      <ImageBackground source={TRANSPARENT_BG} style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.textView}>
+            <View style={styles.headingRowText}>
             <Text
               content={heading}
               fontFamily={Fonts.workSansSemiBold}
               fontSize={FontSizes.fontLarge4}
             />
+              <TouchableOpacity style={styles.closeIconButton} activeOpacity={Opacity.opacity7} onPress={handleClose}>
+              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+              </TouchableOpacity>
+            </View>
             {type === CourtAndTimeListType.COURTS && listData.length === 0 ? (
               <View style={styles.noCourts}>
                 <Text
@@ -57,13 +64,14 @@ const ModalForCourtAndTimeList = ({
             )}
           </View>
           <OnboardingFooter
+            style={{backgroundColor:Color.chineseBlack}}
             backTitle={'Buttons.BACK'}
             nextTitle={'Buttons.EDIT'}
             onBackPress={handleClose}
             onNextPress={handleEdit}
           />
         </View>
-      </View>
+      </ImageBackground>
     </ModalView>
   );
 };

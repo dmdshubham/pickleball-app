@@ -55,6 +55,8 @@ const API_ENDPOINTS = {
     `${DATA_ENDPOINT}/lookup_countries?current_page=1&is_enabled=true&page_size=300`,
   SEND_OTP: `${USER_ENDPOINT}/send-verification-code`,
   CONFRIM_OTP: `${USER_ENDPOINT}/check-verification-code`,
+  //Friends and Followers
+  UPLOAD_CONTACTS: 'v1/users/contacts',
 };
 
 export default API_ENDPOINTS;

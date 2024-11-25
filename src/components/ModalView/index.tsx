@@ -2,7 +2,7 @@ import React from 'react';
 import { Modal, TouchableWithoutFeedback, Keyboard, View } from 'react-native';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { ModalViewProps } from '../../types/common';
-import { PanGestureHandler } from 'react-native-gesture-handler';
+import { GestureEvent, PanGestureHandler, PanGestureHandlerEventPayload } from 'react-native-gesture-handler';
 import globalStyles from '@styles/globalStyles';
 
 const ModalView = ({
@@ -11,16 +11,17 @@ const ModalView = ({
   transparent = true,
   visible = true,
   onRequestClose,
+  animationType
 }: ModalViewProps) => {
-  const handleGesture = event => {
+  const handleGesture = (event:GestureEvent<PanGestureHandlerEventPayload>) => {
     if (event.nativeEvent.translationY > 100) {
-      onRequestClose?.();
+      onRequestClose && onRequestClose();
     }
   };
 
   return (
     <Modal
-      animationType={fromSignup ? ANIMATION_TYPE.NONE : ANIMATION_TYPE.SLIDE}
+      animationType={fromSignup ? ANIMATION_TYPE.NONE : animationType ? animationType : ANIMATION_TYPE.SLIDE}
       transparent={transparent}
       visible={visible}
       onRequestClose={onRequestClose}>

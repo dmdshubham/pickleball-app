@@ -7,20 +7,23 @@ import {
   Platform,
 } from 'react-native';
 import { ButtonRole, Color } from '@constants/common';
-import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
-import { popToTop, push } from '@utils/navUtils';
+import { push } from '@utils/navUtils';
 import { CONTACT_FRIENDS } from '@constants/screens';
 import Contacts from 'react-native-contacts';
+import { ContactListType } from './types';
+import useUpdateContacts from '@redux/hooks/useUpdateContacts';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const FindContacts = ({}) => {
   const { t } = useTranslation();
-  const [contacts, setContacts] = useState<string[]>([]);
+  const [contacts, setContacts] = useState<ContactListType[]>([]);
+  const { data, loading, error, sendContactsDetails } = useUpdateContacts();
 
   useEffect(() => {
     requestPermission();
@@ -53,11 +56,18 @@ const FindContacts = ({}) => {
   const syncContact = () => {
     Contacts.getAll()
       .then(contacts => {
-        const mobileNumbers = contacts
-          .flatMap(contact => contact.phoneNumbers)
-          .filter(phone => phone.label === 'mobile')
-          .map(phone => phone.number);
-        setContacts(mobileNumbers);
+        const formattedContacts = contacts.map(contact => {
+          const mobileNumber =
+            contact.phoneNumbers.find(phone => phone.label === 'mobile')
+              ?.number || '';
+          return {
+            first_name: contact?.givenName,
+            last_name: contact?.familyName,
+            contact_email: contact?.emailAddresses[0]?.email || '',
+            contact_phone: mobileNumber,
+          };
+        });
+        setContacts(formattedContacts);
       })
       .catch(e => {
         console.log(e);
@@ -65,15 +75,26 @@ const FindContacts = ({}) => {
   };
 
   const openPrivecyPolicy = () => {};
+  const updateContactDetails = () => {
+    sendContactsDetails(contacts);
+    push(CONTACT_FRIENDS);
+  };
 
   const onContinue = () => {
+    updateContactDetails();
+  };
+
+  const onClickSkip = () => {
     push(CONTACT_FRIENDS);
   };
 
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.mainContainer]}>
+      <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
-        <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
+        <TouchableOpacity
+          onPress={() => onClickSkip()}
+          style={styles.skipButton}>
           <Text content={t('Labels.contacts.skip')} style={styles.skipHeader} />
         </TouchableOpacity>
         <Text
