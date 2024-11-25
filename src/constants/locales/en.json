@@ -669,6 +669,8 @@
     "joinGameError": "Join Game Error",
     "memberAlreadyExists": "Member Already Exists",
     "cannotAccessTheChannel":"Cannot access the channel. You may not be a member.",
-    "channelAccessError":"Channel Access Error"
+    "channelAccessError":"Channel Access Error",
+    "otpErrorTitle": "Verification Failed",
+    "otpErrorMessage": "Invalid verification code"
   }
 }

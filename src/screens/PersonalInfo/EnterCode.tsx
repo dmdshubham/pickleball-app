@@ -33,6 +33,8 @@ const EnterCode = ({
   onPressback,
   otp,
   setOtp,
+  resendOtp,
+  restartTimer,
 }: EnterCodeProps) => {
   const inputRefs = useRef<(TextInput | null)[]>([]);
   const [timer, setTimer] = useState<number>(TimerValue.SECOND_60);
@@ -55,10 +57,10 @@ const EnterCode = ({
     const newOtp = [...otp];
     newOtp[index] = text;
     setOtp(newOtp);
-    if (text && index < Length.length3) {
+    if (text && index < Length.length5) {
       inputRefs.current[index + Length.length1]?.focus();
     }
-    if (index === Length.length3 && text) {
+    if (index === Length.length5 && text) {
       Keyboard.dismiss();
     }
   };
@@ -78,12 +80,18 @@ const EnterCode = ({
   }, [isRunning, timer]);
 
   const resetTimer = useCallback(() => {
-    setTimer(TimerValue.SECOND_60);
-    setIsRunning(true);
+    resendOtp();
   }, []);
 
+  useEffect(() => {
+    if (restartTimer) {
+      setTimer(TimerValue.SECOND_60);
+      setIsRunning(true);
+    }
+  }, [restartTimer]);
+
   const continueBtnRole =
-    otp.join('').length === Length.length4
+    otp.join('').length === Length.length6
       ? ButtonRole.primary
       : ButtonRole.default;
 
