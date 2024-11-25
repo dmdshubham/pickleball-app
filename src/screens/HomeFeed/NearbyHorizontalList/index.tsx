@@ -81,6 +81,7 @@ const NearbyHorizontalList = ({ showSignupModal }: PpaTournamentProps) => {
         extraData={listData}
         keyExtractor={(item, index) => index.toString()}
         horizontal
+        showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.flatlistStyle}
         renderItem={({ item }: ListItemProps) => renderListItems(item)}
       />

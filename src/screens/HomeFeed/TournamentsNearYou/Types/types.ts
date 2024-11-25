@@ -8,7 +8,7 @@ interface ItemProps {
 }
 export interface ListItemProps {
   item: ItemProps;
-  onRegiterPress: (detailUrl: string) => void
+  onRegiterPress: (detailUrl: string, title: string) => void
 }
 export interface closeButtonProps {
   handleCloseTournaments: () => void;

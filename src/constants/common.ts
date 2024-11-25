@@ -69,6 +69,7 @@ export enum Color {
   borderColor = '#393741',
   lightWhite = '#ADACB0',
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
+  transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
 }
 
@@ -338,6 +339,7 @@ export enum Height {
   height50 = 50,
   height56 = 56,
   height80 = 80,
+  height120 = 120,
   height150 = 150,
   height170 = 170,
   height200 = 200,
