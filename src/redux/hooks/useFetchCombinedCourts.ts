@@ -16,7 +16,7 @@ export const useFetchCombinedCourts = () => {
       if (lat && long && county) {
         setLoading(true);
         try {
-          const params = {county,lat,long};
+          const params = { county, lat, long };
           const courtsdata = await getCombinedCourts(params);
           const validatedData = validationDataLocations(courtsdata);
           setCourtsData(validatedData);
@@ -28,6 +28,10 @@ export const useFetchCombinedCourts = () => {
           setLoading(false);
         }
       }
+
+      setTimeout(() => {
+        setLoading(false);
+      }, 5000);
     };
 
     fetchCombinedCourts();
