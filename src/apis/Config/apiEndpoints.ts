@@ -48,6 +48,7 @@ const API_ENDPOINTS = {
   JOIN_GROUP: `${GROUP_ENDPOINT}/join`,
 
   //Friends and Followers
+  UPLOAD_CONTACTS: 'v1/users/contacts',
   SUGGESTED_FOLLOWS: 'v1/users/contacts/suggest-follows',
 };
 
