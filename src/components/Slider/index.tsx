@@ -1,5 +1,5 @@
 import { windowWidth } from '@constants/common';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, PanResponder } from 'react-native';
 import { styles } from './styles';
 import { SliderValues } from '@enums/ENUM';
@@ -8,19 +8,27 @@ interface SliderProps {
   min?: number,
   max?: number,
   initialValue?: number,
-  onValueChange?: (value: number) => void
+  onValueChange?: (value: number) => void;
+  sliderValue?: number;
 }
 
 const Slider = ({ 
   min = SliderValues.MIN, 
   max = SliderValues.MAX, 
   initialValue = SliderValues.MIN, 
-  onValueChange 
+  onValueChange,
+  sliderValue
 }: SliderProps) => {
   const [value, setValue] = useState(initialValue);
   const trackWidth = windowWidth - 50;
   const thumbSize = 40;
   let startValue = value;
+
+  useEffect(() => {
+    if (sliderValue) {
+      setValue(sliderValue);
+    }
+  }, [sliderValue]);
 
   const panResponder = PanResponder.create({
     onStartShouldSetPanResponder: () => true,
