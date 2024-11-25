@@ -69,6 +69,7 @@ export enum Color {
   borderColor = '#393741',
   lightWhite = '#ADACB0',
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
+  transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
 }
 
