@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View, SafeAreaView, FlatList } from 'react-native';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -12,12 +12,20 @@ import { otherContacts, suggestedContacts } from '../../../data/DummyDataList';
 import { navigate, popToTop } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import { USER_PROFILE } from '@constants/screens';
+import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 
 const SearchFollowers = ({}) => {
   const { t } = useTranslation();
   const [searchText, setSearchText] = useState('');
   const [suggested, setSuggested] = useState(suggestedContacts);
   const [others, setOthers] = useState(otherContacts);
+  const { data, loading, error, getSuggestedFollowList } = useSuggestedFollow();
+
+  useEffect(() => {
+    getSuggestedFollowList();
+  }, []);
+
+  console.log(data, '--data--');
 
   const handleFollow = (id: string, listType: 'suggested' | 'others') => {
     const updateList = (list: any[]) => {
@@ -69,30 +77,30 @@ const SearchFollowers = ({}) => {
         />
       </View>
 
+      <Text
+        content={t('Labels.contacts.suggested')}
+        style={styles.sectionTitle}
+      />
+
+      <FlatList
+        horizontal
+        data={suggested}
+        renderItem={renderSuggestedItem}
+        keyExtractor={item => item.id}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.cardsContainer}
+      />
+
       <FlatList
         data={others}
         renderItem={renderContactItem}
         keyExtractor={item => item.id}
         ItemSeparatorComponent={() => <View style={styles.sepreterView}></View>}
         ListHeaderComponent={() => (
-          <>
-            <Text
-              content={t('Labels.contacts.suggested')}
-              style={styles.sectionTitle}
-            />
-            <FlatList
-              horizontal
-              data={suggested}
-              renderItem={renderSuggestedItem}
-              keyExtractor={item => item.id}
-              showsHorizontalScrollIndicator={false}
-              contentContainerStyle={styles.cardsContainer}
-            />
-            <Text
-              content={t('Labels.contacts.othersToFollow')}
-              style={styles.sectionTitle}
-            />
-          </>
+          <Text
+            content={t('Labels.contacts.othersToFollow')}
+            style={styles.sectionTitle}
+          />
         )}
       />
     </SafeAreaView>

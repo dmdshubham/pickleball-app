@@ -46,6 +46,9 @@ const API_ENDPOINTS = {
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
   CREATE_NEW_GROUP: `${GROUP_ENDPOINT}/`,
   JOIN_GROUP: `${GROUP_ENDPOINT}/join`,
+
+  //Friends and Followers
+  SUGGESTED_FOLLOWS: 'v1/users/contacts/suggest-follows',
 };
 
 export default API_ENDPOINTS;
