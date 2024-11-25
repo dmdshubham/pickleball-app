@@ -47,6 +47,7 @@ const SelectLanguage = () => {
         <FlatList
           data={languageList}
           renderItem={({ item }) => RenderLanguageList({ item, selectItem })}
+          showsVerticalScrollIndicator={false}
           keyExtractor={({ item }) => item?.id + ''}
         />
       </View>

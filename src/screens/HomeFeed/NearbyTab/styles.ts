@@ -11,6 +11,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium1,
   },
   bottomContainer: {
-    height: verticalScale(Height.height250)
+    height: verticalScale(Height.height120)
   }
 });
