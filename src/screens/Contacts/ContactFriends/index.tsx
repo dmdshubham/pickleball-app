@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, View, SafeAreaView, FlatList } from 'react-native';
 import { ButtonRole, Color } from '@constants/common';
-import { Buttons, Labels } from '@constants/labels';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import Button from '@components/Button';
@@ -9,29 +8,21 @@ import { styles } from './styles';
 import CloseGray from '@assets/images/closeGray';
 import ContactCard from '@components/ContactCard';
 import { ContactTypes } from './types';
-import { contactsList } from '../../../data/DummyDataList';
 import { popToTop, push } from '@utils/navUtils';
 import { SEARCH_FOLLOWERS } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
+import { useRoute } from '@react-navigation/native';
 
 const ContactFriends = ({}) => {
   const { t } = useTranslation();
-  const [contacts, setContacts] = useState(contactsList);
+  const route = useRoute();
+  const { data } = route.params;
 
   const renderItem = ({ item }: { item: ContactTypes }) => (
-    <ContactCard item={item} onFollow={() => onFollow(item?.id)} />
+    <ContactCard item={item} onFollow={() => onFollow(item?.uuid)} />
   );
 
-  const onFollow = (id: string) => {
-    const updateList = (list: any[]) => {
-      return list.map(contact =>
-        contact.id === id
-          ? { ...contact, isFollowing: !contact.isFollowing }
-          : contact,
-      );
-    };
-    setContacts(updateList(contacts));
-  };
+  const onFollow = (id: string) => {};
 
   const onContinue = () => {
     push(SEARCH_FOLLOWERS);
@@ -51,14 +42,14 @@ const ContactFriends = ({}) => {
         <Text
           content={
             t('Labels.contacts.excellent') +
-            contacts.length +
+            data.length +
             t('Labels.contacts.alreadyMemberPickleball')
           }
           style={styles.semiTitleText}
         />
 
         <FlatList
-          data={contacts}
+          data={data}
           renderItem={renderItem}
           keyExtractor={item => item.name}
           numColumns={2}

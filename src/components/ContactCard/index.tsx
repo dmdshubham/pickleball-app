@@ -19,9 +19,15 @@ const ContactCard = ({ item, onFollow }: ContactCardProps) => {
   return (
     <View style={styles.cardContainer}>
       <View style={styles.initialsCircle}>
-        <Text content={getInitials(item?.name)} style={styles.initialsText} />
+        <Text
+          content={getInitials(item?.first_name + ' ' + item?.last_name)}
+          style={styles.initialsText}
+        />
       </View>
-      <Text content={item?.name} style={styles.nameText} />
+      <Text
+        content={item?.first_name + ' ' + item?.last_name}
+        style={styles.nameText}
+      />
       <TouchableOpacity
         style={[
           styles.followButton,
