@@ -57,7 +57,7 @@ const TournamentsNearYou = ({
     } catch (error) {}
   };
 
-  const registerTournament = (webUrl: string) => {
+  const registerTournament = (webUrl: string, title: string) => {
     handleCloseTournaments();
     isGuestLogin
       ? showSignupModal()

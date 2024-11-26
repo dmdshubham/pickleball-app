@@ -20,27 +20,28 @@ const RatingsInfo = () => {
   } | null>();
   return (
     <>
-      <View
-        style={[
-          styles.rateYourSelfContainer,
-          styles.marginTop32,
-          styles.marginBottom8,
-        ]}>
-        <Text
-          content={'Labels.ratings.What_Rating_Am_I'}
-          style={globalStyles.header2}
-        />
-        <TouchableOpacity
-          onPress={() => setIsRatingInfoVisible(!isRatingInfoVisible)}>
+      <TouchableOpacity
+        onPress={() => setIsRatingInfoVisible(!isRatingInfoVisible)}>
+        <View
+          style={[
+            styles.rateYourSelfContainer,
+            styles.marginTop32,
+            styles.marginBottom8,
+          ]}>
+          <Text
+            content={'Labels.ratings.What_Rating_Am_I'}
+            style={globalStyles.header2}
+          />
           {isRatingInfoVisible ? <ArrowUp /> : <ArrowDown />}
-        </TouchableOpacity>
-      </View>
-      {isRatingInfoVisible && 
-        <SkillRatingsList  
+        </View>
+      </TouchableOpacity>
+      {isRatingInfoVisible && (
+        <SkillRatingsList
           SkillLevelRangeData={SkillLevelRangeData}
-          setRatingRangeData={setRatingRangeData} 
+          setRatingRangeData={setRatingRangeData}
           selectedSkill={setSelectedSkillRange}
-          />}
+        />
+      )}
     </>
   );
 };

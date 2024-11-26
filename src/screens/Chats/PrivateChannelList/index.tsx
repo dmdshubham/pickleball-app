@@ -8,7 +8,7 @@ import { useIIFE } from '@sendbird/uikit-utils';
 import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import { navigate } from '@utils/navUtils';
 import { Labels } from '@constants/labels';
-import { leaveFromGroup } from '@utils/commonUtils';
+import { getChannelName, getChannelProfileUrl, leaveFromGroup } from '@utils/commonUtils';
 import { GROUP_CHANNEL, PRIVATE_CHAT } from '@constants/screens';
 import GroupOptionModal from '../GroupChannelList/components/GroupOptionModal';
 import GroupList from '../GroupChannelList/components/GroupList';
@@ -22,7 +22,7 @@ const GroupChannelListFragment = createGroupChannelListFragment({
 });
 
 const PrivateChannelList = () => {
-  const { sdk } = useSendbirdChat();
+  const { sdk, currentUser } = useSendbirdChat();
   const [openModal, setOpenModal] = useState<boolean>(false);
   const [muteStatus, setMuteStatus] = useState<boolean>(false);
   const [selectedChannel, setSelectedChannel] = useState<
@@ -62,7 +62,8 @@ const PrivateChannelList = () => {
           });
         }}
         renderGroupChannelPreview={({ channel }) => {
-          const channelName = channel?.name || Labels.chatFeed.UnnamedGroup;
+          const privateChannelName = getChannelName(channel, currentUser?.userId);
+          const privateChannelCover = getChannelProfileUrl(channel, currentUser?.userId)          
           const lastMessage =
             channel?.lastMessage?.message || Labels.chatFeed.NoMessages;
           const unreadMessageCount = useIIFE(() =>
@@ -72,7 +73,8 @@ const PrivateChannelList = () => {
             <>
                 <GroupList
                   channel={channel}
-                  channelName={channelName}
+                  channelName={privateChannelName}
+                  channelCoverUrl={privateChannelCover}
                   lastMessage={lastMessage}
                   unreadMessageCount={unreadMessageCount}
                   pressOnChannel={() =>

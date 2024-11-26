@@ -1,20 +1,18 @@
-import { Image, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { Location_marker } from '@assets/images';
 import Text from '@components/Text';
 import {
   Fonts,
   FontSizes,
-  Color,
-  ButtonRole,
-  Percentages,
 } from '@constants/common';
-import Button from '@components/Button';
-import { Buttons } from '@constants/labels';
 import { ListItemProps } from '../Types/types';
 
 const ListItem = ({ item, onRegiterPress }: ListItemProps) => (
-  <View style={styles.listMainView}>
+  <TouchableOpacity 
+    onPress={() => onRegiterPress(item.detailUrl, item.title)}
+    style={styles.listMainView}
+  >
     <View style={styles.listImgView}>
       <Image
         source={{ uri: item.logo }}
@@ -45,15 +43,8 @@ const ListItem = ({ item, onRegiterPress }: ListItemProps) => (
           numberOfLines={2}
         />
       </View>
-      <Button
-        onPress={() => onRegiterPress(item.detailUrl)}
-        color={Color.chineseBlack}
-        title={'Buttons.REGISTER_NOW'}
-        role={ButtonRole.primarySmallHeight}
-        width={Percentages.percent65}
-      />
     </View>
-  </View>
+  </TouchableOpacity>
 );
 
 export default ListItem;

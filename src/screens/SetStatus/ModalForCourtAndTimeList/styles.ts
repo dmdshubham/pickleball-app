@@ -6,7 +6,8 @@ import {
   BorderRadius,
   Dimension,
   Thickness,
-  Alignment
+  Alignment,
+  FlexDirection
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -14,11 +15,11 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    backgroundColor: 'rgba(103, 101, 109, 0.7)',
+    backgroundColor: Color.transparentBlack80Percent,
   },
   modalView: {
     width: Percentages.percent95,
-    backgroundColor: Color.black,
+    backgroundColor: Color.chineseBlack,
     borderRadius: BorderRadius.medium4,
     shadowColor: Color.black,
     shadowOffset: {
@@ -50,4 +51,12 @@ export const styles = StyleSheet.create({
   noteText: {
     color: Color.dimGray,
   },
+  headingRowText:{
+    flexDirection:FlexDirection.row,
+    alignItems:Alignment.center,
+    justifyContent:Alignment.space_between
+  },
+  closeIconButton:{
+    padding:Spacing.small1
+  }
 });

@@ -7,4 +7,5 @@ export type GroupListProps = {
     lastMessage: string;
     pressOnChannel: () => void;
     openOptionModal: () => void;
+    channelCoverUrl?:string
 }

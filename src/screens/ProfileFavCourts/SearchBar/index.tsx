@@ -31,7 +31,7 @@ const SearchBar = ({
   };
 
   const onChangeText = (text: string) => {
-    const q = text.replace(/^\s+/, '');
+    const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
     setSearchVal(q);
     handleSearch(q);
   };
