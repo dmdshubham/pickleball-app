@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View, SafeAreaView, FlatList } from 'react-native';
-import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
@@ -8,24 +7,27 @@ import CloseGray from '@assets/images/closeGray';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import SuggestedCard from '../components/SuggestedCard';
 import ContactListItem from '../components/ContactListItem';
-import { otherContacts, suggestedContacts } from '../../../data/DummyDataList';
+import { otherContacts } from '../../../data/DummyDataList';
 import { navigate, popToTop } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import { USER_PROFILE } from '@constants/screens';
 import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
+import { SuggestedContact } from '../components/types';
 
 const SearchFollowers = ({}) => {
   const { t } = useTranslation();
   const [searchText, setSearchText] = useState('');
-  const [suggested, setSuggested] = useState(suggestedContacts);
   const [others, setOthers] = useState(otherContacts);
+  const [suggested, setSuggested] = useState<SuggestedContact[]>([]);
   const { data, loading, error, getSuggestedFollowList } = useSuggestedFollow();
+
+  useEffect(() => {
+    setSuggested(data);
+  }, [data]);
 
   useEffect(() => {
     getSuggestedFollowList();
   }, []);
-
-  console.log(data, '--data--');
 
   const handleFollow = (id: string, listType: 'suggested' | 'others') => {
     const updateList = (list: any[]) => {
@@ -77,19 +79,22 @@ const SearchFollowers = ({}) => {
         />
       </View>
 
-      <Text
-        content={t('Labels.contacts.suggested')}
-        style={styles.sectionTitle}
-      />
-
-      <FlatList
-        horizontal
-        data={suggested}
-        renderItem={renderSuggestedItem}
-        keyExtractor={item => item.id}
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.cardsContainer}
-      />
+      {suggested?.length > 0 ? (
+        <>
+          <Text
+            content={t('Labels.contacts.suggested')}
+            style={styles.sectionTitle}
+          />
+          <FlatList
+            horizontal
+            data={suggested}
+            renderItem={renderSuggestedItem}
+            keyExtractor={item => item.uuid}
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.cardsContainer}
+          />
+        </>
+      ) : null}
 
       <FlatList
         data={others}

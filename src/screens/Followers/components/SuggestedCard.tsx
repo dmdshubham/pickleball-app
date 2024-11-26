@@ -1,6 +1,5 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
-import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import { styles } from './styles';
 import SmallCloseGray from '@assets/images/SmallCrossIcon';
@@ -27,9 +26,15 @@ const SuggestedCard = ({
         <SmallCloseGray />
       </TouchableOpacity>
       <View style={styles.initialsCircle}>
-        <Text content={getInitials(item?.name)} style={styles.initialsText} />
+        <Text
+          content={getInitials(item?.first_name + ' ' + item?.last_name)}
+          style={styles.initialsText}
+        />
       </View>
-      <Text content={item?.name} style={styles.nameText} />
+      <Text
+        content={item?.first_name + ' ' + item?.last_name}
+        style={styles.nameText}
+      />
       <Text
         content={t('Labels.contacts.contactAddressBook')}
         style={styles.subtitleText}

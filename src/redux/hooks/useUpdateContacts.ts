@@ -15,8 +15,10 @@ const useUpdateContacts = () => {
     try {
       const response = await uploadContacts(data);
       setData(response);
+      setLoading(false);
       return response;
     } catch (err) {
+      setLoading(false);
       setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
       sentryCaptureException(error, sentryEvents.UPLOAD_CONTACTS);
     } finally {

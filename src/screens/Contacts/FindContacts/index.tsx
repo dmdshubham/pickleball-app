@@ -14,11 +14,10 @@ import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
 import { push } from '@utils/navUtils';
-import { CONTACT_FRIENDS } from '@constants/screens';
+import { CONTACT_FRIENDS, SEARCH_FOLLOWERS } from '@constants/screens';
 import Contacts from 'react-native-contacts';
 import { ContactListType } from './types';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const FindContacts = ({}) => {
   const { t } = useTranslation();
@@ -28,6 +27,12 @@ const FindContacts = ({}) => {
   useEffect(() => {
     requestPermission();
   }, []);
+
+  useEffect(() => {
+    if (contacts.length > 0) {
+      updateContactDetails();
+    }
+  }, [contacts]);
 
   const requestPermission = async () => {
     try {
@@ -77,20 +82,20 @@ const FindContacts = ({}) => {
   const openPrivecyPolicy = () => {};
   const updateContactDetails = () => {
     sendContactsDetails(contacts);
-    push(CONTACT_FRIENDS);
   };
 
   const onContinue = () => {
-    updateContactDetails();
+    push(CONTACT_FRIENDS, {
+      data: data,
+    });
   };
 
   const onClickSkip = () => {
-    push(CONTACT_FRIENDS);
+    push(SEARCH_FOLLOWERS);
   };
 
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.mainContainer]}>
-      <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <TouchableOpacity
           onPress={() => onClickSkip()}

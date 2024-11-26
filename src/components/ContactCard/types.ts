@@ -4,8 +4,9 @@ export interface ContactCardProps {
 }
 
 export interface Contact {
-  id: string;
-  name: string;
+  uuid: string;
+  first_name: string;
+  last_name: string;
   image?: string;
   isFollowing?: boolean;
 }
