@@ -39,11 +39,9 @@ const Filters = ({
             <TouchableOpacity
               onPress={() => {
                 const newItems = [...data];
-                newItems[slugIndex].content.forEach((item, index) => {
-                  newItems[slugIndex].content[index].isSelected = false;
-                });
                 newItems[slugIndex].content[itemIndex].isSelected =
-                  !data[slugIndex].content[itemIndex].isSelected;
+                  !newItems[slugIndex].content[itemIndex].isSelected;
+
                 setData(newItems);
               }}
               style={[
