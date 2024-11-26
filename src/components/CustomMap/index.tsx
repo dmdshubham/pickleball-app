@@ -43,6 +43,7 @@ const CustomMap = ({
   style,
   resetToMaxZoom,
   resetSliderValue,
+  mapRef,
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
@@ -135,6 +136,7 @@ const CustomMap = ({
       ]}>
       <MapView
         {...rest}
+        ref={mapRef}
         style={styles.mapView}
         region={region}
         onRegionChangeComplete={setRegion}

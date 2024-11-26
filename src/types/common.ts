@@ -1,6 +1,6 @@
-import { ReactNode } from 'react';
+import { ReactNode, RefObject } from 'react';
 import { ModalProps, ViewProps, ViewStyle } from 'react-native';
-import { MapViewProps } from 'react-native-maps';
+import MapView, { MapViewProps } from 'react-native-maps';
 
 interface CourtAvailability {
   ID: number;
@@ -71,6 +71,7 @@ export interface CustomMapProps extends MapViewProps {
   style?: ViewStyle;
   resetToMaxZoom?: boolean;
   resetSliderValue?: (val: number) => void;
+  mapRef?:RefObject<MapView>;
 }
 
 export interface DropDownListProps {

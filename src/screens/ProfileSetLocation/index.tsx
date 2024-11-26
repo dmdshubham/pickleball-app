@@ -79,8 +79,8 @@ const ProfileSetLocation = () => {
   const animateToRegion = {
     latitude: location?.latitude ?? 0,
     longitude: location?.longitude ?? 0,
-    latitudeDelta: LocationDeltas.LATITUDE_DELTA,
-    longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
+    latitudeDelta: LocationDeltas.MAX_LATITUDE_DELTA,
+    longitudeDelta: LocationDeltas.MAX_LONGITUDE_DELTA,
   };
 
   return (
@@ -93,7 +93,7 @@ const ProfileSetLocation = () => {
         <View style={globalStyles.flex1}>
           {location ? (
             <CustomMap
-              ref={mapRef}
+              mapRef={mapRef}
               location={location}
               radius={sliderValue}
               courts={courtsData}
