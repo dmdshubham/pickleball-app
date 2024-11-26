@@ -223,11 +223,26 @@ export interface CountryCodeProps {
   dial_code: string;
   code: string;
 }
+
+export interface CountryCodeListProps {
+  abbreviation: string;
+  id: string;
+  international_country_calling_code: string;
+  title: string;
+  state_title: string;
+  zip_code_title: string;
+  system_text_number_id: string;
+  abbreviation_2_digit: string;
+  display_order: string;
+  is_enabled: boolean;
+  region_type: string;
+}
 export interface CountryCodePickerProps {
   isVisible: boolean;
   onDismiss?: ModalProps['onDismiss'];
   onRequestClose?: ModalProps['onRequestClose'];
-  selectedCountryCode: (val:string) => void;
+  selectedCountryCode: (val: CountryCodeListProps) => void;
+  countryData: CountryCodeListProps[];
 }
 export interface ModalViewProps extends ModalProps {
   transparent?: ModalProps['transparent'];
@@ -296,6 +311,7 @@ export interface UserDataTypeProps {
   updated_at: string;
   uuid: string;
   zip: string;
+  phone_country_id: number;
 }
 
 export interface FriendListTypes {
