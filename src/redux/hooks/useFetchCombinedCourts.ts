@@ -11,10 +11,13 @@ export const useFetchCombinedCourts = () => {
   const [hasMoreData, setHasMoreData] = useState(true);
   const { lat, long, county } = useLocation();
 
-  const fetchCourtsData = async (page) => {
+  const fetchCourtsData = async page => {
     if (lat && long && county) {
-      if (page === 0) setLoading(true);
-      else setLoadingMore(true);
+      if (page === 0) {
+        setLoading(true);
+      } else {
+        setLoadingMore(true);
+      }
 
       try {
         const params = { county, lat, long };
@@ -46,6 +49,9 @@ export const useFetchCombinedCourts = () => {
 
   useEffect(() => {
     fetchCourtsData(page);
+    setTimeout(() => {
+      setLoading(false);
+    }, 5000);
   }, [lat, long, county, page]);
 
   return {
