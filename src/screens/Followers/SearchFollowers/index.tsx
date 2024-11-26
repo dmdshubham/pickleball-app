@@ -13,6 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { USER_PROFILE } from '@constants/screens';
 import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 import { SuggestedContact } from '../components/types';
+import { UserFollowersEnum } from '@enums/ENUM';
 
 const SearchFollowers = ({}) => {
   const { t } = useTranslation();
@@ -29,7 +30,10 @@ const SearchFollowers = ({}) => {
     getSuggestedFollowList();
   }, []);
 
-  const handleFollow = (id: string, listType: 'suggested' | 'others') => {
+  const handleFollow = (
+    id: string,
+    listType: UserFollowersEnum.SUGGESTED | UserFollowersEnum.OTHERS,
+  ) => {
     const updateList = (list: any[]) => {
       return list.map(contact =>
         contact.id === id
@@ -38,10 +42,10 @@ const SearchFollowers = ({}) => {
       );
     };
     switch (listType) {
-      case 'suggested':
+      case UserFollowersEnum.SUGGESTED:
         setSuggested(updateList(suggested));
         break;
-      case 'others':
+      case UserFollowersEnum.OTHERS:
         setOthers(updateList(others));
         break;
     }
@@ -50,7 +54,7 @@ const SearchFollowers = ({}) => {
   const renderSuggestedItem = ({ item }: any) => (
     <SuggestedCard
       item={item}
-      onFollow={() => handleFollow(item.id, 'suggested')}
+      onFollow={() => handleFollow(item.id, UserFollowersEnum.SUGGESTED)}
       onPressUser={() => navigate(USER_PROFILE)}
       onClose={() => {}}
     />
@@ -59,7 +63,7 @@ const SearchFollowers = ({}) => {
   const renderContactItem = ({ item }: any) => (
     <ContactListItem
       contact={item}
-      onFollow={() => handleFollow(item.id, 'others')}
+      onFollow={() => handleFollow(item.id, UserFollowersEnum.OTHERS)}
       onPressUser={() => navigate(USER_PROFILE)}
     />
   );

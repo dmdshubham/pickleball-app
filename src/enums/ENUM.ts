@@ -208,3 +208,7 @@ export enum UserProfileEnum {
   ACTIVITIES = 'Activities',
   PADDLES = 'Paddles',
 }
+export enum UserFollowersEnum {
+  SUGGESTED = 'suggested',
+  OTHERS = 'others',
+}
