@@ -115,6 +115,7 @@ const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
             contentContainerStyle={styles.flatlistStyle}
             style={styles.listMainStyle}
             renderItem={renderLocationCard}
+            showsVerticalScrollIndicator={false}
           />
         </View>
       </View>

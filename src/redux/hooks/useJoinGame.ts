@@ -1,6 +1,8 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { joinGame } from '@redux/reducers/joinGameSlice';
 import { AppDispatch, RootState } from '@redux/store';
+import { Alert } from 'react-native';
+import { errorMessage } from '@constants/errorMessage';
 
 export const useJoinGame = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -12,6 +14,9 @@ export const useJoinGame = () => {
   const joinGameWithCode = (joiningCode: string) => {
     if(joiningCode){
       dispatch(joinGame(joiningCode));
+    }
+    else{
+      Alert.alert(errorMessage.NO_JOINING_CODE)
     }
   };
 

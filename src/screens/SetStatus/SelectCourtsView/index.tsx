@@ -26,6 +26,9 @@ const SelectCourtsView = ({
   const { recentCourts = [] } = useSelector(
     state => state?.reducer?.recentCourts,
   );
+  // not using this data since we added pagination, getting limited data on set status
+  // on the basis of this data from add court if select some courts we cannot filter out data
+  // may be we need to change the flow where user can select the courts first and then timings
   const { courtsData, loading } = useFetchCombinedCourts();
 
   const handleToggleButton = () => {
@@ -47,7 +50,7 @@ const SelectCourtsView = ({
     <View>
       <SelectCourtsTimeView
         heading={Labels.setStatus.Select_Courts}
-        listData={courtsData?.locations}
+        listData={courts}
         plusButtonClick={() => setShowAddCourts(true)}
         toggleButtonClick={handleToggleButton}
         viewButtonClick={() => setShowFavouriteCourts(true)}
@@ -68,9 +71,6 @@ const SelectCourtsView = ({
       ) : null}
       {showAddCourts && (
         <AddCourt
-          favcourts={locations}
-          listData={courtsData?.locations}
-          recentCourts={recentCourts}
           handleClose={() => setShowAddCourts(false)}
           onSaveCourts={handleSelectCourts}
         />

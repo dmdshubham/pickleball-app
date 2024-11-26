@@ -8,8 +8,6 @@ import GameCard from '@components/GameCard';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { changeApiGameObj } from '../../../../models/gameModel';
 import TextButtonRow from '@components/TextButtonRow';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
 import { isGuestUser } from '@utils/authRoles';
 import { push } from '@utils/navUtils';
 import * as screens from '../../../../constants/screens';
@@ -27,9 +25,14 @@ const GameListPopup = ({
     <GameCard
       item={changeApiGameObj(item)}
       closePopup={handleClose}
-      showSignupModal={showSignupModal}
+      showSignupModal={handleSignup}
     />
   );
+
+  const handleSignup = () => {
+    handleClose();
+    showSignupModal && showSignupModal()
+  }
 
   const createGame = () => {
     handleClose();

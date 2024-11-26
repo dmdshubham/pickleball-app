@@ -38,12 +38,12 @@ const ExploreFeed = () => {
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
     amplitudeTrackEvent(`${itemName} clicked`, userProps, {
-      screenName: EXPLORE_FEED
+      screenName: EXPLORE_FEED,
     });
   };
 
   const handleSearch = (text: string) => {
-    setSearchText(text);
+    setSearchText(text.trim());
   };
 
   const renderTabContent = () => {

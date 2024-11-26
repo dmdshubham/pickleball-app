@@ -796,3 +796,36 @@ export const profileMoreOptionData = [
     key: ProfileEnum.report,
   },
 ];
+
+export const ReportUserReason = [
+  {
+    id: '1',
+    label: Labels.contacts.inappropriateBehaviour,
+  },
+  {
+    id: '2',
+    label: Labels.contacts.harassment,
+  },
+  {
+    id: '3',
+    label: Labels.contacts.spam,
+  },
+  {
+    id: '4',
+    label: Labels.contacts.otherReport,
+  },
+];
+
+export const defaultCountryObj = {
+  abbreviation: 'USA',
+  id: '231',
+  international_country_calling_code: '+1',
+  title: 'United States',
+  state_title: 'State',
+  zip_code_title: 'Zip',
+  system_text_number_id: '1',
+  abbreviation_2_digit: 'US',
+  display_order: '2',
+  is_enabled: true,
+  region_type: '',
+};

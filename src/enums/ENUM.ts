@@ -212,3 +212,10 @@ export enum UserFollowersEnum {
   SUGGESTED = 'suggested',
   OTHERS = 'others',
 }
+
+export enum RequestMethodsEnum {
+  GET = 'GET',
+  POST = 'POST',
+  PATCH = 'PATCH',
+  DELETE = 'DELETE',
+}
