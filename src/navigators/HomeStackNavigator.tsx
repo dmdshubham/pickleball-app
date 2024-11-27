@@ -18,6 +18,7 @@ import PaddlePassport from '@screens/PaddlePassport';
 import DuprConnection from '@screens/ProfileRating/DuprConnection/DuprConnection';
 import FinalRatings from '@screens/ProfileRating/FinalRatings';
 import Help from '@screens/HomeFeed/Help';
+import CalenderFeed from '@screens/CalendarFeed';
 
 const AppStack = createStackNavigator();
 
@@ -62,6 +63,7 @@ const HomeStackNavigator = () => {
         component={DuprConnection}
       />
       <AppStack.Screen name={screens.FINAL_RATINGS} component={FinalRatings} />
+      <AppStack.Screen name={screens.CALENDAR_FEED} component={CalenderFeed} />
     </AppStack.Navigator>
   );
 };

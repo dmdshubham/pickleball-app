@@ -7,7 +7,9 @@ import {
   Fonts,
   FlexDirection,
   Dimension,
+  FontSizes,
 } from '@constants/common';
+import { rf, rh, rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   safeAreaContainer: {
@@ -20,7 +22,7 @@ export const styles = StyleSheet.create({
   },
   header: {
     flexDirection: FlexDirection.row,
-    paddingHorizontal: Spacing.large4,
+    paddingHorizontal: Spacing.large3,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
     height: Dimension.xxxLarge3,
@@ -32,7 +34,25 @@ export const styles = StyleSheet.create({
     width: Percentages.hundred,
     backgroundColor: Color.black,
   },
-  dateListContainer:{
-    paddingBottom:Spacing.spacing150
+  dateListContainer: {
+    paddingBottom: rh(Spacing.spacing100),
+  },
+  iconAndTextWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  backIcon: {
+    marginRight: rw(Spacing.medium2),
+    padding: Spacing.small1,
+  },
+  buttonRowWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.large2,
+    marginBottom: rh(Spacing.medium1),
+    justifyContent:Alignment.space_between
+  },
+  buttonTitle:{
+    fontSize:rf(FontSizes.fontSmall4)
   }
 });

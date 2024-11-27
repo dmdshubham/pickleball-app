@@ -276,7 +276,10 @@ export const pushCalendarEventsToDates = (
   dateArray: Moment[],
   eventData: CalendarDateEvents[],
 ) => {
-  const maxDate = moment().add(30, CalendarGameType.DAYS);
+  const maxDate = moment()
+    .add(1, CalendarGameType.MONTH)
+    .endOf(CalendarGameType.MONTH);
+
   return dateArray
     .filter((dateTime: Moment) =>
       dateTime.isSameOrBefore(maxDate, CalendarGameType.DAY),

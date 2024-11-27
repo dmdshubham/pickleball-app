@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native';
 import { Alignment, BorderRadius, BorderWidth, ButtonRole, Color, Dimension, FlexDirection, FontSizes, Fonts, Spacing } from '../../constants/common';
+import { rf } from '@utils/commonUtils';
 
 const baseButtonContainer: ViewStyle = {
   height: Dimension.medium2,
@@ -39,6 +40,7 @@ const getContainerStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.duprConnectButton, styles.duprConnectButton],
     [ButtonRole.transparentContainerActiveGreen, styles.transparentContainerActiveGreen],
     [ButtonRole.primarySmallHeight, styles.primarySmallContainer],
+    [ButtonRole.primarySelected, styles.primarySelectedContainer]
   ]);
   return containerStylesMap.get(role);
 };
@@ -55,6 +57,7 @@ const getTextStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.duprConnectButton, styles.duprConnectText],
     [ButtonRole.transparentContainerActiveGreen, styles.transparentText],
     [ButtonRole.primarySmallHeight, styles.primaryTextSmall],
+    [ButtonRole.primarySelected, styles.primarySelectedText]
   ]);
   return containerStylesMap.get(role);
 };
@@ -152,6 +155,19 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansMedium
   },
+  primarySelectedContainer:{
+    ...baseButtonContainer,
+    backgroundColor: Color.iris,
+    color: Color.white,
+    fontSize: rf(FontSizes.fontSmall4),
+    fontFamily: Fonts.workSansMedium
+  },
+  primarySelectedText:{
+    ...smallTextStyle,
+    color: Color.white,
+    fontSize:rf(FontSizes.fontSmall4),
+
+  }
 });
 
 export { getContainerStyle, getTextStyle };
