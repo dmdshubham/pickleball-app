@@ -158,7 +158,7 @@ const CalendarFeed = () => {
     if (currentMonth !== firstItemMonth && flatListRef.current) {
       flatListRef.current.scrollToIndex({
         index: 0,
-        animated: true,
+        animated: false,
       });
       return;
     }
@@ -169,7 +169,7 @@ const CalendarFeed = () => {
     if (index !== -1 && flatListRef.current) {
       flatListRef.current.scrollToIndex({
         index,
-        animated: true,
+        animated: false,
       });
     }
   };
