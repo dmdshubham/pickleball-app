@@ -1,6 +1,6 @@
 import Text from '@components/Text';
 import { ButtonRole, Fonts, FontSizes } from '@constants/common';
-import { ScrollView, View } from 'react-native';
+import { FlatList, ScrollView, View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import { styles } from './styles';
 import SelectCourtsView from '../SelectCourtsView';
@@ -17,7 +17,7 @@ const SetStatusAvailable = ({
   onSaveCourts,
   addedCourts,
   onSelectTimes,
-  onSave
+  onSave,
 }: SetStatusCallbackProps) => {
   const [currentStep, setCurrentStep] = useState('courts');
   const [selectedCourts, setSelectedCourts] = useState([]);
@@ -33,49 +33,68 @@ const SetStatusAvailable = ({
   };
 
   useEffect(() => {
-    currentStep === 'courts' && selectedCourts?.length === 0 ? setSaveDisabled(true) : setSaveDisabled(false);
+    currentStep === 'courts' && selectedCourts?.length === 0
+      ? setSaveDisabled(true)
+      : setSaveDisabled(false);
   }, [selectedCourts]);
 
   useEffect(() => {
-    currentStep === 'times' && selectedTimes?.length === 0 ? setSaveDisabled(true) : setSaveDisabled(false);
+    currentStep === 'times' && selectedTimes?.length === 0
+      ? setSaveDisabled(true)
+      : setSaveDisabled(false);
   }, [selectedTimes]);
 
   return (
     <>
-      <ScrollView
+      <FlatList
+        data={[1]}
         style={styles.container}
-        contentContainerStyle={styles.bottom80}>
-        <Text
-          content={Labels.setStatus.Let_Others_Know}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          style={styles.setLoc}
-        />
-        {/* <SelectCourtsView 
-        onSelectCourts={onSelectCourts} 
+        contentContainerStyle={styles.bottom80}
+        renderItem={() => {
+          return (
+            <>
+              <Text
+                content={Labels.setStatus.Let_Others_Know}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+                style={styles.setLoc}
+              />
+              {/* <SelectCourtsView
+        onSelectCourts={onSelectCourts}
         onSaveCourts={onSaveCourts}
         addedCourts={addedCourts}
       /> */}
-        {currentStep === 'courts' && <AddCourt onSaveCourts={onSelectCourts} selectedCourts={selectedCourts} />}
-        {currentStep === 'times' && (
-          <SelectTimeView onTimeSelect={onSelectTimes} selectedTimes={selectedTimes} />
-        )}
-      </ScrollView>
+              {currentStep === 'courts' && (
+                <AddCourt
+                  onSaveCourts={onSelectCourts}
+                  selectedCourts={selectedCourts}
+                />
+              )}
+              {currentStep === 'times' && (
+                <SelectTimeView
+                  onTimeSelect={onSelectTimes}
+                  selectedTimes={selectedTimes}
+                />
+              )}
+            </>
+          );
+        }}
+      />
       <View style={styles.bottomSpace}>
         <OnboardingFooter
           isNextDisable={saveDisabled}
           nextTitle={currentStep === 'courts' ? Buttons.NEXT : Buttons.SAVE}
           onBackPress={() => {
-            if(currentStep === 'times') {
+            if (currentStep === 'times') {
               setCurrentStep('courts');
-            }else{
+            } else {
               goBack();
             }
           }}
           onNextPress={() => {
-            if(currentStep === 'courts') {
+            if (currentStep === 'courts') {
               setCurrentStep('times');
-            }else{
+            } else {
               onSave(selectedCourts, selectedTimes);
             }
           }}
