@@ -16,11 +16,6 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.large2,
-  },
-  buttonContainer: {
-    alignItems: Alignment.center,
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
-    flex: 0.3,
+    justifyContent:Alignment.space_between
   },
 });

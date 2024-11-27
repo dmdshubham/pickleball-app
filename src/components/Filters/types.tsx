@@ -17,6 +17,7 @@ export interface closeButtonProps {
   handleClose: () => void;
   SkillLevelRangeData: RatingRangeData;
   setRatingRangeData: SetRatingRangeData;
+  isMultiSelection?: boolean;
 }
 export interface CustomInputProps {
   value: TextInputProps['value'];
@@ -28,5 +29,5 @@ export interface SkillRatingProps {
   selectedSkillRating?: (val: { min?: string; max?: string }) => void;
   SkillLevelRangeData?: RatingRangeData;
   setRatingRangeData?: SetRatingRangeData;
-  scrollEnabled?:boolean
+  scrollEnabled?: boolean;
 }

@@ -69,11 +69,17 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
   }, [searchedLocation])
 
   useEffect(()=>{
-    if(nearByGameData && nearByGameData.locations && nearByGameData.locations.length){
-      const courtsForMap = nearByGameData.locations.map((gameLocation)=> gameLocation.location)
-      setCourtData(courtsForMap)
+    if (
+      nearByGameData &&
+      nearByGameData.locations &&
+      nearByGameData.locations.length
+    ) {
+      const courtsForMap = nearByGameData.locations.map(
+        gameLocation => gameLocation.location,
+      );
+      setCourtData(courtsForMap);
     }
-  }, [nearByGameData])
+  }, [nearByGameData]);
 
   const createGame = () => {
     if (isGuestLogin) {
@@ -82,7 +88,7 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
       navigate(CREATE_NEW_GAME, { isEdit: false });
     }
     amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
-      screenName: EXPLORE_FEED
+      screenName: EXPLORE_FEED,
     });
   };
 
@@ -134,7 +140,7 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
     setGamesForLoc(item?.games ?? []);
     setIsVisibleGamesPopup(true);
     amplitudeTrackEvent(`${item} clicked`, userProps, {
-      screenName: EXPLORE_FEED
+      screenName: EXPLORE_FEED,
     });
   };
 
@@ -166,12 +172,13 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
           fontSize={FontSizes.fontLarge2}
           style={globalStyles.header2}
         />
-        <TouchableOpacity onPress={() => {
-          setIsVisibleGamesFilter(true);
-          amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
-            screenName: EXPLORE_FEED
-          });
-        }}>
+        <TouchableOpacity
+          onPress={() => {
+            setIsVisibleGamesFilter(true);
+            amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
+              screenName: EXPLORE_FEED,
+            });
+          }}>
           <FilterImg />
         </TouchableOpacity>
       </View>
@@ -234,6 +241,7 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
           handleClose={handleClose}
           SkillLevelRangeData={ratingRangeData}
           setRatingRangeData={setRatingRangeData}
+          isMultiSelection={true}
         />
       ) : null}
       {showGuestModal ? (

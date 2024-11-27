@@ -267,6 +267,8 @@ export enum DateFormat {
   MM = 'MM',
   HH_MM_A = 'hh:mm A',
   ddd_d_MMMM = 'ddd, D MMMM',
+  DD = 'DD',
+  MMM = 'MMM'
 }
 
 export enum Alignment {
@@ -298,6 +300,7 @@ export enum ButtonRole {
   duprConnectButton = 'duprConnectButton',
   transparentContainerActiveGreen = 'transparentContainerActiveGreen',
   primarySmallHeight = 'primarySmallHeight',
+  primarySelected = 'PrimarySelected'
 }
 
 export enum ButtonSubType {

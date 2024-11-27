@@ -8,7 +8,7 @@ import {
   Spacing,
   Thickness,
 } from '@constants/common';
-import { rw } from '@utils/commonUtils';
+import { rh, rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   container: {
@@ -54,5 +54,9 @@ export const styles = StyleSheet.create({
   cardListContainer: {
     paddingBottom: Spacing.medium1,
     paddingTop: Spacing.medium1,
+  },
+  noGamesText: {
+    textAlign: Alignment.center,
+    paddingVertical: rh(Spacing.medium1),
   },
 });
