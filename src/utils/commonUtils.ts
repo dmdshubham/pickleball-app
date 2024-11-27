@@ -63,7 +63,12 @@ export const calculateRadiusInMeter = (radius: number) =>
 export const convertMeterToKM = (meter: number) =>(meter / 1000).toFixed(2); // 1 km = 1000 mtrs
 
 export const getCurrentPosition = async () => {
-  return new Promise((resolve, reject) => {
+  return new Promise<{
+    latitude: number;
+    longitude: number;
+    latitudeDelta: number;
+    longitudeDelta: number;
+  }>((resolve, reject) => {
     Geolocation.getCurrentPosition(
       position => {
         const location = {
@@ -471,4 +476,13 @@ export const getChannelProfileUrl = (
     member => member?.userId !== currentUserId,
   );
   return members && members?.length > 0 ? members[0]?.plainProfileUrl : '';
+};
+
+export const calculateDeltas = (radius: number,latitude: number, zoomFactor: number ) => {
+  const milesToLatitudeDeltaFactor = 1 / 69; // 1 degree latitude = 69 miles
+  const milesToLongitudeDeltaFactor = 1 / (69 * Math.cos((latitude * Math.PI) / 180)); // Adjust for latitude
+
+  const latitudeDelta = milesToLatitudeDeltaFactor * radius * zoomFactor
+  const longitudeDelta = milesToLongitudeDeltaFactor * radius * zoomFactor
+  return { latitudeDelta, longitudeDelta };
 };

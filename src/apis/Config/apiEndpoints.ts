@@ -57,6 +57,7 @@ const API_ENDPOINTS = {
   CONFRIM_OTP: `${USER_ENDPOINT}/check-verification-code`,
   //Friends and Followers
   UPLOAD_CONTACTS: 'v1/users/contacts',
+  SUGGESTED_FOLLOWS: 'v1/users/contacts/suggest-follows',
 };
 
 export default API_ENDPOINTS;

@@ -23,5 +23,8 @@ export const styles = StyleSheet.create({
     paddingTop:Spacing.medium3,
     flexDirection: FlexDirection.row,
     justifyContent:Alignment.flex_end,
+  },
+  radiusContaier:{
+    flex:Spacing.spacingPoint2
   }
 });

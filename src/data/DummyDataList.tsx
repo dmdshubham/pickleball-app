@@ -736,19 +736,6 @@ export const ContactsData = [
   },
 ];
 
-export const contactsList = [
-  { id: '1', name: 'Everaldo Coelho', isFollowing: false },
-  { id: '2', name: 'Pat Gaughan', isFollowing: false },
-  { id: '3', name: 'Nick Nelson', isFollowing: false },
-  { id: '4', name: 'Artur Tkur', isFollowing: false },
-];
-
-export const suggestedContacts = [
-  { id: '1', name: 'Orlando Ralph', isFollowing: false },
-  { id: '2', name: 'Jason Santerre', isFollowing: false },
-  { id: '3', name: 'Pat Gaughan', isFollowing: false },
-];
-
 export const otherContacts = [
   { id: '4', name: 'Dwaine Wright', image: 'url', isFollowing: true },
   { id: '5', name: 'Karen Hudson', image: 'url', isFollowing: false },

@@ -1,5 +1,6 @@
-import { ReactNode } from 'react';
+import { ReactNode, RefObject } from 'react';
 import { ModalProps, ViewProps, ViewStyle } from 'react-native';
+import MapView, { MapViewProps } from 'react-native-maps';
 
 interface CourtAvailability {
   ID: number;
@@ -59,15 +60,18 @@ export interface Location {
   longitudeDelta: number;
 }
 
-export interface CustomMapProps {
+export interface CustomMapProps extends MapViewProps {
   location: Location;
-  radius?: number;
+  radius: number;
   courts?: Court[];
   showBottomSheet?: boolean;
   marker?: object;
   favCourtIds?: Array<string>;
   isFullScreenMap: boolean;
   style?: ViewStyle;
+  resetToMaxZoom?: boolean;
+  resetSliderValue?: (val: number) => void;
+  mapRef?:RefObject<MapView>;
 }
 
 export interface DropDownListProps {

@@ -1,18 +1,23 @@
 export interface ContactListItemProps {
-  contact: Contact;
+  contact: SuggestedContact;
   onFollow: () => void;
   onPressUser: () => void;
 }
 
-export interface Contact {
+export interface SuggestedContact {
+  uuid: string;
+  email: string;
+  profile_image: string;
+  phone_full: string;
   id: string;
-  name: string;
+  first_name: string;
+  last_name: string;
   image?: string;
   isFollowing?: boolean;
 }
 
 export interface SuggestedCardProps {
-  item: Contact;
+  item: SuggestedContact;
   onFollow: () => void;
   onClose: () => void;
   onPressUser: () => void;
