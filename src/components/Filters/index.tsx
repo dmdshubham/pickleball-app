@@ -22,6 +22,7 @@ const Filters = ({
   handleClose,
   SkillLevelRangeData,
   setRatingRangeData,
+  isMultiSelection,
 }: closeButtonProps) => {
   const [skillRatingSelection, setSkillRatingSelection] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
@@ -39,9 +40,16 @@ const Filters = ({
             <TouchableOpacity
               onPress={() => {
                 const newItems = [...data];
-                newItems[slugIndex].content[itemIndex].isSelected =
-                  !newItems[slugIndex].content[itemIndex].isSelected;
-
+                if (!isMultiSelection) {
+                  newItems[slugIndex].content.forEach((item, index) => {
+                    newItems[slugIndex].content[index].isSelected = false;
+                  });
+                  newItems[slugIndex].content[itemIndex].isSelected =
+                    !data[slugIndex].content[itemIndex].isSelected;
+                } else {
+                  newItems[slugIndex].content[itemIndex].isSelected =
+                    !newItems[slugIndex].content[itemIndex].isSelected;
+                }
                 setData(newItems);
               }}
               style={[
