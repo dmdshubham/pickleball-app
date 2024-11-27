@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import TabHeader from '@components/TabHeader';
-import { Labels } from '@constants/labels';
 import NearbyTab from './NearbyTab';
 import { styles } from './styles';
 import NewsTab from './NewsTab';
@@ -40,15 +39,16 @@ import { useIsFocused } from '@react-navigation/native';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import * as screen from '@constants/screens'
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.News');
-  const [showGuestModal, setShowGuestModal] = useState(false);
-  const { status } = useSelector(
-    state => state?.reducer?.userStatus?.status || '',
+  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
+  const  status  = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || '',
   );
   const { getStatus } = useUserStatus();
-  const [userStatus, setUserStatus] = useState('');
+  const [userStatus, setUserStatus] = useState<string>('');
   const { getFavCourt } = useFavCourtLocation();
   const { getData } = useGetAvailableTime();
 
@@ -187,7 +187,9 @@ const HomeFeed = () => {
                   : 'Labels.homeFeed.Guest_User'
               }
               statusPress={onPressStatus}
-              bellIconPress={() => {}}
+              bellIconPress={() => {
+                navigate(screen.CALENDAR_FEED)
+              }}
               availabilityText={userStatus}
               navigateToMyAccount={navigateToMyAccount}
               imageUrl={userData?.profile_image}
