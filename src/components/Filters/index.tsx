@@ -108,7 +108,8 @@ const Filters = ({
             </View>
           </View>
           <FlatList
-            style={styles.sectionBlockWrapper}
+            contentContainerStyle={styles.paddingBottom50}
+            style={[styles.sectionBlockWrapper]}
             data={data}
             renderItem={renderFilterItem}
             keyExtractor={item => item.slug}
