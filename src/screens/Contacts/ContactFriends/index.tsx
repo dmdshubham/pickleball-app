@@ -70,6 +70,7 @@ const ContactFriends = ({}) => {
 
         <FlatList
           data={contacts}
+          extraData={contacts}
           renderItem={renderItem}
           keyExtractor={item => item.uuid}
           numColumns={2}
