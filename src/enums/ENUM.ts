@@ -26,6 +26,8 @@ export const SliderValues = {
 export const LocationDeltas = {
   LATITUDE_DELTA: 1.15,
   LONGITUDE_DELTA: 1.25,
+  MAX_LATITUDE_DELTA:0.01,
+  MAX_LONGITUDE_DELTA:0.01
 };
 
 export const ToggleButtons = Object.freeze({
@@ -207,4 +209,15 @@ export enum Overflow {
 export enum UserProfileEnum {
   ACTIVITIES = 'Activities',
   PADDLES = 'Paddles',
+}
+export enum UserFollowersEnum {
+  SUGGESTED = 'suggested',
+  OTHERS = 'others',
+}
+
+export enum RequestMethodsEnum {
+  GET = 'GET',
+  POST = 'POST',
+  PATCH = 'PATCH',
+  DELETE = 'DELETE',
 }

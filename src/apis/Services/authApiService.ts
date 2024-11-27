@@ -3,6 +3,7 @@
 import { getData, patchData, postData } from '@apis/Config/commonRequests';
 import { ChangePasswordParams, LoginEndpointParams } from '../Types';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
+import { PBGO_TOKEN_VALUE } from '@constants/common';
 import { UpdateUserDetailsApiPropType } from '@screens/PersonalInfo/types';
 
 export const loginAPI = async (credentials: LoginEndpointParams) => {
@@ -54,5 +55,30 @@ export const emailVerificationAPI = async (tokennumber: string) => {
 
 export const deleteAccountAPI = async () => {
   const response = await getData(API_ENDPOINTS.DELETE_ACCOUNT);
+  return response;
+};
+
+export const countryCodeList = async () => {
+  const response = await getData(API_ENDPOINTS.COUNTRY_CODES, {
+    'PB-API-TOKEN' : PBGO_TOKEN_VALUE
+  });
+  return response;
+};
+
+export const sendVerificationCode = async (params: {
+  phone: string;
+  calling_code: string;
+}) => {
+  const response = await postData(API_ENDPOINTS.SEND_OTP, params);
+  return response;
+};
+
+export const confirmVerificationCode = async (params: {
+  phone: string;
+  calling_code: string;
+  code: string;
+  phone_country_id: number;
+}) => {
+  const response = await postData(API_ENDPOINTS.CONFRIM_OTP, params);
   return response;
 };

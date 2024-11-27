@@ -12,8 +12,10 @@ import { Fonts, FontSizes } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import Input from '@components/TextInput';
 import { codePickerStyles } from './styles';
-import { CountryCodePickerProps, CountryCodeProps } from '../../types/common';
-import CountryCodeData from '../../data/countryCode.json';
+import {
+  CountryCodeListProps,
+  CountryCodePickerProps,
+} from '../../types/common';
 import { isiOS } from '@constants/platform';
 import globalStyles from '@styles/globalStyles';
 import { BehaviourType } from '@enums/ENUM';
@@ -23,25 +25,25 @@ const CountryCodePicker = ({
   onRequestClose,
   onDismiss,
   selectedCountryCode,
+  countryData,
 }: CountryCodePickerProps) => {
   const [searchText, setSearchText] = useState<string>('');
   const [filteredCountries, setFilteredCountries] =
-    useState<CountryCodeProps[]>(CountryCodeData);
+    useState<CountryCodeListProps[]>(countryData);
 
   useEffect(() => {
-    const filteredData = CountryCodeData.filter(
-      country =>
-        country.name.toLowerCase().includes(searchText.toLowerCase()) ||
-        country.dial_code.includes(searchText),
-    );
+    const filteredData =
+      countryData &&
+      countryData.filter(
+        country =>
+          country?.title.toLowerCase().includes(searchText.toLowerCase()) ||
+          country?.international_country_calling_code?.includes(searchText),
+      );
     setFilteredCountries(filteredData);
   }, [searchText]);
 
-  const handleCountrySelect = (country: {
-    name: string;
-    dial_code: string;
-  }) => {
-    selectedCountryCode(country.dial_code);
+  const handleCountrySelect = (country: CountryCodeListProps) => {
+    selectedCountryCode(country);
     onDismiss && onDismiss();
   };
 
@@ -81,7 +83,7 @@ const CountryCodePicker = ({
                         <Text
                           fontSize={rf(FontSizes.fontSmall4)}
                           fontFamily={Fonts.workSansMedium}
-                          content={`${item.dial_code} | ${item.name}`}
+                          content={`${item?.international_country_calling_code} | ${item?.title}`}
                         />
                       </TouchableOpacity>
                     )}

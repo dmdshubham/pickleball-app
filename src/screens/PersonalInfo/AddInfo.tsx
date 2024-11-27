@@ -90,7 +90,7 @@ const AddInfo = ({
             />
           </View>
         </View>
-        {phoneNumberError && (
+        { phoneNumberError && !phoneNumberVal && (
           <View style={styles.errorViewStyle}>
             <InfoCircle />
             <Text

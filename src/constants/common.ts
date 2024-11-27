@@ -420,6 +420,7 @@ export enum Length {
   length3 = 3,
   length4 = 4,
   length5 = 5,
+  length6 = 6,
 }
 
 export enum InputMode {
@@ -630,8 +631,11 @@ export enum ProfileEnum {
   unfollow = 'unfollow',
   block = 'block',
   report = 'report',
+  resendOtp = 'resendOtp',
+  sendOtp = 'sendOtp'
 }
 
+export const PBGO_TOKEN_VALUE = '1414e10c-b5d2-4395-87c8-176b8132af18';
 export const GenderPrefix = {
   Male: 'M',
   Female: 'F',

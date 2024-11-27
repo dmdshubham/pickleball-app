@@ -1,68 +1,81 @@
-import { AxiosResponse } from 'axios';
+import { AxiosResponse, AxiosError } from 'axios';
 import client from './axiosConfig';
 import API_ENDPOINTS from './apiEndpoints';
 import { Alert } from 'react-native';
 import { errorMessage } from '@constants/errorMessage';
-import { handleError } from '@apis/Utils/utils';
+import { handleError, requestMethod } from '@apis/Utils/utils';
 import { API_RESPONSE } from '@constants/apiResponse';
+import { RequestMethodsEnum } from '@enums/ENUM';
 
-type RequestFunction = (url: string, params?: any) => Promise<AxiosResponse>;
+export type RequestFunction = (
+  url: string,
+  data?: any,
+  config?: any,
+) => Promise<AxiosResponse>;
 
 const handleRequest = async (
   request: RequestFunction,
   url: string,
-  params?: any,
+  data?: any,
+  header?: Record<string, string>,
 ): Promise<AxiosResponse> => {
   try {
-    let response = {};
+    // Default headers based on URL conditions
+    const defaultHeaders: Record<string, string> = {};
 
     if (
       url === API_ENDPOINTS.UPLOAD_PROFILE_IMAGE ||
-      url === API_ENDPOINTS.UPLOAD_COURT_IMAGE || 
+      url === API_ENDPOINTS.UPLOAD_COURT_IMAGE ||
       url === API_ENDPOINTS.UPLOAD_GROUP_IMAGE
     ) {
-      response = await request(url, params, {
-        headers: {
-          'Content-Type': 'multipart/form-data',
-        },
-      });
+      defaultHeaders['Content-Type'] = 'multipart/form-data';
     } else if (url.includes(API_ENDPOINTS.EMAIL_VERIFICATION)) {
-      response = await request(url, params, {
-        headers: {
-          'exclude-token': true,
-        },
-      });
+      defaultHeaders['exclude-token'] = 'true';
+    }
+
+    const headers = { ...defaultHeaders, ...header };
+
+    let response;
+    if (requestMethod(request) === RequestMethodsEnum.GET) {
+      response = await request(url, { headers });
     } else {
-      response = await request(url, params);
+      response = await request(url, data, { headers });
     }
-    return response.data;
-  } catch (error) {
-    if (error) {
-      if(error?.response?.data?.error === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
-        Alert.alert(errorMessage.INCORRECT_PASSWORD);
-      }
-      else if (error?.response?.data?.error) {
-        handleError(error);
-      } else {
-        Alert.alert(errorMessage.INTERNAL_SERVER_ERROR);
-      }
+    return response?.data;
+  } catch (error: any) {
+    const apiError = error?.response?.data?.error;
+    if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
+      Alert.alert(errorMessage.INCORRECT_PASSWORD);
+    } else if (apiError) {
+      handleError(error);
+    } else {
+      Alert.alert(errorMessage.INTERNAL_SERVER_ERROR);
     }
+
     throw error;
   }
 };
 
-export const getData = (url: string) => {
-  return handleRequest(client.get, url);
+export const getData = (url: string, headers?: Record<string, string>) => {
+  return handleRequest(client.get, url, undefined, headers);
 };
 
-export const postData = (url: string, params: any) => {
-  return handleRequest(client.post, url, params);
+export const postData = (
+  url: string,
+  data: any,
+  headers?: Record<string, string>,
+) => {
+  return handleRequest(client.post, url, data, headers);
 };
 
-export const patchData = (url: string, params: any) => {
-  return handleRequest(client.patch, url, params);
+export const patchData = (
+  url: string,
+  data: any,
+  headers?: Record<string, string>,
+) => {
+  return handleRequest(client.patch, url, data, headers);
 };
 
-export const deleteData = (url: string) => {
-  return handleRequest(client.delete, url);
+export const deleteData = (url: string, headers?: Record<string, string>) => {
+  return handleRequest(client.delete, url, undefined, headers);
 };

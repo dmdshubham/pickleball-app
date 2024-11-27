@@ -204,7 +204,7 @@ export const styles = StyleSheet.create({
   otpContainer: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
-    width: Percentages.percent80,
+    width: Percentages.percent90,
     marginBottom: rh(Spacing.medium1),
     alignSelf: Alignment.center,
     marginTop: rh(Spacing.large2),

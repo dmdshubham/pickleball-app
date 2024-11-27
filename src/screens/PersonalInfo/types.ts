@@ -73,6 +73,20 @@ export interface EnterCodeProps {
   onPressback: () => void;
   otp: string[];
   setOtp: React.Dispatch<React.SetStateAction<string[]>>;
+  resendOtp: () => void;
+  restartTimer?: boolean;
+}
+export interface StepOneProfileParams {
+  first_name: string;
+  last_name: string;
+  profile_step: number;
+}
+
+export interface ConfirmOtpParamsTypes {
+  phone: string;
+  calling_code: string;
+  code: string;
+  phone_country_id: number;
 }
 
 export interface UpdateUserDetailsApiPropType {
