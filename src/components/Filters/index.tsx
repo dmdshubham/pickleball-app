@@ -108,6 +108,7 @@ const Filters = ({
             </View>
           </View>
           <FlatList
+            showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.paddingBottom50}
             style={[styles.sectionBlockWrapper]}
             data={data}
