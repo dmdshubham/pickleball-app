@@ -1,16 +1,13 @@
 import { View, TouchableOpacity, FlatList } from 'react-native';
 import React, { useState } from 'react';
-import { Labels } from '../../constants/labels';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../components/Text';
 import {
   FontSizes,
   Fonts,
   Color,
-  SkillLevelRange,
 } from '../../constants/common';
 import { styles } from './styles';
-
 import ModalView from '@components/ModalView';
 import { ItemProps, closeButtonProps } from './types';
 import { CloseYellow } from '@assets/images';
@@ -23,9 +20,6 @@ const Filters = ({
   SkillLevelRangeData,
   setRatingRangeData,
 }: closeButtonProps) => {
-  const [skillRatingSelection, setSkillRatingSelection] = useState(
-    JSON.parse(JSON.stringify(SkillLevelRange)),
-  );
   const [data, setData] = useState(filterData);
 
   const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (

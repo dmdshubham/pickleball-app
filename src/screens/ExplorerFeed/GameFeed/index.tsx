@@ -19,7 +19,6 @@ import FriendListPopup from '../components/FriendsListPopup';
 import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import Filters from '@components/Filters';
 import { GameFilterData } from './filterGameData';
 import SignUpModal from '@components/SignUpModal';
@@ -33,8 +32,9 @@ import { CREATE_NEW_GAME, EXPLORE_FEED } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { GamesProps } from './types';
 
-const GameFeed = () => {
+const GameFeed = ({ searchedLocation  }: GamesProps) => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState();
@@ -46,7 +46,7 @@ const GameFeed = () => {
   const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
-  const radiusToSearchGame = 10; // TODO : Distance radius will be selcted by user in player profile (API change required)
+  const radiusToSearchGame = 5; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
@@ -62,6 +62,11 @@ const GameFeed = () => {
       );
     }
   }, [location]);
+
+  useEffect(() => {
+    if(searchedLocation)
+      setLocation(searchedLocation)
+  }, [searchedLocation])
 
   useEffect(()=>{
     if(nearByGameData && nearByGameData.locations && nearByGameData.locations.length){
