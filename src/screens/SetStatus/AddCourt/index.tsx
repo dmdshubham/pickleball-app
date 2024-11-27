@@ -15,6 +15,7 @@ import { useSelector } from 'react-redux';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 import PaginationFooter from '@components/PaginationFooter';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const [searchText, setSearchText] = useState('');
@@ -130,8 +131,8 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
               style={styles.textBottomSpace}
             />
 
-            {isEmpty ? (
-              <NoCourtData addCourtPress={addCourtPress} />
+            {loading ? (
+              <ActivityIndicatorComponent visible={loading} />
             ) : (
               <FlatList
                 data={filteredData}
