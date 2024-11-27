@@ -178,7 +178,10 @@ const CalendarFeed = () => {
     scrollToCurrentDate();
   }, [updatedCalendarData]);
 
-  const getItemLayout = (_: any, index: number) => ({
+  const getItemLayout = (
+    _: ArrayLike<CalendarEventsItemProps>,
+    index: number,
+  ) => ({
     length: ITEM_HEIGHT,
     offset: ITEM_HEIGHT * index,
     index,
