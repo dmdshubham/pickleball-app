@@ -1,15 +1,11 @@
-import { View, FlatList, ActivityIndicator } from 'react-native';
+import React, { useEffect, useState, useRef } from 'react';
+import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { ButtonRole, FontSizes, Fonts } from '@constants/common';
-import ModalView from '@components/ModalView';
 import ListItem from './ListItem';
 import { CourtListingProps } from './Types/types';
-import OnboardingFooter from '@components/Footer/Onboarding';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Color } from '@constants/common';
-import { useEffect, useState } from 'react';
-import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
@@ -17,8 +13,8 @@ import { isGuestUser } from '@utils/authRoles';
 import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import PaginationFooter from '@components/PaginationFooter';
+import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 
 const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const [searchText, setSearchText] = useState('');
@@ -33,6 +29,8 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
   const listData = courtsData?.locations;
+
+  const onEndReachedCalledDuringMomentum = useRef(false);
 
   useEffect(() => {
     if (searchText.trim() === '') {
@@ -84,14 +82,9 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
     });
   };
 
-  const isSaveDisabled = !selectedCourts || selectedCourts.length === 0;
-
-  const handleSave = () => {
-    if (selectedCourts.length > 0) {
-      onSaveCourts(selectedCourts);
-      handleClose();
-    }
-  };
+  useEffect(() => {
+    onSaveCourts(selectedCourts);
+  }, [selectedCourts, onSaveCourts]);
 
   const addCourtPress = () => {
     if (isGuestLogin) {
@@ -104,72 +97,64 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
 
   const isEmpty = listData?.length === 0;
 
-  return (
-    <ModalView onRequestClose={handleClose}>
-      {loading ? (
-        <ActivityIndicatorComponent visible={loading} />
-      ) : (
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <View style={styles.textView}>
-              <Text
-                content={'Labels.setStatus.Select_Courts'}
-                fontFamily={Fonts.workSansSemiBold}
-                fontSize={FontSizes.fontLarge4}
-                style={styles.topHeadingText}
-              />
-              <SearchBar
-                searchText={searchText}
-                handleSearch={handleSearch}
-                placeHolder={'Placeholders.SEARCH_COURT'}
-              />
-              <Text
-                content={t('Labels.onboarding.Cant_Find_Court')}
-                links={[
-                  {
-                    text: t('Labels.onboarding.Add_Court'),
-                    onPress: addCourtPress,
-                    style: { color: Color.arcticLime },
-                  },
-                ]}
-                fontFamily={Fonts.sfProRegular}
-                fontSize={FontSizes.fontSmall2}
-                style={styles.textBottomSpace}
-              />
+  const handleLoadMore = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedCalledDuringMomentum.current = true;
+      loadMoreCourts();
+    }
+  };
 
-              {isEmpty ? (
-                <NoCourtData addCourtPress={addCourtPress} />
-              ) : (
-                <FlatList
-                  data={filteredData}
-                  keyExtractor={() => Math.random().toString()}
-                  renderItem={({ item }) => (
-                    <ListItem
-                      item={item}
-                      handleSelectCourt={() => handleSelectCourt(item)}
-                      selectedCourts={selectedCourts}
-                    />
-                  )}
-                  onEndReached={loadMoreCourts}
-                  onEndReachedThreshold={1}
-                  ListFooterComponent={() => loadingMore && hasMoreData ? <PaginationFooter/> : null}
-                  contentContainerStyle={styles.flatlistContainer}
-                />
-              )}
-            </View>
-          </View>
-          <View style={styles.bottomSpace}>
-            <OnboardingFooter
-              backTitle={'Buttons.CANCEL'}
-              nextTitle={'Buttons.SAVE'}
-              onBackPress={handleClose}
-              onNextPress={handleSave}
-              role={isSaveDisabled ? ButtonRole.default : ButtonRole.primary}
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
+
+  return (
+    <View>
+      <View style={styles.centeredView}>
+        <View style={styles.modalView}>
+          <View style={styles.textView}>
+            <SearchBar
+              searchText={searchText}
+              handleSearch={handleSearch}
+              placeHolder={'Placeholders.SEARCH_COURT'}
             />
+            <Text
+              content={t('Labels.onboarding.Cant_Find_Court')}
+              links={[
+                {
+                  text: t('Labels.onboarding.Add_Court'),
+                  onPress: addCourtPress,
+                  style: { color: Color.arcticLime },
+                },
+              ]}
+              style={styles.textBottomSpace}
+            />
+
+            {isEmpty ? (
+              <NoCourtData addCourtPress={addCourtPress} />
+            ) : (
+              <FlatList
+                data={filteredData}
+                keyExtractor={(item, index) => item?.court_id?.toString() || index.toString()}
+                renderItem={({ item }) => (
+                  <ListItem
+                    item={item}
+                    handleSelectCourt={() => handleSelectCourt(item)}
+                    selectedCourts={selectedCourts}
+                  />
+                )}
+                onEndReachedThreshold={0.5}
+                onEndReached={handleLoadMore}
+                onMomentumScrollBegin={resetMomentumFlag}
+                ListFooterComponent={() =>
+                  loadingMore ? <PaginationFooter /> : null
+                }
+              />
+            )}
           </View>
         </View>
-      )}
-    </ModalView>
+      </View>
+    </View>
   );
 };
 

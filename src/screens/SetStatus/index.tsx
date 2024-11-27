@@ -37,7 +37,7 @@ const SetStatus = () => {
   const [selectedPlayingCourt, setSelectedPlayingCourt] = useState('');
   const [saveDisabled, setSaveDisabled] = useState(false);
   const { status } = useSelector(state => state?.reducer?.userStatus?.status);
-
+  const [currentStep, setCurrentStep] = useState('courts');
   const { getRecentCourtsData } = useRecentCourts();
   const userProps = useUserTrackingProps();
 
@@ -77,7 +77,7 @@ const SetStatus = () => {
     }
   };
 
-  const handleSave = () => {
+  const handleSave = () => {    
     const commonActions = async (statusPayload: object, navigateTo: string) => {
       const updateStatusRes = await updateStatus(statusPayload);
       getStatus();
@@ -94,6 +94,7 @@ const SetStatus = () => {
 
     switch (tabName) {
       case Labels.setStatus.Want_To_Play:
+        setCurrentStep('times');
         const preferredLocationsId = selectedCourts.map(court =>
           Number(court?.location_id),
         );
@@ -140,7 +141,7 @@ const SetStatus = () => {
 
   useEffect(() => {
     setSaveDisabled(isSaveDisable());
-  }, [selectedCourts, selectedTimes, selectedPlayingCourt, tabName]);
+  }, [selectedPlayingCourt, tabName]);
 
   const handleOnSaveCourts = courts => setSelectedCourts(courts);
 
@@ -150,11 +151,28 @@ const SetStatus = () => {
         return <NotAvailableView adData={null} />;
       case Labels.setStatus.Want_To_Play:
         return (
+          // <SetStatusAvailable
+          //   // onSelectCourts={handleCourtSelection}
+          //   // onTimeSelect={handleTimeSelection}
+          //   // onSaveCourts={handleOnSaveCourts}
+          //   // addedCourts={selectedCourts}
+          //   //currentStep={currentStep}
+          // // onSelectCourts={setSelectedCourts}
+          // // onSelectTimes={setSelectedTimes}
+          // // selectedCourts={selectedCourts}
+          // // selectedTimes={selectedTimes}
+          // //onStepChange={setCurrentStep}
+          // />
           <SetStatusAvailable
-            onSelectCourts={handleCourtSelection}
-            onTimeSelect={handleTimeSelection}
-            onSaveCourts={handleOnSaveCourts}
-            addedCourts={selectedCourts}
+            onSelectCourts={setSelectedCourts}
+            onSelectTimes={setSelectedTimes}
+            selectedCourts={selectedCourts}
+            selectedTimes={selectedTimes}
+            onSave={(courts, times) => {
+              setSelectedCourts(courts);
+              setSelectedTimes(times);
+              handleSave(); // Trigger parent save logic
+            }}
           />
         );
       case Labels.setStatus.playing:
@@ -162,6 +180,16 @@ const SetStatus = () => {
       default:
         return null;
     }
+  };
+
+  const getNextTitle = () => {
+    if (tabName === Labels.setStatus.playing) {
+      return Buttons.CHECKIN;
+    }
+    else if(tabName === Labels.setStatus.Want_To_Play && currentStep === 'courts') {
+      return Buttons.NEXT;
+    }
+    return Buttons.SAVE;
   };
 
   return (
@@ -196,20 +224,16 @@ const SetStatus = () => {
               />
             </View>
             {renderContent(tabName)}
-            <View style={styles.bottomSpace}>
+            {tabName !== Labels.setStatus.Want_To_Play ?<View style={styles.bottomSpace}>
               <OnboardingFooter
-                isNextDisable={saveDisabled}
+                //isNextDisable={saveDisabled}
                 backTitle={Buttons.CANCEL}
-                nextTitle={
-                  tabName === Labels.setStatus.playing
-                    ? Buttons.CHECKIN
-                    : Buttons.SAVE
-                }
+                nextTitle={getNextTitle()}
                 onBackPress={() => goBack()}
                 onNextPress={() => handleSave()}
                 role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
               />
-            </View>
+            </View>: null}
           </View>
         </CommonSafeAreaView>
       )}
