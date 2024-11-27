@@ -27,9 +27,10 @@ const CenterActionButtons = ({
   const userProps = useUserTrackingProps();
 
   const sendMessage = () => {};
-  const checkIn = () => {
+  const checkIn = () => {};
+  const exploreFreinds = () => {
     hideCenterActionButtons();
-    push(screens.FIND_CONTACTS);
+    push(screens.SEARCH_FOLLOWERS);
   };
   const findGame = () => {};
   const createGroup = () => {
@@ -57,7 +58,10 @@ const CenterActionButtons = ({
         buttonIcon={<MessageImg style={styles.messageIcon} />}
         onButtonPress={() => {
           sendMessage();
-          amplitudeTrackEvent(`${t('ActionBottons.SEND_MESSAGE')} clicked`, userProps);
+          amplitudeTrackEvent(
+            `${t('ActionBottons.SEND_MESSAGE')} clicked`,
+            userProps,
+          );
         }}
       />
       <ActionButtonCard
@@ -71,7 +75,27 @@ const CenterActionButtons = ({
         }
         onButtonPress={() => {
           checkIn();
-          amplitudeTrackEvent(`${t('ActionBottons.CHECK_IN')} clicked`, userProps);
+          amplitudeTrackEvent(
+            `${t('ActionBottons.CHECK_IN')} clicked`,
+            userProps,
+          );
+        }}
+      />
+      <ActionButtonCard
+        buttonText={'Explore Freinds'}
+        buttonIcon={
+          <Search
+            color={Color.chineseBlack}
+            height={IconSize.xlarge1}
+            width={IconSize.xlarge1}
+          />
+        }
+        onButtonPress={() => {
+          exploreFreinds();
+          amplitudeTrackEvent(
+            `${t('ActionBottons.CHECK_IN')} clicked`,
+            userProps,
+          );
         }}
       />
       <ActionButtonCard
@@ -85,7 +109,10 @@ const CenterActionButtons = ({
         }
         onButtonPress={() => {
           findGame;
-          amplitudeTrackEvent(`${t('ActionBottons.FIND_GAME')} clicked`, userProps);
+          amplitudeTrackEvent(
+            `${t('ActionBottons.FIND_GAME')} clicked`,
+            userProps,
+          );
         }}
       />
       <ActionButtonCard
@@ -93,7 +120,10 @@ const CenterActionButtons = ({
         buttonIcon={<CreateGroup style={{ color: Color.chineseBlack }} />}
         onButtonPress={() => {
           createGroup();
-          amplitudeTrackEvent(`${t('ActionBottons.CREATE_GAROUP')} clicked`, userProps);
+          amplitudeTrackEvent(
+            `${t('ActionBottons.CREATE_GAROUP')} clicked`,
+            userProps,
+          );
         }}
       />
       <ActionButtonCard
@@ -101,7 +131,10 @@ const CenterActionButtons = ({
         buttonIcon={<PickleballYellow color={Color.chineseBlack} />}
         onButtonPress={() => {
           createGame();
-          amplitudeTrackEvent(`${t('ActionBottons.CREATE_GAME')} clicked`, userProps);
+          amplitudeTrackEvent(
+            `${t('ActionBottons.CREATE_GAME')} clicked`,
+            userProps,
+          );
         }}
       />
     </View>

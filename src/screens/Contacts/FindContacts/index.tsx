@@ -13,8 +13,8 @@ import { styles } from './styles';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
-import { push } from '@utils/navUtils';
-import { CONTACT_FRIENDS, SEARCH_FOLLOWERS } from '@constants/screens';
+import { navigate, push } from '@utils/navUtils';
+import { CONTACT_FRIENDS, PERSONAL_INFO } from '@constants/screens';
 import Contacts from 'react-native-contacts';
 import { ContactListType } from './types';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
@@ -91,7 +91,7 @@ const FindContacts = ({}) => {
   };
 
   const onClickSkip = () => {
-    push(SEARCH_FOLLOWERS);
+    navigate(PERSONAL_INFO);
   };
 
   return (
