@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import { styles } from './styles';
+import { HeightWidth, styles } from './styles';
 import { ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
 import globalStyles from '@styles/globalStyles';
@@ -8,6 +8,7 @@ import SaveCourtImageModal from '../SaveCourtImage';
 import { ADD_NEW_COURT } from '@constants/screens';
 import { profilePicUtil } from '@utils/commonUtils';
 import { useCourtPic } from '@redux/hooks/useCourtImage';
+import { Alignment, Color } from '@constants/common';
 
 const UploadCourtImage = () => {
   const handleClose = () => setModalVisible(false);
@@ -27,11 +28,28 @@ const UploadCourtImage = () => {
     <View style={styles.container}>
       <View>
         <View style={styles.profileView}>
-          {courtPic.length > 0 && isSaveClicked ?
-            <Image style={styles.imageStyle} resizeMode='contain' source={{ uri: courtPic }} /> :
-            <ProfilePic />}
+          {courtPic.length > 0 && isSaveClicked ? (
+            <Image
+              style={styles.imageStyle}
+              resizeMode={Alignment.stretch}
+              source={{ uri: courtPic }}
+            />
+          ) : (
+            <View
+              style={[
+                styles.profileView,
+                { backgroundColor: Color.lightGrey },
+              ]}>
+              <ProfilePic
+                height={HeightWidth.imageHeight}
+                width={HeightWidth.imageWidth}
+              />
+            </View>
+          )}
         </View>
-        <TouchableOpacity onPress={() => setModalVisible(true)} style={[globalStyles.editPencil, styles.profileEdit]}>
+        <TouchableOpacity
+          onPress={() => setModalVisible(true)}
+          style={[globalStyles.editPencil, styles.profileEdit]}>
           <ProfileEdit />
         </TouchableOpacity>
       </View>
@@ -45,11 +63,13 @@ const UploadCourtImage = () => {
         type={ADD_NEW_COURT}
         hitUpdateProfileImageApi={updateCourtImageApi}
       />
-      {modalVisibleImgSaved ? <SaveCourtImageModal
-        courtPic={courtPic}
-        setModalVisibleImgSaved={setModalVisibleImgSaved}
-        setIsSaveClicked={setIsSaveClicked}/> : null
-      }
+      {modalVisibleImgSaved ? (
+        <SaveCourtImageModal
+          courtPic={courtPic}
+          setModalVisibleImgSaved={setModalVisibleImgSaved}
+          setIsSaveClicked={setIsSaveClicked}
+        />
+      ) : null}
     </View>
   );
 };
