@@ -22,7 +22,21 @@ export interface SelectCourtsTimeProps {
 }
 
 export interface SetStatusCallbackProps {
-  onTimeSelect?: () => void;
+  onSelectTimes?: () => void;
   onSelectCourts?: () => void;
-  onSaveCourts?:() => void;
+  onSave?: void;
 }
+
+export interface TimeSlot {
+  dow: string;
+  id: number;
+  time_from: string;
+  time_to: string;
+}
+
+export interface Court {
+  court_id: number;
+  court_name: string;
+  location_id: number;
+}
+
