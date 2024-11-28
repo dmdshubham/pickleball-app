@@ -11,11 +11,11 @@ export interface GameLocationCollection {
   location: any;
   games: any;
 }
- 
+
 export const validateNearByGameData = nearByGameRes => {
   let nearByGameResult = {};
-  nearByGameResult.locations  = nearByGameRes?.locations ?? [];
-  nearByGameResult.total_game_count  = nearByGameRes?.total_game_count ?? 0;
+  nearByGameResult.locations = nearByGameRes?.locations ?? [];
+  nearByGameResult.total_game_count = nearByGameRes?.total_game_count ?? 0;
   return nearByGameResult;
 };
 
@@ -30,6 +30,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
     is_joined: false,
     is_private: false,
     is_favorite: false,
+    id: '',
   };
   gameObj.type = getGameType(apiGameObj.game_format_id);
   gameObj.date = getGameDate(apiGameObj.start_date);
@@ -43,10 +44,11 @@ export const changeApiGameObj = (apiGameObj: any) => {
     apiGameObj.how_many_joined,
     apiGameObj.max_players,
   );
-  gameObj.joining_code = apiGameObj.joining_code
-  gameObj.is_joined = apiGameObj.is_joined
-  gameObj.is_private = apiGameObj.is_private
-  gameObj.players_profile_pic = apiGameObj.players_profile_pic ?? []
+  gameObj.joining_code = apiGameObj.joining_code;
+  gameObj.is_joined = apiGameObj.is_joined;
+  gameObj.is_private = apiGameObj.is_private;
+  gameObj.players_profile_pic = apiGameObj.players_profile_pic ?? [];
+  gameObj.id = apiGameObj.id;
   // gameObj.is_favorite = apiGameObj.is_favorite  // TODO: API key required.
   return gameObj;
 };
@@ -80,8 +82,8 @@ const getGameTiming = (start_date: string, end_date: string) => {
   return `${startTime} - ${endTime}`;
 };
 
-const getGameLocation = (location) => {
-  return location?.court_name ?? "";
+const getGameLocation = location => {
+  return location?.court_name ?? '';
 };
 
 const getGamePlayerData = (joined_player: number, max_players: number) => {
