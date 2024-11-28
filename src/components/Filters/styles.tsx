@@ -92,14 +92,13 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   skillContainer: {
-    marginTop: Spacing.large3
+    marginTop: Spacing.large3,
   },
   levelContainer: {
     padding: Spacing.medium4,
     backgroundColor: Color.greyDark,
     borderRadius: BorderRadius.medium4,
     marginVertical: Spacing.medium4,
-
   },
   toggleContainer: {
     flexDirection: FlexDirection.row,
@@ -108,7 +107,7 @@ export const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   textInput: {
     width: Percentages.percent45,
@@ -118,4 +117,5 @@ export const styles = StyleSheet.create({
     borderBottomWidth: BorderWidth.small1,
     borderBottomColor: Color.spanishGray,
   },
+  paddingBottom50: { paddingBottom: 50 },
 });

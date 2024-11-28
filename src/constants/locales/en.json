@@ -58,7 +58,9 @@
     "ACCEPT": "Accept",
     "REJECT": "Reject",
     "FIND_NEARBY_GAMES": "Find nearby games",
-    "CLOSE":"Close"
+    "CLOSE":"Close",
+    "WEEK" : "Week",
+    "MONTH": "Month"
   },
 
   "Placeholders": {
@@ -102,7 +104,9 @@
       "newPassword": "New Password",
       "oldPassword": "Old Password",
       "currentPassword": "Current Password",
-      "confirmPassword": "Confirm Password"
+      "confirmPassword": "Confirm Password",
+      "featureNextUp": "This feature is next up",
+      "featureNextDescription": "We’re always hustling to make your experience as awesome as it can be!"
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -495,7 +499,8 @@
       "ViewMonth": "View month",
       "ViewWeek": "View week",
       "Players": "players",
-      "noLimit":"No limit"
+      "noLimit":"No limit",
+      "noGamesToday": "No games today"
     },
     "gameInvite": {
       "SearchName": "Search name",

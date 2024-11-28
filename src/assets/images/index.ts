@@ -90,6 +90,10 @@ import NoRatings from './noRatings';
 import GpsCurrentLocation from './gpsCurrentLocation';
 import { QrScanIcon } from './qrScan';
 import DeleteAccount from './deleteAccount';
+import {BracketBuilderIcon} from './bracketbuilder'
+import {CalendarCircleIcon} from './calendarWithCircle'
+import {CalendarOutlineIcon} from './CalendarOutline'
+import {UnionIcon} from './unionIcon'
 export {
   ProfileEdit,
   Camera,
@@ -183,6 +187,10 @@ export {
   GpsCurrentLocation,
   QrScanIcon,
   DeleteAccount,
+  BracketBuilderIcon,
+  CalendarCircleIcon,
+  CalendarOutlineIcon,
+  UnionIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

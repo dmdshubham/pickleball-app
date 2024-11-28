@@ -98,6 +98,7 @@ const SearchFollowers = ({}) => {
             <FlatList
               horizontal
               data={suggested}
+              extraData={suggested}
               renderItem={renderSuggestedItem}
               keyExtractor={item => item.uuid}
               showsHorizontalScrollIndicator={false}
@@ -108,9 +109,9 @@ const SearchFollowers = ({}) => {
 
         <FlatList
           data={others}
+          extraData={others}
           renderItem={renderContactItem}
           keyExtractor={item => item.id}
-          scrollEnabled={false}
           ItemSeparatorComponent={() => (
             <View style={styles.sepreterView}></View>
           )}
