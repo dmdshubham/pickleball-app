@@ -9,6 +9,7 @@ import {
   DefaultUserImg,
   CrossIcon,
   Search,
+  CalendarCircleIcon,
 } from '@assets/images';
 import { styles } from './styles';
 import { Color, Fonts, FontSizes, ResizeMode } from '@constants/common';
@@ -17,7 +18,7 @@ import { isGuestUser } from '@utils/authRoles';
 import UserXIcon from '@assets/images/userX';
 
 interface props {
-  title: string;
+  title: string | undefined;
   availabilityText: string;
   statusPress?: () => void;
   bellIconPress?: () => void;
@@ -47,7 +48,7 @@ const TopBar = ({
           <Text
             fontFamily={Fonts.workSansRegular}
             fontSize={FontSizes.fontMedium1}
-            content={title}
+            content={title ?? ''}
           />
           {!isGuestLogin ? 
             <>
@@ -66,9 +67,9 @@ const TopBar = ({
               </TouchableOpacity>
             </> : null}
         </View>
-        {/* <TouchableOpacity style={styles.bellIconView} onPress={bellIconPress}>
-          <BellIcon />
-        </TouchableOpacity> */}
+        <TouchableOpacity style={styles.bellIconView} onPress={bellIconPress}>
+          <CalendarCircleIcon />
+        </TouchableOpacity>
         <TouchableOpacity
           onPress={() => navigateToMyAccount()}
           style={styles.userImgView}>

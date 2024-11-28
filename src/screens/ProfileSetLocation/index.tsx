@@ -11,13 +11,13 @@ import { Fonts, FontSizes, Steps } from '@constants/common';
 import { Labels } from '@constants/labels';
 import { isiOS } from '@constants/platform';
 import { PROFILE_FAV_COURTS, PROFILE_SET_LOCATION } from '@constants/screens';
-import { SliderValues } from '@enums/ENUM';
+import { LocationDeltas, SliderValues } from '@enums/ENUM';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { goBack, navigate } from '@utils/navUtils';
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { openSettings } from 'react-native-permissions';
 import { useDispatch } from 'react-redux';
@@ -26,10 +26,19 @@ import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import MapView from 'react-native-maps';
+import globalStyles from '@styles/globalStyles';
+interface LocationTypeProps {
+  latitude: number;
+  longitude: number;
+  latitudeDelta: number;
+  longitudeDelta: number;
+}
 
 const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(10);
-  const [location, setLocation] = useState(null);
+  const [location, setLocation] = useState<LocationTypeProps>();
+  const mapRef = useRef<MapView>(null);
 
   const dispatch = useDispatch();
 
@@ -67,6 +76,13 @@ const ProfileSetLocation = () => {
     } catch (error) {}
   };
 
+  const animateToRegion = {
+    latitude: location?.latitude ?? 0,
+    longitude: location?.longitude ?? 0,
+    latitudeDelta: LocationDeltas.MAX_LATITUDE_DELTA,
+    longitudeDelta: LocationDeltas.MAX_LONGITUDE_DELTA,
+  };
+
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
@@ -74,60 +90,70 @@ const ProfileSetLocation = () => {
           <ProgressView step={Steps.Step6} totalSteps={Steps.Step8} />
           <StepHeader heading={'Labels.onboarding.Step_Six_Heading'} />
         </View>
-        {location ? (
-          <CustomMap
-            location={location}
-            radius={sliderValue}
-            courts={courtsData}
-            showBottomSheet={false}
-          />
-        ) : (
-          <LocationDeniedView
-            handleGoToSetting={handleGoToSetting}
-            buttonLabel={'Labels.onboarding.Enable_Location_Button'}
-          />
-        )}
-        {location ? (
-          <BottomView>
-            <View style={styles.bottomTexts}>
-              <Text
-                content={'Labels.onboarding.Step_Six_Set_Radius'}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontMedium1}
-              />
-              <Text
-                content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontMedium1}
-              />
-            </View>
-
-            <Slider
-              min={SliderValues.MIN}
-              max={SliderValues.MAX}
-              value={sliderValue}
-              onValueChange={setSliderValue}
+        <View style={globalStyles.flex1}>
+          {location ? (
+            <CustomMap
+              mapRef={mapRef}
+              location={location}
+              radius={sliderValue}
+              courts={courtsData}
+              showBottomSheet={false}
+              isFullScreenMap={false}
+              resetToMaxZoom={true}
+              resetSliderValue={val => setSliderValue(val)}
+              onMapReady={() => {
+                mapRef.current?.animateToRegion(animateToRegion);
+              }}
             />
-          </BottomView>
-        ) : null}
-
-        <OnboardingFooter
-          onBackPress={() => {
-            goBack();
-            amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
-              screenName: PROFILE_SET_LOCATION,
-            });
-          }}
-          onNextPress={() => {
-            navigate(PROFILE_FAV_COURTS, {
-              radius: sliderValue,
-              courts: courtsData,
-            });
-            amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
-              screenName: PROFILE_SET_LOCATION,
-            });
-          }}
-        />
+          ) : (
+            <LocationDeniedView
+              handleGoToSetting={handleGoToSetting}
+              buttonLabel={'Labels.onboarding.Enable_Location_Button'}
+            />
+          )}
+        </View>
+        <View style={styles.radiusContaier}>
+          {location ? (
+            <BottomView>
+              <View style={styles.bottomTexts}>
+                <Text
+                  content={'Labels.onboarding.Step_Six_Set_Radius'}
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontMedium1}
+                />
+                <Text
+                  content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontMedium1}
+                />
+              </View>
+              <Slider
+                min={SliderValues.MIN}
+                max={SliderValues.MAX}
+                sliderValue={sliderValue}
+                onValueChange={setSliderValue}
+                initialValue={SliderValues.MIN}
+              />
+            </BottomView>
+          ) : null}
+          <OnboardingFooter
+            onBackPress={() => {
+              goBack();
+              amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
+                screenName: PROFILE_SET_LOCATION,
+              });
+            }}
+            onNextPress={() => {
+              navigate(PROFILE_FAV_COURTS, {
+                radius: sliderValue,
+                courts: courtsData,
+              });
+              amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
+                screenName: PROFILE_SET_LOCATION,
+              });
+            }}
+          />
+        </View>
       </View>
     </CommonSafeAreaView>
   );

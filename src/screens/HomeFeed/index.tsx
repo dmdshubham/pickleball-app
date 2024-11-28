@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import TabHeader from '@components/TabHeader';
-import { Labels } from '@constants/labels';
 import NearbyTab from './NearbyTab';
 import { styles } from './styles';
 import NewsTab from './NewsTab';
@@ -40,15 +39,16 @@ import { useIsFocused } from '@react-navigation/native';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import * as screen from '@constants/screens';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.News');
-  const [showGuestModal, setShowGuestModal] = useState(false);
-  const { status } = useSelector(
-    state => state?.reducer?.userStatus?.status || '',
+  const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
+  const status = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || '',
   );
   const { getStatus } = useUserStatus();
-  const [userStatus, setUserStatus] = useState('');
+  const [userStatus, setUserStatus] = useState<string>('');
   const { getFavCourt } = useFavCourtLocation();
   const { getData } = useGetAvailableTime();
 
@@ -168,6 +168,50 @@ const HomeFeed = () => {
     }
   };
 
+  const completeProfileCard = () => (
+    <Card cardStyle={styles.cardView}>
+      <View style={styles.stepCountView}>
+        <View>
+          <Text content={'Labels.homeFeed.Complete_Your_Profile'} />
+          <View style={styles.innerStepView}>
+            <DefaultUserImg
+              color={Color.white}
+              height={Spacing.medium4}
+              width={Spacing.medium4}
+            />
+            <Text
+              content={`${userData?.profile_step}/${Steps.Step7}`}
+              style={styles.textStep}
+            />
+            <ProgressView
+              step={userData?.profile_step}
+              totalSteps={Steps.Step7}
+              stepCount={true}
+              style={styles.progressView}
+            />
+          </View>
+        </View>
+        <TouchableOpacity
+          onPress={handleStepNavigation}
+          style={styles.rightArrow}>
+          <RightChevron />
+        </TouchableOpacity>
+      </View>
+    </Card>
+  );
+
+  // Stick the tab bar on top, in case for profile incomplete card
+  const getStickyIndex = () => {
+    if (userData && userData?.profile_step !== Steps.Step7) {
+      return [1];
+    }
+    return [0];
+  };
+
+  const shouldContentScroll = () => {
+    return tabName !== 'Labels.homeFeed.Nearby';
+  }
+
   const RenderUI = () => {
     switch (true) {
       case showGuestModal:
@@ -187,54 +231,33 @@ const HomeFeed = () => {
                   : 'Labels.homeFeed.Guest_User'
               }
               statusPress={onPressStatus}
-              bellIconPress={() => {}}
+              bellIconPress={() => {
+                navigate(screen.CALENDAR_FEED);
+              }}
               availabilityText={userStatus}
               navigateToMyAccount={navigateToMyAccount}
               imageUrl={userData?.profile_image}
             />
-            {userData && userData?.profile_step !== Steps.Step7 ? (
-              <Card cardStyle={styles.cardView}>
-                <View style={styles.stepCountView}>
-                  <View>
-                    <Text content={'Labels.homeFeed.Complete_Your_Profile'} />
-                    <View style={styles.innerStepView}>
-                      <DefaultUserImg
-                        color={Color.white}
-                        height={Spacing.medium4}
-                        width={Spacing.medium4}
-                      />
-                      <Text
-                        content={`${userData?.profile_step}/${Steps.Step7}`}
-                        style={styles.textStep}
-                      />
-                      <ProgressView
-                        step={userData?.profile_step}
-                        totalSteps={Steps.Step7}
-                        stepCount={true}
-                        style={styles.progressView}
-                      />
-                    </View>
-                  </View>
-                  <TouchableOpacity
-                    onPress={handleStepNavigation}
-                    style={styles.rightArrow}>
-                    <RightChevron />
-                  </TouchableOpacity>
+            <ScrollView stickyHeaderIndices={getStickyIndex()}>
+              {userData && userData?.profile_step !== Steps.Step7
+                ? completeProfileCard()
+                : null}
+              <>
+                <View style={styles.headerStyle}>
+                  <TabHeader
+                    selectedTitle={tabName}
+                    tabSelectedItem={tabItemPress}
+                    tabHeaders={[
+                      'Labels.homeFeed.Nearby',
+                      'Labels.homeFeed.News',
+                      'Labels.homeFeed.Deals',
+                    ]}
+                  />
                 </View>
-              </Card>
-            ) : null}
-            <View style={styles.headerStyle}>
-              <TabHeader
-                selectedTitle={tabName}
-                tabSelectedItem={tabItemPress}
-                tabHeaders={[
-                  'Labels.homeFeed.Nearby',
-                  'Labels.homeFeed.News',
-                  'Labels.homeFeed.Deals',
-                ]}
-              />
-            </View>
-            {renderHomeFeedTabs()}
+                {!shouldContentScroll() ? renderHomeFeedTabs() : null}
+              </>
+              {shouldContentScroll() ? renderHomeFeedTabs() : null}
+            </ScrollView>
           </View>
         );
     }

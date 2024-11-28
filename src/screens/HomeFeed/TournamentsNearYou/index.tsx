@@ -63,7 +63,7 @@ const TournamentsNearYou = ({
       ? showSignupModal()
       : navigate(WEBVIEW, {
           url: webUrl,
-          title: Labels.homeFeed.Tournaments_near_you,
+          title: Labels.homeFeed.Tournaments_near_you,  // TODO: Can use tournament title.
         });
   };
 

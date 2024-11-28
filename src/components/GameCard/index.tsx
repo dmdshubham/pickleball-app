@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
 import { ButtonRole, Percentages, Color } from '@constants/common';
@@ -87,7 +87,10 @@ const GameCard = ({
   );
 
   return (
-    <View style={styles.listMainView}>
+    <TouchableOpacity 
+      onPress={showGameInfo}
+      style={styles.listMainView}
+    >
       <GameCardHeader
         item={item}
         isGameRequest={isGameRequest}
@@ -97,7 +100,7 @@ const GameCard = ({
         <GameCardDetails item={item} />
         {isGameRequest ? deleteConfirmGameRqstBtn() : viewJoinGameBtn()}
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 

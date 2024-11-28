@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
-import { View, FlatList } from 'react-native';
+import { View, FlatList, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import { Location_marker } from '@assets/images';
-import Button from '@components/Button';
-import { Color, ButtonRole } from '@constants/common';
 import { NearbyDummyList } from '../../../data/DummyDataList';
 import Text from '@components/Text';
-import { Spacing, FontSizes, Fonts } from '@constants/common';
+import { FontSizes, Fonts } from '@constants/common';
 import { ItemProps, ListItemProps, PpaTournamentProps } from './Types/types';
 import { isGuestUser } from '@utils/authRoles';
 import { navigate } from '@utils/navUtils';
@@ -14,6 +12,7 @@ import { HOME_FEED, WEBVIEW } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { Links } from '@constants/links';
 
 const NearbyHorizontalList = ({ showSignupModal }: PpaTournamentProps) => {
   const [listData, setListData] = useState(NearbyDummyList);
@@ -29,15 +28,20 @@ const NearbyHorizontalList = ({ showSignupModal }: PpaTournamentProps) => {
 
   const openWebView = (webUrl: string) => {
     // TODO: weburl needed from API.
-    // navigate(WEBVIEW, {
-    //   url: webUrl,
-    //   title: Labels.homeFeed.Tournaments_near_you,
-    // });
+    navigate(WEBVIEW, {
+      url: Links.Pickleball_Url,
+      title: 'Labels.homeFeed.Tournaments_near_you',
+    });
   };
 
   const renderListItems = (item: ItemProps) => {
     return (
-      <View style={styles.listMainView}>
+      <TouchableOpacity 
+        onPress={() => {
+          registerTournament(item.address);
+        }}
+        style={styles.listMainView}
+      >
         <View style={styles.listImgView} />
         <View style={styles.listTextView}>
           <Text
@@ -60,17 +64,8 @@ const NearbyHorizontalList = ({ showSignupModal }: PpaTournamentProps) => {
               style={styles.address}
             />
           </View>
-          <Button
-            onPress={() => {
-              registerTournament(item.address);
-            }}
-            color={Color.chineseBlack}
-            height={Spacing.medium1}
-            title={'Buttons.REGISTER_NOW'}
-            role={ButtonRole.primarySmallHeight}
-          />
         </View>
-      </View>
+      </TouchableOpacity>
     );
   };
 

@@ -53,6 +53,9 @@ export const useFetchCombinedCourts = () => {
 
   useEffect(() => {
     fetchCourtsData(page);
+    setTimeout(() => {
+      setLoading(false);
+    }, 5000);
   }, [lat, long, county, page]);
 
   return {

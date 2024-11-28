@@ -20,17 +20,13 @@ export const getCourtAPI = async params => {
   return response;
 };
 
-export const getAmenitiesAPI = async() => {
-  const response = await getData(
-    `${API_ENDPOINTS.GET_AMENITIES}`,
-  );
+export const getAmenitiesAPI = async () => {
+  const response = await getData(`${API_ENDPOINTS.GET_AMENITIES}`);
   return response;
 };
 
-export const getCourtsNetlinesSurfaces = async() => {
-  const response = await getData(
-    `${API_ENDPOINTS.COURT_INFO}`,
-  );
+export const getCourtsNetlinesSurfaces = async () => {
+  const response = await getData(`${API_ENDPOINTS.COURT_INFO}`);
   return response;
 };
 
@@ -39,22 +35,18 @@ export const postCourtDetails = async params => {
   return response;
 };
 
-export const updateCourtImageApi = async (params) => {
+export const updateCourtImageApi = async params => {
   const response = await postData(API_ENDPOINTS.UPLOAD_COURT_IMAGE, params);
   return response;
 };
 
 export const getLocationByID = async params => {
-  const response = await getData(
-    `${LOCATION_ENDPOINT}/${params}`,
-  );
+  const response = await getData(`${LOCATION_ENDPOINT}/${params}`);
   return response;
 };
 
-export const getRecentCourtsList = async() => {
-  const response = await getData(
-    `${API_ENDPOINTS.RECENT_COURTS}`,
-  );
+export const getRecentCourtsList = async () => {
+  const response = await getData(`${API_ENDPOINTS.RECENT_COURTS}`);
   return response;
 };
 
@@ -65,4 +57,3 @@ export const getCombinedCourts = async (params, page = 1, limit = 15) => {
   );
   return response;
 };
-

@@ -1,7 +1,7 @@
 import { useCallback } from 'react';
 import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import Superwall from '@superwall/react-native-superwall';
-import { CrossIcon, DuprButton, PassportIcon } from '@assets/images';
+import { CrossIcon, DuprButton, Logout, PassportIcon } from '@assets/images';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
@@ -11,8 +11,6 @@ import Frame from '@assets/images/frame';
 import PrivacyPolicy from '@assets/images/privacyPolicy';
 import TermAndCondition from '@assets/images/termAndCondition';
 import HelpAndSupport from '@assets/images/helpAndSupport';
-import Button from '@components/Button';
-import { ButtonRole, Color, Percentages } from '@constants/common';
 import { alertBox } from '@utils/commonUtils';
 import { goBack, logoutUser, navigate } from '@utils/navUtils';
 import { Links } from '@constants/links';
@@ -44,6 +42,7 @@ const MyAccount = () => {
       label: 'Labels.myAccount.termAndConditions',
     },
     { image: <HelpAndSupport />, label: 'Labels.myAccount.helpSupport' },
+    { image: <Logout />, label: 'Labels.myAccount.logout' },
   ];
 
   const navigateToWebPage = ({ url, title }: WebPageComponentProps) => {
@@ -100,6 +99,9 @@ const MyAccount = () => {
               from: screens.MY_ACCOUNT,
             });
         break;
+      case 'Labels.myAccount.logout':
+        logOutConfirmation();
+        break;
       default:
         break;
     }
@@ -133,14 +135,7 @@ const MyAccount = () => {
           data={menuList}
           renderItem={({ item }) => MenuList(item, handleItemClick)}
           keyExtractor={item => item.label}
-        />
-        <Button
-          onPress={logOutConfirmation}
-          width={Percentages.percent95}
-          title={'Labels.myAccount.logout'}
-          role={ButtonRole.transparentContainerYellow}
-          color={Color.white}
-          style={globalStyles.marginBottom16}
+          showsVerticalScrollIndicator={false}
         />
       </View>
     </SafeAreaView>
