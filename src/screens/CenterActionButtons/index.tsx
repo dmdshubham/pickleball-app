@@ -82,7 +82,7 @@ const CenterActionButtons = ({
         }}
       />
       <ActionButtonCard
-        buttonText={'Explore Freinds'}
+        buttonText={'ActionBottons.EXPLORE_FREINDS'}
         buttonIcon={
           <Search
             color={Color.chineseBlack}
@@ -93,7 +93,7 @@ const CenterActionButtons = ({
         onButtonPress={() => {
           exploreFreinds();
           amplitudeTrackEvent(
-            `${t('ActionBottons.CHECK_IN')} clicked`,
+            `${t('ActionBottons.EXPLORE_FREINDS')} clicked`,
             userProps,
           );
         }}
