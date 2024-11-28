@@ -1,41 +1,63 @@
 import React from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { styles } from './style';
-import { DoublesBat, DrillsIcon, Pink_heart, PracticeNet, ProfileEdit, SinglesBat } from '@assets/images';
 import {
-  Dimension,
-  Fonts,
-  FontSizes,
-  GameType,
-} from '@constants/common';
+  DoublesBat,
+  DrillsIcon,
+  Pink_heart,
+  PracticeNet,
+  SinglesBat,
+} from '@assets/images';
+import { Dimension, Fonts, FontSizes, GameType } from '@constants/common';
 import Text from '@components/Text';
-import { Labels } from '@constants/labels';
 import { GameCardProps } from '../GameCard/types';
 import globalStyles from '@styles/globalStyles';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { ProfileImages } from '../../data/DummyDataList';
 import SendButton from '@assets/images/sendButton';
 import { getGameBgColor } from '@utils/commonUtils';
+import { navigate } from '@utils/navUtils';
+import * as screens from '@constants/screens';
 
 const UpcomingGameCard = ({ item }: GameCardProps) => {
-   // returns the icon for game card header with respect to gameType 
-   const getGameIcon = (gameType: string) => {
+  // returns the icon for game card header with respect to gameType
+  const getGameIcon = (gameType: string) => {
     switch (gameType) {
       case GameType.SINGLES:
-        return <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+        return (
+          <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+        );
       case GameType.DOUBLES:
-        return <DoublesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+        return (
+          <DoublesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+        );
       case GameType.PRACTICE:
-        return <PracticeNet height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+        return (
+          <PracticeNet height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+        );
       case GameType.DRILLS:
-        return <DrillsIcon height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+        return (
+          <DrillsIcon height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+        );
       default:
-        return <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3}  />
+        return (
+          <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+        );
     }
+  };
+
+  const showGameInfo = () => {
+    navigate(screens.GAME_INFO, {
+      gameDetails: item,
+    });
+  };
+
+  const openGameChat = () => {
+    // Todo: Chat redirection once API data will there.
   }
 
   return (
-    <View style={styles.container}>
+    <TouchableOpacity onPress={showGameInfo} style={styles.container}>
       <View style={styles.topContainer}>
         <View style={globalStyles.points}>
           <Text
@@ -56,10 +78,11 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
         />
       </View>
       <View style={[styles.rowView, styles.marginTop]}>
-        <View style={[
-          {backgroundColor: getGameBgColor(item.type)},
-          styles.iconContainer
-        ]}>
+        <View
+          style={[
+            { backgroundColor: getGameBgColor(item.type) },
+            styles.iconContainer,
+          ]}>
           {getGameIcon(item.type)}
         </View>
         <Text
@@ -77,10 +100,11 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
             style={[styles.textStyle, globalStyles.secondaryText]}
           />
         </View>
-        <SendButton />
+        <TouchableOpacity onPress={openGameChat}>
+          <SendButton />
+        </TouchableOpacity>
       </View>
-
-    </View>
+    </TouchableOpacity>
   );
 };
 
