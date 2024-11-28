@@ -69,7 +69,7 @@ const FindContacts = ({}) => {
             first_name: contact?.givenName,
             last_name: contact?.familyName,
             contact_email: contact?.emailAddresses[0]?.email || '',
-            contact_phone: mobileNumber,
+            contact_phone: mobileNumber.replace(/[\s()\-]/g, ''),
           };
         });
         setContacts(formattedContacts);
@@ -86,7 +86,7 @@ const FindContacts = ({}) => {
 
   const onContinue = () => {
     push(CONTACT_FRIENDS, {
-      data: data,
+      contactData: data,
     });
   };
 
