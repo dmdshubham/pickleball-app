@@ -1,5 +1,5 @@
-import { UserDetailsProps } from "@components/ProfileRatingCard/types";
-import { GameType } from "@constants/common";
+import { UserDetailsProps } from '@components/ProfileRatingCard/types';
+import { GameType } from '@constants/common';
 
 export interface ItemProps {
   type: GameType;
@@ -12,7 +12,8 @@ export interface ItemProps {
   is_joined?: boolean;
   is_private?: boolean;
   is_favorite?: boolean;
-  players_profile_pic?: any
+  players_profile_pic?: any;
+  id?: string;
 }
 export interface GameCardProps {
   item: ItemProps;
@@ -23,7 +24,6 @@ export interface GameCardProps {
   showSignupModal?: () => void;
   isPrivateCourt?: boolean;
   isGameRequest?: boolean;
-  gameRequestBy?: UserDetailsProps; 
+  gameRequestBy?: UserDetailsProps;
   deleteGameRequest?: () => void;
-
 }
