@@ -1,11 +1,13 @@
 import { View, TouchableOpacity, FlatList } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../components/Text';
 import {
   FontSizes,
   Fonts,
   Color,
+  SkillLevelRange,
+  TimeInSeconds,
 } from '../../constants/common';
 import { styles } from './styles';
 import ModalView from '@components/ModalView';
@@ -21,8 +23,25 @@ const Filters = ({
   setRatingRangeData,
   isMultiSelection,
 }: closeButtonProps) => {
+  const [skillRatingSelection, setSkillRatingSelection] = useState(
+    JSON.parse(JSON.stringify(SkillLevelRange)),
+  );
+  const [resetRating, setResetRating] = useState(undefined);
   const [data, setData] = useState(filterData);
 
+  const clearSelections = () => {
+    const clearedItems = data.map(group => ({
+      ...group,
+      content: group.content.map(item => ({ ...item, isSelected: false })),
+    }));
+    setData(clearedItems);
+    setResetRating(true);
+  };
+  useEffect(() => {
+    setTimeout(() => {
+      setResetRating(undefined);
+    }, TimeInSeconds.TIME_1000);
+  }, [resetRating]);
   const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (
     <View style={styles.sectionBlock}>
       <View style={styles.sectionBlockTitle}>
@@ -66,6 +85,7 @@ const Filters = ({
         <SkillRatingsFilter
           SkillLevelRangeData={SkillLevelRangeData}
           setRatingRangeData={setRatingRangeData}
+          resetRating={resetRating}
         />
       );
     } else {
@@ -91,7 +111,7 @@ const Filters = ({
                 fontSize={FontSizes.fontMedium5}
               />
               <View style={styles.clearFiltersWrapper}>
-                <TouchableOpacity onPress={() => {}}>
+                <TouchableOpacity onPress={() => clearSelections()}>
                   <Text
                     content={'Labels.exploreCourtScreen.ClearFilters'}
                     fontFamily={Fonts.sfProSemibold}
