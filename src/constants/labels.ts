@@ -640,5 +640,5 @@ export const ActionBottons = {
   FIND_GAME: 'Find game',
   CREATE_GAROUP: 'Create group',
   CREATE_GAME: 'Create game',
-  EXPLORE_FREINDS: 'Explore Freinds',
+  EXPLORE_FREINDS: 'Explore Friends',
 };
