@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View } from 'react-native';
 import { Labels } from '@constants/labels';
 import Text from '@components/Text';
-import { Fonts, FontSizes } from '@constants/common';
+import { Color, Fonts, FontSizes } from '@constants/common';
 import RNPickerSelect from 'react-native-picker-select';
 import moment from 'moment';
-import { pickerSelectStyles, styles } from './styles';
+import { pickerSelectStyles, styles, pickerDisabledStyles } from './styles';
 import { ArrowDown } from '@assets/images';
 
 const DateMonthComponent = ({
@@ -14,43 +14,36 @@ const DateMonthComponent = ({
   setSelectedMonth,
   selectedMonth,
 }: any) => {
+  const [month, setMonth] = useState<number>(0);
   const months = Array.from({ length: 12 }, (_, i) => ({
     label: moment().month(i).format('MMM'),
     value: i + 1,
     key: i + 1,
   }));
 
-  const days = Array.from({ length: 31 }, (_, i) => ({
+  {
+    /* TODO: UPDATE THE DAYS FUINCTION ON THE BASIS OF THE MONTH SELECTED. */
+  }
+  const days = (month: number, year: number) => {
+  const totalDays = moment(`${year}-${month}`, 'YYYY-MM').daysInMonth();
+  return Array.from({ length: totalDays }, (_, i) => ({
     label: `${i + 1}`,
     value: i + 1,
     key: i + 1,
   }));
+  };
 
   const renderIcon = () => (
     <View style={styles.iconContainer}>
       <ArrowDown />
     </View>
   );
+  
+  const dayDisabled = month == 0;
 
   return (
     <View style={styles.dateContainer}>
-      <View style={styles.daySubContainer}>
-        <Text
-          content={'Labels.onboarding.Day'}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          style={styles.textStyle}
-        />
-        <RNPickerSelect
-          onValueChange={value => setSelectedDay(value)}
-          items={days}
-          style={pickerSelectStyles}
-          Icon={renderIcon}
-          useNativeAndroidPickerStyle={false}
-          placeholder={{ label: Labels.onboarding.Day, value: '00' }}
-          value={selectedDay}
-        />
-      </View>
+      {/* TODO: AS PER DISCUSSCSION WITH LOVEPREET I HAVE SWAPED THE MONTH AND DAY DROPDOWN FOR THE VALIDATON. */}
       <View style={styles.monthSubContainer}>
         <Text
           content={'Labels.onboarding.Month'}
@@ -59,13 +52,35 @@ const DateMonthComponent = ({
           style={styles.textStyle}
         />
         <RNPickerSelect
-          onValueChange={value => setSelectedMonth(value)}
+          onValueChange={value => {
+            setSelectedMonth(value);
+            setMonth(value);
+          }}
           items={months}
           style={pickerSelectStyles}
           Icon={renderIcon}
           useNativeAndroidPickerStyle={false}
           placeholder={{ label: Labels.onboarding.Month, value: '00' }}
           value={selectedMonth}
+        />
+      </View>
+      <View style={styles.daySubContainer}>
+        <Text
+          content={'Labels.onboarding.Day'}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={FontSizes.fontMedium1}
+          style={styles.textStyle}
+          color={dayDisabled ? Color.gray : Color.white}
+        />
+        <RNPickerSelect
+          disabled={dayDisabled}
+          onValueChange={value => setSelectedDay(value)}
+          items={days(month ?? selectedMonth, moment().year())}
+          style={dayDisabled ? pickerDisabledStyles : pickerSelectStyles}
+          Icon={renderIcon}
+          useNativeAndroidPickerStyle={false}
+          placeholder={{ label: Labels.onboarding.Day, value: '00' }}
+          value={selectedDay}
         />
       </View>
     </View>
