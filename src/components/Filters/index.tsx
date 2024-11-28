@@ -8,6 +8,7 @@ import {
   Fonts,
   Color,
   SkillLevelRange,
+  TimeInSeconds,
 } from '../../constants/common';
 import { styles } from './styles';
 
@@ -41,7 +42,7 @@ const Filters = ({
   useEffect(() => {
     setTimeout(() => {
       setResetRating(undefined);
-    }, 1000);
+    }, TimeInSeconds.TIME_1000);
   }, [resetRating]);
   const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (
     <View style={styles.sectionBlock}>
