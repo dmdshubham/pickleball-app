@@ -26,9 +26,7 @@ import { useTranslation } from 'react-i18next';
 const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const [selectedNumber, setSelectedNumber] = useState(0);
   const [isEditable, setIsEditable] = useState(false);
-  const [locationName, setLocationName] = useState(
-    autoSuggestLocation?.formatted_address || '',
-  );
+  const [locationName, setLocationName] = useState('');
   const textInputRef = useRef(null);
   const [tabName, setTab] = useState(Labels.setStatus.Singles);
   const { amenities } = useSelector(
@@ -43,6 +41,12 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
   const { t } = useTranslation();
 
   const [courtName, setCourtName] = useState('');
+
+  useEffect(() => {
+    setLocationName(
+      autoSuggestLocation?.formatted_address || autoSuggestLocation?.address || ''
+    );
+  }, [autoSuggestLocation]);
 
   useEffect(() => {
     updateCourtDetails({ locationName });
