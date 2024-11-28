@@ -60,7 +60,7 @@ const DateMonthComponent = ({
           style={pickerSelectStyles}
           Icon={renderIcon}
           useNativeAndroidPickerStyle={false}
-          placeholder={{ label: Labels.onboarding.Month, value: '00' }}
+          placeholder={{ label: Labels.onboarding.Month, value: Placeholders.PLACEHOLDER_ZERO }}
           value={selectedMonth}
         />
       </View>
