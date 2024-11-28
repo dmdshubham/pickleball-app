@@ -202,7 +202,7 @@ const HomeFeed = () => {
 
   // Stick the tab bar on top, in case for profile incomplete card
   const getStickyIndex = () => {
-    if (userData && userData?.profile_step === Steps.Step7) {
+    if (userData && userData?.profile_step !== Steps.Step7) {
       return [1];
     }
     return [0];
@@ -239,7 +239,7 @@ const HomeFeed = () => {
               imageUrl={userData?.profile_image}
             />
             <ScrollView stickyHeaderIndices={getStickyIndex()}>
-              {userData && userData?.profile_step === Steps.Step7
+              {userData && userData?.profile_step !== Steps.Step7
                 ? completeProfileCard()
                 : null}
               <>
