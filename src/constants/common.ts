@@ -268,7 +268,7 @@ export enum DateFormat {
   HH_MM_A = 'hh:mm A',
   ddd_d_MMMM = 'ddd, D MMMM',
   DD = 'DD',
-  MMM = 'MMM'
+  MMM = 'MMM',
 }
 
 export enum Alignment {
@@ -300,7 +300,7 @@ export enum ButtonRole {
   duprConnectButton = 'duprConnectButton',
   transparentContainerActiveGreen = 'transparentContainerActiveGreen',
   primarySmallHeight = 'primarySmallHeight',
-  primarySelected = 'PrimarySelected'
+  primarySelected = 'PrimarySelected',
 }
 
 export enum ButtonSubType {
@@ -341,6 +341,7 @@ export enum Height {
   height40 = 40,
   height50 = 50,
   height56 = 56,
+  height70 = 70,
   height80 = 80,
   height120 = 120,
   height150 = 150,
@@ -541,8 +542,8 @@ export const SkillLevelRange = [
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
 
 export const MapRadius = 20;
-export const METERS_TO_KILOMETERS = 0.001;// 1 km = 1000 m
-export const METERS_TO_MILES = 0.000621371;// 1 mile = 1609.34 m
+export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
+export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 
 export const GenderList = ['Male', 'Female', 'Other'];
 export const distanse = [
@@ -634,7 +635,7 @@ export enum ProfileEnum {
   block = 'block',
   report = 'report',
   resendOtp = 'resendOtp',
-  sendOtp = 'sendOtp'
+  sendOtp = 'sendOtp',
 }
 
 export const PBGO_TOKEN_VALUE = '1414e10c-b5d2-4395-87c8-176b8132af18';
@@ -648,4 +649,8 @@ export const GenderFromPrefix = {
   M: 'Male',
   F: 'Female',
   O: 'Other',
+};
+
+export const TimeInSeconds = {
+  TIME_1000: 1000,
 };
