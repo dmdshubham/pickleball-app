@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 
 export interface CourtsProps {
-  searchText: string;
+  searchedLocation: CourtLocation;
 }
 
 export interface CourtAvailabilitiesProps {

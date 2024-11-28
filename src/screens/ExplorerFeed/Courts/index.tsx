@@ -46,8 +46,9 @@ import { useIsFocused } from '@react-navigation/native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { useLocation } from '@hooks/useLocation';
 
-const Courts = ({ searchText }: CourtsProps) => {
+const Courts = ({ searchedLocation }: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -62,6 +63,7 @@ const Courts = ({ searchText }: CourtsProps) => {
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
+  const { updateLocation} = useLocation()
   const favCourtIdsRef = useRef(favCourtIds);
   useFetchLocation({ setLocation });
   const { t } = useTranslation();
@@ -98,11 +100,9 @@ const Courts = ({ searchText }: CourtsProps) => {
   }, [courtsData, dispatch]);
 
   useEffect(() => {
-    const courtsFilteredData = courtsData.filter(court =>
-      court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
-    );
-    setFilteredData(courtsFilteredData);
-  }, [searchText, courtsData]);
+    // updateLocation(searchedLocation) // TODO: Sagar, please add logic here
+    // setFilteredData(courtsFilteredData);
+  }, [searchedLocation]);
 
   // Sync favCourtIdsRef.current with favCourtIds whenever changes
   useEffect(() => {
