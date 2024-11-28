@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { Labels } from '@constants/labels';
+import { Labels, Placeholders } from '@constants/labels';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import RNPickerSelect from 'react-native-picker-select';
@@ -14,7 +14,7 @@ const DateMonthComponent = ({
   setSelectedMonth,
   selectedMonth,
 }: any) => {
-  const [month, setMonth] = useState<number>(0);
+  const [month, setMonth] = useState<number>(Placeholders.PLACEHOLDER_ZERO_NUMBER);
   const months = Array.from({ length: 12 }, (_, i) => ({
     label: moment().month(i).format('MMM'),
     value: i + 1,
@@ -39,7 +39,7 @@ const DateMonthComponent = ({
     </View>
   );
   
-  const dayDisabled = month == 0;
+  const dayDisabled = month == Placeholders.PLACEHOLDER_ZERO_NUMBER;
 
   return (
     <View style={styles.dateContainer}>
@@ -79,7 +79,7 @@ const DateMonthComponent = ({
           style={dayDisabled ? pickerDisabledStyles : pickerSelectStyles}
           Icon={renderIcon}
           useNativeAndroidPickerStyle={false}
-          placeholder={{ label: Labels.onboarding.Day, value: '00' }}
+          placeholder={{ label: Labels.onboarding.Day, value: Placeholders.PLACEHOLDER_ZERO }}
           value={selectedDay}
         />
       </View>
