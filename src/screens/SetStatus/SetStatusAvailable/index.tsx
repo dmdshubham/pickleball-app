@@ -1,99 +1,86 @@
+import React, { useEffect, useState } from 'react';
+import { FlatList, View } from 'react-native';
 import Text from '@components/Text';
 import { ButtonRole, Fonts, FontSizes } from '@constants/common';
-import { FlatList, ScrollView, View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import { styles } from './styles';
-import SelectCourtsView from '../SelectCourtsView';
 import SelectTimeView from '../SelectTimeView';
-import { SetStatusCallbackProps } from '../SelectCourtsTimeView/Types/types';
+import { SetStatusCallbackProps, TimeSlot, Court } from '../SelectCourtsTimeView/Types/types';
 import AddCourt from '../AddCourt';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { goBack } from '@utils/navUtils';
-import { useEffect, useState } from 'react';
+import { CourtAndTimeListType } from '@enums/ENUM';
 
 const SetStatusAvailable = ({
   onSelectCourts,
-  onTimeSelect,
-  onSaveCourts,
-  addedCourts,
   onSelectTimes,
   onSave,
 }: SetStatusCallbackProps) => {
-  const [currentStep, setCurrentStep] = useState('courts');
-  const [selectedCourts, setSelectedCourts] = useState([]);
-  const [selectedTimes, setSelectedTimes] = useState([]);
-  const [saveDisabled, setSaveDisabled] = useState(false);
+  const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
+  const [selectedCourts, setSelectedCourts] = useState<Court[]>([]);
+  const [selectedTimes, setSelectedTimes] = useState<TimeSlot[]>([]);
+  const [saveDisabled, setSaveDisabled] = useState<boolean>(true);
 
-  const handleOnSaveCourts = courts => {
+  useEffect(() => {
+    if (currentStep === CourtAndTimeListType.COURTS) {
+      setSaveDisabled(selectedCourts.length === 0);
+    } else if (currentStep === CourtAndTimeListType.TIMES) {
+      setSaveDisabled(selectedTimes.length === 0);
+    }
+  }, [currentStep, selectedCourts, selectedTimes]);
+
+  const handleSaveCourts = (courts: Court[]) => {
     setSelectedCourts(courts);
+    onSelectCourts(courts);
   };
 
-  const handleTimeSelection = times => {
+  const handleSaveTimes = (times: TimeSlot[]) => {
     setSelectedTimes(times);
+    onSelectTimes(times);
   };
-
-  useEffect(() => {
-    currentStep === 'courts' && selectedCourts?.length === 0
-      ? setSaveDisabled(true)
-      : setSaveDisabled(false);
-  }, [selectedCourts]);
-
-  useEffect(() => {
-    currentStep === 'times' && selectedTimes?.length === 0
-      ? setSaveDisabled(true)
-      : setSaveDisabled(false);
-  }, [selectedTimes]);
 
   return (
     <>
       <FlatList
-        data={[1]}
+        data={[1]} // Placeholder data
         style={styles.container}
         contentContainerStyle={styles.bottom80}
-        renderItem={() => {
-          return (
-            <>
-              <Text
-                content={Labels.setStatus.Let_Others_Know}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontMedium1}
-                style={styles.setLoc}
+        keyExtractor={(item, index) => index.toString()}
+        renderItem={() => (
+          <>
+            <Text
+              content={Labels.setStatus.Let_Others_Know}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              style={styles.setLoc}
+            />
+            {currentStep === CourtAndTimeListType.COURTS && (
+              <AddCourt onSaveCourts={handleSaveCourts} />
+            )}
+            {currentStep === CourtAndTimeListType.TIMES && (
+              <SelectTimeView
+                onTimeSelect={handleSaveTimes}
+                selectedTimes={selectedTimes}
               />
-              {/* <SelectCourtsView
-        onSelectCourts={onSelectCourts}
-        onSaveCourts={onSaveCourts}
-        addedCourts={addedCourts}
-      /> */}
-              {currentStep === 'courts' && (
-                <AddCourt
-                  onSaveCourts={onSelectCourts}
-                  selectedCourts={selectedCourts}
-                />
-              )}
-              {currentStep === 'times' && (
-                <SelectTimeView
-                  onTimeSelect={onSelectTimes}
-                  selectedTimes={selectedTimes}
-                />
-              )}
-            </>
-          );
-        }}
+            )}
+          </>
+        )}
       />
       <View style={styles.bottomSpace}>
         <OnboardingFooter
           isNextDisable={saveDisabled}
-          nextTitle={currentStep === 'courts' ? Buttons.NEXT : Buttons.SAVE}
+          nextTitle={currentStep === CourtAndTimeListType.COURTS ? Buttons.NEXT : Buttons.SAVE}
+          backTitle={currentStep === CourtAndTimeListType.COURTS ? Buttons.CANCEL : Buttons.BACK}
           onBackPress={() => {
-            if (currentStep === 'times') {
-              setCurrentStep('courts');
+            if (currentStep === CourtAndTimeListType.TIMES) {
+              setCurrentStep(CourtAndTimeListType.COURTS);
             } else {
               goBack();
             }
           }}
           onNextPress={() => {
-            if (currentStep === 'courts') {
-              setCurrentStep('times');
+            if (currentStep === CourtAndTimeListType.COURTS) {
+              setCurrentStep(CourtAndTimeListType.TIMES);
             } else {
               onSave(selectedCourts, selectedTimes);
             }

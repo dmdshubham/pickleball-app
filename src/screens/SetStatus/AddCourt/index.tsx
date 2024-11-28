@@ -14,8 +14,9 @@ import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 import PaginationFooter from '@components/PaginationFooter';
-import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { RootState } from '@redux/store';
+import { Court } from '../SelectCourtsTimeView/Types/types';
 
 const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const [searchText, setSearchText] = useState('');
@@ -24,7 +25,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const [selectedCourts, setSelectedCourts] = useState([]);
   const { t } = useTranslation();
   const { preferred_locations } = useSelector(
-    state => state?.reducer?.userStatus?.status,
+    (state: RootState)=> state?.reducer?.userStatus?.status,
   );
 
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
@@ -62,7 +63,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
 
   const handleSearch = value => setSearchText(value);
 
-  const handleSelectCourt = court => {
+  const handleSelectCourt = (court: Court) => {
     setSelectedCourts(prevSelected => {
       const exists = prevSelected.some(
         selectedCourt => selectedCourt?.court_id === court?.court_id,
@@ -95,8 +96,6 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
       navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
     }
   };
-
-  const isEmpty = listData?.length === 0;
 
   const handleLoadMore = () => {
     if (hasMoreData && !loadingMore) {
