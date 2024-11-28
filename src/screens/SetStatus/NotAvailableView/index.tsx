@@ -4,9 +4,10 @@ import { Fonts, FontSizes, Height } from '@constants/common';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import { NotAvailableViewProps } from './types';
+import Text from '@components/Text';
 
 const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
   return (
@@ -17,6 +18,7 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
         fontSize={FontSizes.fontMedium1}
         style={styles.youNotLooking}
       />
+
       <View style={styles.notPlaying}>
         {adData && adData.image_url ? (
           <AdView
