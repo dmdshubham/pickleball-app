@@ -77,7 +77,7 @@ const GameInfo = ({ route }) => {
       setShowSignupModal(true);
     } else {
       joinGameWithCode(gameDetails.joining_code);
-      setIsJoined(true);  // TODO : On Join Success
+      setIsJoined(true); // TODO : On Join Success
       setShowJoinSuccess(true);
       amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
         screenName: screens.GAME_INFO,
@@ -132,7 +132,7 @@ const GameInfo = ({ route }) => {
   };
   const requestGamePermission = () => {
     const params = {
-      game_id: gameId,
+      game_id: gameId ?? gameDetails?.id,
       allow_invite_others: canInviteOther,
       allow_private_message_admin: canMsgToAdmin,
     };
@@ -315,7 +315,9 @@ const GameInfo = ({ route }) => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.container}>{renderStepContent()}</CommonSafeAreaView>
+    <CommonSafeAreaView style={styles.container}>
+      {renderStepContent()}
+    </CommonSafeAreaView>
   );
 };
 

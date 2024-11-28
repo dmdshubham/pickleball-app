@@ -31,8 +31,8 @@ const GameListPopup = ({
 
   const handleSignup = () => {
     handleClose();
-    showSignupModal && showSignupModal()
-  }
+    showSignupModal && showSignupModal();
+  };
 
   const createGame = () => {
     handleClose();

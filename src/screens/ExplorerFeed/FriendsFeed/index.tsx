@@ -21,8 +21,6 @@ import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import Filters from '@components/Filters';
-import { FriendsFilterData } from './filterFriendsData';
 import PlayingFriendListPopup from '../components/PlayingFriendsPopup';
 import SignUpModal from '@components/SignUpModal';
 import { openSettings } from 'react-native-permissions';
@@ -50,7 +48,6 @@ const FriendsFeed = () => {
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
-  const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
   const sliderValue = 200;
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
   const hasPermission = useLocationPermission();
@@ -64,8 +61,6 @@ const FriendsFeed = () => {
   };
 
   const inviteFriendPage = () => {};
-
-  const handleClose = () => setIsVisibleGamesFilter(false);
 
   useFetchLocation({ setLocation });
 
@@ -211,9 +206,6 @@ const FriendsFeed = () => {
       ) : null}
       {isVisibleFriendsPopup ? (
         <FriendListPopup handleClose={() => setIsVisibleFriendsPopup(false)} />
-      ) : null}
-      {isVisibleGamesFilter ? (
-        <Filters filterData={FriendsFilterData} handleClose={handleClose} />
       ) : null}
       {isVisibleFriendsPlayingList ? (
         <PlayingFriendListPopup

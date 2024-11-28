@@ -645,7 +645,8 @@
     "CHECK_IN": "Check in",
     "FIND_GAME": "Find game",
     "CREATE_GAROUP": "Create group",
-    "CREATE_GAME": "Create game"
+    "CREATE_GAME": "Create game",
+    "EXPLORE_FREINDS": "Explore Friends"
   },
   "Affirmatives": {
     "YES": "yes",

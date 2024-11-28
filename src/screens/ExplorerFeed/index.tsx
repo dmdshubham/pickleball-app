@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { Alert, Pressable, SafeAreaView, View } from 'react-native';
 import TabHeader from '../../components/TabHeader';
-import { Labels } from '../../constants/labels';
 import { styles } from './styles';
-
 import GameFeed from './GameFeed';
 import Courts from './Courts';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
@@ -17,6 +15,13 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { EXPLORE_FEED } from '@constants/screens';
+import { LimeGreenCrossIcon, Search } from '@assets/images';
+import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
+import Config from 'react-native-config';
+import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
+import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
+import { Color } from '@constants/common';
+import { useFetchLocation } from '@hooks/useFetchLocation';
 
 const ExploreFeed = () => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Games');
@@ -24,7 +29,26 @@ const ExploreFeed = () => {
 
   const { zipCode, updateLocation, loading } = useLocation();
   const userProps = useUserTrackingProps();
+  const [location, setLocation] = useState(null);
+  const googlePlacesRef = useRef(null);
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const [inputText, setInputText] = useState('');
+  const { t } = useTranslation();
+  useFetchLocation({ setLocation });
 
+  const handleClear = async() => {
+    setInputText('');
+    googlePlacesRef.current?.setAddressText('');
+    const currentLocation = {
+      geometry : {
+        location: {
+          lat: location.latitude,
+          lng: location.longitude
+        }
+      }
+    }
+    handleLocationSelect(currentLocation)
+  };
   useFocusEffect(
     React.useCallback(() => {
       const fetchLocation = async () => {
@@ -34,7 +58,7 @@ const ExploreFeed = () => {
     }, []),
   );
 
-  const { t } = useTranslation();
+ 
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
     amplitudeTrackEvent(`${itemName} clicked`, userProps, {
@@ -49,7 +73,7 @@ const ExploreFeed = () => {
   const renderTabContent = () => {
     switch (tabName) {
       case 'Labels.exploreScreen.Games':
-        return <GameFeed />;
+        return <GameFeed searchedLocation={selectedLocation} />;
       case 'Labels.exploreScreen.Courts':
         return <Courts searchText={searchText} />;
       case 'Labels.exploreScreen.Friends':
@@ -59,25 +83,75 @@ const ExploreFeed = () => {
     }
   };
 
+  const renderHeaderSearch = () => (
+    <View style={styles.headerContainer}>
+      {tabName == 'Labels.exploreScreen.Games' ? (
+        <View style={styles.suggestionsContainer}>
+          <GooglePlacesAutocomplete
+            ref={googlePlacesRef}
+            placeholder={t('Placeholders.SEARCH_ADDRESS')}
+            onPress={(data, details = null) => {
+                if(details){
+                handleLocationSelect(details);
+              }
+            }}
+            onFail={error => {
+              Alert.alert(`Error: ${error}`);
+            }}
+            query={{
+              key: `${Config.GOOOGLE_KEY}`,
+              language: 'en',
+            }}
+            fetchDetails={true}
+            disableScroll={true}
+            textInputProps={{
+              placeholderTextColor: Color.dimGray,
+              value: inputText,
+              onChangeText: text => {
+                setInputText(text);
+              },
+            }}
+            renderRightButton={() =>
+              inputText ? (
+                <Pressable onPress={handleClear}>
+                  <LimeGreenCrossIcon />
+                </Pressable>
+              ) : (
+                <Search />
+              )
+            }
+            styles={{
+              textInputContainer: autosuggestStyle.textInputContainer,
+              textInput: autosuggestStyle.textInput,
+              listView: autosuggestStyle.listView,
+              description: autosuggestStyle.description,
+              row: autosuggestStyle.row,
+              poweredContainer: autosuggestStyle.poweredContainer,
+            }}
+          />
+        </View>
+      ) : tabName == 'Labels.exploreScreen.Courts' ? (
+        <SearchBar
+          searchText={searchText}
+          handleSearch={handleSearch}
+          placeHolder={`${t('Labels.exploreScreen.SearchNear')} ${zipCode ? zipCode : ''}`}
+          autoFocus={false}
+        />
+      ) : (
+        <Text
+          content={'Labels.exploreScreen.FindNearBy'}
+          style={globalStyles.primaryText}
+        />
+      )}
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
-        <View style={styles.headerContainer}>
-          {tabName !== Labels.exploreScreen.Friends ? (
-            <SearchBar
-              searchText={searchText}
-              handleSearch={handleSearch}
-              placeHolder={`${t('Labels.exploreScreen.SearchNear')} ${zipCode ? zipCode : ''}`}
-              autoFocus={false}
-            />
-          ) : (
-            <Text
-              content={'Labels.exploreScreen.FindNearBy'}
-              style={globalStyles.primaryText}
-            />
-          )}
-
+        {renderHeaderSearch()}
+        <View style={styles.tabContainer}>
           <TabHeader
             heading={'Labels.exploreScreen.NearBy'}
             selectedTitle={tabName}

@@ -1,6 +1,5 @@
 import { View, TouchableOpacity, FlatList } from 'react-native';
 import React, { useEffect, useState } from 'react';
-import { Labels } from '../../constants/labels';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../components/Text';
 import {
@@ -11,7 +10,6 @@ import {
   TimeInSeconds,
 } from '../../constants/common';
 import { styles } from './styles';
-
 import ModalView from '@components/ModalView';
 import { ItemProps, closeButtonProps } from './types';
 import { CloseYellow } from '@assets/images';

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View, SafeAreaView, FlatList } from 'react-native';
 import { ButtonRole, Color } from '@constants/common';
 import Text from '@components/Text';
@@ -8,30 +8,52 @@ import { styles } from './styles';
 import CloseGray from '@assets/images/closeGray';
 import ContactCard from '@components/ContactCard';
 import { ContactTypes } from './types';
-import { popToTop, push } from '@utils/navUtils';
-import { SEARCH_FOLLOWERS } from '@constants/screens';
+import { navigate } from '@utils/navUtils';
+import { PERSONAL_INFO } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
 import { useRoute } from '@react-navigation/native';
+import useFollowUser from '@redux/hooks/useFollowUser';
 
 const ContactFriends = ({}) => {
   const { t } = useTranslation();
   const route = useRoute();
-  const { data } = route.params;
+  const { contactData } = route.params;
+  const [contacts, setContacts] = useState<ContactTypes[]>([]);
+  const { data, loading, error, followUser, unFollowUser } = useFollowUser();
+
+  useEffect(() => {
+    setContacts(contactData);
+  }, [contactData]);
 
   const renderItem = ({ item }: { item: ContactTypes }) => (
     <ContactCard item={item} onFollow={() => onFollow(item?.uuid)} />
   );
 
-  const onFollow = (id: string) => {};
+  const onFollow = (id: string) => {
+    const updatedContacts = contacts.map(contact => {
+      if (contact.uuid === id) {
+        contact.isFollowing = !contact.isFollowing;
+        if (contact.isFollowing) {
+          followUser(id);
+        } else {
+          unFollowUser(id);
+        }
+      }
+      return contact;
+    });
+    setContacts(updatedContacts);
+  };
 
   const onContinue = () => {
-    push(SEARCH_FOLLOWERS);
+    navigate(PERSONAL_INFO);
   };
 
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
       <View style={styles.semiContainer}>
-        <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
+        <TouchableOpacity
+          onPress={() => onContinue()}
+          style={styles.skipButton}>
           <CloseGray />
         </TouchableOpacity>
 
@@ -42,16 +64,17 @@ const ContactFriends = ({}) => {
         <Text
           content={
             t('Labels.contacts.excellent') +
-            data.length +
+            contacts.length +
             t('Labels.contacts.alreadyMemberPickleball')
           }
           style={styles.semiTitleText}
         />
 
         <FlatList
-          data={data}
+          data={contacts}
+          extraData={contacts}
           renderItem={renderItem}
-          keyExtractor={item => item.name}
+          keyExtractor={item => item.uuid}
           numColumns={2}
           showsVerticalScrollIndicator={false}
           contentContainerStyle={styles.contactsGrid}
