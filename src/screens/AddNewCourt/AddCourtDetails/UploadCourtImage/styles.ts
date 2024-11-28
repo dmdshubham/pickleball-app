@@ -1,13 +1,10 @@
 import { StyleSheet } from 'react-native';
-import {
-  Color,
-  Percentages,
-  Spacing
-} from '@constants/common';
+import { Color, Percentages, Spacing } from '@constants/common';
 
-const HeightWidth = {
-  profilePic: 216,
-  editIcon: 40
+export const HeightWidth = {
+  imageHeight: Spacing.spacing156,
+  imageWidth: Spacing.spacing235,
+  editIcon: Spacing.xxLarge3,
 };
 
 export const styles = StyleSheet.create({
@@ -16,18 +13,18 @@ export const styles = StyleSheet.create({
     paddingTop: Spacing.large3,
   },
   profileView: {
-    height: HeightWidth.profilePic,
-    width: HeightWidth.profilePic,
-    borderRadius: HeightWidth.profilePic / 2,
-    backgroundColor: Color.white
+    height: HeightWidth.imageHeight,
+    width: HeightWidth.imageWidth,
+    borderRadius: Spacing.medium4,
+    backgroundColor: Color.white,
   },
   profileEdit: {
-    bottom: Percentages.percent15,
-    left: Percentages.percent40,
+    bottom: Spacing.xxLarge1,
+    left: Spacing.spacing198,
   },
   imageStyle: {
-    height: HeightWidth.profilePic,
-    width: HeightWidth.profilePic,
-    borderRadius: HeightWidth.profilePic / 2
+    height: HeightWidth.imageHeight,
+    width: HeightWidth.imageWidth,
+    borderRadius: Spacing.medium4,
   },
-})
+});
