@@ -109,7 +109,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   };
 
   return (
-    <View>
+    <>
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <View style={styles.textView}>
@@ -154,7 +154,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
           </View>
         </View>
       </View>
-    </View>
+    </>
   );
 };
 

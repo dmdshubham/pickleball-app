@@ -20,6 +20,7 @@ const SetStatusAvailable = ({
   const [selectedCourts, setSelectedCourts] = useState<Court[]>([]);
   const [selectedTimes, setSelectedTimes] = useState<TimeSlot[]>([]);
   const [saveDisabled, setSaveDisabled] = useState<boolean>(true);
+  const [flatListData, setFlatListData] = useState<number[]>([1]);
 
   useEffect(() => {
     if (currentStep === CourtAndTimeListType.COURTS) {
@@ -39,10 +40,26 @@ const SetStatusAvailable = ({
     onSelectTimes(times);
   };
 
+  const onNextPress = () => {
+    if (currentStep === CourtAndTimeListType.COURTS) {
+      setCurrentStep(CourtAndTimeListType.TIMES);
+    } else {
+      onSave(selectedCourts, selectedTimes);
+    }
+  };
+
+  const onBackPress = () => {
+    if (currentStep === CourtAndTimeListType.TIMES) {
+      setCurrentStep(CourtAndTimeListType.COURTS);
+    } else {
+      goBack();
+    }
+  };
+
   return (
     <>
       <FlatList
-        data={[1]} // Placeholder data
+        data={flatListData}
         style={styles.container}
         contentContainerStyle={styles.bottom80}
         keyExtractor={(item, index) => index.toString()}
@@ -71,20 +88,8 @@ const SetStatusAvailable = ({
           isNextDisable={saveDisabled}
           nextTitle={currentStep === CourtAndTimeListType.COURTS ? Buttons.NEXT : Buttons.SAVE}
           backTitle={currentStep === CourtAndTimeListType.COURTS ? Buttons.CANCEL : Buttons.BACK}
-          onBackPress={() => {
-            if (currentStep === CourtAndTimeListType.TIMES) {
-              setCurrentStep(CourtAndTimeListType.COURTS);
-            } else {
-              goBack();
-            }
-          }}
-          onNextPress={() => {
-            if (currentStep === CourtAndTimeListType.COURTS) {
-              setCurrentStep(CourtAndTimeListType.TIMES);
-            } else {
-              onSave(selectedCourts, selectedTimes);
-            }
-          }}
+          onBackPress={() => onBackPress()}
+          onNextPress={() => onNextPress()}
           role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
         />
       </View>
