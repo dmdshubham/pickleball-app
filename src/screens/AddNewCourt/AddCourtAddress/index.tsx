@@ -9,13 +9,15 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import { Color } from '@constants/common';
 import { useTranslation } from 'react-i18next';
+import { getGeocodeFromLatLng } from '@utils/commonUtils';
 
-const AddCourtAddress = ({ onSelectLocation }) => {
+const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
   const customMapViewRef = useRef(null);
   const googlePlacesRef = useRef(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [location, setLocation] = useState();
   const { t } = useTranslation();
+  const [markerPosition, setMarkerPosition] = useState(null);
 
   useFetchLocation({ setLocation });
 
@@ -27,6 +29,14 @@ const AddCourtAddress = ({ onSelectLocation }) => {
     onSelectLocation(null);
   };
 
+  const handleLongPress = async (event) => {
+    const { latitude, longitude } = event.nativeEvent.coordinate;
+    setMarkerPosition({ latitude, longitude }); 
+    const addressDetails = await getGeocodeFromLatLng(latitude, longitude);
+    googlePlacesRef.current?.setAddressText(addressDetails?.address);
+    onMapLongPress(addressDetails);
+  };
+
   return (
     <View style={styles.container}>
       <View style={styles.suggestionsContainer}>
@@ -36,6 +46,7 @@ const AddCourtAddress = ({ onSelectLocation }) => {
           onPress={(data, details = null) => {
             handleLocationSelect(details);
             onSelectLocation(details);
+            setMarkerPosition(details?.geometry?.location);
           }}
           onFail={error => {
             Alert.alert(`Error: ${error}`);
@@ -82,8 +93,9 @@ const AddCourtAddress = ({ onSelectLocation }) => {
             ref={customMapViewRef}
             radius={10}
             location={location}
-            marker={selectedLocation}
+            marker={markerPosition}
             showBottomSheet={true}
+            handleLongPress={handleLongPress}
           />
         )}
       </View>

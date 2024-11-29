@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     width: windowWidth,
   },
-  tabStyle: { height: Spacing.xxxLarge5 },
+  tabStyle: { height: Spacing.xxxLarge5, width: Percentages.hundred},
   bottomSpace: {
     height: Dimension.xxxLarge1,
     backgroundColor: Color.black,

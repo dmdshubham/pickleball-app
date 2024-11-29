@@ -3,8 +3,8 @@ import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
 import type { GroupChannel } from '@sendbird/chat/groupChannel';
-
-import { CalendarGameType, LocationDeltas } from '@enums/ENUM';
+import axios from 'axios';
+import { CalendarGameType, LocationDeltas, SearchLocationFilter } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
@@ -23,6 +23,7 @@ import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
 import { DummyUserImage } from '../data/DummyDataList';
 import * as Localize from 'react-native-localize';
+import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -485,4 +486,20 @@ export const calculateDeltas = (radius: number,latitude: number, zoomFactor: num
   const latitudeDelta = milesToLatitudeDeltaFactor * radius * zoomFactor
   const longitudeDelta = milesToLongitudeDeltaFactor * radius * zoomFactor
   return { latitudeDelta, longitudeDelta };
+};
+
+// this function is just to get location details based on lat long
+export const getGeocodeFromLatLng = async (latitude, longitude) => {
+  const GOOGLE_API_KEY = Config.GOOOGLE_KEY;
+  const url = `${API_ENDPOINTS.GOOGLE_API}=${latitude},${longitude}&key=${GOOGLE_API_KEY}`;
+  
+  const response = await axios.get(url);
+  if (response.data && response.data.results.length > 0) {
+    const result = response.data.results[0];
+    return {
+      address: result.formatted_address,
+      city: result.address_components.find(c => c.types.includes(SearchLocationFilter.LOCALITY))?.long_name,
+      zip: result.address_components.find(c => c.types.includes(SearchLocationFilter.POSTAL_CODE))?.long_name,
+    };
+  }
 };
