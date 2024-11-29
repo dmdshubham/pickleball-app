@@ -5,6 +5,7 @@ import Text from '@components/Text';
 import {
   Fonts,
   FontSizes,
+  ResizeMode,
 } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 
@@ -17,7 +18,7 @@ const ListItem = ({ item, onRegiterPress }: ListItemProps) => (
       <Image
         source={{ uri: item.logo }}
         style={styles.tournamentLogo}
-        resizeMode="contain"
+        resizeMode={ResizeMode.contain}
       />
     </View>
     <View style={styles.listTextView}>
