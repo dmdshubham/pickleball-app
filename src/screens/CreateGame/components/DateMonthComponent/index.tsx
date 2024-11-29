@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View } from 'react-native';
 import { Labels, Placeholders } from '@constants/labels';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, DateFormat, Fonts, FontSizes } from '@constants/common';
 import RNPickerSelect from 'react-native-picker-select';
 import moment from 'moment';
 import { pickerSelectStyles, styles, pickerDisabledStyles } from './styles';
@@ -16,7 +16,7 @@ const DateMonthComponent = ({
 }: any) => {
   const [month, setMonth] = useState<number>(Placeholders.PLACEHOLDER_ZERO_NUMBER);
   const months = Array.from({ length: 12 }, (_, i) => ({
-    label: moment().month(i).format('MMM'),
+    label: moment().month(i).format(DateFormat.MMM),
     value: i + 1,
     key: i + 1,
   }));
@@ -25,7 +25,7 @@ const DateMonthComponent = ({
     /* TODO: UPDATE THE DAYS FUINCTION ON THE BASIS OF THE MONTH SELECTED. */
   }
   const days = (month: number, year: number) => {
-  const totalDays = moment(`${year}-${month}`, 'YYYY-MM').daysInMonth();
+  const totalDays = moment(`${year}-${month}`, DateFormat.YYYY_MM).daysInMonth();
   return Array.from({ length: totalDays }, (_, i) => ({
     label: `${i + 1}`,
     value: i + 1,
