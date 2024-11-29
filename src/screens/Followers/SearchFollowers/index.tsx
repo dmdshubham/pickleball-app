@@ -78,7 +78,6 @@ const SearchFollowers = ({}) => {
   const handleSearch = () => {};
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
-      <ActivityIndicatorComponent visible={loading} />
       <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
         <CloseGray />
       </TouchableOpacity>
