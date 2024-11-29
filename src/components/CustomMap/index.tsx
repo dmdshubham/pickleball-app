@@ -32,6 +32,7 @@ const milesToLatitudeDelta = (miles: number): number => {
   return miles / MILES_PER_DEGREE_LATITUDE;
 };
 
+// eslint-disable-next-line complexity
 const CustomMap = ({
   location,
   marker,
@@ -44,6 +45,7 @@ const CustomMap = ({
   resetToMaxZoom,
   resetSliderValue,
   mapRef,
+  handleLongPress,
   isCourtIconAsMarker = false,
   isFavoriteCourt = false,
   isCurrentLocationMarker = true,
@@ -145,7 +147,8 @@ const CustomMap = ({
         onRegionChangeComplete={setRegion}
         userInterfaceStyle={Themes.DARK}
         mapType={MapType.HYBRID}
-        zoomControlEnabled>
+        zoomControlEnabled
+        onLongPress={handleLongPress}>
         <Marker
           coordinate={{
             latitude: location?.latitude ?? 0,
@@ -167,8 +170,8 @@ const CustomMap = ({
         {marker && (
           <Marker
             coordinate={{
-              latitude: marker?.latitude,
-              longitude: marker?.longitude,
+              latitude: marker?.latitude || marker?.lat,
+              longitude: marker?.longitude || marker?.lng,
             }}>
             <PlaceMarker />
           </Marker>
