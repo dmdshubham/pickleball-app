@@ -8,8 +8,8 @@ import { styles } from './styles';
 import CloseGray from '@assets/images/closeGray';
 import ContactCard from '@components/ContactCard';
 import { ContactTypes } from './types';
-import { popToTop, push } from '@utils/navUtils';
-import { SEARCH_FOLLOWERS } from '@constants/screens';
+import { navigate } from '@utils/navUtils';
+import { PERSONAL_INFO } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
 import { useRoute } from '@react-navigation/native';
 import useFollowUser from '@redux/hooks/useFollowUser';
@@ -45,13 +45,15 @@ const ContactFriends = ({}) => {
   };
 
   const onContinue = () => {
-    push(SEARCH_FOLLOWERS);
+    navigate(PERSONAL_INFO);
   };
 
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
       <View style={styles.semiContainer}>
-        <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
+        <TouchableOpacity
+          onPress={() => onContinue()}
+          style={styles.skipButton}>
           <CloseGray />
         </TouchableOpacity>
 

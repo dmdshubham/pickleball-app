@@ -6,7 +6,6 @@ import Text from '@components/Text';
 import { Color, FontSizes, Fonts } from '@constants/common';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
-import { NearbyDummyList } from '../../../data/DummyDataList';
 import ListItem from './ListItem/ListItem';
 import { Labels } from '@constants/labels';
 import { closeButtonProps } from './Types/types';
@@ -21,12 +20,12 @@ import { isiOS } from '@constants/platform';
 import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 import { openSettings } from 'react-native-permissions';
 import LocationDeniedView from '@components/LocationDeniedView';
+import { Links } from '@constants/links';
 
 const TournamentsNearYou = ({
   handleCloseTournaments,
   showSignupModal,
 }: closeButtonProps) => {
-  const [listData, setListData] = useState(NearbyDummyList);
   const { tournamentData } = useGetTournaments();
   const isGuestLogin = isGuestUser();
 
@@ -63,7 +62,7 @@ const TournamentsNearYou = ({
       ? showSignupModal()
       : navigate(WEBVIEW, {
           url: webUrl,
-          title: Labels.homeFeed.Tournaments_near_you,
+          title: Labels.homeFeed.Tournaments_near_you, // TODO: Can use tournament title.
         });
   };
 
@@ -71,13 +70,14 @@ const TournamentsNearYou = ({
     return `${item.LocationVenue},  ${item.LocationCity}`;
   };
   const renderTournament = ({ item }) => {
+    const webUrl = Links.Pickleball_Tournament_Url + item.slug;
     const tournamentObj = {
       title: item.Title ?? '',
       startDate: formatDate(item.TourneyFromDate, DATE_FORMATS.DDMMM),
       endDate: formatDate(item.TourneyToDate, DATE_FORMATS.DDMMM),
       address: getTournamentAddress(item),
       logo: item.Logo ?? '',
-      detailUrl: item.DetailsURL ?? '',
+      detailUrl: webUrl,
     };
     return (
       <ListItem item={tournamentObj} onRegiterPress={registerTournament} />

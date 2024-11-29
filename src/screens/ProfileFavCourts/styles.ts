@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderRadius,
   BorderWidth,
   Color,
   Dimension,
@@ -33,21 +34,16 @@ export const styles = StyleSheet.create({
     height: Dimension.xxxxLarge2,
   },
   cardTextItem: {
-    flexDirection: FlexDirection.row,
-    justifyContent: 'space-between',
+    width:Percentages.percent80
+
   },
   openUntilContainer:{
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
   },
   opensText: {
-    marginTop: Spacing.medium2,
-    paddingBottom: Dimension.xxxSmall2,
-    paddingRight :Dimension.xxxSmall2,
+    marginTop: Spacing.small4,
+    lineHeight: Dimension.xSmall1,
   },
-  courtNameText: {
-    width: Percentages.percent80,
-  },
+  
   mapView: {
     flex: Dimension.xxxxSmall2,
   },
@@ -77,4 +73,25 @@ export const styles = StyleSheet.create({
   mapStyles: {
     height: Percentages.hundred,
   },
+  iconContainer:{
+    width: Percentages.percent20,
+    alignItems: Alignment.flex_end 
+  },
+  badgeContainer:{
+    alignSelf:Alignment.flex_start ,
+    borderColor:Color.white,
+    borderWidth: BorderWidth.small1,
+    borderRadius: BorderRadius.large4,
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.small4,
+    marginTop: Spacing.medium2,
+  },
+  distanceContainer:{
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.small4,
+  },
+  cardContainer:{
+    flexDirection: FlexDirection.row,
+  }
 });

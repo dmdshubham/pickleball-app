@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { TouchableOpacity, View, SafeAreaView, FlatList } from 'react-native';
+import {
+  TouchableOpacity,
+  View,
+  SafeAreaView,
+  FlatList,
+  ScrollView,
+} from 'react-native';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
@@ -84,38 +90,41 @@ const SearchFollowers = ({}) => {
           autoFocus={false}
         />
       </View>
+      <ScrollView>
+        {suggested?.length > 0 ? (
+          <>
+            <Text
+              content={t('Labels.contacts.suggested')}
+              style={styles.sectionTitle}
+            />
+            <FlatList
+              horizontal
+              data={suggested}
+              extraData={suggested}
+              renderItem={renderSuggestedItem}
+              keyExtractor={item => item.uuid}
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.cardsContainer}
+            />
+          </>
+        ) : null}
 
-      {suggested?.length > 0 ? (
-        <>
-          <Text
-            content={t('Labels.contacts.suggested')}
-            style={styles.sectionTitle}
-          />
-          <FlatList
-            horizontal
-            data={suggested}
-            extraData={suggested}
-            renderItem={renderSuggestedItem}
-            keyExtractor={item => item.uuid}
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.cardsContainer}
-          />
-        </>
-      ) : null}
-
-      <FlatList
-        data={others}
-        extraData={others}
-        renderItem={renderContactItem}
-        keyExtractor={item => item.id}
-        ItemSeparatorComponent={() => <View style={styles.sepreterView}></View>}
-        ListHeaderComponent={() => (
-          <Text
-            content={t('Labels.contacts.othersToFollow')}
-            style={styles.sectionTitle}
-          />
-        )}
-      />
+        <FlatList
+          data={others}
+          extraData={others}
+          renderItem={renderContactItem}
+          keyExtractor={item => item.id}
+          ItemSeparatorComponent={() => (
+            <View style={styles.sepreterView}></View>
+          )}
+          ListHeaderComponent={() => (
+            <Text
+              content={t('Labels.contacts.othersToFollow')}
+              style={styles.sectionTitle}
+            />
+          )}
+        />
+      </ScrollView>
     </SafeAreaView>
   );
 };
