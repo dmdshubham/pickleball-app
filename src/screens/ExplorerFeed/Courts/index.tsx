@@ -1,10 +1,10 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   TouchableOpacity,
   RefreshControl,
   ScrollView,
 } from 'react-native';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
@@ -47,6 +47,8 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { useLocation } from '@hooks/useLocation';
+import { getCourtAPI } from '@apis/Services/courtsApiService';
+import { SearchLocationFilter } from '@enums/ENUM';
 
 const Courts = ({ searchedLocation }: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -59,11 +61,14 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   const dispatch = useDispatch();
   const isGuestLogin = isGuestUser();
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
-  const { courtsData, loading } = useFetchCourts(MapRadius);
+  const [fetchData, setFetchData] = useState(false);
+  const { courtsData, loading } = useFetchCourts(
+    MapRadius
+  );
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
-  const { updateLocation} = useLocation()
+  const { updateLocation } = useLocation();
   const favCourtIdsRef = useRef(favCourtIds);
   useFetchLocation({ setLocation });
   const { t } = useTranslation();
@@ -86,7 +91,7 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   useEffect(() => {
     if (favCourtData?.data?.locations) {
       const locationIds = favCourtData.data.locations.map(
-        location => location?.location_id,
+        (location) => location?.location_id,
       );
       setFavCourtIds(locationIds);
     }
@@ -100,22 +105,36 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   }, [courtsData, dispatch]);
 
   useEffect(() => {
-    // updateLocation(searchedLocation) // TODO: Sagar, please add logic here
-    // setFilteredData(courtsFilteredData);
+    const fetchLocationData = async () => {
+      if (searchedLocation) {
+        const addr = await getGeocodeFromLatLng(
+          searchedLocation?.latitude,
+          searchedLocation?.longitude,
+        );
+        const params = {
+          county: addr?.city,
+          lat: searchedLocation?.latitude,
+          long: searchedLocation?.longitude,
+          filter_by: SearchLocationFilter.CITY,
+        };
+        const data = await getCourtAPI(params);
+        setFilteredData(data);
+      }
+    };
+    fetchLocationData();
   }, [searchedLocation]);
 
-  // Sync favCourtIdsRef.current with favCourtIds whenever changes
   useEffect(() => {
     favCourtIdsRef.current = favCourtIds;
   }, [favCourtIds]);
 
-  const handleToggleFavourite = id => {
+  const handleToggleFavourite = (id) => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      setFavCourtIds(prevFavCourtIds => {
+      setFavCourtIds((prevFavCourtIds) => {
         if (prevFavCourtIds.includes(id)) {
-          return prevFavCourtIds.filter(item => item !== id);
+          return prevFavCourtIds.filter((item) => item !== id);
         } else {
           return [...prevFavCourtIds, id];
         }
@@ -124,7 +143,7 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   };
 
   const toggleView = useCallback(() => {
-    setIsListView(prevState => !prevState);
+    setIsListView((prevState) => !prevState);
   }, []);
 
   useEffect(() => {
@@ -165,7 +184,9 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
           {isListView ? (
             <View style={styles.hrFlex}>
               <Text
-                content={`${filteredData?.length} ${t('Labels.exploreScreen.CourtsNearBy')}`}
+                content={`${filteredData?.length} ${t(
+                  'Labels.exploreScreen.CourtsNearBy',
+                )}`}
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontLarge2}
                 style={[globalStyles.header2, styles.flexGrow]}

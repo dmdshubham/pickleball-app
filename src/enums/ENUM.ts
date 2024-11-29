@@ -221,3 +221,8 @@ export enum RequestMethodsEnum {
   PATCH = 'PATCH',
   DELETE = 'DELETE',
 }
+
+export const SearchLocationFilter = Object.freeze({
+  CITY: 'city',
+  COUNTRY: 'country',
+});
