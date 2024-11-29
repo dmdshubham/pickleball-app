@@ -4,7 +4,7 @@ import { setUserToken } from '@redux/reducers/authStackSlice';
 import { emailVerification } from '@redux/reducers/emailVerificationSlice';
 import { navigate } from '@utils/navUtils';
 import { setToken } from '@utils/storageUtils';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import branch from 'react-native-branch';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -12,6 +12,7 @@ export const useEmailVarification = () => {
   const { userDetails, loading, error } = useSelector(
     state => state.reducer.emailVerification,
   );
+  const [isDeepLinkTriggered, setIsDeepLinkTriggered] = useState<boolean>(false);
 
   const dispatch = useDispatch();
 
@@ -22,14 +23,14 @@ export const useEmailVarification = () => {
         dispatch(setUserToken(userDetails?.token));
         dispatch(authUser());
         navigate(LOGIN_SUCCESS);
-      } else if (error) {
+      } else if (error && !isDeepLinkTriggered) {
         dispatch(unAuthUser());
         navigate(SIGNUP_EMAIL);
       }
     };
 
     navigationSuccessScreen();
-  }, [userDetails, error]);
+  }, [userDetails?.token, error, isDeepLinkTriggered]);
 
   useEffect(() => {
     const unsubscribe = branch.subscribe(({ error, params }) => {
@@ -39,20 +40,19 @@ export const useEmailVarification = () => {
         console.error('Error from Branch: ', error);
         return;
       }
-
       if (params && params[nonBranchLink]) {
         const isVerificationLink = params[nonBranchLink]
           .toString()
           .includes(url);
-
         if (isVerificationLink) {
           const tokennumber = params[nonBranchLink].toString().replace(url, '');
-
           if (tokennumber && !userDetails?.token) {
+            setIsDeepLinkTriggered(true);
             dispatch(emailVerification(tokennumber));
           }
         } else {
           console.log('No Branch deep link clicked');
+          setIsDeepLinkTriggered(false);
         }
       }
     });
