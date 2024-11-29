@@ -13,8 +13,8 @@ import { styles } from './styles';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
-import { push } from '@utils/navUtils';
-import { CONTACT_FRIENDS, SEARCH_FOLLOWERS } from '@constants/screens';
+import { navigate, push } from '@utils/navUtils';
+import { CONTACT_FRIENDS, PERSONAL_INFO } from '@constants/screens';
 import Contacts from 'react-native-contacts';
 import { ContactListType } from './types';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
@@ -69,7 +69,7 @@ const FindContacts = ({}) => {
             first_name: contact?.givenName,
             last_name: contact?.familyName,
             contact_email: contact?.emailAddresses[0]?.email || '',
-            contact_phone: mobileNumber,
+            contact_phone: mobileNumber.replace(/[\s()\-]/g, ''),
           };
         });
         setContacts(formattedContacts);
@@ -86,12 +86,12 @@ const FindContacts = ({}) => {
 
   const onContinue = () => {
     push(CONTACT_FRIENDS, {
-      data: data,
+      contactData: data,
     });
   };
 
   const onClickSkip = () => {
-    push(SEARCH_FOLLOWERS);
+    navigate(PERSONAL_INFO);
   };
 
   return (

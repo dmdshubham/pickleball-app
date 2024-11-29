@@ -50,7 +50,7 @@ const CourtsInfo = () => {
   const navigation = useNavigation<NavigationProp<any>>();
   const route =
     useRoute<RouteProp<{ params: CourtsInfoRouteParams }, 'params'>>();
-  const { courtId } = route.params;
+  const { courtId, isFavoriteCourt = false } = route.params;
   const [isLoading, setIsLoading] = useState(true);
   const [courtDetails, setCourtDetails] = useState<CourtDetails>();
   const [courtLocation, setCourtLocation] = useState<CourtLocation>();
@@ -270,7 +270,11 @@ const CourtsInfo = () => {
                 <CustomMap
                   location={courtLocation}
                   isFullScreenMap
+                  isCourtIconAsMarker
+                  isFavoriteCourt={isFavoriteCourt}
                   radius={MapRadius}
+                  scrollEnabled={false}
+                  isCurrentLocationMarker={false}
                 />
               </View>
             </>

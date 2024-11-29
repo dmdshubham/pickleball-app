@@ -11,7 +11,14 @@ import ProgressView from '@components/ProgressView';
 import CourtsList from '../../components/CourtsList';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-import { PROFILE_AVAILABILITY, PROFILE_FAV_COURTS, PROFILE_SET_LOCATION } from '@constants/screens';
+import {
+  ADD_COURT_NAVIGATOR,
+  ADD_NEW_COURT,
+  APP,
+  PROFILE_AVAILABILITY,
+  PROFILE_FAV_COURTS,
+  PROFILE_SET_LOCATION,
+} from '@constants/screens';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
 import { useSetCourtData } from './hooks/useSetCourtdata';
@@ -21,6 +28,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { navigate } from '@utils/navUtils';
 
 const ProfileFavCourts = ({ route }) => {
   const { radius, courts } = route.params;
@@ -81,7 +89,14 @@ const ProfileFavCourts = ({ route }) => {
       setFavCourtIds([id]);
     }
   };
-
+  const addCourtPress = () => {
+    navigate(APP, {
+      screen: ADD_COURT_NAVIGATOR,
+      params: {
+        screen: ADD_NEW_COURT,
+      },
+    });
+  };
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
@@ -98,7 +113,9 @@ const ProfileFavCourts = ({ route }) => {
         <View style={styles.flatListContainer}>
           {isListView ? (
             <View style={styles.viewPadding}>
-              {filteredData.length === 0 && <NoCourtData />}
+              {filteredData.length === 0 && (
+                <NoCourtData addCourtPress={addCourtPress} />
+              )}
               <CourtsList
                 filteredData={filteredData}
                 handleToggleFavourite={handleToggleFavourite}

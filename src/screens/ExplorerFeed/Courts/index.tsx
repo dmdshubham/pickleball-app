@@ -165,7 +165,7 @@ const Courts = ({ searchText }: CourtsProps) => {
           {isListView ? (
             <View style={styles.hrFlex}>
               <Text
-                content={`${courtsData.length} ${t('Labels.exploreScreen.CourtsNearBy')}`}
+                content={`${filteredData?.length} ${t('Labels.exploreScreen.CourtsNearBy')}`}
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontLarge2}
                 style={[globalStyles.header2, styles.flexGrow]}

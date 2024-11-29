@@ -76,7 +76,7 @@ const SignupAccountExist = () => {
             links={[
               {
                 text: t('Labels.authentication.Resend'),
-                onPress: openPickleballDotCom,
+                onPress: () => {},
                 style: styles.linkStyles,
               },
             ]}

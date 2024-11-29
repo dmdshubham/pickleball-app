@@ -54,3 +54,15 @@ export const pickerSelectStyles = StyleSheet.create({
     },
     placeholder: { color: Color.cadetGrey },
 });
+
+export const pickerDisabledStyles = StyleSheet.create({
+  inputIOS: {
+    ...baseViewStyle,
+    ...baseTextStyle,
+  },
+  inputAndroid: {
+    ...baseViewStyle,
+    ...baseTextStyle,
+  },
+  placeholder: { color: Color.gray },
+});

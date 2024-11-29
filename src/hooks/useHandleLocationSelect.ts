@@ -6,7 +6,7 @@ export const useHandleLocationSelect = () => {
 
   const handleLocationSelect = (details) => {
     if (details) {
-      const { lat, lng } = details.geometry.location;
+      const { lat, lng } = details?.geometry?.location;
       setSelectedLocation({
         latitude: lat,
         longitude: lng,

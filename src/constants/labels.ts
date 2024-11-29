@@ -80,6 +80,7 @@ export const Placeholders = {
   ENTER_NEW_PASSWORD: 'Enter your new password',
   ENTER_NEW_EMAIL: 'Enter a new email',
   ENTER_UNIVERSITY_EMAIL: 'Enter university email',
+  PLACEHOLDER_ZERO_NUMBER:0
 };
 
 export const Labels = {
@@ -640,4 +641,5 @@ export const ActionBottons = {
   FIND_GAME: 'Find game',
   CREATE_GAROUP: 'Create group',
   CREATE_GAME: 'Create game',
+  EXPLORE_FREINDS: 'Explore Friends',
 };

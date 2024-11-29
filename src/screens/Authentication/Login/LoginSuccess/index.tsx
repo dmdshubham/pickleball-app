@@ -8,6 +8,7 @@ import { Text as RNText } from 'react-native';
 import { ButtonRole, Color } from '../../../../constants/common';
 import {
   BOTTOM_TAB,
+  FIND_CONTACTS,
   LOGIN_SUCCESS,
   PERSONAL_INFO,
 } from '../../../../constants/screens';
@@ -65,7 +66,7 @@ const LoginSuccess = () => {
     }
   };
   const navigateToStep1 = () => {
-    navigate(PERSONAL_INFO);
+    navigate(FIND_CONTACTS);
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
       screenName: LOGIN_SUCCESS,
     });

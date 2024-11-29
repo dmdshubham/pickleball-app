@@ -46,6 +46,9 @@ const CustomMap = ({
   resetSliderValue,
   mapRef,
   handleLongPress,
+  isCourtIconAsMarker = false,
+  isFavoriteCourt = false,
+  isCurrentLocationMarker = true,
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
@@ -151,10 +154,18 @@ const CustomMap = ({
             latitude: location?.latitude ?? 0,
             longitude: location?.longitude ?? 0,
           }}>
-          <UserCurrectLocation
-            userProfilePicUri={userData?.profile_image}
-            coordinate={userLocation}
-          />
+          {isCourtIconAsMarker ? (
+            isFavoriteCourt ? (
+              <FavouriteCourtMarker />
+            ) : (
+              <PickleballCourt />
+            )
+          ) : (
+            <UserCurrectLocation
+              userProfilePicUri={userData?.profile_image}
+              coordinate={userLocation}
+            />
+          )}
         </Marker>
         {marker && (
           <Marker
@@ -194,11 +205,13 @@ const CustomMap = ({
             </Marker>
           ))}
       </MapView>
-      <TouchableOpacity
-        style={styles.locationButton}
-        onPress={resetToUserLocation}>
-        <GpsCurrentLocation />
-      </TouchableOpacity>
+      {isCurrentLocationMarker && (
+        <TouchableOpacity
+          style={styles.locationButton}
+          onPress={resetToUserLocation}>
+          <GpsCurrentLocation />
+        </TouchableOpacity>
+      )}
       {isSheetVisible && showBottomSheet ? (
         <CustomBottomSheet
           visible={isSheetVisible}
