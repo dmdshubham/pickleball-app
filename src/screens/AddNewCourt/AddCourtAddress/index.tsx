@@ -33,6 +33,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
     const { latitude, longitude } = event.nativeEvent.coordinate;
     setMarkerPosition({ latitude, longitude }); 
     const addressDetails = await getGeocodeFromLatLng(latitude, longitude);
+    googlePlacesRef.current?.setAddressText(addressDetails?.address);
     onMapLongPress(addressDetails);
   };
 
