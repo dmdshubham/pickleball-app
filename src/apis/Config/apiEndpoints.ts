@@ -22,7 +22,7 @@ const API_ENDPOINTS = {
   HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/data/PBGO_deals`,
   CHANGE_PASSWORD: 'v1/users/change-password',
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
-  GET_ADVERTISE: `${FEEDS_ENDPOINT}/ad/adserve/773621`,
+  GET_ADVERTISE: `${FEEDS_ENDPOINT}/ad/adserve/`,
   GET_ZONE: `${FEEDS_ENDPOINT}/ad/zones`,
   GET_AMENITIES: `${LOCATION_ENDPOINT}/all-amenities`,
   COURT_INFO: `${LOCATION_ENDPOINT}/combined-court-info`,

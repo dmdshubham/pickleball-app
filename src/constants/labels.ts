@@ -317,6 +317,7 @@ export const Labels = {
     Playing: 'playing',
     PlayingPickleball: 'playing pickleball',
     newsError: 'Invalid Url',
+    Advertise: 'Advertise',
   },
   availability: {
     Availability_Header: 'When do you play?',

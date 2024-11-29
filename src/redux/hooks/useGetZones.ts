@@ -4,7 +4,7 @@ import { getZones } from '@redux/reducers/zonesSlice';
 export const useGetZones = () => {
   const dispatch = useDispatch();
   const { loading, error, zonesData } = useSelector(
-    state => state.reducer.homeNews,
+    state => state.reducer.getZones,
   );
   const fetchZones = () => {
     dispatch(getZones());
