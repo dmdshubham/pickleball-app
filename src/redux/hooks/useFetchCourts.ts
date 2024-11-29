@@ -10,18 +10,18 @@ export const useFetchCourts = (radius: number, latitude?: number, longitude?: nu
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const { lat: currentLat, long: currentLong, county } = useLocation();
+  const { lat: currentLat, long: currentLong, city } = useLocation();
 
   useEffect(() => {
     const fetchCourts = async () => {
       const latToUse = latitude || currentLat;
       const longToUse = longitude || currentLong;
 
-      if (latToUse && longToUse && county) {
+      if (latToUse && longToUse && city) {
         setLoading(true);
         try {
           const params = {
-            county,
+            county: city,
             lat: latToUse,
             long: longToUse,
             filter_by: SearchLocationFilter.CITY,
@@ -37,7 +37,7 @@ export const useFetchCourts = (radius: number, latitude?: number, longitude?: nu
     };
 
     fetchCourts();
-  }, [latitude, longitude, radius, currentLat, currentLong, county]);
+  }, [latitude, longitude, radius, currentLat, currentLong, city]);
 
   return {
     courtsData,
