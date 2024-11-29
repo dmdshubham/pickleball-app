@@ -4,7 +4,7 @@ import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
 import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import axios from 'axios';
-import { CalendarGameType, LocationDeltas } from '@enums/ENUM';
+import { CalendarGameType, LocationDeltas, SearchLocationFilter } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
@@ -498,8 +498,8 @@ export const getGeocodeFromLatLng = async (latitude, longitude) => {
     const result = response.data.results[0];
     return {
       address: result.formatted_address,
-      city: result.address_components.find(c => c.types.includes('locality'))?.long_name,
-      zip: result.address_components.find(c => c.types.includes('postal_code'))?.long_name,
+      city: result.address_components.find(c => c.types.includes(SearchLocationFilter.LOCALITY))?.long_name,
+      zip: result.address_components.find(c => c.types.includes(SearchLocationFilter.POSTAL_CODE))?.long_name,
     };
   }
 };

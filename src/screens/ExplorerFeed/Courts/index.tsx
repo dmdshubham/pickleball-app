@@ -49,6 +49,7 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { useLocation } from '@hooks/useLocation';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter } from '@enums/ENUM';
+import { getGeocodeFromLatLng } from '@utils/commonUtils';
 
 const Courts = ({ searchedLocation }: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
