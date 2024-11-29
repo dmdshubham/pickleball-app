@@ -18,6 +18,7 @@ import { CONTACT_FRIENDS, SEARCH_FOLLOWERS } from '@constants/screens';
 import Contacts from 'react-native-contacts';
 import { ContactListType } from './types';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const FindContacts = ({}) => {
   const { t } = useTranslation();
@@ -29,7 +30,7 @@ const FindContacts = ({}) => {
   }, []);
 
   useEffect(() => {
-    if (contacts.length > 0) {
+    if (contacts?.length > 0) {
       updateContactDetails();
     }
   }, [contacts]);
@@ -96,6 +97,7 @@ const FindContacts = ({}) => {
 
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.mainContainer]}>
+      <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <TouchableOpacity
           onPress={() => onClickSkip()}

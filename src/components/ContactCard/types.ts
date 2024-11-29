@@ -9,4 +9,5 @@ export interface Contact {
   last_name: string;
   image?: string;
   isFollowing?: boolean;
+  profile_image: string;
 }

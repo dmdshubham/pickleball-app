@@ -23,6 +23,8 @@ import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
 import { DummyUserImage } from '../data/DummyDataList';
 import * as Localize from 'react-native-localize';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -60,7 +62,7 @@ export const calculatePasswordStrength = (password: string) => {
 export const calculateRadiusInMeter = (radius: number) =>
   Math.round(radius * 1609.34); // 1 mile = 1609.34 mtrs
 
-export const convertMeterToKM = (meter: number) =>(meter / 1000).toFixed(2); // 1 km = 1000 mtrs
+export const convertMeterToKM = (meter: number) => (meter / 1000).toFixed(2); // 1 km = 1000 mtrs
 
 export const getCurrentPosition = async () => {
   return new Promise<{
@@ -478,11 +480,27 @@ export const getChannelProfileUrl = (
   return members && members?.length > 0 ? members[0]?.plainProfileUrl : '';
 };
 
-export const calculateDeltas = (radius: number,latitude: number, zoomFactor: number ) => {
+export const calculateDeltas = (
+  radius: number,
+  latitude: number,
+  zoomFactor: number,
+) => {
   const milesToLatitudeDeltaFactor = 1 / 69; // 1 degree latitude = 69 miles
-  const milesToLongitudeDeltaFactor = 1 / (69 * Math.cos((latitude * Math.PI) / 180)); // Adjust for latitude
+  const milesToLongitudeDeltaFactor =
+    1 / (69 * Math.cos((latitude * Math.PI) / 180)); // Adjust for latitude
 
-  const latitudeDelta = milesToLatitudeDeltaFactor * radius * zoomFactor
-  const longitudeDelta = milesToLongitudeDeltaFactor * radius * zoomFactor
+  const latitudeDelta = milesToLatitudeDeltaFactor * radius * zoomFactor;
+  const longitudeDelta = milesToLongitudeDeltaFactor * radius * zoomFactor;
   return { latitudeDelta, longitudeDelta };
+};
+
+export const checkIsLoginUser = (id: string) => {
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  if (userData?.uuid != id) {
+    return true;
+  } else {
+    return false;
+  }
 };

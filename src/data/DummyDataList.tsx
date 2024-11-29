@@ -737,12 +737,12 @@ export const ContactsData = [
 ];
 
 export const otherContacts = [
-  { id: '4', name: 'Dwaine Wright', image: 'url', isFollowing: true },
-  { id: '5', name: 'Karen Hudson', image: 'url', isFollowing: false },
-  { id: '6', name: 'Peter Smith', image: 'url', isFollowing: false },
-  { id: '7', name: 'Nancy Kaplan', image: 'url', isFollowing: false },
-  { id: '8', name: 'Iara Lima', image: 'url', isFollowing: false },
-  { id: '9', name: 'Aydin Tokur', image: 'url', isFollowing: false },
+  { uuid: '4', name: 'Dwaine Wright', image: 'url', isFollowing: true },
+  { uuid: '5', name: 'Karen Hudson', image: 'url', isFollowing: false },
+  { uuid: '6', name: 'Peter Smith', image: 'url', isFollowing: false },
+  { uuid: '7', name: 'Nancy Kaplan', image: 'url', isFollowing: false },
+  { uuid: '8', name: 'Iara Lima', image: 'url', isFollowing: false },
+  { uuid: '9', name: 'Aydin Tokur', image: 'url', isFollowing: false },
 ];
 
 export const ProfileActivityData = [

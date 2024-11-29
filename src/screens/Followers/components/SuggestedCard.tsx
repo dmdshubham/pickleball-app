@@ -1,10 +1,11 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View, Image } from 'react-native';
 import Text from '@components/Text';
 import { styles } from './styles';
 import SmallCloseGray from '@assets/images/SmallCrossIcon';
 import { SuggestedCardProps } from './types';
 import { useTranslation } from 'react-i18next';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 
 const SuggestedCard = ({
   item,
@@ -13,10 +14,6 @@ const SuggestedCard = ({
   onPressUser,
 }: SuggestedCardProps) => {
   const { t } = useTranslation();
-  const getInitials = (fullName: string) => {
-    const names = fullName.split(' ');
-    return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
-  };
 
   return (
     <TouchableOpacity
@@ -26,9 +23,13 @@ const SuggestedCard = ({
         <SmallCloseGray />
       </TouchableOpacity>
       <View style={styles.initialsCircle}>
-        <Text
-          content={getInitials(item?.first_name + ' ' + item?.last_name)}
-          style={styles.initialsText}
+        <Image
+          source={
+            item?.profile_image
+              ? { uri: item?.profile_image }
+              : CHAT_USER_DEFAULT_PIC
+          }
+          style={styles.initialsCircle}
         />
       </View>
       <Text

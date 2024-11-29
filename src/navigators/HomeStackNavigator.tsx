@@ -19,6 +19,7 @@ import DuprConnection from '@screens/ProfileRating/DuprConnection/DuprConnection
 import FinalRatings from '@screens/ProfileRating/FinalRatings';
 import Help from '@screens/HomeFeed/Help';
 import CalenderFeed from '@screens/CalendarFeed';
+import UserProfile from '@screens/UserProfile';
 
 const AppStack = createStackNavigator();
 
@@ -64,6 +65,7 @@ const HomeStackNavigator = () => {
       />
       <AppStack.Screen name={screens.FINAL_RATINGS} component={FinalRatings} />
       <AppStack.Screen name={screens.CALENDAR_FEED} component={CalenderFeed} />
+      <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
     </AppStack.Navigator>
   );
 };

@@ -39,12 +39,12 @@ import { useIsFocused } from '@react-navigation/native';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import * as screen from '@constants/screens'
+import * as screen from '@constants/screens';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.News');
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
-  const  status  = useSelector(
+  const status = useSelector(
     (state: RootState) => state?.reducer?.userStatus?.status?.status || '',
   );
   const { getStatus } = useUserStatus();
@@ -94,8 +94,8 @@ const HomeFeed = () => {
     if (checkSetStatus()) {
       setShowGuestModal(true);
     } else {
-      navigate(MY_ACCOUNT);
-      amplitudeTrackEvent(amplitudeEvents.MY_ACCOUNT, userProps, {
+      navigate(screen.USER_PROFILE, { userId: userData?.uuid });
+      amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
         screenName: HOME_FEED,
       });
     }
@@ -188,7 +188,7 @@ const HomeFeed = () => {
               }
               statusPress={onPressStatus}
               bellIconPress={() => {
-                navigate(screen.CALENDAR_FEED)
+                navigate(screen.CALENDAR_FEED);
               }}
               availabilityText={userStatus}
               navigateToMyAccount={navigateToMyAccount}

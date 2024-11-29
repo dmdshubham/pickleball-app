@@ -17,5 +17,5 @@ export interface ProfileOptionModalProps {
 export interface ReportUserModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
-  reportUser: () => void;
+  reportUser?: () => void;
 }

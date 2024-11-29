@@ -14,6 +14,7 @@ import { USER_PROFILE } from '@constants/screens';
 import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 import { SuggestedContact } from '../components/types';
 import { UserFollowersEnum } from '@enums/ENUM';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const SearchFollowers = ({}) => {
   const { t } = useTranslation();
@@ -36,7 +37,7 @@ const SearchFollowers = ({}) => {
   ) => {
     const updateList = (list: any[]) => {
       return list.map(contact =>
-        contact.id === id
+        contact.uuid === id
           ? { ...contact, isFollowing: !contact.isFollowing }
           : contact,
       );
@@ -54,8 +55,8 @@ const SearchFollowers = ({}) => {
   const renderSuggestedItem = ({ item }: any) => (
     <SuggestedCard
       item={item}
-      onFollow={() => handleFollow(item.id, UserFollowersEnum.SUGGESTED)}
-      onPressUser={() => navigate(USER_PROFILE)}
+      onFollow={() => handleFollow(item.uuid, UserFollowersEnum.SUGGESTED)}
+      onPressUser={() => navigate(USER_PROFILE, { userId: item.uuid })}
       onClose={() => {}}
     />
   );
@@ -63,14 +64,15 @@ const SearchFollowers = ({}) => {
   const renderContactItem = ({ item }: any) => (
     <ContactListItem
       contact={item}
-      onFollow={() => handleFollow(item.id, UserFollowersEnum.OTHERS)}
-      onPressUser={() => navigate(USER_PROFILE)}
+      onFollow={() => handleFollow(item.uuid, UserFollowersEnum.OTHERS)}
+      onPressUser={() => {}}
     />
   );
 
   const handleSearch = () => {};
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+      <ActivityIndicatorComponent visible={loading} />
       <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
         <CloseGray />
       </TouchableOpacity>

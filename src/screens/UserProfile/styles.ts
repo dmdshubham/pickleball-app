@@ -182,4 +182,14 @@ export const styles = StyleSheet.create({
   columnView: {
     gap: Spacing.medium4,
   },
+  locationView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    marginVertical: Spacing.medium2,
+  },
+  address: {
+    marginLeft: Spacing.small2,
+    maxWidth: Dimension.xxxxLarge2,
+  },
 });
