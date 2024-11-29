@@ -829,3 +829,5 @@ export const defaultCountryObj = {
   is_enabled: true,
   region_type: '',
 };
+
+export const DummyChannelId = 'sendbird_group_channel_206441_dd209f9d579d38e93373f7340e3f4439725d7d4c'

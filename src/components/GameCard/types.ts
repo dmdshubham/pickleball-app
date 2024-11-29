@@ -14,6 +14,7 @@ export interface ItemProps {
   is_favorite?: boolean;
   players_profile_pic?: any;
   id?: string;
+  channel_url?: string;
 }
 export interface GameCardProps {
   item: ItemProps;
