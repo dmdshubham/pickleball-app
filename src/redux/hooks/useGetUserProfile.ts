@@ -5,12 +5,12 @@ import {
   userProfileService,
 } from '@apis/Services/userProfileService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { UserDataProps } from '@screens/UserProfile/types';
+import { UserDataProps, UserPaddleDataProps } from '@screens/UserProfile/types';
 import { useState } from 'react';
 
 const useGetUserProfile = () => {
-  const [data, setData] = useState<UserDataProps>();
-  const [paddleData, setPaddleData] = useState();
+  const [userData, setUserData] = useState<UserDataProps>();
+  const [paddleData, setPaddleData] = useState<UserPaddleDataProps>();
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -18,7 +18,7 @@ const useGetUserProfile = () => {
     setLoading(true);
     try {
       const response = await userProfileService(id);
-      setData(response);
+      setUserData(response);
       return response;
     } catch (err) {
       setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
@@ -45,7 +45,7 @@ const useGetUserProfile = () => {
   };
 
   return {
-    data,
+    userData,
     paddleData,
     loading,
     error,

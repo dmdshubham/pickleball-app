@@ -6,4 +6,16 @@ export interface UserDataProps {
   following_count: string;
   followers_count: string;
   matches: string;
+  is_followed: boolean;
+}
+
+export interface UserPaddleDataProps {
+  id: string;
+  name: string;
+  description: string;
+  location_id: number;
+  image: string;
+  created_at: string;
+  updated_at: string;
+  is_disabled: boolean;
 }

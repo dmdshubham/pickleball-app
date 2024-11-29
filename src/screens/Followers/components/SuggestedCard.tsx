@@ -44,18 +44,18 @@ const SuggestedCard = ({
       <TouchableOpacity
         style={[
           styles.followButton,
-          item.isFollowing && styles.followingSuggetionButton,
+          item.is_followed && styles.followingSuggetionButton,
         ]}
         onPress={onFollow}>
         <Text
           content={
-            item.isFollowing
+            item.is_followed
               ? t('Labels.contacts.following')
               : t('Labels.contacts.follow')
           }
           style={[
             styles.followButtonText,
-            item.isFollowing && styles.followingSuggestionButtonText,
+            item.is_followed && styles.followingSuggestionButtonText,
           ]}
         />
       </TouchableOpacity>

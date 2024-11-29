@@ -11,12 +11,8 @@ import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate, replace } from '@utils/navUtils';
-import {
-  CHAT_USER_DEFAULT_PIC,
-  Location_marker,
-  PaddleLocked,
-} from '@assets/images';
+import { goBack, navigate } from '@utils/navUtils';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
@@ -27,11 +23,10 @@ import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
 import { useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
-import { ChatEnum, Color, Fonts, FontSizes, IconSize } from '@constants/common';
+import { ChatEnum, Color, IconSize } from '@constants/common';
 import {
   COURT_INFO,
   GROUP_CHANNEL,
-  GROUP_CHANNEL_CREATE,
   MY_ACCOUNT,
   USER_PROFILE,
 } from '@constants/screens';
@@ -46,6 +41,11 @@ import {
 } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import EmptyStateComponent from './component/EmptyStateComponent';
+import useFollowUser from '@redux/hooks/useFollowUser';
+import FollowCountsView from './component/FollowCountsView';
+import UserPaddleList from './component/UserPaddleList';
+import { UserPaddleDataProps } from './types';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
@@ -60,13 +60,21 @@ const UserProfile = ({}) => {
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
   const {
-    data,
+    userData,
     paddleData,
     loading,
     error,
     getUserProfileDetails,
     getUserPaddleDetails,
   } = useGetUserProfile();
+  const { followUser, unFollowUser } = useFollowUser();
+  const [data, setData] = useState(userData);
+
+  useEffect(() => {
+    if (userData) {
+      setData(userData);
+    }
+  }, [userData]);
 
   useEffect(() => {
     if (userId) {
@@ -76,7 +84,12 @@ const UserProfile = ({}) => {
   }, [userId]);
 
   const onPressShare = () => {};
-  const unfollowUser = () => {};
+
+  const unfollowUser = () => {
+    setAlertModal(false);
+    handleFollow();
+  };
+
   const reportUser = () => {
     setReportModal(false);
     setReportSuccessModal(true);
@@ -84,8 +97,12 @@ const UserProfile = ({}) => {
 
   const onPressUnfollow = () => {
     setSheetVisible(false);
-    setAlertFor(t('Labels.contacts.unfollow'));
-    setAlertModal(true);
+    if (data?.is_followed) {
+      setAlertFor(t('Labels.contacts.unfollow'));
+      setAlertModal(true);
+    } else {
+      handleFollow();
+    }
   };
 
   const onPressBlock = () => {
@@ -112,41 +129,6 @@ const UserProfile = ({}) => {
     navigate(COURT_INFO, { courtId: location_id });
   };
 
-  const renderPaddleList = ({ item }: any) => {
-    return (
-      <View style={styles.paddleContainer}>
-        {item.is_disabled ? (
-          <PaddleLocked style={styles.paddleIcon} />
-        ) : (
-          <Image
-            source={{ uri: item.image }}
-            style={styles.paddleIcon}
-            resizeMode="contain"
-          />
-        )}
-        {!item.is_disabled ? (
-          <TouchableOpacity
-            style={styles.locationView}
-            onPress={() => {
-              openCourtInfo(item?.location_id);
-              amplitudeTrackEvent(`${item.name} clicked`, userProps, {
-                screenName: USER_PROFILE,
-              });
-            }}>
-            <Location_marker />
-            <Text
-              content={item.name}
-              fontFamily={Fonts.sfProRegular}
-              fontSize={FontSizes.fontSmall2}
-              style={styles.address}
-              numberOfLines={1}
-            />
-          </TouchableOpacity>
-        ) : null}
-      </View>
-    );
-  };
-
   const onClickMessage = async () => {
     const params: SendbirdGroupChannelCreateParams = {
       invitedUserIds: [currentUser?.userId, userId],
@@ -170,8 +152,28 @@ const UserProfile = ({}) => {
     navigate(GROUP_CHANNEL, { channelUrl: channel.url });
   };
 
+  const handleFollow = () => {
+    const updatedUserData = {
+      ...data,
+      is_followed: !data.is_followed,
+    };
+    if (updatedUserData.is_followed) {
+      followUser(userId);
+    } else {
+      unFollowUser(userId);
+    }
+    setData(updatedUserData);
+  };
+
   const onPressSetting = () => {
     navigate(MY_ACCOUNT);
+  };
+
+  const onPressPaddle = (item: UserPaddleDataProps) => {
+    openCourtInfo(item?.location_id);
+    amplitudeTrackEvent(`${item.name} clicked`, userProps, {
+      screenName: USER_PROFILE,
+    });
   };
 
   return (
@@ -217,42 +219,28 @@ const UserProfile = ({}) => {
             </View>
           </View>
 
-          <View style={styles.followerContainer}>
-            <View style={styles.followerBoxView}>
-              <Text content={data?.matches} style={styles.followerNumber} />
-              <Text
-                content={t('Labels.contacts.matches')}
-                style={styles.followerLabel}
-              />
-            </View>
-            <View style={styles.followerBoxView}>
-              <Text
-                content={data?.followers_count}
-                style={styles.followerNumber}
-              />
-              <Text
-                content={t('Labels.contacts.followers')}
-                style={styles.followerLabel}
-              />
-            </View>
-            <View style={styles.followerBoxView}>
-              <Text
-                content={data?.following_count}
-                style={styles.followerNumber}
-              />
-              <Text
-                content={t('Labels.contacts.following')}
-                style={styles.followerLabel}
-              />
-            </View>
-          </View>
+          <FollowCountsView data={data} />
 
           {checkIsLoginUser(userId) ? (
             <View style={styles.actionButtons}>
-              <TouchableOpacity style={styles.followButton}>
+              <TouchableOpacity
+                onPress={() => handleFollow()}
+                style={[
+                  data?.is_followed
+                    ? styles.followButton
+                    : styles.unFollowButton,
+                ]}>
                 <Text
-                  content={t('Labels.contacts.unfollow')}
-                  style={styles.buttonText}
+                  content={
+                    data?.is_followed
+                      ? t('Labels.contacts.following')
+                      : t('Labels.contacts.follow')
+                  }
+                  style={[
+                    data?.is_followed
+                      ? styles.buttonText
+                      : styles.unFollowButtonText,
+                  ]}
                 />
               </TouchableOpacity>
               <TouchableOpacity
@@ -311,21 +299,20 @@ const UserProfile = ({}) => {
           <FlatList
             key="activities"
             data={ProfileActivityData}
+            extraData={ProfileActivityData}
             renderItem={renderLocationCard}
             scrollEnabled={false}
-            contentContainerStyle={styles.flatlistStyle}
+            contentContainerStyle={styles.listContainer}
+            ListEmptyComponent={() => (
+              <EmptyStateComponent
+                text={t('Labels.contacts.emptyActivityText')}
+              />
+            )}
           />
         ) : (
-          <FlatList
-            key="paddles"
-            data={paddleData}
-            extraData={paddleData}
-            renderItem={renderPaddleList}
-            numColumns={2}
-            keyExtractor={(item, index) => index.toString()}
-            contentContainerStyle={styles.listContainer}
-            scrollEnabled={false}
-            columnWrapperStyle={styles.columnView}
+          <UserPaddleList
+            onPressPaddle={(item: UserPaddleDataProps) => onPressPaddle(item)}
+            paddleData={paddleData}
           />
         )}
       </ScrollView>
@@ -337,6 +324,7 @@ const UserProfile = ({}) => {
         onPressUnfollow={() => onPressUnfollow()}
         onPressBlock={() => onPressBlock()}
         onPressReport={() => onPressReport()}
+        is_followed={data?.is_followed}
       />
 
       <AlertModal
