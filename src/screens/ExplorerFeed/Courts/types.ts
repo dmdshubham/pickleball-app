@@ -37,6 +37,7 @@ export interface NetLinesProps {
 
 export interface CourtsInfoRouteParams  {
   courtId?: number;
+  isFavoriteCourt?:boolean;
 }
 
 export interface CourtLocation  {

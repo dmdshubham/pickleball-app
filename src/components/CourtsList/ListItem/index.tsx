@@ -65,7 +65,10 @@ const ListItem = ({
           )
         : handleToggleFavourite(item?.location_id);
     } else {
-      navigate(COURT_INFO, { courtId: item.location_id });
+      navigate(COURT_INFO, {
+        courtId: item.location_id,
+        isFavoriteCourt: checkIfFav(item),
+      });
       amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }
   };
