@@ -4,7 +4,7 @@ import { Labels } from '../../constants/labels';
 import { openPickleballWebsite } from '../../utils/authUtils';
 import Text from '../Text';
 import { LOGIN_IN, SIGNUP_EMAIL } from '../../constants/screens';
-import { navigate } from '@utils/navUtils';
+import { navigate, replace } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -23,7 +23,7 @@ const Footer = ({ content }: FooterProps) => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
   const openLoginScreen = () => {
-    navigate(LOGIN_IN);
+    replace(LOGIN_IN);
     amplitudeTrackEvent(amplitudeEvents.LOGIN_CLICK, userProps);
   };
   const isLoginScreen = (text: string) => {
