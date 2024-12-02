@@ -57,6 +57,7 @@ export const Buttons = {
   ACCEPT: 'Accept',
   REJECT: 'Reject',
   CLOSE: 'Close',
+  SendMessage: 'Send Message',
 };
 
 export const Placeholders = {
