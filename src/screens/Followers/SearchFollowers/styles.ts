@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignSelf: Alignment.flex_end,
     marginBottom: Spacing.large3,
+    marginTop: Spacing.small3,
   },
   sectionTitle: {
     fontFamily: Fonts.workSansMedium,

@@ -6,6 +6,8 @@ import Text from '@components/Text';
 import { profileMoreOptionData } from '../../../data/DummyDataList';
 import { ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
+import { useTranslation } from 'react-i18next';
+import { Labels } from '@constants/labels';
 
 const ProfileOptionModal = ({
   isSheetVisible,
@@ -14,7 +16,10 @@ const ProfileOptionModal = ({
   onPressUnfollow,
   onPressBlock,
   onPressReport,
+  is_followed,
 }: ProfileOptionModalProps) => {
+  const { t } = useTranslation();
+
   const handlePress = (key: string) => {
     switch (key) {
       case ProfileEnum.share:
@@ -38,7 +43,18 @@ const ProfileOptionModal = ({
       style={styles.editPhotoView}
       onPress={() => handlePress(item.key)}>
       {item.icon}
-      <Text content={item.label} style={styles.editSubText} />
+      {item.label == Labels.contacts.unfollow ? (
+        <Text
+          content={
+            is_followed
+              ? t('Labels.contacts.following')
+              : t('Labels.contacts.follow')
+          }
+          style={styles.editSubText}
+        />
+      ) : (
+        <Text content={item.label} style={styles.editSubText} />
+      )}
     </TouchableOpacity>
   );
 

@@ -59,6 +59,8 @@ const API_ENDPOINTS = {
   SUGGESTED_FOLLOWS: 'v1/users/contacts/suggest-follows',
   FOLLOW_USER: 'v1/users/follow',
   UNFOLLOW_USER: 'v1/users/unfollow',
+  GET_USER_PROFILE: 'v1/users/profile/',
+  GET_USER_PROFILE_PADDLE: 'v1/users/profile/paddle/',
 };
 
 export default API_ENDPOINTS;
