@@ -7,7 +7,7 @@ import { Labels } from '@constants/labels';
 import { AddBirthdayProps } from './types';
 import CheckYello from '@assets/images/checkYellow';
 import globalStyles from '@styles/globalStyles';
-import { Color } from '@constants/common';
+import { Color, Fonts, FontSizes } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 
 const AddBirthday = ({
@@ -48,6 +48,13 @@ const AddBirthday = ({
           style={globalStyles.secondaryText}
         />
       </View>
+      <Text
+        content={`${t('Labels.onboarding.Step_Three_Note')}`}
+        color={Color.white}
+        fontSize={FontSizes.fontMedium1}
+        fontFamily={Fonts.workSansMedium}
+        style={styles.howItLooksText}
+      />
 
       {age !== null ? (
         <View style={[styles.ageContainer]}>

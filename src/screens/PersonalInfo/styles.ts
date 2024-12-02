@@ -225,5 +225,9 @@ export const styles = StyleSheet.create({
   },
   phoneNumber:{
     paddingBottom:Spacing.xxSmall
+  },
+  howItLooksText:{
+    marginTop: Spacing.large3, 
+    marginBottom: Spacing.small2
   }
 });

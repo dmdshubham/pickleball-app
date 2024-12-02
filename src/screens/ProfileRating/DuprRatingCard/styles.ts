@@ -31,12 +31,13 @@ export const styles = StyleSheet.create({
     width: Percentages.percent40,
   },
   typeText: {
-    fontFamily: Fonts.sfProMedium,
-    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium2,
   },
   ratingText: {
     fontFamily: Fonts.workSansExtraBold,
     fontSize: FontSizes.fontLarge3,
+    paddingTop:Spacing.medium3
   },
   idText: {
     fontFamily: Fonts.workSansExtraBold,
