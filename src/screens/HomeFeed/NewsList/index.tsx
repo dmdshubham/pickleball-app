@@ -118,13 +118,15 @@ const NewsList = ({ newsData }) => {
     else return <NewsTextView item={item} />;
   };
 
+  const showPaddleCard = (index: number) => {
+    const isPaddleAvailable = newsPaddle && newsPaddle.name !== ''
+    return !isGuestLogin && index === 0 && isPaddleAvailable
+  }
+
   const renderNewsContent = ({ item, index }: { item: any; index: number }) => {
     return (
       <>
-        {!isGuestLogin &&
-        index === 0 &&
-        newsPaddle &&
-        newsPaddle.name !== '' ? (
+        {showPaddleCard(index) ? (
           <PaddleNewsCard
             isOthers={false} // TODO: After Friend flow implemented, card can be shown for friends also.
             userDetails={PaddleNewsCardDetails.userDetails}
