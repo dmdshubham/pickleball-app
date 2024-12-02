@@ -75,7 +75,7 @@ const ExploreFeed = () => {
       case 'Labels.exploreScreen.Games':
         return <GameFeed searchedLocation={selectedLocation} />;
       case 'Labels.exploreScreen.Courts':
-        return <Courts searchText={searchText} />;
+        return <Courts searchedLocation={selectedLocation} />;
       case 'Labels.exploreScreen.Friends':
         return <FriendsFeed />;
       default:
@@ -85,7 +85,7 @@ const ExploreFeed = () => {
 
   const renderHeaderSearch = () => (
     <View style={styles.headerContainer}>
-      {tabName == 'Labels.exploreScreen.Games' ? (
+      {tabName !== 'Labels.exploreScreen.Friends' ? (
         <View style={styles.suggestionsContainer}>
           <GooglePlacesAutocomplete
             ref={googlePlacesRef}
@@ -130,14 +130,7 @@ const ExploreFeed = () => {
             }}
           />
         </View>
-      ) : tabName == 'Labels.exploreScreen.Courts' ? (
-        <SearchBar
-          searchText={searchText}
-          handleSearch={handleSearch}
-          placeHolder={`${t('Labels.exploreScreen.SearchNear')} ${zipCode ? zipCode : ''}`}
-          autoFocus={false}
-        />
-      ) : (
+     ) : (
         <Text
           content={'Labels.exploreScreen.FindNearBy'}
           style={globalStyles.primaryText}
