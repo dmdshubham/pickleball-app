@@ -64,7 +64,7 @@ const ContactFriends = ({}) => {
         <Text
           content={
             t('Labels.contacts.excellent') +
-            contacts.length +
+            contacts?.length +
             t('Labels.contacts.alreadyMemberPickleball')
           }
           style={styles.semiTitleText}

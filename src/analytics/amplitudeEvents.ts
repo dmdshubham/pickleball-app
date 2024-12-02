@@ -93,5 +93,6 @@ export const amplitudeEvents = {
   MORE_CLICK: 'More Clicked',
   CHAT_GROUP_COURTS: 'Chat Group Courts Clicked',
   CHAT_GROUP_GAMES: 'Chat Group Games Clicked',
-  CHANNEL_NAME_CHANGE: 'Channel Name Change Clicked'
+  CHANNEL_NAME_CHANGE: 'Channel Name Change Clicked',
+  USER_PROFILE: 'USER_PROFILE',
 };

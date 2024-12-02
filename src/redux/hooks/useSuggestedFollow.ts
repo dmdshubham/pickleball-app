@@ -18,7 +18,7 @@ const useSuggestedFollow = () => {
       return response;
     } catch (err) {
       setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
-      sentryCaptureException(error, sentryEvents.GET_SUGGETED_FOLLOW);
+      sentryCaptureException(err, sentryEvents.GET_SUGGETED_FOLLOW);
     } finally {
       setLoading(false);
     }

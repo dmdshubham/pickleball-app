@@ -20,6 +20,8 @@ import { USER_PROFILE } from '@constants/screens';
 import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
 import { SuggestedContact } from '../components/types';
 import { UserFollowersEnum } from '@enums/ENUM';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import useFollowUser from '@redux/hooks/useFollowUser';
 
 const SearchFollowers = ({}) => {
   const { t } = useTranslation();
@@ -27,6 +29,7 @@ const SearchFollowers = ({}) => {
   const [others, setOthers] = useState(otherContacts);
   const [suggested, setSuggested] = useState<SuggestedContact[]>([]);
   const { data, loading, error, getSuggestedFollowList } = useSuggestedFollow();
+  const { followUser, unFollowUser } = useFollowUser();
 
   useEffect(() => {
     setSuggested(data);
@@ -41,11 +44,17 @@ const SearchFollowers = ({}) => {
     listType: UserFollowersEnum.SUGGESTED | UserFollowersEnum.OTHERS,
   ) => {
     const updateList = (list: any[]) => {
-      return list.map(contact =>
-        contact.id === id
-          ? { ...contact, isFollowing: !contact.isFollowing }
-          : contact,
-      );
+      return list.map(contact => {
+        if (contact.uuid === id) {
+          contact.is_followed = !contact.is_followed;
+          if (contact.is_followed) {
+            followUser(id);
+          } else {
+            unFollowUser(id);
+          }
+        }
+        return contact;
+      });
     };
     switch (listType) {
       case UserFollowersEnum.SUGGESTED:
@@ -60,8 +69,8 @@ const SearchFollowers = ({}) => {
   const renderSuggestedItem = ({ item }: any) => (
     <SuggestedCard
       item={item}
-      onFollow={() => handleFollow(item.id, UserFollowersEnum.SUGGESTED)}
-      onPressUser={() => navigate(USER_PROFILE)}
+      onFollow={() => handleFollow(item.uuid, UserFollowersEnum.SUGGESTED)}
+      onPressUser={() => navigate(USER_PROFILE, { userId: item.uuid })}
       onClose={() => {}}
     />
   );
@@ -69,8 +78,8 @@ const SearchFollowers = ({}) => {
   const renderContactItem = ({ item }: any) => (
     <ContactListItem
       contact={item}
-      onFollow={() => handleFollow(item.id, UserFollowersEnum.OTHERS)}
-      onPressUser={() => navigate(USER_PROFILE)}
+      onFollow={() => {}}
+      onPressUser={() => {}}
     />
   );
 

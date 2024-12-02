@@ -4,7 +4,11 @@ import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
 import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import axios from 'axios';
-import { CalendarGameType, LocationDeltas, SearchLocationFilter } from '@enums/ENUM';
+import {
+  CalendarGameType,
+  LocationDeltas,
+  SearchLocationFilter,
+} from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
@@ -23,6 +27,8 @@ import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
 import { DummyUserImage } from '../data/DummyDataList';
 import * as Localize from 'react-native-localize';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 
 const guidelineBaseWidth = 360;
@@ -61,7 +67,7 @@ export const calculatePasswordStrength = (password: string) => {
 export const calculateRadiusInMeter = (radius: number) =>
   Math.round(radius * 1609.34); // 1 mile = 1609.34 mtrs
 
-export const convertMeterToKM = (meter: number) =>(meter / 1000).toFixed(2); // 1 km = 1000 mtrs
+export const convertMeterToKM = (meter: number) => (meter / 1000).toFixed(2); // 1 km = 1000 mtrs
 
 export const getCurrentPosition = async () => {
   return new Promise<{
@@ -479,27 +485,47 @@ export const getChannelProfileUrl = (
   return members && members?.length > 0 ? members[0]?.plainProfileUrl : '';
 };
 
-export const calculateDeltas = (radius: number,latitude: number, zoomFactor: number ) => {
+export const calculateDeltas = (
+  radius: number,
+  latitude: number,
+  zoomFactor: number,
+) => {
   const milesToLatitudeDeltaFactor = 1 / 69; // 1 degree latitude = 69 miles
-  const milesToLongitudeDeltaFactor = 1 / (69 * Math.cos((latitude * Math.PI) / 180)); // Adjust for latitude
+  const milesToLongitudeDeltaFactor =
+    1 / (69 * Math.cos((latitude * Math.PI) / 180)); // Adjust for latitude
 
-  const latitudeDelta = milesToLatitudeDeltaFactor * radius * zoomFactor
-  const longitudeDelta = milesToLongitudeDeltaFactor * radius * zoomFactor
+  const latitudeDelta = milesToLatitudeDeltaFactor * radius * zoomFactor;
+  const longitudeDelta = milesToLongitudeDeltaFactor * radius * zoomFactor;
   return { latitudeDelta, longitudeDelta };
+};
+
+export const checkIsLoginUser = (id: string) => {
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  if (userData?.uuid != id) {
+    return true;
+  } else {
+    return false;
+  }
 };
 
 // this function is just to get location details based on lat long
 export const getGeocodeFromLatLng = async (latitude, longitude) => {
   const GOOGLE_API_KEY = Config.GOOOGLE_KEY;
   const url = `${API_ENDPOINTS.GOOGLE_API}=${latitude},${longitude}&key=${GOOGLE_API_KEY}`;
-  
+
   const response = await axios.get(url);
   if (response.data && response.data.results.length > 0) {
     const result = response.data.results[0];
     return {
       address: result.formatted_address,
-      city: result.address_components.find(c => c.types.includes(SearchLocationFilter.LOCALITY))?.long_name,
-      zip: result.address_components.find(c => c.types.includes(SearchLocationFilter.POSTAL_CODE))?.long_name,
+      city: result.address_components.find(c =>
+        c.types.includes(SearchLocationFilter.LOCALITY),
+      )?.long_name,
+      zip: result.address_components.find(c =>
+        c.types.includes(SearchLocationFilter.POSTAL_CODE),
+      )?.long_name,
     };
   }
 };

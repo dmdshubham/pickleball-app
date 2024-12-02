@@ -81,7 +81,7 @@ export const Placeholders = {
   ENTER_NEW_PASSWORD: 'Enter your new password',
   ENTER_NEW_EMAIL: 'Enter a new email',
   ENTER_UNIVERSITY_EMAIL: 'Enter university email',
-  PLACEHOLDER_ZERO_NUMBER:0
+  PLACEHOLDER_ZERO_NUMBER: 0,
 };
 
 export const Labels = {
@@ -613,6 +613,8 @@ export const Labels = {
     reportSubmitted: 'Report Submitted',
     receivedReport:
       'Your report has been received. Our team will review it and take appropriate action if necessary.',
+    emptyPaddlesText: 'No paddles are available at the moment.',
+    emptyActivityText: 'No activities are available at the moment.',
   },
 };
 
