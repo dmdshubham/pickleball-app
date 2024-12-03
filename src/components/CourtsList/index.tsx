@@ -28,7 +28,7 @@ const CourtsList = ({
     <FlatList
       data={filteredData}
       showsVerticalScrollIndicator={false}
-      keyExtractor={item => item.court_id.toString()}
+      keyExtractor={item => `${item?.court_id?.toString()+''+item?.location_id}`}
       scrollEnabled={scrollEnabled}
       renderItem={({ item }) => (
         <ListItem

@@ -13,23 +13,31 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
   if (!error?.response) {
     Alert.alert(API_ERROR_RESPONSE.SERVER_ERROR);
   } else {
+    const errorMessage = error?.response?.data?.error;
+
+    if (errorMessage === API_ERROR_RESPONSE.FAV_COURT_SERVER_ERROR) {
+      Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
+      return;
+    }
+
     switch (error?.response?.status) {
-      case 401:
-        Alert.alert(API_ERROR_RESPONSE.ERROR_401);
-        break;
-      case 404:
-        Alert.alert(API_ERROR_RESPONSE.ERROR_404);
-        break;
-      case 500:
-        Alert.alert(API_ERROR_RESPONSE.ERROR_500);
-        break;
-      case 412:
-        Alert.alert(API_ERROR_RESPONSE.ERROR_412);
-        break;
-      default:
-        Alert.alert(API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE);
+    case 401:
+      Alert.alert(API_ERROR_RESPONSE.ERROR_401);
+      break;
+    case 404:
+      Alert.alert(API_ERROR_RESPONSE.ERROR_404);
+      break;
+    case 500:
+      Alert.alert(API_ERROR_RESPONSE.ERROR_500);
+      break;
+    case 412:
+      Alert.alert(API_ERROR_RESPONSE.ERROR_412);
+      break;
+    default:
+      Alert.alert(API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE);
     }
   }
+
   return Promise.reject(error);
 };
 

@@ -16,7 +16,7 @@ export const useFetchCourts = (radius: number) => {
       if (lat && long && county) {
         setLoading(true);
         try {
-          const params = {county,lat,long,filter_by:'city'};
+          const params = {county,lat,long,filter_by:'city',radius:radius};
           const courtsdata = await getCourtAPI(params);
           setCourtsData(courtsdata);
           setLoading(false);
