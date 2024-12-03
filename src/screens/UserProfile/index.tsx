@@ -186,7 +186,7 @@ const UserProfile = ({}) => {
         rightElement={
           !checkIsLoginUser(userId) ? (
             <Settings
-              color={Color.white}
+              color={Color.arcticLime}
               width={IconSize.large3}
               height={IconSize.large3}
             />
@@ -209,7 +209,11 @@ const UserProfile = ({}) => {
             />
             <View style={styles.detailContainer}>
               <Text
-                content={data?.first_name + ' ' + data?.last_name}
+                content={
+                  data?.first_name
+                    ? data?.first_name + ' ' + data?.last_name
+                    : null
+                }
                 style={styles.userNameFont}
               />
               <Text

@@ -85,9 +85,13 @@ const FindContacts = ({}) => {
   };
 
   const onContinue = () => {
-    push(CONTACT_FRIENDS, {
-      contactData: data,
-    });
+    if (data?.length > 0) {
+      push(CONTACT_FRIENDS, {
+        contactData: data,
+      });
+    } else {
+      navigate(PERSONAL_INFO);
+    }
   };
 
   const onClickSkip = () => {
