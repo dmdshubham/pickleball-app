@@ -8,6 +8,7 @@ const NickNameInput = ({
   label,
   error,
   hasLink,
+  subLabel,
 }: InputProps) => {
   return (
     <Input
@@ -17,6 +18,7 @@ const NickNameInput = ({
       label={label}
       error={error}
       hasLink={hasLink}
+      subLabel={subLabel}
     />
   );
 };

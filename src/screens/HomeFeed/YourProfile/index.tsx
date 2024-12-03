@@ -3,7 +3,14 @@ import { Buttons, Labels } from '@constants/labels';
 import { styles } from './styles';
 import AddProfilePic from '@screens/PersonalInfo/AddProfilePic';
 import { useEffect, useState } from 'react';
-import { ButtonRole, Color, FontSizes, Steps } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  FontSizes,
+  GenderPrefix,
+  Spacing,
+  Steps,
+} from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { checkValidField, normalizeSize } from '@utils/commonUtils';
@@ -16,10 +23,11 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const YourProfile = () => {
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
-  const { data, updateUserDetailAPI } = useUpdateUserDetails();
+  const { loading, updateUserDetailAPI } = useUpdateUserDetails();
   const [selectedLocation, setSelectedLocation] = useState(null);
 
   const [location, setLocation] = useState(null);
@@ -28,6 +36,7 @@ const YourProfile = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
   const [nameVal, setName] = useState('');
+  const [gender, setGender] = useState<string>('');
   const [surNameVal, setSurname] = useState('');
   const [nicknameVal, setNickname] = useState('');
   const [studentEmailVal, setStudentEmail] = useState('');
@@ -44,7 +53,7 @@ const YourProfile = () => {
   const [year, setYear] = useState('');
 
   const [age, setAge] = useState(null);
-  const [dob, setDOB] = useState(null);
+  const [dob, setDOB] = useState('');
   const handleEdit = () => {
     setModalVisible(true);
   };
@@ -57,7 +66,6 @@ const YourProfile = () => {
     updateDetail({
       setName,
       setSurname,
-      setNickname,
       setDOB,
       setDate,
       setMonth,
@@ -66,6 +74,9 @@ const YourProfile = () => {
       setStudentEmail,
       userData,
       setIsChecked,
+      setGender,
+      setAboutYourSelf,
+      setNickname,
     });
   }, [userData]);
 
@@ -73,11 +84,12 @@ const YourProfile = () => {
     const params = {
       first_name: nameVal,
       last_name: surNameVal,
-      handle: nicknameVal,
       dob: dob,
-      student_email: studentEmailVal,
       profile_step: Steps.Step3,
       display_age_consent: isChecked,
+      gender: GenderPrefix[gender as keyof typeof GenderPrefix],
+      bio: aboutYourSelf ?? '',
+      handle: nicknameVal,
     };
     updateUserDetailAPI(params);
     goBack();
@@ -87,11 +99,9 @@ const YourProfile = () => {
     checkValidField({
       nameVal,
       surNameVal,
-      nicknameVal,
       studentEmailVal,
       setNameError,
       setSurnameError,
-      setNicknameError,
       setStudentEmailError,
       updateUserDetails,
     });
@@ -143,10 +153,13 @@ const YourProfile = () => {
     bio: 'Labels.myAccount.bio',
     studentEmailError,
     nicknameVal,
+    gender,
+    setGender,
   };
   return (
     <CommonSafeAreaView>
-      <KeyboardAvoidView>
+      <ActivityIndicatorComponent visible={loading} />
+      <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
         <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
         <ScrollView showsHorizontalScrollIndicator={false}>
           <View style={styles.container}>

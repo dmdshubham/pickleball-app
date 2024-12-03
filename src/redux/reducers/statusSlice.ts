@@ -7,6 +7,25 @@ import { SliceNames } from '@constants/common';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 
+interface StatusInitialStateProps {
+  status: {
+    playing_location_id: number;
+    preferred_locations: null;
+    status: string;
+    uuid: string;
+  } | null;
+  loading: boolean;
+  error: null;
+  paddleData: object;
+}
+
+const StatusInitialStatus: StatusInitialStateProps = {
+  status: null,
+  loading: false,
+  error: null,
+  paddleData: {},
+};
+
 export const getUserStatus = createAsyncThunk(
   `${SliceNames.userStatus}/getStatus`,
   async (_, { rejectWithValue }) => {
@@ -35,12 +54,7 @@ export const updateUserStatus = createAsyncThunk(
 
 const statusSlice = createSlice({
   name: SliceNames.userStatus,
-  initialState: {
-    status: null,
-    loading: false,
-    error: null,
-    paddleData: {},
-  },
+  initialState: StatusInitialStatus,
   reducers: {
     clearStatusState: (state) => {
       state.status = null;

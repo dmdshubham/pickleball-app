@@ -6,7 +6,12 @@ import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { Text as RNText } from 'react-native';
 import { ButtonRole, Color } from '../../../../constants/common';
-import { BOTTOM_TAB, LOGIN_SUCCESS, PERSONAL_INFO } from '../../../../constants/screens';
+import {
+  BOTTOM_TAB,
+  FIND_CONTACTS,
+  LOGIN_SUCCESS,
+  PERSONAL_INFO,
+} from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { Buttons, Labels } from '../../../../constants/labels';
 import {
@@ -61,9 +66,9 @@ const LoginSuccess = () => {
     }
   };
   const navigateToStep1 = () => {
-    navigate(PERSONAL_INFO);
+    navigate(FIND_CONTACTS);
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
-      screenName: LOGIN_SUCCESS
+      screenName: LOGIN_SUCCESS,
     });
   };
 
@@ -79,7 +84,7 @@ const LoginSuccess = () => {
       <View style={styles.container}>
         <RNText style={globalStyles.primaryText}>
           {t('Labels.authentication.Welcome_User') +
-            ` ${userData?.first_name}!`}
+            ` ${userData ? userData?.first_name : ''}!`}
         </RNText>
         <TextWrapper style={styles.contentSpace} />
         <Text

@@ -9,7 +9,7 @@ import {
   PlaceMarker,
   GpsCurrentLocation,
 } from '../../assets/images';
-import { MapType, Themes } from '@enums/ENUM';
+import { LocationDeltas, MapType, SliderValues, Themes } from '@enums/ENUM';
 import { Court, CustomMapProps } from '../../types/common';
 import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
 import { styles } from './styles';
@@ -17,15 +17,22 @@ import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
+  calculateDeltas,
   calculateDistance,
   getCourtAvailabilityMessage,
 } from '@utils/commonUtils';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
+import { RootState } from '@redux/store';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
-const milesToLatitudeDelta = (miles: number) => 10 / (miles + 1);
 
+const milesToLatitudeDelta = (miles: number): number => {
+  const MILES_PER_DEGREE_LATITUDE = 69;
+  return miles / MILES_PER_DEGREE_LATITUDE;
+};
+
+// eslint-disable-next-line complexity
 const CustomMap = ({
   location,
   marker,
@@ -35,44 +42,61 @@ const CustomMap = ({
   favCourtIds,
   isFullScreenMap = false,
   style,
+  resetToMaxZoom,
+  resetSliderValue,
+  mapRef,
+  handleLongPress,
+  isCourtIconAsMarker = false,
+  isFavoriteCourt = false,
+  isCurrentLocationMarker = true,
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
-  const [region, setRegion] = useState({
-    latitude: location?.latitude ?? 0,
-    longitude: location?.longitude ?? 0,
-    latitudeDelta: milesToLatitudeDelta(radius),
-    longitudeDelta: milesToLatitudeDelta(radius),
-  });
+  const [region, setRegion] = useState(location);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
   const [distance, setDistance] = useState<string | null>(null);
 
   const radiusInMeters = milesToMeters(radius);
 
-  const { userData } = useSelector(state => state?.reducer?.getUserDetails);
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
   const userLocation = {
     latitude: location?.latitude,
     longitude: location?.longitude,
   };
 
   useEffect(() => {
-    const newDelta = milesToLatitudeDelta(radius);
+    const { latitudeDelta, longitudeDelta } = calculateDeltas(
+      radius,
+      location?.latitude,
+      2.5,
+    );
     setRegion(prevRegion => ({
       ...prevRegion,
-      latitudeDelta: newDelta,
-      longitudeDelta: newDelta,
+      latitudeDelta: latitudeDelta,
+      longitudeDelta: longitudeDelta,
     }));
   }, [radius]);
 
-  // resetting the map region to user's current location
   const resetToUserLocation = () => {
-    setRegion({
-      latitude: userLocation?.latitude ?? 0,
-      longitude: userLocation?.longitude ?? 0,
-      latitudeDelta: milesToLatitudeDelta(radius),
-      longitudeDelta: milesToLatitudeDelta(radius),
-    });
+    if (resetToMaxZoom) {
+      setRegion({
+        latitude: userLocation?.latitude ?? 0,
+        longitude: userLocation?.longitude ?? 0,
+        latitudeDelta: LocationDeltas.MAX_LATITUDE_DELTA,
+        longitudeDelta: LocationDeltas.MAX_LONGITUDE_DELTA,
+      });
+      resetSliderValue && resetSliderValue(SliderValues.MIN);
+    } else {
+      setRegion({
+        latitude: userLocation?.latitude ?? 0,
+        longitude: userLocation?.longitude ?? 0,
+        latitudeDelta: milesToLatitudeDelta(radius),
+        longitudeDelta: milesToLatitudeDelta(radius),
+      });
+    }
   };
 
   const handleMarkerPress = (court: Court) => {
@@ -117,26 +141,37 @@ const CustomMap = ({
       ]}>
       <MapView
         {...rest}
+        ref={mapRef}
         style={styles.mapView}
         region={region}
         onRegionChangeComplete={setRegion}
         userInterfaceStyle={Themes.DARK}
-        mapType={MapType.HYBRID}>
+        mapType={MapType.HYBRID}
+        zoomControlEnabled
+        onLongPress={handleLongPress}>
         <Marker
           coordinate={{
             latitude: location?.latitude ?? 0,
             longitude: location?.longitude ?? 0,
           }}>
-          <UserCurrectLocation
-            userProfilePicUri={userData?.profile_image}
-            coordinate={userLocation}
-          />
+          {isCourtIconAsMarker ? (
+            isFavoriteCourt ? (
+              <FavouriteCourtMarker />
+            ) : (
+              <PickleballCourt />
+            )
+          ) : (
+            <UserCurrectLocation
+              userProfilePicUri={userData?.profile_image}
+              coordinate={userLocation}
+            />
+          )}
         </Marker>
         {marker && (
           <Marker
             coordinate={{
-              latitude: marker?.latitude,
-              longitude: marker?.longitude,
+              latitude: marker?.latitude || marker?.lat,
+              longitude: marker?.longitude || marker?.lng,
             }}>
             <PlaceMarker />
           </Marker>
@@ -170,11 +205,13 @@ const CustomMap = ({
             </Marker>
           ))}
       </MapView>
-      <TouchableOpacity
-        style={styles.locationButton}
-        onPress={resetToUserLocation}>
-        <GpsCurrentLocation />
-      </TouchableOpacity>
+      {isCurrentLocationMarker && (
+        <TouchableOpacity
+          style={styles.locationButton}
+          onPress={resetToUserLocation}>
+          <GpsCurrentLocation />
+        </TouchableOpacity>
+      )}
       {isSheetVisible && showBottomSheet ? (
         <CustomBottomSheet
           visible={isSheetVisible}

@@ -19,7 +19,6 @@ import FriendListPopup from '../components/FriendsListPopup';
 import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import Filters from '@components/Filters';
 import { GameFilterData } from './filterGameData';
 import SignUpModal from '@components/SignUpModal';
@@ -33,8 +32,9 @@ import { CREATE_NEW_GAME, EXPLORE_FEED } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { GamesProps } from './types';
 
-const GameFeed = () => {
+const GameFeed = ({ searchedLocation  }: GamesProps) => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState();
@@ -63,12 +63,23 @@ const GameFeed = () => {
     }
   }, [location]);
 
+  useEffect(() => {
+    if(searchedLocation)
+      setLocation(searchedLocation)
+  }, [searchedLocation])
+
   useEffect(()=>{
-    if(nearByGameData && nearByGameData.locations && nearByGameData.locations.length){
-      const courtsForMap = nearByGameData.locations.map((gameLocation)=> gameLocation.location)
-      setCourtData(courtsForMap)
+    if (
+      nearByGameData &&
+      nearByGameData.locations &&
+      nearByGameData.locations.length
+    ) {
+      const courtsForMap = nearByGameData.locations.map(
+        gameLocation => gameLocation.location,
+      );
+      setCourtData(courtsForMap);
     }
-  }, [nearByGameData])
+  }, [nearByGameData]);
 
   const createGame = () => {
     if (isGuestLogin) {
@@ -77,7 +88,7 @@ const GameFeed = () => {
       navigate(CREATE_NEW_GAME, { isEdit: false });
     }
     amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
-      screenName: EXPLORE_FEED
+      screenName: EXPLORE_FEED,
     });
   };
 
@@ -129,7 +140,7 @@ const GameFeed = () => {
     setGamesForLoc(item?.games ?? []);
     setIsVisibleGamesPopup(true);
     amplitudeTrackEvent(`${item} clicked`, userProps, {
-      screenName: EXPLORE_FEED
+      screenName: EXPLORE_FEED,
     });
   };
 
@@ -161,12 +172,13 @@ const GameFeed = () => {
           fontSize={FontSizes.fontLarge2}
           style={globalStyles.header2}
         />
-        <TouchableOpacity onPress={() => {
-          setIsVisibleGamesFilter(true);
-          amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
-            screenName: EXPLORE_FEED
-          });
-        }}>
+        <TouchableOpacity
+          onPress={() => {
+            setIsVisibleGamesFilter(true);
+            amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
+              screenName: EXPLORE_FEED,
+            });
+          }}>
           <FilterImg />
         </TouchableOpacity>
       </View>
@@ -229,6 +241,7 @@ const GameFeed = () => {
           handleClose={handleClose}
           SkillLevelRangeData={ratingRangeData}
           setRatingRangeData={setRatingRangeData}
+          isMultiSelection={true}
         />
       ) : null}
       {showGuestModal ? (

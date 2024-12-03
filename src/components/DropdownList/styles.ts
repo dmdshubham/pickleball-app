@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderWidth,
   Color,
   FlexDirection,
   Fonts,
@@ -9,6 +10,7 @@ import {
   Spacing,
   Thickness,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -52,4 +54,10 @@ export const styles = StyleSheet.create({
   },
   editProfileStyle: { width: Percentages.hundred, marginTop: 0 },
   editView: { position: Position.relative, top: Spacing.xxSmall },
+  itemStyle: {
+    borderColor: Color.dimGray,
+    borderWidth: BorderWidth.small1,
+    borderTopWidth: BorderWidth.extraSmall,
+    borderBottomWidth: isiOS ? BorderWidth.small1 : BorderWidth.extraSmall,
+  },
 });

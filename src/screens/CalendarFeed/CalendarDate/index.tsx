@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import {
   TouchableOpacity,
   View,
@@ -44,6 +44,16 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     );
     setShowEvents(!showEvents);
   }, [showEvents]);
+
+  const isToday = moment().format(DateFormat.ddd_d_MMM) === date;
+
+  useEffect(() => {
+    if (isToday) {
+      setShowEvents(true);
+    }else{
+      setShowEvents(false);
+    }
+  }, [isToday]);
 
   const renderItem = ({
     item,
@@ -148,17 +158,27 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
           ) : null}
         </View>
       </TouchableOpacity>
-      {dateEvents?.length >= Length.length1 && showEvents ? (
+      {showEvents ? (
         <View style={styles.expandedContainer}>
-          <FlatList
-            contentContainerStyle={styles.cardListContainer}
-            nestedScrollEnabled
-            showsVerticalScrollIndicator={false}
-            data={dateEvents}
-            keyExtractor={(_, index) => index.toString()}
-            extraData={dateEvents}
-            renderItem={renderItem}
-          />
+          {dateEvents?.length === Length.length0 ? (
+            <Text
+              content={'Labels.calendarFeed.noGamesToday'}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium5}
+              color={Color.lightWhite}
+              style={styles.noGamesText}
+            />
+          ) : (
+            <FlatList
+              contentContainerStyle={styles.cardListContainer}
+              nestedScrollEnabled
+              showsVerticalScrollIndicator={false}
+              data={dateEvents}
+              keyExtractor={(_, index) => index.toString()}
+              extraData={dateEvents}
+              renderItem={renderItem}
+            />
+          )}
         </View>
       ) : null}
     </>

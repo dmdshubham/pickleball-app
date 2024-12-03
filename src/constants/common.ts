@@ -69,6 +69,7 @@ export enum Color {
   borderColor = '#393741',
   lightWhite = '#ADACB0',
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
+  transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
 }
 
@@ -121,6 +122,7 @@ export enum Spacing {
   xSmall1 = 1,
   small1 = 2,
   small2 = 4,
+  small5 = 5,
   small3 = 6,
   small4 = 8,
   medium1 = 10,
@@ -147,10 +149,13 @@ export enum Spacing {
   xxxxLarge2 = 60,
   xxxxLarge3 = 80,
   spacing90 = 90,
+  spacing100 = 100,
   spacing105 = 105,
   spacing120 = 120,
   spacing150 = 150,
   spacing156 = 156,
+  spacing198 = 198,
+  spacing235 = 235,
   spacing550 = 550,
   spacingPoint2 = 0.2,
   spacingPoint4 = 0.4,
@@ -264,6 +269,9 @@ export enum DateFormat {
   MM = 'MM',
   HH_MM_A = 'hh:mm A',
   ddd_d_MMMM = 'ddd, D MMMM',
+  DD = 'DD',
+  MMM = 'MMM',
+  YYYY_MM = 'YYYY-MM'
 }
 
 export enum Alignment {
@@ -295,6 +303,7 @@ export enum ButtonRole {
   duprConnectButton = 'duprConnectButton',
   transparentContainerActiveGreen = 'transparentContainerActiveGreen',
   primarySmallHeight = 'primarySmallHeight',
+  primarySelected = 'PrimarySelected',
 }
 
 export enum ButtonSubType {
@@ -335,7 +344,9 @@ export enum Height {
   height40 = 40,
   height50 = 50,
   height56 = 56,
+  height70 = 70,
   height80 = 80,
+  height120 = 120,
   height150 = 150,
   height170 = 170,
   height200 = 200,
@@ -415,6 +426,7 @@ export enum Length {
   length3 = 3,
   length4 = 4,
   length5 = 5,
+  length6 = 6,
 }
 
 export enum InputMode {
@@ -533,6 +545,8 @@ export const SkillLevelRange = [
 export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone API.
 
 export const MapRadius = 20;
+export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
+export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 
 export const GenderList = ['Male', 'Female', 'Other'];
 export const distanse = [
@@ -542,7 +556,7 @@ export const distanse = [
 ];
 export const PlayerType = ['Women only', 'Men only', 'Men and women'];
 export const PlayPreference = ['Single', 'Both'];
-export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced'];
+export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced']; // It will be removed if it is not used in the future.
 export const PhoneNo = '772 253 0099';
 
 export const InviteOtherOption = {
@@ -606,6 +620,7 @@ export enum ChatEnum {
   group = 'group',
   joined = 'joined',
   leave_group = 'Leave group',
+  court = 'court',
 }
 
 export enum LoaderSize {
@@ -622,4 +637,23 @@ export enum ProfileEnum {
   unfollow = 'unfollow',
   block = 'block',
   report = 'report',
+  resendOtp = 'resendOtp',
+  sendOtp = 'sendOtp',
 }
+
+export const PBGO_TOKEN_VALUE = '1414e10c-b5d2-4395-87c8-176b8132af18';
+export const GenderPrefix = {
+  Male: 'M',
+  Female: 'F',
+  Other: 'O',
+};
+
+export const GenderFromPrefix = {
+  M: 'Male',
+  F: 'Female',
+  O: 'Other',
+};
+
+export const TimeInSeconds = {
+  TIME_1000: 1000,
+};

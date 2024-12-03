@@ -1,3 +1,5 @@
+import { UserDataProps, UserPaddleDataProps } from '../types';
+
 export interface AlertModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
@@ -12,10 +14,20 @@ export interface ProfileOptionModalProps {
   onPressUnfollow: () => void;
   onPressBlock: () => void;
   onPressReport: () => void;
+  is_followed: boolean;
 }
 
 export interface ReportUserModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
-  reportUser: () => void;
+  reportUser?: () => void;
+}
+
+export interface FollowCountsViewProps {
+  data: UserDataProps;
+}
+
+export interface UserPaddleListProps {
+  paddleData: UserPaddleDataProps | undefined;
+  onPressPaddle: any;
 }

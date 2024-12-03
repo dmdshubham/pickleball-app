@@ -2,8 +2,13 @@ import { Alert, Linking, Platform, PixelRatio, Dimensions } from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
-
-import { CalendarGameType, LocationDeltas } from '@enums/ENUM';
+import type { GroupChannel } from '@sendbird/chat/groupChannel';
+import axios from 'axios';
+import {
+  CalendarGameType,
+  LocationDeltas,
+  SearchLocationFilter,
+} from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
 import filePath from '@constants/path';
@@ -21,6 +26,10 @@ import {
 import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
 import { DummyUserImage } from '../data/DummyDataList';
+import * as Localize from 'react-native-localize';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -58,8 +67,15 @@ export const calculatePasswordStrength = (password: string) => {
 export const calculateRadiusInMeter = (radius: number) =>
   Math.round(radius * 1609.34); // 1 mile = 1609.34 mtrs
 
+export const convertMeterToKM = (meter: number) => (meter / 1000).toFixed(2); // 1 km = 1000 mtrs
+
 export const getCurrentPosition = async () => {
-  return new Promise((resolve, reject) => {
+  return new Promise<{
+    latitude: number;
+    longitude: number;
+    latitudeDelta: number;
+    longitudeDelta: number;
+  }>((resolve, reject) => {
     Geolocation.getCurrentPosition(
       position => {
         const location = {
@@ -172,10 +188,8 @@ export const calculateDistance = (
 export const checkValidField = ({
   nameVal,
   surNameVal,
-  nicknameVal,
   setNameError,
   setSurnameError,
-  setNicknameError,
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
@@ -184,9 +198,6 @@ export const checkValidField = ({
       break;
     case surNameVal === '':
       setSurnameError('InputFieldError.EMPTY_SURNAME');
-      break;
-    case nicknameVal === '':
-      setNicknameError('InputFieldError.EMPTY_HANDLE');
       break;
     default:
       updateUserDetails();
@@ -277,7 +288,10 @@ export const pushCalendarEventsToDates = (
   dateArray: Moment[],
   eventData: CalendarDateEvents[],
 ) => {
-  const maxDate = moment().add(30, CalendarGameType.DAYS);
+  const maxDate = moment()
+    .add(1, CalendarGameType.MONTH)
+    .endOf(CalendarGameType.MONTH);
+
   return dateArray
     .filter((dateTime: Moment) =>
       dateTime.isSameOrBefore(maxDate, CalendarGameType.DAY),
@@ -425,3 +439,93 @@ export function normalizeSize(size: number) {
     return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2;
   }
 }
+
+function convertMeters(valueInMeters: number, countryCode: string): string {
+  const METERS_TO_KILOMETERS = 0.001;
+  const METERS_TO_MILES = 0.000621371;
+
+  const countriesUsingMiles = ['US', 'GB', 'LR', 'MM'];
+  const usesMiles = countriesUsingMiles.includes(countryCode);
+
+  if (usesMiles) {
+    const valueInMiles = valueInMeters * METERS_TO_MILES;
+    return `${valueInMiles.toFixed(2)} miles`;
+  } else {
+    const valueInKilometers = valueInMeters * METERS_TO_KILOMETERS;
+    return `${valueInKilometers.toFixed(2)} km`;
+  }
+}
+
+export function getConvertedDistance(meters: number): string {
+  try {
+    // Get the user's country code synchronously
+    const countryCode = Localize.getCountry(); // No async needed
+    return convertMeters(meters, countryCode);
+  } catch (error) {
+    // Default to kilometers
+    return `${(meters * 0.001).toFixed(2)} km`;
+  }
+}
+export const getChannelName = (
+  channel: GroupChannel | undefined,
+  currentUserId?: string,
+) => {
+  const members = channel?.members.filter(
+    member => member?.userId !== currentUserId,
+  );
+  return members && members?.length > 0 ? members[0]?.nickname : 'Private Chat';
+};
+export const getChannelProfileUrl = (
+  channel: GroupChannel | undefined,
+  currentUserId?: string,
+) => {
+  const members = channel?.members.filter(
+    member => member?.userId !== currentUserId,
+  );
+  return members && members?.length > 0 ? members[0]?.plainProfileUrl : '';
+};
+
+export const calculateDeltas = (
+  radius: number,
+  latitude: number,
+  zoomFactor: number,
+) => {
+  const milesToLatitudeDeltaFactor = 1 / 69; // 1 degree latitude = 69 miles
+  const milesToLongitudeDeltaFactor =
+    1 / (69 * Math.cos((latitude * Math.PI) / 180)); // Adjust for latitude
+
+  const latitudeDelta = milesToLatitudeDeltaFactor * radius * zoomFactor;
+  const longitudeDelta = milesToLongitudeDeltaFactor * radius * zoomFactor;
+  return { latitudeDelta, longitudeDelta };
+};
+
+export const checkIsLoginUser = (id: string) => {
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  if (userData?.uuid != id) {
+    return true;
+  } else {
+    return false;
+  }
+};
+
+// this function is just to get location details based on lat long
+export const getGeocodeFromLatLng = async (latitude, longitude) => {
+  const GOOGLE_API_KEY = Config.GOOOGLE_KEY;
+  const url = `${API_ENDPOINTS.GOOGLE_API}=${latitude},${longitude}&key=${GOOGLE_API_KEY}`;
+
+  const response = await axios.get(url);
+  if (response.data && response.data.results.length > 0) {
+    const result = response.data.results[0];
+    return {
+      address: result.formatted_address,
+      city: result.address_components.find(c =>
+        c.types.includes(SearchLocationFilter.LOCALITY),
+      )?.long_name,
+      zip: result.address_components.find(c =>
+        c.types.includes(SearchLocationFilter.POSTAL_CODE),
+      )?.long_name,
+    };
+  }
+};

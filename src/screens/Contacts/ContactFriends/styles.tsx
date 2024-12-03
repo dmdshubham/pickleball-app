@@ -23,6 +23,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
     alignSelf: Alignment.flex_end,
+    marginTop: Spacing.small3,
   },
   titleText: {
     color: Color.white,

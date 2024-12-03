@@ -1,5 +1,6 @@
-import { ReactNode } from 'react';
+import { ReactNode, RefObject } from 'react';
 import { ModalProps, ViewProps, ViewStyle } from 'react-native';
+import MapView, { MapViewProps } from 'react-native-maps';
 
 interface CourtAvailability {
   ID: number;
@@ -59,21 +60,27 @@ export interface Location {
   longitudeDelta: number;
 }
 
-export interface CustomMapProps {
+export interface CustomMapProps extends MapViewProps {
   location: Location;
-  radius?: number;
+  radius: number;
   courts?: Court[];
   showBottomSheet?: boolean;
   marker?: object;
   favCourtIds?: Array<string>;
   isFullScreenMap: boolean;
   style?: ViewStyle;
+  resetToMaxZoom?: boolean;
+  resetSliderValue?: (val: number) => void;
+  mapRef?:RefObject<MapView>;
+  handleLongPress: () => void
 }
 
 export interface DropDownListProps {
   dataList: Array<object>;
   firstItem: string;
   fromEditProfile?: boolean;
+  scrollEnabled?: boolean;
+  selectedGender?: (val: string) => void;
 }
 export interface ItemProps {
   item: ItemDataProps;
@@ -217,17 +224,34 @@ export interface CountryCodeProps {
   dial_code: string;
   code: string;
 }
+
+export interface CountryCodeListProps {
+  abbreviation: string;
+  id: string;
+  international_country_calling_code: string;
+  title: string;
+  state_title: string;
+  zip_code_title: string;
+  system_text_number_id: string;
+  abbreviation_2_digit: string;
+  display_order: string;
+  is_enabled: boolean;
+  region_type: string;
+}
 export interface CountryCodePickerProps {
   isVisible: boolean;
   onDismiss?: ModalProps['onDismiss'];
   onRequestClose?: ModalProps['onRequestClose'];
-  selectedCountryCode: (val:string) => void;
+  selectedCountryCode: (val: CountryCodeListProps) => void;
+  countryData: CountryCodeListProps[];
 }
 export interface ModalViewProps extends ModalProps {
   transparent?: ModalProps['transparent'];
   visible?: ModalProps['visible'];
   children?: ReactNode;
   fromSignup?: boolean;
+  animation?:ModalProps['animationType']
+  onRequestClose?:() => void
 }
 
 export interface GameDirectoryTypeProps {
@@ -288,6 +312,7 @@ export interface UserDataTypeProps {
   updated_at: string;
   uuid: string;
   zip: string;
+  phone_country_id: number;
 }
 
 export interface FriendListTypes {

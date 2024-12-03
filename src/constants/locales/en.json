@@ -57,7 +57,10 @@
     "UNDO": "Undo",
     "ACCEPT": "Accept",
     "REJECT": "Reject",
-    "FIND_NEARBY_GAMES": "Find Nearby Games"
+    "FIND_NEARBY_GAMES": "Find nearby games",
+    "CLOSE":"Close",
+    "WEEK" : "Week",
+    "MONTH": "Month"
   },
 
   "Placeholders": {
@@ -101,7 +104,9 @@
       "newPassword": "New Password",
       "oldPassword": "Old Password",
       "currentPassword": "Current Password",
-      "confirmPassword": "Confirm Password"
+      "confirmPassword": "Confirm Password",
+      "featureNextUp": "This feature is next up",
+      "featureNextDescription": "We’re always hustling to make your experience as awesome as it can be!"
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -494,7 +499,8 @@
       "ViewMonth": "View month",
       "ViewWeek": "View week",
       "Players": "players",
-      "noLimit":"No limit"
+      "noLimit":"No limit",
+      "noGamesToday": "No games today"
     },
     "gameInvite": {
       "SearchName": "Search name",
@@ -602,15 +608,19 @@
       "spam": "Spam or Fake Profile",
       "otherReport": "Other",
       "reportMainText":
-        "Help us keep our community safe and positive. Please select the reason for reporting this user:",
-      "reportSemiText":
-        "Your report will be reviewed by our team. Thank you for helping us improve the PickleballGo experience.",
+        "Please enter the reason for this report",
       "reportHeaderText": "Report this user",
       "followers": "Followers",
       "matches": "Matches",
       "message": "Message",
       "activities": "Activities",
-      "paddles": "Paddles"
+      "paddles": "Paddles",
+      "reason": "Reason",
+      "enterReason":"enter a reason",
+      "reportSubmitted": "Report Submitted",
+      "receivedReport":"Your report has been received. Our team will review it and take appropriate action if necessary.",
+      "emptyPaddlesText": "No paddles are available at the moment.",
+      "emptyActivityText": "No activities are available at the moment."
     }
   },
 
@@ -637,7 +647,8 @@
     "CHECK_IN": "Check in",
     "FIND_GAME": "Find game",
     "CREATE_GAROUP": "Create group",
-    "CREATE_GAME": "Create game"
+    "CREATE_GAME": "Create game",
+    "EXPLORE_FREINDS": "Explore Friends"
   },
   "Affirmatives": {
     "YES": "yes",
@@ -666,6 +677,8 @@
     "joinGameError": "Join Game Error",
     "memberAlreadyExists": "Member Already Exists",
     "cannotAccessTheChannel":"Cannot access the channel. You may not be a member.",
-    "channelAccessError":"Channel Access Error"
+    "channelAccessError":"Channel Access Error",
+    "otpErrorTitle": "Verification Failed",
+    "otpErrorMessage": "Invalid verification code"
   }
 }

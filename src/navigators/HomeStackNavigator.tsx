@@ -1,5 +1,9 @@
 import React from 'react';
-import { createStackNavigator } from '@react-navigation/stack';
+import {
+  CardStyleInterpolators,
+  createStackNavigator,
+  TransitionSpecs,
+} from '@react-navigation/stack';
 import * as screens from '../constants/screens';
 import MyAccount from '@screens/HomeFeed/MyAccount';
 import HomeFeed from '@screens/HomeFeed';
@@ -14,6 +18,8 @@ import PaddlePassport from '@screens/PaddlePassport';
 import DuprConnection from '@screens/ProfileRating/DuprConnection/DuprConnection';
 import FinalRatings from '@screens/ProfileRating/FinalRatings';
 import Help from '@screens/HomeFeed/Help';
+import CalenderFeed from '@screens/CalendarFeed';
+import UserProfile from '@screens/UserProfile';
 
 const AppStack = createStackNavigator();
 
@@ -21,7 +27,17 @@ const HomeStackNavigator = () => {
   return (
     <AppStack.Navigator screenOptions={{ headerShown: false }}>
       <AppStack.Screen name={screens.HOME_FEED} component={HomeFeed} />
-      <AppStack.Screen name={screens.MY_ACCOUNT} component={MyAccount} />
+      <AppStack.Screen
+        name={screens.MY_ACCOUNT}
+        options={{
+          transitionSpec: {
+            open: TransitionSpecs.TransitionIOSSpec,
+            close: TransitionSpecs.TransitionIOSSpec,
+          },
+          cardStyleInterpolator: CardStyleInterpolators.forHorizontalIOS,
+        }}
+        component={MyAccount}
+      />
       <AppStack.Screen name={screens.YOUR_PROFILE} component={YourProfile} />
       <AppStack.Screen name={screens.ACCOUNT_SETTINGS} component={Account} />
       <AppStack.Screen name={screens.CHANGE_EMAIL} component={ChangeEmail} />
@@ -48,6 +64,8 @@ const HomeStackNavigator = () => {
         component={DuprConnection}
       />
       <AppStack.Screen name={screens.FINAL_RATINGS} component={FinalRatings} />
+      <AppStack.Screen name={screens.CALENDAR_FEED} component={CalenderFeed} />
+      <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
     </AppStack.Navigator>
   );
 };

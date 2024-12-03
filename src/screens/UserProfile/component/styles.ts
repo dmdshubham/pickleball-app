@@ -8,6 +8,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  PaddleSize,
   Percentages,
   Spacing,
   windowHeight,
@@ -23,11 +24,6 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
     marginLeft: Spacing.medium4,
-  },
-  editOptioView: {
-    paddingBottom: Spacing.medium1,
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
   },
   editPhotoView: {
     paddingVertical: Spacing.medium1,
@@ -65,7 +61,7 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.sfProRegular,
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
-    marginTop: Spacing.medium3,
+    marginTop: Spacing.large2,
   },
   reasonContainer: {
     backgroundColor: Color.greyDark,
@@ -87,5 +83,78 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium5,
     lineHeight: Spacing.large3,
+  },
+  innerInputStyle: {
+    marginTop: Spacing.medium1,
+  },
+  parentInputStyle: {
+    marginTop: Spacing.large2,
+  },
+  reportSuccessView: {
+    alignSelf: Alignment.center,
+    marginBottom: Spacing.large2,
+  },
+  emptyStateText: {
+    color: Color.white,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large3,
+  },
+  emptyStateIcon: {
+    alignSelf: Alignment.center,
+    marginTop: Spacing.large3,
+  },
+  followerContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_around,
+    marginTop: Spacing.large2,
+  },
+  followerBoxView: {
+    alignItems: Alignment.center,
+    backgroundColor: Color.greyDark,
+    paddingVertical: Spacing.medium3,
+    borderRadius: Spacing.medium4,
+    paddingHorizontal: Dimension.xxSmall4,
+  },
+  followerNumber: {
+    fontFamily: Fonts.workSansMedium,
+    color: Color.white,
+    fontSize: FontSizes.fontLarge2,
+  },
+  followerLabel: {
+    fontFamily: Fonts.workSansMedium,
+    color: Color.white,
+    fontSize: FontSizes.fontSmall4,
+    marginTop: Spacing.small3,
+  },
+
+  paddleContainer: {
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium4,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    flex: Dimension.xxxxSmall2,
+  },
+  listContainer: {
+    marginTop: Spacing.large3,
+    gap: Spacing.large3,
+    paddingHorizontal: Spacing.large3,
+  },
+  columnView: {
+    gap: Spacing.medium4,
+  },
+  locationView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    marginVertical: Spacing.medium2,
+  },
+  address: {
+    marginLeft: Spacing.small2,
+    maxWidth: Dimension.xxxxLarge2,
+  },
+  paddleIcon: {
+    height: PaddleSize,
+    width: PaddleSize,
   },
 });

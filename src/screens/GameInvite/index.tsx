@@ -9,14 +9,14 @@ import {
   FontSizes,
   Fonts,
 } from '@constants/common';
-import { Buttons, Labels } from '@constants/labels';
+import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import { goBack, navigate } from '@utils/navUtils';
 import TabHeader from '@components/TabHeader';
 import FriendsGameInvite from './FriendsGameInvite';
 import GroupGameInvite from './GroupGameInvite';
 import * as screens from '../../constants/screens';
-import { InvitedMembers } from '../../data/DummyDataList';
+import { GameInviteLink, GroupInviteLink, InvitedMembers } from '../../data/DummyDataList';
 import { useRoute } from '@react-navigation/native';
 import { GameInviteTypeProps } from './types';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -27,6 +27,7 @@ const GameInvite = ({
   isGroupCreate,
   onPressCancle,
   onCreateGroup,
+  joiningCode,
 }: GameInviteTypeProps) => {
   const route = useRoute();
   const [tabName, setTab] = useState('Labels.gameInvite.Friends');
@@ -52,23 +53,26 @@ const GameInvite = ({
     // TODO: Select Friend logic
   };
 
+  const getInviteLink = () => {
+    if(isGroupCreate){
+      return `${GroupInviteLink}${joiningCode}`
+    }
+    return `${GameInviteLink}${joiningCode}`
+  }
+
   const renderTabContent = () => {
     switch (tabName) {
       case 'Labels.gameInvite.Friends':
-        return <FriendsGameInvite onFriendSelect={onFriendSelect} />;
+        return <FriendsGameInvite onFriendSelect={onFriendSelect} inviteLink={getInviteLink()} />;
       case 'Labels.gameInvite.Groups':
-        return <GroupGameInvite onGroupSelect={onGroupSelect} />;
+        return <GroupGameInvite onGroupSelect={onGroupSelect} inviteLink={getInviteLink()} />;
       default:
         break;
     }
   };
 
   const onCancelPress = () => {
-    if (!isGroupCreate) {
-      goBack();
-    } else {
-      onPressCancle && onPressCancle();
-    }
+    onPressCancle && onPressCancle();
     amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
       screenName: screens.GAME_INVITE,
     });

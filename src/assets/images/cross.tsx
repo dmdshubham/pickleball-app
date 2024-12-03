@@ -1,6 +1,6 @@
 import * as React from 'react';
-import Svg, { G, Path } from 'react-native-svg';
-const CrossIcon = (props) => (
+import Svg, { G, Path, SvgProps } from 'react-native-svg';
+const CrossIcon = (props:SvgProps) => (
   <Svg
     width={20}
     height={20}

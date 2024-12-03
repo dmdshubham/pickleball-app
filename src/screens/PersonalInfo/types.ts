@@ -45,6 +45,9 @@ export interface UpdateDetailProps {
   setYear: (date: string | number) => void;
   userData: UserDateProps;
   setIsChecked: (val: boolean) => void;
+  setGender?: (val: string) => void;
+  setAboutYourSelf?: (val: string) => void;
+  setProfilePic?:(val: string) => void
 }
 
 export interface UserDateProps {
@@ -52,6 +55,10 @@ export interface UserDateProps {
   last_name: string;
   dob: string;
   handle: string;
+  gender: string;
+  bio: string;
+  profile_image:string
+  display_age_consent: boolean
 }
 
 export interface UseHandleSignupProps {
@@ -66,4 +73,28 @@ export interface EnterCodeProps {
   onPressback: () => void;
   otp: string[];
   setOtp: React.Dispatch<React.SetStateAction<string[]>>;
+  resendOtp: () => void;
+  restartTimer?: boolean;
+}
+export interface StepOneProfileParams {
+  first_name: string;
+  last_name: string;
+  profile_step: number;
+}
+
+export interface ConfirmOtpParamsTypes {
+  phone: string;
+  calling_code: string;
+  code: string;
+  phone_country_id: number;
+}
+
+export interface UpdateUserDetailsApiPropType {
+  first_name: string;
+  last_name: string;
+  dob: string;
+  profile_step: number;
+  display_age_consent: boolean;
+  gender: string;
+  bio:string
 }

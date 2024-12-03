@@ -22,6 +22,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
+// eslint-disable-next-line complexity
 const AddNewCourt: React.FC = () => {
   const navigation = useNavigation<NavigationProp<any>>();
   const [showMap, setShowMap] = useState(true);
@@ -38,6 +39,7 @@ const AddNewCourt: React.FC = () => {
   const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
   const [isLocationValid, setIsLocationValid] = useState<boolean>(false);
   const userProps = useUserTrackingProps();
+  const [mapLocation, setMapLocation] = useState<any | null>(null); 
 
   const [courtDetails, setCourtDetails] = useState<CourtDetails>({
     locationName: '',
@@ -135,9 +137,9 @@ const AddNewCourt: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const isLocationValid = !!autoSuggestLocation;
-    setIsLocationValid(isLocationValid);
-  }, [autoSuggestLocation]);
+    const isValid = !!autoSuggestLocation || !!mapLocation;
+    setIsLocationValid(isValid);
+  }, [autoSuggestLocation, mapLocation]);
 
   const validateFields = useCallback(() => {
     const {
@@ -174,6 +176,15 @@ const AddNewCourt: React.FC = () => {
     setAutoSuggestLocation(details);
   }, []);
 
+  const handleMapLocation = useCallback((details: any) => {
+    setMapLocation(details);
+    handleCourtDetailsChange({
+      longitude: details?.geometry?.location?.lng || 0,
+      latitude: details?.geometry?.location?.lat || 0,
+      full_address: details?.formatted_address || '',
+    });
+  }, [handleCourtDetailsChange]);
+
   return (
     <CommonSafeAreaView>
       {loading ? (
@@ -192,22 +203,29 @@ const AddNewCourt: React.FC = () => {
             />
           </View>
           {showMap ? (
-            <AddCourtAddress onSelectLocation={handleAutoSuggestLocation} />
+            <AddCourtAddress 
+              onSelectLocation={handleAutoSuggestLocation}
+              onMapLongPress={handleMapLocation}
+            />
           ) : (
             <AddCourtDetails
-              autoSuggestLocation={autoSuggestLocation}
+              autoSuggestLocation={autoSuggestLocation || mapLocation}
               onDetailsChange={handleCourtDetailsChange}
             />
           )}
           <OnboardingFooter
             backTitle={'Buttons.CANCEL'}
             nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
-            role={showMap ? ButtonRole.primary : buttonRole}
-            backTitle={'Buttons.CANCEL'}
-            nextTitle={showMap ? 'Buttons.NEXT' : 'Buttons.SAVE'}
             role={showMap && isLocationValid ? ButtonRole.primary : buttonRole}
             onBackPress={handleBackPress}
             onNextPress={handleNext}
+            isNextDisable={
+              showMap && isLocationValid
+                ? false
+                : buttonRole == ButtonRole.default
+                  ? true
+                  : false
+            }
           />
         </View>
       )}

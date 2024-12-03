@@ -15,7 +15,6 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     justifyContent: Alignment.flex_end,
     alignItems: Alignment.center,
-    backgroundColor: 'rgba(103, 101, 109, 0.7)',
   },
   modalView: {
     width: Percentages.hundred,
@@ -29,7 +28,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.6,
     shadowRadius: BorderRadius.small2,
     elevation: Thickness.large1,
-    marginTop: Spacing.xxxLarge4
+    flex: Spacing.xSmall1,
   },
   flatlistStyle: {
     gap: Spacing.medium4,
@@ -39,11 +38,13 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.xLarge2
   },
   textView: {
-    padding: Spacing.large3,
     marginBottom: Dimension.xLarge4
   },
   textBottomSpace: {
     marginBottom: Spacing.large3
+  },
+  flatlistContainer:{
+    paddingBottom: Spacing.large2
   },
   horizontalLine: {
     height: Dimension.xxxxSmall2,
@@ -64,5 +65,5 @@ export const styles = StyleSheet.create({
     bottom: Percentages.zero,
     width: Percentages.percent110,
     paddingHorizontal: Spacing.large3
-  }
+  },
 });

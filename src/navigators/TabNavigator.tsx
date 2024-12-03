@@ -5,20 +5,19 @@ import {
   View,
   TouchableOpacity,
   Keyboard,
-  Platform,
 } from 'react-native';
 import {
   HOME_FEED,
   GAME_FEED,
   CENTER_FEED,
   MESSAGE_FEED,
-  CALENDAR_FEED,
+  BRACKET_BUILDER,
   LOGIN_WELCOME,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import CalendarFeed from '@screens/CalendarFeed';
+import BracketBuilder from '@screens/BracketBuilder';
 import ChatFeed from '@screens/Chats';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
@@ -30,11 +29,11 @@ import { Color } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
 import {
-  CalendarImg,
   MapBottomImg,
   HomeBottomImg,
   MessageImg,
   PlusBottom,
+  BracketBuilderIcon
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
@@ -192,12 +191,12 @@ const TabNavigator = () => {
         />
 
         <Tab.Screen
-          name={CALENDAR_FEED}
-          component={CalendarFeed}
+          name={BRACKET_BUILDER}
+          component={BracketBuilder}
           options={{
             tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (
-              <TabBarIcon focused={focused} TabIcon={CalendarImg} />
+              <TabBarIcon focused={focused} TabIcon={BracketBuilderIcon} />
             ),
             tabBarLabel: '',
           }}

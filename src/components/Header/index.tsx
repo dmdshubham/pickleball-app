@@ -14,7 +14,7 @@ import { styles } from './styles';
 import { Opacity } from '@constants/common';
 
 interface props {
-  title: string;
+  title?: string;
   rightText?: string;
   goBack: () => void;
   titleStyle?: TextStyle;
@@ -47,7 +47,7 @@ const Header = ({
       </TouchableOpacity>
       {isLeftImage ? <Image style={styles.leftImage} source={imgUri} /> : null}
       <Text
-        content={title}
+        content={title ?? ''}
         style={[globalStyles.header2, styles.flex1, titleStyle]}
       />
       <TouchableOpacity

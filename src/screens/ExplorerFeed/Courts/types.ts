@@ -1,7 +1,7 @@
 import { ReactNode } from "react";
 
 export interface CourtsProps {
-  searchText: string;
+  searchedLocation: CourtLocation;
 }
 
 export interface CourtAvailabilitiesProps {
@@ -37,6 +37,7 @@ export interface NetLinesProps {
 
 export interface CourtsInfoRouteParams  {
   courtId?: number;
+  isFavoriteCourt?:boolean;
 }
 
 export interface CourtLocation  {

@@ -320,7 +320,7 @@ export const SignUpModalList = [
   },
 ];
 
-export const ProfileImages = ['', '',''];
+export const ProfileImages = ['', '', ''];
 
 export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
@@ -437,6 +437,7 @@ export const InviteGroupList = [
 export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 
 export const GameInviteLink = 'pickleballgo://joingame/';
+export const GroupInviteLink = 'pickleballgo://joinGroup/';
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
@@ -735,26 +736,13 @@ export const ContactsData = [
   },
 ];
 
-export const contactsList = [
-  { id: '1', name: 'Everaldo Coelho', isFollowing: false },
-  { id: '2', name: 'Pat Gaughan', isFollowing: false },
-  { id: '3', name: 'Nick Nelson', isFollowing: false },
-  { id: '4', name: 'Artur Tkur', isFollowing: false },
-];
-
-export const suggestedContacts = [
-  { id: '1', name: 'Orlando Ralph', isFollowing: false },
-  { id: '2', name: 'Jason Santerre', isFollowing: false },
-  { id: '3', name: 'Pat Gaughan', isFollowing: false },
-];
-
 export const otherContacts = [
-  { id: '4', name: 'Dwaine Wright', image: 'url', isFollowing: true },
-  { id: '5', name: 'Karen Hudson', image: 'url', isFollowing: false },
-  { id: '6', name: 'Peter Smith', image: 'url', isFollowing: false },
-  { id: '7', name: 'Nancy Kaplan', image: 'url', isFollowing: false },
-  { id: '8', name: 'Iara Lima', image: 'url', isFollowing: false },
-  { id: '9', name: 'Aydin Tokur', image: 'url', isFollowing: false },
+  { uuid: '4', name: 'Dwaine Wright', image: 'url', isFollowing: true },
+  { uuid: '5', name: 'Karen Hudson', image: 'url', isFollowing: false },
+  { uuid: '6', name: 'Peter Smith', image: 'url', isFollowing: false },
+  { uuid: '7', name: 'Nancy Kaplan', image: 'url', isFollowing: false },
+  { uuid: '8', name: 'Iara Lima', image: 'url', isFollowing: false },
+  { uuid: '9', name: 'Aydin Tokur', image: 'url', isFollowing: false },
 ];
 
 export const ProfileActivityData = [
@@ -827,3 +815,17 @@ export const ReportUserReason = [
     label: Labels.contacts.otherReport,
   },
 ];
+
+export const defaultCountryObj = {
+  abbreviation: 'USA',
+  id: '231',
+  international_country_calling_code: '+1',
+  title: 'United States',
+  state_title: 'State',
+  zip_code_title: 'Zip',
+  system_text_number_id: '1',
+  abbreviation_2_digit: 'US',
+  display_order: '2',
+  is_enabled: true,
+  region_type: '',
+};

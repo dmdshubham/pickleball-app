@@ -1,11 +1,20 @@
-import React, { useState } from 'react';
-import { FavouriteUnselected, FavouriteSelected } from '@assets/images';
+import React, { useMemo, useState } from 'react';
+import {
+  FavouriteUnselected,
+  FavouriteSelected,
+  Location_marker,
+} from '@assets/images';
 import Card from '@components/Card';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, Dimension, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from '../../../screens/ProfileFavCourts/styles';
-import { isWithinOpenHours } from '@utils/commonUtils';
+import {
+  convertMeterToKM,
+  getConvertedDistance,
+  getCourtAvailabilityMessage,
+  isWithinOpenHours,
+} from '@utils/commonUtils';
 import { Court } from '../../../types/common';
 import { useTranslation } from 'react-i18next';
 import { COURT_INFO } from '@constants/screens';
@@ -56,7 +65,10 @@ const ListItem = ({
           )
         : handleToggleFavourite(item?.location_id);
     } else {
-      navigate(COURT_INFO, { courtId: item.location_id });
+      navigate(COURT_INFO, {
+        courtId: item.location_id,
+        isFavoriteCourt: checkIfFav(item),
+      });
       amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }
   };
@@ -65,55 +77,82 @@ const ListItem = ({
     selectedItem === item?.location_id ||
     favCourtIds?.includes(item?.location_id);
 
+  const courtAvailabilityMessage = useMemo(
+    () => item && getCourtAvailabilityMessage(item),
+    [item],
+  );
+
   return (
     <TouchableOpacity onPress={toggleSelectedItem}>
       <Card cardStyle={shouldApplyFavBorder ? styles.favItemBorder : null}>
-        <View style={styles.cardTextItem}>
-          <Text
-            content={item?.court_name}
-            color={Color.white}
-            fontSize={FontSizes.fontMedium5}
-            fontFamily={Fonts.workSansMedium}
-            style={styles.courtNameText}
-          />
-          {!isBorderSelection && (
-            <TouchableOpacity onPress={handlePress}>
-              {checkIfFav(item) ? (
-                <FavouriteSelected />
-              ) : (
-                <FavouriteUnselected />
-              )}
-            </TouchableOpacity>
-          )}
+        <View style={styles.cardContainer}>
+          <View style={styles.cardTextItem}>
+            <Text
+              content={item?.court_name}
+              color={Color.white}
+              fontSize={FontSizes.fontMedium5}
+              fontFamily={Fonts.workSansMedium}
+            />
+            {item?.distance_from_loc && (
+              <View style={styles.distanceContainer}>
+                <Location_marker
+                  color={Color.aquaMarine1}
+                  width={Dimension.xxSmall3}
+                  height={Dimension.xxSmall3}
+                />
+                <Text
+                  content={` ${getConvertedDistance(item.distance_from_loc)}`}
+                  color={Color.aquaMarine1}
+                  fontSize={FontSizes.fontSmall4}
+                  fontFamily={Fonts.sfProRegular}
+                />
+              </View>
+            )}
+
+            {item?.courts_availabilities?.length > 0 && (
+              <Text
+                content={`${courtAvailabilityMessage}`}
+                links={[
+                  {
+                    text: t('Labels.common.Open'),
+                    onPress: () => {},
+                    style: {
+                      color: courtAvailabilityMessage
+                        ? Color.arcticLime
+                        : Color.white,
+                    },
+                  },
+                ]}
+                color={Color.white}
+                fontSize={FontSizes.fontMedium3}
+                fontFamily={Fonts.workSansMedium}
+                style={styles.opensText}
+              />
+            )}
+
+            {item?.badges ? (
+              <View style={styles.badgeContainer}>
+                <Text
+                  content={item?.badges}
+                  color={Color.white}
+                  fontSize={FontSizes.fontSmall2}
+                  fontFamily={Fonts.sfProRegular}
+                />
+              </View>
+            ) : null}
+          </View>
+          <View style={styles.iconContainer}>
+            {!isBorderSelection && (
+              <TouchableOpacity onPress={handlePress}>
+                {checkIfFav(item) ? (
+                  <FavouriteSelected />
+                ) : (
+                  <FavouriteUnselected />
+                )}
+              </TouchableOpacity>
+            )}
+          </View>
         </View>
-        {item?.open_hours ? (
-          <Text
-            content={`${t('Labels.common.Opens')} ${item?.open_hours.monday}`}
-            links={[
-              {
-                text: t('Labels.common.Opens'),
-                onPress: () => {},
-                style: {
-                  color: isWithinOpenHours(item?.open_hours)
-                    ? Color.arcticLime
-                    : Color.white,
-                },
-              },
-            ]}
-            color={Color.white}
-            fontSize={FontSizes.fontMedium3}
-            fontFamily={Fonts.workSansMedium}
-            style={styles.opensText}
-          />
-        ) : null}
-        {item?.badges ? (
-          <Text
-            content={item?.badges}
-            color={Color.white}
-            fontSize={FontSizes.fontSmall2}
-            fontFamily={Fonts.sfProRegular}
-          />
-        ) : null}
       </Card>
     </TouchableOpacity>
   );

@@ -3,13 +3,14 @@ interface ItemProps {
 }
 export interface ListItemProps {
     item: ItemProps;
-    screen: string;
+    screen?: string;
     handleSelectCourt: (arg0: object) => void,
     selectedCourts: Array<string>,
 }
 export interface CourtListingProps {
     handleClose: () => void;
-    listData: Array<object>,
-    favcourts: Array<object>,
-    recentCourts:  Array<object>,
+    listData?: Array<object>,
+    favcourts?: Array<object>,
+    recentCourts?:  Array<object>,
+    onSaveCourts?: () => void;
 }

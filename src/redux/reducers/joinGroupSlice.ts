@@ -1,13 +1,20 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 import { joinGroupApi } from '@apis/Services/groupService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const joinGroup = createAsyncThunk(
   `${SliceNames.joinGroup}/joinGroup`,
-  async (joiningCode: string) => {
-    const response = await joinGroupApi(joiningCode);
-    return { response, joiningCode };
-  },
+  async (joiningCode: string, { rejectWithValue }) => {
+    try {
+      const response = await joinGroupApi(joiningCode);
+      return { response, joiningCode };
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.JOIN_GROUP_BY_CODE);
+      return rejectWithValue(error);
+    }
+  }
 );
 
 const joinGroupSlice = createSlice({

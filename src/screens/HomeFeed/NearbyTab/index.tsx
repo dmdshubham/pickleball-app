@@ -65,7 +65,10 @@ const NearbyTab = () => {
   }, [hasPermission]);
 
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView 
+      style={styles.container}
+      scrollEnabled={false}
+    >
       {loading ? (
         <ActivityIndicatorComponent visible={loading} />
       ) : (
@@ -77,9 +80,13 @@ const NearbyTab = () => {
                 title={t('Labels.homeFeed.Friends')}
                 subTitle={t('Labels.homeFeed.Playing')}
                 onPressHeader={() => {
-                  amplitudeTrackEvent(`${t('Labels.homeFeed.Friends')} ${t('Labels.homeFeed.Playing')} clicked`, userProps, {
-                    screenName: HOME_FEED
-                  });
+                  amplitudeTrackEvent(
+                    `${t('Labels.homeFeed.Friends')} ${t('Labels.homeFeed.Playing')} clicked`,
+                    userProps,
+                    {
+                      screenName: HOME_FEED,
+                    },
+                  );
                   setIsVisibleFriendsPlayingList(true);
                 }}
               />

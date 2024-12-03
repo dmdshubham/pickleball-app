@@ -44,6 +44,8 @@
   <array>
       <string>applinks:pickleball.go.link</string>
   </array>
+	<key>NSContactsUsageDescription</key>
+	<string>$(PRODUCT_NAME) need access to your contacts to help you find friends using the app.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

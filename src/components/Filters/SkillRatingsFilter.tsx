@@ -15,10 +15,13 @@ const SkillRatingsFilter = ({
   selectedSkillRating,
   SkillLevelRangeData,
   setRatingRangeData,
-  scrollEnabled = true
+  scrollEnabled = true,
+  resetRating,
 }: SkillRatingProps) => {
   const { t } = useTranslation();
-  const [showCustomInput, setShowCustomInput] = useState(false);
+  const [showCustomInput, setShowCustomInput] = useState(
+    resetRating ? resetRating : false,
+  );
   const [selectedSkillRange, setSelectedSkillRange] = useState<{
     min?: string;
     max?: string;
@@ -143,7 +146,7 @@ const SkillRatingsFilter = ({
       />
       {CustomLevelToggle()}
       <SkillRatingsList
-        isToggled={showCustomInput ? true : false}
+        isToggled={resetRating ? resetRating : showCustomInput ? true : false}
         selectedSkill={setSelectedSkillRange}
         style={ratingListStyle}
         SkillLevelRangeData={SkillLevelRangeData}

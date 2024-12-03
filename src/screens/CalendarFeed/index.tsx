@@ -1,7 +1,15 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, SafeAreaView, TouchableOpacity, FlatList } from 'react-native';
 import moment, { Moment } from 'moment';
-import { FontSizes, Color, Fonts, DateFormat, Opacity } from '@constants/common';
+import {
+  FontSizes,
+  Color,
+  Fonts,
+  DateFormat,
+  ButtonRole,
+  Percentages,
+  Dimension,
+} from '@constants/common';
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
 import {
@@ -9,6 +17,7 @@ import {
   getDaysInWeek,
   pushCalendarEventsToDates,
   formatDate,
+  rf,
 } from '@utils/commonUtils';
 import { styles } from './styles';
 import { CalendarViewTypeProps } from './types';
@@ -21,6 +30,9 @@ import {
 import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
 import { CalendarGameType } from '@enums/ENUM';
 import ActivityIndicator from '@components/ActivityIndicator';
+import { ArrowLeft, CalendarOutlineIcon } from '@assets/images';
+import { goBack } from '@utils/navUtils';
+import Button from '@components/Button';
 
 const CalendarFeed = () => {
   const { CalenderEventGameInfo, fetchCalendarMonthEvents, loading } =
@@ -32,6 +44,8 @@ const CalendarFeed = () => {
   const [calendarEventsInfo, setCalendarEventsInfo] = useState<
     CalendarDateEvents[]
   >([]);
+
+  const flatListRef = useRef<FlatList>(null);
 
   useEffect(() => {
     fetchCalendarMonthEvents(
@@ -103,16 +117,21 @@ const CalendarFeed = () => {
     const startOfWeek = moment(currentDate).startOf(CalendarGameType.WEEK);
     const endOfWeek = moment(currentDate).endOf(CalendarGameType.WEEK);
     if (startOfWeek.month() === endOfWeek.month()) {
-      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)}`;
+      return `${startOfWeek.format(DateFormat.MMM)} ${startOfWeek.format(DateFormat.DD)} - ${endOfWeek.format(DateFormat.DD)}`;
     } else {
-      return `${startOfWeek.format(DateFormat.MMM_D)} - ${endOfWeek.format(DateFormat.MMM_D)}`;
+      return `${startOfWeek.format(DateFormat.MMM)} ${startOfWeek.format(DateFormat.DD)} - ${endOfWeek.format(DateFormat.DD)}`;
     }
   };
 
-  const labelSwitchText =
+  const weekButtonRoleSwitch =
     viewType === CalendarGameType.WEEK
-      ? 'Labels.calendarFeed.ViewMonth'
-      : 'Labels.calendarFeed.ViewWeek';
+      ? ButtonRole.primarySelected
+      : ButtonRole.transparentContainerYellow;
+
+  const monthButtonRoleSwitch =
+    viewType === CalendarGameType.MONTH
+      ? ButtonRole.primarySelected
+      : ButtonRole.transparentContainerYellow;
 
   const calendarHeaderTitle =
     viewType === CalendarGameType.WEEK
@@ -128,6 +147,52 @@ const CalendarFeed = () => {
     arrayDateArrayType,
     calendarEventsInfo,
   );
+
+  const ITEM_HEIGHT = Dimension.medium4;
+
+  const scrollToCurrentDate = () => {
+    const today = new Date();
+    const currentMonth = today.getMonth();
+    const firstItemDate = new Date(updatedCalendarData[0]?.date);
+    const firstItemMonth = firstItemDate.getMonth();
+    if (currentMonth !== firstItemMonth && flatListRef.current) {
+      flatListRef.current.scrollToIndex({
+        index: 0,
+        animated: false,
+      });
+      return;
+    }
+    const index = updatedCalendarData.findIndex(item => {
+      const itemDate = new Date(item.date).toDateString();
+      return itemDate === today.toDateString();
+    });
+    if (index !== -1 && flatListRef.current) {
+      flatListRef.current.scrollToIndex({
+        index,
+        animated: false,
+      });
+    }
+  };
+
+  useEffect(() => {
+    scrollToCurrentDate();
+  }, [updatedCalendarData]);
+
+  const getItemLayout = (
+    _: ArrayLike<CalendarEventsItemProps>,
+    index: number,
+  ) => ({
+    length: ITEM_HEIGHT,
+    offset: ITEM_HEIGHT * index,
+    index,
+  });
+
+  const onScrollToIndexFailed = (error: { index: number }) => {
+    flatListRef.current?.scrollToOffset({
+      offset: error.index * ITEM_HEIGHT,
+      animated: true,
+    });
+  };
 
   const disablePrevious =
     viewType === CalendarGameType.WEEK
@@ -159,21 +224,38 @@ const CalendarFeed = () => {
     <SafeAreaView style={styles.safeAreaContainer}>
       <View style={styles.container}>
         <TextWrapper style={styles.header}>
-          <Text
-            color={Color.white}
-            fontSize={FontSizes.fontLarge6}
-            fontFamily={Fonts.workSansMedium}
-            content={'Labels.calendarFeed.Calendar'}
-          />
-          <TouchableOpacity activeOpacity={Opacity.opacity6} onPress={_handleViewType}>
+          <View style={styles.iconAndTextWrapper}>
+            <TouchableOpacity onPress={goBack} style={styles.backIcon}>
+              <ArrowLeft />
+            </TouchableOpacity>
             <Text
-              color={Color.arcticLime}
-              fontSize={FontSizes.fontMedium1}
+              color={Color.white}
+              fontSize={FontSizes.fontLarge6}
               fontFamily={Fonts.workSansMedium}
-              content={labelSwitchText}
+              content={'Labels.calendarFeed.Calendar'}
             />
-          </TouchableOpacity>
+          </View>
+          <CalendarOutlineIcon fillRule="evenodd" stroke={Color.arcticLime} />
         </TextWrapper>
+        <View style={styles.buttonRowWrapper}>
+          <Button
+            color={Color.white}
+            titleStyle={styles.buttonTitle}
+            width={Percentages.percent45}
+            fontSize={rf(FontSizes.fontSmall4)}
+            onPress={_handleViewType}
+            title="Buttons.WEEK"
+            role={weekButtonRoleSwitch}
+          />
+          <Button
+            color={Color.white}
+            width={Percentages.percent45}
+            onPress={_handleViewType}
+            title="Buttons.MONTH"
+            role={monthButtonRoleSwitch}
+            titleStyle={styles.buttonTitle}
+          />
+        </View>
         <View>
           <CalendarHeading
             monthAndWeekText={calendarHeaderTitle}
@@ -183,6 +265,7 @@ const CalendarFeed = () => {
             disabledNext={disabledNext}
           />
           <FlatList
+            ref={flatListRef}
             nestedScrollEnabled
             data={updatedCalendarData}
             keyExtractor={(_, index) => index.toString()}
@@ -190,6 +273,8 @@ const CalendarFeed = () => {
             ItemSeparatorComponent={itemSeparator}
             extraData={updatedCalendarData}
             contentContainerStyle={styles.dateListContainer}
+            getItemLayout={getItemLayout}
+            onScrollToIndexFailed={onScrollToIndexFailed}
           />
         </View>
       </View>

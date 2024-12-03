@@ -1,10 +1,10 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   TouchableOpacity,
   RefreshControl,
   ScrollView,
 } from 'react-native';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
@@ -46,8 +46,12 @@ import { useIsFocused } from '@react-navigation/native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { useLocation } from '@hooks/useLocation';
+import { getCourtAPI } from '@apis/Services/courtsApiService';
+import { SearchLocationFilter } from '@enums/ENUM';
+import { getGeocodeFromLatLng } from '@utils/commonUtils';
 
-const Courts = ({ searchText }: CourtsProps) => {
+const Courts = ({ searchedLocation }: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -58,10 +62,14 @@ const Courts = ({ searchText }: CourtsProps) => {
   const dispatch = useDispatch();
   const isGuestLogin = isGuestUser();
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
-  const { courtsData, loading } = useFetchCourts(MapRadius);
+  const [fetchData, setFetchData] = useState(false);
+  const { courtsData, loading } = useFetchCourts(
+    MapRadius
+  );
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
+  const { updateLocation } = useLocation();
   const favCourtIdsRef = useRef(favCourtIds);
   useFetchLocation({ setLocation });
   const { t } = useTranslation();
@@ -84,7 +92,7 @@ const Courts = ({ searchText }: CourtsProps) => {
   useEffect(() => {
     if (favCourtData?.data?.locations) {
       const locationIds = favCourtData.data.locations.map(
-        location => location?.location_id,
+        (location) => location?.location_id,
       );
       setFavCourtIds(locationIds);
     }
@@ -98,24 +106,36 @@ const Courts = ({ searchText }: CourtsProps) => {
   }, [courtsData, dispatch]);
 
   useEffect(() => {
-    const courtsFilteredData = courtsData.filter(court =>
-      court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
-    );
-    setFilteredData(courtsFilteredData);
-  }, [searchText, courtsData]);
+    const fetchLocationData = async () => {
+      if (searchedLocation) {
+        const addr = await getGeocodeFromLatLng(
+          searchedLocation?.latitude,
+          searchedLocation?.longitude,
+        );
+        const params = {
+          county: addr?.city,
+          lat: searchedLocation?.latitude,
+          long: searchedLocation?.longitude,
+          filter_by: SearchLocationFilter.CITY,
+        };
+        const data = await getCourtAPI(params);
+        setFilteredData(data);
+      }
+    };
+    fetchLocationData();
+  }, [searchedLocation]);
 
-  // Sync favCourtIdsRef.current with favCourtIds whenever changes
   useEffect(() => {
     favCourtIdsRef.current = favCourtIds;
   }, [favCourtIds]);
 
-  const handleToggleFavourite = id => {
+  const handleToggleFavourite = (id) => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      setFavCourtIds(prevFavCourtIds => {
+      setFavCourtIds((prevFavCourtIds) => {
         if (prevFavCourtIds.includes(id)) {
-          return prevFavCourtIds.filter(item => item !== id);
+          return prevFavCourtIds.filter((item) => item !== id);
         } else {
           return [...prevFavCourtIds, id];
         }
@@ -124,7 +144,7 @@ const Courts = ({ searchText }: CourtsProps) => {
   };
 
   const toggleView = useCallback(() => {
-    setIsListView(prevState => !prevState);
+    setIsListView((prevState) => !prevState);
   }, []);
 
   useEffect(() => {
@@ -165,7 +185,9 @@ const Courts = ({ searchText }: CourtsProps) => {
           {isListView ? (
             <View style={styles.hrFlex}>
               <Text
-                content={`${courtsData.length} ${t('Labels.exploreScreen.CourtsNearBy')}`}
+                content={`${filteredData?.length} ${t(
+                  'Labels.exploreScreen.CourtsNearBy',
+                )}`}
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontLarge2}
                 style={[globalStyles.header2, styles.flexGrow]}

@@ -1,6 +1,5 @@
 import { View, TouchableOpacity, FlatList } from 'react-native';
-import React, { useState } from 'react';
-import { Labels } from '../../constants/labels';
+import React, { useEffect, useState } from 'react';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../components/Text';
 import {
@@ -8,9 +7,9 @@ import {
   Fonts,
   Color,
   SkillLevelRange,
+  TimeInSeconds,
 } from '../../constants/common';
 import { styles } from './styles';
-
 import ModalView from '@components/ModalView';
 import { ItemProps, closeButtonProps } from './types';
 import { CloseYellow } from '@assets/images';
@@ -22,12 +21,27 @@ const Filters = ({
   handleClose,
   SkillLevelRangeData,
   setRatingRangeData,
+  isMultiSelection,
 }: closeButtonProps) => {
   const [skillRatingSelection, setSkillRatingSelection] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+  const [resetRating, setResetRating] = useState(undefined);
   const [data, setData] = useState(filterData);
 
+  const clearSelections = () => {
+    const clearedItems = data.map(group => ({
+      ...group,
+      content: group.content.map(item => ({ ...item, isSelected: false })),
+    }));
+    setData(clearedItems);
+    setResetRating(true);
+  };
+  useEffect(() => {
+    setTimeout(() => {
+      setResetRating(undefined);
+    }, TimeInSeconds.TIME_1000);
+  }, [resetRating]);
   const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (
     <View style={styles.sectionBlock}>
       <View style={styles.sectionBlockTitle}>
@@ -39,11 +53,16 @@ const Filters = ({
             <TouchableOpacity
               onPress={() => {
                 const newItems = [...data];
-                newItems[slugIndex].content.forEach((item, index) => {
-                  newItems[slugIndex].content[index].isSelected = false;
-                });
-                newItems[slugIndex].content[itemIndex].isSelected =
-                  !data[slugIndex].content[itemIndex].isSelected;
+                if (!isMultiSelection) {
+                  newItems[slugIndex].content.forEach((item, index) => {
+                    newItems[slugIndex].content[index].isSelected = false;
+                  });
+                  newItems[slugIndex].content[itemIndex].isSelected =
+                    !data[slugIndex].content[itemIndex].isSelected;
+                } else {
+                  newItems[slugIndex].content[itemIndex].isSelected =
+                    !newItems[slugIndex].content[itemIndex].isSelected;
+                }
                 setData(newItems);
               }}
               style={[
@@ -66,6 +85,7 @@ const Filters = ({
         <SkillRatingsFilter
           SkillLevelRangeData={SkillLevelRangeData}
           setRatingRangeData={setRatingRangeData}
+          resetRating={resetRating}
         />
       );
     } else {
@@ -80,7 +100,7 @@ const Filters = ({
   };
 
   return (
-    <ModalView>
+    <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
           <View style={styles.topHeadingView}>
@@ -91,7 +111,7 @@ const Filters = ({
                 fontSize={FontSizes.fontMedium5}
               />
               <View style={styles.clearFiltersWrapper}>
-                <TouchableOpacity onPress={() => {}}>
+                <TouchableOpacity onPress={() => clearSelections()}>
                   <Text
                     content={'Labels.exploreCourtScreen.ClearFilters'}
                     fontFamily={Fonts.sfProSemibold}
@@ -108,7 +128,9 @@ const Filters = ({
             </View>
           </View>
           <FlatList
-            style={styles.sectionBlockWrapper}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.paddingBottom50}
+            style={[styles.sectionBlockWrapper]}
             data={data}
             renderItem={renderFilterItem}
             keyExtractor={item => item.slug}

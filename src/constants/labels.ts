@@ -56,6 +56,7 @@ export const Buttons = {
   UNDO: 'Undo',
   ACCEPT: 'Accept',
   REJECT: 'Reject',
+  CLOSE: 'Close',
 };
 
 export const Placeholders = {
@@ -79,6 +80,7 @@ export const Placeholders = {
   ENTER_NEW_PASSWORD: 'Enter your new password',
   ENTER_NEW_EMAIL: 'Enter a new email',
   ENTER_UNIVERSITY_EMAIL: 'Enter university email',
+  PLACEHOLDER_ZERO_NUMBER: 0,
 };
 
 export const Labels = {
@@ -384,6 +386,7 @@ export const Labels = {
     All_Fav_Courts: 'All favourite courts',
     All_Available_Times: 'All my available times',
     pleaseSelect: 'Please select courts and availability.',
+    Loading_More: '"Loading more..."',
   },
   savedGames: {
     winnerNote: 'Congrats, you won your game!',
@@ -596,16 +599,20 @@ export const Labels = {
     harassment: 'Harassment or Bullying',
     spam: 'Spam or Fake Profile',
     otherReport: 'Other',
-    reportMainText:
-      'Help us keep our community safe and positive. Please select the reason for reporting this user:',
-    reportSemiText:
-      'Your report will be reviewed by our team. Thank you for helping us improve the PickleballGo experience.',
+    reportMainText: 'Please enter the reason for this report',
     reportHeaderText: 'Report this user',
     followers: 'Followers',
     matches: 'Matches',
     message: 'Message',
     activities: 'Activities',
     paddles: 'Paddles',
+    reason: 'Reason',
+    enterReason: 'enter a reason',
+    reportSubmitted: 'Report Submitted',
+    receivedReport:
+      'Your report has been received. Our team will review it and take appropriate action if necessary.',
+    emptyPaddlesText: 'No paddles are available at the moment.',
+    emptyActivityText: 'No activities are available at the moment.',
   },
 };
 
@@ -636,4 +643,5 @@ export const ActionBottons = {
   FIND_GAME: 'Find game',
   CREATE_GAROUP: 'Create group',
   CREATE_GAME: 'Create game',
+  EXPLORE_FREINDS: 'Explore Friends',
 };
