@@ -95,10 +95,6 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   }, [location]);
 
   useEffect(() => {
-    setNewSearchedLocation(selectedLocation);
-  }, [selectedLocation]);
-
-  useEffect(() => {
     if (!isGuestLogin) {
       getFavCourt();
     }
@@ -125,15 +121,15 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
 
   useEffect(() => {
     const fetchLocationData = async () => {
-      if (newSearchedLocation) {
+      if (searchedLocation) {
         const addr = await getGeocodeFromLatLng(
-          newSearchedLocation?.latitude,
-          newSearchedLocation?.longitude,
+          searchedLocation?.latitude,
+          searchedLocation?.longitude,
         );
         const params = {
           county: addr?.city,
-          lat: newSearchedLocation?.latitude,
-          long: newSearchedLocation?.longitude,
+          lat: searchedLocation?.latitude,
+          long: searchedLocation?.longitude,
           filter_by: SearchLocationFilter.CITY,
         };
         const data = await getCourtAPI(params);
@@ -141,7 +137,7 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
       }
     };
     fetchLocationData();
-  }, [newSearchedLocation]);
+  }, [searchedLocation]);
 
   useEffect(() => {
     favCourtIdsRef.current = favCourtIds;
