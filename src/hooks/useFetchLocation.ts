@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { getCurrentPosition } from '@utils/commonUtils';
 
-export const useFetchLocation = ({ setLocation }) => {
+export const useFetchLocation = ({ setLocation, isRefreshing }) => {
   useEffect(() => {
     const fetchLocation = async () => {
       try {
@@ -12,5 +12,5 @@ export const useFetchLocation = ({ setLocation }) => {
       }
     };
     fetchLocation();
-  }, []);
+  }, [isRefreshing]);
 };
