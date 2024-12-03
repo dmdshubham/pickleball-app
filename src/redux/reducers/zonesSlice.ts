@@ -41,7 +41,7 @@ const zonesSlice = createSlice({
       })
       .addCase(getZones.fulfilled, (state, action) => {
         state.loading = false;
-        state.zonesData = action?.payload;
+        state.zonesData = action?.payload?.zones ?? [];
       })
       .addCase(getZones.rejected, (state, action) => {
         state.loading = false;

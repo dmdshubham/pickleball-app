@@ -57,6 +57,7 @@ export const Buttons = {
   ACCEPT: 'Accept',
   REJECT: 'Reject',
   CLOSE: 'Close',
+  SendMessage: 'Send Message',
 };
 
 export const Placeholders = {
@@ -318,6 +319,7 @@ export const Labels = {
     Playing: 'playing',
     PlayingPickleball: 'playing pickleball',
     newsError: 'Invalid Url',
+    Advertise: 'Advertise',
   },
   availability: {
     Availability_Header: 'When do you play?',

@@ -16,9 +16,10 @@ export const homeFeedDealsApi = async () => {
   } catch (errror) {}
 };
 
-export const getAdvertiseApi = async () => {
+export const getAdvertiseApi = async (zoneId: number) => {
   try {
-    const response = await getData(API_ENDPOINTS.GET_ADVERTISE);
+    const url = API_ENDPOINTS.GET_ADVERTISE + zoneId
+    const response = await getData(url);
     return response;
   } catch (errror) {}
 };

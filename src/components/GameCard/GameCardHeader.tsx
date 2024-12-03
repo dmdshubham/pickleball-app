@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import {
   SinglesBat,
@@ -7,6 +7,7 @@ import {
   PracticeNet,
   DrillsIcon,
   DefaultUserImg,
+  CrossIcon,
 } from '@assets/images';
 import {
   Alignment,
@@ -22,6 +23,7 @@ import Text from '@components/Text';
 import { GameCardProps } from './types';
 import { getGameBgColor } from '@utils/commonUtils';
 import { Labels } from '@constants/labels';
+import { goBack } from '@utils/navUtils';
 
 const GameCardHeader = ({
   item,
@@ -112,6 +114,11 @@ const GameCardHeader = ({
       </View>
       {!isGameInfoHeader && (
         <View style={styles.singlesBatImg}>{getGameIcon(item.type)}</View>
+      )}
+      {isGameInfoHeader && (
+        <TouchableOpacity style={styles.crossContainer} onPress={goBack}>
+          <CrossIcon color={getGameTitleColor(item.type)} />
+        </TouchableOpacity>
       )}
     </View>
   );

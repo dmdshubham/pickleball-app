@@ -24,8 +24,8 @@ import { PlusBlack } from '@assets/images';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
-import { goBack, popToTop, push } from '@utils/navUtils';
-import { DummyUserImage, GameMemberList } from '../../data/DummyDataList';
+import { goBack, navigate, popToTop, push } from '@utils/navUtils';
+import { DummyChannelId, DummyUserImage, GameMemberList } from '../../data/DummyDataList';
 import * as screens from '../../constants/screens';
 import Settings from '@assets/images/settings';
 import GamePermissionPopup from './GamePermissionPopup';
@@ -51,7 +51,7 @@ const GameInfo = ({ route }) => {
   const [canInviteOther, setCanInviteOther] = useState(false);
   const [canMsgToAdmin, setCanMsgToAdmin] = useState(false);
   const isGuestLogin = isGuestUser();
-  const { gameDetails, gameId } = route?.params;
+  const { gameDetails, gameId, isGameRequest = false } = route?.params;
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
 
   const [showSignupModal, setShowSignupModal] = useState(false);
@@ -173,7 +173,7 @@ const GameInfo = ({ route }) => {
 
   const getButtonTitle = () => {
     if (isUserOrganiser()) {
-      return Buttons.HOME; // TODO: Flow need to be confirm.
+      return Buttons.SendMessage;
     } else if (isJoined) {
       return Buttons.INVITE_FRIENDS;
     } else {
@@ -181,9 +181,16 @@ const GameInfo = ({ route }) => {
     }
   };
 
+  const sendMessageToGameGroup = () => {
+    navigate(screens.GROUP_CHANNEL, {
+      // channelUrl: item?.channel_url,
+      channelUrl: DummyChannelId,
+    })
+  }
+
   const onButtonPress = () => {
     if (isUserOrganiser()) {
-      resetToHome();
+      sendMessageToGameGroup()
     } else if (isJoined) {
       inviteFriends();
     } else {
@@ -204,6 +211,47 @@ const GameInfo = ({ route }) => {
   const _handleInviteBackPress = () => {
     setCurrentStep(Steps.Step1);
   };
+
+  const deleteGameRequest = () => {};
+  const confirmGameRequest = () => {};
+
+  const viewJoinGameBtn = () => (
+    <View style={styles.buttonContainer}>
+      <Button
+        width={Percentages.percent45}
+        title={'Buttons.BACK'}
+        role={ButtonRole.transparentContainerYellow}
+        color={Color.white}
+        onPress={onBackPress}
+      />
+      <Button
+        width={Percentages.percent45}
+        color={Color.chineseBlack}
+        title={getButtonTitle()}
+        role={ButtonRole.primary}
+        onPress={onButtonPress}
+      />
+    </View>
+  );
+
+  const deleteConfirmGameRqstBtn = () => (
+    <View style={styles.buttonContainer}>
+      <Button
+        width={Percentages.percent45}
+        title={Buttons.REJECT}
+        role={ButtonRole.transparentContainerYellow}
+        color={Color.white}
+        onPress={deleteGameRequest}
+      />
+      <Button
+        width={Percentages.percent45}
+        color={Color.chineseBlack}
+        title={Buttons.ACCEPT}
+        role={ButtonRole.primary}
+        onPress={confirmGameRequest}
+      />
+    </View>
+  );
 
   const gameInfoUI = () => {
     return (
@@ -261,22 +309,7 @@ const GameInfo = ({ route }) => {
             <View style={styles.bottonView} />
           </ScrollView>
         </View>
-        <View style={styles.buttonContainer}>
-          <Button
-            width={Percentages.percent45}
-            title={'Buttons.BACK'}
-            role={ButtonRole.transparentContainerYellow}
-            color={Color.white}
-            onPress={onBackPress}
-          />
-          <Button
-            width={Percentages.percent45}
-            color={Color.chineseBlack}
-            title={getButtonTitle()}
-            role={ButtonRole.primary}
-            onPress={onButtonPress}
-          />
-        </View>
+        {isGameRequest ? deleteConfirmGameRqstBtn() : viewJoinGameBtn()}
         {showGamePermissions && (
           <GamePermissionPopup
             canInviteOther={canInviteOther}

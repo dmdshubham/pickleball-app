@@ -10,7 +10,6 @@ import { FavouriteUnselected } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
-import { Buttons } from '@constants/labels';
 import { useRoute } from '@react-navigation/native';
 import { goBack } from '@utils/navUtils';
 import { openMap } from '@utils/commonUtils';
@@ -18,6 +17,7 @@ import { pluralizeCourt } from '../utils';
 import { CourtFeatures } from '@enums/ENUM';
 import { useDispatch, useSelector } from 'react-redux';
 import { resetCourtImageData } from '@redux/reducers/courtImageSlice';
+import { ResizeMode } from '@constants/common';
 
 interface AmenitiesListProps {
   icon: ReactNode;
@@ -38,7 +38,7 @@ const ViewCourt = () => {
           <Image
             source={{ uri: item?.icon_url }}
             style={styles.iconImage}
-            resizeMode="contain"
+            resizeMode={ResizeMode.contain}
           />
         ) : null}
       </View>

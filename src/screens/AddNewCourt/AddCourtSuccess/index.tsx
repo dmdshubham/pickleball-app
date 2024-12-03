@@ -2,12 +2,11 @@ import { View, Image, ImageBackground, FlatList } from 'react-native';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
-import { Buttons } from '@constants/labels';
 import { ReactNode, useEffect, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import { VIEW_COURT } from '@constants/screens';
 import { useRoute } from '@react-navigation/native';
-import { Color } from '@constants/common';
+import { Color, ResizeMode } from '@constants/common';
 import { getLocationByID } from '@apis/Services/courtsApiService';
 import { goBack, navigate } from '@utils/navUtils';
 import { pluralizeCourt } from '../utils';
@@ -41,7 +40,7 @@ const AddCourtSuccess = () => {
           <Image
             source={{ uri: item.icon_url }}
             style={styles.iconImage}
-            resizeMode="contain"
+            resizeMode={ResizeMode.contain}
           />
         ) : null}
       </View>

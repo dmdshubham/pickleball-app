@@ -31,7 +31,7 @@ import { RootState } from '@redux/store';
 
 const SetStatus = () => {
   const [tabName, setTab] = useState('');
-  const { getAdd, advertiseData } = useGetAdvertise();
+  const { getAd, advertiseData } = useGetAdvertise();
   const adData = advertiseData?.placements?.placement_1;
   const { updateStatus, getStatus, loading } = useUserStatus();
   const [selectedCourts, setSelectedCourts] = useState([]);
@@ -126,7 +126,7 @@ const SetStatus = () => {
   };
 
   useEffect(() => {
-    getAdd();
+    getAd();
   }, []);
 
   const handleCourtSelection = courts => {

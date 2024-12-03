@@ -7,6 +7,7 @@ import {
   FlexDirection,
   Alignment,
   windowWidth,
+  Height,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -22,6 +23,9 @@ export const styles = StyleSheet.create({
     width: windowWidth * 0.3,
     borderTopLeftRadius: BorderRadius.small4,
     borderBottomLeftRadius: BorderRadius.small4,
+  },
+  tournamentLogo: {
+    height: Height.height120,
   },
   listTextView: {
     backgroundColor: Color.greyDark,
