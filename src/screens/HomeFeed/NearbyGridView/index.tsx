@@ -23,6 +23,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { HOME_FEED } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
+import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 
 const NearbyGridView = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -41,6 +42,7 @@ const NearbyGridView = () => {
   const handleCloseTournaments = () => setIsVisibleTournamentsNear(false);
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
+  const { friendsLookingToPlayData } = useFriendsPlay();
 
   const getTournamentIcon = () => (
     <View style={styles.tourImgView}>
@@ -50,6 +52,8 @@ const NearbyGridView = () => {
       </View>
     </View>
   );
+
+  console.log(">>>friendsLookingToPlayData",friendsLookingToPlayData)
 
   const onFriendsPlayingClick = () => {
     isGuestLogin ? setShowGuestModal(true) : setIsVisibleFriendsPopup(true);
@@ -88,7 +92,7 @@ const NearbyGridView = () => {
       </View>
       <View style={styles.squareOuterView}>
         <NearByGridComponent
-          count={isGuestLogin ? '0' : '3'}  // TODO - will remove guest user check from here, after API integration
+          count={friendsLookingToPlayData?.total_count ?? 0}  // TODO - will remove guest user check from here, after API integration
           title={'Labels.homeFeed.Friends_looking'}
           icon={<Friends_looking />}
           onGridPress={() => {

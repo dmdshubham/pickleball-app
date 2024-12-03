@@ -8,9 +8,11 @@ import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import RenderFriendsPlayList from './RenderFriendsPlayList';
 import { FirendsWantToPlayList } from '@screens/ExplorerFeed/FriendsFeed/filterFriendsData';
 import { useTranslation } from 'react-i18next';
+import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 
 const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
   const { t } = useTranslation();
+  const { friendsLookingToPlayData } = useFriendsPlay();
   return (
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
