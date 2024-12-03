@@ -1,11 +1,6 @@
 import { View, RefreshControl, ScrollView, Animated } from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import {
-  Color,
-  MapRadius,
-  Spacing,
-  Steps,
-} from '../../constants/common';
+import { Color, MapRadius, Spacing, Steps } from '../../constants/common';
 import { styles } from './styles';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useDispatch, useSelector } from 'react-redux';
@@ -114,14 +109,13 @@ const ProfileFavCourts = ({ route }) => {
   const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;
 
   const handleToggleFavourite = id => {
-      setFavCourtIds(prevFavCourtIds => {
-        if (prevFavCourtIds.includes(id)) {
-          return prevFavCourtIds.filter(item => item !== id);
-        } else {
-          return [...prevFavCourtIds, id];
-        }
-      });
-    
+    setFavCourtIds(prevFavCourtIds => {
+      if (prevFavCourtIds.includes(id)) {
+        return prevFavCourtIds.filter(item => item !== id);
+      } else {
+        return [...prevFavCourtIds, id];
+      }
+    });
   };
 
   const addCourtPress = () => {
@@ -199,11 +193,9 @@ const ProfileFavCourts = ({ route }) => {
                 </ScrollView>
               )}
             </View>
-            <ToggleButton
-              isListView={isListView}
-              toggleView={toggleView}
-              bottomPosition={Spacing.large2}
-            />
+            {filteredData.length > 0 ? (
+              <ToggleButton isListView={isListView} toggleView={toggleView} />
+            ) : null}
             <View style={styles.footerContainer}>
               <OnboardingFooter
                 onBackPress={() => {
