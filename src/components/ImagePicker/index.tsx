@@ -18,6 +18,11 @@ const HeightWidth = {
   profilePic: 216,
 };
 
+const courtImage = {
+  courtImageWidth: 300,
+  courtImageHeight: 200,
+};
+
 const ImagePickerModal = ({
   modalVisible,
   handleClose,
@@ -39,10 +44,16 @@ const ImagePickerModal = ({
   };
   const handleOpenCamera = () => {
     ImagePicker.openCamera({
-      width: HeightWidth.profilePic,
-      height: HeightWidth.profilePic,
+      width:
+        type === ADD_NEW_COURT
+          ? courtImage.courtImageWidth
+          : HeightWidth.profilePic,
+      height:
+        type === ADD_NEW_COURT
+          ? courtImage.courtImageHeight
+          : HeightWidth.profilePic,
       cropping: true,
-      cropperCircleOverlay: true,
+      cropperCircleOverlay: type === ADD_NEW_COURT ? false : true,
     }).then(image => {
       setImagePath(image);
     });
@@ -50,10 +61,16 @@ const ImagePickerModal = ({
 
   const handleOpenGallery = () => {
     ImagePicker.openPicker({
-      width: HeightWidth.profilePic,
-      height: HeightWidth.profilePic,
+      width:
+        type === ADD_NEW_COURT
+          ? courtImage.courtImageWidth
+          : HeightWidth.profilePic,
+      height:
+        type === ADD_NEW_COURT
+          ? courtImage.courtImageHeight
+          : HeightWidth.profilePic,
       cropping: true,
-      cropperCircleOverlay: true,
+      cropperCircleOverlay: type === ADD_NEW_COURT ? false : true,
     }).then(image => {
       setImagePath(image);
     });
