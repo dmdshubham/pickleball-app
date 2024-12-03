@@ -1,28 +1,35 @@
 import { useState, useEffect } from 'react';
-import { getData } from '@apis/Config/commonRequests';
 import { useLocation } from '../../hooks/useLocation';
 import { Court } from '../../types/common';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
+import { SearchLocationFilter } from '@enums/ENUM';
 
-export const useFetchCourts = (radius: number) => {
+export const useFetchCourts = (radius: number, latitude?: number, longitude?: number) => {
   const [courtsData, setCourtsData] = useState<Court[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const { lat, long, county } = useLocation();
+  const { lat: currentLat, long: currentLong, city } = useLocation();
 
   useEffect(() => {
     const fetchCourts = async () => {
-      if (lat && long && county) {
+      const latToUse = latitude || currentLat;
+      const longToUse = longitude || currentLong;
+
+      if (latToUse && longToUse && city) {
         setLoading(true);
         try {
-          const params = {county,lat,long,filter_by:'city',radius:radius};
+          const params = {
+            county: city,
+            lat: latToUse,
+            long: longToUse,
+            filter_by: SearchLocationFilter.CITY,
+            radius:radius
+          };
           const courtsdata = await getCourtAPI(params);
           setCourtsData(courtsdata);
-          setLoading(false);
         } catch (err) {
           setError(err);
-          setLoading(false);
         } finally {
           setLoading(false);
         }
@@ -30,7 +37,7 @@ export const useFetchCourts = (radius: number) => {
     };
 
     fetchCourts();
-  }, [lat, long, radius, county]);
+  }, [latitude, longitude, radius, currentLat, currentLong, city]);
 
   return {
     courtsData,

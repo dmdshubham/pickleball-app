@@ -1,29 +1,24 @@
 import React from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, Image } from 'react-native';
 import Text from '@components/Text';
 import { styles } from './styles';
-import { Labels } from '@constants/labels';
 import { ContactCardProps } from './types';
 import { useTranslation } from 'react-i18next';
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 
 const ContactCard = ({ item, onFollow }: ContactCardProps) => {
   const { t } = useTranslation();
-  const getInitials = (fullName: string) => {
-    const names = fullName.split(' ');
-    if (names.length >= 2) {
-      return `${names[0][0]}${names[names.length - 1][0]}`.toUpperCase();
-    }
-    return names[0][0].toUpperCase();
-  };
 
   return (
     <View style={styles.cardContainer}>
-      <View style={styles.initialsCircle}>
-        <Text
-          content={getInitials(item?.first_name + ' ' + item?.last_name)}
-          style={styles.initialsText}
-        />
-      </View>
+      <Image
+        source={
+          item?.profile_image
+            ? { uri: item?.profile_image }
+            : CHAT_USER_DEFAULT_PIC
+        }
+        style={styles.initialsCircle}
+      />
       <Text
         content={item?.first_name + ' ' + item?.last_name}
         style={styles.nameText}

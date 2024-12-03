@@ -29,7 +29,7 @@ const FindContacts = ({}) => {
   }, []);
 
   useEffect(() => {
-    if (contacts.length > 0) {
+    if (contacts?.length > 0) {
       updateContactDetails();
     }
   }, [contacts]);
