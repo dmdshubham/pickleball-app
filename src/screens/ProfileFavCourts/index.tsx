@@ -1,73 +1,104 @@
-import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { View, Animated } from 'react-native';
-import { useDispatch } from 'react-redux';
-import ToggleButton from '@components/Button/ToggleButton';
-import { Steps } from '@constants/common';
-import OnboardingFooter from '@components/Footer/Onboarding';
-import AnimatedView from './AnimatedView';
-import CustomMap from '@components/CustomMap';
-import NoCourtData from './NoCourtData';
-import ProgressView from '@components/ProgressView';
-import CourtsList from '../../components/CourtsList';
+import { View, RefreshControl, ScrollView, Animated } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Color, MapRadius, Spacing, Steps } from '../../constants/common';
 import { styles } from './styles';
-import { useNavigation } from '@react-navigation/native';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useDispatch, useSelector } from 'react-redux';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import CourtsList from '@components/CourtsList';
+import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
+import ToggleButton from '@components/Button/ToggleButton';
+import CustomMap from '@components/CustomMap';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
+import { setCourts } from '@redux/reducers/courtsSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { isGuestUser } from '@utils/authRoles';
+import { goBack, navigate, replace } from '@utils/navUtils';
 import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
-  APP,
   PROFILE_AVAILABILITY,
   PROFILE_FAV_COURTS,
-  PROFILE_SET_LOCATION,
 } from '@constants/screens';
-import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
-import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
-import { useSetCourtData } from './hooks/useSetCourtdata';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { useFetchLocation } from '@hooks/useFetchLocation';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { RootState } from '@redux/store';
+import { useIsFocused } from '@react-navigation/native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { navigate } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import ProgressView from '@components/ProgressView';
+import AnimatedView from './AnimatedView';
+import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
+import OnboardingFooter from '@components/Footer/Onboarding';
 
 const ProfileFavCourts = ({ route }) => {
   const { radius, courts } = route.params;
-  const {
-    favCourtData,
-    loading,
-    toggleFavourite,
-    getFavCourtLocationData,
-    getFavCourt,
-  } = useFavCourtLocation();
+
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [searchText, setSearchText] = useState('');
 
   const [favCourtIds, setFavCourtIds] = useState([]);
-  const dispatch = useDispatch();
-  const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
-  const navigation = useNavigation();
+  const dispatch = useDispatch();
+  const isGuestLogin = isGuestUser();
+  const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
+  const { courtsData, loading } = useFetchCourts(radius);
+  const { userData } = useSelector(
+    (state: RootState) => state.reducer?.getUserDetails,
+  );
+  const favCourtIdsRef = useRef(favCourtIds);
+  useFetchLocation({ setLocation });
+  const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
 
   useEffect(() => {
     getFavCourt();
   }, []);
 
-  useSetCourtData({ setFilteredData, setFavCourtIds, courts, favCourtData });
-
-  useFetchLocation({ setLocation });
-
   const handleNavigation = () => {
-    toggleFavourite(favCourtIds);
-    navigation.navigate(PROFILE_AVAILABILITY);
+    navigate(PROFILE_AVAILABILITY);
     amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
       screenName: PROFILE_FAV_COURTS,
     });
   };
 
+  useEffect(() => {
+    if (favCourtData?.data?.locations) {
+      const locationIds = favCourtData.data.locations.map(
+        location => location?.location_id,
+      );
+      setFavCourtIds(locationIds);
+    }
+  }, [favCourtData]);
+
+  useEffect(() => {
+    if (courtsData && courtsData.length > 0) {
+      setFilteredData(courtsData);
+      dispatch(setCourts(courtsData));
+    }
+  }, [courtsData, dispatch]);
+
+  useEffect(() => {
+    favCourtIdsRef.current = favCourtIds;
+  }, [favCourtIds]);
+
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
   }, []);
+
+  useEffect(() => {
+    if (isFocused === false) {
+      !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
+    }
+  }, [isFocused]);
+
+  const onRefresh = async () => {
+    setIsRefreshing(true);
+    await getFavCourt();
+    setIsRefreshing(false);
+  };
 
   const handleSearch = useHandleSearchCourt({
     courts,
@@ -77,18 +108,16 @@ const ProfileFavCourts = ({ route }) => {
 
   const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;
 
-  const handleToggleFavourite = (id: string) => {
-    if (favCourtIds?.length) {
-      // TODO : Fixed crash for now, but need to restore favCourtIds on goBack.
-      if (favCourtIds.includes(id)) {
-        setFavCourtIds(favCourtIds.filter(item => item !== id));
+  const handleToggleFavourite = id => {
+    setFavCourtIds(prevFavCourtIds => {
+      if (prevFavCourtIds.includes(id)) {
+        return prevFavCourtIds.filter(item => item !== id);
       } else {
-        setFavCourtIds([...favCourtIds, id]);
+        return [...prevFavCourtIds, id];
       }
-    } else {
-      setFavCourtIds([id]);
-    }
+    });
   };
+
   const addCourtPress = () => {
     navigate(APP, {
       screen: ADD_COURT_NAVIGATOR,
@@ -100,55 +129,86 @@ const ProfileFavCourts = ({ route }) => {
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
-        <View style={styles.topViewContainer}>
-          <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
-        </View>
-        <AnimatedView
-          scrollY={scrollY}
-          searchText={searchText}
-          handleSearch={handleSearch}
-        />
-
-        <ActivityIndicatorComponent visible={loading} />
-        <View style={styles.flatListContainer}>
-          {isListView ? (
-            <View style={styles.viewPadding}>
-              {filteredData.length === 0 && (
-                <NoCourtData addCourtPress={addCourtPress} />
+        {loading ? (
+          <ActivityIndicatorComponent visible={loading} />
+        ) : (
+          <>
+            <View style={styles.topViewContainer}>
+              <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
+            </View>
+            <AnimatedView
+              scrollY={scrollY}
+              searchText={searchText}
+              handleSearch={handleSearch}
+            />
+            <View style={styles.subContainer}>
+              {!loading && filteredData.length === 0 ? (
+                <ScrollView>
+                  {isListView ? (
+                    <View style={styles.noCourtsView}>
+                      <NoCourtData addCourtPress={addCourtPress} />
+                    </View>
+                  ) : (
+                    <View style={styles.mapView}>
+                      <CustomMap
+                        location={location}
+                        radius={MapRadius}
+                        courts={filteredData}
+                        showBottomSheet={true}
+                        favCourtIds={favCourtIds}
+                      />
+                    </View>
+                  )}
+                </ScrollView>
+              ) : (
+                <ScrollView
+                  refreshControl={
+                    <RefreshControl
+                      refreshing={isRefreshing}
+                      onRefresh={onRefresh}
+                      tintColor={Color.white}
+                      colors={[Color.white]}
+                    />
+                  }>
+                  {isListView ? (
+                    <View style={styles.listView}>
+                      <CourtsList
+                        filteredData={filteredData}
+                        handleToggleFavourite={handleToggleFavourite}
+                        favCourtIds={favCourtIds}
+                        onPressCall={true}
+                      />
+                    </View>
+                  ) : (
+                    <View style={styles.mapView}>
+                      <CustomMap
+                        location={location}
+                        radius={MapRadius}
+                        courts={filteredData}
+                        showBottomSheet={true}
+                        favCourtIds={favCourtIds}
+                      />
+                    </View>
+                  )}
+                </ScrollView>
               )}
-              <CourtsList
-                filteredData={filteredData}
-                handleToggleFavourite={handleToggleFavourite}
-                favCourtIds={favCourtIds}
-                scrollEnabled
+            </View>
+            {filteredData.length > 0 ? (
+              <ToggleButton isListView={isListView} toggleView={toggleView} />
+            ) : null}
+            <View style={styles.footerContainer}>
+              <OnboardingFooter
+                onBackPress={() => {
+                  goBack();
+                  amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
+                    screenName: PROFILE_FAV_COURTS,
+                  });
+                }}
+                onNextPress={handleNavigation}
               />
             </View>
-          ) : (
-            <View style={styles.mapStyles}>
-              <CustomMap
-                location={location}
-                radius={radius}
-                courts={courts}
-                showBottomSheet={true}
-                favCourtIds={favCourtIds}
-              />
-            </View>
-          )}
-        </View>
-        {filteredData.length > 0 ? (
-          <ToggleButton isListView={isListView} toggleView={toggleView} />
-        ) : null}
-        <View style={styles.footerContainer}>
-          <OnboardingFooter
-            onBackPress={() => {
-              navigation.goBack();
-              amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
-                screenName: PROFILE_FAV_COURTS,
-              });
-            }}
-            onNextPress={handleNavigation}
-          />
-        </View>
+          </>
+        )}
       </View>
     </CommonSafeAreaView>
   );

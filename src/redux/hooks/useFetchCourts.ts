@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { getData } from '@apis/Config/commonRequests';
 import { useLocation } from '../../hooks/useLocation';
 import { Court } from '../../types/common';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
@@ -25,6 +24,7 @@ export const useFetchCourts = (radius: number, latitude?: number, longitude?: nu
             lat: latToUse,
             long: longToUse,
             filter_by: SearchLocationFilter.CITY,
+            radius:radius
           };
           const courtsdata = await getCourtAPI(params);
           setCourtsData(courtsdata);

@@ -72,10 +72,9 @@ const ListItem = ({
       amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }
   };
-
+  
   const shouldApplyFavBorder =
-    selectedItem === item?.location_id ||
-    favCourtIds?.includes(item?.location_id);
+    selectedItem === item.location_id || checkIfFav(item); 
 
   const courtAvailabilityMessage = useMemo(
     () => item && getCourtAvailabilityMessage(item),
