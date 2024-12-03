@@ -186,7 +186,7 @@ const UserProfile = ({}) => {
         rightElement={
           !checkIsLoginUser(userId) ? (
             <Settings
-              color={Color.white}
+              color={Color.arcticLime}
               width={IconSize.large3}
               height={IconSize.large3}
             />
