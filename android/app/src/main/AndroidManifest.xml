@@ -55,6 +55,13 @@ xmlns:tools="http://schemas.android.com/tools">
          <category android:name="android.intent.category.DEFAULT"/>
          <category android:name="android.intent.category.BROWSABLE"/>
        </intent-filter>
+        <intent-filter android:autoVerify="true">
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" android:host="pickleball.go.link" />
+            <data android:scheme="pickleballgo" />
+        </intent-filter>
       </activity>
       <meta-data
         android:name="com.google.android.maps.v2.API_KEY"
