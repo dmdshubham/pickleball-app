@@ -5,7 +5,13 @@ import Text from '../Text';
 import Button from '../Button';
 import { CrossIcon, Camera, Upload } from '../../assets/images';
 import globalStyles from '../../styles/globalStyles';
-import { ButtonRole, Color, Percentages } from '../../constants/common';
+import {
+  ButtonRole,
+  Color,
+  Height,
+  Percentages,
+  Spacing,
+} from '../../constants/common';
 import { Buttons, Labels } from '../../constants/labels';
 import TextWrapper from '../TextWrapper';
 import { styles } from './styles';
@@ -15,7 +21,12 @@ import { ADD_NEW_COURT } from '@constants/screens';
 import { useSelector } from 'react-redux';
 
 const HeightWidth = {
-  profilePic: 216,
+  profilePic: Spacing.spacing216,
+};
+
+const courtImage = {
+  courtImageWidth: Height.height300,
+  courtImageHeight: Height.height200,
 };
 
 const ImagePickerModal = ({
@@ -39,10 +50,16 @@ const ImagePickerModal = ({
   };
   const handleOpenCamera = () => {
     ImagePicker.openCamera({
-      width: HeightWidth.profilePic,
-      height: HeightWidth.profilePic,
+      width:
+        type === ADD_NEW_COURT
+          ? courtImage.courtImageWidth
+          : HeightWidth.profilePic,
+      height:
+        type === ADD_NEW_COURT
+          ? courtImage.courtImageHeight
+          : HeightWidth.profilePic,
       cropping: true,
-      cropperCircleOverlay: true,
+      cropperCircleOverlay: type === ADD_NEW_COURT ? false : true,
     }).then(image => {
       setImagePath(image);
     });
@@ -50,10 +67,16 @@ const ImagePickerModal = ({
 
   const handleOpenGallery = () => {
     ImagePicker.openPicker({
-      width: HeightWidth.profilePic,
-      height: HeightWidth.profilePic,
+      width:
+        type === ADD_NEW_COURT
+          ? courtImage.courtImageWidth
+          : HeightWidth.profilePic,
+      height:
+        type === ADD_NEW_COURT
+          ? courtImage.courtImageHeight
+          : HeightWidth.profilePic,
       cropping: true,
-      cropperCircleOverlay: true,
+      cropperCircleOverlay: type === ADD_NEW_COURT ? false : true,
     }).then(image => {
       setImagePath(image);
     });
