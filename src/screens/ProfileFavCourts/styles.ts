@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     paddingTop: Spacing.large3
   },
   flexGrow: {
-    flexGrow: 1,
+    flexGrow: Dimension.xxxxSmall2,
   },
   hrFlex: {
     flexDirection: FlexDirection.row,

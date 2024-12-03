@@ -35,7 +35,6 @@ import ProgressView from '@components/ProgressView';
 import AnimatedView from './AnimatedView';
 import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import SignUpModal from '@components/SignUpModal';
 
 const ProfileFavCourts = ({ route }) => {
   const { radius, courts } = route.params;
