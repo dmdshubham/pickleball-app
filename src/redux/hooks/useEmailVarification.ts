@@ -42,7 +42,7 @@ export const useEmailVarification = () => {
   
       for (const param of params) {
         const [key, value] = param.split('=');
-        if (key === 'token') {
+        if (key === 'secret') {
           return value;
         }
       }
