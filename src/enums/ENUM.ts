@@ -158,7 +158,7 @@ export enum KeyboardType {
   DECIMAL_PAD = 'decimal-pad',
 }
 export enum NativeEventKeyType {
-  BACKLSPACE = 'Backspace',
+  BACKSPACE = 'Backspace',
 }
 
 export enum TimerValue {

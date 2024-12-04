@@ -43,7 +43,7 @@ const EnterCode = ({
     index: number,
   ) => {
     if (
-      event.nativeEvent.key === NativeEventKeyType.BACKLSPACE &&
+      event.nativeEvent.key === NativeEventKeyType.BACKSPACE &&
       index > Length.length0 &&
       !otp[index]
     ) {
