@@ -31,7 +31,9 @@ export const getUserDetailsAPI = async () => {
   return response;
 };
 
-export const updateUserDetailsAPI = async (params: UpdateUserDetailsApiPropType) => {
+export const updateUserDetailsAPI = async (
+  params: UpdateUserDetailsApiPropType,
+) => {
   const response = await patchData(API_ENDPOINTS.USERS, params);
   return response;
 };
@@ -60,7 +62,7 @@ export const deleteAccountAPI = async () => {
 
 export const countryCodeList = async () => {
   const response = await getData(API_ENDPOINTS.COUNTRY_CODES, {
-    'PB-API-TOKEN' : PBGO_TOKEN_VALUE
+    'PB-API-TOKEN': PBGO_TOKEN_VALUE,
   });
   return response;
 };

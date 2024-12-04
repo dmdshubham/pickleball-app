@@ -552,7 +552,9 @@
     "VALID_STUDENT_EMAIL": "Por favor, insira um e-mail de estudante válido",
     "PASSWORD_NOT_MATCH": "A nova senha e a senha de confirmação não coincidem",
     "VALID_PASSWORD": "Sua senha deve ter pelo menos 8 caracteres",
-    "EMPTY_PHONE_NUMBER": "Por favor, insira o número de telefone"
+    "EMPTY_PHONE_NUMBER": "Por favor, insira o número de telefone",
+    "VALID_FIRST_NAME": "O nome deve ter mais de 2 caracteres e não deve conter números",
+    "VALID_LAST_NAME": "O sobrenome deve ter mais de 2 caracteres e não deve conter números"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Enviar mensagem",

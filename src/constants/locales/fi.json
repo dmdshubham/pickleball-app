@@ -551,7 +551,9 @@
     "VALID_STUDENT_EMAIL": "Ole hyvä ja syötä voimassa oleva opiskelijasähköpostiosoite",
     "PASSWORD_NOT_MATCH": "Uusi salasana ja vahvistussalasana eivät täsmää",
     "VALID_PASSWORD": "Salasanasi on oltava vähintään 8 merkkiä pitkä",
-    "EMPTY_PHONE_NUMBER": "Anna puhelinnumero"
+    "EMPTY_PHONE_NUMBER": "Anna puhelinnumero",
+    "VALID_FIRST_NAME": "Nimen on oltava yli 2 merkkiä pitkä, eikä se saa sisältää numeroita",
+    "VALID_LAST_NAME": "Sukunimen on oltava yli 2 merkkiä pitkä, eikä se saa sisältää numeroita"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Lähetä viesti",

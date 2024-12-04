@@ -552,7 +552,9 @@
     "VALID_STUDENT_EMAIL": "有効な学生メールアドレスを入力してください",
     "PASSWORD_NOT_MATCH": "新しいパスワードと確認用パスワードが一致しません",
     "VALID_PASSWORD": "パスワードは8文字以上である必要があります",
-    "EMPTY_PHONE_NUMBER": "電話番号を入力してください"
+    "EMPTY_PHONE_NUMBER": "電話番号を入力してください",
+    "VALID_FIRST_NAME": "名前は2文字以上で、数字を含めてはいけません",
+    "VALID_LAST_NAME": "姓は2文字以上で、数字を含めてはいけません"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "メッセージを送信",
