@@ -53,8 +53,6 @@ const NearbyGridView = () => {
     </View>
   );
 
-  console.log(">>>friendsLookingToPlayData",friendsLookingToPlayData)
-
   const onFriendsPlayingClick = () => {
     isGuestLogin ? setShowGuestModal(true) : setIsVisibleFriendsPopup(true);
   };

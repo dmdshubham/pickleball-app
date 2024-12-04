@@ -27,9 +27,9 @@ const RenderFriendsPlayList = ({
               }}
               style={styles.image}
             />
-            <View style={styles.ratingContainer}>
+            {/* <View style={styles.ratingContainer}> // Commenting ratings as per discussion with Jwala. 
               <Text content={item.rating} style={styles.ratingText} />
-            </View>
+            </View> */}
           </View>
           <Text
             content={`${item?.name} ${t('Labels.exploreScreen.WantsToPlay')} ${item?.gameType}`}
