@@ -4,10 +4,8 @@ import { styles } from './styles';
 import { FontSizes, Fonts } from '@constants/common';
 import Text from '@components/Text';
 
-const NewsTextView = ({item}) => {
-  return (
+const NewsTextView = ({ item }) => (
     <View style={styles.container}>
-      
       <View style={styles.textView}>
         <Text
           content={item.title}
@@ -16,15 +14,15 @@ const NewsTextView = ({item}) => {
         />
       </View>
       <View style={styles.descriptionView}>
-      <Text
-          content={item.title}
+        <Text
+          content={item.heading}
           fontFamily={Fonts.workSansRegular}
           fontSize={FontSizes.fontMedium5}
           numberOfLines={2}
         />
-         <Text
-          content={item.title}
-          fontFamily={Fonts.workSansRegular}
+        <Text
+          content={item.Description}
+          fontFamily={Fonts.sfProRegular}
           fontSize={FontSizes.fontSmall2}
           style={styles.description}
           numberOfLines={2}
@@ -32,5 +30,4 @@ const NewsTextView = ({item}) => {
       </View>
     </View>
   );
-};
 export default NewsTextView;
