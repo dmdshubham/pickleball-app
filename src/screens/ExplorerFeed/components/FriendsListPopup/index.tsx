@@ -31,12 +31,10 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
   };
 
   const getFriendsProfileImages = () => {
-    console.log(">>friendsLookingToPlayData",friendsLookingToPlayData.data)
     let prifilePics = []
     if(friendsLookingToPlayData?.data?.length){
       prifilePics = friendsLookingToPlayData?.data.map(friendsGameObj => friendsGameObj.friends[0].profile_image)
     }
-    console.log(">>>prifilePics",prifilePics)
     return prifilePics
   }
   return (
