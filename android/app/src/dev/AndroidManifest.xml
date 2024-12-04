@@ -39,11 +39,12 @@
             <category android:name="android.intent.category.BROWSABLE" />
         </intent-filter>
         <intent-filter android:autoVerify="true">
-           <data android:scheme="pickleballgo" android:host="emailverification" />
-           <action android:name="android.intent.action.VIEW"/>
-         <category android:name="android.intent.category.DEFAULT"/>
-         <category android:name="android.intent.category.BROWSABLE"/>
-       </intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" android:host="pickleball.go.link" />
+            <data android:scheme="pickleballgo" />
+        </intent-filter>
       </activity>
     </application>
 </manifest>
