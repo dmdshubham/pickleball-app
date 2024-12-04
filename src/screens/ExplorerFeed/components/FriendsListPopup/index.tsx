@@ -6,13 +6,29 @@ import { FriendsListPopupProps } from './types';
 import { ProfileImages } from '../../../../data/DummyDataList';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import RenderFriendsPlayList from './RenderFriendsPlayList';
-import { FirendsWantToPlayList } from '@screens/ExplorerFeed/FriendsFeed/filterFriendsData';
 import { useTranslation } from 'react-i18next';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
+import { changeApiFriendsGameObj } from '../../../../models/friendsGameModel';
+import { navigate } from '@utils/navUtils';
+import { GAME_INFO, GROUP_CHANNEL } from '@constants/screens';
+import { changeApiGameObj } from '../../../../models/gameModel';
 
 const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
   const { t } = useTranslation();
   const { friendsLookingToPlayData } = useFriendsPlay();
+  const openGameInfo = item => {
+    handleClose();
+    navigate(GAME_INFO, {
+      gameDetails: changeApiGameObj(item.game),
+      isGameRequest: false,
+    });
+  };
+  const openGameChat = item => {
+    handleClose();
+    navigate(GROUP_CHANNEL, {
+      channelUrl: item?.game?.channel_url,
+    });
+  };
   return (
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
@@ -26,8 +42,14 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
           />
           <FlatList
             style={globalStyles.marginTop16}
-            data={FirendsWantToPlayList}
-            renderItem={({ item }) => <RenderFriendsPlayList item={item} />}
+            data={friendsLookingToPlayData.data ?? []}
+            renderItem={({ item }) => (
+              <RenderFriendsPlayList
+                item={changeApiFriendsGameObj(item)}
+                openGameInfo={() => openGameInfo(item)}
+                openGameChat={() => openGameChat(item)}
+              />
+            )}
             keyExtractor={({ index }) => index + ''}
           />
         </View>

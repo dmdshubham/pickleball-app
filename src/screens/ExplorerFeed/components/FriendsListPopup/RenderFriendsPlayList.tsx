@@ -1,24 +1,29 @@
 import Text from '@components/Text';
-import { Image, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { DummyUserImage } from '../../../../data/DummyDataList';
 import Card from '@components/Card';
 import { Pink_heart } from '@assets/images';
 import SendButton from '@assets/images/sendButton';
 import globalStyles from '@styles/globalStyles';
 import { Color } from '@constants/common';
 import { useTranslation } from 'react-i18next';
+import { RenderFriendsPlayListProps } from './types';
 
-const RenderFriendsPlayList = ({ item }) => {
+const RenderFriendsPlayList = ({
+  item,
+  openGameInfo,
+  openGameChat,
+}: RenderFriendsPlayListProps) => {
   const { t } = useTranslation();
+
   return (
-    <View style={styles.mainView}>
+    <TouchableOpacity onPress={openGameInfo} style={styles.mainView}>
       <Card>
         <View style={styles.cardContainer}>
           <View style={styles.circle}>
             <Image
               source={{
-                uri: DummyUserImage,
+                uri: item.profile_image,
               }}
               style={styles.image}
             />
@@ -51,10 +56,12 @@ const RenderFriendsPlayList = ({ item }) => {
               style={[styles.textStyle, globalStyles.secondaryText]}
             />
           </View>
-          <SendButton />
+          <TouchableOpacity onPress={openGameChat}>
+            <SendButton />
+          </TouchableOpacity>
         </View>
       </Card>
-    </View>
+    </TouchableOpacity>
   );
 };
 
