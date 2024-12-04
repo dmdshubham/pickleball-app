@@ -28,6 +28,7 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import MapView from 'react-native-maps';
 import globalStyles from '@styles/globalStyles';
+import { AppDispatch } from '@redux/store';
 interface LocationTypeProps {
   latitude: number;
   longitude: number;
@@ -40,7 +41,7 @@ const ProfileSetLocation = () => {
   const [location, setLocation] = useState<LocationTypeProps>();
   const mapRef = useRef<MapView>(null);
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
 
@@ -82,12 +83,21 @@ const ProfileSetLocation = () => {
     latitudeDelta: LocationDeltas.MAX_LATITUDE_DELTA,
     longitudeDelta: LocationDeltas.MAX_LONGITUDE_DELTA,
   };
+  const _handleNextPress = () => {
+    navigate(PROFILE_FAV_COURTS, {
+      radius: sliderValue,
+      courts: courtsData,
+    });
+    amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
+      screenName: PROFILE_SET_LOCATION,
+    });
+  };
 
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
         <View style={styles.topViewContainer}>
-          <ProgressView step={Steps.Step6} totalSteps={Steps.Step8} />
+          <ProgressView step={Steps.Step5} totalSteps={Steps.Step7} />
           <StepHeader heading={'Labels.onboarding.Step_Six_Heading'} />
         </View>
         <View style={globalStyles.flex1}>
@@ -143,15 +153,7 @@ const ProfileSetLocation = () => {
                 screenName: PROFILE_SET_LOCATION,
               });
             }}
-            onNextPress={() => {
-              navigate(PROFILE_FAV_COURTS, {
-                radius: sliderValue,
-                courts: courtsData,
-              });
-              amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
-                screenName: PROFILE_SET_LOCATION,
-              });
-            }}
+            onNextPress={_handleNextPress}
           />
         </View>
       </View>

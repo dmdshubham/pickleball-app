@@ -2,12 +2,13 @@ import { useDispatch, useSelector } from 'react-redux';
 import { gameInfo, resetGameInfoData } from '@redux/reducers/gameInfoSlice';
 import { GameInfoEndpointParams } from '@apis/Types';
 import { useEffect } from 'react';
+import { AppDispatch, RootState } from '@redux/store';
 
 export const useGameInfo = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   const { loading, error, gameInfoData } = useSelector(
-    state => state.reducer.gameInfoSlice,
+    (state:RootState) => state.reducer.gameInfoSlice,
   );
 
   useEffect(() => {

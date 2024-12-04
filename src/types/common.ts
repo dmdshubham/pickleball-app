@@ -241,7 +241,7 @@ export interface CountryCodeListProps {
 export interface CountryCodePickerProps {
   isVisible: boolean;
   onDismiss?: ModalProps['onDismiss'];
-  onRequestClose?: ModalProps['onRequestClose'];
+  onRequestClose?: () => void;
   selectedCountryCode: (val: CountryCodeListProps) => void;
   countryData: CountryCodeListProps[];
 }

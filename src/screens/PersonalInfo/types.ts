@@ -43,14 +43,14 @@ export interface UpdateDetailProps {
   setDate: (date: string | number) => void;
   setMonth: (date: string | number) => void;
   setYear: (date: string | number) => void;
-  userData: UserDateProps;
+  userData: UserDataProps
   setIsChecked: (val: boolean) => void;
   setGender?: (val: string) => void;
   setAboutYourSelf?: (val: string) => void;
   setProfilePic?:(val: string) => void
 }
 
-export interface UserDateProps {
+export interface UserDataProps {
   first_name: string;
   last_name: string;
   dob: string;
@@ -90,11 +90,11 @@ export interface ConfirmOtpParamsTypes {
 }
 
 export interface UpdateUserDetailsApiPropType {
-  first_name: string;
-  last_name: string;
-  dob: string;
-  profile_step: number;
-  display_age_consent: boolean;
-  gender: string;
-  bio:string
+  first_name?: string;
+  last_name?: string;
+  dob?: string;
+  profile_step?: number;
+  display_age_consent?: boolean;
+  gender?: string;
+  bio?:string
 }

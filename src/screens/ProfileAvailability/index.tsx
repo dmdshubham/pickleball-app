@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
-import { Steps } from '@constants/common';
+import { ButtonRole, Steps } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 // TODO: time being disabling, if required in future will enable
 // import Text from '@components/Text';
@@ -24,15 +24,21 @@ import OnboardingFooter from '../../components/Footer/Onboarding';
 import { Labels } from '../../constants/labels';
 import { Days } from '../../data/days';
 import TimeZoneList from '../../data/timezoneList.json';
-import { styles } from './styles'
+import { styles } from './styles';
 import { goBack, navigate } from '@utils/navUtils';
-import {useTranslation} from 'react-i18next'
+import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { updateUserDetail } from '@screens/PersonalInfo/reducers/updateUserDetailsSlice';
+import { Status } from '@enums/ENUM';
 
 const ProfileAvailability = ({
   fromAddAvailability,
   handleClose,
   route,
 }: AvailabilityProps) => {
+  const dispatch = useDispatch<AppDispatch>();
+
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
   const [days, setDays] = useState(Days);
@@ -40,7 +46,8 @@ const ProfileAvailability = ({
   const { deleteAvailability, deleteData } = useDeleteAvailableTime();
   const { availableData, getData, loading } = useGetAvailableTime();
   const userProps = useUserTrackingProps();
-  const {t} = useTranslation()
+  const { t } = useTranslation();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const timeZoneList = TimeZoneList;
   useEffect(() => {
@@ -146,9 +153,35 @@ const ProfileAvailability = ({
     deleteAvailability(params);
   };
 
+  const isNextDisabled = fromAddAvailability
+    ? false
+    : availableData?.length === 0
+      ? true
+      : false;
+
+  const nextButtonRole = fromAddAvailability
+    ? ButtonRole.primary
+    : availableData?.length > 0
+      ? ButtonRole.primary
+      : ButtonRole.default;
+
+  const _handleNextPress = () => {
+    setIsLoading(true);
+    const params = {
+      profile_step: Steps.Step7,
+    };
+    dispatch(updateUserDetail(params))
+      .then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          navigate(FINAL_SUCCESS);
+        }
+      })
+      .finally(() => setIsLoading(false));
+  };
+
   return (
     <CommonSafeAreaView>
-      {loading && (
+      {(loading || isLoading) && (
         <ActivityIndicatorComponent
           withModal={false}
           visible={loading}
@@ -157,7 +190,7 @@ const ProfileAvailability = ({
       )}
       <View style={styles.container}>
         {!fromAddAvailability ? (
-          <ProgressView step={Steps.Step8} totalSteps={Steps.Step8} />
+          <ProgressView step={Steps.Step7} totalSteps={Steps.Step7} />
         ) : null}
         <ScrollView
           showsVerticalScrollIndicator={false}
@@ -201,16 +234,22 @@ const ProfileAvailability = ({
         <View style={[globalStyles.footer, styles.footerBg]}>
           {route?.params?.fromMyAccount ? null : (
             <OnboardingFooter
+              isNextDisable={isNextDisabled}
+              role={nextButtonRole}
               onBackPress={() => {
                 fromAddAvailability ? handleClose && handleClose() : goBack();
               }}
               onNextPress={() => {
-                amplitudeTrackEvent(amplitudeEvents.PROFILE_AVAILIBILITY, userProps, {
-                  screenName: PROFILE_AVAILABILITY,
-                });
+                amplitudeTrackEvent(
+                  amplitudeEvents.PROFILE_AVAILIBILITY,
+                  userProps,
+                  {
+                    screenName: PROFILE_AVAILABILITY,
+                  },
+                );
                 fromAddAvailability
                   ? handleClose && handleClose()
-                  : navigate(FINAL_SUCCESS);
+                  : _handleNextPress();
               }}
               backTitle={
                 fromAddAvailability ? 'Buttons.CANCEL' : 'Buttons.BACK'
