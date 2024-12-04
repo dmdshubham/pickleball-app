@@ -99,7 +99,7 @@ const EnterCode = ({
       <View style={styles.enterCodeContainer}>
         <View style={styles.topContainer}>
           <View style={styles.otpContainer}>
-            {otp.map((digit, index) => (
+            {otp?.map((digit, index) => (
               <TextInput
                 key={index}
                 ref={ref => (inputRefs.current[index] = ref)}
