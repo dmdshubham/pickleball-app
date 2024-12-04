@@ -7,9 +7,6 @@
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:pickleballgo.app.link</string>
-		<string>applinks:pickleballgo-alternate.app.link</string>
-		<string>auv0c.test-app.link</string>
-		<string>auv0c-alternate.test-app.link</string>
 		<string>applinks:*pickleball.go.link</string>
 		<string>applinks:pickleball.go.link</string>
 	</array>
