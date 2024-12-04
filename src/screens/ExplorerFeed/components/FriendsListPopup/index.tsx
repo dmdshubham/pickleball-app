@@ -29,12 +29,22 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
       channelUrl: item?.game?.channel_url,
     });
   };
+
+  const getFriendsProfileImages = () => {
+    console.log(">>friendsLookingToPlayData",friendsLookingToPlayData.data)
+    let prifilePics = []
+    if(friendsLookingToPlayData?.data?.length){
+      prifilePics = friendsLookingToPlayData?.data.map(friendsGameObj => friendsGameObj.friends[0].profile_image)
+    }
+    console.log(">>>prifilePics",prifilePics)
+    return prifilePics
+  }
   return (
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
         <View style={globalStyles.modalView}>
           <ProfileCircleHeader
-            ProfileImages={ProfileImages}
+            ProfileImages={getFriendsProfileImages()}
             title={t('Labels.exploreScreen.friends')}
             subTitle={t('Labels.exploreScreen.WantToPlay')}
             isPopupHeader={true}

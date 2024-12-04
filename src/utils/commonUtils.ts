@@ -250,11 +250,13 @@ export const formatDate = (
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
   if (assetId) {
+    if (assetId.includes('https://')) { // Full Image URL
+      return assetId;
+    }
     if (assetId.includes('/')) {
       const imageId = assetId.split('/').pop();
       return Config.ASSET_BASE_URL + '/' + (imageId ?? '');
     }
-
     return Config.ASSET_BASE_URL + '/' + assetId;
   }
   return DummyUserImage;
@@ -400,7 +402,7 @@ export const isValidUrl = (url: string) => {
 
 // Add decimal to number, fixed 1 digit after decimal
 export const insertDecimal = (num: number) => {
-  if(num) return num?.toFixed(1);
+  if (num) return num?.toFixed(1);
   return '0.0';
 };
 
