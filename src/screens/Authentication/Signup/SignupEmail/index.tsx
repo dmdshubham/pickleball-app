@@ -13,6 +13,7 @@ import { useNavigation } from '@react-navigation/native';
 import { ButtonRole } from '../../../../constants/common';
 import {
   isEmailValid,
+  isStringOnly,
   openPickleballWebsite,
 } from '../../../../utils/authUtils';
 import { StackNavigationProp } from '@react-navigation/stack';
@@ -50,8 +51,12 @@ const SignupEmail = () => {
   const doSignup = async () => {
     if (nameVal === '') {
       setNameError('InputFieldError.EMPTY_NAME');
+    } else if (nameVal.length < 3 || !isStringOnly(nameVal)) {
+      setNameError('InputFieldError.VALID_FIRST_NAME');
     } else if (surNameVal === '') {
       setSurNameError('InputFieldError.EMPTY_SURNAME');
+    } else if (surNameVal.length < 3 || !isStringOnly(surNameVal)) {
+      setSurNameError('InputFieldError.VALID_LAST_NAME');
     } else if (emailVal == '') {
       setEmailError('InputFieldError.EMPTY_EMAIL');
     } else if (!isEmailValid(emailVal)) {
@@ -59,7 +64,7 @@ const SignupEmail = () => {
     } else {
       emailLookUp(emailVal);
       amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {
-        screenName: SIGNUP_EMAIL
+        screenName: SIGNUP_EMAIL,
       });
     }
   };
@@ -67,7 +72,7 @@ const SignupEmail = () => {
   const openPickleball = () => {
     openPickleballWebsite();
     amplitudeTrackEvent(amplitudeEvents.PICKLEBALL_URL_CLICK, userProps, {
-      screenName: SIGNUP_EMAIL
+      screenName: SIGNUP_EMAIL,
     });
   };
 

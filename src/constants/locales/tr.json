@@ -552,7 +552,9 @@
     "VALID_STUDENT_EMAIL": "Lütfen geçerli bir öğrenci e-postası girin",
     "PASSWORD_NOT_MATCH": "Yeni şifre ve onay şifresi eşleşmiyor",
     "VALID_PASSWORD": "Şifreniz en az 8 karakter olmalıdır",
-    "EMPTY_PHONE_NUMBER": "Lütfen telefon numarasını girin"
+    "EMPTY_PHONE_NUMBER": "Lütfen telefon numarasını girin",
+    "VALID_FIRST_NAME": "Ad 2 karakterden uzun olmalı ve herhangi bir sayı içermemelidir",
+    "VALID_LAST_NAME": "Soyad 2 karakterden uzun olmalı ve herhangi bir sayı içermemelidir"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Mesajı Gönder",

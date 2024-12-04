@@ -553,7 +553,9 @@
     "VALID_STUDENT_EMAIL": "Prašome įvesti galiojantį studento el. paštą",
     "PASSWORD_NOT_MATCH": "Naujas slaptažodis ir slaptažodžio patvirtinimas nesutampa",
     "VALID_PASSWORD": "Jūsų slaptažodis turi būti bent 8 simbolių ilgio",
-    "EMPTY_PHONE_NUMBER": "Įveskite telefono numerį"
+    "EMPTY_PHONE_NUMBER": "Įveskite telefono numerį",
+    "VALID_FIRST_NAME": "Vardas turi būti ilgesnis nei 2 simboliai ir negali turėti skaičių",
+    "VALID_LAST_NAME": "Pavardė turi būti ilgesnė nei 2 simboliai ir negali turėti skaičių"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Siųsti žinutę",

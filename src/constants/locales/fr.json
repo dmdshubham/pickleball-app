@@ -553,7 +553,9 @@
     "VALID_STUDENT_EMAIL": "Veuillez entrer un e-mail étudiant valide",
     "PASSWORD_NOT_MATCH": "Le nouveau mot de passe et le mot de passe de confirmation ne correspondent pas",
     "VALID_PASSWORD": "Votre mot de passe doit comporter au moins 8 caractères",
-    "EMPTY_PHONE_NUMBER": "Veuillez entrer un numéro de téléphone"
+    "EMPTY_PHONE_NUMBER": "Veuillez entrer un numéro de téléphone",
+    "VALID_FIRST_NAME": "Le prénom doit contenir plus de 2 caractères et ne doit pas contenir de chiffres",
+    "VALID_LAST_NAME": "Le nom de famille doit contenir plus de 2 caractères et ne doit pas contenir de chiffres"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Envoyer le message",

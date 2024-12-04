@@ -553,7 +553,9 @@
     "VALID_STUDENT_EMAIL": "Prosím, zadejte platný studentský e-mail",
     "PASSWORD_NOT_MATCH": "Nové heslo a heslo pro potvrzení se neshodují",
     "VALID_PASSWORD": "Vaše heslo musí mít alespoň 8 znaků",
-    "EMPTY_PHONE_NUMBER": "Zadejte prosím telefonní číslo"
+    "EMPTY_PHONE_NUMBER": "Zadejte prosím telefonní číslo",
+    "VALID_FIRST_NAME": "Jméno musí mít více než 2 znaky a nesmí obsahovat čísla",
+    "VALID_LAST_NAME": "Příjmení musí mít více než 2 znaky a nesmí obsahovat čísla"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Odeslat zprávu",

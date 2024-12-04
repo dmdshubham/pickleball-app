@@ -9,14 +9,14 @@ type UserRole =
 
 export const getUserRole = (role: string): UserRole => {
   switch (role) {
-  case AuthRoles.GUEST_USER:
-    return AuthRoles.GUEST_USER;
-  case AuthRoles.LOGGEDIN_USER:
-    return AuthRoles.LOGGEDIN_USER;
-  case AuthRoles.UNAUTH_USER:
-    return AuthRoles.UNAUTH_USER;
-  default:
-    return null;
+    case AuthRoles.GUEST_USER:
+      return AuthRoles.GUEST_USER;
+    case AuthRoles.LOGGEDIN_USER:
+      return AuthRoles.LOGGEDIN_USER;
+    case AuthRoles.UNAUTH_USER:
+      return AuthRoles.UNAUTH_USER;
+    default:
+      return null;
   }
 };
 
@@ -29,9 +29,8 @@ export const useUserRole = () => {
 export const isGuestUser = () => {
   const state = useSelector((state: RootState) => state);
   const { role } = state.reducer.authRoles;
-  if(role === AuthRoles.GUEST_USER || role === AuthRoles.UNAUTH_USER){
-    return true
+  if (role === AuthRoles.GUEST_USER || role === AuthRoles.UNAUTH_USER) {
+    return true;
   }
-  return false
-}
-
+  return false;
+};

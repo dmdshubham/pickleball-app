@@ -13,6 +13,7 @@ import { clearUserState } from '@screens/PersonalInfo/reducers/getUserDetailsSli
 import { persistor } from '@redux/store';
 import { resetGameInfoData } from '@redux/reducers/getGameInfoSlice';
 import { clearfavCourtState } from '@redux/reducers/getFavCourtLocationSlice';
+import { resetState } from '@redux/reducers/emailVerificationSlice';
 
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
 const dispatch = useDispatch();
@@ -70,6 +71,7 @@ export function logoutUser() {
   dispatch(unAuthUser());
   dispatch(removeAuthData());
   dispatch(clearUserState());
+  dispatch(resetState());
   dispatch(resetGameInfoData());
   dispatch(clearfavCourtState());
   persistor.purge();
