@@ -552,7 +552,9 @@
     "VALID_STUDENT_EMAIL": "Indtast venligst en gyldig studenter-e-mail",
     "PASSWORD_NOT_MATCH": "Den nye adgangskode og bekræftelsesadgangskoden stemmer ikke overens",
     "VALID_PASSWORD": "Din adgangskode skal være mindst 8 tegn lang",
-    "EMPTY_PHONE_NUMBER": "Indtast venligst telefonnummer"
+    "EMPTY_PHONE_NUMBER": "Indtast venligst telefonnummer",
+    "VALID_FIRST_NAME": "Navnet skal være længere end 2 tegn og må ikke indeholde tal",
+    "VALID_LAST_NAME": "Efternavnet skal være længere end 2 tegn og må ikke indeholde tal"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Send besked",
