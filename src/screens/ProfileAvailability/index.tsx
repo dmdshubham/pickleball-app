@@ -27,17 +27,12 @@ import TimeZoneList from '../../data/timezoneList.json';
 import { styles } from './styles';
 import { goBack, navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@redux/store';
-import { updateUserDetail } from '@screens/PersonalInfo/reducers/updateUserDetailsSlice';
-import { Status } from '@enums/ENUM';
 
 const ProfileAvailability = ({
   fromAddAvailability,
   handleClose,
   route,
 }: AvailabilityProps) => {
-  const dispatch = useDispatch<AppDispatch>();
 
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
@@ -47,7 +42,6 @@ const ProfileAvailability = ({
   const { availableData, getData, loading } = useGetAvailableTime();
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
-  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   const timeZoneList = TimeZoneList;
   useEffect(() => {
@@ -158,7 +152,7 @@ const ProfileAvailability = ({
     : availableData?.length === 0
       ? true
       : false;
-
+      
   const nextButtonRole = fromAddAvailability
     ? ButtonRole.primary
     : availableData?.length > 0
@@ -166,22 +160,12 @@ const ProfileAvailability = ({
       : ButtonRole.default;
 
   const _handleNextPress = () => {
-    setIsLoading(true);
-    const params = {
-      profile_step: Steps.Step7,
-    };
-    dispatch(updateUserDetail(params))
-      .then(response => {
-        if (response?.meta?.requestStatus === Status.FULLFILLED) {
-          navigate(FINAL_SUCCESS);
-        }
-      })
-      .finally(() => setIsLoading(false));
+    navigate(FINAL_SUCCESS);
   };
 
   return (
     <CommonSafeAreaView>
-      {(loading || isLoading) && (
+      {loading && (
         <ActivityIndicatorComponent
           withModal={false}
           visible={loading}

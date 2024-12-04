@@ -8,15 +8,22 @@ import { useEffect } from 'react';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { Steps } from '@constants/common';
 import { AppDispatch, RootState } from '@redux/store';
+import { Status } from '@enums/ENUM';
 
 export const useSaveAvailableTime = () => {
   const dispatch = useDispatch<AppDispatch>();
   const { updateUserDetailAPI } = useUpdateUserDetails();
   const { loading, error, data } = useSelector(
-    (state:RootState) => state.reducer.saveAvailableTime,
+    (state: RootState) => state.reducer.saveAvailableTime,
   );
   const saveAvailability = (params: SaveAvailabilityProps) => {
-    dispatch(saveAvailableTime(params));
+    dispatch(saveAvailableTime(params)).then(response => {
+      if (response?.meta?.requestStatus === Status.FULLFILLED) {
+        updateUserDetailAPI({
+          profile_step: Steps.Step7,
+        });
+      }
+    });
   };
 
   useEffect(() => {
