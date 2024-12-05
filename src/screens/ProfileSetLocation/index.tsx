@@ -104,7 +104,7 @@ const ProfileSetLocation = () => {
           <StepHeader heading={'Labels.onboarding.Step_Six_Heading'} />
         </View>
         <View style={globalStyles.flex1}>
-          {false ? (
+          {location ? (
             <CustomMap
               mapRef={mapRef}
               location={location}
