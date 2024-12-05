@@ -499,6 +499,7 @@ export enum SliceNames {
   sendbirdChat = 'sendbirdChat',
   joinGroup = 'joinGroup',
   deleteAccount = 'deleteAccount',
+  blockUserList = 'blockUserList',
 }
 
 export enum GameType {
@@ -639,6 +640,7 @@ export enum ProfileEnum {
   report = 'report',
   resendOtp = 'resendOtp',
   sendOtp = 'sendOtp',
+  blockList='Blocked accounts'
 }
 
 export const PBGO_TOKEN_VALUE = '1414e10c-b5d2-4395-87c8-176b8132af18';

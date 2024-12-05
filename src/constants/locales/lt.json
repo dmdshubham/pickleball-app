@@ -433,7 +433,9 @@
         "note7": "Pridėti privačius aikštynus.",
         "note8": "Unikalios nuolaidos premium nariams.",
         "subscribe": "Prenumeruoti"
-      }
+      },
+      "qrCode": "QR kodas",
+      "blockedAccounts": "Blokuotos sąskaitos"
     },
     "addCourt": {
       "Add_New_Court": "Pridėti naują aikštyną",

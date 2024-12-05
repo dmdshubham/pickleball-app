@@ -37,6 +37,7 @@ import FindContacts from '@screens/Contacts/FindContacts';
 import ContactFriends from '@screens/Contacts/ContactFriends';
 import SearchFollowers from '@screens/Followers/SearchFollowers';
 import UserProfile from '@screens/UserProfile';
+// import BlockedList from '@screens/BlockedAccounts';
 
 const AppStack = createStackNavigator();
 
@@ -61,7 +62,6 @@ const AppNavigator = () => {
         component={ProfileFavCourts}
       />
       <AppStack.Screen name={screens.FINAL_SUCCESS} component={FinalSuccess} />
-
       <AppStack.Screen
         name={screens.PROFILE_AVAILABILITY}
         component={ProfileAvailability}
@@ -152,6 +152,7 @@ const AppNavigator = () => {
         component={SearchFollowers}
       />
       <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
+      {/* <AppStack.Screen name={screens.BLOCKED_LIST} component={BlockedList} /> */}
     </AppStack.Navigator>
   );
 };

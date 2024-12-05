@@ -468,7 +468,9 @@
         "note7": "Add private courts.",
         "note8": "Unique premium member discounts.",
         "subscribe": "Subscribe"
-      }
+      },
+      "qrCode": "QR Code",
+      "blockedAccounts": "Blocked Accounts"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court",

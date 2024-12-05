@@ -432,7 +432,9 @@
         "note7": "Özel sahalar ekleyin.",
         "note8": "Premium üyeler için özel indirimler.",
         "subscribe": "Abone Ol"
-      }
+      },
+      "qrCode": "QR kodu",
+      "blockedAccounts": "Engellenen hesaplar"
     },
     "addCourt": {
       "Add_New_Court": "Yeni Bir Saha Ekle",

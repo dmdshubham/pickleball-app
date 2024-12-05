@@ -61,6 +61,7 @@ const API_ENDPOINTS = {
   UNFOLLOW_USER: 'v1/users/unfollow',
   GET_USER_PROFILE: 'v1/users/profile/',
   GET_USER_PROFILE_PADDLE: 'v1/users/profile/paddle/',
+  GET_BLOCK_LIST: 'v1/users/block',
 };
 
 export default API_ENDPOINTS;

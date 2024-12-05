@@ -595,6 +595,7 @@ export const Labels = {
     share: 'Share',
     unfollow: 'Unfollow',
     block: 'Block',
+    blockList: 'Blocked account',
     report: 'Report',
     confirmAction: 'Are you sure you want to {action} this user?',
     inappropriateBehaviour: 'Inappropriate Behaviour',
