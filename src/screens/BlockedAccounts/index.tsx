@@ -5,7 +5,7 @@ import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
 import React, { useEffect } from 'react';
-// import { useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import {
   FlatList,
   Image,
@@ -14,15 +14,14 @@ import {
   View,
 } from 'react-native';
 import { styles } from './styles';
-// import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
-// import { useSelector } from 'react-redux';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
+import { useSelector } from 'react-redux';
 
 const BlockedList = () => {
-  // const { t } = useTranslation();
+  const { t } = useTranslation();
 
-  // const { getBlockList } = useBlockedAccounts();
-  // const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
-  return <></>;
+  const { getBlockList } = useBlockedAccounts();
+  const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
 
   useEffect(() => {
     getBlockList();

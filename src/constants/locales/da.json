@@ -433,8 +433,8 @@
         "note8": "Unikke rabatter til premium medlemmer.",
         "subscribe": "Abonner"
       },
-      "qrCode": QR-kode,
-      "blockedAccounts": Blokerede konti
+      "qrCode": "QR-kode",
+      "blockedAccounts": "Blokerede konti"
     },
     "addCourt": {
       "Add_New_Court": "Tilføj en ny bane",
