@@ -50,9 +50,12 @@ import { useLocation } from '@hooks/useLocation';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter } from '@enums/ENUM';
 import { getGeocodeFromLatLng } from '@utils/commonUtils';
-import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 
-const Courts = ({ searchedLocation }: CourtsProps) => {
+const Courts = ({
+  searchedLocation,
+  refreshController,
+  locationChange,
+}: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -78,20 +81,9 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
-  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
-  const [newSearchedLocation, setNewSearchedLocation] =
-    useState(searchedLocation);
 
   useEffect(() => {
-    const currentLocation = {
-      geometry: {
-        location: {
-          lat: location?.latitude,
-          lng: location?.longitude,
-        },
-      },
-    };
-    handleLocationSelect(currentLocation);
+    locationChange(location);
   }, [location]);
 
   useEffect(() => {
@@ -186,6 +178,7 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
 
   const onRefresh = async () => {
     setIsRefreshing(true);
+    refreshController();
     await getFavCourt();
     setIsRefreshing(false);
   };
@@ -219,7 +212,15 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
           ) : null}
           <View style={styles.subContainer}>
             {!loading && filteredData.length === 0 ? (
-              <ScrollView>
+              <ScrollView
+                refreshControl={
+                  <RefreshControl
+                    refreshing={isRefreshing}
+                    onRefresh={onRefresh}
+                    tintColor={Color.white}
+                    colors={[Color.white]}
+                  />
+                }>
                 {isListView ? (
                   <View style={styles.noCourtsView}>
                     <NoCourtData addCourtPress={addCourtPress} />
