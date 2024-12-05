@@ -11,7 +11,7 @@ export const getblockAccountList = createAsyncThunk(
       let response = await getBlockedAccountList();
       return response;
     } catch (error) {
-      sentryCaptureException(error, sentryEvents.GET_RECENT_COURT_LIST);
+      sentryCaptureException(error, sentryEvents.GET_BLOCKED_USER_LIST);
       return rejectWithValue(error);
     }
   },
