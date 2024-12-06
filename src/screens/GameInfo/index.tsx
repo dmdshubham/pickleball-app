@@ -25,7 +25,7 @@ import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
 import { goBack, navigate, push } from '@utils/navUtils';
-import { DummyChannelId, DummyUserImage, GameMemberList } from '../../data/DummyDataList';
+import { DummyChannelId, DummyUserImage } from '../../data/DummyDataList';
 import * as screens from '../../constants/screens';
 import Settings from '@assets/images/settings';
 import GamePermissionPopup from './GamePermissionPopup';
@@ -42,11 +42,12 @@ import GameInvite from '@screens/GameInvite';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useGameDetail } from '@redux/hooks/useGameDetails';
 import { changePlayerObj } from '../../models/playerModel';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
-  const [goingMemberList, setGoingMemberList] = useState(GameMemberList);
-  const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList);
+  const [goingMemberList, setGoingMemberList] = useState([]);
+  const [invitedMemberList, setInvitedMemberList] = useState([]);
   const [showGamePermissions, setShowGamePermissions] = useState(false);
   const [showJoinSuccess, setShowJoinSuccess] = useState(false);
 
@@ -55,7 +56,7 @@ const GameInfo = ({ route }) => {
   const isGuestLogin = isGuestUser();
   const { gameDetails, gameId, isGameRequest = false } = route?.params;
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
-  const { getGameDetail, gameDetailData } = useGameDetail();
+  const { getGameDetail, gameDetailData, loading } = useGameDetail();
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [isOrganiser, setIsOrganiser] = useState(false);
   const { joinGameWithCode } = useJoinGame();
@@ -336,6 +337,9 @@ const GameInfo = ({ route }) => {
             undoJoin={undoJoinGame}
           />
         ) : null}
+        {loading ? 
+            <ActivityIndicatorComponent visible={loading} /> : null
+          }
       </>
     );
   };
