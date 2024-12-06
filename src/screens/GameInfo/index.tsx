@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   FlatList,
   Image,
@@ -24,7 +24,7 @@ import { PlusBlack } from '@assets/images';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
-import { goBack, navigate, popToTop, push } from '@utils/navUtils';
+import { goBack, navigate, push } from '@utils/navUtils';
 import { DummyChannelId, DummyUserImage, GameMemberList } from '../../data/DummyDataList';
 import * as screens from '../../constants/screens';
 import Settings from '@assets/images/settings';
@@ -40,6 +40,7 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import GameInvite from '@screens/GameInvite';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useGameDetail } from '@redux/hooks/useGameDetails';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -53,12 +54,17 @@ const GameInfo = ({ route }) => {
   const isGuestLogin = isGuestUser();
   const { gameDetails, gameId, isGameRequest = false } = route?.params;
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
-
+  const { getGameDetail, gameDetailData } = useGameDetail();
   const [showSignupModal, setShowSignupModal] = useState(false);
   const { joinGameWithCode } = useJoinGame();
   const { t } = useTranslation();
   const { gamePermission } = useGameSettings();
   const userProps = useUserTrackingProps();
+
+  useEffect(()=> {
+    getGameDetail(gameId ?? gameDetails.id)  // TODO: Once changes deployeed from BE, player list can be fetched.
+  }, [])
+
   const plusButtonClick = () => {
     if (isGuestLogin) {
       setShowSignupModal(true);
@@ -97,12 +103,6 @@ const GameInfo = ({ route }) => {
     });
   };
 
-  const resetToHome = () => {
-    popToTop();
-    amplitudeTrackEvent(amplitudeEvents.RESET_TO_HOME, userProps, {
-      screenName: screens.GAME_INFO,
-    });
-  };
   const renderProfiles = ({ item, index }) => {
     return (
       <ProfileRatingCard

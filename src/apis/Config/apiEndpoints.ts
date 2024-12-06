@@ -44,6 +44,7 @@ const API_ENDPOINTS = {
   GAME_SETTING: `${GAME_ENDPOINT}/settings`,
   CALENDAR_EVENTS: `${GAME_ENDPOINT}/calendar?`,
   GET_FRIENDS_LOOKING_TO_PLAY: `${GAME_ENDPOINT}/friends-looking-to-play`,
+  GET_GAME_DETAIL: GAME_ENDPOINT,
 
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,

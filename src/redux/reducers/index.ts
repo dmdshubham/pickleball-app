@@ -41,6 +41,7 @@ import sendbirdChatSlice from './sendbirdChatSlice';
 import joinGroupSlice from './joinGroupSlice';
 import deleteAccountSlice from '@screens/HomeFeed/Account/reducers/deleteAccountSlice';
 import friendsPlaySlice from './friendsPlaySlice';
+import gameDetailSlice from './gameDetailSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -84,7 +85,8 @@ const rootReducer = combineReducers({
   sendBirdChat: sendbirdChatSlice,
   joinGroup: joinGroupSlice,
   deleteAccount: deleteAccountSlice,
-  friendsPlay: friendsPlaySlice
+  friendsPlay: friendsPlaySlice,
+  gameDetails: gameDetailSlice
 });
 
 export default rootReducer;
