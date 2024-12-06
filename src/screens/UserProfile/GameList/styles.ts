@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.chineseBlack,
   },
   list: {
-    paddingVertical: 16,
+    paddingVertical: Spacing.medium4,
   },
   card: {
     backgroundColor: Color.greyDark,

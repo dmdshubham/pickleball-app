@@ -20,8 +20,30 @@ import { styles } from './styles';
 import FollowersList from '../FollowersList';
 import FollowingList from '../FollowingList';
 import GameList from '../GameList';
+import { TabBarProps, UserTopTabProps } from './types';
 
 const Tab = createMaterialTopTabNavigator();
+
+const TabItem = ({ route, index, isFocused, onPress, label }: TabBarProps) => {
+  const labelColor = isFocused ? Color.white : Color.aquaMarine1;
+  return (
+    <TouchableOpacity
+      key={index}
+      accessibilityRole={ChatType.BUTTON}
+      accessibilityState={isFocused ? { selected: true } : {}}
+      accessibilityLabel={route.accessibilityLabel}
+      testID={route.testID}
+      onPress={onPress}
+      style={[styles.topTabButton, isFocused && styles.topTabBottomBar]}>
+      <Text
+        content={String(label)}
+        fontFamily={Fonts.workSansMedium}
+        fontSize={FontSizes.fontLarge2}
+        color={labelColor}
+      />
+    </TouchableOpacity>
+  );
+};
 
 const MyTabBar = ({
   state,
@@ -30,6 +52,21 @@ const MyTabBar = ({
 }: MaterialTopTabBarProps) => {
   const userProps = useUserTrackingProps();
 
+  const handlePress = (route: any, index: number, isFocused: boolean) => {
+    const event = navigation.emit({
+      type: ChatType.TAB_PRESS,
+      target: route.key,
+      canPreventDefault: true,
+    });
+
+    if (!isFocused && !event.defaultPrevented) {
+      navigation.navigate(route.name);
+    }
+    amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
+      screenName: USER_PROFILE_FOLLOWER_LIST,
+      route: route.name,
+    });
+  };
   return (
     <View style={styles.tabWrapper}>
       <View style={styles.scrollContent}>
@@ -44,47 +81,15 @@ const MyTabBar = ({
 
           const isFocused = state.index === index;
 
-          const onPress = () => {
-            const event = navigation.emit({
-              type: ChatType.TAB_PRESS,
-              target: route.key,
-              canPreventDefault: true,
-            });
-
-            if (!isFocused && !event.defaultPrevented) {
-              navigation.navigate(route.name);
-            }
-            amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
-              screenName: USER_PROFILE_FOLLOWER_LIST,
-              route: route.name,
-            });
-          };
-
-          const onLongPress = () => {
-            navigation.emit({
-              type: ChatType.TAB_LONG_PRESS,
-              target: route.key,
-            });
-          };
-
-          const labelColor = isFocused ? Color.white : Color.aquaMarine1;
           return (
-            <TouchableOpacity
+            <TabItem
               key={index}
-              accessibilityRole={ChatType.BUTTON}
-              accessibilityState={isFocused ? { selected: true } : {}}
-              accessibilityLabel={options.tabBarAccessibilityLabel}
-              testID={options.tabBarTestID}
-              onPress={onPress}
-              style={[styles.topTabButton, isFocused && styles.topTabBottomBar]}
-              onLongPress={onLongPress}>
-              <Text
-                content={String(label)}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontLarge2}
-                color={labelColor}
-              />
-            </TouchableOpacity>
+              route={route}
+              index={index}
+              isFocused={isFocused}
+              onPress={() => handlePress(route, index, isFocused)}
+              label={label}
+            />
           );
         })}
       </View>
@@ -92,7 +97,7 @@ const MyTabBar = ({
   );
 };
 
-const UserTopTab = ({ initialTab, userId }) => {
+const UserTopTab = ({ initialTab, userId }: UserTopTabProps) => {
   return (
     <View style={globalStyles.flex1}>
       <Tab.Navigator
