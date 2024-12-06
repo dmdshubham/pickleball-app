@@ -106,7 +106,7 @@ const ProfileGameInfo = () => {
     <CommonSafeAreaView>
       <View style={styles.container}>
         <ActivityIndicatorComponent visible={loading} />
-        <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} />
+        <ProgressView step={Steps.Step4} totalSteps={Steps.Step7} />
         <ScrollView contentContainerStyle={styles.scrollViewContent}>
           <StepHeader
             heading={'Labels.onboarding.Step_Four_Heading'}

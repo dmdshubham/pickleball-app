@@ -6,7 +6,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const favCourtLocation = createAsyncThunk(
   `${SliceNames.favCourt}/favCourtLocation`,
-  async (params, { rejectWithValue }) => {
+  async (params:string[], { rejectWithValue }) => {
     try {
       const response = await favCourtAPI(params);
       return response;

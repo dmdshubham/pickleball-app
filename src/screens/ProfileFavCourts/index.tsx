@@ -134,7 +134,7 @@ const ProfileFavCourts = ({ route }) => {
         ) : (
           <>
             <View style={styles.topViewContainer}>
-              <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
+              <ProgressView step={Steps.Step6} totalSteps={Steps.Step7} />
             </View>
             <AnimatedView
               scrollY={scrollY}

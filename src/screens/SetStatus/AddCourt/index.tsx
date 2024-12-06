@@ -25,7 +25,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const [selectedCourts, setSelectedCourts] = useState([]);
   const { t } = useTranslation();
   const { preferred_locations } = useSelector(
-    (state: RootState)=> state?.reducer?.userStatus?.status,
+    (state: RootState) => state?.reducer?.userStatus?.status,
   );
 
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
@@ -92,7 +92,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
     if (isGuestLogin) {
       setShowSignupModal(true);
     } else {
-      handleClose();
+      handleClose ? handleClose() : null;
       navigate(ADD_COURT_NAVIGATOR, { screen: ADD_NEW_COURT });
     }
   };
@@ -135,7 +135,9 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
             ) : (
               <FlatList
                 data={filteredData}
-                keyExtractor={(item, index) => item?.court_id?.toString() || index.toString()}
+                keyExtractor={(item, index) =>
+                  item?.court_id?.toString() || index.toString()
+                }
                 renderItem={({ item }) => (
                   <ListItem
                     item={item}

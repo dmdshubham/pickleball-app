@@ -29,6 +29,7 @@ import {
   GROUP_CHANNEL,
   MY_ACCOUNT,
   USER_PROFILE,
+  USER_PROFILE_FOLLOWER_LIST,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -176,12 +177,23 @@ const UserProfile = ({}) => {
     });
   };
 
+  const onClickDetail = (tabName: string) => {
+    navigate(USER_PROFILE_FOLLOWER_LIST, {
+      userId: userId,
+      initialTab: tabName,
+    });
+  };
+
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
       <ActivityIndicatorComponent visible={loading} />
       <Header
         goBack={() => goBack()}
-        title={t('Labels.contacts.profile')}
+        title={
+          !checkIsLoginUser(userId)
+            ? t('Labels.contacts.myProfile')
+            : t('Labels.contacts.profile')
+        }
         titleStyle={styles.headerTitle}
         rightElement={
           !checkIsLoginUser(userId) ? (
@@ -223,7 +235,10 @@ const UserProfile = ({}) => {
             </View>
           </View>
 
-          <FollowCountsView data={data} />
+          <FollowCountsView
+            onClickDetail={val => onClickDetail(val)}
+            data={data}
+          />
 
           {checkIsLoginUser(userId) ? (
             <View style={styles.actionButtons}>

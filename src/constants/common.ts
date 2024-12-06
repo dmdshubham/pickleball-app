@@ -499,6 +499,7 @@ export enum SliceNames {
   sendbirdChat = 'sendbirdChat',
   joinGroup = 'joinGroup',
   deleteAccount = 'deleteAccount',
+  friendsPlay = 'friendsPlay'
 }
 
 export enum GameType {

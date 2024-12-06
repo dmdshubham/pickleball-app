@@ -7,12 +7,13 @@ import {
 import { useEffect } from 'react';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { Steps } from '@constants/common';
+import { AppDispatch, RootState } from '@redux/store';
 
 export const useProfilePic = () => {
   const { updateUserDetailAPI } = useUpdateUserDetails();
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { loading, error, profilePicData } = useSelector(
-    state => state.reducer.profileSlice,
+    (state:RootState) => state.reducer.profileSlice,
   );
   useEffect(() => {
     if (profilePicData) {

@@ -830,5 +830,28 @@ export const defaultCountryObj = {
   region_type: '',
 };
 
-export const DummyChannelId = 'sendbird_group_channel_206441_dd209f9d579d38e93373f7340e3f4439725d7d4c';
-export const DummyTournamentImage = 'https://pickleballbrackets.com/uploads/Clubs/473e94dd-88ff-4210-9889-1e1287cf7282/47ceb688-436e-44b0-a1be-9b86d09394fc_Logo.png';
+export const DummyChannelId =
+  'sendbird_group_channel_206441_dd209f9d579d38e93373f7340e3f4439725d7d4c';
+export const DummyTournamentImage =
+  'https://pickleballbrackets.com/uploads/Clubs/473e94dd-88ff-4210-9889-1e1287cf7282/47ceb688-436e-44b0-a1be-9b86d09394fc_Logo.png';
+
+export const gamesResults = [
+  {
+    id: '1',
+    date: 'Sat, 13 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    team1: [{ player: 'C. Johns' }, { player: 'A. Waters' }],
+    team2: [{ player: 'S. Johns' }, { player: 'K. West' }],
+    score: { team1: 11, team2: 9 },
+  },
+  {
+    id: '2',
+    date: 'Sun, 14 April',
+    time: '9:00am',
+    location: 'Eureka Valley',
+    team1: [{ player: 'C. Johns' }],
+    team2: [{ player: 'K. West' }],
+    score: { team1: 0, team2: 11 },
+  },
+];
