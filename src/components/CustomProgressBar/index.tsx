@@ -1,5 +1,5 @@
-import React, { useEffect, useRef } from 'react';
-import { View, Animated, ViewStyle } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Animated, ViewStyle, LayoutChangeEvent } from 'react-native';
 import { styles } from './styles';
 import { ProgressModes } from '../../enums/ENUM';
 import { Color } from '@constants/common';
@@ -13,7 +13,7 @@ interface CustomProgressBar {
   style?: ViewStyle;
 }
 
-const MAX = 200;
+const MAX = 100;
 const MIN = 0;
 
 const CustomProgressBar = ({
@@ -24,17 +24,15 @@ const CustomProgressBar = ({
   color = Color.arcticLime, // Use a simple default color for now
   style,
 }: CustomProgressBar) => {
-  // Calculate progress value
+  const [containerWidth, setContainerWidth] = useState(MAX); // Default width
+  const animatedWidth = useRef(new Animated.Value(MIN)).current;
+
   const progressValue =
     mode === ProgressModes.STEPPER
       ? Math.max(Math.min((step / totalSteps) * MAX, MAX), MIN)
       : Math.max(Math.min(progress, MAX), MIN);
 
-  // Create an animated value
-  const animatedWidth = useRef(new Animated.Value(MIN)).current;
-
   useEffect(() => {
-    // Run animation on progress value update
     Animated.timing(animatedWidth, {
       toValue: progressValue,
       duration: 500, // Simplified duration for debugging
@@ -42,15 +40,20 @@ const CustomProgressBar = ({
     }).start();
   }, [progressValue]);
 
+  const handleLayout = (event: LayoutChangeEvent) => {
+    const { width } = event.nativeEvent.layout;
+    setContainerWidth(width);
+  };
+
   return (
-    <View style={[styles.container, style]}>
+    <View style={[styles.container, style]} onLayout={handleLayout}>
       <Animated.View
         style={[
           styles.progressBar,
           {
             width: animatedWidth.interpolate({
               inputRange: [MIN, MAX],
-              outputRange: [0, MAX], // Simplified output range
+              outputRange: [0, containerWidth],
             }),
             backgroundColor: color,
             borderTopRightRadius: progressValue >= MAX ? 4 : 8,

@@ -85,7 +85,8 @@
     "ENTER_NEW_EMAIL": "Enter a new email",
     "ENTER_UNIVERSITY_EMAIL": "Enter university email",
     "PHONE_NUMBER": "phone number",
-    "SEARCH_COUNTRY_CODE": "Search country code"
+    "SEARCH_COUNTRY_CODE": "Search country code",
+    "SEARCH_COUNTRY":"Search country"
   },
 
   "Labels": {
@@ -193,7 +194,10 @@
       "continue": "Continue",
       "back": "Back",
       "Location_Denied": "Please enable your location permission",
-      "Enable_Location_Button": "Enable Location"
+      "Enable_Location_Button": "Enable Location",
+      "BasedOnYourLocation": "Based on your location",
+      "SearchCountry": "Search Country",
+      "SelectYourCountry": "Select your country"
     },
     "ratings": {
       "Rating_Header": "Connect \nPickleballGo to \nDUPR",
