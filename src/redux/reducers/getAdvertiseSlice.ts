@@ -1,17 +1,15 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { loginAPI } from '@apis/Services/authApiService';
 import { getAdvertiseApi } from '@apis/Services/homeApiService';
-import { LoginEndpointParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 // Async thunk for handling user login
 export const getAdvertise = createAsyncThunk(
   `${SliceNames.advertise}/getAdvertise`,
-  async (_, { rejectWithValue }) => {
+  async (zoneId, { rejectWithValue }) => {
     try {
-      const response = await getAdvertiseApi();
+      const response = await getAdvertiseApi(zoneId);
       return response; // Adjust according to your API response structure
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_ADVERTISE);
@@ -23,7 +21,7 @@ export const getAdvertise = createAsyncThunk(
 const getAdvertiseSlice = createSlice({
   name: SliceNames.advertise,
   initialState: {
-    advertiseData: null,
+    advertiseData: [],
     loading: false,
     error: null,
   },
@@ -32,7 +30,7 @@ const getAdvertiseSlice = createSlice({
       state.advertiseData = action;
     },
     removeadvertiseData: state => {
-      state.advertiseData = null;
+      state.advertiseData = [];
     },
   },
   extraReducers: builder => {
@@ -43,10 +41,13 @@ const getAdvertiseSlice = createSlice({
       })
       .addCase(getAdvertise.fulfilled, (state, action) => {
         state.loading = false;
-        state.advertiseData = action?.payload;
+        if(action?.payload?.placements?.placement_1){
+          state.advertiseData = [... state.advertiseData, action?.payload?.placements?.placement_1]
+        }
       })
       .addCase(getAdvertise.rejected, (state, action) => {
         state.loading = false;
+        state.advertiseData = [];
         state.error = action.error.message;
       });
   },

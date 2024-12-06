@@ -29,7 +29,7 @@ const saveAvailableTimeSlice = createSlice({
     setAvailableData: (state, action) => {
       state.data = action.payload;
     },
-    resetAvailableData: (state, action) => {
+    resetAvailableData: (state) => {
       state.data = null;
     },
   },

@@ -13,7 +13,7 @@ import Text from '@components/Text';
 import { GameCardProps } from '../GameCard/types';
 import globalStyles from '@styles/globalStyles';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
-import { ProfileImages } from '../../data/DummyDataList';
+import { DummyChannelId, ProfileImages } from '../../data/DummyDataList';
 import SendButton from '@assets/images/sendButton';
 import { getGameBgColor } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
@@ -54,6 +54,10 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
 
   const openGameChat = () => {
     // Todo: Chat redirection once API data will there.
+    navigate(screens.GROUP_CHANNEL, {
+      // channelUrl: item?.channel_url,
+      channelUrl: DummyChannelId,
+    })
   }
 
   return (

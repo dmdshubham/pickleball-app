@@ -14,8 +14,32 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    flex: Dimension.xxxxSmall2,
     backgroundColor: Color.black,
+    flexGrow: 1,
+    paddingTop: Spacing.large3
+  },
+  flexGrow: {
+    flexGrow: Dimension.xxxxSmall2,
+  },
+  hrFlex: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.large3
+  },
+  subContainer: {
+    marginTop: Spacing.large3,
+    flex: Dimension.xxxxSmall2,
+  },
+  listView: {
+    paddingHorizontal: Spacing.large3,
+    paddingBottom: Dimension.xxSmall1,
+    flex: Dimension.xxxxSmall2
+  },
+  mapView: { 
+    height: windowHeight 
+  },
+  noCourtsView:{
+    marginHorizontal: Spacing.large3
   },
   topViewContainer: {
     paddingHorizontal: Spacing.large3,
@@ -35,17 +59,10 @@ export const styles = StyleSheet.create({
   },
   cardTextItem: {
     width:Percentages.percent80
-
-  },
-  openUntilContainer:{
   },
   opensText: {
     marginTop: Spacing.small4,
     lineHeight: Dimension.xSmall1,
-  },
-  
-  mapView: {
-    flex: Dimension.xxxxSmall2,
   },
   textBottomSpace: {
     marginBottom: Spacing.large3,

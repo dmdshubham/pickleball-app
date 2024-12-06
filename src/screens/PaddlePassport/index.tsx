@@ -12,13 +12,12 @@ import { styles } from './styles';
 import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { Location_marker, PaddleLocked } from '@assets/images';
-import { BlankPaddle, Fonts, FontSizes } from '@constants/common';
+import { BlankPaddle, Fonts, FontSizes, ResizeMode } from '@constants/common';
 import { useEffect, useState } from 'react';
 import { useGetPaddles } from '@redux/hooks/useGetPaddles';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { COURT_INFO, PADDLE_PASSPORT } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const PaddlePassport = () => {
@@ -64,7 +63,7 @@ const PaddlePassport = () => {
         <Image
           source={{ uri: item.image }}
           style={styles.paddleIcon}
-          resizeMode="contain"
+          resizeMode={ResizeMode.contain}
         />
       )}
       {!item.isLocked ? (

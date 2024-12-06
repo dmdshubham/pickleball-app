@@ -42,19 +42,21 @@ xmlns:tools="http://schemas.android.com/tools">
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent-filter>
-        <intent-filter>
-            <data android:scheme="pickleballgo" android:host="emailverification" />
+       <intent-filter android:autoVerify="true">
             <action android:name="android.intent.action.VIEW" />
             <category android:name="android.intent.category.DEFAULT" />
             <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" android:host="pickleball.go.link" />
+            <data android:scheme="http" android:host="pickleball.go.link" />
+            <data android:scheme="pickleballgo" />
         </intent-filter>
-
-       <intent-filter android:autoVerify="true">
-           <data android:scheme="pickleballgo" android:host="emailverification" />
-           <action android:name="android.intent.action.VIEW"/>
-         <category android:name="android.intent.category.DEFAULT"/>
-         <category android:name="android.intent.category.BROWSABLE"/>
-       </intent-filter>
+        
+        <intent-filter>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.DEFAULT" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="pickleballgo" />
+        </intent-filter>
       </activity>
       <meta-data
         android:name="com.google.android.maps.v2.API_KEY"
@@ -63,5 +65,4 @@ xmlns:tools="http://schemas.android.com/tools">
     <meta-data
         android:name="io.branch.sdk.BranchKey"
         android:value="key_test_greO6GwV9e6ku70fCbUQCbloDzaNVfe7" />
-
 </manifest>

@@ -1,9 +1,11 @@
-import { LOGIN_SUCCESS, LOGIN_WELCOME, SIGNUP_EMAIL } from '@constants/screens';
+import { errorMessage } from '@constants/errorMessage';
+import { LOGIN_SUCCESS, SIGNUP_EMAIL } from '@constants/screens';
 import { authUser, unAuthUser } from '@redux/reducers/authRoles';
 import { setUserToken } from '@redux/reducers/authStackSlice';
 import { emailVerification } from '@redux/reducers/emailVerificationSlice';
 import { navigate } from '@utils/navUtils';
 import { setToken } from '@utils/storageUtils';
+import { Linking } from 'react-native';
 import { useEffect, useState } from 'react';
 import branch from 'react-native-branch';
 import { useDispatch, useSelector } from 'react-redux';
@@ -32,34 +34,40 @@ export const useEmailVarification = () => {
     navigationSuccessScreen();
   }, [userDetails?.token, error, isDeepLinkTriggered]);
 
-  useEffect(() => {
-    const unsubscribe = branch.subscribe(({ error, params }) => {
-      const url = 'pickleballgo://emailverification/';
-      const nonBranchLink = '+non_branch_link';
-      if (error) {
-        console.error('Error from Branch: ', error);
-        return;
+  function extractToken(url: string): string | null {
+    try {
+      const queryString = url.split('?')[1];
+      if (!queryString) {
+        throw new Error(errorMessage.NO_QUERY_STRING);
       }
-      if (params && params[nonBranchLink]) {
-        const isVerificationLink = params[nonBranchLink]
-          .toString()
-          .includes(url);
-        if (isVerificationLink) {
-          const tokennumber = params[nonBranchLink].toString().replace(url, '');
-          if (tokennumber && !userDetails?.token) {
-            setIsDeepLinkTriggered(true);
-            dispatch(emailVerification(tokennumber));
-          }
-        } else {
-          console.log('No Branch deep link clicked');
-          setIsDeepLinkTriggered(false);
+      const params = queryString.split('&');
+  
+      for (const param of params) {
+        const [key, value] = param.split('=');
+        if (key === 'secret') {
+          return value;
         }
       }
-    });
+  
+      return null;
+    } catch (error) {
+      console.error(error);
+      setIsDeepLinkTriggered(false);
+      return null;
+    }
+  }
 
-    return () => {
-      unsubscribe();
+  useEffect(() => {
+    const handleOpenURL = async (event) => {
+      const { url } = event;      
+      const token = extractToken(url);
+
+      dispatch(emailVerification(token));
+      
     };
+  
+    Linking.addEventListener('url', handleOpenURL);
+    return () => Linking.removeAllListeners('url');
   }, []);
   return { loading };
 };

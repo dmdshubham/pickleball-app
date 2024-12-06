@@ -24,18 +24,35 @@ import { alertBox, isValidUrl } from '@utils/commonUtils';
 import NewsTextView from './NewsTextView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useGetZones } from '@redux/hooks/useGetZones';
+import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
+import { useDispatch } from 'react-redux';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
-  const { getAdd, advertiseData } = useGetAdvertise();
+  const { getAd, advertiseData } = useGetAdvertise();
   const { getUserRecentPaddle, newsPaddle } = useGetPaddles();
+  const { zonesData } = useGetZones();
   const userProps = useUserTrackingProps();
+  const dispatch = useDispatch();
 
   const isGuestLogin = isGuestUser();
   useEffect(() => {
     !isGuestLogin && getUserRecentPaddle();
-    getAdd();
   }, []);
+
+  useEffect(() => {
+    if (zonesData?.length > 0) {
+      dispatch(removeadvertiseData())
+      getMultipleAds();
+    }
+  }, [zonesData]);
+
+  const getMultipleAds = () => {
+    zonesData.forEach(zone => {
+      getAd(zone.id);
+    });
+  };
 
   const openNewsDetails = item => {
     const links = item?.externalLinks?.blocks ?? [];
@@ -52,23 +69,27 @@ const NewsList = ({ newsData }) => {
       title: Labels.homeFeed.News,
     });
     amplitudeTrackEvent(`${item} clicked`, userProps, {
-      screenName: HOME_FEED
+      screenName: HOME_FEED,
     });
   };
 
-  const renderAdView = item => {
-    if (!item.contentType.includes(HOMEFEED_NEWS.TEXT)) {
-      // TODO: will remove this check later once we got UI for Text type
-      return (
-        <AdView
-          url={advertiseData?.placements?.placement_1?.redirect_url}
-          imageUrl={advertiseData?.placements?.placement_1?.image_url}
-          imageStyle={styles.adImg}
-        />
-      );
-    } else {
-      return null;
+  // Repeat ad in list
+  const lesserAdCheck = (index: number) => {
+    if(listData.length > advertiseData.length){
+      return (listData.length % advertiseData.length) - 1
     }
+    return index;
+  }
+
+  const renderAdView = (index: number) => {
+    const lessAdIndex =  lesserAdCheck(index)
+    return (
+      <AdView
+        url={advertiseData[lessAdIndex]?.redirect_url}
+        imageUrl={advertiseData[lessAdIndex]?.image_url}
+        imageStyle={styles.adImg}
+      />
+    );
   };
 
   const renderNewsCardUi = item => {
@@ -93,16 +114,19 @@ const NewsList = ({ newsData }) => {
           }}
         />
       );
-    else // HOMEFEED_NEWS.TEXT
-      return(
-        <NewsTextView item={item} />
-      )
+    // HOMEFEED_NEWS.TEXT
+    else return <NewsTextView item={item} />;
   };
+
+  const showPaddleCard = (index: number) => {
+    const isPaddleAvailable = newsPaddle && newsPaddle.name !== ''
+    return !isGuestLogin && index === 0 && isPaddleAvailable
+  }
 
   const renderNewsContent = ({ item, index }: { item: any; index: number }) => {
     return (
       <>
-        {!isGuestLogin && index === 0 && newsPaddle && newsPaddle.name !== '' ? (
+        {showPaddleCard(index) ? (
           <PaddleNewsCard
             isOthers={false} // TODO: After Friend flow implemented, card can be shown for friends also.
             userDetails={PaddleNewsCardDetails.userDetails}
@@ -114,12 +138,10 @@ const NewsList = ({ newsData }) => {
           <UpcomingGameCard item={SinglesNewsDummyList[1]} />
         ) : null}
         {renderNewsCardUi(item)}
-        {advertiseData && advertiseData.placements.placement_1.image_url
-          ? renderAdView(item)
-          : null}
+        {advertiseData && advertiseData?.length ? renderAdView(index) : null}
         {isGuestLogin && index === 3 ? <SignupBox /> : null}
         {/* TODO: placement of Signup up box to be decided */}
-
+        {/* TODO: Game card API needed */}
         {!isGuestLogin && index === 3 ? (
           <View style={styles.adMargin}>
             <GameCard item={SinglesNewsDummyList[0]} />

@@ -58,8 +58,8 @@
     "ACCEPT": "Accept",
     "REJECT": "Reject",
     "FIND_NEARBY_GAMES": "Find nearby games",
-    "CLOSE":"Close",
-    "WEEK" : "Week",
+    "CLOSE": "Close",
+    "WEEK": "Week",
     "MONTH": "Month"
   },
 
@@ -85,7 +85,8 @@
     "ENTER_NEW_EMAIL": "Enter a new email",
     "ENTER_UNIVERSITY_EMAIL": "Enter university email",
     "PHONE_NUMBER": "phone number",
-    "SEARCH_COUNTRY_CODE": "Search country code"
+    "SEARCH_COUNTRY_CODE": "Search country code",
+    "SEARCH_COUNTRY":"Search country"
   },
 
   "Labels": {
@@ -193,7 +194,10 @@
       "continue": "Continue",
       "back": "Back",
       "Location_Denied": "Please enable your location permission",
-      "Enable_Location_Button": "Enable Location"
+      "Enable_Location_Button": "Enable Location",
+      "BasedOnYourLocation": "Based on your location",
+      "SearchCountry": "Search Country",
+      "SelectYourCountry": "Select your country"
     },
     "ratings": {
       "Rating_Header": "Connect \nPickleballGo to \nDUPR",
@@ -499,7 +503,7 @@
       "ViewMonth": "View month",
       "ViewWeek": "View week",
       "Players": "players",
-      "noLimit":"No limit",
+      "noLimit": "No limit",
       "noGamesToday": "No games today"
     },
     "gameInvite": {
@@ -583,10 +587,8 @@
     },
     "contacts": {
       "findFriends": "Find your friends and follow to play",
-      "syncContactsDesc":
-        "Sync your contacts to find friends on PickleballGo, private message, create groups and challenge to games",
-      "contactsUploadedToServer":
-        "Your contacts are uploaded to PickleballGo servers and temporarly processed to help you find friends. Your contacts are never shared with third parties. Learn more on our Privacy Policy.",
+      "syncContactsDesc": "Sync your contacts to find friends on PickleballGo, private message, create groups and challenge to games",
+      "contactsUploadedToServer": "Your contacts are uploaded to PickleballGo servers and temporarly processed to help you find friends. Your contacts are never shared with third parties. Learn more on our Privacy Policy.",
       "skip": "Skip",
       "follow": "Follow",
       "playPickleball": "Let’s play pickleball!",
@@ -607,8 +609,7 @@
       "harassment": "Harassment or Bullying",
       "spam": "Spam or Fake Profile",
       "otherReport": "Other",
-      "reportMainText":
-        "Please enter the reason for this report",
+      "reportMainText": "Please enter the reason for this report",
       "reportHeaderText": "Report this user",
       "followers": "Followers",
       "matches": "Matches",
@@ -616,9 +617,9 @@
       "activities": "Activities",
       "paddles": "Paddles",
       "reason": "Reason",
-      "enterReason":"enter a reason",
+      "enterReason": "enter a reason",
       "reportSubmitted": "Report Submitted",
-      "receivedReport":"Your report has been received. Our team will review it and take appropriate action if necessary.",
+      "receivedReport": "Your report has been received. Our team will review it and take appropriate action if necessary.",
       "emptyPaddlesText": "No paddles are available at the moment.",
       "emptyActivityText": "No activities are available at the moment.",
       "myProfile":"My Profile"
@@ -640,7 +641,9 @@
     "VALID_STUDENT_EMAIL": "Please enter valid student email",
     "PASSWORD_NOT_MATCH": "New password and confirm password do not match",
     "VALID_PASSWORD": "Password must be at least 8 characters long, contain at least one lowercase, one uppercase letter and one special character, contain at least one digit.",
-    "EMPTY_PHONE_NUMBER": "Please enter phone number"
+    "EMPTY_PHONE_NUMBER": "Please enter phone number",
+    "VALID_FIRST_NAME": "Name must be greater than 2 characters and should not contain any numbers",
+    "VALID_LAST_NAME": "Surname must be greater than 2 characters and should not contain any numbers"
   },
 
   "ActionBottons": {
@@ -677,8 +680,8 @@
     "maxLevelError": "Max level should be grater then min level",
     "joinGameError": "Join Game Error",
     "memberAlreadyExists": "Member Already Exists",
-    "cannotAccessTheChannel":"Cannot access the channel. You may not be a member.",
-    "channelAccessError":"Channel Access Error",
+    "cannotAccessTheChannel": "Cannot access the channel. You may not be a member.",
+    "channelAccessError": "Channel Access Error",
     "otpErrorTitle": "Verification Failed",
     "otpErrorMessage": "Invalid verification code"
   }

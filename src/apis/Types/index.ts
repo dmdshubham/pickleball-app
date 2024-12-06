@@ -25,3 +25,11 @@ export interface GameSettingParams {
   allow_private_message_admin: boolean;
   game_id: Number;
 }
+
+export interface SearchLocationParamsProps {
+  county: string,
+  lat: number,
+  long: number,
+  radius: number,
+  city: string
+}

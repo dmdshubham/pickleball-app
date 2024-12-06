@@ -51,7 +51,11 @@ import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter } from '@enums/ENUM';
 import { getGeocodeFromLatLng } from '@utils/commonUtils';
 
-const Courts = ({ searchedLocation }: CourtsProps) => {
+const Courts = ({
+  searchedLocation,
+  refreshController,
+  locationChange,
+}: CourtsProps) => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -63,15 +67,13 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   const isGuestLogin = isGuestUser();
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const [fetchData, setFetchData] = useState(false);
-  const { courtsData, loading } = useFetchCourts(
-    MapRadius
-  );
+  const { courtsData, loading } = useFetchCourts(MapRadius);
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
   const { updateLocation } = useLocation();
   const favCourtIdsRef = useRef(favCourtIds);
-  useFetchLocation({ setLocation });
+  useFetchLocation({ setLocation, isRefreshing });
   const { t } = useTranslation();
   const role = useUserRole();
   const isFocused = useIsFocused();
@@ -79,6 +81,10 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+
+  useEffect(() => {
+    locationChange(location);
+  }, [location]);
 
   useEffect(() => {
     if (!isGuestLogin) {
@@ -92,7 +98,7 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   useEffect(() => {
     if (favCourtData?.data?.locations) {
       const locationIds = favCourtData.data.locations.map(
-        (location) => location?.location_id,
+        location => location?.location_id,
       );
       setFavCourtIds(locationIds);
     }
@@ -129,13 +135,13 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
     favCourtIdsRef.current = favCourtIds;
   }, [favCourtIds]);
 
-  const handleToggleFavourite = (id) => {
+  const handleToggleFavourite = id => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      setFavCourtIds((prevFavCourtIds) => {
+      setFavCourtIds(prevFavCourtIds => {
         if (prevFavCourtIds.includes(id)) {
-          return prevFavCourtIds.filter((item) => item !== id);
+          return prevFavCourtIds.filter(item => item !== id);
         } else {
           return [...prevFavCourtIds, id];
         }
@@ -144,7 +150,7 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
   };
 
   const toggleView = useCallback(() => {
-    setIsListView((prevState) => !prevState);
+    setIsListView(prevState => !prevState);
   }, []);
 
   useEffect(() => {
@@ -172,6 +178,7 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
 
   const onRefresh = async () => {
     setIsRefreshing(true);
+    refreshController();
     await getFavCourt();
     setIsRefreshing(false);
   };
@@ -205,7 +212,15 @@ const Courts = ({ searchedLocation }: CourtsProps) => {
           ) : null}
           <View style={styles.subContainer}>
             {!loading && filteredData.length === 0 ? (
-              <ScrollView>
+              <ScrollView
+                refreshControl={
+                  <RefreshControl
+                    refreshing={isRefreshing}
+                    onRefresh={onRefresh}
+                    tintColor={Color.white}
+                    colors={[Color.white]}
+                  />
+                }>
                 {isListView ? (
                   <View style={styles.noCourtsView}>
                     <NoCourtData addCourtPress={addCourtPress} />

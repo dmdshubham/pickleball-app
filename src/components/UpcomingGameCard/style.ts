@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
   container: {
     borderRadius: BorderRadius.medium4,
     marginHorizontal: Spacing.medium4,
-    marginVertical: Spacing.medium4,
+    marginBottom: Spacing.medium4,
     paddingHorizontal: Spacing.large2,
     paddingVertical: Spacing.medium3,
     backgroundColor: Color.greyDark,

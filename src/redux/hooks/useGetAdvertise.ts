@@ -7,8 +7,9 @@ export const useGetAdvertise = () => {
     state => state.reducer.getAdvertise,
   );
 
-  const getAdd = () => {
-    dispatch(getAdvertise());
+  const getAd = (zoneId: number) => {
+    dispatch(getAdvertise(zoneId));
+    
   };
-  return { getAdd, advertiseData, loading };
+  return { getAd, advertiseData, loading };
 };

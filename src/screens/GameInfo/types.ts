@@ -2,8 +2,8 @@ export interface GamePermissionPopupProps {
   handleClose: () => void;
   canInviteOther: boolean;
   canMsgToAdmin: boolean;
-  setCanInviteOther: () => void;
-  setCanMsgToAdmin: () => void;
+  setCanInviteOther: (item: boolean) => void;
+  setCanMsgToAdmin: (item: boolean) => void;
 }
 
 export interface JoinGameSuccessProps {

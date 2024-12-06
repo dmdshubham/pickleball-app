@@ -49,6 +49,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
   gameObj.is_private = apiGameObj.is_private;
   gameObj.players_profile_pic = apiGameObj.players_profile_pic ?? [];
   gameObj.id = apiGameObj.id;
+  gameObj.channel_url = apiGameObj.channel_url;
   // gameObj.is_favorite = apiGameObj.is_favorite  // TODO: API key required.
   return gameObj;
 };

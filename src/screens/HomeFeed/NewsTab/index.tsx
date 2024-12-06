@@ -19,7 +19,7 @@ import { useFocusEffect } from '@react-navigation/native';
 
 const NewsTab = () => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
-  const { zonesData, fetchZones } = useGetZones();
+  const { fetchZones } = useGetZones();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [askLocationPermission, setAskLocationPermission] = useState(false);
   const [showPermissionGranted, setShowPermissionGranted] = useState(false);
@@ -37,7 +37,7 @@ const NewsTab = () => {
     setTimeout(() => {
       checkLocationPermission();
     }, 4000);
-    // fetchZones() // Need to clear the functionality to fetch Ad acc to zone ID.
+    fetchZones();
   }, [hasPermission]);
 
   const checkLocationPermission = async () => {

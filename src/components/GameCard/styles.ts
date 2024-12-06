@@ -92,4 +92,9 @@ export const styles = StyleSheet.create({
     width: Spacing.medium2,
     borderRadius: Spacing.medium2 / 2,
   },
+  crossContainer:{
+    alignItems: Alignment.flex_end,
+    justifyContent: Alignment.center,
+    flex: Dimension.xxxxSmall2,
+  }
 });

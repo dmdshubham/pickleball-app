@@ -7,5 +7,6 @@ export const errorMessage = {
   INCORRECT_PASSWORD: 'Incorrect password',
   ERROR_FROM_BRANCH:'Error from Branch:',
   NO_BRANCH_DEEP_LINK_CLICKED:'No Branch deep link clicked',
+  NO_QUERY_STRING: 'No query string found in the URL',
   NO_JOINING_CODE:'Joining code not available.',
 };

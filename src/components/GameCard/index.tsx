@@ -11,6 +11,8 @@ import GameCardDetails from './GameCardDetails';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
 import { useJoinGame } from '@redux/hooks/useJoinGame';
+import SendButton from '@assets/images/sendButton';
+import { DummyChannelId } from '../../data/DummyDataList';
 
 const GameCard = ({
   item,
@@ -19,32 +21,41 @@ const GameCard = ({
   isGameRequest,
   gameRequestBy,
 }: GameCardProps) => {
-  const { joinGameWithCode, joinGameData, loading, gameJoiningCode } = useJoinGame()
+  const { joinGameWithCode, joinGameData, loading, gameJoiningCode } =
+    useJoinGame();
   const isGuestLogin = isGuestUser();
-  const [isUserJoined, setIsUserJoined] = useState(item.is_joined)
+  const [isUserJoined, setIsUserJoined] = useState(item.is_joined);
   const showGameInfo = () => {
     closePopup && closePopup();
     navigate(screens.GAME_INFO, {
       gameDetails: item,
+      isGameRequest: isGameRequest,
     });
   };
 
-  useEffect(()=>{
-    if(joinGameData && gameJoiningCode === item.joining_code){
-      setIsUserJoined(true)
+  useEffect(() => {
+    if (joinGameData && gameJoiningCode === item.joining_code) {
+      setIsUserJoined(true);
     }
-  }, [joinGameData, loading])
+  }, [joinGameData, loading]);
 
   const onJoinGame = () => {
     if (isGuestLogin) {
       showSignupModal ? showSignupModal() : null;
     } else {
-      joinGameWithCode(item.joining_code)
+      joinGameWithCode(item.joining_code);
     }
   };
 
   const deleteGameRequest = () => {};
   const confirmGameRequest = () => {};
+  const openGameChat = () => {
+    // Todo: Chat redirection once channel_url come from API.
+    closePopup && closePopup();
+    navigate(screens.GROUP_CHANNEL, {
+      channelUrl: item?.channel_url || DummyChannelId,
+    });
+  };
 
   const viewJoinGameBtn = () => (
     <View style={styles.buttonsView}>
@@ -55,15 +66,20 @@ const GameCard = ({
         color={Color.white}
         onPress={showGameInfo}
       />
-      <Button
-        width={Percentages.percent45}
-        color={Color.chineseBlack}
-        title={isUserJoined ? 'Labels.homeFeed.Joined' : 'Labels.homeFeed.Join'}
-        role={ButtonRole.primary}
-        disabled={isUserJoined}
-        loading={loading}
-        onPress={onJoinGame}
-      />
+      {isUserJoined ? (
+        <TouchableOpacity onPress={openGameChat}>
+          <SendButton />
+        </TouchableOpacity>
+      ) : (
+        <Button
+          width={Percentages.percent45}
+          color={Color.chineseBlack}
+          title={'Labels.homeFeed.Join'}
+          role={ButtonRole.primary}
+          loading={loading}
+          onPress={onJoinGame}
+        />
+      )}
     </View>
   );
 
@@ -87,10 +103,7 @@ const GameCard = ({
   );
 
   return (
-    <TouchableOpacity 
-      onPress={showGameInfo}
-      style={styles.listMainView}
-    >
+    <TouchableOpacity onPress={showGameInfo} style={styles.listMainView}>
       <GameCardHeader
         item={item}
         isGameRequest={isGameRequest}

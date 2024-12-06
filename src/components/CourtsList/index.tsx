@@ -11,7 +11,7 @@ interface CourtsListProps {
   screen?: string;
   selectedItem?: number | null;
   setSelectedItem?: (id: number | null) => void;
-  isBorderSelection?:boolean
+  isBorderSelection?: boolean;
 }
 
 const CourtsList = ({
@@ -22,13 +22,13 @@ const CourtsList = ({
   scrollEnabled = false,
   selectedItem,
   setSelectedItem,
-  isBorderSelection
+  isBorderSelection,
 }: CourtsListProps) => {
   return (
     <FlatList
       data={filteredData}
       showsVerticalScrollIndicator={false}
-      keyExtractor={item => item.court_id.toString()}
+      keyExtractor={(item, index) => `${item.court_id}-${index}`}
       scrollEnabled={scrollEnabled}
       renderItem={({ item }) => (
         <ListItem

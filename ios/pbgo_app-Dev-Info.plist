@@ -36,14 +36,23 @@
 				<string>pickleballgo</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>pickleballgo</string>
+					<string>pickleballgo://</string>
 				</array>
 			</dict>
+		</array>
+		<key>NSUserActivityTypes</key>
+		<array>
+			<string>NSUserActivityTypeBrowsingWeb</string>
 		</array>
 		<key>BranchAppDomain</key>
 		<string>auv0c.app.link</string>
 		<key>CFBundleVersion</key>
 		<string>$(CURRENT_PROJECT_VERSION)</string>
+		<key>com.apple.developer.associated-domains</key>
+		<array>
+			<string>applinks:pickleball.go.link</string>
+		</array>
+
 		<key>LSApplicationQueriesSchemes</key>
 		<array>
 			<string>mailto</string>

@@ -553,7 +553,9 @@
     "VALID_STUDENT_EMAIL": "Mangyaring ilagay ang isang wastong email ng estudyante",
     "PASSWORD_NOT_MATCH": "Ang bagong password at ang password ng kumpirmasyon ay hindi nagmamatch",
     "VALID_PASSWORD": "Ang iyong password ay dapat magkaroon ng hindi bababa sa 8 character",
-    "EMPTY_PHONE_NUMBER": "Paki-enter ang numero ng telepono"
+    "EMPTY_PHONE_NUMBER": "Paki-enter ang numero ng telepono",
+    "VALID_FIRST_NAME": "Ang pangalan ay dapat higit sa 2 na karakter at hindi dapat maglaman ng mga numero",
+    "VALID_LAST_NAME": "Ang apelyido ay dapat higit sa 2 na karakter at hindi dapat maglaman ng mga numero"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Ipadala ang mensahe",

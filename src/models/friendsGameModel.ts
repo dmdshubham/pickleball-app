@@ -1,0 +1,59 @@
+import { DATE_FORMATS } from '@constants/formats';
+import { FriendsGameProps } from '@screens/ExplorerFeed/components/FriendsListPopup/types';
+import { formatDate } from '@utils/commonUtils';
+import { getGameType } from './gameModel';
+
+export interface GameResultType {
+  locations: GameLocationCollection[];
+}
+
+export interface GameLocationCollection {
+  location: any;
+  games: any;
+}
+
+export const validateFriendsGameData = friendsGameRes => {
+  let friendsGameResult = {};
+  if (friendsGameRes) {
+    friendsGameResult.total_count = friendsGameRes?.total_count ?? 0;
+    friendsGameResult.total_pages = friendsGameRes?.total_pages ?? 0;
+    friendsGameResult.data = friendsGameRes?.data ?? [];
+  }
+  return friendsGameResult;
+};
+
+export const changeApiFriendsGameObj = (apiFriendsGameObj: any) => {
+  let friendsGameObj: FriendsGameProps = {
+    name: '',
+    gameType: '',
+    day: '',
+    time: '',
+    rating: '',
+    favCourt: '',
+    profile_image: '',
+    channel_url: '',
+  };
+
+  friendsGameObj.name = apiFriendsGameObj?.friends[0]?.first_name ?? '';
+  friendsGameObj.gameType = getGameType(apiFriendsGameObj?.game.game_format_id);
+  friendsGameObj.day = getGameDate(apiFriendsGameObj?.game?.start_date);
+  friendsGameObj.time = getGameTime(apiFriendsGameObj?.game?.start_date);
+  friendsGameObj.rating = '0.0'; // TODO : Rating need to be discussed.
+  friendsGameObj.favCourt = getGameLocation(apiFriendsGameObj.location_details);
+  //   friendsGameObj.is_private = apiFriendsGameObj.is_private;
+  friendsGameObj.profile_image =
+    apiFriendsGameObj?.friends[0]?.profile_image ?? '';
+  friendsGameObj.channel_url = apiFriendsGameObj?.game?.channel_url;
+  // friendsGameObj.is_favorite = apiFriendsGameObj.is_favorite  // TODO: API key required.
+  return friendsGameObj;
+};
+
+const getGameDate = (start_date: string) =>
+  formatDate(start_date, DATE_FORMATS.DDMMM);
+
+const getGameTime = (start_date: string) =>
+  formatDate(start_date, DATE_FORMATS.hmma);
+
+const getGameLocation = location => {
+  return location?.court_name ?? '';
+};

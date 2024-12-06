@@ -60,9 +60,6 @@ const SearchFollowers = ({}) => {
       case UserFollowersEnum.SUGGESTED:
         setSuggested(updateList(suggested));
         break;
-      case UserFollowersEnum.OTHERS:
-        setOthers(updateList(others));
-        break;
     }
   };
 
@@ -75,13 +72,13 @@ const SearchFollowers = ({}) => {
     />
   );
 
-  const renderContactItem = ({ item }: any) => (
-    <ContactListItem
-      contact={item}
-      onFollow={() => {}}
-      onPressUser={() => {}}
-    />
-  );
+  // const renderContactItem = ({ item }: any) => (
+  //   <ContactListItem
+  //     contact={item}
+  //     onFollow={() => {}}
+  //     onPressUser={() => {}}
+  //   />
+  // );
 
   const handleSearch = () => {};
   return (
@@ -116,7 +113,7 @@ const SearchFollowers = ({}) => {
           </>
         ) : null}
 
-        <FlatList
+        {/* <FlatList
           data={others}
           extraData={others}
           renderItem={renderContactItem}
@@ -130,7 +127,7 @@ const SearchFollowers = ({}) => {
               style={styles.sectionTitle}
             />
           )}
-        />
+        /> */}
       </ScrollView>
     </SafeAreaView>
   );

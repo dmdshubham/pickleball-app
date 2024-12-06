@@ -116,10 +116,11 @@ const HomeFeed = () => {
       case step === Steps.Step3:
         navigate(PROFILE_GAME_INFO);
         break;
+      // DUPR flow has been removed so this is not required any more
+      // case step === Steps.Step4:
+      //   navigate(PROFILE_RATING_NAVIGATION);
+      //   break;
       case step === Steps.Step4:
-        navigate(PROFILE_RATING_NAVIGATION);
-        break;
-      case step === Steps.Step5:
         navigate(PROFILE_SET_LOCATION);
         break;
       case step === Steps.Step6:

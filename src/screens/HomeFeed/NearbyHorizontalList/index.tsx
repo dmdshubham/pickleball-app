@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { View, FlatList, TouchableOpacity } from 'react-native';
+import { View, FlatList, TouchableOpacity, Image } from 'react-native';
 import { styles } from './styles';
 import { Location_marker } from '@assets/images';
-import { NearbyDummyList } from '../../../data/DummyDataList';
+import { DummyTournamentImage, NearbyDummyList } from '../../../data/DummyDataList';
 import Text from '@components/Text';
-import { FontSizes, Fonts } from '@constants/common';
+import { FontSizes, Fonts, ResizeMode } from '@constants/common';
 import { ItemProps, ListItemProps, PpaTournamentProps } from './Types/types';
 import { isGuestUser } from '@utils/authRoles';
 import { navigate } from '@utils/navUtils';
@@ -14,6 +14,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { Links } from '@constants/links';
 
+// PPA Tournaments
 const NearbyHorizontalList = ({ showSignupModal }: PpaTournamentProps) => {
   const [listData, setListData] = useState(NearbyDummyList);
   const isGuestLogin = isGuestUser();
@@ -42,7 +43,13 @@ const NearbyHorizontalList = ({ showSignupModal }: PpaTournamentProps) => {
         }}
         style={styles.listMainView}
       >
-        <View style={styles.listImgView} />
+        <View style={styles.listImgView}>
+          <Image
+            source={{ uri: DummyTournamentImage }}
+            style={styles.tournamentLogo}
+            resizeMode={ResizeMode.contain}
+          />
+      </View>
         <View style={styles.listTextView}>
           <Text
             content={item.startDate + '-' + item.endDate}
