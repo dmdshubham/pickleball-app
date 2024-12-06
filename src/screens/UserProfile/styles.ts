@@ -36,6 +36,8 @@ export const styles = StyleSheet.create({
     height: Spacing.xxxxLarge3,
     width: Spacing.xxxxLarge3,
     borderRadius: BorderRadius.large50,
+    borderWidth: BorderWidth.extraSmall1,
+    borderColor: Color.white,
   },
   detailContainer: {
     marginLeft: Spacing.large2,

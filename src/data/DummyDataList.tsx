@@ -829,3 +829,24 @@ export const defaultCountryObj = {
   is_enabled: true,
   region_type: '',
 };
+
+export const gamesResults = [
+  {
+    id: '1',
+    date: 'Sat, 13 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    team1: [{ player: 'C. Johns' }, { player: 'A. Waters' }],
+    team2: [{ player: 'S. Johns' }, { player: 'K. West' }],
+    score: { team1: 11, team2: 9 },
+  },
+  {
+    id: '2',
+    date: 'Sun, 14 April',
+    time: '9:00am',
+    location: 'Eureka Valley',
+    team1: [{ player: 'C. Johns' }],
+    team2: [{ player: 'K. West' }],
+    score: { team1: 0, team2: 11 },
+  },
+];
