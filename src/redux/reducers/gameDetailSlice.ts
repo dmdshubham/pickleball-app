@@ -3,6 +3,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { getGameDetailApi } from '@apis/Services/gameService';
+import { changeGameDetailObj } from '../../models/gameModel';
 
 // Async thunk for handling game detail
 export const gameDetail = createAsyncThunk(
@@ -10,7 +11,8 @@ export const gameDetail = createAsyncThunk(
   async (gameId, { rejectWithValue }) => {
     try {
       const response = await getGameDetailApi(gameId);
-      return response;
+      const formatedRes = changeGameDetailObj(response)
+      return formatedRes;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_GAME_DETAIL);
       return rejectWithValue(error);

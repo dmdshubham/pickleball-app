@@ -41,6 +41,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import GameInvite from '@screens/GameInvite';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useGameDetail } from '@redux/hooks/useGameDetails';
+import { changePlayerObj } from '../../models/playerModel';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -56,14 +57,21 @@ const GameInfo = ({ route }) => {
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
   const { getGameDetail, gameDetailData } = useGameDetail();
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const [isOrganiser, setIsOrganiser] = useState(false);
   const { joinGameWithCode } = useJoinGame();
   const { t } = useTranslation();
   const { gamePermission } = useGameSettings();
   const userProps = useUserTrackingProps();
 
   useEffect(()=> {
-    getGameDetail(gameId ?? gameDetails.id)  // TODO: Once changes deployeed from BE, player list can be fetched.
+    getGameDetail(gameId ?? gameDetails.id)
   }, [])
+
+  useEffect(()=> {
+    setGoingMemberList(gameDetailData?.players_joined ?? [])
+    setInvitedMemberList(gameDetailData?.players_invited ?? [])
+    setIsOrganiser(gameDetailData?.is_admin ?? false)
+  }, [gameDetailData])
 
   const plusButtonClick = () => {
     if (isGuestLogin) {
@@ -104,10 +112,11 @@ const GameInfo = ({ route }) => {
   };
 
   const renderProfiles = ({ item, index }) => {
+    const playerDetail = changePlayerObj(item)
     return (
       <ProfileRatingCard
-        userDetails={item}
-        canRemove={isSelfOrOrganiser(item.userId)}
+        userDetails={playerDetail}
+        canRemove={isSelfOrOrganiser(playerDetail.userId)}
         removePlayer={removePlayer}
       />
     );
@@ -139,8 +148,7 @@ const GameInfo = ({ route }) => {
     gamePermission(params);
   };
   const isUserOrganiser = () => {
-    // TODO: - If user created the game
-    return isGuestLogin ? false : true;
+    return isGuestLogin ? false : isOrganiser;
   };
 
   const onEditGame = () => {
