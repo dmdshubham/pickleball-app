@@ -48,6 +48,7 @@ const API_ENDPOINTS = {
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
   CREATE_NEW_GROUP: `${GROUP_ENDPOINT}/`,
   JOIN_GROUP: `${GROUP_ENDPOINT}/join`,
+  DISCOVER_CHAT:`${GROUP_ENDPOINT}/discover`,
 
   // Phone Verification :
   COUNTRY_CODES: `${DATA_ENDPOINT}/lookup_countries?current_page=1&is_enabled=true&page_size=300`,

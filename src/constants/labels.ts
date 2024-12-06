@@ -530,6 +530,7 @@ export const Labels = {
     EnterName: 'Enter Name',
     ChangeGroupImage: 'Change group image',
     EditGroup: 'Edit Group',
+    leaveChat: 'Leave Chat',
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',

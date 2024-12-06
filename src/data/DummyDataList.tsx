@@ -587,23 +587,23 @@ export const createdGameInfo = {
 export const groupSettingsMenu = [
   {
     icon: <MemberIcon />,
-    label: Labels.chatFeed.members,
+    label: 'Labels.chatFeed.members',
     subtitle: Labels.chatFeed.subtitle,
     key: ChatEnum.members,
   },
   {
     icon: <ChatGameIcon />,
-    label: Labels.exploreScreen.Game,
+    label: 'Labels.exploreScreen.Game',
     key: ChatEnum.game,
   },
   {
     icon: <ChatCourtsIcon strokeWidth={2} />,
-    label: Labels.exploreScreen.Courts,
+    label: 'Labels.exploreScreen.Courts',
     key: SliceNames.courts,
   },
   {
     icon: <LeaveIcon />,
-    label: Labels.chatFeed.leaveGroup,
+    label: 'Labels.chatFeed.leaveGroup',
     key: ChatEnum.leaveGroup,
   },
 ];
