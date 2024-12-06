@@ -25,6 +25,7 @@ export interface ReportUserModalProps {
 
 export interface FollowCountsViewProps {
   data: UserDataProps;
+  onClickDetail: (val: string) => void;
 }
 
 export interface UserPaddleListProps {
