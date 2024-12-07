@@ -21,7 +21,7 @@ import { ProfileActivityData, ProfileUserData } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
-import { useRoute } from '@react-navigation/native';
+import { useIsFocused, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import { ChatEnum, Color, IconSize } from '@constants/common';
 import {
@@ -68,6 +68,8 @@ const UserProfile = ({}) => {
     getUserProfileDetails,
     getUserPaddleDetails,
   } = useGetUserProfile();
+  const isFocused = useIsFocused();
+
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
 
@@ -76,6 +78,10 @@ const UserProfile = ({}) => {
       setData(userData);
     }
   }, [userData]);
+
+  useEffect(() => {
+    getUserProfileDetails(userId);
+  }, [isFocused]);
 
   useEffect(() => {
     if (userId) {
