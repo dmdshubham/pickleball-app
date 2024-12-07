@@ -6,7 +6,6 @@ import { errorMessage } from '@constants/errorMessage';
 import { handleError, requestMethod } from '@apis/Utils/utils';
 import { API_RESPONSE } from '@constants/apiResponse';
 import { RequestMethodsEnum } from '@enums/ENUM';
-
 export type RequestFunction = (
   url: string,
   data?: any,
@@ -48,10 +47,7 @@ const handleRequest = async (
       Alert.alert(errorMessage.INCORRECT_PASSWORD);
     } else if (apiError) {
       handleError(error);
-    } else {
-      Alert.alert(errorMessage.INTERNAL_SERVER_ERROR);
     }
-
     throw error;
   }
 };
