@@ -321,3 +321,13 @@ export interface FriendListTypes {
   inviteAccepted?: boolean;
   userId: string | number;
 }
+
+export interface ProfileInfoProps {
+  memberId: string;
+  profilePicture: string;
+  isAdmin: boolean;
+  joinedAt: string;
+  firstName: string;
+  lastName: string;
+  handle?: string | null;
+}

@@ -56,7 +56,7 @@ import {
       borderRadius: BorderRadius.medium3,
     },
     userName: {
-      marginLeft: Spacing.xLarge4,
+      marginLeft: Spacing.medium4,
       fontSize: FontSizes.fontMedium5,
       fontFamily: Fonts.workSansMedium,
       width: Percentages.percent75,

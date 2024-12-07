@@ -1,6 +1,7 @@
 import { ItemProps } from '@components/GameCard/types';
 import { GameType } from '@constants/common';
 import { DATE_FORMATS } from '@constants/formats';
+import { ProfileInfoProps } from '../types/common';
 import { formatDate, insertDecimal } from '@utils/commonUtils';
 
 export interface GameResultType {
@@ -10,6 +11,12 @@ export interface GameResultType {
 export interface GameLocationCollection {
   location: any;
   games: any;
+}
+
+export interface GameDetailResponse {
+  is_admin: boolean;
+  players_joined: ProfileInfoProps[];
+  players_invited: ProfileInfoProps[];
 }
 
 export const validateNearByGameData = nearByGameRes => {
@@ -53,6 +60,21 @@ export const changeApiGameObj = (apiGameObj: any) => {
   // gameObj.is_favorite = apiGameObj.is_favorite  // TODO: API key required.
   return gameObj;
 };
+
+
+export const changeGameDetailObj = (apiGameDetailObj: any) => {
+  let gameDetailObj: GameDetailResponse = {
+    is_admin: false,
+    players_invited: [],
+    players_joined: []
+  }
+  if(apiGameDetailObj){
+    gameDetailObj.is_admin = apiGameDetailObj.is_admin;
+    gameDetailObj.players_invited = apiGameDetailObj.players_invited;
+    gameDetailObj.players_joined = apiGameDetailObj.players_joined;
+  }
+  return gameDetailObj;
+}
 
 export const getGameType = (game_format_id: number) => {
   switch (game_format_id) {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   FlatList,
   Image,
@@ -24,8 +24,8 @@ import { PlusBlack } from '@assets/images';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
-import { goBack, navigate, popToTop, push } from '@utils/navUtils';
-import { DummyChannelId, DummyUserImage, GameMemberList } from '../../data/DummyDataList';
+import { goBack, navigate, push } from '@utils/navUtils';
+import { DummyChannelId, DummyUserImage } from '../../data/DummyDataList';
 import * as screens from '../../constants/screens';
 import Settings from '@assets/images/settings';
 import GamePermissionPopup from './GamePermissionPopup';
@@ -40,11 +40,14 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import GameInvite from '@screens/GameInvite';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useGameDetail } from '@redux/hooks/useGameDetails';
+import { changePlayerObj } from '../../models/playerModel';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
-  const [goingMemberList, setGoingMemberList] = useState(GameMemberList);
-  const [invitedMemberList, setInvitedMemberList] = useState(GameMemberList);
+  const [goingMemberList, setGoingMemberList] = useState([]);
+  const [invitedMemberList, setInvitedMemberList] = useState([]);
   const [showGamePermissions, setShowGamePermissions] = useState(false);
   const [showJoinSuccess, setShowJoinSuccess] = useState(false);
 
@@ -53,12 +56,24 @@ const GameInfo = ({ route }) => {
   const isGuestLogin = isGuestUser();
   const { gameDetails, gameId, isGameRequest = false } = route?.params;
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
-
+  const { getGameDetail, gameDetailData, loading } = useGameDetail();
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const [isOrganiser, setIsOrganiser] = useState(false);
   const { joinGameWithCode } = useJoinGame();
   const { t } = useTranslation();
   const { gamePermission } = useGameSettings();
   const userProps = useUserTrackingProps();
+
+  useEffect(()=> {
+    getGameDetail(gameId ?? gameDetails.id)
+  }, [])
+
+  useEffect(()=> {
+    setGoingMemberList(gameDetailData?.players_joined ?? [])
+    setInvitedMemberList(gameDetailData?.players_invited ?? [])
+    setIsOrganiser(gameDetailData?.is_admin ?? false)
+  }, [gameDetailData])
+
   const plusButtonClick = () => {
     if (isGuestLogin) {
       setShowSignupModal(true);
@@ -97,17 +112,12 @@ const GameInfo = ({ route }) => {
     });
   };
 
-  const resetToHome = () => {
-    popToTop();
-    amplitudeTrackEvent(amplitudeEvents.RESET_TO_HOME, userProps, {
-      screenName: screens.GAME_INFO,
-    });
-  };
   const renderProfiles = ({ item, index }) => {
+    const playerDetail = changePlayerObj(item)
     return (
       <ProfileRatingCard
-        userDetails={item}
-        canRemove={isSelfOrOrganiser(item.userId)}
+        userDetails={playerDetail}
+        canRemove={isSelfOrOrganiser(playerDetail.userId)}
         removePlayer={removePlayer}
       />
     );
@@ -139,8 +149,7 @@ const GameInfo = ({ route }) => {
     gamePermission(params);
   };
   const isUserOrganiser = () => {
-    // TODO: - If user created the game
-    return isGuestLogin ? false : true;
+    return isGuestLogin ? false : isOrganiser;
   };
 
   const onEditGame = () => {
@@ -328,6 +337,9 @@ const GameInfo = ({ route }) => {
             undoJoin={undoJoinGame}
           />
         ) : null}
+        {loading ? 
+            <ActivityIndicatorComponent visible={loading} /> : null
+          }
       </>
     );
   };
