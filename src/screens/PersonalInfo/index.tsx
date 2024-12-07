@@ -102,7 +102,7 @@ const PersonalInfo = () => {
       clearUserStateData();
     }
     if (step === StepsUI.uploadProfile) {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   }, [step]);
 
