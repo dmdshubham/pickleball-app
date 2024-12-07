@@ -17,6 +17,7 @@ import { goBack, navigate, replace } from '@utils/navUtils';
 import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
+  APP,
   PROFILE_AVAILABILITY,
   PROFILE_FAV_COURTS,
 } from '@constants/screens';
