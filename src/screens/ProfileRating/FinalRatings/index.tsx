@@ -41,10 +41,10 @@ const FinalRatings = () => {
       <TextWrapper>
         <Text
           content={'Labels.ratings.Rating_Header_Success'}
-          style={globalStyles.primaryText}
+          style={[globalStyles.primaryText, styles.padding24]}
         />
       </TextWrapper>
-      <DuprRatingCard />
+      <View style={styles.padding24}><DuprRatingCard /></View>
     </>
   );
 
@@ -69,10 +69,10 @@ const FinalRatings = () => {
             <ActivityIndicatorComponent visible={loading} />
           ) : (
             <>
+              {renderHeader()}
               <FlatList
                 data={[]}
-                renderItem={null}
-                ListHeaderComponent={renderHeader}
+                renderItem={null}             
                 ListEmptyComponent={<RatingsInfo />}
                 contentContainerStyle={styles.scrollViewContent}
               />

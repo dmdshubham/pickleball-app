@@ -17,8 +17,8 @@ export const styles = StyleSheet.create({
   },
   scrollViewContent: {
     flexGrow: Spacing.xSmall1,
-    padding: Spacing.large3,
     paddingBottom: Spacing.large2,
+    paddingHorizontal: Spacing.large3
   },
   padding24: {
     paddingHorizontal: Spacing.large3,
@@ -32,5 +32,5 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center, 
     alignItems: Alignment.center, 
     marginBottom: Spacing.large2
-  }
+  },
 });
