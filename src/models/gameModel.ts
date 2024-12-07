@@ -17,6 +17,8 @@ export interface GameDetailResponse {
   is_admin: boolean;
   players_joined: ProfileInfoProps[];
   players_invited: ProfileInfoProps[];
+  allow_invite_others?: boolean;
+  allow_private_message_admin?: boolean;
 }
 
 export const validateNearByGameData = nearByGameRes => {
@@ -61,20 +63,24 @@ export const changeApiGameObj = (apiGameObj: any) => {
   return gameObj;
 };
 
-
 export const changeGameDetailObj = (apiGameDetailObj: any) => {
   let gameDetailObj: GameDetailResponse = {
     is_admin: false,
     players_invited: [],
-    players_joined: []
-  }
-  if(apiGameDetailObj){
+    players_joined: [],
+    allow_invite_others: false,
+    allow_private_message_admin: false,
+  };
+  if (apiGameDetailObj) {
     gameDetailObj.is_admin = apiGameDetailObj.is_admin;
     gameDetailObj.players_invited = apiGameDetailObj.players_invited;
     gameDetailObj.players_joined = apiGameDetailObj.players_joined;
+    gameDetailObj.allow_invite_others = apiGameDetailObj.allow_invite_others;
+    gameDetailObj.allow_private_message_admin =
+      apiGameDetailObj.allow_private_message_admin;
   }
   return gameDetailObj;
-}
+};
 
 export const getGameType = (game_format_id: number) => {
   switch (game_format_id) {

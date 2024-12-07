@@ -64,15 +64,17 @@ const GameInfo = ({ route }) => {
   const { gamePermission } = useGameSettings();
   const userProps = useUserTrackingProps();
 
-  useEffect(()=> {
-    getGameDetail(gameId ?? gameDetails.id)
-  }, [])
+  useEffect(() => {
+    getGameDetail(gameId ?? gameDetails.id);
+  }, []);
 
-  useEffect(()=> {
-    setGoingMemberList(gameDetailData?.players_joined ?? [])
-    setInvitedMemberList(gameDetailData?.players_invited ?? [])
-    setIsOrganiser(gameDetailData?.is_admin ?? false)
-  }, [gameDetailData])
+  useEffect(() => {
+    setGoingMemberList(gameDetailData?.players_joined ?? []);
+    setInvitedMemberList(gameDetailData?.players_invited ?? []);
+    setIsOrganiser(gameDetailData?.is_admin ?? false);
+    setCanInviteOther(gameDetailData?.allow_invite_others ?? false);
+    setCanMsgToAdmin(gameDetailData?.allow_private_message_admin ?? false);
+  }, [gameDetailData]);
 
   const plusButtonClick = () => {
     if (isGuestLogin) {
@@ -113,7 +115,7 @@ const GameInfo = ({ route }) => {
   };
 
   const renderProfiles = ({ item, index }) => {
-    const playerDetail = changePlayerObj(item)
+    const playerDetail = changePlayerObj(item);
     return (
       <ProfileRatingCard
         userDetails={playerDetail}
@@ -194,12 +196,12 @@ const GameInfo = ({ route }) => {
     navigate(screens.GROUP_CHANNEL, {
       // channelUrl: item?.channel_url,
       channelUrl: DummyChannelId,
-    })
-  }
+    });
+  };
 
   const onButtonPress = () => {
     if (isUserOrganiser()) {
-      sendMessageToGameGroup()
+      sendMessageToGameGroup();
     } else if (isJoined) {
       inviteFriends();
     } else {
@@ -337,9 +339,7 @@ const GameInfo = ({ route }) => {
             undoJoin={undoJoinGame}
           />
         ) : null}
-        {loading ? 
-            <ActivityIndicatorComponent visible={loading} /> : null
-          }
+        {loading ? <ActivityIndicatorComponent visible={loading} /> : null}
       </>
     );
   };
