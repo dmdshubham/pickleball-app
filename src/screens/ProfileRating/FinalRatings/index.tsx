@@ -43,7 +43,9 @@ const FinalRatings = () => {
           style={[globalStyles.primaryText, styles.padding24]}
         />
       </TextWrapper>
-      <View style={styles.padding24}><DuprRatingCard /></View>
+      <View style={styles.padding24}>
+        <DuprRatingCard />
+      </View>
     </>
   );
 
@@ -77,19 +79,18 @@ const FinalRatings = () => {
                   {renderFooter()}
                 </View>
               )}
-             
             </>
           )}
         </View>
         <View style={styles.disconnectDupr}>
-                <Button
-                  onPress={() => disconnectDupr()}
-                  width={Percentages.percent85}
-                  title={'Labels.ratings.Disconnect_Dupr'}
-                  role={ButtonRole.transparentContainerYellow}
-                  color={Color.white}
-                />
-              </View>
+          <Button
+            onPress={() => disconnectDupr()}
+            width={Percentages.percent85}
+            title={'Labels.ratings.Disconnect_Dupr'}
+            role={ButtonRole.transparentContainerYellow}
+            color={Color.white}
+          />
+        </View>
       </View>
     </CommonSafeAreaView>
   );
