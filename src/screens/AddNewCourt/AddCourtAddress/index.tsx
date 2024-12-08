@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { View, Alert, Pressable } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
@@ -27,14 +27,36 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
     setInputText('');
     googlePlacesRef.current?.setAddressText('');
     onSelectLocation(null);
+    setMarkerPosition(null);
   };
 
   const handleLongPress = async (event) => {
     const { latitude, longitude } = event.nativeEvent.coordinate;
-    setMarkerPosition({ latitude, longitude }); 
+    const newMarkerPosition = { latitude, longitude };
+    setMarkerPosition(newMarkerPosition);
     const addressDetails = await getGeocodeFromLatLng(latitude, longitude);
     googlePlacesRef.current?.setAddressText(addressDetails?.address);
     onMapLongPress(addressDetails);
+  };
+
+  useEffect(() => {
+    if (selectedLocation) {
+      setMarkerPosition({
+        latitude: selectedLocation?.latitude,
+        longitude: selectedLocation?.longitude,
+      });
+    }
+  }, [selectedLocation]);
+
+  const getEffectiveMarkerPosition = () => {
+    if (markerPosition) {return markerPosition;}
+    if (selectedLocation) {
+      return {
+        latitude: selectedLocation?.latitude,
+        longitude: selectedLocation?.longitude,
+      };
+    }
+    return null;
   };
 
   return (
@@ -46,9 +68,12 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
           onPress={(data, details = null) => {
             handleLocationSelect(details);
             onSelectLocation(details);
-            setMarkerPosition(details?.geometry?.location);
+            setMarkerPosition({
+              latitude: details?.geometry?.location?.lat,
+              longitude: details?.geometry?.location?.lng,
+            });
           }}
-          onFail={error => {
+          onFail={(error) => {
             Alert.alert(`Error: ${error}`);
           }}
           query={{
@@ -60,10 +85,11 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
           textInputProps={{
             placeholderTextColor: Color.dimGray,
             value: inputText,
-            onChangeText: text => {
+            onChangeText: (text) => {
               setInputText(text);
               if (text.length === 0) {
                 onSelectLocation(null);
+                setMarkerPosition(null);
               }
             },
           }}
@@ -93,7 +119,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
             ref={customMapViewRef}
             radius={10}
             location={location}
-            marker={markerPosition}
+            marker={getEffectiveMarkerPosition()}
             showBottomSheet={true}
             handleLongPress={handleLongPress}
           />

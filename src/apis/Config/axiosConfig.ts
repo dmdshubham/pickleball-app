@@ -4,7 +4,14 @@ import { Alert } from 'react-native';
 import Config from 'react-native-config';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { getToken } from '@utils/storageUtils';
-import { DATA_ENDPOINT, FEEDS_ENDPOINT, LOCATION_ENDPOINT } from './apiEndpoints';
+import {
+  DATA_ENDPOINT,
+  FEEDS_ENDPOINT,
+  LOCATION_ENDPOINT,
+} from './apiEndpoints';
+import { Buttons } from '@constants/labels';
+
+const alertVisibleRef = { current: false }; // Mimic useRef for alert visibility
 
 const client: AxiosInstance = axios.create({
   baseURL: `${Config.BASE_URL}`, //https://dev-api.pbgo.io
@@ -20,19 +27,33 @@ client.interceptors.request.use(
     if (config.url && config.url?.includes(FEEDS_ENDPOINT)) {
       // for home feeds API, we are using different base url
       config.baseURL = Config.FEEDS_BASE_URL;
-    } if(config.url && config.url?.includes(DATA_ENDPOINT)) {
+    }
+    if (config.url && config.url?.includes(DATA_ENDPOINT)) {
       config.baseURL = Config.PICKELBALL_BASE_URL;
-    } else if(config.url && config.url?.includes(LOCATION_ENDPOINT)){
-      // In UAT, for feed & location API, URL is https://uat.pbgo.io/ 
+    } else if (config.url && config.url?.includes(LOCATION_ENDPOINT)) {
+      // In UAT, for feed & location API, URL is https://uat.pbgo.io/
       config.baseURL = Config.LOCATION_BASE_URL;
     }
 
     const state = await NetInfo.fetch();
-    if (!state.isConnected) {
-      Alert.alert(API_ERROR_RESPONSE.NO_INTERNET);
+    if (!state.isConnected && !alertVisibleRef.current) {
+      alertVisibleRef.current = true; // Set the flag to true
+      Alert.alert(
+        API_ERROR_RESPONSE.NO_INTERNET_TITLE,
+        API_ERROR_RESPONSE.NO_INTERNET,
+        [
+          {
+            text: Buttons.OK,
+            onPress: () => {
+              alertVisibleRef.current = false; // Reset the flag when dismissed
+            },
+          },
+        ],
+        { cancelable: false },
+      );
       return Promise.reject(API_ERROR_RESPONSE.NO_INTERNET);
     }
-    
+
     if (!config.headers['PB-API-TOKEN']) {
       const token = await getToken();
       if (token) {
