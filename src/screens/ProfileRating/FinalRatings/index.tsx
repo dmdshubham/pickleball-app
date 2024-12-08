@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, SafeAreaView, View } from 'react-native';
+import { View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import TextWrapper from '@components/TextWrapper';
 import { ButtonRole, Color, Percentages, Steps } from '@constants/common';
@@ -7,7 +7,6 @@ import ProgressView from '@components/ProgressView';
 import { styles } from './styles';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { Labels } from '@constants/labels';
 import DuprRatingCard from '../DuprRatingCard';
 import RatingsInfo from '../RatingsInfo';
 import { MY_ACCOUNT, PROFILE_SET_LOCATION } from '@constants/screens';
@@ -41,10 +40,12 @@ const FinalRatings = () => {
       <TextWrapper>
         <Text
           content={'Labels.ratings.Rating_Header_Success'}
-          style={globalStyles.primaryText}
+          style={[globalStyles.primaryText, styles.padding24]}
         />
       </TextWrapper>
-      <DuprRatingCard />
+      <View style={styles.padding24}>
+        <DuprRatingCard />
+      </View>
     </>
   );
 
@@ -56,7 +57,7 @@ const FinalRatings = () => {
     />
   );
 
-  const disconnectDupr = () =>{
+  const disconnectDupr = () => {
     clearUserRatingsData();
     pop();
   };
@@ -69,29 +70,26 @@ const FinalRatings = () => {
             <ActivityIndicatorComponent visible={loading} />
           ) : (
             <>
-              <FlatList
-                data={[]}
-                renderItem={null}
-                ListHeaderComponent={renderHeader}
-                ListEmptyComponent={<RatingsInfo />}
-                contentContainerStyle={styles.scrollViewContent}
-              />
-              {from !== MY_ACCOUNT ?
+              {renderHeader()}
+              <View style={styles.padding24}>
+                <RatingsInfo />
+              </View>
+              {from !== MY_ACCOUNT && (
                 <View style={[globalStyles.footer, styles.footerBg]}>
                   {renderFooter()}
                 </View>
-                : null}
-              <View style={styles.disconnectDupr}>
-                <Button
-                  onPress={() => disconnectDupr()}
-                  width={Percentages.percent85}
-                  title={'Labels.ratings.Disconnect_Dupr'}
-                  role={ButtonRole.transparentContainerYellow}
-                  color={Color.white}
-                />
-              </View>
+              )}
             </>
           )}
+        </View>
+        <View style={styles.disconnectDupr}>
+          <Button
+            onPress={() => disconnectDupr()}
+            width={Percentages.percent85}
+            title={'Labels.ratings.Disconnect_Dupr'}
+            role={ButtonRole.transparentContainerYellow}
+            color={Color.white}
+          />
         </View>
       </View>
     </CommonSafeAreaView>
