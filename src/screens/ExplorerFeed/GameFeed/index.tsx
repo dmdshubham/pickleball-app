@@ -191,6 +191,7 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
         ListFooterComponent={listFooterComponent}
         ListEmptyComponent={noGameNearby}
         contentContainerStyle={styles.flatlistStyle}
+        showsVerticalScrollIndicator={false}
       />
     </View>
   );

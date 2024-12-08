@@ -154,6 +154,7 @@ const FriendsFeed = () => {
         ListHeaderComponent={locationListHeader}
         ListEmptyComponent={noFriendAdded}
         contentContainerStyle={styles.flatlistStyle}
+        showsVerticalScrollIndicator={false}
       />
     </View>
   );
