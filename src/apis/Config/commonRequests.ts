@@ -47,6 +47,10 @@ const handleRequest = async (
       Alert.alert(errorMessage.INCORRECT_PASSWORD);
     } else if (apiError) {
       handleError(error);
+    } else if (error?.error === 'Invalid input') {
+      Alert.alert(
+        'The provided input is invalid. Please review and correct your entries.',
+      );
     }
     throw error;
   }
