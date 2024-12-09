@@ -46,7 +46,7 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
   const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
-  const radiusToSearchGame = 10; // TODO : Distance radius will be selcted by user in player profile (API change required)
+  const radiusToSearchGame = 20; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
