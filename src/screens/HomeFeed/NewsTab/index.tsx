@@ -69,7 +69,6 @@ const NewsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
   }, [hasPermission]);
 
   useEffect(()=> {
-    console.log(">>>isRefreshing",isRefreshing)
     if(isRefreshing){
       fetchHomeFeedNews();
     }
