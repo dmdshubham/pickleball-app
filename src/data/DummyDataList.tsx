@@ -775,6 +775,20 @@ export const profileMoreOptionData = [
     key: ProfileEnum.report,
   },
 ];
+export const ownProfileMoreOptionData = [
+  {
+    id: '1',
+    icon: <ShareYellowIcon />,
+    label: Labels.contacts.share,
+    key: ProfileEnum.share,
+  },
+  {
+    id: '2',
+    icon: <BlockIcon />,
+    label: Labels.contacts.blockList,
+    key: ProfileEnum.blockList,
+  },
+];
 
 export const ReportUserReason = [
   {

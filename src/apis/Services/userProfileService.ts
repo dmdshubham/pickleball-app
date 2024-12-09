@@ -10,3 +10,9 @@ export const userProfilePaddleService = async (id: string) => {
   const response = await getData(API_ENDPOINTS.GET_USER_PROFILE_PADDLE + id);
   return response;
 };
+
+export const getBlockedAccountList = async () => {
+  const response = await getData(API_ENDPOINTS.GET_BLOCK_LIST);
+  return response;
+};
+

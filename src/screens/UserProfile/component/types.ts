@@ -14,7 +14,9 @@ export interface ProfileOptionModalProps {
   onPressUnfollow: () => void;
   onPressBlock: () => void;
   onPressReport: () => void;
+  onPressBlockedAccount:()=>void;
   is_followed: boolean;
+  isMyAccount:boolean;
 }
 
 export interface ReportUserModalProps {
