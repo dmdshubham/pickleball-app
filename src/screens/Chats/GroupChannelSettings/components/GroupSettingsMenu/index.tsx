@@ -5,9 +5,7 @@ import styles from './styles';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import ToggleSwitch from '@components/ToggleSwitch';
 import { ChatEnum, SliceNames } from '@constants/common';
-import {
-  groupSettingsMenu,
-} from '../../../../../data/DummyDataList';
+import { groupSettingsMenu } from '../../../../../data/DummyDataList';
 import MenuItem from '../MenuItem';
 import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
 
@@ -43,7 +41,13 @@ const GroupSettingsMenu = ({
   }: {
     item: GroupSettingsMenuItem;
     index: number;
-  }) => <MenuItem item={item} handlePress={() => handlePress(item.key)} />;
+  }) => (
+    <MenuItem
+      item={item}
+      memberCount={channel?.memberCount}
+      handlePress={() => handlePress(item.key)}
+    />
+  );
 
   const filteredMenuItem = groupSettingsMenu.filter(ele =>
     channel?.myMemberState === String(ChatEnum.joined)

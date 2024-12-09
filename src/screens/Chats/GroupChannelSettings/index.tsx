@@ -44,6 +44,7 @@ import { GameInviteLink } from '../../../data/DummyDataList';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -54,6 +55,7 @@ const GroupChannelSettings = () => {
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [openNameModal, setOpenNameModal] = useState(false);
   const [openImageModal, setOpenImageModal] = useState(false);
+  const [visible, setVisible] = useState(false);
   const forceUpdate = useForceUpdate();
   const userProps = useUserTrackingProps();
 
@@ -70,7 +72,7 @@ const GroupChannelSettings = () => {
         title={
           channel?.customType === ChatEnum.PrivateChat
             ? privateChannelName
-            :  channel?.name
+            : channel?.name
         }
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
@@ -80,12 +82,16 @@ const GroupChannelSettings = () => {
     ),
     Info: () => (
       <GroupInfoComponent
-        channelName={channel?.customType === ChatEnum.PrivateChat
-          ? privateChannelName
-          :  channel?.name}
-        channelCover={ channel?.customType === ChatEnum.PrivateChat
-          ? privateChannelProfile
-          :  channel?.coverUrl}
+        channelName={
+          channel?.customType === ChatEnum.PrivateChat
+            ? privateChannelName
+            : channel?.name
+        }
+        channelCover={
+          channel?.customType === ChatEnum.PrivateChat
+            ? privateChannelProfile
+            : channel?.coverUrl
+        }
       />
     ),
     Menu: () => (
@@ -133,13 +139,15 @@ const GroupChannelSettings = () => {
       setOpenNameModal(false);
     },
     [channel],
-    
   );
 
   const updatePhoto = useCallback(
     async (params: SendbirdGroupChannelUpdateParams) => {
+      setOpenImageModal(false);
+      setVisible(true);
       await channel?.updateChannel(params);
       forceUpdate();
+      setVisible(false);
     },
     [channel],
   );
@@ -148,7 +156,7 @@ const GroupChannelSettings = () => {
     updateChannel({ name: name });
     amplitudeTrackEvent(amplitudeEvents.CHANNEL_NAME_CHANGE, userProps, {
       screenName: GROUP_CHANNEL_SETTINGS,
-      name:name
+      name: name,
     });
   };
 
@@ -200,6 +208,7 @@ const GroupChannelSettings = () => {
 
   return (
     <CommonSafeAreaView style={styles.safeAreaStyle}>
+      <ActivityIndicatorComponent visible={visible} />
       <GroupChannelSettingsFragment2
         channel={channel}
         onPressHeaderLeft={() => navigation.goBack()}
