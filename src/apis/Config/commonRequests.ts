@@ -11,13 +11,14 @@ export type RequestFunction = (
   data?: any,
   config?: any,
 ) => Promise<AxiosResponse>;
-
 const handleRequest = async (
   request: RequestFunction,
   url: string,
   data?: any,
   header?: Record<string, string>,
 ): Promise<AxiosResponse> => {
+  let count = 0;
+
   try {
     // Default headers based on URL conditions
     const defaultHeaders: Record<string, string> = {};
@@ -44,11 +45,20 @@ const handleRequest = async (
   } catch (error: any) {
     const apiError = error?.response?.data?.error;
     if (apiError === API_RESPONSE.INCORRECT_USERNAME_PASSWORD) {
-      Alert.alert(errorMessage.INCORRECT_PASSWORD);
+      count += 1;
+      count == 1 ? Alert.alert(errorMessage.INCORRECT_PASSWORD) : null;
     } else if (apiError) {
-      handleError(error);
+      count += 1;
+
+      count == 1 ? handleError(error) : null;
     } else if (error?.error === ErrorKey.INVALID_INPUT) {
-      Alert.alert(API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE);
+      count += 1;
+
+      count == 1 ? Alert.alert(API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE) : null;
+    } else {
+      count += 1;
+
+      count == 1 ? Alert.alert(errorMessage.INTERNAL_SERVER_ERROR) : null;
     }
     throw error;
   }
