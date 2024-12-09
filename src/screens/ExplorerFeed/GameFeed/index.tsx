@@ -79,6 +79,9 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
       );
       setCourtData(courtsForMap);
     }
+    else{
+      setCourtData([]);
+    }
   }, [nearByGameData]);
 
   const createGame = () => {
