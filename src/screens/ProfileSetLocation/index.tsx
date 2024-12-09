@@ -22,13 +22,19 @@ import { Linking, View } from 'react-native';
 import { openSettings } from 'react-native-permissions';
 import { useDispatch } from 'react-redux';
 import { styles } from './styles';
-import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import MapView from 'react-native-maps';
 import globalStyles from '@styles/globalStyles';
+import DeviceInfo from 'react-native-device-info';
 import { AppDispatch } from '@redux/store';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 interface LocationTypeProps {
   latitude: number;
   longitude: number;
@@ -67,14 +73,25 @@ const ProfileSetLocation = () => {
     }
   }, [courtsData, dispatch]);
 
-  const handleGoToSetting = () => {
+  const handleGoToSetting = async () => {
     try {
+      const enabled = await DeviceInfo.isLocationEnabled();
       if (isiOS) {
-        Linking.openURL(OPEN_APP_SETTINGS);
+        if (enabled) {
+          Linking.openURL(OPEN_APP_SETTINGS);
+        } else {
+          Linking.openURL(OPEN_LOCATION_SETTINGS);
+        }
       } else {
-        openSettings();
+        if (enabled) {
+          openSettings();
+        } else {
+          Linking.openSettings().catch(() => {});
+        }
       }
-    } catch (error) {}
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    }
   };
 
   const animateToRegion = {

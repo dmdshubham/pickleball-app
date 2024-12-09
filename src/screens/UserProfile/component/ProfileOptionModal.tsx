@@ -3,7 +3,10 @@ import React from 'react';
 import { FlatList, View, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { profileMoreOptionData } from '../../../data/DummyDataList';
+import {
+  ownProfileMoreOptionData,
+  profileMoreOptionData,
+} from '../../../data/DummyDataList';
 import { ProfileEnum } from '@constants/common';
 import { ProfileOptionModalProps } from './types';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +20,8 @@ const ProfileOptionModal = ({
   onPressBlock,
   onPressReport,
   is_followed,
+  onPressBlockedAccount,
+  isMyAccount,
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
 
@@ -33,6 +38,9 @@ const ProfileOptionModal = ({
         break;
       case ProfileEnum.report:
         onPressReport();
+        break;
+      case ProfileEnum.blockList:
+        onPressBlockedAccount();
         break;
       default:
     }
@@ -64,7 +72,7 @@ const ProfileOptionModal = ({
       onClose={() => setSheetVisible(false)}>
       <View style={styles.bottomsheetView}>
         <FlatList
-          data={profileMoreOptionData}
+          data={isMyAccount ? ownProfileMoreOptionData : profileMoreOptionData}
           renderItem={renderItem}
           keyExtractor={item => item.id}
         />

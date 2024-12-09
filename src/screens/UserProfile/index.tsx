@@ -47,6 +47,8 @@ import useFollowUser from '@redux/hooks/useFollowUser';
 import FollowCountsView from './component/FollowCountsView';
 import UserPaddleList from './component/UserPaddleList';
 import { UserPaddleDataProps } from './types';
+import { BLOCKED_LIST } from '../../constants/screens';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
@@ -124,6 +126,11 @@ const UserProfile = ({}) => {
     setReportModal(true);
   };
 
+  const onPressBlockedAccount = () => {
+    setSheetVisible(false);
+    navigate(BLOCKED_LIST);
+  };
+
   const renderLocationCard = ({ item }: any) => {
     return (
       <LocationCard
@@ -184,6 +191,16 @@ const UserProfile = ({}) => {
     });
   };
 
+  const handleEditPofile = () => {
+    //TODO
+    // Edit Pofile functionality will implement here
+  };
+
+  const handleQRCode = () => {
+    //TODO
+    // QR code functionality will implement here
+  };
+
   const onClickDetail = (tabName: string) => {
     navigate(USER_PROFILE_FOLLOWER_LIST, {
       userId: userId,
@@ -192,7 +209,7 @@ const UserProfile = ({}) => {
   };
 
   return (
-    <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+    <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
       <ActivityIndicatorComponent visible={loading} />
       <Header
         goBack={() => goBack()}
@@ -203,7 +220,7 @@ const UserProfile = ({}) => {
         }
         titleStyle={styles.headerTitle}
         rightElement={
-          !checkIsLoginUser(userId) ? (
+          checkIsLoginUser(userId) ? (
             <Settings
               color={Color.arcticLime}
               width={IconSize.large3}
@@ -252,6 +269,30 @@ const UserProfile = ({}) => {
           {checkIsLoginUser(userId) ? (
             <View style={styles.actionButtons}>
               <TouchableOpacity
+                onPress={() => handleEditPofile()}
+                style={styles.followButton}>
+                <Text
+                  content={t('Labels.myAccount.yourProfile')}
+                  style={styles.buttonText}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => handleQRCode()}
+                style={styles.followButton}>
+                <Text
+                  content={t('Labels.myAccount.qrCode')}
+                  style={styles.buttonText}
+                />
+              </TouchableOpacity>
+              <TouchableOpacity
+                onPress={() => setSheetVisible(true)}
+                style={styles.moreButton}>
+                <Text content="•••" />
+              </TouchableOpacity>
+            </View>
+          ) : (
+            <View style={styles.actionButtons}>
+              <TouchableOpacity
                 onPress={() => handleFollow()}
                 style={[
                   data?.is_followed
@@ -285,7 +326,7 @@ const UserProfile = ({}) => {
                 <Text content="•••" />
               </TouchableOpacity>
             </View>
-          ) : null}
+          )}
         </View>
 
         {/* Tabs */}
@@ -352,7 +393,9 @@ const UserProfile = ({}) => {
         onPressUnfollow={() => onPressUnfollow()}
         onPressBlock={() => onPressBlock()}
         onPressReport={() => onPressReport()}
+        onPressBlockedAccount={() => onPressBlockedAccount()}
         is_followed={data?.is_followed}
+        isMyAccount={checkIsLoginUser(userId)}
       />
 
       <AlertModal
@@ -372,7 +415,7 @@ const UserProfile = ({}) => {
         isSheetVisible={reportSuccessModal}
         setSheetVisible={setReportSuccessModal}
       />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

@@ -530,6 +530,7 @@ export const Labels = {
     EnterName: 'Enter Name',
     ChangeGroupImage: 'Change group image',
     EditGroup: 'Edit Group',
+    leaveChat: 'Leave Chat',
   },
   resetPassword: {
     Reset_Password_Header: 'Great. You’ve got a couple of options.',
@@ -595,6 +596,7 @@ export const Labels = {
     share: 'Share',
     unfollow: 'Unfollow',
     block: 'Block',
+    blockList: 'Blocked account',
     report: 'Report',
     confirmAction: 'Are you sure you want to {action} this user?',
     inappropriateBehaviour: 'Inappropriate Behaviour',

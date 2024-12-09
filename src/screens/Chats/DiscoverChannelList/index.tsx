@@ -1,64 +1,91 @@
+import { useEffect } from 'react';
+import { FlatList, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+
 import { DISCOVER_CHAT, GROUP_CHANNEL } from '@constants/screens';
-import {
-  createGroupChannelListFragment,
-  useSendbirdChat,
-} from '@sendbird/uikit-react-native';
 import { navigate } from '@utils/navUtils';
-import GroupList from './components/GroupList';
-import { Labels } from '@constants/labels';
-import { Fragment } from 'react';
-import { ChatEnum, Length } from '@constants/common';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-
-const GroupChannelListFragment = createGroupChannelListFragment({
-  Header: () => null,
-});
+import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
+import GroupList from './components/GroupList';
+import styles from './styles';
+import { useIsFocused } from '@react-navigation/native';
+import Text from '@components/Text';
+import globalStyles from '@styles/globalStyles';
+import {
+  BorderRadius,
+  Color,
+  Dimension,
+  Fonts,
+  FontSizes,
+} from '@constants/common';
+import { rf, rw } from '@utils/commonUtils';
+import { ChatRoundIcon } from '@assets/images';
 
 const DiscoverChannelList = () => {
-  const { sdk } = useSendbirdChat();
   const userProps = useUserTrackingProps();
+  const { t } = useTranslation();
+  const { fetchDiscoverGroupList, discoverGroupList } = useSendbirdChatInfo();
+  const isFocused = useIsFocused();
+
+  useEffect(() => {
+    if (isFocused) {
+      fetchDiscoverGroupList();
+    }
+  }, [isFocused]);
+
+  const listEmptyComponent = () => {
+    return (
+      <View style={styles.listEmptyComponent}>
+        <ChatRoundIcon
+          height={rw(Dimension.xLarge2)}
+          width={rw(Dimension.xLarge2)}
+          strokeWidth={BorderRadius.small1}
+        />
+        <Text
+          color={Color.lightWhite}
+          fontSize={rf(FontSizes.fontSmall4)}
+          fontFamily={Fonts.sfProRegular}
+          content={'Labels.chatFeed.noChannels'}
+          style={styles.noChannelText}
+        />
+      </View>
+    );
+  };
 
   return (
-    <>
-      <GroupChannelListFragment
-        onPressCreateChannel={() => {
-          // Navigate to GroupChannelCreate function.
-        }}
-        onPressChannel={channel => {
-          // Navigate to GroupChannel function.
-          navigate(GROUP_CHANNEL, { channelUrl: channel?.url });
-          amplitudeTrackEvent(amplitudeEvents.CHANNEL_CLICK, userProps, {
-            screenName: DISCOVER_CHAT,
-            channelUrl:  channel?.url,
-          });
-        }}
-        renderGroupChannelPreview={({ channel }) => {
-          const channelName = channel?.name || Labels.chatFeed.UnnamedGroup;
+    <View style={styles.parentContainer}>
+      <FlatList
+        data={discoverGroupList}
+        ListEmptyComponent={listEmptyComponent}
+        contentContainerStyle={globalStyles.flex1}
+        keyExtractor={(_, index) => index?.toString()}
+        renderItem={({ item }) => {
           return (
-            <Fragment>
-              <GroupList
-                channel={channel}
-                channelName={channelName}
-                pressOnChannel={() => {
-                  navigate(GROUP_CHANNEL, { channelUrl: channel?.url });
-                  amplitudeTrackEvent(amplitudeEvents.DISCOVER_CHANNEL_CLICK, userProps, {
-                    screenName: DISCOVER_CHAT,
-                    channelName: channelName,
+            <GroupList
+              channel={item}
+              pressOnChannel={() => {
+                if (item?.channel_url) {
+                  navigate(GROUP_CHANNEL, {
+                    channelUrl: item?.channel_url,
+                    groupId: item?.id,
                   });
+                  amplitudeTrackEvent(
+                    amplitudeEvents.DISCOVER_CHANNEL_CLICK,
+                    userProps,
+                    {
+                      screenName: DISCOVER_CHAT,
+                      channelName: item?.group_name,
+                    },
+                  );
                 }
-                }
-              />
-            </Fragment>
+              }}
+            />
           );
         }}
-        channelListQueryParams={{
-          includeEmpty: true,
-          includeFrozen: false,
-        }}
       />
-    </>
+    </View>
   );
 };
 

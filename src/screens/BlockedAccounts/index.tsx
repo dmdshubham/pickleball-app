@@ -1,0 +1,100 @@
+import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
+import PlusYellowHeader from '@assets/images/plusYellowHeader';
+import Header from '@components/Header';
+import Text from '@components/Text';
+import globalStyles from '@styles/globalStyles';
+import { goBack } from '@utils/navUtils';
+import React, { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import { FlatList, Image, TouchableOpacity, View } from 'react-native';
+import { styles } from './styles';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
+import { useSelector } from 'react-redux';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import RenderUser from './renderUser';
+
+const BlockedList = () => {
+  const { t } = useTranslation();
+
+  const { getBlockList } = useBlockedAccounts();
+  const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
+
+  useEffect(() => {
+    getBlockList();
+  }, []);
+
+  const renderSeparator = () => {
+    return <View style={styles.seperator} />;
+  };
+
+  const handleUnblock = () => {
+    //TODO
+    //Unblock button functionality will be implement here
+  };
+
+  const handlePlusButton = () => {
+    //TODO
+    //Plus button click will implement here
+  };
+
+  const renderUser = ({ item }: any) => {
+    return (
+      <View>
+        <View style={styles.userprofileView}>
+          <View style={styles.contentContainer}>
+            <Image
+              source={
+                item?.profile_image
+                  ? { uri: item?.profile_image }
+                  : CHAT_USER_DEFAULT_PIC
+              }
+              style={styles.profileImageView}
+            />
+            <View style={styles.detailContainer}>
+              <Text
+                content={item?.first_name + ' ' + item?.last_name}
+                style={styles.userNameFont}
+                numberOfLines={1}
+              />
+            </View>
+          </View>
+          <TouchableOpacity
+            onPress={() => handleUnblock()}
+            style={styles.followButton}>
+            <Text content={'Unblock'} style={styles.buttonText} />
+          </TouchableOpacity>
+        </View>
+      </View>
+    );
+  };
+
+  return (
+    <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
+      <Header
+        goBack={() => goBack()}
+        title={t('Labels.myAccount.blockedAccounts')}
+        titleStyle={styles.headerTitle}
+        rightElement={<PlusYellowHeader />}
+        onPressRightText={() => handlePlusButton()}
+      />
+      <FlatList
+        key="blockedList"
+        data={blockUserList}
+        extraData={blockUserList}
+        renderItem={({ item }) => <RenderUser item={item} />}
+        keyExtractor={(item, index) => index?.toString()}
+        contentContainerStyle={styles.listContainer}
+        ItemSeparatorComponent={renderSeparator}
+        ListEmptyComponent={() => (
+          <Text
+            content={'No user found'} // once we confirm this string with Nick, then we update it with all local(language) file
+            style={styles.noUserFound}
+            numberOfLines={1}
+          />
+        )}
+      />
+    </CommonSafeAreaView>
+  );
+};
+
+export default BlockedList;

@@ -1,12 +1,17 @@
-import { Color, Spacing } from '@constants/common';
+import { Alignment, Color, Spacing } from '@constants/common';
+import { rh } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
-export const chatChannelStyles = (top: number) =>
+export const chatChannelStyles = (top?: number) =>
   StyleSheet.create({
     container: {
       flex: Spacing.xSmall1,
       backgroundColor: Color.chineseBlack,
-      paddingHorizontal: Spacing.medium2,
       paddingTop: top,
+    },
+    joinButton: {
+      marginBottom: rh(Spacing.medium2),
+      marginTop: rh(Spacing.small4),
+      alignSelf:Alignment.center
     },
   });
