@@ -7,16 +7,16 @@ import { navigate } from '@utils/navUtils';
 import { setToken } from '@utils/storageUtils';
 import { Linking } from 'react-native';
 import { useEffect, useState } from 'react';
-import branch from 'react-native-branch';
 import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@redux/store';
 
 export const useEmailVarification = () => {
   const { userDetails, loading, error } = useSelector(
-    state => state.reducer.emailVerification,
+    (state:RootState) => state.reducer.emailVerification,
   );
   const [isDeepLinkTriggered, setIsDeepLinkTriggered] = useState<boolean>(false);
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     const navigationSuccessScreen = async () => {
@@ -59,11 +59,12 @@ export const useEmailVarification = () => {
 
   useEffect(() => {
     const handleOpenURL = async (event) => {
-      const { url } = event;      
-      const token = extractToken(url);
+      const { url } = event;   
+      if (url?.includes('validate-email')) {
+        const token = extractToken(url);
 
-      dispatch(emailVerification(token));
-      
+        dispatch(emailVerification(token));
+      }   
     };
   
     Linking.addEventListener('url', handleOpenURL);

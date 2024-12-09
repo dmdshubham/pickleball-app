@@ -19,6 +19,7 @@ import ShareYellowIcon from '@assets/images/ShareYellowIcon';
 import UnfollowIcon from '@assets/images/unfollowIcon';
 import BlockIcon from '@assets/images/blockIcon';
 import ReportIcon from '@assets/images/reportIcon';
+import Config from 'react-native-config';
 
 export const CourtsListSetStatus = [
   {
@@ -414,9 +415,10 @@ export const InviteGroupList = [
 ];
 
 export const InvitedMembers = ['Abhishek', 'Lovepreet'];
+const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
-export const GameInviteLink = 'pickleballgo://joingame/';
-export const GroupInviteLink = 'pickleballgo://joinGroup/';
+export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
+export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
