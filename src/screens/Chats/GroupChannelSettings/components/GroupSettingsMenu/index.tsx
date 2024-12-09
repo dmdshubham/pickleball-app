@@ -55,26 +55,26 @@ const GroupSettingsMenu = ({
   );
 
   const filteredMenuItem = groupSettingsMenu
-    .filter(ele => {      
+    .filter(item => {      
       if (channel?.customType === String(ChatEnum.PrivateChat)) {
-        return t(ele.label) === Labels.chatFeed.leaveGroup;
+        return t(item.label) === Labels.chatFeed.leaveGroup;
       } else if (channel?.myMemberState === String(ChatEnum.joined)) {
-        return ele;
+        return item;
       } else {
-        return t(ele.label) !== ChatEnum.leave_group;
+        return t(item.label) !== ChatEnum.leave_group;
       }
     })
-    .map(ele => {
+    .map(val => {
       if (
         channel?.customType === String(ChatEnum.PrivateChat) &&
-        t(ele.label) === Labels.chatFeed.leaveGroup
+        t(val.label) === Labels.chatFeed.leaveGroup
       ) {
         return {
-          ...ele,
+          ...val,
           label: 'Labels.chatFeed.leaveChat',
         };
       }
-      return ele;
+      return val;
     });
 
   return (

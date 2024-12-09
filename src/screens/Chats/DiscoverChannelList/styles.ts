@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
   listEmptyComponent: {
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    flex: 1,
+    flex: Spacing.xSmall1,
   },
   noChannelText:{
     marginTop:rh(Spacing.small3)
