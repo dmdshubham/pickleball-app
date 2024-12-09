@@ -60,7 +60,8 @@
     "FIND_NEARBY_GAMES": "Find nearby games",
     "CLOSE": "Close",
     "WEEK": "Week",
-    "MONTH": "Month"
+    "MONTH": "Month",
+    "JOIN_GROUP": "Join group"
   },
 
   "Placeholders": {
@@ -546,7 +547,9 @@
       "searchMyContacts": "Search my contacts",
       "searchName": "Search name",
       "contacts": "Contacts",
-      "pending": "Pending"
+      "pending": "Pending",
+      "leaveChat": "Leave Chat",
+      "noChannels":"No channels"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",
@@ -685,6 +688,7 @@
     "cannotAccessTheChannel": "Cannot access the channel. You may not be a member.",
     "channelAccessError": "Channel Access Error",
     "otpErrorTitle": "Verification Failed",
-    "otpErrorMessage": "Invalid verification code"
+    "otpErrorMessage": "Invalid verification code",
+    "channelNotExists":"Cannot access the channel or it does not exists"
   }
 }

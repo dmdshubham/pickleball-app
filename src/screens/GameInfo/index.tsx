@@ -25,7 +25,7 @@ import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
 import { goBack, navigate, push } from '@utils/navUtils';
-import { DummyChannelId, DummyUserImage } from '../../data/DummyDataList';
+import { DummyUserImage } from '../../data/DummyDataList';
 import * as screens from '../../constants/screens';
 import Settings from '@assets/images/settings';
 import GamePermissionPopup from './GamePermissionPopup';
@@ -43,6 +43,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useGameDetail } from '@redux/hooks/useGameDetails';
 import { changePlayerObj } from '../../models/playerModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { alertBox } from '@utils/commonUtils';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -193,10 +194,16 @@ const GameInfo = ({ route }) => {
   };
 
   const sendMessageToGameGroup = () => {
-    navigate(screens.GROUP_CHANNEL, {
-      // channelUrl: item?.channel_url,
-      channelUrl: DummyChannelId,
-    });
+    if (gameDetails?.channel_url) {
+      navigate(screens.GROUP_CHANNEL, {
+        channelUrl: gameDetails?.channel_url,
+      });
+    } else {
+      alertBox({
+        title: t('Alert.channelAccessError'),
+        message: t('Alert.cannotAccessTheChannel'),
+      });
+    }
   };
 
   const onButtonPress = () => {

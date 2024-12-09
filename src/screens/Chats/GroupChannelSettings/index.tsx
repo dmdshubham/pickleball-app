@@ -40,22 +40,50 @@ import {
   leaveFromGroup,
 } from '@utils/commonUtils';
 import InviteLink from '@components/InviteLink';
-import { GameInviteLink } from '../../../data/DummyDataList';
+import { GroupInviteLink } from '../../../data/DummyDataList';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
+import { Status } from '@enums/ENUM';
+import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
   const { params } = useRoute<any>();
-
+  const dispatch = useDispatch<AppDispatch>()
   const { sdk, currentUser } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
-  const [isSheetVisible, setSheetVisible] = useState(false);
-  const [openNameModal, setOpenNameModal] = useState(false);
-  const [openImageModal, setOpenImageModal] = useState(false);
+  const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
+  const [openNameModal, setOpenNameModal] = useState<boolean>(false);
+  const [openImageModal, setOpenImageModal] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(false);
+
   const forceUpdate = useForceUpdate();
   const userProps = useUserTrackingProps();
+  const { fetchDiscoverGroupList } = useSendbirdChatInfo();
+
+  const isAccessible = () => {
+    if (channel?.customType === String(ChatEnum.PrivateChat)) {
+      return false;
+    } else if (channel?.myRole === String(ChatEnum.none)) {
+      return false;
+    } else if (channel?.myMemberState === String(ChatEnum.none)) {
+      return false;
+    } else {
+      return true;
+    }
+  };
+
+  const onPressHeaderRight = () => {
+    if (isAccessible()) {
+      setSheetVisible(true);
+    } else {
+      null;
+    }
+  };
 
   const onChangeToggle = () => {};
   const privateChannelName = getChannelName(channel, currentUser?.userId);
@@ -70,22 +98,26 @@ const GroupChannelSettings = () => {
         title={
           channel?.customType === ChatEnum.PrivateChat
             ? privateChannelName
-            :  channel?.name
+            : channel?.name
         }
         titleStyle={styles.title}
         rightTextStyle={styles.editText}
-        rightText={'Buttons.EDIT'}
-        onPressRightText={() => setSheetVisible(true)}
+        rightText={isAccessible() ? 'Buttons.EDIT' : ''}
+        onPressRightText={onPressHeaderRight}
       />
     ),
     Info: () => (
       <GroupInfoComponent
-        channelName={channel?.customType === ChatEnum.PrivateChat
-          ? privateChannelName
-          :  channel?.name}
-        channelCover={ channel?.customType === ChatEnum.PrivateChat
-          ? privateChannelProfile
-          :  channel?.coverUrl}
+        channelName={
+          channel?.customType === ChatEnum.PrivateChat
+            ? privateChannelName
+            : channel?.name
+        }
+        channelCover={
+          channel?.customType === ChatEnum.PrivateChat
+            ? privateChannelProfile
+            : channel?.coverUrl
+        }
       />
     ),
     Menu: () => (
@@ -100,6 +132,7 @@ const GroupChannelSettings = () => {
         onPressGame={() => onPressGame()}
         onPressCourts={() => onPressCourts()}
         channel={channel}
+        isAccessible={isAccessible()}
       />
     ),
   });
@@ -198,6 +231,19 @@ const GroupChannelSettings = () => {
     });
   };
 
+  const _handleJoinGroup = () => {    
+    setLoading(true);
+    dispatch(discoverGroupJoinRequest(params?.groupId))
+      .then(res => {
+        if (res?.meta?.requestStatus === Status.FULLFILLED) {
+          channel.refresh();
+          setLoading(false);
+          fetchDiscoverGroupList();
+        }
+      })
+      .finally(() => setLoading(false));
+  };
+
   return (
     <CommonSafeAreaView style={styles.safeAreaStyle}>
       <GroupChannelSettingsFragment2
@@ -210,18 +256,21 @@ const GroupChannelSettings = () => {
         onPressMenuNotification={() => {}}
         onPressMenuSearchInChannel={() => {}}
       />
-      {channel?.myMemberState === String(ChatEnum.joined) ? (
+      {channel?.myMemberState === String(ChatEnum.joined) &&
+      channel?.customType !== String(ChatEnum.PrivateChat) ? (
         <View style={styles.inviteLinkContainer}>
-          <InviteLink link={GameInviteLink} />
+          <InviteLink link={GroupInviteLink} />
         </View>
       ) : null}
       {channel?.myMemberState === String(ChatEnum.joined) ? null : (
         <View style={styles.bottomButton}>
           <Button
+            loading={loading}
             title={Labels.chatFeed.joinGroup}
-            onPress={() => {}}
+            onPress={_handleJoinGroup}
             color={Color.chineseBlack}
             role={ButtonRole.primary}
+            showLoadingIndicator
           />
         </View>
       )}

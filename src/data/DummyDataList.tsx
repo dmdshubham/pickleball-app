@@ -566,23 +566,23 @@ export const createdGameInfo = {
 export const groupSettingsMenu = [
   {
     icon: <MemberIcon />,
-    label: Labels.chatFeed.members,
+    label: 'Labels.chatFeed.members',
     subtitle: Labels.chatFeed.subtitle,
     key: ChatEnum.members,
   },
   {
     icon: <ChatGameIcon />,
-    label: Labels.exploreScreen.Game,
+    label: 'Labels.exploreScreen.Game',
     key: ChatEnum.game,
   },
   {
     icon: <ChatCourtsIcon strokeWidth={2} />,
-    label: Labels.exploreScreen.Courts,
+    label: 'Labels.exploreScreen.Courts',
     key: SliceNames.courts,
   },
   {
     icon: <LeaveIcon />,
-    label: Labels.chatFeed.leaveGroup,
+    label: 'Labels.chatFeed.leaveGroup',
     key: ChatEnum.leaveGroup,
   },
 ];
@@ -823,8 +823,6 @@ export const defaultCountryObj = {
   region_type: '',
 };
 
-export const DummyChannelId =
-  'sendbird_group_channel_206441_dd209f9d579d38e93373f7340e3f4439725d7d4c';
 export const DummyTournamentImage =
   'https://pickleballbrackets.com/uploads/Clubs/473e94dd-88ff-4210-9889-1e1287cf7282/47ceb688-436e-44b0-a1be-9b86d09394fc_Logo.png';
 

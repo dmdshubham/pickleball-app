@@ -28,7 +28,9 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
   const { openSheet } = useBottomSheet();
   const userProps = useUserTrackingProps();
 
-  const addNewMember = () => {};
+  //TODO: COMMENTED FOR THE TIME BEING UNTILL WE HAVE THE FUNCTIONALITY READY FOR THIS
+
+  // const addNewMember = () => {};
   const navigateToBack = () => goBack();
   const navigateToGroupChannelInvite = () => {};
 
@@ -38,9 +40,9 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
         goBack={() => goBack()}
         title={'Labels.chatFeed.members'}
         titleStyle={styles.title}
-        rightElement={<PlusYellowHeader />}
+        // rightElement={<PlusYellowHeader />}
         disabledHeaderRight={false}
-        onPressRightText={() => {}}
+        // onPressRightText={() => {}}
       />
     ),
   });
