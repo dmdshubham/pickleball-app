@@ -10,6 +10,8 @@ import {
 } from '../../../../../data/DummyDataList';
 import MenuItem from '../MenuItem';
 import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
+import { Labels } from '@constants/labels';
+import {useTranslation} from 'react-i18next'
 
 const GroupSettingsMenu = ({
   onChangeToggle,
@@ -19,6 +21,7 @@ const GroupSettingsMenu = ({
   onPressCourts,
   channel,
 }: GroupSettingsMenuProps) => {
+  const {t} = useTranslation()
   const handlePress = (key: string) => {
     switch (key) {
       case ChatEnum.members:
@@ -43,17 +46,40 @@ const GroupSettingsMenu = ({
   }: {
     item: GroupSettingsMenuItem;
     index: number;
-  }) => <MenuItem item={item} handlePress={() => handlePress(item.key)} />;
-
-  const filteredMenuItem = groupSettingsMenu.filter(ele =>
-    channel?.myMemberState === String(ChatEnum.joined)
-      ? ele
-      : ele.label !== ChatEnum.leave_group,
+  }) => (
+    <MenuItem
+      totalMembers={channel?.memberCount}
+      item={item}
+      handlePress={() => handlePress(item.key)}
+    />
   );
+
+  const filteredMenuItem = groupSettingsMenu
+    .filter(item => {      
+      if (channel?.customType === String(ChatEnum.PrivateChat)) {
+        return t(item.label) === Labels.chatFeed.leaveGroup;
+      } else if (channel?.myMemberState === String(ChatEnum.joined)) {
+        return item;
+      } else {
+        return t(item.label) !== ChatEnum.leave_group;
+      }
+    })
+    .map(val => {
+      if (
+        channel?.customType === String(ChatEnum.PrivateChat) &&
+        t(val.label) === Labels.chatFeed.leaveGroup
+      ) {
+        return {
+          ...val,
+          label: 'Labels.chatFeed.leaveChat',
+        };
+      }
+      return val;
+    });
 
   return (
     <View style={styles.menuContainer}>
-      {channel?.myMemberState === String(ChatEnum.joined) ? (
+      {channel?.joinedAt !== 0 ? (
         <View style={styles.menuItem}>
           <View style={styles.rowCenter}>
             <View style={styles.notificationIconView}>

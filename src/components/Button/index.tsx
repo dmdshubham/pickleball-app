@@ -1,5 +1,6 @@
 import React, { ReactNode } from 'react';
 import {
+  ActivityIndicator,
   Image,
   Pressable,
   PressableProps,
@@ -50,6 +51,7 @@ interface ButtonProps {
   rightImageComponent?: ReactNode;
   style?: PressableProps['style'];
   titleStyle?: TextProps['style'];
+  showLoadingIndicator?: boolean;
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -76,6 +78,7 @@ const Button: React.FC<ButtonProps> = ({
   rightImageComponent,
   style,
   titleStyle,
+  showLoadingIndicator = false,
 }) => {
   const { t } = useTranslation();
 
@@ -92,9 +95,14 @@ const Button: React.FC<ButtonProps> = ({
       {image ? (
         <Image source={image} style={globalStyles.marginRight12} />
       ) : null}
-      <Text style={[{ color: color }, role && getTextStyle(role), titleStyle]}>
-        {t(title)}
-      </Text>
+      {showLoadingIndicator && loading ? (
+        <ActivityIndicator color={Color.black} />
+      ) : (
+        <Text
+          style={[{ color: color }, role && getTextStyle(role), titleStyle]}>
+          {t(title)}
+        </Text>
+      )}
       {rightImageComponent ? rightImageComponent : null}
     </Pressable>
   );

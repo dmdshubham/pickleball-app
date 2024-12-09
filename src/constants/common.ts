@@ -623,6 +623,8 @@ export enum ChatEnum {
   joined = 'joined',
   leave_group = 'Leave group',
   court = 'court',
+  none = 'none',
+  oparator = 'operator'
 }
 
 export enum LoaderSize {
