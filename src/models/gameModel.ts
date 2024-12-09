@@ -40,6 +40,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
     is_private: false,
     is_favorite: false,
     id: '',
+    channel_url: ''
   };
   gameObj.type = getGameType(apiGameObj.game_format_id);
   gameObj.date = getGameDate(apiGameObj.start_date);

@@ -433,7 +433,9 @@
         "note7": "Fügen Sie private Plätze hinzu.",
         "note8": "Einmalige Rabatte für Premium-Mitglieder.",
         "subscribe": "Abonnieren"
-      }
+      },
+      "qrCode": "QR-Code",
+      "blockedAccounts": "Gesperrte Konten"
     },
     "addCourt": {
       "Add_New_Court": "Neuen Platz hinzufügen",

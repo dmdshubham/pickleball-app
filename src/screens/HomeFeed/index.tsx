@@ -26,7 +26,7 @@ import Card from '@components/Card';
 import Text from '@components/Text';
 import ProgressView from '@components/ProgressView';
 import RightChevron from '@assets/images/rightChevron';
-import { Color, Spacing, Steps } from '@constants/common';
+import { Color, Spacing, Steps, User } from '@constants/common';
 import { DefaultUserImg } from '@assets/images';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
@@ -211,7 +211,7 @@ const HomeFeed = () => {
 
   const shouldContentScroll = () => {
     return tabName !== 'Labels.homeFeed.Nearby';
-  }
+  };
 
   const RenderUI = () => {
     switch (true) {
@@ -237,7 +237,9 @@ const HomeFeed = () => {
               }}
               availabilityText={userStatus}
               navigateToMyAccount={navigateToMyAccount}
-              imageUrl={userData?.profile_image}
+              imageUrl={
+                User.image.length > 0 ? User.image : userData?.profile_image
+              }
             />
             <ScrollView stickyHeaderIndices={getStickyIndex()}>
               {userData && userData?.profile_step !== Steps.Step7

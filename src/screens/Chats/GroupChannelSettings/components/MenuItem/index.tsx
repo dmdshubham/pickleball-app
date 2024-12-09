@@ -9,11 +9,11 @@ import { GroupSettingsMenuItem } from './types';
 const MenuItem = ({
   item,
   handlePress,
-  memberCount,
+  totalMembers,
 }: {
   item: GroupSettingsMenuItem;
   handlePress: (val: string) => void;
-  memberCount: string;
+  totalMembers?: number;
 }) => {
   return (
     <TouchableOpacity
@@ -25,7 +25,10 @@ const MenuItem = ({
       </View>
       {item?.subtitle ? (
         <View style={styles.rowCenter}>
-          <Text content={memberCount} style={styles.menuTextStyle} />
+          <Text
+            content={String(totalMembers) ?? ''}
+            style={styles.menuTextStyle}
+          />
           <RightArrow
             color={Color.white}
             height={Spacing.large4}

@@ -433,7 +433,9 @@
         "note7": "Přidat soukromé kurty.",
         "note8": "Jedinečné slevy pro prémiové členy.",
         "subscribe": "Předplatit"
-      }
+      },
+      "qrCode": "QR kód",
+      "blockedAccounts": "Blokované účty"
     },
     "addCourt": {
       "Add_New_Court": "Přidat nový kurt",

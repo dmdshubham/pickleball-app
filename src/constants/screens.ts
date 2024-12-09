@@ -89,6 +89,7 @@ export const SEARCH_FOLLOWERS = 'SearchFollowers';
 export const USER_PROFILE = 'UserProfile';
 export const COURT_CHAT = 'Court';
 export const BRACKET_BUILDER = 'BracketBuilder';
+export const BLOCKED_LIST = 'BlockedList';
 export const USER_PROFILE_FOLLOWER_LIST = 'UserProfileFollowerList';
 export const GAMES_TAB = 'Games';
 export const FOLLOWERS_TAB = 'Followers';

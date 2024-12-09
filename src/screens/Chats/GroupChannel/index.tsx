@@ -1,8 +1,10 @@
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { useRoute } from '@react-navigation/native';
+import { useIsFocused, useRoute } from '@react-navigation/native';
 import {
   useSendbirdChat,
   createGroupChannelFragment,
+  GroupChannelInput,
 } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
 import {
@@ -13,7 +15,13 @@ import {
 } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import Header from '@components/Header';
-import { ChatEnum, Opacity } from '@constants/common';
+import {
+  ButtonRole,
+  ChatEnum,
+  Color,
+  Opacity,
+  Percentages,
+} from '@constants/common';
 import { chatChannelStyles } from './styles';
 import { CHAT_USER_DEFAULT_PIC, InfoCircleFilled } from '@assets/images';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -21,25 +29,87 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { getChannelName, getChannelProfileUrl } from '@utils/commonUtils';
-
-const GroupChannelFragment = createGroupChannelFragment({
-  Header: () => null,
-});
+import Button from '@components/Button';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
+import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
+import { Status } from '@enums/ENUM';
 
 const GroupChannel = () => {
   const { params } = useRoute<any>();
+  const dispatch = useDispatch<AppDispatch>();
   const { sdk, currentUser } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
+  const isFocused = useIsFocused();
   const { top } = useSafeAreaInsets();
   const userProps = useUserTrackingProps();
+  const { fetchDiscoverGroupList } = useSendbirdChatInfo();
+  const [loading, setLoading] = useState<boolean>(false);
 
-  if (!channel) return null;
+  useEffect(() => {
+    channel?.refresh();
+  }, [isFocused]);
+
+  if (!channel) return <View style={chatChannelStyles().container} />;
+
+  const GroupChannelFragment = createGroupChannelFragment({
+    Header: () => null,
+    Input: ({
+      SuggestedMentionList,
+      onPressSendFileMessage,
+      onPressSendUserMessage,
+      onPressUpdateFileMessage,
+      onPressUpdateUserMessage,
+      inputDisabled,
+      shouldRenderInput,
+    }) => (
+      <>
+        {channel?.myMemberState === String(ChatEnum.joined) ? (
+          <GroupChannelInput
+            SuggestedMentionList={SuggestedMentionList}
+            onPressSendFileMessage={onPressSendFileMessage}
+            onPressSendUserMessage={onPressSendUserMessage}
+            onPressUpdateFileMessage={onPressUpdateFileMessage}
+            onPressUpdateUserMessage={onPressUpdateUserMessage}
+            inputDisabled={inputDisabled}
+            shouldRenderInput={shouldRenderInput}
+          />
+        ) : (
+          <Button
+            loading={loading}
+            title={'Buttons.JOIN_GROUP'}
+            width={Percentages.percent90}
+            onPress={_handleJoinGroup}
+            role={ButtonRole.primary}
+            color={Color.arcticLime}
+            style={chatChannelStyles().joinButton}
+            showLoadingIndicator
+          />
+        )}
+      </>
+    ),
+  });
+
+  const _handleJoinGroup = () => {
+    setLoading(true);
+    dispatch(discoverGroupJoinRequest(params?.groupId))
+      .then(res => {
+        if (res?.meta?.requestStatus === Status.FULLFILLED) {
+          channel.refresh();
+          setLoading(false);
+          fetchDiscoverGroupList();
+        }
+      })
+      .finally(() => setLoading(false));
+  };
 
   const RightInfoIcon = <InfoCircleFilled />;
 
   const _handPressInfo = () => {
     navigate(GROUP_CHANNEL_SETTINGS, {
       channelUrl: params.channelUrl,
+      groupId: params?.groupId,
     });
     amplitudeTrackEvent(amplitudeEvents.INFO_CLICK, userProps, {
       screenName: GROUP_CHANNEL,
@@ -80,7 +150,7 @@ const GroupChannel = () => {
       />
       <GroupChannelFragment
         channel={channel}
-        onChannelDeleted={() => navigate(GROUP_CHANNEL_LIST)}
+        onChannelDeleted={() => {}}
         onPressHeaderLeft={goBack}
         onPressHeaderRight={replaceToChannelSettingScreen}
         enableTypingIndicator

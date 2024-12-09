@@ -271,7 +271,7 @@ export enum DateFormat {
   ddd_d_MMMM = 'ddd, D MMMM',
   DD = 'DD',
   MMM = 'MMM',
-  YYYY_MM = 'YYYY-MM'
+  YYYY_MM = 'YYYY-MM',
 }
 
 export enum Alignment {
@@ -499,6 +499,7 @@ export enum SliceNames {
   sendbirdChat = 'sendbirdChat',
   joinGroup = 'joinGroup',
   deleteAccount = 'deleteAccount',
+  blockUserList = 'blockUserList',
   friendsPlay = 'friendsPlay',
   gameDetail = 'gameDetail',
 }
@@ -623,6 +624,8 @@ export enum ChatEnum {
   joined = 'joined',
   leave_group = 'Leave group',
   court = 'court',
+  none = 'none',
+  oparator = 'operator'
 }
 
 export enum LoaderSize {
@@ -641,6 +644,7 @@ export enum ProfileEnum {
   report = 'report',
   resendOtp = 'resendOtp',
   sendOtp = 'sendOtp',
+  blockList='Blocked accounts'
 }
 
 export const PBGO_TOKEN_VALUE = '1414e10c-b5d2-4395-87c8-176b8132af18';
@@ -658,4 +662,8 @@ export const GenderFromPrefix = {
 
 export const TimeInSeconds = {
   TIME_1000: 1000,
+};
+
+export const User = {
+  image: '',
 };

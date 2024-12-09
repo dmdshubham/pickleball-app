@@ -10,6 +10,7 @@ import {
   GenderPrefix,
   Spacing,
   Steps,
+  User,
 } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
@@ -132,6 +133,10 @@ const YourProfile = () => {
   const handleSearch = () => {
     // it will handle once API integrate
   };
+  const handleSetProfilePic = (image: string) => {
+    User.image = image;
+    setProfilePic(image);
+  };
 
   const personalDetailsParams = {
     nameVal,
@@ -166,7 +171,7 @@ const YourProfile = () => {
             <AddProfilePic
               modalVisible={modalVisible}
               profilePic={profilePic}
-              setProfilePic={setProfilePic}
+              setProfilePic={handleSetProfilePic}
               setModalVisible={setModalVisible}
               handleEdit={handleEdit}
               profileViewStyle={styles.profileView}
