@@ -431,7 +431,9 @@
         "note7": "Agregar canchas privadas.",
         "note8": "Descuentos exclusivos para miembros premium.",
         "subscribe": "Suscribirse"
-      }
+      },
+      "qrCode": "Código QR",
+      "blockedAccounts": "Cuentas bloqueadas"
     },
     "addCourt": {
       "Add_New_Court": "Agregar una nueva cancha",

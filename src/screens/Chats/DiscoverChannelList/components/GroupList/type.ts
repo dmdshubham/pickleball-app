@@ -1,7 +1,6 @@
-import type { GroupChannel } from '@sendbird/chat/groupChannel';
+import { DiscoverGroupList } from '../../../../../types/common';
 
 export type GroupListProps = {
-    channel: GroupChannel;
-    channelName: string;
-    pressOnChannel: () => void;
-}
+  channel: DiscoverGroupList;
+  pressOnChannel: () => void;
+};

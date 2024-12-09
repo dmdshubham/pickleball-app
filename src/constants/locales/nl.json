@@ -432,7 +432,9 @@
         "note7": "Voeg privébanen toe.",
         "note8": "Unieke kortingen voor premium leden.",
         "subscribe": "Abonneren"
-      }
+      },
+      "qrCode": "QR-code",
+      "blockedAccounts": "Geblokkeerde rekeningen"
     },
     "addCourt": {
       "Add_New_Court": "Voeg een nieuwe baan toe",

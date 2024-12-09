@@ -1,10 +1,11 @@
+import React, { useRef } from 'react';
 import { View, TouchableOpacity, ScrollView } from 'react-native';
 import {
   createMaterialTopTabNavigator,
   MaterialTopTabBarProps,
 } from '@react-navigation/material-top-tabs';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, Fonts, FontSizes, Spacing } from '@constants/common';
 import { ChatType } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import {
@@ -32,11 +33,13 @@ const MyTabBar = ({
   descriptors,
   navigation,
 }: MaterialTopTabBarProps) => {
+  const scrollViewRef = useRef<ScrollView>(null);
   const userProps = useUserTrackingProps();
 
   return (
     <View style={topTabStyles.tabWrapper}>
       <ScrollView
+        ref={scrollViewRef}
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={topTabStyles.scrollContent}>
@@ -64,6 +67,10 @@ const MyTabBar = ({
             amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
               screenName: MESSAGE_FEED,
               route: route.name,
+            });
+            scrollViewRef.current?.scrollTo({
+              x: index * Spacing.spacing100,
+              animated: true,
             });
           };
 

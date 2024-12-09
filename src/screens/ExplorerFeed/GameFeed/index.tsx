@@ -79,6 +79,9 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
       );
       setCourtData(courtsForMap);
     }
+    else{
+      setCourtData([]);
+    }
   }, [nearByGameData]);
 
   const createGame = () => {
@@ -191,6 +194,7 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
         ListFooterComponent={listFooterComponent}
         ListEmptyComponent={noGameNearby}
         contentContainerStyle={styles.flatlistStyle}
+        showsVerticalScrollIndicator={false}
       />
     </View>
   );

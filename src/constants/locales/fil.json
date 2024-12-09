@@ -433,7 +433,9 @@
         "note7": "Magdagdag ng mga pribadong court.",
         "note8": "Mga eksklusibong diskwento para sa mga premium na miyembro.",
         "subscribe": "Mag-subscribe"
-      }
+      },
+      "qrCode": "QR Code",
+      "blockedAccounts": "Naka-block na mga account"
     },
     "addCourt": {
       "Add_New_Court": "Magdagdag ng bagong court",

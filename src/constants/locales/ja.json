@@ -432,7 +432,9 @@
         "note7": "プライベートコートを追加します。",
         "note8": "プレミアムメンバー向けのユニークな割引。",
         "subscribe": "購読する"
-      }
+      },
+      "qrCode": "QRコード",
+      "blockedAccounts": "ブロックされたアカウント"
     },
     "addCourt": {
       "Add_New_Court": "新しいコートを追加する",

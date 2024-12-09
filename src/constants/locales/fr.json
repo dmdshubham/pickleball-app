@@ -433,7 +433,9 @@
         "note7": "Ajouter des courts privés.",
         "note8": "Remises uniques pour les membres premium.",
         "subscribe": "S'abonner"
-      }
+      },
+      "qrCode": "Code QR",
+      "blockedAccounts": "Comptes bloqués"
     },
     "addCourt": {
       "Add_New_Court": "Ajouter un nouveau court",
