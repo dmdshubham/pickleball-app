@@ -4,8 +4,8 @@ import API_ENDPOINTS from './apiEndpoints';
 import { Alert } from 'react-native';
 import { errorMessage } from '@constants/errorMessage';
 import { handleError, requestMethod } from '@apis/Utils/utils';
-import { API_RESPONSE } from '@constants/apiResponse';
-import { RequestMethodsEnum } from '@enums/ENUM';
+import { API_ERROR_RESPONSE, API_RESPONSE } from '@constants/apiResponse';
+import { ErrorKey, RequestMethodsEnum } from '@enums/ENUM';
 export type RequestFunction = (
   url: string,
   data?: any,
@@ -47,10 +47,8 @@ const handleRequest = async (
       Alert.alert(errorMessage.INCORRECT_PASSWORD);
     } else if (apiError) {
       handleError(error);
-    } else if (error?.error === 'Invalid input') {
-      Alert.alert(
-        'The provided input is invalid. Please review and correct your entries.',
-      );
+    } else if (error?.error === ErrorKey.INVALID_INPUT) {
+      Alert.alert(API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE);
     }
     throw error;
   }
