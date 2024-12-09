@@ -90,7 +90,7 @@ const NearbyGridView = () => {
       </View>
       <View style={styles.squareOuterView}>
         <NearByGridComponent
-          count={friendsLookingToPlayData?.total_count ?? 0}  // TODO - will remove guest user check from here, after API integration
+          count={friendsLookingToPlayData?.total_count ?? 0}
           title={'Labels.homeFeed.Friends_looking'}
           icon={<Friends_looking />}
           onGridPress={() => {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { RefreshControl, ScrollView, TouchableOpacity, View } from 'react-native';
 import TabHeader from '@components/TabHeader';
 import NearbyTab from './NearbyTab';
 import { styles } from './styles';
@@ -9,11 +9,9 @@ import TopBar from '@components/TopBar';
 import {
   HOME_FEED,
   LOGIN_WELCOME,
-  MY_ACCOUNT,
   PERSONAL_INFO,
   PROFILE_AVAILABILITY,
   PROFILE_GAME_INFO,
-  PROFILE_RATING_NAVIGATION,
   PROFILE_SET_LOCATION,
   SET_STATUS_NAVIGATOR,
 } from '@constants/screens';
@@ -51,6 +49,7 @@ const HomeFeed = () => {
   const [userStatus, setUserStatus] = useState<string>('');
   const { getFavCourt } = useFavCourtLocation();
   const { getData } = useGetAvailableTime();
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -116,10 +115,6 @@ const HomeFeed = () => {
       case step === Steps.Step3:
         navigate(PROFILE_GAME_INFO);
         break;
-      // DUPR flow has been removed so this is not required any more
-      // case step === Steps.Step4:
-      //   navigate(PROFILE_RATING_NAVIGATION);
-      //   break;
       case step === Steps.Step4:
         navigate(PROFILE_SET_LOCATION);
         break;
@@ -148,9 +143,9 @@ const HomeFeed = () => {
       case 'Labels.homeFeed.Nearby':
         return <NearbyTab />;
       case 'Labels.homeFeed.News':
-        return <NewsTab />;
+        return <NewsTab isRefreshing={isRefreshing} />;
       case 'Labels.homeFeed.Deals':
-        return <DealsTab />;
+        return <DealsTab isRefreshing={isRefreshing} />;
       default:
         return null;
     }
@@ -213,6 +208,15 @@ const HomeFeed = () => {
     return tabName !== 'Labels.homeFeed.Nearby';
   };
 
+  const onRefresh = async () => {
+    if(shouldContentScroll()){
+      setIsRefreshing(true);
+      setTimeout(() => {
+        setIsRefreshing(false);
+      }, 1000);
+    }
+  };
+
   const RenderUI = () => {
     switch (true) {
       case showGuestModal:
@@ -241,7 +245,18 @@ const HomeFeed = () => {
                 User.image.length > 0 ? User.image : userData?.profile_image
               }
             />
-            <ScrollView stickyHeaderIndices={getStickyIndex()}>
+            <ScrollView 
+              stickyHeaderIndices={getStickyIndex()}
+              refreshControl={
+                shouldContentScroll() ?
+                  <RefreshControl
+                    refreshing={isRefreshing}
+                    onRefresh={onRefresh}
+                    tintColor={Color.white}
+                    colors={[Color.white]}
+                  /> : null
+              }
+            >
               {userData && userData?.profile_step !== Steps.Step7
                 ? completeProfileCard()
                 : null}
