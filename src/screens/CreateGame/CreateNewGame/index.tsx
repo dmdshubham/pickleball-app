@@ -90,8 +90,8 @@ const CreateNewGame = ({ route }) => {
 
   // useFocusEffect(
   //   useCallback(() => {
-  //     const resetData = JSON.parse(JSON.stringify(gameTypeData));
-  //     setData(resetData);
+  // const resetData = JSON.parse(JSON.stringify(gameTypeData));
+  // setData(resetData);
   //   }, []),
   // );
 
