@@ -7,7 +7,7 @@ import Config from 'react-native-config';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
-import { Color } from '@constants/common';
+import { Color, MapRadius } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { getGeocodeFromLatLng } from '@utils/commonUtils';
 
@@ -33,10 +33,15 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
   const handleLongPress = async (event) => {
     const { latitude, longitude } = event.nativeEvent.coordinate;
     const newMarkerPosition = { latitude, longitude };
-    setMarkerPosition(newMarkerPosition);
-    const addressDetails = await getGeocodeFromLatLng(latitude, longitude);
-    googlePlacesRef.current?.setAddressText(addressDetails?.address);
-    onMapLongPress(addressDetails);
+  
+    if (!markerPosition || 
+        markerPosition.latitude !== latitude || 
+        markerPosition.longitude !== longitude) {
+      setMarkerPosition(newMarkerPosition);
+      const addressDetails = await getGeocodeFromLatLng(latitude, longitude);
+      googlePlacesRef.current?.setAddressText(addressDetails?.address);
+      onMapLongPress(addressDetails);
+    }
   };
 
   useEffect(() => {
@@ -117,11 +122,12 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
         {location && (
           <CustomMap
             ref={customMapViewRef}
-            radius={10}
+            radius={MapRadius}
             location={location}
             marker={getEffectiveMarkerPosition()}
             showBottomSheet={true}
             handleLongPress={handleLongPress}
+            maintainZoomOnLongPress={true}
           />
         )}
       </View>

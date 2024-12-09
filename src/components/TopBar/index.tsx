@@ -10,6 +10,7 @@ import {
   CrossIcon,
   Search,
   CalendarCircleIcon,
+  PlayingStatus,
 } from '@assets/images';
 import { styles } from './styles';
 import { Color, Fonts, FontSizes, ResizeMode } from '@constants/common';
@@ -56,7 +57,15 @@ const TopBar = ({
                 onPress={statusPress}
                 disabled={disabled}
                 style={styles.availabilityView}>
-                {availabilityText === Labels.setStatus.Want_To_Play? <Search color={Color.black}/> : <CrossBlackBg />}
+                {
+                  availabilityText === Labels.setStatus.Want_To_Play ? (
+                    <Search color={Color.black} />
+                  ) : availabilityText === Labels.setStatus.playing ? (
+                    <PlayingStatus />
+                  ) : (
+                    <CrossBlackBg />
+                  )
+                }
                 <Text
                   content={availabilityText}
                   fontFamily={Fonts.sfProRegular}
