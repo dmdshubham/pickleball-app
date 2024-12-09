@@ -33,21 +33,22 @@ const ExploreFeed = () => {
   const googlePlacesRef = useRef(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [inputText, setInputText] = useState('');
+  const [selectedLocationDetail, setSelectedLocationDetail] = useState(null);
   const { t } = useTranslation();
   useFetchLocation({ setLocation });
 
-  const handleClear = async() => {
+  const handleClear = async () => {
     setInputText('');
     googlePlacesRef.current?.setAddressText('');
     const currentLocation = {
-      geometry : {
+      geometry: {
         location: {
           lat: location.latitude,
-          lng: location.longitude
-        }
-      }
-    }
-    handleLocationSelect(currentLocation)
+          lng: location.longitude,
+        },
+      },
+    };
+    handleLocationSelect(currentLocation);
   };
   useFocusEffect(
     React.useCallback(() => {
@@ -58,7 +59,6 @@ const ExploreFeed = () => {
     }, []),
   );
 
- 
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
     amplitudeTrackEvent(`${itemName} clicked`, userProps, {
@@ -70,12 +70,39 @@ const ExploreFeed = () => {
     setSearchText(text.trim());
   };
 
+  const refreshController = newLocation => {
+    if (inputText != '') {
+      handleLocationSelect(selectedLocationDetail);
+    } else {
+      const currentLocation = {
+        geometry: {
+          location: {
+            lat: newLocation?.latitude,
+            lng: newLocation?.longitude,
+          },
+        },
+      };
+      handleLocationSelect(currentLocation);
+    }
+  };
+
+  const locationChange = newLocation => {
+    setLocation(newLocation);
+    refreshController(newLocation);
+  };
+
   const renderTabContent = () => {
     switch (tabName) {
       case 'Labels.exploreScreen.Games':
         return <GameFeed searchedLocation={selectedLocation} />;
       case 'Labels.exploreScreen.Courts':
-        return <Courts searchedLocation={selectedLocation} />;
+        return (
+          <Courts
+            searchedLocation={selectedLocation}
+            refreshController={refreshController}
+            locationChange={newLocation => locationChange(newLocation)}
+          />
+        );
       case 'Labels.exploreScreen.Friends':
         return <FriendsFeed />;
       default:
@@ -91,7 +118,8 @@ const ExploreFeed = () => {
             ref={googlePlacesRef}
             placeholder={t('Placeholders.SEARCH_ADDRESS')}
             onPress={(data, details = null) => {
-                if(details){
+              if (details) {
+                setSelectedLocationDetail(details);
                 handleLocationSelect(details);
               }
             }}
@@ -130,7 +158,7 @@ const ExploreFeed = () => {
             }}
           />
         </View>
-     ) : (
+      ) : (
         <Text
           content={'Labels.exploreScreen.FindNearBy'}
           style={globalStyles.primaryText}

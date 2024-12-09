@@ -241,7 +241,7 @@ export interface CountryCodeListProps {
 export interface CountryCodePickerProps {
   isVisible: boolean;
   onDismiss?: ModalProps['onDismiss'];
-  onRequestClose?: ModalProps['onRequestClose'];
+  onRequestClose?: () => void;
   selectedCountryCode: (val: CountryCodeListProps) => void;
   countryData: CountryCodeListProps[];
 }
@@ -320,4 +320,14 @@ export interface FriendListTypes {
   profileUrl?: string;
   inviteAccepted?: boolean;
   userId: string | number;
+}
+
+export interface ProfileInfoProps {
+  memberId: string;
+  profilePicture: string;
+  isAdmin: boolean;
+  joinedAt: string;
+  firstName: string;
+  lastName: string;
+  handle?: string | null;
 }

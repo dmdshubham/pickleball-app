@@ -26,8 +26,8 @@ export const SliderValues = {
 export const LocationDeltas = {
   LATITUDE_DELTA: 1.15,
   LONGITUDE_DELTA: 1.25,
-  MAX_LATITUDE_DELTA:0.01,
-  MAX_LONGITUDE_DELTA:0.01
+  MAX_LATITUDE_DELTA: 0.01,
+  MAX_LONGITUDE_DELTA: 0.01,
 };
 
 export const ToggleButtons = Object.freeze({
@@ -141,6 +141,7 @@ export enum NewGroup {
   GROUP_FORMAT = 'GroupForma',
   CUSTOM = 'custom',
   PUBLIC = 'Public',
+  ALL = 'All',
 }
 export enum SuperwallTypes {
   CAMPAIGN_TRIGGER = 'campaign_trigger',
@@ -158,7 +159,7 @@ export enum KeyboardType {
   DECIMAL_PAD = 'decimal-pad',
 }
 export enum NativeEventKeyType {
-  BACKLSPACE = 'Backspace',
+  BACKSPACE = 'Backspace',
 }
 
 export enum TimerValue {
@@ -228,3 +229,7 @@ export const SearchLocationFilter = Object.freeze({
   LOCALITY: 'locality',
   POSTAL_CODE: 'postal_code',
 });
+
+export enum KeyboardPersistTapsEnum {
+  HANDLED = 'handled'
+}

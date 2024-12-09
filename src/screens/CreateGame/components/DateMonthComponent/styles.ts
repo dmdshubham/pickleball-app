@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
         flexDirection: FlexDirection.row,
         justifyContent: Alignment.space_between,
         alignItems: Alignment.center,
-        padding: Spacing.medium1,
+        paddingVertical: Spacing.medium1,
         marginTop: Spacing.medium1,
         marginBottom: Spacing.medium1,
     },

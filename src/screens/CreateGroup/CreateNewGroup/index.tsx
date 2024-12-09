@@ -57,6 +57,19 @@ const CreateNewGroup = ({
   );
   const userProps = useUserTrackingProps();
 
+  useEffect(() => {
+    if (gameFormatInfo) {
+      const updatedGameFormatInfo = gameFormatInfo.map(format => ({
+        ...format,
+        content: [
+          { id: 0, isSelected: false, title: NewGroup.ALL },
+          ...(format.content || []),
+        ],
+      }));
+      setGroupFormatData(updatedGameFormatInfo);
+    }
+  }, []);
+
   useFocusEffect(
     useCallback(() => {
       const resetData = JSON.parse(JSON.stringify(gameTypeData));

@@ -552,7 +552,9 @@
     "VALID_STUDENT_EMAIL": "Vul alstublieft een geldig studenten-e-mailadres in",
     "PASSWORD_NOT_MATCH": "Het nieuwe wachtwoord en het bevestigingswachtwoord komen niet overeen",
     "VALID_PASSWORD": "Uw wachtwoord moet minimaal 8 tekens lang zijn",
-    "EMPTY_PHONE_NUMBER": "Voer alstublieft een telefoonnummer in"
+    "EMPTY_PHONE_NUMBER": "Voer alstublieft een telefoonnummer in",
+    "VALID_FIRST_NAME": "De naam moet meer dan 2 tekens bevatten en mag geen cijfers bevatten",
+    "VALID_LAST_NAME": "De achternaam moet meer dan 2 tekens bevatten en mag geen cijfers bevatten"
   },
   "ActionBottons": {
     "SEND_MESSAGE": "Bericht verzenden",

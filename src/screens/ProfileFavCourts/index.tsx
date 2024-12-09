@@ -17,6 +17,7 @@ import { goBack, navigate, replace } from '@utils/navUtils';
 import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
+  APP,
   PROFILE_AVAILABILITY,
   PROFILE_FAV_COURTS,
 } from '@constants/screens';
@@ -134,7 +135,7 @@ const ProfileFavCourts = ({ route }) => {
         ) : (
           <>
             <View style={styles.topViewContainer}>
-              <ProgressView step={Steps.Step7} totalSteps={Steps.Step8} />
+              <ProgressView step={Steps.Step6} totalSteps={Steps.Step7} />
             </View>
             <AnimatedView
               scrollY={scrollY}

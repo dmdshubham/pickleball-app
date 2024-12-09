@@ -17,7 +17,7 @@ export const getFavCourtAPI = async () => {
 export const getCourtAPI = async (params: SearchLocationParamsProps) => {
   const radius = params?.radius || MapRadius;
   const response = await getData(
-    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?q=${params?.county}&centre_at_lat=${params?.lat}&centre_at_long=${params?.long}&radius_in_meters=${calculateRadiusInMeter(radius)}&filter_by=city`
+    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?centre_at_lat=${params?.lat}&centre_at_long=${params?.long}&radius_in_meters=${calculateRadiusInMeter(radius)}`
   );
   return response;
 };

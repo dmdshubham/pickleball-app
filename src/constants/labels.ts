@@ -615,6 +615,7 @@ export const Labels = {
       'Your report has been received. Our team will review it and take appropriate action if necessary.',
     emptyPaddlesText: 'No paddles are available at the moment.',
     emptyActivityText: 'No activities are available at the moment.',
+    myProfile: 'My Profile',
   },
 };
 

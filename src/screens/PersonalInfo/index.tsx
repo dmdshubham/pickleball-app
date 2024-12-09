@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Alert, Keyboard, TouchableWithoutFeedback, View } from 'react-native';
+import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import TextWrapper from '@components/TextWrapper';
 import { styles } from './styles';
 import Button from '@components/Button';
@@ -11,7 +11,6 @@ import {
   Steps,
   StepsUI,
 } from '@constants/common';
-import { Buttons, InputFieldError, Labels } from '@constants/labels';
 import ProgressView from '@components/ProgressView';
 import StepHeader from '@components/StepHeader';
 import { PERSONAL_INFO, PROFILE_GAME_INFO } from '@constants/screens';
@@ -73,7 +72,7 @@ const PersonalInfo = () => {
   const [year, setYear] = useState('');
   const [age, setAge] = useState(null);
   const [dob, setDOB] = useState(null);
-  const [step, setStep] = useState(StepsUI.personalInfo);
+  const [step, setStep] = useState<string>(StepsUI.personalInfo);
   const [isChecked, setIsChecked] = useState(true);
   const [phoneNumberError, setPhoneNumberError] = useState<string>('');
   const [selectedCountry, setSelectedCountry] =
@@ -103,7 +102,7 @@ const PersonalInfo = () => {
       clearUserStateData();
     }
     if (step === StepsUI.uploadProfile) {
-      setIsLoading(false)
+      setIsLoading(false);
     }
   }, [step]);
 
@@ -138,9 +137,13 @@ const PersonalInfo = () => {
       );
       setSelectedCountry(updatedCountry[0]);
     }
-    if (userData?.phone && step === StepsUI.personalInfo) {
+    if (
+      userData?.phone &&
+      step === StepsUI.personalInfo &&
+      !userData?.profile_image
+    ) {
       setStep(StepsUI.uploadProfile);
-      setStepCount(Steps.Step3);
+      setStepCount(Steps.Step2);
       setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
       setSubHeader('Labels.onboarding.Step_Two_Subheading');
     }
@@ -350,7 +353,7 @@ const PersonalInfo = () => {
       <TouchableWithoutFeedback accessible={false} onPress={Keyboard.dismiss}>
         <View style={styles.container}>
           <View style={styles.padding24}>
-            <ProgressView step={stepCount} totalSteps={Steps.Step9} />
+            <ProgressView step={stepCount} totalSteps={Steps.Step7} />
             <StepHeader
               heading={header}
               additionalText={additionalText}

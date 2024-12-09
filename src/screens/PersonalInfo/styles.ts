@@ -195,7 +195,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   continueButtonWrapper: {
-    flex: Spacing.spacingPoint2,
+    flex: Spacing.spacingPoint4,
     justifyContent: Alignment.center,
   },
   topContainer: {

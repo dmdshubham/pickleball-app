@@ -14,3 +14,9 @@ export const getCalendarEvents = async (month: string, year: string) => {
   const response = await getData(url);
   return response;
 };
+
+export const getGameDetailApi = async (gameId: number) => {
+  const url = `${API_ENDPOINTS.GET_GAME_DETAIL}/${gameId}`;
+  const response = await getData(url);
+  return response;
+};

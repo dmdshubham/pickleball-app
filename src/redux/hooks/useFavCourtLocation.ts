@@ -6,20 +6,21 @@ import {
 } from '@redux/reducers/favCourtLocationSlice';
 import { getFavCourtLocation } from '@redux/reducers/getFavCourtLocationSlice';
 import { getCourts } from '@redux/reducers/courtsSlice';
+import { AppDispatch, RootState } from '@redux/store';
 
 export const useFavCourtLocation = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { data, loading, error } = useSelector(
-    state => state.reducer.favCourtLocation,
+    (state:RootState) => state.reducer.favCourtLocation,
   );
 
-  let { courts } = useSelector(state => state.reducer.courts);
-  const favCourtData = useSelector(state => state.reducer.getFavCourtLocation);
+  let { courts } = useSelector((state:RootState) => state.reducer.courts);
+  const favCourtData = useSelector((state:RootState) => state.reducer.getFavCourtLocation);
   const getFavCourt = () => {
     dispatch(getFavCourtLocation());
   };
 
-  const toggleFavourite = (params: string) => {
+  const toggleFavourite = (params: string[]) => {
     dispatch(favCourtLocation(params));
   };
 

@@ -18,6 +18,7 @@ import SignUpModal from '@components/SignUpModal';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { HOME_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -31,6 +32,7 @@ const NearbyTab = () => {
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
 
+  const { getFriendsLookingToPlay } = useFriendsPlay();
   useFetchLocation({ setLocation });
 
   useEffect(() => {
@@ -48,6 +50,12 @@ const NearbyTab = () => {
       );
     }
   }, [location]);
+
+  useEffect(()=>{
+    if(!isGuestLogin){
+      getFriendsLookingToPlay(1)
+    }
+  }, [])
 
   const hasPermission = useLocationPermission();
 

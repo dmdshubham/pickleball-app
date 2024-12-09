@@ -27,16 +27,9 @@ import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Court, Location } from '../../../types/common';
 import { createGroupStyles } from '../styles';
 import { LocationCordinatesTypes } from '@enums/ENUM';
-import {
-  SelectedCourtTypeProps,
-  ChooseFavCourtProps,
-} from '../types';
+import { SelectedCourtTypeProps, ChooseFavCourtProps } from '../types';
 import { useTranslation } from 'react-i18next';
-import {
-  ADD_COURT_NAVIGATOR,
-  ADD_NEW_COURT,
-  APP
-} from '@constants/screens';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, APP } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import ActivityIndicator from '@components/ActivityIndicator';
 

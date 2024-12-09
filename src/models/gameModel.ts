@@ -1,6 +1,7 @@
 import { ItemProps } from '@components/GameCard/types';
 import { GameType } from '@constants/common';
 import { DATE_FORMATS } from '@constants/formats';
+import { ProfileInfoProps } from '../types/common';
 import { formatDate, insertDecimal } from '@utils/commonUtils';
 
 export interface GameResultType {
@@ -10,6 +11,14 @@ export interface GameResultType {
 export interface GameLocationCollection {
   location: any;
   games: any;
+}
+
+export interface GameDetailResponse {
+  is_admin: boolean;
+  players_joined: ProfileInfoProps[];
+  players_invited: ProfileInfoProps[];
+  allow_invite_others?: boolean;
+  allow_private_message_admin?: boolean;
 }
 
 export const validateNearByGameData = nearByGameRes => {
@@ -52,6 +61,25 @@ export const changeApiGameObj = (apiGameObj: any) => {
   gameObj.channel_url = apiGameObj.channel_url;
   // gameObj.is_favorite = apiGameObj.is_favorite  // TODO: API key required.
   return gameObj;
+};
+
+export const changeGameDetailObj = (apiGameDetailObj: any) => {
+  let gameDetailObj: GameDetailResponse = {
+    is_admin: false,
+    players_invited: [],
+    players_joined: [],
+    allow_invite_others: false,
+    allow_private_message_admin: false,
+  };
+  if (apiGameDetailObj) {
+    gameDetailObj.is_admin = apiGameDetailObj.is_admin;
+    gameDetailObj.players_invited = apiGameDetailObj.players_invited;
+    gameDetailObj.players_joined = apiGameDetailObj.players_joined;
+    gameDetailObj.allow_invite_others = apiGameDetailObj.allow_invite_others;
+    gameDetailObj.allow_private_message_admin =
+      apiGameDetailObj.allow_private_message_admin;
+  }
+  return gameDetailObj;
 };
 
 export const getGameType = (game_format_id: number) => {

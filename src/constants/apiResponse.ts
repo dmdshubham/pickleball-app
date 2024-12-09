@@ -15,11 +15,12 @@ const API_ERROR_RESPONSE = {
     'Your account is not verified, Please verify your account before login.',
   POST_CREATE_GAME_API_ERROR: 'Error posting game details',
   FAV_COURT_ERROR: 'You cannot select more than 5 favorite locations.',
-  FAV_COURT_SERVER_ERROR: 'cannot have more than 5 favorite locations'
+  FAV_COURT_SERVER_ERROR: 'cannot have more than 5 favorite locations',
+  NO_INTERNET_TITLE: 'NO_INTERNET',
 };
 
 const API_RESPONSE = {
-  INCORRECT_USERNAME_PASSWORD: 'incorrect username or password'
+  INCORRECT_USERNAME_PASSWORD: 'incorrect username or password',
 };
 
 export { API_RESPONSE, API_ERROR_RESPONSE };

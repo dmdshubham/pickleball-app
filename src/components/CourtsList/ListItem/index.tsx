@@ -26,7 +26,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 interface ListItemProps {
   item: Court;
   handleToggleFavourite: (id: string | number) => void;
-  favCourtIds: number[];
+  favCourtIds?: number[];
   selectedItem?: number | null;
   setSelectedItem?: (id: number | null) => void;
   isBorderSelection?: boolean;
@@ -72,9 +72,19 @@ const ListItem = ({
       amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }
   };
-  
-  const shouldApplyFavBorder =
-    selectedItem === item.location_id || checkIfFav(item); 
+
+  const shouldApplyFavBorder = () => {
+    if (Array.isArray(favCourtIds)) {
+      if (
+        selectedItem === item?.location_id ||
+        favCourtIds?.includes(item?.location_id)
+      ) {
+        return true;
+      } else {
+        return false;
+      }
+    }
+  };
 
   const courtAvailabilityMessage = useMemo(
     () => item && getCourtAvailabilityMessage(item),
@@ -83,7 +93,7 @@ const ListItem = ({
 
   return (
     <TouchableOpacity onPress={toggleSelectedItem}>
-      <Card cardStyle={shouldApplyFavBorder ? styles.favItemBorder : null}>
+      <Card cardStyle={shouldApplyFavBorder() ? styles.favItemBorder : null}>
         <View style={styles.cardContainer}>
           <View style={styles.cardTextItem}>
             <Text
@@ -92,7 +102,7 @@ const ListItem = ({
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />
-            {item?.distance_from_loc && (
+            {item?.distance_from_loc ? (
               <View style={styles.distanceContainer}>
                 <Location_marker
                   color={Color.aquaMarine1}
@@ -106,9 +116,9 @@ const ListItem = ({
                   fontFamily={Fonts.sfProRegular}
                 />
               </View>
-            )}
+            ) : null}
 
-            {item?.courts_availabilities?.length > 0 && (
+            {item?.courts_availabilities?.length > 0 ? (
               <Text
                 content={`${courtAvailabilityMessage}`}
                 links={[
@@ -127,7 +137,7 @@ const ListItem = ({
                 fontFamily={Fonts.workSansMedium}
                 style={styles.opensText}
               />
-            )}
+            ):null}
 
             {item?.badges ? (
               <View style={styles.badgeContainer}>
