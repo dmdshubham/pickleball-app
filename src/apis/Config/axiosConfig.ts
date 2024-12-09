@@ -12,6 +12,7 @@ import {
 import { Buttons } from '@constants/labels';
 
 const alertVisibleRef = { current: false }; // Mimic useRef for alert visibility
+const alertRef = { current: false }; // Mimic useRef for alert visibility
 
 const client: AxiosInstance = axios.create({
   baseURL: `${Config.BASE_URL}`, //https://dev-api.pbgo.io
@@ -64,7 +65,41 @@ client.interceptors.request.use(
   },
   (error: AxiosError) => Promise.reject(error),
 );
+let count = 0;
 
-client.interceptors.response.use((response: AxiosResponse) => response);
+client.interceptors.response.use(
+  (response: AxiosResponse) => response,
+  (error: AxiosError) => {
+    if (error.response) {
+      // Extract the detailed error message
+      const { data, status, headers } = error.response;
+      const firstErrorMatch = data.match(/({.*?})/);
+      const firstError = JSON.parse(firstErrorMatch[1]);
+      return Promise.reject(firstError);
+    } else {
+      if (count === 0) {
+        // Handle errors that don't have a response (e.g., network errors)
+        alertRef.current = true;
+        Alert.alert(
+          API_ERROR_RESPONSE.NO_INTERNET_TITLE,
+          API_ERROR_RESPONSE.NO_INTERNET,
+          [
+            {
+              text: Buttons.OK,
+              onPress: () => {
+                count = 0;
+                alertRef.current = false; // Reset the flag when dismissed
+              },
+            },
+          ],
+          { cancelable: false },
+        );
+      }
 
+      count += 1;
+      console.error('Network or Axios error:', error.message);
+      return Promise.reject(error.message);
+    }
+  },
+);
 export default client;

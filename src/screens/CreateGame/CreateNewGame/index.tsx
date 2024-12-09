@@ -53,7 +53,7 @@ const wheelProps = {
 
 const CreateNewGame = ({ route }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const { isEdit } = route?.params;
+  const { isEdit, isBackPress } = route?.params;
   const [selectedDay, setSelectedDay] = useState('');
   const [selectedMonth, setSelectedMonth] = useState('');
   const [startTimeValue, setStartTimeValue] = useState(
@@ -90,9 +90,22 @@ const CreateNewGame = ({ route }) => {
 
   useFocusEffect(
     useCallback(() => {
-      const resetData = JSON.parse(JSON.stringify(gameTypeData));
-      setData(resetData);
-    }, []),
+      if (!isBackPress) {
+        const resetData = JSON.parse(JSON.stringify(gameTypeData));
+        setData(resetData);
+        setCreateGameData(gameFormatInfo);
+        setGamePlayerData(gamePlayerInfo);
+        setGameType('');
+        setPlayerType(0);
+        setGameFormats(0);
+        setSelectedUnlimited(false);
+        setSelectedGameFormat([]);
+        setIsDuprConnectionReq(false);
+        setIsResultSubmitToDupr(false);
+        setSelectedTimezone('');
+        setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));
+      }
+    }, [isBackPress]),
   );
 
   useEffect(() => {
@@ -113,6 +126,7 @@ const CreateNewGame = ({ route }) => {
     return (
       gameType &&
       selectedDay &&
+      selectedDay !== '0' &&
       selectedMonth &&
       startTimeValue &&
       playerType &&
@@ -201,7 +215,7 @@ const CreateNewGame = ({ route }) => {
       require_dupr_submit: isResultSubmitToDupr || false,
       description: description,
     };
-    navigate(NEW_GAME_COURT, { gameData: gameData });
+    navigate(NEW_GAME_COURT, { gameData: gameData, fromForm: true });
     amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
       screenName: CREATE_NEW_GAME,
     });
@@ -314,6 +328,7 @@ const CreateNewGame = ({ route }) => {
                 ratingListStyle={styles.ratingButtonBg}
                 SkillLevelRangeData={SkillLevelRangeData}
                 setRatingRangeData={setRatingRangeData}
+                isBackPress={isBackPress}
               />
 
               <View style={styles.toggleContainer}>

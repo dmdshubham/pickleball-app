@@ -30,4 +30,6 @@ export interface SkillRatingProps {
   SkillLevelRangeData?: RatingRangeData;
   setRatingRangeData?: SetRatingRangeData;
   scrollEnabled?: boolean;
+  isBackPress?: boolean;
+  resetRating?: boolean;
 }
