@@ -102,7 +102,7 @@ const ListItem = ({
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />
-            {item?.distance_from_loc && (
+            {item?.distance_from_loc ? (
               <View style={styles.distanceContainer}>
                 <Location_marker
                   color={Color.aquaMarine1}
@@ -116,9 +116,9 @@ const ListItem = ({
                   fontFamily={Fonts.sfProRegular}
                 />
               </View>
-            )}
+            ) : null}
 
-            {item?.courts_availabilities?.length > 0 && (
+            {item?.courts_availabilities?.length > 0 ? (
               <Text
                 content={`${courtAvailabilityMessage}`}
                 links={[
@@ -137,7 +137,7 @@ const ListItem = ({
                 fontFamily={Fonts.workSansMedium}
                 style={styles.opensText}
               />
-            )}
+            ):null}
 
             {item?.badges ? (
               <View style={styles.badgeContainer}>

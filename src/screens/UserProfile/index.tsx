@@ -21,9 +21,9 @@ import { ProfileActivityData, ProfileUserData } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
-import { useRoute } from '@react-navigation/native';
+import { useIsFocused, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
-import { ChatEnum, Color, IconSize } from '@constants/common';
+import { ChatEnum, Color, IconSize, User } from '@constants/common';
 import {
   COURT_INFO,
   GROUP_CHANNEL,
@@ -60,6 +60,7 @@ const UserProfile = ({}) => {
   const [reportModal, setReportModal] = useState(false);
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
+  const [profileImage, setProfileImage] = useState('');
   const {
     userData,
     paddleData,
@@ -68,6 +69,8 @@ const UserProfile = ({}) => {
     getUserProfileDetails,
     getUserPaddleDetails,
   } = useGetUserProfile();
+  const isFocused = useIsFocused();
+
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
 
@@ -76,6 +79,10 @@ const UserProfile = ({}) => {
       setData(userData);
     }
   }, [userData]);
+
+  useEffect(() => {
+    User.image.length > 0 ? setProfileImage(User.image) : null;
+  }, [isFocused, User.image.length]);
 
   useEffect(() => {
     if (userId) {
@@ -213,9 +220,11 @@ const UserProfile = ({}) => {
           <View style={styles.userprofileView}>
             <Image
               source={
-                data?.profile_image
-                  ? { uri: data?.profile_image }
-                  : CHAT_USER_DEFAULT_PIC
+                profileImage
+                  ? { uri: profileImage }
+                  : data?.profile_image
+                    ? { uri: data?.profile_image }
+                    : CHAT_USER_DEFAULT_PIC
               }
               style={styles.profileImageView}
             />

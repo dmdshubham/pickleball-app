@@ -337,3 +337,13 @@ export type DiscoverGroupList = {
   channel_url: string;
   is_member: boolean;
 };
+
+export interface ProfileInfoProps {
+  memberId: string;
+  profilePicture: string;
+  isAdmin: boolean;
+  joinedAt: string;
+  firstName: string;
+  lastName: string;
+  handle?: string | null;
+}

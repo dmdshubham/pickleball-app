@@ -193,7 +193,7 @@ const Courts = ({
             <View style={styles.hrFlex}>
               <Text
                 content={`${filteredData?.length} ${t(
-                  'Labels.exploreScreen.CourtsNearBy',
+                  'Labels.exploreScreen.CourtsNearBy'
                 )}`}
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontLarge2}

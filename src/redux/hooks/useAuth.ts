@@ -33,6 +33,6 @@ export const useAuth = () => {
     postSendVerificationCode,
     CountryCodeList,
     countryLoading,
-    dispatch
+    dispatch,
   };
 };
