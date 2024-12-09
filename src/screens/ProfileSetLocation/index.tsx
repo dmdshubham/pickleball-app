@@ -33,6 +33,8 @@ import MapView from 'react-native-maps';
 import globalStyles from '@styles/globalStyles';
 import DeviceInfo from 'react-native-device-info';
 import { AppDispatch } from '@redux/store';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 interface LocationTypeProps {
   latitude: number;
   longitude: number;
@@ -87,7 +89,9 @@ const ProfileSetLocation = () => {
           Linking.openSettings().catch(() => {});
         }
       }
-    } catch (error) {}
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    }
   };
 
   const animateToRegion = {
