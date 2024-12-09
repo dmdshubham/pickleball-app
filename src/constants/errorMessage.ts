@@ -6,7 +6,7 @@ export const errorMessage = {
   FAILED_TO_REMOVE_TOKEN: 'Failed to remove token',
   INCORRECT_PASSWORD: 'Incorrect password',
   ERROR_FROM_BRANCH:'Error from Branch:',
-  NO_BRANCH_DEEP_LINK_CLICKED:'No Branch deep link clicked',
+  NO_DEEP_LINK_CLICKED:'No deep link clicked',
   NO_QUERY_STRING: 'No query string found in the URL',
   NO_JOINING_CODE:'Joining code not available.',
 };

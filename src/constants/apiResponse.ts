@@ -17,6 +17,8 @@ const API_ERROR_RESPONSE = {
   FAV_COURT_ERROR: 'You cannot select more than 5 favorite locations.',
   FAV_COURT_SERVER_ERROR: 'cannot have more than 5 favorite locations',
   NO_INTERNET_TITLE: 'NO_INTERNET',
+  INVALID_INPUT_MESSAGE:
+    'The provided input is invalid. Please review and correct your entries.',
 };
 
 const API_RESPONSE = {

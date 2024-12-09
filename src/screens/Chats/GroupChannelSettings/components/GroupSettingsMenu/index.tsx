@@ -5,13 +5,11 @@ import styles from './styles';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import ToggleSwitch from '@components/ToggleSwitch';
 import { ChatEnum, SliceNames } from '@constants/common';
-import {
-  groupSettingsMenu,
-} from '../../../../../data/DummyDataList';
+import { groupSettingsMenu } from '../../../../../data/DummyDataList';
 import MenuItem from '../MenuItem';
 import { GroupSettingsMenuItem, GroupSettingsMenuProps } from './types';
 import { Labels } from '@constants/labels';
-import {useTranslation} from 'react-i18next'
+import { useTranslation } from 'react-i18next';
 
 const GroupSettingsMenu = ({
   onChangeToggle,
@@ -21,7 +19,7 @@ const GroupSettingsMenu = ({
   onPressCourts,
   channel,
 }: GroupSettingsMenuProps) => {
-  const {t} = useTranslation()
+  const { t } = useTranslation();
   const handlePress = (key: string) => {
     switch (key) {
       case ChatEnum.members:
@@ -55,7 +53,7 @@ const GroupSettingsMenu = ({
   );
 
   const filteredMenuItem = groupSettingsMenu
-    .filter(item => {      
+    .filter(item => {
       if (channel?.customType === String(ChatEnum.PrivateChat)) {
         return t(item.label) === Labels.chatFeed.leaveGroup;
       } else if (channel?.myMemberState === String(ChatEnum.joined)) {

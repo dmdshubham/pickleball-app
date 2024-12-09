@@ -44,6 +44,7 @@ import { GroupInviteLink } from '../../../data/DummyDataList';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
@@ -53,14 +54,14 @@ import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
   const { params } = useRoute<any>();
-  const dispatch = useDispatch<AppDispatch>()
+  const dispatch = useDispatch<AppDispatch>();
   const { sdk, currentUser } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
   const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
   const [openNameModal, setOpenNameModal] = useState<boolean>(false);
   const [openImageModal, setOpenImageModal] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
-
+  const [visible, setVisible] = useState(false);
   const forceUpdate = useForceUpdate();
   const userProps = useUserTrackingProps();
   const { fetchDiscoverGroupList } = useSendbirdChatInfo();
@@ -166,13 +167,15 @@ const GroupChannelSettings = () => {
       setOpenNameModal(false);
     },
     [channel],
-    
   );
 
   const updatePhoto = useCallback(
     async (params: SendbirdGroupChannelUpdateParams) => {
+      setOpenImageModal(false);
+      setVisible(true);
       await channel?.updateChannel(params);
       forceUpdate();
+      setVisible(false);
     },
     [channel],
   );
@@ -181,7 +184,7 @@ const GroupChannelSettings = () => {
     updateChannel({ name: name });
     amplitudeTrackEvent(amplitudeEvents.CHANNEL_NAME_CHANGE, userProps, {
       screenName: GROUP_CHANNEL_SETTINGS,
-      name:name
+      name: name,
     });
   };
 
@@ -231,7 +234,7 @@ const GroupChannelSettings = () => {
     });
   };
 
-  const _handleJoinGroup = () => {    
+  const _handleJoinGroup = () => {
     setLoading(true);
     dispatch(discoverGroupJoinRequest(params?.groupId))
       .then(res => {
@@ -246,6 +249,7 @@ const GroupChannelSettings = () => {
 
   return (
     <CommonSafeAreaView style={styles.safeAreaStyle}>
+      <ActivityIndicatorComponent visible={visible} />
       <GroupChannelSettingsFragment2
         channel={channel}
         onPressHeaderLeft={() => navigation.goBack()}

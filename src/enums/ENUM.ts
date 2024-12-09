@@ -231,5 +231,9 @@ export const SearchLocationFilter = Object.freeze({
 });
 
 export enum KeyboardPersistTapsEnum {
-  HANDLED = 'handled'
+  HANDLED = 'handled',
+}
+
+export enum ErrorKey {
+  INVALID_INPUT = 'Invalid input',
 }

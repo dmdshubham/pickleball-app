@@ -90,9 +90,10 @@ import NoRatings from './noRatings';
 import GpsCurrentLocation from './gpsCurrentLocation';
 import { QrScanIcon } from './qrScan';
 import DeleteAccount from './deleteAccount';
-import {BracketBuilderIcon} from './bracketbuilder'
-import {CalendarCircleIcon} from './calendarWithCircle'
-import {CalendarOutlineIcon} from './CalendarOutline'
+import {BracketBuilderIcon} from './bracketbuilder';
+import {CalendarCircleIcon} from './calendarWithCircle';
+import {CalendarOutlineIcon} from './CalendarOutline';
+import PlayingStatus from './playingStatus';
 import { UnionIcon } from './unionIcon';
 import { ChatRoundIcon } from './chatRound';
 export {
@@ -192,6 +193,7 @@ export {
   CalendarCircleIcon,
   CalendarOutlineIcon,
   UnionIcon,
+  PlayingStatus,
   ChatRoundIcon,
 };
 

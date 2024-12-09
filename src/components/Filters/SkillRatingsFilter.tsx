@@ -17,6 +17,7 @@ const SkillRatingsFilter = ({
   setRatingRangeData,
   scrollEnabled = true,
   resetRating,
+  isBackPress,
 }: SkillRatingProps) => {
   const { t } = useTranslation();
   const [showCustomInput, setShowCustomInput] = useState(
@@ -152,6 +153,7 @@ const SkillRatingsFilter = ({
         SkillLevelRangeData={SkillLevelRangeData}
         setRatingRangeData={setRatingRangeData}
         scrollEnabled={scrollEnabled}
+        isBackPress={isBackPress}
       />
     </View>
   );

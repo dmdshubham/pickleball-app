@@ -689,6 +689,9 @@
     "channelAccessError": "Channel Access Error",
     "otpErrorTitle": "Verification Failed",
     "otpErrorMessage": "Invalid verification code",
-    "channelNotExists":"Cannot access the channel or it does not exists"
+    "channelNotExists":"Cannot access the channel or it does not exists",
+    "groupJoinError":"Join Group Error",
+    "groupJoined":"Group Joined",
+    "groupJoinedMessage":"You have successfully joined the group."
   }
 }
