@@ -6,9 +6,11 @@ import { Buttons, Labels } from '@constants/labels';
 import styles from './styles';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
+import { useTranslation } from 'react-i18next';
 
 const EditGroupNameModal = ({ visible, onClose, saveName }: any) => {
   const [groupName, setGroupName] = useState(false);
+  const { t } = useTranslation();
 
   const closeModal = () => {
     onClose();
@@ -31,7 +33,7 @@ const EditGroupNameModal = ({ visible, onClose, saveName }: any) => {
                 />
                 <View style={styles.spaceBetweenView}>
                   <TextInput
-                    placeholder={'Labels.chatFeed.EnterName'}
+                    placeholder={t('Labels.chatFeed.EnterName')}
                     placeholderTextColor={Color.white}
                     style={styles.inputStyle}
                     onChangeText={val => setGroupName(val)}

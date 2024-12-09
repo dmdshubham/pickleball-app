@@ -18,6 +18,7 @@ const styles = StyleSheet.create({
   },
   listView: {
     paddingBottom: Dimension.xxSmall1,
+    paddingHorizontal: Spacing.medium4,
   },
 });
 

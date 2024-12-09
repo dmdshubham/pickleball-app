@@ -25,7 +25,10 @@ const MenuItem = ({
       </View>
       {item?.subtitle ? (
         <View style={styles.rowCenter}>
-          <Text content={String(totalMembers) ?? ''} style={styles.menuTextStyle} />
+          <Text
+            content={String(totalMembers) ?? ''}
+            style={styles.menuTextStyle}
+          />
           <RightArrow
             color={Color.white}
             height={Spacing.large4}
