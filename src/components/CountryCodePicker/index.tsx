@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import ModalView from '@components/ModalView';
 import Text from '@components/Text';
-import { Fonts, FontSizes } from '@constants/common';
+import { Color, Dimension, Fonts, FontSizes, Opacity } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import Input from '@components/TextInput';
 import { codePickerStyles } from './styles';
@@ -18,7 +18,8 @@ import {
 } from '../../types/common';
 import { isiOS } from '@constants/platform';
 import globalStyles from '@styles/globalStyles';
-import { BehaviourType } from '@enums/ENUM';
+import { BehaviourType, KeyboardPersistTapsEnum } from '@enums/ENUM';
+import { CrossIcon } from '@assets/images';
 
 const CountryCodePicker = ({
   isVisible,
@@ -63,32 +64,70 @@ const CountryCodePicker = ({
             <View style={codePickerStyles.modalContainer}>
               <TouchableWithoutFeedback>
                 <View style={codePickerStyles.modalContent}>
-                  <Input
-                    value={searchText}
-                    onChangeText={setSearchText}
-                    inputStyle={codePickerStyles.searchInput}
-                    parentStyle={codePickerStyles.inputParent}
-                    placeholder={'Placeholders.SEARCH_COUNTRY_CODE'}
-                  />
-                  <FlatList
-                    data={filteredCountries}
-                    showsVerticalScrollIndicator={false}
-                    extraData={filteredCountries}
-                    contentContainerStyle={codePickerStyles.listContainerStyle}
-                    keyExtractor={(_, index) => index?.toString()}
-                    renderItem={({ item }) => (
-                      <TouchableOpacity
-                        style={codePickerStyles.countryItem}
-                        onPress={() => handleCountrySelect(item)}>
-                        <Text
-                          fontSize={rf(FontSizes.fontSmall4)}
-                          fontFamily={Fonts.workSansMedium}
-                          content={`${item?.international_country_calling_code} | ${item?.title}`}
-                        />
-                      </TouchableOpacity>
-                    )}
-                    ItemSeparatorComponent={itemSeparator}
-                  />
+                  <View style={codePickerStyles.pickerHeader}>
+                    <Text
+                      fontSize={rf(FontSizes.fontLarge2)}
+                      fontFamily={Fonts.workSansMedium}
+                      content={`Labels.onboarding.SelectYourCountry`}
+                    />
+                    <TouchableOpacity
+                      activeOpacity={Opacity.opacity7}
+                      onPress={onRequestClose}
+                      style={codePickerStyles.closeIcon}>
+                      <CrossIcon
+                        height={Dimension.xxSmall4}
+                        width={Dimension.xxSmall4}
+                      />
+                    </TouchableOpacity>
+                  </View>
+                  <View style={codePickerStyles.bodyContainer}>
+                    <Text
+                      fontSize={rf(FontSizes.fontMedium1)}
+                      fontFamily={Fonts.workSansMedium}
+                      color={Color.white}
+                      content={'Labels.onboarding.SearchCountry'}
+                    />
+                    <View style={codePickerStyles.basedOnLocationWrapper}>
+                      <Input
+                        value={searchText}
+                        onChangeText={setSearchText}
+                        inputStyle={codePickerStyles.searchInput}
+                        parentStyle={codePickerStyles.inputParent}
+                        containerStyle={codePickerStyles.inputContainer}
+                        placeholder={'Placeholders.SEARCH'}
+                      />
+                    </View>
+                    <FlatList
+                      keyboardShouldPersistTaps={KeyboardPersistTapsEnum.HANDLED}
+                      data={filteredCountries}
+                      showsVerticalScrollIndicator={false}
+                      extraData={filteredCountries}
+                      contentContainerStyle={
+                        codePickerStyles.listContainerStyle
+                      }
+                      ListFooterComponent={<View style={{ height: 16 }} />}
+                      keyExtractor={(_, index) => index?.toString()}
+                      renderItem={({ item }) => (
+                        <TouchableOpacity
+                          style={codePickerStyles.countryItem}
+                          onPress={() => handleCountrySelect(item)}>
+                          <Text
+                            fontSize={rf(FontSizes.fontMedium3)}
+                            fontFamily={Fonts.workSansMedium}
+                            color={Color.lightSilver}
+                            content={item?.title}
+                          />
+                          <Text
+                            fontSize={rf(FontSizes.fontMedium3)}
+                            fontFamily={Fonts.workSansMedium}
+                            color={Color.lightSilver}
+                            content={item?.international_country_calling_code}
+                          />
+                        </TouchableOpacity>
+                      )}
+                      ItemSeparatorComponent={itemSeparator}
+                    />
+                  </View>
                 </View>
               </TouchableWithoutFeedback>
             </View>

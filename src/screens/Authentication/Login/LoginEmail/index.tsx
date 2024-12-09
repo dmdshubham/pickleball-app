@@ -18,7 +18,7 @@ import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import { useValidEmail } from '@redux/hooks/useValidEmail';
 import { LOGIN_WITH_PASSWORD } from '@constants/screens';
 import { InputFieldError } from '@constants/labels';
-import { navigate } from '@utils/navUtils';
+import { navigate, replace } from '@utils/navUtils';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -54,7 +54,7 @@ const Login = () => {
   };
 
   const openSignUpScreen = () => {
-    navigate(SIGNUP_EMAIL);
+    replace(SIGNUP_EMAIL);
     amplitudeTrackEvent(amplitudeEvents.SIGNUP_CLICK, userProps, {
       screenName: LOGIN_IN,
     });

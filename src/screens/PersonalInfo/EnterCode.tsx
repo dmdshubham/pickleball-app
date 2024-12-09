@@ -17,10 +17,8 @@ import {
   Spacing,
 } from '@constants/common';
 import { rf, rh } from '@utils/commonUtils';
-import { isiOS } from '@constants/platform';
 import Button from '@components/Button';
 import {
-  BehaviourType,
   KeyboardType,
   NativeEventKeyType,
   TimerValue,
@@ -45,7 +43,7 @@ const EnterCode = ({
     index: number,
   ) => {
     if (
-      event.nativeEvent.key === NativeEventKeyType.BACKLSPACE &&
+      event.nativeEvent.key === NativeEventKeyType.BACKSPACE &&
       index > Length.length0 &&
       !otp[index]
     ) {
@@ -97,12 +95,11 @@ const EnterCode = ({
 
   return (
     <KeyboardAvoidingView
-      keyboardVerticalOffset={rh(Spacing.medium1)}
-      behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
+      keyboardVerticalOffset={rh(Spacing.medium1)}>
       <View style={styles.enterCodeContainer}>
         <View style={styles.topContainer}>
           <View style={styles.otpContainer}>
-            {otp.map((digit, index) => (
+            {otp?.map((digit, index) => (
               <TextInput
                 key={index}
                 ref={ref => (inputRefs.current[index] = ref)}

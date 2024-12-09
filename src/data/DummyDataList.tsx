@@ -333,27 +333,6 @@ export const GameMemberList = [
       'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
     userName: 'Abhishek Agrawal',
   },
-  {
-    userId: 2,
-    ratings: '3.0',
-    profileImage:
-      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-    userName: 'Sagar Chavan',
-  },
-  {
-    userId: 3,
-    ratings: '2.5',
-    profileImage:
-      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-    userName: 'Lovepreet',
-  },
-  {
-    userId: 4,
-    ratings: '2.5',
-    profileImage:
-      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-    userName: 'Lovepreet',
-  },
 ];
 
 export const InviteFriendsList = [
@@ -848,3 +827,24 @@ export const DummyChannelId =
   'sendbird_group_channel_206441_dd209f9d579d38e93373f7340e3f4439725d7d4c';
 export const DummyTournamentImage =
   'https://pickleballbrackets.com/uploads/Clubs/473e94dd-88ff-4210-9889-1e1287cf7282/47ceb688-436e-44b0-a1be-9b86d09394fc_Logo.png';
+
+export const gamesResults = [
+  {
+    id: '1',
+    date: 'Sat, 13 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    team1: [{ player: 'C. Johns' }, { player: 'A. Waters' }],
+    team2: [{ player: 'S. Johns' }, { player: 'K. West' }],
+    score: { team1: 11, team2: 9 },
+  },
+  {
+    id: '2',
+    date: 'Sun, 14 April',
+    time: '9:00am',
+    location: 'Eureka Valley',
+    team1: [{ player: 'C. Johns' }],
+    team2: [{ player: 'K. West' }],
+    score: { team1: 0, team2: 11 },
+  },
+];

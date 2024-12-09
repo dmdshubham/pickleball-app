@@ -189,9 +189,9 @@ const CustomMap = ({
           />
         )}
         {courts &&
-          courts.map(court => (
+          courts.map((court, index) => (
             <Marker
-              key={court?.latitude}
+              key={court?.latitude + index}
               coordinate={{
                 latitude: court?.latitude,
                 longitude: court?.longitude,

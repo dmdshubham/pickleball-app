@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
-import { GAME_INFO, PROFILE_GAME_INFO, PROFILE_SET_LOCATION } from '@constants/screens';
+import { PROFILE_GAME_INFO, PROFILE_SET_LOCATION } from '@constants/screens';
 import Text from '@components/Text';
-import { Buttons, Labels } from '@constants/labels';
+import { Buttons } from '@constants/labels';
 import { ButtonRole, Fonts, FontSizes, Steps } from '@constants/common';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import StepHeader from '@components/StepHeader';
@@ -15,7 +15,6 @@ import { GameInfoType } from '@enums/ENUM';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Status } from '@enums/ENUM';
 import { navigate } from '@utils/navUtils';
-import { useSelector } from 'react-redux';
 import { useGetGameInfo } from '@redux/hooks/useGetGameInfo';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -106,7 +105,7 @@ const ProfileGameInfo = () => {
     <CommonSafeAreaView>
       <View style={styles.container}>
         <ActivityIndicatorComponent visible={loading} />
-        <ProgressView step={Steps.Step4} totalSteps={Steps.Step8} />
+        <ProgressView step={Steps.Step4} totalSteps={Steps.Step7} />
         <ScrollView contentContainerStyle={styles.scrollViewContent}>
           <StepHeader
             heading={'Labels.onboarding.Step_Four_Heading'}

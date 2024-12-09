@@ -21,14 +21,15 @@ import { ProfileActivityData, ProfileUserData } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
-import { useRoute } from '@react-navigation/native';
+import { useIsFocused, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
-import { ChatEnum, Color, IconSize } from '@constants/common';
+import { ChatEnum, Color, IconSize, User } from '@constants/common';
 import {
   COURT_INFO,
   GROUP_CHANNEL,
   MY_ACCOUNT,
   USER_PROFILE,
+  USER_PROFILE_FOLLOWER_LIST,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -60,6 +61,7 @@ const UserProfile = ({}) => {
   const [reportModal, setReportModal] = useState(false);
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
+  const [profileImage, setProfileImage] = useState('');
   const {
     userData,
     paddleData,
@@ -68,6 +70,8 @@ const UserProfile = ({}) => {
     getUserProfileDetails,
     getUserPaddleDetails,
   } = useGetUserProfile();
+  const isFocused = useIsFocused();
+
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
 
@@ -76,6 +80,10 @@ const UserProfile = ({}) => {
       setData(userData);
     }
   }, [userData]);
+
+  useEffect(() => {
+    User.image.length > 0 ? setProfileImage(User.image) : null;
+  }, [isFocused, User.image.length]);
 
   useEffect(() => {
     if (userId) {
@@ -192,12 +200,23 @@ const UserProfile = ({}) => {
     // QR code functionality will implement here
   };
 
+  const onClickDetail = (tabName: string) => {
+    navigate(USER_PROFILE_FOLLOWER_LIST, {
+      userId: userId,
+      initialTab: tabName,
+    });
+  };
+
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
       <ActivityIndicatorComponent visible={loading} />
       <Header
         goBack={() => goBack()}
-        title={t('Labels.contacts.profile')}
+        title={
+          !checkIsLoginUser(userId)
+            ? t('Labels.contacts.myProfile')
+            : t('Labels.contacts.profile')
+        }
         titleStyle={styles.headerTitle}
         rightElement={
           checkIsLoginUser(userId) ? (
@@ -217,9 +236,11 @@ const UserProfile = ({}) => {
           <View style={styles.userprofileView}>
             <Image
               source={
-                data?.profile_image
-                  ? { uri: data?.profile_image }
-                  : CHAT_USER_DEFAULT_PIC
+                profileImage
+                  ? { uri: profileImage }
+                  : data?.profile_image
+                    ? { uri: data?.profile_image }
+                    : CHAT_USER_DEFAULT_PIC
               }
               style={styles.profileImageView}
             />
@@ -239,7 +260,10 @@ const UserProfile = ({}) => {
             </View>
           </View>
 
-          <FollowCountsView data={data} />
+          <FollowCountsView
+            onClickDetail={val => onClickDetail(val)}
+            data={data}
+          />
 
           {checkIsLoginUser(userId) ? (
             <View style={styles.actionButtons}>

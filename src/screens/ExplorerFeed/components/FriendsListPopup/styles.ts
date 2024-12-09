@@ -56,6 +56,7 @@ export const styles = StyleSheet.create({
   },
   cardContainer: {
     flexDirection: FlexDirection.row,
+    alignItems: Alignment.center
   },
   rowView: {
     flexDirection: FlexDirection.row,
@@ -81,7 +82,7 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium5,
     lineHeight: Spacing.large3,
     color: Color.white,
-    marginLeft: Spacing.xxLarge1,
+    marginLeft: Spacing.large1,
     width: Percentages.percent70,
   },
   mainView: {

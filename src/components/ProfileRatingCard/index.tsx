@@ -21,7 +21,7 @@ const ProfileRatingCard = ({
   onSelect,
   canRemove = false,
   removePlayer,
-  showRating = true,
+  showRating = false, // TODO: Need to hide ratings for now.
   profileImageStyle,
   nameTextStyle,
   style,

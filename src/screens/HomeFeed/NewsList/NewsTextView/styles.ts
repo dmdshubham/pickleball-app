@@ -13,12 +13,12 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     borderRadius: BorderRadius.medium4,
     overflow: Overflow.HIDDEN,
-    marginBottom: Spacing.large2,
+    marginHorizontal: Spacing.large2,
   },
   descriptionView: {
     backgroundColor: Color.greyDark,
     paddingHorizontal: Spacing.large2,
-    paddingVertical: Spacing.medium4
+    paddingVertical: Spacing.medium4,
   },
   textView: {
     backgroundColor: Color.purpleBlue,
@@ -27,6 +27,6 @@ export const styles = StyleSheet.create({
     padding: Spacing.large2,
   },
   description: {
-    marginTop: Spacing.medium2
+    marginTop: Spacing.medium2,
   },
 });

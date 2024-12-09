@@ -1,4 +1,4 @@
-import { Alert, Linking, Platform, PixelRatio, Dimensions } from 'react-native';
+import { Alert, Linking, Platform, PixelRatio } from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
@@ -10,7 +10,7 @@ import {
   SearchLocationFilter,
 } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
-import { ApiKeys, Buttons, InputFieldError, Labels } from '@constants/labels';
+import { ApiKeys, Buttons, Labels } from '@constants/labels';
 import filePath from '@constants/path';
 import { isiOS } from '@constants/platform';
 import { LANGUAGE_CODE } from '@constants/languageCode';
@@ -250,11 +250,13 @@ export const formatDate = (
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
   if (assetId) {
+    if (assetId.includes('https://')) { // Full Image URL
+      return assetId;
+    }
     if (assetId.includes('/')) {
       const imageId = assetId.split('/').pop();
       return Config.ASSET_BASE_URL + '/' + (imageId ?? '');
     }
-
     return Config.ASSET_BASE_URL + '/' + assetId;
   }
   return DummyUserImage;
@@ -400,7 +402,8 @@ export const isValidUrl = (url: string) => {
 
 // Add decimal to number, fixed 1 digit after decimal
 export const insertDecimal = (num: number) => {
-  return num?.toFixed(1);
+  if (num) return num?.toFixed(1);
+  return '0.0';
 };
 
 // Function to format date to hh:mm AM/PM

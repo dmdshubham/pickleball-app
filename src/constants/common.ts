@@ -271,7 +271,7 @@ export enum DateFormat {
   ddd_d_MMMM = 'ddd, D MMMM',
   DD = 'DD',
   MMM = 'MMM',
-  YYYY_MM = 'YYYY-MM'
+  YYYY_MM = 'YYYY-MM',
 }
 
 export enum Alignment {
@@ -500,6 +500,8 @@ export enum SliceNames {
   joinGroup = 'joinGroup',
   deleteAccount = 'deleteAccount',
   blockUserList = 'blockUserList',
+  friendsPlay = 'friendsPlay',
+  gameDetail = 'gameDetail',
 }
 
 export enum GameType {
@@ -658,4 +660,8 @@ export const GenderFromPrefix = {
 
 export const TimeInSeconds = {
   TIME_1000: 1000,
+};
+
+export const User = {
+  image: '',
 };

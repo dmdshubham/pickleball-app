@@ -1,13 +1,16 @@
 import {
   Alignment,
+  BorderRadius,
   Color,
+  Dimension,
+  FlexDirection,
   Fonts,
   FontSizes,
   Percentages,
   Spacing,
   Thickness,
 } from '@constants/common';
-import { rf, rh } from '@utils/commonUtils';
+import { rf, rh, rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
 export const codePickerStyles = StyleSheet.create({
@@ -24,28 +27,60 @@ export const codePickerStyles = StyleSheet.create({
     backgroundColor: Color.chineseBlack,
     borderTopLeftRadius: Spacing.large2,
     borderTopRightRadius: Spacing.large2,
-    borderWidth: Thickness.small1,
-    borderColor: Color.gray,
-    maxHeight: Percentages.percent60,
+    maxHeight: Percentages.percent95,
     minHeight: Percentages.percent20,
-    padding: Spacing.large2,
   },
   searchInput: {
-    fontSize: rf(FontSizes.fontSmall4),
+    fontSize: rf(FontSizes.fontMedium3),
     fontFamily: Fonts.workSansMedium,
+    borderBottomWidth:Spacing.xxSmall,
+    height:Percentages.hundred,
+    paddingBottom:Spacing.xxSmall,
   },
   countryItem: {
-    paddingVertical: rh(Spacing.small3)
+    paddingVertical: rh(Spacing.small4),
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
   },
   inputParent: {
-    marginBottom: Spacing.medium2,
+    marginBottom: Spacing.xxSmall,
   },
   itemSeparator: {
     height: Spacing.xSmall1,
     backgroundColor: Color.dimGray,
     width: Percentages.hundred,
   },
-  listContainerStyle:{
-    paddingBottom:rh(Spacing.small3)
+  listContainerStyle: {
+    paddingBottom: rh(Dimension.dimension110),
+  },
+  pickerHeader: {
+    paddingVertical: rh(Spacing.small4),
+    paddingHorizontal: rw(Spacing.medium4),
+    backgroundColor: Color.greyDark,
+    borderTopLeftRadius: Spacing.large2,
+    borderTopRightRadius: Spacing.large2,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+  },
+  closeIcon: {
+    padding: Spacing.small1,
+  },
+  bodyContainer: {
+    paddingHorizontal: rw(Spacing.medium4),
+    marginTop: rh(Spacing.medium2),
+  },
+  basedOnLocationWrapper: {
+    justifyContent: Alignment.center,
+    paddingHorizontal: rw(Spacing.medium4),
+    paddingVertical: rw(Spacing.medium2),
+    borderRadius: BorderRadius.medium4,
+    backgroundColor: Color.greyDark,
+    marginTop: rh(Spacing.small2),
+    marginBottom: rh(Spacing.small4),
+  },
+  inputContainer:{
+    height:Dimension.medium1
   }
 });
