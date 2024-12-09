@@ -73,20 +73,8 @@ client.interceptors.response.use(
     if (error.response) {
       // Extract the detailed error message
       const { data, status, headers } = error.response;
-      console.error('Response Error Details:', {
-        message: data, // Error message from the server
-        status, // HTTP status code
-        headers, // Response headers
-      });
-
-      // You can also handle specific status codes if needed
-      if (status === 400) {
-        console.error('Bad Request:', data);
-      }
       const firstErrorMatch = data.match(/({.*?})/);
-
       const firstError = JSON.parse(firstErrorMatch[1]);
-      // Optionally return the error response for further handling
       return Promise.reject(firstError);
     } else {
       if (count === 0) {

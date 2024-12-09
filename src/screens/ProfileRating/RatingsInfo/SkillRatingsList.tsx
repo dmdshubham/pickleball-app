@@ -24,7 +24,7 @@ const SkillRatingsList = ({
   useFocusEffect(
     useCallback(() => {
       // setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));
-      // setRatingRangeData(SkillLevelRangeData);
+      setRatingRangeData(SkillLevelRangeData);
     }, []),
   );
 

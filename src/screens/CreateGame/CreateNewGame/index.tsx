@@ -88,12 +88,12 @@ const CreateNewGame = ({ route }) => {
   );
   const userProps = useUserTrackingProps();
 
-  // useFocusEffect(
-  //   useCallback(() => {
-  // const resetData = JSON.parse(JSON.stringify(gameTypeData));
-  // setData(resetData);
-  //   }, []),
-  // );
+  useFocusEffect(
+    useCallback(() => {
+      const resetData = JSON.parse(JSON.stringify(gameTypeData));
+      setData(resetData);
+    }, []),
+  );
 
   useEffect(() => {
     dispatch(fetchGameDictionaryInfo());
@@ -113,6 +113,7 @@ const CreateNewGame = ({ route }) => {
     return (
       gameType &&
       selectedDay &&
+      selectedDay !== '0' &&
       selectedMonth &&
       startTimeValue &&
       playerType &&
