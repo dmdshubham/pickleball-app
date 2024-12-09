@@ -6,16 +6,12 @@ import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import {
-  FlatList,
-  Image,
-  SafeAreaView,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { FlatList, Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useSelector } from 'react-redux';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import RenderUser from './renderUser';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -40,6 +36,7 @@ const BlockedList = () => {
     //TODO
     //Plus button click will implement here
   };
+
   const renderUser = ({ item }: any) => {
     return (
       <View>
@@ -72,7 +69,7 @@ const BlockedList = () => {
   };
 
   return (
-    <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+    <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
       <Header
         goBack={() => goBack()}
         title={t('Labels.myAccount.blockedAccounts')}
@@ -84,7 +81,7 @@ const BlockedList = () => {
         key="blockedList"
         data={blockUserList}
         extraData={blockUserList}
-        renderItem={renderUser}
+        renderItem={({ item }) => <RenderUser item={item} />}
         keyExtractor={(item, index) => index?.toString()}
         contentContainerStyle={styles.listContainer}
         ItemSeparatorComponent={renderSeparator}
@@ -96,7 +93,7 @@ const BlockedList = () => {
           />
         )}
       />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

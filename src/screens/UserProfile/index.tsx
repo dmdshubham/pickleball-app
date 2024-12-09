@@ -48,6 +48,7 @@ import FollowCountsView from './component/FollowCountsView';
 import UserPaddleList from './component/UserPaddleList';
 import { UserPaddleDataProps } from './types';
 import { BLOCKED_LIST } from '../../constants/screens';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
@@ -208,7 +209,7 @@ const UserProfile = ({}) => {
   };
 
   return (
-    <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+    <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
       <ActivityIndicatorComponent visible={loading} />
       <Header
         goBack={() => goBack()}
@@ -414,7 +415,7 @@ const UserProfile = ({}) => {
         isSheetVisible={reportSuccessModal}
         setSheetVisible={setReportSuccessModal}
       />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 
