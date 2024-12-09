@@ -50,7 +50,7 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
           />
           <FlatList
             style={globalStyles.marginTop16}
-            data={friendsLookingToPlayData.data ?? []}
+            data={friendsLookingToPlayData?.data ?? []}
             renderItem={({ item }) => (
               <RenderFriendsPlayList
                 item={changeApiFriendsGameObj(item)}

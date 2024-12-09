@@ -44,10 +44,13 @@ import { useGameDetail } from '@redux/hooks/useGameDetails';
 import { changePlayerObj } from '../../models/playerModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { alertBox } from '@utils/commonUtils';
+import { GoingMemberListTypeProps } from './types';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
-  const [goingMemberList, setGoingMemberList] = useState([]);
+  const [goingMemberList, setGoingMemberList] = useState<
+    GoingMemberListTypeProps[]
+  >([]);
   const [invitedMemberList, setInvitedMemberList] = useState([]);
   const [showGamePermissions, setShowGamePermissions] = useState(false);
   const [showJoinSuccess, setShowJoinSuccess] = useState(false);
@@ -76,6 +79,18 @@ const GameInfo = ({ route }) => {
     setCanInviteOther(gameDetailData?.allow_invite_others ?? false);
     setCanMsgToAdmin(gameDetailData?.allow_private_message_admin ?? false);
   }, [gameDetailData]);
+
+  const checkIfUserJoined = (
+    userId: string,
+    members: GoingMemberListTypeProps[],
+  ) => {
+    const isUserJoined = members.some(member => member?.member_id === userId);
+    setIsJoined(isUserJoined);
+  };
+
+  useEffect(() => {
+    checkIfUserJoined(userProps.userId, goingMemberList);
+  }, [userProps.userId, goingMemberList]);
 
   const plusButtonClick = () => {
     if (isGuestLogin) {
