@@ -11,6 +11,7 @@ const SkillRatingsList = ({
   SkillLevelRangeData,
   setRatingRangeData,
   scrollEnabled = true,
+  isBackPress,
 }: {
   selectedSkill: (val: { min: string; max: string } | null) => void;
   isToggled?: boolean;
@@ -18,14 +19,15 @@ const SkillRatingsList = ({
   SkillLevelRangeData: any;
   setRatingRangeData: any;
   scrollEnabled?: boolean;
+  isBackPress?: boolean;
 }) => {
   // const [ratingRangeData, setRatingRangeData] = useState(initialSelection);
 
   useFocusEffect(
     useCallback(() => {
       // setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));
-      setRatingRangeData(SkillLevelRangeData);
-    }, []),
+      !isBackPress ? setRatingRangeData(SkillLevelRangeData) : null;
+    }, [isBackPress]),
   );
 
   useEffect(() => {

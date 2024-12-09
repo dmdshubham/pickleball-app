@@ -29,7 +29,7 @@ import {
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useTranslation } from 'react-i18next';
-import { useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute } from '@react-navigation/native';
 import useCreateNewGame from '@redux/hooks/useCreateNewGame';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { alertBox } from '@utils/commonUtils';
@@ -42,14 +42,14 @@ const NewGameCourt = () => {
   const { sendNewGameDetails, data, loading } = useCreateNewGame();
 
   const route = useRoute();
-  const { gameData } = route.params;
+  const { gameData, fromForm } = route.params;
 
   const dispatch = useDispatch();
   const { t } = useTranslation();
   useEffect(() => {
     getFavCourt();
   }, []);
-
+  const navigation = useNavigation();
   const { favCourtData, getFavCourt } = useFavCourtLocation();
   const { courtsData } = useFetchCourts(MapRadius);
 
@@ -163,7 +163,11 @@ const NewGameCourt = () => {
             <OnboardingFooter
               backTitle={'Buttons.CANCEL'}
               role={checkNextButton()}
-              onBackPress={() => goBack()}
+              onBackPress={() => {
+                fromForm
+                  ? navigate(CREATE_NEW_GAME, { isBackPress: true })
+                  : goBack();
+              }}
               onNextPress={() => nextPress()}
             />
           </View>
