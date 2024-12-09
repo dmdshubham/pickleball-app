@@ -72,7 +72,8 @@ export interface CustomMapProps extends MapViewProps {
   resetToMaxZoom?: boolean;
   resetSliderValue?: (val: number) => void;
   mapRef?:RefObject<MapView>;
-  handleLongPress: () => void
+  handleLongPress: () => void;
+  maintainZoomOnLongPress?: boolean;
 }
 
 export interface DropDownListProps {

@@ -93,7 +93,9 @@ import DeleteAccount from './deleteAccount';
 import {BracketBuilderIcon} from './bracketbuilder'
 import {CalendarCircleIcon} from './calendarWithCircle'
 import {CalendarOutlineIcon} from './CalendarOutline'
-import {UnionIcon} from './unionIcon'
+import {UnionIcon} from './unionIcon';
+import PlayingStatus from './playingStatus';
+
 export {
   ProfileEdit,
   Camera,
@@ -190,7 +192,8 @@ export {
   BracketBuilderIcon,
   CalendarCircleIcon,
   CalendarOutlineIcon,
-  UnionIcon
+  UnionIcon,
+  PlayingStatus
 };
 
 export const BG_IMAGE = require('./bgimg.png');

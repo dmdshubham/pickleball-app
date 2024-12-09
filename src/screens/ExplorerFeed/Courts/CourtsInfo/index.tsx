@@ -5,7 +5,7 @@ import {
   SafeAreaView,
   ScrollView,
 } from 'react-native';
-import { ArrowDown, ArrowUp, FavouriteUnselected } from '@assets/images';
+import { ArrowDown, ArrowUp, FavouriteSelected, FavouriteUnselected } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
@@ -38,6 +38,7 @@ import { CourtDetails, CourtLocation, CourtsInfoRouteParams } from '../types';
 import DefaultCourt1 from '@assets/images/defaultCourt1';
 import DefaultCourt2 from '@assets/images/defaultCourt2';
 import DefaultCourt3 from '@assets/images/defaultCourt3';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -63,6 +64,8 @@ const CourtsInfo = () => {
   });
   const [isAvailibilityVisible, setIsAvailibilityVisible] = useState(false);
   const [distance, setDistance] = useState<number | null>(0);
+  const { toggleFavourite } = useFavCourtLocation();
+  const [isFavorite, setIsFavorite] = useState(isFavoriteCourt);
 
   useFetchLocation({ setLocation });
 
@@ -95,14 +98,32 @@ const CourtsInfo = () => {
     fetchLocationDetails();
   }, [courtId, currentLocation]);
 
+  const RandomSVG = useMemo(() => getRandomSVG(), [courtId]);
+
   const handleAvailabilityToggle = useCallback(() => {
-    setIsAvailibilityVisible(prevState => !prevState);
+    setIsAvailibilityVisible((prevState) => !prevState);
   }, []);
+
+  // TODO: need to check toggling functionality with BE API call for the single court
+  const handleToggleFavourite = useCallback(() => {
+    setIsFavorite((prev) => !prev);
+    toggleFavourite([courtDetails?.location_id]);
+  }, [courtDetails?.location_id, toggleFavourite]);
 
   const courtAvailabilityMessage = useMemo(
     () => courtDetails && getCourtAvailabilityMessage(courtDetails),
     [courtDetails],
   );
+
+  if (isLoading) {
+    return (
+      <SafeAreaView style={styles.mainContainer}>
+        <ActivityIndicatorComponent visible={isLoading} />
+      </SafeAreaView>
+    );
+  }
+
+  const renderFavIcon = () => (isFavorite ? <FavouriteSelected /> : <FavouriteUnselected />);
 
   const renderAvailabilitySection = () => (
     <>
@@ -171,16 +192,6 @@ const CourtsInfo = () => {
     </>
   );
 
-  const RandomSVG = useMemo(() => getRandomSVG(), [courtId]);
-
-  if (isLoading) {
-    return (
-      <SafeAreaView style={styles.mainContainer}>
-        <ActivityIndicatorComponent visible={isLoading} />
-      </SafeAreaView>
-    );
-  }
-
   return (
     <SafeAreaView style={styles.mainContainer}>
       <ScrollView style={styles.container}>
@@ -188,15 +199,21 @@ const CourtsInfo = () => {
           <ImageBackground
             source={{ uri: courtDetails.photos_videos[0].photo_link }}
             style={styles.image}>
-            <TouchableOpacity style={styles.favoriteIcon}>
-              <FavouriteUnselected />
+            <TouchableOpacity 
+              style={styles.favoriteIcon} 
+              //onPress={() => handleToggleFavourite(courtDetails?.location_id)}
+            >
+              {renderFavIcon()}
             </TouchableOpacity>
           </ImageBackground>
         ) : (
           <View>
             <RandomSVG />
-            <TouchableOpacity style={styles.favoriteIcon}>
-              <FavouriteUnselected />
+            <TouchableOpacity 
+              style={styles.favoriteIcon} 
+              //onPress={() => handleToggleFavourite(courtDetails?.location_id)}
+            >
+              {renderFavIcon()}
             </TouchableOpacity>
           </View>
         )}
