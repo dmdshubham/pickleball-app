@@ -69,7 +69,9 @@ const GameInfo = ({ route }) => {
   const userProps = useUserTrackingProps();
 
   useEffect(() => {
-    getGameDetail(gameId ?? gameDetails.id);
+    if(gameId || gameDetails.id){
+      getGameDetail(gameId ?? gameDetails.id);
+    }
   }, []);
 
   useEffect(() => {

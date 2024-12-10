@@ -37,6 +37,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { EXPLORE_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
@@ -53,6 +54,7 @@ const FriendsFeed = () => {
   const hasPermission = useLocationPermission();
   const isGuestLogin = isGuestUser();
   const userProps = useUserTrackingProps();
+  const { friendsLookingToPlayData } = useFriendsPlay();
 
   const { t } = useTranslation();
 
@@ -94,10 +96,15 @@ const FriendsFeed = () => {
   }, [hasPermission]);
 
   const locationListHeader = () => {
+    let profilePics = [];
+    if(friendsLookingToPlayData?.data?.length){
+      profilePics = friendsLookingToPlayData.data.map((friendsData)=> friendsData.friends[0].profile_image )
+    }
+    if(!profilePics.length) return null
     if (!isGuestLogin) {
       return (
         <ProfileCircleHeader
-          ProfileImages={ProfileImages}
+          ProfileImages={profilePics}
           title={t('Labels.exploreScreen.friends')}
           subTitle={t('Labels.exploreScreen.WantToPlay')}
           onPressHeader={() => setIsVisibleFriendsPopup(true)}

@@ -50,22 +50,22 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
   };
 
   const showGameInfo = () => {
-    navigate(screens.GAME_INFO, {
-      gameDetails: item,
-    });
+    // navigate(screens.GAME_INFO, {
+    //   gameDetails: item,
+    // });
   };
 
   const openGameChat = () => {
-    if (item?.channel_url) {
-      navigate(screens.GROUP_CHANNEL, {
-        channelUrl: item?.channel_url,
-      });
-    } else {
-      alertBox({
-        title: t('Alert.channelAccessError'),
-        message: t('Alert.cannotAccessTheChannel'),
-      });
-    }
+    // if (item?.channel_url) {
+    //   navigate(screens.GROUP_CHANNEL, {
+    //     channelUrl: item?.channel_url,
+    //   });
+    // } else {
+    //   alertBox({
+    //     title: t('Alert.channelAccessError'),
+    //     message: t('Alert.cannotAccessTheChannel'),
+    //   });
+    // }
   }
 
   return (

@@ -31,6 +31,7 @@ export const styles = StyleSheet.create({
   disconnectDupr: {
     justifyContent: Alignment.center, 
     alignItems: Alignment.center, 
-    marginBottom: Spacing.large2
+    paddingBottom: Spacing.large2,
+    backgroundColor: Color.black,
   },
 });
