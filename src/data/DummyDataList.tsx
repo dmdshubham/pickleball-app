@@ -114,20 +114,20 @@ export const GamesNearList = [
 export const NearbyDummyList = [
   {
     title: 'CIBC Texas Open',
-    startDate: '29 May',
-    endDate: '2 June',
+    startDate: 'May 29, 2025',
+    endDate: 'June 2, 2025',
     address: 'Oasis Tennis Club',
   },
   {
     title: 'CIBC Texas Open',
-    startDate: '29 May',
-    endDate: '2 June',
+    startDate: 'May 29, 2025',
+    endDate: 'June 2, 2025',
     address: 'Oasis Tennis Club',
   },
   {
     title: 'CIBC Texas Open',
-    startDate: '29 May',
-    endDate: '2 June',
+    startDate: 'May 29, 2025',
+    endDate: 'June 2, 2025',
     address: 'Oasis Tennis Club',
   },
 ];
@@ -159,14 +159,6 @@ export const SinglesNewsDummyList = [
   },
   {
     type: GameType.PRACTICE,
-    levelRange: '2.0-3.0',
-    date: 'Sat, 13 April',
-    time: '9:00am - 10:00am',
-    address: 'Loews Hotels Coronado Bay Resort',
-    players: '3/4 players',
-  },
-  {
-    type: GameType.SINGLES,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',

@@ -163,6 +163,17 @@ const HomeFeed = () => {
       });
     }
   };
+  const _handleCalendarPress = () => {
+    if (checkSetStatus()) {
+      setShowGuestModal(true);
+    } else {
+      navigate(screen.CALENDAR_FEED);
+      amplitudeTrackEvent(amplitudeEvents.CALENDAR_EVENTS, userProps, {
+        screenName: screen.CALENDAR_FEED,
+        status: status,
+      });
+    }
+  }
 
   const completeProfileCard = () => (
     <Card cardStyle={styles.cardView}>
@@ -236,9 +247,7 @@ const HomeFeed = () => {
                   : 'Labels.homeFeed.Guest_User'
               }
               statusPress={onPressStatus}
-              bellIconPress={() => {
-                navigate(screen.CALENDAR_FEED);
-              }}
+              bellIconPress={_handleCalendarPress}
               availabilityText={userStatus}
               navigateToMyAccount={navigateToMyAccount}
               imageUrl={

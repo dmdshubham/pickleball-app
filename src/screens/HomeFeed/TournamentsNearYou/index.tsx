@@ -73,8 +73,8 @@ const TournamentsNearYou = ({
     const webUrl = Links.Pickleball_Tournament_Url + item.slug;
     const tournamentObj = {
       title: item.Title ?? '',
-      startDate: formatDate(item.TourneyFromDate, DATE_FORMATS.DDMMM),
-      endDate: formatDate(item.TourneyToDate, DATE_FORMATS.DDMMM),
+      startDate: formatDate(item.TourneyFromDate, DATE_FORMATS.MMMDDYYYY),
+      endDate: formatDate(item.TourneyToDate, DATE_FORMATS.MMMDDYYYY),
       address: getTournamentAddress(item),
       logo: item.Logo ?? '',
       detailUrl: webUrl,

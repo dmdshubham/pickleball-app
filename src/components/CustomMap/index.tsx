@@ -49,7 +49,6 @@ const CustomMap = ({
   isCourtIconAsMarker = false,
   isFavoriteCourt = false,
   isCurrentLocationMarker = true,
-  maintainZoomOnLongPress,
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
@@ -114,7 +113,7 @@ const CustomMap = ({
   };
 
   useEffect(() => {
-    if (marker?.latitude && marker?.longitude && !maintainZoomOnLongPress) {
+    if (marker?.latitude && marker?.longitude) {
       setRegion({
         latitude: marker.latitude,
         longitude: marker.longitude,
@@ -122,7 +121,7 @@ const CustomMap = ({
         longitudeDelta: region.longitudeDelta,
       });
     }
-  }, [marker, maintainZoomOnLongPress]);
+  }, [marker]);
 
   const checkIfFav = (court): boolean => {
     return favCourtIds?.locations

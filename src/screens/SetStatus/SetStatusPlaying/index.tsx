@@ -38,7 +38,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   }, [status?.playing_location_id, courts]);
 
   const renderCourtTimeListItem = (item, index) => {
-    const isSelected = selectedCourt?.court_id === item.court_id;
+    const isSelected = selectedCourt?.location_id === item.location_id;
 
     return (
       <View key={index} style={styles.courtListViewItem}>
@@ -59,7 +59,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   };
 
   const handleCourtSelection = court => {
-    if (selectedCourt?.court_id === court.court_id) {
+    if (selectedCourt?.location_id === court.location_id) {
       // Deselect the court if it's already selected
       setSelectedCourt(null);
       onCourtSelect && onCourtSelect(null);

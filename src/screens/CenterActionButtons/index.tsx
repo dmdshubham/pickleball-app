@@ -30,7 +30,11 @@ const CenterActionButtons = ({
   const checkIn = () => {};
   const exploreFreinds = () => {
     hideCenterActionButtons();
-    push(screens.SEARCH_FOLLOWERS);
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      push(screens.SEARCH_FOLLOWERS);
+    }
   };
   const findGame = () => {};
   const createGroup = () => {

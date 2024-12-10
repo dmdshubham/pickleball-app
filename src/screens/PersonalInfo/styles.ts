@@ -131,6 +131,7 @@ export const styles = StyleSheet.create({
   },
   padding24: {
     padding: Spacing.large3,
+    flex:Spacing.xSmall1
   },
   marginVert: {
     marginVertical: Spacing.large3,
@@ -191,15 +192,15 @@ export const styles = StyleSheet.create({
     marginBottom: rh(Spacing.small4),
   },
   enterCodeContainer: {
-    height: Percentages.percent85,
     justifyContent: Alignment.center,
+    flex:Spacing.xSmall1
   },
   continueButtonWrapper: {
-    flex: Spacing.spacingPoint4,
+    flex: Spacing.spacingPoint2,
     justifyContent: Alignment.center,
   },
   topContainer: {
-    flex: Spacing.xSmall1,
+    flex: Spacing.spacingPoint8,
   },
   otpContainer: {
     flexDirection: FlexDirection.row,
