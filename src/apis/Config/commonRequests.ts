@@ -57,7 +57,6 @@ const handleRequest = async (
       count == 1 ? Alert.alert(API_ERROR_RESPONSE.INVALID_INPUT_MESSAGE) : null;
     } else {
       count += 1;
-
       count == 1 ? Alert.alert(errorMessage.INTERNAL_SERVER_ERROR) : null;
     }
     throw error;
