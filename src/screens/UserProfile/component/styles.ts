@@ -10,6 +10,7 @@ import {
   FontSizes,
   PaddleSize,
   Percentages,
+  Position,
   Spacing,
   windowHeight,
 } from '@constants/common';
@@ -156,5 +157,51 @@ export const styles = StyleSheet.create({
   paddleIcon: {
     height: PaddleSize,
     width: PaddleSize,
+  },
+  listItemContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.medium2,
+  },
+  listItemName: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    flex: Spacing.xSmall1,
+    marginLeft: Spacing.medium2,
+  },
+  initialsCircle: {
+    width: Spacing.xxLarge3,
+    height: Spacing.xxLarge3,
+    borderRadius: BorderRadius.large4,
+    backgroundColor: Color.white,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+  },
+  followButtonText: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.chineseBlack,
+  },
+  followButton: {
+    backgroundColor: Color.arcticLime,
+    paddingHorizontal: Spacing.medium2,
+    paddingVertical: Spacing.small3,
+    borderRadius: BorderRadius.large2,
+    alignItems: Alignment.center,
+    borderWidth: BorderWidth.small1,
+    width: Dimension.dimension110,
+  },
+  followingSuggetionButton: {
+    backgroundColor: Color.transparent,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    width: Dimension.dimension110,
+  },
+  followingSuggestionButtonText: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
   },
 });

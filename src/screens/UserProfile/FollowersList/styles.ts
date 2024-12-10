@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Color, Spacing } from '@constants/common';
+import { Alignment, Color, Spacing } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -13,5 +13,8 @@ export const styles = StyleSheet.create({
     height: Spacing.xSmall1,
     backgroundColor: Color.dimGray,
     marginLeft: Spacing.xxxxLarge2,
+  },
+  alignCenter: {
+    alignSelf: Alignment.center,
   },
 });
