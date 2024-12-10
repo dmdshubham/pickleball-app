@@ -11,7 +11,7 @@ import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import Header from '@components/Header';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, push } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
@@ -60,6 +60,7 @@ const UserProfile = ({}) => {
   const userProps = useUserTrackingProps();
   const route = useRoute();
   const { userId } = route.params;
+  const isLoggedinUser = checkIsLoginUser(userId);
   const [selectedTab, setSelectedTab] = useState(UserProfileEnum.ACTIVITIES);
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [alertModal, setAlertModal] = useState(false);
@@ -211,10 +212,12 @@ const UserProfile = ({}) => {
   };
 
   const onClickDetail = (tabName: string) => {
-    navigate(USER_PROFILE_FOLLOWER_LIST, {
-      userId: userId,
-      initialTab: tabName,
-    });
+    if (isLoggedinUser) {
+      push(USER_PROFILE_FOLLOWER_LIST, {
+        userId: userId,
+        initialTab: tabName,
+      });
+    }
   };
 
   return (
@@ -223,13 +226,13 @@ const UserProfile = ({}) => {
       <Header
         goBack={() => goBack()}
         title={
-          !checkIsLoginUser(userId)
+          isLoggedinUser
             ? t('Labels.contacts.myProfile')
             : t('Labels.contacts.profile')
         }
         titleStyle={styles.headerTitle}
         rightElement={
-          checkIsLoginUser(userId) ? (
+          isLoggedinUser ? (
             <Settings
               color={Color.arcticLime}
               width={IconSize.large3}
@@ -275,7 +278,7 @@ const UserProfile = ({}) => {
             data={data}
           />
 
-          {checkIsLoginUser(userId) ? (
+          {isLoggedinUser ? (
             <View style={styles.actionButtons}>
               <TouchableOpacity
                 onPress={() => handleEditPofile()}
@@ -404,7 +407,7 @@ const UserProfile = ({}) => {
         onPressReport={() => onPressReport()}
         onPressBlockedAccount={() => onPressBlockedAccount()}
         is_followed={data?.is_followed}
-        isMyAccount={checkIsLoginUser(userId)}
+        isMyAccount={isLoggedinUser}
       />
 
       <AlertModal
