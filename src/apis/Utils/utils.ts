@@ -1,9 +1,10 @@
 import client from '@apis/Config/axiosConfig';
 import { RequestFunction } from '@apis/Config/commonRequests';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { logoutUser, reset } from '@utils/navUtils';
 import { AxiosError } from 'axios';
 import { Alert } from 'react-native';
-
+const alertRef = { current: false };
 // Utility function to handle errors in the request
 export const handleError = (error: AxiosError): Promise<AxiosError> => {
   if (error?.message === API_ERROR_RESPONSE.NO_INTERNET_CONNECTION) {
@@ -22,7 +23,18 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
 
     switch (error?.response?.status) {
       case 401:
-        Alert.alert(API_ERROR_RESPONSE.ERROR_401);
+        if (!alertRef.current) {
+          alertRef.current = true; // Set the flag to true
+
+          Alert.alert(API_ERROR_RESPONSE.ERROR_401, '', [
+            {
+              onPress: () => {
+                logoutUser();
+                alertRef.current = false;
+              },
+            },
+          ]);
+        }
         break;
       case 404:
         Alert.alert(API_ERROR_RESPONSE.ERROR_404);

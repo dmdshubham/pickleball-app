@@ -49,7 +49,6 @@ const handleRequest = async (
       count == 1 ? Alert.alert(errorMessage.INCORRECT_PASSWORD) : null;
     } else if (apiError) {
       count += 1;
-
       count == 1 ? handleError(error) : null;
     } else if (error?.error === ErrorKey.INVALID_INPUT) {
       count += 1;

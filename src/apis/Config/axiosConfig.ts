@@ -12,7 +12,6 @@ import {
 import { Buttons } from '@constants/labels';
 
 const alertVisibleRef = { current: false }; // Mimic useRef for alert visibility
-const alertRef = { current: false }; // Mimic useRef for alert visibility
 
 const client: AxiosInstance = axios.create({
   baseURL: `${Config.BASE_URL}`, //https://dev-api.pbgo.io
