@@ -101,7 +101,7 @@ const NearbyGridView = () => {
           }}
         />
         <NearByGridComponent
-          count={isGuestLogin ? '0' : '4'}
+          count={isGuestLogin ? '0' : '3'}
           title={'Labels.homeFeed.Game_requests'}
           icon={<Game_requests />}
           onGridPress={() => {

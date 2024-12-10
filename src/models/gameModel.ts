@@ -1,8 +1,9 @@
 import { ItemProps } from '@components/GameCard/types';
-import { GameType } from '@constants/common';
+import { GameType, Length } from '@constants/common';
 import { DATE_FORMATS } from '@constants/formats';
 import { ProfileInfoProps } from '../types/common';
 import { formatDate, insertDecimal } from '@utils/commonUtils';
+import { Labels } from '@constants/labels';
 
 export interface GameResultType {
   locations: GameLocationCollection[];
@@ -117,5 +118,8 @@ const getGameLocation = location => {
 };
 
 const getGamePlayerData = (joined_player: number, max_players: number) => {
-  return `${joined_player ?? 0}/${max_players} players`;
+  const maxPlayer = max_players === Length.length0
+  ? Labels.calendarFeed.noLimit
+  : `${max_players} players`;
+  return `${joined_player ?? 0}/${maxPlayer}`;
 };

@@ -8,6 +8,7 @@ const NearByGridComponent = ({count, title, icon, onGridPress}: NearByGridCompon
   return (
     <TouchableOpacity
       onPress={onGridPress}
+      disabled={count == '0'}
       style={styles.squareView}>
       <View style={styles.imageView}>
         <Text
