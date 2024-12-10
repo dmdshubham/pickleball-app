@@ -4,6 +4,7 @@ import {
   TouchableOpacity,
   RefreshControl,
   ScrollView,
+  Alert,
 } from 'react-native';
 import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
@@ -20,7 +21,7 @@ import { styles } from './styles';
 import Filters from '@components/Filters';
 import { filterCourtsData } from './filterCourtsData';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import CourtsList from '@components/CourtsList';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
@@ -30,7 +31,7 @@ import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { CourtsProps } from './types';
-import { isGuestUser, useUserRole } from '@utils/authRoles';
+import { isGuestUser } from '@utils/authRoles';
 import { navigate, replace } from '@utils/navUtils';
 import {
   ADD_COURT_NAVIGATOR,
@@ -40,16 +41,15 @@ import {
 } from '@constants/screens';
 import SignUpModal from '@components/SignUpModal';
 import { unAuthUser } from '@redux/reducers/authRoles';
-import { RootState } from '@redux/store';
 import { useTranslation } from 'react-i18next';
 import { useIsFocused } from '@react-navigation/native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { useLocation } from '@hooks/useLocation';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter } from '@enums/ENUM';
 import { getGeocodeFromLatLng } from '@utils/commonUtils';
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 
 const Courts = ({
   searchedLocation,
@@ -66,16 +66,10 @@ const Courts = ({
   const dispatch = useDispatch();
   const isGuestLogin = isGuestUser();
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
-  const [fetchData, setFetchData] = useState(false);
   const { courtsData, loading } = useFetchCourts(MapRadius);
-  const { userData } = useSelector(
-    (state: RootState) => state.reducer?.getUserDetails,
-  );
-  const { updateLocation } = useLocation();
   const favCourtIdsRef = useRef(favCourtIds);
   useFetchLocation({ setLocation, isRefreshing });
   const { t } = useTranslation();
-  const role = useUserRole();
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
   const [ratingRangeData, setRatingRangeData] = useState(
@@ -139,6 +133,10 @@ const Courts = ({
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
+      if(favCourtIds.length >= 5){
+        Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
+        return;
+      }
       setFavCourtIds(prevFavCourtIds => {
         if (prevFavCourtIds.includes(id)) {
           return prevFavCourtIds.filter(item => item !== id);
