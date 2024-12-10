@@ -11,6 +11,7 @@ import { styles } from './styles';
 import {
   ButtonRole,
   Color,
+  CountInt,
   FontSizes,
   Fonts,
   InputMode,
@@ -132,8 +133,23 @@ const CreateNewGame = ({ route }) => {
       playerType &&
       gameFormats &&
       skillLevel?.min &&
-      skillLevel?.max
+      skillLevel?.max &&
+      checkMaxPlayer()
     );
+  };
+
+  const checkMaxPlayer = () => {
+    if (
+      selectedUnlimited ||
+      (gameFormats == CountInt.count3 &&
+        parseInt(numberOfPlayers) >= CountInt.count4) ||
+      (gameFormats != CountInt.count3 &&
+        parseInt(numberOfPlayers) >= CountInt.count2)
+    ) {
+      return true;
+    } else {
+      return false;
+    }
   };
 
   const checkNextButton = () => {

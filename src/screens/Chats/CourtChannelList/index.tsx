@@ -64,8 +64,6 @@ const CourtChannelList = () => {
           const unreadMessageCount = useIIFE(() =>
             channel.isEphemeral ? 0 : channel?.unreadMessageCount,
           );
-          console.log(channel, '---channel--');
-
           return (
             <Fragment>
               <GroupList

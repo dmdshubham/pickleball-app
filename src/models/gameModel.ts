@@ -41,7 +41,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
     is_private: false,
     is_favorite: false,
     id: '',
-    channel_url: ''
+    channel_url: '',
   };
   gameObj.type = getGameType(apiGameObj.game_format_id);
   gameObj.date = getGameDate(apiGameObj.start_date);
@@ -50,7 +50,9 @@ export const changeApiGameObj = (apiGameObj: any) => {
     apiGameObj.skill_max_level,
   );
   gameObj.time = getGameTiming(apiGameObj.start_date, apiGameObj.end_date);
-  gameObj.address = getGameLocation(apiGameObj?.location);
+  gameObj.address = getGameLocation(
+    apiGameObj?.location ?? apiGameObj?.location_details,
+  );
   gameObj.players = getGamePlayerData(
     apiGameObj.how_many_joined,
     apiGameObj.max_players,
