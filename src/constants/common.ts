@@ -668,3 +668,11 @@ export const TimeInSeconds = {
 export const User = {
   image: '',
 };
+
+export const CountString = {
+  count0: '0',
+  count1: '1',
+  count2: '2',
+  count3: '3',
+  count4: '4',
+}

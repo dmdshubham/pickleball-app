@@ -1,14 +1,14 @@
 import { TouchableOpacity, View } from "react-native"
 import { styles } from "./styles"
 import Text from "@components/Text"
-import { Dimension, Fonts, FontSizes } from "@constants/common"
+import { CountString, Dimension, Fonts, FontSizes } from "@constants/common"
 import { NearByGridComponentProps } from "./types"
 
 const NearByGridComponent = ({count, title, icon, onGridPress}: NearByGridComponentProps) => {
   return (
     <TouchableOpacity
       onPress={onGridPress}
-      disabled={count == '0'}
+      disabled={count == CountString.count0}
       style={styles.squareView}>
       <View style={styles.imageView}>
         <Text
