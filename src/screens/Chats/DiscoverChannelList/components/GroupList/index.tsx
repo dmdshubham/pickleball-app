@@ -2,7 +2,7 @@ import React from 'react';
 import { Image, View, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Text from '@components/Text';
-import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, LocationCircleMarker } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { GroupListProps } from './type';
 import HotFavourite from '@assets/images/hotFavourite';
@@ -23,7 +23,7 @@ const GroupList = ({ channel, pressOnChannel }: GroupListProps) => {
             style={styles.channelAvatar}
           />
           <View style={styles.hotGroupIcon}>
-            <HotFavourite />
+            {channel?.is_trending ? <HotFavourite /> : <LocationCircleMarker />}
           </View>
         </View>
         <View style={styles.channelInfo}>
@@ -33,13 +33,14 @@ const GroupList = ({ channel, pressOnChannel }: GroupListProps) => {
             </View>
           </View>
           <View style={styles.spaceBetweenView}>
-            {/* TODO: NEED TO USE MEMBER COUNT FROM API RESPONSE, CURRENTLY IT IS UNDEFINED BECUASE MEMBER COUNT IS MISSING IN THE API  */}
-            {/* <Text
+            <Text
               content={
-                channel?.memberCount ?? '' + ' ' + t('Labels.chatFeed.members')
+                String(channel?.total_member) +
+                ' ' +
+                t('Labels.chatFeed.members')
               }
               style={styles.membersCount}
-            /> */}
+            />
           </View>
         </View>
         <TouchableOpacity
