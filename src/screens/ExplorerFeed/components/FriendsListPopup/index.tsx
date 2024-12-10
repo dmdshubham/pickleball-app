@@ -3,7 +3,6 @@ import { View, FlatList } from 'react-native';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { FriendsListPopupProps } from './types';
-import { ProfileImages } from '../../../../data/DummyDataList';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import RenderFriendsPlayList from './RenderFriendsPlayList';
 import { useTranslation } from 'react-i18next';
@@ -12,10 +11,14 @@ import { changeApiFriendsGameObj } from '../../../../models/friendsGameModel';
 import { navigate } from '@utils/navUtils';
 import { GAME_INFO, GROUP_CHANNEL } from '@constants/screens';
 import { changeApiGameObj } from '../../../../models/gameModel';
+import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
+import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import { ChatEnum } from '@constants/common';
 
 const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
   const { t } = useTranslation();
   const { friendsLookingToPlayData } = useFriendsPlay();
+  const { sdk, currentUser } = useSendbirdChat();
   const openGameInfo = item => {
     handleClose();
     navigate(GAME_INFO, {
@@ -23,11 +26,29 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
       isGameRequest: false,
     });
   };
-  const openGameChat = item => {
+  const openGameChat = async(item) => {
     handleClose();
-    navigate(GROUP_CHANNEL, {
-      channelUrl: item?.game?.channel_url,
-    });
+    const params: SendbirdGroupChannelCreateParams = {
+      invitedUserIds: [currentUser?.userId, item.uuid],
+      name: ChatEnum.PrivateChat,
+      isDistinct: true,
+      isDiscoverable: false,
+      isPublic: false,
+      isStrict: true,
+      operatorUserIds: [item.uuid],
+      customType: ChatEnum.PrivateChat,
+    };
+    const customizeMessage = `Hey ${item.name}, still looking for someone to play ${item.gameType} on ${item.day}, ${item.time} at ${item.favCourt}?`
+    const channel = await sdk.groupChannel.createChannel(params);
+    if (channel) {
+      const messageParams = {
+        message: customizeMessage,
+        data: '',
+        customType: ChatEnum.PrivateChat,
+      };
+      channel.sendUserMessage(messageParams);
+    }
+    navigate(GROUP_CHANNEL, { channelUrl: channel.url });
   };
 
   const getFriendsProfileImages = () => {
@@ -55,7 +76,7 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
               <RenderFriendsPlayList
                 item={changeApiFriendsGameObj(item)}
                 openGameInfo={() => openGameInfo(item)}
-                openGameChat={() => openGameChat(item)}
+                openGameChat={() => openGameChat(changeApiFriendsGameObj(item))}
               />
             )}
             keyExtractor={({ index }) => index + ''}

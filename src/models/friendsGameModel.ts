@@ -32,6 +32,7 @@ export const changeApiFriendsGameObj = (apiFriendsGameObj: any) => {
     favCourt: '',
     profile_image: '',
     channel_url: '',
+    uuid: '',
   };
 
   friendsGameObj.name = apiFriendsGameObj?.friends[0]?.first_name ?? '';
@@ -44,7 +45,8 @@ export const changeApiFriendsGameObj = (apiFriendsGameObj: any) => {
   friendsGameObj.profile_image =
     apiFriendsGameObj?.friends[0]?.profile_image ?? '';
   friendsGameObj.channel_url = apiFriendsGameObj?.game?.channel_url;
-  // friendsGameObj.is_favorite = apiFriendsGameObj.is_favorite  // TODO: API key required.
+  friendsGameObj.uuid = apiFriendsGameObj?.friends[0]?.uuid ?? '';
+ // friendsGameObj.is_favorite = apiFriendsGameObj.is_favorite  // TODO: API key required.
   return friendsGameObj;
 };
 
