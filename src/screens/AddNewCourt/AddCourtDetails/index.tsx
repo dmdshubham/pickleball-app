@@ -23,9 +23,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { useTranslation } from 'react-i18next';
 
-const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
-  const [selectedNumber, setSelectedNumber] = useState(0);
-  const [isEditable, setIsEditable] = useState(false);
+const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange, changeLocation }: object) => {
   const [locationName, setLocationName] = useState('');
   const textInputRef = useRef(null);
   const [tabName, setTab] = useState(Labels.setStatus.Singles);
@@ -68,10 +66,7 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
     };
 
     const handleEditClick = () => {
-      setIsEditable(!isEditable);
-      setTimeout(() => {
-        textInputRef.current?.focus();
-      }, 100);
+      changeLocation()
     };
 
     return (
@@ -81,7 +76,7 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
           ref={textInputRef}
           value={locationName}
           onChangeText={handleTextChange}
-          editable={isEditable}
+          editable={false}
           color={Color.white}
           style={styles.locText}
         />
@@ -189,7 +184,6 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange }: object) => {
           min={NUMBER_OF_COURTS.MIN}
           max={NUMBER_OF_COURTS.MAX}
           onValueChange={value => {
-            setSelectedNumber(value);
             updateCourtDetails({ total_courts: value });
           }}
         />

@@ -211,6 +211,7 @@ const AddNewCourt: React.FC = () => {
             <AddCourtDetails
               autoSuggestLocation={autoSuggestLocation || mapLocation}
               onDetailsChange={handleCourtDetailsChange}
+              changeLocation={()=>setShowMap(true)}
             />
           )}
           <OnboardingFooter
