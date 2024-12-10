@@ -12,6 +12,8 @@ import FollowingListItem from '../component/FollowingListItem';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import EmptyStateComponent from '../component/EmptyStateComponent';
+import { push } from '@utils/navUtils';
+import { USER_PROFILE } from '@constants/screens';
 
 const FollowingList = ({}) => {
   const { t } = useTranslation();
@@ -55,7 +57,11 @@ const FollowingList = ({}) => {
       <FollowingListItem
         contact={item}
         onFollow={() => handleFollow(item.uuid)}
-        onPressUser={() => {}}
+        onPressUser={() =>
+          push(USER_PROFILE, {
+            userId: item?.uuid,
+          })
+        }
       />
     );
   };
