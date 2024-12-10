@@ -30,13 +30,15 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
     setMarkerPosition(null);
   };
 
-  const handleLongPress = async (event) => {
+  const handleLongPress = async event => {
     const { latitude, longitude } = event.nativeEvent.coordinate;
     const newMarkerPosition = { latitude, longitude };
-  
-    if (!markerPosition || 
-        markerPosition.latitude !== latitude || 
-        markerPosition.longitude !== longitude) {
+
+    if (
+      !markerPosition ||
+      markerPosition.latitude !== latitude ||
+      markerPosition.longitude !== longitude
+    ) {
       setMarkerPosition(newMarkerPosition);
       const addressDetails = await getGeocodeFromLatLng(latitude, longitude);
       googlePlacesRef.current?.setAddressText(addressDetails?.address);
@@ -54,7 +56,9 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
   }, [selectedLocation]);
 
   const getEffectiveMarkerPosition = () => {
-    if (markerPosition) {return markerPosition;}
+    if (markerPosition) {
+      return markerPosition;
+    }
     if (selectedLocation) {
       return {
         latitude: selectedLocation?.latitude,
@@ -78,7 +82,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
               longitude: details?.geometry?.location?.lng,
             });
           }}
-          onFail={(error) => {
+          onFail={error => {
             Alert.alert(`Error: ${error}`);
           }}
           query={{
@@ -90,7 +94,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
           textInputProps={{
             placeholderTextColor: Color.dimGray,
             value: inputText,
-            onChangeText: (text) => {
+            onChangeText: text => {
               setInputText(text);
               if (text.length === 0) {
                 onSelectLocation(null);
@@ -127,7 +131,6 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
             marker={getEffectiveMarkerPosition()}
             showBottomSheet={true}
             handleLongPress={handleLongPress}
-            maintainZoomOnLongPress={true}
           />
         )}
       </View>
