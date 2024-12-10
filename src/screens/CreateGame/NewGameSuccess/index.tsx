@@ -5,7 +5,12 @@ import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import ImageBackground from '@components/ImageBackground';
-import { ArrowRight, INVITE_SUCCESS, PlusBlack, PlusWhite } from '@assets/images';
+import {
+  ArrowRight,
+  INVITE_SUCCESS,
+  PlusBlack,
+  PlusWhite,
+} from '@assets/images';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import SendButton from '@assets/images/sendButton';
@@ -20,10 +25,15 @@ import { useRoute } from '@react-navigation/native';
 import { getFormattedTimes } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import * as screens from '@constants/screens';
+import { changeApiGameObj } from '../../../models/gameModel';
 
 const formatDate = (startDate: string) => {
   const date = new Date(startDate);
-  const options: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' };
+  const options: Intl.DateTimeFormatOptions = {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  };
   return date.toLocaleDateString('en-US', options);
 };
 
@@ -38,21 +48,22 @@ const NewGameSuccess = () => {
   const gameType = response?.is_private ? 'Private' : 'Public';
   const playersCount = response?.max_players;
   const formattedDate = formatDate(response?.start_date);
-  const minRating= formatSkillLevel(response?.skill_min_level);
-  const maxRating= formatSkillLevel(response?.skill_max_level);
+  const minRating = formatSkillLevel(response?.skill_min_level);
+  const maxRating = formatSkillLevel(response?.skill_max_level);
   const game_format = response?.game_format?.game_format;
   const loc_name = response?.location_details?.court_name;
-  
+
   const handleNewGame = () => {
     navigate(CREATE_NEW_GAME, { isEdit: false });
   };
 
   const handleNewGroup = () => {
-    navigate(screens.CREATE_GROUP)
+    navigate(screens.CREATE_GROUP);
   };
 
   const handleViewGame = () => {
-    navigate(GAME_INFO, { gameDetails: SinglesNewsDummyList[0] });
+    let gameObj = changeApiGameObj(response);
+    navigate(GAME_INFO, { gameDetails: gameObj });
   };
 
   const times = getFormattedTimes(response);
@@ -65,9 +76,15 @@ const NewGameSuccess = () => {
           content={'Labels.gameScreen.gameCreated'}
           style={globalStyles.primaryText}
         />
-        <Text content={`${game_format} ${minRating}-${maxRating}`} style={styles.subHeading} />
+        <Text
+          content={`${game_format} ${minRating}-${maxRating}`}
+          style={styles.subHeading}
+        />
         <Text content={formattedDate} style={styles.dateText} />
-        <Text content={`${times?.start_time} - ${times.end_time}`} style={styles.dateText} />
+        <Text
+          content={`${times?.start_time} - ${times.end_time}`}
+          style={styles.dateText}
+        />
         <Text
           content={`${loc_name} . ${gameType} . ${playersCount} ${t('Labels.gameScreen.players')}`}
           style={styles.gameInfoText}

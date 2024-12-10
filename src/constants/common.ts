@@ -626,7 +626,7 @@ export enum ChatEnum {
   leave_group = 'Leave group',
   court = 'court',
   none = 'none',
-  oparator = 'operator'
+  oparator = 'operator',
 }
 
 export enum LoaderSize {
@@ -645,7 +645,7 @@ export enum ProfileEnum {
   report = 'report',
   resendOtp = 'resendOtp',
   sendOtp = 'sendOtp',
-  blockList='Blocked accounts'
+  blockList = 'Blocked accounts',
 }
 
 export const PBGO_TOKEN_VALUE = '1414e10c-b5d2-4395-87c8-176b8132af18';
@@ -669,10 +669,18 @@ export const User = {
   image: '',
 };
 
+export const CountInt = {
+  count0: 0,
+  count1: 1,
+  count2: 2,
+  count3: 3,
+  count4: 4,
+};
+
 export const CountString = {
   count0: '0',
   count1: '1',
   count2: '2',
   count3: '3',
   count4: '4',
-}
+};
