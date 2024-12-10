@@ -14,9 +14,9 @@ export interface ProfileOptionModalProps {
   onPressUnfollow: () => void;
   onPressBlock: () => void;
   onPressReport: () => void;
-  onPressBlockedAccount:()=>void;
+  onPressBlockedAccount: () => void;
   is_followed: boolean;
-  isMyAccount:boolean;
+  isMyAccount: boolean;
 }
 
 export interface ReportUserModalProps {
@@ -33,4 +33,22 @@ export interface FollowCountsViewProps {
 export interface UserPaddleListProps {
   paddleData: UserPaddleDataProps | undefined;
   onPressPaddle: any;
+}
+
+export interface FollowingListItemProps {
+  contact: FollowingUserType;
+  onFollow: () => void;
+  onPressUser: () => void;
+}
+
+export interface FollowingUserType {
+  uuid: string;
+  email: string;
+  profile_image: string;
+  phone_full: string;
+  id: string;
+  first_name: string;
+  last_name: string;
+  image?: string;
+  is_followed?: boolean;
 }

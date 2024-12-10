@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
   View,
@@ -21,7 +21,11 @@ import { ProfileActivityData, ProfileUserData } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
-import { useIsFocused, useRoute } from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useIsFocused,
+  useRoute,
+} from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import { ChatEnum, Color, IconSize, User } from '@constants/common';
 import {
@@ -86,9 +90,14 @@ const UserProfile = ({}) => {
     User.image.length > 0 ? setProfileImage(User.image) : null;
   }, [isFocused, User.image.length]);
 
+  useFocusEffect(
+    useCallback(() => {
+      getUserProfileDetails(userId);
+    }, []),
+  );
+
   useEffect(() => {
     if (userId) {
-      getUserProfileDetails(userId);
       getUserPaddleDetails(userId);
     }
   }, [userId]);
