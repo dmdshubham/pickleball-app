@@ -90,5 +90,9 @@
 	<false/>
 	<key>NSContactsUsageDescription</key>
 	<string>$(PRODUCT_NAME) need access to your contacts to help you find friends using the app.</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>tel</string>
+	</array>
 </dict>
 </plist>
