@@ -6,6 +6,7 @@ import { FriendListProps } from './types';
 import { DummyUserImage } from '../../data/DummyDataList';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import {
+  CHAT_USER_DEFAULT_PIC,
   RadioAlreadySeleted,
   RadioSelected,
   RadioUnseleted,
@@ -44,9 +45,9 @@ const ProfileRatingCard = ({
       <View style={styles.subContainer}>
         <View style={[styles.circle, profileImageStyle]}>
           <Image
-            source={{
-              uri: profileImage ? profileImage : DummyUserImage,
-            }}
+            source={
+              profileImage ? { uri: profileImage } : CHAT_USER_DEFAULT_PIC
+            }
             style={styles.image}
           />
           {showRating ? (
