@@ -13,6 +13,8 @@ import {
 } from '@assets/images';
 import { Color } from '@constants/common';
 import { Labels } from '@constants/labels';
+import { navigate } from '@utils/navUtils';
+import { USER_PROFILE } from '@constants/screens';
 
 const ProfileRatingCard = ({
   userDetails,
@@ -41,7 +43,13 @@ const ProfileRatingCard = ({
   };
 
   return (
-    <View style={[styles.container, style]}>
+    <TouchableOpacity
+      onPress={() =>
+        navigate(USER_PROFILE, {
+          userId: userId,
+        })
+      }
+      style={[styles.container, style]}>
       <View style={styles.subContainer}>
         <View style={[styles.circle, profileImageStyle]}>
           <Image
@@ -86,7 +94,7 @@ const ProfileRatingCard = ({
           <Text content={'Labels.gameScreen.remove'} />
         </TouchableOpacity>
       ) : null}
-    </View>
+    </TouchableOpacity>
   );
 };
 
