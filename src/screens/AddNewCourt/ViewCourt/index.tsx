@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, useMemo } from 'react';
 import {
   View,
   ImageBackground,
@@ -18,6 +18,10 @@ import { CourtFeatures } from '@enums/ENUM';
 import { useDispatch, useSelector } from 'react-redux';
 import { resetCourtImageData } from '@redux/reducers/courtImageSlice';
 import { ResizeMode } from '@constants/common';
+import DefaultCourt1 from '@assets/images/defaultCourt1';
+import DefaultCourt2 from '@assets/images/defaultCourt2';
+import DefaultCourt3 from '@assets/images/defaultCourt3';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 interface AmenitiesListProps {
   icon: ReactNode;
@@ -25,6 +29,11 @@ interface AmenitiesListProps {
   icon_url?: string;
 }
 
+const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
+const getRandomSVG = () => {
+  const randomIndex = Math.floor(Math.random() * randomSVG.length);
+  return randomSVG[randomIndex];
+};
 const ViewCourt = () => {
   const route = useRoute();
   const { courtDetails } = route.params;
@@ -56,16 +65,27 @@ const ViewCourt = () => {
     goBack();
   };
 
+  const RandomSVG = useMemo(() => getRandomSVG(), [courtDetails.id]);
+
   return (
-    <View style={styles.mainContainer}>
+    <CommonSafeAreaView style={styles.mainContainer}>
       <View style={styles.container}>
-        <ImageBackground
-          source={{ uri: courtPicData?.url }}
-          style={styles.image}>
-          <TouchableOpacity style={styles.favoriteIcon}>
-            <FavouriteUnselected />
-          </TouchableOpacity>
-        </ImageBackground>
+        {courtPicData?.url ? (
+          <ImageBackground
+            source={{ uri: courtPicData?.url }}
+            style={styles.image}>
+            <TouchableOpacity style={styles.favoriteIcon}>
+              <FavouriteUnselected />
+            </TouchableOpacity>
+          </ImageBackground>
+        ) : (
+          <View>
+            <RandomSVG />
+            <TouchableOpacity style={styles.favoriteIcon}>
+              <FavouriteUnselected />
+            </TouchableOpacity>
+          </View>
+        )}
 
         <View style={styles.courtContainer}>
           <View style={styles.titleContainer}>
@@ -118,7 +138,7 @@ const ViewCourt = () => {
           }
         />
       </View>
-    </View>
+    </CommonSafeAreaView>
   );
 };
 
