@@ -96,6 +96,7 @@ import {CalendarOutlineIcon} from './CalendarOutline';
 import PlayingStatus from './playingStatus';
 import { UnionIcon } from './unionIcon';
 import { ChatRoundIcon } from './chatRound';
+import { LocationCircleMarker } from './locationMarker';
 export {
   ProfileEdit,
   Camera,
@@ -195,6 +196,7 @@ export {
   UnionIcon,
   PlayingStatus,
   ChatRoundIcon,
+  LocationCircleMarker
 };
 
 export const BG_IMAGE = require('./bgimg.png');
