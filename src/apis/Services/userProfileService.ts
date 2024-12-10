@@ -16,3 +16,12 @@ export const getBlockedAccountList = async () => {
   return response;
 };
 
+export const getFollowingList = async () => {
+  const response = await getData(API_ENDPOINTS.GET_FOLLOWING_LIST);
+  return response;
+};
+
+export const getFollowersList = async () => {
+  const response = await getData(API_ENDPOINTS.GET_FOLLOWER_LIST);
+  return response;
+};
