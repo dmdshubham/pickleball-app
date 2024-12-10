@@ -91,7 +91,7 @@ const ViewCourt = () => {
           <View style={styles.titleContainer}>
             <Text
               style={styles.title}
-              content={courtDetails[0]?.full_address}
+              content={courtDetails[0]?.court_name}
             />
           </View>
 

@@ -8,6 +8,7 @@ export type GroupSettingsMenuProps = {
   onPressGame: () => void;
   onPressCourts: () => void;
   channel?:GroupChannel
+  isAccessible?:boolean
 };
 
 export type GroupSettingsMenuItem = {

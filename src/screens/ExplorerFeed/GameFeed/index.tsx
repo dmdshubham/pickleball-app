@@ -33,6 +33,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { GamesProps } from './types';
+import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 
 const GameFeed = ({ searchedLocation  }: GamesProps) => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -46,12 +47,14 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
   const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
-  const radiusToSearchGame = 10; // TODO : Distance radius will be selcted by user in player profile (API change required)
+  const radiusToSearchGame = 20; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
   const userProps = useUserTrackingProps();
+  const { friendsLookingToPlayData, getFriendsLookingToPlay } = useFriendsPlay();
+  const initialPageCount = 1;
 
   useEffect(() => {
     if (location) {
@@ -60,6 +63,9 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
         location.longitude,
         radiusToSearchGame,
       );
+      if(!friendsLookingToPlayData){ // If API not already hit in nearby
+        getFriendsLookingToPlay(initialPageCount)
+      }
     }
   }, [location]);
 
@@ -78,6 +84,9 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
         gameLocation => gameLocation.location,
       );
       setCourtData(courtsForMap);
+    }
+    else{
+      setCourtData([]);
     }
   }, [nearByGameData]);
 
@@ -113,9 +122,14 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
   };
 
   const locationListHeader = () => {
+    let profilePics = [];
+    if(friendsLookingToPlayData?.data?.length){
+      profilePics = friendsLookingToPlayData.data.map((friendsData)=> friendsData.friends[0].profile_image )
+    }
+    if(!profilePics.length) return null
     return (
       <ProfileCircleHeader
-        ProfileImages={ProfileImages}
+        ProfileImages={profilePics}
         title={t('Labels.exploreScreen.People')}
         subTitle={t('Labels.exploreScreen.WantToPlay')}
         onPressHeader={() => setIsVisibleFriendsPopup(true)}
@@ -191,6 +205,7 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
         ListFooterComponent={listFooterComponent}
         ListEmptyComponent={noGameNearby}
         contentContainerStyle={styles.flatlistStyle}
+        showsVerticalScrollIndicator={false}
       />
     </View>
   );

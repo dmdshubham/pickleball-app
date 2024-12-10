@@ -69,7 +69,7 @@ const AddCourtSuccess = () => {
             <View style={styles.courtContainer}>
               <Text
                 style={styles.title}
-                content={courtDetails[0]?.full_address}
+                content={courtDetails[0]?.court_name}
               />
               <View style={styles.courtInfo}>
                 <Text

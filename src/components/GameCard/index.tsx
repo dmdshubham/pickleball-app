@@ -12,7 +12,8 @@ import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
 import { useJoinGame } from '@redux/hooks/useJoinGame';
 import SendButton from '@assets/images/sendButton';
-import { DummyChannelId } from '../../data/DummyDataList';
+import { alertBox } from '@utils/commonUtils';
+import { useTranslation } from 'react-i18next';
 
 const GameCard = ({
   item,
@@ -25,6 +26,8 @@ const GameCard = ({
     useJoinGame();
   const isGuestLogin = isGuestUser();
   const [isUserJoined, setIsUserJoined] = useState(item.is_joined);
+  const { t } = useTranslation();
+
   const showGameInfo = () => {
     closePopup && closePopup();
     navigate(screens.GAME_INFO, {
@@ -50,11 +53,17 @@ const GameCard = ({
   const deleteGameRequest = () => {};
   const confirmGameRequest = () => {};
   const openGameChat = () => {
-    // Todo: Chat redirection once channel_url come from API.
     closePopup && closePopup();
-    navigate(screens.GROUP_CHANNEL, {
-      channelUrl: item?.channel_url || DummyChannelId,
-    });
+    if (item?.channel_url) {
+      navigate(screens.GROUP_CHANNEL, {
+        channelUrl: item?.channel_url,
+      });
+    } else {
+      alertBox({
+        title: t('Alert.channelAccessError'),
+        message: t('Alert.cannotAccessTheChannel'),
+      });
+    }
   };
 
   const viewJoinGameBtn = () => (

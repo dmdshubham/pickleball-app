@@ -31,6 +31,7 @@ const NearbyTab = () => {
   const [location, setLocation] = useState();
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
+  const initialPageCount = 1;
 
   const { getFriendsLookingToPlay } = useFriendsPlay();
   useFetchLocation({ setLocation });
@@ -53,7 +54,7 @@ const NearbyTab = () => {
 
   useEffect(()=>{
     if(!isGuestLogin){
-      getFriendsLookingToPlay(1)
+      getFriendsLookingToPlay(initialPageCount)
     }
   }, [])
 

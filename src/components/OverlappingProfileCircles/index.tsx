@@ -20,11 +20,6 @@ const OverlappingProfileCircles = ({
     );
   };
 
-  const showDefaultImage = () => (
-    <View style={[styles.imageWrapper, styles.defaultImage]}>
-      <DefaultUserImg />
-    </View>
-  );
   return (
     <View style={[styles.container, { width: calculateViewWidth() }]}>
       {displayImages?.map((image, index) =>
@@ -39,7 +34,7 @@ const OverlappingProfileCircles = ({
               },
             ]}>
             <Image
-              source={{ uri: getAssetsFullUrl(image) }}
+              source={{ uri: image }}
               style={{
                 height: imageDimension,
                 width: imageDimension,

@@ -1,13 +1,13 @@
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { HomeBottomImg, Location_marker, Pink_heart, ProfileEdit } from '@assets/images';
 import {
-  Color,
-  Fonts,
-  FontSizes,
-  Height,
-} from '@constants/common';
+  HomeBottomImg,
+  Location_marker,
+  Pink_heart,
+  ProfileEdit,
+} from '@assets/images';
+import { Color, Fonts, FontSizes, Height } from '@constants/common';
 import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { GameCardProps } from './types';
@@ -16,15 +16,22 @@ import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { isGuestUser } from '@utils/authRoles';
 import { useTranslation } from 'react-i18next';
 
-const GameCardDetails = ({ item, editGame, canEdit, isPrivateCourt = false }: GameCardProps) => {
+const GameCardDetails = ({
+  item,
+  editGame,
+  canEdit,
+  isPrivateCourt = false,
+}: GameCardProps) => {
   const isGuestLogin = isGuestUser();
-  const { t } = useTranslation()
-  const getCourtIcon = () => (
-    isGuestLogin ? 
-      <Location_marker color={Color.white} /> :
-      isPrivateCourt ? <HomeBottomImg height={Height.height16} width={Height.height16} /> : 
-      <Pink_heart />   // TODO: - isFavourite check will be implemented while API integration.
-  );
+  const { t } = useTranslation();
+  const getCourtIcon = () =>
+    isGuestLogin ? (
+      <Location_marker color={Color.white} />
+    ) : isPrivateCourt ? (
+      <HomeBottomImg height={Height.height16} width={Height.height16} />
+    ) : (
+      <Pink_heart />
+    ); // TODO: - isFavourite check will be implemented while API integration.
   return (
     <>
       <View style={styles.editContainer}>
@@ -33,14 +40,13 @@ const GameCardDetails = ({ item, editGame, canEdit, isPrivateCourt = false }: Ga
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium5}
         />
-        {canEdit ? <TouchableOpacity 
-          style={globalStyles.editPencil}
-          onPress={editGame}
-        >
-          <ProfileEdit />
-        </TouchableOpacity>:
-        item?.players_profile_pic?.length ? <OverlappingProfileCircles images={item.players_profile_pic} /> : null
-        }
+        {canEdit ? (
+          <TouchableOpacity style={globalStyles.editPencil} onPress={editGame}>
+            <ProfileEdit />
+          </TouchableOpacity>
+        ) : item?.players_profile_pic?.length ? (
+          <OverlappingProfileCircles images={item.players_profile_pic} />
+        ) : null}
       </View>
       <Text
         content={item.time}

@@ -66,10 +66,6 @@ const ExploreFeed = () => {
     });
   };
 
-  const handleSearch = (text: string) => {
-    setSearchText(text.trim());
-  };
-
   const refreshController = newLocation => {
     if (inputText != '') {
       handleLocationSelect(selectedLocationDetail);
