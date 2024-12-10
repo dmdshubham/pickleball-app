@@ -30,6 +30,7 @@ import {
   MY_ACCOUNT,
   USER_PROFILE,
   USER_PROFILE_FOLLOWER_LIST,
+  YOUR_PROFILE,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -192,8 +193,7 @@ const UserProfile = ({}) => {
   };
 
   const handleEditPofile = () => {
-    //TODO
-    // Edit Pofile functionality will implement here
+    navigate(YOUR_PROFILE);
   };
 
   const handleQRCode = () => {

@@ -40,7 +40,7 @@ export const changeApiFriendsGameObj = (apiFriendsGameObj: any) => {
   friendsGameObj.day = getGameDate(apiFriendsGameObj?.game?.start_date);
   friendsGameObj.time = getGameTime(apiFriendsGameObj?.game?.start_date);
   friendsGameObj.rating = '0.0'; // TODO : Rating need to be discussed.
-  friendsGameObj.favCourt = getGameLocation(apiFriendsGameObj.location_details);
+  friendsGameObj.favCourt = getGameLocation(apiFriendsGameObj?.game?.location_details ?? {});
   //   friendsGameObj.is_private = apiFriendsGameObj.is_private;
   friendsGameObj.profile_image =
     apiFriendsGameObj?.friends[0]?.profile_image ?? '';
