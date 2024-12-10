@@ -48,7 +48,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   useEffect(() => {
     const preSelectedCourts = listData?.filter(court =>
       preferred_locations?.some(
-        preferred => preferred.court_id === court.court_id,
+        preferred => preferred.location_id === court.location_id,
       ),
     );
 
@@ -66,11 +66,11 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const handleSelectCourt = (court: Court) => {
     setSelectedCourts(prevSelected => {
       const exists = prevSelected.some(
-        selectedCourt => selectedCourt?.court_id === court?.court_id,
+        selectedCourt => selectedCourt?.location_id === court?.location_id,
       );
       if (exists) {
         return prevSelected?.filter(
-          selectedCourt => selectedCourt?.court_id !== court?.court_id,
+          selectedCourt => selectedCourt?.location_id !== court?.location_id,
         );
       }
       return [

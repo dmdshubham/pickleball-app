@@ -90,8 +90,10 @@ const YourProfile = () => {
       display_age_consent: isChecked,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
       bio: aboutYourSelf ?? '',
-      handle: nicknameVal,
     };
+    if(nicknameVal){
+      params.handle = nicknameVal;
+    }
     updateUserDetailAPI(params);
     goBack();
   };
