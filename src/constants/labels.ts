@@ -496,6 +496,7 @@ export const Labels = {
     ViewMonth: 'View month',
     ViewWeek: 'View week',
     Players: 'players',
+    noLimit: 'No limit',
   },
   gameInvite: {
     SearchName: 'Search name',
