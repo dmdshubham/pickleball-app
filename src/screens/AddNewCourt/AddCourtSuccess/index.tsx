@@ -2,7 +2,7 @@ import { View, Image, ImageBackground, FlatList } from 'react-native';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useMemo, useState } from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import { VIEW_COURT } from '@constants/screens';
 import { useRoute } from '@react-navigation/native';
@@ -12,6 +12,7 @@ import { goBack, navigate } from '@utils/navUtils';
 import { pluralizeCourt } from '../utils';
 import { CourtFeatures } from '@enums/ENUM';
 import { useSelector } from 'react-redux';
+import { WON_GAME } from '@assets/images';
 
 interface AmenitiesListProps {
   icon: ReactNode;
@@ -53,11 +54,14 @@ const AddCourtSuccess = () => {
     </View>
   );
 
+  const imageSource = courtPicData?.url ? { uri: courtPicData.url } : WON_GAME;
+
   return (
     <View style={styles.mainContainer}>
       <View style={styles.container}>
         <ImageBackground
-          source={{ uri: courtPicData?.url }}
+          source={imageSource}
+          resizeMode="cover"
           style={styles.image}>
           <LinearGradient
             colors={[Color.lightBlack, Color.black]}

@@ -34,7 +34,7 @@ const OverlappingProfileCircles = ({
               },
             ]}>
             <Image
-              source={{ uri: getAssetsFullUrl(image) }}
+              source={{ uri: image }}
               style={{
                 height: imageDimension,
                 width: imageDimension,
