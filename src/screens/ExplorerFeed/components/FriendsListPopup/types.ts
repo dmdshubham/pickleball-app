@@ -19,5 +19,6 @@ export interface FriendsGameProps {
   favCourt: string;
   profile_image: string;
   channel_url?: string;
+  uuid?: string
 }
 
