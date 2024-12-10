@@ -337,6 +337,8 @@ export type DiscoverGroupList = {
   locations: null;
   channel_url: string;
   is_member: boolean;
+  total_member:number;
+  is_trending:boolean
 };
 
 export interface ProfileInfoProps {
