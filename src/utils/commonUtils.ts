@@ -532,3 +532,15 @@ export const getGeocodeFromLatLng = async (latitude, longitude) => {
     };
   }
 };
+
+export const openDialer = (phoneNumber: string) => {
+  const url = `tel:${phoneNumber}`;
+
+  Linking.canOpenURL(url)
+    .then((supported) => {
+      if (supported) {
+        Linking.openURL(url);
+      } 
+    })
+    .catch(() => {});
+};

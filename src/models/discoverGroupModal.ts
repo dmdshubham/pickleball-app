@@ -21,6 +21,8 @@ export const updateDiscoverGroupListing = (data: DiscoverGroupList[]) => {
         skill_max_level: item?.skill_max_level ?? null,
         skill_min_level: item?.skill_min_level ?? null,
         updated_at: item?.updated_at ?? '',
+        total_member: item?.total_member ?? 0,
+        is_trending: item?.is_trending,
       };
     });
   return filterGroupListing;
