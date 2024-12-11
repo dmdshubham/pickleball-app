@@ -134,7 +134,8 @@ const NewGameSuccess = () => {
         </View>
         <Button
           onPress={() => {
-            reset(screens.GAME_FEED)
+            reset(screens.HOME_FEED)
+            navigate(screens.GAME_FEED)
           }}
           rightImageComponent={<ArrowRight />}
           width={Percentages.hundred}
