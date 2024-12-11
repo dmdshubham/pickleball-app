@@ -312,6 +312,11 @@ const GroupChannelSettings = () => {
         onClose={() => setOpenNameModal(false)}
         onChangeToggle={onChangeToggle}
         saveName={(name: string) => changeName(name)}
+        channelName={
+          channel?.customType === ChatEnum.PrivateChat
+            ? privateChannelName
+            : channel?.name
+        }
       />
 
       <CustomBottomSheet

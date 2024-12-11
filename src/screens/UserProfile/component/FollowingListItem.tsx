@@ -5,6 +5,8 @@ import { styles } from './styles';
 import { FollowingListItemProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const FollowingListItem = ({
   contact,
@@ -12,6 +14,10 @@ const FollowingListItem = ({
   onPressUser,
 }: FollowingListItemProps) => {
   const { t } = useTranslation();
+
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   return (
     <TouchableOpacity
@@ -29,24 +35,26 @@ const FollowingListItem = ({
         content={contact.first_name + ' ' + contact.last_name}
         style={styles.listItemName}
       />
-      <TouchableOpacity
-        style={[
-          styles.followButton,
-          contact.is_followed && styles.followingSuggetionButton,
-        ]}
-        onPress={onFollow}>
-        <Text
-          content={
-            contact.is_followed
-              ? t('Labels.contacts.following')
-              : t('Labels.contacts.follow')
-          }
+      {userData?.uuid != contact.uuid && (
+        <TouchableOpacity
           style={[
-            styles.followButtonText,
-            contact.is_followed && styles.followingSuggestionButtonText,
+            styles.followButton,
+            contact.is_followed && styles.followingSuggetionButton,
           ]}
-        />
-      </TouchableOpacity>
+          onPress={onFollow}>
+          <Text
+            content={
+              contact.is_followed
+                ? t('Labels.contacts.following')
+                : t('Labels.contacts.follow')
+            }
+            style={[
+              styles.followButtonText,
+              contact.is_followed && styles.followingSuggestionButtonText,
+            ]}
+          />
+        </TouchableOpacity>
+      )}
     </TouchableOpacity>
   );
 };

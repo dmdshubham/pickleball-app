@@ -45,6 +45,9 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
       case 412:
         Alert.alert(API_ERROR_RESPONSE.ERROR_412);
         break;
+      case 409:
+        Alert.alert(errorMessage);
+        break;
       default:
         Alert.alert(API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE);
     }

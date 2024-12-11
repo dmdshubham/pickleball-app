@@ -313,10 +313,11 @@ export const SignUpModalList = [
   },
 ];
 
-export const ProfileImages = ['', '', ''];
 
 export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
+
+export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
 export const GameMemberList = [
   {

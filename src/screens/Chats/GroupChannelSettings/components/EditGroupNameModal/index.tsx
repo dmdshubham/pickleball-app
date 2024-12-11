@@ -1,19 +1,26 @@
 import React, { useState } from 'react';
 import { View, Modal, TouchableWithoutFeedback, TextInput } from 'react-native';
 import Text from '@components/Text';
-import { ButtonRole, Color, Percentages, Spacing } from '@constants/common';
-import { Buttons, Labels } from '@constants/labels';
+import { ButtonRole, Color, Percentages } from '@constants/common';
 import styles from './styles';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
 
-const EditGroupNameModal = ({ visible, onClose, saveName }: any) => {
-  const [groupName, setGroupName] = useState(false);
+const EditGroupNameModal = ({
+  visible,
+  onClose,
+  saveName,
+  channelName,
+}: any) => {
+  const [groupName, setGroupName] = useState('');
   const { t } = useTranslation();
 
   const closeModal = () => {
     onClose();
+  };
+  const checkRole = () => {
+    return channelName == groupName || groupName == '';
   };
 
   return (
@@ -33,6 +40,7 @@ const EditGroupNameModal = ({ visible, onClose, saveName }: any) => {
                 />
                 <View style={styles.spaceBetweenView}>
                   <TextInput
+                    defaultValue={channelName}
                     placeholder={t('Labels.chatFeed.EnterName')}
                     placeholderTextColor={Color.white}
                     style={styles.inputStyle}
@@ -50,11 +58,12 @@ const EditGroupNameModal = ({ visible, onClose, saveName }: any) => {
                   />
                   <TextWrapper style={styles.spacing16} />
                   <Button
+                    disabled={checkRole()}
                     onPress={() => saveName(groupName)}
                     width={Percentages.percent45}
                     color={Color.chineseBlack}
                     title={'Buttons.SAVE'}
-                    role={ButtonRole.primary}
+                    role={checkRole() ? ButtonRole.default : ButtonRole.primary}
                   />
                 </View>
               </View>

@@ -24,7 +24,7 @@ import Card from '@components/Card';
 import Text from '@components/Text';
 import ProgressView from '@components/ProgressView';
 import RightChevron from '@assets/images/rightChevron';
-import { Color, Spacing, Steps, User } from '@constants/common';
+import { Color, Spacing, Steps } from '@constants/common';
 import { DefaultUserImg } from '@assets/images';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
@@ -251,7 +251,7 @@ const HomeFeed = () => {
               availabilityText={userStatus}
               navigateToMyAccount={navigateToMyAccount}
               imageUrl={
-                User.image.length > 0 ? User.image : userData?.profile_image
+                userData?.profile_image
               }
             />
             <ScrollView 
