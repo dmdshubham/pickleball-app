@@ -20,12 +20,11 @@ import { Buttons } from '@constants/labels';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
 import GameCardDetails from '@components/GameCard/GameCardDetails';
 import Text from '@components/Text';
-import { PlusBlack } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, PlusBlack } from '@assets/images';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
 import { goBack, navigate, push } from '@utils/navUtils';
-import { DummyUserImage } from '../../data/DummyDataList';
 import * as screens from '../../constants/screens';
 import Settings from '@assets/images/settings';
 import GamePermissionPopup from './GamePermissionPopup';
@@ -45,6 +44,8 @@ import { changePlayerObj } from '../../models/playerModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { alertBox } from '@utils/commonUtils';
 import { GoingMemberListTypeProps } from './types';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -63,16 +64,33 @@ const GameInfo = ({ route }) => {
   const { getGameDetail, gameDetailData, loading } = useGameDetail();
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [isOrganiser, setIsOrganiser] = useState(false);
-  const { joinGameWithCode } = useJoinGame();
+  const { joinGameWithCode, joinGameData } = useJoinGame();
   const { t } = useTranslation();
   const { gamePermission } = useGameSettings();
   const userProps = useUserTrackingProps();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
+  const userDetailToJoin = {
+    member_id: userData?.uuid,
+    profile_picture: userData?.profile_image,
+  };
   useEffect(() => {
-    if(gameId || gameDetails.id){
+    if (gameId || gameDetails.id) {
       getGameDetail(gameId ?? gameDetails.id);
     }
   }, []);
+
+  useEffect(() => {
+    if (joinGameData && joinGameData?.id === gameDetails.id) {
+      setIsJoined(true);
+      if (goingMemberList.some(member => member.member_id != userData?.uuid)) {
+        // setShowJoinSuccess(true);  // TODO: Implement when undo API is ready
+        setGoingMemberList(prev => [...prev, userDetailToJoin]);
+      }
+    }
+  }, [joinGameData]);
 
   useEffect(() => {
     setGoingMemberList(gameDetailData?.players_joined ?? []);
@@ -112,9 +130,7 @@ const GameInfo = ({ route }) => {
       setShowSignupModal(true);
     } else {
       joinGameWithCode(gameDetails.joining_code);
-      setIsJoined(true); // TODO : On Join Success
-      setShowJoinSuccess(true);
-      amplitudeTrackEvent(amplitudeEvents.BACK_CLICK, userProps, {
+      amplitudeTrackEvent(amplitudeEvents.JOIN_GAME, userProps, {
         screenName: screens.GAME_INFO,
         joining_code: gameDetails.joining_code,
       });
@@ -134,6 +150,10 @@ const GameInfo = ({ route }) => {
 
   const renderProfiles = ({ item, index }) => {
     const playerDetail = changePlayerObj(item);
+    const isLoggedInUser = playerDetail.userId === userData?.uuid;
+    if (isLoggedInUser) {
+      playerDetail.userName = t('Labels.setStatus.You');
+    }
     return (
       <ProfileRatingCard
         userDetails={playerDetail}
@@ -144,7 +164,7 @@ const GameInfo = ({ route }) => {
   };
 
   const isSelfOrOrganiser = (userId: string) => {
-    const isSelf = false; // if userId is same as logged in userId.
+    const isSelf = userId === userData?.uuid;
     const isOrganiser = isUserOrganiser();
     return isSelf || isOrganiser;
   };
@@ -181,9 +201,11 @@ const GameInfo = ({ route }) => {
       <View style={styles.leftContainer}>
         <View style={[styles.circle]}>
           <Image
-            source={{
-              uri: DummyUserImage,
-            }}
+            source={
+              userData?.profile_image
+                ? { uri: userData?.profile_image }
+                : CHAT_USER_DEFAULT_PIC
+            }
             style={styles.image}
           />
         </View>
