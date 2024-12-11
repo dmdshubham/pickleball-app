@@ -20,7 +20,7 @@ import {
   requestPermission,
 } from '../../../../utils/authUtils';
 import { Affirmatives } from '@enums/ENUM';
-import { navigate } from '@utils/navUtils';
+import { navigate, replace } from '@utils/navUtils';
 import { resetState } from '@redux/reducers/emailVerificationSlice';
 import { useDispatch } from 'react-redux';
 import LocationModal from '@components/LocationModal';
@@ -52,7 +52,7 @@ const LoginSuccess = () => {
 
   const openPickleball = () => openPickleballWebsite();
   const doThisLater = () => {
-    navigate(BOTTOM_TAB);
+    replace(BOTTOM_TAB);
   };
 
   const handleMayBeLater = () => {

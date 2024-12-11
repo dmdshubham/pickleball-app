@@ -17,9 +17,8 @@ import SendButton from '@assets/images/sendButton';
 import InviteLink from '@components/InviteLink';
 import {
   GameInviteLink,
-  SinglesNewsDummyList,
 } from '../../../data/DummyDataList';
-import { navigate } from '@utils/navUtils';
+import { navigate, reset } from '@utils/navUtils';
 import { CREATE_NEW_GAME, GAME_INFO } from '@constants/screens';
 import { useRoute } from '@react-navigation/native';
 import { getFormattedTimes } from '@utils/commonUtils';
@@ -135,9 +134,7 @@ const NewGameSuccess = () => {
         </View>
         <Button
           onPress={() => {
-            navigate(screens.HOME_FEED, {
-              screen: t('Labels.homeFeed.Nearby'),
-            });
+            reset(screens.GAME_FEED)
           }}
           rightImageComponent={<ArrowRight />}
           width={Percentages.hundred}

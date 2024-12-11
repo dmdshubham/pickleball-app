@@ -23,7 +23,7 @@ const ListItem = ({ item, handleSelectCourt, selectedCourts }: ListItemProps) =>
         />
       </View>
       <TouchableOpacity onPress={() => handleSelectCourt(item)}>
-        {selectedCourts?.some(court => court?.court_id === item?.court_id) ? (
+        {selectedCourts?.some(court => court?.location_id === item?.location_id) ? (
           <RadioSelected />
         ) : (
           <RadioUnseleted />

@@ -572,7 +572,7 @@
   "ActionBottons": {
     "SEND_MESSAGE": "Odeslat zprávu",
     "CHECK_IN": "Zaregistrovat se",
-    "FIND_GAME": "Najít hru",
+    "FIND_GAME": "Prozkoumat hry",
     "CREATE_GAROUP": "Vytvořit skupinu",
     "CREATE_GAME": "Vytvořit hru"
   },

@@ -571,7 +571,7 @@
   "ActionBottons": {
     "SEND_MESSAGE": "Mesajı Gönder",
     "CHECK_IN": "Kaydol",
-    "FIND_GAME": "Oyun Bul",
+    "FIND_GAME": "Oyunları keşfet",
     "CREATE_GAROUP": "Grup Oluştur",
     "CREATE_GAME": "Oyun Oluştur"
   },
