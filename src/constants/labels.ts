@@ -470,7 +470,7 @@ export const Labels = {
     Add_New_Court: 'Add a new court',
     Fill_Court_Details: 'Fill in the court details.',
     Court_Name: 'Court Name',
-    Number: 'Number',
+    Number: 'Number of courts',
     About_This_Court: 'About This Court',
     Amenities: 'Amenities',
     Court_Ex: 'E.g. New York Picklers',
@@ -646,7 +646,7 @@ export const InputFieldError = {
 export const ActionBottons = {
   SEND_MESSAGE: 'Send message',
   CHECK_IN: 'Check in',
-  FIND_GAME: 'Find game',
+  FIND_GAME: 'Explore games',
   CREATE_GAROUP: 'Create group',
   CREATE_GAME: 'Create game',
   EXPLORE_FREINDS: 'Explore Friends',

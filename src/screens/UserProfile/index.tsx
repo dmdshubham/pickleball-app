@@ -189,6 +189,7 @@ const UserProfile = ({}) => {
       unFollowUser(userId);
     }
     setData(updatedUserData);
+    getUserProfileDetails(userId);
   };
 
   const onPressSetting = () => {
@@ -221,7 +222,7 @@ const UserProfile = ({}) => {
 
   return (
     <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
-      <ActivityIndicatorComponent visible={loading} />
+      {!data && <ActivityIndicatorComponent visible={loading} />}
       <Header
         goBack={() => goBack()}
         title={

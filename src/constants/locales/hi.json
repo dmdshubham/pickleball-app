@@ -573,7 +573,7 @@
   "ActionBottons": {
     "SEND_MESSAGE": "संदेश भेजें",
     "CHECK_IN": "चेक इन करें",
-    "FIND_GAME": "एक खेल खोजें",
+    "FIND_GAME": "खेलों को एक्सप्लोर करें",
     "CREATE_GAROUP": "एक समूह बनाएं",
     "CREATE_GAME": "एक खेल बनाएं"
   },

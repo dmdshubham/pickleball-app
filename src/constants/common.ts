@@ -102,6 +102,7 @@ export enum BorderWidth {
   small3 = 6,
   small4 = 8,
   medium1 = 10,
+  borderWidth2 = 2
 }
 
 // Border Width, Thickness
@@ -448,6 +449,9 @@ export enum RatingRange {
   expert = '5.0-5.5',
   pro = '5.5+',
 }
+
+export const ProMinLevel = '5.5'
+export const ProMaxLevel = '8.0'
 
 export enum StepsUI {
   personalInfo = 'personalInfo',

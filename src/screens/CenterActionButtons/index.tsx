@@ -11,7 +11,7 @@ import {
   Search,
 } from '@assets/images';
 import { Color, Dimension, IconSize } from '@constants/common';
-import { navigate, push } from '@utils/navUtils';
+import { navigate, push, reset } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
 import { isGuestUser } from '@utils/authRoles';
@@ -19,6 +19,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { useTranslation } from 'react-i18next';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -27,12 +28,22 @@ const CenterActionButtons = ({
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
 
-  const sendMessage = () => {};
   const checkIn = () => {
     hideCenterActionButtons();
-
     navigate(SET_STATUS_NAVIGATOR, { fromActionButton: true });
   };
+  const sendMessage = () => {
+    hideCenterActionButtons();
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      push(screens.FRIEND_LIST);
+    }
+    amplitudeTrackEvent(amplitudeEvents.FRIENDS, userProps, {
+      screenName: screens.MESSAGE_FEED,
+    });
+  };
+
   const exploreFreinds = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -41,7 +52,10 @@ const CenterActionButtons = ({
       push(screens.SEARCH_FOLLOWERS);
     }
   };
-  const findGame = () => {};
+  const findGame = () => {
+    hideCenterActionButtons();
+    navigate(screens.GAME_FEED);
+  };
   const createGroup = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -117,7 +131,7 @@ const CenterActionButtons = ({
           />
         }
         onButtonPress={() => {
-          findGame;
+          findGame();
           amplitudeTrackEvent(
             `${t('ActionBottons.FIND_GAME')} clicked`,
             userProps,

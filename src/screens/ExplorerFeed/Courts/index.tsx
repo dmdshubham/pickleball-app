@@ -13,6 +13,7 @@ import {
   Color,
   FontSizes,
   Fonts,
+  Length,
   MapRadius,
   SkillLevelRange,
   Spacing,
@@ -36,6 +37,7 @@ import { navigate, replace } from '@utils/navUtils';
 import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
+  APP,
   EXPLORE_FEED,
   LOGIN_WELCOME,
 } from '@constants/screens';
@@ -133,7 +135,7 @@ const Courts = ({
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      if(favCourtIds.length >= 5){
+      if (favCourtIds.length >= Length.length5) {
         Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
         return;
       }
@@ -189,14 +191,38 @@ const Courts = ({
         <>
           {isListView ? (
             <View style={styles.hrFlex}>
-              <Text
-                content={`${filteredData?.length} ${t(
-                  'Labels.exploreScreen.CourtsNearBy'
-                )}`}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontLarge2}
-                style={[globalStyles.header2, styles.flexGrow]}
-              />
+              <View style={{ flexDirection: 'row' }}>
+                <Text
+                  content={`${filteredData?.length} ${t(
+                    'Labels.exploreScreen.CourtsNearBy',
+                  )}`}
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontLarge2}
+                  style={[globalStyles.header2]}
+                />
+                {filteredData?.length > Length.length0 && (
+                  <Text
+                    content={t('Labels.exploreScreen.AddCourt')}
+                    links={[
+                      {
+                        text: t('Labels.exploreScreen.AddCourt'),
+                        onPress: () => {
+                          navigate(APP, {
+                            screen: ADD_COURT_NAVIGATOR,
+                            params: {
+                              screen: ADD_NEW_COURT,
+                            },
+                          });
+                        },
+                        style: { color: Color.arcticLime },
+                      },
+                    ]}
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontMedium1}
+                    style={[globalStyles.header3]}
+                  />
+                )}
+              </View>
               <TouchableOpacity
                 onPress={() => {
                   setIsVisibleGamesNear(true);

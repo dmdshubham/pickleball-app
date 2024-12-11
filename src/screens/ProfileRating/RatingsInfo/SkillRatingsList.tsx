@@ -1,6 +1,6 @@
 import { FlatList, ViewStyle } from 'react-native';
 import { useCallback, useEffect, useState } from 'react';
-import { SkillLevelRange } from '@constants/common';
+import { ProMaxLevel, ProMinLevel, RatingRange, SkillLevelRange } from '@constants/common';
 import RenderRange from '../RenderRange';
 import { useFocusEffect } from '@react-navigation/native';
 
@@ -50,9 +50,13 @@ const SkillRatingsList = ({
 
     const selectedItem = updatedData.find(item => item.label === label);
     if (selectedItem?.isSelect) {
-      const [min, max] = range.includes('-')
+      let [min, max] = range.includes('-')
         ? range.split('-').map(String)
         : [String(range), String(range)];
+      if(range === RatingRange.pro){
+        min = ProMinLevel;
+        max = ProMaxLevel;
+      }
       selectedSkill({ min, max });
     } else {
       selectedSkill({ min: '', max: '' });
