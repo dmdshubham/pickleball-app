@@ -30,7 +30,11 @@ const CenterActionButtons = ({
 
   const checkIn = () => {
     hideCenterActionButtons();
-    navigate(SET_STATUS_NAVIGATOR, { fromActionButton: true });
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      navigate(SET_STATUS_NAVIGATOR, { fromActionButton: true });
+    }
   };
   const sendMessage = () => {
     hideCenterActionButtons();
