@@ -33,7 +33,7 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const listData = courtsData?.locations;
 
   const onEndReachedCalledDuringMomentum = useRef(false);
-  console.log(">>filteredData",filteredData)
+
   useEffect(() => {
     if (searchText.trim() === '') {
       setFilteredData(listData);

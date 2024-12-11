@@ -31,7 +31,6 @@ const SkillRatingsFilter = ({
   const [endRange, setEndRange] = useState<string>('');
 
   useEffect(() => {
-    console.log(">>>selectedSkillRange",selectedSkillRange)
     if (!showCustomInput && selectedSkillRange) {
       selectedSkillRating && selectedSkillRating(selectedSkillRange);
     } else {
@@ -44,7 +43,6 @@ const SkillRatingsFilter = ({
   }, [selectedSkillRange, startRange, endRange, showCustomInput]);
 
   useEffect(() => {
-    console.log(">>>selectedSkillRange",selectedSkillRange)
     if (selectedSkillRange) {
       setShowCustomInput(false);
       setStartRange('');
