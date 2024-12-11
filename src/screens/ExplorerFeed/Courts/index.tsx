@@ -13,6 +13,7 @@ import {
   Color,
   FontSizes,
   Fonts,
+  Length,
   MapRadius,
   SkillLevelRange,
   Spacing,
@@ -134,7 +135,7 @@ const Courts = ({
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      if (favCourtIds.length >= 5) {
+      if (favCourtIds.length >= Length.length5) {
         Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
         return;
       }
@@ -199,7 +200,7 @@ const Courts = ({
                   fontSize={FontSizes.fontLarge2}
                   style={[globalStyles.header2]}
                 />
-                {filteredData?.length > 0 && (
+                {filteredData?.length > Length.length0 && (
                   <Text
                     content={t('Labels.exploreScreen.AddCourt')}
                     links={[
