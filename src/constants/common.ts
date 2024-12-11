@@ -450,6 +450,9 @@ export enum RatingRange {
   pro = '5.5+',
 }
 
+export const ProMinLevel = '5.5'
+export const ProMaxLevel = '8.0'
+
 export enum StepsUI {
   personalInfo = 'personalInfo',
   uploadProfile = 'uploadProfile',

@@ -576,7 +576,7 @@
   "ActionBottons": {
     "SEND_MESSAGE": "Send besked",
     "CHECK_IN": "Tjek ind",
-    "FIND_GAME": "Find et spil",
+    "FIND_GAME": "Udforsk spil",
     "CREATE_GAROUP": "Opret en gruppe",
     "CREATE_GAME": "Opret et spil"
   },

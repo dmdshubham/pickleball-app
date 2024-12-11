@@ -574,7 +574,7 @@
   "ActionBottons": {
     "SEND_MESSAGE": "ส่งข้อความ",
     "CHECK_IN": "เช็คอิน",
-    "FIND_GAME": "ค้นหาเกม",
+    "FIND_GAME": "สำรวจเกม",
     "CREATE_GAROUP": "สร้างกลุ่ม",
     "CREATE_GAME": "สร้างเกม"
   },

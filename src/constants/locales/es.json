@@ -572,7 +572,7 @@
   "ActionBottons": {
     "SEND_MESSAGE": "Enviar mensaje",
     "CHECK_IN": "Registrarse",
-    "FIND_GAME": "Encontrar un juego",
+    "FIND_GAME": "Explorar juegos",
     "CREATE_GAROUP": "Crear un grupo",
     "CREATE_GAME": "Crear un juego"
   },
