@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import { Color, Dimension, Fonts, FontSizes, Opacity } from '@constants/common';
+import { Color, Dimension, Fonts, FontSizes, Length, Opacity, Steps } from '@constants/common';
 import { CalendarThemeStyle, styles } from './styles';
 import { ArrowDown, CrossIcon } from '@assets/images';
 import ModalView from '@components/ModalView';
 import { ANIMATION_TYPE } from '@constants/enum';
-import { Calendar, DateData, CalendarProps } from 'react-native-calendars';
+import { Calendar, DateData } from 'react-native-calendars';
 import { rf } from '@utils/commonUtils';
-import moment from 'moment';
 
 interface DateMonthComponentTypes {
   selectedDate: DateData;
@@ -22,7 +21,7 @@ const DateMonthComponent = ({
   const [showCalendar, setShowCalendar] = useState<boolean>(false);
 
   const today = new Date();
-  const maxDate = today.setMonth(today.getMonth() + 1);
+  const maxDate = today.setMonth(today.getMonth() + Length.length1);
 
   return (
     <View style={styles.dateContainer}>
