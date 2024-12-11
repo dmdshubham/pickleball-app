@@ -102,6 +102,7 @@ export enum BorderWidth {
   small3 = 6,
   small4 = 8,
   medium1 = 10,
+  borderWidth2 = 2
 }
 
 // Border Width, Thickness

@@ -43,6 +43,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFocusEffect } from '@react-navigation/native';
+import { DateData } from 'react-native-calendars';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
@@ -55,8 +56,7 @@ const wheelProps = {
 const CreateNewGame = ({ route }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { isEdit, isBackPress } = route?.params;
-  const [selectedDay, setSelectedDay] = useState('');
-  const [selectedMonth, setSelectedMonth] = useState('');
+  const [selectedDate, setSelectedDate] = useState<DateData>();
   const [startTimeValue, setStartTimeValue] = useState(
     Date.now() % MILLISECONDS_PER_DAY,
   );
@@ -126,9 +126,7 @@ const CreateNewGame = ({ route }) => {
   const hasAllRequiredFields = () => {
     return (
       gameType &&
-      selectedDay &&
-      selectedDay !== '0' &&
-      selectedMonth &&
+      selectedDate?.dateString &&
       startTimeValue &&
       playerType &&
       gameFormats &&
@@ -196,9 +194,8 @@ const CreateNewGame = ({ route }) => {
     const maxPlayers = selectedUnlimited ? 0 : parseInt(numberOfPlayers, 10);
     const is_private = gameType === NewGroup.PUBLIC ? false : true;
 
-    const currentYear = new Date().getFullYear();
-    const day = selectedDay ? String(selectedDay).padStart(2, '0') : '00';
-    const month = selectedMonth ? String(selectedMonth).padStart(2, '0') : '00';
+    const day = selectedDate?.day ? String(selectedDate?.day).padStart(2, '0') : '00';
+    const month = selectedDate?.month ? String(selectedDate?.month).padStart(2, '0') : '00';
     const hours = Math.floor(startTimeValue / MILLISECONDS_PER_HOUR)
       .toString()
       .padStart(2, '0');
@@ -215,8 +212,8 @@ const CreateNewGame = ({ route }) => {
       .toString()
       .padStart(2, '0');
 
-    const startDateTimeString = `${currentYear}-${month}-${day}T${hours}:${minutes}:00Z`;
-    const endDateTimeString = `${currentYear}-${month}-${day}T${endHours}:${endMinutes}:00Z`;
+    const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${hours}:${minutes}:00Z`;
+    const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endHours}:${endMinutes}:00Z`;
 
     const gameData = {
       is_private: is_private,
@@ -259,10 +256,8 @@ const CreateNewGame = ({ route }) => {
               )}
 
               <DateMonthComponent
-                setSelectedDay={setSelectedDay}
-                selectedDay={selectedDay}
-                setSelectedMonth={setSelectedMonth}
-                selectedMonth={selectedMonth}
+                selectedDate={selectedDate}
+                setSelectedDate={setSelectedDate}
               />
 
               <View style={styles.selectSubContainer}>
