@@ -52,10 +52,11 @@ const GamePermissionPopup = ({ handleClose, canInviteOther, canMsgToAdmin, setCa
                 item={InviteOtherOption}
                 radioButtonClick={()=>setCanInviteOther(prev=> !prev)} />
               <View style={styles.optionSeperator} />
-              <SelectorWithRadio
+              {/* commented below code as not required for UAT build  */}
+              {/* <SelectorWithRadio
                 isSelected={canMsgToAdmin}
                 item={MsgAdminOption}
-                radioButtonClick={()=>setCanMsgToAdmin(prev=> !prev)} />
+                radioButtonClick={()=>setCanMsgToAdmin(prev=> !prev)} /> */}
             </View>
             <View style={styles.toggleContainer}>
               <Text 
