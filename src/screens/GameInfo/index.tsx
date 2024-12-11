@@ -20,7 +20,7 @@ import { Buttons } from '@constants/labels';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
 import GameCardDetails from '@components/GameCard/GameCardDetails';
 import Text from '@components/Text';
-import { PlusBlack } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, PlusBlack } from '@assets/images';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import WhiteCheck from '@assets/images/WhiteCheck';
 import WhiteClock from '@assets/images/WhiteClock';
@@ -72,22 +72,22 @@ const GameInfo = ({ route }) => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  const userDetailToJoin =  {
-    member_id: userData?.uuid, 
-    profile_picture: userData?.profile_image
-  }
+  const userDetailToJoin = {
+    member_id: userData?.uuid,
+    profile_picture: userData?.profile_image,
+  };
   useEffect(() => {
-    if(gameId || gameDetails.id){
+    if (gameId || gameDetails.id) {
       getGameDetail(gameId ?? gameDetails.id);
     }
   }, []);
 
   useEffect(() => {
-    if(joinGameData && (joinGameData?.id === gameDetails.id)){
+    if (joinGameData && joinGameData?.id === gameDetails.id) {
       setIsJoined(true);
-      if(goingMemberList.some((member)=> member.member_id != userData?.uuid)){ // Already joined
-         // setShowJoinSuccess(true);  // TODO: Implement when undo API is ready
-        setGoingMemberList(prev => [...prev, userDetailToJoin] )
+      if (goingMemberList.some(member => member.member_id != userData?.uuid)) {
+        // setShowJoinSuccess(true);  // TODO: Implement when undo API is ready
+        setGoingMemberList(prev => [...prev, userDetailToJoin]);
       }
     }
   }, [joinGameData]);
@@ -150,8 +150,8 @@ const GameInfo = ({ route }) => {
 
   const renderProfiles = ({ item, index }) => {
     const playerDetail = changePlayerObj(item);
-    const isLoggedInUser = playerDetail.userId === userData?.uuid
-    if(isLoggedInUser){
+    const isLoggedInUser = playerDetail.userId === userData?.uuid;
+    if (isLoggedInUser) {
       playerDetail.userName = t('Labels.setStatus.You');
     }
     return (
@@ -201,9 +201,11 @@ const GameInfo = ({ route }) => {
       <View style={styles.leftContainer}>
         <View style={[styles.circle]}>
           <Image
-            source={{
-              uri: userData?.profile_image,
-            }}
+            source={
+              userData?.profile_image
+                ? { uri: userData?.profile_image }
+                : CHAT_USER_DEFAULT_PIC
+            }
             style={styles.image}
           />
         </View>
