@@ -10,7 +10,6 @@ import Header from '@components/Header';
 import { Labels } from '@constants/labels';
 import MoreIcon from '@assets/images/moreIcon';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
-import PlusYellowHeader from '@assets/images/plusYellowHeader';
 import styles from './styles';
 import { SendbirdUser } from '@sendbird/uikit-utils';
 import Text from '@components/Text';
@@ -21,12 +20,14 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { GROUP_CHANNEL_MEMBERS } from '@constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { useTranslation } from 'react-i18next';
 
 const GroupChannelMembers = ({ route: { params } }: any) => {
   const { sdk } = useSendbirdChat();
   const { channel } = useGroupChannel(sdk, params.channelUrl);
   const { openSheet } = useBottomSheet();
   const userProps = useUserTrackingProps();
+  const { t } = useTranslation();
 
   //TODO: COMMENTED FOR THE TIME BEING UNTILL WE HAVE THE FUNCTIONALITY READY FOR THIS
 
@@ -38,7 +39,7 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
     Header: () => (
       <Header
         goBack={() => goBack()}
-        title={'Labels.chatFeed.members'}
+        title={t('Labels.chatFeed.members')}
         titleStyle={styles.title}
         // rightElement={<PlusYellowHeader />}
         disabledHeaderRight={false}
@@ -75,15 +76,15 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
           <View style={styles.userInfoContainer}>
             <Text
               content={
-                user?.nickname === ''
-                  ? 'Labels.chatFeed.NoNameWithBrackets'
+                user?.nickname === '' || user?.nickname === ' '
+                  ? t('Labels.chatFeed.NoNameWithBrackets')
                   : user?.nickname
               }
               style={styles.username}
             />
           </View>
           {user?.role === ChatEnum.operator && (
-            <Text content={'Labels.chatFeed.Admin'} style={styles.role} />
+            <Text content={t('Labels.chatFeed.Admin')} style={styles.role} />
           )}
           <TouchableOpacity
             onPress={user => onMorePress(user)}
