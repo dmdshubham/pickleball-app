@@ -1,5 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { RefreshControl, ScrollView, TouchableOpacity, View } from 'react-native';
+import {
+  RefreshControl,
+  ScrollView,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import TabHeader from '@components/TabHeader';
 import NearbyTab from './NearbyTab';
 import { styles } from './styles';
@@ -118,9 +123,10 @@ const HomeFeed = () => {
       case step === Steps.Step4:
         navigate(PROFILE_SET_LOCATION);
         break;
-      case step === Steps.Step6:
-        navigate(PROFILE_AVAILABILITY);
+      case step === Steps.Step5:
+        navigate(screen.PROFILE_FAV_COURTS);
         break;
+
       default:
     }
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
@@ -173,7 +179,7 @@ const HomeFeed = () => {
         status: status,
       });
     }
-  }
+  };
 
   const completeProfileCard = () => (
     <Card cardStyle={styles.cardView}>
@@ -187,7 +193,7 @@ const HomeFeed = () => {
               width={Spacing.medium4}
             />
             <Text
-              content={`${userData?.profile_step}/${Steps.Step7}`}
+              content={`${userData?.profile_step}/${Steps.Step6}`}
               style={styles.textStep}
             />
             <ProgressView
@@ -220,7 +226,7 @@ const HomeFeed = () => {
   };
 
   const onRefresh = async () => {
-    if(shouldContentScroll()){
+    if (shouldContentScroll()) {
       setIsRefreshing(true);
       setTimeout(() => {
         setIsRefreshing(false);
@@ -250,23 +256,21 @@ const HomeFeed = () => {
               bellIconPress={_handleCalendarPress}
               availabilityText={userStatus}
               navigateToMyAccount={navigateToMyAccount}
-              imageUrl={
-                userData?.profile_image
-              }
+              imageUrl={userData?.profile_image}
             />
-            <ScrollView 
+            <ScrollView
               stickyHeaderIndices={getStickyIndex()}
               refreshControl={
-                shouldContentScroll() ?
+                shouldContentScroll() ? (
                   <RefreshControl
                     refreshing={isRefreshing}
                     onRefresh={onRefresh}
                     tintColor={Color.white}
                     colors={[Color.white]}
-                  /> : null
-              }
-            >
-              {userData && userData?.profile_step !== Steps.Step7
+                  />
+                ) : null
+              }>
+              {userData && userData?.profile_step < Steps.Step6
                 ? completeProfileCard()
                 : null}
               <>

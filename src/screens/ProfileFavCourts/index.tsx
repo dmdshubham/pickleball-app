@@ -13,12 +13,12 @@ import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { setCourts } from '@redux/reducers/courtsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isGuestUser } from '@utils/authRoles';
-import { goBack, navigate, replace } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
   APP,
-  PROFILE_AVAILABILITY,
+  FINAL_SUCCESS,
   PROFILE_FAV_COURTS,
 } from '@constants/screens';
 import { RootState } from '@redux/store';
@@ -59,7 +59,7 @@ const ProfileFavCourts = ({ route }) => {
   }, []);
 
   const handleNavigation = () => {
-    navigate(PROFILE_AVAILABILITY);
+    navigate(FINAL_SUCCESS);
     amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
       screenName: PROFILE_FAV_COURTS,
     });

@@ -87,19 +87,15 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
     params.channelType as GroupChannelType;
 
   const handleUserSelect = useCallback((user: SendbirdUser) => {
-    setSelectedUsersIds(prevSelectedUsers =>
-      prevSelectedUsers.includes(user?.userId)
-        ? prevSelectedUsers.filter(id => id !== user?.userId)
-        : [...prevSelectedUsers, user?.userId],
+    setSelectedUsersIds(prevSelectedUsersIds =>
+      prevSelectedUsersIds.includes(user?.userId) ? [] : [user?.userId],
     );
     setSelectedUsers(prevSelectedUsers =>
       prevSelectedUsers.some(
         selectedUser => selectedUser?.userId === user?.userId,
       )
-        ? prevSelectedUsers.filter(
-            selectedUser => selectedUser?.userId !== user?.userId,
-          )
-        : [...prevSelectedUsers, user],
+        ? []
+        : [user],
     );
   }, []);
 
@@ -113,25 +109,14 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
           isDiscoverable: false,
           isPublic: false,
           isStrict: true,
-          operatorUserIds:[...selectedUsersIds],
+          operatorUserIds: [...selectedUsersIds],
           customType: ChatEnum.PrivateChat,
         };
         const channel = await sdk.groupChannel.createChannel(params);
         replaceToGroupChannelScreen(channel);
         amplitudeTrackEvent(amplitudeEvents.PRIVATE_GROUP, userProps, {
           screenName: GROUP_CHANNEL_CREATE,
-          channel:channel
-        });
-      } else {
-        const channel = await sdk.groupChannel.createChannel({
-          invitedUserIds: selectedUsersIds,
-          isDistinct: false,
-          customType: ChatEnum.group,
-        });
-        replaceToGroupChannelScreen(channel);
-        amplitudeTrackEvent(amplitudeEvents.CREATE_CHAT_GROUP, userProps, {
-          screenName: GROUP_CHANNEL_CREATE,
-          channel:channel
+          channel: channel,
         });
       }
     } catch (error) {
@@ -149,12 +134,10 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
     <SafeAreaView style={channelCreateStyles.safeAreaContiner}>
       <Header
         goBack={goBack}
-        title={'Labels.chatFeed.SelectMembers'}
+        title={'Labels.chatFeed.selectFriend'}
         titleStyle={channelCreateStyles.headerTitle}
         rightTextStyle={channelCreateStyles.headerRightText}
-        rightText={
-          `${t('Labels.chatFeed.Create')}` + ' ' + `(${selectedUsersLength})`
-        }
+        rightText={`${t('Labels.chatFeed.startChat')}`}
         activeOpacity={Opacity.opacity7}
         disabledHeaderRight={selectedUsersLength == Spacing.xxSmall}
         onPressRightText={createGroupChannel}

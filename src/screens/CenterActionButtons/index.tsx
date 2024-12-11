@@ -10,8 +10,8 @@ import {
   PickleballYellow,
   Search,
 } from '@assets/images';
-import { Color, Dimension, IconSize } from '@constants/common';
-import { push } from '@utils/navUtils';
+import { Color, IconSize } from '@constants/common';
+import { navigate, push, reset } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
 import { isGuestUser } from '@utils/authRoles';
@@ -48,7 +48,10 @@ const CenterActionButtons = ({
       push(screens.SEARCH_FOLLOWERS);
     }
   };
-  const findGame = () => {};
+  const findGame = () => {
+    hideCenterActionButtons();
+    navigate(screens.GAME_FEED)
+  };
   const createGroup = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -124,7 +127,7 @@ const CenterActionButtons = ({
           />
         }
         onButtonPress={() => {
-          findGame;
+          findGame();
           amplitudeTrackEvent(
             `${t('ActionBottons.FIND_GAME')} clicked`,
             userProps,
