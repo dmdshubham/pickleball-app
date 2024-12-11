@@ -11,13 +11,14 @@ import {
   Search,
 } from '@assets/images';
 import { Color, Dimension, IconSize } from '@constants/common';
-import { push } from '@utils/navUtils';
+import { navigate, push } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
 import { isGuestUser } from '@utils/authRoles';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { useTranslation } from 'react-i18next';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -27,7 +28,11 @@ const CenterActionButtons = ({
   const userProps = useUserTrackingProps();
 
   const sendMessage = () => {};
-  const checkIn = () => {};
+  const checkIn = () => {
+    hideCenterActionButtons();
+
+    navigate(SET_STATUS_NAVIGATOR, { fromActionButton: true });
+  };
   const exploreFreinds = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {

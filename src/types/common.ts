@@ -1,3 +1,4 @@
+import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, ViewProps, ViewStyle } from 'react-native';
 import MapView, { MapViewProps } from 'react-native-maps';
@@ -71,7 +72,7 @@ export interface CustomMapProps extends MapViewProps {
   style?: ViewStyle;
   resetToMaxZoom?: boolean;
   resetSliderValue?: (val: number) => void;
-  mapRef?:RefObject<MapView>;
+  mapRef?: RefObject<MapView>;
   handleLongPress: () => void;
   maintainZoomOnLongPress?: boolean;
 }
@@ -251,8 +252,8 @@ export interface ModalViewProps extends ModalProps {
   visible?: ModalProps['visible'];
   children?: ReactNode;
   fromSignup?: boolean;
-  animation?:ModalProps['animationType']
-  onRequestClose?:() => void
+  animation?: ModalProps['animationType'];
+  onRequestClose?: () => void;
 }
 
 export interface GameDirectoryTypeProps {
@@ -337,8 +338,8 @@ export type DiscoverGroupList = {
   locations: null;
   channel_url: string;
   is_member: boolean;
-  total_member:number;
-  is_trending:boolean
+  total_member: number;
+  is_trending: boolean;
 };
 
 export interface ProfileInfoProps {
@@ -350,3 +351,12 @@ export interface ProfileInfoProps {
   lastName: string;
   handle?: string | null;
 }
+
+type SetStatusNavigatorParams = {
+  SET_STATUS: { fromActionButton: boolean }; // Params for the SetStatus screen
+};
+
+// Extend the navigator props
+export type RootStackParamList = {
+  SetStatusNavigator: NavigatorScreenParams<SetStatusNavigatorParams>;
+};
