@@ -97,6 +97,9 @@ import PlayingStatus from './playingStatus';
 import { UnionIcon } from './unionIcon';
 import { ChatRoundIcon } from './chatRound';
 import { LocationCircleMarker } from './locationMarker';
+import PickleballGo from './pickleballLogo';
+import PickleballLogo from './pickleballIcon';
+import LoginButtonIcon from './loginButtonIcon';
 export {
   ProfileEdit,
   Camera,
@@ -196,14 +199,15 @@ export {
   UnionIcon,
   PlayingStatus,
   ChatRoundIcon,
-  LocationCircleMarker
+  LocationCircleMarker,
+  PickleballLogo,
+  PickleballGo,
+  LoginButtonIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');
 export const BG_LOGIN = require('./bgLogin.png');
-export const PICKLEBALL_GO = require('./pickleballGo.png');
-export const PICKLEBALL_ICON = require('./pickleballIcon.png');
-export const PICKLEBALL_LOGO = require('./pickleballLogo.png');
+export const PICKLEBALL_LOGO = PickleballLogo;
 export const CHAT_USER_DEFAULT_PIC = require('./chatUserDefaultProfile.png');
 export const SPLASH_IMAGE = require('./splash.png');
 export const WON_GAME = require('./wonGame.png');
