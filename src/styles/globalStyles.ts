@@ -41,6 +41,12 @@ const globalStyles = StyleSheet.create({
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
   },
+  header3: {
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large3,
+    fontFamily: Fonts.workSansMedium,
+    marginLeft:Spacing.small2
+  },
   normalText: {
     color: Color.white,
     fontSize: FontSizes.fontSmall2,

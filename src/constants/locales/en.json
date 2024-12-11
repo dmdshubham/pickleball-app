@@ -87,7 +87,7 @@
     "ENTER_UNIVERSITY_EMAIL": "Enter university email",
     "PHONE_NUMBER": "phone number",
     "SEARCH_COUNTRY_CODE": "Search country code",
-    "SEARCH_COUNTRY":"Search country"
+    "SEARCH_COUNTRY": "Search country"
   },
 
   "Labels": {
@@ -294,8 +294,8 @@
       "tomorrow": "Tomorrow",
       "gameTime": "at 7:00am",
       "players": "players",
-      "Date":"Date",
-      "SelectDate" : "Select Date"
+      "Date": "Date",
+      "SelectDate": "Select Date"
     },
     "homeFeed": {
       "Nearby": "Nearby",
@@ -483,7 +483,7 @@
       "Add_New_Court": "Add a new court",
       "Fill_Court_Details": "Fill in the court details.",
       "Court_Name": "Court Name",
-      "Number": "Number",
+      "Number": "Number of courts",
       "About_This_Court": "About This Court",
       "Amenities": "Amenities",
       "Court_Ex": "E.g. New York Picklers",
@@ -551,7 +551,7 @@
       "contacts": "Contacts",
       "pending": "Pending",
       "leaveChat": "Leave Chat",
-      "noChannels":"No channels",
+      "noChannels": "No channels",
       "startChat": "Start new chat",
       "selectFriend": "Select Friend"
     },
@@ -631,7 +631,7 @@
       "receivedReport": "Your report has been received. Our team will review it and take appropriate action if necessary.",
       "emptyPaddlesText": "No paddles are available at the moment.",
       "emptyActivityText": "No activities are available at the moment.",
-      "myProfile":"My Profile"
+      "myProfile": "My Profile"
     }
   },
 
@@ -693,9 +693,9 @@
     "channelAccessError": "Channel Access Error",
     "otpErrorTitle": "Verification Failed",
     "otpErrorMessage": "Invalid verification code",
-    "channelNotExists":"Cannot access the channel or it does not exists",
-    "groupJoinError":"Join Group Error",
-    "groupJoined":"Group Joined",
-    "groupJoinedMessage":"You have successfully joined the group."
+    "channelNotExists": "Cannot access the channel or it does not exists",
+    "groupJoinError": "Join Group Error",
+    "groupJoined": "Group Joined",
+    "groupJoinedMessage": "You have successfully joined the group."
   }
 }

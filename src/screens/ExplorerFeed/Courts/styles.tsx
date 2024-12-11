@@ -1,11 +1,18 @@
 import { StyleSheet } from 'react-native';
-import { Alignment, Color, Dimension, FlexDirection, Spacing, windowHeight } from '@constants/common';
+import {
+  Alignment,
+  Color,
+  Dimension,
+  FlexDirection,
+  Spacing,
+  windowHeight,
+} from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.black,
     flexGrow: 1,
-    paddingTop: Spacing.large3
+    paddingTop: Spacing.large3,
   },
   flexGrow: {
     flexGrow: 1,
@@ -13,7 +20,8 @@ export const styles = StyleSheet.create({
   hrFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    paddingHorizontal: Spacing.large3
+    paddingHorizontal: Spacing.large3,
+    justifyContent: Alignment.space_between,
   },
   subContainer: {
     marginTop: Spacing.large3,
@@ -22,12 +30,12 @@ export const styles = StyleSheet.create({
   listView: {
     paddingHorizontal: Spacing.large3,
     paddingBottom: Dimension.xxSmall1,
-    flex: Dimension.xxxxSmall2
+    flex: Dimension.xxxxSmall2,
   },
-  mapView: { 
-    height: windowHeight 
+  mapView: {
+    height: windowHeight,
   },
-  noCourtsView:{
-    marginHorizontal: Spacing.large3
-  }
+  noCourtsView: {
+    marginHorizontal: Spacing.large3,
+  },
 });
