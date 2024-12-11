@@ -10,7 +10,7 @@ import {
   PickleballYellow,
   Search,
 } from '@assets/images';
-import { Color, IconSize } from '@constants/common';
+import { Color, Dimension, IconSize } from '@constants/common';
 import { navigate, push, reset } from '@utils/navUtils';
 import * as screens from '../../constants/screens';
 import { ActionButtonSheetProps } from './types';
@@ -18,6 +18,7 @@ import { isGuestUser } from '@utils/authRoles';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { useTranslation } from 'react-i18next';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const CenterActionButtons = ({
@@ -27,6 +28,14 @@ const CenterActionButtons = ({
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
 
+  const checkIn = () => {
+    hideCenterActionButtons();
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      navigate(SET_STATUS_NAVIGATOR, { fromActionButton: true });
+    }
+  };
   const sendMessage = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -39,7 +48,6 @@ const CenterActionButtons = ({
     });
   };
 
-  const checkIn = () => {};
   const exploreFreinds = () => {
     hideCenterActionButtons();
     if (isGuestLogin) {
@@ -50,7 +58,7 @@ const CenterActionButtons = ({
   };
   const findGame = () => {
     hideCenterActionButtons();
-    navigate(screens.GAME_FEED)
+    navigate(screens.GAME_FEED);
   };
   const createGroup = () => {
     hideCenterActionButtons();

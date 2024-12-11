@@ -28,8 +28,10 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { CourtAndTimeListType } from '@enums/ENUM';
 import { RootState } from '@redux/store';
+import { SetStatusProps } from './SetStatusPlaying/types';
 
-const SetStatus = () => {
+const SetStatus = ({ route  }: SetStatusProps) => {
+  
   const [tabName, setTab] = useState('');
   const { getAd, advertiseData } = useGetAdvertise();
   const adData = advertiseData?.placements?.placement_1;
@@ -47,8 +49,13 @@ const SetStatus = () => {
     getStatus();
     getRecentCourtsData();
   }, []);
+  
 
   useEffect(() => {
+    if(route?.params?.fromActionButton){
+      setTab(Labels.setStatus.playing);
+    } else {
+
     switch (status) {
     case Labels.setStatus.Want_To_Play:
       setTab(Labels.setStatus.Want_To_Play);
@@ -59,6 +66,8 @@ const SetStatus = () => {
     default:
       setTab(Labels.setStatus.Not_Playing);
     }
+  }
+
   }, [status]);
 
   const tabItemPress = (itemName: string) => {
