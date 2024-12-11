@@ -18,6 +18,7 @@ import { isGuestUser } from '@utils/authRoles';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { useTranslation } from 'react-i18next';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -26,7 +27,18 @@ const CenterActionButtons = ({
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
 
-  const sendMessage = () => {};
+  const sendMessage = () => {
+    hideCenterActionButtons();
+    if (isGuestLogin) {
+      showSignupModal();
+    } else {
+      push(screens.FRIEND_LIST);
+    }
+    amplitudeTrackEvent(amplitudeEvents.FRIENDS, userProps, {
+      screenName: screens.MESSAGE_FEED,
+    });
+  };
+
   const checkIn = () => {};
   const exploreFreinds = () => {
     hideCenterActionButtons();
