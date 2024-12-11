@@ -52,5 +52,6 @@ export const styles = StyleSheet.create({
     width: Percentages.percent95,
     marginVertical: Spacing.small4,
   },
-  paddingHorizontal5: { paddingHorizontal: Spacing.small5 },
+  paddingHorizontal5: { textAlign: Alignment.center },
+  LoginButtonIconStyle:{marginLeft:10}
 });
