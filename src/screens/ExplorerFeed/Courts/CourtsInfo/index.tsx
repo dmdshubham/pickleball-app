@@ -4,8 +4,14 @@ import {
   TouchableOpacity,
   SafeAreaView,
   ScrollView,
+  Alert,
 } from 'react-native';
-import { ArrowDown, ArrowUp, FavouriteSelected, FavouriteUnselected } from '@assets/images';
+import {
+  ArrowDown,
+  ArrowUp,
+  FavouriteSelected,
+  FavouriteUnselected,
+} from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
@@ -64,10 +70,21 @@ const CourtsInfo = () => {
   });
   const [isAvailibilityVisible, setIsAvailibilityVisible] = useState(false);
   const [distance, setDistance] = useState<number | null>(0);
-  const { toggleFavourite } = useFavCourtLocation();
+
+  const { favCourtData, toggleFavourite } = useFavCourtLocation();
+  const [favCourtIds, setFavCourtIds] = useState([]);
   const [isFavorite, setIsFavorite] = useState(isFavoriteCourt);
 
   useFetchLocation({ setLocation });
+
+  useEffect(() => {
+    if (favCourtData?.data?.locations) {
+      const locationIds = favCourtData.data.locations.map(
+        location => location?.location_id,
+      );
+      setFavCourtIds(locationIds);
+    }
+  }, [favCourtData]);
 
   useEffect(() => {
     const fetchLocationDetails = async () => {
@@ -101,14 +118,22 @@ const CourtsInfo = () => {
   const RandomSVG = useMemo(() => getRandomSVG(), [courtId]);
 
   const handleAvailabilityToggle = useCallback(() => {
-    setIsAvailibilityVisible((prevState) => !prevState);
+    setIsAvailibilityVisible(prevState => !prevState);
   }, []);
 
-  // TODO: need to check toggling functionality with BE API call for the single court
-  const handleToggleFavourite = useCallback(() => {
-    setIsFavorite((prev) => !prev);
-    toggleFavourite([courtDetails?.location_id]);
-  }, [courtDetails?.location_id, toggleFavourite]);
+  const handleToggleFavourite = (id: any) => {
+    setFavCourtIds(prevFavCourtIds => {
+      const isFavourite = prevFavCourtIds.includes(id);
+      const updatedFavCourtIds = isFavourite
+        ? prevFavCourtIds.filter(item => item !== id)
+        : [...prevFavCourtIds, id];
+
+      setIsFavorite(!isFavourite);
+      toggleFavourite(updatedFavCourtIds);
+
+      return updatedFavCourtIds;
+    });
+  };
 
   const courtAvailabilityMessage = useMemo(
     () => courtDetails && getCourtAvailabilityMessage(courtDetails),
@@ -123,7 +148,8 @@ const CourtsInfo = () => {
     );
   }
 
-  const renderFavIcon = () => (isFavorite ? <FavouriteSelected /> : <FavouriteUnselected />);
+  const renderFavIcon = () =>
+    isFavorite ? <FavouriteSelected /> : <FavouriteUnselected />;
 
   const renderAvailabilitySection = () => (
     <>
@@ -199,20 +225,18 @@ const CourtsInfo = () => {
           <ImageBackground
             source={{ uri: courtDetails.photos_videos[0].photo_link }}
             style={styles.image}>
-            <TouchableOpacity 
-              style={styles.favoriteIcon} 
-              //onPress={() => handleToggleFavourite(courtDetails?.location_id)}
-            >
+            <TouchableOpacity
+              style={styles.favoriteIcon}
+              onPress={() => handleToggleFavourite(courtDetails?.location_id)}>
               {renderFavIcon()}
             </TouchableOpacity>
           </ImageBackground>
         ) : (
           <View>
             <RandomSVG />
-            <TouchableOpacity 
-              style={styles.favoriteIcon} 
-              //onPress={() => handleToggleFavourite(courtDetails?.location_id)}
-            >
+            <TouchableOpacity
+              style={styles.favoriteIcon}
+              onPress={() => handleToggleFavourite(courtDetails?.location_id)}>
               {renderFavIcon()}
             </TouchableOpacity>
           </View>
