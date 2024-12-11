@@ -212,12 +212,11 @@ const UserProfile = ({}) => {
   };
 
   const onClickDetail = (tabName: string) => {
-    if (isLoggedinUser) {
-      push(USER_PROFILE_FOLLOWER_LIST, {
-        userId: userId,
-        initialTab: tabName,
-      });
-    }
+    push(USER_PROFILE_FOLLOWER_LIST, {
+      userId: userId,
+      initialTab: tabName,
+      userName: data?.first_name + ' ' + data?.last_name,
+    });
   };
 
   return (
@@ -228,7 +227,9 @@ const UserProfile = ({}) => {
         title={
           isLoggedinUser
             ? t('Labels.contacts.myProfile')
-            : t('Labels.contacts.profile')
+            : data?.first_name
+              ? data?.first_name + ' ' + data?.last_name
+              : null
         }
         titleStyle={styles.headerTitle}
         rightElement={
