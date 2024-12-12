@@ -1,5 +1,5 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { View, Alert, Pressable } from 'react-native';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
+import { View, Alert, Pressable, Linking } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
 import { autosuggestStyle, styles } from './styles';
@@ -9,7 +9,18 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import { Color, MapRadius } from '@constants/common';
 import { useTranslation } from 'react-i18next';
-import { getGeocodeFromLatLng } from '@utils/commonUtils';
+import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
+import LocationDeniedView from '@components/LocationDeniedView';
+import DeviceInfo from 'react-native-device-info';
+import { isiOS } from '@constants/platform';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
+import { openSettings } from 'react-native-permissions';
+import { sentryEvents } from '@analytics/sentryEvents';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import useLocationPermission from '@hooks/useLocationPermission';
 
 const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
   const customMapViewRef = useRef(null);
@@ -18,6 +29,8 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
   const [location, setLocation] = useState();
   const { t } = useTranslation();
   const [markerPosition, setMarkerPosition] = useState(null);
+
+  const hasPermission = useLocationPermission();
 
   useFetchLocation({ setLocation });
 
@@ -66,6 +79,40 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
       };
     }
     return null;
+  };
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
+
+  const handleGoToSetting = async () => {
+    try {
+      const enabled = await DeviceInfo.isLocationEnabled();
+      if (isiOS) {
+        if (enabled) {
+          Linking.openURL(OPEN_APP_SETTINGS);
+        } else {
+          Linking.openURL(OPEN_LOCATION_SETTINGS);
+        }
+      } else {
+        if (enabled) {
+          openSettings();
+        } else {
+          Linking.openSettings().catch(() => {});
+        }
+      }
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    }
   };
 
   return (
@@ -123,7 +170,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
       </View>
 
       <View style={styles.mapContainer}>
-        {location && (
+        {location ? (
           <CustomMap
             ref={customMapViewRef}
             radius={MapRadius}
@@ -131,6 +178,11 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
             marker={getEffectiveMarkerPosition()}
             showBottomSheet={true}
             handleLongPress={handleLongPress}
+          />
+        ) : (
+          <LocationDeniedView
+            handleGoToSetting={handleGoToSetting}
+            buttonLabel={'Labels.onboarding.Enable_Location_Button'}
           />
         )}
       </View>
