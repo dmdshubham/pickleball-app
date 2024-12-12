@@ -11,9 +11,7 @@ import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import Button from '@components/Button';
 import { isAndroid, isiOS } from '@constants/platform';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
 import EmailLinkFooter from '@screens/ResetPasswordEmailLink/EmailLinkFooter';
-import { useSignupEmailNavigation } from '@redux/hooks/useSignupEmailNavigation';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
 
 interface SignupSuccessProps {
