@@ -49,9 +49,9 @@ const NewsList = ({ newsData }) => {
   }, [zonesData]);
 
   const getMultipleAds = () => {
-    // zonesData.forEach(zone => {
-    //   getAd(zone.id);
-    // });
+    zonesData.forEach(zone => {
+      getAd(zone.id);
+    });
   };
 
   const openNewsDetails = item => {
