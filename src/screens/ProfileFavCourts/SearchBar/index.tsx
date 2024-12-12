@@ -8,6 +8,7 @@ interface SearchBarProps {
   handleSearch: (text: string) => void;
   placeHolder: string;
   autoFocus?: boolean;
+  isNumberAccept?: boolean;
 }
 
 const SearchBar = ({
@@ -15,6 +16,7 @@ const SearchBar = ({
   handleSearch,
   placeHolder,
   autoFocus = false,
+  isNumberAccept,
 }: SearchBarProps) => {
   const searchInputRef = useRef(null);
   const [searchVal, setSearchVal] = useState(searchText);
@@ -32,7 +34,11 @@ const SearchBar = ({
 
   const onChangeText = (text: string) => {
     const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
-    setSearchVal(q);
+    if (isNumberAccept) {
+      setSearchVal(text);
+    } else {
+      setSearchVal(q);
+    }
     handleSearch(q);
   };
 

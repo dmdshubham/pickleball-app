@@ -1,11 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import {
-  TouchableOpacity,
-  View,
-  SafeAreaView,
-  FlatList,
-  ScrollView,
-} from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { TouchableOpacity, View, SafeAreaView, FlatList } from 'react-native';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
@@ -14,7 +8,7 @@ import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import SuggestedCard from '../components/SuggestedCard';
 import ContactListItem from '../components/ContactListItem';
 import { otherContacts } from '../../../data/DummyDataList';
-import { navigate, popToTop } from '@utils/navUtils';
+import { navigate, popToTop, push } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import { USER_PROFILE } from '@constants/screens';
 import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
@@ -22,14 +16,34 @@ import { SuggestedContact } from '../components/types';
 import { UserFollowersEnum } from '@enums/ENUM';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useFollowUser from '@redux/hooks/useFollowUser';
+import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
+import FollowingListItem from '@screens/UserProfile/component/FollowingListItem';
+import PaginationFooter from '@components/PaginationFooter';
 
 const SearchFollowers = ({}) => {
   const { t } = useTranslation();
   const [searchText, setSearchText] = useState('');
-  const [others, setOthers] = useState(otherContacts);
+  const [others, setOthers] = useState([]);
   const [suggested, setSuggested] = useState<SuggestedContact[]>([]);
-  const { data, loading, error, getSuggestedFollowList } = useSuggestedFollow();
+  const { data, error, getSuggestedFollowList } = useSuggestedFollow();
   const { followUser, unFollowUser } = useFollowUser();
+  const {
+    searchData,
+    loading,
+    loadMoreUser,
+    loadingMore,
+    hasMoreData,
+    setCurrentSearchText,
+  } = useGlobalSearchUser();
+  const onEndReachedCalledDuringMomentum = useRef(false);
+
+  useEffect(() => {
+    if (searchData?.data) {
+      setOthers(searchData?.data);
+    } else {
+      setOthers([]);
+    }
+  }, [searchData]);
 
   useEffect(() => {
     setSuggested(data);
@@ -60,6 +74,9 @@ const SearchFollowers = ({}) => {
       case UserFollowersEnum.SUGGESTED:
         setSuggested(updateList(suggested));
         break;
+      case UserFollowersEnum.OTHERS:
+        setOthers(updateList(others));
+        break;
     }
   };
 
@@ -72,30 +89,47 @@ const SearchFollowers = ({}) => {
     />
   );
 
-  // const renderContactItem = ({ item }: any) => (
-  //   <ContactListItem
-  //     contact={item}
-  //     onFollow={() => {}}
-  //     onPressUser={() => {}}
-  //   />
-  // );
+  const renderContactItem = ({ item }: any) => (
+    <FollowingListItem
+      contact={item}
+      onFollow={() => handleFollow(item.uuid, UserFollowersEnum.OTHERS)}
+      onPressUser={() =>
+        push(USER_PROFILE, {
+          userId: item?.uuid,
+        })
+      }
+    />
+  );
 
-  const handleSearch = () => {};
+  const handleLoadMore = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedCalledDuringMomentum.current = true;
+      loadMoreUser();
+    }
+  };
+
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
+
   return (
     <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+      <ActivityIndicatorComponent visible={loading} />
       <TouchableOpacity onPress={() => popToTop()} style={styles.skipButton}>
         <CloseGray />
       </TouchableOpacity>
       <View style={styles.searchContainer}>
         <SearchBar
           searchText={searchText}
-          handleSearch={handleSearch}
+          handleSearch={val => setCurrentSearchText(val)}
           placeHolder={`${t('Labels.contacts.searchPlayers')}`}
           autoFocus={false}
+          isNumberAccept={true}
         />
       </View>
-      <ScrollView>
-        {suggested?.length > 0 ? (
+
+      <View>
+        {suggested?.length > 0 && others.length == 0 ? (
           <>
             <Text
               content={t('Labels.contacts.suggested')}
@@ -112,23 +146,19 @@ const SearchFollowers = ({}) => {
             />
           </>
         ) : null}
+      </View>
 
-        {/* <FlatList
-          data={others}
-          extraData={others}
-          renderItem={renderContactItem}
-          keyExtractor={item => item.id}
-          ItemSeparatorComponent={() => (
-            <View style={styles.sepreterView}></View>
-          )}
-          ListHeaderComponent={() => (
-            <Text
-              content={t('Labels.contacts.othersToFollow')}
-              style={styles.sectionTitle}
-            />
-          )}
-        /> */}
-      </ScrollView>
+      <FlatList
+        data={others}
+        extraData={others}
+        renderItem={renderContactItem}
+        keyExtractor={item => item.uuid}
+        ItemSeparatorComponent={() => <View style={styles.sepreterView}></View>}
+        onEndReachedThreshold={0.5}
+        onEndReached={handleLoadMore}
+        onMomentumScrollBegin={resetMomentumFlag}
+        ListFooterComponent={() => (loadingMore ? <PaginationFooter /> : null)}
+      />
     </SafeAreaView>
   );
 };
