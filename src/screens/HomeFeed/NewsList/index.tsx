@@ -43,15 +43,15 @@ const NewsList = ({ newsData }) => {
 
   useEffect(() => {
     if (zonesData?.length > 0) {
-      dispatch(removeadvertiseData())
+      dispatch(removeadvertiseData());
       getMultipleAds();
     }
   }, [zonesData]);
 
   const getMultipleAds = () => {
-    zonesData.forEach(zone => {
-      getAd(zone.id);
-    });
+    // zonesData.forEach(zone => {
+    //   getAd(zone.id);
+    // });
   };
 
   const openNewsDetails = item => {
@@ -75,14 +75,14 @@ const NewsList = ({ newsData }) => {
 
   // Repeat ad in list
   const lesserAdCheck = (index: number) => {
-    if(listData.length > advertiseData.length){
-      return (listData.length % advertiseData.length) - 1
+    if (listData.length > advertiseData.length) {
+      return (listData.length % advertiseData.length) - 1;
     }
     return index;
-  }
+  };
 
   const renderAdView = (index: number) => {
-    const lessAdIndex =  lesserAdCheck(index)
+    const lessAdIndex = lesserAdCheck(index);
     return (
       <AdView
         url={advertiseData[lessAdIndex]?.redirect_url}
@@ -93,7 +93,7 @@ const NewsList = ({ newsData }) => {
   };
 
   const renderNewsCardUi = item => {
-    if (item.contentType.includes(HOMEFEED_NEWS.PHOTO))
+    if (item.contentType.includes(HOMEFEED_NEWS.PHOTO)) {
       return (
         <ListItem
           item={{
@@ -105,7 +105,7 @@ const NewsList = ({ newsData }) => {
           onNewsPress={() => openNewsDetails(item)}
         />
       );
-    else if (item.contentType.includes(HOMEFEED_NEWS.VIDEO))
+    } else if (item.contentType.includes(HOMEFEED_NEWS.VIDEO)) {
       return (
         <NewsVideoView
           item={{
@@ -114,14 +114,17 @@ const NewsList = ({ newsData }) => {
           }}
         />
       );
+    }
     // HOMEFEED_NEWS.TEXT
-    else return <NewsTextView item={item} />;
+    else {
+      return <NewsTextView item={item} />;
+    }
   };
 
   const showPaddleCard = (index: number) => {
-    const isPaddleAvailable = newsPaddle && newsPaddle.name !== ''
-    return !isGuestLogin && index === 0 && isPaddleAvailable
-  }
+    const isPaddleAvailable = newsPaddle && newsPaddle.name !== '';
+    return !isGuestLogin && index === 0 && isPaddleAvailable;
+  };
 
   const renderNewsContent = ({ item, index }: { item: any; index: number }) => {
     return (

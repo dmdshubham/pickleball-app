@@ -5,7 +5,7 @@ import TextWrapper from '@components/TextWrapper';
 import globalStyles from '@styles/globalStyles';
 import { useTranslation } from 'react-i18next';
 
-const EmailLinkFooter = () => {
+const EmailLinkFooter = ({ handleOnPress }: { handleOnPress?: () => void }) => {
   const { t } = useTranslation();
   return (
     <TextWrapper style={styles.footer}>
@@ -15,7 +15,9 @@ const EmailLinkFooter = () => {
         links={[
           {
             text: t('Labels.resetPassword.Click_To_Resend'),
-            onPress: () => {},
+            onPress: () => {
+              handleOnPress ? handleOnPress() : null;
+            },
             style: styles.doThisLater,
           },
         ]}
