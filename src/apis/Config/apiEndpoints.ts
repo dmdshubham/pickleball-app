@@ -67,6 +67,7 @@ const API_ENDPOINTS = {
   GET_BLOCK_LIST: 'v1/users/block',
   GET_FOLLOWING_LIST: 'v1/users/following/',
   GET_FOLLOWER_LIST: 'v1/users/followers/',
+  GET_SEARCH_LIST: 'v1/users/search',
 };
 
 export default API_ENDPOINTS;

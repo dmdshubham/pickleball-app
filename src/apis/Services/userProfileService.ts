@@ -25,3 +25,14 @@ export const getFollowersList = async (id: string) => {
   const response = await getData(API_ENDPOINTS.GET_FOLLOWER_LIST + id);
   return response;
 };
+
+export const getSearchUserList = async (
+  search: string,
+  page = 1,
+  limit = 15,
+) => {
+  const response = await getData(
+    `${API_ENDPOINTS.GET_SEARCH_LIST}?query=${search}&page=${page}&limit=${limit}`,
+  );
+  return response;
+};
