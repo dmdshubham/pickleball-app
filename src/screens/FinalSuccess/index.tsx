@@ -19,7 +19,12 @@ import {
   PlusWhite,
 } from '../../assets/images';
 import { styles } from './styles';
-import { BOTTOM_TAB, CREATE_GROUP, CREATE_NEW_GAME, FINAL_SUCCESS } from '@constants/screens';
+import {
+  BOTTOM_TAB,
+  CREATE_GROUP,
+  CREATE_NEW_GAME,
+  FINAL_SUCCESS,
+} from '@constants/screens';
 import { navigate, reset } from '@utils/navUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -29,7 +34,7 @@ const FinalSuccess = () => {
   const userProps = useUserTrackingProps();
 
   const handleNewGroup = () => {
-    navigate(CREATE_GROUP)
+    navigate(CREATE_GROUP);
   };
 
   const handleNewGame = () => {
@@ -53,10 +58,7 @@ const FinalSuccess = () => {
           content={'Labels.onboarding.You_All_Set'}
           style={globalStyles.primaryText}
         />
-        <Text
-          content={'Labels.onboarding.Now_You_Can'}
-          style={globalStyles.subHeading}
-        />
+
         {/* TIME BEING DISABLING THIS UI BUTTONS */}
         {/* <View style={styles.btnLogin}>
           <Button
