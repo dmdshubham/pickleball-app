@@ -206,14 +206,7 @@ const Courts = ({
                     links={[
                       {
                         text: t('Labels.exploreScreen.AddCourt'),
-                        onPress: () => {
-                          navigate(APP, {
-                            screen: ADD_COURT_NAVIGATOR,
-                            params: {
-                              screen: ADD_NEW_COURT,
-                            },
-                          });
-                        },
+                        onPress: addCourtPress,
                         style: { color: Color.arcticLime },
                       },
                     ]}

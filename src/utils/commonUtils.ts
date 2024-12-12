@@ -490,8 +490,8 @@ export function getConvertedKmToMiles(km: number): string {
     const countryCode = Localize.getCountry(); 
     return convertKM(km, countryCode);
   } catch (error) {
-    // Default to kilometers
-    return `${(km).toFixed(2)} km`;
+      // Default to kilometers
+      return `${(km)} km`;
   }
 }
 
