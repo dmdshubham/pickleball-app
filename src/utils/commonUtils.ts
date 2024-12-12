@@ -459,6 +459,22 @@ function convertMeters(valueInMeters: number, countryCode: string): string {
   }
 }
 
+function convertKM(valueInKM: number, countryCode: string): string {
+  const KM_TO_MILES = 0.621371;
+
+  const countriesUsingMiles = ['US', 'GB', 'LR', 'MM'];
+  const usesMiles = countriesUsingMiles.includes(countryCode);
+
+  if (usesMiles) {
+    const valueInMiles = valueInKM * KM_TO_MILES;
+    return `${valueInMiles.toFixed(2)} miles`;
+  } else {
+    return `${valueInKM.toFixed(2)} km`;
+  }
+}
+
+
+
 export function getConvertedDistance(meters: number): string {
   try {
     // Get the user's country code synchronously
@@ -469,6 +485,18 @@ export function getConvertedDistance(meters: number): string {
     return `${(meters * 0.001).toFixed(2)} km`;
   }
 }
+
+export function getConvertedKmToMiles(km: number): string {
+  try {
+    // Get the user's country code synchronously
+    const countryCode = Localize.getCountry(); 
+    return convertKM(km, countryCode);
+  } catch (error) {
+    // Default to kilometers
+    return `${(km).toFixed(2)} km`;
+  }
+}
+
 export const getChannelName = (
   channel: GroupChannel | undefined,
   currentUserId?: string,
