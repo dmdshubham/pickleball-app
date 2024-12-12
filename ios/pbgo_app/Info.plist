@@ -97,6 +97,8 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>mailto</string>
+				<string>ms-outlook</string>
+
 	</array>
 	<key>branch_key</key>
 	<dict>

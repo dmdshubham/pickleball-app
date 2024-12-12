@@ -14,7 +14,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium3,
     backgroundColor: Color.greyDark,
     flexDirection: FlexDirection.row,
-    marginTop: Spacing.large2,
   },
   purchaseCardImgView: {
     backgroundColor: Color.white,

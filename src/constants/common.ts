@@ -102,7 +102,7 @@ export enum BorderWidth {
   small3 = 6,
   small4 = 8,
   medium1 = 10,
-  borderWidth2 = 2
+  borderWidth2 = 2,
 }
 
 // Border Width, Thickness
@@ -450,8 +450,8 @@ export enum RatingRange {
   pro = '5.5+',
 }
 
-export const ProMinLevel = '5.5'
-export const ProMaxLevel = '8.0'
+export const ProMinLevel = '5.5';
+export const ProMaxLevel = '8.0';
 
 export enum StepsUI {
   personalInfo = 'personalInfo',
@@ -689,6 +689,15 @@ export const CountString = {
   count3: '3',
   count4: '4',
 };
+
+export const OpenEmailLink = {
+  gmailApp: 'mailto:',
+  gmailUrl: 'https://mail.google.com/',
+  outlookApp: 'ms-outlook:',
+  outlookUrl: 'https://outlook.live.com/',
+};
 export const Timeout = {
+  timeoutHalfSec: 500,
+  timeout1Sec: 1000,
   timeout2Sec: 2000,
 };

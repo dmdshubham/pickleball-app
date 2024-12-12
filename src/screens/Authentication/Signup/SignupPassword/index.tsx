@@ -49,7 +49,7 @@ const dispatch = useDispatch()
     handleSetConfirmPassword,
   } = useHandleSignup({ email, firstName, surName, changePassword });
 
-  useSignupNavigation(data);
+  useSignupNavigation({data, email, firstName, surName, password} );
 
   const openSignUpScreen = () => {
     navigate(LOGIN_IN);
