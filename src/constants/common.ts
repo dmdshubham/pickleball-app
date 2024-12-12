@@ -555,6 +555,7 @@ export const ZoneLimit = 10; // Zone limit, zones we need to fetch from getZone 
 export const MapRadius = 20;
 export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
+export const KM_TO_MILES = 0.621371;
 
 export const GenderList = ['Male', 'Female', 'Other'];
 export const distanse = [

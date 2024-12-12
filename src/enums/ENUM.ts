@@ -157,6 +157,7 @@ export enum KeyboardType {
   PHONE_PAD = 'phone-pad',
   NUMBER_PAD = 'number-pad',
   DECIMAL_PAD = 'decimal-pad',
+  EMAIL_ADDRESS ='email-address'
 }
 export enum NativeEventKeyType {
   BACKSPACE = 'Backspace',

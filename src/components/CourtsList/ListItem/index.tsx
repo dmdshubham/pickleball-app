@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import {
   FavouriteUnselected,
   FavouriteSelected,
@@ -10,10 +10,8 @@ import { Color, Dimension, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from '../../../screens/ProfileFavCourts/styles';
 import {
-  convertMeterToKM,
   getConvertedDistance,
   getCourtAvailabilityMessage,
-  isWithinOpenHours,
 } from '@utils/commonUtils';
 import { Court } from '../../../types/common';
 import { useTranslation } from 'react-i18next';
@@ -22,6 +20,7 @@ import { navigate } from '@utils/navUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { isGuestUser } from '@utils/authRoles';
 
 interface ListItemProps {
   item: Court;
@@ -42,6 +41,7 @@ const ListItem = ({
 }: ListItemProps) => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
+  const isGuestLogin = isGuestUser();
 
   const checkIfFav = (court: Court) => {
     return favCourtIds?.locations
@@ -53,7 +53,9 @@ const ListItem = ({
   };
 
   const handlePress = () => {
-    handleToggleFavourite(item?.location_id);
+    if (!isGuestLogin) {
+      handleToggleFavourite(item?.location_id);
+    }
     amplitudeTrackEvent(amplitudeEvents.FAV_CLICKED, userProps);
   };
 
@@ -65,10 +67,12 @@ const ListItem = ({
           )
         : handleToggleFavourite(item?.location_id);
     } else {
-      navigate(COURT_INFO, {
-        courtId: item.location_id,
-        isFavoriteCourt: checkIfFav(item),
-      });
+      if (!isGuestLogin) {
+        navigate(COURT_INFO, {
+          courtId: item.location_id,
+          isFavoriteCourt: checkIfFav(item),
+        });
+      }
       amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }
   };
@@ -137,7 +141,7 @@ const ListItem = ({
                 fontFamily={Fonts.workSansMedium}
                 style={styles.opensText}
               />
-            ):null}
+            ) : null}
 
             {item?.badges ? (
               <View style={styles.badgeContainer}>

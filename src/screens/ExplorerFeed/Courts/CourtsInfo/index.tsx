@@ -11,6 +11,7 @@ import {
   ArrowUp,
   FavouriteSelected,
   FavouriteUnselected,
+  Location_marker,
 } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
@@ -24,10 +25,17 @@ import {
 } from '@react-navigation/native';
 import {
   calculateDistance,
+  getConvertedKmToMiles,
   getCourtAvailabilityMessage,
   openMap,
 } from '@utils/commonUtils';
-import { Color, Fonts, FontSizes, MapRadius } from '@constants/common';
+import {
+  Color,
+  Dimension,
+  Fonts,
+  FontSizes,
+  MapRadius,
+} from '@constants/common';
 import CustomMap from '@components/CustomMap';
 import { LocationDeltas } from '@enums/ENUM';
 import CourtAvailabilities from './CourtAvailibilities';
@@ -243,28 +251,43 @@ const CourtsInfo = () => {
         )}
 
         <View style={styles.courtContainer}>
-          {courtDetails?.courts_availabilities?.length > 0 && (
-            <Text
-              content={`${courtAvailabilityMessage} • ${distance} ${t(
-                'Labels.gameScreen.kiloMeter',
-              )}`}
-              links={[
-                {
-                  text: t('Labels.common.Open'),
-                  onPress: () => {},
-                  style: {
-                    color: courtAvailabilityMessage
-                      ? Color.arcticLime
-                      : Color.white,
+          <View style={{ flexDirection: 'row' }}>
+            {courtDetails?.courts_availabilities?.length > 0 && (
+              <Text
+                content={`${courtAvailabilityMessage}`}
+                links={[
+                  {
+                    text: t('Labels.common.Open'),
+                    onPress: () => {},
+                    style: {
+                      color: courtAvailabilityMessage
+                        ? Color.arcticLime
+                        : Color.white,
+                    },
                   },
-                },
-              ]}
-              color={Color.white}
-              fontSize={FontSizes.fontMedium3}
-              fontFamily={Fonts.workSansMedium}
-              style={styles.openTimeContainer}
-            />
-          )}
+                ]}
+                color={Color.white}
+                fontSize={FontSizes.fontMedium3}
+                fontFamily={Fonts.workSansMedium}
+                style={styles.openTimeContainer}
+              />
+            )}
+            {distance ? (
+              <View style={styles.distanceContainer}>
+                <Location_marker
+                  color={Color.aquaMarine1}
+                  width={Dimension.xxSmall3}
+                  height={Dimension.xxSmall3}
+                />
+                <Text
+                  content={`${getConvertedKmToMiles(distance)}`}
+                  color={Color.white}
+                  fontSize={FontSizes.fontMedium3}
+                  fontFamily={Fonts.workSansMedium}
+                />
+              </View>
+            ) : null}
+          </View>
           <View style={styles.titleContainer}>
             <Text style={styles.title} content={courtDetails?.court_name} />
           </View>

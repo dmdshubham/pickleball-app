@@ -22,6 +22,9 @@ import {
   windowHeight,
   windowWidth,
   DateFormat,
+  METERS_TO_MILES,
+  KM_TO_MILES,
+  METERS_TO_KILOMETERS,
 } from '@constants/common';
 import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
@@ -444,9 +447,6 @@ export function normalizeSize(size: number) {
 }
 
 function convertMeters(valueInMeters: number, countryCode: string): string {
-  const METERS_TO_KILOMETERS = 0.001;
-  const METERS_TO_MILES = 0.000621371;
-
   const countriesUsingMiles = ['US', 'GB', 'LR', 'MM'];
   const usesMiles = countriesUsingMiles.includes(countryCode);
 
@@ -459,6 +459,20 @@ function convertMeters(valueInMeters: number, countryCode: string): string {
   }
 }
 
+function convertKM(valueInKM: number, countryCode: string): string {
+  const countriesUsingMiles = ['US', 'GB', 'LR', 'MM'];
+  const usesMiles = countriesUsingMiles.includes(countryCode);
+
+  if (usesMiles) {
+    const valueInMiles = valueInKM * KM_TO_MILES;
+    return `${valueInMiles.toFixed(2)} miles`;
+  } else {
+    return `${valueInKM.toFixed(2)} km`;
+  }
+}
+
+
+
 export function getConvertedDistance(meters: number): string {
   try {
     // Get the user's country code synchronously
@@ -469,6 +483,18 @@ export function getConvertedDistance(meters: number): string {
     return `${(meters * 0.001).toFixed(2)} km`;
   }
 }
+
+export function getConvertedKmToMiles(km: number): string {
+  try {
+    // Get the user's country code synchronously
+    const countryCode = Localize.getCountry(); 
+    return convertKM(km, countryCode);
+  } catch (error) {
+      // Default to kilometers
+      return `${(km)} km`;
+  }
+}
+
 export const getChannelName = (
   channel: GroupChannel | undefined,
   currentUserId?: string,

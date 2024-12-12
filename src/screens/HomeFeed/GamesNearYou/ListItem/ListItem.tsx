@@ -13,6 +13,7 @@ import { LocationListItemProps } from '../Types/types';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { isGuestUser } from '@utils/authRoles';
+import { getConvertedKmToMiles } from '@utils/commonUtils';
 
 const ListItem = ({
   item,
@@ -69,7 +70,7 @@ const ListItem = ({
           <View style={styles.flexDirRow}>
             <View style={globalStyles.dotSeperator} />
             <Text
-              content={`${item.distance} ${Labels.gameScreen.kiloMeter}`}
+              content={` ${getConvertedKmToMiles(item?.distance)}`}
               fontFamily={Fonts.sfProSemibold}
               fontSize={FontSizes.fontSmall2}
             />

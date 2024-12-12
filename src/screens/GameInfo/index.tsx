@@ -77,7 +77,7 @@ const GameInfo = ({ route }) => {
     profile_picture: userData?.profile_image,
   };
   useEffect(() => {
-    if (gameId || gameDetails.id) {
+    if ((gameId || gameDetails.id) && !isGuestLogin) {
       getGameDetail(gameId ?? gameDetails.id);
     }
   }, []);
@@ -193,7 +193,7 @@ const GameInfo = ({ route }) => {
   };
 
   const onEditGame = () => {
-    push(screens.CREATE_NEW_GAME, { isEdit: true });
+    // push(screens.CREATE_NEW_GAME, { isEdit: true });
   };
 
   const organiserSettingsView = () => (
