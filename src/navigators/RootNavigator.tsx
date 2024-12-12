@@ -17,6 +17,7 @@ import { useInviteGameLink } from '@redux/hooks/useInviteGameLInk';
 import { useInviteGroupLink } from '@redux/hooks/useInviteGroupLInk';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps  from '@hooks/useUserTrackingProps';
+import NoInternet from '@screens/NoInternet';
 
 const RootStack = createStackNavigator();
 
@@ -76,6 +77,7 @@ const RootNavigator = () => {
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
         {renderScreensBasedOnRole(role)}
       </RootStack.Navigator>
+      <NoInternet/>
     </NavigationContainer>
   );
 };
