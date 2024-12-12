@@ -698,7 +698,7 @@
     "groupJoinError": "Join Group Error",
     "groupJoined": "Group Joined",
     "groupJoinedMessage": "You have successfully joined the group.",
-    "noInternet": "Internet not connected",
-    "pleaseCheckInternet": "Please check your internet connect."
+    "yourAreOffline": "You're offline.",
+    "requiredInternet": "Like Pickleball requires a paddle, PickleballGo requires the Internet. Please restore your connection and try again."
   }
 }

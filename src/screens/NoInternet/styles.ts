@@ -13,7 +13,7 @@ import { StyleSheet } from 'react-native';
 export const noInternetStyles = StyleSheet.create({
   container: { flex: Spacing.xSmall1, position: Position.absolute },
   modalContainer: {
-    backgroundColor: Color.white,
+    backgroundColor: Color.chineseBlack,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.medium3,

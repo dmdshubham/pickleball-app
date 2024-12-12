@@ -29,18 +29,18 @@ const NoInternet = () => {
         <View style={noInternetStyles.modalWrapper}>
           <View style={noInternetStyles.modalContainer}>
             <Text
-              color={Color.black}
+              color={Color.white}
               fontFamily={Fonts.workSansBold}
               fontSize={rf(FontSizes.fontMedium5)}
-              content="Alert.noInternet"
+              content="Alert.yourAreOffline"
               style={noInternetStyles.titleText}
             />
             <Text
-              color={Color.dimGray}
+              color={Color.lightSilver}
               style={noInternetStyles.detailText}
               fontFamily={Fonts.workSansRegular}
               fontSize={rf(FontSizes.fontMedium1)}
-              content="Alert.pleaseCheckInternet"
+              content="Alert.requiredInternet"
             />
             <Button
               onPress={_handleRetry}
