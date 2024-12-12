@@ -13,6 +13,8 @@ export const useHandleSignup = ({
   email,
   firstName,
   surName,
+  isResend = false,
+  resendPassword,
   changePassword,
 }: UseHandleSignupProps) => {
   const { signup, data, loading, error } = useSignup();
@@ -24,6 +26,26 @@ export const useHandleSignup = ({
   const userProps = useUserTrackingProps();
 
   const handleContinue = () => {
+    if (isResend) {
+      const params = {
+        first_name: firstName,
+        last_name: surName,
+        phone: '1961961961',
+        email,
+        password: resendPassword,
+        date_created: '2024-07-19T09:56:25.083Z',
+        phone_country_id: 0,
+        country_id: 231,
+        state_id: 3956,
+        zip: '00000',
+        gender: 'Z',
+        dob: '1982-07-19T09:56:25.083Z',
+        created_from_platform_id: 0,
+        custom_url: '',
+        force_recreation: true,
+      };
+      signup(params);
+    }
     if (changePassword) {
       const params = {
         email: email,
@@ -62,7 +84,7 @@ export const useHandleSignup = ({
       };
       signup(params);
       amplitudeTrackEvent(amplitudeEvents.CONTINUE, userProps, {
-        screenName: SIGNUP_PASSWORD
+        screenName: SIGNUP_PASSWORD,
       });
     }
   };

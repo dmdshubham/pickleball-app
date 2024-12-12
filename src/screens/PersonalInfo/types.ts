@@ -43,11 +43,11 @@ export interface UpdateDetailProps {
   setDate: (date: string | number) => void;
   setMonth: (date: string | number) => void;
   setYear: (date: string | number) => void;
-  userData: UserDataProps
+  userData: UserDataProps;
   setIsChecked: (val: boolean) => void;
   setGender?: (val: string) => void;
   setAboutYourSelf?: (val: string) => void;
-  setProfilePic?:(val: string) => void
+  setProfilePic?: (val: string) => void;
 }
 
 export interface UserDataProps {
@@ -57,8 +57,8 @@ export interface UserDataProps {
   handle: string;
   gender: string;
   bio: string;
-  profile_image:string
-  display_age_consent: boolean
+  profile_image: string;
+  display_age_consent: boolean;
 }
 
 export interface UseHandleSignupProps {
@@ -66,6 +66,8 @@ export interface UseHandleSignupProps {
   firstName: string;
   surName: string;
   changePassword?: boolean;
+  isResend?: boolean;
+  resendPassword?: string;
 }
 
 export interface EnterCodeProps {
@@ -96,5 +98,5 @@ export interface UpdateUserDetailsApiPropType {
   profile_step?: number;
   display_age_consent?: boolean;
   gender?: string;
-  bio?:string
+  bio?: string;
 }
