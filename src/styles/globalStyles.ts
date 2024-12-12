@@ -209,6 +209,9 @@ const globalStyles = StyleSheet.create({
   listBottomView: {
     height: Dimension.xLarge2,
   },
+  flexGrow:{
+    flexGrow:Spacing.xSmall1
+  }
 });
 
 export default globalStyles;

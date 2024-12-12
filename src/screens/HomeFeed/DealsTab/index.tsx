@@ -20,7 +20,8 @@ const DealsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
   }, [isRefreshing])
   return (
     <ScrollView
-      style={styles.container}
+      nestedScrollEnabled
+      style={globalStyles.flexGrow}
      >
       {loading && !isRefreshing ? (
         <ActivityIndicatorComponent visible={true} style={globalStyles.indicatorOverlay} />

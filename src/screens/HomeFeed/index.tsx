@@ -43,6 +43,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
+import globalStyles from '@styles/globalStyles';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.News');
@@ -259,6 +260,8 @@ const HomeFeed = () => {
               imageUrl={userData?.profile_image}
             />
             <ScrollView
+              style={globalStyles.flexGrow}
+              nestedScrollEnabled
               stickyHeaderIndices={getStickyIndex()}
               refreshControl={
                 shouldContentScroll() ? (
