@@ -13,6 +13,8 @@ import Button from '@components/Button';
 import { isAndroid, isiOS } from '@constants/platform';
 import EmailLinkFooter from '@screens/ResetPasswordEmailLink/EmailLinkFooter';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
+import { openInbox } from "react-native-email-link";
+import { RootState } from '@redux/store';
 
 interface SignupSuccessProps {
   route: {
@@ -27,35 +29,36 @@ interface SignupSuccessProps {
 const SignupSuccess = ({ route }: SignupSuccessProps) => {
   const { email, firstName, surName, resendPassword } = route?.params;
 
-  const { loading } = useSelector(state => state.reducer.emailVerification);
+  const { loading } = useSelector((state:RootState) => state.reducer.emailVerification);
   const { t } = useTranslation();
 
   const openSpecificEmailApp = async () => {
-    if (isiOS) {
-      const fallbackURL = OpenEmailLink.outlookUrl;
-      const supported = await Linking.openURL(OpenEmailLink.outlookApp);
-      if (supported) {
-        Linking.openURL(OpenEmailLink.outlookApp).catch(err =>
-          console.error('Failed to open Gmail', err),
-        );
-      } else {
-        Linking.openURL(fallbackURL).catch(err =>
-          console.error('Failed to open outlook', err),
-        );
-      }
-    } else if (isAndroid) {
-      const fallbackURL = OpenEmailLink.gmailUrl;
-      const supported = await Linking.openURL(OpenEmailLink.gmailApp);
-      if (supported) {
-        Linking.openURL(OpenEmailLink.gmailApp).catch(err =>
-          console.error('Failed to open Gmail', err),
-        );
-      } else {
-        Linking.openURL(fallbackURL).catch(err =>
-          console.error('Failed to open outlook', err),
-        );
-      }
-    }
+    openInbox();
+    // if (isiOS) {
+    //   const fallbackURL = OpenEmailLink.outlookUrl;
+    //   const supported = await Linking.openURL(OpenEmailLink.outlookApp);
+    //   if (supported) {
+    //     Linking.openURL(OpenEmailLink.outlookApp).catch(err =>
+    //       console.error('Failed to open Gmail', err),
+    //     );
+    //   } else {
+    //     Linking.openURL(fallbackURL).catch(err =>
+    //       console.error('Failed to open outlook', err),
+    //     );
+    //   }
+    // } else if (isAndroid) {
+    //   const fallbackURL = OpenEmailLink.gmailUrl;
+    //   const supported = await Linking.openURL(OpenEmailLink.gmailApp);
+    //   if (supported) {
+    //     Linking.openURL(OpenEmailLink.gmailApp).catch(err =>
+    //       console.error('Failed to open Gmail', err),
+    //     );
+    //   } else {
+    //     Linking.openURL(fallbackURL).catch(err =>
+    //       console.error('Failed to open outlook', err),
+    //     );
+    //   }
+    // }
   };
   const { handleContinue, loading: resendLoading } = useHandleSignup({
     email,
