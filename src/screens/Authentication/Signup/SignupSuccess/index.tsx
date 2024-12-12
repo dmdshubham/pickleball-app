@@ -57,7 +57,7 @@ const SignupSuccess = ({ route }: SignupSuccessProps) => {
       }
     }
   };
-  const { handleContinue } = useHandleSignup({
+  const { handleContinue, loading: resendLoading } = useHandleSignup({
     email,
     firstName,
     surName,
@@ -76,7 +76,7 @@ const SignupSuccess = ({ route }: SignupSuccessProps) => {
           style={globalStyles.primaryText}
           content={'Labels.authentication.Welcome'}
         />
-        <ActivityIndicatorComponent visible={loading} />
+        <ActivityIndicatorComponent visible={loading || resendLoading} />
         <TextWrapper>
           <Text
             content={t('Labels.authentication.Account_Created')}
