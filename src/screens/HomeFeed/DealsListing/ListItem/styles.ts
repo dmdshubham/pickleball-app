@@ -8,11 +8,13 @@ import {
   Alignment,
   Position,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 
 export const styles = StyleSheet.create({
   listMainView: {
     borderRadius: BorderRadius.medium4,
     backgroundColor: Color.greyDark,
+    overflow: Overflow.HIDDEN,
   },
   listImgView: {
     backgroundColor: Color.black,

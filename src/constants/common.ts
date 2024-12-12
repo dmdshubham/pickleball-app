@@ -690,5 +690,7 @@ export const CountString = {
   count4: '4',
 };
 export const Timeout = {
+  timeoutHalfSec: 500,
+  timeout1Sec: 1000,
   timeout2Sec: 2000,
 };
