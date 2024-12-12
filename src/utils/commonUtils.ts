@@ -22,6 +22,9 @@ import {
   windowHeight,
   windowWidth,
   DateFormat,
+  METERS_TO_MILES,
+  KM_TO_MILES,
+  METERS_TO_KILOMETERS,
 } from '@constants/common';
 import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
 import { Days } from '../data/days';
@@ -444,9 +447,6 @@ export function normalizeSize(size: number) {
 }
 
 function convertMeters(valueInMeters: number, countryCode: string): string {
-  const METERS_TO_KILOMETERS = 0.001;
-  const METERS_TO_MILES = 0.000621371;
-
   const countriesUsingMiles = ['US', 'GB', 'LR', 'MM'];
   const usesMiles = countriesUsingMiles.includes(countryCode);
 
@@ -460,8 +460,6 @@ function convertMeters(valueInMeters: number, countryCode: string): string {
 }
 
 function convertKM(valueInKM: number, countryCode: string): string {
-  const KM_TO_MILES = 0.621371;
-
   const countriesUsingMiles = ['US', 'GB', 'LR', 'MM'];
   const usesMiles = countriesUsingMiles.includes(countryCode);
 
