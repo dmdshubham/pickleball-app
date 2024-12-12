@@ -3,7 +3,6 @@ import { Image, View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { FriendListProps } from './types';
-import { DummyUserImage } from '../../data/DummyDataList';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import {
   CHAT_USER_DEFAULT_PIC,
@@ -12,7 +11,6 @@ import {
   RadioUnseleted,
 } from '@assets/images';
 import { Color } from '@constants/common';
-import { Labels } from '@constants/labels';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
 
@@ -42,13 +40,17 @@ const ProfileRatingCard = ({
     }
   };
 
+  const openUserProfile = () => {
+    if(userId){ // Check for dummy data
+      navigate(USER_PROFILE, {
+        userId: userId,
+      })
+    }
+  }
+
   return (
     <TouchableOpacity
-      onPress={() =>
-        navigate(USER_PROFILE, {
-          userId: userId,
-        })
-      }
+      onPress={openUserProfile}
       style={[styles.container, style]}>
       <View style={styles.subContainer}>
         <View style={[styles.circle, profileImageStyle]}>
