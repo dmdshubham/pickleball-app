@@ -61,7 +61,8 @@
     "CLOSE": "Close",
     "WEEK": "Week",
     "MONTH": "Month",
-    "JOIN_GROUP": "Join group"
+    "JOIN_GROUP": "Join group",
+    "TRY_AGAIN" : "Retry"
   },
 
   "Placeholders": {
@@ -696,6 +697,8 @@
     "channelNotExists": "Cannot access the channel or it does not exists",
     "groupJoinError": "Join Group Error",
     "groupJoined": "Group Joined",
-    "groupJoinedMessage": "You have successfully joined the group."
+    "groupJoinedMessage": "You have successfully joined the group.",
+    "noInternet": "Internet not connected",
+    "pleaseCheckInternet": "Please check your internet connect."
   }
 }

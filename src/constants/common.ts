@@ -688,3 +688,6 @@ export const CountString = {
   count3: '3',
   count4: '4',
 };
+export const Timeout = {
+  timeout2Sec: 2000,
+};
