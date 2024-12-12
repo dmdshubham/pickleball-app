@@ -332,7 +332,7 @@ export const GameMemberList = [
 export const InviteFriendsList = [
   {
     userDetails: {
-      userId: 1,
+      userId: null,
       ratings: '2.0',
       profileImage:
         'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
@@ -343,7 +343,7 @@ export const InviteFriendsList = [
   },
   {
     userDetails: {
-      userId: 2,
+      userId: null,
       ratings: '3.0',
       profileImage:
         'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
@@ -354,7 +354,7 @@ export const InviteFriendsList = [
   },
   {
     userDetails: {
-      userId: 3,
+      userId: null,
       ratings: '2.5',
       profileImage:
         'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
@@ -365,7 +365,7 @@ export const InviteFriendsList = [
   },
   {
     userDetails: {
-      userId: 4,
+      userId: null,
       ratings: '5',
       profileImage:
         'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
