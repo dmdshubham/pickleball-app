@@ -8,7 +8,6 @@ import {
 } from '@sendbird/uikit-react-native';
 import { useGroupChannel } from '@sendbird/uikit-chat-hooks';
 import {
-  GROUP_CHANNEL_LIST,
   GROUP_CHANNEL_SETTINGS,
   FILE_VIEWER_SCREEN,
   GROUP_CHANNEL,
@@ -21,6 +20,7 @@ import {
   Color,
   Opacity,
   Percentages,
+  Spacing,
 } from '@constants/common';
 import { chatChannelStyles } from './styles';
 import { CHAT_USER_DEFAULT_PIC, InfoCircleFilled } from '@assets/images';
@@ -28,13 +28,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { getChannelName, getChannelProfileUrl } from '@utils/commonUtils';
+import { getChannelName, getChannelProfileUrl, rh } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
 import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
 import { Status } from '@enums/ENUM';
+import { isiOS } from '@constants/platform';
 
 const GroupChannel = () => {
   const { params } = useRoute<any>();
@@ -74,6 +75,9 @@ const GroupChannel = () => {
             onPressUpdateUserMessage={onPressUpdateUserMessage}
             inputDisabled={inputDisabled}
             shouldRenderInput={shouldRenderInput}
+            keyboardAvoidOffset={
+              isiOS ? rh(Spacing.xxxLarge4) : Spacing.xxSmall
+            }
           />
         ) : (
           <Button
