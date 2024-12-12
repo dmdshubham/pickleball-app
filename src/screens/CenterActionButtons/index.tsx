@@ -20,6 +20,7 @@ import { useTranslation } from 'react-i18next';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { SET_STATUS_NAVIGATOR } from '../../constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { ChatType } from '@enums/ENUM';
 
 const CenterActionButtons = ({
   hideCenterActionButtons,
@@ -41,7 +42,8 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      push(screens.FRIEND_LIST);
+      let channelType = ChatType.GROUP;
+      push(screens.GROUP_CHANNEL_CREATE, { channelType });
     }
     amplitudeTrackEvent(amplitudeEvents.FRIENDS, userProps, {
       screenName: screens.MESSAGE_FEED,

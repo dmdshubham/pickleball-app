@@ -102,7 +102,7 @@ const NewsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
   };
 
   return (
-    <ScrollView>
+    <ScrollView style={globalStyles.flexGrow} nestedScrollEnabled>
       {askLocationPermission && (
         <LocationModal
           handleMayBeLater={handleMayBeLater}
