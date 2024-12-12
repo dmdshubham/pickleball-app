@@ -6,12 +6,12 @@ import Text from '../../../components/Text';
 import {
   FontSizes,
   Fonts,
+  MapRadius,
   SkillLevelRange,
   Spacing,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
-import { ProfileImages } from '../../../data/DummyDataList';
 import { FilterImg } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
@@ -35,7 +35,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { GamesProps } from './types';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 
-const GameFeed = ({ searchedLocation  }: GamesProps) => {
+const GameFeed = ({ searchedLocation  }: GamesProps) => { 
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState();
@@ -43,7 +43,6 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
-  const sliderValue = 200;
   const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
@@ -214,7 +213,7 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
     return (
       <CustomMap
         location={location}
-        radius={sliderValue}
+        radius={MapRadius}
         courts={courtsData ?? []}
         showBottomSheet={true}
         favCourtIds={[]}
