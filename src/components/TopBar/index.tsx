@@ -1,13 +1,11 @@
-import React from 'react';
+import React, { useCallback } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import {
   BellIcon,
-  BatBall,
   CrossBlackBg,
   RightAngleIcon,
   DefaultUserImg,
-  CrossIcon,
   Search,
   CalendarCircleIcon,
   PlayingStatus,
@@ -17,6 +15,8 @@ import { Color, Fonts, FontSizes, ResizeMode } from '@constants/common';
 import { Labels } from '@constants/labels';
 import { isGuestUser } from '@utils/authRoles';
 import UserXIcon from '@assets/images/userX';
+import Superwall from '@superwall/react-native-superwall';
+import { SuperwallTypes } from '@enums/ENUM';
 
 interface props {
   title: string | undefined;
@@ -39,12 +39,16 @@ const TopBar = ({
 }: props) => {
   const isGuestLogin = isGuestUser();
 
+  const _handleSuperwall = useCallback(() => {
+    Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
+  }, []);
+
   return (
     <View>
       <View style={styles.container}>
-        <View style={styles.leftIconImg}>
+        <TouchableOpacity onPress={_handleSuperwall} style={styles.leftIconImg}>
           <UserXIcon/>
-        </View>
+        </TouchableOpacity>
         <View style={styles.centerView}>
           <Text
             fontFamily={Fonts.workSansRegular}

@@ -6,7 +6,6 @@ import Button from '../../../../components/Button';
 import { ButtonRole, Color } from '../../../../constants/common';
 import { LOGIN_IN, SIGNUP_EMAIL } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
-import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import {
   isEmailValid,
   openPickleballWebsite,
@@ -17,13 +16,13 @@ import LoginFooterLink from './FooterLoginLink';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import { useValidEmail } from '@redux/hooks/useValidEmail';
 import { LOGIN_WITH_PASSWORD } from '@constants/screens';
-import { InputFieldError } from '@constants/labels';
 import { navigate, replace } from '@utils/navUtils';
 import { useDispatch } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { KeyboardType } from '@enums/ENUM';
 
 const Login = () => {
   const [emailVal, setEmail] = useState('');
@@ -90,6 +89,7 @@ const Login = () => {
             placeholder={'Placeholders.ENTER_EMAIL'}
             label={'Labels.common.Email'}
             error={error}
+            keyboardType={KeyboardType.EMAIL_ADDRESS}
           />
           <Button
             onPress={handleEmailValidation}

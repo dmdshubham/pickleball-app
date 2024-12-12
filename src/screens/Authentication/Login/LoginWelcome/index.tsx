@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Alert, Image, Linking, Platform, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
@@ -7,25 +7,21 @@ import Text from '../../../../components/Text';
 import {
   ButtonRole,
   Color,
-  FontSizes,
-  Fonts,
   Opacity,
   Percentages,
 } from '../../../../constants/common';
 import {
   LOGIN_IN,
   SIGNUP_EMAIL,
-  BOTTOM_TAB,
   LOGIN_WELCOME,
 } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
-import { Buttons, Labels } from '../../../../constants/labels';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import {
-  BG_LOGIN,
-  PICKLEBALL_GO,
-  PICKLEBALL_ICON,
-  PICKLEBALL_LOGO,
+  LoginButtonIcon,
+  PickleballGo,
+  PickleballIcon,
+  PickleballLogo,
   SPLASH_IMAGE,
 } from '../../../../assets/images';
 import { styles } from './styles';
@@ -106,12 +102,12 @@ const LoginWelcome = () => {
     <ImageBackground image={SPLASH_IMAGE} startShadow={Opacity.opacity5}>
       <View style={styles.container}>
         <ActivityIndicatorComponent visible={loading} />
-        <Image source={PICKLEBALL_LOGO} style={styles.alignSelf} />
+        <PickleballLogo />
         <Text
           style={globalStyles.primaryText}
           content={'Labels.authentication.Welcome_to'}
         />
-        <Image source={PICKLEBALL_GO} style={styles.pickleballGo} />
+        <PickleballGo />
         <TextWrapper>
           <Text
             content={'Labels.authentication.Welcome_Note'}
@@ -120,7 +116,8 @@ const LoginWelcome = () => {
         </TextWrapper>
         <View style={styles.btnLogin}>
           <Button
-            image={PICKLEBALL_ICON}
+            sideImageComponent={<LoginButtonIcon />}
+            titleStyle={styles.LoginButtonIconStyle}
             onPress={login}
             width={Percentages.percent45}
             title={'Buttons.LOGIN'}

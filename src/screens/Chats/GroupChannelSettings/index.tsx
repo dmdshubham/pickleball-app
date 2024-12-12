@@ -260,12 +260,14 @@ const GroupChannelSettings = () => {
         onPressMenuNotification={() => {}}
         onPressMenuSearchInChannel={() => {}}
       />
-      {channel?.myMemberState === String(ChatEnum.joined) &&
+
+      {/* TODO: TANIMA IS WORKING ON THE  GROUP INVITE CODE IN CHAT REPONSE AND GAME INFO RESPONSE ONCE DONE WITH THE CHANGES WILL UN COMMNET THIS */}
+      {/* {channel?.myMemberState === String(ChatEnum.joined) &&
       channel?.customType !== String(ChatEnum.PrivateChat) ? (
         <View style={styles.inviteLinkContainer}>
           <InviteLink link={GroupInviteLink} />
         </View>
-      ) : null}
+      ) : null} */}
       {channel?.myMemberState === String(ChatEnum.joined) ? null : (
         <View style={styles.bottomButton}>
           <Button

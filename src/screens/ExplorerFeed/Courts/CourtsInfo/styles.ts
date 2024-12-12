@@ -103,7 +103,10 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.medium1,
   },
   openTimeContainer:{
-    marginBottom: Spacing.small4
-  }
+    marginBottom: Spacing.small4, marginRight:10
+  },
+  distanceContainer:{
+    flexDirection: FlexDirection.row,
+  },
 
 });
