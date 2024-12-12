@@ -16,7 +16,17 @@ import EmailLinkFooter from '@screens/ResetPasswordEmailLink/EmailLinkFooter';
 import { useSignupEmailNavigation } from '@redux/hooks/useSignupEmailNavigation';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
 
-const SignupSuccess = ({ route }) => {
+interface SignupSuccessProps {
+  route: {
+    params: {
+      email: string;
+      firstName: string;
+      surName: string;
+      resendPassword: string;
+    };
+  };
+}
+const SignupSuccess = ({ route }: SignupSuccessProps) => {
   const { email, firstName, surName, resendPassword } = route?.params;
 
   const { loading } = useSelector(state => state.reducer.emailVerification);
