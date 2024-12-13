@@ -52,7 +52,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter } from '@enums/ENUM';
-import { getGeocodeFromLatLng } from '@utils/commonUtils';
+import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import LocationDeniedView from '@components/LocationDeniedView';
 import NoLocationCourt from '@assets/images/noLocationCourt';
@@ -65,6 +65,7 @@ import {
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import useLocationPermission from '@hooks/useLocationPermission';
 
 const Courts = ({
   searchedLocation,
@@ -90,6 +91,8 @@ const Courts = ({
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+
+  const hasPermission = useLocationPermission();
 
   useEffect(() => {
     locationChange(location);
@@ -195,6 +198,19 @@ const Courts = ({
     await getFavCourt();
     setIsRefreshing(false);
   };
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
 
   const handleGoToSetting = async () => {
     try {
