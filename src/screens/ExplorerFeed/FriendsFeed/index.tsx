@@ -32,12 +32,19 @@ import LocationDeniedView from '@components/LocationDeniedView';
 import { isiOS } from '@constants/platform';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { isGuestUser } from '@utils/authRoles';
-import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { EXPLORE_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
+import NoLocationFriends from '@assets/images/noLocationFriends';
+import DeviceInfo from 'react-native-device-info';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
@@ -97,10 +104,12 @@ const FriendsFeed = () => {
 
   const locationListHeader = () => {
     let profilePics = [];
-    if(friendsLookingToPlayData?.data?.length){
-      profilePics = friendsLookingToPlayData.data.map((friendsData)=> friendsData.friends[0].profile_image )
+    if (friendsLookingToPlayData?.data?.length) {
+      profilePics = friendsLookingToPlayData.data.map(
+        friendsData => friendsData.friends[0].profile_image,
+      );
     }
-    if(!profilePics.length) return null
+    if (!profilePics.length) return null;
     if (!isGuestLogin) {
       return (
         <ProfileCircleHeader
@@ -114,18 +123,19 @@ const FriendsFeed = () => {
     return null;
   };
 
-  const noFriendAdded = () => (
-    <TextButtonRow
-      note={'Labels.exploreScreen.NoFriendsAdded'}
-      buttonName={'Buttons.INVITE_FRIENDS'}
-      onButtonPress={() => {
-        inviteFriend();
-        amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
-          screenName: EXPLORE_FEED,
-        });
-      }}
-    />
-  );
+  const noFriendAdded = () =>
+    location?.latitude ? (
+      <TextButtonRow
+        note={'Labels.exploreScreen.NoFriendsAdded'}
+        buttonName={'Buttons.INVITE_FRIENDS'}
+        onButtonPress={() => {
+          inviteFriend();
+          amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
+            screenName: EXPLORE_FEED,
+          });
+        }}
+      />
+    ) : null;
 
   const renderLocationCard = ({ item }: LocationListItemProps) => (
     <LocationCard
@@ -166,16 +176,26 @@ const FriendsFeed = () => {
     </View>
   );
 
-  const handleGoToSetting = () => {
+  const handleGoToSetting = async () => {
     try {
+      const enabled = await DeviceInfo.isLocationEnabled();
       if (isiOS) {
-        Linking.openURL(OPEN_APP_SETTINGS);
+        if (enabled) {
+          Linking.openURL(OPEN_APP_SETTINGS);
+        } else {
+          Linking.openURL(OPEN_LOCATION_SETTINGS);
+        }
       } else {
-        openSettings();
+        if (enabled) {
+          openSettings();
+        } else {
+          Linking.openSettings().catch(() => {});
+        }
       }
-    } catch (error) {}
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    }
   };
-
   const mapViewContent = () => {
     return location ? (
       <CustomMap
@@ -189,7 +209,7 @@ const FriendsFeed = () => {
     ) : (
       <LocationDeniedView
         handleGoToSetting={handleGoToSetting}
-        buttonLabel={'Labels.onboarding.Enable_Location_Button'}
+        buttonLabel={'Labels.exploreScreen.AllowAccess'}
       />
     );
   };
@@ -198,6 +218,18 @@ const FriendsFeed = () => {
     <View style={styles.container}>
       <SafeAreaView />
       {isListView ? listViewContent() : mapViewContent()}
+
+      {!location?.latitude && (
+        <View style={{ top: 35 }}>
+          <NoLocationFriends />
+          <LocationDeniedView
+            handleGoToSetting={() => handleGoToSetting()}
+            buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+            title={t('Labels.exploreScreen.NoLocationFriendsText')}
+          />
+        </View>
+      )}
+
       {listData.length > 0 ? (
         <ToggleButton
           isListView={isListView}

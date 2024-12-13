@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -5,6 +6,7 @@ import {
   RefreshControl,
   ScrollView,
   Alert,
+  Linking,
 } from 'react-native';
 import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
@@ -52,6 +54,17 @@ import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter } from '@enums/ENUM';
 import { getGeocodeFromLatLng } from '@utils/commonUtils';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import LocationDeniedView from '@components/LocationDeniedView';
+import NoLocationCourt from '@assets/images/noLocationCourt';
+import DeviceInfo from 'react-native-device-info';
+import { isiOS } from '@constants/platform';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
+import { openSettings } from 'react-native-permissions';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 const Courts = ({
   searchedLocation,
@@ -183,6 +196,27 @@ const Courts = ({
     setIsRefreshing(false);
   };
 
+  const handleGoToSetting = async () => {
+    try {
+      const enabled = await DeviceInfo.isLocationEnabled();
+      if (isiOS) {
+        if (enabled) {
+          Linking.openURL(OPEN_APP_SETTINGS);
+        } else {
+          Linking.openURL(OPEN_LOCATION_SETTINGS);
+        }
+      } else {
+        if (enabled) {
+          openSettings();
+        } else {
+          Linking.openSettings().catch(() => {});
+        }
+      }
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    }
+  };
+
   return (
     <View style={styles.container}>
       {loading ? (
@@ -287,11 +321,25 @@ const Courts = ({
               </ScrollView>
             )}
           </View>
-          <ToggleButton
-            isListView={isListView}
-            toggleView={toggleView}
-            bottomPosition={Spacing.large2}
-          />
+
+          {!location?.latitude && (
+            <View style={{ marginBottom: 40, justifyContent: 'center' }}>
+              <NoLocationCourt />
+              <LocationDeniedView
+                handleGoToSetting={() => handleGoToSetting()}
+                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+                title={t('Labels.exploreScreen.NoLocationCourtText')}
+              />
+            </View>
+          )}
+
+          {filteredData?.length > Length.length0 && (
+            <ToggleButton
+              isListView={isListView}
+              toggleView={toggleView}
+              bottomPosition={Spacing.large2}
+            />
+          )}
           {isVisibleGamesNear ? (
             <Filters
               filterData={filterCourtsData}

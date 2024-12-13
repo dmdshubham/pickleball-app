@@ -248,7 +248,11 @@
       "WantsToPlay": "veut jouer",
       "IsPlaying": "joue",
       "FriendsPlaying": "Amis jouant",
-      "No": "Non"
+      "No": "Non",
+      "AllowAccess": "Autoriser l'accès",
+      "NoLocationGameText": "Autorisez l'accès à votre position pour voir tous les jeux à proximité.",
+      "NoLocationCourtText": "Autorisez l'accès à votre position pour voir tous les terrains à proximité.",
+      "NoLocationFriendsText": "Autorisez l'accès à votre position pour voir tous les amis à proximité."
     },
     "gameScreen": {
       "Game": "Jeu",

@@ -26,7 +26,6 @@ export const styles = StyleSheet.create({
   },
   flatlistStyle: {
     gap: Spacing.medium4,
-    height: Percentages.hundred,
   },
   marginLeft: { marginLeft: Spacing.medium2 },
   rnTextStyle: {

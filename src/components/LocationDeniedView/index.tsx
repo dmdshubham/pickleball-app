@@ -25,16 +25,19 @@ const LocationDeniedView = ({
     <View style={styles.accessDeniedTextContainer}>
       <Text
         content={title}
-        fontFamily={Fonts.workSansMedium}
-        fontSize={FontSizes.fontMedium1}
+        fontFamily={Fonts.sfProBlack}
+        fontSize={FontSizes.fontSmall4}
+        style={styles.textStyle}
+        color={Color.lightWhite}
       />
       <View style={styles.enableLocationBtnContainer}>
         <Button
-          width={Percentages.percent48}
+          width={Percentages.percent95}
           title={buttonLabel}
           role={ButtonRole.transparentContainerYellow}
           color={Color.white}
           onPress={() => handleGoToSetting()}
+          style={styles.buttonStyle}
         />
       </View>
     </View>
