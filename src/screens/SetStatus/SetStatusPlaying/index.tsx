@@ -41,20 +41,20 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
     const isSelected = selectedCourt?.location_id === item.location_id;
 
     return (
-      <View key={index} style={styles.courtListViewItem}>
-        <View style={styles.courtNameContainer}>
-          <LocBlack />
-          <Text
-            content={item.court_name}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            style={styles.courtName}
-          />
-        </View>
-        <TouchableOpacity onPress={() => handleCourtSelection(item)}>
+      <TouchableOpacity onPress={() => handleCourtSelection(item)}>
+        <View key={index} style={styles.courtListViewItem}>
+          <View style={styles.courtNameContainer}>
+            <LocBlack />
+            <Text
+              content={item.court_name}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              style={styles.courtName}
+            />
+          </View>
           {isSelected ? <RadioSelected /> : <RadioUnseleted />}
-        </TouchableOpacity>
-      </View>
+        </View>
+      </TouchableOpacity>
     );
   };
 
