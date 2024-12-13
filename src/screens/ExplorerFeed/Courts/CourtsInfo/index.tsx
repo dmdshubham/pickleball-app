@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import {
   View,
   ImageBackground,
@@ -348,7 +349,7 @@ const CourtsInfo = () => {
       </ScrollView>
       <View style={styles.bottomSpace}>
         <OnboardingFooter
-          backTitle={'Buttons.BACK'}
+          backTitle={'Buttons.BACK_TO_COURTS'}
           nextTitle={'Buttons.DIRECTIONS'}
           onBackPress={navigation.goBack}
           onNextPress={() =>

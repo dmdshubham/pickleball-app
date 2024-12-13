@@ -266,6 +266,21 @@ const SelectCourtsTimeView = ({
             })()}
           </TouchableOpacity>
         </View>
+        {type === CourtAndTimeListType.TIMES && (
+          <View style={styles.courtListViewItem}>
+            <Text
+              content={'Labels.setStatus.Anytime'}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              style={styles.courtName}
+            />
+            {/** TODO: for anytime selection works need BE changes to be done */}
+            <TouchableOpacity onPress={() => {}}>
+              {/* {isAnytimeSelected ? <RadioSelected /> : <RadioUnseleted />} */}
+              <RadioUnseleted />
+            </TouchableOpacity>
+          </View>
+        )}
         {/* Conditional rendering for no data */}
         {type === CourtAndTimeListType.COURTS && listData.length === 0 ? (
           <View style={styles.noCourts}>
@@ -315,26 +330,28 @@ const SelectCourtsTimeView = ({
           time => time.id === item.id && time.dow === item.dow,
         );
     return (
-      <View key={index} style={styles.courtListViewItem}>
-        <Text
-          content={
-            type === CourtAndTimeListType.COURTS
-              ? item.court_name
-              : `${getShortDay(item?.dow)} ${convertTo12HourFormat(`${item.time_from} - ${item.time_to}`)}`
-          }
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontMedium1}
-          style={styles.courtName}
-        />
-        <TouchableOpacity
-          onPress={() =>
-            type === CourtAndTimeListType.COURTS
-              ? handleCourtSelection(item)
-              : handleTimeSelection(item)
-          }>
+      <TouchableOpacity
+        onPress={() =>
+          type === CourtAndTimeListType.COURTS
+            ? handleCourtSelection(item)
+            : handleTimeSelection(item)
+        }>
+        <View key={index} style={styles.courtListViewItem}>
+          <Text
+            content={
+              type === CourtAndTimeListType.COURTS
+                ? item.court_name
+                : `${getShortDay(item?.dow)} ${convertTo12HourFormat(`${item.time_from} - ${item.time_to}`)}`
+            }
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            style={styles.courtName}
+          />
+       
           {isSelected ? <RadioSelected /> : <RadioUnseleted />}
-        </TouchableOpacity>
-      </View>
+        </View>
+      </TouchableOpacity>
+
     );
   };
 
