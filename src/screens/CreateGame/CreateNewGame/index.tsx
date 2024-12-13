@@ -16,6 +16,7 @@ import {
   Fonts,
   InputMode,
   SkillLevelRange,
+  Spacing,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -264,7 +265,7 @@ const CreateNewGame = ({ route }) => {
                 <View style={styles.selectSubView}>
                   <Text
                     content={'Labels.availability.Start_Time'}
-                    style={globalStyles.header2}
+                    style={[globalStyles.header2, {marginBottom: Spacing.medium2}]}
                   />
                   <TimePicker
                     value={startTimeValue}
@@ -276,7 +277,7 @@ const CreateNewGame = ({ route }) => {
                 <View style={[styles.selectSubView, styles.margin30]}>
                   <Text
                     content={'Labels.availability.End_Time'}
-                    style={globalStyles.header2}
+                    style={[globalStyles.header2, {marginBottom: Spacing.medium2}]}
                   />
 
                   <TimePicker
@@ -296,14 +297,16 @@ const CreateNewGame = ({ route }) => {
                 renderGameFormats({ item, index, type: NewGroup.GROUP_TYPE }),
               )}
 
-              <Text
-                content={'Labels.gameScreen.maxPlayers'}
-                style={styles.sectionBlockTitleText}
-              />
-              <Text
-                content={'Labels.gameScreen.maxPlayersDesc'}
-                style={styles.smallText}
-              />
+              <View style={styles.maxPlayers}>
+                <Text
+                  content={'Labels.gameScreen.maxPlayers'}
+                  style={styles.sectionBlockTitleText}
+                />
+                <Text
+                  content={'Labels.gameScreen.maxPlayersDesc'}
+                  style={styles.smallText}
+                />
+              </View>
 
               <View style={styles.row}>
                 <TouchableOpacity
