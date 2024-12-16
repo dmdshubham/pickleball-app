@@ -57,6 +57,7 @@ import { SearchLocationFilter, Status } from '@enums/ENUM';
 import { getGeocodeFromLatLng } from '@utils/commonUtils';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { AppDispatch } from '@redux/store';
+import PaginationFooter from '@components/PaginationFooter';
 
 const Courts = ({
   searchedLocation,
@@ -215,17 +216,6 @@ const Courts = ({
     }
   };
 
-  const listFooterComponent = () => {
-    return (
-      <View
-        style={styles.listFooterStyle}>
-        {isLoadMore ? (
-          <ActivityIndicator color={Color.white} size={LoaderSize.Large} />
-        ) : null}
-      </View>
-    );
-  };
-
   return (
     <View style={styles.container}>
       {loading ? (
@@ -306,7 +296,9 @@ const Courts = ({
                       handleToggleFavourite={handleToggleFavourite}
                       favCourtIds={favCourtIds}
                       onPressCall={true}
-                      ListFooterComponent={listFooterComponent}
+                      ListFooterComponent={() => {
+                        return <>{isLoadMore ? <PaginationFooter /> : null}</>;
+                      }}
                       onEndReached={_handleLoadMore}
                       onEndReachedThreshold={PointValue.point2}
                       scrollEnabled
