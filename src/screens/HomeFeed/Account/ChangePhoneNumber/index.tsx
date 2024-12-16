@@ -16,7 +16,6 @@ import {
   Steps,
   Thickness,
 } from '@constants/common';
-import { Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { useEffect, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
@@ -35,13 +34,13 @@ import { alertBox, rf } from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
 import EnterCode from '@screens/PersonalInfo/EnterCode';
 import { useTranslation } from 'react-i18next';
-import { ACCOUNT_SETTINGS } from '@constants/screens';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import StepHeader from '@components/StepHeader';
 
 const ChangePhoneNumber = () => {
-  const [phoneNumberVal, setPhoneNumberVal] = useState('');
-  const [phoneNumberError, setPhoneNumberError] = useState('');
+  const [phoneNumberVal, setPhoneNumberVal] = useState<string>('');
+  const [phoneNumberError, setPhoneNumberError] = useState<string>('');
   const [selectedCountry, setSelectedCountry] =
     useState<CountryCodeListProps>(defaultCountryObj);
   const [otp, setOtp] = useState<string[]>(['', '', '', '', '', '']);
@@ -142,14 +141,20 @@ const ChangePhoneNumber = () => {
   if (showOtpScreen) {
     return (
       <CommonSafeAreaView>
-        <EnterCode
-          onPressContinue={() => handleConfirmOtp()}
-          onPressback={() => setShowOtpScreen(false)}
-          otp={otp}
-          setOtp={setOtp}
-          resendOtp={() => _handleOtpSend(ProfileEnum.resendOtp)}
-          restartTimer={restartTimer}
-        />
+        <View style={styles.otpView}>
+          <StepHeader heading="Labels.onboarding.codeSentTo" />
+          <StepHeader
+            heading={`${selectedCountry.international_country_calling_code}${phoneNumberVal}`}
+          />
+          <EnterCode
+            onPressContinue={() => handleConfirmOtp()}
+            onPressback={() => setShowOtpScreen(false)}
+            otp={otp}
+            setOtp={setOtp}
+            resendOtp={() => _handleOtpSend(ProfileEnum.resendOtp)}
+            restartTimer={restartTimer}
+          />
+        </View>
       </CommonSafeAreaView>
     );
   } else {

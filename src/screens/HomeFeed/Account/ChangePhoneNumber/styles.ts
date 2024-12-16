@@ -65,4 +65,9 @@ export const styles = StyleSheet.create({
   phoneNumber: {
     paddingBottom: Spacing.xxSmall,
   },
+  otpView: {
+    flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.large3,
+    paddingTop: Spacing.xLarge3,
+  },
 });
