@@ -82,7 +82,7 @@ const Courts = ({
   const dispatch = useDispatch();
   const isGuestLogin = isGuestUser();
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
-  const { courtsData, loading } = useFetchCourts(MapRadius);
+  const { courtsData, loading, refetch } = useFetchCourts(MapRadius);
   const favCourtIdsRef = useRef(favCourtIds);
   useFetchLocation({ setLocation, isRefreshing });
   const { t } = useTranslation();
@@ -91,6 +91,7 @@ const Courts = ({
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+  const [sliderValue, setSliderValue] = useState(MapRadius);
 
   const hasPermission = useLocationPermission();
 
@@ -233,6 +234,11 @@ const Courts = ({
     }
   };
 
+  const handleCloseFilter = () => {
+    setIsVisibleGamesNear(false);
+    refetch(sliderValue);
+  };
+
   return (
     <View style={styles.container}>
       {loading ? (
@@ -359,9 +365,11 @@ const Courts = ({
           {isVisibleGamesNear ? (
             <Filters
               filterData={filterCourtsData}
-              handleClose={() => setIsVisibleGamesNear(false)}
+              handleClose={handleCloseFilter}
               SkillLevelRangeData={ratingRangeData}
               setRatingRangeData={setRatingRangeData}
+              sliderValue={sliderValue}
+              setSliderValue={setSliderValue}
             />
           ) : null}
           {showSignUpModal ? (

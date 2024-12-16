@@ -118,4 +118,15 @@ export const styles = StyleSheet.create({
     borderBottomColor: Color.spanishGray,
   },
   paddingBottom50: { paddingBottom: 50 },
+  bottomTexts: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    marginVertical: Spacing.xLarge2,
+    width: Percentages.hundred,
+    paddingHorizontal: Spacing.large3,
+  },
+  sliderContainer: {
+    width: Percentages.hundred,
+    paddingHorizontal: Spacing.large3,
+  },
 });

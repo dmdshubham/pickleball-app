@@ -45,6 +45,7 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import NoLocationGame from '@assets/images/noLocationGame';
+import { SliderValues } from '@enums/ENUM';
 
 const GameFeed = ({ searchedLocation }: GamesProps) => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -66,6 +67,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   const { friendsLookingToPlayData, getFriendsLookingToPlay } =
     useFriendsPlay();
   const initialPageCount = 1;
+  const [sliderValue, setSliderValue] = useState(MapRadius);
 
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
@@ -111,7 +113,15 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
     });
   };
 
-  const handleClose = () => setIsVisibleGamesFilter(false);
+  const handleClose = () => {
+    if (location?.latitude && location?.longitude) {
+      getGameCourtList(location.latitude, location.longitude, sliderValue);
+      if (!friendsLookingToPlayData) {
+        getFriendsLookingToPlay(initialPageCount);
+      }
+    }
+    setIsVisibleGamesFilter(false);
+  };
   const { t } = useTranslation();
 
   useFetchLocation({ setLocation });
@@ -302,6 +312,8 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
           SkillLevelRangeData={ratingRangeData}
           setRatingRangeData={setRatingRangeData}
           isMultiSelection={true}
+          sliderValue={sliderValue}
+          setSliderValue={setSliderValue}
         />
       ) : null}
       {showGuestModal ? (

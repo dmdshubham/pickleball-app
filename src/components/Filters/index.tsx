@@ -1,20 +1,22 @@
-import { View, TouchableOpacity, FlatList } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import { CloseYellow } from '@assets/images';
+import ModalView from '@components/ModalView';
+import Slider from '@components/Slider';
+import { Labels } from '@constants/labels';
+import { CourtFilterSliderValues, FilterType } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
+import React, { useEffect, useState } from 'react';
+import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
 import Text from '../../components/Text';
 import {
+  Color,
   FontSizes,
   Fonts,
-  Color,
   SkillLevelRange,
   TimeInSeconds,
 } from '../../constants/common';
-import { styles } from './styles';
-import ModalView from '@components/ModalView';
-import { ItemProps, closeButtonProps } from './types';
-import { CloseYellow } from '@assets/images';
 import SkillRatingsFilter from './SkillRatingsFilter';
-import { FilterType } from '@enums/ENUM';
+import { styles } from './styles';
+import { ItemProps, closeButtonProps } from './types';
 
 const Filters = ({
   filterData,
@@ -22,6 +24,8 @@ const Filters = ({
   SkillLevelRangeData,
   setRatingRangeData,
   isMultiSelection,
+  sliderValue,
+  setSliderValue,
 }: closeButtonProps) => {
   const [skillRatingSelection, setSkillRatingSelection] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
@@ -51,6 +55,7 @@ const Filters = ({
         {content &&
           content?.map((item: string, itemIndex: number) => (
             <TouchableOpacity
+              key={itemIndex}
               onPress={() => {
                 const newItems = [...data];
                 if (!isMultiSelection) {
@@ -127,14 +132,37 @@ const Filters = ({
               </TouchableOpacity>
             </View>
           </View>
-          <FlatList
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.paddingBottom50}
-            style={[styles.sectionBlockWrapper]}
-            data={data}
-            renderItem={renderFilterItem}
-            keyExtractor={item => item.slug}
-          />
+          <ScrollView>
+            <View>
+              <View style={styles.bottomTexts}>
+                <Text
+                  content={'Labels.onboarding.Step_Six_Set_Radius'}
+                  style={styles.sectionBlockTitleText}
+                />
+                <Text
+                  content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
+                  style={styles.sectionBlockTitleText}
+                />
+              </View>
+              <View style={styles.sliderContainer}>
+                <Slider
+                  min={CourtFilterSliderValues.MIN}
+                  max={CourtFilterSliderValues.MAX}
+                  sliderValue={sliderValue}
+                  onValueChange={setSliderValue}
+                  initialValue={CourtFilterSliderValues.MIN}
+                />
+              </View>
+            </View>
+            <FlatList
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.paddingBottom50}
+              style={[styles.sectionBlockWrapper]}
+              data={data}
+              renderItem={renderFilterItem}
+              keyExtractor={item => item.slug}
+            />
+          </ScrollView>
         </View>
       </View>
     </ModalView>
