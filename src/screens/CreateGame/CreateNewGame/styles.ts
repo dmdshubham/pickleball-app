@@ -147,7 +147,7 @@ export const styles = StyleSheet.create({
   },
   selectSubView: {
     borderBottomWidth: 1,
-    borderColor: Color.dimGray
+    borderColor: Color.dimGray,
   },
   textStyle: {
     color: Color.white,
@@ -157,5 +157,9 @@ export const styles = StyleSheet.create({
   },
   margin30: {
     marginLeft: Spacing.xLarge2
+  },
+  maxPlayers: {
+    marginTop: Spacing.large3,
+    marginBottom: Spacing.medium4
   }
 });

@@ -12,6 +12,7 @@ import Wheel, { WheelStyleProps } from './Wheel';
 import { styles } from './styles';
 import { TimeType, Times } from '@enums/ENUM';
 import { createNumberList } from '@utils/commonUtils';
+import { Dimension } from '@constants/common';
 
 const MILLISECONDS_PER_MINUTE = 60 * 1000;
 const MILLISECONDS_PER_HOUR = MILLISECONDS_PER_MINUTE * 60;
@@ -98,6 +99,7 @@ export default function TimePicker({
           onScroll={onScroll}
           textStyle={textStyle}
           {...wheelProps}
+          wheelHeight={Dimension.dimension110}
         />
       );
 
@@ -122,6 +124,7 @@ export default function TimePicker({
           onScroll={onScroll}
           textStyle={textStyle}
           {...wheelProps}
+          wheelHeight={Dimension.dimension110}
         />
       );
     case TimeType.min:
@@ -136,6 +139,7 @@ export default function TimePicker({
           onScroll={onScroll}
           textStyle={textStyle}
           {...wheelProps}
+          wheelHeight={Dimension.dimension110}
         />
       );
     default:
