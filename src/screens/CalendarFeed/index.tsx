@@ -235,7 +235,7 @@ const CalendarFeed = () => {
               content={'Labels.calendarFeed.Calendar'}
             />
           </View>
-          <CalendarOutlineIcon fillRule="evenodd" stroke={Color.arcticLime} />
+          {/* <CalendarOutlineIcon fillRule="evenodd" stroke={Color.arcticLime} /> */}
         </TextWrapper>
         <View style={styles.buttonRowWrapper}>
           <Button
