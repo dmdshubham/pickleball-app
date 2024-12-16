@@ -1,4 +1,3 @@
-import Mail from '@assets/images/mail';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
 import Header from '@components/Header';
@@ -37,6 +36,7 @@ import { useTranslation } from 'react-i18next';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import StepHeader from '@components/StepHeader';
+import { formattedPhoneNumber } from '@apis/Utils/utils';
 
 const ChangePhoneNumber = () => {
   const [phoneNumberVal, setPhoneNumberVal] = useState<string>('');
@@ -144,7 +144,7 @@ const ChangePhoneNumber = () => {
         <View style={styles.otpView}>
           <StepHeader heading="Labels.onboarding.codeSentTo" />
           <StepHeader
-            heading={`${selectedCountry.international_country_calling_code}${phoneNumberVal}`}
+            heading={`${selectedCountry.international_country_calling_code} ${formattedPhoneNumber(phoneNumberVal)}`}
           />
           <EnterCode
             onPressContinue={() => handleConfirmOtp()}
@@ -172,7 +172,7 @@ const ChangePhoneNumber = () => {
             <View style={[styles.subContainer, globalStyles.marginBottom24]}>
               <Phone />
               <Text
-                content={userData?.phone}
+                content={`${userData?.calling_code} ${formattedPhoneNumber(userData?.phone)}`}
                 style={[globalStyles.subHeading, styles.txtStyle]}
               />
             </View>
