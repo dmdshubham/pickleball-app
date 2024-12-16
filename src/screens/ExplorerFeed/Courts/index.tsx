@@ -143,14 +143,14 @@ const Courts = ({
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
-      if (favCourtIds.length >= Length.length5) {
-        Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
-        return;
-      }
       setFavCourtIds(prevFavCourtIds => {
         if (prevFavCourtIds.includes(id)) {
           return prevFavCourtIds.filter(item => item !== id);
         } else {
+          if (favCourtIds.length === Length.length5) {
+            Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
+            return prevFavCourtIds;
+          }
           return [...prevFavCourtIds, id];
         }
       });

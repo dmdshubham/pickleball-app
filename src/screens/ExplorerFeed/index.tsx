@@ -24,7 +24,7 @@ import { Color } from '@constants/common';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 
 const ExploreFeed = () => {
-  const [tabName, setTab] = useState('Labels.exploreScreen.Games');
+  const [tabName, setTab] = useState('Labels.exploreScreen.Courts');
   const [searchText, setSearchText] = useState('');
 
   const { zipCode, updateLocation, loading } = useLocation();
@@ -90,7 +90,7 @@ const ExploreFeed = () => {
   const renderTabContent = () => {
     switch (tabName) {
       case 'Labels.exploreScreen.Games':
-        return <GameFeed searchedLocation={selectedLocation} />;
+          return <GameFeed searchedLocation={selectedLocation} />;
       case 'Labels.exploreScreen.Courts':
         return (
           <Courts
@@ -98,7 +98,7 @@ const ExploreFeed = () => {
             refreshController={refreshController}
             locationChange={newLocation => locationChange(newLocation)}
           />
-        );
+        );  
       case 'Labels.exploreScreen.Friends':
         return <FriendsFeed />;
       default:
@@ -174,8 +174,8 @@ const ExploreFeed = () => {
             selectedTitle={tabName}
             tabSelectedItem={tabItemPress}
             tabHeaders={[
-              'Labels.exploreScreen.Games',
               'Labels.exploreScreen.Courts',
+              'Labels.exploreScreen.Games',           
               'Labels.exploreScreen.Friends',
             ]}
           />
