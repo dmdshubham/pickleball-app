@@ -4,7 +4,7 @@ import { useHomeFeedNews } from '@redux/hooks/useHomeFeedNews';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { Keys } from '@constants/common';
 import { useGetZones } from '@redux/hooks/useGetZones';
-import { Linking, ScrollView } from 'react-native';
+import { Linking, View } from 'react-native';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import LocationModal from '@components/LocationModal';
 import { requestPermission, storeData } from '@utils/authUtils';
@@ -102,7 +102,7 @@ const NewsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
   };
 
   return (
-    <ScrollView style={globalStyles.flexGrow} nestedScrollEnabled>
+    <View style={globalStyles.flex1}>
       {askLocationPermission && (
         <LocationModal
           handleMayBeLater={handleMayBeLater}
@@ -122,7 +122,7 @@ const NewsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
       ) : (
         <NewsList newsData={newsData?.location?.data ?? []} />
       )}
-    </ScrollView>
+    </View>
   );
 };
 export default NewsTab;

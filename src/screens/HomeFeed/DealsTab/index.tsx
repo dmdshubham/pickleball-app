@@ -19,12 +19,12 @@ const DealsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
     }
   }, [isRefreshing])
   return (
-    <ScrollView
-      nestedScrollEnabled
-      style={globalStyles.flexGrow}
-     >
+    <View style={globalStyles.flex1}>
       {loading && !isRefreshing ? (
-        <ActivityIndicatorComponent visible={true} style={globalStyles.indicatorOverlay} />
+        <ActivityIndicatorComponent
+          visible={true}
+          style={globalStyles.indicatorOverlay}
+        />
       ) : (
         <>
           {/* <FilterTags /> */}
@@ -33,7 +33,7 @@ const DealsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
         </>
       )}
       <View style={styles.bottomHight} />
-    </ScrollView>
+    </View>
   );
 };
 export default DealsTab;
