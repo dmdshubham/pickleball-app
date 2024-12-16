@@ -49,4 +49,7 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.flex_start,
     marginStart: Spacing.xxxLarge4,
   },
+  numberContentContainer: { 
+    paddingBottom: Spacing.xxxxLarge3 
+  }
 });
