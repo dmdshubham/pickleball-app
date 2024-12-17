@@ -429,6 +429,7 @@ export enum Length {
   length4 = 4,
   length5 = 5,
   length6 = 6,
+  length10 = 10
 }
 
 export enum InputMode {
@@ -698,6 +699,13 @@ export const OpenEmailLink = {
 };
 export const Timeout = {
   timeoutHalfSec: 500,
+  Timeout700: 700,
   timeout1Sec: 1000,
   timeout2Sec: 2000,
+};
+
+export const PointValue = {
+  point1: 0.1,
+  point2: 0.2,
+  point3: 0.3,
 };

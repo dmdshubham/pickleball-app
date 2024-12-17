@@ -7,6 +7,7 @@ import {
   Spacing,
   windowHeight,
 } from '@constants/common';
+import { rh } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   container: {
@@ -37,5 +38,11 @@ export const styles = StyleSheet.create({
   },
   noCourtsView: {
     marginHorizontal: Spacing.large3,
+  },
+  listFooterStyle: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.medium1,
+    marginBottom: rh(Spacing.large2),
   },
 });

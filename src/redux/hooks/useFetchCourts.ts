@@ -3,6 +3,7 @@ import { useLocation } from '../../hooks/useLocation';
 import { Court } from '../../types/common';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter } from '@enums/ENUM';
+import { CountInt } from '@constants/common';
 
 export const useFetchCourts = (initialRadius: number, latitude?: number, longitude?: number) => {
   const [courtsData, setCourtsData] = useState<Court[]>([]);
@@ -25,6 +26,7 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
           long: longToUse,
           filter_by: SearchLocationFilter.CITY,
           radius: radiusToUse,
+          page:CountInt.count1
         };
         const courtsdata = await getCourtAPI(params);
         setCourtsData(courtsdata);

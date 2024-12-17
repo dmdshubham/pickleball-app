@@ -1,6 +1,5 @@
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
-import { Labels } from '@constants/labels';
 import Text from '@components/Text';
 import { useState, useRef } from 'react';
 import { CourtNameNumberViewProps } from './Types/Types';
@@ -35,7 +34,7 @@ const CourtNameNumberView = ({
     return (
       <View style={[styles.item]}>
         <Text
-          content={item}
+          content={item.toString()}
           style={[
             styles.itemText,
             selectedIndex === index && styles.selectedItemText,
@@ -63,6 +62,7 @@ const CourtNameNumberView = ({
             index,
           })}
           nestedScrollEnabled={true}
+          contentContainerStyle={styles.numberContentContainer}
         />
       </View>
     );

@@ -31,5 +31,6 @@ export interface SearchLocationParamsProps {
   lat: number,
   long: number,
   radius: number,
-  city: string
+  city: string,
+  page: number
 }

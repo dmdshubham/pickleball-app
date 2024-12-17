@@ -163,7 +163,7 @@ const NearbyTab = () => {
   };
 
   return (
-    <ScrollView style={styles.container} scrollEnabled={false}>
+    <View style={styles.container}>
       {loading ? (
         <ActivityIndicatorComponent visible={loading} />
       ) : (
@@ -214,7 +214,7 @@ const NearbyTab = () => {
       {showPermissionGranted && (
         <LocationGrantedPopup handleContinue={closeGrantedPopUp} />
       )}
-    </ScrollView>
+    </View>
   );
 };
 export default NearbyTab;

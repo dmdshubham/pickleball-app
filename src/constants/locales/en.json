@@ -455,6 +455,7 @@
       "supportHandle": "We will get back at you as soon as possible.",
       "howWeCanHelp": "How can we help",
       "currentEmail": "Current email",
+      "currentPhone": "Current phone number",
       "egEmail": "e.g. johndoe@mail.com",
       "changeMyEmail": "Change my email",
       "selectLanguage": "Select language",
@@ -705,6 +706,8 @@
     "groupJoined": "Group Joined",
     "groupJoinedMessage": "You have successfully joined the group.",
     "yourAreOffline": "You're offline.",
-    "requiredInternet": "Like Pickleball requires a paddle, PickleballGo requires the Internet. Please restore your connection and try again."
+    "requiredInternet": "Like Pickleball requires a paddle, PickleballGo requires the Internet. Please restore your connection and try again.",
+    "PhoneNumberChanged": "Phone Number Changed",
+    "PhoneNumberChangedMessage": "Your phone number has been successfully updated."
   }
 }

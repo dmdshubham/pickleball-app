@@ -243,3 +243,9 @@ export enum KeyboardPersistTapsEnum {
 export enum ErrorKey {
   INVALID_INPUT = 'Invalid input',
 }
+export enum ClearButtonMode {
+  never = 'never',
+  whileEditing = 'while-editing',
+  unlessEditing = 'unless-editing',
+  always = 'always',
+}

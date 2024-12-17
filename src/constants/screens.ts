@@ -94,3 +94,4 @@ export const USER_PROFILE_FOLLOWER_LIST = 'UserProfileFollowerList';
 export const GAMES_TAB = 'Games';
 export const FOLLOWERS_TAB = 'Followers';
 export const FOLLOWING_TAB = 'Following';
+export const CHANGE_PHONE_NUMBER = 'ChangePhoneNumber';
