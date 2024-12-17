@@ -20,8 +20,10 @@ import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
-import { Color } from '@constants/common';
+import { Color, IconSize } from '@constants/common';
 import { useFetchLocation } from '@hooks/useFetchLocation';
+import { rw } from '@utils/commonUtils';
+import { ClearButtonMode } from '@enums/ENUM';
 
 const ExploreFeed = () => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Courts');
@@ -134,14 +136,17 @@ const ExploreFeed = () => {
               onChangeText: text => {
                 setInputText(text);
               },
+              clearButtonMode:ClearButtonMode.never,
             }}
             renderRightButton={() =>
               inputText ? (
                 <Pressable onPress={handleClear}>
-                  <LimeGreenCrossIcon />
+                  <LimeGreenCrossIcon  height={rw(IconSize.xlarge1)}
+                      width={rw(IconSize.xlarge1)} />
                 </Pressable>
               ) : (
-                <Search />
+                <Search  height={rw(IconSize.xlarge1)}
+                width={rw(IconSize.xlarge1)} />
               )
             }
             styles={{
