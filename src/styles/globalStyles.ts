@@ -185,6 +185,9 @@ const globalStyles = StyleSheet.create({
     borderRadius: Dimension.xxxSmall1,
     marginHorizontal: Spacing.small3,
   },
+  whiteDotSeparator: {
+    backgroundColor: Color.white,
+  },
   safeAreaView: {
     flex: 1,
     backgroundColor: Color.black,
