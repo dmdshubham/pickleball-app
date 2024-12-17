@@ -192,6 +192,22 @@ const GameInfo = ({ route }) => {
     return isGuestLogin ? false : isOrganiser;
   };
 
+  // Returns bool if player on not member can send invite
+  const canUserInviteOther = () => {
+    if (isUserOrganiser()) {
+      // Game creator
+      return true;
+    } else {
+      if (isJoined && canInviteOther) {
+        // Player
+        return true;
+      } else {
+        // Non-player or permission not allowed to player
+        return false;
+      }
+    }
+  };
+
   const onEditGame = () => {
     // push(screens.CREATE_NEW_GAME, { isEdit: true });
   };
@@ -328,11 +344,13 @@ const GameInfo = ({ route }) => {
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />
-            <TouchableOpacity
-              style={styles.plusIconView}
-              onPress={plusButtonClick}>
-              <PlusBlack />
-            </TouchableOpacity>
+            {canUserInviteOther() ? (
+              <TouchableOpacity
+                style={styles.plusIconView}
+                onPress={plusButtonClick}>
+                <PlusBlack />
+              </TouchableOpacity>
+            ) : null}
           </View>
           <ScrollView>
             <View style={styles.flexRow}>
