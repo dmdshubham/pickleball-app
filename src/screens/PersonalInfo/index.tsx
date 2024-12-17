@@ -269,6 +269,7 @@ const PersonalInfo = () => {
       setStepCount(Steps.Step1);
       setHeader('Labels.onboarding.Tell_Us_About_Yourself');
       setSubHeader('');
+      navigate(BOTTOM_TAB);
     } else {
       goBack();
     }
