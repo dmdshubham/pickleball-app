@@ -23,7 +23,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys } from '@constants/common';
+import { Keys, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -86,9 +86,10 @@ const NearbyTab = () => {
     } catch (error) {}
   }, []);
 
-  const isHasPermissionCanBeCheck = useMemo(() => {
-    return typeof hasPermission === 'boolean';
-  }, [hasPermission]);
+  const isHasPermissionCanBeCheck = useMemo(
+    () => Boolean(hasPermission) === hasPermission,
+    [hasPermission],
+  );
 
   useEffect(() => {
     if (hasPermission) {
@@ -97,7 +98,7 @@ const NearbyTab = () => {
     }
     setTimeout(() => {
       checkLocationPermission();
-    }, 4000);
+    }, Timeout.timeout4Sec);
   }, [hasPermission]);
 
   const checkLocationPermission = async () => {
@@ -121,7 +122,7 @@ const NearbyTab = () => {
     ) {
       setTimeout(() => {
         setShowPermissionGranted(true);
-      }, 1000);
+      }, Timeout.timeout1Sec);
     }
   };
 

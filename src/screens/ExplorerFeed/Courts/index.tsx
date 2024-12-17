@@ -39,7 +39,11 @@ import { AppDispatch } from '@redux/store';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import globalStyles from '@styles/globalStyles';
 import { isGuestUser } from '@utils/authRoles';
-import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
+import {
+  getCurrentPosition,
+  getGeocodeFromLatLng,
+  handleGoToSetting,
+} from '@utils/commonUtils';
 import { navigate, replace } from '@utils/navUtils';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -216,27 +220,6 @@ const Courts = ({
       fetchLocation();
     }
   }, [hasPermission]);
-
-  const handleGoToSetting = async () => {
-    try {
-      const enabled = await DeviceInfo.isLocationEnabled();
-      if (isiOS) {
-        if (enabled) {
-          Linking.openURL(OPEN_APP_SETTINGS);
-        } else {
-          Linking.openURL(OPEN_LOCATION_SETTINGS);
-        }
-      } else {
-        if (enabled) {
-          openSettings();
-        } else {
-          Linking.openSettings().catch(() => {});
-        }
-      }
-    } catch (error) {
-      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
-    }
-  };
 
   const handleCloseFilter = () => {
     setIsVisibleGamesNear(false);
