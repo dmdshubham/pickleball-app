@@ -261,7 +261,7 @@ const HomeFeed = () => {
             />
             <ScrollView
               style={globalStyles.flexGrow}
-              nestedScrollEnabled
+              showsVerticalScrollIndicator={false}
               stickyHeaderIndices={getStickyIndex()}
               refreshControl={
                 shouldContentScroll() ? (

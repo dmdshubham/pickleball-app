@@ -5,6 +5,7 @@ import {
   RefreshControl,
   ScrollView,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { FilterImg } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
@@ -14,9 +15,12 @@ import {
   FontSizes,
   Fonts,
   Length,
+  LoaderSize,
   MapRadius,
+  PointValue,
   SkillLevelRange,
   Spacing,
+  Timeout,
 } from '../../../constants/common';
 import { styles } from './styles';
 import Filters from '@components/Filters';
@@ -29,7 +33,7 @@ import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { setCourts } from '@redux/reducers/courtsSlice';
+import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { CourtsProps } from './types';
 import { isGuestUser } from '@utils/authRoles';
@@ -49,15 +53,25 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
-import { SearchLocationFilter } from '@enums/ENUM';
+import { SearchLocationFilter, Status } from '@enums/ENUM';
 import { getGeocodeFromLatLng } from '@utils/commonUtils';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { AppDispatch } from '@redux/store';
+import PaginationFooter from '@components/PaginationFooter';
 
 const Courts = ({
   searchedLocation,
   refreshController,
   locationChange,
 }: CourtsProps) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const isGuestLogin = isGuestUser();
+  const { t } = useTranslation();
+  const isFocused = useIsFocused();
+  const userProps = useUserTrackingProps();
+  const { courtsData, loading } = useFetchCourts(MapRadius);
+  const favCourtIdsRef = useRef(favCourtIds);
+
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -65,18 +79,13 @@ const Courts = ({
   const [filteredData, setFilteredData] = useState([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
-  const dispatch = useDispatch();
-  const isGuestLogin = isGuestUser();
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
-  const { courtsData, loading } = useFetchCourts(MapRadius);
-  const favCourtIdsRef = useRef(favCourtIds);
-  useFetchLocation({ setLocation, isRefreshing });
-  const { t } = useTranslation();
-  const isFocused = useIsFocused();
-  const userProps = useUserTrackingProps();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+  useFetchLocation({ setLocation, isRefreshing });
+
+  const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
 
   useEffect(() => {
     locationChange(location);
@@ -183,6 +192,30 @@ const Courts = ({
     setIsRefreshing(false);
   };
 
+  const _handleLoadMore = () => {
+    if (!isLoadMore) {
+      const pageValue =
+        filteredData && filteredData?.length / Length.length10 + Length.length1;
+      if (Number.isInteger(pageValue)) {
+        const courtParams = {
+          lat: searchedLocation?.latitude,
+          long: searchedLocation?.longitude,
+          page: pageValue,
+        };
+        setIsLoadMore(true);
+        dispatch(getCourts(courtParams))
+          .then(res => {
+            if (res?.meta?.requestStatus === Status.FULLFILLED) {
+              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+            }
+          })
+          .finally(() => setIsLoadMore(false));
+      } else {
+        null;
+      }
+    }
+  };
+
   return (
     <View style={styles.container}>
       {loading ? (
@@ -255,15 +288,7 @@ const Courts = ({
                 )}
               </ScrollView>
             ) : (
-              <ScrollView
-                refreshControl={
-                  <RefreshControl
-                    refreshing={isRefreshing}
-                    onRefresh={onRefresh}
-                    tintColor={Color.white}
-                    colors={[Color.white]}
-                  />
-                }>
+              <>
                 {isListView ? (
                   <View style={styles.listView}>
                     <CourtsList
@@ -271,6 +296,21 @@ const Courts = ({
                       handleToggleFavourite={handleToggleFavourite}
                       favCourtIds={favCourtIds}
                       onPressCall={true}
+                      ListFooterComponent={() => {
+                        return <>{isLoadMore ? <PaginationFooter /> : null}</>;
+                      }}
+                      onEndReached={_handleLoadMore}
+                      onEndReachedThreshold={PointValue.point2}
+                      scrollEnabled
+                      scrollEventThrottle={Timeout.Timeout700}
+                      refreshControl={
+                        <RefreshControl
+                          refreshing={isRefreshing}
+                          onRefresh={onRefresh}
+                          tintColor={Color.white}
+                          colors={[Color.white]}
+                        />
+                      }
                     />
                   </View>
                 ) : (
@@ -284,7 +324,7 @@ const Courts = ({
                     />
                   </View>
                 )}
-              </ScrollView>
+              </>
             )}
           </View>
           <ToggleButton

@@ -18,6 +18,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.medium4,
     alignItems: Alignment.center,
     backgroundColor: Color.black,
+    marginBottom:Spacing.large2
   },
   stepCountView: {
     flexDirection: FlexDirection.row,
