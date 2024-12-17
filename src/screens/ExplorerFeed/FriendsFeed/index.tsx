@@ -220,14 +220,16 @@ const FriendsFeed = () => {
       {isListView ? listViewContent() : mapViewContent()}
 
       {!location?.latitude && (
-        <View style={{ top: 35 }}>
+        <>
           <NoLocationFriends />
-          <LocationDeniedView
-            handleGoToSetting={() => handleGoToSetting()}
-            buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-            title={t('Labels.exploreScreen.NoLocationFriendsText')}
-          />
-        </View>
+          <View style={styles.accessLocationContainer}>
+            <LocationDeniedView
+              handleGoToSetting={() => handleGoToSetting()}
+              buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+              title={t('Labels.exploreScreen.NoLocationFriendsText')}
+            />
+          </View>
+        </>
       )}
 
       {listData.length > 0 ? (

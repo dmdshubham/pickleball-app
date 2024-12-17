@@ -32,4 +32,9 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontLarge2,
   },
+  accessLocationContainer:{
+    flex:Dimension.xxxxSmall2,
+    justifyContent: Alignment.flex_end,
+    marginBottom: Spacing.xxLarge3,
+  }
 });

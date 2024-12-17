@@ -287,11 +287,13 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
       {!location?.latitude && (
         <>
           <NoLocationGame />
-          <LocationDeniedView
-            handleGoToSetting={handleGoToSetting}
-            buttonLabel={t('Labels.exploreScreen.AllowAccess')}
-            title={t('Labels.exploreScreen.NoLocationGameText')}
-          />
+          <View style={styles.accessLocationContainer}>
+            <LocationDeniedView
+              handleGoToSetting={handleGoToSetting}
+              buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+              title={t('Labels.exploreScreen.NoLocationGameText')}
+            />
+          </View>
         </>
       )}
       {isVisibleGamesPopup ? (

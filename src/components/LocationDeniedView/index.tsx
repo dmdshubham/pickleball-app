@@ -25,7 +25,7 @@ const LocationDeniedView = ({
     <View style={styles.accessDeniedTextContainer}>
       <Text
         content={title}
-        fontFamily={Fonts.sfProBlack}
+        fontFamily={Fonts.sfProRegular}
         fontSize={FontSizes.fontSmall4}
         style={styles.textStyle}
         color={Color.lightWhite}
