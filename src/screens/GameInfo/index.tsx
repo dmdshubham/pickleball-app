@@ -16,7 +16,7 @@ import {
   Fonts,
   Steps,
 } from '@constants/common';
-import { Buttons } from '@constants/labels';
+import { Buttons, Labels } from '@constants/labels';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
 import GameCardDetails from '@components/GameCard/GameCardDetails';
 import Text from '@components/Text';
@@ -242,7 +242,8 @@ const GameInfo = ({ route }) => {
     if (isUserOrganiser()) {
       return Buttons.SendMessage;
     } else if (isJoined) {
-      return Buttons.INVITE_FRIENDS;
+      if (canUserInviteOther()) return Buttons.INVITE_FRIENDS;
+      else return Labels.homeFeed.Joined;
     } else {
       return Buttons.JOIN;
     }
@@ -265,7 +266,7 @@ const GameInfo = ({ route }) => {
     if (isUserOrganiser()) {
       sendMessageToGameGroup();
     } else if (isJoined) {
-      inviteFriends();
+      if (canUserInviteOther()) inviteFriends();
     } else {
       onJoinPress();
     }
@@ -345,11 +346,11 @@ const GameInfo = ({ route }) => {
               fontFamily={Fonts.workSansMedium}
             />
             {canUserInviteOther() ? (
-            <TouchableOpacity
-              style={styles.plusIconView}
-              onPress={plusButtonClick}>
-              <PlusBlack />
-            </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.plusIconView}
+                onPress={plusButtonClick}>
+                <PlusBlack />
+              </TouchableOpacity>
             ) : null}
           </View>
           {loading ? (
