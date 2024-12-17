@@ -12,12 +12,15 @@ import { navigate } from '@utils/navUtils';
 import { GAME_RESULTS } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
 import { GameResult } from '@enums/ENUM';
+import { GameCardProps } from './types';
 
 const GamesListScreen = () => {
   const { t } = useTranslation();
-  const [selectedOption, setSelectedOption] = useState(GameResult.RECORDED);
+  const [selectedOption, setSelectedOption] = useState<string>(
+    GameResult.RECORDED,
+  );
 
-  const GameCard = ({ item, index }) => {
+  const GameCard = ({ item }: GameCardProps) => {
     return (
       <View style={[globalStyles.flex1, styles.container]}>
         <View style={styles.card}>
@@ -62,7 +65,7 @@ const GamesListScreen = () => {
             <View>
               {item.team2.map(i => {
                 return (
-                  <View style={styles.team}>
+                  <View key={i?.player} style={styles.team}>
                     <Image
                       style={styles.userIconStyle}
                       source={CHAT_USER_DEFAULT_PIC}
