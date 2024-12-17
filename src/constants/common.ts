@@ -708,4 +708,5 @@ export const PointValue = {
   point1: 0.1,
   point2: 0.2,
   point3: 0.3,
+  point8: 0.8,
 };
