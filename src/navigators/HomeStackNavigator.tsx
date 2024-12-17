@@ -20,6 +20,7 @@ import FinalRatings from '@screens/ProfileRating/FinalRatings';
 import Help from '@screens/HomeFeed/Help';
 import CalenderFeed from '@screens/CalendarFeed';
 import UserProfile from '@screens/UserProfile';
+import ChangePhoneNumber from '@screens/HomeFeed/Account/ChangePhoneNumber';
 
 const AppStack = createStackNavigator();
 
@@ -41,6 +42,10 @@ const HomeStackNavigator = () => {
       <AppStack.Screen name={screens.YOUR_PROFILE} component={YourProfile} />
       <AppStack.Screen name={screens.ACCOUNT_SETTINGS} component={Account} />
       <AppStack.Screen name={screens.CHANGE_EMAIL} component={ChangeEmail} />
+      <AppStack.Screen
+        name={screens.CHANGE_PHONE_NUMBER}
+        component={ChangePhoneNumber}
+      />
       <AppStack.Screen
         name={screens.CHANGE_PASSWORD}
         component={ChangePassword}

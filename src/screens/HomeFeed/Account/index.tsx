@@ -8,6 +8,7 @@ import { goBack, navigate } from '@utils/navUtils';
 import {
   CHANGE_EMAIL,
   CHANGE_PASSWORD,
+  CHANGE_PHONE_NUMBER,
   SELECT_LANGUAGE,
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -51,6 +52,9 @@ const Account = () => {
         break;
       case 'Labels.myAccount.deleteMyAccount':
         deleteAccountConfirmation();
+        break;
+      case 'Labels.myAccount.changePhone':
+        navigate(CHANGE_PHONE_NUMBER);
         break;
     }
   };

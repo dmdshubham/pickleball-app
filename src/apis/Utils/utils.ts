@@ -73,3 +73,7 @@ export const requestMethod = (request: RequestFunction) => {
           : (method = 'UNKNOWN');
   return method;
 };
+
+export const formattedPhoneNumber = (number: string) => {
+  return number.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
+};
