@@ -619,6 +619,9 @@ export const Labels = {
     emptyPaddlesText: 'No paddles are available at the moment.',
     emptyActivityText: 'No activities are available at the moment.',
     myProfile: 'My Profile',
+    resultsRecorded: 'Results Recorded',
+    resultsPending: 'Results Pending',
+    recordResults: 'Record results',
   },
 };
 

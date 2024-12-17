@@ -95,4 +95,19 @@ export const styles = StyleSheet.create({
     width: Spacing.xLarge3,
     borderRadius: BorderRadius.large50,
   },
+  spacing16: {
+    height: Spacing.medium4,
+  },
+  buttonContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingHorizontal: Spacing.large2,
+  },
+  fontSmall14: {
+    fontSize: FontSizes.fontSmall4,
+  },
+  fontMedium1: {
+    fontSize: FontSizes.fontMedium1,
+  },
 });

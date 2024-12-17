@@ -157,7 +157,7 @@ export enum KeyboardType {
   PHONE_PAD = 'phone-pad',
   NUMBER_PAD = 'number-pad',
   DECIMAL_PAD = 'decimal-pad',
-  EMAIL_ADDRESS ='email-address'
+  EMAIL_ADDRESS = 'email-address',
 }
 export enum NativeEventKeyType {
   BACKSPACE = 'Backspace',
@@ -238,9 +238,15 @@ export enum KeyboardPersistTapsEnum {
 export enum ErrorKey {
   INVALID_INPUT = 'Invalid input',
 }
+
 export enum ClearButtonMode {
   never = 'never',
   whileEditing = 'while-editing',
   unlessEditing = 'unless-editing',
   always = 'always',
+}
+
+export enum GameResult {
+  RECORDED = 'Recorded',
+  PENDING = 'Pending',
 }
