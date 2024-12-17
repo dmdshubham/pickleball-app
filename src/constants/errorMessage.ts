@@ -9,4 +9,5 @@ export const errorMessage = {
   NO_DEEP_LINK_CLICKED:'No deep link clicked',
   NO_QUERY_STRING: 'No query string found in the URL',
   NO_JOINING_CODE:'Joining code not available.',
+  THEME_ERROR: 'useTheme must be used within ThemeProvider'
 };
