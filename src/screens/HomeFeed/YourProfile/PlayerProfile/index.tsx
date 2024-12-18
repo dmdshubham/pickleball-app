@@ -57,7 +57,7 @@ const PlayerProfile = ({
     if(playerProfileData.willing_to_travel_miles){
       setSliderValue(playerProfileData.willing_to_travel_miles);
     }
-    if(preSelectedLocation.latitude){
+    if(preSelectedLocation?.latitude){
       const currentLocation = {
         geometry: {
           location: {
