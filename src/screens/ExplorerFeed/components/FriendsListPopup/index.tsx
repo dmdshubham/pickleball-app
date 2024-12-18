@@ -102,9 +102,7 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
             data={lookingToPlayList ?? []}
             onEndReached={_handleLoadMore}
             onEndReachedThreshold={PointValue.point8}
-            ListFooterComponent={() => {
-              return <>{isLoadMore ? <PaginationFooter /> : null}</>;
-            }}
+            ListFooterComponent={() => isLoadMore ? <PaginationFooter /> : null}
             renderItem={({ item }) => (
               <RenderFriendsPlayList
                 item={changeApiFriendsGameObj(item)}
