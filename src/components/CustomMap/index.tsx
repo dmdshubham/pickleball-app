@@ -136,8 +136,6 @@ const CustomMap = ({
       : favCourtIds?.includes(court?.location_id);
   };
 
-  console.log(userData, '--userData?.profile_image--');
-
   return (
     <View
       style={[
