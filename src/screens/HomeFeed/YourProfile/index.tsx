@@ -91,6 +91,12 @@ const YourProfile = () => {
       players_type: userData.players_type ?? '',
       game_format: userData.game_format ?? '', 
     }
+    if(userData.latitude && userData.longitude){
+      setSelectedLocation({
+        latitude: userData.latitude,
+        longitude: userData.longitude
+      })
+    }
     setPlayerProfileData(userPlayerProfile)
   }
 
@@ -225,7 +231,7 @@ const YourProfile = () => {
               <PlayerProfile
                 onChangeProfileData={onChangeProfileData}
                 location={location}
-                selectedLocation={selectedLocation}
+                preSelectedLocation={selectedLocation}
                 playerProfileData={playerProfileData}
               />
             )}

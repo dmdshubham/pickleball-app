@@ -635,6 +635,10 @@ export const ApiKeys = {
   PLAYER_TYPE: 'player_type',
   PLAYERS_TYPE: 'players_type',
   WILLING_TO_TRAVEL: 'willing_to_travel_miles',
+  LATITUDE: 'latitude',
+  LONGITUDE: 'longitude',
+  CITY: 'city',
+  STATE: 'state'
 };
 
 export const InputFieldError = {
