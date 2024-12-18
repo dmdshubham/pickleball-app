@@ -251,6 +251,10 @@ export const Labels = {
     IsPlaying: 'is Playing',
     FriendsPlaying: 'Friends Playing',
     No: 'No',
+    AllowAccess:'Allow Access',
+    NoLocationGameText:'Allow access to your location to see all the games near you.',
+    NoLocationCourtText:'Allow access to your location to see all the courts near you.',
+    NoLocationFriendsText:'Allow access to your location to see all the friends near you.'
   },
   gameScreen: {
     Game: 'Game',

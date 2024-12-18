@@ -245,7 +245,11 @@
       "WantsToPlay": "プレイしたい",
       "IsPlaying": "プレイ中",
       "FriendsPlaying": "プレイ中の友達",
-      "No": "いいえ"
+      "No": "いいえ",
+      "AllowAccess": "アクセスを許可する",
+      "NoLocationGameText": "近くのすべてのゲームを見るために、位置情報へのアクセスを許可してください。",
+      "NoLocationCourtText": "近くのすべてのコートを見るために、位置情報へのアクセスを許可してください。",
+      "NoLocationFriendsText": "近くのすべての友達を見るために、位置情報へのアクセスを許可してください。"
     },
     "gameScreen": {
       "Game": "ゲーム",

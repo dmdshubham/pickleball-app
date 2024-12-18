@@ -256,7 +256,11 @@
       "No": "No",
       "friends": "friends",
       "friend": "friend",
-      "Playing": "playing"
+      "Playing": "playing",
+      "AllowAccess": "Allow Access",
+      "NoLocationGameText": "Allow access to your location to see all the games near you.",
+      "NoLocationCourtText": "Allow access to your location to see all the courts near you.",
+      "NoLocationFriendsText": "Allow access to your location to see all the friends near you."
     },
     "gameScreen": {
       "Game": "Game",

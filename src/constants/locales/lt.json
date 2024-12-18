@@ -245,7 +245,11 @@
       "WantsToPlay": "nori žaisti",
       "IsPlaying": "žaidžia",
       "FriendsPlaying": "Draugai žaidžia",
-      "No": "Ne"
+      "No": "Ne",
+      "AllowAccess": "Leisti prieigą",
+      "NoLocationGameText": "Leiskite prieigą prie savo vietos, kad matytumėte visus netoliese esančius žaidimus.",
+      "NoLocationCourtText": "Leiskite prieigą prie savo vietos, kad matytumėte visus netoliese esančius aikšteles.",
+      "NoLocationFriendsText": "Leiskite prieigą prie savo vietos, kad matytumėte visus netoliese esančius draugus."
     },
     "gameScreen": {
       "Game": "Žaidimas",

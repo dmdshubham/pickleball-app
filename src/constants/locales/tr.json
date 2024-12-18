@@ -246,7 +246,11 @@
       "WantsToPlay": "oynamak istiyor",
       "IsPlaying": "oynuyor",
       "FriendsPlaying": "Oynayan arkadaşlar",
-      "No": "Hayır"
+      "No": "Hayır",
+      "AllowAccess": "Erişime izin ver",
+      "NoLocationGameText": "Yakınınızdaki tüm oyunları görmek için konumunuza erişime izin verin.",
+      "NoLocationCourtText": "Yakınınızdaki tüm kortları görmek için konumunuza erişime izin verin.",
+      "NoLocationFriendsText": "Yakınınızdaki tüm arkadaşları görmek için konumunuza erişime izin verin."
     },
     "gameScreen": {
       "Game": "Oyun",

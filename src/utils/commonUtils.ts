@@ -33,6 +33,11 @@ import * as Localize from 'react-native-localize';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
+import DeviceInfo from 'react-native-device-info';
+import { OPEN_APP_SETTINGS, OPEN_LOCATION_SETTINGS } from '@constants/settingConstants';
+import { openSettings } from 'react-native-permissions';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -569,4 +574,25 @@ export const openDialer = (phoneNumber: string) => {
       } 
     })
     .catch(() => {});
+};
+
+export const handleGoToSetting = async () => {
+  try {
+    const enabled = await DeviceInfo.isLocationEnabled();
+    if (isiOS) {
+      if (enabled) {
+        Linking.openURL(OPEN_APP_SETTINGS);
+      } else {
+        Linking.openURL(OPEN_LOCATION_SETTINGS);
+      }
+    } else {
+      if (enabled) {
+        openSettings();
+      } else {
+        Linking.openSettings().catch(() => {});
+      }
+    }
+  } catch (error) {
+    sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+  }
 };

@@ -135,7 +135,7 @@ const ProfileSetLocation = () => {
           ) : (
             <LocationDeniedView
               handleGoToSetting={handleGoToSetting}
-              buttonLabel={'Labels.onboarding.Enable_Location_Button'}
+              buttonLabel={'Labels.exploreScreen.AllowAccess'}
             />
           )}
         </View>

@@ -1,63 +1,78 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+/* eslint-disable complexity */
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import { getCourtAPI } from '@apis/Services/courtsApiService';
+import { FilterImg } from '@assets/images';
+import NoLocationCourt from '@assets/images/noLocationCourt';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import ToggleButton from '@components/Button/ToggleButton';
+import CourtsList from '@components/CourtsList';
+import CustomMap from '@components/CustomMap';
+import Filters from '@components/Filters';
+import LocationDeniedView from '@components/LocationDeniedView';
+import PaginationFooter from '@components/PaginationFooter';
+import SignUpModal from '@components/SignUpModal';
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { isiOS } from '@constants/platform';
 import {
-  View,
-  TouchableOpacity,
+  ADD_COURT_NAVIGATOR,
+  ADD_NEW_COURT,
+  EXPLORE_FEED,
+  LOGIN_WELCOME,
+} from '@constants/screens';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
+import { SearchLocationFilter, Status } from '@enums/ENUM';
+import { useFetchLocation } from '@hooks/useFetchLocation';
+import useLocationPermission from '@hooks/useLocationPermission';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useIsFocused } from '@react-navigation/native';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useFetchCourts } from '@redux/hooks/useFetchCourts';
+import { unAuthUser } from '@redux/reducers/authRoles';
+import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
+import { AppDispatch } from '@redux/store';
+import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
+import globalStyles from '@styles/globalStyles';
+import { isGuestUser } from '@utils/authRoles';
+import {
+  getCurrentPosition,
+  getGeocodeFromLatLng,
+  handleGoToSetting,
+} from '@utils/commonUtils';
+import { navigate, replace } from '@utils/navUtils';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  Alert,
+  Linking,
   RefreshControl,
   ScrollView,
-  Alert,
-  ActivityIndicator,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import { FilterImg } from '@assets/images';
-import globalStyles from '@styles/globalStyles';
+import DeviceInfo from 'react-native-device-info';
+import { openSettings } from 'react-native-permissions';
+import { useDispatch } from 'react-redux';
 import Text from '../../../components/Text';
 import {
   Color,
   FontSizes,
   Fonts,
   Length,
-  LoaderSize,
   MapRadius,
   PointValue,
   SkillLevelRange,
   Spacing,
   Timeout,
 } from '../../../constants/common';
-import { styles } from './styles';
-import Filters from '@components/Filters';
 import { filterCourtsData } from './filterCourtsData';
-import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
-import { useDispatch } from 'react-redux';
-import { useFetchLocation } from '@hooks/useFetchLocation';
-import CourtsList from '@components/CourtsList';
-import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
-import ToggleButton from '@components/Button/ToggleButton';
-import CustomMap from '@components/CustomMap';
-import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { styles } from './styles';
 import { CourtsProps } from './types';
-import { isGuestUser } from '@utils/authRoles';
-import { navigate, replace } from '@utils/navUtils';
-import {
-  ADD_COURT_NAVIGATOR,
-  ADD_NEW_COURT,
-  APP,
-  EXPLORE_FEED,
-  LOGIN_WELCOME,
-} from '@constants/screens';
-import SignUpModal from '@components/SignUpModal';
-import { unAuthUser } from '@redux/reducers/authRoles';
-import { useTranslation } from 'react-i18next';
-import { useIsFocused } from '@react-navigation/native';
-import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { getCourtAPI } from '@apis/Services/courtsApiService';
-import { SearchLocationFilter, Status } from '@enums/ENUM';
-import { getGeocodeFromLatLng } from '@utils/commonUtils';
-import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { AppDispatch } from '@redux/store';
-import PaginationFooter from '@components/PaginationFooter';
 
 const Courts = ({
   searchedLocation,
@@ -66,12 +81,6 @@ const Courts = ({
 }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const isGuestLogin = isGuestUser();
-  const { t } = useTranslation();
-  const isFocused = useIsFocused();
-  const userProps = useUserTrackingProps();
-  const { courtsData, loading } = useFetchCourts(MapRadius);
-  const favCourtIdsRef = useRef(favCourtIds);
-
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -80,11 +89,18 @@ const Courts = ({
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState(null);
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
+  const { courtsData, loading, refetch } = useFetchCourts(MapRadius);
+  const favCourtIdsRef = useRef(favCourtIds);
+  useFetchLocation({ setLocation, isRefreshing });
+  const { t } = useTranslation();
+  const isFocused = useIsFocused();
+  const userProps = useUserTrackingProps();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
-  useFetchLocation({ setLocation, isRefreshing });
+  const [sliderValue, setSliderValue] = useState(MapRadius);
 
+  const hasPermission = useLocationPermission();
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
 
   useEffect(() => {
@@ -190,6 +206,24 @@ const Courts = ({
     refreshController();
     await getFavCourt();
     setIsRefreshing(false);
+  };
+
+  const fetchLocation = useCallback(async () => {
+    try {
+      const position = await getCurrentPosition();
+      setLocation(position);
+    } catch (error) {}
+  }, []);
+
+  useEffect(() => {
+    if (hasPermission) {
+      fetchLocation();
+    }
+  }, [hasPermission]);
+
+  const handleCloseFilter = () => {
+    setIsVisibleGamesNear(false);
+    refetch(sliderValue);
   };
 
   const _handleLoadMore = () => {
@@ -327,17 +361,33 @@ const Courts = ({
               </>
             )}
           </View>
-          <ToggleButton
-            isListView={isListView}
-            toggleView={toggleView}
-            bottomPosition={Spacing.large2}
-          />
+
+          {!location?.latitude && (
+            <View style={{ marginBottom: 40, justifyContent: 'center' }}>
+              <NoLocationCourt />
+              <LocationDeniedView
+                handleGoToSetting={() => handleGoToSetting()}
+                buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+                title={t('Labels.exploreScreen.NoLocationCourtText')}
+              />
+            </View>
+          )}
+
+          {filteredData?.length > Length.length0 && (
+            <ToggleButton
+              isListView={isListView}
+              toggleView={toggleView}
+              bottomPosition={Spacing.large2}
+            />
+          )}
           {isVisibleGamesNear ? (
             <Filters
               filterData={filterCourtsData}
-              handleClose={() => setIsVisibleGamesNear(false)}
+              handleClose={handleCloseFilter}
               SkillLevelRangeData={ratingRangeData}
               setRatingRangeData={setRatingRangeData}
+              sliderValue={sliderValue}
+              setSliderValue={setSliderValue}
             />
           ) : null}
           {showSignUpModal ? (
