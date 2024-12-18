@@ -595,4 +595,8 @@ export const handleGoToSetting = async () => {
   } catch (error) {
     sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
   }
+}
+
+export const foramtDateToTime = (time: string) => {
+  return moment.utc(time).format(DateFormat.HH_MM_A);
 };

@@ -59,8 +59,11 @@ export default function Wheel<T>({
   
   const panResponder = React.useMemo(() => {
     return PanResponder.create({
-      onMoveShouldSetPanResponder: () => true,
-      onStartShouldSetPanResponderCapture: () => true,
+      onMoveShouldSetPanResponder: (_, gestureState) => {
+        return Math.abs(gestureState.dx) < Math.abs(gestureState.dy);
+      },
+      onStartShouldSetPanResponder: () => true,
+  
       onPanResponderGrant: () => {
         translateY.current.setValue(0);
         onScroll && onScroll(true);
