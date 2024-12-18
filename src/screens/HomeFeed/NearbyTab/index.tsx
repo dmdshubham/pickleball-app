@@ -23,7 +23,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys, Timeout } from '@constants/common';
+import { Keys, MapRadius, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -33,6 +33,8 @@ import { openSettings } from 'react-native-permissions';
 import DeviceInfo from 'react-native-device-info';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -41,7 +43,6 @@ const NearbyTab = () => {
   const { getTournaments } = useGetTournaments();
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, loading } = useExploreGame(); // For near by Games
-  const radiusToSearchTournament = 100; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const [location, setLocation] = useState();
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
@@ -55,18 +56,23 @@ const NearbyTab = () => {
   const { getFriendsLookingToPlay } = useFriendsPlay();
   useFetchLocation({ setLocation });
 
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  const { willing_to_travel_miles = MapRadius } = userData || {};
+
   useEffect(() => {
     if (location) {
       getTournaments(
         location.latitude,
         location.longitude,
-        radiusToSearchTournament,
+        willing_to_travel_miles,
       );
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
         location.latitude,
         location.longitude,
-        radiusToSearchTournament,
+        willing_to_travel_miles,
       );
     }
   }, [location]);

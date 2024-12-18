@@ -35,7 +35,7 @@ import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
-import { AppDispatch } from '@redux/store';
+import { AppDispatch, RootState } from '@redux/store';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import globalStyles from '@styles/globalStyles';
 import { isGuestUser } from '@utils/authRoles';
@@ -57,7 +57,7 @@ import {
 } from 'react-native';
 import DeviceInfo from 'react-native-device-info';
 import { openSettings } from 'react-native-permissions';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Text from '../../../components/Text';
 import {
   Color,
@@ -98,7 +98,13 @@ const Courts = ({
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
-  const [sliderValue, setSliderValue] = useState(MapRadius);
+
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+  const { willing_to_travel_miles = MapRadius } = userData || {};
+
+  const [sliderValue, setSliderValue] = useState(willing_to_travel_miles);
 
   const hasPermission = useLocationPermission();
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
