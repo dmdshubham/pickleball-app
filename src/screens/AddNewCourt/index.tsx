@@ -146,7 +146,6 @@ const AddNewCourt: React.FC = () => {
       locationName,
       amenity_ids,
       netline_ids,
-      surface_feature_ids,
       total_courts,
       type,
       court_name,
@@ -156,7 +155,6 @@ const AddNewCourt: React.FC = () => {
       locationName.trim() &&
       amenity_ids.length &&
       netline_ids.length &&
-      surface_feature_ids.length &&
       total_courts > 0 &&
       type.trim() &&
       court_name.trim() &&
