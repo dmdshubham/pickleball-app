@@ -3,6 +3,7 @@ import {
   BorderRadius,
   Color,
   Dimension,
+  FlexDirection,
   Height,
   Percentages,
   Position,
@@ -65,6 +66,11 @@ export const styles = StyleSheet.create({
   mapContainer: {
     height: windowHeight / 3,
     marginTop: Spacing.large3,
+  },
+  bottomTexts: {
+    flexDirection: FlexDirection.row, 
+    justifyContent: Alignment.space_between, 
+    marginBottom: Spacing.medium4
   },
   paddingBottom150: { paddingBottom: Spacing.xxxLarge4 },
   suggestionsContainer: {

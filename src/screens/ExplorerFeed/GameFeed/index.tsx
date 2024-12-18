@@ -46,6 +46,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import NoLocationGame from '@assets/images/noLocationGame';
 import { SliderValues } from '@enums/ENUM';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const GameFeed = ({ searchedLocation }: GamesProps) => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -58,7 +59,6 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
-  const radiusToSearchGame = 20; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
@@ -67,14 +67,18 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   const { friendsLookingToPlayData, getFriendsLookingToPlay } =
     useFriendsPlay();
   const initialPageCount = 1;
-  const [sliderValue, setSliderValue] = useState(MapRadius);
+
+  const { userData } = useGetUserDetails();
+  const { willing_to_travel_miles = MapRadius } = userData || {};
+
+  const [sliderValue, setSliderValue] = useState(willing_to_travel_miles);
 
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
       getGameCourtList(
         location.latitude,
         location.longitude,
-        radiusToSearchGame,
+        willing_to_travel_miles,
       );
       if (!friendsLookingToPlayData) {
         // If API not already hit in nearby

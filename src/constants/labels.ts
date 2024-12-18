@@ -631,6 +631,10 @@ export const Labels = {
 
 export const ApiKeys = {
   FILE: 'file',
+  GAME_FORMAT: 'game_format',
+  PLAYER_TYPE: 'player_type',
+  PLAYERS_TYPE: 'players_type',
+  WILLING_TO_TRAVEL: 'willing_to_travel_miles',
 };
 
 export const InputFieldError = {
@@ -658,3 +662,4 @@ export const ActionBottons = {
   CREATE_GAME: 'Create game',
   EXPLORE_FREINDS: 'Explore Friends',
 };
+

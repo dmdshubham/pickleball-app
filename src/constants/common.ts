@@ -564,8 +564,6 @@ export const distanse = [
   'Within 20 miles',
   'Within 30 miles',
 ];
-export const PlayerType = ['Women only', 'Men only', 'Men and women'];
-export const PlayPreference = ['Single', 'Doubles', 'Both'];
 export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced']; // It will be removed if it is not used in the future.
 export const PhoneNo = '772 253 0099';
 

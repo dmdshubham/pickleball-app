@@ -24,6 +24,7 @@ import {
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { RootState } from '@redux/store';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 
@@ -59,9 +60,12 @@ const CustomMap = ({
 
   const radiusInMeters = milesToMeters(radius);
 
-  const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
+  const { userData, getUserDetailAPI } = useGetUserDetails();
+
+  useEffect(() => {
+    getUserDetailAPI();
+  }, []);
+
   const userLocation = {
     latitude: location?.latitude,
     longitude: location?.longitude,

@@ -1,7 +1,7 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, ViewProps, ViewStyle } from 'react-native';
-import MapView, { MapViewProps } from 'react-native-maps';
+import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
 interface CourtAvailability {
   ID: number;
@@ -73,16 +73,17 @@ export interface CustomMapProps extends MapViewProps {
   resetToMaxZoom?: boolean;
   resetSliderValue?: (val: number) => void;
   mapRef?: RefObject<MapView>;
-  handleLongPress: () => void;
+  handleLongPress: (event: LongPressEvent) => void;
   maintainZoomOnLongPress?: boolean;
 }
 
 export interface DropDownListProps {
-  dataList: Array<object>;
+  dataList: Array<object> | Array<string>;
   firstItem: string;
   fromEditProfile?: boolean;
   scrollEnabled?: boolean;
-  selectedGender?: (val: string) => void;
+  onSelect?: (val: string) => void;
+  objectKey?: string;
 }
 export interface ItemProps {
   item: ItemDataProps;
@@ -360,3 +361,15 @@ type SetStatusNavigatorParams = {
 export type RootStackParamList = {
   SetStatusNavigator: NavigatorScreenParams<SetStatusNavigatorParams>;
 };
+
+export interface MapLocationEventProps {
+  addressDetails: {
+    address: string;
+    city: string;
+    zip: string;
+  };
+  geometry: {
+    latitude: number;
+    longitude: number;
+  };
+}
