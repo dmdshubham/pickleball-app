@@ -246,7 +246,11 @@
       "WantsToPlay": "quiere jugar",
       "IsPlaying": "está jugando",
       "FriendsPlaying": "Amigos jugando",
-      "No": "No"
+      "No": "No",
+      "AllowAccess": "Permitir acceso",
+      "NoLocationGameText": "Permita el acceso a su ubicación para ver todos los juegos cerca de usted.",
+      "NoLocationCourtText": "Permita el acceso a su ubicación para ver todas las canchas cerca de usted.",
+      "NoLocationFriendsText": "Permita el acceso a su ubicación para ver a todos los amigos cerca de usted."
     },
     "gameScreen": {
       "Game": "Juego",
