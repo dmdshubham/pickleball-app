@@ -46,8 +46,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import NoLocationGame from '@assets/images/noLocationGame';
 import { SliderValues } from '@enums/ENUM';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const GameFeed = ({ searchedLocation }: GamesProps) => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -69,9 +68,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
     useFriendsPlay();
   const initialPageCount = 1;
 
-  const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
+  const { userData } = useGetUserDetails();
   const { willing_to_travel_miles = MapRadius } = userData || {};
 
   const [sliderValue, setSliderValue] = useState(willing_to_travel_miles);

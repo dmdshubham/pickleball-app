@@ -73,6 +73,7 @@ import {
 import { filterCourtsData } from './filterCourtsData';
 import { styles } from './styles';
 import { CourtsProps } from './types';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const Courts = ({
   searchedLocation,
@@ -99,9 +100,7 @@ const Courts = ({
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
 
-  const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
+  const { userData } = useGetUserDetails();
   const { willing_to_travel_miles = MapRadius } = userData || {};
 
   const [sliderValue, setSliderValue] = useState(willing_to_travel_miles);

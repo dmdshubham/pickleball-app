@@ -3,9 +3,8 @@ import { useLocation } from '../../hooks/useLocation';
 import { getCombinedCourts } from '@apis/Services/courtsApiService';
 import { validationDataLocations } from '../../models/combinedCourtsModel';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
 import { MapRadius } from '@constants/common';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 export const useFetchCombinedCourts = () => {
   const [courtsData, setCourtsData] = useState({ locations: [] });
@@ -14,12 +13,9 @@ export const useFetchCombinedCourts = () => {
   const [page, setPage] = useState(1);
   const [hasMoreData, setHasMoreData] = useState(false);
   const { lat, long, county } = useLocation();
-
-   const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
+  
+  const { userData } = useGetUserDetails();
   const { willing_to_travel_miles = MapRadius } = userData || {};
-
 
   const fetchCourtsData = async (currentPage) => {
     if (!lat || !long || !county) return;

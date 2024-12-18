@@ -35,6 +35,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -56,9 +57,7 @@ const NearbyTab = () => {
   const { getFriendsLookingToPlay } = useFriendsPlay();
   useFetchLocation({ setLocation });
 
-  const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
+  const { userData } = useGetUserDetails();
   const { willing_to_travel_miles = MapRadius } = userData || {};
 
   useEffect(() => {
