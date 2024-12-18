@@ -62,6 +62,7 @@ const GameListPopup = ({
             onClosePress={handleClose}
           />
           <FlatList
+            showsVerticalScrollIndicator={false}
             data={listData}
             extraData={listData}
             keyExtractor={(item, index) => index.toString()}

@@ -17,6 +17,7 @@ import {
   InputMode,
   SkillLevelRange,
   Spacing,
+  UnitOFTime,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -26,7 +27,7 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import DateMonthComponent from '../components/DateMonthComponent';
 import { CreateGameTypeData } from '../../../data/createGameData';
 import { goBack, navigate } from '@utils/navUtils';
-import { NewGame, NewGroup } from '@enums/ENUM';
+import { KeyboardPersistTapsEnum, NewGame, NewGroup } from '@enums/ENUM';
 import { CREATE_NEW_GAME, NEW_GAME_COURT } from '@constants/screens';
 import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
 import Input from '@components/TextInput';
@@ -45,9 +46,9 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFocusEffect } from '@react-navigation/native';
 import { DateData } from 'react-native-calendars';
+import moment from 'moment';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
-const MILLISECONDS_PER_DAY = 24 * MILLISECONDS_PER_HOUR;
 
 const wheelProps = {
   wheelHeight: 90,
@@ -59,10 +60,10 @@ const CreateNewGame = ({ route }) => {
   const { isEdit, isBackPress } = route?.params;
   const [selectedDate, setSelectedDate] = useState<DateData>();
   const [startTimeValue, setStartTimeValue] = useState(
-    Date.now() % MILLISECONDS_PER_DAY,
+    moment().diff(moment().startOf(UnitOFTime.day)),
   );
   const [endTimeValue, setEndTimeValue] = useState(
-    Date.now() % MILLISECONDS_PER_DAY,
+    moment().diff(moment().startOf(UnitOFTime.day)),
   );
   const [selectedUnlimited, setSelectedUnlimited] = useState(false);
   const [numberOfPlayers, setNumberOfPlayers] = useState('');
@@ -244,7 +245,11 @@ const CreateNewGame = ({ route }) => {
           <ActivityIndicatorComponent visible={loading} />
         ) : (
           <SafeAreaView style={globalStyles.flex1}>
-            <ScrollView showsVerticalScrollIndicator={false}>
+            <ScrollView
+              contentContainerStyle={globalStyles.flexGrow}
+              keyboardShouldPersistTaps={KeyboardPersistTapsEnum.HANDLED}
+              nestedScrollEnabled
+              showsVerticalScrollIndicator={false}>
               <Text
                 content={isEdit ? Labels.gameScreen.editGame : Buttons.NEW_GAME}
                 fontFamily={Fonts.workSansMedium}

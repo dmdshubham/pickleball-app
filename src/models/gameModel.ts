@@ -2,7 +2,7 @@ import { ItemProps } from '@components/GameCard/types';
 import { GameType, Length } from '@constants/common';
 import { DATE_FORMATS } from '@constants/formats';
 import { ProfileInfoProps } from '../types/common';
-import { formatDate, insertDecimal } from '@utils/commonUtils';
+import { foramtDateToTime, formatDate, insertDecimal } from '@utils/commonUtils';
 import { Labels } from '@constants/labels';
 
 export interface GameResultType {
@@ -110,8 +110,8 @@ const getGameDate = (start_date: string) =>
   formatDate(start_date, DATE_FORMATS.dddDDMMMM);
 
 const getGameTiming = (start_date: string, end_date: string) => {
-  const startTime = formatDate(start_date, DATE_FORMATS.hmma);
-  const endTime = formatDate(end_date, DATE_FORMATS.hmma);
+  const startTime = foramtDateToTime(start_date);
+  const endTime = foramtDateToTime(end_date);
   return `${startTime} - ${endTime}`;
 };
 
