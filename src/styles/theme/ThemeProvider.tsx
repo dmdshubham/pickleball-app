@@ -12,7 +12,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // setting a Dark mode as default
-  const [isDarkMode, setIsDarkMode] = useState(true); 
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(true); 
   const theme = isDarkMode ? DarkTheme : LightTheme;
 
   const toggleTheme = () => {

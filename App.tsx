@@ -19,7 +19,7 @@ import { ChatEnum } from './src/constants/common';
 import { navigate } from './src/utils/navUtils';
 import * as screens from './src/constants/screens';
 import { initializeSentry } from './src/analytics/sentryAnalytics';
-import { ThemeProvider } from '../pbgo_app/src/styles/theme/ThemeProvider';
+import { ThemeProvider } from './src/styles/theme/ThemeProvider';
 
 initializeSentry();
 
