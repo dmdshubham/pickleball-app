@@ -57,6 +57,17 @@ const PlayerProfile = ({
     if(playerProfileData.willing_to_travel_miles){
       setSliderValue(playerProfileData.willing_to_travel_miles);
     }
+    if(preSelectedLocation.latitude){
+      const currentLocation = {
+        geometry: {
+          location: {
+            lat: preSelectedLocation.latitude,
+            lng: preSelectedLocation.longitude,
+          },
+        },
+      };
+      handleLocationSelect(currentLocation);
+    }
   }, []);
 
   useEffect(()=>{
@@ -129,7 +140,7 @@ const PlayerProfile = ({
           <CustomMap
             radius={MapRadius}
             location={location}
-            marker={preSelectedLocation ?? selectedLocation}
+            marker={selectedLocation}
             showBottomSheet={true}
             isCourtIconAsMarker={false}
           />
