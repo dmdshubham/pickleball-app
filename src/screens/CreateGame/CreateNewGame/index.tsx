@@ -17,7 +17,7 @@ import {
   InputMode,
   SkillLevelRange,
   Spacing,
-  UnitOFTime,
+  UnitOfTime,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -60,10 +60,10 @@ const CreateNewGame = ({ route }) => {
   const { isEdit, isBackPress } = route?.params;
   const [selectedDate, setSelectedDate] = useState<DateData>();
   const [startTimeValue, setStartTimeValue] = useState(
-    moment().diff(moment().startOf(UnitOFTime.day)),
+    moment().diff(moment().startOf(UnitOfTime.day)),
   );
   const [endTimeValue, setEndTimeValue] = useState(
-    moment().diff(moment().startOf(UnitOFTime.day)),
+    moment().diff(moment().startOf(UnitOfTime.day)),
   );
   const [selectedUnlimited, setSelectedUnlimited] = useState(false);
   const [numberOfPlayers, setNumberOfPlayers] = useState('');
