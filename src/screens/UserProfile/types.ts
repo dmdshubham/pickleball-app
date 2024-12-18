@@ -7,6 +7,8 @@ export interface UserDataProps {
   followers_count: string;
   matches: string;
   is_followed: boolean;
+  city?: string;
+  state?: string;
 }
 
 export interface UserPaddleDataProps {

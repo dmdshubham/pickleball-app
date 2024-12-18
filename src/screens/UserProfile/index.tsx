@@ -268,10 +268,17 @@ const UserProfile = ({}) => {
                 }
                 style={styles.userNameFont}
               />
-              <Text
-                content={ProfileUserData?.country}
-                style={styles.userLocation}
-              />
+              {data?.city ? (
+                <Text
+                  content={`${data?.city}, ${data?.state}`}
+                  style={styles.userLocation}
+                />
+              ) : (
+                <Text
+                  content={ProfileUserData?.country}
+                  style={styles.userLocation}
+                />
+              )}
             </View>
           </View>
 

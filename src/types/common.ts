@@ -75,6 +75,9 @@ export interface CustomMapProps extends MapViewProps {
   mapRef?: RefObject<MapView>;
   handleLongPress: () => void;
   maintainZoomOnLongPress?: boolean;
+  isCourtIconAsMarker?: boolean,
+  isFavoriteCourt?: boolean,
+  isCurrentLocationMarker?: boolean,
 }
 
 export interface DropDownListProps {

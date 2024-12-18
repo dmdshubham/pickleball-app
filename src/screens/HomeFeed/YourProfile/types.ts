@@ -40,7 +40,7 @@ export interface PersonalDetailsParams {
 export interface PlayerProfileProps {
   onChangeProfileData: (val: string) => void;
   location?: string;
-  selectedLocation: (location: string) => void;
+  preSelectedLocation: object;
   playerProfileData: any
 }
 

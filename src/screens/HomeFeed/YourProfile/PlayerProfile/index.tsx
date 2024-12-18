@@ -26,7 +26,8 @@ import { SliderValues } from '@enums/ENUM';
 const PlayerProfile = ({
   location,
   onChangeProfileData,
-  playerProfileData
+  playerProfileData,
+  preSelectedLocation
 }: PlayerProfileProps) => {
   const googlePlacesRef = useRef(null);
   const { t } = useTranslation();
@@ -72,6 +73,13 @@ const PlayerProfile = ({
     onChangeProfileData(ApiKeys.GAME_FORMAT, selectedItem.id);
   };
 
+  const onUpdateLocation = (LocDetails) => {
+    onChangeProfileData(ApiKeys.LONGITUDE, LocDetails?.geometry?.location?.lng || 0);
+    onChangeProfileData(ApiKeys.LATITUDE, LocDetails?.geometry?.location?.lat || 0);
+    onChangeProfileData(ApiKeys.CITY, LocDetails?.address_components?.[2]?.short_name || '');
+    onChangeProfileData(ApiKeys.STATE, LocDetails?.address_components?.[3]?.short_name || '');
+  }
+
   return (
     <View style={styles.paddingBottom150}>
       <Text
@@ -84,6 +92,7 @@ const PlayerProfile = ({
           placeholder={t('Placeholders.SEARCH')}
           onPress={(data, details = null) => {
             handleLocationSelect(details);
+            onUpdateLocation(details);
           }}
           onFail={error => {
             Alert.alert(`Error: ${error}`);
@@ -119,8 +128,9 @@ const PlayerProfile = ({
           <CustomMap
             radius={MapRadius}
             location={location}
-            marker={selectedLocation}
+            marker={preSelectedLocation ?? selectedLocation}
             showBottomSheet={true}
+            isCourtIconAsMarker={false}
           />
         )}
       </View>
