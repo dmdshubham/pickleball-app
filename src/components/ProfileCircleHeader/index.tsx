@@ -13,6 +13,7 @@ const ProfileCircleHeader = ({
   isPopupHeader,
   onClosePress,
   onPressHeader,
+  countToShow,
 }: ProfileCircleHeaderProps) => {
   return (
     <TouchableOpacity
@@ -28,7 +29,7 @@ const ProfileCircleHeader = ({
             styles.titleStyle,
             isPopupHeader ? { fontSize: FontSizes.fontMedium5 } : null,
           ]}>
-          {`${ProfileImages.length} ${title} `}
+          {`${countToShow ? countToShow : ProfileImages.length} ${title} `}
           <Text
             style={[
               styles.titleStyle,

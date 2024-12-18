@@ -5,5 +5,5 @@ export interface ProfileCircleHeaderProps {
     isPopupHeader?: boolean;
     onClosePress?: () => void;
     onPressHeader?: () => void;
-
+    countToShow?: number
   }
