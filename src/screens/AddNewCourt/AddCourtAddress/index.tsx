@@ -7,7 +7,7 @@ import Config from 'react-native-config';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
-import { Color, MapRadius } from '@constants/common';
+import { Color, Length, MapRadius } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
 import LocationDeniedView from '@components/LocationDeniedView';
@@ -152,7 +152,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
             value: inputText,
             onChangeText: text => {
               setInputText(text);
-              if (inputText && text.length === 0) {
+              if (inputText && text.length === Length.length0) {
                 onSelectLocation(null);
                 setMarkerPosition(null);
               }
