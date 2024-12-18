@@ -19,7 +19,7 @@ export const MapType = Object.freeze({
 });
 
 export const SliderValues = {
-  MIN: 10,
+  MIN: 20,
   MAX: 120,
 };
 

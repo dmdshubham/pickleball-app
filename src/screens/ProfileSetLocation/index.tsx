@@ -43,7 +43,7 @@ interface LocationTypeProps {
 }
 
 const ProfileSetLocation = () => {
-  const [sliderValue, setSliderValue] = useState(10);
+  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
   const [location, setLocation] = useState<LocationTypeProps>();
   const mapRef = useRef<MapView>(null);
 
