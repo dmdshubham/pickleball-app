@@ -360,3 +360,6 @@ type SetStatusNavigatorParams = {
 export type RootStackParamList = {
   SetStatusNavigator: NavigatorScreenParams<SetStatusNavigatorParams>;
 };
+
+export type ThemeMode = 'light' | 'dark' | 'system';
+

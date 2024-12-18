@@ -12,6 +12,7 @@ export const PasswordStrength = Object.freeze({
 export const Themes = Object.freeze({
   DARK: 'dark',
   LIGHT: 'light',
+  SYSTEM: 'system'
 });
 
 export const MapType = Object.freeze({
