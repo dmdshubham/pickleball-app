@@ -48,11 +48,18 @@ const PlayerProfile = ({
     dispatch(fetchGameDictionaryInfo());
     if(playerProfileData.players_type){
       const selectedPlayerType = gameDictionary?.players_types.find((playerType)=> playerType.id === playerProfileData.players_type)
-      setPlayerType(selectedPlayerType?.player_type ??  gameDictionary?.players_types[0]?.player_type);
+      setPlayerType(selectedPlayerType?.player_type ?? '');
+    }
+    else{
+      setPlayerType(gameDictionary?.players_types[0]?.player_type);
     }
     if(playerProfileData.game_format){
       const selectedGamFormat = gameDictionary?.game_formats.find((gameFormat)=> gameFormat.id === playerProfileData.game_format)
-      setGameFormat(selectedGamFormat?.game_format ??  gameDictionary?.game_formats[0].game_format);
+      setGameFormat(selectedGamFormat?.game_format ?? '');
+    }
+    else{
+      setGameFormat(gameDictionary?.game_formats[0].game_format);
+
     }
     if(playerProfileData.willing_to_travel_miles){
       setSliderValue(playerProfileData.willing_to_travel_miles);
