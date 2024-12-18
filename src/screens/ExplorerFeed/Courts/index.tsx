@@ -61,6 +61,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import Text from '../../../components/Text';
 import {
   Color,
+  CountInt,
   FontSizes,
   Fonts,
   Length,
@@ -149,6 +150,7 @@ const Courts = ({
           lat: searchedLocation?.latitude,
           long: searchedLocation?.longitude,
           filter_by: SearchLocationFilter.CITY,
+          page:CountInt.count1
         };
         const data = await getCourtAPI(params);
         setFilteredData(data);

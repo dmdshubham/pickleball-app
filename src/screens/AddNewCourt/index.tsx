@@ -21,6 +21,7 @@ import { replace } from '@utils/navUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { MapLocationEventProps } from '../../types/common';
 
 // eslint-disable-next-line complexity
 const AddNewCourt: React.FC = () => {
@@ -97,14 +98,7 @@ const AddNewCourt: React.FC = () => {
       setCourtDetails(prevDetails => ({
         ...prevDetails,
         ...newDetails,
-        longitude: autoSuggestLocation?.geometry?.location?.lng || 0,
-        latitude: autoSuggestLocation?.geometry?.location?.lat || 0,
         location_owner: userData?.first_name || '',
-        full_address: autoSuggestLocation?.formatted_address || '',
-        street_address: autoSuggestLocation?.formatted_address || '',
-        state: autoSuggestLocation?.address_components?.[3]?.short_name || '',
-        country: autoSuggestLocation?.address_components?.[2]?.short_name || '',
-        city: autoSuggestLocation?.name || '',
       }));
     },
     [autoSuggestLocation, userData],
@@ -172,16 +166,30 @@ const AddNewCourt: React.FC = () => {
 
   const handleAutoSuggestLocation = useCallback((details: any) => {
     setAutoSuggestLocation(details);
+    handleCourtDetailsChange({
+      longitude: details?.geometry?.location?.lng ?? 0,
+      latitude: details?.geometry?.location?.lat ?? 0,
+      full_address: details?.formatted_address || '',
+      city: details?.address_components?.[0]?.short_name,
+      street_address: details?.formatted_address || '',
+      country: details?.address_components?.[3]?.short_name ?? '',
+      state: details?.address_components?.[2]?.short_name ?? '',
+    });
   }, []);
 
-  const handleMapLocation = useCallback((details: any) => {
-    setMapLocation(details);
-    handleCourtDetailsChange({
-      longitude: details?.geometry?.location?.lng || 0,
-      latitude: details?.geometry?.location?.lat || 0,
-      full_address: details?.formatted_address || '',
-    });
-  }, [handleCourtDetailsChange]);
+  const handleMapLocation = useCallback(
+    (event: MapLocationEventProps) => {
+      setMapLocation(event?.addressDetails);
+      handleCourtDetailsChange({
+        longitude: event?.geometry?.longitude ?? 0,
+        latitude: event?.geometry?.latitude ?? 0,
+        full_address: event?.addressDetails?.address || '',
+        zipcode: event?.addressDetails?.zip ?? '',
+        city: event?.addressDetails?.city ?? '',
+      });
+    },
+    [handleCourtDetailsChange],
+  );
 
   return (
     <CommonSafeAreaView>
