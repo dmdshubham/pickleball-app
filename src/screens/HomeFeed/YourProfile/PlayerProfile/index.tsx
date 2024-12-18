@@ -2,33 +2,74 @@ import DropdownList from '@components/DropdownList';
 import Text from '@components/Text';
 import {
   Color,
-  distanse,
   MapRadius,
-  PlayerType,
-  PlayPreference,
 } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import { Alert, Pressable, View } from 'react-native';
 import { styles } from '../styles';
 import CustomMap from '@components/CustomMap';
-import { PersonalDetailsProps } from '../types';
-import { useRef, useState } from 'react';
+import { PlayerProfileProps } from '../types';
+import { useEffect, useRef, useState } from 'react';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import Config from 'react-native-config';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { useTranslation } from 'react-i18next';
+import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
+import { fetchGameDictionaryInfo } from '@redux/reducers/createGroupSlice';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { ApiKeys, Labels } from '@constants/labels';
+import Slider from '@components/Slider';
+import { SliderValues } from '@enums/ENUM';
 
-const PlayerProfile = ({ handleSearch, location }: PersonalDetailsProps) => {
+const PlayerProfile = ({
+  location,
+  onChangeProfileData,
+  playerProfileData
+}: PlayerProfileProps) => {
   const googlePlacesRef = useRef(null);
   const { t } = useTranslation();
-
+  const { gameDictionary } = useCreateNewGroup();
   const [inputText, setInputText] = useState('');
+  const [playerType, setPlayerType] = useState('');
+  const [gameFormat, setGameFormat] = useState('');
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const dispatch = useDispatch<AppDispatch>();
+  const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
 
   const handleClear = () => {
     setInputText('');
     googlePlacesRef.current?.setAddressText('');
+  };
+
+  useEffect(() => {
+    dispatch(fetchGameDictionaryInfo());
+    if(playerProfileData.players_type){
+      const selectedPlayerType = gameDictionary?.players_types.find((playerType)=> playerType.id === playerProfileData.players_type)
+      setPlayerType(selectedPlayerType?.player_type ??  gameDictionary?.players_types[0]?.player_type);
+    }
+    if(playerProfileData.game_format){
+      const selectedGamFormat = gameDictionary?.game_formats.find((gameFormat)=> gameFormat.id === playerProfileData.game_format)
+      setGameFormat(selectedGamFormat?.game_format ??  gameDictionary?.game_formats[0].game_format);
+    }
+    if(playerProfileData.willing_to_travel_miles){
+      setSliderValue(playerProfileData.willing_to_travel_miles);
+    }
+  }, []);
+
+  useEffect(()=>{
+    onChangeProfileData(ApiKeys.WILLING_TO_TRAVEL, Math.round(sliderValue));
+  },[sliderValue])
+
+  const changePlayerType = (selectedItem: object) => {
+    setPlayerType(selectedItem?.player_type ?? '');
+    onChangeProfileData(ApiKeys.PLAYERS_TYPE, selectedItem.id);
+  };
+
+  const changeGameFormat = (selectedItem: object) => {
+    setGameFormat(selectedItem?.game_format ?? '');
+    onChangeProfileData(ApiKeys.GAME_FORMAT, selectedItem.id);
   };
 
   return (
@@ -83,32 +124,45 @@ const PlayerProfile = ({ handleSearch, location }: PersonalDetailsProps) => {
           />
         )}
       </View>
-      <Text
-        content={'Labels.myAccount.distanceWilling'}
-        style={[globalStyles.header2, globalStyles.marginTop16]}
+      <View style={styles.bottomTexts}>
+        <Text
+          content={'Labels.myAccount.distanceWilling'}
+          style={globalStyles.header2}
+        />
+        <Text
+          content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
+          style={globalStyles.header2}
+        />
+      </View>
+      <Slider
+        min={SliderValues.MIN}
+        max={SliderValues.MAX}
+        sliderValue={sliderValue}
+        onValueChange={setSliderValue}
+        initialValue={SliderValues.MIN}
       />
-      <DropdownList
-        dataList={distanse}
-        firstItem={distanse[0]}
-        fromEditProfile={true}
-      />
+
       <Text
         content={'Labels.myAccount.playerType'}
         style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <DropdownList
-        dataList={PlayerType}
-        firstItem={PlayerType[0]}
+        dataList={gameDictionary.players_types ?? []}
+        firstItem={playerType}
         fromEditProfile={true}
+        objectKey={ApiKeys.PLAYER_TYPE}
+        onSelect={changePlayerType}
       />
       <Text
         content={'Labels.myAccount.playPreference'}
         style={[globalStyles.header2, globalStyles.marginTop16]}
       />
       <DropdownList
-        dataList={PlayPreference}
-        firstItem={PlayPreference[0]}
+        dataList={gameDictionary.game_formats ?? []}
+        firstItem={gameFormat}
         fromEditProfile={true}
+        objectKey={ApiKeys.GAME_FORMAT}
+        onSelect={changeGameFormat}
       />
     </View>
   );

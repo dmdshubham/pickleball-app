@@ -78,11 +78,12 @@ export interface CustomMapProps extends MapViewProps {
 }
 
 export interface DropDownListProps {
-  dataList: Array<object>;
+  dataList: Array<object> | Array<string>;
   firstItem: string;
   fromEditProfile?: boolean;
   scrollEnabled?: boolean;
-  selectedGender?: (val: string) => void;
+  onSelect?: (val: string) => void;
+  objectKey?: string;
 }
 export interface ItemProps {
   item: ItemDataProps;

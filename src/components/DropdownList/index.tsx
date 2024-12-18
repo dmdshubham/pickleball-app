@@ -12,7 +12,8 @@ const DropdownList = ({
   firstItem,
   fromEditProfile,
   scrollEnabled,
-  selectedGender,
+  onSelect,
+  objectKey
 }: DropDownListProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedItem, setSelectedItem] = useState<string>('');
@@ -41,8 +42,9 @@ const DropdownList = ({
     }
   };
   const handleSelect = (item: string) => {
-    selectedGender && selectedGender(item);
-    setSelectedItem(item);
+    onSelect && onSelect(item);
+    if(objectKey) setSelectedItem(item[objectKey])
+    else setSelectedItem(item)
     setIsOpen(false);
   };
   return (
@@ -64,7 +66,7 @@ const DropdownList = ({
           data={dataList}
           style={[fromEditProfile ? styles.editView : null]}
           keyExtractor={(_, index) => index?.toString()}
-          renderItem={({ item }) => RenderItemList({ item, handleSelect })}
+          renderItem={({ item }) => RenderItemList({ item, handleSelect, objectKey })}
           scrollEnabled={scrollEnabled}
         />
       ) : null}
