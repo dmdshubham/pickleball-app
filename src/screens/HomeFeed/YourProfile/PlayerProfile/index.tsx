@@ -21,7 +21,7 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { ApiKeys, Labels } from '@constants/labels';
 import Slider from '@components/Slider';
-import { SliderValues } from '@enums/ENUM';
+import { SliderValues, ClearButtonMode } from '@enums/ENUM';
 
 const PlayerProfile = ({
   location,
@@ -109,6 +109,7 @@ const PlayerProfile = ({
             onChangeText: text => {
               setInputText(text);
             },
+          clearButtonMode:ClearButtonMode.never
           }}
           renderRightButton={() =>
             inputText ? (

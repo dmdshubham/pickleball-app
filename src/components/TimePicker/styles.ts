@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     minWidth: Dimension.dimension125,
-    height: Dimension.xxxLarge4,
+    height: Dimension.dimension110,
     overflow: Overflow.HIDDEN,
     borderRadius: BorderRadius.small2,
     zIndex: 100,
