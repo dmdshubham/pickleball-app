@@ -47,6 +47,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFocusEffect } from '@react-navigation/native';
 import { DateData } from 'react-native-calendars';
 import moment from 'moment';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 
@@ -74,6 +75,10 @@ const CreateNewGame = ({ route }) => {
     min: '',
     max: '',
   });
+
+  const { userData } = useGetUserDetails();
+  const { players_type, game_format } = userData || {};
+
   const gameTypeData = CreateGameTypeData ? CreateGameTypeData : [];
   const [data, setData] = useState(gameTypeData);
   const [createGameData, setCreateGameData] = useState(gameFormatInfo);
@@ -114,6 +119,36 @@ const CreateNewGame = ({ route }) => {
   useEffect(() => {
     dispatch(fetchGameDictionaryInfo());
   }, []);
+
+  useEffect(() => {
+    if (players_type) {
+      setGamePlayerData(prevData =>
+        prevData.map(item => ({
+          ...item,
+          content: item.content.map(subItem =>
+            subItem.id === players_type
+              ? { ...subItem, isSelected: true }
+              : subItem,
+          ),
+        })),
+      );
+    }
+  }, [players_type]);
+
+  useEffect(() => {
+    if (game_format) {
+      setCreateGameData(prevData =>
+        prevData.map(item => ({
+          ...item,
+          content: item.content.map(subItem =>
+            subItem.id === game_format
+              ? { ...subItem, isSelected: true }
+              : subItem,
+          ),
+        })),
+      );
+    }
+  }, [game_format]);
 
   const { t } = useTranslation();
 
@@ -196,8 +231,12 @@ const CreateNewGame = ({ route }) => {
     const maxPlayers = selectedUnlimited ? 0 : parseInt(numberOfPlayers, 10);
     const is_private = gameType === NewGroup.PUBLIC ? false : true;
 
-    const day = selectedDate?.day ? String(selectedDate?.day).padStart(2, '0') : '00';
-    const month = selectedDate?.month ? String(selectedDate?.month).padStart(2, '0') : '00';
+    const day = selectedDate?.day
+      ? String(selectedDate?.day).padStart(2, '0')
+      : '00';
+    const month = selectedDate?.month
+      ? String(selectedDate?.month).padStart(2, '0')
+      : '00';
     const hours = Math.floor(startTimeValue / MILLISECONDS_PER_HOUR)
       .toString()
       .padStart(2, '0');
@@ -270,7 +309,10 @@ const CreateNewGame = ({ route }) => {
                 <View style={styles.selectSubView}>
                   <Text
                     content={'Labels.availability.Start_Time'}
-                    style={[globalStyles.header2, {marginBottom: Spacing.medium2}]}
+                    style={[
+                      globalStyles.header2,
+                      { marginBottom: Spacing.medium2 },
+                    ]}
                   />
                   <TimePicker
                     value={startTimeValue}
@@ -282,7 +324,10 @@ const CreateNewGame = ({ route }) => {
                 <View style={[styles.selectSubView, styles.margin30]}>
                   <Text
                     content={'Labels.availability.End_Time'}
-                    style={[globalStyles.header2, {marginBottom: Spacing.medium2}]}
+                    style={[
+                      globalStyles.header2,
+                      { marginBottom: Spacing.medium2 },
+                    ]}
                   />
 
                   <TimePicker
@@ -294,11 +339,11 @@ const CreateNewGame = ({ route }) => {
                 </View>
               </View>
 
-              {createPlayerData.map((item, index) =>
+              {createPlayerData?.map((item, index) =>
                 renderPlayersTypes({ item, index, type: NewGame.GAMETYPE }),
               )}
 
-              {createGameData.map((item, index) =>
+              {createGameData?.map((item, index) =>
                 renderGameFormats({ item, index, type: NewGroup.GROUP_TYPE }),
               )}
 
