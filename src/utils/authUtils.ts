@@ -15,7 +15,7 @@ export const isEmailValid = (email: string) => {
 };
 
 export const isStringOnly = (str: string) => {
-  const regex = /^[A-Za-z]+$/;
+  const regex = /^[A-Za-z ]+$/;
   return regex.test(str);
 };
 

@@ -49,6 +49,9 @@ const SignupEmail = () => {
   useSignupEmailNavigation({ data, emailVal, setEmail, nameVal, surNameVal });
 
   const doSignup = async () => {
+    setName(nameVal.trim());
+    setSurname(surNameVal.trim());
+
     if (nameVal === '') {
       setNameError('InputFieldError.EMPTY_NAME');
     } else if (nameVal.length < 3 || !isStringOnly(nameVal)) {
@@ -98,21 +101,21 @@ const SignupEmail = () => {
           <SignupEmailHeader openPickleball={openPickleball} />
           <Input
             value={nameVal}
-            onChangeText={value => onChangeName(value.trim())}
+            onChangeText={value => onChangeName(value)}
             placeholder={'Placeholders.ENTER_FIRST_NAME'}
             label={'Labels.onboarding.Name'}
             error={nameError}
           />
           <Input
             value={surNameVal}
-            onChangeText={value => onChangeSurName(value.trim())}
+            onChangeText={value => onChangeSurName(value)}
             placeholder={'Placeholders.ENTER_LAST_NAME'}
             label={'Labels.onboarding.Surname'}
             error={surNameError}
           />
           <Input
             value={emailVal}
-            onChangeText={value => onChangeEmail(value.trim())}
+            onChangeText={value => onChangeEmail(value)}
             placeholder={'Placeholders.ENTER_EMAIL'}
             label={'Labels.common.Email'}
             error={emailError}
