@@ -307,7 +307,7 @@ const PersonalInfo = () => {
             setSurname={setSurname}
             setPhoneNumber={setPhoneNumber}
             phoneNumberError={phoneNumberError}
-            countryCode={selectedCountry.international_country_calling_code}
+            countryCode={selectedCountry?.international_country_calling_code}
             onPressCode={() => setShowCountryModal(true)}
             isShowModal={showCountryModal}
           />
