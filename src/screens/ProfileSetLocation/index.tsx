@@ -118,7 +118,6 @@ const ProfileSetLocation = () => {
       willing_to_travel_miles: Math.round(sliderValue)
     };
     updateUserDetailAPI(params);
-    goBack();
   };
 
   return (

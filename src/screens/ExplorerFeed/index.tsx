@@ -26,9 +26,7 @@ import { ClearButtonMode } from '@enums/ENUM';
 
 const ExploreFeed = ({route}) => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Courts');
-  const [searchText, setSearchText] = useState('');
-
-  const { zipCode, updateLocation, loading } = useLocation();
+  const { updateLocation, loading } = useLocation();
   const userProps = useUserTrackingProps();
   const [location, setLocation] = useState(null);
   const googlePlacesRef = useRef(null);
