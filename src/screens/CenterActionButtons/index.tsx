@@ -60,7 +60,7 @@ const CenterActionButtons = ({
   };
   const findGame = () => {
     hideCenterActionButtons();
-    navigate(screens.GAME_FEED);
+    navigate(screens.EXPLORE_FEED, {isExploreGames : true});
   };
   const createGroup = () => {
     hideCenterActionButtons();

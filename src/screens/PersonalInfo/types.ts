@@ -99,4 +99,5 @@ export interface UpdateUserDetailsApiPropType {
   display_age_consent?: boolean;
   gender?: string;
   bio?: string;
+  willing_to_travel_miles?: number
 }

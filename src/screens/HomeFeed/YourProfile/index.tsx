@@ -88,8 +88,8 @@ const YourProfile = () => {
   const setPlayerProfile = (userData) => {
     const userPlayerProfile = {
       willing_to_travel_miles: userData?.willing_to_travel_miles ?? SliderValues.MIN,
-      players_type: userData.players_type ?? '',
-      game_format: userData.game_format ?? '', 
+      players_type: userData.players_type ?? 1,
+      game_format: userData.game_format ?? 1, 
     }
     if(userData.latitude && userData.longitude){
       setSelectedLocation({
