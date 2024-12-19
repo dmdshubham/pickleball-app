@@ -132,6 +132,7 @@ const CreateNewGame = ({ route }) => {
           ),
         })),
       );
+      setPlayerType(players_type);
     }
   }, [players_type]);
 
@@ -147,6 +148,7 @@ const CreateNewGame = ({ route }) => {
           ),
         })),
       );
+      setGameFormats(game_format);
     }
   }, [game_format]);
 
