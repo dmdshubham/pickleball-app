@@ -1,10 +1,9 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, SafeAreaView, View } from 'react-native';
 import TabHeader from '../../components/TabHeader';
 import { styles } from './styles';
 import GameFeed from './GameFeed';
 import Courts from './Courts';
-import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { useLocation } from '@hooks/useLocation';
 import FriendsFeed from './FriendsFeed';
 import globalStyles from '@styles/globalStyles';
@@ -25,7 +24,7 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import { rw } from '@utils/commonUtils';
 import { ClearButtonMode } from '@enums/ENUM';
 
-const ExploreFeed = () => {
+const ExploreFeed = ({route}) => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Courts');
   const [searchText, setSearchText] = useState('');
 
@@ -60,6 +59,12 @@ const ExploreFeed = () => {
       fetchLocation();
     }, []),
   );
+
+  useEffect(() => {
+    if(route?.params?.isExploreGames){
+      setTab('Labels.exploreScreen.Games');
+    }
+  }, [route]);
 
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
