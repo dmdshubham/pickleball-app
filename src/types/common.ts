@@ -75,9 +75,9 @@ export interface CustomMapProps extends MapViewProps {
   mapRef?: RefObject<MapView>;
   handleLongPress: (event: LongPressEvent) => void;
   maintainZoomOnLongPress?: boolean;
-  isCourtIconAsMarker?: boolean,
-  isFavoriteCourt?: boolean,
-  isCurrentLocationMarker?: boolean,
+  isCourtIconAsMarker?: boolean;
+  isFavoriteCourt?: boolean;
+  isCurrentLocationMarker?: boolean;
 }
 
 export interface DropDownListProps {
@@ -375,4 +375,10 @@ export interface MapLocationEventProps {
     latitude: number;
     longitude: number;
   };
+}
+
+export interface GeoAddressComponentType {
+  long_name: string;
+  short_name: string;
+  types: string[];
 }

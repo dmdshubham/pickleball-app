@@ -70,4 +70,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.large3,
     paddingTop: Spacing.xLarge3,
   },
+  keyboardAware:{
+    height:Percentages.hundred
+  }
 });

@@ -81,7 +81,7 @@ export interface EnterCodeProps {
 export interface StepOneProfileParams {
   first_name: string;
   last_name: string;
-  profile_step: number;
+  profile_step?: number;
 }
 
 export interface ConfirmOtpParamsTypes {
