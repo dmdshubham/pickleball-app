@@ -1,14 +1,16 @@
 import { BlockUser } from '../reducers/blockUserSlice';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@redux/store';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@redux/store';
 
 const useBlockUser = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const handleBlockUser = (userId: string) => {
-    console.log('userId', userId);
 
+  const { state: blockUserData, loading } = useSelector(
+    (state: RootState) => state?.reducer?.blockUserSlice,
+  );
+  const handleBlockUser = (userId: string) => {
     dispatch(BlockUser(userId));
   };
-  return { handleBlockUser };
+  return { handleBlockUser, blockUserData, loading };
 };
 export default useBlockUser;

@@ -22,6 +22,7 @@ const ProfileOptionModal = ({
   is_followed,
   onPressBlockedAccount,
   isMyAccount,
+  isBlocked,
 }: ProfileOptionModalProps) => {
   const { t } = useTranslation();
 
@@ -57,6 +58,15 @@ const ProfileOptionModal = ({
             is_followed
               ? t('Labels.contacts.following')
               : t('Labels.contacts.follow')
+          }
+          style={styles.editSubText}
+        />
+      ) : item.label === Labels.contacts.block ? (
+        <Text
+          content={
+            isBlocked
+              ? t('Labels.contacts.unBlock')
+              : t('Labels.contacts.block')
           }
           style={styles.editSubText}
         />

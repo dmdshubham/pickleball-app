@@ -73,8 +73,8 @@ const UserProfile = ({}) => {
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
   const [profileImage, setProfileImage] = useState('');
-  const { handleBlockUser } = useBlockUser();
-  const { handleUnblockUser } = useUnblockUser();
+  const { handleBlockUser, blockUserData } = useBlockUser();
+  const { handleUnblockUser, unblockUserData } = useUnblockUser();
 
   const {
     userData,
@@ -88,6 +88,16 @@ const UserProfile = ({}) => {
 
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
+  const { getBlockList } = useBlockedAccounts();
+  const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
+  const [isBlocked, setIsBlocked] = useState(false);
+  useEffect(() => {
+    getBlockList();
+  }, [blockUserData, unblockUserData]);
+
+  useEffect(() => {
+    setIsBlocked(blockUserList?.some(item => item.uuid === userId));
+  }, [blockUserList]);
 
   useEffect(() => {
     if (userData) {
@@ -118,8 +128,7 @@ const UserProfile = ({}) => {
     handleFollow();
   };
   const blockUser = () => {
-    console.log('helllo block');
-    if ('block') {
+    if (isBlocked) {
       handleUnblockUser(userId);
     } else {
       handleBlockUser(userId);
@@ -143,10 +152,10 @@ const UserProfile = ({}) => {
   };
 
   const onPressBlock = () => {
-    console.log('here');
-
     setSheetVisible(false);
-    setAlertFor(t('Labels.contacts.block'));
+    setAlertFor(
+      isBlocked ? t('Labels.contacts.unBlock') : t('Labels.contacts.block'),
+    );
     setAlertModal(true);
   };
 
@@ -428,6 +437,7 @@ const UserProfile = ({}) => {
         onPressBlockedAccount={() => onPressBlockedAccount()}
         is_followed={data?.is_followed}
         isMyAccount={isLoggedinUser}
+        isBlocked={isBlocked}
       />
 
       <AlertModal
@@ -435,6 +445,7 @@ const UserProfile = ({}) => {
         setSheetVisible={setAlertModal}
         alertFor={alertFor}
         unfollowUser={unfollowUser}
+        isBlocked={isBlocked}
         blockUser={blockUser}
       />
 

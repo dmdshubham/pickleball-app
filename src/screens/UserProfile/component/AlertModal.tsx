@@ -47,7 +47,8 @@ const AlertModal = ({
                   <TextWrapper style={styles.spacing16} />
                   <Button
                     onPress={() =>
-                      alertFor === t('Labels.contacts.block')
+                      alertFor === t('Labels.contacts.block') ||
+                      alertFor === t('Labels.contacts.unBlock')
                         ? blockUser()
                         : unfollowUser
                     }
