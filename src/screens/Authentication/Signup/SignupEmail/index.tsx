@@ -98,21 +98,21 @@ const SignupEmail = () => {
           <SignupEmailHeader openPickleball={openPickleball} />
           <Input
             value={nameVal}
-            onChangeText={value => onChangeName(value)}
+            onChangeText={value => onChangeName(value.trim())}
             placeholder={'Placeholders.ENTER_FIRST_NAME'}
             label={'Labels.onboarding.Name'}
             error={nameError}
           />
           <Input
             value={surNameVal}
-            onChangeText={value => onChangeSurName(value)}
+            onChangeText={value => onChangeSurName(value.trim())}
             placeholder={'Placeholders.ENTER_LAST_NAME'}
             label={'Labels.onboarding.Surname'}
             error={surNameError}
           />
           <Input
             value={emailVal}
-            onChangeText={value => onChangeEmail(value)}
+            onChangeText={value => onChangeEmail(value.trim())}
             placeholder={'Placeholders.ENTER_EMAIL'}
             label={'Labels.common.Email'}
             error={emailError}
