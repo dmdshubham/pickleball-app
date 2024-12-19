@@ -429,7 +429,7 @@ export enum Length {
   length4 = 4,
   length5 = 5,
   length6 = 6,
-  length10 = 10
+  length10 = 10,
 }
 
 export enum InputMode {
@@ -631,6 +631,7 @@ export enum ChatEnum {
   court = 'court',
   none = 'none',
   oparator = 'operator',
+  games = 'games',
 }
 
 export enum LoaderSize {
@@ -710,5 +711,5 @@ export const PointValue = {
   point8: 0.8,
 };
 export enum UnitOfTime {
-  day = 'day'
+  day = 'day',
 }

@@ -25,7 +25,7 @@ const GroupSettingsMenu = ({
       case ChatEnum.members:
         onPressMember();
         break;
-      case ChatEnum.game:
+      case ChatEnum.games:
         onPressGame();
         break;
       case SliceNames.courts:
@@ -56,6 +56,11 @@ const GroupSettingsMenu = ({
     .filter(item => {
       if (channel?.customType === String(ChatEnum.PrivateChat)) {
         return t(item.label) === Labels.chatFeed.leaveGroup;
+      } else if (channel?.customType === String(ChatEnum.court)) {
+        return (
+          t(item.label) === Labels.chatFeed.members ||
+          t(item.label) === Labels.chatFeed.leaveGroup
+        );
       } else if (channel?.myMemberState === String(ChatEnum.joined)) {
         return item;
       } else {

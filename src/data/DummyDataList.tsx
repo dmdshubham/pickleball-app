@@ -313,7 +313,6 @@ export const SignUpModalList = [
   },
 ];
 
-
 export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
 
@@ -567,8 +566,8 @@ export const groupSettingsMenu = [
   },
   {
     icon: <ChatGameIcon />,
-    label: 'Labels.exploreScreen.Game',
-    key: ChatEnum.game,
+    label: 'Labels.exploreScreen.Games',
+    key: ChatEnum.games,
   },
   {
     icon: <ChatCourtsIcon strokeWidth={2} />,
