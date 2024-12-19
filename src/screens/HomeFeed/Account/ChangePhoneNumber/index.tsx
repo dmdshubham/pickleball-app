@@ -177,7 +177,7 @@ const ChangePhoneNumber = () => {
         <View style={styles.otpView}>
           <StepHeader heading="Labels.onboarding.codeSentTo" />
           <StepHeader
-            heading={`${selectedCountry.international_country_calling_code} ${formattedPhoneNumber(phoneNumberVal)}`}
+            heading={`${selectedCountry?.international_country_calling_code} ${formattedPhoneNumber(phoneNumberVal)}`}
           />
           <EnterCode
             onPressContinue={() => handleConfirmOtp()}
@@ -231,7 +231,7 @@ const ChangePhoneNumber = () => {
                       <View style={styles.countryCodeWrapper}>
                         <Text
                           content={
-                            selectedCountry.international_country_calling_code
+                            selectedCountry?.international_country_calling_code
                           }
                           fontFamily={Fonts.workSansMedium}
                           fontSize={FontSizes.fontLarge2}
