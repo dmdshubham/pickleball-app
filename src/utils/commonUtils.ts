@@ -26,7 +26,12 @@ import {
   KM_TO_MILES,
   METERS_TO_KILOMETERS,
 } from '@constants/common';
-import { AlertBoxProps, CalendarDateEvents, Court } from '../types/common';
+import {
+  AlertBoxProps,
+  CalendarDateEvents,
+  Court,
+  GeoAddressComponentType,
+} from '../types/common';
 import { Days } from '../data/days';
 import { DummyUserImage } from '../data/DummyDataList';
 import * as Localize from 'react-native-localize';
@@ -545,7 +550,10 @@ export const checkIsLoginUser = (id: string) => {
 };
 
 // this function is just to get location details based on lat long
-export const getGeocodeFromLatLng = async (latitude, longitude) => {
+export const getGeocodeFromLatLng = async (
+  latitude: number,
+  longitude: number,
+) => {
   const GOOGLE_API_KEY = Config.GOOOGLE_KEY;
   const url = `${API_ENDPOINTS.GOOGLE_API}=${latitude},${longitude}&key=${GOOGLE_API_KEY}`;
 
@@ -554,11 +562,14 @@ export const getGeocodeFromLatLng = async (latitude, longitude) => {
     const result = response.data.results[0];
     return {
       address: result.formatted_address,
-      city: result.address_components.find(c =>
+      city: result.address_components.find((c: GeoAddressComponentType) =>
         c.types.includes(SearchLocationFilter.LOCALITY),
       )?.long_name,
-      zip: result.address_components.find(c =>
+      zip: result.address_components.find((c: GeoAddressComponentType) =>
         c.types.includes(SearchLocationFilter.POSTAL_CODE),
+      )?.long_name,
+      country: result.address_components.find((c: GeoAddressComponentType) =>
+        c.types.includes(SearchLocationFilter.COUNTRY),
       )?.long_name,
     };
   }

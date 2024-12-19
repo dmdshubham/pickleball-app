@@ -17,6 +17,8 @@ import { alertBox } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import { useDeleteAccount } from './hooks/useDeleteAccount';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { RootState } from '@redux/store';
+import { useSelector } from 'react-redux';
 
 export const AccountSettingList = [
   { icon: <Mail />, itemName: 'Labels.myAccount.emailAddress' },
@@ -28,6 +30,9 @@ export const AccountSettingList = [
 
 const Account = () => {
   const { t } = useTranslation();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
   const { deleteMyAccount, loading } = useDeleteAccount();
 
   const deleteAccountConfirmation = () => {
@@ -53,17 +58,31 @@ const Account = () => {
       case 'Labels.myAccount.deleteMyAccount':
         deleteAccountConfirmation();
         break;
+      case 'Labels.myAccount.addPhone':
       case 'Labels.myAccount.changePhone':
-        navigate(CHANGE_PHONE_NUMBER);
+        navigate(CHANGE_PHONE_NUMBER, {
+          title: itemName,
+        });
         break;
     }
   };
+
+  const updatedAccountSettingList = AccountSettingList?.map(val => {
+    if (val.itemName === 'Labels.myAccount.changePhone') {
+      const updatedItemName = userData?.phone
+        ? 'Labels.myAccount.changePhone'
+        : 'Labels.myAccount.addPhone';
+      return { ...val, itemName: updatedItemName };
+    }
+    return val;
+  });
+
   return (
     <CommonSafeAreaView>
       <Header title={'Labels.myAccount.account'} goBack={goBack} />
       <ActivityIndicatorComponent visible={loading} />
       <FlatList
-        data={AccountSettingList}
+        data={updatedAccountSettingList}
         renderItem={({ item }) =>
           RenderAccountSettings({ item, handleAccountSetting })
         }

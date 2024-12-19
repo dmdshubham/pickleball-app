@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import TextWrapper from '@components/TextWrapper';
 import { styles } from './styles';
@@ -6,6 +6,7 @@ import Button from '@components/Button';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Percentages,
   ProfileEnum,
   Steps,
@@ -24,7 +25,10 @@ import { BOTTOM_TAB } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import EnterCode from './EnterCode';
-import { alertBox, formatPhoneNumber } from '@utils/commonUtils';
+import {
+  alertBox,
+  formatPhoneNumber,
+} from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -38,6 +42,7 @@ import { Status } from '@enums/ENUM';
 import { ConfirmOtpParamsTypes, StepOneProfileParams } from './types';
 import { defaultCountryObj } from '../../data/DummyDataList';
 import { useTranslation } from 'react-i18next';
+import * as Localize from 'react-native-localize';
 
 type PersonalInfoRouteProps = RouteProp<RootStackParamList, 'PersonalInfo'>;
 
@@ -83,6 +88,20 @@ const PersonalInfo = () => {
   const [restartTimer, setRestartTimer] = useState<boolean>(false);
 
   const userProps = useUserTrackingProps();
+
+  const getCountryFromLatLong = useCallback(async () => {
+    const countryShortName = Localize.getCountry();
+    if (countryShortName && CountryCodeList) {
+      const currentCountry = CountryCodeList?.filter(
+        val => val?.abbreviation_2_digit === countryShortName,
+      );
+      setSelectedCountry(currentCountry[CountInt.count0]);
+    }
+  }, [CountryCodeList]);
+
+  useEffect(() => {
+    getCountryFromLatLong();
+  }, [getCountryFromLatLong]);
 
   useEffect(() => {
     const navigateToStep = route?.params?.navigateToStep;
@@ -149,7 +168,7 @@ const PersonalInfo = () => {
     }
   }, [userData]);
 
-  const _handleOtpSend = (type: string, params?: StepOneProfileParams) => {
+  const _handleOtpSend = (type: string) => {
     setIsLoading(true);
     dispatch(
       postSendVerificationCode({
@@ -162,7 +181,6 @@ const PersonalInfo = () => {
           res?.meta?.requestStatus === Status.FULLFILLED &&
           type === ProfileEnum.sendOtp
         ) {
-          updateUserDetailAPI(params);
           setStep(StepsUI.enterCode);
           setStepCount(Steps.Step2);
           setHeader('Labels.onboarding.codeSentTo');
@@ -178,11 +196,12 @@ const PersonalInfo = () => {
       .finally(() => setIsLoading(false));
   };
 
-  const _handleConfirmOtp = (apiParams: ConfirmOtpParamsTypes) => {
+  const _handleConfirmOtp = (apiParams: ConfirmOtpParamsTypes, updateProfileparams?: StepOneProfileParams) => {
     setIsLoading(true);
     dispatch(postConfirmVerificationCode(apiParams))
       .then(response => {
         if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          updateUserDetailAPI(updateProfileparams);
           setStep(StepsUI.uploadProfile);
           setStepCount(Steps.Step3);
           setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
@@ -212,13 +231,7 @@ const PersonalInfo = () => {
         phoneNumber
         // nicknameVal !== userData?.handle
       ) {
-        const userDetailsParams = {
-          first_name: nameVal,
-          last_name: surNameVal,
-          // handle: nicknameVal,
-          profile_step: Steps.Step1,
-        };
-        _handleOtpSend(ProfileEnum.sendOtp, userDetailsParams);
+        _handleOtpSend(ProfileEnum.sendOtp);
       }
     } else if (step === StepsUI.enterCode && otp.join('')) {
       let confirmOtpParams = {
@@ -227,7 +240,13 @@ const PersonalInfo = () => {
         code: otp.join(''),
         phone_country_id: Number(selectedCountry?.id),
       };
-      _handleConfirmOtp(confirmOtpParams);
+      const userDetailsParams = {
+        first_name: nameVal,
+        last_name: surNameVal,
+        // handle: nicknameVal,
+        profile_step: Steps.Step1
+      };
+      _handleConfirmOtp(confirmOtpParams, userDetailsParams);
     } else if (step === StepsUI.uploadProfile) {
       setStep(StepsUI.birthday);
       setStepCount(Steps.Step3);
