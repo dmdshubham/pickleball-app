@@ -14,6 +14,8 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import EmptyStateComponent from '../component/EmptyStateComponent';
 import { push } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
+import { useSelector } from 'react-redux';
 
 const FollowingList = ({}) => {
   const { t } = useTranslation();
@@ -24,6 +26,22 @@ const FollowingList = ({}) => {
   const { followingData, loading, error, getUserFollowingList } =
     useGetUserFollowingList();
   const { followUser, unFollowUser } = useFollowUser();
+  const { getBlockList } = useBlockedAccounts();
+  const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
+
+  useEffect(() => {
+    getBlockList();
+  }, []);
+
+  useEffect(() => {
+    const updatedList = followingList?.map(followingUser => ({
+      ...followingUser,
+      isBlock: blockUserList.some(
+        blockedUser => blockedUser.uuid === followingUser.uuid,
+      ),
+    }));
+    setFollowingList(updatedList);
+  }, [blockUserList, followingData]);
 
   useEffect(() => {
     setFollowingList(followingData);
@@ -53,6 +71,8 @@ const FollowingList = ({}) => {
   };
 
   const renderContactItem = ({ item, index }: any) => {
+    console.log('item', item);
+
     return (
       <FollowingListItem
         contact={item}
@@ -85,7 +105,7 @@ const FollowingList = ({}) => {
         extraData={followingList}
         renderItem={renderContactItem}
         keyExtractor={item => item?.uuid}
-        ItemSeparatorComponent={() => <View style={styles.sepreterView}></View>}
+        ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
         ListEmptyComponent={() => (
           <View style={styles.alignCenter}>
             <EmptyStateComponent text={''} />

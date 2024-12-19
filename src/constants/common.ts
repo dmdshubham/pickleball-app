@@ -507,6 +507,8 @@ export enum SliceNames {
   blockUserList = 'blockUserList',
   friendsPlay = 'friendsPlay',
   gameDetail = 'gameDetail',
+  blockUser = 'blockUser',
+  unblockuser = 'unblockUser',
 }
 
 export enum GameType {

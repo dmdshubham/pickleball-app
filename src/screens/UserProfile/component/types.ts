@@ -5,6 +5,7 @@ export interface AlertModalProps {
   setSheetVisible: (visible: boolean) => void;
   alertFor: string;
   unfollowUser: () => void;
+  blockUser: () => void;
 }
 
 export interface ProfileOptionModalProps {

@@ -54,6 +54,10 @@ import UserPaddleList from './component/UserPaddleList';
 import { UserPaddleDataProps } from './types';
 import { BLOCKED_LIST } from '../../constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import useBlockUser from './hooks/useBlockUser';
+import useUnblockUser from './hooks/useUnblockUser';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
+import { useSelector } from 'react-redux';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
@@ -69,6 +73,9 @@ const UserProfile = ({}) => {
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
   const [profileImage, setProfileImage] = useState('');
+  const { handleBlockUser } = useBlockUser();
+  const { handleUnblockUser } = useUnblockUser();
+
   const {
     userData,
     paddleData,
@@ -110,6 +117,15 @@ const UserProfile = ({}) => {
     setAlertModal(false);
     handleFollow();
   };
+  const blockUser = () => {
+    console.log('helllo block');
+    if ('block') {
+      handleUnblockUser(userId);
+    } else {
+      handleBlockUser(userId);
+    }
+    setAlertModal(false);
+  };
 
   const reportUser = () => {
     setReportModal(false);
@@ -127,6 +143,8 @@ const UserProfile = ({}) => {
   };
 
   const onPressBlock = () => {
+    console.log('here');
+
     setSheetVisible(false);
     setAlertFor(t('Labels.contacts.block'));
     setAlertModal(true);
@@ -417,6 +435,7 @@ const UserProfile = ({}) => {
         setSheetVisible={setAlertModal}
         alertFor={alertFor}
         unfollowUser={unfollowUser}
+        blockUser={blockUser}
       />
 
       <ReportUserModal

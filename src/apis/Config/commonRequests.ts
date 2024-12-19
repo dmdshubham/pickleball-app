@@ -39,8 +39,12 @@ const handleRequest = async (
     if (requestMethod(request) === RequestMethodsEnum.GET) {
       response = await request(url, { headers });
     } else {
+      console.log('url~~~~~~~~~~~~', url);
+
       response = await request(url, data, { headers });
     }
+    // console.log('response~~~~~~~~~~~~', response);
+
     return response?.data;
   } catch (error: any) {
     const apiError = error?.response?.data?.error;
@@ -76,7 +80,7 @@ export const postData = (
 
 export const patchData = (
   url: string,
-  data: any,
+  data?: any,
   headers?: Record<string, string>,
 ) => {
   return handleRequest(client.patch, url, data, headers);
@@ -84,4 +88,11 @@ export const patchData = (
 
 export const deleteData = (url: string, headers?: Record<string, string>) => {
   return handleRequest(client.delete, url, undefined, headers);
+};
+export const putData = (
+  url: string,
+  data?: any,
+  headers?: Record<string, string>,
+) => {
+  return handleRequest(client.put, url, data, headers);
 };

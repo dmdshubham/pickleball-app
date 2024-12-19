@@ -43,6 +43,7 @@ import deleteAccountSlice from '@screens/HomeFeed/Account/reducers/deleteAccount
 import blockUserList from './blockUserListSlice';
 import friendsPlaySlice from './friendsPlaySlice';
 import gameDetailSlice from './gameDetailSlice';
+import blockUsersSlice from '../../screens/UserProfile/reducers/blockUserSlice';
 
 const rootReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -86,9 +87,10 @@ const rootReducer = combineReducers({
   sendBirdChat: sendbirdChatSlice,
   joinGroup: joinGroupSlice,
   deleteAccount: deleteAccountSlice,
-  blockUserList:blockUserList,
+  blockUserList: blockUserList,
   friendsPlay: friendsPlaySlice,
-  gameDetails: gameDetailSlice
+  gameDetails: gameDetailSlice,
+  blockUserSlice: blockUsersSlice,
 });
 
 export default rootReducer;
