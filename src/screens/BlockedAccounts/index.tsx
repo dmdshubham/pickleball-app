@@ -31,11 +31,7 @@ const BlockedList = () => {
   };
 
   const handleUnblock = item => {
-    console.log(item);
     item?.uuid ? handleUnblockUser(item?.uuid) : null;
-
-    //TODO
-    //Unblock button functionality will be implement here
   };
 
   const handlePlusButton = () => {

@@ -7,8 +7,6 @@ import { unblockUserAPI } from '@apis/Services/blockAPIService';
 export const UnblockUser = createAsyncThunk(
   `${SliceNames.unblockuser}/UnblockUser`,
   async (userID: string, { rejectWithValue }) => {
-    console.log(userID);
-
     try {
       const response = await unblockUserAPI(userID);
       return response;
