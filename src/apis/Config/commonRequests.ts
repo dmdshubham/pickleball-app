@@ -39,11 +39,8 @@ const handleRequest = async (
     if (requestMethod(request) === RequestMethodsEnum.GET) {
       response = await request(url, { headers });
     } else {
-      console.log('url~~~~~~~~~~~~', url);
-
       response = await request(url, data, { headers });
     }
-    // console.log('response~~~~~~~~~~~~', response);
 
     return response?.data;
   } catch (error: any) {

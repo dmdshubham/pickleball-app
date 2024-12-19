@@ -108,30 +108,28 @@ const HomeFeed = () => {
 
   const handleStepNavigation = () => {
     const step = userData?.profile_step;
-    navigate(PERSONAL_INFO);
+    switch (true) {
+      case step === 0:
+        navigate(PERSONAL_INFO);
+        break;
+      case step === Steps.Step1:
+        navigate(PERSONAL_INFO, { navigateToStep: Steps.Step2 });
+        break;
+      case step === Steps.Step2:
+        navigate(PERSONAL_INFO, { navigateToStep: Steps.Step3 });
+        break;
+      case step === Steps.Step3:
+        navigate(PROFILE_GAME_INFO);
+        break;
+      case step === Steps.Step4:
+        navigate(PROFILE_SET_LOCATION);
+        break;
+      case step === Steps.Step5:
+        navigate(screen.PROFILE_FAV_COURTS);
+        break;
 
-    // switch (true) {
-    //   case step === 0:
-    //     navigate(PERSONAL_INFO);
-    //     break;
-    //   case step === Steps.Step1:
-    //     navigate(PERSONAL_INFO, { navigateToStep: Steps.Step2 });
-    //     break;
-    //   case step === Steps.Step2:
-    //     navigate(PERSONAL_INFO, { navigateToStep: Steps.Step3 });
-    //     break;
-    //   case step === Steps.Step3:
-    //     navigate(PROFILE_GAME_INFO);
-    //     break;
-    //   case step === Steps.Step4:
-    //     navigate(PROFILE_SET_LOCATION);
-    //     break;
-    //   case step === Steps.Step5:
-    //     navigate(screen.PROFILE_FAV_COURTS);
-    //     break;
-
-    //   default:
-    // }
+      default:
+    }
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
       screenName: HOME_FEED,
     });
@@ -275,10 +273,9 @@ const HomeFeed = () => {
                   />
                 ) : null
               }>
-              {/* {userData && userData?.profile_step < Steps.Step6 */}
-              {/* ? */}
-              {completeProfileCard()}
-              {/* : null} */}
+              {userData && userData?.profile_step < Steps.Step6
+                ? completeProfileCard()
+                : null}
               <>
                 <View style={styles.headerStyle}>
                   <TabHeader
