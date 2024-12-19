@@ -256,6 +256,7 @@ const PersonalInfo = () => {
       const params = {
         dob: dob,
         profile_step: Steps.Step3,
+        display_age_consent: isChecked,
       };
       updateUserDetailAPI(params);
       navigate(PROFILE_GAME_INFO);
