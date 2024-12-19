@@ -39,7 +39,7 @@ const SearchBar = ({
     } else {
       setSearchVal(q);
     }
-    handleSearch(q);
+    handleSearch(q?.trim());
   };
 
   const onSearchComplete = () => {
