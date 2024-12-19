@@ -1,8 +1,6 @@
 /* eslint-disable complexity */
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { FilterImg } from '@assets/images';
 import NoLocationCourt from '@assets/images/noLocationCourt';
@@ -15,17 +13,12 @@ import LocationDeniedView from '@components/LocationDeniedView';
 import PaginationFooter from '@components/PaginationFooter';
 import SignUpModal from '@components/SignUpModal';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { isiOS } from '@constants/platform';
 import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
   EXPLORE_FEED,
   LOGIN_WELCOME,
 } from '@constants/screens';
-import {
-  OPEN_APP_SETTINGS,
-  OPEN_LOCATION_SETTINGS,
-} from '@constants/settingConstants';
 import { SearchLocationFilter, Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
@@ -35,7 +28,7 @@ import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
-import { AppDispatch, RootState } from '@redux/store';
+import { AppDispatch } from '@redux/store';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import globalStyles from '@styles/globalStyles';
 import { isGuestUser } from '@utils/authRoles';
@@ -49,14 +42,11 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Alert,
-  Linking,
   RefreshControl,
   ScrollView,
   TouchableOpacity,
   View,
 } from 'react-native';
-import DeviceInfo from 'react-native-device-info';
-import { openSettings } from 'react-native-permissions';
 import { useDispatch, useSelector } from 'react-redux';
 import Text from '../../../components/Text';
 import {
@@ -117,9 +107,6 @@ const Courts = ({
     if (!isGuestLogin) {
       getFavCourt();
     }
-    return () => {
-      !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
-    };
   }, []);
 
   useEffect(() => {
