@@ -81,7 +81,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
       );
       if (!friendsLookingToPlayData) {
         // If API not already hit in nearby
-        getFriendsLookingToPlay(initialPageCount);
+        !isGuestLogin && getFriendsLookingToPlay(initialPageCount);
       }
     }
   }, [location]);
