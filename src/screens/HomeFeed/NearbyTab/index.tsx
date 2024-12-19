@@ -21,7 +21,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
-import { Affirmatives } from '@enums/ENUM';
+import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
 import { Keys, MapRadius, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
@@ -58,20 +58,20 @@ const NearbyTab = () => {
   useFetchLocation({ setLocation });
 
   const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles = MapRadius } = userData || {};
+  const { willing_to_travel_miles } = userData || {};
 
   useEffect(() => {
     if (location) {
       getTournaments(
         location.latitude,
         location.longitude,
-        willing_to_travel_miles,
+        willing_to_travel_miles ?? SliderValues.MIN,
       );
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
         location.latitude,
         location.longitude,
-        willing_to_travel_miles,
+        willing_to_travel_miles ?? SliderValues.MIN,
       );
     }
   }, [location]);

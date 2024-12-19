@@ -59,7 +59,7 @@ const PlayerProfile = ({
     }
     else{
       setGameFormat(gameDictionary?.game_formats[0].game_format);
-
+    
     }
     if(playerProfileData.willing_to_travel_miles){
       setSliderValue(playerProfileData.willing_to_travel_miles);
@@ -145,7 +145,7 @@ const PlayerProfile = ({
       <View style={styles.mapContainer}>
         {location && (
           <CustomMap
-            radius={MapRadius}
+            radius={sliderValue}
             location={location}
             marker={selectedLocation}
             showBottomSheet={true}

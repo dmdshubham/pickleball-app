@@ -45,8 +45,8 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import NoLocationGame from '@assets/images/noLocationGame';
-import { SliderValues } from '@enums/ENUM';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { SliderValues } from '@enums/ENUM';
 
 const GameFeed = ({ searchedLocation }: GamesProps) => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -69,16 +69,15 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   const initialPageCount = 1;
 
   const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles = MapRadius } = userData || {};
+  const { willing_to_travel_miles } = userData ?? {};
 
-  const [sliderValue, setSliderValue] = useState(willing_to_travel_miles);
-
+  const [sliderValue, setSliderValue] = useState(willing_to_travel_miles ?? SliderValues.MIN);
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
       getGameCourtList(
         location.latitude,
         location.longitude,
-        willing_to_travel_miles,
+        sliderValue,
       );
       if (!friendsLookingToPlayData) {
         // If API not already hit in nearby

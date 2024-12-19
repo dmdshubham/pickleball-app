@@ -35,6 +35,7 @@ import DeviceInfo from 'react-native-device-info';
 import { AppDispatch } from '@redux/store';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 interface LocationTypeProps {
   latitude: number;
   longitude: number;
@@ -46,6 +47,7 @@ const ProfileSetLocation = () => {
   const [sliderValue, setSliderValue] = useState(SliderValues.MIN);
   const [location, setLocation] = useState<LocationTypeProps>();
   const mapRef = useRef<MapView>(null);
+  const { updateUserDetailAPI } = useUpdateUserDetails();
 
   const dispatch = useDispatch<AppDispatch>();
 
@@ -105,9 +107,18 @@ const ProfileSetLocation = () => {
       radius: sliderValue,
       courts: courtsData,
     });
+    updatePlayerProfile();
     amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
       screenName: PROFILE_SET_LOCATION,
     });
+  };
+
+  const updatePlayerProfile = () => {
+    const params = {
+      willing_to_travel_miles: Math.round(sliderValue)
+    };
+    updateUserDetailAPI(params);
+    goBack();
   };
 
   return (
