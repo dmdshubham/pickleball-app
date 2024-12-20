@@ -88,10 +88,6 @@ const UserProfile = ({}) => {
     }
   }, [userData]);
 
-  useEffect(() => {
-    User.image.length > 0 ? setProfileImage(User.image) : null;
-  }, [isFocused, User.image.length]);
-
   useFocusEffect(
     useCallback(() => {
       getUserProfileDetails(userId);
@@ -250,11 +246,9 @@ const UserProfile = ({}) => {
           <View style={styles.userprofileView}>
             <Image
               source={
-                profileImage
-                  ? { uri: profileImage }
-                  : data?.profile_image
-                    ? { uri: data?.profile_image }
-                    : CHAT_USER_DEFAULT_PIC
+                data?.profile_image
+                  ? { uri: data?.profile_image }
+                  : CHAT_USER_DEFAULT_PIC
               }
               style={styles.profileImageView}
             />
