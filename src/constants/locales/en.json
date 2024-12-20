@@ -713,6 +713,8 @@
     "yourAreOffline": "You're offline.",
     "requiredInternet": "Like Pickleball requires a paddle, PickleballGo requires the Internet. Please restore your connection and try again.",
     "PhoneNumberChanged": "Phone Number Changed",
-    "PhoneNumberChangedMessage": "Your phone number has been successfully updated."
+    "PhoneNumberChangedMessage": "Your phone number has been successfully updated.",
+    "AccessDenied": "Access Denied",
+    "JoinChannel": "Join the channel to see its members."
   }
 }

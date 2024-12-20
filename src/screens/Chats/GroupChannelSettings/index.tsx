@@ -35,6 +35,7 @@ import Text from '@components/Text';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { navigate } from '@utils/navUtils';
 import {
+  alertBox,
   getChannelName,
   getChannelProfileUrl,
   leaveFromGroup,
@@ -50,6 +51,7 @@ import { AppDispatch } from '@redux/store';
 import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
 import { Status } from '@enums/ENUM';
 import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
+import { t } from 'i18next';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -124,11 +126,18 @@ const GroupChannelSettings = () => {
     Menu: () => (
       <GroupSettingsMenu
         onChangeToggle={onChangeToggle}
-        onPressMember={() =>
-          navigation.push(GROUP_CHANNEL_MEMBERS, {
-            channelUrl: params.channelUrl,
-          })
-        }
+        onPressMember={() => {
+          if (channel?.myMemberState === String(ChatEnum.joined)) {
+            navigation.push(GROUP_CHANNEL_MEMBERS, {
+              channelUrl: params.channelUrl,
+            });
+          } else {
+            alertBox({
+              title: t('Alert.AccessDenied'),
+              message: t('Alert.JoinChannel'),
+            });
+          }
+        }}
         onPressLeaveGroup={() => leaveGroup()}
         onPressGame={() => onPressGame()}
         onPressCourts={() => onPressCourts()}
