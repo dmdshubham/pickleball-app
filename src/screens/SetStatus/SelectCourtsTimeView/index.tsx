@@ -268,17 +268,18 @@ const SelectCourtsTimeView = ({
         </View>
         {type === CourtAndTimeListType.TIMES && (
           <View style={styles.courtListViewItem}>
+            {/* TODO: time being commenting this anytime option           
             <Text
               content={'Labels.setStatus.Anytime'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.courtName}
-            />
+            /> */}
             {/** TODO: for anytime selection works need BE changes to be done */}
-            <TouchableOpacity onPress={() => {}}>
-              {/* {isAnytimeSelected ? <RadioSelected /> : <RadioUnseleted />} */}
-              <RadioUnseleted />
-            </TouchableOpacity>
+            {/* <TouchableOpacity onPress={() => {}}> */}
+            {/* {isAnytimeSelected ? <RadioSelected /> : <RadioUnseleted />} */}
+            {/* <RadioUnseleted />
+            </TouchableOpacity> */}
           </View>
         )}
         {/* Conditional rendering for no data */}
