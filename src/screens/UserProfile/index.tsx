@@ -267,12 +267,12 @@ const UserProfile = ({}) => {
                 }
                 style={styles.userNameFont}
               />
-              {data?.city && (
+              {data?.city ? (
                 <Text
                   content={`${data?.city}, ${data?.state}`}
                   style={styles.userLocation}
                 />
-              )}
+              ) : null}
             </View>
           </View>
 
