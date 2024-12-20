@@ -1,6 +1,6 @@
-import { View, RefreshControl, ScrollView, Animated } from 'react-native';
+import { View, RefreshControl, ScrollView, Animated, Alert } from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Color, MapRadius, Spacing, Steps } from '../../constants/common';
+import { Color, Length, MapRadius, Steps } from '../../constants/common';
 import { styles } from './styles';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useDispatch, useSelector } from 'react-redux';
@@ -31,6 +31,7 @@ import ProgressView from '@components/ProgressView';
 import AnimatedView from './AnimatedView';
 import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
 import OnboardingFooter from '@components/Footer/Onboarding';
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 
 const ProfileFavCourts = ({ route }) => {
   const { radius, courts } = route.params;
@@ -114,6 +115,10 @@ const ProfileFavCourts = ({ route }) => {
       if (prevFavCourtIds.includes(id)) {
         return prevFavCourtIds.filter(item => item !== id);
       } else {
+        if (favCourtIds.length === Length.length5) {
+          Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
+          return prevFavCourtIds;
+        }
         return [...prevFavCourtIds, id];
       }
     });
