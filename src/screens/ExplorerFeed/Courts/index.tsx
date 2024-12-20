@@ -50,6 +50,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 import Text from '../../../components/Text';
 import {
+  Alignment,
   Color,
   CountInt,
   FontSizes,
@@ -362,7 +363,7 @@ const Courts = ({
           </View>
 
           {!location?.latitude && !isLocationFetching && (
-            <View style={{ marginBottom: 40, justifyContent: 'center' }}>
+            <View style={styles.noLocationContainer}>
               <NoLocationCourt />
               <LocationDeniedView
                 handleGoToSetting={() => handleGoToSetting()}

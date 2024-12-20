@@ -45,4 +45,8 @@ export const styles = StyleSheet.create({
     paddingVertical: Spacing.medium1,
     marginBottom: rh(Spacing.large2),
   },
+  noLocationContainer: {
+    marginBottom: Spacing.xxLarge3,
+    justifyContent: Alignment.center,
+  },
 });
