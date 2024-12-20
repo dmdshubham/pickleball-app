@@ -26,11 +26,15 @@ export const styles = StyleSheet.create({
   },
   flatlistStyle: {
     gap: Spacing.medium4,
-    height: Percentages.hundred,
   },
   marginLeft: { marginLeft: Spacing.medium2 },
   rnTextStyle: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontLarge2,
   },
+  accessLocationContainer:{
+    flex:Dimension.xxxxSmall2,
+    justifyContent: Alignment.flex_end,
+    marginBottom: Spacing.xxLarge3,
+  }
 });

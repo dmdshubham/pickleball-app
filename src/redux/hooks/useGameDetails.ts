@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
-import { gameDetail } from '@redux/reducers/gameDetailSlice';
+import { gameDetail, resetGameDetailData } from '@redux/reducers/gameDetailSlice';
 
 export const useGameDetail = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -13,5 +13,9 @@ export const useGameDetail = () => {
     dispatch(gameDetail(gameId));
   };
 
-  return { loading, error, gameDetailData, getGameDetail };
+  const resetGameDetail = () => {
+    dispatch(resetGameDetailData());
+  };
+
+  return { loading, error, gameDetailData, getGameDetail, resetGameDetail };
 };

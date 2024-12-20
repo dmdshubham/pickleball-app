@@ -313,7 +313,6 @@ export const SignUpModalList = [
   },
 ];
 
-
 export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
 
@@ -567,8 +566,8 @@ export const groupSettingsMenu = [
   },
   {
     icon: <ChatGameIcon />,
-    label: 'Labels.exploreScreen.Game',
-    key: ChatEnum.game,
+    label: 'Labels.exploreScreen.Games',
+    key: ChatEnum.games,
   },
   {
     icon: <ChatCourtsIcon strokeWidth={2} />,
@@ -840,4 +839,74 @@ export const gamesResults = [
     team2: [{ player: 'K. West' }],
     score: { team1: 0, team2: 11 },
   },
+];
+
+export const countryPhoneLengthArr = [
+  { countryCode: '+1', numberLength: 10 }, // USA, Canada, etc.
+  { countryCode: '+7', numberLength: 10 }, // Russia, Kazakhstan
+  { countryCode: '+20', numberLength: 10 }, // Egypt
+  { countryCode: '+27', numberLength: 9 }, // South Africa
+  { countryCode: '+30', numberLength: 10 }, // Greece
+  { countryCode: '+31', numberLength: 9 }, // Netherlands
+  { countryCode: '+32', numberLength: 9 }, // Belgium
+  { countryCode: '+33', numberLength: 9 }, // France
+  { countryCode: '+34', numberLength: 9 }, // Spain
+  { countryCode: '+36', numberLength: 9 }, // Hungary
+  { countryCode: '+39', numberLength: 10 }, // Italy
+  { countryCode: '+40', numberLength: 10 }, // Romania
+  { countryCode: '+44', numberLength: 10 }, // United Kingdom
+  { countryCode: '+45', numberLength: 8 }, // Denmark
+  { countryCode: '+46', numberLength: 10 }, // Sweden
+  { countryCode: '+47', numberLength: 8 }, // Norway
+  { countryCode: '+48', numberLength: 9 }, // Poland
+  { countryCode: '+49', numberLength: 11 }, // Germany
+  { countryCode: '+52', numberLength: 10 }, // Mexico
+  { countryCode: '+54', numberLength: 10 }, // Argentina
+  { countryCode: '+55', numberLength: 11 }, // Brazil
+  { countryCode: '+56', numberLength: 9 }, // Chile
+  { countryCode: '+57', numberLength: 10 }, // Colombia
+  { countryCode: '+58', numberLength: 11 }, // Venezuela
+  { countryCode: '+60', numberLength: 10 }, // Malaysia
+  { countryCode: '+61', numberLength: 9 }, // Australia
+  { countryCode: '+62', numberLength: 11 }, // Indonesia
+  { countryCode: '+63', numberLength: 10 }, // Philippines
+  { countryCode: '+64', numberLength: 9 }, // New Zealand
+  { countryCode: '+65', numberLength: 8 }, // Singapore
+  { countryCode: '+66', numberLength: 9 }, // Thailand
+  { countryCode: '+81', numberLength: 10 }, // Japan
+  { countryCode: '+82', numberLength: 10 }, // South Korea
+  { countryCode: '+84', numberLength: 9 }, // Vietnam
+  { countryCode: '+86', numberLength: 11 }, // China
+  { countryCode: '+90', numberLength: 10 }, // Turkey
+  { countryCode: '+91', numberLength: 10 }, // India
+  { countryCode: '+92', numberLength: 10 }, // Pakistan
+  { countryCode: '+93', numberLength: 9 }, // Afghanistan
+  { countryCode: '+94', numberLength: 10 }, // Sri Lanka
+  { countryCode: '+95', numberLength: 9 }, // Myanmar
+  { countryCode: '+98', numberLength: 10 }, // Iran
+  { countryCode: '+211', numberLength: 9 }, // South Sudan
+  { countryCode: '+212', numberLength: 9 }, // Morocco
+  { countryCode: '+213', numberLength: 9 }, // Algeria
+  { countryCode: '+216', numberLength: 8 }, // Tunisia
+  { countryCode: '+218', numberLength: 9 }, // Libya
+  { countryCode: '+220', numberLength: 8 }, // Gambia
+  { countryCode: '+221', numberLength: 9 }, // Senegal
+  { countryCode: '+222', numberLength: 9 }, // Mauritania
+  { countryCode: '+223', numberLength: 8 }, // Mali
+  { countryCode: '+224', numberLength: 9 }, // Guinea
+  { countryCode: '+225', numberLength: 10 }, // Ivory Coast
+  { countryCode: '+226', numberLength: 8 }, // Burkina Faso
+  { countryCode: '+227', numberLength: 8 }, // Niger
+  { countryCode: '+228', numberLength: 8 }, // Togo
+  { countryCode: '+229', numberLength: 8 }, // Benin
+  { countryCode: '+230', numberLength: 8 }, // Mauritius
+  { countryCode: '+231', numberLength: 7 }, // Liberia
+  { countryCode: '+232', numberLength: 8 }, // Sierra Leone
+  { countryCode: '+233', numberLength: 9 }, // Ghana
+  { countryCode: '+234', numberLength: 10 }, // Nigeria
+  { countryCode: '+254', numberLength: 9 }, // Kenya
+  { countryCode: '+255', numberLength: 9 }, // Tanzania
+  { countryCode: '+256', numberLength: 9 }, // Uganda
+  { countryCode: '+260', numberLength: 9 }, // Zambia
+  { countryCode: '+263', numberLength: 9 }, // Zimbabwe
 ];

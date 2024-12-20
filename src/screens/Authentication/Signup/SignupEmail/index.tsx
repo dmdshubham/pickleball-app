@@ -49,13 +49,17 @@ const SignupEmail = () => {
   useSignupEmailNavigation({ data, emailVal, setEmail, nameVal, surNameVal });
 
   const doSignup = async () => {
-    if (nameVal === '') {
+    const trimmedName = nameVal.trim();
+    const trimmedSurName = surNameVal.trim();
+    setName(trimmedName);
+    setSurname(trimmedSurName);
+    if (trimmedName === '') {
       setNameError('InputFieldError.EMPTY_NAME');
-    } else if (nameVal.length < 3 || !isStringOnly(nameVal)) {
+    } else if (trimmedName.length < 3 || !isStringOnly(trimmedName)) {
       setNameError('InputFieldError.VALID_FIRST_NAME');
-    } else if (surNameVal === '') {
+    } else if (trimmedSurName === '') {
       setSurNameError('InputFieldError.EMPTY_SURNAME');
-    } else if (surNameVal.length < 3 || !isStringOnly(surNameVal)) {
+    } else if (trimmedSurName.length < 3 || !isStringOnly(trimmedSurName)) {
       setSurNameError('InputFieldError.VALID_LAST_NAME');
     } else if (emailVal == '') {
       setEmailError('InputFieldError.EMPTY_EMAIL');

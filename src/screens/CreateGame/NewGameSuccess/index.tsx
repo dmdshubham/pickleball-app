@@ -21,7 +21,7 @@ import {
 import { navigate, reset } from '@utils/navUtils';
 import { CREATE_NEW_GAME, GAME_INFO } from '@constants/screens';
 import { useRoute } from '@react-navigation/native';
-import { getFormattedTimes } from '@utils/commonUtils';
+import { foramtDateToTime } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import * as screens from '@constants/screens';
 import { changeApiGameObj } from '../../../models/gameModel';
@@ -65,7 +65,6 @@ const NewGameSuccess = () => {
     navigate(GAME_INFO, { gameDetails: gameObj });
   };
 
-  const times = getFormattedTimes(response);
   const { t } = useTranslation();
 
   return (
@@ -81,7 +80,7 @@ const NewGameSuccess = () => {
         />
         <Text content={formattedDate} style={styles.dateText} />
         <Text
-          content={`${times?.start_time} - ${times.end_time}`}
+          content={`${foramtDateToTime(response?.start_date)} - ${foramtDateToTime(response?.end_date)}`}
           style={styles.dateText}
         />
         <Text

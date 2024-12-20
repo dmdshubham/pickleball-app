@@ -10,7 +10,6 @@ import {
   GenderPrefix,
   Spacing,
   Steps,
-  User,
 } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
@@ -25,6 +24,7 @@ import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { SliderValues } from '@enums/ENUM';
 
 const YourProfile = () => {
   const { userData, getUserDetailAPI, updateDetail } = useGetUserDetails();
@@ -48,6 +48,7 @@ const YourProfile = () => {
   const [studentEmailError, setStudentEmailError] = useState('');
   const [isChecked, setIsChecked] = useState(true);
   const [tabName, setTab] = useState('Labels.myAccount.personalInfo');
+  const [playerProfileData, setPlayerProfileData] = useState({});
 
   const [date, setDate] = useState('');
   const [month, setMonth] = useState('');
@@ -79,7 +80,24 @@ const YourProfile = () => {
       setAboutYourSelf,
       setNickname,
     });
+
+    setPlayerProfile(userData)
   }, [userData]);
+
+  const setPlayerProfile = (userData) => {
+    const userPlayerProfile = {
+      willing_to_travel_miles: userData?.willing_to_travel_miles ?? SliderValues.MIN,
+      players_type: userData.players_type ?? 1,
+      game_format: userData.game_format ?? 1, 
+    }
+    if(userData.latitude && userData.longitude){
+      setSelectedLocation({
+        latitude: userData.latitude,
+        longitude: userData.longitude
+      })
+    }
+    setPlayerProfileData(userPlayerProfile)
+  }
 
   const updateUserDetails = () => {
     const params = {
@@ -91,23 +109,33 @@ const YourProfile = () => {
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
       bio: aboutYourSelf ?? '',
     };
-    if(nicknameVal){
+    if (nicknameVal) {
       params.handle = nicknameVal;
     }
     updateUserDetailAPI(params);
     goBack();
   };
 
+  const updatePlayerProfile = () => {
+    const params = playerProfileData;
+    updateUserDetailAPI(params);
+    goBack();
+  };
+
   const handleOnSave = () => {
-    checkValidField({
-      nameVal,
-      surNameVal,
-      studentEmailVal,
-      setNameError,
-      setSurnameError,
-      setStudentEmailError,
-      updateUserDetails,
-    });
+    if (tabName === 'Labels.myAccount.personalInfo') {
+      checkValidField({
+        nameVal,
+        surNameVal,
+        studentEmailVal,
+        setNameError,
+        setSurnameError,
+        setStudentEmailError,
+        updateUserDetails,
+      });
+    } else {
+      updatePlayerProfile();
+    }
   };
 
   const tabItemPress = (itemName: any) => {
@@ -132,11 +160,14 @@ const YourProfile = () => {
         break;
     }
   };
-  const handleSearch = () => {
-    // it will handle once API integrate
+  const onChangeProfileData = (key: string, value: string) => {
+    setPlayerProfileData(prevData => {
+      prevData[key] = value;
+      return prevData;
+    });
   };
+
   const handleSetProfilePic = (image: string) => {
-    User.image = image;
     setProfilePic(image);
   };
 
@@ -196,9 +227,10 @@ const YourProfile = () => {
               <PersonalDetails personalDetailsParams={personalDetailsParams} />
             ) : (
               <PlayerProfile
-                handleSearch={handleSearch}
+                onChangeProfileData={onChangeProfileData}
                 location={location}
-                selectedLocation={selectedLocation}
+                preSelectedLocation={selectedLocation}
+                playerProfileData={playerProfileData}
               />
             )}
           </View>

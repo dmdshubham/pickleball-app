@@ -9,6 +9,7 @@ export interface AddInfoProps {
   phoneNumberError: string;
   onPressCode: () => void;
   isShowModal: boolean;
+  maxPhoneNumberLength?: number
 }
 
 export interface AddProfilePicProps {
@@ -81,7 +82,7 @@ export interface EnterCodeProps {
 export interface StepOneProfileParams {
   first_name: string;
   last_name: string;
-  profile_step: number;
+  profile_step?: number;
 }
 
 export interface ConfirmOtpParamsTypes {
@@ -99,4 +100,5 @@ export interface UpdateUserDetailsApiPropType {
   display_age_consent?: boolean;
   gender?: string;
   bio?: string;
+  willing_to_travel_miles?: number
 }

@@ -16,7 +16,7 @@ import {
   Fonts,
   Steps,
 } from '@constants/common';
-import { Buttons } from '@constants/labels';
+import { Buttons, Labels } from '@constants/labels';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
 import GameCardDetails from '@components/GameCard/GameCardDetails';
 import Text from '@components/Text';
@@ -46,6 +46,7 @@ import { alertBox } from '@utils/commonUtils';
 import { GoingMemberListTypeProps } from './types';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import globalStyles from '@styles/globalStyles';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -61,7 +62,8 @@ const GameInfo = ({ route }) => {
   const isGuestLogin = isGuestUser();
   const { gameDetails, gameId, isGameRequest = false } = route?.params;
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
-  const { getGameDetail, gameDetailData, loading } = useGameDetail();
+  const { getGameDetail, gameDetailData, loading, resetGameDetail } =
+    useGameDetail();
   const [showSignupModal, setShowSignupModal] = useState(false);
   const [isOrganiser, setIsOrganiser] = useState(false);
   const { joinGameWithCode, joinGameData } = useJoinGame();
@@ -80,6 +82,7 @@ const GameInfo = ({ route }) => {
     if ((gameId || gameDetails.id) && !isGuestLogin) {
       getGameDetail(gameId ?? gameDetails.id);
     }
+    return () => resetGameDetail();
   }, []);
 
   useEffect(() => {
@@ -192,6 +195,19 @@ const GameInfo = ({ route }) => {
     return isGuestLogin ? false : isOrganiser;
   };
 
+  // Returns bool if player on not member can send invite
+  const canUserInviteOther = () => {
+    if (isUserOrganiser()) { // Game creator
+      return true;
+    } else {
+      if (isJoined && canInviteOther) { // Player
+        return true;
+      } else { // Non-player or permission not allowed to player
+        return false;
+      }
+    }
+  };
+
   const onEditGame = () => {
     // push(screens.CREATE_NEW_GAME, { isEdit: true });
   };
@@ -226,7 +242,8 @@ const GameInfo = ({ route }) => {
     if (isUserOrganiser()) {
       return Buttons.SendMessage;
     } else if (isJoined) {
-      return Buttons.INVITE_FRIENDS;
+      if (canUserInviteOther()) return Buttons.INVITE_FRIENDS;
+      else return Labels.homeFeed.Joined;
     } else {
       return Buttons.JOIN;
     }
@@ -249,7 +266,7 @@ const GameInfo = ({ route }) => {
     if (isUserOrganiser()) {
       sendMessageToGameGroup();
     } else if (isJoined) {
-      inviteFriends();
+      if (canUserInviteOther()) inviteFriends();
     } else {
       onJoinPress();
     }
@@ -328,43 +345,51 @@ const GameInfo = ({ route }) => {
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />
-            <TouchableOpacity
-              style={styles.plusIconView}
-              onPress={plusButtonClick}>
-              <PlusBlack />
-            </TouchableOpacity>
+            {canUserInviteOther() ? (
+              <TouchableOpacity
+                style={styles.plusIconView}
+                onPress={plusButtonClick}>
+                <PlusBlack />
+              </TouchableOpacity>
+            ) : null}
           </View>
-          <ScrollView>
-            <View style={styles.flexRow}>
-              <WhiteCheck />
-              <Text
-                content={`${t('Labels.gameScreen.Going')} (${goingMemberList.length})`}
-                style={styles.playerCount}
-              />
+          {loading ? (
+            <View style={globalStyles.marginTop24}>
+              <ActivityIndicatorComponent withModal={false} visible={loading} />
             </View>
-            <FlatList
-              data={goingMemberList}
-              extraData={goingMemberList}
-              scrollEnabled={false}
-              renderItem={renderProfiles}
-              contentContainerStyle={styles.playerList}
-            />
-            <View style={styles.flexRow}>
-              <WhiteClock />
-              <Text
-                content={`${t('Labels.gameScreen.Invited')} (${invitedMemberList.length})`}
-                style={styles.playerCount}
+          ) : (
+            <ScrollView>
+              <View style={styles.flexRow}>
+                <WhiteCheck />
+                <Text
+                  content={`${t('Labels.gameScreen.Going')} (${goingMemberList.length})`}
+                  style={styles.playerCount}
+                />
+              </View>
+              <FlatList
+                data={goingMemberList}
+                extraData={goingMemberList}
+                scrollEnabled={false}
+                renderItem={renderProfiles}
+                contentContainerStyle={styles.playerList}
               />
-            </View>
-            <FlatList
-              data={invitedMemberList}
-              extraData={invitedMemberList}
-              scrollEnabled={false}
-              renderItem={renderProfiles}
-              contentContainerStyle={styles.playerList}
-            />
-            <View style={styles.bottonView} />
-          </ScrollView>
+              <View style={styles.flexRow}>
+                <WhiteClock />
+                <Text
+                  content={`${t('Labels.gameScreen.Invited')} (${invitedMemberList.length})`}
+                  style={styles.playerCount}
+                />
+              </View>
+              <FlatList
+                data={invitedMemberList}
+                extraData={invitedMemberList}
+                scrollEnabled={false}
+                renderItem={renderProfiles}
+                contentContainerStyle={styles.playerList}
+              />
+              <View style={styles.bottonView} />
+            </ScrollView>
+          )}
         </View>
         {isGameRequest ? deleteConfirmGameRqstBtn() : viewJoinGameBtn()}
         {showGamePermissions && (
@@ -385,7 +410,6 @@ const GameInfo = ({ route }) => {
             undoJoin={undoJoinGame}
           />
         ) : null}
-        {loading ? <ActivityIndicatorComponent visible={loading} /> : null}
       </>
     );
   };

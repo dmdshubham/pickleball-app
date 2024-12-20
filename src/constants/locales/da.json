@@ -249,7 +249,11 @@
       "WantsToPlay": "vil spille",
       "IsPlaying": "spiller",
       "FriendsPlaying": "Venner, der spiller",
-      "No": "Nej"
+      "No": "Nej",
+      "AllowAccess": "Tillad adgang",
+      "NoLocationGameText": "Giv adgang til din placering for at se alle spil i nærheden.",
+      "NoLocationCourtText": "Giv adgang til din placering for at se alle baner i nærheden.",
+      "NoLocationFriendsText": "Giv adgang til din placering for at se alle venner i nærheden."
     },
     "gameScreen": {
       "Game": "Spil",

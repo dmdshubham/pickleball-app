@@ -99,7 +99,7 @@ export default function TimePicker({
           onScroll={onScroll}
           textStyle={textStyle}
           {...wheelProps}
-          wheelHeight={Dimension.dimension110}
+          wheelHeight={Dimension.dimension125}
         />
       );
 
@@ -124,7 +124,7 @@ export default function TimePicker({
           onScroll={onScroll}
           textStyle={textStyle}
           {...wheelProps}
-          wheelHeight={Dimension.dimension110}
+          wheelHeight={Dimension.dimension125}
         />
       );
     case TimeType.min:
@@ -139,7 +139,7 @@ export default function TimePicker({
           onScroll={onScroll}
           textStyle={textStyle}
           {...wheelProps}
-          wheelHeight={Dimension.dimension110}
+          wheelHeight={Dimension.dimension125}
         />
       );
     default:

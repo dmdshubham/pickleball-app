@@ -4,7 +4,7 @@ import { friendsLookingToPlay } from '@redux/reducers/friendsPlaySlice';
 export const useFriendsPlay = () => {
   const dispatch = useDispatch();
 
-  const { loading, error, friendsLookingToPlayData } = useSelector(
+  const { loading, error, friendsLookingToPlayData, pageNum } = useSelector(
     state => state.reducer.friendsPlay,
   );
 
@@ -13,5 +13,5 @@ export const useFriendsPlay = () => {
 
   };
 
-  return { loading, error, friendsLookingToPlayData, getFriendsLookingToPlay };
+  return { loading, error, friendsLookingToPlayData, pageNum, getFriendsLookingToPlay };
 };

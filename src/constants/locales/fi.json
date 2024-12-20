@@ -246,7 +246,11 @@
       "WantsToPlay": "haluaa pelata",
       "IsPlaying": "on pelaamassa",
       "FriendsPlaying": "Ystävät, jotka pelaavat",
-      "No": "Ei"
+      "No": "Ei",
+      "AllowAccess": "Salli pääsy",
+      "NoLocationGameText": "Salli sijaintisi käyttö nähdäksesi kaikki pelit lähelläsi.",
+      "NoLocationCourtText": "Salli sijaintisi käyttö nähdäksesi kaikki kentät lähelläsi.",
+      "NoLocationFriendsText": "Salli sijaintisi käyttö nähdäksesi kaikki ystävät lähelläsi."
     },
     "gameScreen": {
       "Game": "Peli",

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import globalStyles from '@styles/globalStyles';
@@ -6,7 +6,7 @@ import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { otherContacts } from '../../../data/DummyDataList';
 import ContactListItem from '@screens/Followers/components/ContactListItem';
 import { styles } from './styles';
-import { useRoute } from '@react-navigation/native';
+import { useFocusEffect, useRoute } from '@react-navigation/native';
 import useGetUserFollowingList from '@redux/hooks/useGetUserFollowingList';
 import FollowingListItem from '../component/FollowingListItem';
 import useFollowUser from '@redux/hooks/useFollowUser';
@@ -29,9 +29,11 @@ const FollowingList = ({}) => {
     setFollowingList(followingData);
   }, [followingData]);
 
-  useEffect(() => {
-    getUserFollowingList(userId);
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      getUserFollowingList(userId);
+    }, []),
+  );
 
   const handleSearch = () => {};
 
@@ -88,7 +90,7 @@ const FollowingList = ({}) => {
         ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
         ListEmptyComponent={() => (
           <View style={styles.alignCenter}>
-            <EmptyStateComponent text={''} />
+            {!loading && <EmptyStateComponent text={''} />}
           </View>
         )}
       />

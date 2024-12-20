@@ -30,6 +30,7 @@ const AddInfo = ({
   phoneNumberError,
   onPressCode,
   isShowModal,
+  maxPhoneNumberLength
 }: AddInfoProps) => {
   return (
     <KeyboardAvoidView>
@@ -87,6 +88,7 @@ const AddInfo = ({
               parentStyle={styles.phoneInputParent}
               keyboardType={KeyboardType.PHONE_PAD}
               inputStyle={styles.phoneNumber}
+              maxLength={maxPhoneNumberLength}
             />
           </View>
         </View>

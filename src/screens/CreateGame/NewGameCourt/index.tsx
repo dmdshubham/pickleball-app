@@ -76,7 +76,7 @@ const NewGameCourt = () => {
   }, [searchText, courtsData]);
 
   const handleSearch = (value: string) => {
-    setSearchText(value);
+    setSearchText(value?.trim());
   };
 
   const checkNextButton = () => {

@@ -247,7 +247,11 @@
       "WantsToPlay": "gusto maglaro",
       "IsPlaying": "naglaro",
       "FriendsPlaying": "Mga Kaibigang Naglalaro",
-      "No": "Wala"
+      "No": "Wala",
+      "AllowAccess": "Payagan ang Access",
+      "NoLocationGameText": "Payagan ang access sa iyong lokasyon upang makita ang lahat ng mga laro malapit sa iyo.",
+      "NoLocationCourtText": "Payagan ang access sa iyong lokasyon upang makita ang lahat ng mga korte malapit sa iyo.",
+      "NoLocationFriendsText": "Payagan ang access sa iyong lokasyon upang makita ang lahat ng mga kaibigan malapit sa iyo."
     },
     "gameScreen": {
       "Game": "Laro",

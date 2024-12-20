@@ -1,7 +1,7 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { friendsLookingToPlayApi } from '@apis/Services/friendsPlayService';
-import { SliceNames } from '@constants/common';
+import { Length, SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { validateFriendsGameData } from '../../models/friendsGameModel';
 
@@ -11,7 +11,7 @@ export const friendsLookingToPlay = createAsyncThunk(
     try {
       const response = await friendsLookingToPlayApi(pageNum);
       const modifiedRes = validateFriendsGameData(response);
-      return modifiedRes;
+      return { modifiedRes, pageNum };
     } catch (error) {
       sentryCaptureException(error, sentryEvents.FRIENDS_LOOKING_TO_PLAY);
       return rejectWithValue(error);
@@ -25,6 +25,7 @@ const friendsPlaySlice = createSlice({
     friendsLookingToPlayData: null,
     loading: false,
     error: null,
+    pageNum: 1
   },
   reducers: {},
   extraReducers: builder => {
@@ -32,11 +33,17 @@ const friendsPlaySlice = createSlice({
       .addCase(friendsLookingToPlay.pending, (state, action) => {
         state.loading = true;
         state.error = null;
-        state.friendsLookingToPlayData = null;
       })
       .addCase(friendsLookingToPlay.fulfilled, (state, action) => {
         state.loading = false;
-        state.friendsLookingToPlayData = action.payload;
+        state.pageNum = action.payload.pageNum;
+        if(action.payload.pageNum > Length.length1 ){
+          let updatedData = [... state?.friendsLookingToPlayData?.data, ...action.payload.modifiedRes.data]
+          state.friendsLookingToPlayData = {...state.friendsLookingToPlayData, data: updatedData} 
+        }
+        else{
+          state.friendsLookingToPlayData = action.payload.modifiedRes;
+        }
       })
       .addCase(friendsLookingToPlay.rejected, (state, action) => {
         state.loading = false;

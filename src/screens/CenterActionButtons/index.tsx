@@ -60,7 +60,10 @@ const CenterActionButtons = ({
   };
   const findGame = () => {
     hideCenterActionButtons();
-    navigate(screens.GAME_FEED);
+    navigate(screens.GAME_FEED)  // Explore Tab if not yet opened.
+    setTimeout(() => {  // Added for switch to game tab.
+      navigate(screens.EXPLORE_FEED, {isExploreGames : true});
+    }, 0);
   };
   const createGroup = () => {
     hideCenterActionButtons();

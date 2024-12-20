@@ -18,6 +18,8 @@ export interface closeButtonProps {
   SkillLevelRangeData: RatingRangeData;
   setRatingRangeData: SetRatingRangeData;
   isMultiSelection?: boolean;
+  sliderValue?: number;
+  setSliderValue?: void;
 }
 export interface CustomInputProps {
   value: TextInputProps['value'];

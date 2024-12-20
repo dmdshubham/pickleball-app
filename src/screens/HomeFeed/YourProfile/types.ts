@@ -37,10 +37,11 @@ export interface PersonalDetailsParams {
   gender:string
   setGender?:(val:String)=> void
 }
-export interface PersonalDetailsProps {
-  handleSearch: (val: string) => void;
+export interface PlayerProfileProps {
+  onChangeProfileData: (val: string) => void;
   location?: string;
-  selectedLocation: (location: string) => void;
+  preSelectedLocation: object;
+  playerProfileData: any
 }
 
 export interface InputProps {

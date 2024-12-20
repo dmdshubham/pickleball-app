@@ -39,6 +39,8 @@ import SearchFollowers from '@screens/Followers/SearchFollowers';
 import UserProfile from '@screens/UserProfile';
 import BlockedList from '@screens/BlockedAccounts';
 import UserProfileFollowerList from '@screens/UserProfile/UserProfileFollowerList';
+import GameResults from '@screens/SetStatus/GameResults';
+import SavedGames from '@screens/SetStatus/SavedGames';
 
 const AppStack = createStackNavigator();
 
@@ -158,6 +160,8 @@ const AppNavigator = () => {
         name={screens.USER_PROFILE_FOLLOWER_LIST}
         component={UserProfileFollowerList}
       />
+      <AppStack.Screen name={screens.GAME_RESULTS} component={GameResults} />
+      <AppStack.Screen name={screens.SAVED_GAMES} component={SavedGames} />
     </AppStack.Navigator>
   );
 };

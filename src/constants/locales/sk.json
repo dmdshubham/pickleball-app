@@ -246,7 +246,11 @@
       "WantsToPlay": "chce hrať",
       "IsPlaying": "hrá",
       "FriendsPlaying": "Priatelia hrajú",
-      "No": "Nie"
+      "No": "Nie",
+      "AllowAccess": "Povoliť prístup",
+      "NoLocationGameText": "Povoľte prístup k vašej polohe, aby ste videli všetky hry vo vašom okolí.",
+      "NoLocationCourtText": "Povoľte prístup k vašej polohe, aby ste videli všetky kurty vo vašom okolí.",
+      "NoLocationFriendsText": "Povoľte prístup k vašej polohe, aby ste videli všetkých priateľov vo vašom okolí."
     },
     "gameScreen": {
       "Game": "Hra",

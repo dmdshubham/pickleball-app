@@ -19,4 +19,9 @@ export const styles = StyleSheet.create({
   flatlistStyle: {
     gap: Spacing.medium4,
   },
+  accessLocationContainer:{
+    flex:Dimension.xxxxSmall2,
+    justifyContent: Alignment.flex_end,
+    marginBottom: Spacing.xxLarge3,
+  }
 });

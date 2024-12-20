@@ -256,7 +256,11 @@
       "No": "No",
       "friends": "friends",
       "friend": "friend",
-      "Playing": "playing"
+      "Playing": "playing",
+      "AllowAccess": "Allow Access",
+      "NoLocationGameText": "Allow access to your location to see all the games near you.",
+      "NoLocationCourtText": "Allow access to your location to see all the courts near you.",
+      "NoLocationFriendsText": "Allow access to your location to see all the friends near you."
     },
     "gameScreen": {
       "Game": "Game",
@@ -481,7 +485,9 @@
         "subscribe": "Subscribe"
       },
       "qrCode": "QR Code",
-      "blockedAccounts": "Blocked Accounts"
+      "blockedAccounts": "Blocked Accounts",
+      "addPhone":"Add phone",
+      "addPhoneNumber":"Add phone number"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court",
@@ -636,7 +642,10 @@
       "receivedReport": "Your report has been received. Our team will review it and take appropriate action if necessary.",
       "emptyPaddlesText": "No paddles are available at the moment.",
       "emptyActivityText": "No activities are available at the moment.",
-      "myProfile": "My Profile"
+      "myProfile": "My Profile",
+      "resultsRecorded": "Results Recorded",
+      "resultsPending": "Results Pending",
+      "recordResults": "Record results"
     }
   },
 

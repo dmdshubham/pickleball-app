@@ -7,7 +7,7 @@ import Config from 'react-native-config';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
-import { Color, MapRadius } from '@constants/common';
+import { Color, Length, MapRadius } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
 import LocationDeniedView from '@components/LocationDeniedView';
@@ -21,6 +21,8 @@ import { openSettings } from 'react-native-permissions';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import useLocationPermission from '@hooks/useLocationPermission';
+import { ClearButtonMode } from '@enums/ENUM';
+import { LongPressEvent } from 'react-native-maps';
 
 const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
   const customMapViewRef = useRef(null);
@@ -43,7 +45,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
     setMarkerPosition(null);
   };
 
-  const handleLongPress = async event => {
+  const handleLongPress = async (event:LongPressEvent) => {
     const { latitude, longitude } = event.nativeEvent.coordinate;
     const newMarkerPosition = { latitude, longitude };
 
@@ -55,7 +57,14 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
       setMarkerPosition(newMarkerPosition);
       const addressDetails = await getGeocodeFromLatLng(latitude, longitude);
       googlePlacesRef.current?.setAddressText(addressDetails?.address);
-      onMapLongPress(addressDetails);
+      const locationData = {
+        addressDetails: addressDetails,
+        geometry: {
+          latitude: newMarkerPosition.latitude,
+          longitude: newMarkerPosition.longitude,
+        },
+      };
+      onMapLongPress(locationData);
     }
   };
 
@@ -143,11 +152,12 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
             value: inputText,
             onChangeText: text => {
               setInputText(text);
-              if (text.length === 0) {
+              if (inputText && text.length === Length.length0) {
                 onSelectLocation(null);
                 setMarkerPosition(null);
               }
             },
+            clearButtonMode: ClearButtonMode.never,
           }}
           renderRightButton={() =>
             inputText ? (
@@ -182,7 +192,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
         ) : (
           <LocationDeniedView
             handleGoToSetting={handleGoToSetting}
-            buttonLabel={'Labels.onboarding.Enable_Location_Button'}
+            buttonLabel={'Labels.exploreScreen.AllowAccess'}
           />
         )}
       </View>
