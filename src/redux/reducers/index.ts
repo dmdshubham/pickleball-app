@@ -1,4 +1,5 @@
 import { combineReducers } from '@reduxjs/toolkit';
+import { ActionType } from '@constants/common';
 import courtsSlice from './courtsSlice';
 import authSlice from './authSlice';
 import signupSlice from './signupSlice';
@@ -44,7 +45,7 @@ import blockUserList from './blockUserListSlice';
 import friendsPlaySlice from './friendsPlaySlice';
 import gameDetailSlice from './gameDetailSlice';
 
-const rootReducer = combineReducers({
+const appReducer = combineReducers({
   authRoles: authRolesSlice,
   authStack: authStackSlice,
   courts: courtsSlice,
@@ -86,9 +87,16 @@ const rootReducer = combineReducers({
   sendBirdChat: sendbirdChatSlice,
   joinGroup: joinGroupSlice,
   deleteAccount: deleteAccountSlice,
-  blockUserList:blockUserList,
+  blockUserList: blockUserList,
   friendsPlay: friendsPlaySlice,
-  gameDetails: gameDetailSlice
+  gameDetails: gameDetailSlice,
 });
+
+const rootReducer = (state, action) => {
+  if (action.type === ActionType.LOGOUT) {
+    return appReducer(undefined, action);
+  }
+  return appReducer(state, action);
+};
 
 export default rootReducer;

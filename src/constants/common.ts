@@ -670,10 +670,6 @@ export const TimeInSeconds = {
   TIME_1000: 1000,
 };
 
-export const User = {
-  image: '',
-};
-
 export const CountInt = {
   count0: 0,
   count1: 1,
@@ -713,3 +709,6 @@ export const PointValue = {
 export enum UnitOfTime {
   day = 'day',
 }
+export const ActionType = {
+  LOGOUT: 'LOGOUT',
+};
