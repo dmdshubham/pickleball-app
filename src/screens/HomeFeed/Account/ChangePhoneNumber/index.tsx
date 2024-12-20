@@ -11,6 +11,7 @@ import {
   Dimension,
   Fonts,
   FontSizes,
+  Length,
   Opacity,
   ProfileEnum,
   Steps,
@@ -32,7 +33,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { ChevronDown, ChevronUp, Phone } from '@assets/images';
 import { useAuth } from '@redux/hooks/useAuth';
 import { CountryCodeListProps } from '../../../../types/common';
-import { defaultCountryObj } from '../../../../data/DummyDataList';
+import { countryPhoneLengthArr, defaultCountryObj } from '../../../../data/DummyDataList';
 import { KeyboardType, Status } from '@enums/ENUM';
 import InfoCircle from '@assets/images/info-circle';
 import { alertBox, rf } from '@utils/commonUtils';
@@ -167,6 +168,19 @@ const ChangePhoneNumber = () => {
       _handleOtpSend(ProfileEnum.sendOtp, userDetailsParams);
     }
   };
+  const getMaxNumberLength = useCallback(
+    (code: string) => {
+      const countryData = countryPhoneLengthArr.find(
+        item => item.countryCode === code,
+      );
+      return countryData ? countryData.numberLength : Length.length15;
+    },
+    [countryPhoneLengthArr],
+  );
+
+  const maxNumberLength = getMaxNumberLength(
+    selectedCountry?.international_country_calling_code,
+  );
 
   const _handleToggleModal = () => {
     setShowCountryModal(false);
@@ -262,6 +276,7 @@ const ChangePhoneNumber = () => {
                         parentStyle={styles.phoneInputParent}
                         keyboardType={KeyboardType.PHONE_PAD}
                         inputStyle={styles.phoneNumber}
+                        maxLength={maxNumberLength}
                       />
                     </View>
                   </View>
