@@ -23,7 +23,7 @@ import { SearchLocationFilter, Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useIsFocused } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { unAuthUser } from '@redux/reducers/authRoles';
@@ -83,7 +83,10 @@ const Courts = ({
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const { courtsData, loading, refetch } = useFetchCourts(MapRadius);
   const favCourtIdsRef = useRef(favCourtIds);
-  useFetchLocation({ setLocation, isRefreshing });
+  const { isLoading: isLocationFetching } = useFetchLocation({
+    setLocation,
+    isRefreshing,
+  });
   const { t } = useTranslation();
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
@@ -94,7 +97,9 @@ const Courts = ({
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles = MapRadius } = userData || {};
 
-  const [sliderValue, setSliderValue] = useState(willing_to_travel_miles);
+  const [sliderValue, setSliderValue] = useState(
+    willing_to_travel_miles ?? MapRadius,
+  );
 
   const hasPermission = useLocationPermission();
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
@@ -137,7 +142,7 @@ const Courts = ({
           lat: searchedLocation?.latitude,
           long: searchedLocation?.longitude,
           filter_by: SearchLocationFilter.CITY,
-          page:CountInt.count1
+          page: CountInt.count1,
         };
         const data = await getCourtAPI(params);
         setFilteredData(data);
@@ -356,7 +361,7 @@ const Courts = ({
             )}
           </View>
 
-          {!location?.latitude && (
+          {!location?.latitude && !isLocationFetching && (
             <View style={{ marginBottom: 40, justifyContent: 'center' }}>
               <NoLocationCourt />
               <LocationDeniedView

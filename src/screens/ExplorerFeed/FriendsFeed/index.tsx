@@ -71,7 +71,7 @@ const FriendsFeed = () => {
 
   const inviteFriendPage = () => {};
 
-  useFetchLocation({ setLocation });
+  const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
 
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
@@ -219,7 +219,7 @@ const FriendsFeed = () => {
       <SafeAreaView />
       {isListView ? listViewContent() : mapViewContent()}
 
-      {!location?.latitude && (
+      {!location?.latitude && !isLocationFetching && (
         <>
           <NoLocationFriends />
           <View style={styles.accessLocationContainer}>
