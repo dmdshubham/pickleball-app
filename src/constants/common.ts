@@ -430,6 +430,7 @@ export enum Length {
   length5 = 5,
   length6 = 6,
   length10 = 10,
+  length15 = 15
 }
 
 export enum InputMode {

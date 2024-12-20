@@ -77,7 +77,7 @@ const ChangePhoneNumber = () => {
   const [restartTimer, setRestartTimer] = useState<boolean>(false);
   const [showOtpScreen, setShowOtpScreen] = useState<boolean>(false);
 
-  const getCountryFromLatLong = useCallback(async () => {
+  const getCountryFromLocalize = useCallback(async () => {
     const countryShortName = Localize.getCountry();
     if (countryShortName && CountryCodeList) {
       const currentCountry = CountryCodeList?.filter(
@@ -88,8 +88,8 @@ const ChangePhoneNumber = () => {
   }, [CountryCodeList]);
 
   useEffect(() => {
-    getCountryFromLatLong();
-  }, [getCountryFromLatLong]);
+    getCountryFromLocalize();
+  }, [getCountryFromLocalize]);
 
   const { t } = useTranslation();
 
@@ -110,12 +110,12 @@ const ChangePhoneNumber = () => {
       }),
     )
       .then(res => {
-        setShowOtpScreen(true);
         if (
           res?.meta?.requestStatus === Status.FULLFILLED &&
           type === ProfileEnum.sendOtp
         ) {
           updateUserDetailAPI(params);
+          setShowOtpScreen(true);
         }
         if (
           res?.meta?.requestStatus === Status.FULLFILLED &&

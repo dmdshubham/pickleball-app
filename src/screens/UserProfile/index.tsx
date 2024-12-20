@@ -245,7 +245,6 @@ const UserProfile = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
-
       <ScrollView>
         <View style={styles.semiContainer}>
           <View style={styles.userprofileView}>
@@ -268,14 +267,9 @@ const UserProfile = ({}) => {
                 }
                 style={styles.userNameFont}
               />
-              {data?.city ? (
+              {data?.city && (
                 <Text
                   content={`${data?.city}, ${data?.state}`}
-                  style={styles.userLocation}
-                />
-              ) : (
-                <Text
-                  content={ProfileUserData?.country}
                   style={styles.userLocation}
                 />
               )}

@@ -9,6 +9,7 @@ export interface AddInfoProps {
   phoneNumberError: string;
   onPressCode: () => void;
   isShowModal: boolean;
+  maxPhoneNumberLength?: number
 }
 
 export interface AddProfilePicProps {
