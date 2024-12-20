@@ -7,6 +7,7 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  Length,
   Percentages,
   ProfileEnum,
   Steps,
@@ -40,7 +41,10 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { CountryCodeListProps } from '../../types/common';
 import { Status } from '@enums/ENUM';
 import { ConfirmOtpParamsTypes, StepOneProfileParams } from './types';
-import { defaultCountryObj } from '../../data/DummyDataList';
+import {
+  countryPhoneLengthArr,
+  defaultCountryObj,
+} from '../../data/DummyDataList';
 import { useTranslation } from 'react-i18next';
 import * as Localize from 'react-native-localize';
 
@@ -89,7 +93,7 @@ const PersonalInfo = () => {
 
   const userProps = useUserTrackingProps();
 
-  const getCountryFromLatLong = useCallback(async () => {
+  const getCountryFromLocalize = useCallback(async () => {
     const countryShortName = Localize.getCountry();
     if (countryShortName && CountryCodeList) {
       const currentCountry = CountryCodeList?.filter(
@@ -100,8 +104,8 @@ const PersonalInfo = () => {
   }, [CountryCodeList]);
 
   useEffect(() => {
-    getCountryFromLatLong();
-  }, [getCountryFromLatLong]);
+    getCountryFromLocalize();
+  }, [getCountryFromLocalize]);
 
   useEffect(() => {
     const navigateToStep = route?.params?.navigateToStep;
@@ -295,6 +299,20 @@ const PersonalInfo = () => {
     }
   };
 
+  const getMaxNumberLength = useCallback(
+    (code: string) => {
+      const countryData = countryPhoneLengthArr.find(
+        item => item.countryCode === code,
+      );
+      return countryData ? countryData.numberLength : Length.length15;
+    },
+    [countryPhoneLengthArr],
+  );
+
+  const maxNumberLength = getMaxNumberLength(
+    selectedCountry?.international_country_calling_code,
+  );
+
   const RenderProfileInfoSteps = () => {
     switch (step) {
       case StepsUI.personalInfo:
@@ -310,6 +328,7 @@ const PersonalInfo = () => {
             countryCode={selectedCountry?.international_country_calling_code}
             onPressCode={() => setShowCountryModal(true)}
             isShowModal={showCountryModal}
+            maxPhoneNumberLength={maxNumberLength}
           />
         );
       case StepsUI.enterCode:
@@ -352,7 +371,10 @@ const PersonalInfo = () => {
   const nextButtonRole = () => {
     if (
       step === StepsUI.personalInfo &&
-      (!nameVal || !surNameVal || !phoneNumber)
+      (!nameVal ||
+        !surNameVal ||
+        !phoneNumber ||
+        phoneNumber?.length < maxNumberLength)
     ) {
       return ButtonRole.default;
     } else {
