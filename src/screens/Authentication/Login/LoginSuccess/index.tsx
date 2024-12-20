@@ -1,52 +1,35 @@
-import React, { useState } from 'react';
-import { View } from 'react-native';
-import ImageBackground from '../../../../components/ImageBackground';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { resetState } from '@redux/reducers/emailVerificationSlice';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { navigate, replace } from '@utils/navUtils';
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { Text as RNText, View } from 'react-native';
+import { useDispatch } from 'react-redux';
 import Button from '../../../../components/Button';
-import globalStyles from '../../../../styles/globalStyles';
+import ImageBackground from '../../../../components/ImageBackground';
 import Text from '../../../../components/Text';
-import { Text as RNText } from 'react-native';
+import TextWrapper from '../../../../components/TextWrapper';
 import { ButtonRole, Color } from '../../../../constants/common';
 import {
   BOTTOM_TAB,
   FIND_CONTACTS,
   LOGIN_SUCCESS,
-  PERSONAL_INFO,
 } from '../../../../constants/screens';
-import TextWrapper from '../../../../components/TextWrapper';
-import { Buttons, Labels } from '../../../../constants/labels';
-import {
-  allowLocationAccess,
-  openPickleballWebsite,
-  requestPermission,
-} from '../../../../utils/authUtils';
-import { Affirmatives } from '@enums/ENUM';
-import { navigate, replace } from '@utils/navUtils';
-import { resetState } from '@redux/reducers/emailVerificationSlice';
-import { useDispatch } from 'react-redux';
-import LocationModal from '@components/LocationModal';
+import globalStyles from '../../../../styles/globalStyles';
+import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { styles } from './styles';
-import { useTranslation } from 'react-i18next';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
 const LoginSuccess = () => {
-  const [isVisibleLocationView, setVisibleLocationView] = useState(false);
   const { userData } = useGetUserDetails();
   const userProps = useUserTrackingProps();
 
   const dispatch = useDispatch();
   const setMyProfile = async () => {
     dispatch(resetState());
-    const isLocationPermission = await requestPermission();
-    if (isLocationPermission === Affirmatives.NO) {
-      navigateToStep1();
-    } else if (!isLocationPermission) {
-      setVisibleLocationView(true);
-    } else {
-      navigateToStep1();
-    }
+    navigateToStep1();
   };
   const { t } = useTranslation();
 
@@ -55,29 +38,12 @@ const LoginSuccess = () => {
     replace(BOTTOM_TAB);
   };
 
-  const handleMayBeLater = () => {
-    setVisibleLocationView(false);
-    navigateToStep1();
-  };
-
-  const handleAllow = async () => {
-    if (allowLocationAccess({ navigateToStep1 })) {
-      setVisibleLocationView(false);
-    }
-  };
   const navigateToStep1 = () => {
     navigate(FIND_CONTACTS);
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
       screenName: LOGIN_SUCCESS,
     });
   };
-
-  const renderModalView = () => (
-    <LocationModal
-      handleMayBeLater={handleMayBeLater}
-      handleAllow={handleAllow}
-    />
-  );
 
   return (
     <ImageBackground>
@@ -120,7 +86,6 @@ const LoginSuccess = () => {
           />
         </TextWrapper>
       </View>
-      {isVisibleLocationView ? renderModalView() : null}
     </ImageBackground>
   );
 };

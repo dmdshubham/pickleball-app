@@ -36,7 +36,8 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2
   },
   mapView: { 
-    height: windowHeight 
+    flex:Dimension.xxxxSmall2,
+    flexGrow:Dimension.xxxxSmall2,
   },
   noCourtsView:{
     marginHorizontal: Spacing.large3

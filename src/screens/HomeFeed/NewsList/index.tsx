@@ -27,6 +27,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useGetZones } from '@redux/hooks/useGetZones';
 import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
 import { useDispatch } from 'react-redux';
+import { getToken } from '@utils/storageUtils';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -38,7 +39,13 @@ const NewsList = ({ newsData }) => {
 
   const isGuestLogin = isGuestUser();
   useEffect(() => {
-    !isGuestLogin && getUserRecentPaddle();
+    const getUserRecentPaddleCall = async () => {
+      const token = await getToken();
+      if (token) {
+        getUserRecentPaddle();
+      }
+    };
+    getUserRecentPaddleCall();
   }, []);
 
   useEffect(() => {

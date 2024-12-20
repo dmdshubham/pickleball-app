@@ -10,7 +10,6 @@ import {
   GenderPrefix,
   Spacing,
   Steps,
-  User,
 } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
@@ -169,7 +168,6 @@ const YourProfile = () => {
   };
 
   const handleSetProfilePic = (image: string) => {
-    User.image = image;
     setProfilePic(image);
   };
 

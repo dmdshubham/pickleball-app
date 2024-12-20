@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     alignItems:Alignment.center
   },
   buttonStyle:{
-    paddingVertical:Spacing.small3, paddingHorizontal: Spacing.large2, height: 'auto'
+    paddingVertical:Spacing.small3, paddingHorizontal: Spacing.large1, height: 'auto'
   },
   textStyle:{
     width: Percentages.percent50, lineHeight: Spacing.large1

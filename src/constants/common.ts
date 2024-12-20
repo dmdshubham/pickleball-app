@@ -430,6 +430,7 @@ export enum Length {
   length5 = 5,
   length6 = 6,
   length10 = 10,
+  length15 = 15
 }
 
 export enum InputMode {
@@ -670,10 +671,6 @@ export const TimeInSeconds = {
   TIME_1000: 1000,
 };
 
-export const User = {
-  image: '',
-};
-
 export const CountInt = {
   count0: 0,
   count1: 1,
@@ -713,3 +710,6 @@ export const PointValue = {
 export enum UnitOfTime {
   day = 'day',
 }
+export const ActionType = {
+  LOGOUT: 'LOGOUT',
+};

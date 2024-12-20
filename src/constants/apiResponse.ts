@@ -19,6 +19,9 @@ const API_ERROR_RESPONSE = {
   NO_INTERNET_TITLE: 'NO_INTERNET',
   INVALID_INPUT_MESSAGE:
     'The provided input is invalid. Please review and correct your entries.',
+  PHONE_NUMBER_ERROR: 'Invalid phone number',
+  PHONE_NUMBER_NOT_VALID:
+    'The phone number you entered is not valid. Please check and try again.',
 };
 
 const API_RESPONSE = {

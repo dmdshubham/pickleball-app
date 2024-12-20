@@ -88,10 +88,6 @@ const UserProfile = ({}) => {
     }
   }, [userData]);
 
-  useEffect(() => {
-    User.image.length > 0 ? setProfileImage(User.image) : null;
-  }, [isFocused, User.image.length]);
-
   useFocusEffect(
     useCallback(() => {
       getUserProfileDetails(userId);
@@ -245,17 +241,14 @@ const UserProfile = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
-
       <ScrollView>
         <View style={styles.semiContainer}>
           <View style={styles.userprofileView}>
             <Image
               source={
-                profileImage
-                  ? { uri: profileImage }
-                  : data?.profile_image
-                    ? { uri: data?.profile_image }
-                    : CHAT_USER_DEFAULT_PIC
+                data?.profile_image
+                  ? { uri: data?.profile_image }
+                  : CHAT_USER_DEFAULT_PIC
               }
               style={styles.profileImageView}
             />
@@ -273,12 +266,7 @@ const UserProfile = ({}) => {
                   content={`${data?.city}, ${data?.state}`}
                   style={styles.userLocation}
                 />
-              ) : (
-                <Text
-                  content={ProfileUserData?.country}
-                  style={styles.userLocation}
-                />
-              )}
+              ) : null}
             </View>
           </View>
 
