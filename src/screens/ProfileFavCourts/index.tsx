@@ -1,6 +1,12 @@
 import { View, RefreshControl, ScrollView, Animated } from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Color, MapRadius, Spacing, Steps } from '../../constants/common';
+import {
+  Color,
+  MapRadius,
+  Spacing,
+  Steps,
+  windowHeight,
+} from '../../constants/common';
 import { styles } from './styles';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useDispatch, useSelector } from 'react-redux';
@@ -53,6 +59,7 @@ const ProfileFavCourts = ({ route }) => {
   useFetchLocation({ setLocation });
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
+  const [viewHeight, setViewHeight] = useState(windowHeight);
 
   useEffect(() => {
     getFavCourt();
@@ -127,6 +134,11 @@ const ProfileFavCourts = ({ route }) => {
       },
     });
   };
+
+  const handleLayout = event => {
+    const { height } = event?.nativeEvent?.layout;
+    setViewHeight(height);
+  };
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
@@ -142,25 +154,26 @@ const ProfileFavCourts = ({ route }) => {
               searchText={searchText}
               handleSearch={handleSearch}
             />
-            <View style={styles.subContainer}>
+            <View style={styles.subContainer} onLayout={handleLayout}>
               {!loading && filteredData.length === 0 ? (
-                <ScrollView>
+                <View>
                   {isListView ? (
                     <View style={styles.noCourtsView}>
                       <NoCourtData addCourtPress={addCourtPress} />
                     </View>
                   ) : (
-                    <View style={styles.mapView}>
+                    <View style={{ ...styles.mapView, height: viewHeight }}>
                       <CustomMap
                         location={location}
                         radius={MapRadius}
                         courts={filteredData}
                         showBottomSheet={true}
+                        isFullScreenMap
                         favCourtIds={favCourtIds}
                       />
                     </View>
                   )}
-                </ScrollView>
+                </View>
               ) : (
                 <ScrollView
                   refreshControl={
@@ -181,12 +194,13 @@ const ProfileFavCourts = ({ route }) => {
                       />
                     </View>
                   ) : (
-                    <View style={styles.mapView}>
+                    <View style={{ ...styles.mapView, height: viewHeight }}>
                       <CustomMap
                         location={location}
                         radius={MapRadius}
                         courts={filteredData}
                         showBottomSheet={true}
+                        isFullScreenMap
                         favCourtIds={favCourtIds}
                       />
                     </View>
