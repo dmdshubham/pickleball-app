@@ -12,24 +12,26 @@ import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useSelector } from 'react-redux';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import RenderUser from './renderUser';
+import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const BlockedList = () => {
   const { t } = useTranslation();
 
   const { getBlockList } = useBlockedAccounts();
   const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
+  const { handleUnblockUser, unblockUserData, loading } = useUnblockUser();
 
   useEffect(() => {
     getBlockList();
-  }, []);
+  }, [unblockUserData]);
 
   const renderSeparator = () => {
     return <View style={styles.seperator} />;
   };
 
-  const handleUnblock = () => {
-    //TODO
-    //Unblock button functionality will be implement here
+  const handleUnblock = item => {
+    item?.uuid ? handleUnblockUser(item?.uuid) : null;
   };
 
   const handlePlusButton = () => {
@@ -59,7 +61,7 @@ const BlockedList = () => {
             </View>
           </View>
           <TouchableOpacity
-            onPress={() => handleUnblock()}
+            onPress={() => handleUnblock(item)}
             style={styles.followButton}>
             <Text content={'Unblock'} style={styles.buttonText} />
           </TouchableOpacity>
@@ -70,6 +72,7 @@ const BlockedList = () => {
 
   return (
     <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
+      <ActivityIndicatorComponent visible={loading} />
       <Header
         goBack={() => goBack()}
         title={t('Labels.myAccount.blockedAccounts')}
@@ -81,7 +84,9 @@ const BlockedList = () => {
         key="blockedList"
         data={blockUserList}
         extraData={blockUserList}
-        renderItem={({ item }) => <RenderUser item={item} />}
+        renderItem={({ item }) => (
+          <RenderUser item={item} handleUnblock={handleUnblock} />
+        )}
         keyExtractor={(item, index) => index?.toString()}
         contentContainerStyle={styles.listContainer}
         ItemSeparatorComponent={renderSeparator}

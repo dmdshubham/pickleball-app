@@ -87,7 +87,7 @@ const FollowingList = ({}) => {
         extraData={followingList}
         renderItem={renderContactItem}
         keyExtractor={item => item?.uuid}
-        ItemSeparatorComponent={() => <View style={styles.sepreterView}></View>}
+        ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
         ListEmptyComponent={() => (
           <View style={styles.alignCenter}>
             {!loading && <EmptyStateComponent text={''} />}

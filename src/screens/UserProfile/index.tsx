@@ -54,6 +54,10 @@ import UserPaddleList from './component/UserPaddleList';
 import { UserPaddleDataProps } from './types';
 import { BLOCKED_LIST } from '../../constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import useBlockUser from './hooks/useBlockUser';
+import useUnblockUser from './hooks/useUnblockUser';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
+import { useSelector } from 'react-redux';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
@@ -69,6 +73,9 @@ const UserProfile = ({}) => {
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
   const [profileImage, setProfileImage] = useState('');
+  const { handleBlockUser, blockUserData } = useBlockUser();
+  const { handleUnblockUser, unblockUserData } = useUnblockUser();
+
   const {
     userData,
     paddleData,
@@ -81,6 +88,16 @@ const UserProfile = ({}) => {
 
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
+  const { getBlockList } = useBlockedAccounts();
+  const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
+  const [isBlocked, setIsBlocked] = useState(false);
+  useEffect(() => {
+    getBlockList();
+  }, [blockUserData, unblockUserData]);
+
+  useEffect(() => {
+    setIsBlocked(blockUserList?.some(item => item.uuid === userId));
+  }, [blockUserList]);
 
   useEffect(() => {
     if (userData) {
@@ -106,6 +123,14 @@ const UserProfile = ({}) => {
     setAlertModal(false);
     handleFollow();
   };
+  const blockUser = () => {
+    if (isBlocked) {
+      handleUnblockUser(userId);
+    } else {
+      handleBlockUser(userId);
+    }
+    setAlertModal(false);
+  };
 
   const reportUser = () => {
     setReportModal(false);
@@ -124,7 +149,9 @@ const UserProfile = ({}) => {
 
   const onPressBlock = () => {
     setSheetVisible(false);
-    setAlertFor(t('Labels.contacts.block'));
+    setAlertFor(
+      isBlocked ? t('Labels.contacts.unBlock') : t('Labels.contacts.block'),
+    );
     setAlertModal(true);
   };
 
@@ -405,6 +432,7 @@ const UserProfile = ({}) => {
         onPressBlockedAccount={() => onPressBlockedAccount()}
         is_followed={data?.is_followed}
         isMyAccount={isLoggedinUser}
+        isBlocked={isBlocked}
       />
 
       <AlertModal
@@ -412,6 +440,8 @@ const UserProfile = ({}) => {
         setSheetVisible={setAlertModal}
         alertFor={alertFor}
         unfollowUser={unfollowUser}
+        isBlocked={isBlocked}
+        blockUser={blockUser}
       />
 
       <ReportUserModal

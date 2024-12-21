@@ -13,6 +13,7 @@ const AlertModal = ({
   setSheetVisible,
   alertFor,
   unfollowUser,
+  blockUser,
 }: AlertModalProps) => {
   const { t } = useTranslation();
 
@@ -45,7 +46,12 @@ const AlertModal = ({
                   />
                   <TextWrapper style={styles.spacing16} />
                   <Button
-                    onPress={unfollowUser}
+                    onPress={() =>
+                      alertFor === t('Labels.contacts.block') ||
+                      alertFor === t('Labels.contacts.unBlock')
+                        ? blockUser()
+                        : unfollowUser
+                    }
                     width={Percentages.percent45}
                     color={Color.chineseBlack}
                     title={alertFor}

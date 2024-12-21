@@ -18,6 +18,7 @@ import { useRoute } from '@react-navigation/native';
 import Header from '@components/Header';
 import Button from '@components/Button';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
+import { ScrollView } from 'react-native-gesture-handler';
 
 const FinalRatings = () => {
   const route = useRoute();
@@ -36,15 +37,6 @@ const FinalRatings = () => {
         ) : (
           <Header title={'Labels.ratings.Dupr'} goBack={goBack} />
         )}
-      </View>
-      <TextWrapper>
-        <Text
-          content={'Labels.ratings.Rating_Header_Success'}
-          style={[globalStyles.primaryText, styles.padding24]}
-        />
-      </TextWrapper>
-      <View style={styles.padding24}>
-        <DuprRatingCard />
       </View>
     </>
   );
@@ -71,14 +63,25 @@ const FinalRatings = () => {
           ) : (
             <>
               {renderHeader()}
-              <View style={styles.padding24}>
-                <RatingsInfo />
-              </View>
-              {from !== MY_ACCOUNT && (
-                <View style={[globalStyles.footer, styles.footerBg]}>
-                  {renderFooter()}
+              <ScrollView>
+                <TextWrapper>
+                  <Text
+                    content={'Labels.ratings.Rating_Header_Success'}
+                    style={[globalStyles.primaryText, styles.padding24]}
+                  />
+                </TextWrapper>
+                <View style={styles.padding24}>
+                  <DuprRatingCard />
                 </View>
-              )}
+                <View style={styles.padding24}>
+                  <RatingsInfo />
+                </View>
+                {from !== MY_ACCOUNT && (
+                  <View style={[globalStyles.footer, styles.footerBg]}>
+                    {renderFooter()}
+                  </View>
+                )}
+              </ScrollView>
             </>
           )}
         </View>
@@ -97,3 +100,4 @@ const FinalRatings = () => {
 };
 
 export default FinalRatings;
+

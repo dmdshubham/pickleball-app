@@ -622,6 +622,7 @@
       "share": "Share",
       "unfollow": "Unfollow",
       "block": "Block",
+      "unBlock": "Unblock",
       "report": "Report",
       "confirmAction": "Are you sure you want to {action} this user?",
       "inappropriateBehaviour": "Inappropriate Behaviour",

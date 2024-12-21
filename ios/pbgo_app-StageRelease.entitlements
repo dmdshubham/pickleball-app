@@ -4,8 +4,8 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:pickleball.go.link</string>
 		<string>applinks:pickleballstage.go.link</string>
+		<string>applinks:pickleball.go.link</string>
 	</array>
 </dict>
 </plist>

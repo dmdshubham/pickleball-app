@@ -5,6 +5,7 @@ export interface AlertModalProps {
   setSheetVisible: (visible: boolean) => void;
   alertFor: string;
   unfollowUser: () => void;
+  blockUser: () => void;
 }
 
 export interface ProfileOptionModalProps {
@@ -17,6 +18,7 @@ export interface ProfileOptionModalProps {
   onPressBlockedAccount: () => void;
   is_followed: boolean;
   isMyAccount: boolean;
+  isBlocked?: boolean;
 }
 
 export interface ReportUserModalProps {
