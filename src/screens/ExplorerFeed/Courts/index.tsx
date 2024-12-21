@@ -65,6 +65,7 @@ import { filterCourtsData } from './filterCourtsData';
 import { styles } from './styles';
 import { CourtsProps } from './types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { isiOS } from '@constants/platform';
 
 const Courts = ({
   searchedLocation,
@@ -330,7 +331,7 @@ const Courts = ({
                       onEndReached={_handleLoadMore}
                       onEndReachedThreshold={PointValue.point2}
                       scrollEnabled
-                      scrollEventThrottle={Timeout.Timeout700}
+                      scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
                       refreshControl={
                         <RefreshControl
                           refreshing={isRefreshing}
