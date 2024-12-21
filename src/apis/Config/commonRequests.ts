@@ -41,6 +41,7 @@ const handleRequest = async (
     } else {
       response = await request(url, data, { headers });
     }
+
     return response?.data;
   } catch (error: any) {
     const apiError = error?.response?.data?.error;
@@ -76,7 +77,7 @@ export const postData = (
 
 export const patchData = (
   url: string,
-  data: any,
+  data?: any,
   headers?: Record<string, string>,
 ) => {
   return handleRequest(client.patch, url, data, headers);
@@ -84,4 +85,11 @@ export const patchData = (
 
 export const deleteData = (url: string, headers?: Record<string, string>) => {
   return handleRequest(client.delete, url, undefined, headers);
+};
+export const putData = (
+  url: string,
+  data?: any,
+  headers?: Record<string, string>,
+) => {
+  return handleRequest(client.put, url, data, headers);
 };

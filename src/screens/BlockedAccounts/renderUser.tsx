@@ -4,7 +4,7 @@ import { default as React } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 
-const RenderUser = ({ item }: any) => {
+const RenderUser = ({ item, handleUnblock }: any) => {
   return (
     <View>
       <View style={styles.userprofileView}>
@@ -26,7 +26,7 @@ const RenderUser = ({ item }: any) => {
           </View>
         </View>
         <TouchableOpacity
-          onPress={() => handleUnblock()}
+          onPress={() => handleUnblock(item)}
           style={styles.followButton}>
           <Text content={'Unblock'} style={styles.buttonText} />
         </TouchableOpacity>
