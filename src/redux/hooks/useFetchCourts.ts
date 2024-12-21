@@ -3,7 +3,7 @@ import { useLocation } from '../../hooks/useLocation';
 import { Court } from '../../types/common';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter } from '@enums/ENUM';
-import { CountInt } from '@constants/common';
+import { CountInt, MapRadius } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 export const useFetchCourts = (initialRadius: number, latitude?: number, longitude?: number) => {
@@ -15,7 +15,7 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
   const { userData, } = useGetUserDetails();
   const{ willing_to_travel_miles=initialRadius}= userData || {};
 
-  const [radius, setRadius] = useState(willing_to_travel_miles);
+  const [radius, setRadius] = useState(willing_to_travel_miles ?? MapRadius);
 
   const { lat: currentLat, long: currentLong, city } = useLocation();
 

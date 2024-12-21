@@ -1,4 +1,4 @@
-import { Alert, Linking, Platform, PixelRatio } from 'react-native';
+import { Alert, Linking, Platform, PixelRatio, PermissionsAndroid } from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
@@ -12,7 +12,7 @@ import {
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, Labels } from '@constants/labels';
 import filePath from '@constants/path';
-import { isiOS } from '@constants/platform';
+import { isAndroid, isiOS } from '@constants/platform';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 import { ValidationProps } from '@screens/HomeFeed/YourProfile/types';
 import {
@@ -575,16 +575,30 @@ export const getGeocodeFromLatLng = async (
   }
 };
 
-export const openDialer = (phoneNumber: string) => {
-  const url = `tel:${phoneNumber}`;
-
-  Linking.canOpenURL(url)
-    .then((supported) => {
-      if (supported) {
-        Linking.openURL(url);
-      } 
-    })
-    .catch(() => {});
+export const openDialer = async (phoneNumber: string) => {
+  const formattedPhoneNumber = phoneNumber.replace(/\s+/g, '');
+  const url = `tel:${formattedPhoneNumber}`;
+  try {
+    if (isAndroid) {
+      const hasPermission = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.CALL_PHONE
+      );
+      if (hasPermission === PermissionsAndroid.RESULTS.GRANTED) {
+        await Linking.openURL(url);
+        return;
+      }  
+    }else{
+      Linking.canOpenURL(url)
+        .then((supported) => {
+          if (supported) {
+            Linking.openURL(url);
+          } 
+        })
+        .catch(() => {});
+    }
+  }  catch (error) {
+    sentryCaptureException(error, sentryEvents.PHONE_DIALER);
+  }
 };
 
 export const handleGoToSetting = async () => {

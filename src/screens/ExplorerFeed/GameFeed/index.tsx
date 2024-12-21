@@ -71,14 +71,12 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles } = userData ?? {};
 
-  const [sliderValue, setSliderValue] = useState(willing_to_travel_miles ?? SliderValues.MIN);
+  const [sliderValue, setSliderValue] = useState(
+    willing_to_travel_miles ?? SliderValues.MIN,
+  );
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
-      getGameCourtList(
-        location.latitude,
-        location.longitude,
-        sliderValue,
-      );
+      getGameCourtList(location.latitude, location.longitude, sliderValue);
       if (!friendsLookingToPlayData) {
         // If API not already hit in nearby
         !isGuestLogin && getFriendsLookingToPlay(initialPageCount);
@@ -127,7 +125,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   };
   const { t } = useTranslation();
 
-  useFetchLocation({ setLocation });
+  const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
 
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
@@ -287,7 +285,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
         </>
       )}
 
-      {!location?.latitude && (
+      {!location?.latitude && !isLocationFetching && (
         <>
           <NoLocationGame />
           <View style={styles.accessLocationContainer}>
