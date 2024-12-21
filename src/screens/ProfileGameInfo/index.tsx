@@ -55,18 +55,6 @@ const ProfileGameInfo = () => {
 
   useEffect(() => {
     if (gameInfoData === Status.SUCCESS) {
-      // TIMEBEING commenting this flow
-
-      // if (userRatings && userRatings?.uuid && userRatings?.uuid.length > 0) {
-      //   navigate(PROFILE_RATING_NAVIGATION, {
-      //     screen: FINAL_RATINGS,
-      //     params: {
-      //       from: PROFILE_GAME_INFO,
-      //     }
-      //   });
-      // } else {
-      //   navigate(PROFILE_RATING_NAVIGATION);
-      // }
       navigate(PROFILE_SET_LOCATION);
     }
   }, [gameInfoData]);
@@ -106,7 +94,10 @@ const ProfileGameInfo = () => {
       <View style={styles.container}>
         <ActivityIndicatorComponent visible={loading} />
         <ProgressView step={Steps.Step4} totalSteps={Steps.Step7} />
-        <ScrollView contentContainerStyle={styles.scrollViewContent}>
+        <ScrollView 
+          contentContainerStyle={styles.scrollViewContent}
+          showsVerticalScrollIndicator={false}
+        >
           <StepHeader
             heading={'Labels.onboarding.Step_Four_Heading'}
             subHeading={'Labels.onboarding.Step_Four_Subheading'}
