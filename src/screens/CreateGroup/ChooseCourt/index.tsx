@@ -37,6 +37,7 @@ import ActivityIndicator from '@components/ActivityIndicator';
 import PaginationFooter from '@components/PaginationFooter';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useLocation } from '@hooks/useLocation';
+import { isiOS } from '@constants/platform';
 
 const ChooseFavCourt = ({
   setCurrentStep,
@@ -233,9 +234,9 @@ const ChooseFavCourt = ({
                       return <>{isLoadMore ? <PaginationFooter /> : null}</>;
                     }}
                     onEndReached={_handleLoadMore}
-                    onEndReachedThreshold={PointValue.point2}
+                    onEndReachedThreshold={PointValue.point5}
                     scrollEnabled
-                    scrollEventThrottle={Timeout.Timeout700}
+                    scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
                     refreshControl={
                       <RefreshControl
                         refreshing={isRefreshing}
