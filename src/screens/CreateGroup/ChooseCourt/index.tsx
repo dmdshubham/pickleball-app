@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { RefreshControl, View } from 'react-native';
 import { useDispatch } from 'react-redux';
 
 import globalStyles from '@styles/globalStyles';
 import CourtsList from '@components/CourtsList';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { setCourts } from '@redux/reducers/courtsSlice';
+import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
 import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
@@ -19,19 +19,24 @@ import {
   FontSizes,
   Length,
   MapRadius,
+  PointValue,
   Spacing,
   Steps,
+  Timeout,
 } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { Court, Location } from '../../../types/common';
 import { createGroupStyles } from '../styles';
-import { LocationCordinatesTypes } from '@enums/ENUM';
+import { LocationCordinatesTypes, Status } from '@enums/ENUM';
 import { SelectedCourtTypeProps, ChooseFavCourtProps } from '../types';
 import { useTranslation } from 'react-i18next';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, APP } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import ActivityIndicator from '@components/ActivityIndicator';
+import PaginationFooter from '@components/PaginationFooter';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useLocation } from '@hooks/useLocation';
 
 const ChooseFavCourt = ({
   setCurrentStep,
@@ -40,6 +45,8 @@ const ChooseFavCourt = ({
 }: ChooseFavCourtProps) => {
   const dispatch = useDispatch();
   const { courtsData, loading } = useFetchCourts(MapRadius);
+  const { lat: currentLat, long: currentLong } = useLocation();
+
   const [searchText, setSearchText] = useState<string>('');
   const [filteredData, setFilteredData] = useState<Court[]>([]);
   const [favCourtIds, setFavCourtIds] = useState<any>([]);
@@ -53,6 +60,10 @@ const ChooseFavCourt = ({
   const [selectedCourts, setSelectedCourts] = useState<
     SelectedCourtTypeProps[]
   >([]);
+
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const { getFavCourt } = useFavCourtLocation();
+  const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
 
   const { t } = useTranslation();
   useFetchLocation({ setLocation });
@@ -130,6 +141,34 @@ const ChooseFavCourt = ({
       ? ButtonRole.primary
       : ButtonRole.default;
 
+  const onRefresh = async () => {
+    setIsRefreshing(true);
+    await getFavCourt();
+    setIsRefreshing(false);
+  };
+  const _handleLoadMore = () => {
+    if (!isLoadMore) {
+      const pageValue =
+        filteredData && filteredData?.length / Length.length10 + Length.length1;
+      if (Number.isInteger(pageValue)) {
+        const courtParams = {
+          lat: currentLat,
+          long: currentLong,
+          page: pageValue,
+        };
+        setIsLoadMore(true);
+        dispatch(getCourts(courtParams))
+          .then(res => {
+            if (res?.meta?.requestStatus === Status.FULLFILLED) {
+              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+            }
+          })
+          .finally(() => setIsLoadMore(false));
+      } else {
+        null;
+      }
+    }
+  };
   return (
     <View style={globalStyles.flex1}>
       <View style={createGroupStyles.topContainer}>
@@ -183,7 +222,6 @@ const ChooseFavCourt = ({
                 }>
                 {!loading && isListView ? (
                   <CourtsList
-                    scrollEnabled
                     filteredData={filteredData}
                     handleToggleFavourite={val => {
                       handleToggleFavourite(val);
@@ -191,7 +229,21 @@ const ChooseFavCourt = ({
                     }}
                     favCourtIds={favCourtIds}
                     onPressCall={true}
-                    isBorderSelection={true}
+                    ListFooterComponent={() => {
+                      return <>{isLoadMore ? <PaginationFooter /> : null}</>;
+                    }}
+                    onEndReached={_handleLoadMore}
+                    onEndReachedThreshold={PointValue.point2}
+                    scrollEnabled
+                    scrollEventThrottle={Timeout.Timeout700}
+                    refreshControl={
+                      <RefreshControl
+                        refreshing={isRefreshing}
+                        onRefresh={onRefresh}
+                        tintColor={Color.white}
+                        colors={[Color.white]}
+                      />
+                    }
                   />
                 ) : (
                   <ActivityIndicator visible={loading} />
