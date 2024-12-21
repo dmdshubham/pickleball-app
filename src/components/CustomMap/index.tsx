@@ -135,6 +135,17 @@ const CustomMap = ({
         )
       : favCourtIds?.includes(court?.location_id);
   };
+ 
+  const handleRegionChangeComplete = (newRegion) => {
+      if (
+        Math.abs(region.latitude - newRegion.latitude) > 0.001 ||
+        Math.abs(region.longitude - newRegion.longitude) > 0.001 ||
+        Math.abs(region.latitudeDelta - newRegion.latitudeDelta) > 0.001 ||
+        Math.abs(region.longitudeDelta - newRegion.longitudeDelta) > 0.001
+      ) {
+        setRegion(newRegion);
+      }
+  };
 
   return (
     <View
@@ -148,7 +159,7 @@ const CustomMap = ({
         ref={mapRef}
         style={styles.mapView}
         region={region}
-        onRegionChangeComplete={setRegion}
+        onRegionChangeComplete={handleRegionChangeComplete}
         userInterfaceStyle={Themes.DARK}
         mapType={MapType.HYBRID}
         zoomControlEnabled
