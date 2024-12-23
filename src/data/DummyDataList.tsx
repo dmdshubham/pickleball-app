@@ -1,7 +1,3 @@
-import Lines from '@assets/images/lines';
-import Nets from '@assets/images/nets';
-import PermenantLines from '@assets/images/permenantLines';
-import Surfaces from '@assets/images/surface';
 import {
   Community,
   CalendarYellow,
@@ -20,66 +16,6 @@ import UnfollowIcon from '@assets/images/unfollowIcon';
 import BlockIcon from '@assets/images/blockIcon';
 import ReportIcon from '@assets/images/reportIcon';
 import Config from 'react-native-config';
-
-export const CourtsListSetStatus = [
-  {
-    name: 'All favourite courts',
-    isChecked: false,
-  },
-  {
-    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-    isChecked: false,
-  },
-  {
-    name: 'Eureka Valley Rec Center',
-    isChecked: false,
-  },
-];
-
-export const AvailableTimeSetStatus = [
-  {
-    name: 'All my available times',
-    isChecked: false,
-  },
-  {
-    name: 'MON 5:00 PM - 6:00 PM',
-    isChecked: false,
-  },
-  {
-    name: 'THU 7:00 AM - 7:30 AM',
-    isChecked: false,
-  },
-];
-
-export const FavCourtsList = [
-  {
-    name: 'Windward Lake Club',
-    isChecked: false,
-  },
-  {
-    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-    isChecked: false,
-  },
-  {
-    name: 'Eureka Valley Rec Center',
-    isChecked: false,
-  },
-];
-
-export const AvailableTimeList = [
-  {
-    name: 'MON 5:00 PM - 6:00 PM',
-    isChecked: false,
-  },
-  {
-    name: 'THU 5:00 PM - 6:00 PM',
-    isChecked: false,
-  },
-  {
-    name: 'THU 5:00 PM - 6:00 PM',
-    isChecked: false,
-  },
-];
 
 export const FilterDummyList = [
   { title: 'All', isSelected: false },
@@ -132,14 +68,6 @@ export const NearbyDummyList = [
   },
 ];
 
-export const NewsDummyList = [
-  {
-    title: 'By the numbers: Wednesday in Atlanta',
-    date: 'May 15, 2024',
-    time: '5min read',
-  },
-];
-
 export const SinglesNewsDummyList = [
   {
     type: GameType.DRILLS,
@@ -165,129 +93,6 @@ export const SinglesNewsDummyList = [
     address: 'Loews Hotels Coronado Bay Resort',
     players: '3/4 players',
   },
-];
-
-export const SelectCourtsList = [
-  {
-    title: 'Your Favourite Courts',
-    data: [
-      {
-        name: 'Windward Lake Club',
-        isChecked: false,
-      },
-      {
-        name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-        isChecked: false,
-      },
-      {
-        name: 'Eureka Valley Rec Center',
-        isChecked: false,
-      },
-    ],
-  },
-  {
-    title: 'Recent Courts',
-    data: [
-      {
-        name: 'Windward Lake Club',
-        isChecked: false,
-      },
-      {
-        name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-        isChecked: false,
-      },
-    ],
-  },
-  {
-    title: 'All Nearby Courts',
-    data: [
-      {
-        name: 'Windward Lake Club',
-        isChecked: false,
-      },
-      {
-        name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-        isChecked: false,
-      },
-    ],
-  },
-];
-
-export const AboutCourtList = [
-  {
-    name: 'Indoor Court',
-    isChecked: false,
-  },
-  {
-    name: 'Outdoor Court',
-    isChecked: false,
-  },
-  {
-    name: 'Hard Surface',
-    isChecked: false,
-  },
-  {
-    name: 'Permanent Nets',
-    isChecked: false,
-  },
-  {
-    name: 'Permanent Lines',
-    isChecked: false,
-  },
-];
-
-export const AmenitiesList = [
-  {
-    name: 'Restrooms',
-    isChecked: false,
-  },
-  {
-    name: 'Water',
-    isChecked: false,
-  },
-  {
-    name: 'Free WiFi',
-    isChecked: false,
-  },
-];
-
-export const locationsData = [
-  {
-    name: 'New York',
-    coordinates: { latitude: 40.712776, longitude: -74.005974 },
-  },
-  {
-    name: 'Los Angeles',
-    coordinates: { latitude: 34.052235, longitude: -118.243683 },
-  },
-  {
-    name: 'San Francisco',
-    coordinates: { latitude: 37.774929, longitude: -122.419418 },
-  },
-  {
-    name: 'Las Vegas',
-    coordinates: { latitude: 36.169941, longitude: -115.139832 },
-  },
-  {
-    name: 'Chicago',
-    coordinates: { latitude: 41.878113, longitude: -87.629799 },
-  },
-  {
-    name: 'Miami',
-    coordinates: { latitude: 25.761681, longitude: -80.191788 },
-  },
-  { name: 'Mexico', coordinates: { latitude: 34.2723, longitude: -118.2424 } },
-  {
-    name: 'Seattle',
-    coordinates: { latitude: 47.606209, longitude: -122.332069 },
-  },
-];
-
-export const courtItems = [
-  { id: '1', title: 'Outdoor courts', icon: <Lines /> },
-  { id: '2', title: 'Hard Surfaces', icon: <Surfaces /> },
-  { id: '1', title: 'Permanent Nets', icon: <Nets /> },
-  { id: '2', title: 'Permanent lines', icon: <PermenantLines /> },
 ];
 
 export const SignUpModalList = [
@@ -551,11 +356,6 @@ export const SubscriptionToggleBtnData = {
   trial: 'Free Trial',
   amount: 'then $9.99/month',
 };
-export const createdGameInfo = {
-  formate: 'Doubles 2.0-3.0',
-  date: 'Sat, 13 April \n9:00am - 10:00am',
-  gameDetail: 'Loews Hotels Coronado Bay Resort . Private . 4 players',
-};
 
 export const groupSettingsMenu = [
   {
@@ -734,14 +534,6 @@ export const ProfileActivityData = [
     isFavorite: false,
   },
 ];
-
-export const ProfileUserData = {
-  name: 'Karen Hudson',
-  country: 'New York, USA',
-  matches: '57',
-  followers: '14',
-  following: '32',
-};
 
 export const profileMoreOptionData = [
   {
