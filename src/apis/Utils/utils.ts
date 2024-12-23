@@ -34,6 +34,9 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
     };
 
     switch (error?.response?.status) {
+      case 400:
+        Alert.alert(errorMessage);
+        break;
       case 401:
         if (!alertRef.current) {
           alertRef.current = true; // Set the flag to true
