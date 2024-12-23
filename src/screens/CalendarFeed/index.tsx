@@ -9,6 +9,7 @@ import {
   ButtonRole,
   Percentages,
   Dimension,
+  Timeout,
 } from '@constants/common';
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
@@ -177,7 +178,7 @@ const CalendarFeed = () => {
   useEffect(() => {
     setTimeout(() => {
       scrollToCurrentDate();
-    }, 100);
+    }, Timeout.timeout100);
   }, [updatedCalendarData]);
 
   const getItemLayout = (
