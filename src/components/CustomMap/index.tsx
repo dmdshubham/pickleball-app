@@ -53,7 +53,8 @@ const CustomMap = ({
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
-  const [region, setRegion] = useState(location);
+  const [region, setRegion] = useState();
+
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
   const [distance, setDistance] = useState<string | null>(null);
@@ -61,6 +62,12 @@ const CustomMap = ({
   const radiusInMeters = milesToMeters(radius);
 
   const { userData, getUserDetailAPI } = useGetUserDetails();
+
+  useEffect(() => {
+    if (location) {
+      setRegion(location);
+    }
+  }, [location]);
 
   useEffect(() => {
     getUserDetailAPI();

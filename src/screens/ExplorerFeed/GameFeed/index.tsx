@@ -125,7 +125,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   };
   const { t } = useTranslation();
 
-  const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
+  const { isLoading: isLocationFetching } = useFetchLocation({});
 
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
