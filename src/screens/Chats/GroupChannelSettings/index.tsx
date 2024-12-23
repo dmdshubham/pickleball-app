@@ -52,6 +52,7 @@ import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
 import { Status } from '@enums/ENUM';
 import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
 import { t } from 'i18next';
+import formats from '@constants/formats';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -219,9 +220,9 @@ const GroupChannelSettings = () => {
       cropperCircleOverlay: true,
     }).then(async image => {
       const fileObject = {
-        uri: image.sourceURL ?? '',
-        name: image.filename ?? '',
-        type: image.mime,
+        uri: image?.sourceURL ?? (image?.path || ''),
+        name: image?.filename ?? `image_${Date.now()}.jpg`,
+        type: image?.mime ?? formats.IMAGE_JPEG,
       };
       await updatePhoto({ coverImage: fileObject });
     });
@@ -235,9 +236,9 @@ const GroupChannelSettings = () => {
       cropperCircleOverlay: true,
     }).then(async image => {
       const fileObject = {
-        uri: image.sourceURL ?? '',
-        name: image.filename ?? '',
-        type: image.mime,
+        uri: image?.sourceURL ?? (image?.path || ''),
+        name: image?.filename ?? `image_${Date.now()}.jpg`,
+        type: image?.mime ?? formats.IMAGE_JPEG,
       };
       await updatePhoto({ coverImage: fileObject });
     });
