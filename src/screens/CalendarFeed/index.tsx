@@ -9,6 +9,7 @@ import {
   ButtonRole,
   Percentages,
   Dimension,
+  Timeout,
 } from '@constants/common';
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
@@ -175,7 +176,9 @@ const CalendarFeed = () => {
   };
 
   useEffect(() => {
-    scrollToCurrentDate();
+    setTimeout(() => {
+      scrollToCurrentDate();
+    }, Timeout.timeout100);
   }, [updatedCalendarData]);
 
   const getItemLayout = (
@@ -267,6 +270,7 @@ const CalendarFeed = () => {
           <FlatList
             ref={flatListRef}
             nestedScrollEnabled
+            showsVerticalScrollIndicator={false}
             data={updatedCalendarData}
             keyExtractor={(_, index) => index.toString()}
             renderItem={renderItem}
