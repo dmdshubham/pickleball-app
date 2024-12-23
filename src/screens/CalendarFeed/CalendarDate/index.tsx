@@ -23,7 +23,7 @@ import { isAndroid } from '@constants/platform';
 import { Labels } from '@constants/labels';
 import { navigate } from '@utils/navUtils';
 import { GAME_INFO, GROUP_CHANNEL } from '@constants/screens';
-import { alertBox, rf } from '@utils/commonUtils';
+import { alertBox, foramtDateToTime, rf } from '@utils/commonUtils';
 import { styles } from './styles';
 import CalendarEventCard from '../../../components/CalendarEventCard';
 import { GameEventProps } from '../../../types/common';
@@ -74,7 +74,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     };
     const startTime = item?.start_date;
     const endTIme = item?.end_date;
-    let eventTime = `${moment(startTime).format(DateFormat.HH_MM_A)}-${moment(endTIme).format(DateFormat.HH_MM_A)}`;
+    let eventTime = `${foramtDateToTime(startTime)}-${foramtDateToTime(endTIme)}`;
     let gameLevel = `${item?.skill_min_level.toFixed(1)}-${item?.skill_max_level.toFixed(1)}`;
     let gamePlayers =
       item?.max_players === Length.length0
