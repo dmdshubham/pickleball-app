@@ -61,6 +61,7 @@ import {
   SkillLevelRange,
   Spacing,
   Timeout,
+  windowHeight,
 } from '../../../constants/common';
 import { filterCourtsData } from './filterCourtsData';
 import { styles } from './styles';
@@ -95,6 +96,8 @@ const Courts = ({
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+
+  const [viewHeight, setViewHeight] = useState(windowHeight);
 
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles = MapRadius } = userData || {};
@@ -250,6 +253,10 @@ const Courts = ({
       }
     }
   };
+  const handleLayout = event => {
+    const { height } = event?.nativeEvent?.layout;
+    setViewHeight(height);
+  };
 
   return (
     <View style={styles.container}>
@@ -323,7 +330,7 @@ const Courts = ({
                 )}
               </ScrollView>
             ) : (
-              <>
+              <View style={styles.fullFlex}>
                 {isListView ? (
                   <View style={styles.listView}>
                     <CourtsList
@@ -349,17 +356,20 @@ const Courts = ({
                     />
                   </View>
                 ) : (
-                  <View style={styles.mapView}>
-                    <CustomMap
-                      location={location}
-                      radius={MapRadius}
-                      courts={filteredData}
-                      showBottomSheet={true}
-                      favCourtIds={favCourtIds}
-                    />
+                  <View style={styles.fullFlex} onLayout={handleLayout}>
+                    <View style={{ ...styles.mapView, height: viewHeight }}>
+                      <CustomMap
+                        location={location}
+                        radius={MapRadius}
+                        courts={filteredData}
+                        showBottomSheet={true}
+                        isFullScreenMap
+                        favCourtIds={favCourtIds}
+                      />
+                    </View>
                   </View>
                 )}
-              </>
+              </View>
             )}
           </View>
 

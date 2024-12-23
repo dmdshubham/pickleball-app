@@ -29,12 +29,14 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
   },
   listView: {
+    height: windowHeight,
     paddingHorizontal: Spacing.large3,
     paddingBottom: Dimension.xxSmall1,
     flex: Dimension.xxxxSmall2,
   },
   mapView: {
-    height: windowHeight,
+    flex: Dimension.xxxxSmall2,
+    flexGrow: Dimension.xxxxSmall2,
   },
   noCourtsView: {
     marginHorizontal: Spacing.large3,
@@ -48,5 +50,8 @@ export const styles = StyleSheet.create({
   noLocationContainer: {
     marginBottom: Spacing.xxLarge3,
     justifyContent: Alignment.center,
+  },
+  fullFlex: {
+    flex: Dimension.xxxxSmall2,
   },
 });
