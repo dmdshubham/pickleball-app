@@ -175,7 +175,9 @@ const CalendarFeed = () => {
   };
 
   useEffect(() => {
-    scrollToCurrentDate();
+    setTimeout(() => {
+      scrollToCurrentDate();
+    }, 100);
   }, [updatedCalendarData]);
 
   const getItemLayout = (
@@ -267,6 +269,7 @@ const CalendarFeed = () => {
           <FlatList
             ref={flatListRef}
             nestedScrollEnabled
+            showsVerticalScrollIndicator={false}
             data={updatedCalendarData}
             keyExtractor={(_, index) => index.toString()}
             renderItem={renderItem}
