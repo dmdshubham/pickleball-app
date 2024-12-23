@@ -22,6 +22,7 @@ import { AppDispatch } from '@redux/store';
 import { ApiKeys, Labels } from '@constants/labels';
 import Slider from '@components/Slider';
 import { SliderValues, ClearButtonMode } from '@enums/ENUM';
+import { getGeocodeFromLatLng } from '@utils/commonUtils';
 
 const PlayerProfile = ({
   location,
@@ -91,11 +92,17 @@ const PlayerProfile = ({
     onChangeProfileData(ApiKeys.GAME_FORMAT, selectedItem.id);
   };
 
-  const onUpdateLocation = (LocDetails) => {
+  const onUpdateLocation = async(LocDetails) => {
     onChangeProfileData(ApiKeys.LONGITUDE, LocDetails?.geometry?.location?.lng || 0);
     onChangeProfileData(ApiKeys.LATITUDE, LocDetails?.geometry?.location?.lat || 0);
-    onChangeProfileData(ApiKeys.CITY, LocDetails?.address_components?.[2]?.short_name || '');
-    onChangeProfileData(ApiKeys.STATE, LocDetails?.address_components?.[3]?.short_name || '');
+    if(LocDetails?.geometry?.location?.lng){
+      const addr = await getGeocodeFromLatLng(
+        LocDetails?.geometry?.location?.lat,
+        LocDetails?.geometry?.location?.lng,
+    );
+    onChangeProfileData(ApiKeys.CITY,  addr?.state || addr?.city);
+    onChangeProfileData(ApiKeys.STATE, addr?.country);
+  }
   }
 
   return (
