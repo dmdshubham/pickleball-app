@@ -173,7 +173,6 @@ const ExploreFeed = ({route}) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         {renderHeaderSearch()}
         <View style={styles.tabContainer}>
