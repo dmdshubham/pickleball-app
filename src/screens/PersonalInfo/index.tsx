@@ -27,7 +27,6 @@ import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import EnterCode from './EnterCode';
 import {
-  alertBox,
   formatPhoneNumber,
 } from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
@@ -210,11 +209,6 @@ const PersonalInfo = () => {
           setStepCount(Steps.Step3);
           setHeader('Labels.onboarding.Put_A_face_To_Your_Name');
           setSubHeader('Labels.onboarding.Step_Two_Subheading');
-        } else {
-          alertBox({
-            title: t('Alert.otpErrorTitle'),
-            message: t('Alert.otpErrorMessage'),
-          });
         }
       })
       .finally(() => setIsLoading(false));
