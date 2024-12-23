@@ -17,7 +17,7 @@ import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
 import ReportUserModal from './component/ReportUserModal';
-import { ProfileActivityData, ProfileUserData } from '../../data/DummyDataList';
+import { ProfileActivityData } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
@@ -72,7 +72,6 @@ const UserProfile = ({}) => {
   const [reportModal, setReportModal] = useState(false);
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
-  const [profileImage, setProfileImage] = useState('');
   const { handleBlockUser, blockUserData } = useBlockUser();
   const { handleUnblockUser, unblockUserData } = useUnblockUser();
 
