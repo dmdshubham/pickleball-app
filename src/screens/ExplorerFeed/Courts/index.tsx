@@ -225,9 +225,26 @@ const Courts = ({
     }
   }, [hasPermission]);
 
-  const handleCloseFilter = () => {
+  const handleCloseFilter = async () => {
     setIsVisibleGamesNear(false);
-    refetch(sliderValue);
+    if (searchedLocation) {
+      const addr = await getGeocodeFromLatLng(
+        searchedLocation?.latitude,
+        searchedLocation?.longitude,
+      );
+      const params = {
+        county: addr?.city,
+        lat: searchedLocation?.latitude,
+        long: searchedLocation?.longitude,
+        filter_by: SearchLocationFilter.CITY,
+        page: CountInt.count1,
+        radius: sliderValue,
+      };
+      const data = await getCourtAPI(params);
+      setFilteredData(data);
+    } else {
+      refetch(sliderValue);
+    }
   };
 
   const _handleLoadMore = () => {
