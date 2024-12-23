@@ -220,9 +220,13 @@ const GroupChannelSettings = () => {
       cropperCircleOverlay: true,
     }).then(async image => {
       const fileObject = {
-        uri: image?.sourceURL ?? (image?.path || ''),
-        name: image?.filename ?? `image_${Date.now()}.jpg`,
-        type: image?.mime ?? formats.IMAGE_JPEG,
+        uri: image?.sourceURL
+          ? image?.sourceURL
+          : image?.path
+            ? image?.path
+            : '',
+        name: image?.filename ? image?.filename : `image_${Date.now()}.jpg`,
+        type: image?.mime ? image?.mime : formats.IMAGE_JPEG,
       };
       await updatePhoto({ coverImage: fileObject });
     });
@@ -236,9 +240,13 @@ const GroupChannelSettings = () => {
       cropperCircleOverlay: true,
     }).then(async image => {
       const fileObject = {
-        uri: image?.sourceURL ?? (image?.path || ''),
-        name: image?.filename ?? `image_${Date.now()}.jpg`,
-        type: image?.mime ?? formats.IMAGE_JPEG,
+        uri: image?.sourceURL
+          ? image?.sourceURL
+          : image?.path
+            ? image?.path
+            : '',
+        name: image?.filename ? image?.filename : `image_${Date.now()}.jpg`,
+        type: image?.mime ? image?.mime : formats.IMAGE_JPEG,
       };
       await updatePhoto({ coverImage: fileObject });
     });
