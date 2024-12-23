@@ -258,6 +258,8 @@ const Courts = ({
     setViewHeight(height);
   };
 
+  const mapLocation = searchedLocation ? searchedLocation : location;
+  
   return (
     <View style={styles.container}>
       {loading ? (
@@ -320,7 +322,7 @@ const Courts = ({
                 ) : (
                   <View style={styles.mapView}>
                     <CustomMap
-                      location={location}
+                      location={mapLocation}
                       radius={MapRadius}
                       courts={filteredData}
                       showBottomSheet={true}
@@ -359,7 +361,7 @@ const Courts = ({
                   <View style={styles.fullFlex} onLayout={handleLayout}>
                     <View style={{ ...styles.mapView, height: viewHeight }}>
                       <CustomMap
-                        location={location}
+                        location={mapLocation}
                         radius={MapRadius}
                         courts={filteredData}
                         showBottomSheet={true}
