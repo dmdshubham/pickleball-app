@@ -235,6 +235,7 @@ export const SearchLocationFilter = Object.freeze({
   COUNTRY: 'country',
   LOCALITY: 'locality',
   POSTAL_CODE: 'postal_code',
+  STATE: 'administrative_area_level_1',
 });
 
 export enum KeyboardPersistTapsEnum {

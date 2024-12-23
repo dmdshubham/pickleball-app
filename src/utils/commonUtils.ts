@@ -571,6 +571,9 @@ export const getGeocodeFromLatLng = async (
       country: result.address_components.find((c: GeoAddressComponentType) =>
         c.types.includes(SearchLocationFilter.COUNTRY),
       )?.long_name,
+      state: result.address_components.find((c: GeoAddressComponentType) =>
+        c.types.includes(SearchLocationFilter.STATE),
+      )?.long_name,
     };
   }
 };
