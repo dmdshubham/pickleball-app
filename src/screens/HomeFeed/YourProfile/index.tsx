@@ -199,7 +199,7 @@ const YourProfile = () => {
       <ActivityIndicatorComponent visible={loading} />
       <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
         <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
-        <ScrollView showsHorizontalScrollIndicator={false}>
+        <ScrollView showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           <View style={styles.container}>
             <AddProfilePic
               modalVisible={modalVisible}
