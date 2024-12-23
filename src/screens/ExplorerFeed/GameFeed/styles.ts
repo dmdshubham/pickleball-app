@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
   hrFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginBottom: Spacing.large3,
+    marginBottom: Spacing.small4,
     justifyContent: Alignment.space_between,
   },
   flatlistStyle: {

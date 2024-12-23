@@ -233,6 +233,7 @@ const ChooseFavCourt = ({
                     ListFooterComponent={() => {
                       return <>{isLoadMore ? <PaginationFooter /> : null}</>;
                     }}
+                    isBorderSelection={true}
                     onEndReached={_handleLoadMore}
                     onEndReachedThreshold={PointValue.point5}
                     scrollEnabled
