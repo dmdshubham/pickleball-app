@@ -148,7 +148,7 @@ const PlayerProfile = ({
             radius={sliderValue}
             location={location}
             marker={selectedLocation}
-            showBottomSheet={true}
+            showBottomSheet={false}
             isCourtIconAsMarker={false}
           />
         )}
