@@ -10,6 +10,7 @@ import {
   Percentages,
   Dimension,
   Timeout,
+  CountInt,
 } from '@constants/common';
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
@@ -152,20 +153,20 @@ const CalendarFeed = () => {
   const ITEM_HEIGHT = Dimension.medium4;
 
   const scrollToCurrentDate = () => {
-    const today = new Date();
-    const currentMonth = today.getMonth();
-    const firstItemDate = new Date(updatedCalendarData[0]?.date);
-    const firstItemMonth = firstItemDate.getMonth();
+    const today = moment();
+    const currentMonth = today.month();
+    const firstItemDate = moment(updatedCalendarData[CountInt.count0]?.date);
+    const firstItemMonth = firstItemDate.month();
     if (currentMonth !== firstItemMonth && flatListRef.current) {
       flatListRef.current.scrollToIndex({
-        index: 0,
+        index: CountInt.count0,
         animated: false,
       });
       return;
     }
     const index = updatedCalendarData.findIndex(item => {
-      const itemDate = new Date(item.date).toDateString();
-      return itemDate === today.toDateString();
+      const itemDate = moment(item.date).startOf(CalendarGameType.DAY);
+      return itemDate.isSame(today, CalendarGameType.DAY);
     });
     if (index !== -1 && flatListRef.current) {
       flatListRef.current.scrollToIndex({
