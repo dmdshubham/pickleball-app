@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderWidth,
   Color,
   FlexDirection,
   Percentages,
@@ -12,7 +13,7 @@ export const styles = StyleSheet.create({
   mainView: {
     marginHorizontal: Spacing.medium4,
     paddingVertical: Spacing.medium4,
-    borderBottomWidth: 1,
+    borderBottomWidth: BorderWidth.small1,
     borderColor: Color.dimGray,
   },
   subView: {
