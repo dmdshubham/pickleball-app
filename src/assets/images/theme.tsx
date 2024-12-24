@@ -1,0 +1,33 @@
+import * as React from 'react';
+import Svg, { Path, Defs, G, Rect, ClipPath } from 'react-native-svg';
+
+function Theme(props) {
+  return (
+    <Svg
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      {...props}
+    >
+      <G id="moon-01" clip-path="url(#clip0_561_103062)">
+        <Path
+          id="Icon"
+          d="M14.6663 10.5625C13.7907 10.9585 12.8188 11.1789 11.7953 11.1789C7.9432 11.1789 4.82044 8.05615 4.82044 4.20403C4.82044 3.18058 5.04088 2.20861 5.43686 1.33301C3.01685 2.42743 1.33301 4.86281 1.33301 7.69147C1.33301 11.5436 4.45577 14.6663 8.30788 14.6663C11.1365 14.6663 13.5719 12.9825 14.6663 10.5625Z"
+          stroke="#67656D"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </G>
+      <Defs>
+        <ClipPath id="clip0_561_103062">
+          <Rect width="16" height="16" fill="white" />
+        </ClipPath>
+      </Defs>
+    </Svg>
+  );
+}
+
+export default Theme;
