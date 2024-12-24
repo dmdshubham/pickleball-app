@@ -59,7 +59,7 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
         firstItem={gender}
         fromEditProfile={true}
         scrollEnabled={false}
-        selectedGender={val => setGender && setGender(val)}
+        onSelect={val => setGender && setGender(val)}
       />
       <AddBirthday
         fromYourProfile={true}

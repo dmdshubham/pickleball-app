@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, FlatList } from 'react-native';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
@@ -13,12 +13,22 @@ import { GAME_INFO, GROUP_CHANNEL } from '@constants/screens';
 import { changeApiGameObj } from '../../../../models/gameModel';
 import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
-import { ChatEnum } from '@constants/common';
+import { ChatEnum, PointValue } from '@constants/common';
+import { useDispatch } from 'react-redux';
+import { AppDispatch } from '@redux/store';
+import { friendsLookingToPlay } from '@redux/reducers/friendsPlaySlice';
+import { Status } from '@enums/ENUM';
+import PaginationFooter from '@components/PaginationFooter';
+
 
 const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
   const { t } = useTranslation();
-  const { friendsLookingToPlayData } = useFriendsPlay();
+  const { friendsLookingToPlayData, pageNum } = useFriendsPlay();
   const { sdk, currentUser } = useSendbirdChat();
+  const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
+  const [lookingToPlayList, setLookingToPlayList] = useState(friendsLookingToPlayData.data ?? []);
+  const dispatch = useDispatch<AppDispatch>();
+
   const openGameInfo = item => {
     handleClose();
     navigate(GAME_INFO, {
@@ -53,11 +63,28 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
 
   const getFriendsProfileImages = () => {
     let prifilePics = []
-    if(friendsLookingToPlayData?.data?.length){
-      prifilePics = friendsLookingToPlayData?.data.map(friendsGameObj => friendsGameObj.friends[0].profile_image)
+    if(lookingToPlayList?.length){
+      prifilePics = lookingToPlayList?.map(friendsGameObj => friendsGameObj.friends[0].profile_image)
     }
     return prifilePics
   }
+
+  const _handleLoadMore = () => {
+    if (!isLoadMore) {
+      if (pageNum < friendsLookingToPlayData.total_pages) {
+        setIsLoadMore(true);
+        dispatch(friendsLookingToPlay(pageNum + 1))
+          .then(res => {
+            if (res?.meta?.requestStatus === Status.FULLFILLED) {
+              setLookingToPlayList(prevRes => prevRes?.concat(res?.payload?.modifiedRes?.data ?? []));
+            }
+          })
+          .finally(() => setIsLoadMore(false));
+      }
+    }
+  };
+
+
   return (
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
@@ -68,10 +95,14 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
             subTitle={t('Labels.exploreScreen.WantToPlay')}
             isPopupHeader={true}
             onClosePress={handleClose}
+            countToShow={friendsLookingToPlayData.total_count ?? 0}
           />
           <FlatList
             style={globalStyles.marginTop16}
-            data={friendsLookingToPlayData?.data ?? []}
+            data={lookingToPlayList ?? []}
+            onEndReached={_handleLoadMore}
+            onEndReachedThreshold={PointValue.point8}
+            ListFooterComponent={() => isLoadMore ? <PaginationFooter /> : null}
             renderItem={({ item }) => (
               <RenderFriendsPlayList
                 item={changeApiFriendsGameObj(item)}

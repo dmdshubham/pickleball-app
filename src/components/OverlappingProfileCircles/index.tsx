@@ -4,8 +4,7 @@ import { styles } from './styles';
 import { OverlappingProfileCirclesProps } from './type';
 import { Dimension } from '@constants/common';
 import { ProfileImages } from '../../data/DummyDataList';
-import { DefaultUserImg } from '@assets/images';
-import { getAssetsFullUrl } from '@utils/commonUtils';
+import { CHAT_USER_DEFAULT_PIC, DefaultUserImg } from '@assets/images';
 
 const OverlappingProfileCircles = ({
   images = ProfileImages,
@@ -34,7 +33,11 @@ const OverlappingProfileCircles = ({
               },
             ]}>
             <Image
-              source={{ uri: image }}
+              source={
+                image ? 
+                { uri: image } : 
+                CHAT_USER_DEFAULT_PIC
+              }
               style={{
                 height: imageDimension,
                 width: imageDimension,

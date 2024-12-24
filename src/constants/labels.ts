@@ -251,6 +251,10 @@ export const Labels = {
     IsPlaying: 'is Playing',
     FriendsPlaying: 'Friends Playing',
     No: 'No',
+    AllowAccess:'Allow Access',
+    NoLocationGameText:'Allow access to your location to see all the games near you.',
+    NoLocationCourtText:'Allow access to your location to see all the courts near you.',
+    NoLocationFriendsText:'Allow access to your location to see all the friends near you.'
   },
   gameScreen: {
     Game: 'Game',
@@ -619,11 +623,22 @@ export const Labels = {
     emptyPaddlesText: 'No paddles are available at the moment.',
     emptyActivityText: 'No activities are available at the moment.',
     myProfile: 'My Profile',
+    resultsRecorded: 'Results Recorded',
+    resultsPending: 'Results Pending',
+    recordResults: 'Record results',
   },
 };
 
 export const ApiKeys = {
   FILE: 'file',
+  GAME_FORMAT: 'game_format',
+  PLAYER_TYPE: 'player_type',
+  PLAYERS_TYPE: 'players_type',
+  WILLING_TO_TRAVEL: 'willing_to_travel_miles',
+  LATITUDE: 'latitude',
+  LONGITUDE: 'longitude',
+  CITY: 'city',
+  STATE: 'state'
 };
 
 export const InputFieldError = {
@@ -651,3 +666,4 @@ export const ActionBottons = {
   CREATE_GAME: 'Create game',
   EXPLORE_FREINDS: 'Explore Friends',
 };
+

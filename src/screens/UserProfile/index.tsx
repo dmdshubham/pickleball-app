@@ -17,7 +17,7 @@ import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
 import ReportUserModal from './component/ReportUserModal';
-import { ProfileActivityData, ProfileUserData } from '../../data/DummyDataList';
+import { ProfileActivityData } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
@@ -54,6 +54,10 @@ import UserPaddleList from './component/UserPaddleList';
 import { UserPaddleDataProps } from './types';
 import { BLOCKED_LIST } from '../../constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import useBlockUser from './hooks/useBlockUser';
+import useUnblockUser from './hooks/useUnblockUser';
+import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
+import { useSelector } from 'react-redux';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
@@ -68,7 +72,9 @@ const UserProfile = ({}) => {
   const [reportModal, setReportModal] = useState(false);
   const [reportSuccessModal, setReportSuccessModal] = useState(false);
   const [alertFor, setAlertFor] = useState('');
-  const [profileImage, setProfileImage] = useState('');
+  const { handleBlockUser, blockUserData } = useBlockUser();
+  const { handleUnblockUser, unblockUserData } = useUnblockUser();
+
   const {
     userData,
     paddleData,
@@ -81,16 +87,22 @@ const UserProfile = ({}) => {
 
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
+  const { getBlockList } = useBlockedAccounts();
+  const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
+  const [isBlocked, setIsBlocked] = useState(false);
+  useEffect(() => {
+    getBlockList();
+  }, [blockUserData, unblockUserData]);
+
+  useEffect(() => {
+    setIsBlocked(blockUserList?.some(item => item.uuid === userId));
+  }, [blockUserList]);
 
   useEffect(() => {
     if (userData) {
       setData(userData);
     }
   }, [userData]);
-
-  useEffect(() => {
-    User.image.length > 0 ? setProfileImage(User.image) : null;
-  }, [isFocused, User.image.length]);
 
   useFocusEffect(
     useCallback(() => {
@@ -110,6 +122,14 @@ const UserProfile = ({}) => {
     setAlertModal(false);
     handleFollow();
   };
+  const blockUser = () => {
+    if (isBlocked) {
+      handleUnblockUser(userId);
+    } else {
+      handleBlockUser(userId);
+    }
+    setAlertModal(false);
+  };
 
   const reportUser = () => {
     setReportModal(false);
@@ -128,7 +148,9 @@ const UserProfile = ({}) => {
 
   const onPressBlock = () => {
     setSheetVisible(false);
-    setAlertFor(t('Labels.contacts.block'));
+    setAlertFor(
+      isBlocked ? t('Labels.contacts.unBlock') : t('Labels.contacts.block'),
+    );
     setAlertModal(true);
   };
 
@@ -245,17 +267,14 @@ const UserProfile = ({}) => {
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
-
       <ScrollView>
         <View style={styles.semiContainer}>
           <View style={styles.userprofileView}>
             <Image
               source={
-                profileImage
-                  ? { uri: profileImage }
-                  : data?.profile_image
-                    ? { uri: data?.profile_image }
-                    : CHAT_USER_DEFAULT_PIC
+                data?.profile_image
+                  ? { uri: data?.profile_image }
+                  : CHAT_USER_DEFAULT_PIC
               }
               style={styles.profileImageView}
             />
@@ -268,10 +287,12 @@ const UserProfile = ({}) => {
                 }
                 style={styles.userNameFont}
               />
-              <Text
-                content={ProfileUserData?.country}
-                style={styles.userLocation}
-              />
+              {data?.city ? (
+                <Text
+                  content={`${data?.city}, ${data?.state}`}
+                  style={styles.userLocation}
+                />
+              ) : null}
             </View>
           </View>
 
@@ -410,6 +431,7 @@ const UserProfile = ({}) => {
         onPressBlockedAccount={() => onPressBlockedAccount()}
         is_followed={data?.is_followed}
         isMyAccount={isLoggedinUser}
+        isBlocked={isBlocked}
       />
 
       <AlertModal
@@ -417,6 +439,8 @@ const UserProfile = ({}) => {
         setSheetVisible={setAlertModal}
         alertFor={alertFor}
         unfollowUser={unfollowUser}
+        isBlocked={isBlocked}
+        blockUser={blockUser}
       />
 
       <ReportUserModal

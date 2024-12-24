@@ -1,10 +1,9 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, SafeAreaView, View } from 'react-native';
 import TabHeader from '../../components/TabHeader';
 import { styles } from './styles';
 import GameFeed from './GameFeed';
 import Courts from './Courts';
-import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import { useLocation } from '@hooks/useLocation';
 import FriendsFeed from './FriendsFeed';
 import globalStyles from '@styles/globalStyles';
@@ -20,14 +19,14 @@ import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
-import { Color } from '@constants/common';
+import { Color, IconSize } from '@constants/common';
 import { useFetchLocation } from '@hooks/useFetchLocation';
+import { rw } from '@utils/commonUtils';
+import { ClearButtonMode } from '@enums/ENUM';
 
-const ExploreFeed = () => {
+const ExploreFeed = ({route}) => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Courts');
-  const [searchText, setSearchText] = useState('');
-
-  const { zipCode, updateLocation, loading } = useLocation();
+  const { updateLocation, loading } = useLocation();
   const userProps = useUserTrackingProps();
   const [location, setLocation] = useState(null);
   const googlePlacesRef = useRef(null);
@@ -58,6 +57,12 @@ const ExploreFeed = () => {
       fetchLocation();
     }, []),
   );
+
+  useEffect(() => {
+    if(route?.params?.isExploreGames){
+      setTab('Labels.exploreScreen.Games');
+    }
+  }, [route]);
 
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
@@ -134,14 +139,17 @@ const ExploreFeed = () => {
               onChangeText: text => {
                 setInputText(text);
               },
+              clearButtonMode:ClearButtonMode.never,
             }}
             renderRightButton={() =>
               inputText ? (
                 <Pressable onPress={handleClear}>
-                  <LimeGreenCrossIcon />
+                  <LimeGreenCrossIcon  height={rw(IconSize.xlarge1)}
+                      width={rw(IconSize.xlarge1)} />
                 </Pressable>
               ) : (
-                <Search />
+                <Search  height={rw(IconSize.xlarge1)}
+                width={rw(IconSize.xlarge1)} />
               )
             }
             styles={{
@@ -165,7 +173,6 @@ const ExploreFeed = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         {renderHeaderSearch()}
         <View style={styles.tabContainer}>

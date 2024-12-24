@@ -22,15 +22,19 @@ export const styles = StyleSheet.create({
   hrFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginBottom: Spacing.large3,
+    marginBottom: Spacing.small4,
   },
   flatlistStyle: {
     gap: Spacing.medium4,
-    height: Percentages.hundred,
   },
   marginLeft: { marginLeft: Spacing.medium2 },
   rnTextStyle: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontLarge2,
   },
+  accessLocationContainer:{
+    flex:Dimension.xxxxSmall2,
+    justifyContent: Alignment.flex_end,
+    marginBottom: Spacing.xxLarge3,
+  }
 });

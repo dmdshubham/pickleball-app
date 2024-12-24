@@ -7,6 +7,7 @@ import {
   Spacing,
   windowHeight,
 } from '@constants/common';
+import { rh } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   container: {
@@ -28,14 +29,29 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
   },
   listView: {
+    height: windowHeight,
     paddingHorizontal: Spacing.large3,
     paddingBottom: Dimension.xxSmall1,
     flex: Dimension.xxxxSmall2,
   },
   mapView: {
-    height: windowHeight,
+    flex: Dimension.xxxxSmall2,
+    flexGrow: Dimension.xxxxSmall2,
   },
   noCourtsView: {
     marginHorizontal: Spacing.large3,
+  },
+  listFooterStyle: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.medium1,
+    marginBottom: rh(Spacing.large2),
+  },
+  noLocationContainer: {
+    marginBottom: Spacing.xxLarge3,
+    justifyContent: Alignment.center,
+  },
+  fullFlex: {
+    flex: Dimension.xxxxSmall2,
   },
 });

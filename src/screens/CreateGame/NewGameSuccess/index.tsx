@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { ButtonRole, Color, Opacity, Percentages } from '@constants/common';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -15,16 +15,15 @@ import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import SendButton from '@assets/images/sendButton';
 import InviteLink from '@components/InviteLink';
-import {
-  GameInviteLink,
-} from '../../../data/DummyDataList';
+import { GameInviteLink } from '../../../data/DummyDataList';
 import { navigate, reset } from '@utils/navUtils';
 import { CREATE_NEW_GAME, GAME_INFO } from '@constants/screens';
 import { useRoute } from '@react-navigation/native';
-import { getFormattedTimes } from '@utils/commonUtils';
+import { foramtDateToTime } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import * as screens from '@constants/screens';
 import { changeApiGameObj } from '../../../models/gameModel';
+import { KeyboardPersistTapsEnum } from '@enums/ENUM';
 
 const formatDate = (startDate: string) => {
   const date = new Date(startDate);
@@ -65,85 +64,88 @@ const NewGameSuccess = () => {
     navigate(GAME_INFO, { gameDetails: gameObj });
   };
 
-  const times = getFormattedTimes(response);
   const { t } = useTranslation();
 
   return (
     <ImageBackground image={INVITE_SUCCESS} startShadow={Opacity.opacity1}>
-      <View style={styles.modalView}>
-        <Text
-          content={'Labels.gameScreen.gameCreated'}
-          style={globalStyles.primaryText}
-        />
-        <Text
-          content={`${game_format} ${minRating}-${maxRating}`}
-          style={styles.subHeading}
-        />
-        <Text content={formattedDate} style={styles.dateText} />
-        <Text
-          content={`${times?.start_time} - ${times.end_time}`}
-          style={styles.dateText}
-        />
-        <Text
-          content={`${loc_name} . ${gameType} . ${playersCount} ${t('Labels.gameScreen.players')}`}
-          style={styles.gameInfoText}
-        />
-        <View style={styles.btnLogin}>
-          <Button
-            onPress={handleViewGame}
-            width={Percentages.percent45}
-            color={Color.chineseBlack}
-            title={'Labels.homeFeed.View'}
-            role={ButtonRole.primary}
+      <ScrollView
+        contentContainerStyle={styles.scrollViewContent}
+        keyboardShouldPersistTaps={KeyboardPersistTapsEnum.HANDLED}>
+        <View style={styles.modalView}>
+          <Text
+            content={'Labels.gameScreen.gameCreated'}
+            style={globalStyles.primaryText}
           />
-          <TouchableOpacity
-            activeOpacity={Opacity.opacity7}
-            onPress={() => {
-              if (response?.channel_url) {
-                navigate(screens.GROUP_CHANNEL, {
-                  channelUrl: response?.channel_url,
-                });
-              }
-            }}>
-            <SendButton />
-          </TouchableOpacity>
+          <Text
+            content={`${game_format} ${minRating}-${maxRating}`}
+            style={styles.subHeading}
+          />
+          <Text content={formattedDate} style={styles.dateText} />
+          <Text
+            content={`${foramtDateToTime(response?.start_date)} - ${foramtDateToTime(response?.end_date)}`}
+            style={styles.dateText}
+          />
+          <Text
+            content={`${loc_name} . ${gameType} . ${playersCount} ${t('Labels.gameScreen.players')}`}
+            style={styles.gameInfoText}
+          />
+          <View style={styles.btnLogin}>
+            <Button
+              onPress={handleViewGame}
+              width={Percentages.percent45}
+              color={Color.chineseBlack}
+              title={'Labels.homeFeed.View'}
+              role={ButtonRole.primary}
+            />
+            <TouchableOpacity
+              activeOpacity={Opacity.opacity7}
+              onPress={() => {
+                if (response?.channel_url) {
+                  navigate(screens.GROUP_CHANNEL, {
+                    channelUrl: response?.channel_url,
+                  });
+                }
+              }}>
+              <SendButton />
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
 
-      <View style={styles.secondModalView}>
-        <InviteLink link={GameInviteLink + response?.joining_code} />
-        <View style={styles.btnLogin}>
+        <View style={styles.secondModalView}>
+          <InviteLink link={GameInviteLink + response?.joining_code} />
+          <View style={styles.btnLogin}>
+            <Button
+              onPress={handleNewGroup}
+              sideImageComponent={<PlusWhite />}
+              width={Percentages.percent48}
+              title={'Buttons.NEW_GROUP'}
+              role={ButtonRole.transparentContainerActive}
+              color={Color.white}
+            />
+            <TextWrapper style={styles.spacing16} />
+            <Button
+              onPress={handleNewGame}
+              sideImageComponent={<PlusBlack />}
+              width={Percentages.percent48}
+              color={Color.chineseBlack}
+              title={'Buttons.NEW_GAME'}
+              role={ButtonRole.primary}
+            />
+            <TextWrapper style={styles.spacingBtns} />
+          </View>
           <Button
-            onPress={handleNewGroup}
-            sideImageComponent={<PlusWhite />}
-            width={Percentages.percent48}
-            title={'Buttons.NEW_GROUP'}
-            role={ButtonRole.transparentContainerActive}
+            onPress={() => {
+              reset(screens.HOME_FEED);
+              navigate(screens.GAME_FEED);
+            }}
+            rightImageComponent={<ArrowRight />}
+            width={Percentages.hundred}
+            title={'Buttons.FIND_NEARBY_GAMES'}
+            role={ButtonRole.transparentContainerYellowWithRightIcon}
             color={Color.white}
           />
-          <TextWrapper style={styles.spacing16} />
-          <Button
-            onPress={handleNewGame}
-            sideImageComponent={<PlusBlack />}
-            width={Percentages.percent48}
-            color={Color.chineseBlack}
-            title={'Buttons.NEW_GAME'}
-            role={ButtonRole.primary}
-          />
-          <TextWrapper style={styles.spacingBtns} />
         </View>
-        <Button
-          onPress={() => {
-            reset(screens.HOME_FEED)
-            navigate(screens.GAME_FEED)
-          }}
-          rightImageComponent={<ArrowRight />}
-          width={Percentages.hundred}
-          title={'Buttons.FIND_NEARBY_GAMES'}
-          role={ButtonRole.transparentContainerYellowWithRightIcon}
-          color={Color.white}
-        />
-      </View>
+      </ScrollView>
     </ImageBackground>
   );
 };

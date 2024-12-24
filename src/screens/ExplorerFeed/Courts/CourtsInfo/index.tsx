@@ -84,7 +84,7 @@ const CourtsInfo = () => {
   const [favCourtIds, setFavCourtIds] = useState([]);
   const [isFavorite, setIsFavorite] = useState(isFavoriteCourt);
 
-  useFetchLocation({ setLocation });
+  const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
 
   useEffect(() => {
     if (favCourtData?.data?.locations) {
@@ -107,14 +107,6 @@ const CourtsInfo = () => {
           latitudeDelta: LocationDeltas.LATITUDE_DELTA,
           longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
         });
-        setDistance(
-          calculateDistance(
-            locationData?.latitude,
-            locationData?.longitude,
-            currentLocation.latitude,
-            currentLocation.longitude,
-          ),
-        );
       } catch {
         // Handle error
       } finally {
@@ -122,7 +114,18 @@ const CourtsInfo = () => {
       }
     };
     fetchLocationDetails();
-  }, [courtId, currentLocation]);
+  }, [courtId]);
+
+  useEffect(() => {
+    setDistance(
+      calculateDistance(
+        courtDetails?.latitude,
+        courtDetails?.longitude,
+        currentLocation?.latitude,
+        currentLocation?.longitude,
+      ),
+    );
+  }, [courtDetails, currentLocation, isLocationFetching]);
 
   const RandomSVG = useMemo(() => getRandomSVG(), [courtId]);
 

@@ -24,6 +24,7 @@ import {
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
 import { RootState } from '@redux/store';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 
@@ -52,16 +53,26 @@ const CustomMap = ({
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
-  const [region, setRegion] = useState(location);
+  const [region, setRegion] = useState();
+
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
   const [distance, setDistance] = useState<string | null>(null);
 
   const radiusInMeters = milesToMeters(radius);
 
-  const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
+  const { userData, getUserDetailAPI } = useGetUserDetails();
+
+  useEffect(() => {
+    if (location) {
+      setRegion(location);
+    }
+  }, [location]);
+
+  useEffect(() => {
+    getUserDetailAPI();
+  }, []);
+
   const userLocation = {
     latitude: location?.latitude,
     longitude: location?.longitude,
@@ -131,6 +142,17 @@ const CustomMap = ({
         )
       : favCourtIds?.includes(court?.location_id);
   };
+ 
+  const handleRegionChangeComplete = (newRegion) => {
+      if (
+        Math.abs(region.latitude - newRegion.latitude) > 0.001 ||
+        Math.abs(region.longitude - newRegion.longitude) > 0.001 ||
+        Math.abs(region.latitudeDelta - newRegion.latitudeDelta) > 0.001 ||
+        Math.abs(region.longitudeDelta - newRegion.longitudeDelta) > 0.001
+      ) {
+        setRegion(newRegion);
+      }
+  };
 
   return (
     <View
@@ -144,7 +166,7 @@ const CustomMap = ({
         ref={mapRef}
         style={styles.mapView}
         region={region}
-        onRegionChangeComplete={setRegion}
+        onRegionChangeComplete={handleRegionChangeComplete}
         userInterfaceStyle={Themes.DARK}
         mapType={MapType.HYBRID}
         zoomControlEnabled

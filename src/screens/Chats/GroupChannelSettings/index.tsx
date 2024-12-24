@@ -35,6 +35,7 @@ import Text from '@components/Text';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { navigate } from '@utils/navUtils';
 import {
+  alertBox,
   getChannelName,
   getChannelProfileUrl,
   leaveFromGroup,
@@ -50,6 +51,8 @@ import { AppDispatch } from '@redux/store';
 import { discoverGroupJoinRequest } from '@redux/reducers/sendbirdChatSlice';
 import { Status } from '@enums/ENUM';
 import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
+import { t } from 'i18next';
+import formats from '@constants/formats';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -124,11 +127,18 @@ const GroupChannelSettings = () => {
     Menu: () => (
       <GroupSettingsMenu
         onChangeToggle={onChangeToggle}
-        onPressMember={() =>
-          navigation.push(GROUP_CHANNEL_MEMBERS, {
-            channelUrl: params.channelUrl,
-          })
-        }
+        onPressMember={() => {
+          if (channel?.myMemberState === String(ChatEnum.joined)) {
+            navigation.push(GROUP_CHANNEL_MEMBERS, {
+              channelUrl: params.channelUrl,
+            });
+          } else {
+            alertBox({
+              title: t('Alert.AccessDenied'),
+              message: t('Alert.JoinChannel'),
+            });
+          }
+        }}
         onPressLeaveGroup={() => leaveGroup()}
         onPressGame={() => onPressGame()}
         onPressCourts={() => onPressCourts()}
@@ -210,9 +220,13 @@ const GroupChannelSettings = () => {
       cropperCircleOverlay: true,
     }).then(async image => {
       const fileObject = {
-        uri: image.sourceURL ?? '',
-        name: image.filename ?? '',
-        type: image.mime,
+        uri: image?.sourceURL
+          ? image?.sourceURL
+          : image?.path
+            ? image?.path
+            : '',
+        name: image?.filename ? image?.filename : `image_${Date.now()}.jpg`,
+        type: image?.mime ? image?.mime : formats.IMAGE_JPEG,
       };
       await updatePhoto({ coverImage: fileObject });
     });
@@ -226,9 +240,13 @@ const GroupChannelSettings = () => {
       cropperCircleOverlay: true,
     }).then(async image => {
       const fileObject = {
-        uri: image.sourceURL ?? '',
-        name: image.filename ?? '',
-        type: image.mime,
+        uri: image?.sourceURL
+          ? image?.sourceURL
+          : image?.path
+            ? image?.path
+            : '',
+        name: image?.filename ? image?.filename : `image_${Date.now()}.jpg`,
+        type: image?.mime ? image?.mime : formats.IMAGE_JPEG,
       };
       await updatePhoto({ coverImage: fileObject });
     });

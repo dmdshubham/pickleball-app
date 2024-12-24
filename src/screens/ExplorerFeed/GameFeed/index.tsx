@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
@@ -34,8 +34,21 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { GamesProps } from './types';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
+import LocationDeniedView from '@components/LocationDeniedView';
+import DeviceInfo from 'react-native-device-info';
+import { isiOS } from '@constants/platform';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
+import { openSettings } from 'react-native-permissions';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import NoLocationGame from '@assets/images/noLocationGame';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { SliderValues } from '@enums/ENUM';
 
-const GameFeed = ({ searchedLocation  }: GamesProps) => { 
+const GameFeed = ({ searchedLocation }: GamesProps) => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState();
@@ -46,34 +59,36 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
   const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, nearByGameData, loading } = useExploreGame();
-  const radiusToSearchGame = 20; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
   const userProps = useUserTrackingProps();
-  const { friendsLookingToPlayData, getFriendsLookingToPlay } = useFriendsPlay();
+  const { friendsLookingToPlayData, getFriendsLookingToPlay } =
+    useFriendsPlay();
   const initialPageCount = 1;
 
+  const { userData } = useGetUserDetails();
+  const { willing_to_travel_miles } = userData ?? {};
+
+  const [sliderValue, setSliderValue] = useState(
+    willing_to_travel_miles ?? SliderValues.MIN,
+  );
   useEffect(() => {
-    if (location) {
-      getGameCourtList(
-        location.latitude,
-        location.longitude,
-        radiusToSearchGame,
-      );
-      if(!friendsLookingToPlayData){ // If API not already hit in nearby
-        getFriendsLookingToPlay(initialPageCount)
+    if (location?.latitude && location?.longitude) {
+      getGameCourtList(location.latitude, location.longitude, sliderValue);
+      if (!friendsLookingToPlayData) {
+        // If API not already hit in nearby
+        !isGuestLogin && getFriendsLookingToPlay(initialPageCount);
       }
     }
   }, [location]);
 
   useEffect(() => {
-    if(searchedLocation)
-      setLocation(searchedLocation)
-  }, [searchedLocation])
+    if (searchedLocation) setLocation(searchedLocation);
+  }, [searchedLocation]);
 
-  useEffect(()=>{
+  useEffect(() => {
     if (
       nearByGameData &&
       nearByGameData.locations &&
@@ -83,8 +98,7 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
         gameLocation => gameLocation.location,
       );
       setCourtData(courtsForMap);
-    }
-    else{
+    } else {
       setCourtData([]);
     }
   }, [nearByGameData]);
@@ -100,10 +114,18 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
     });
   };
 
-  const handleClose = () => setIsVisibleGamesFilter(false);
+  const handleClose = () => {
+    if (location?.latitude && location?.longitude) {
+      getGameCourtList(location.latitude, location.longitude, sliderValue);
+      if (!friendsLookingToPlayData) {
+        getFriendsLookingToPlay(initialPageCount);
+      }
+    }
+    setIsVisibleGamesFilter(false);
+  };
   const { t } = useTranslation();
 
-  useFetchLocation({ setLocation });
+  const { isLoading: isLocationFetching } = useFetchLocation({});
 
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
@@ -120,12 +142,35 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
     }
   };
 
+  const handleGoToSetting = async () => {
+    try {
+      const enabled = await DeviceInfo.isLocationEnabled();
+      if (isiOS) {
+        if (enabled) {
+          Linking.openURL(OPEN_APP_SETTINGS);
+        } else {
+          Linking.openURL(OPEN_LOCATION_SETTINGS);
+        }
+      } else {
+        if (enabled) {
+          openSettings();
+        } else {
+          Linking.openSettings().catch(() => {});
+        }
+      }
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    }
+  };
+
   const locationListHeader = () => {
     let profilePics = [];
-    if(friendsLookingToPlayData?.data?.length){
-      profilePics = friendsLookingToPlayData.data.map((friendsData)=> friendsData.friends[0].profile_image )
+    if (friendsLookingToPlayData?.data?.length) {
+      profilePics = friendsLookingToPlayData.data.map(
+        friendsData => friendsData.friends[0].profile_image,
+      );
     }
-    if(!profilePics.length) return null
+    if (!profilePics.length) return null;
     return (
       <ProfileCircleHeader
         ProfileImages={profilePics}
@@ -140,13 +185,14 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
     return <View style={globalStyles.listBottomView} />;
   };
 
-  const noGameNearby = () => (
-    <TextButtonRow
-      note={'Labels.exploreScreen.NoGame'}
-      buttonName={'Labels.exploreScreen.CreateGame'}
-      onButtonPress={createGame}
-    />
-  );
+  const noGameNearby = () =>
+    location?.latitude ? (
+      <TextButtonRow
+        note={'Labels.exploreScreen.NoGame'}
+        buttonName={'Labels.exploreScreen.CreateGame'}
+        onButtonPress={createGame}
+      />
+    ) : null;
 
   const onSelectLocation = item => {
     setSelectedLocation(changeApiLocationObj(item.location));
@@ -238,6 +284,19 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
           ) : null}
         </>
       )}
+
+      {!location?.latitude && !isLocationFetching && (
+        <>
+          <NoLocationGame />
+          <View style={styles.accessLocationContainer}>
+            <LocationDeniedView
+              handleGoToSetting={handleGoToSetting}
+              buttonLabel={t('Labels.exploreScreen.AllowAccess')}
+              title={t('Labels.exploreScreen.NoLocationGameText')}
+            />
+          </View>
+        </>
+      )}
       {isVisibleGamesPopup ? (
         <GameListPopup
           selectedLocation={selectedLocation}
@@ -256,6 +315,8 @@ const GameFeed = ({ searchedLocation  }: GamesProps) => {
           SkillLevelRangeData={ratingRangeData}
           setRatingRangeData={setRatingRangeData}
           isMultiSelection={true}
+          sliderValue={sliderValue}
+          setSliderValue={setSliderValue}
         />
       ) : null}
       {showGuestModal ? (

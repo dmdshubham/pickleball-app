@@ -1,7 +1,3 @@
-import Lines from '@assets/images/lines';
-import Nets from '@assets/images/nets';
-import PermenantLines from '@assets/images/permenantLines';
-import Surfaces from '@assets/images/surface';
 import {
   Community,
   CalendarYellow,
@@ -20,66 +16,6 @@ import UnfollowIcon from '@assets/images/unfollowIcon';
 import BlockIcon from '@assets/images/blockIcon';
 import ReportIcon from '@assets/images/reportIcon';
 import Config from 'react-native-config';
-
-export const CourtsListSetStatus = [
-  {
-    name: 'All favourite courts',
-    isChecked: false,
-  },
-  {
-    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-    isChecked: false,
-  },
-  {
-    name: 'Eureka Valley Rec Center',
-    isChecked: false,
-  },
-];
-
-export const AvailableTimeSetStatus = [
-  {
-    name: 'All my available times',
-    isChecked: false,
-  },
-  {
-    name: 'MON 5:00 PM - 6:00 PM',
-    isChecked: false,
-  },
-  {
-    name: 'THU 7:00 AM - 7:30 AM',
-    isChecked: false,
-  },
-];
-
-export const FavCourtsList = [
-  {
-    name: 'Windward Lake Club',
-    isChecked: false,
-  },
-  {
-    name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-    isChecked: false,
-  },
-  {
-    name: 'Eureka Valley Rec Center',
-    isChecked: false,
-  },
-];
-
-export const AvailableTimeList = [
-  {
-    name: 'MON 5:00 PM - 6:00 PM',
-    isChecked: false,
-  },
-  {
-    name: 'THU 5:00 PM - 6:00 PM',
-    isChecked: false,
-  },
-  {
-    name: 'THU 5:00 PM - 6:00 PM',
-    isChecked: false,
-  },
-];
 
 export const FilterDummyList = [
   { title: 'All', isSelected: false },
@@ -132,14 +68,6 @@ export const NearbyDummyList = [
   },
 ];
 
-export const NewsDummyList = [
-  {
-    title: 'By the numbers: Wednesday in Atlanta',
-    date: 'May 15, 2024',
-    time: '5min read',
-  },
-];
-
 export const SinglesNewsDummyList = [
   {
     type: GameType.DRILLS,
@@ -167,129 +95,6 @@ export const SinglesNewsDummyList = [
   },
 ];
 
-export const SelectCourtsList = [
-  {
-    title: 'Your Favourite Courts',
-    data: [
-      {
-        name: 'Windward Lake Club',
-        isChecked: false,
-      },
-      {
-        name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-        isChecked: false,
-      },
-      {
-        name: 'Eureka Valley Rec Center',
-        isChecked: false,
-      },
-    ],
-  },
-  {
-    title: 'Recent Courts',
-    data: [
-      {
-        name: 'Windward Lake Club',
-        isChecked: false,
-      },
-      {
-        name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-        isChecked: false,
-      },
-    ],
-  },
-  {
-    title: 'All Nearby Courts',
-    data: [
-      {
-        name: 'Windward Lake Club',
-        isChecked: false,
-      },
-      {
-        name: 'Santa Barbara Municipal Tennis & Pickleball Courts',
-        isChecked: false,
-      },
-    ],
-  },
-];
-
-export const AboutCourtList = [
-  {
-    name: 'Indoor Court',
-    isChecked: false,
-  },
-  {
-    name: 'Outdoor Court',
-    isChecked: false,
-  },
-  {
-    name: 'Hard Surface',
-    isChecked: false,
-  },
-  {
-    name: 'Permanent Nets',
-    isChecked: false,
-  },
-  {
-    name: 'Permanent Lines',
-    isChecked: false,
-  },
-];
-
-export const AmenitiesList = [
-  {
-    name: 'Restrooms',
-    isChecked: false,
-  },
-  {
-    name: 'Water',
-    isChecked: false,
-  },
-  {
-    name: 'Free WiFi',
-    isChecked: false,
-  },
-];
-
-export const locationsData = [
-  {
-    name: 'New York',
-    coordinates: { latitude: 40.712776, longitude: -74.005974 },
-  },
-  {
-    name: 'Los Angeles',
-    coordinates: { latitude: 34.052235, longitude: -118.243683 },
-  },
-  {
-    name: 'San Francisco',
-    coordinates: { latitude: 37.774929, longitude: -122.419418 },
-  },
-  {
-    name: 'Las Vegas',
-    coordinates: { latitude: 36.169941, longitude: -115.139832 },
-  },
-  {
-    name: 'Chicago',
-    coordinates: { latitude: 41.878113, longitude: -87.629799 },
-  },
-  {
-    name: 'Miami',
-    coordinates: { latitude: 25.761681, longitude: -80.191788 },
-  },
-  { name: 'Mexico', coordinates: { latitude: 34.2723, longitude: -118.2424 } },
-  {
-    name: 'Seattle',
-    coordinates: { latitude: 47.606209, longitude: -122.332069 },
-  },
-];
-
-export const courtItems = [
-  { id: '1', title: 'Outdoor courts', icon: <Lines /> },
-  { id: '2', title: 'Hard Surfaces', icon: <Surfaces /> },
-  { id: '1', title: 'Permanent Nets', icon: <Nets /> },
-  { id: '2', title: 'Permanent lines', icon: <PermenantLines /> },
-];
-
 export const SignUpModalList = [
   {
     title: 'Join the community!',
@@ -312,7 +117,6 @@ export const SignUpModalList = [
     icon: <CalendarYellow />,
   },
 ];
-
 
 export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
@@ -552,11 +356,6 @@ export const SubscriptionToggleBtnData = {
   trial: 'Free Trial',
   amount: 'then $9.99/month',
 };
-export const createdGameInfo = {
-  formate: 'Doubles 2.0-3.0',
-  date: 'Sat, 13 April \n9:00am - 10:00am',
-  gameDetail: 'Loews Hotels Coronado Bay Resort . Private . 4 players',
-};
 
 export const groupSettingsMenu = [
   {
@@ -567,8 +366,8 @@ export const groupSettingsMenu = [
   },
   {
     icon: <ChatGameIcon />,
-    label: 'Labels.exploreScreen.Game',
-    key: ChatEnum.game,
+    label: 'Labels.exploreScreen.Games',
+    key: ChatEnum.games,
   },
   {
     icon: <ChatCourtsIcon strokeWidth={2} />,
@@ -736,14 +535,6 @@ export const ProfileActivityData = [
   },
 ];
 
-export const ProfileUserData = {
-  name: 'Karen Hudson',
-  country: 'New York, USA',
-  matches: '57',
-  followers: '14',
-  following: '32',
-};
-
 export const profileMoreOptionData = [
   {
     id: '1',
@@ -840,4 +631,74 @@ export const gamesResults = [
     team2: [{ player: 'K. West' }],
     score: { team1: 0, team2: 11 },
   },
+];
+
+export const countryPhoneLengthArr = [
+  { countryCode: '+1', numberLength: 10 }, // USA, Canada, etc.
+  { countryCode: '+7', numberLength: 10 }, // Russia, Kazakhstan
+  { countryCode: '+20', numberLength: 10 }, // Egypt
+  { countryCode: '+27', numberLength: 9 }, // South Africa
+  { countryCode: '+30', numberLength: 10 }, // Greece
+  { countryCode: '+31', numberLength: 9 }, // Netherlands
+  { countryCode: '+32', numberLength: 9 }, // Belgium
+  { countryCode: '+33', numberLength: 9 }, // France
+  { countryCode: '+34', numberLength: 9 }, // Spain
+  { countryCode: '+36', numberLength: 9 }, // Hungary
+  { countryCode: '+39', numberLength: 10 }, // Italy
+  { countryCode: '+40', numberLength: 10 }, // Romania
+  { countryCode: '+44', numberLength: 10 }, // United Kingdom
+  { countryCode: '+45', numberLength: 8 }, // Denmark
+  { countryCode: '+46', numberLength: 10 }, // Sweden
+  { countryCode: '+47', numberLength: 8 }, // Norway
+  { countryCode: '+48', numberLength: 9 }, // Poland
+  { countryCode: '+49', numberLength: 11 }, // Germany
+  { countryCode: '+52', numberLength: 10 }, // Mexico
+  { countryCode: '+54', numberLength: 10 }, // Argentina
+  { countryCode: '+55', numberLength: 11 }, // Brazil
+  { countryCode: '+56', numberLength: 9 }, // Chile
+  { countryCode: '+57', numberLength: 10 }, // Colombia
+  { countryCode: '+58', numberLength: 11 }, // Venezuela
+  { countryCode: '+60', numberLength: 10 }, // Malaysia
+  { countryCode: '+61', numberLength: 9 }, // Australia
+  { countryCode: '+62', numberLength: 11 }, // Indonesia
+  { countryCode: '+63', numberLength: 10 }, // Philippines
+  { countryCode: '+64', numberLength: 9 }, // New Zealand
+  { countryCode: '+65', numberLength: 8 }, // Singapore
+  { countryCode: '+66', numberLength: 9 }, // Thailand
+  { countryCode: '+81', numberLength: 10 }, // Japan
+  { countryCode: '+82', numberLength: 10 }, // South Korea
+  { countryCode: '+84', numberLength: 9 }, // Vietnam
+  { countryCode: '+86', numberLength: 11 }, // China
+  { countryCode: '+90', numberLength: 10 }, // Turkey
+  { countryCode: '+91', numberLength: 10 }, // India
+  { countryCode: '+92', numberLength: 10 }, // Pakistan
+  { countryCode: '+93', numberLength: 9 }, // Afghanistan
+  { countryCode: '+94', numberLength: 10 }, // Sri Lanka
+  { countryCode: '+95', numberLength: 9 }, // Myanmar
+  { countryCode: '+98', numberLength: 10 }, // Iran
+  { countryCode: '+211', numberLength: 9 }, // South Sudan
+  { countryCode: '+212', numberLength: 9 }, // Morocco
+  { countryCode: '+213', numberLength: 9 }, // Algeria
+  { countryCode: '+216', numberLength: 8 }, // Tunisia
+  { countryCode: '+218', numberLength: 9 }, // Libya
+  { countryCode: '+220', numberLength: 8 }, // Gambia
+  { countryCode: '+221', numberLength: 9 }, // Senegal
+  { countryCode: '+222', numberLength: 9 }, // Mauritania
+  { countryCode: '+223', numberLength: 8 }, // Mali
+  { countryCode: '+224', numberLength: 9 }, // Guinea
+  { countryCode: '+225', numberLength: 10 }, // Ivory Coast
+  { countryCode: '+226', numberLength: 8 }, // Burkina Faso
+  { countryCode: '+227', numberLength: 8 }, // Niger
+  { countryCode: '+228', numberLength: 8 }, // Togo
+  { countryCode: '+229', numberLength: 8 }, // Benin
+  { countryCode: '+230', numberLength: 8 }, // Mauritius
+  { countryCode: '+231', numberLength: 7 }, // Liberia
+  { countryCode: '+232', numberLength: 8 }, // Sierra Leone
+  { countryCode: '+233', numberLength: 9 }, // Ghana
+  { countryCode: '+234', numberLength: 10 }, // Nigeria
+  { countryCode: '+254', numberLength: 9 }, // Kenya
+  { countryCode: '+255', numberLength: 9 }, // Tanzania
+  { countryCode: '+256', numberLength: 9 }, // Uganda
+  { countryCode: '+260', numberLength: 9 }, // Zambia
+  { countryCode: '+263', numberLength: 9 }, // Zimbabwe
 ];

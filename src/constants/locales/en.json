@@ -62,8 +62,8 @@
     "WEEK": "Week",
     "MONTH": "Month",
     "JOIN_GROUP": "Join group",
-    "TRY_AGAIN" : "Retry",
-    "BACK_TO_COURTS" : "Back to courts"
+    "TRY_AGAIN": "Retry",
+    "BACK_TO_COURTS": "Back to courts"
   },
 
   "Placeholders": {
@@ -256,7 +256,11 @@
       "No": "No",
       "friends": "friends",
       "friend": "friend",
-      "Playing": "playing"
+      "Playing": "playing",
+      "AllowAccess": "Allow Access",
+      "NoLocationGameText": "Allow access to your location to see all the games near you.",
+      "NoLocationCourtText": "Allow access to your location to see all the courts near you.",
+      "NoLocationFriendsText": "Allow access to your location to see all the friends near you."
     },
     "gameScreen": {
       "Game": "Game",
@@ -451,6 +455,7 @@
       "supportHandle": "We will get back at you as soon as possible.",
       "howWeCanHelp": "How can we help",
       "currentEmail": "Current email",
+      "currentPhone": "Current phone number",
       "egEmail": "e.g. johndoe@mail.com",
       "changeMyEmail": "Change my email",
       "selectLanguage": "Select language",
@@ -480,7 +485,9 @@
         "subscribe": "Subscribe"
       },
       "qrCode": "QR Code",
-      "blockedAccounts": "Blocked Accounts"
+      "blockedAccounts": "Blocked Accounts",
+      "addPhone":"Add phone",
+      "addPhoneNumber":"Add phone number"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court",
@@ -615,6 +622,7 @@
       "share": "Share",
       "unfollow": "Unfollow",
       "block": "Block",
+      "unBlock": "Unblock",
       "report": "Report",
       "confirmAction": "Are you sure you want to {action} this user?",
       "inappropriateBehaviour": "Inappropriate Behaviour",
@@ -634,7 +642,10 @@
       "receivedReport": "Your report has been received. Our team will review it and take appropriate action if necessary.",
       "emptyPaddlesText": "No paddles are available at the moment.",
       "emptyActivityText": "No activities are available at the moment.",
-      "myProfile": "My Profile"
+      "myProfile": "My Profile",
+      "resultsRecorded": "Results Recorded",
+      "resultsPending": "Results Pending",
+      "recordResults": "Record results"
     }
   },
 
@@ -701,6 +712,10 @@
     "groupJoined": "Group Joined",
     "groupJoinedMessage": "You have successfully joined the group.",
     "yourAreOffline": "You're offline.",
-    "requiredInternet": "Like Pickleball requires a paddle, PickleballGo requires the Internet. Please restore your connection and try again."
+    "requiredInternet": "Like Pickleball requires a paddle, PickleballGo requires the Internet. Please restore your connection and try again.",
+    "PhoneNumberChanged": "Phone Number Changed",
+    "PhoneNumberChangedMessage": "Your phone number has been successfully updated.",
+    "AccessDenied": "Access Denied",
+    "JoinChannel": "Join the channel to see its members."
   }
 }

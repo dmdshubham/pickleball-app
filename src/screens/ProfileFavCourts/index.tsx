@@ -1,6 +1,12 @@
-import { View, RefreshControl, ScrollView, Animated } from 'react-native';
+import { View, RefreshControl, ScrollView, Animated, Alert } from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Color, MapRadius, Spacing, Steps } from '../../constants/common';
+import {
+  Color,
+  Length,
+  MapRadius,
+  Steps,
+  windowHeight,
+} from '../../constants/common';
 import { styles } from './styles';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useDispatch, useSelector } from 'react-redux';
@@ -31,6 +37,7 @@ import ProgressView from '@components/ProgressView';
 import AnimatedView from './AnimatedView';
 import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
 import OnboardingFooter from '@components/Footer/Onboarding';
+import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 
 const ProfileFavCourts = ({ route }) => {
   const { radius, courts } = route.params;
@@ -53,6 +60,7 @@ const ProfileFavCourts = ({ route }) => {
   useFetchLocation({ setLocation });
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
+  const [viewHeight, setViewHeight] = useState(windowHeight);
 
   useEffect(() => {
     getFavCourt();
@@ -114,6 +122,10 @@ const ProfileFavCourts = ({ route }) => {
       if (prevFavCourtIds.includes(id)) {
         return prevFavCourtIds.filter(item => item !== id);
       } else {
+        if (favCourtIds.length === Length.length5) {
+          Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
+          return prevFavCourtIds;
+        }
         return [...prevFavCourtIds, id];
       }
     });
@@ -126,6 +138,11 @@ const ProfileFavCourts = ({ route }) => {
         screen: ADD_NEW_COURT,
       },
     });
+  };
+
+  const handleLayout = event => {
+    const { height } = event?.nativeEvent?.layout;
+    setViewHeight(height);
   };
   return (
     <CommonSafeAreaView>
@@ -142,25 +159,26 @@ const ProfileFavCourts = ({ route }) => {
               searchText={searchText}
               handleSearch={handleSearch}
             />
-            <View style={styles.subContainer}>
+            <View style={styles.subContainer} onLayout={handleLayout}>
               {!loading && filteredData.length === 0 ? (
-                <ScrollView>
+                <View>
                   {isListView ? (
                     <View style={styles.noCourtsView}>
                       <NoCourtData addCourtPress={addCourtPress} />
                     </View>
                   ) : (
-                    <View style={styles.mapView}>
+                    <View style={{ ...styles.mapView, height: viewHeight }}>
                       <CustomMap
                         location={location}
                         radius={MapRadius}
                         courts={filteredData}
                         showBottomSheet={true}
+                        isFullScreenMap
                         favCourtIds={favCourtIds}
                       />
                     </View>
                   )}
-                </ScrollView>
+                </View>
               ) : (
                 <ScrollView
                   refreshControl={
@@ -181,12 +199,13 @@ const ProfileFavCourts = ({ route }) => {
                       />
                     </View>
                   ) : (
-                    <View style={styles.mapView}>
+                    <View style={{ ...styles.mapView, height: viewHeight }}>
                       <CustomMap
                         location={location}
                         radius={MapRadius}
                         courts={filteredData}
                         showBottomSheet={true}
+                        isFullScreenMap
                         favCourtIds={favCourtIds}
                       />
                     </View>

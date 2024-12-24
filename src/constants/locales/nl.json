@@ -247,7 +247,11 @@
       "WantsToPlay": "wil spelen",
       "IsPlaying": "is aan het spelen",
       "FriendsPlaying": "Vrienden die spelen",
-      "No": "Nee"
+      "No": "Nee",
+      "AllowAccess": "Toegang toestaan",
+      "NoLocationGameText": "Sta toegang tot je locatie toe om alle spellen in de buurt te zien.",
+      "NoLocationCourtText": "Sta toegang tot je locatie toe om alle velden in de buurt te zien.",
+      "NoLocationFriendsText": "Sta toegang tot je locatie toe om alle vrienden in de buurt te zien."
     },
     "gameScreen": {
       "Game": "Spel",

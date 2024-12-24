@@ -429,6 +429,8 @@ export enum Length {
   length4 = 4,
   length5 = 5,
   length6 = 6,
+  length10 = 10,
+  length15 = 15
 }
 
 export enum InputMode {
@@ -507,6 +509,8 @@ export enum SliceNames {
   blockUserList = 'blockUserList',
   friendsPlay = 'friendsPlay',
   gameDetail = 'gameDetail',
+  blockUser = 'blockUser',
+  unblockuser = 'unblockUser',
 }
 
 export enum GameType {
@@ -563,8 +567,6 @@ export const distanse = [
   'Within 20 miles',
   'Within 30 miles',
 ];
-export const PlayerType = ['Women only', 'Men only', 'Men and women'];
-export const PlayPreference = ['Single', 'Doubles', 'Both'];
 export const SkillLevel = ['Novice', 'Intermediate', 'Experience ', 'Advanced']; // It will be removed if it is not used in the future.
 export const PhoneNo = '772 253 0099';
 
@@ -632,6 +634,7 @@ export enum ChatEnum {
   court = 'court',
   none = 'none',
   oparator = 'operator',
+  games = 'games',
 }
 
 export enum LoaderSize {
@@ -670,10 +673,6 @@ export const TimeInSeconds = {
   TIME_1000: 1000,
 };
 
-export const User = {
-  image: '',
-};
-
 export const CountInt = {
   count0: 0,
   count1: 1,
@@ -697,7 +696,23 @@ export const OpenEmailLink = {
   outlookUrl: 'https://outlook.live.com/',
 };
 export const Timeout = {
+  timeout100:100,
   timeoutHalfSec: 500,
+  Timeout700: 700,
   timeout1Sec: 1000,
   timeout2Sec: 2000,
+  timeout4Sec: 4000,
+};
+
+export const PointValue = {
+  point1: 0.1,
+  point2: 0.2,
+  point3: 0.3,
+  point8: 0.8,
+};
+export enum UnitOfTime {
+  day = 'day',
+}
+export const ActionType = {
+  LOGOUT: 'LOGOUT',
 };

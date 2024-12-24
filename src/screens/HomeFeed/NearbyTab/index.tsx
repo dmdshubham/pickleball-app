@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Linking, ScrollView, View } from 'react-native';
 import { styles } from './styles';
 import NearbyHorizontalList from '../NearbyHorizontalList';
 import NearbyGridView from '../NearbyGridView';
@@ -19,6 +19,23 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { HOME_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
+import LocationModal from '@components/LocationModal';
+import LocationGrantedPopup from '@components/LocationGrantedPopup';
+import { Affirmatives, SliderValues } from '@enums/ENUM';
+import { requestPermission, storeData } from '@utils/authUtils';
+import { Keys, MapRadius, Timeout } from '@constants/common';
+import { isiOS } from '@constants/platform';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
+import { openSettings } from 'react-native-permissions';
+import DeviceInfo from 'react-native-device-info';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -27,36 +44,43 @@ const NearbyTab = () => {
   const { getTournaments } = useGetTournaments();
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, loading } = useExploreGame(); // For near by Games
-  const radiusToSearchTournament = 100; // TODO : Distance radius will be selcted by user in player profile (API change required)
   const [location, setLocation] = useState();
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
   const initialPageCount = 1;
 
+  const [askLocationPermission, setAskLocationPermission] = useState(false);
+  const [showPermissionGranted, setShowPermissionGranted] = useState(false);
+  const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
+    useState(false);
+
   const { getFriendsLookingToPlay } = useFriendsPlay();
   useFetchLocation({ setLocation });
+
+  const { userData } = useGetUserDetails();
+  const { willing_to_travel_miles } = userData || {};
 
   useEffect(() => {
     if (location) {
       getTournaments(
         location.latitude,
         location.longitude,
-        radiusToSearchTournament,
+        willing_to_travel_miles ?? SliderValues.MIN,
       );
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
         location.latitude,
         location.longitude,
-        radiusToSearchTournament,
+        willing_to_travel_miles ?? SliderValues.MIN,
       );
     }
   }, [location]);
 
-  useEffect(()=>{
-    if(!isGuestLogin){
-      getFriendsLookingToPlay(initialPageCount)
+  useEffect(() => {
+    if (!isGuestLogin) {
+      getFriendsLookingToPlay(initialPageCount);
     }
-  }, [])
+  }, []);
 
   const hasPermission = useLocationPermission();
 
@@ -67,17 +91,85 @@ const NearbyTab = () => {
     } catch (error) {}
   }, []);
 
+  const isHasPermissionCanBeCheck = useMemo(
+    () => Boolean(hasPermission) === hasPermission,
+    [hasPermission],
+  );
+
   useEffect(() => {
     if (hasPermission) {
       fetchLocation();
+      checkGrantLocationPermission();
     }
+    setTimeout(() => {
+      checkLocationPermission();
+    }, Timeout.timeout4Sec);
   }, [hasPermission]);
 
+  const checkLocationPermission = async () => {
+    const isLocationPermission = await requestPermission();
+    if (
+      isHasPermissionCanBeCheck &&
+      !hasPermission &&
+      isLocationPermission !== Affirmatives.YES
+    ) {
+      setIsLocationAccessPopupOpened(true);
+      setAskLocationPermission(true);
+    }
+  };
+
+  const checkGrantLocationPermission = async () => {
+    const isLocationPermission = await requestPermission();
+    if (
+      hasPermission &&
+      isLocationPermission !== Affirmatives.YES &&
+      isLocationAccessPopupOpened
+    ) {
+      setTimeout(() => {
+        setShowPermissionGranted(true);
+      }, Timeout.timeout1Sec);
+    }
+  };
+
+  const closeGrantedPopUp = async () => {
+    storeData(Keys.LOCATION_PERMISSION, Affirmatives.YES);
+    setShowPermissionGranted(false);
+  };
+
+  const closePermissionPopUp = () => {
+    setAskLocationPermission(false);
+  };
+
+  const handleMayBeLater = async () => {
+    storeData(Keys.LOCATION_PERMISSION, Affirmatives.YES);
+    closePermissionPopUp();
+  };
+
+  const handleAllow = async () => {
+    try {
+      const enabled = await DeviceInfo.isLocationEnabled();
+      if (isiOS) {
+        if (enabled) {
+          Linking.openURL(OPEN_APP_SETTINGS);
+        } else {
+          Linking.openURL(OPEN_LOCATION_SETTINGS);
+        }
+      } else {
+        if (enabled) {
+          openSettings();
+        } else {
+          Linking.openSettings().catch(() => {});
+        }
+      }
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
+    } finally {
+      closePermissionPopUp();
+    }
+  };
+
   return (
-    <ScrollView 
-      style={styles.container}
-      scrollEnabled={false}
-    >
+    <View style={styles.container}>
       {loading ? (
         <ActivityIndicatorComponent visible={loading} />
       ) : (
@@ -118,7 +210,17 @@ const NearbyTab = () => {
           <View style={styles.bottomContainer} />
         </>
       )}
-    </ScrollView>
+      {askLocationPermission && (
+        <LocationModal
+          handleMayBeLater={handleMayBeLater}
+          handleAllow={handleAllow}
+        />
+      )}
+
+      {showPermissionGranted && (
+        <LocationGrantedPopup handleContinue={closeGrantedPopUp} />
+      )}
+    </View>
   );
 };
 export default NearbyTab;

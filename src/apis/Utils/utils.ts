@@ -1,6 +1,7 @@
 import client from '@apis/Config/axiosConfig';
 import { RequestFunction } from '@apis/Config/commonRequests';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { Status } from '@enums/ENUM';
 import { logoutUser, reset } from '@utils/navUtils';
 import { AxiosError } from 'axios';
 import { Alert } from 'react-native';
@@ -21,7 +22,21 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
       return;
     }
 
+    const _handleError500 = () => {
+      if (errorMessage?.includes(Status.Status400)) {
+        Alert.alert(
+          API_ERROR_RESPONSE.PHONE_NUMBER_ERROR,
+          API_ERROR_RESPONSE.PHONE_NUMBER_NOT_VALID,
+        );
+      } else {
+        Alert.alert(API_ERROR_RESPONSE.ERROR_500);
+      }
+    };
+
     switch (error?.response?.status) {
+      case 400:
+        Alert.alert(errorMessage);
+        break;
       case 401:
         if (!alertRef.current) {
           alertRef.current = true; // Set the flag to true
@@ -40,7 +55,7 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
         Alert.alert(API_ERROR_RESPONSE.ERROR_404);
         break;
       case 500:
-        Alert.alert(API_ERROR_RESPONSE.ERROR_500);
+        _handleError500();
         break;
       case 412:
         Alert.alert(API_ERROR_RESPONSE.ERROR_412);
@@ -72,4 +87,8 @@ export const requestMethod = (request: RequestFunction) => {
           ? (method = 'DELETE')
           : (method = 'UNKNOWN');
   return method;
+};
+
+export const formattedPhoneNumber = (number: string) => {
+  return number.replace(/(\d{3})(\d{3})(\d{4})/, '$1 $2 $3');
 };

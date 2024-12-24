@@ -63,12 +63,25 @@ const GameCardDetails = ({
           style={styles.addressText}
         />
       </View>
-      <Text
-        content={Labels.homeFeed.Private + item.players}
-        fontFamily={Fonts.sfProRegular}
-        fontSize={FontSizes.fontSmall2}
-        style={styles.addressText}
-      />
+      <View style={styles.invitedView}>
+        <Text
+          content={
+            (item.is_private
+              ? Labels.homeFeed.PrivateGame
+              : Labels.homeFeed.Public)
+          }
+          fontFamily={Fonts.sfProRegular}
+          fontSize={FontSizes.fontSmall2}
+          style={styles.addressText}
+        />
+        <View style={[globalStyles.dotSeperator, globalStyles.whiteDotSeparator]} />
+        <Text
+          content={item.players}
+          fontFamily={Fonts.sfProSemibold}
+          fontSize={FontSizes.fontSmall2}
+          style={styles.addressText}
+        />
+      </View>
     </>
   );
 };

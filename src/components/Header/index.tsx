@@ -14,7 +14,6 @@ import { styles } from './styles';
 import { Opacity } from '@constants/common';
 
 interface props {
-  title?: string;
   rightText?: string;
   goBack: () => void;
   titleStyle?: TextStyle;
@@ -22,7 +21,7 @@ interface props {
   activeOpacity?: TouchableOpacityProps['activeOpacity'];
   onPressRightText?: () => void;
   disabledHeaderRight?: boolean;
-  rightElement?: ReactNode
+  rightElement?: ReactNode;
   isLeftImage?: boolean;
   imgUri?: ImageProps['source'];
 }
@@ -55,14 +54,14 @@ const Header = ({
         onPress={onPressRightText}
         style={disabledHeaderRight ? styles.disabledRight : null}
         activeOpacity={activeOpacity}>
-        {rightElement ?
+        {rightElement ? (
           rightElement
-          :
+        ) : (
           <Text
             content={rightText}
             style={[globalStyles.header2, styles.headerTxt, rightTextStyle]}
           />
-        }
+        )}
       </TouchableOpacity>
     </View>
   );

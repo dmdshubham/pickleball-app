@@ -216,7 +216,7 @@ const HomeFeed = () => {
 
   // Stick the tab bar on top, in case for profile incomplete card
   const getStickyIndex = () => {
-    if (userData && userData?.profile_step !== Steps.Step7) {
+    if (userData && userData?.profile_step < Steps.Step6) {
       return [1];
     }
     return [0];
@@ -261,7 +261,7 @@ const HomeFeed = () => {
             />
             <ScrollView
               style={globalStyles.flexGrow}
-              nestedScrollEnabled
+              showsVerticalScrollIndicator={false}
               stickyHeaderIndices={getStickyIndex()}
               refreshControl={
                 shouldContentScroll() ? (
