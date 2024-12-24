@@ -276,7 +276,6 @@ const CourtsInfo = () => {
                 style={styles.openTimeContainer}
               />
             )}
-            {console.log('distance====================>', distance)}
             {distance ? (
               <View style={styles.distanceContainer}>
                 <Location_marker
