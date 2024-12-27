@@ -654,6 +654,9 @@ export const Labels = {
     repeat: 'Repeat',
     never: 'never',
   },
+  brackets:{
+    pickupPickleball: 'Pickup Pickleball',
+  }
 };
 
 export const ApiKeys = {
