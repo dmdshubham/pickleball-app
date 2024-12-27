@@ -18,6 +18,8 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
 
   const { lat: currentLat, long: currentLong, city } = useLocation();
 
+  const [currentPage, setCurrentPage]= useState(CountInt.count1);
+
   const fetchCourts = useCallback(async (radiusToUse: number) => {
     const latToUse = latitude || currentLat;
     const longToUse = longitude || currentLong;
@@ -31,7 +33,7 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
           long: longToUse,
           filter_by: SearchLocationFilter.CITY,
           radius: radiusToUse,
-          page:CountInt.count1
+          page:currentPage
         };
         const courtsdata = await getCourtAPI(params);
         setCourtsData(courtsdata);
@@ -41,7 +43,7 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
         setLoading(false);
       }
     }
-  }, [latitude, longitude, currentLat, currentLong, city]);
+  }, [latitude, longitude, currentLat, currentLong, city, currentPage]);
 
   useEffect(() => {
     fetchCourts(radius);
@@ -51,10 +53,15 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
     setRadius(newRadius);
   };
 
+  const loadMoreData = (newPage: number) => {
+    setCurrentPage(newPage);
+  };
+
   return {
     courtsData,
     loading,
     error,
     refetch,
+    loadMoreData
   };
 };
