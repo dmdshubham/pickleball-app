@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium2,
   },
   flatlistStyle:{
-    gap: Spacing.small4,
+    gap: Spacing.small2,
     paddingBottom: Spacing.spacing150
   },
   courtName: {

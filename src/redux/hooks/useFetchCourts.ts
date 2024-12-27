@@ -11,7 +11,6 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-
   const { userData, } = useGetUserDetails();
   const{ willing_to_travel_miles=initialRadius}= userData || {};
 
@@ -23,7 +22,7 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
     const latToUse = latitude || currentLat;
     const longToUse = longitude || currentLong;
 
-    if (latToUse && longToUse && city) {
+    if (latToUse && longToUse) {
       setLoading(true);
       try {
         const params = {
