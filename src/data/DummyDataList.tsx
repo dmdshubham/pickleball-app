@@ -702,3 +702,21 @@ export const countryPhoneLengthArr = [
   { countryCode: '+260', numberLength: 9 }, // Zambia
   { countryCode: '+263', numberLength: 9 }, // Zimbabwe
 ];
+
+export const scrambleTypeDummyData = [
+  { label: 'playe', value: 1 },
+  { label: 'Not Playe', value: 2 },
+];
+
+export const scrambleFromDummyData = [
+  { label: '1', value: 1 },
+  { label: '2', value: 2 },
+  { label: '3', value: 3 },
+  { label: '4', value: 4 },
+];
+export const scrambleToDummyData = [
+  { label: '1', value: 1 },
+  { label: '2', value: 2 },
+  { label: '3', value: 3 },
+  { label: '4', value: 4 },
+];

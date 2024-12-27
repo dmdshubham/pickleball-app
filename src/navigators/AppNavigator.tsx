@@ -41,6 +41,8 @@ import BlockedList from '@screens/BlockedAccounts';
 import UserProfileFollowerList from '@screens/UserProfile/UserProfileFollowerList';
 import GameResults from '@screens/SetStatus/GameResults';
 import SavedGames from '@screens/SetStatus/SavedGames';
+import AddPlayers from '@screens/BracketBuilder/Scramble/AddPlayers';
+import ScrambleBasicinfo from '@screens/BracketBuilder/Scramble/Basicinfo';
 
 const AppStack = createStackNavigator();
 
@@ -162,6 +164,11 @@ const AppNavigator = () => {
       />
       <AppStack.Screen name={screens.GAME_RESULTS} component={GameResults} />
       <AppStack.Screen name={screens.SAVED_GAMES} component={SavedGames} />
+      <AppStack.Screen
+        name={screens.SCRAMBLE_BASICINFO}
+        component={ScrambleBasicinfo}
+      />
+      <AppStack.Screen name={screens.ADD_PLAYEERS} component={AddPlayers} />
     </AppStack.Navigator>
   );
 };

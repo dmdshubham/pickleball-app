@@ -251,10 +251,13 @@ export const Labels = {
     IsPlaying: 'is Playing',
     FriendsPlaying: 'Friends Playing',
     No: 'No',
-    AllowAccess:'Allow Access',
-    NoLocationGameText:'Allow access to your location to see all the games near you.',
-    NoLocationCourtText:'Allow access to your location to see all the courts near you.',
-    NoLocationFriendsText:'Allow access to your location to see all the friends near you.'
+    AllowAccess: 'Allow Access',
+    NoLocationGameText:
+      'Allow access to your location to see all the games near you.',
+    NoLocationCourtText:
+      'Allow access to your location to see all the courts near you.',
+    NoLocationFriendsText:
+      'Allow access to your location to see all the friends near you.',
   },
   gameScreen: {
     Game: 'Game',
@@ -627,6 +630,30 @@ export const Labels = {
     resultsPending: 'Results Pending',
     recordResults: 'Record results',
   },
+  scramble: {
+    scrambleTitle: 'Scramble',
+    scrambleInfoDesc:
+      'Enter the details to set up your new pickleball tournament!',
+    eventName: 'Event Name',
+    enterEventName: 'enter event name',
+    ageRange: 'Age range',
+    waitingList: 'Use waiting list',
+    playoff: 'Playoff',
+    setPrivate: 'Set private',
+    countDuprRating: 'Count in DUPR Ratings',
+    type: 'Type',
+    from: 'From',
+    to: 'To',
+    any: 'any',
+    ratingRange: 'Rating range',
+    scoreFormat: 'Score format',
+    scoreFormatPlaceholder: '1 to 11 by 2',
+    maxPlayers: 'Max players',
+    unlimited: 'unlimited',
+    dateTime: 'Date & time',
+    repeat: 'Repeat',
+    never: 'never',
+  },
 };
 
 export const ApiKeys = {
@@ -638,7 +665,7 @@ export const ApiKeys = {
   LATITUDE: 'latitude',
   LONGITUDE: 'longitude',
   CITY: 'city',
-  STATE: 'state'
+  STATE: 'state',
 };
 
 export const InputFieldError = {
@@ -666,4 +693,3 @@ export const ActionBottons = {
   CREATE_GAME: 'Create game',
   EXPLORE_FREINDS: 'Explore Friends',
 };
-

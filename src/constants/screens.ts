@@ -96,3 +96,5 @@ export const FOLLOWERS_TAB = 'Followers';
 export const FOLLOWING_TAB = 'Following';
 export const CHANGE_PHONE_NUMBER = 'ChangePhoneNumber';
 export const APP_SETTINGS = 'AppSettings';
+export const SCRAMBLE_BASICINFO = 'ScrambleBasicinfo';
+export const ADD_PLAYEERS = 'AddPlayers';
