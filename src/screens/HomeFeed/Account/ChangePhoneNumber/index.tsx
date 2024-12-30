@@ -166,6 +166,7 @@ const ChangePhoneNumber = () => {
       const userDetailsParams = {
         first_name: userData?.first_name,
         last_name: userData?.last_name,
+        profile_step: Steps.Step1,
       };
       _handleOtpSend(ProfileEnum.sendOtp, userDetailsParams);
     }

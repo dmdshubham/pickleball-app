@@ -36,7 +36,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
   const hitUpdateProfileImageApi = async path => {
     try {
       const params = profilePicUtil(path);
-      await updateProfilePic(params, isFromYourProfile);
+      await updateProfilePic(params);
     } catch (error) {}
   };
 
