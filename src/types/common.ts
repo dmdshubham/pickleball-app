@@ -382,3 +382,17 @@ export interface GeoAddressComponentType {
   short_name: string;
   types: string[];
 }
+export type ToastType = 'success' | 'error' | 'info' | 'warning';
+export interface ToastMessage {
+  message: string;
+  type?: ToastType;
+  duration?: number;
+}
+
+export interface ToastContextType {
+  showToast: (message: string, type?: ToastType, duration?: number) => void;
+}
+
+export interface ToastProviderProps {
+  children: ReactNode;
+}

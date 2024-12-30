@@ -71,6 +71,7 @@ export enum Color {
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
   transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
+  toastBackground = '#272727'
 }
 
 export enum BorderRadius {
@@ -360,6 +361,7 @@ export enum Height {
 
 export enum Width {
   width1 = 1,
+  width2 = 2,
   width5 = 5,
   width16 = 16,
   width20 = 20,
@@ -696,11 +698,13 @@ export const OpenEmailLink = {
   outlookUrl: 'https://outlook.live.com/',
 };
 export const Timeout = {
-  timeout100:100,
+  timeout100: 100,
+  timeout150: 150,
   timeoutHalfSec: 500,
   Timeout700: 700,
   timeout1Sec: 1000,
   timeout2Sec: 2000,
+  timeout3Sec: 3000,
   timeout4Sec: 4000,
 };
 
@@ -716,3 +720,14 @@ export enum UnitOfTime {
 export const ActionType = {
   LOGOUT: 'LOGOUT',
 };
+
+export const zIndex = {
+  zIndex1000: 1000,
+};
+
+export enum ToastEnumType {
+  success = 'success',
+  error = 'error',
+  info = 'info',
+  warning = 'warning',
+}

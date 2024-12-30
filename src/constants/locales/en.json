@@ -646,6 +646,12 @@
       "resultsRecorded": "Results Recorded",
       "resultsPending": "Results Pending",
       "recordResults": "Record results"
+    },
+    "toast": {
+      "success": "Success",
+      "error": "Error",
+      "warning": "Warning",
+      "info": "Informational"
     }
   },
 

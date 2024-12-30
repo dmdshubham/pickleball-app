@@ -17,17 +17,19 @@ import {
   Length,
   Opacity,
   Thickness,
+  ToastEnumType,
 } from '@constants/common';
 import { ChevronDown, ChevronUp } from '@assets/images';
 import { isAndroid } from '@constants/platform';
 import { Labels } from '@constants/labels';
 import { navigate } from '@utils/navUtils';
 import { GAME_INFO, GROUP_CHANNEL } from '@constants/screens';
-import { alertBox, foramtDateToTime, rf } from '@utils/commonUtils';
+import { foramtDateToTime, rf } from '@utils/commonUtils';
 import { styles } from './styles';
 import CalendarEventCard from '../../../components/CalendarEventCard';
 import { GameEventProps } from '../../../types/common';
 import { CalendarDateProps } from '../types';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -67,10 +69,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
         ? navigate(GROUP_CHANNEL, {
             channelUrl: item?.channel_url,
           })
-        : alertBox({
-            title: t('Alert.channelAccessError'),
-            message: t('Alert.cannotAccessTheChannel'),
-          });
+        : ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
     };
     const startTime = item?.start_date;
     const endTIme = item?.end_date;

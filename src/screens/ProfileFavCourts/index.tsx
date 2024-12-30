@@ -5,6 +5,7 @@ import {
   Length,
   MapRadius,
   Steps,
+  ToastEnumType,
   windowHeight,
 } from '../../constants/common';
 import { styles } from './styles';
@@ -38,6 +39,7 @@ import AnimatedView from './AnimatedView';
 import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const ProfileFavCourts = ({ route }) => {
   const { radius, courts } = route.params;
@@ -123,7 +125,7 @@ const ProfileFavCourts = ({ route }) => {
         return prevFavCourtIds.filter(item => item !== id);
       } else {
         if (favCourtIds.length === Length.length5) {
-          Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
+          ShowGlobalToast(API_ERROR_RESPONSE.FAV_COURT_ERROR, ToastEnumType.error)
           return prevFavCourtIds;
         }
         return [...prevFavCourtIds, id];

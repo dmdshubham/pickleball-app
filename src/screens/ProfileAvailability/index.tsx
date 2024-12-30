@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
-import { ButtonRole, Steps } from '@constants/common';
+import { ButtonRole, Steps, ToastEnumType } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 // TODO: time being disabling, if required in future will enable
 // import Text from '@components/Text';
@@ -27,13 +27,13 @@ import TimeZoneList from '../../data/timezoneList.json';
 import { styles } from './styles';
 import { goBack, navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const ProfileAvailability = ({
   fromAddAvailability,
   handleClose,
   route,
 }: AvailabilityProps) => {
-
   const [availableDay, setAvailableDay] = useState('');
   const [selectTimeVisible, setSelectTimeVisible] = useState(false);
   const [days, setDays] = useState(Days);
@@ -88,10 +88,10 @@ const ProfileAvailability = ({
 
     // Ensure that timeFrom is not equal to timeTo
     if (timeFrom === timeTo) {
-      alertBox({
-        title: t('Labels.availability.Alert_Select_Valid_Time_Title'),
-        message: t('Labels.availability.Alert_Select_Valid_Time'),
-      });
+      ShowGlobalToast(
+        'Labels.availability.Alert_Select_Valid_Time',
+        ToastEnumType.error,
+      );
       return;
     }
 
