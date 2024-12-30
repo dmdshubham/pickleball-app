@@ -20,6 +20,7 @@ import { navigate } from './src/utils/navUtils';
 import * as screens from './src/constants/screens';
 import { initializeSentry } from './src/analytics/sentryAnalytics';
 import { ToastProvider } from './src/utils/toastProvider';
+import { ThemeProvider } from './src/styles/theme/ThemeProvider';
 
 initializeSentry();
 
@@ -54,24 +55,26 @@ const App = () => {
   };
 
   return (
-    <SendbirdUIKitContainer
-      appId={`${Config.APP_ID}`}
-      chatOptions={{ localCacheStorage: mmkv }}
-      platformServices={platformServices}
-      userProfile={{
-        onCreateChannel: handleCreateChannel,
-      }}
-      styles={{ theme: DarkUIKitTheme }}>
-      <SafeAreaProvider>
-        <Provider store={store}>
-          <PersistGate loading={null} persistor={persistor}>
-            <ToastProvider>
-              <RootNavigator />
-            </ToastProvider>
-          </PersistGate>
-        </Provider>
-      </SafeAreaProvider>
-    </SendbirdUIKitContainer>
+    <ThemeProvider>
+      <SendbirdUIKitContainer
+        appId={`${Config.APP_ID}`}
+        chatOptions={{ localCacheStorage: mmkv }}
+        platformServices={platformServices}
+        userProfile={{
+          onCreateChannel: handleCreateChannel,
+        }}
+        styles={{ theme: DarkUIKitTheme }}>
+        <SafeAreaProvider>
+          <Provider store={store}>
+            <PersistGate loading={null} persistor={persistor}>
+              <ToastProvider>
+                <RootNavigator />
+              </ToastProvider>
+            </PersistGate>
+          </Provider>
+        </SafeAreaProvider>
+      </SendbirdUIKitContainer>
+    </ThemeProvider>
   );
 };
 

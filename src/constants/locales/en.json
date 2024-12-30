@@ -467,6 +467,10 @@
       "featureRequest": "Feature Request",
       "reportABug": "Report a Bug",
       "askAQuestion": "Ask a Question",
+      "appSettings": "App Settings",
+      "automatic": "Automatic",
+      "darkMode": "Dark Mode",
+      "appearance": "Appearance",
       "subscriptionScreen": {
         "YourSubscription": "Your subscription",
         "subscriptions": "Subscriptions",

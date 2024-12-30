@@ -1,4 +1,10 @@
-import { View, RefreshControl, ScrollView, Animated, Alert } from 'react-native';
+import {
+  View,
+  RefreshControl,
+  ScrollView,
+  Animated,
+  Alert,
+} from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Color,
@@ -26,6 +32,7 @@ import {
   ADD_NEW_COURT,
   APP,
   FINAL_SUCCESS,
+  PROFILE_AVAILABILITY,
   PROFILE_FAV_COURTS,
 } from '@constants/screens';
 import { RootState } from '@redux/store';
@@ -69,7 +76,7 @@ const ProfileFavCourts = ({ route }) => {
   }, []);
 
   const handleNavigation = () => {
-    navigate(FINAL_SUCCESS);
+    navigate(PROFILE_AVAILABILITY);
     amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
       screenName: PROFILE_FAV_COURTS,
     });

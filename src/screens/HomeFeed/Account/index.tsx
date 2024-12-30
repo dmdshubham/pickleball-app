@@ -6,10 +6,10 @@ import { DeleteAccount, Phone } from '@assets/images';
 import LockYellow from '@assets/images/lockYellow';
 import { goBack, navigate } from '@utils/navUtils';
 import {
+  APP_SETTINGS,
   CHANGE_EMAIL,
   CHANGE_PASSWORD,
   CHANGE_PHONE_NUMBER,
-  SELECT_LANGUAGE,
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Language from '@assets/images/language';
@@ -19,12 +19,14 @@ import { useDeleteAccount } from './hooks/useDeleteAccount';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
+import Settings from '@assets/images/settings';
+import { Color, IconSize } from '@constants/common';
 
 export const AccountSettingList = [
   { icon: <Mail />, itemName: 'Labels.myAccount.emailAddress' },
   { icon: <Phone />, itemName: 'Labels.myAccount.changePhone' },
   { icon: <LockYellow />, itemName: 'Labels.myAccount.changePassword' },
-  { icon: <Language />, itemName: 'Labels.myAccount.selectLanguage' },
+  { icon: <Settings color={Color.arcticLime} width={IconSize.large2} height={IconSize.large2}/>, itemName: 'Labels.myAccount.appSettings' },
   { icon: <DeleteAccount />, itemName: 'Labels.myAccount.deleteMyAccount' },
 ];
 
@@ -52,8 +54,8 @@ const Account = () => {
       case 'Labels.myAccount.changePassword':
         navigate(CHANGE_PASSWORD);
         break;
-      case 'Labels.myAccount.selectLanguage':
-        navigate(SELECT_LANGUAGE);
+      case 'Labels.myAccount.appSettings':
+        navigate(APP_SETTINGS);
         break;
       case 'Labels.myAccount.deleteMyAccount':
         deleteAccountConfirmation();

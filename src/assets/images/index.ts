@@ -104,6 +104,8 @@ import {ToastSuccessIcon} from './toastSuccess';
 import {ToastInfoIcon} from './toastInfo';
 import {ToastErrorIcon} from './toastError';
 import {ToastWarningIcon} from './toastWarning'
+import Automatic from './automatic';
+import Theme from './theme';
 export {
   ProfileEdit,
   Camera,
@@ -210,7 +212,9 @@ export {
   ToastInfoIcon,
   ToastSuccessIcon,
   ToastErrorIcon,
-  ToastWarningIcon
+  ToastWarningIcon,
+  Automatic,
+  Theme
 };
 
 export const BG_IMAGE = require('./bgimg.png');

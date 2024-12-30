@@ -712,6 +712,7 @@ export const PointValue = {
   point1: 0.1,
   point2: 0.2,
   point3: 0.3,
+  point5: 0.5,
   point8: 0.8,
 };
 export enum UnitOfTime {
