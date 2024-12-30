@@ -25,7 +25,6 @@ export const styles = StyleSheet.create({
   },
   description:{
     lineHeight:Spacing.medium4
-
   },
   iconContainer:{
     width:Percentages.percent18,

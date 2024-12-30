@@ -1,5 +1,4 @@
-import { Alignment, Color, FontWeight, Height, Percentages, Spacing, windowHeight } from '@constants/common';
-import { rh } from '@utils/commonUtils';
+import { Alignment, Color, FontWeight, Height, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const bracketBuilderStyles = StyleSheet.create({
@@ -11,7 +10,7 @@ export const bracketBuilderStyles = StyleSheet.create({
     paddingHorizontal: Spacing.large3,
   },
   featureText: {
-    paddingVertical:24,
+    paddingVertical:Spacing.large3,
     fontWeight: FontWeight.medium,
     lineHeight:Height.height40
   },
