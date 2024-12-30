@@ -23,7 +23,7 @@ export const useProfilePic = () => {
       updateUserDetailAPI(params);
       dispatch(resetProfileImageData());
     }
-  }, [profilePicData, isFromEditProfile]);
+  }, [profilePicData]);
   const updateProfilePic = (params: UpdateProfileImageEndpointParams) => {
     dispatch(userProfilePic(params));
   };
