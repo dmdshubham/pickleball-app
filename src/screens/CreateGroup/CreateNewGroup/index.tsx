@@ -25,7 +25,6 @@ import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
 import { useDispatch } from 'react-redux';
 import { fetchGameDictionaryInfo } from '@redux/reducers/createGroupSlice';
 import { AppDispatch } from '@redux/store';
-import { useFocusEffect } from '@react-navigation/native';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { CREATE_NEW_GROUP } from '@constants/screens';
@@ -34,6 +33,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 const CreateNewGroup = ({
   setCurrentStep,
   setPageValues,
+  preselectedValue,
 }: CreateNewGroupProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const { gameFormatInfo, updateGroupImageApi, uploadImageLink } =
@@ -70,12 +70,35 @@ const CreateNewGroup = ({
     }
   }, []);
 
-  useFocusEffect(
-    useCallback(() => {
-      const resetData = JSON.parse(JSON.stringify(gameTypeData));
-      setData(resetData);
-    }, []),
-  );
+  useEffect(() => {
+    // Check if going back while creating the group
+    if (preselectedValue?.group_name) {
+      setGroupName(preselectedValue?.group_name ?? '');
+      if (preselectedValue.is_private)
+        data[0].content[1].isSelected = true; // Private
+      else data[0].content[0].isSelected = true; // Public
+      setData(data);
+    }
+    if (preselectedValue?.group_description)
+      setGroupDescription(preselectedValue?.group_description ?? '');
+    if (preselectedValue?.group_image)
+      setProfilePic(preselectedValue?.group_image ?? '');
+    if (preselectedValue?.game_formats_id.length) {
+      const selectedFormats = groupFormatdata[0]?.content.map(format => {
+        if (
+          preselectedValue?.game_formats_id.some(
+            selectedId => selectedId === format.id,
+          )
+        ) {
+          format.isSelected = true;
+        }
+        return format;
+      });
+      groupFormatdata[0].content = selectedFormats;
+      setGroupFormatData(groupFormatdata);
+    }
+  }, [preselectedValue]);
+
 
   useEffect(() => {
     dispatch(fetchGameDictionaryInfo());
@@ -193,8 +216,8 @@ const CreateNewGroup = ({
         </View>
 
         {data &&
-          data?.map((item, index) =>
-            renderGameType({ item, index, type: NewGroup.GROUP_TYPE }),
+        data?.map((item, index) =>
+            renderGameType({ item, index })
           )}
 
         <View style={styles.inputContainerStyle}>

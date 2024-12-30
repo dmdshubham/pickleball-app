@@ -3,6 +3,7 @@ import { NewGroup } from '@enums/ENUM';
 export interface CreateNewGroupProps {
   setCurrentStep: (val: number) => void;
   setPageValues: (val: any) => void;
+  preselectedValue: CreateGroupParamsProps;
 }
 export interface ChooseFavCourtProps {
   setCurrentStep: (val: number) => void;
