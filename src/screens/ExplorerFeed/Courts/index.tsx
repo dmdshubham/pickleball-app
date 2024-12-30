@@ -256,6 +256,7 @@ const Courts = ({
           lat: searchedLocation?.latitude,
           long: searchedLocation?.longitude,
           page: pageValue,
+          radius: sliderValue,
         };
         setIsLoadMore(true);
         dispatch(getCourts(courtParams))
@@ -276,7 +277,7 @@ const Courts = ({
   };
 
   const mapLocation = searchedLocation ? searchedLocation : location;
-  
+
   return (
     <View style={styles.container}>
       {loading ? (

@@ -365,6 +365,8 @@ export type RootStackParamList = {
   SetStatusNavigator: NavigatorScreenParams<SetStatusNavigatorParams>;
 };
 
+export type ThemeMode = 'light' | 'dark' | 'system';
+
 export interface MapLocationEventProps {
   addressDetails: {
     address: string;

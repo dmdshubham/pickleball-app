@@ -21,6 +21,7 @@ import Help from '@screens/HomeFeed/Help';
 import CalenderFeed from '@screens/CalendarFeed';
 import UserProfile from '@screens/UserProfile';
 import ChangePhoneNumber from '@screens/HomeFeed/Account/ChangePhoneNumber';
+import AppSettings from '@screens/HomeFeed/Account/AppSettings';
 
 const AppStack = createStackNavigator();
 
@@ -49,6 +50,10 @@ const HomeStackNavigator = () => {
       <AppStack.Screen
         name={screens.CHANGE_PASSWORD}
         component={ChangePassword}
+      />
+      <AppStack.Screen
+        name={screens.APP_SETTINGS}
+        component={AppSettings}
       />
       <AppStack.Screen name={screens.HELP_SUPPORT} component={Help} />
       <AppStack.Screen name={screens.SUBSCRIPTION} component={Subscription} />

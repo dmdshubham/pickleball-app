@@ -100,6 +100,8 @@ import { LocationCircleMarker } from './locationMarker';
 import PickleballGo from './pickleballLogo';
 import PickleballLogo from './pickleballIcon';
 import LoginButtonIcon from './loginButtonIcon';
+import Automatic from './automatic';
+import Theme from './theme';
 export {
   ProfileEdit,
   Camera,
@@ -202,7 +204,9 @@ export {
   LocationCircleMarker,
   PickleballLogo,
   PickleballGo,
-  LoginButtonIcon
+  LoginButtonIcon,
+  Automatic,
+  Theme
 };
 
 export const BG_IMAGE = require('./bgimg.png');
