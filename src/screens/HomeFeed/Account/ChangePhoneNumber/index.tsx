@@ -33,7 +33,10 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { ChevronDown, ChevronUp, Phone } from '@assets/images';
 import { useAuth } from '@redux/hooks/useAuth';
 import { CountryCodeListProps } from '../../../../types/common';
-import { countryPhoneLengthArr, defaultCountryObj } from '../../../../data/DummyDataList';
+import {
+  countryPhoneLengthArr,
+  defaultCountryObj,
+} from '../../../../data/DummyDataList';
 import { KeyboardType, Status } from '@enums/ENUM';
 import InfoCircle from '@assets/images/info-circle';
 import { alertBox, rf } from '@utils/commonUtils';
@@ -163,7 +166,6 @@ const ChangePhoneNumber = () => {
       const userDetailsParams = {
         first_name: userData?.first_name,
         last_name: userData?.last_name,
-        profile_step: Steps.Step1,
       };
       _handleOtpSend(ProfileEnum.sendOtp, userDetailsParams);
     }
