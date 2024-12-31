@@ -1,10 +1,10 @@
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, ScrollView } from 'react-native';
 import {
   createMaterialTopTabNavigator,
   MaterialTopTabBarProps,
 } from '@react-navigation/material-top-tabs';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, Fonts, FontSizes, Spacing } from '@constants/common';
 import { ChatType } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import {
@@ -21,6 +21,7 @@ import FollowersList from '../FollowersList';
 import FollowingList from '../FollowingList';
 import GameList from '../GameList';
 import { TabBarProps, UserTopTabProps } from './types';
+import { useRef } from 'react';
 
 const Tab = createMaterialTopTabNavigator();
 
@@ -51,6 +52,7 @@ const MyTabBar = ({
   navigation,
 }: MaterialTopTabBarProps) => {
   const userProps = useUserTrackingProps();
+  const scrollViewRef = useRef<ScrollView>(null);
 
   const handlePress = (route: any, index: number, isFocused: boolean) => {
     const event = navigation.emit({
@@ -66,10 +68,19 @@ const MyTabBar = ({
       screenName: USER_PROFILE_FOLLOWER_LIST,
       route: route.name,
     });
+
+    scrollViewRef.current?.scrollTo({
+      x: index * Spacing.spacing100,
+      animated: true,
+    });
   };
   return (
     <View style={styles.tabWrapper}>
-      <View style={styles.scrollContent}>
+      <ScrollView
+        horizontal
+        ref={scrollViewRef}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}>
         {state.routes.map((route, index) => {
           const { options } = descriptors[route.key];
           const label =
@@ -92,7 +103,7 @@ const MyTabBar = ({
             />
           );
         })}
-      </View>
+      </ScrollView>
     </View>
   );
 };
