@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { View, ScrollView } from 'react-native';
-import { FontSizes, Fonts, Spacing } from '@constants/common';
+import { View, ScrollView, TextInput } from 'react-native';
+import { Color, FontSizes, Fonts, InputMode, Spacing } from '@constants/common';
 import { styles } from './styles';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
@@ -9,13 +9,15 @@ import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
-  scrambleFromDummyData,
-  scrambleToDummyData,
-  scrambleTypeDummyData,
+  scrambleAgeData,
+  scrambleGenderDummyData,
+  scrambleRepeatDummyData,
+  scrambleStopAutomationPriorData,
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
 import { ADD_PLAYEERS } from '@constants/screens';
+import DateTimeComponent from './components/DateTimeComponent';
 
 const ScrambleBasicinfo = ({}) => {
   const { t } = useTranslation();
@@ -28,6 +30,11 @@ const ScrambleBasicinfo = ({}) => {
   const [fromValue, setFromValue] = useState('');
   const [toValue, setToValue] = useState('');
   const [repeatValue, setRepeatValue] = useState('');
+  const [ratingFrom, setRatingFrom] = useState('');
+  const [ratingTo, setRatingTo] = useState('');
+  const [selectedDate, setSelectedDate] = useState('');
+  const [automationValue, setAutomationValue] = useState('');
+  const [selectedTime, setSelectedTime] = useState('');
 
   const checkNextButton = () => {};
 
@@ -46,6 +53,24 @@ const ScrambleBasicinfo = ({}) => {
   };
   const onCountRatingToggle = (isEnabled: boolean) => {
     setCountRating(isEnabled);
+  };
+
+  const handleRatingInput = (val: string) => {
+    if (val === '') {
+      setRatingTo('');
+      return;
+    }
+    if (val === '.' || /^[2-8]\.?$/.test(val)) {
+      setRatingTo(val);
+      return;
+    }
+    if (/^[2-8]$/.test(val)) {
+      val = `${val}.`;
+    }
+    const regex = /^[2-8]\.\d{0,3}$/;
+    if (regex.test(val)) {
+      setRatingTo(val);
+    }
   };
 
   return (
@@ -75,10 +100,10 @@ const ScrambleBasicinfo = ({}) => {
             />
           </View>
 
-          <Text content={'Labels.scramble.type'} style={styles.label} />
+          <Text content={'Labels.scramble.gender'} style={styles.label} />
 
           <CustomeDropDown
-            data={scrambleTypeDummyData}
+            data={scrambleGenderDummyData}
             value={scrambleType}
             setValue={setScrambleType}
             placeholder={t('Labels.scramble.any')}
@@ -97,7 +122,7 @@ const ScrambleBasicinfo = ({}) => {
               />
 
               <CustomeDropDown
-                data={scrambleFromDummyData}
+                data={scrambleAgeData}
                 value={fromValue}
                 setValue={setFromValue}
                 dropDownStyle={{ width: Spacing.spacing100 }}
@@ -110,11 +135,11 @@ const ScrambleBasicinfo = ({}) => {
                 style={[
                   styles.label,
                   styles.marginBottomSmall3,
-                  { marginLeft: 20 },
+                  { marginLeft: Spacing.large2 },
                 ]}
               />
               <CustomeDropDown
-                data={scrambleToDummyData}
+                data={scrambleAgeData}
                 value={toValue}
                 setValue={setToValue}
                 dropDownStyle={{
@@ -137,13 +162,14 @@ const ScrambleBasicinfo = ({}) => {
                 content={'Labels.scramble.from'}
                 style={[styles.label, styles.marginBottomSmall3]}
               />
-
-              <CustomeDropDown
-                data={scrambleFromDummyData}
-                value={fromValue}
-                setValue={setFromValue}
-                dropDownStyle={{ width: Spacing.spacing100 }}
-                placeholder={t('Labels.scramble.any')}
+              <TextInput
+                style={styles.maxPlayerInput}
+                placeholder={t('Placeholders.PLACEHOLDER_ZERO')}
+                placeholderTextColor={Color.dimGray}
+                keyboardType={InputMode.numeric}
+                value={ratingFrom}
+                onChangeText={val => setRatingFrom(val)}
+                maxLength={5}
               />
             </View>
             <View>
@@ -155,15 +181,14 @@ const ScrambleBasicinfo = ({}) => {
                   { marginLeft: Spacing.large2 },
                 ]}
               />
-              <CustomeDropDown
-                data={scrambleToDummyData}
-                value={toValue}
-                setValue={setToValue}
-                dropDownStyle={{
-                  width: Spacing.spacing100,
-                  marginLeft: Spacing.large2,
-                }}
-                placeholder={t('Labels.scramble.any')}
+              <TextInput
+                style={[styles.maxPlayerInput, { marginLeft: Spacing.large2 }]}
+                placeholder={t('Placeholders.PLACEHOLDER_ZERO')}
+                placeholderTextColor={Color.dimGray}
+                keyboardType={InputMode.numeric}
+                value={ratingTo}
+                onChangeText={val => handleRatingInput(val)}
+                maxLength={5}
               />
             </View>
           </View>
@@ -173,8 +198,10 @@ const ScrambleBasicinfo = ({}) => {
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
+          {/*TODO: scoreFormat data comes from backend as per discuss with nick */}
+
           <CustomeDropDown
-            data={scrambleTypeDummyData}
+            data={scrambleGenderDummyData}
             value={scrambleType}
             setValue={setScrambleType}
             placeholder={t('Labels.scramble.scoreFormatPlaceholder')}
@@ -185,8 +212,10 @@ const ScrambleBasicinfo = ({}) => {
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
+          {/*TODO: maxplayer data comes from backend as per discuss with nick */}
+
           <CustomeDropDown
-            data={scrambleTypeDummyData}
+            data={scrambleGenderDummyData}
             value={scrambleType}
             setValue={setScrambleType}
             placeholder={t('Labels.scramble.unlimited')}
@@ -197,19 +226,26 @@ const ScrambleBasicinfo = ({}) => {
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
+          <DateTimeComponent
+            selectedDate={selectedDate}
+            setSelectedDate={setSelectedDate}
+            setSelectedTime={setSelectedTime}
+            selectedTime={selectedTime}
+          />
+
           <Text
             content={'Labels.scramble.repeat'}
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
           <CustomeDropDown
-            data={scrambleTypeDummyData}
+            data={scrambleRepeatDummyData}
             value={repeatValue}
             setValue={setRepeatValue}
             placeholder={t('Labels.scramble.never')}
           />
 
-          <View style={[styles.toggleContainer, styles.paddingVerticalLarge1]}>
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
               content={'Labels.scramble.waitingList'}
@@ -217,21 +253,53 @@ const ScrambleBasicinfo = ({}) => {
             <ToggleSwitch onChangeToggle={onWaitingListToggle} />
           </View>
 
-          <View style={[styles.toggleContainer, styles.paddingVerticalLarge1]}>
+          {isWaitingList && (
+            <>
+              <Text
+                content={'Labels.scramble.stopAutomationPrior'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+              <CustomeDropDown
+                data={scrambleStopAutomationPriorData}
+                value={automationValue}
+                setValue={setAutomationValue}
+                placeholder={t('Labels.scramble.any')}
+              />
+            </>
+          )}
+
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
               content={'Labels.scramble.playoff'}
             />
             <ToggleSwitch onChangeToggle={onPlayoffToggle} />
           </View>
-          <View style={[styles.toggleContainer, styles.paddingVerticalLarge1]}>
+
+          {/*TODO: specifyGroupMove data comes from backend as per discuss with nick */}
+
+          {isPlayOff && (
+            <>
+              <Text
+                content={'Labels.scramble.specifyGroupMove'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+              <CustomeDropDown
+                data={scrambleStopAutomationPriorData}
+                value={automationValue}
+                setValue={setAutomationValue}
+                placeholder={t('Labels.scramble.any')}
+              />
+            </>
+          )}
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
               content={'Labels.scramble.setPrivate'}
             />
             <ToggleSwitch onChangeToggle={onPrivetToggle} />
           </View>
-          <View style={[styles.toggleContainer, styles.paddingVerticalLarge1]}>
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
               content={'Labels.scramble.countDuprRating'}
@@ -248,7 +316,6 @@ const ScrambleBasicinfo = ({}) => {
             role={checkNextButton()}
             onBackPress={() => goBack()}
             onNextPress={onClickNext}
-            //   isNextDisable={isButtonDisabled}
           />
         </View>
       </View>

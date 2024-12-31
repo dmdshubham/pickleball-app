@@ -1,5 +1,5 @@
 export interface CustomeDropDownProps {
-  data: DropDownDataProps;
+  data: DropDownDataProps[];
   value: string;
   setValue: any;
   dropDownStyle?: any;
