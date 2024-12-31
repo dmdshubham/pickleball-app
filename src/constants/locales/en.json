@@ -491,8 +491,8 @@
       },
       "qrCode": "QR Code",
       "blockedAccounts": "Blocked Accounts",
-      "addPhone":"Add phone",
-      "addPhoneNumber":"Add phone number"
+      "addPhone": "Add phone",
+      "addPhoneNumber": "Add phone number"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court",
@@ -652,8 +652,8 @@
       "resultsPending": "Results Pending",
       "recordResults": "Record results"
     },
-    "scramble":{
-      "scrambleTitle":"Scramble",
+    "scramble": {
+      "scrambleTitle": "Scramble",
       "scrambleInfoDesc": "Enter the details to set up your new pickleball tournament!",
       "eventName": "Event Name",
       "enterEventName": "enter event name",
@@ -682,6 +682,9 @@
       "stopAutomationPrior":"Stop automation prior to start",
       "specifyGroupMove":"Specify how many per group move on",
       "didntFindPlayer":"Didn’t find a player? Send an invite link or share qr code."
+    },
+    "brackets": {
+      "pickupPickleball": "Pickup Pickleball"
     }
   },
 

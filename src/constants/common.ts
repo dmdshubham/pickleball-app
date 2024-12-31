@@ -340,6 +340,7 @@ export enum Fonts {
 export enum Height {
   height1 = 1,
   height5 = 5,
+  height14 = 14,
   height16 = 16,
   height20 = 20,
   height30 = 30,
@@ -405,6 +406,7 @@ export enum Percentages {
   percent70 = '70%',
   percent75 = '75%',
   percent80 = '80%',
+  percent82 = '82%',
   percent85 = '85%',
   percent88 = '88%',
   percent40 = '40%',

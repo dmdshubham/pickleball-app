@@ -664,6 +664,9 @@ export const Labels = {
     didntFindPlayer:
       'Didn’t find a player? Send an invite link or share qr code.',
   },
+  brackets:{
+    pickupPickleball: 'Pickup Pickleball',
+  }
 };
 
 export const ApiKeys = {

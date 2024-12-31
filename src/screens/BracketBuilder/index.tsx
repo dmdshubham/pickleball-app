@@ -1,34 +1,69 @@
-import React from 'react';
-import { View } from 'react-native';
+import React, { useState } from 'react';
+import { FlatList, View } from 'react-native';
 
+import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
+import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/card';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { bracketBuilderStyles } from './styles';
+import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { rf } from '@utils/commonUtils';
-import { UnionIcon } from '@assets/images';
+import { useTranslation } from 'react-i18next';
+import {
+  pickupPickleball,
+  schedulePickupGames,
+} from '../../data/DummyDataList';
+import { bracketBuilderStyles } from './styles';
 
 const BracketBuilder = () => {
+  const [isPopupVisible, setIsPopupVisible] = useState(false);
+  const { t } = useTranslation();
+  const handlePress = item => {
+    setIsPopupVisible(true);
+  };
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      <View style={bracketBuilderStyles.featureIsNextUpContainer}>
+      <View style={bracketBuilderStyles.wrapper}>
         <Text
-          content="Labels.common.featureNextUp"
+          content={t('Labels.brackets.pickupPickleball')}
           fontFamily={Fonts.workSansMedium}
-          fontSize={rf(FontSizes.fontLarge2)}
-          color={Color.lightWhite}
+          fontSize={rf(FontSizes.fontLarge6)}
+          color={Color.white}
           style={bracketBuilderStyles.featureText}
         />
-        <UnionIcon fillRule="evenodd" />
-        <View style={bracketBuilderStyles.descriptionText}>
-          <Text
-            content="Labels.common.featureNextDescription"
-            fontFamily={Fonts.sfProRegular}
-            fontSize={rf(FontSizes.fontSmall2)}
-            color={Color.lightWhite}
+
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          data={pickupPickleball}
+          renderItem={({ item }) => (
+            <Card data={item} handlePress={() => handlePress(item)} />
+          )}
+          keyExtractor={item => item.id}
+          ItemSeparatorComponent={() => (
+            <View style={bracketBuilderStyles.saperatorHeight} />
+          )}
+        />
+      </View>
+      <CustomBottomSheet
+        visible={isPopupVisible}
+        onClose={() => setIsPopupVisible(false)}>
+        <View style={bracketBuilderStyles.bottomsheetView}>
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            data={schedulePickupGames}
+            renderItem={({ item }) => (
+              <ScheduleGameCard
+                data={item}
+                handlePress={() => handlePress(item)}
+              />
+            )}
+            keyExtractor={item => item.id}
+            ItemSeparatorComponent={() => (
+              <View style={bracketBuilderStyles.saperatorHeight} />
+            )}
           />
         </View>
-      </View>
+      </CustomBottomSheet>
     </CommonSafeAreaView>
   );
 };

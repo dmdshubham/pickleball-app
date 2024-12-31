@@ -732,3 +732,62 @@ export const friendsDummyData = [
   { name: 'Dwaine Wright', isSelected: false, id: 2, ratting: 3.5 },
   { name: 'Karen Hudson', isSelected: false, id: 3, ratting: 4.5 },
 ];
+
+export const pickupPickleball = [
+  {
+    id: 1,
+    title: 'My Games',
+    description:
+      'View all unfinished games you’ve created, been invited to and are scheduled to play in.',
+  },
+  {
+    id: 2,
+    title: 'Create and Play now',
+    description:
+      'You and others are ready to play now. Pick your bracket type, enter the players and play.',
+  },
+  {
+    id: 3,
+    title: 'Schedule a Pickup Game',
+    description:
+      'Create a public or private pickup game for the future with players and groups.',
+  },
+];
+
+export const schedulePickupGames = [
+  {
+    id: 1,
+    title: 'Scramble',
+    description:
+      'Involves players rotating partners in each round with individual scores accumulating across rounds.',
+  },
+  {
+    id: 2,
+    title: 'Round robin',
+    description:
+      'Has players or teams competing against each other, with points scored per win.',
+  },
+  {
+    id: 3,
+    title: 'King of the court',
+    description:
+      'Teams or players move up or down a court based on their match win or loss.',
+  },
+  {
+    id: 4,
+    title: 'DUPR Rating Session',
+    description: 'Every match counts towards your DUPR rating.',
+  },
+  {
+    id: 5,
+    title: 'Team',
+    description:
+      'Each team has 4 players. Teams compete against each other to gain match points to form an overall team score.',
+  },
+  {
+    id: 6,
+    title: 'Single elimination',
+    description:
+      'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
+  },
+];
