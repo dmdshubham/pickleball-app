@@ -14,12 +14,21 @@ import {
   schedulePickupGames,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
+import { navigate } from '@utils/navUtils';
+import { SCRAMBLE_BASICINFO } from '@constants/screens';
 
 const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState(false);
   const { t } = useTranslation();
   const handlePress = item => {
     setIsPopupVisible(true);
+  };
+
+  const handlePressItem = item => {
+    setIsPopupVisible(false);
+    if (item?.id == 1) {
+      navigate(SCRAMBLE_BASICINFO);
+    }
   };
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -54,7 +63,7 @@ const BracketBuilder = () => {
             renderItem={({ item }) => (
               <ScheduleGameCard
                 data={item}
-                handlePress={() => handlePress(item)}
+                handlePress={() => handlePressItem(item)}
               />
             )}
             keyExtractor={item => item.id}
