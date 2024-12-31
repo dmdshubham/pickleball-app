@@ -115,7 +115,8 @@ const ProfileSetLocation = () => {
 
   const updatePlayerProfile = () => {
     const params = {
-      willing_to_travel_miles: Math.round(sliderValue)
+      willing_to_travel_miles: Math.round(sliderValue),
+      profile_step: Steps.Step5,
     };
     updateUserDetailAPI(params);
   };
