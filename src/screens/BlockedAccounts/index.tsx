@@ -1,4 +1,3 @@
-import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import PlusYellowHeader from '@assets/images/plusYellowHeader';
 import Header from '@components/Header';
 import Text from '@components/Text';
@@ -6,7 +5,7 @@ import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Image, TouchableOpacity, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { styles } from './styles';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useSelector } from 'react-redux';
@@ -15,6 +14,7 @@ import RenderUser from './renderUser';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
+import SearchUserForBlock from './SearchUserForBlock';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -25,6 +25,8 @@ const BlockedList = () => {
   const [alertFor, setAlertFor] = useState('');
   const [alertModal, setAlertModal] = useState(false);
   const [unblockUserId, setUnblockUserId] = useState(null);
+  const [sheetVisible, setSheetVisible] = useState(false);
+
   useEffect(() => {
     getBlockList();
   }, [unblockUserData]);
@@ -45,44 +47,12 @@ const BlockedList = () => {
   };
 
   const handlePlusButton = () => {
-    //TODO
-    //Plus button click will implement here
+    setSheetVisible(true);
   };
 
   const blockUser = () => {
     handleUnblockUser(unblockUserId);
     setAlertModal(false);
-  };
-
-  const renderUser = ({ item }: any) => {
-    return (
-      <View>
-        <View style={styles.userprofileView}>
-          <View style={styles.contentContainer}>
-            <Image
-              source={
-                item?.profile_image
-                  ? { uri: item?.profile_image }
-                  : CHAT_USER_DEFAULT_PIC
-              }
-              style={styles.profileImageView}
-            />
-            <View style={styles.detailContainer}>
-              <Text
-                content={item?.first_name + ' ' + item?.last_name}
-                style={styles.userNameFont}
-                numberOfLines={1}
-              />
-            </View>
-          </View>
-          <TouchableOpacity
-            onPress={() => handleUnblock(item)}
-            style={styles.followButton}>
-            <Text content={'Unblock'} style={styles.buttonText} />
-          </TouchableOpacity>
-        </View>
-      </View>
-    );
   };
 
   return (
@@ -93,7 +63,7 @@ const BlockedList = () => {
         title={t('Labels.myAccount.blockedAccounts')}
         titleStyle={styles.headerTitle}
         rightElement={<PlusYellowHeader />}
-        onPressRightText={() => handlePlusButton()}
+        onPressRightText={handlePlusButton}
       />
       <FlatList
         key="blockedList"
@@ -119,6 +89,9 @@ const BlockedList = () => {
         alertFor={alertFor}
         blockUser={blockUser}
       />
+      {sheetVisible ? (
+        <SearchUserForBlock setSheetVisible={setSheetVisible} />
+      ) : null}
     </CommonSafeAreaView>
   );
 };

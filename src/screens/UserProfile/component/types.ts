@@ -43,6 +43,12 @@ export interface FollowingListItemProps {
   onPressUser: () => void;
 }
 
+export interface BlockedItemProps {
+  contact: FollowingUserType;
+  onBlock: () => void;
+  onPressUser: () => void;
+}
+
 export interface FollowingUserType {
   uuid: string;
   email: string;
