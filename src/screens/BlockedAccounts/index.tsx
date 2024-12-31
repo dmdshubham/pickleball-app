@@ -4,7 +4,7 @@ import Header from '@components/Header';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
@@ -14,6 +14,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import RenderUser from './renderUser';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -21,7 +22,9 @@ const BlockedList = () => {
   const { getBlockList } = useBlockedAccounts();
   const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
   const { handleUnblockUser, unblockUserData, loading } = useUnblockUser();
-
+  const [alertFor, setAlertFor] = useState('');
+  const [alertModal, setAlertModal] = useState(false);
+  const [unblockUserId, setUnblockUserId] = useState(null);
   useEffect(() => {
     getBlockList();
   }, [unblockUserData]);
@@ -30,13 +33,25 @@ const BlockedList = () => {
     return <View style={styles.seperator} />;
   };
 
+  const onPressBlock = () => {
+    setAlertFor(t('Labels.contacts.unBlock'));
+    setAlertModal(true);
+  };
   const handleUnblock = item => {
-    item?.uuid ? handleUnblockUser(item?.uuid) : null;
+    if (item?.uuid) {
+      onPressBlock();
+      setUnblockUserId(item?.uuid);
+    }
   };
 
   const handlePlusButton = () => {
     //TODO
     //Plus button click will implement here
+  };
+
+  const blockUser = () => {
+    handleUnblockUser(unblockUserId);
+    setAlertModal(false);
   };
 
   const renderUser = ({ item }: any) => {
@@ -97,6 +112,12 @@ const BlockedList = () => {
             numberOfLines={1}
           />
         )}
+      />
+      <AlertModal
+        isSheetVisible={alertModal}
+        setSheetVisible={setAlertModal}
+        alertFor={alertFor}
+        blockUser={blockUser}
       />
     </CommonSafeAreaView>
   );
