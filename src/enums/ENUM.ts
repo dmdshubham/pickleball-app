@@ -258,3 +258,10 @@ export enum GameResult {
   RECORDED = 'Recorded',
   PENDING = 'Pending',
 }
+
+export enum BracketBuilderEnum {
+  MY_GAMES = 'My Games',
+  CREATE_AND_PLAY = 'Create and Play now',
+  SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
+  INVITES = 'Invites'
+}

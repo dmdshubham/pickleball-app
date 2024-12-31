@@ -63,7 +63,8 @@
     "MONTH": "Month",
     "JOIN_GROUP": "Join group",
     "TRY_AGAIN": "Retry",
-    "BACK_TO_COURTS": "Back to courts"
+    "BACK_TO_COURTS": "Back to courts",
+    "DECLINE": "Decline"
   },
 
   "Placeholders": {
@@ -675,7 +676,15 @@
       "never": "never"
     },
     "brackets": {
-      "pickupPickleball": "Pickup Pickleball"
+      "pickupPickleball": "Pickup Pickleball",
+      "players": "Players",
+      "age": "Age:",
+      "MD": "MD:",
+      "invitesYouToPlay": "Invites you to play:",
+      "noGamesToShowYet": "No Games to show yet",
+      "dublicate": "Dublicate",
+      "edit": "Edit",
+      "delete": "Delete"
     }
   },
 
