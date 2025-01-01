@@ -102,6 +102,11 @@ import PickleballLogo from './pickleballIcon';
 import LoginButtonIcon from './loginButtonIcon';
 import Automatic from './automatic';
 import Theme from './theme';
+import { UsersIcon } from './users';
+import { VerticalDotsIcon } from './verticalDots';
+import { DublicateIcon } from './dublicateIcon';
+import { EditIconPencil } from './editIcon';
+import { DelectTrashIcon } from './deleteTrash';
 export {
   ProfileEdit,
   Camera,
@@ -206,7 +211,12 @@ export {
   PickleballGo,
   LoginButtonIcon,
   Automatic,
-  Theme
+  Theme,
+  VerticalDotsIcon,
+  UsersIcon,
+  DublicateIcon,
+  EditIconPencil,
+  DelectTrashIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

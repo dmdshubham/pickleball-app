@@ -3,6 +3,10 @@ import {
   CalendarYellow,
   UserYellow,
   Tournaments_near,
+  DublicateIcon,
+  EditIconPencil,
+  DelectTrashIcon,
+  UsersIcon,
 } from '@assets/images';
 import { ChatEnum, GameType, ProfileEnum, SliceNames } from '@constants/common';
 import { Labels } from '@constants/labels';
@@ -789,5 +793,99 @@ export const schedulePickupGames = [
     title: 'Single elimination',
     description:
       'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
+  },
+];
+
+export const MyGamesData = [
+  {
+    title: 'Tournament A',
+    round: 'Round Robin',
+    age: '25-35',
+    players: 20,
+    gameLevel: 4.0,
+  },
+  {
+    title: 'Tournament B',
+    round: 'Round Robin',
+    age: 'any',
+    players: 15,
+    gameLevel: 3.0,
+  },
+  {
+    title: 'Tournament C',
+    round: 'Round Robin',
+    age: '23-40',
+    players: 10,
+    gameLevel: 2.0,
+  },
+];
+
+export const BracketsInviteData = [
+  {
+    inviter: {
+      name: 'Jane Kelly',
+      avatar:
+        'https://images.pexels.com/photos/4725133/pexels-photo-4725133.jpeg',
+    },
+    tournamentName: 'Tournament A',
+    format: 'Round robin',
+    ageGroup: 'any',
+    matchDifficulty: '3.0',
+    playersCount: 4,
+  },
+  {
+    inviter: {
+      name: 'John Doe',
+      avatar:
+        'https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250',
+    },
+    tournamentName: 'Tournament B',
+    format: 'Knockout',
+    ageGroup: '18+',
+    matchDifficulty: '4.0',
+    playersCount: 8,
+  },
+  {
+    inviter: {
+      name: 'Alice Smith',
+      avatar:
+        'https://images.pexels.com/photos/3228213/pexels-photo-3228213.jpeg',
+    },
+    tournamentName: 'Tournament C',
+    format: 'Double elimination',
+    ageGroup: 'any',
+    matchDifficulty: '2.5',
+    playersCount: 6,
+  },
+  {
+    inviter: {
+      name: 'Bob Johnson',
+      avatar:
+        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpegg',
+    },
+    tournamentName: 'Tournament D',
+    format: 'Single elimination',
+    ageGroup: '21+',
+    matchDifficulty: '3.5',
+    playersCount: 10,
+  },
+];
+
+export const GameCardOptionsData = [
+  {
+    title: 'Labels.brackets.dublicate',
+    icon: <DublicateIcon />,
+  },
+  {
+    title: 'Labels.brackets.edit',
+    icon: <EditIconPencil />,
+  },
+  {
+    title: 'Labels.brackets.players',
+    icon: <UsersIcon />,
+  },
+  {
+    title: 'Labels.brackets.delete',
+    icon: <DelectTrashIcon />,
   },
 ];

@@ -4,6 +4,7 @@ import {
   BorderRadius,
   Color,
   Dimension,
+  Elevation,
   FlexDirection,
   FontSizes,
   Fonts,
@@ -11,7 +12,9 @@ import {
   Opacity,
   Percentages,
   Position,
+  Radius,
   Spacing,
+  Width,
 } from '../constants/common';
 import { isAndroid } from '../constants/platform';
 
@@ -214,7 +217,17 @@ const globalStyles = StyleSheet.create({
   },
   flexGrow:{
     flexGrow:Spacing.xSmall1
-  }
+  },
+  shadow: {
+    elevation: Elevation.elevation3,
+    shadowColor: Color.black,
+    shadowOffset: {
+      height: Height.height1,
+      width: Width.width1,
+    },
+    shadowOpacity: Opacity.opacity3,
+    shadowRadius: Radius.radius4,
+  },
 });
 
 export default globalStyles;

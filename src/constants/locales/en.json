@@ -64,7 +64,8 @@
     "JOIN_GROUP": "Join group",
     "TRY_AGAIN": "Retry",
     "BACK_TO_COURTS": "Back to courts",
-    "CREATE":"Create"
+    "CREATE":"Create",
+    "DECLINE": "Decline"
   },
 
   "Placeholders": {
@@ -684,7 +685,15 @@
       "didntFindPlayer":"Didn’t find a player? Send an invite link or share qr code."
     },
     "brackets": {
-      "pickupPickleball": "Pickup Pickleball"
+      "pickupPickleball": "Pickup Pickleball",
+      "players": "Players",
+      "age": "Age:",
+      "MD": "MD:",
+      "invitesYouToPlay": "Invites you to play:",
+      "noGamesToShowYet": "No Games to show yet",
+      "dublicate": "Dublicate",
+      "edit": "Edit",
+      "delete": "Delete"
     }
   },
 
