@@ -22,7 +22,7 @@ const ListItem = ({
         <View style={styles.listFirstItemView}>
           {isFavorite ? <FavouriteSelected /> : <LocBlack />}
           <Text
-            content={item?.court_name}
+            content={item?.court_name?.trim()}
             fontFamily={Fonts.workSansSemiBold}
             fontSize={FontSizes.fontMedium1}
             style={styles.textStyle}
