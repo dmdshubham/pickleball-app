@@ -1,15 +1,13 @@
 import * as React from 'react';
-import Svg, { Path, G } from 'react-native-svg';
+import Svg, { Path, G, SvgProps } from 'react-native-svg';
 
-function CheckMarkLime({strokColor}) {
+interface CheckmarkLineProps extends SvgProps {
+  strokColor: string;
+}
+
+const CheckMarkLime = ({ strokColor, ...props }: CheckmarkLineProps) => {
   return (
-    <Svg
-      width="16"
-      height="11"
-      viewBox="0 0 16 11"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
+    <Svg width="16" height="11" viewBox="0 0 16 11" fill="none" {...props}>
       <G id="Vector">
         <Path
           id="Vector-17"
@@ -22,6 +20,6 @@ function CheckMarkLime({strokColor}) {
       </G>
     </Svg>
   );
-}
+};
 
 export default CheckMarkLime;

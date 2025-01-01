@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FlatList, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/card';
@@ -8,19 +9,31 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { rf } from '@utils/commonUtils';
-import { useTranslation } from 'react-i18next';
+import { BracketBuilderEnum } from '@enums/ENUM';
+import * as screens from '@constants/screens';
+
 import {
   pickupPickleball,
   schedulePickupGames,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
+import { PickupCardItemProps } from './types';
+import { navigate } from '@utils/navUtils';
 
 const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState(false);
   const { t } = useTranslation();
-  const handlePress = item => {
-    setIsPopupVisible(true);
+  const handlePress = (item: PickupCardItemProps) => {
+    switch (item?.title) {
+      case BracketBuilderEnum.MY_GAMES:        
+        navigate(screens.MYGAMES);
+        break;
+      default:
+        break;
+    }
   };
+
+  const _handleSchedulePickup = () => {};
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
@@ -38,7 +51,7 @@ const BracketBuilder = () => {
           renderItem={({ item }) => (
             <Card data={item} handlePress={() => handlePress(item)} />
           )}
-          keyExtractor={item => item.id}
+          keyExtractor={(_, index) => index?.toString()}
           ItemSeparatorComponent={() => (
             <View style={bracketBuilderStyles.saperatorHeight} />
           )}
@@ -54,10 +67,10 @@ const BracketBuilder = () => {
             renderItem={({ item }) => (
               <ScheduleGameCard
                 data={item}
-                handlePress={() => handlePress(item)}
+                handlePress={() => _handleSchedulePickup()}
               />
             )}
-            keyExtractor={item => item.id}
+            keyExtractor={(_, index) => index?.toString()}
             ItemSeparatorComponent={() => (
               <View style={bracketBuilderStyles.saperatorHeight} />
             )}

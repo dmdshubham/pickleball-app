@@ -344,6 +344,7 @@ export enum Height {
   height16 = 16,
   height20 = 20,
   height30 = 30,
+  height33 = 33,
   height40 = 40,
   height50 = 50,
   height56 = 56,
@@ -367,6 +368,7 @@ export enum Width {
   width30 = 30,
   width40 = 40,
   width50 = 50,
+  width180 = 180,
 }
 
 export const windowHeight = Dimensions.get('window').height;
@@ -717,4 +719,29 @@ export enum UnitOfTime {
 }
 export const ActionType = {
   LOGOUT: 'LOGOUT',
+};
+
+export const Elevation = {
+  elevation1: 1,
+  elevation2: 2,
+  elevation3: 3,
+  elevation4: 4,
+  elevation5: 5,
+  elevation6: 6,
+};
+
+export const Radius = {
+  radius1: 1,
+  radius2: 2,
+  radius3: 3,
+  radius4: 4,
+  radius5: 5,
+};
+
+export const zIndex = {
+  zIndex1: 1,
+  zIndex2: 2,
+  zIndex3: 3,
+  zIndex4: 4,
+  zIndex5: 5,
 };

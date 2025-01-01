@@ -7,9 +7,9 @@ import { TouchableOpacity, View } from 'react-native';
 import { styles } from './style';
 import { CardProps } from '@screens/BracketBuilder/types';
 
-const Card: React.FC<CardProps> = ({ data, handlePress }) => {
+const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
   return (
-    <TouchableOpacity onPress={handlePress} style={styles.cardContainer}>
+    <TouchableOpacity onPress={handlePress} style={[styles.cardContainer, style]}>
       <View style={styles.viewContainer}>
         <Text
           content={data.title}
