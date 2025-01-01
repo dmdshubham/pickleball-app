@@ -91,7 +91,6 @@ export const bracketBuilderStyles = StyleSheet.create({
     paddingLeft: rw(Spacing.large2),
     paddingRight: rw(Spacing.medium2),
     marginBottom: rh(Spacing.small4),
-    zIndex: 2,
   },
   gameTitleRowContainer: {
     flexDirection: FlexDirection.row,

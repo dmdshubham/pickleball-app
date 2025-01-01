@@ -1,4 +1,4 @@
-import { ViewStyle } from "react-native";
+import { StyleProp, ViewStyle } from 'react-native';
 
 export interface CardData {
   title: string;
@@ -43,4 +43,15 @@ export interface InviteGameCardProps {
 
 export interface AbsoluteOptionsProps {
   isVisible: boolean;
+  data: {
+    title: string;
+    icon: JSX.Element;
+  }[];
 }
+
+export type CellRendererProps<ItemT> = {
+  children: React.ReactNode;
+  style: StyleProp<ViewStyle>;
+  index: number;
+  item: ItemT;
+};

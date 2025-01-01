@@ -6,6 +6,7 @@ import {
   DublicateIcon,
   EditIconPencil,
   DelectTrashIcon,
+  UsersIcon,
 } from '@assets/images';
 import { ChatEnum, GameType, ProfileEnum, SliceNames } from '@constants/common';
 import { Labels } from '@constants/labels';
@@ -866,6 +867,10 @@ export const GameCardOptionsData = [
   {
     title: 'Labels.brackets.edit',
     icon: <EditIconPencil />,
+  },
+  {
+    title: 'Labels.brackets.players',
+    icon: <UsersIcon />,
   },
   {
     title: 'Labels.brackets.delete',

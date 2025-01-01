@@ -16,7 +16,7 @@ import {
   BracketsInviteData,
   pickupPickleball,
 } from '../../../data/DummyDataList';
-import { SwitchHeaderButtonProps } from '../types';
+import { CellRendererProps, SwitchHeaderButtonProps } from '../types';
 import { bracketBuilderStyles } from '../styles';
 import BracketsInviteCard from '../InviteCard';
 import GameCard from '../MyGameCard';
@@ -71,6 +71,13 @@ const MyGames = () => {
       </View>
     );
   };
+  const gameCardCellRenderer = <T,>(props: CellRendererProps<T>) => {
+    return (
+      <View style={[props.style, { zIndex: MyGamesData.length - props.index }]}>
+        {props.children}
+      </View>
+    );
+  };
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -100,6 +107,7 @@ const MyGames = () => {
             extraData={MyGamesData}
             showsVerticalScrollIndicator={false}
             ListEmptyComponent={gameEmptyList}
+            CellRendererComponent={gameCardCellRenderer}
             renderItem={({ item }) => (
               <GameCard
                 gameTitle={item.title}

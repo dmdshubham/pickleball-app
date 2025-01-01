@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { View } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import { t } from 'i18next';
 
@@ -7,9 +7,10 @@ import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
 import { Color, CountInt, Fonts, FontSizes, Opacity } from '@constants/common';
 import { UsersIcon, VerticalDotsIcon } from '@assets/images';
-import { AbsoluteOptionsProps, GameCardItemProps } from '../types';
+import { GameCardItemProps } from '../types';
 import { bracketBuilderStyles } from '../styles';
 import { GameCardOptionsData } from '../../../data/DummyDataList';
+import AbsoluteOptions from '../AbsoluteOptions';
 
 const GameCard = ({
   gameTitle,
@@ -19,33 +20,6 @@ const GameCard = ({
   gameLevel = '',
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
-
-  const AbsoluteOptions = ({ isVisible }: AbsoluteOptionsProps) => {
-    return isVisible ? (
-      <View style={bracketBuilderStyles.absoluteOptionContainer}>
-        <FlatList
-          data={GameCardOptionsData}
-          keyExtractor={(_, index) => index?.toString()}
-          ItemSeparatorComponent={() => (
-            <View style={bracketBuilderStyles.itemLineSeparator} />
-          )}
-          renderItem={({ item: val }) => (
-            <TouchableOpacity
-              style={bracketBuilderStyles.optionsButtonStyle}
-              activeOpacity={Opacity.opacity7}
-              onPress={() => {}}>
-              <Text
-                style={bracketBuilderStyles.absoluteOptionsTitle}
-                fontSize={rf(FontSizes.fontMedium1)}
-                content={val.title}
-              />
-              {val.icon}
-            </TouchableOpacity>
-          )}
-        />
-      </View>
-    ) : null;
-  };
 
   return (
     <View style={bracketBuilderStyles.gameCard}>
@@ -61,7 +35,9 @@ const GameCard = ({
           activeOpacity={Opacity.opacity7}>
           <VerticalDotsIcon />
         </TouchableOpacity>
-        {showOptions ? <AbsoluteOptions isVisible={showOptions} /> : null}
+        {showOptions ? (
+          <AbsoluteOptions data={GameCardOptionsData} isVisible={showOptions} />
+        ) : null}
       </View>
       <Text
         fontSize={rf(FontSizes.fontMedium3)}
