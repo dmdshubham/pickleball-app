@@ -28,6 +28,8 @@ import { useGetZones } from '@redux/hooks/useGetZones';
 import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
 import { useDispatch } from 'react-redux';
 import { getToken } from '@utils/storageUtils';
+import AlreadyAcceptedCard from '@components/BracketBuilder/UI/Game/AlreadyAcceptedCard';
+import GameNotAcceptedCard from '@components/BracketBuilder/UI/Game/NotAcceptedCard';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -148,6 +150,14 @@ const NewsList = ({ newsData }) => {
           <UpcomingGameCard item={SinglesNewsDummyList[1]} />
         ) : null}
         {renderNewsCardUi(item)}
+
+        {index === 0 && (
+          <View style={styles.listContainer}>
+            <AlreadyAcceptedCard />
+            <GameNotAcceptedCard />
+          </View>
+        )}
+
         {advertiseData && advertiseData?.length ? renderAdView(index) : null}
         {isGuestLogin && index === 3 ? <SignupBox /> : null}
         {/* TODO: placement of Signup up box to be decided */}
