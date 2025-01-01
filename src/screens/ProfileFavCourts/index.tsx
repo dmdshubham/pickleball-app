@@ -45,10 +45,9 @@ import AnimatedView from './AnimatedView';
 import { useHandleSearchCourt } from './hooks/useHandleSearchCourt';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
+import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 
 const ProfileFavCourts = ({ route }) => {
-  const { radius, courts } = route.params;
-
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [searchText, setSearchText] = useState('');
 
@@ -59,11 +58,16 @@ const ProfileFavCourts = ({ route }) => {
   const dispatch = useDispatch();
   const isGuestLogin = isGuestUser();
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
-  const { courtsData, loading } = useFetchCourts(radius);
+  const { courtsData, loading } = useFetchCourts(
+    route?.params?.radus || MapRadius,
+  );
+
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
   const favCourtIdsRef = useRef(favCourtIds);
+  const { updateUserDetailAPI } = useUpdateUserDetails();
+
   useFetchLocation({ setLocation });
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
@@ -74,7 +78,12 @@ const ProfileFavCourts = ({ route }) => {
   }, []);
 
   const handleNavigation = () => {
+    const params = {
+      profile_step: Steps.Step6,
+    };
+    updateUserDetailAPI(params);
     navigate(PROFILE_AVAILABILITY);
+
     amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
       screenName: PROFILE_FAV_COURTS,
     });
@@ -117,7 +126,7 @@ const ProfileFavCourts = ({ route }) => {
   };
 
   const handleSearch = useHandleSearchCourt({
-    courts,
+    courts: route?.params?.courts || courtsData,
     setSearchText,
     setFilteredData,
   });
