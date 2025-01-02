@@ -44,7 +44,6 @@ import SavedGames from '@screens/SetStatus/SavedGames';
 import AddPlayers from '@screens/BracketBuilder/Scramble/AddPlayers';
 import ScrambleBasicinfo from '@screens/BracketBuilder/Scramble/Basicinfo';
 import MyGames from '@screens/BracketBuilder/MyGames';
-import PreviewGame from '@screens/BracketBuilder/PreviewGame';
 
 const AppStack = createStackNavigator();
 
@@ -172,10 +171,6 @@ const AppNavigator = () => {
       />
       <AppStack.Screen name={screens.ADD_PLAYEERS} component={AddPlayers} />
       <AppStack.Screen name={screens.MYGAMES} component={MyGames} />
-      <AppStack.Screen
-        name={screens.BRACKET_GAME_PREVIEW}
-        component={PreviewGame}
-      />
     </AppStack.Navigator>
   );
 };
