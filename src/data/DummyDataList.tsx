@@ -877,3 +877,45 @@ export const GameCardOptionsData = [
     icon: <DelectTrashIcon />,
   },
 ];
+export const goingMemberList = [
+  {
+    first_name: 'Tamil',
+    handle: 'Tamil',
+    is_admin: false,
+    joined_at: '2024-12-12T07:02:11Z',
+    last_name: 'Tamil',
+    member_id: '1120202f-01d5-466f-8fe5-10763916c0a8',
+    profile_picture:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+  },
+  {
+    first_name: 'Rls',
+    handle: 'Rls',
+    is_admin: false,
+    joined_at: '2024-12-23T15:35:18Z',
+    last_name: 'Rls',
+    member_id: '35ea8591-3fc3-449c-b285-9aa055494d72',
+    profile_picture:
+      'https://pbgo-io.b-cdn.net/profile-images/35ea8591-3fc3-449c-b285-9aa055494d72/kxbg06wvda.jpg',
+  },
+  {
+    first_name: 'Kevin',
+    handle: 'Kevin',
+    is_admin: true,
+    joined_at: '2024-12-11T18:43:53Z',
+    last_name: 'Suman',
+    member_id: '4db64101-b830-480d-9c09-82d978211a27',
+    profile_picture:
+      'https://pbgo-io.b-cdn.net/profile-images/4db64101-b830-480d-9c09-82d978211a27/pzy3ce9gd3.jpg',
+  },
+  {
+    first_name: 'Shanthi',
+    handle: 'Shanthi',
+    is_admin: false,
+    joined_at: '2024-12-12T10:49:01Z',
+    last_name: 'Shanthi',
+    member_id: 'd91e1ab5-debd-4d85-9299-6139ffdfd448',
+    profile_picture:
+      'https://pbgo-io.b-cdn.net/profile-images/d91e1ab5-debd-4d85-9299-6139ffdfd448/1ru6r2hftm.jpg',
+  },
+];
