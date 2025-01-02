@@ -45,7 +45,7 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
-    marginLeft:Spacing.small2
+    marginLeft: Spacing.small2,
   },
   normalText: {
     color: Color.white,
@@ -212,9 +212,10 @@ const globalStyles = StyleSheet.create({
   listBottomView: {
     height: Dimension.xLarge2,
   },
-  flexGrow:{
-    flexGrow:Spacing.xSmall1
-  }
+  flexGrow: {
+    flexGrow: Spacing.xSmall1,
+  },
+  modalStyle: { width: Percentages.hundred, alignSelf: Alignment.center },
 });
 
 export default globalStyles;
