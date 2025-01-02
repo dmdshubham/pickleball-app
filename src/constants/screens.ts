@@ -100,3 +100,4 @@ export const SCRAMBLE_BASICINFO = 'ScrambleBasicinfo';
 export const ADD_PLAYEERS = 'AddPlayers';
 export const MY_GAMES = 'MyGames';
 export const CREATE_AND_PLAY = 'CreateAndPlay';
+export const BRACKET_GAME_PREVIEW='PreviewGame';
