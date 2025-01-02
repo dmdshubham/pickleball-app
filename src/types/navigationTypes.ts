@@ -10,6 +10,9 @@ export type RootStackParamList = {
   ChangePhoneNumber: {
     title: string;
   };
+  CreateAndPlay: {
+    titleName: string;
+  };
 };
 
 export interface NavigationProps {

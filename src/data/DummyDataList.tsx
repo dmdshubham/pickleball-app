@@ -782,6 +782,12 @@ export const schedulePickupGames = [
     description:
       'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
   },
+  {
+    id: 7,
+    title: 'Double elimination',
+    description:
+      'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
+  },
 ];
 
 export const MyGamesData = [
@@ -876,4 +882,11 @@ export const GameCardOptionsData = [
     title: 'Labels.brackets.delete',
     icon: <DelectTrashIcon />,
   },
+];
+
+export const bracketTypeData = [
+  { label: 'Doubles', value: 1 },
+  { label: 'Mixed', value: 2 },
+  { label: 'Singles', value: 3 },
+  { label: 'Skinny', value: 4 },
 ];

@@ -9,7 +9,9 @@ import { RightAngleIcon } from '@assets/images';
 
 const ScheduleGameCard: React.FC<CardProps> = ({ data, handlePress }) => {
   return (
-    <TouchableOpacity onPress={handlePress} style={styles.cardContainer}>
+    <TouchableOpacity
+      onPress={() => handlePress(data.title)}
+      style={styles.cardContainer}>
       <View style={styles.viewContainer}>
         <Text
           content={data.title}

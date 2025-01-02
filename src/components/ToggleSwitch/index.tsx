@@ -1,34 +1,37 @@
-import { useEffect, useState } from "react";
-import { TouchableOpacity, View } from "react-native";
-import { Alignment, Color } from "@constants/common";
-import { ToggleSwitchProps } from "./types";
-import { BlackToggle } from "@assets/images";
-import { styles } from "./styles";
+import React, { useEffect, useState } from 'react';
+import { TouchableOpacity, View } from 'react-native';
+import { ToggleSwitchProps } from './types';
+import { styles } from './styles';
+import { showLayoutAnimation } from '@utils/commonUtils';
 
 const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
   const [isEnabled, setIsEnabled] = useState(false);
-  const toggleSwitch = () => setIsEnabled(previousState => !previousState);
-
-  useEffect(()=>{
-    onChangeToggle(isEnabled)
-  }, [isEnabled])
+  const toggleSwitch = () => {
+    showLayoutAnimation();
+    setIsEnabled(!isEnabled);
+  };
   
   useEffect(() => {
+    if (onChangeToggle) {
+      onChangeToggle(isEnabled);
+    }
+  }, [isEnabled]);
+
+  useEffect(() => {
+    if (isToggled) {      
       setIsEnabled(isToggled);
+    }
   }, [isToggled]);
 
   return (
-    <TouchableOpacity 
+    <TouchableOpacity
       onPress={toggleSwitch}
-      style={[styles.toggleView,
-      {backgroundColor: isEnabled ? Color.arcticLime : Color.lightGrey}]}
-    >
-      <View style={{alignItems: isEnabled ? Alignment.flex_end : Alignment.flex_start}}>
-        <BlackToggle />
-      </View>
+      style={[styles.toggleView, isEnabled && styles.toggleEnabledStyle]}>
+      <View
+        style={[styles.toggleCircle, isEnabled && styles.toggleCircleAlignment]}
+      />
     </TouchableOpacity>
-  )
-}
+  );
+};
 
 export default ToggleSwitch;
-

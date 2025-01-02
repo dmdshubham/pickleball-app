@@ -12,10 +12,12 @@ const CustomeDropDown = ({
   setValue,
   dropDownStyle,
   placeholder,
+  containerStyle,
+  itemContainer
 }: CustomeDropDownProps) => {
   const renderItem = item => {
     return (
-      <View style={styles.items}>
+      <View style={[styles.items, itemContainer]}>
         <Text content={item.label} style={styles.listTextStyle} />
       </View>
     );
@@ -23,7 +25,7 @@ const CustomeDropDown = ({
   return (
     <Dropdown
       style={[styles.dropDownMainStyle, dropDownStyle]}
-      containerStyle={styles.dropDownContainerStyle}
+      containerStyle={[styles.dropDownContainerStyle, containerStyle]}
       placeholderStyle={styles.placeHolderTextStyle}
       selectedTextStyle={styles.selectedTextStyle}
       iconStyle={styles.iconStyle}
