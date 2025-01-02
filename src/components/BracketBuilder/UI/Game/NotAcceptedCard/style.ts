@@ -85,7 +85,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row, gap: Spacing.medium1, marginTop: Spacing.medium3
   },
   profileIcon:{
-    borderRadius:100,
+    borderRadius:Spacing.spacing100,
     height:Dimension.xSmall3, 
     width:Dimension.xSmall3
   },

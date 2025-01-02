@@ -10,11 +10,9 @@ import { Image, TouchableOpacity, View } from 'react-native';
 import { DummyUserImage } from '../../../../../data/DummyDataList';
 import GameNotAcceptedButton from '../GameNotAcceptButton';
 import { styles } from './style';
+import {t} from 'i18next'
 
 const GameNotAcceptedCard = () => {
-
-  const { t } = useTranslation();
-
   const showGameInfo = () => {
     navigate(screens.BRACKET_GAME_PREVIEW, {
       isGameAccepted: false,

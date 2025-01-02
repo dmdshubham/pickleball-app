@@ -30,6 +30,7 @@ import { useDispatch } from 'react-redux';
 import { getToken } from '@utils/storageUtils';
 import AlreadyAcceptedCard from '@components/BracketBuilder/UI/Game/AlreadyAcceptedCard';
 import GameNotAcceptedCard from '@components/BracketBuilder/UI/Game/NotAcceptedCard';
+import { Length } from '@constants/common';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -151,7 +152,7 @@ const NewsList = ({ newsData }) => {
         ) : null}
         {renderNewsCardUi(item)}
 
-        {index === 0 && (
+        {index === Length.length0 && (
           <View style={styles.listContainer}>
             <AlreadyAcceptedCard />
             <GameNotAcceptedCard />

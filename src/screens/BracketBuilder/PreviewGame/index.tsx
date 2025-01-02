@@ -36,10 +36,10 @@ import * as screens from '../../../constants/screens';
 import { goingMemberList } from '../../../data/DummyDataList';
 import { changePlayerObj } from '../../../models/playerModel';
 import { styles } from './styles';
+import { t } from 'i18next';
 
 const PreviewGame = ({ route }) => {
   const isGuestLogin = isGuestUser();
-  const { t } = useTranslation();
   const userProps = useUserTrackingProps();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
