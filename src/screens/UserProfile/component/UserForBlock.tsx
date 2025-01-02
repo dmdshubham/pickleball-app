@@ -2,7 +2,6 @@ import React from 'react';
 import { TouchableOpacity, Image } from 'react-native';
 import Text from '@components/Text';
 import { styles } from './styles';
-// import { UserForBlockProps } from './types';
 import { useTranslation } from 'react-i18next';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import { useSelector } from 'react-redux';
@@ -36,7 +35,7 @@ const UserForBlock = ({ contact, onBlock, onPressUser }: BlockedItemProps) => {
         <TouchableOpacity style={[styles.followButton]} onPress={onBlock}>
           <Text
             content={t('Labels.contacts.block')}
-            style={[styles.followButtonText]}
+            style={styles.followButtonText}
           />
         </TouchableOpacity>
       )}

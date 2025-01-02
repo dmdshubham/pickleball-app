@@ -1,11 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  TouchableOpacity,
-  View,
-  SafeAreaView,
-  FlatList,
-  Modal,
-} from 'react-native';
+import { TouchableOpacity, View, FlatList, Modal } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import CloseGray from '@assets/images/closeGray';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
@@ -21,6 +15,7 @@ import { styles } from './styles';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
 import { ItemProps, SearchUserForBlockProps } from '../types';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
   const { t } = useTranslation();
@@ -98,7 +93,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
       visible={true}
       animationType="fade"
       onRequestClose={() => setSheetVisible(false)}>
-      <SafeAreaView style={[globalStyles.flex1, styles.container]}>
+      <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
         <ActivityIndicatorComponent visible={loading} />
 
         <TouchableOpacity
@@ -135,7 +130,7 @@ const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
           alertFor={alertFor}
           blockUser={blockUser}
         />
-      </SafeAreaView>
+      </CommonSafeAreaView>
     </Modal>
   );
 };
