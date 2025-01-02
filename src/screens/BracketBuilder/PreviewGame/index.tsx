@@ -47,10 +47,10 @@ const PreviewGame = ({ route }) => {
   const loading = false; // Todo we will update it with api call
   const { isGameAccepted = false, isOrganiser = false } = route?.params;
 
-  const [isSettingOpen, setIsSettingOpen] = useState(false);
-  const [showJoinSuccess, setShowJoinSuccess] = useState(false);
+  const [isSettingOpen, setIsSettingOpen] = useState<boolean>(false);
+  const [showJoinSuccess, setShowJoinSuccess] = useState<boolean>(false);
   const [currentStep, setCurrentStep] = useState<number>(Steps.Step1);
-  const [showSignupModal, setShowSignupModal] = useState(false);
+  const [showSignupModal, setShowSignupModal] = useState<boolean>(false);
 
   const plusButtonClick = () => {
     if (isGuestLogin) {
@@ -159,14 +159,7 @@ const PreviewGame = ({ route }) => {
   const previewGame = () => {
     return (
       <>
-        <View
-          style={[
-            styles.cardHeaderView,
-            {
-              backgroundColor: Color.arcticLime,
-              justifyContent: Alignment.flex_start,
-            },
-          ]}>
+        <View style={styles.cardHeaderView}>
           <View style={[styles.singlesBatImg, styles.rightMargin]}>
             <BracketBuilderIcon color={Color.arcticLime} />
           </View>

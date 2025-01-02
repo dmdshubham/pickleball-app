@@ -110,8 +110,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.large2,
     paddingVertical: Spacing.large1,
     flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
+    backgroundColor: Color.arcticLime,
+    justifyContent: Alignment.flex_start,
   },
   fontMedium500:{
     fontWeight:FontWeight.medium
