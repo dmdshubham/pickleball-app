@@ -58,6 +58,7 @@ export const Buttons = {
   REJECT: 'Reject',
   CLOSE: 'Close',
   SendMessage: 'Send Message',
+  DECLINE:'Decline'
 };
 
 export const Placeholders = {
@@ -656,6 +657,7 @@ export const Labels = {
   },
   brackets:{
     pickupPickleball: 'Pickup Pickleball',
+    invitesYouToPlay: 'Invites you to play'
   }
 };
 
