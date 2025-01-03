@@ -58,13 +58,14 @@ import useBlockUser from './hooks/useBlockUser';
 import useUnblockUser from './hooks/useUnblockUser';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useSelector } from 'react-redux';
+import useReportUser from './hooks/useReportUser';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
   const { sdk, currentUser } = useSendbirdChat();
   const userProps = useUserTrackingProps();
   const route = useRoute();
-  const { userId } = route.params;
+  const { userId } = route?.params;
   const isLoggedinUser = checkIsLoginUser(userId);
   const [selectedTab, setSelectedTab] = useState(UserProfileEnum.ACTIVITIES);
   const [isSheetVisible, setSheetVisible] = useState(false);
@@ -79,17 +80,21 @@ const UserProfile = ({}) => {
     userData,
     paddleData,
     loading,
-    error,
     getUserProfileDetails,
     getUserPaddleDetails,
   } = useGetUserProfile();
-  const isFocused = useIsFocused();
 
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
   const { getBlockList } = useBlockedAccounts();
   const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
   const [isBlocked, setIsBlocked] = useState(false);
+  const {
+    handleReportUser,
+    reportUserData,
+    clearReportUserStateData,
+    reportUserLoading,
+  } = useReportUser();
   useEffect(() => {
     getBlockList();
   }, [blockUserData, unblockUserData]);
@@ -116,6 +121,13 @@ const UserProfile = ({}) => {
     }
   }, [userId]);
 
+  useEffect(() => {
+    if (reportUserData?.success) {
+      setReportSuccessModal(true);
+    }
+    clearReportUserStateData();
+  }, [reportUserData]);
+
   const onPressShare = () => {};
 
   const unfollowUser = () => {
@@ -131,9 +143,13 @@ const UserProfile = ({}) => {
     setAlertModal(false);
   };
 
-  const reportUser = () => {
+  const reportUser = (groupDescription: string) => {
+    const params = {
+      user_id: userId,
+      reason: groupDescription,
+    };
+    handleReportUser(params);
     setReportModal(false);
-    setReportSuccessModal(true);
   };
 
   const onPressUnfollow = () => {
@@ -244,7 +260,7 @@ const UserProfile = ({}) => {
 
   return (
     <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
-      {!data && <ActivityIndicatorComponent visible={loading} />}
+      <ActivityIndicatorComponent visible={loading || reportUserLoading} />
       <Header
         goBack={() => goBack()}
         title={
