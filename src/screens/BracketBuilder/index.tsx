@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/card';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -11,7 +10,6 @@ import { Color, Fonts, FontSizes, Opacity } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
-
 import {
   pickupPickleball,
   schedulePickupGames,
@@ -37,6 +35,9 @@ const BracketBuilder = () => {
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
+        setIsPopupVisible(true);
+        break;
+      case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         setIsPopupVisible(true);
         break;
       default:
@@ -75,9 +76,7 @@ const BracketBuilder = () => {
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.KING_OF_THE_COURT:
-        navigate(screens.CREATE_AND_PLAY, {
-          titleName: BracketFormatEnum.KING_OF_THE_COURT,
-        });
+        navigate(screens.BRACKET_MATCH_LIST);
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.DUPR_RATING_SESSION:

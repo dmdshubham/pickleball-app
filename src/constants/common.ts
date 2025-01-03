@@ -97,6 +97,7 @@ export enum BorderWidth {
   extraSmall = 0,
   extraSmall1 = 1.5,
   small1 = 1,
+  extraSmall2 = 2,
   extraSmall3 = 3,
   small2 = 4,
   small3 = 6,
@@ -434,7 +435,7 @@ export enum Length {
   length5 = 5,
   length6 = 6,
   length10 = 10,
-  length15 = 15
+  length15 = 15,
 }
 
 export enum InputMode {
@@ -700,7 +701,7 @@ export const OpenEmailLink = {
   outlookUrl: 'https://outlook.live.com/',
 };
 export const Timeout = {
-  timeout100:100,
+  timeout100: 100,
   timeoutHalfSec: 500,
   Timeout700: 700,
   timeout1Sec: 1000,
