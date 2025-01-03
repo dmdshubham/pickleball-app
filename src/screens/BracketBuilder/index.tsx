@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
@@ -7,9 +7,9 @@ import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/c
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, Fonts, FontSizes, Opacity } from '@constants/common';
 import { rf } from '@utils/commonUtils';
-import { BracketBuilderEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
 
 import {
@@ -20,26 +20,78 @@ import { bracketBuilderStyles } from './styles';
 import { navigate } from '@utils/navUtils';
 import { SCRAMBLE_BASICINFO } from '@constants/screens';
 import { PickupCardItemProps } from './types';
+import { CrossIcon } from '@assets/images';
 
 const BracketBuilder = () => {
-  const [isPopupVisible, setIsPopupVisible] = useState(false);
+  const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
+  const [optionType, setOptionType] = useState<string>('');
   const { t } = useTranslation();
   const handlePress = (item: PickupCardItemProps) => {
     switch (item?.title) {
       case BracketBuilderEnum.MY_GAMES:
-        navigate(screens.MYGAMES);
+        navigate(screens.MY_GAMES);
+        break;
+      case BracketBuilderEnum.CREATE_AND_PLAY:
+        setOptionType(BracketBuilderEnum.CREATE_AND_PLAY);
+        setIsPopupVisible(true);
+        break;
+      case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
+        setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
+        setIsPopupVisible(true);
         break;
       default:
         break;
     }
   };
 
-  const handlePressItem = item => {
-    setIsPopupVisible(false);
-    if (item?.id == 1) {
-      navigate(SCRAMBLE_BASICINFO);
+  const popupListHeaderComponent = () => {
+    return (
+      <View style={bracketBuilderStyles.listHeaderContainerStyle}>
+        <Text
+          color={Color.white}
+          fontSize={FontSizes.fontLarge2}
+          content="Labels.brackets.selectFormat"
+        />
+        <TouchableOpacity
+          style={bracketBuilderStyles.popupHeaderCrossIcon}
+          activeOpacity={Opacity.opacity7}
+          onPress={() => setIsPopupVisible(false)}>
+          <CrossIcon />
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  const _handleCreateAndPlay = (val: string) => {
+    switch (val) {
+      case BracketFormatEnum.SCRAMBLE:
+        navigate(SCRAMBLE_BASICINFO);
+        setIsPopupVisible(false);
+        break;
+      case BracketFormatEnum.ROUND_ROBIN:
+        navigate(screens.CREATE_AND_PLAY, {
+          titleName: BracketFormatEnum.ROUND_ROBIN,
+        });
+        setIsPopupVisible(false);
+        break;
+      case BracketFormatEnum.KING_OF_THE_COURT:
+        navigate(screens.CREATE_AND_PLAY, {
+          titleName: BracketFormatEnum.KING_OF_THE_COURT,
+        });
+        setIsPopupVisible(false);
+        break;
+      case BracketFormatEnum.DUPR_RATING_SESSION:
+        navigate(screens.CREATE_AND_PLAY, {
+          titleName: BracketFormatEnum.DUPR_RATING_SESSION,
+        });
+        setIsPopupVisible(false);
+        break;
+      default:
+        break;
     }
   };
+
+  const _handleSchedulePickup = () => {};
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
@@ -65,16 +117,26 @@ const BracketBuilder = () => {
       </View>
       <CustomBottomSheet
         visible={isPopupVisible}
+        containerStyle={bracketBuilderStyles.popupLitContainerStyle}
         onClose={() => setIsPopupVisible(false)}>
-        <View style={bracketBuilderStyles.bottomsheetView}>
+        <View>
           <FlatList
             showsVerticalScrollIndicator={false}
+            ListHeaderComponent={popupListHeaderComponent}
             data={schedulePickupGames}
             renderItem={({ item }) => (
-              <ScheduleGameCard
-                data={item}
-                handlePress={() => handlePressItem(item)}
-              />
+              <View style={bracketBuilderStyles.renderItemStyle}>
+                <ScheduleGameCard
+                  data={item}
+                  handlePress={val => {
+                    if (optionType === BracketBuilderEnum.CREATE_AND_PLAY) {
+                      _handleCreateAndPlay(val);
+                    } else {
+                      _handleSchedulePickup();
+                    }
+                  }}
+                />
+              </View>
             )}
             keyExtractor={(_, index) => index?.toString()}
             ItemSeparatorComponent={() => (

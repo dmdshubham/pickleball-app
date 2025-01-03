@@ -59,6 +59,7 @@ export const Buttons = {
   CLOSE: 'Close',
   SendMessage: 'Send Message',
   CREATE: 'Create',
+  DECLINE: 'Decline',
 };
 
 export const Placeholders = {
@@ -664,9 +665,10 @@ export const Labels = {
     didntFindPlayer:
       'Didn’t find a player? Send an invite link or share qr code.',
   },
-  brackets:{
+  brackets: {
     pickupPickleball: 'Pickup Pickleball',
-  }
+    invitesYouToPlay: 'Invites you to play',
+  },
 };
 
 export const ApiKeys = {

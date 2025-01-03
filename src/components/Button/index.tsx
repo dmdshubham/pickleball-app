@@ -44,7 +44,7 @@ interface ButtonProps {
   round?: boolean;
   subType?: ButtonSubType;
   title: string;
-  color: string;
+  color?: string;
   width?: string;
   image?: string;
   sideImageComponent?: ReactNode;
@@ -90,7 +90,7 @@ const Button: React.FC<ButtonProps> = ({
       style={[{ width: width }, role && getContainerStyle(role), style]}>
       {sideImageComponent ? sideImageComponent : null}
       {iconName ? (
-        <Icon iconName={iconName} color={Color.white} role={role} />
+        <Icon iconName={iconName} color={iconColor} role={role} />
       ) : null}
       {image ? (
         <Image source={image} style={globalStyles.marginRight12} />
