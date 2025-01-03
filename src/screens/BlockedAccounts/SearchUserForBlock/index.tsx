@@ -1,0 +1,138 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { TouchableOpacity, View, FlatList, Modal } from 'react-native';
+import globalStyles from '@styles/globalStyles';
+import CloseGray from '@assets/images/closeGray';
+import SearchBar from '@screens/ProfileFavCourts/SearchBar';
+import { push } from '@utils/navUtils';
+import { useTranslation } from 'react-i18next';
+import { USER_PROFILE } from '@constants/screens';
+import useSuggestedFollow from '@redux/hooks/useSuggestedFollow';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import useGlobalSearchUser from '@redux/hooks/useGlobalSearchUser';
+import PaginationFooter from '@components/PaginationFooter';
+import UserForBlock from '@screens/UserProfile/component/UserForBlock';
+import { styles } from './styles';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
+import useBlockUser from '@screens/UserProfile/hooks/useBlockUser';
+import { ItemProps, SearchUserForBlockProps } from '../types';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+
+const SearchUserForBlock = ({ setSheetVisible }: SearchUserForBlockProps) => {
+  const { t } = useTranslation();
+  const [searchText, setSearchText] = useState('');
+  const [others, setOthers] = useState([]);
+  const { getSuggestedFollowList } = useSuggestedFollow();
+  const [alertFor, setAlertFor] = useState('');
+  const [alertModal, setAlertModal] = useState(false);
+  const [blockUserId, setBlockUserId] = useState<string | null>(null);
+
+  const { handleBlockUser, loading } = useBlockUser();
+  const {
+    searchData,
+    loadMoreUser,
+    loadingMore,
+    hasMoreData,
+    setCurrentSearchText,
+  } = useGlobalSearchUser();
+  const onEndReachedCalledDuringMomentum = useRef(false);
+
+  useEffect(() => {
+    if (searchData?.data) {
+      setOthers(searchData?.data);
+    } else {
+      setOthers([]);
+    }
+  }, [searchData]);
+
+  useEffect(() => {
+    getSuggestedFollowList();
+  }, []);
+
+  const onPressBlock = () => {
+    setAlertFor(t('Labels.contacts.block'));
+    setAlertModal(true);
+  };
+  const handleBlock = (item: ItemProps) => {
+    if (item?.uuid) {
+      onPressBlock();
+      setBlockUserId(item?.uuid);
+    }
+  };
+
+  const blockUser = () => {
+    blockUserId ? handleBlockUser(blockUserId) : null;
+    setAlertModal(false);
+  };
+
+  const renderContactItem = ({ item }: any) => (
+    <UserForBlock
+      contact={item}
+      onBlock={() => handleBlock(item)}
+      onPressUser={() =>
+        push(USER_PROFILE, {
+          userId: item?.uuid,
+        })
+      }
+    />
+  );
+
+  const handleLoadMore = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedCalledDuringMomentum.current = true;
+      loadMoreUser();
+    }
+  };
+
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
+
+  return (
+    <Modal
+      transparent
+      visible={true}
+      animationType="fade"
+      onRequestClose={() => setSheetVisible(false)}>
+      <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
+        <ActivityIndicatorComponent visible={loading} />
+
+        <TouchableOpacity
+          onPress={() => setSheetVisible(false)}
+          style={styles.skipButton}>
+          <CloseGray />
+        </TouchableOpacity>
+        <View style={styles.searchContainer}>
+          <SearchBar
+            searchText={searchText}
+            handleSearch={val => setCurrentSearchText(val)}
+            placeHolder={`${t('Labels.contacts.searchPlayers')}`}
+            autoFocus={false}
+            isNumberAccept={true}
+          />
+        </View>
+
+        <FlatList
+          data={others}
+          extraData={others}
+          renderItem={renderContactItem}
+          keyExtractor={item => item?.uuid}
+          ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
+          onEndReachedThreshold={0.5}
+          onEndReached={handleLoadMore}
+          onMomentumScrollBegin={resetMomentumFlag}
+          ListFooterComponent={() =>
+            loadingMore ? <PaginationFooter /> : null
+          }
+        />
+        <AlertModal
+          isSheetVisible={alertModal}
+          setSheetVisible={setAlertModal}
+          alertFor={alertFor}
+          blockUser={blockUser}
+        />
+      </CommonSafeAreaView>
+    </Modal>
+  );
+};
+
+export default SearchUserForBlock;
