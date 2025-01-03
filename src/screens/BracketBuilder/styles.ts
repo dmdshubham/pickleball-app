@@ -121,6 +121,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   popupLitContainerStyle: {
     padding: Spacing.xxSmall,
+    height:Percentages.percent95
   },
   listHeaderContainerStyle: {
     flexDirection: FlexDirection.row,
@@ -173,6 +174,9 @@ export const bracketBuilderStyles = StyleSheet.create({
     padding: Spacing.small2,
     marginBottom: Spacing.small4,
   },
+  popupContainerStyle:{
+    height:Percentages.hundred
+  }
 });
 
 export const inviteCardStyles = StyleSheet.create({
