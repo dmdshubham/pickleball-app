@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import {
   View, Modal, TouchableWithoutFeedback,
-  Animated
+  Animated,
+  ViewStyle
 } from 'react-native';
 import { styles } from './styles'
 
@@ -9,9 +10,10 @@ interface CustomBottomSheetProps {
   visible: boolean,
   onClose: () => void,
   children: any
+  containerStyle?: ViewStyle
 }
 
-const CustomBottomSheet = ({ visible, onClose, children }: CustomBottomSheetProps) => {
+const CustomBottomSheet = ({ visible, onClose, children, containerStyle }: CustomBottomSheetProps) => {
   const [animation] = useState(new Animated.Value(0));
 
   const closeModal = () => {
@@ -49,7 +51,7 @@ const CustomBottomSheet = ({ visible, onClose, children }: CustomBottomSheetProp
       <TouchableWithoutFeedback onPress={closeModal}>
         <View style={styles.overlay}>
           <TouchableWithoutFeedback>
-            <Animated.View style={[styles.bottomSheet, { transform: [{ translateY }] }]}>
+            <Animated.View style={[styles.bottomSheet, { transform: [{ translateY }] }, containerStyle]}>
               {children}
             </Animated.View>
           </TouchableWithoutFeedback>

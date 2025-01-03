@@ -691,7 +691,13 @@
       "subPlayer":"Sub a player",
       "backRound":"Back to Round 2",
       "deleteAllRoundsDescription": "Are you sure you want to delete all rounds and matches and start the game day over?",
-      "cancelGameDesc":"Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings."
+      "cancelGameDesc":"Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.",
+      "playNow": "Play now",
+      "bracketType":"Bracket type",
+      "DateAndTime": "Date & time",
+      "location": "Location",
+      "selectFormat": "Select a format",
+      "selectLocation": "Select location"
     }
   },
 

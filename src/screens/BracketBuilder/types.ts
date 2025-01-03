@@ -7,7 +7,7 @@ export interface CardData {
 
 export interface CardProps {
   data: CardData;
-  handlePress: () => void;
+  handlePress: (val: string) => void;
   style?: ViewStyle;
 }
 
@@ -76,4 +76,17 @@ export interface ScoreCardProps {
   team2: Player[];
   score: Score[];
   totalScore: Score;
+}
+
+export interface ToggleOptionsPropsType {
+  title: string;
+  onChangeToggle: (val: boolean) => void;
+  isToggled?: boolean;
+}
+
+export interface EditableRowPropTypes {
+  label: string;
+  value: string;
+  iconComponent: JSX.Element;
+  onPress: () => void;
 }
