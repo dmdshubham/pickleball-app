@@ -90,7 +90,6 @@ const CreateAndPlay = () => {
       is_private: isPrivate,
       count_dupr_ratings: countInDupr,
     };
-    console.log('playNowParamas>>>', playNowParamas);
   }, [
     eventName,
     bracketType,
@@ -192,7 +191,7 @@ const CreateAndPlay = () => {
         </View>
       </ScrollView>
       <CustomBottomSheet
-        containerStyle={{ height: '90%', padding: 0 }}
+        containerStyle={createAndPlayStyles.locationBottomSheet}
         onClose={() => setShowLocations(false)}
         visible={showLocations}>
         <View style={bracketBuilderStyles.listHeaderContainerStyle}>

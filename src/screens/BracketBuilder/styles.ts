@@ -287,4 +287,8 @@ export const createAndPlayStyles = StyleSheet.create({
     flex: Spacing.xSmall1,
     paddingHorizontal: Spacing.medium4,
   },
+  locationBottomSheet: {
+    height: Percentages.percent90,
+    padding: Spacing.xxSmall,
+  },
 });
