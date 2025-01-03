@@ -13,6 +13,7 @@ import {
   Position,
   Spacing,
   windowHeight,
+  windowWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -115,7 +116,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.greyDark,
     paddingVertical: Spacing.medium3,
     borderRadius: Spacing.medium4,
-    paddingHorizontal: Dimension.xxSmall4,
+    paddingHorizontal: Dimension.xxSmall3,
   },
   followerNumber: {
     fontFamily: Fonts.workSansMedium,
@@ -186,18 +187,17 @@ export const styles = StyleSheet.create({
   },
   followButton: {
     backgroundColor: Color.arcticLime,
-    paddingHorizontal: Spacing.medium2,
     paddingVertical: Spacing.small3,
     borderRadius: BorderRadius.large2,
     alignItems: Alignment.center,
     borderWidth: BorderWidth.small1,
-    width: Dimension.dimension110,
+    width: windowWidth * 0.34,
   },
   followingSuggetionButton: {
     backgroundColor: Color.transparent,
     borderWidth: BorderWidth.small1,
     borderColor: Color.arcticLime,
-    width: Dimension.dimension110,
+    width: windowWidth * 0.34,
   },
   followingSuggestionButtonText: {
     fontFamily: Fonts.workSansMedium,

@@ -62,5 +62,5 @@ export const sentryEvents = {
   GPS_ON_OFF:'GPS_ON_OFF',
   PHONE_DIALER:'PHONE_DIALER',
   BLOCK_USER: 'BLOCK_USER',
-
+  THEME_UPDATE: 'THEME_UPDATE',
 };

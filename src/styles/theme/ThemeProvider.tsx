@@ -1,52 +1,46 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
+import { Appearance, ColorSchemeName } from 'react-native';
 import { DarkTheme, LightTheme } from './theme';
 import { errorMessage } from '@constants/errorMessage';
-import { Appearance, ColorSchemeName } from 'react-native';
-import { Themes } from '@enums/ENUM';
 import { ThemeMode } from '@types/common';
+import { Themes } from '@enums/ENUM';
 
 interface ThemeContextType {
-  isDarkMode: boolean;
-  toggleTheme: () => void;
   theme: typeof LightTheme;
+  themeMode: ThemeMode;
+  setThemeMode: (mode: ThemeMode) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // setting a Dark mode as default
   const [themeMode, setThemeMode] = useState<ThemeMode>(Themes.DARK);
-  const [theme, setTheme] = useState(Appearance.getColorScheme() === Themes.DARK ? DarkTheme : LightTheme);
-
-  const updateTheme = (mode: ThemeMode, systemTheme: ColorSchemeName) => {
-    if (mode === Themes.SYSTEM) {
-      setTheme(systemTheme === Themes.DARK ? DarkTheme : LightTheme);
-    } else {
-      setTheme(mode === Themes.DARK ? DarkTheme : LightTheme);
-    }
-  };
+  const [theme, setTheme] = useState(Appearance.getColorScheme() === 'dark' ? DarkTheme : LightTheme);
 
   useEffect(() => {
-    // this will help to listen system theme changes
-    const listener = Appearance.addChangeListener(({ colorScheme }) => {
+    const updateTheme = () => {
+      const systemTheme = Appearance.getColorScheme();
       if (themeMode === Themes.SYSTEM) {
-        updateTheme(themeMode, colorScheme);
+        setTheme(systemTheme ===  Themes.DARK ? DarkTheme : LightTheme);
+      } else {
+        setTheme(themeMode === Themes.DARK ? DarkTheme : LightTheme);
       }
-    });
+    };
 
-    // Apply initial theme
-    updateTheme(themeMode, Appearance.getColorScheme());
+    updateTheme();
+    const listener = Appearance.addChangeListener(updateTheme);
 
     return () => listener.remove();
   }, [themeMode]);
 
   const handleSetThemeMode = (mode: ThemeMode) => {
     setThemeMode(mode);
-    updateTheme(mode, Appearance.getColorScheme());
+    const systemTheme = Appearance.getColorScheme();
+    setTheme(mode === Themes.SYSTEM ? (systemTheme === Themes.DARK ? DarkTheme : LightTheme) : mode === Themes.DARK ? DarkTheme : LightTheme);
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, setThemeMode: handleSetThemeMode, themeMode }}>
+    <ThemeContext.Provider value={{ theme, themeMode, setThemeMode: handleSetThemeMode }}>
       {children}
     </ThemeContext.Provider>
   );
