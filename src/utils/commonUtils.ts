@@ -1,4 +1,12 @@
-import { Alert, Linking, Platform, PixelRatio, PermissionsAndroid } from 'react-native';
+import {
+  Alert,
+  Linking,
+  Platform,
+  PixelRatio,
+  PermissionsAndroid,
+  UIManager,
+  LayoutAnimation,
+} from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
@@ -43,6 +51,12 @@ import { OPEN_APP_SETTINGS, OPEN_LOCATION_SETTINGS } from '@constants/settingCon
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+
+if (isAndroid) {
+  if (UIManager.setLayoutAnimationEnabledExperimental) {
+    UIManager.setLayoutAnimationEnabledExperimental(true);
+  }
+}
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -627,4 +641,10 @@ export const handleGoToSetting = async () => {
 
 export const foramtDateToTime = (time: string) => {
   return moment.utc(time).format(DateFormat.HH_MM_A);
+};
+
+export const showLayoutAnimation = () => {
+  LayoutAnimation.configureNext(
+    LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'),
+  );
 };
