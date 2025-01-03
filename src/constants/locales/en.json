@@ -64,9 +64,11 @@
     "JOIN_GROUP": "Join group",
     "TRY_AGAIN": "Retry",
     "BACK_TO_COURTS": "Back to courts",
+    "DECLINE": "Decline",
+    "ALL_GAMES": "All games",
+    "PICK_DATE": "Pick a date",
     "COMPLETE":"Complete",
-    "CREATE":"Create",
-    "DECLINE": "Decline"
+    "CREATE":"Create"
   },
 
   "Placeholders": {
@@ -706,7 +708,10 @@
       "DateAndTime": "Date & time",
       "location": "Location",
       "selectFormat": "Select a format",
-      "selectLocation": "Select location"
+      "selectLocation": "Select location",
+      "gameDay": "Game Day",
+      "organizer": "Orgnaizer",
+      "invited": "Invited:"
     }
   },
 

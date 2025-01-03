@@ -29,6 +29,7 @@ export interface GameCardItemProps {
   roundName: string;
   gameLevel: string;
   age: string;
+  date: string
 }
 
 export interface InviteGameCardProps {
@@ -39,6 +40,9 @@ export interface InviteGameCardProps {
   gameFormat: string;
   inviterName: string;
   inviterUserImg: string;
+  date:string;
+  location:string;
+  invitedDate:string
 }
 
 export interface AbsoluteOptionsProps {

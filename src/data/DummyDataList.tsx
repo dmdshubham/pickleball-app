@@ -753,12 +753,17 @@ export const pickupPickleball = [
   },
   {
     id: 2,
+    title: 'Record a game',
+    description: `You don't want to create a series of organized play although you want to enter results from games you play.`,
+  },
+  {
+    id: 3,
     title: 'Create and Play now',
     description:
       'You and others are ready to play now. Pick your bracket type, enter the players and play.',
   },
   {
-    id: 3,
+    id: 4,
     title: 'Schedule a Pickup Game',
     description:
       'Create a public or private pickup game for the future with players and groups.',
@@ -816,6 +821,7 @@ export const MyGamesData = [
     age: '25-35',
     players: 20,
     gameLevel: 4.0,
+    date: '2025-01-07T14:30:00',
   },
   {
     title: 'Tournament B',
@@ -823,6 +829,7 @@ export const MyGamesData = [
     age: 'any',
     players: 15,
     gameLevel: 3.0,
+    date: '2025-01-15T09:00:00',
   },
   {
     title: 'Tournament C',
@@ -830,6 +837,7 @@ export const MyGamesData = [
     age: '23-40',
     players: 10,
     gameLevel: 2.0,
+    date: '2025-01-21T17:45:00',
   },
 ];
 
@@ -845,6 +853,9 @@ export const BracketsInviteData = [
     ageGroup: 'any',
     matchDifficulty: '3.0',
     playersCount: 4,
+    date: '2025-01-07T14:30:00',
+    location:'Ahemdabad High tech court',
+    invitedDate:"2025-01-06T11:30:00"
   },
   {
     inviter: {
@@ -857,6 +868,9 @@ export const BracketsInviteData = [
     ageGroup: '18+',
     matchDifficulty: '4.0',
     playersCount: 8,
+    date: '2025-01-019T18:30:00',
+    location:'New york new pickleball court',
+    invitedDate:"2025-01-17T11:30:00"
   },
   {
     inviter: {
@@ -869,6 +883,9 @@ export const BracketsInviteData = [
     ageGroup: 'any',
     matchDifficulty: '2.5',
     playersCount: 6,
+    date: '2025-02-04T08:30:00',
+    location:'Pickle ball court',
+    invitedDate:"2025-01-31T11:30:00"
   },
   {
     inviter: {
@@ -881,21 +898,24 @@ export const BracketsInviteData = [
     ageGroup: '21+',
     matchDifficulty: '3.5',
     playersCount: 10,
+    date: '2025-01-25T10:00:00',
+    location:'Eureka valley rec center',
+    invitedDate:"2025-01-22T11:30:00"
   },
 ];
 
 export const GameCardOptionsData = [
   {
-    title: 'Labels.brackets.dublicate',
-    icon: <DublicateIcon />,
+    title: 'Labels.brackets.gameDay',
+    icon: <UsersIcon />,
   },
   {
     title: 'Labels.brackets.edit',
     icon: <EditIconPencil />,
   },
   {
-    title: 'Labels.brackets.players',
-    icon: <UsersIcon />,
+    title: 'Labels.brackets.dublicate',
+    icon: <DublicateIcon />,
   },
   {
     title: 'Labels.brackets.delete',
