@@ -22,6 +22,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
     profileEditStyle,
     imageStyle,
     isFromYourProfile,
+    fromOnboarding,
   } = props;
 
   const HeightWidth = {
@@ -36,7 +37,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
   const hitUpdateProfileImageApi = async path => {
     try {
       const params = profilePicUtil(path);
-      await updateProfilePic(params);
+      await updateProfilePic(params, fromOnboarding);
     } catch (error) {}
   };
 

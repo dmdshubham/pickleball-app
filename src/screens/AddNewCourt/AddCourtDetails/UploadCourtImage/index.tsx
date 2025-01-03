@@ -26,7 +26,7 @@ const UploadCourtImage = () => {
 
   return (
     <View style={styles.container}>
-      <View>
+      <View style={styles.profileImageContainer}>
         <View style={styles.profileView}>
           {courtPic.length > 0 && isSaveClicked ? (
             <Image

@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium4,
     flexDirection: FlexDirection.row,
     marginHorizontal: Spacing.medium3,
+    backgroundColor: Color.greyDark
   },
   listImgView: {
     backgroundColor: Color.greyDark,

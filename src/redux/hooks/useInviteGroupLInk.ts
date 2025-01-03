@@ -1,32 +1,25 @@
 import { useEffect } from 'react';
 import { Linking } from 'react-native';
-import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { errorMessage } from '@constants/errorMessage';
 import { Status } from '@enums/ENUM';
-import { alertBox } from '@utils/commonUtils';
 import { GroupInviteLink } from '../../data/DummyDataList';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { ToastEnumType } from '@constants/common';
 
 export const useInviteGroupLink = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { t } = useTranslation();
 
   const handleDeepLink = (url: string) => {
     if (url && url.startsWith(GroupInviteLink)) {
       const groupJoinCode = url.replace(GroupInviteLink, '');      
       dispatch(joinGroup(groupJoinCode)).then(response => {
-        if (response?.meta?.requestStatus === Status.FULLFILLED) {    
-          alertBox({
-            title: t('Alert.groupJoined'),
-            message: t('Alert.groupJoinedMessage'),
-          });
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {  
+          ShowGlobalToast('Alert.groupJoinedMessage', ToastEnumType.success); 
         } else if (response?.payload?.status === Status.STATUS409) {
-          alertBox({
-            title: t('Alert.groupJoinError'),
-            message: t('Alert.memberAlreadyExists'),
-          });
+          ShowGlobalToast('Alert.memberAlreadyExists', ToastEnumType.error); 
         }
       });
     } else {

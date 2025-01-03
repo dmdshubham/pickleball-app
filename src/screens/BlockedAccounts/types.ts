@@ -5,5 +5,12 @@ export interface BlockListProps {
   last_name: string;
   handle: string;
   profile_image: string;
-  phone_full: string
+  phone_full: string;
+}
+
+export interface SearchUserForBlockProps {
+  setSheetVisible: (val: boolean) => void;
+}
+export interface ItemProps {
+  uuid?: string;
 }

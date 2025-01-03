@@ -60,7 +60,7 @@ const TabHeader = ({
             content={item}
           />
         )}
-        {screenName !== SET_STATUS ? (
+        {screenName !== SET_STATUS && screenName !== ADD_NEW_COURT ? (
           <View
             style={[
               { height: selectedTitle === item ? 3 : 0 },
@@ -75,6 +75,8 @@ const TabHeader = ({
   return (
     <FlatList
       data={tabHeaders}
+      showsHorizontalScrollIndicator={false}
+      showsVerticalScrollIndicator={false}
       horizontal={!isDualButtonLayout}
       numColumns={isDualButtonLayout ? 2 : 0}
       renderItem={({ item, index }) => renderTabItems(item, index)}

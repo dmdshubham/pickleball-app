@@ -44,9 +44,12 @@ const GameCardDetails = ({
           <TouchableOpacity style={globalStyles.editPencil} onPress={editGame}>
             <ProfileEdit />
           </TouchableOpacity>
-        ) : item?.players_profile_pic?.length ? (
-          <OverlappingProfileCircles images={item.players_profile_pic} />
-        ) : null}
+        ) 
+          // Note: removing this for time being as mentioned by Jason
+          // : item?.players_profile_pic?.length ? (
+          //   <OverlappingProfileCircles images={item.players_profile_pic} />
+          // ) 
+          : null}
       </View>
       <Text
         content={item.time}

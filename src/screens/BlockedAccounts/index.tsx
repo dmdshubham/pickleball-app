@@ -1,12 +1,11 @@
-import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import PlusYellowHeader from '@assets/images/plusYellowHeader';
 import Header from '@components/Header';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Image, TouchableOpacity, View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { styles } from './styles';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useSelector } from 'react-redux';
@@ -14,6 +13,8 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import RenderUser from './renderUser';
 import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import AlertModal from '@screens/UserProfile/component/AlertModal';
+import SearchUserForBlock from './SearchUserForBlock';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -21,6 +22,10 @@ const BlockedList = () => {
   const { getBlockList } = useBlockedAccounts();
   const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
   const { handleUnblockUser, unblockUserData, loading } = useUnblockUser();
+  const [alertFor, setAlertFor] = useState('');
+  const [alertModal, setAlertModal] = useState(false);
+  const [unblockUserId, setUnblockUserId] = useState(null);
+  const [sheetVisible, setSheetVisible] = useState(false);
 
   useEffect(() => {
     getBlockList();
@@ -30,44 +35,24 @@ const BlockedList = () => {
     return <View style={styles.seperator} />;
   };
 
+  const onPressBlock = () => {
+    setAlertFor(t('Labels.contacts.unBlock'));
+    setAlertModal(true);
+  };
   const handleUnblock = item => {
-    item?.uuid ? handleUnblockUser(item?.uuid) : null;
+    if (item?.uuid) {
+      onPressBlock();
+      setUnblockUserId(item?.uuid);
+    }
   };
 
   const handlePlusButton = () => {
-    //TODO
-    //Plus button click will implement here
+    setSheetVisible(true);
   };
 
-  const renderUser = ({ item }: any) => {
-    return (
-      <View>
-        <View style={styles.userprofileView}>
-          <View style={styles.contentContainer}>
-            <Image
-              source={
-                item?.profile_image
-                  ? { uri: item?.profile_image }
-                  : CHAT_USER_DEFAULT_PIC
-              }
-              style={styles.profileImageView}
-            />
-            <View style={styles.detailContainer}>
-              <Text
-                content={item?.first_name + ' ' + item?.last_name}
-                style={styles.userNameFont}
-                numberOfLines={1}
-              />
-            </View>
-          </View>
-          <TouchableOpacity
-            onPress={() => handleUnblock(item)}
-            style={styles.followButton}>
-            <Text content={'Unblock'} style={styles.buttonText} />
-          </TouchableOpacity>
-        </View>
-      </View>
-    );
+  const blockUser = () => {
+    handleUnblockUser(unblockUserId);
+    setAlertModal(false);
   };
 
   return (
@@ -78,7 +63,7 @@ const BlockedList = () => {
         title={t('Labels.myAccount.blockedAccounts')}
         titleStyle={styles.headerTitle}
         rightElement={<PlusYellowHeader />}
-        onPressRightText={() => handlePlusButton()}
+        onPressRightText={handlePlusButton}
       />
       <FlatList
         key="blockedList"
@@ -98,6 +83,15 @@ const BlockedList = () => {
           />
         )}
       />
+      <AlertModal
+        isSheetVisible={alertModal}
+        setSheetVisible={setAlertModal}
+        alertFor={alertFor}
+        blockUser={blockUser}
+      />
+      {sheetVisible ? (
+        <SearchUserForBlock setSheetVisible={setSheetVisible} />
+      ) : null}
     </CommonSafeAreaView>
   );
 };

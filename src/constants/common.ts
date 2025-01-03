@@ -71,6 +71,7 @@ export enum Color {
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
   transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
+  toastBackground = '#272727'
 }
 
 export enum BorderRadius {
@@ -360,6 +361,7 @@ export enum Height {
 
 export enum Width {
   width1 = 1,
+  width2 = 2,
   width5 = 5,
   width16 = 16,
   width20 = 20,
@@ -430,7 +432,9 @@ export enum Length {
   length5 = 5,
   length6 = 6,
   length10 = 10,
-  length15 = 15
+  length15 = 15,
+  length30 = 30,
+  length200 = 200,
 }
 
 export enum InputMode {
@@ -561,7 +565,7 @@ export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 export const KM_TO_MILES = 0.621371;
 
-export const GenderList = ['Male', 'Female', 'Other'];
+export const GenderList = ['Male', 'Female'];
 export const distanse = [
   'Within 10 miles',
   'Within 20 miles',
@@ -696,11 +700,13 @@ export const OpenEmailLink = {
   outlookUrl: 'https://outlook.live.com/',
 };
 export const Timeout = {
-  timeout100:100,
+  timeout100: 100,
+  timeout150: 150,
   timeoutHalfSec: 500,
   Timeout700: 700,
   timeout1Sec: 1000,
   timeout2Sec: 2000,
+  timeout3Sec: 3000,
   timeout4Sec: 4000,
 };
 
@@ -721,3 +727,13 @@ export const ActionType = {
 export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 export const MILLISECONDS_PER_Minute = 60 * 1000;
 
+export const zIndex = {
+  zIndex1000: 1000,
+};
+
+export enum ToastEnumType {
+  success = 'success',
+  error = 'error',
+  info = 'info',
+  warning = 'warning',
+}

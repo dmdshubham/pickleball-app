@@ -61,6 +61,7 @@ const SetStatusAvailable = ({
       <FlatList
         data={flatListData}
         style={styles.container}
+        showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.bottom80}
         keyExtractor={(item, index) => index.toString()}
         renderItem={() => (

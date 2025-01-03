@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { Linking } from 'react-native';
-import { useTranslation } from 'react-i18next';
 import { useDispatch } from 'react-redux';
 import { joinGame } from '@redux/reducers/joinGameSlice';
 import { AppDispatch } from '@redux/store';
@@ -8,13 +7,13 @@ import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import { errorMessage } from '@constants/errorMessage';
 import { Status } from '@enums/ENUM';
-import { alertBox } from '@utils/commonUtils';
 import { changeApiGameObj } from '../../models/gameModel';
 import { GameInviteLink } from '../../data/DummyDataList';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { ToastEnumType } from '@constants/common';
 
 export const useInviteGameLink = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const { t } = useTranslation();
 
   const handleDeepLink = (url: string) => {
     if (url && url.startsWith(GameInviteLink)) {
@@ -25,10 +24,7 @@ export const useInviteGameLink = () => {
             gameDetails: changeApiGameObj(response?.payload?.response),
           });
         } else if (response?.payload?.status === Status.STATUS409) {
-          alertBox({
-            title: t('Alert.joinGameError'),
-            message: t('Alert.memberAlreadyExists'),
-          });
+          ShowGlobalToast('Alert.memberAlreadyExists', ToastEnumType.error)
         }
       });
     } else {
