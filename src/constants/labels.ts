@@ -58,7 +58,8 @@ export const Buttons = {
   REJECT: 'Reject',
   CLOSE: 'Close',
   SendMessage: 'Send Message',
-  DECLINE:'Decline',
+  CREATE: 'Create',
+  DECLINE: 'Decline',
   INVITE_PLAYERS:"Invite Players"
 };
 
@@ -643,7 +644,7 @@ export const Labels = {
     playoff: 'Playoff',
     setPrivate: 'Set private',
     countDuprRating: 'Count in DUPR Ratings',
-    type: 'Type',
+    gender: 'Gender',
     from: 'From',
     to: 'To',
     any: 'any',
@@ -655,11 +656,20 @@ export const Labels = {
     dateTime: 'Date & time',
     repeat: 'Repeat',
     never: 'never',
+    searchPlayers: 'Search Players',
+    addFriends: 'Add Friends',
+    playersLable: 'Players',
+    tournamentA: 'Tournament A',
+    selectTime: 'Select Time',
+    stopAutomationPrior: 'Stop automation prior to start',
+    specifyGroupMove: 'Specify how many per group move on',
+    didntFindPlayer:
+      'Didn’t find a player? Send an invite link or share qr code.',
   },
-  brackets:{
+  brackets: {
     pickupPickleball: 'Pickup Pickleball',
-    invitesYouToPlay: 'Invites you to play'
-  }
+    invitesYouToPlay: 'Invites you to play',
+  },
 };
 
 export const ApiKeys = {
