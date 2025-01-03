@@ -58,7 +58,8 @@ export const Buttons = {
   REJECT: 'Reject',
   CLOSE: 'Close',
   SendMessage: 'Send Message',
-  DECLINE:'Decline'
+  DECLINE:'Decline',
+  INVITE_PLAYERS:"Invite Players"
 };
 
 export const Placeholders = {

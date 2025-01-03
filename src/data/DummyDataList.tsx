@@ -20,6 +20,10 @@ import UnfollowIcon from '@assets/images/unfollowIcon';
 import BlockIcon from '@assets/images/blockIcon';
 import ReportIcon from '@assets/images/reportIcon';
 import Config from 'react-native-config';
+import User from '@assets/images/user';
+import PoolsIcon from '@assets/images/poolsIcon';
+import MatchIcon from '@assets/images/matcheIcon';
+import StatsIcon from '@assets/images/statsIcon';
 
 export const FilterDummyList = [
   { title: 'All', isSelected: false },
@@ -918,4 +922,19 @@ export const goingMemberList = [
     profile_picture:
       'https://pbgo-io.b-cdn.net/profile-images/d91e1ab5-debd-4d85-9299-6139ffdfd448/1ru6r2hftm.jpg',
   },
+];
+
+export const tabsWithIcon = [
+  { id: 'players', label: 'Players', icon: <User /> },
+  { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },
+  { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
+  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
+  { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
+];
+
+export const scollableTabs = [
+  { label: 'Playing', count: 3 },
+  { label: 'Not Playing', count: 3 },
+  { label: 'Waitlist', count: 3 },
+  { label: 'Invited', count: 5 },
 ];

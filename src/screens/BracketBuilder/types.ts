@@ -55,3 +55,5 @@ export type CellRendererProps<ItemT> = {
   index: number;
   item: ItemT;
 };
+
+export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';
