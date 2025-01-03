@@ -15,6 +15,7 @@ import {
   FontSizes,
   Fonts,
   Steps,
+  ToastEnumType,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
@@ -42,11 +43,11 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useGameDetail } from '@redux/hooks/useGameDetails';
 import { changePlayerObj } from '../../models/playerModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { alertBox } from '@utils/commonUtils';
 import { GoingMemberListTypeProps } from './types';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import globalStyles from '@styles/globalStyles';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -255,10 +256,7 @@ const GameInfo = ({ route }) => {
         channelUrl: gameDetails?.channel_url,
       });
     } else {
-      alertBox({
-        title: t('Alert.channelAccessError'),
-        message: t('Alert.cannotAccessTheChannel'),
-      });
+      ShowGlobalToast('Alert.cannotAccessTheChanne', ToastEnumType.error);
     }
   };
 

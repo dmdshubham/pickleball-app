@@ -18,17 +18,34 @@ import { styles } from './styles';
 import MenuList from './MenuList';
 import * as screens from '../../../constants/screens';
 import { WebPageComponentProps } from '../../../types/common';
-import { SuperwallTypes } from '@enums/ENUM';
+import { Environments, SuperwallTypes } from '@enums/ENUM';
 import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 import { useTranslation } from 'react-i18next';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import DeviceInfo from 'react-native-device-info';
+import Config from 'react-native-config';
 
 const MyAccount = () => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
+
+  /**
+   * this is just for dev and stage build
+   */
+  const appVersion = DeviceInfo.getVersion();
+  const buildNumber = DeviceInfo.getBuildNumber();
+
+  const envLabel = Config.ENV ?? '';
+  const capitalizedEnvLabel =
+    envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
+
+  const finalVersion =
+    envLabel === Environments.PROD
+      ? ''
+      : `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`;
 
   const menuList = [
     { image: <User />, label: 'Labels.myAccount.yourProfile' },
@@ -136,6 +153,11 @@ const MyAccount = () => {
           renderItem={({ item }) => MenuList(item, handleItemClick)}
           keyExtractor={item => item.label}
           showsVerticalScrollIndicator={false}
+          ListFooterComponent={
+            <View style={styles.versioncontainer}>
+              <Text content={finalVersion} style={styles.versionText} />
+            </View>
+          }
         />
       </View>
     </SafeAreaView>

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Alert, Pressable, SafeAreaView, View } from 'react-native';
+import { Pressable, SafeAreaView, View } from 'react-native';
 import TabHeader from '../../components/TabHeader';
 import { styles } from './styles';
 import GameFeed from './GameFeed';
@@ -19,10 +19,11 @@ import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
-import { Color, IconSize } from '@constants/common';
+import { Color, IconSize, ToastEnumType } from '@constants/common';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { rw } from '@utils/commonUtils';
 import { ClearButtonMode } from '@enums/ENUM';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const ExploreFeed = ({route}) => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Courts');
@@ -125,7 +126,7 @@ const ExploreFeed = ({route}) => {
               }
             }}
             onFail={error => {
-              Alert.alert(`Error: ${error}`);
+              ShowGlobalToast(error, ToastEnumType.error)
             }}
             query={{
               key: `${Config.GOOOGLE_KEY}`,

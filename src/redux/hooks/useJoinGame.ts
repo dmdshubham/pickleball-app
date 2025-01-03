@@ -1,8 +1,9 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { joinGame } from '@redux/reducers/joinGameSlice';
 import { AppDispatch, RootState } from '@redux/store';
-import { Alert } from 'react-native';
 import { errorMessage } from '@constants/errorMessage';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { ToastEnumType } from '@constants/common';
 
 export const useJoinGame = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -16,7 +17,7 @@ export const useJoinGame = () => {
       dispatch(joinGame(joiningCode));
     }
     else{
-      Alert.alert(errorMessage.NO_JOINING_CODE)
+      ShowGlobalToast(errorMessage.NO_JOINING_CODE, ToastEnumType.error)
     }
   };
 

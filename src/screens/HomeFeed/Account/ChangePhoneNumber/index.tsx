@@ -149,11 +149,6 @@ const ChangePhoneNumber = () => {
               pop(1);
             },
           });
-        } else {
-          alertBox({
-            title: t('Alert.otpErrorTitle'),
-            message: t('Alert.otpErrorMessage'),
-          });
         }
       })
       .finally(() => setIsLoading(false));

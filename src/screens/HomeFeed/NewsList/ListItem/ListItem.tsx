@@ -11,7 +11,7 @@ import { formatDate, getAssetsFullUrl } from '@utils/commonUtils';
 const ListItem = ({ item, onNewsPress }: ListItemProps) => {
   return (
     <TouchableOpacity 
-      onPress={onNewsPress}
+      onPress={onNewsPress} 
       style={styles.listMainView}
     >
       <View style={styles.listImgView}>
@@ -22,9 +22,9 @@ const ListItem = ({ item, onNewsPress }: ListItemProps) => {
         />
       </View>
       <View style={styles.listTextView}>
-        <Text 
+        <Text
           content={item.title} 
-          numberOfLines={3} 
+          numberOfLines={3}
           style={styles.newsTitle}
         />
         <View style={styles.dateTimeContainer}>
@@ -35,9 +35,11 @@ const ListItem = ({ item, onNewsPress }: ListItemProps) => {
           />
           <View style={globalStyles.dotSeperator} />
           <Text
-            content={`${item.time}${Labels.homeFeed.MinutesRead}`}
+            content={`${item.time} ${Labels.homeFeed.MinutesRead}`}
             fontFamily={Fonts.sfProRegular}
             fontSize={FontSizes.fontSmall2}
+            numberOfLines={1}
+            ellipsizeMode='tail'
           />
         </View>
       </View>

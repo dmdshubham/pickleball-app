@@ -4,23 +4,17 @@ import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useRoute } from '@react-navigation/native';
 import { ButtonRole, Color } from '../../../../constants/common';
 import TextWrapper from '../../../../components/TextWrapper';
-import { Buttons, Labels } from '../../../../constants/labels';
 import {
-  LOGIN_WITH_PASSWORD,
   RESET_PASSWORD,
   SIGNUP_ACCOUNT_EXIST,
-  SIGNUP_EMAIL,
 } from '../../../../constants/screens';
-import { baseTextStyle } from '../../../../components/Footer';
 import {
   isPasswordValid,
   openPickleballWebsite,
 } from '../../../../utils/authUtils';
-import { Links } from '@constants/links';
-import { styles } from './styles';
 import { useTranslation } from 'react-i18next';
 import Input from '@components/TextInput';
 import { KeyboardType } from '@enums/ENUM';
@@ -37,7 +31,6 @@ import LoginFooterLink from '@screens/Authentication/Login/LoginWithPassword/Foo
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 const SignupAccountExist = () => {
-  const navigation = useNavigation();
   const route = useRoute();
   const { email } = route.params;
   const [passwordVal, setPasswordVal] = useState<string>('');
@@ -46,7 +39,6 @@ const SignupAccountExist = () => {
   const userProps = useUserTrackingProps();
   const passwordInputRef = useRef(null);
 
-  const openPickleballDotCom = () => openPickleballWebsite();
   const { login, loading, authData } = useAuth();
   useAuthNavigation(authData);
 
@@ -67,7 +59,7 @@ const SignupAccountExist = () => {
   const loginWithPassword = async () => {
     passwordInputRef.current?.blur();
     if (passwordVal === '') {
-      setError('InputFieldError.EMPTY_PASSWORD');
+      setPasswordError('InputFieldError.EMPTY_PASSWORD');
     } else {
       const params = {
         email: email,

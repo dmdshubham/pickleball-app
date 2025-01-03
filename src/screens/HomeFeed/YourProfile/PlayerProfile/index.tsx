@@ -3,9 +3,10 @@ import Text from '@components/Text';
 import {
   Color,
   MapRadius,
+  ToastEnumType,
 } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
-import { Alert, Pressable, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { styles } from '../styles';
 import CustomMap from '@components/CustomMap';
 import { PlayerProfileProps } from '../types';
@@ -23,6 +24,7 @@ import { ApiKeys, Labels } from '@constants/labels';
 import Slider from '@components/Slider';
 import { SliderValues, ClearButtonMode } from '@enums/ENUM';
 import { getGeocodeFromLatLng } from '@utils/commonUtils';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const PlayerProfile = ({
   location,
@@ -120,7 +122,7 @@ const PlayerProfile = ({
             onUpdateLocation(details);
           }}
           onFail={error => {
-            Alert.alert(`Error: ${error}`);
+            ShowGlobalToast(error, ToastEnumType.error)
           }}
           query={{
             key: `${Config.GOOOGLE_KEY}`,

@@ -14,7 +14,6 @@ export const styles = StyleSheet.create({
   cardContainer: {
     width: Percentages.hundred,
     borderRadius: BorderRadius.medium4,
-    height: Dimension.dimension125,
     backgroundColor: Color.greyDark,
     overflow: Overflow.HIDDEN,
   },

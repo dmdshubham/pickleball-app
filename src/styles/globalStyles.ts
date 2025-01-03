@@ -3,15 +3,20 @@ import {
   Alignment,
   BorderRadius,
   Color,
+  CountInt,
   Dimension,
   FlexDirection,
   FontSizes,
+  FontWeight,
   Fonts,
   Height,
   Opacity,
   Percentages,
+  PointValue,
   Position,
   Spacing,
+  windowHeight,
+  zIndex,
 } from '../constants/common';
 import { isAndroid } from '../constants/platform';
 
@@ -219,3 +224,31 @@ const globalStyles = StyleSheet.create({
 });
 
 export default globalStyles;
+
+export const toastStyles = StyleSheet.create({
+  toastContainer: {
+    position: Position.absolute,
+    top: windowHeight * PointValue.point1,
+    left: Spacing.large2,
+    right: Spacing.large2,
+    padding: Spacing.medium4,
+    borderRadius: BorderRadius.small4,
+    zIndex: zIndex.zIndex1000,
+    elevation: CountInt.count4,
+    backgroundColor: Color.chineseBlack2,
+  },
+  toastTitleWrapper: {
+    flexDirection: FlexDirection.row,
+    marginBottom:Spacing.small2
+  },
+  toastTypeText :{
+    marginLeft: Spacing.medium1
+  },
+  toastMessage:{
+    marginTop:Spacing.small2
+  },
+  toastTitle:{
+    fontFamily:Fonts.workSansMedium,
+    fontWeight:FontWeight.medium
+  }
+})

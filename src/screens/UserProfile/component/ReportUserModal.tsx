@@ -53,11 +53,16 @@ const ReportUserModal = ({
                 />
                 <TextWrapper style={styles.spacing16} />
                 <Button
-                  onPress={reportUser}
+                  onPress={() => reportUser(groupDescription)}
                   width={Percentages.percent45}
                   color={Color.chineseBlack}
                   title={'Buttons.SUBMIT'}
-                  role={ButtonRole.primary}
+                  disabled={groupDescription === ''}
+                  role={
+                    groupDescription === ''
+                      ? ButtonRole.default
+                      : ButtonRole.primary
+                  }
                 />
               </View>
             </View>

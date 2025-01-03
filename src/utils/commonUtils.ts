@@ -628,3 +628,6 @@ export const handleGoToSetting = async () => {
 export const foramtDateToTime = (time: string) => {
   return moment.utc(time).format(DateFormat.HH_MM_A);
 };
+
+export const truncateText = (text: string, limit: number) => 
+  text.length > limit ? `${text.substring(0, limit)}...` : text;
