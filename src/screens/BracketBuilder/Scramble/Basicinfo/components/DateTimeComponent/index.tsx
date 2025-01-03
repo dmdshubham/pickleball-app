@@ -19,10 +19,10 @@ import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import moment from 'moment';
 
 interface DateMonthComponentTypes {
-  selectedDate: DateData;
+  selectedDate: DateData | null;
   setSelectedDate: (val: DateData) => void;
-  setSelectedTime: (val: DateData) => void;
   selectedTime: string;
+  setSelectedTime: (val: string) => void;
 }
 
 const DateTimeComponent = ({

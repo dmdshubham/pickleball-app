@@ -1,6 +1,13 @@
 import React, { useState } from 'react';
 import { View, ScrollView, TextInput } from 'react-native';
-import { Color, FontSizes, Fonts, InputMode, Spacing } from '@constants/common';
+import {
+  Color,
+  FontSizes,
+  Fonts,
+  InputMode,
+  Length,
+  Spacing,
+} from '@constants/common';
 import { styles } from './styles';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
@@ -18,6 +25,7 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
 import { ADD_PLAYEERS } from '@constants/screens';
 import DateTimeComponent from './components/DateTimeComponent';
+import { DateData } from 'react-native-calendars';
 
 const ScrambleBasicinfo = ({}) => {
   const { t } = useTranslation();
@@ -32,7 +40,7 @@ const ScrambleBasicinfo = ({}) => {
   const [repeatValue, setRepeatValue] = useState('');
   const [ratingFrom, setRatingFrom] = useState('');
   const [ratingTo, setRatingTo] = useState('');
-  const [selectedDate, setSelectedDate] = useState('');
+  const [selectedDate, setSelectedDate] = useState<DateData | null>(null);
   const [automationValue, setAutomationValue] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
 
@@ -169,7 +177,7 @@ const ScrambleBasicinfo = ({}) => {
                 keyboardType={InputMode.numeric}
                 value={ratingFrom}
                 onChangeText={val => setRatingFrom(val)}
-                maxLength={5}
+                maxLength={Length.length5}
               />
             </View>
             <View>

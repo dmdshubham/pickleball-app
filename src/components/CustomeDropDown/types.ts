@@ -10,6 +10,6 @@ export interface CustomeDropDownProps {
 }
 
 export interface DropDownDataProps {
-  lable: string;
+  label: string;
   value: number;
 }

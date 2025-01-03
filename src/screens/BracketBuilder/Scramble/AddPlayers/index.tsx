@@ -6,7 +6,7 @@ import {
   FlatList,
   TouchableOpacity,
 } from 'react-native';
-import { FontSizes, Fonts } from '@constants/common';
+import { FontSizes, Fonts, Length } from '@constants/common';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { goBack } from '@utils/navUtils';
@@ -114,7 +114,7 @@ const AddPlayers = () => {
           <View style={styles.playersContainer}>
             <SearchBar
               searchText={currentSearchText}
-              handleSearch={val => setCurrentSearchText(val)}
+              handleSearch={setCurrentSearchText}
               placeHolder={'Labels.scramble.searchPlayers'}
               autoFocus={false}
               isNumberAccept={true}
@@ -125,7 +125,7 @@ const AddPlayers = () => {
               fontSize={FontSizes.fontMedium5}
               style={styles.addFriend}
             />
-            {filteredPlayers.length > 0 ? (
+            {filteredPlayers.length > Length.length0 ? (
               <FlatList
                 data={filteredPlayers}
                 renderItem={renderPlayerList}
