@@ -8,6 +8,7 @@ import {
   Fonts,
   FlexDirection,
   windowWidth,
+  BorderWidth,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
 
@@ -98,5 +99,18 @@ export const styles = StyleSheet.create({
   rowFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
+  },
+  maxPlayerInput: {
+    borderBottomWidth: BorderWidth.small1,
+    borderBottomColor: Color.gray,
+    width: Spacing.spacing100,
+    color: Color.white,
+    fontSize: FontSizes.fontLarge2,
+    paddingBottom: Spacing.small3,
+    fontFamily: Fonts.sfProMedium,
+    marginTop: Spacing.medium1,
+  },
+  marginTopLarge: {
+    marginTop: Spacing.xLarge2,
   },
 });
