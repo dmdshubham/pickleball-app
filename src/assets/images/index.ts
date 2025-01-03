@@ -107,6 +107,7 @@ import { VerticalDotsIcon } from './verticalDots';
 import { DublicateIcon } from './dublicateIcon';
 import { EditIconPencil } from './editIcon';
 import { DelectTrashIcon } from './deleteTrash';
+import { ClockWithBackgroundIcon } from './clockIcon';
 export {
   ProfileEdit,
   Camera,
@@ -216,7 +217,8 @@ export {
   UsersIcon,
   DublicateIcon,
   EditIconPencil,
-  DelectTrashIcon
+  DelectTrashIcon,
+  ClockWithBackgroundIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

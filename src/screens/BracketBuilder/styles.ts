@@ -152,6 +152,24 @@ export const bracketBuilderStyles = StyleSheet.create({
     width: Percentages.hundred,
     backgroundColor: Color.dimGray,
   },
+  popupLitContainerStyle: {
+    padding: Spacing.xxSmall,
+  },
+  listHeaderContainerStyle: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingVertical: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    marginBottom: Spacing.large2,
+    borderTopLeftRadius: BorderRadius.large2,
+    borderTopRightRadius: BorderRadius.large2,
+  },
+  popupHeaderCrossIcon: {
+    padding: Spacing.small1,
+  },
+  renderItemStyle: { paddingHorizontal: rw(Spacing.large2) },
 });
 
 export const inviteCardStyles = StyleSheet.create({
@@ -191,5 +209,86 @@ export const inviteCardStyles = StyleSheet.create({
   },
   accecptButtonTitleStyle: {
     marginLeft: rw(Spacing.small3),
+  },
+});
+
+export const createAndPlayStyles = StyleSheet.create({
+  safeArea: {
+    backgroundColor: Color.chineseBlack,
+  },
+  container: {
+    flex: Spacing.xSmall1,
+    paddingHorizontal: rw(Spacing.large3),
+  },
+  playNowText: {
+    marginTop: Spacing.large3,
+    fontWeight: FontWeight.medium,
+  },
+  enterTheDetailsText: {
+    marginTop: Spacing.large2,
+    fontWeight: FontWeight.medium,
+  },
+  eventNameInput: {
+    marginTop: Spacing.large2,
+  },
+  eventInputStyle: {
+    marginTop: Spacing.small4,
+  },
+  pickerDropdownStyle: {
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.small4,
+    marginTop: Spacing.small1,
+  },
+  pickerListContainer: {
+    backgroundColor: Color.greyDark,
+  },
+  toggleContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+    marginVertical: Spacing.small2,
+    paddingVertical: Spacing.large1,
+  },
+  toggleText: {
+    fontFamily: Fonts.workSansMedium,
+  },
+  addLocationWrapper: {
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium4,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingHorizontal: rw(Spacing.medium4),
+    paddingVertical: rw(Spacing.small4),
+    marginTop: Spacing.large2,
+  },
+  profileEdit: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    backgroundColor: Color.arcticLime,
+    width: Spacing.xLarge3,
+    height: Spacing.xLarge3,
+    borderRadius: Spacing.xLarge3 / Spacing.small1,
+  },
+  buttonWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    marginTop: rh(Spacing.large3),
+    marginBottom: Spacing.medium1,
+  },
+  valueTextWrapper: {
+    flex: Spacing.xSmall1,
+    marginHorizontal: rw(Spacing.medium4),
+  },
+  toggleOptionWrapper: {
+    marginTop: rw(Spacing.large2),
+  },
+  locationListContainer: {
+    flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.medium4,
+  },
+  locationBottomSheet: {
+    height: Percentages.percent90,
+    padding: Spacing.xxSmall,
   },
 });

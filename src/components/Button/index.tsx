@@ -44,7 +44,7 @@ interface ButtonProps {
   round?: boolean;
   subType?: ButtonSubType;
   title: string;
-  color: string;
+  color?: string;
   width?: string;
   image?: string;
   sideImageComponent?: ReactNode;

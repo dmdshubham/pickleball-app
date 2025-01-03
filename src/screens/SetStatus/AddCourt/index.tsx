@@ -18,7 +18,12 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { RootState } from '@redux/store';
 import { Court } from '../SelectCourtsTimeView/Types/types';
 
-const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
+const AddCourt = ({
+  handleClose,
+  onSaveCourts,
+  singleSelectCourt,
+  selectedLocation,
+}: CourtListingProps) => {
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const isGuestLogin = isGuestUser();
@@ -33,6 +38,12 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const listData = courtsData?.locations;
 
   const onEndReachedCalledDuringMomentum = useRef(false);
+  
+  useEffect(() => {
+    if (selectedLocation && selectedLocation?.length > 0) {
+      setSelectedCourts(selectedLocation);
+    }
+  }, [selectedLocation, selectedCourts]);
 
   useEffect(() => {
     if (searchText.trim() === '') {
@@ -64,24 +75,29 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const handleSearch = value => setSearchText(value);
 
   const handleSelectCourt = (court: Court) => {
-    setSelectedCourts(prevSelected => {
-      const exists = prevSelected.some(
-        selectedCourt => selectedCourt?.location_id === court?.location_id,
-      );
-      if (exists) {
-        return prevSelected?.filter(
-          selectedCourt => selectedCourt?.location_id !== court?.location_id,
+    if (singleSelectCourt) {
+      singleSelectCourt(court);
+      setSelectedCourts([court]);
+    } else {
+      setSelectedCourts(prevSelected => {
+        const exists = prevSelected.some(
+          selectedCourt => selectedCourt?.location_id === court?.location_id,
         );
-      }
-      return [
-        ...prevSelected,
-        {
-          court_id: court?.court_id,
-          court_name: court?.court_name,
-          location_id: court?.location_id,
-        },
-      ];
-    });
+        if (exists) {
+          return prevSelected?.filter(
+            selectedCourt => selectedCourt?.location_id !== court?.location_id,
+          );
+        }
+        return [
+          ...prevSelected,
+          {
+            court_id: court?.court_id,
+            court_name: court?.court_name,
+            location_id: court?.location_id,
+          },
+        ];
+      });
+    }
   };
 
   useEffect(() => {

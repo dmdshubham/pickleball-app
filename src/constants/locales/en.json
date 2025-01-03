@@ -684,7 +684,13 @@
       "noGamesToShowYet": "No Games to show yet",
       "dublicate": "Dublicate",
       "edit": "Edit",
-      "delete": "Delete"
+      "delete": "Delete",
+      "playNow": "Play now",
+      "bracketType":"Bracket type",
+      "DateAndTime": "Date & time",
+      "location": "Location",
+      "selectFormat": "Select a format",
+      "selectLocation": "Select location"
     }
   },
 

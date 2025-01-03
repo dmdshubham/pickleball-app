@@ -7,8 +7,8 @@ export interface CardData {
 
 export interface CardProps {
   data: CardData;
-  handlePress: () => void;
-  style?: ViewStyle
+  handlePress: (val:string) => void;
+  style?: ViewStyle;
 }
 
 export interface PickupCardItemProps {
@@ -39,7 +39,7 @@ export interface InviteGameCardProps {
   gameFormat: string;
   inviterName: string;
   inviterUserImg: string;
-};
+}
 
 export interface AbsoluteOptionsProps {
   isVisible: boolean;
@@ -55,5 +55,16 @@ export type CellRendererProps<ItemT> = {
   index: number;
   item: ItemT;
 };
-
+export interface ToggleOptionsPropsType {
+  title: string;
+  onChangeToggle: (val: boolean) => void;
+  isToggled?: boolean
+}
+export interface EditableRowPropTypes {
+  label: string;
+  value: string;
+  iconComponent: JSX.Element;
+  onPress: () => void
+}
 export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';
+
