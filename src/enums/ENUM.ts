@@ -12,7 +12,7 @@ export const PasswordStrength = Object.freeze({
 export const Themes = Object.freeze({
   DARK: 'dark',
   LIGHT: 'light',
-  SYSTEM: 'system'
+  SYSTEM: 'system',
 });
 
 export const MapType = Object.freeze({
@@ -68,7 +68,7 @@ export enum Status {
   FULLFILLED = 'fulfilled',
   REJECTED = 'rejected',
   STATUS409 = 409,
-  Status400 = '400'
+  Status400 = '400',
 }
 
 export enum GameInfoType {
@@ -263,5 +263,6 @@ export enum BracketBuilderEnum {
   MY_GAMES = 'My Games',
   CREATE_AND_PLAY = 'Create and Play now',
   SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
-  INVITES = 'Invites'
+  INVITES = 'Invites',
+  SCORE_11 = '11',
 }

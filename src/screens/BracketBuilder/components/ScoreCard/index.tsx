@@ -9,6 +9,7 @@ import MoreIcon from '@assets/images/moreIcon';
 import { ScoreCardProps } from '@screens/BracketBuilder/types';
 import AbsoluteOptions from '@screens/BracketBuilder/AbsoluteOptions';
 import { ScoreCardOptionsData } from '../../../../data/DummyDataList';
+import { BracketBuilderEnum } from '@enums/ENUM';
 
 type ScoreCardComponentProps = {
   item: ScoreCardProps;
@@ -70,7 +71,7 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
                       content={i.team1}
                       style={[
                         styles.internalScorText,
-                        i.team1 == '11'
+                        i.team1 == BracketBuilderEnum.SCORE_11
                           ? { color: Color.arcticLime }
                           : { color: Color.white },
                       ]}
@@ -80,7 +81,7 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
                       content={i.team2}
                       style={[
                         styles.internalScorText,
-                        i.team2 == '11'
+                        i.team2 == BracketBuilderEnum.SCORE_11
                           ? { color: Color.arcticLime }
                           : { color: Color.white },
                       ]}
