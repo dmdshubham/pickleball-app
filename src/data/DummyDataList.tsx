@@ -7,8 +7,15 @@ import {
   EditIconPencil,
   DelectTrashIcon,
   UsersIcon,
+  CrossIcon,
 } from '@assets/images';
-import { ChatEnum, GameType, ProfileEnum, SliceNames } from '@constants/common';
+import {
+  ChatEnum,
+  Color,
+  GameType,
+  ProfileEnum,
+  SliceNames,
+} from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
 import ChatGameIcon from '@assets/images/chatGameIcon';
@@ -707,22 +714,34 @@ export const countryPhoneLengthArr = [
   { countryCode: '+263', numberLength: 9 }, // Zimbabwe
 ];
 
-export const scrambleTypeDummyData = [
-  { label: 'playe', value: 1 },
-  { label: 'Not Playe', value: 2 },
+export const scrambleGenderDummyData = [
+  { label: 'Any', value: 1 },
+  { label: 'Womens', value: 2 },
+  { label: 'Mens', value: 3 },
 ];
 
-export const scrambleFromDummyData = [
-  { label: '1', value: 1 },
-  { label: '2', value: 2 },
-  { label: '3', value: 3 },
-  { label: '4', value: 4 },
+export const scrambleRepeatDummyData = [
+  { label: 'Never', value: 1 },
+  { label: 'Every Day', value: 2 },
+  { label: 'Every Week', value: 3 },
+  { label: 'Every 2 Weeks', value: 4 },
 ];
-export const scrambleToDummyData = [
-  { label: '1', value: 1 },
-  { label: '2', value: 2 },
-  { label: '3', value: 3 },
-  { label: '4', value: 4 },
+
+export const scrambleAgeData = Array.from({ length: 90 }, (_, i) => {
+  const age = i + 10;
+  return { label: `${age}`, value: age };
+});
+export const scrambleStopAutomationPriorData = [
+  { label: '30 minutes', value: 1 },
+  { label: '60 minutes', value: 2 },
+  { label: '90 minutes', value: 3 },
+  { label: '1200 minutes', value: 4 },
+];
+
+export const friendsDummyData = [
+  { name: 'Cara Tyson', isSelected: false, id: 1, ratting: 4.5 },
+  { name: 'Dwaine Wright', isSelected: false, id: 2, ratting: 3.5 },
+  { name: 'Karen Hudson', isSelected: false, id: 3, ratting: 4.5 },
 ];
 
 export const pickupPickleball = [
@@ -952,3 +971,58 @@ export const goingMemberList = [
       'https://pbgo-io.b-cdn.net/profile-images/d91e1ab5-debd-4d85-9299-6139ffdfd448/1ru6r2hftm.jpg',
   },
 ];
+
+export const tournamentResults = [
+  {
+    id: '1',
+    match: 'Court: 1',
+    date: 'Sat, 13 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    team1: [{ player: 'C. Johns' }, { player: 'A. Waters' }],
+    team2: [{ player: 'S. Johns' }, { player: 'K. West' }],
+    score: [
+      { team1: '11', team2: '11' },
+      { team1: '11', team2: '3' },
+      { team1: '2', team2: '2' },
+      { team1: '5', team2: '9' },
+    ],
+    totalScore: { team1: '2', team2: '2' },
+  },
+  {
+    id: '2',
+    match: 'Court: 2',
+    date: 'Sun, 14 April',
+    time: '9:00am',
+    location: 'Eureka Valley',
+    team1: [{ player: 'C. Johns' }],
+    team2: [{ player: 'K. West' }],
+    score: [
+      { team1: '11', team2: '9' },
+      { team1: '1', team2: '11' },
+      { team1: '2', team2: '11' },
+      { team1: '5', team2: '9' },
+    ],
+    totalScore: { team1: '1', team2: '3' },
+  },
+];
+
+export const ScoreCardOptionsData = [
+  {
+    title: 'Labels.brackets.cancelGame',
+    icon: <CrossIcon color={Color.arcticLime} />,
+    id: 1,
+  },
+  {
+    title: 'Labels.brackets.subPlayer',
+    icon: <EditIconPencil />,
+    id: 2,
+  },
+  {
+    title: '2 of 3 all to 11 by 2',
+    icon: <UsersIcon />,
+    id: 3,
+  },
+];
+
+export const MatchRoundArray = ['Round 1', 'Round 2', 'Round 3'];

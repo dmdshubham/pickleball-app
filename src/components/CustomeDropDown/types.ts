@@ -1,6 +1,6 @@
 import { ViewStyle } from 'react-native';
 export interface CustomeDropDownProps {
-  data: DropDownDataProps;
+  data: DropDownDataProps[];
   value: string;
   setValue: any;
   dropDownStyle?: any;
@@ -10,6 +10,6 @@ export interface CustomeDropDownProps {
 }
 
 export interface DropDownDataProps {
-  lable: string;
+  label: string;
   value: number;
 }

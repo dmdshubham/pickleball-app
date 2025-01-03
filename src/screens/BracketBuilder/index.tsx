@@ -1,29 +1,23 @@
 import React, { useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/card';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
-import {
-  Color,
-  Fonts,
-  FontSizes,
-  Opacity,
-} from '@constants/common';
+import { Color, Fonts, FontSizes, Opacity } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
-
 import {
   pickupPickleball,
   schedulePickupGames,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
-import { PickupCardItemProps } from './types';
 import { navigate } from '@utils/navUtils';
+import { SCRAMBLE_BASICINFO } from '@constants/screens';
+import { PickupCardItemProps } from './types';
 import { CrossIcon } from '@assets/images';
 
 const BracketBuilder = () => {
@@ -44,6 +38,9 @@ const BracketBuilder = () => {
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
+        setIsPopupVisible(true);
+        break;
+      case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         setIsPopupVisible(true);
         break;
       default:
@@ -72,9 +69,7 @@ const BracketBuilder = () => {
   const _handleCreateAndPlay = (val: string) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
-        navigate(screens.CREATE_AND_PLAY, {
-          titleName: BracketFormatEnum.SCRAMBLE,
-        });
+        navigate(SCRAMBLE_BASICINFO);
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.ROUND_ROBIN:
@@ -84,9 +79,7 @@ const BracketBuilder = () => {
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.KING_OF_THE_COURT:
-        navigate(screens.CREATE_AND_PLAY, {
-          titleName: BracketFormatEnum.KING_OF_THE_COURT,
-        });
+        navigate(screens.BRACKET_MATCH_LIST);
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.DUPR_RATING_SESSION:
@@ -99,6 +92,7 @@ const BracketBuilder = () => {
         break;
     }
   };
+
   const _handleSchedulePickup = () => {};
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>

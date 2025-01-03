@@ -7,7 +7,7 @@ export interface CardData {
 
 export interface CardProps {
   data: CardData;
-  handlePress: (val:string) => void;
+  handlePress: (val: string) => void;
   style?: ViewStyle;
 }
 
@@ -51,6 +51,7 @@ export interface AbsoluteOptionsProps {
     title: string;
     icon: JSX.Element;
   }[];
+  onClickMenuItem: (id: number) => void;
 }
 
 export type CellRendererProps<ItemT> = {
@@ -60,15 +61,36 @@ export type CellRendererProps<ItemT> = {
   item: ItemT;
 };
 
+export interface Player {
+  player: string;
+}
+
+export interface Score {
+  team1: string;
+  team2: string;
+}
+
+export interface ScoreCardProps {
+  id: string;
+  match: string;
+  date: string;
+  time: string;
+  location: string;
+  team1: Player[];
+  team2: Player[];
+  score: Score[];
+  totalScore: Score;
+}
+
 export interface ToggleOptionsPropsType {
   title: string;
   onChangeToggle: (val: boolean) => void;
-  isToggled?: boolean
+  isToggled?: boolean;
 }
 
 export interface EditableRowPropTypes {
   label: string;
   value: string;
   iconComponent: JSX.Element;
-  onPress: () => void
+  onPress: () => void;
 }
