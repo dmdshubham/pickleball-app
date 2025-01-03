@@ -87,10 +87,11 @@ export interface ToggleOptionsPropsType {
   onChangeToggle: (val: boolean) => void;
   isToggled?: boolean;
 }
-
 export interface EditableRowPropTypes {
   label: string;
   value: string;
   iconComponent: JSX.Element;
   onPress: () => void;
 }
+export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';
+

@@ -176,7 +176,8 @@ const AppNavigator = () => {
       <AppStack.Screen name={screens.MY_GAMES} component={MyGames} />
       <AppStack.Screen
         name={screens.CREATE_AND_PLAY}
-        component={CreateAndPlay}/>
+        component={CreateAndPlay}
+      />
       <AppStack.Screen
         name={screens.BRACKET_GAME_PREVIEW}
         component={PreviewGame}

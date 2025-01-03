@@ -61,6 +61,7 @@ export const Buttons = {
   DECLINE: 'Decline',
   COMPLETE: 'Complete',
   CREATE: 'Create',
+  INVITE_PLAYERS:"Invite Players"
 };
 
 export const Placeholders = {

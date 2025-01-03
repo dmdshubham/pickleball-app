@@ -17,7 +17,6 @@ import {
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import BracketBuilder from '@screens/BracketBuilder';
 import ChatFeed from '@screens/Chats';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
@@ -33,11 +32,12 @@ import {
   HomeBottomImg,
   MessageImg,
   PlusBottom,
-  BracketBuilderIcon
+  BracketBuilderIcon,
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
 import { KeyboardShowEnum } from '@enums/ENUM';
+import BracketsNavigator from './BracketsNavigator';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -192,7 +192,7 @@ const TabNavigator = () => {
 
         <Tab.Screen
           name={BRACKET_BUILDER}
-          component={BracketBuilder}
+          component={BracketsNavigator}
           options={{
             tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (

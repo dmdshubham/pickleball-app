@@ -1,4 +1,4 @@
-import { StyleProp, ViewStyle } from 'react-native';
+import { StyleProp, TextStyle, ViewStyle } from 'react-native';
 
 export interface GameAcceptButtonProps {
   onBackPress: () => void;
@@ -10,4 +10,35 @@ export interface GameNotAcceptedButtonProps {
   onBackPress?: () => void; 
   isBackBtn?: boolean; 
   customStyle?: StyleProp<ViewStyle>;
+}
+export interface TabItem {
+  label: string;
+  count?: number;
+}
+export interface TabMeasurement {
+  width: number;
+  x: number;
+}
+export interface ScrollableTabsProps {
+  tabs: TabItem[];
+  activeTab?: number;
+  onTabChange?: (index: number) => void;
+  tabStyle?: ViewStyle;
+  activeTabStyle?: ViewStyle;
+  tabTextStyle?: TextStyle;
+  activeTabTextStyle?: TextStyle;
+  indicatorStyle?: ViewStyle;
+}
+export interface Tab {
+  id: string;
+  label: string;
+  icon?: JSX.Element;
+  isActive?: boolean;
+}
+export interface HeaderProps {
+  datetime: string;
+  tabs: Tab[];
+  onTabPress: (tabId: string) => void;
+  activeTabId: string;
+  containerStyle?: ViewStyle;
 }
