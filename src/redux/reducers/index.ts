@@ -46,6 +46,7 @@ import friendsPlaySlice from './friendsPlaySlice';
 import gameDetailSlice from './gameDetailSlice';
 import blockUsersSlice from '../../screens/UserProfile/reducers/blockUserSlice';
 import unblockUsersSlice from '../../screens/UserProfile/reducers/unblockUserSlice';
+import reportUsersSlice from '../../screens/UserProfile/reducers/reportUserSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -94,6 +95,7 @@ const appReducer = combineReducers({
   gameDetails: gameDetailSlice,
   blockUserSlice: blockUsersSlice,
   unblockUserSlice: unblockUsersSlice,
+  reportUsersSlice: reportUsersSlice,
 });
 
 const rootReducer = (state, action) => {
