@@ -7,8 +7,15 @@ import {
   EditIconPencil,
   DelectTrashIcon,
   UsersIcon,
+  CrossIcon,
 } from '@assets/images';
-import { ChatEnum, GameType, ProfileEnum, SliceNames } from '@constants/common';
+import {
+  ChatEnum,
+  Color,
+  GameType,
+  ProfileEnum,
+  SliceNames,
+} from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
 import ChatGameIcon from '@assets/images/chatGameIcon';
@@ -948,7 +955,60 @@ export const goingMemberList = [
       'https://pbgo-io.b-cdn.net/profile-images/d91e1ab5-debd-4d85-9299-6139ffdfd448/1ru6r2hftm.jpg',
   },
 ];
+export const tournamentResults = [
+  {
+    id: '1',
+    match: 'Court: 1',
+    date: 'Sat, 13 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    team1: [{ player: 'C. Johns' }, { player: 'A. Waters' }],
+    team2: [{ player: 'S. Johns' }, { player: 'K. West' }],
+    score: [
+      { team1: '11', team2: '11' },
+      { team1: '11', team2: '3' },
+      { team1: '2', team2: '2' },
+      { team1: '5', team2: '9' },
+    ],
+    totalScore: { team1: '2', team2: '2' },
+  },
+  {
+    id: '2',
+    match: 'Court: 2',
+    date: 'Sun, 14 April',
+    time: '9:00am',
+    location: 'Eureka Valley',
+    team1: [{ player: 'C. Johns' }],
+    team2: [{ player: 'K. West' }],
+    score: [
+      { team1: '11', team2: '9' },
+      { team1: '1', team2: '11' },
+      { team1: '2', team2: '11' },
+      { team1: '5', team2: '9' },
+    ],
+    totalScore: { team1: '1', team2: '3' },
+  },
+];
 
+export const ScoreCardOptionsData = [
+  {
+    title: 'Labels.brackets.cancelGame',
+    icon: <CrossIcon color={Color.arcticLime} />,
+    id: 1,
+  },
+  {
+    title: 'Labels.brackets.subPlayer',
+    icon: <EditIconPencil />,
+    id: 2,
+  },
+  {
+    title: '2 of 3 all to 11 by 2',
+    icon: <UsersIcon />,
+    id: 3,
+  },
+];
+
+export const MatchRoundArray = ['Round 1', 'Round 2', 'Round 3'];
 export const tabsWithIcon = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },

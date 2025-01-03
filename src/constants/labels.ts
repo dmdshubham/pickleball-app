@@ -58,8 +58,9 @@ export const Buttons = {
   REJECT: 'Reject',
   CLOSE: 'Close',
   SendMessage: 'Send Message',
-  CREATE: 'Create',
   DECLINE: 'Decline',
+  COMPLETE: 'Complete',
+  CREATE: 'Create',
   INVITE_PLAYERS:"Invite Players"
 };
 
@@ -669,6 +670,14 @@ export const Labels = {
   brackets: {
     pickupPickleball: 'Pickup Pickleball',
     invitesYouToPlay: 'Invites you to play',
+    startOver: 'Start over',
+    cancelGame: 'Cancel Game',
+    subPlayer: 'Sub a player',
+    backRound: 'Back to Round 2',
+    deleteAllRoundsDescription:
+      'Are you sure you want to delete all rounds and matches and start the game day over?',
+    cancelGameDesc:
+      'Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.',
   },
 };
 
