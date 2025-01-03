@@ -209,7 +209,7 @@ const GameInfo = ({ route }) => {
   };
 
   const onEditGame = () => {
-    // push(screens.CREATE_NEW_GAME, { isEdit: true });
+    push(screens.CREATE_NEW_GAME, { isEdit: true, gameDetails:gameDetailData });
   };
 
   const organiserSettingsView = () => (

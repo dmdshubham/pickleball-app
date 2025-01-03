@@ -15,6 +15,11 @@ import {
   FontSizes,
   Fonts,
   InputMode,
+  MILLISECONDS_PER_HOUR,
+  MILLISECONDS_PER_Minute,
+  ProMaxLevel,
+  ProMinLevel,
+  RatingRange,
   SkillLevelRange,
   Spacing,
   UnitOfTime,
@@ -48,8 +53,9 @@ import { useFocusEffect } from '@react-navigation/native';
 import { DateData } from 'react-native-calendars';
 import moment from 'moment';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { getDateData } from '@utils/commonUtils';
+import { SkillLevelRangeItem } from '@components/Filters/types';
 
-const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
 
 const wheelProps = {
   wheelHeight: 90,
@@ -58,7 +64,7 @@ const wheelProps = {
 
 const CreateNewGame = ({ route }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const { isEdit, isBackPress } = route?.params;
+  const { isEdit, isBackPress, gameDetails } = route?.params;
   const [selectedDate, setSelectedDate] = useState<DateData>();
   const [startTimeValue, setStartTimeValue] = useState(
     moment().diff(moment().startOf(UnitOfTime.day)),
@@ -76,25 +82,30 @@ const CreateNewGame = ({ route }) => {
     max: '',
   });
 
+  const [preSelectedSkillLevel, setPreSelectedSkillLevel] = useState<{ min?: string; max?: string }>({
+    min: '',
+    max: '',
+  });
+
   const { userData } = useGetUserDetails();
   const { players_type, game_format } = userData || {};
 
   const gameTypeData = CreateGameTypeData ? CreateGameTypeData : [];
-  const [data, setData] = useState(gameTypeData);
+  const [data, setData] = useState(JSON.parse(JSON.stringify(gameTypeData)));
   const [createGameData, setCreateGameData] = useState(gameFormatInfo);
   const [createPlayerData, setGamePlayerData] = useState(gamePlayerInfo);
   const [gameType, setGameType] = useState<string>('');
   const [playerType, setPlayerType] = useState<number>(0);
   const [gameFormats, setGameFormats] = useState<number>(0);
+  const [isCustomPreSelected, setIsCustom] = useState<boolean>(false);
 
-  const [selectedGameFormat, setSelectedGameFormat] = useState<number[]>([]);
   const [isDuprConnectionReq, setIsDuprConnectionReq] = useState(false);
   const [isResultSubmitToDupr, setIsResultSubmitToDupr] = useState(false);
-  const [selectedTimezone, setSelectedTimezone] = useState('');
   const [SkillLevelRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
   const userProps = useUserTrackingProps();
+  const { t } = useTranslation();
 
   useFocusEffect(
     useCallback(() => {
@@ -107,10 +118,8 @@ const CreateNewGame = ({ route }) => {
         setPlayerType(0);
         setGameFormats(0);
         setSelectedUnlimited(false);
-        setSelectedGameFormat([]);
         setIsDuprConnectionReq(false);
         setIsResultSubmitToDupr(false);
-        setSelectedTimezone('');
         setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));
       }
     }, [isBackPress]),
@@ -121,38 +130,93 @@ const CreateNewGame = ({ route }) => {
   }, []);
 
   useEffect(() => {
-    if (players_type) {
-      setGamePlayerData(prevData =>
-        prevData.map(item => ({
-          ...item,
-          content: item.content.map(subItem =>
-            subItem.id === players_type
-              ? { ...subItem, isSelected: true }
-              : subItem,
-          ),
-        })),
-      );
+    if (players_type && !isEdit) {
+      preFillPlayerType(players_type)
       setPlayerType(players_type);
     }
   }, [players_type]);
 
+  const preFillPlayerType = (selectedPlayerType: number) => {
+    setGamePlayerData(prevData =>
+      prevData.map(item => ({
+        ...item,
+        content: item.content.map(subItem =>
+          subItem.id === selectedPlayerType
+            ? { ...subItem, isSelected: true }
+            : subItem,
+        ),
+      })),
+    );
+  }
+
   useEffect(() => {
-    if (game_format) {
-      setCreateGameData(prevData =>
-        prevData.map(item => ({
-          ...item,
-          content: item.content.map(subItem =>
-            subItem.id === game_format
-              ? { ...subItem, isSelected: true }
-              : subItem,
-          ),
-        })),
-      );
+    if (game_format && !isEdit) {
+      preFillGameFormat(game_format)
       setGameFormats(game_format);
     }
   }, [game_format]);
 
-  const { t } = useTranslation();
+  const preFillGameFormat = (selectedGameFormat: number) => {
+    setCreateGameData(prevData =>
+      prevData.map(item => ({
+        ...item,
+        content: item.content.map(subItem =>
+          subItem.id === selectedGameFormat
+            ? { ...subItem, isSelected: true }
+            : subItem,
+        ),
+      })),
+    );
+  }
+
+  useEffect(()=>{
+    if(isEdit){
+      if (gameDetails.is_private)
+        data[0].content[1].isSelected = true; // Private
+      else data[0].content[0].isSelected = true; // Public
+      setData(data)
+      preFillGameFormat(gameDetails.game_format_id)
+      preFillPlayerType(gameDetails.players_type_id)
+      if(gameDetails.start_date){
+        const dateData = getDateData(gameDetails.start_date)
+        setSelectedDate(dateData);
+        const startTime = (dateData.hour * MILLISECONDS_PER_HOUR) + (dateData.minute * MILLISECONDS_PER_Minute)
+        setStartTimeValue(startTime)
+      }
+      if(gameDetails.end_date){
+        const dateData = getDateData(gameDetails.end_date)
+        const endTime = (dateData.hour * MILLISECONDS_PER_HOUR) + (dateData.minute * MILLISECONDS_PER_Minute)
+        setEndTimeValue(endTime)
+      }
+      if(gameDetails.max_players === 0){
+        setSelectedUnlimited(true)
+      }
+      else{
+        setNumberOfPlayers(gameDetails.max_players.toString())
+      }
+      setPreSelectedSkillLevel({min: gameDetails.skill_min_level, max: gameDetails.skill_max_level})
+      getSelectedSkillRange(gameDetails.skill_min_level, gameDetails.skill_max_level)
+      setDescription(gameDetails.description)
+    }
+  },[isEdit, gameDetails])
+
+
+  const getSelectedSkillRange = (skill_min_level : number, skill_max_level: number) => {
+    let gameLevel = `${skill_min_level.toFixed(1)}-${skill_max_level.toFixed(1)}`;
+    if(skill_min_level.toString() === ProMinLevel && skill_max_level.toFixed(1) === ProMaxLevel){
+      gameLevel = RatingRange.pro
+    } 
+    let isCustom = true;
+    SkillLevelRangeData.map((skillType: SkillLevelRangeItem)=>{
+      if(skillType.range === gameLevel){
+        isCustom = false
+        skillType.isSelect = true
+      }
+      return skillType;
+    })
+    setIsCustom(isCustom)
+    setRatingRangeData(SkillLevelRangeData);
+  }
 
   const onRequireDuprAccountToggle = (isEnabled: boolean) => {
     setIsDuprConnectionReq(isEnabled);
@@ -395,6 +459,8 @@ const CreateNewGame = ({ route }) => {
                 SkillLevelRangeData={SkillLevelRangeData}
                 setRatingRangeData={setRatingRangeData}
                 isBackPress={isBackPress}
+                resetRating={isCustomPreSelected}
+                skillLevel={preSelectedSkillLevel}
               />
 
               <View style={styles.toggleContainer}>

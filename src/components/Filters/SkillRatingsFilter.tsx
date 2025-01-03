@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { TextInput, TextInputProps, View, ViewStyle } from 'react-native';
+import { TextInput, View } from 'react-native';
 import Text from '@components/Text';
 import SkillRatingsList from '@screens/ProfileRating/RatingsInfo/SkillRatingsList';
 import { styles } from './styles';
@@ -18,6 +18,7 @@ const SkillRatingsFilter = ({
   scrollEnabled = true,
   resetRating,
   isBackPress,
+  skillLevel,
 }: SkillRatingProps) => {
   const { t } = useTranslation();
   const [showCustomInput, setShowCustomInput] = useState(
@@ -41,6 +42,14 @@ const SkillRatingsFilter = ({
         });
     }
   }, [selectedSkillRange, startRange, endRange, showCustomInput]);
+
+  useEffect(() => {
+    setShowCustomInput(resetRating ?? false);
+    if(skillLevel){
+      setStartRange(skillLevel?.min ? skillLevel.min.toString() : "")
+      setEndRange(skillLevel?.max ? skillLevel.max.toString() : "")
+    }
+  }, [resetRating, skillLevel])
 
   useEffect(() => {
     if (selectedSkillRange) {

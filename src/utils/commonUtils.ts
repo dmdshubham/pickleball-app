@@ -628,3 +628,16 @@ export const handleGoToSetting = async () => {
 export const foramtDateToTime = (time: string) => {
   return moment.utc(time).format(DateFormat.HH_MM_A);
 };
+
+export const getDateData = (dateObj: string) => {
+  const date = new Date(dateObj)
+  return {
+    year: date.getFullYear(),
+    month: date.getMonth() + 1,
+    day: date.getDate(),
+    timestamp: '',
+    dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
+    hour: date.getUTCHours(),
+    minute: date.getUTCMinutes(),
+  }
+}

@@ -16,10 +16,19 @@ export interface GameLocationCollection {
 
 export interface GameDetailResponse {
   is_admin: boolean;
+  is_private: boolean;
   players_joined: ProfileInfoProps[];
   players_invited: ProfileInfoProps[];
   allow_invite_others?: boolean;
   allow_private_message_admin?: boolean;
+  start_date: string;
+  end_date: string;
+  game_format_id: number;
+  players_type_id: number;
+  max_players: number;
+  skill_min_level: number;
+  skill_max_level: number;
+  description: string;
 }
 
 export const validateNearByGameData = nearByGameRes => {
@@ -70,18 +79,36 @@ export const changeApiGameObj = (apiGameObj: any) => {
 export const changeGameDetailObj = (apiGameDetailObj: any) => {
   let gameDetailObj: GameDetailResponse = {
     is_admin: false,
+    is_private: false,
     players_invited: [],
     players_joined: [],
     allow_invite_others: false,
     allow_private_message_admin: false,
+    start_date: '',
+    end_date: '',
+    game_format_id: 0,
+    players_type_id: 0,
+    max_players: 0,
+    skill_min_level: 0,
+    skill_max_level: 0,
+    description: '',
   };
   if (apiGameDetailObj) {
     gameDetailObj.is_admin = apiGameDetailObj.is_admin;
+    gameDetailObj.is_private = apiGameDetailObj.is_private;
     gameDetailObj.players_invited = apiGameDetailObj.players_invited;
     gameDetailObj.players_joined = apiGameDetailObj.players_joined;
     gameDetailObj.allow_invite_others = apiGameDetailObj.allow_invite_others;
     gameDetailObj.allow_private_message_admin =
       apiGameDetailObj.allow_private_message_admin;
+    gameDetailObj.start_date = apiGameDetailObj.start_date;
+    gameDetailObj.end_date = apiGameDetailObj.end_date;
+    gameDetailObj.game_format_id = apiGameDetailObj.game_format_id;
+    gameDetailObj.players_type_id = apiGameDetailObj.players_type_id;
+    gameDetailObj.max_players = apiGameDetailObj.max_players;
+    gameDetailObj.skill_min_level = apiGameDetailObj.skill_min_level;
+    gameDetailObj.skill_max_level = apiGameDetailObj.skill_max_level;
+    gameDetailObj.description = apiGameDetailObj.description;
   }
   return gameDetailObj;
 };
