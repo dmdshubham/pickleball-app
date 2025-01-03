@@ -7,7 +7,11 @@ import { FontSizes, Opacity } from '@constants/common';
 import { bracketBuilderStyles } from '../styles';
 import { AbsoluteOptionsProps } from '../types';
 
-const AbsoluteOptions = ({ isVisible, data }: AbsoluteOptionsProps) => {
+const AbsoluteOptions = ({
+  isVisible,
+  data,
+  onClickMenuItem,
+}: AbsoluteOptionsProps) => {
   return isVisible ? (
     <View style={bracketBuilderStyles.absoluteOptionContainer}>
       <FlatList
@@ -16,11 +20,11 @@ const AbsoluteOptions = ({ isVisible, data }: AbsoluteOptionsProps) => {
         ItemSeparatorComponent={() => (
           <View style={bracketBuilderStyles.itemLineSeparator} />
         )}
-        renderItem={({ item: val }) => (
+        renderItem={({ item: val, index }) => (
           <TouchableOpacity
             style={bracketBuilderStyles.optionsButtonStyle}
             activeOpacity={Opacity.opacity7}
-            onPress={() => {}}>
+            onPress={() => onClickMenuItem(index)}>
             <Text
               style={bracketBuilderStyles.absoluteOptionsTitle}
               fontSize={rf(FontSizes.fontMedium1)}

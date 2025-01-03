@@ -99,4 +99,5 @@ export const APP_SETTINGS = 'AppSettings';
 export const SCRAMBLE_BASICINFO = 'ScrambleBasicinfo';
 export const ADD_PLAYEERS = 'AddPlayers';
 export const MYGAMES = 'MyGames';
-export const BRACKET_GAME_PREVIEW='PreviewGame';
+export const BRACKET_GAME_PREVIEW = 'PreviewGame';
+export const BRACKET_MATCH_LIST = 'MatchesList';

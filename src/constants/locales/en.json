@@ -64,7 +64,8 @@
     "JOIN_GROUP": "Join group",
     "TRY_AGAIN": "Retry",
     "BACK_TO_COURTS": "Back to courts",
-    "DECLINE": "Decline"
+    "DECLINE": "Decline",
+    "COMPLETE":"Complete"
   },
 
   "Placeholders": {
@@ -684,7 +685,13 @@
       "noGamesToShowYet": "No Games to show yet",
       "dublicate": "Dublicate",
       "edit": "Edit",
-      "delete": "Delete"
+      "delete": "Delete",
+      "startOver": "Start over",
+      "cancelGame":"Cancel Game",
+      "subPlayer":"Sub a player",
+      "backRound":"Back to Round 2",
+      "deleteAllRoundsDescription": "Are you sure you want to delete all rounds and matches and start the game day over?",
+      "cancelGameDesc":"Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings."
     }
   },
 

@@ -58,7 +58,8 @@ export const Buttons = {
   REJECT: 'Reject',
   CLOSE: 'Close',
   SendMessage: 'Send Message',
-  DECLINE:'Decline'
+  DECLINE: 'Decline',
+  COMPLETE: 'Complete',
 };
 
 export const Placeholders = {
@@ -655,10 +656,18 @@ export const Labels = {
     repeat: 'Repeat',
     never: 'never',
   },
-  brackets:{
+  brackets: {
     pickupPickleball: 'Pickup Pickleball',
-    invitesYouToPlay: 'Invites you to play'
-  }
+    invitesYouToPlay: 'Invites you to play',
+    startOver: 'Start over',
+    cancelGame: 'Cancel Game',
+    subPlayer: 'Sub a player',
+    backRound: 'Back to Round 2',
+    deleteAllRoundsDescription:
+      'Are you sure you want to delete all rounds and matches and start the game day over?',
+    cancelGameDesc:
+      'Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.',
+  },
 };
 
 export const ApiKeys = {

@@ -8,7 +8,7 @@ export interface CardData {
 export interface CardProps {
   data: CardData;
   handlePress: () => void;
-  style?: ViewStyle
+  style?: ViewStyle;
 }
 
 export interface PickupCardItemProps {
@@ -39,7 +39,7 @@ export interface InviteGameCardProps {
   gameFormat: string;
   inviterName: string;
   inviterUserImg: string;
-};
+}
 
 export interface AbsoluteOptionsProps {
   isVisible: boolean;
@@ -47,6 +47,7 @@ export interface AbsoluteOptionsProps {
     title: string;
     icon: JSX.Element;
   }[];
+  onClickMenuItem: (id: number) => void;
 }
 
 export type CellRendererProps<ItemT> = {
@@ -55,3 +56,24 @@ export type CellRendererProps<ItemT> = {
   index: number;
   item: ItemT;
 };
+
+export interface Player {
+  player: string;
+}
+
+export interface Score {
+  team1: string;
+  team2: string;
+}
+
+export interface ScoreCardProps {
+  id: string;
+  match: string;
+  date: string;
+  time: string;
+  location: string;
+  team1: Player[];
+  team2: Player[];
+  score: Score[];
+  totalScore: Score;
+}

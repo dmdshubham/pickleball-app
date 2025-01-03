@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/card';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -11,7 +10,6 @@ import { Color, Fonts, FontSizes } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
-
 import {
   pickupPickleball,
   schedulePickupGames,
@@ -25,15 +23,26 @@ const BracketBuilder = () => {
   const { t } = useTranslation();
   const handlePress = (item: PickupCardItemProps) => {
     switch (item?.title) {
-      case BracketBuilderEnum.MY_GAMES:        
+      case BracketBuilderEnum.MY_GAMES:
         navigate(screens.MYGAMES);
+        break;
+      case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
+        setIsPopupVisible(true);
         break;
       default:
         break;
     }
   };
 
-  const _handleSchedulePickup = () => {};
+  const _handleSchedulePickup = (id: number) => {
+    setIsPopupVisible(false);
+    if (id == 1) {
+      navigate(screens.SCRAMBLE_BASICINFO);
+    } else if (id == 3) {
+      navigate(screens.BRACKET_MATCH_LIST);
+    }
+  };
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
@@ -67,7 +76,7 @@ const BracketBuilder = () => {
             renderItem={({ item }) => (
               <ScheduleGameCard
                 data={item}
-                handlePress={() => _handleSchedulePickup()}
+                handlePress={() => _handleSchedulePickup(item?.id)}
               />
             )}
             keyExtractor={(_, index) => index?.toString()}
