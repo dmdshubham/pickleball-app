@@ -19,17 +19,18 @@ import {
   FontSizes,
   Opacity,
   Spacing,
+  ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
 import { CHAT_USER_DEFAULT_PIC, CheckCircle } from '@assets/images';
 import { GROUP_CHANNEL, GROUP_CHANNEL_CREATE } from '@constants/screens';
 import { goBack, replace } from '@utils/navUtils';
-import { alertBox } from '@utils/commonUtils';
 import { ChatUserListProps } from '../types';
 import { channelCreateStyles } from './styles';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const GroupChannelCreateFragment =
   createGroupChannelCreateFragment<SendbirdUser>({
@@ -120,10 +121,7 @@ const GroupChannelCreate = ({ route: { params } }: any) => {
         });
       }
     } catch (error) {
-      alertBox({
-        title: t('Labels.chatFeed.ErrorCreatingGroup'),
-        message: error?.toString() ?? '',
-      });
+      ShowGlobalToast(error?.toString() ?? '', ToastEnumType.error)
     }
   }, [selectedUsers, replaceToGroupChannelScreen]);
 

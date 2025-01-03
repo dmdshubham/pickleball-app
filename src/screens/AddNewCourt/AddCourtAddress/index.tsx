@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
-import { View, Alert, Pressable, Linking } from 'react-native';
+import { View, Pressable, Linking } from 'react-native';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import CustomMap from '@components/CustomMap';
 import { autosuggestStyle, styles } from './styles';
@@ -7,7 +7,7 @@ import Config from 'react-native-config';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
-import { Color, Length, MapRadius } from '@constants/common';
+import { Color, Length, MapRadius, ToastEnumType } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
 import LocationDeniedView from '@components/LocationDeniedView';
@@ -23,6 +23,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { ClearButtonMode } from '@enums/ENUM';
 import { LongPressEvent } from 'react-native-maps';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
   const customMapViewRef = useRef(null);
@@ -139,7 +140,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
             });
           }}
           onFail={error => {
-            Alert.alert(`Error: ${error}`);
+            ShowGlobalToast(error, ToastEnumType.error)
           }}
           query={{
             key: `${Config.GOOOGLE_KEY}`,

@@ -1,10 +1,14 @@
+import { Alert } from 'react-native';
+import { AxiosError } from 'axios';
+
 import client from '@apis/Config/axiosConfig';
 import { RequestFunction } from '@apis/Config/commonRequests';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { Status } from '@enums/ENUM';
 import { logoutUser, reset } from '@utils/navUtils';
-import { AxiosError } from 'axios';
-import { Alert } from 'react-native';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { Timeout, ToastEnumType } from '@constants/common';
+
 const alertRef = { current: false };
 // Utility function to handle errors in the request
 export const handleError = (error: AxiosError): Promise<AxiosError> => {
@@ -13,29 +17,26 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
   }
 
   if (!error?.response) {
-    Alert.alert(API_ERROR_RESPONSE.SERVER_ERROR);
+    ShowGlobalToast(API_ERROR_RESPONSE.SERVER_ERROR, ToastEnumType.error, Timeout.timeout3Sec);
   } else {
     const errorMessage = error?.response?.data?.error;
 
     if (errorMessage === API_ERROR_RESPONSE.FAV_COURT_SERVER_ERROR) {
-      Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
+      ShowGlobalToast(API_ERROR_RESPONSE.FAV_COURT_ERROR, ToastEnumType.error, Timeout.timeout3Sec);
       return;
     }
 
     const _handleError500 = () => {
       if (errorMessage?.includes(Status.Status400)) {
-        Alert.alert(
-          API_ERROR_RESPONSE.PHONE_NUMBER_ERROR,
-          API_ERROR_RESPONSE.PHONE_NUMBER_NOT_VALID,
-        );
+        ShowGlobalToast(API_ERROR_RESPONSE.PHONE_NUMBER_NOT_VALID, ToastEnumType.error, Timeout.timeout3Sec);
       } else {
-        Alert.alert(API_ERROR_RESPONSE.ERROR_500);
+        ShowGlobalToast(API_ERROR_RESPONSE.ERROR_500, ToastEnumType.error, Timeout.timeout3Sec);
       }
     };
 
     switch (error?.response?.status) {
       case 400:
-        Alert.alert(errorMessage);
+        ShowGlobalToast(errorMessage, ToastEnumType.error, Timeout.timeout3Sec);
         break;
       case 401:
         if (!alertRef.current) {
@@ -52,19 +53,19 @@ export const handleError = (error: AxiosError): Promise<AxiosError> => {
         }
         break;
       case 404:
-        Alert.alert(API_ERROR_RESPONSE.ERROR_404);
+        ShowGlobalToast(API_ERROR_RESPONSE.ERROR_404, ToastEnumType.error, Timeout.timeout3Sec);
         break;
       case 500:
         _handleError500();
         break;
       case 412:
-        Alert.alert(API_ERROR_RESPONSE.ERROR_412);
+        ShowGlobalToast(API_ERROR_RESPONSE.ERROR_412, ToastEnumType.error, Timeout.timeout3Sec);
         break;
       case 409:
-        Alert.alert(errorMessage);
+        ShowGlobalToast(errorMessage, ToastEnumType.error, Timeout.timeout3Sec);
         break;
       default:
-        Alert.alert(API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE);
+        ShowGlobalToast(API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE, ToastEnumType.error, Timeout.timeout3Sec);
     }
   }
 
