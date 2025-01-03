@@ -28,4 +28,17 @@ export const styles = StyleSheet.create({
     lineHeight: Spacing.large3,
     color: Color.arcticLime,
   },
+  versioncontainer: {
+    flex: Dimension.xxxxSmall2,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    paddingTop: Spacing.xxxLarge4,
+    paddingBottom: Spacing.large1
+  },
+  versionText: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+    fontFamily: Fonts.workSansMedium,
+  },
 });
