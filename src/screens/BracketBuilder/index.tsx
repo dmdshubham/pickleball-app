@@ -35,6 +35,9 @@ const BracketBuilder = () => {
       case BracketBuilderEnum.MY_GAMES:
         navigate(screens.MY_GAMES);
         break;
+      case BracketBuilderEnum.RECORD_A_GAME:
+        setIsPopupVisible(true);
+        break;
       case BracketBuilderEnum.CREATE_AND_PLAY:
         setOptionType(BracketBuilderEnum.CREATE_AND_PLAY);
         setIsPopupVisible(true);

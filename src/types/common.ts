@@ -1,6 +1,7 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, ViewProps, ViewStyle } from 'react-native';
+import { CalendarProps } from 'react-native-calendars';
 import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
 interface CourtAvailability {
@@ -383,4 +384,15 @@ export interface GeoAddressComponentType {
   long_name: string;
   short_name: string;
   types: string[];
+}
+
+export interface CalendarDateSelectTypeProps {
+  isVisible: boolean;
+  onPressClose: () => void;
+  minDate?: number;
+  maxDate?: number;
+  markedDates?: CalendarProps['markedDates'];
+  theme?:CalendarProps['theme'];
+  onDayPress?:CalendarProps['onDayPress'];
+  initialDate?:CalendarProps['initialDate'];
 }
