@@ -714,22 +714,34 @@ export const countryPhoneLengthArr = [
   { countryCode: '+263', numberLength: 9 }, // Zimbabwe
 ];
 
-export const scrambleTypeDummyData = [
-  { label: 'playe', value: 1 },
-  { label: 'Not Playe', value: 2 },
+export const scrambleGenderDummyData = [
+  { label: 'Any', value: 1 },
+  { label: 'Womens', value: 2 },
+  { label: 'Mens', value: 3 },
 ];
 
-export const scrambleFromDummyData = [
-  { label: '1', value: 1 },
-  { label: '2', value: 2 },
-  { label: '3', value: 3 },
-  { label: '4', value: 4 },
+export const scrambleRepeatDummyData = [
+  { label: 'Never', value: 1 },
+  { label: 'Every Day', value: 2 },
+  { label: 'Every Week', value: 3 },
+  { label: 'Every 2 Weeks', value: 4 },
 ];
-export const scrambleToDummyData = [
-  { label: '1', value: 1 },
-  { label: '2', value: 2 },
-  { label: '3', value: 3 },
-  { label: '4', value: 4 },
+
+export const scrambleAgeData = Array.from({ length: 90 }, (_, i) => {
+  const age = i + 10;
+  return { label: `${age}`, value: age };
+});
+export const scrambleStopAutomationPriorData = [
+  { label: '30 minutes', value: 1 },
+  { label: '60 minutes', value: 2 },
+  { label: '90 minutes', value: 3 },
+  { label: '1200 minutes', value: 4 },
+];
+
+export const friendsDummyData = [
+  { name: 'Cara Tyson', isSelected: false, id: 1, ratting: 4.5 },
+  { name: 'Dwaine Wright', isSelected: false, id: 2, ratting: 3.5 },
+  { name: 'Karen Hudson', isSelected: false, id: 3, ratting: 4.5 },
 ];
 
 export const pickupPickleball = [
