@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { View, SafeAreaView, TouchableOpacity, FlatList } from 'react-native';
+import { View, TouchableOpacity, FlatList } from 'react-native';
 import moment, { Moment } from 'moment';
 import {
   FontSizes,
@@ -7,7 +7,6 @@ import {
   Fonts,
   DateFormat,
   ButtonRole,
-  Percentages,
   Dimension,
   Timeout,
   CountInt,
@@ -32,9 +31,9 @@ import {
 import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
 import { CalendarGameType } from '@enums/ENUM';
 import ActivityIndicator from '@components/ActivityIndicator';
-import { ArrowLeft, CalendarOutlineIcon } from '@assets/images';
+import { ArrowLeft } from '@assets/images';
 import { goBack } from '@utils/navUtils';
-import Button from '@components/Button';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 
 const CalendarFeed = () => {
   const { CalenderEventGameInfo, fetchCalendarMonthEvents, loading } =
@@ -225,7 +224,7 @@ const CalendarFeed = () => {
         );
 
   return (
-    <SafeAreaView style={styles.safeAreaContainer}>
+    <CommonSafeAreaView>
       <View style={styles.container}>
         <TextWrapper style={styles.header}>
           <View style={styles.iconAndTextWrapper}>
@@ -239,9 +238,9 @@ const CalendarFeed = () => {
               content={'Labels.calendarFeed.Calendar'}
             />
           </View>
-          {/* <CalendarOutlineIcon fillRule="evenodd" stroke={Color.arcticLime} /> */}
         </TextWrapper>
-        <View style={styles.buttonRowWrapper}>
+        {/** time being disabling this two options as per nick's suggestion */}
+        {/* <View style={styles.buttonRowWrapper}>
           <Button
             color={Color.white}
             titleStyle={styles.buttonTitle}
@@ -259,7 +258,7 @@ const CalendarFeed = () => {
             role={monthButtonRoleSwitch}
             titleStyle={styles.buttonTitle}
           />
-        </View>
+        </View> */}
         <View>
           <CalendarHeading
             monthAndWeekText={calendarHeaderTitle}
@@ -284,7 +283,7 @@ const CalendarFeed = () => {
         </View>
       </View>
       <ActivityIndicator visible={loading} />
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

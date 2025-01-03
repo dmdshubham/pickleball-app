@@ -430,7 +430,9 @@ export enum Length {
   length5 = 5,
   length6 = 6,
   length10 = 10,
-  length15 = 15
+  length15 = 15,
+  length30 = 30,
+  length200 = 200,
 }
 
 export enum InputMode {
@@ -561,7 +563,7 @@ export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 export const KM_TO_MILES = 0.621371;
 
-export const GenderList = ['Male', 'Female', 'Other'];
+export const GenderList = ['Male', 'Female'];
 export const distanse = [
   'Within 10 miles',
   'Within 20 miles',
