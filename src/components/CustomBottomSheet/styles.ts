@@ -11,6 +11,6 @@ export const styles = StyleSheet.create({
         backgroundColor: Color.black,
         borderTopLeftRadius: BorderRadius.large2,
         borderTopRightRadius: BorderRadius.large2,
-        padding: Spacing.medium4,
+        paddingHorizontal: Spacing.medium4,
       },
 })

@@ -25,7 +25,7 @@ import SignUpModal from '@components/SignUpModal';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { replace } from '@utils/navUtils';
 import { BottomTabBarIconProps } from './../types/common';
-import { Color } from '../constants/common';
+import { Color, Height } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
 import {
@@ -205,7 +205,7 @@ const TabNavigator = () => {
       <CustomBottomSheet
         visible={showBottonSheet}
         onClose={hideCenterActionButtons}>
-        <View style={{ bottom: 100 }}>
+        <View style={{ bottom: Height.height50 }}>
           {/* TODO: Need to set spacing and placing of action buttons */}
           <CenterActionButtons
             hideCenterActionButtons={hideCenterActionButtons}
