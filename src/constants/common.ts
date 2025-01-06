@@ -71,7 +71,7 @@ export enum Color {
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
   transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
-  toastBackground = '#272727'
+  toastBackground = '#272727',
 }
 
 export enum BorderRadius {
@@ -515,6 +515,7 @@ export enum SliceNames {
   gameDetail = 'gameDetail',
   blockUser = 'blockUser',
   unblockuser = 'unblockUser',
+  reportUser = 'reportUser',
 }
 
 export enum GameType {

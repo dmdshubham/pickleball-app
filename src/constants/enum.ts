@@ -9,3 +9,11 @@ export enum ANIMATION_TYPE {
   FADE = 'fade',
   NONE = 'none',
 }
+
+export enum MODAL_ANIMATION_TYPE {
+  SLIDE_IN_UP = 'slideInUp',
+  SLIDE_OUT_DOWN = 'slideOutDown',
+  FADE_IN = 'fadeIn',
+  FADE_OUT = 'fadeOut',
+  SWIPE_DIRECTION_DOWN = 'down',
+}

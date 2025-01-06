@@ -70,6 +70,7 @@ const API_ENDPOINTS = {
   GET_FOLLOWING_LIST: 'v1/users/following/',
   GET_FOLLOWER_LIST: 'v1/users/followers/',
   GET_SEARCH_LIST: 'v1/users/search',
+  REPORT_USER: '/v1/users/report',
 };
 
 export default API_ENDPOINTS;
