@@ -14,6 +14,7 @@ const API_ERROR_RESPONSE = {
   ERROR_412:
     'Your account is not verified, Please verify your account before login.',
   POST_CREATE_GAME_API_ERROR: 'Error posting game details',
+  EDIT_GAME_API_ERROR: 'Error editing game details.',
   FAV_COURT_ERROR: 'You cannot select more than 5 favorite locations.',
   FAV_COURT_SERVER_ERROR: 'cannot have more than 5 favorite locations',
   NO_INTERNET_TITLE: 'NO_INTERNET',
