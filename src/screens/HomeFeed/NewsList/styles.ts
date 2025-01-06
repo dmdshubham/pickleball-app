@@ -22,6 +22,6 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.medium4,
   },
   bottomHight: {
-    height: Height.height300
+    height: Height.height120
   },
 });

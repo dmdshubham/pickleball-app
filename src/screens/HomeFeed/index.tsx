@@ -226,7 +226,7 @@ const HomeFeed = () => {
   };
 
   const shouldContentScroll = () => {
-    return tabName !== 'Labels.homeFeed.Nearby';
+    return true;
   };
 
   const onRefresh = async () => {
