@@ -773,6 +773,23 @@ export const pickupPickleball = [
       'Create a public or private pickup game for the future with players and groups.',
   },
 ];
+export const recordGameFormats = [
+  {
+    id: 1,
+    title: 'Doubles',
+    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+  },
+  {
+    id: 2,
+    title: 'Singles',
+    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+  },
+  {
+    id: 3,
+    title: 'Skinny singles',
+    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+  },
+];
 
 export const schedulePickupGames = [
   {
@@ -858,8 +875,8 @@ export const BracketsInviteData = [
     matchDifficulty: '3.0',
     playersCount: 4,
     date: '2025-01-07T14:30:00',
-    location:'Ahemdabad High tech court',
-    invitedDate:"2025-01-06T11:30:00"
+    location: 'Ahemdabad High tech court',
+    invitedDate: '2025-01-06T11:30:00',
   },
   {
     inviter: {
@@ -873,8 +890,8 @@ export const BracketsInviteData = [
     matchDifficulty: '4.0',
     playersCount: 8,
     date: '2025-01-019T18:30:00',
-    location:'New york new pickleball court',
-    invitedDate:"2025-01-17T11:30:00"
+    location: 'New york new pickleball court',
+    invitedDate: '2025-01-17T11:30:00',
   },
   {
     inviter: {
@@ -888,8 +905,8 @@ export const BracketsInviteData = [
     matchDifficulty: '2.5',
     playersCount: 6,
     date: '2025-02-04T08:30:00',
-    location:'Pickle ball court',
-    invitedDate:"2025-01-31T11:30:00"
+    location: 'Pickle ball court',
+    invitedDate: '2025-01-31T11:30:00',
   },
   {
     inviter: {
@@ -903,8 +920,8 @@ export const BracketsInviteData = [
     matchDifficulty: '3.5',
     playersCount: 10,
     date: '2025-01-25T10:00:00',
-    location:'Eureka valley rec center',
-    invitedDate:"2025-01-22T11:30:00"
+    location: 'Eureka valley rec center',
+    invitedDate: '2025-01-22T11:30:00',
   },
 ];
 
@@ -932,7 +949,7 @@ export const bracketTypeData = [
   { label: 'Mixed', value: 2 },
   { label: 'Singles', value: 3 },
   { label: 'Skinny', value: 4 },
-]
+];
 export const goingMemberList = [
   {
     first_name: 'Tamil',
