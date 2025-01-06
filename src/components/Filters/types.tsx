@@ -2,7 +2,7 @@ import { TextInputProps, ViewStyle } from 'react-native';
 
 export type ItemProps = { slugIndex: number; title: string; content: any };
 
-type SkillLevelRangeItem = {
+export type SkillLevelRangeItem = {
   label: string;
   range: string;
   note: string;
@@ -26,12 +26,18 @@ export interface CustomInputProps {
   onChangeText: TextInputProps['onChangeText'];
 }
 
+export interface skillLevelProp {
+  min?: string; 
+  max?: string;
+}
+
 export interface SkillRatingProps {
   ratingListStyle?: ViewStyle;
-  selectedSkillRating?: (val: { min?: string; max?: string }) => void;
+  selectedSkillRating?: (val: skillLevelProp) => void;
   SkillLevelRangeData?: RatingRangeData;
   setRatingRangeData?: SetRatingRangeData;
   scrollEnabled?: boolean;
   isBackPress?: boolean;
   resetRating?: boolean;
+  skillLevel?: skillLevelProp;
 }

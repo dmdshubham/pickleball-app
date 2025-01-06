@@ -725,6 +725,9 @@ export const ActionType = {
   LOGOUT: 'LOGOUT',
 };
 
+export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
+export const MILLISECONDS_PER_Minute = 60 * 1000;
+
 export const zIndex = {
   zIndex1000: 1000,
 };
