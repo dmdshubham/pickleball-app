@@ -643,3 +643,9 @@ export const getDateData = (dateObj: string) => {
 }
 export const truncateText = (text: string, limit: number) => 
   text.length > limit ? `${text.substring(0, limit)}...` : text;
+
+export const formatTimeInHHMM = (time : string) => {
+  if (!time) {return 'Not Set';}
+  const date = new Date(time);
+  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+};
