@@ -182,17 +182,13 @@ const CreateNewGame = ({ route }) => {
       if (gameDetails.start_date) {
         const dateData = getDateData(gameDetails.start_date);
         setSelectedDate(dateData);
-        const startTime =
-          dateData.hour * MILLISECONDS_PER_HOUR +
-          dateData.minute * MILLISECONDS_PER_Minute;
-        setStartTimeValue(startTime);
+       
+        setStartTimeValue(dateData);
       }
       if (gameDetails.end_date) {
         const dateData = getDateData(gameDetails.end_date);
-        const endTime =
-          dateData.hour * MILLISECONDS_PER_HOUR +
-          dateData.minute * MILLISECONDS_PER_Minute;
-        setEndTimeValue(endTime);
+       
+        setEndTimeValue(dateData);
       }
       if (gameDetails.max_players === 0) {
         setSelectedUnlimited(true);
