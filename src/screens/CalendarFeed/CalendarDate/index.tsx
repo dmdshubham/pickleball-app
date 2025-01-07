@@ -78,7 +78,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     let gamePlayers =
       item?.max_players === Length.length0
         ? t('Labels.calendarFeed.noLimit') + ' '
-        : `1/${item?.max_players} ${t('Labels.calendarFeed.Players')}`;
+        : `${item.how_many_joined}/${item?.max_players} ${t('Labels.calendarFeed.Players')}`;
 
     return (
       <CalendarEventCard

@@ -176,6 +176,7 @@ export interface GameEventProps {
     flags: null;
   };
   channel_url: string;
+  how_many_joined: number;
 }
 export interface CalendarDateEvents {
   date: string;
