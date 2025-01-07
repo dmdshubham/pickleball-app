@@ -14,10 +14,10 @@ import {
   Opacity,
 } from '@constants/common';
 import { CalendarImg, UsersIcon, VerticalDotsIcon } from '@assets/images';
+import AbsoluteOptions from '../components/AbsoluteOptions';
 import { GameCardItemProps } from '../types';
 import { gameCardStyles } from '../styles';
 import { GameCardOptionsData } from '../../../data/DummyDataList';
-import AbsoluteOptions from '../AbsoluteOptions';
 
 const GameCard = ({
   gameTitle,
@@ -44,7 +44,11 @@ const GameCard = ({
           <VerticalDotsIcon />
         </TouchableOpacity>
         {showOptions ? (
-          <AbsoluteOptions data={GameCardOptionsData} isVisible={showOptions} />
+          <AbsoluteOptions
+            onClickMenuItem={() => {}}
+            data={GameCardOptionsData}
+            isVisible={showOptions}
+          />
         ) : null}
       </View>
       <Text

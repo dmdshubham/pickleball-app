@@ -103,3 +103,5 @@ export const MY_GAMES = 'MyGames';
 export const CREATE_AND_PLAY = 'CreateAndPlay';
 export const BRACKET_GAME_PREVIEW='PreviewGame';
 export const BRACKET_GAME_CREATED='GameCreated';
+export const RECORD_GAME_SCREEN = 'RecordGame';
+export const RECORD_YOUR_GAMES = 'RecordYourGame';

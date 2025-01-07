@@ -266,6 +266,7 @@ export enum BracketBuilderEnum {
   SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
   INVITES = 'Invites',
   SCORE_11 = '11',
+  NOW = 'Now'
 }
 
 export enum BracketFormatEnum {
@@ -275,5 +276,8 @@ export enum BracketFormatEnum {
   DUPR_RATING_SESSION = 'DUPR Rating Session',
   TEAM = 'Team',
   SINGLE_ELIMINATION = 'Single elimination',
-  DOUBLE_ELIMINATION = 'Double elimination'
+  DOUBLE_ELIMINATION = 'Double elimination',
+  DOUBLES = 'Doubles',
+  SINGLES = 'Singles',
+  SKINNY_SINGLES = 'Skinny singles',
 }

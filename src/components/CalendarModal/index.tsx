@@ -1,12 +1,28 @@
+import { Fragment, useRef, useState } from 'react';
+import { View, TouchableOpacity } from 'react-native';
+import moment from 'moment';
+import { Calendar, DateData } from 'react-native-calendars';
+import { t } from 'i18next';
+import TimePicker from '@react-native-community/datetimepicker';
+
 import { CrossIcon } from '@assets/images';
 import ModalView from '@components/ModalView';
-import { Dimension, Opacity } from '@constants/common';
-import { View } from 'react-native';
-import { Calendar, DateData } from 'react-native-calendars';
-import { TouchableOpacity } from 'react-native-gesture-handler';
-import { calendarDateStyles, CalendarThemeStyle } from './styles';
+import {
+  Color,
+  Dimension,
+  FontSizes,
+  Opacity,
+  PickerDisplayEnum,
+  PickerModeEnum,
+  Timeout,
+  TimePickerButtonEnum,
+} from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
+import { isAndroid, isiOS } from '@constants/platform';
+import Text from '@components/Text';
+import { rf } from '@utils/commonUtils';
 import { CalendarDateSelectTypeProps } from './../../types/common';
+import { calendarDateStyles, CalendarThemeStyle } from './styles';
 
 const CalendarDateSeleteModal = ({
   isVisible,
@@ -17,28 +33,128 @@ const CalendarDateSeleteModal = ({
   theme,
   onDayPress,
   initialDate,
+  isTimeSelect,
+  selectedTime,
 }: CalendarDateSelectTypeProps) => {
+  const [showTimePicker, setShowTimePicker] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<Date>(moment().toDate());
+  const [time, setTime] = useState<number>(moment().valueOf());
+  const hideCalendarView = useRef<boolean>(false);
+
+  const _handleConfirmButton = (timeStamp?: number) => {
+    if (selectedTime && (time || timeStamp)) {
+      isAndroid && timeStamp ? selectedTime(timeStamp) : selectedTime(time);
+      onPressClose();
+      setTimeout(() => {
+        setShowTimePicker(false);
+      }, Timeout.timeout200);
+    }
+  };
   return (
     <ModalView animationType={ANIMATION_TYPE.FADE} visible={isVisible}>
       <View style={calendarDateStyles.calendarModal}>
-        <TouchableOpacity
-          style={calendarDateStyles.crossIconbutton}
-          activeOpacity={Opacity.opacity7}
-          onPress={onPressClose}>
-          <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-        </TouchableOpacity>
-        <View style={calendarDateStyles.calendarStyle}>
-          <Calendar
-            minDate={minDate}
-            onDayPress={onDayPress}
-            disableMonthChange
-            hideExtraDays
-            maxDate={maxDate}
-            initialDate={initialDate}
-            markedDates={markedDates}
-            theme={theme ? theme : CalendarThemeStyle}
+        {!hideCalendarView.current && (
+          <Fragment>
+            <TouchableOpacity
+              style={calendarDateStyles.crossIconbutton}
+              activeOpacity={Opacity.opacity7}
+              onPress={() => {
+                if (onPressClose) {
+                  onPressClose();
+                  setTimeout(() => {
+                    setShowTimePicker(false);
+                  }, Timeout.timeout200);
+                }
+              }}>
+              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+            </TouchableOpacity>
+            <View style={calendarDateStyles.calendarStyle}>
+              {!showTimePicker && (
+                <Calendar
+                  minDate={minDate}
+                  onDayPress={(date: DateData) => {
+                    if (onDayPress) {
+                      onDayPress(date);
+                    }
+                    if (isTimeSelect) {
+                      setShowTimePicker(true);
+                      setSelectedDate(moment(date.timestamp).toDate());
+                      hideCalendarView.current = isiOS ? false : true;
+                    }
+                  }}
+                  disableMonthChange
+                  hideExtraDays
+                  maxDate={maxDate}
+                  initialDate={initialDate}
+                  markedDates={markedDates}
+                  theme={theme ? theme : CalendarThemeStyle}
+                />
+              )}
+              {isiOS && isTimeSelect && showTimePicker ? (
+                <Fragment>
+                  <TimePicker
+                    mode={PickerModeEnum.time}
+                    onChange={val => setTime(val.nativeEvent.timestamp)}
+                    value={selectedDate}
+                    display={PickerDisplayEnum.spinner}
+                  />
+                  <TouchableOpacity
+                    onPress={() => _handleConfirmButton()}
+                    activeOpacity={Opacity.opacity7}
+                    style={calendarDateStyles.transparentTextButton}>
+                    <Text
+                      fontSize={rf(FontSizes.fontMedium1)}
+                      style={calendarDateStyles.buttonTitleStyle}
+                      color={Color.arcticLime}
+                      content="Buttons.CONFIRM"
+                    />
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() => {
+                      if (onPressClose) {
+                        onPressClose();
+                        setTimeout(() => {
+                          setShowTimePicker(false);
+                        }, Timeout.timeout200);
+                      }
+                    }}
+                    style={calendarDateStyles.transparentTextButton}>
+                    <Text
+                      fontSize={rf(FontSizes.fontMedium1)}
+                      style={calendarDateStyles.buttonTitleStyle}
+                      color={Color.white}
+                      content="Buttons.CANCEL"
+                    />
+                  </TouchableOpacity>
+                </Fragment>
+              ) : null}
+            </View>
+          </Fragment>
+        )}
+        {isAndroid && isTimeSelect && showTimePicker ? (
+          <TimePicker
+            mode={PickerModeEnum.time}
+            onChange={val => {
+              if (val?.type === TimePickerButtonEnum.dismissed) {
+                hideCalendarView.current = false;
+                onPressClose();
+                setTimeout(() => {
+                  setShowTimePicker(false);
+                }, Timeout.timeout200);
+              }
+              if (val?.type === TimePickerButtonEnum.set) {
+                setTime(val.nativeEvent.timestamp);
+                _handleConfirmButton(val.nativeEvent.timestamp);
+                hideCalendarView.current = false;
+              }
+            }}
+            value={selectedDate}
+            display={PickerDisplayEnum.clock}
+            positiveButton={{
+              label: t('Buttons.CONFIRM'),
+            }}
           />
-        </View>
+        ) : null}
       </View>
     </ModalView>
   );

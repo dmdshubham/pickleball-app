@@ -360,3 +360,19 @@ export const gameCardStyles = StyleSheet.create({
     borderRadius: BorderRadius.medium4,
   },
 });
+
+export const recordYourGameStyles = StyleSheet.create({
+  container: {
+    flex: Spacing.xSmall1,
+    paddingHorizontal: rw(Spacing.large3),
+    alignItems: Alignment.center,
+  },
+  recordYourGamesText: {
+    marginTop: Spacing.large3,
+    fontWeight: FontWeight.medium,
+    marginBottom: rw(Spacing.large3),
+  },
+  addMatchButtonTextStyle: {
+    marginRight: rw(Spacing.medium1),
+  },
+});

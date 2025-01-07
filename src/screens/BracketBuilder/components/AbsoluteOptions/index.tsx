@@ -4,8 +4,8 @@ import { FlatList, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
 import { FontSizes, Opacity } from '@constants/common';
-import { bracketBuilderStyles } from '../styles';
-import { AbsoluteOptionsProps } from '../types';
+import { bracketBuilderStyles } from '../../styles';
+import { AbsoluteOptionsProps } from '../../types';
 
 const AbsoluteOptions = ({
   isVisible,

@@ -35,6 +35,7 @@ const BracketBuilder = () => {
         break;
       case BracketBuilderEnum.RECORD_A_GAME:
         listformatData.current = recordGameFormats;
+        setOptionType(BracketBuilderEnum.RECORD_A_GAME);
         setIsPopupVisible(true);
         break;
       case BracketBuilderEnum.CREATE_AND_PLAY:
@@ -97,7 +98,14 @@ const BracketBuilder = () => {
     }
   };
 
-  const _handleSchedulePickup = () => {};
+  const _handleRecordGameOptions = (val: String) => {
+    navigate(screens.RECORD_GAME_SCREEN, {
+      titleName: val,
+    });
+    setIsPopupVisible(false);
+  };
+  const __handleSchedulePickupOptions = () => {};
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
@@ -138,8 +146,12 @@ const BracketBuilder = () => {
                   handlePress={val => {
                     if (optionType === BracketBuilderEnum.CREATE_AND_PLAY) {
                       _handleCreateAndPlay(val);
+                    } else if (
+                      optionType === BracketBuilderEnum.RECORD_A_GAME
+                    ) {
+                      _handleRecordGameOptions(val);
                     } else {
-                      _handleSchedulePickup();
+                      __handleSchedulePickupOptions();
                     }
                   }}
                 />
