@@ -7,13 +7,13 @@ import { styles } from './styles';
 import TimePickerModal from 'react-native-modal-datetime-picker';
 import moment from 'moment';
 import { rf } from '@utils/commonUtils';
-
+ 
 interface TimeComponentProps {
   selectedTime: string | null;
   setSelectedTime: (val: moment.Moment) => void;
   label: string;
 }
-
+ 
 const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentProps) => {
   const [isDatePickerVisible, setDatePickerVisibility] = useState<boolean>(false);
   const showDatePicker = () => {
@@ -27,6 +27,8 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
     setSelectedTime(formattedTime);
     hideDatePicker();
   };
+ 
+  const momentSelectedTime = selectedTime ? moment.utc(selectedTime) : null;
   return (
     <View style={styles.monthSubContainer}>
       <View style={styles.rowCenter}>
@@ -35,10 +37,10 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
           onPress={showDatePicker}>
           <View style={[styles.dateTextContainer]}>
             <Text
-              content={selectedTime ? selectedTime.format(DateFormat.HH_MM_A) : label}
+              content={momentSelectedTime ? momentSelectedTime.format(DateFormat.HH_MM_A) : label}
               fontFamily={Fonts.workSansMedium}
               fontSize={rf(FontSizes.fontLarge1)}
-              color={selectedTime ? Color.white : Color.dimGray}
+              color={momentSelectedTime ? Color.white : Color.dimGray}
             />
             <ArrowDown height={Dimension.xSmall1} width={Dimension.xSmall1}/>
           </View>
@@ -46,6 +48,7 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
       </View>
       <TimePickerModal
         isVisible={isDatePickerVisible}
+        date={selectedTime ? new Date(selectedTime) : new Date()}
         mode={UnitOfTime.time}
         onConfirm={handleConfirm}
         onCancel={hideDatePicker}
@@ -53,5 +56,5 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
     </View>
   );
 };
-
+ 
 export default TimeComponent;
