@@ -12,12 +12,11 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  DateFormat,
   FontSizes,
   Fonts,
   InputMode,
   SkillLevelRange,
-  Spacing,
-  UnitOfTime,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -36,7 +35,6 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { SelectedValueProps } from '@screens/CreateGroup/types';
 import SectionBlock from '@screens/CreateGroup/components/SectionBlock';
 import { useTranslation } from 'react-i18next';
-import TimePicker from '@components/TimePicker';
 import { isiOS } from '@constants/platform';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
@@ -46,26 +44,16 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFocusEffect } from '@react-navigation/native';
 import { DateData } from 'react-native-calendars';
-import moment from 'moment';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-
-const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
-
-const wheelProps = {
-  wheelHeight: 90,
-  itemHeight: 32,
-};
+import TimeComponent from '@components/TimeComponent';
 
 const CreateNewGame = ({ route }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { isEdit, isBackPress } = route?.params;
   const [selectedDate, setSelectedDate] = useState<DateData>();
-  const [startTimeValue, setStartTimeValue] = useState(
-    moment().diff(moment().startOf(UnitOfTime.day)),
-  );
-  const [endTimeValue, setEndTimeValue] = useState(
-    moment().diff(moment().startOf(UnitOfTime.day)),
-  );
+  const [startTimeValue, setStartTimeValue] = useState(null);
+  const [endTimeValue, setEndTimeValue] = useState(null);
+
   const [selectedUnlimited, setSelectedUnlimited] = useState(false);
   const [numberOfPlayers, setNumberOfPlayers] = useState('');
   const [description, setDescription] = useState('');
@@ -95,6 +83,7 @@ const CreateNewGame = ({ route }) => {
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
   const userProps = useUserTrackingProps();
+  const [selectedTime, setSelectedTime] = useState('');
 
   useFocusEffect(
     useCallback(() => {
@@ -239,24 +228,9 @@ const CreateNewGame = ({ route }) => {
     const month = selectedDate?.month
       ? String(selectedDate?.month).padStart(2, '0')
       : '00';
-    const hours = Math.floor(startTimeValue / MILLISECONDS_PER_HOUR)
-      .toString()
-      .padStart(2, '0');
-    const minutes = Math.floor((startTimeValue % MILLISECONDS_PER_HOUR) / 60000)
-      .toString()
-      .padStart(2, '0');
 
-    const endHours = Math.floor(endTimeValue / MILLISECONDS_PER_HOUR)
-      .toString()
-      .padStart(2, '0');
-    const endMinutes = Math.floor(
-      (endTimeValue % MILLISECONDS_PER_HOUR) / 60000,
-    )
-      .toString()
-      .padStart(2, '0');
-
-    const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${hours}:${minutes}:00Z`;
-    const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endHours}:${endMinutes}:00Z`;
+    const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${startTimeValue?.format(DateFormat.HH_mm)}:00Z`;
+    const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endTimeValue?.format(DateFormat.HH_mm)}:00Z`;
 
     const gameData = {
       is_private: is_private,
@@ -308,35 +282,18 @@ const CreateNewGame = ({ route }) => {
               />
 
               <View style={styles.selectSubContainer}>
-                <View style={styles.selectSubView}>
-                  <Text
-                    content={'Labels.availability.Start_Time'}
-                    style={[
-                      globalStyles.header2,
-                      { marginBottom: Spacing.medium2 },
-                    ]}
-                  />
-                  <TimePicker
-                    value={startTimeValue}
-                    wheelProps={wheelProps}
-                    textStyle={styles.textStyle}
-                    onChange={newValue => setStartTimeValue(newValue)}
+                <View style={styles.timeComponentContainer}>
+                  <TimeComponent
+                    selectedTime={startTimeValue}
+                    setSelectedTime={setStartTimeValue}
+                    label={'Labels.availability.Start_Time'}
                   />
                 </View>
-                <View style={[styles.selectSubView, styles.margin30]}>
-                  <Text
-                    content={'Labels.availability.End_Time'}
-                    style={[
-                      globalStyles.header2,
-                      { marginBottom: Spacing.medium2 },
-                    ]}
-                  />
-
-                  <TimePicker
-                    value={endTimeValue}
-                    wheelProps={wheelProps}
-                    textStyle={styles.textStyle}
-                    onChange={newValue => setEndTimeValue(newValue)}
+                <View style={styles.timeComponentContainer}>
+                  <TimeComponent
+                    selectedTime={endTimeValue}
+                    setSelectedTime={setEndTimeValue}
+                    label={'Labels.availability.End_Time'}
                   />
                 </View>
               </View>

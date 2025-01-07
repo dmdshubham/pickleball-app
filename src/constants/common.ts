@@ -275,6 +275,7 @@ export enum DateFormat {
   DD = 'DD',
   MMM = 'MMM',
   YYYY_MM = 'YYYY-MM',
+  HH_mm = 'HH:mm'
 }
 
 export enum Alignment {
@@ -720,6 +721,7 @@ export const PointValue = {
 };
 export enum UnitOfTime {
   day = 'day',
+  time = 'time',
 }
 export const ActionType = {
   LOGOUT: 'LOGOUT',
