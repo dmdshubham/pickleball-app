@@ -22,6 +22,7 @@ import {
   RatingRange,
   SkillLevelRange,
   Spacing,
+  ToastEnumType,
   UnitOfTime,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
@@ -55,7 +56,8 @@ import moment from 'moment';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { getDateData } from '@utils/commonUtils';
 import { SkillLevelRangeItem } from '@components/Filters/types';
-
+import { CreateGamesParamsProps } from './types';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const wheelProps = {
   wheelHeight: 90,
@@ -75,14 +77,17 @@ const CreateNewGame = ({ route }) => {
   const [selectedUnlimited, setSelectedUnlimited] = useState(false);
   const [numberOfPlayers, setNumberOfPlayers] = useState('');
   const [description, setDescription] = useState('');
-  const { loading, sendNewGameDetails, gameFormatInfo, gamePlayerInfo } =
+  const { loading, editGameDetails, gameFormatInfo, gamePlayerInfo } =
     useCreateNewGame();
   const [skillLevel, setSkillLevel] = useState<{ min?: string; max?: string }>({
     min: '',
     max: '',
   });
 
-  const [preSelectedSkillLevel, setPreSelectedSkillLevel] = useState<{ min?: string; max?: string }>({
+  const [preSelectedSkillLevel, setPreSelectedSkillLevel] = useState<{
+    min?: string;
+    max?: string;
+  }>({
     min: '',
     max: '',
   });
@@ -131,7 +136,7 @@ const CreateNewGame = ({ route }) => {
 
   useEffect(() => {
     if (players_type && !isEdit) {
-      preFillPlayerType(players_type)
+      preFillPlayerType(players_type);
       setPlayerType(players_type);
     }
   }, [players_type]);
@@ -147,11 +152,11 @@ const CreateNewGame = ({ route }) => {
         ),
       })),
     );
-  }
+  };
 
   useEffect(() => {
     if (game_format && !isEdit) {
-      preFillGameFormat(game_format)
+      preFillGameFormat(game_format);
       setGameFormats(game_format);
     }
   }, [game_format]);
@@ -167,56 +172,76 @@ const CreateNewGame = ({ route }) => {
         ),
       })),
     );
-  }
+  };
 
-  useEffect(()=>{
-    if(isEdit){
-      if (gameDetails.is_private)
+  useEffect(() => {
+    if (isEdit) {
+      if (gameDetails.is_private) {
         data[0].content[1].isSelected = true; // Private
-      else data[0].content[0].isSelected = true; // Public
-      setData(data)
-      preFillGameFormat(gameDetails.game_format_id)
-      preFillPlayerType(gameDetails.players_type_id)
-      if(gameDetails.start_date){
-        const dateData = getDateData(gameDetails.start_date)
+        setGameType(Labels.addCourt.Private);
+      } else {
+        data[0].content[0].isSelected = true; // Public
+        setGameType(Labels.addCourt.Public);
+      }
+      setData(data);
+      preFillGameFormat(gameDetails.game_format_id);
+      setGameFormats(gameDetails.game_format_id);
+      preFillPlayerType(gameDetails.players_type_id);
+      setPlayerType(gameDetails.players_type_id);
+      if (gameDetails.start_date) {
+        const dateData = getDateData(gameDetails.start_date);
         setSelectedDate(dateData);
-        const startTime = (dateData.hour * MILLISECONDS_PER_HOUR) + (dateData.minute * MILLISECONDS_PER_Minute)
-        setStartTimeValue(startTime)
+        const startTime =
+          dateData.hour * MILLISECONDS_PER_HOUR +
+          dateData.minute * MILLISECONDS_PER_Minute;
+        setStartTimeValue(startTime);
       }
-      if(gameDetails.end_date){
-        const dateData = getDateData(gameDetails.end_date)
-        const endTime = (dateData.hour * MILLISECONDS_PER_HOUR) + (dateData.minute * MILLISECONDS_PER_Minute)
-        setEndTimeValue(endTime)
+      if (gameDetails.end_date) {
+        const dateData = getDateData(gameDetails.end_date);
+        const endTime =
+          dateData.hour * MILLISECONDS_PER_HOUR +
+          dateData.minute * MILLISECONDS_PER_Minute;
+        setEndTimeValue(endTime);
       }
-      if(gameDetails.max_players === 0){
-        setSelectedUnlimited(true)
+      if (gameDetails.max_players === 0) {
+        setSelectedUnlimited(true);
+      } else {
+        setNumberOfPlayers(gameDetails.max_players.toString());
       }
-      else{
-        setNumberOfPlayers(gameDetails.max_players.toString())
-      }
-      setPreSelectedSkillLevel({min: gameDetails.skill_min_level, max: gameDetails.skill_max_level})
-      getSelectedSkillRange(gameDetails.skill_min_level, gameDetails.skill_max_level)
-      setDescription(gameDetails.description)
+      setPreSelectedSkillLevel({
+        min: gameDetails.skill_min_level,
+        max: gameDetails.skill_max_level,
+      });
+      getSelectedSkillRange(
+        gameDetails.skill_min_level,
+        gameDetails.skill_max_level,
+      );
+      setDescription(gameDetails.description);
     }
-  },[isEdit, gameDetails])
+  }, [isEdit, gameDetails]);
 
-
-  const getSelectedSkillRange = (skill_min_level : number, skill_max_level: number) => {
+  const getSelectedSkillRange = (
+    skill_min_level: number,
+    skill_max_level: number,
+  ) => {
     let gameLevel = `${skill_min_level.toFixed(1)}-${skill_max_level.toFixed(1)}`;
-    if(skill_min_level.toString() === ProMinLevel && skill_max_level.toFixed(1) === ProMaxLevel){
-      gameLevel = RatingRange.pro
-    } 
+    if (
+      skill_min_level.toString() === ProMinLevel &&
+      skill_max_level.toFixed(1) === ProMaxLevel
+    ) {
+      gameLevel = RatingRange.pro;
+    }
     let isCustom = true;
-    SkillLevelRangeData.map((skillType: SkillLevelRangeItem)=>{
-      if(skillType.range === gameLevel){
-        isCustom = false
-        skillType.isSelect = true
+    SkillLevelRangeData.map((skillType: SkillLevelRangeItem) => {
+      if (skillType.range === gameLevel) {
+        isCustom = false;
+        skillType.isSelect = true;
       }
       return skillType;
-    })
-    setIsCustom(isCustom)
+    });
+    setIsCustom(isCustom);
     setRatingRangeData(SkillLevelRangeData);
-  }
+  };
 
   const onRequireDuprAccountToggle = (isEnabled: boolean) => {
     setIsDuprConnectionReq(isEnabled);
@@ -293,7 +318,7 @@ const CreateNewGame = ({ route }) => {
     />
   );
 
-  const onNextPress = () => {
+  const onNextPress = async () => {
     const maxPlayers = selectedUnlimited ? 0 : parseInt(numberOfPlayers, 10);
     const is_private = gameType === NewGroup.PUBLIC ? false : true;
 
@@ -322,7 +347,7 @@ const CreateNewGame = ({ route }) => {
     const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${hours}:${minutes}:00Z`;
     const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endHours}:${endMinutes}:00Z`;
 
-    const gameData = {
+    let gameData: CreateGamesParamsProps = {
       is_private: is_private,
       start_date: startDateTimeString,
       end_date: endDateTimeString,
@@ -335,10 +360,19 @@ const CreateNewGame = ({ route }) => {
       require_dupr_submit: isResultSubmitToDupr || false,
       description: description,
     };
-    navigate(NEW_GAME_COURT, { gameData: gameData, fromForm: true });
-    amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
-      screenName: CREATE_NEW_GAME,
-    });
+    if (isEdit) {
+      gameData.location_id = gameDetails.location_id;
+      const res = await editGameDetails(gameDetails.id, gameData);
+      if (res) {
+        ShowGlobalToast(res.message, ToastEnumType.success);
+        goBack();
+      }
+    } else {
+      navigate(NEW_GAME_COURT, { gameData: gameData, fromForm: true });
+      amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
+        screenName: CREATE_NEW_GAME,
+      });
+    }
   };
 
   return (
@@ -495,8 +529,8 @@ const CreateNewGame = ({ route }) => {
                 nextTitle={isEdit ? 'Buttons.UPDATE' : 'Buttons.NEXT'}
                 role={checkNextButton()}
                 isNextDisable={!hasAllRequiredFields()}
-                onBackPress={() => goBack()}
-                onNextPress={() => (isEdit ? goBack() : onNextPress())}
+                onBackPress={goBack}
+                onNextPress={onNextPress}
               />
             </View>
           </SafeAreaView>

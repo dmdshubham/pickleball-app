@@ -15,6 +15,7 @@ export interface GameLocationCollection {
 }
 
 export interface GameDetailResponse {
+  id: number;
   is_admin: boolean;
   is_private: boolean;
   players_joined: ProfileInfoProps[];
@@ -29,6 +30,11 @@ export interface GameDetailResponse {
   skill_min_level: number;
   skill_max_level: number;
   description: string;
+  location_id: number;
+  how_many_joined?: number,
+  location: {
+    court_name?: string,
+  }
 }
 
 export const validateNearByGameData = nearByGameRes => {
@@ -78,6 +84,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
 
 export const changeGameDetailObj = (apiGameDetailObj: any) => {
   let gameDetailObj: GameDetailResponse = {
+    id: 0,
     is_admin: false,
     is_private: false,
     players_invited: [],
@@ -92,8 +99,15 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
     skill_min_level: 0,
     skill_max_level: 0,
     description: '',
+    location_id: 0,
+    how_many_joined: 0,
+    location: {
+      court_name: ''
+    },
+    
   };
   if (apiGameDetailObj) {
+    gameDetailObj.id = apiGameDetailObj.id;
     gameDetailObj.is_admin = apiGameDetailObj.is_admin;
     gameDetailObj.is_private = apiGameDetailObj.is_private;
     gameDetailObj.players_invited = apiGameDetailObj.players_invited;
@@ -109,6 +123,9 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
     gameDetailObj.skill_min_level = apiGameDetailObj.skill_min_level;
     gameDetailObj.skill_max_level = apiGameDetailObj.skill_max_level;
     gameDetailObj.description = apiGameDetailObj.description;
+    gameDetailObj.location_id = apiGameDetailObj.location_id;
+    gameDetailObj.how_many_joined = apiGameDetailObj.how_many_joined;
+    gameDetailObj.location.court_name = apiGameDetailObj.location.court_name;
   }
   return gameDetailObj;
 };
