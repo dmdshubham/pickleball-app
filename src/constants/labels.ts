@@ -668,6 +668,7 @@ export const Labels = {
     didntFindPlayer:
       'Didn’t find a player? Send an invite link or share qr code.',
     allowInvitePlayers: 'Allow players to invite others',
+    addLocation: 'Add location',
   },
   brackets: {
     pickupPickleball: 'Pickup Pickleball',

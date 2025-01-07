@@ -311,7 +311,11 @@ const ScrambleBasicinfo = ({}) => {
                 width={Spacing.xLarge3}
               />
             }
-            value={location ? location.court_name?.trim() : 'Add location'}
+            value={
+              location
+                ? location.court_name?.trim()
+                : t('Labels.scramble.addLocation')
+            }
             label="Labels.brackets.location"
             onPress={() => setShowLocations(true)}
           />
