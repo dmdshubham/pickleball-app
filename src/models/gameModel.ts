@@ -31,6 +31,10 @@ export interface GameDetailResponse {
   skill_max_level: number;
   description: string;
   location_id: number;
+  how_many_joined?: number,
+  location: {
+    court_name?: string,
+  }
 }
 
 export const validateNearByGameData = nearByGameRes => {
@@ -96,6 +100,11 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
     skill_max_level: 0,
     description: '',
     location_id: 0,
+    how_many_joined: 0,
+    location: {
+      court_name: ''
+    },
+    
   };
   if (apiGameDetailObj) {
     gameDetailObj.id = apiGameDetailObj.id;
@@ -115,6 +124,8 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
     gameDetailObj.skill_max_level = apiGameDetailObj.skill_max_level;
     gameDetailObj.description = apiGameDetailObj.description;
     gameDetailObj.location_id = apiGameDetailObj.location_id;
+    gameDetailObj.how_many_joined = apiGameDetailObj.how_many_joined;
+    gameDetailObj.location.court_name = apiGameDetailObj.location.court_name;
   }
   return gameDetailObj;
 };
