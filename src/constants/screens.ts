@@ -102,3 +102,4 @@ export const BRACKET_MATCH_LIST = 'MatchesList';
 export const MY_GAMES = 'MyGames';
 export const CREATE_AND_PLAY = 'CreateAndPlay';
 export const BRACKET_GAME_PREVIEW = 'PreviewGame';
+export const BRACKET_COURT_LIST = 'BracketCourtsList';

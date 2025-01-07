@@ -90,3 +90,30 @@ export interface EditableRowPropTypes {
   iconComponent: JSX.Element;
   onPress: () => void;
 }
+
+export interface CourtPlayerType {
+  id: string;
+  name: string;
+  court: string;
+}
+
+export interface CourtType {
+  court: string;
+  player: CourtPlayerType[];
+}
+export interface CourtTeamType {
+  court: string;
+  teams: CourtTeamsType[];
+}
+
+export interface CourtTeamsType {
+  id: string;
+  teamNumber: number;
+  players: CourtPlayerType[];
+}
+
+export interface RenderPlayerType {
+  item: CourtPlayerType;
+  drag: () => void;
+  isActive: boolean;
+}
