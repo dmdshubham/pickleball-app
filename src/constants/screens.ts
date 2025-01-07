@@ -105,3 +105,5 @@ export const BRACKET_GAME_PREVIEW='PreviewGame';
 export const BRACKET_GAME_CREATED='GameCreated';
 export const RECORD_GAME_SCREEN = 'RecordGame';
 export const RECORD_YOUR_GAMES = 'RecordYourGame';
+export const BRACKET_COURT_LIST = 'BracketCourtsList';
+export const BRACKET_PICKUP_PICKLEBALL = 'Pickup_Pickleball';

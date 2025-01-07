@@ -69,7 +69,8 @@
     "PICK_DATE": "Pick a date",
     "COMPLETE":"Complete",
     "CREATE":"Create",
-    "ADD_A_MATCH":"Add a match"
+    "ADD_A_MATCH":"Add a match",
+    "SAVE_GROUP_SETTING":"Save group settings"
   },
 
   "Placeholders": {
@@ -709,7 +710,12 @@
       "DateAndTime": "Date & time",
       "location": "Location",
       "selectFormat": "Select a format",
+      "deleteAllmMtchesRound":"Are you sure you want to delete all matches from Round 3 and unlock Round 2?",
       "selectLocation": "Select location",
+      "lockOtp":"Lock Opt in/Out",
+      "lockOptText":"Click on Opt in/Out to create and edit courts and start the matches.",
+      "playersNumber":"17 Players",
+      "optOut":"Opt Out",
       "gameDay": "Game Day",
       "organizer": "Orgnaizer",
       "invited": "Invited:",

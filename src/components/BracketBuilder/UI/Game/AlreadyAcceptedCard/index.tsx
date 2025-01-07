@@ -12,9 +12,9 @@ import { styles } from './style';
 
 const AlreadyAcceptedCard = () => {
   const showGameInfo = () => {
-    navigate(screens.BRACKET_GAME_CREATED, {
-      isGameAccepted: true,
-      isOrganiser: true,
+    navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
+      screen: screens.BRACKET_GAME_CREATED,
+      params: { isGameAccepted: true, isOrganiser: true },
     });
   };
 
