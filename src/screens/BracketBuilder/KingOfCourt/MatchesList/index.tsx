@@ -27,6 +27,7 @@ const MatchesList = ({}) => {
   const [activeRound, setActiveRound] = useState(CountInt.count2);
   const [startOverModal, setStartOverModal] = useState(false);
   const [openCancelGameModal, setOpenCancelGameModal] = useState(false);
+  const [backToRoundModal, setBackToRoundModal] = useState(false);
 
   const GameCard = ({ item }: { item: ScoreCardProps }) => {
     return (
@@ -63,6 +64,7 @@ const MatchesList = ({}) => {
         </View>
 
         <TouchableOpacity
+          onPress={() => setBackToRoundModal(true)}
           style={[styles.startOverContainer, styles.backRoundButton]}>
           <Text
             content={'Labels.brackets.backRound'}
@@ -120,6 +122,11 @@ const MatchesList = ({}) => {
         isSheetVisible={openCancelGameModal}
         setSheetVisible={setOpenCancelGameModal}
         content={'Labels.brackets.cancelGameDesc'}
+      />
+      <CommonAlertModal
+        isSheetVisible={backToRoundModal}
+        setSheetVisible={setBackToRoundModal}
+        content={'Labels.brackets.deleteAllmMtchesRound'}
       />
     </CommonSafeAreaView>
   );
