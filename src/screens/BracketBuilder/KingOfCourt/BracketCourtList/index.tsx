@@ -46,12 +46,15 @@ const BracketCourtList = ({}) => {
         renderItem={renderPlayer}
         keyExtractor={player => player.id}
         onDragEnd={({ data: updatedPlayers }) => {
-          const updatedCourts = data.map(c =>
-            c.court === item.court ? { ...c, player: updatedPlayers } : c,
-          );
           if (item.player) {
+            const updatedCourts = userData.map(c =>
+              c.court === item.court ? { ...c, player: updatedPlayers } : c,
+            );
             setUserData(updatedCourts);
           } else {
+            const updatedCourts = teamData.map(c =>
+              c.court === item.court ? { ...c, player: updatedPlayers } : c,
+            );
             setTeamData(updatedCourts);
           }
         }}
