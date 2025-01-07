@@ -104,3 +104,4 @@ export const CREATE_AND_PLAY = 'CreateAndPlay';
 export const BRACKET_COURT_LIST = 'BracketCourtsList';
 export const BRACKET_GAME_PREVIEW = 'PreviewGame';
 export const BRACKET_GAME_CREATED = 'GameCreated';
+export const BRACKET_PICKUP_PICKLEBALL = 'Pickup_Pickleball';

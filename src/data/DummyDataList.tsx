@@ -1125,3 +1125,9 @@ export const scollableTabs = [
   { label: 'Waitlist', count: 3 },
   { label: 'Invited', count: 5 },
 ];
+
+export const tabsForGameAttendee = [
+  { id: 'players', label: 'Players', icon: <User /> },
+  { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
+  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
+];

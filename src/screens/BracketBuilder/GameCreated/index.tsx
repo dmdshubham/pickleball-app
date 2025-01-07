@@ -13,19 +13,27 @@ import { useSelector } from 'react-redux';
 import {
   goingMemberList,
   scollableTabs,
+  tabsForGameAttendee,
   tabsWithIcon,
 } from '../../../data/DummyDataList';
 import { changePlayerObj } from '../../../models/playerModel';
 import { bracketBuilderStyles } from '../styles';
 import { styles } from './style';
 import { TabId } from '../types';
+import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcceptButton';
+import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
+import { useRoute } from '@react-navigation/native';
 
 const GamesCreated = () => {
+  const route = useRoute();
+  const { isGameAccepted = false, isOrganiser = false } = route.params;
+
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
   const [activeTabId, setActiveTabId] = useState<TabId>('players');
+  const [showJoinSuccess, setShowJoinSuccess] = useState<boolean>(false);
 
   const handleScrollableTabPress = (index: number) => {};
   const handleTabPress = (tabId: string) => {
@@ -49,12 +57,23 @@ const GamesCreated = () => {
     );
   };
 
+  const handlePressAccept = () => {
+    setShowJoinSuccess(true);
+  };
+  const handlePressDecline = () => {};
+  const continueJoinGame = () => {
+    setShowJoinSuccess(false);
+  };
+
+  const undoJoinGame = () => {
+    setShowJoinSuccess(false);
+  };
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.myGameContainer}>
         <TabWithIconAndCalendar
           datetime="Fri Dec 22 8:00 AM" //todo this will came from api, time been not taking it from local
-          tabs={tabsWithIcon}
+          tabs={isOrganiser ? tabsWithIcon : tabsForGameAttendee}
           onTabPress={handleTabPress}
           activeTabId={activeTabId}
         />
@@ -82,6 +101,20 @@ const GamesCreated = () => {
           contentContainerStyle={styles.playerList}
         />
       </View>
+      {!isGameAccepted && (
+        <GameNotAcceptedButton
+          handlePressAccept={handlePressAccept}
+          handlePressDecline={handlePressDecline}
+          isBackBtn={false}
+          customStyle={styles.bottomBtnContainer}
+        />
+      )}
+      {showJoinSuccess && (
+        <JoinGameSuccessPopup
+          onContinue={continueJoinGame}
+          undoJoin={undoJoinGame}
+        />
+      )}
     </CommonSafeAreaView>
   );
 };

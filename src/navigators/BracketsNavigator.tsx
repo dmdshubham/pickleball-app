@@ -1,18 +1,23 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
-import GamesCreated from '@screens/BracketBuilder/GameCreated';
-import * as screens from '../constants/screens';
 import BracketBuilder from '@screens/BracketBuilder';
+import GamesCreated from '@screens/BracketBuilder/GameCreated';
 const Stack = createStackNavigator();
+import {
+  BRACKET_GAME_CREATED,
+  BRACKET_PICKUP_PICKLEBALL,
+} from '@constants/screens';
 
 const BracketsNavigator = () => {
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
-      <Stack.Screen name={screens.BRACKET_BUILDER} component={BracketBuilder} />
+    <Stack.Navigator
+      initialRouteName={BRACKET_PICKUP_PICKLEBALL}
+      screenOptions={{ headerShown: false }}>
       <Stack.Screen
-        name={screens.BRACKET_GAME_CREATED}
-        component={GamesCreated}
+        name={BRACKET_PICKUP_PICKLEBALL}
+        component={BracketBuilder}
       />
+      <Stack.Screen name={BRACKET_GAME_CREATED} component={GamesCreated} />
     </Stack.Navigator>
   );
 };

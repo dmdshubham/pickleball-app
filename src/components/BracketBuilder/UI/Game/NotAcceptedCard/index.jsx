@@ -1,24 +1,25 @@
-import { BracketBuilderIcon, UserFriends } from '@assets/images';
+import { BracketBuilderIcon, CalendarYellow, UserFriends } from '@assets/images';
 import Text from '@components/Text';
 import { Alignment, Color, Dimension, Fonts, FontSizes } from '@constants/common';
-import * as screens from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { DummyUserImage } from '../../../../../data/DummyDataList';
 import GameNotAcceptedButton from '../GameNotAcceptButton';
 import { styles } from './style';
 import {t} from 'i18next'
+import { BRACKET_GAME_CREATED, BRACKET_PICKUP_PICKLEBALL } from '@constants/screens';
 
 const GameNotAcceptedCard = () => {
   const showGameInfo = () => {
-    navigate(screens.BRACKET_GAME_PREVIEW, {
-      isGameAccepted: false,
-      isOrganiser: false,
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen:BRACKET_GAME_CREATED,
+      params: { isGameAccepted: false, isOrganiser: true },
     });
   };
+
+  
   const handlePressAccept=(()=>{});
   const handlePressDecline=(()=>{});
 
@@ -53,7 +54,7 @@ const GameNotAcceptedCard = () => {
               fontSize={FontSizes.fontMedium1}
             />
             <Text
-              content={t('Labels.brackets.invitesYouToPlay')}
+              content={t('Labels.gameScreen.youAreOrganiser')}
               style={[styles.textStyle, globalStyles.secondaryText]}
             />
           </View>
@@ -69,6 +70,17 @@ const GameNotAcceptedCard = () => {
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
+          <View style={styles.rowView}>
+            <CalendarYellow
+              height={Dimension.xxSmall3}
+              width={Dimension.xxSmall3}
+            />
+            <Text
+              content={'  Fri Dec 22 8:00 AM'}// todo this will came from api, so time been not taking it from local
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium3}
+            />
+          </View>
           <Text
             content={'Age: any MD: 3.0'}// todo this will came from api, so time been not taking it from local
             fontFamily={Fonts.workSansMedium}
@@ -86,6 +98,10 @@ const GameNotAcceptedCard = () => {
               fontSize={FontSizes.fontMedium3}
             />
           </View>
+          <Text
+            content={t('Labels.brackets.invitesYouToPlay')}
+            style={[styles.textStyle, globalStyles.secondaryText]}
+          />
         </View>
       </View>
       <GameNotAcceptedButton
