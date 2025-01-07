@@ -1,6 +1,6 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { createNewGame } from '@apis/Services/createGameApiService';
+import { createNewGame, editGameById } from '@apis/Services/createGameApiService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { NewGame } from '@enums/ENUM';
 import { RootState } from '@redux/store';
@@ -60,7 +60,21 @@ const useCreateNewGame = () => {
     return null;
   };
 
-  return { data, loading, error, sendNewGameDetails, gameFormatInfo, gamePlayerInfo };
+  const editGameDetails = async (gameId: number, data: CreateGamesParamsProps) => {
+    setLoading(true);
+    try {
+      const response = await editGameById(gameId, data);
+      return response;
+    } catch (err) {
+      setError(API_ERROR_RESPONSE.EDIT_GAME_API_ERROR);
+      sentryCaptureException(error, sentryEvents.EDIT_GAME);
+    } finally {
+      setLoading(false);
+    }
+    return null;
+  };
+
+  return { data, loading, error, sendNewGameDetails, editGameDetails, gameFormatInfo, gamePlayerInfo };
 };
 
 export default useCreateNewGame;

@@ -258,6 +258,7 @@ export interface ModalViewProps extends ModalProps {
   fromSignup?: boolean;
   animation?: ModalProps['animationType'];
   onRequestClose?: () => void;
+  isSwipable?: boolean;
 }
 
 export interface GameDirectoryTypeProps {

@@ -9,6 +9,7 @@ export const DATE_FORMATS = {
   SHORT: 'short',
   NARROW: 'narrow',
   MMMDDYYYY: 'MMM DD, YYYY',
+  YYYYMMDD: 'YYYY-MM-DD',
   DDMMM: 'DD MMM',
   dddDDMMMM: 'ddd, DD MMM', // Sat, 13 April
   hmma: 'h:mma' // 9:00am

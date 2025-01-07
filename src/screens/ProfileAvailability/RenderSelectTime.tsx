@@ -25,7 +25,7 @@ const RenderSelectTime = ({
   };
 
   return (
-    <ModalView>
+    <ModalView isSwipable={false}>
       <View style={styles.selectTimeContainer}>
         <View style={styles.selectView}>
           <Text
