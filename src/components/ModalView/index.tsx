@@ -13,6 +13,7 @@ const ModalView = ({
   visible = true,
   onRequestClose,
   animationType,
+  isSwipable = true,
 }: ModalViewProps) => {
   const [typeIn, setTypeIn] = useState(MODAL_ANIMATION_TYPE.SLIDE_IN_UP);
   const [typeOut, setTypeOut] = useState(MODAL_ANIMATION_TYPE.SLIDE_OUT_DOWN);
@@ -32,8 +33,10 @@ const ModalView = ({
     <Modal
       isVisible={visible}
       onBackdropPress={onRequestClose}
-      onSwipeComplete={onRequestClose}
-      swipeDirection={MODAL_ANIMATION_TYPE.SWIPE_DIRECTION_DOWN}
+      onSwipeComplete={isSwipable ? onRequestClose : null}
+      swipeDirection={
+        isSwipable ? MODAL_ANIMATION_TYPE.SWIPE_DIRECTION_DOWN : null
+      }
       animationIn={
         fromSignup
           ? ANIMATION_TYPE.NONE

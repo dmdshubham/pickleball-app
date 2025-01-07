@@ -59,7 +59,7 @@ const RenderSelectTime = ({
     saveAvailableTime(`${startTime} - ${endTime}`);
   };
   return (
-    <ModalView>
+    <ModalView isSwipable={false}>
       <View style={styles.selectTimeContainer}>
         <View style={styles.selectView}>
           <Text
