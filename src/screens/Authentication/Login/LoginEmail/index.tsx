@@ -100,7 +100,8 @@ const Login = () => {
             }
           />
           <TextWrapper style={styles.spaceStyle} />
-          <Button
+          {/*This feature is currently under development and has been temporarily commented out*/}
+          {/* <Button
             onPress={() => loginWithLink()}
             title={'Buttons.LOGIN_WITH_LINK'}
             role={
@@ -109,7 +110,7 @@ const Login = () => {
                 : ButtonRole.transparentContainer
             }
             color={isEmailValid(emailVal) ? Color.white : Color.dimGray}
-          />
+          /> */}
           <LoginFooterLink
             openPickleball={openPickleball}
             openSignUpScreen={openSignUpScreen}
