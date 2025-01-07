@@ -256,7 +256,7 @@ export const formatDate = (
   dateObj: string,
   dateFormat: string = DATE_FORMATS.MMMDDYYYY,
 ) => {
-  const dateString = moment(dateObj).format(dateFormat);
+  const dateString = moment.utc(dateObj).format(dateFormat);
   return dateString;
 };
 
