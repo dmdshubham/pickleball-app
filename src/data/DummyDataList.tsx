@@ -858,8 +858,8 @@ export const BracketsInviteData = [
     matchDifficulty: '3.0',
     playersCount: 4,
     date: '2025-01-07T14:30:00',
-    location:'Ahemdabad High tech court',
-    invitedDate:"2025-01-06T11:30:00"
+    location: 'Ahemdabad High tech court',
+    invitedDate: '2025-01-06T11:30:00',
   },
   {
     inviter: {
@@ -873,8 +873,8 @@ export const BracketsInviteData = [
     matchDifficulty: '4.0',
     playersCount: 8,
     date: '2025-01-019T18:30:00',
-    location:'New york new pickleball court',
-    invitedDate:"2025-01-17T11:30:00"
+    location: 'New york new pickleball court',
+    invitedDate: '2025-01-17T11:30:00',
   },
   {
     inviter: {
@@ -888,8 +888,8 @@ export const BracketsInviteData = [
     matchDifficulty: '2.5',
     playersCount: 6,
     date: '2025-02-04T08:30:00',
-    location:'Pickle ball court',
-    invitedDate:"2025-01-31T11:30:00"
+    location: 'Pickle ball court',
+    invitedDate: '2025-01-31T11:30:00',
   },
   {
     inviter: {
@@ -903,8 +903,8 @@ export const BracketsInviteData = [
     matchDifficulty: '3.5',
     playersCount: 10,
     date: '2025-01-25T10:00:00',
-    location:'Eureka valley rec center',
-    invitedDate:"2025-01-22T11:30:00"
+    location: 'Eureka valley rec center',
+    invitedDate: '2025-01-22T11:30:00',
   },
 ];
 
@@ -932,7 +932,7 @@ export const bracketTypeData = [
   { label: 'Mixed', value: 2 },
   { label: 'Singles', value: 3 },
   { label: 'Skinny', value: 4 },
-]
+];
 export const goingMemberList = [
   {
     first_name: 'Tamil',
@@ -1042,4 +1042,10 @@ export const scollableTabs = [
   { label: 'Not Playing', count: 3 },
   { label: 'Waitlist', count: 3 },
   { label: 'Invited', count: 5 },
+];
+
+export const tabsForGameAttendee = [
+  { id: 'players', label: 'Players', icon: <User /> },
+  { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
+  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
 ];

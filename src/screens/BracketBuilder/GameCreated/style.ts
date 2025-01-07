@@ -1,5 +1,8 @@
 import {
+  Alignment,
+  Color,
   FontWeight,
+  Position,
   Spacing
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
@@ -18,5 +21,11 @@ export const styles = StyleSheet.create({
     gap: Spacing.medium4,
     marginTop: Spacing.large3,
   },
+  bottomBtnContainer:{
+    position: Position.relative,
+    alignSelf: Alignment.center,
+    backgroundColor: Color.transparent,
+    paddingTop: Spacing.xxSmall,
+  }
   
 });

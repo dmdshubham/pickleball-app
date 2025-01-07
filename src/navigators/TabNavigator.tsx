@@ -13,6 +13,7 @@ import {
   MESSAGE_FEED,
   BRACKET_BUILDER,
   LOGIN_WELCOME,
+  BRACKET_PICKUP_PICKLEBALL,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
@@ -191,7 +192,7 @@ const TabNavigator = () => {
         />
 
         <Tab.Screen
-          name={BRACKET_BUILDER}
+          name={BRACKET_PICKUP_PICKLEBALL}
           component={BracketsNavigator}
           options={{
             tabBarButton: _handleTabBarButton,
@@ -199,7 +200,16 @@ const TabNavigator = () => {
               <TabBarIcon focused={focused} TabIcon={BracketBuilderIcon} />
             ),
             tabBarLabel: '',
+            unmountOnBlur: true,
           }}
+          listeners={({ navigation }) => ({
+            tabPress: e => {
+              e.preventDefault();
+              navigation.navigate(BRACKET_PICKUP_PICKLEBALL, {
+                screen: BRACKET_PICKUP_PICKLEBALL,
+              });
+            },
+          })}
         />
       </Tab.Navigator>
       <CustomBottomSheet
