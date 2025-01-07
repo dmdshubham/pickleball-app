@@ -1,4 +1,4 @@
-import { Fragment, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import moment from 'moment';
 import { Calendar, DateData } from 'react-native-calendars';
@@ -40,10 +40,15 @@ const CalendarDateSeleteModal = ({
   const [selectedDate, setSelectedDate] = useState<Date>(moment().toDate());
   const [time, setTime] = useState<number>(moment().valueOf());
   const hideCalendarView = useRef<boolean>(false);
+  useEffect(() => {
+    if (isiOS) {
+      setTime(moment(selectedDate).valueOf());
+    }
+  }, [selectedDate]);
 
   const _handleConfirmButton = (timeStamp?: number) => {
-    if (selectedTime && (time || timeStamp)) {
-      isAndroid && timeStamp ? selectedTime(timeStamp) : selectedTime(time);
+    if (timeStamp) {
+      selectedTime && selectedTime(timeStamp);
       onPressClose();
       setTimeout(() => {
         setShowTimePicker(false);
@@ -99,7 +104,7 @@ const CalendarDateSeleteModal = ({
                     display={PickerDisplayEnum.spinner}
                   />
                   <TouchableOpacity
-                    onPress={() => _handleConfirmButton()}
+                    onPress={() => _handleConfirmButton(time)}
                     activeOpacity={Opacity.opacity7}
                     style={calendarDateStyles.transparentTextButton}>
                     <Text
