@@ -667,6 +667,7 @@ export const Labels = {
     specifyGroupMove: 'Specify how many per group move on',
     didntFindPlayer:
       'Didn’t find a player? Send an invite link or share qr code.',
+    allowInvitePlayers: 'Allow players to invite others',
   },
   brackets: {
     pickupPickleball: 'Pickup Pickleball',
