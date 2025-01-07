@@ -2,21 +2,33 @@ import { Image, View } from 'react-native';
 import { t } from 'i18next';
 
 import Text from '@components/Text';
-import { rf } from '@utils/commonUtils';
+import { rf, rw } from '@utils/commonUtils';
 import {
   ButtonRole,
   Color,
   CountInt,
   Fonts,
   FontSizes,
+  IconSize,
   Percentages,
   ResizeMode,
   Thickness,
 } from '@constants/common';
-import { CheckMarkLime, CrossIcon, UsersIcon } from '@assets/images';
+import {
+  CalendarImg,
+  CheckMarkLime,
+  CrossIcon,
+  UsersIcon,
+  Location_marker
+} from '@assets/images';
 import { InviteGameCardProps } from '../types';
-import { bracketBuilderStyles, inviteCardStyles } from '../styles';
+import {
+  bracketBuilderStyles,
+  gameCardStyles,
+  inviteCardStyles,
+} from '../styles';
 import Button from '@components/Button';
+import LockYellow from '@assets/images/lockYellow';
 
 const BracketsInviteCard = ({
   tournamentName,
@@ -26,9 +38,12 @@ const BracketsInviteCard = ({
   gameLevel = '',
   inviterName = '',
   inviterUserImg,
+  date,
+  location,
+  invitedDate,
 }: InviteGameCardProps) => {
   return (
-    <View style={bracketBuilderStyles.gameCard}>
+    <View style={gameCardStyles.gameCard}>
       <View style={inviteCardStyles.inviterUserWrapper}>
         <Image
           resizeMode={ResizeMode.contain}
@@ -46,7 +61,7 @@ const BracketsInviteCard = ({
           <Text
             fontSize={rf(FontSizes.fontSmall2)}
             fontFamily={Fonts.workSansRegular}
-            content={'Labels.brackets.invitesYouToPlay'}
+            content={'Labels.brackets.organizer'}
             color={Color.white}
           />
         </View>
@@ -64,7 +79,34 @@ const BracketsInviteCard = ({
         content={gameFormat}
         color={Color.white}
       />
-      <View style={bracketBuilderStyles.ageAndLevelTextWrapper}>
+      <View style={gameCardStyles.dateTextRowWrapper}>
+        <CalendarImg
+          width={IconSize.large2}
+          height={IconSize.large2}
+          color={Color.arcticLime}
+          style={gameCardStyles.calendarIconStyle}
+        />
+        <Text
+          fontSize={rf(FontSizes.fontMedium3)}
+          fontFamily={Fonts.workSansRegular}
+          color={Color.white}
+          content={date}
+        />
+      </View>
+      <View style={gameCardStyles.locationRowWrapper}>
+        <Location_marker
+          height={IconSize.large4}
+          width={IconSize.large4}
+          style={gameCardStyles.locationIconStyle}
+        />
+        <Text
+          fontSize={rf(FontSizes.fontMedium3)}
+          fontFamily={Fonts.workSansRegular}
+          color={Color.white}
+          content={location}
+        />
+      </View>
+      <View style={gameCardStyles.ageAndLevelTextWrapper}>
         <Text
           fontSize={rf(FontSizes.fontMedium3)}
           fontFamily={Fonts.workSansRegular}
@@ -72,7 +114,7 @@ const BracketsInviteCard = ({
           additionalText={age}
           color={Color.white}
         />
-        <View style={bracketBuilderStyles.centerDot} />
+        <View style={gameCardStyles.centerDot} />
         <Text
           fontSize={rf(FontSizes.fontMedium3)}
           fontFamily={Fonts.workSansRegular}
@@ -81,7 +123,7 @@ const BracketsInviteCard = ({
           color={Color.white}
         />
       </View>
-      <View style={bracketBuilderStyles.playersRowContainer}>
+      <View style={gameCardStyles.playersRowContainer}>
         <UsersIcon />
         <Text
           fontSize={rf(FontSizes.fontMedium3)}
@@ -89,9 +131,16 @@ const BracketsInviteCard = ({
           content={String(players)}
           additionalText={t('Labels.brackets.players')}
           color={Color.white}
-          style={bracketBuilderStyles.gameCardPlayersText}
+          style={gameCardStyles.gameCardPlayersText}
         />
       </View>
+      <Text
+        fontSize={rf(FontSizes.fontSmall2)}
+        fontFamily={Fonts.sfProRegular}
+        content={'Labels.brackets.invited'}
+        additionalText={invitedDate}
+        color={Color.white}
+      />
       <View style={inviteCardStyles.buttonRowContainer}>
         <Button
           onPress={() => {}}

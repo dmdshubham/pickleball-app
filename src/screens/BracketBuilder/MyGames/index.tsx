@@ -1,25 +1,39 @@
 import { useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import moment from 'moment';
+import { DateData } from 'react-native-calendars';
 
 import Text from '@components/Text';
 import Header from '@components/Header';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import { goBack } from '@utils/navUtils';
-import { Color, Fonts, FontSizes, Opacity } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  CountInt,
+  DateFormat,
+  Fonts,
+  FontSizes,
+  IconSize,
+  Length,
+  Opacity,
+  Percentages,
+} from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import { rf } from '@utils/commonUtils';
+import Button from '@components/Button';
+import { CalendarImg } from '@assets/images';
 
 import {
   MyGamesData,
   BracketsInviteData,
-  pickupPickleball,
 } from '../../../data/DummyDataList';
 import { CellRendererProps, SwitchHeaderButtonProps } from '../types';
-import { bracketBuilderStyles } from '../styles';
+import { bracketBuilderStyles, gameCardStyles } from '../styles';
 import BracketsInviteCard from '../InviteCard';
 import GameCard from '../MyGameCard';
+import CalendarDateSeleteModal from '@components/CalendarModal';
 
 const SwitchHeaderButton = ({
   title,
@@ -47,10 +61,22 @@ const MyGames = () => {
   const [selectedTab, setSelectedTab] = useState<string>(
     BracketBuilderEnum.MY_GAMES,
   );
+  const [showCalendar, setShowCalendar] = useState<boolean>(false);
+  const [selectedDate, setSelectedDate] = useState<DateData>({
+    year: CountInt.count0,
+    month: CountInt.count0,
+    day: CountInt.count0,
+    timestamp: CountInt.count0,
+    dateString: '',
+  });
+
+  const today = new Date();
+  const maxDate = today.setMonth(today.getMonth() + Length.length1);
+  const minDate = today.setMonth(today.getMonth() - Length.length2);
 
   const gameEmptyList = () => {
     return (
-      <View>
+      <View style={gameCardStyles.listEmptyContainer}>
         <Text
           style={bracketBuilderStyles.noGamesText}
           color={Color.lightWhite}
@@ -58,16 +84,6 @@ const MyGames = () => {
           fontSize={rf(FontSizes.fontMedium1)}
           content="Labels.brackets.noGamesToShowYet"
         />
-        {pickupPickleball
-          .filter(item => item?.title !== BracketBuilderEnum.MY_GAMES)
-          .map((item, index) => (
-            <Card
-              style={bracketBuilderStyles.cardStyle}
-              key={index}
-              data={item}
-              handlePress={() => {}}
-            />
-          ))}
       </View>
     );
   };
@@ -101,6 +117,31 @@ const MyGames = () => {
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
+        {MyGamesData?.length > 0 || BracketsInviteData?.length > 0 ? (
+          <View style={bracketBuilderStyles.topButtonRowContainer}>
+            <Button
+              onPress={() => {}}
+              title="Buttons.ALL_GAMES"
+              role={ButtonRole.primarySelected}
+              width={Percentages.percent48}
+            />
+            <Button
+              title={'Buttons.PICK_DATE'}
+              onPress={() => setShowCalendar(true)}
+              color={Color.white}
+              sideImageComponent={
+                <CalendarImg
+                  width={IconSize.large2}
+                  height={IconSize.large2}
+                  color={Color.white}
+                />
+              }
+              role={ButtonRole.transparentContainerYellow}
+              width={Percentages.percent48}
+              titleStyle={bracketBuilderStyles.pickDateButtonTextStyle}
+            />
+          </View>
+        ) : null}
         {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <FlatList
             data={MyGamesData}
@@ -115,6 +156,7 @@ const MyGames = () => {
                 players={String(item?.players)}
                 age={item?.age}
                 roundName={item?.round}
+                date={moment(item.date).format(DateFormat.ddd_MMM_DD_h_MM_A)}
               />
             )}
           />
@@ -132,10 +174,31 @@ const MyGames = () => {
                 tournamentName={item?.tournamentName}
                 players={item?.playersCount}
                 gameFormat={item?.format}
+                date={moment(item?.date).format(DateFormat.ddd_MMM_DD_h_MM_A)}
+                invitedDate={moment(item?.invitedDate).format(
+                  DateFormat.MMM_DD_h_MM_A,
+                )}
+                location={item.location}
               />
             )}
           />
         )}
+        <CalendarDateSeleteModal
+          isVisible={showCalendar}
+          minDate={minDate}
+          maxDate={maxDate}
+          onPressClose={() => setShowCalendar(false)}
+          markedDates={{
+            [selectedDate?.dateString]: {
+              selected: true,
+              disableTouchEvent: true,
+            },
+          }}
+          onDayPress={(day: DateData) => {
+            setSelectedDate(day);
+            setShowCalendar(false);
+          }}
+        />
       </View>
     </CommonSafeAreaView>
   );

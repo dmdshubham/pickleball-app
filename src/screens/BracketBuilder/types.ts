@@ -29,6 +29,7 @@ export interface GameCardItemProps {
   roundName: string;
   gameLevel: string;
   age: string;
+  date: string;
 }
 
 export interface InviteGameCardProps {
@@ -39,6 +40,9 @@ export interface InviteGameCardProps {
   gameFormat: string;
   inviterName: string;
   inviterUserImg: string;
+  date: string;
+  location: string;
+  invitedDate: string;
 }
 
 export interface AbsoluteOptionsProps {
@@ -83,7 +87,6 @@ export interface ToggleOptionsPropsType {
   onChangeToggle: (val: boolean) => void;
   isToggled?: boolean;
 }
-
 export interface EditableRowPropTypes {
   label: string;
   value: string;
@@ -117,3 +120,5 @@ export interface RenderPlayerType {
   drag: () => void;
   isActive: boolean;
 }
+
+export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';

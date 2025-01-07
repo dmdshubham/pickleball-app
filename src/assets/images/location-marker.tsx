@@ -1,8 +1,8 @@
 import { Color } from '@constants/common';
 import * as React from 'react';
-import Svg, { G, Path, Defs, ClipPath } from 'react-native-svg';
+import Svg, { G, Path, Defs, ClipPath, SvgProps } from 'react-native-svg';
 
-function Location_marker(props) {
+function Location_marker(props: SvgProps) {
   const { color = Color.arcticLime, width = '16', height = '16' } = props;
   return (
     <Svg
@@ -10,7 +10,6 @@ function Location_marker(props) {
       height={height}
       viewBox="0 0 16 16"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
       {...props}>
       <G id="location-marker">
         <Path

@@ -12,7 +12,7 @@ import { styles } from './style';
 
 const AlreadyAcceptedCard = () => {
   const showGameInfo = () => {
-    navigate(screens.BRACKET_GAME_PREVIEW, {
+    navigate(screens.BRACKET_GAME_CREATED, {
       isGameAccepted: true,
       isOrganiser: true,
     });

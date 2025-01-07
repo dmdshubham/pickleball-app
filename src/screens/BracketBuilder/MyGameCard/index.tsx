@@ -5,10 +5,17 @@ import { t } from 'i18next';
 
 import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
-import { Color, CountInt, Fonts, FontSizes, Opacity } from '@constants/common';
-import { UsersIcon, VerticalDotsIcon } from '@assets/images';
+import {
+  Color,
+  CountInt,
+  Fonts,
+  FontSizes,
+  IconSize,
+  Opacity,
+} from '@constants/common';
+import { CalendarImg, UsersIcon, VerticalDotsIcon } from '@assets/images';
 import { GameCardItemProps } from '../types';
-import { bracketBuilderStyles } from '../styles';
+import { gameCardStyles } from '../styles';
 import { GameCardOptionsData } from '../../../data/DummyDataList';
 import AbsoluteOptions from '../AbsoluteOptions';
 
@@ -18,12 +25,13 @@ const GameCard = ({
   age = '',
   players = CountInt.count0,
   gameLevel = '',
+  date = '',
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
   return (
-    <View style={bracketBuilderStyles.gameCard}>
-      <View style={bracketBuilderStyles.gameTitleRowContainer}>
+    <View style={gameCardStyles.gameCard}>
+      <View style={gameCardStyles.gameTitleRowContainer}>
         <Text
           fontSize={rf(FontSizes.fontMedium5)}
           fontFamily={Fonts.workSansMedium}
@@ -45,7 +53,21 @@ const GameCard = ({
         content={roundName}
         color={Color.white}
       />
-      <View style={bracketBuilderStyles.ageAndLevelTextWrapper}>
+      <View style={gameCardStyles.dateTextRowWrapper}>
+        <CalendarImg
+          width={IconSize.large2}
+          height={IconSize.large2}
+          color={Color.arcticLime}
+          style={gameCardStyles.calendarIconStyle}
+        />
+        <Text
+          fontSize={rf(FontSizes.fontMedium3)}
+          fontFamily={Fonts.workSansRegular}
+          color={Color.white}
+          content={date}
+        />
+      </View>
+      <View style={gameCardStyles.ageAndLevelTextWrapper}>
         <Text
           fontSize={rf(FontSizes.fontMedium3)}
           fontFamily={Fonts.workSansRegular}
@@ -53,7 +75,7 @@ const GameCard = ({
           additionalText={age}
           color={Color.white}
         />
-        <View style={bracketBuilderStyles.centerDot} />
+        <View style={gameCardStyles.centerDot} />
         <Text
           fontSize={rf(FontSizes.fontMedium3)}
           fontFamily={Fonts.workSansRegular}
@@ -62,7 +84,7 @@ const GameCard = ({
           color={Color.white}
         />
       </View>
-      <View style={bracketBuilderStyles.playersRowContainer}>
+      <View style={gameCardStyles.playersRowContainer}>
         <UsersIcon />
         <Text
           fontSize={rf(FontSizes.fontMedium3)}
@@ -70,7 +92,7 @@ const GameCard = ({
           content={String(players)}
           additionalText={t('Labels.brackets.players')}
           color={Color.white}
-          style={bracketBuilderStyles.gameCardPlayersText}
+          style={gameCardStyles.gameCardPlayersText}
         />
       </View>
     </View>

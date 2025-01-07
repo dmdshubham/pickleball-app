@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
@@ -13,6 +13,7 @@ import * as screens from '@constants/screens';
 import {
   pickupPickleball,
   schedulePickupGames,
+  recordGameFormats,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
 import { navigate } from '@utils/navUtils';
@@ -24,20 +25,26 @@ const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
   const [optionType, setOptionType] = useState<string>('');
   const { t } = useTranslation();
+  const listformatData =
+    useRef<{ id: number; title: string; description: string }[]>();
+
   const handlePress = (item: PickupCardItemProps) => {
     switch (item?.title) {
       case BracketBuilderEnum.MY_GAMES:
         navigate(screens.MY_GAMES);
         break;
+      case BracketBuilderEnum.RECORD_A_GAME:
+        listformatData.current = recordGameFormats;
+        setIsPopupVisible(true);
+        break;
       case BracketBuilderEnum.CREATE_AND_PLAY:
+        listformatData.current = schedulePickupGames;
         setOptionType(BracketBuilderEnum.CREATE_AND_PLAY);
         setIsPopupVisible(true);
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
+        listformatData.current = schedulePickupGames;
         setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
-        setIsPopupVisible(true);
-        break;
-      case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         setIsPopupVisible(true);
         break;
       default:
@@ -122,7 +129,8 @@ const BracketBuilder = () => {
           <FlatList
             showsVerticalScrollIndicator={false}
             ListHeaderComponent={popupListHeaderComponent}
-            data={schedulePickupGames}
+            contentContainerStyle={bracketBuilderStyles.popupContainerStyle}
+            data={listformatData.current}
             renderItem={({ item }) => (
               <View style={bracketBuilderStyles.renderItemStyle}>
                 <ScheduleGameCard

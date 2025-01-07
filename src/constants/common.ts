@@ -275,6 +275,8 @@ export enum DateFormat {
   DD = 'DD',
   MMM = 'MMM',
   YYYY_MM = 'YYYY-MM',
+  ddd_MMM_DD_h_MM_A = 'ddd MMM DD h:mm A',
+  MMM_DD_h_MM_A = 'MMM DD h:mm A',
 }
 
 export enum Alignment {
@@ -344,6 +346,7 @@ export enum Height {
   height14 = 14,
   height16 = 16,
   height20 = 20,
+  height24 =24,
   height30 = 30,
   height33 = 33,
   height40 = 40,
@@ -351,6 +354,7 @@ export enum Height {
   height56 = 56,
   height70 = 70,
   height80 = 80,
+  height95 = 95,
   height120 = 120,
   height150 = 150,
   height170 = 170,
@@ -366,6 +370,7 @@ export enum Width {
   width5 = 5,
   width16 = 16,
   width20 = 20,
+  width26 = 26,
   width30 = 30,
   width40 = 40,
   width50 = 50,

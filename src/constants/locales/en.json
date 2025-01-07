@@ -64,9 +64,11 @@
     "JOIN_GROUP": "Join group",
     "TRY_AGAIN": "Retry",
     "BACK_TO_COURTS": "Back to courts",
+    "DECLINE": "Decline",
+    "ALL_GAMES": "All games",
+    "PICK_DATE": "Pick a date",
     "COMPLETE":"Complete",
     "CREATE":"Create",
-    "DECLINE": "Decline",
     "SAVE_GROUP_SETTING":"Save group settings"
   },
 
@@ -712,7 +714,10 @@
       "lockOtp":"Lock Opt in/Out",
       "lockOptText":"Click on Opt in/Out to create and edit courts and start the matches.",
       "playersNumber":"17 Players",
-      "optOut":"Opt Out"
+      "optOut":"Opt Out",
+      "gameDay": "Game Day",
+      "organizer": "Orgnaizer",
+      "invited": "Invited:"
     }
   },
 
