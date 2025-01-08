@@ -33,7 +33,7 @@ import {
   HomeBottomImg,
   MessageImg,
   PlusBottom,
-  BracketBuilderIcon
+  BracketBuilderIcon,
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
@@ -102,7 +102,10 @@ const TabNavigator = () => {
 
   const TabBarIcon = ({ focused, TabIcon }: BottomTabBarIconProps) => (
     <View style={styles.dotViewStyle}>
-      <TabIcon style={[styles.bottomTabIcon, focused && styles.focusedTab]} />
+      <TabIcon
+        color={focused ? Color.white : Color.tabUnselected}
+        style={[styles.bottomTabIcon, focused && styles.focusedTab]}
+      />
       <View
         style={[styles.roundedViewStyle, focused && styles.roundedViewFocused]}
       />
