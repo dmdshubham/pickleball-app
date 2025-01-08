@@ -1048,23 +1048,17 @@ export const ScoreCardOptionsData = [
 export const MatchRoundArray = ['Round 1', 'Round 2', 'Round 3'];
 
 export const pollsDummyUserData = [
-  {
-    court: 'Court 1',
-    player: [
-      { id: '1', name: 'Dirk Dudley', court: 'Court 1' },
-      { id: '2', name: 'Susan Foster', court: 'Court 1' },
-      { id: '3', name: 'Laura Roberts', court: 'Court 1' },
-    ],
-  },
-  {
-    court: 'Court 2',
-    player: [
-      { id: '4', name: 'Dwaine Johns', court: 'Court 2' },
-      { id: '5', name: 'Dirk Dudley', court: 'Court 2' },
-      { id: '6', name: 'Susan Foster', court: 'Court 2' },
-    ],
-  },
+  { id: '1', name: 'Dirk Dudley', court: 'Court 1' },
+  { id: '2', name: 'Susan Foster', court: 'Court 1' },
+  { id: '3', name: 'Jake Moss', court: 'Court 1' },
+  { id: '4', name: 'Jon Johns', court: 'Court 1' },
+  { id: '5', name: 'Laura Roberts', court: 'Court 2' },
+  { id: '6', name: 'Dwaine Johns', court: 'Court 2' },
+  { id: '7', name: 'Jane Doe', court: 'Court 2' },
+  { id: '8', name: 'Cara Tyson', court: 'Court 2' },
 ];
+
+export const dummyCourtOrder = ['Court 1', 'Court 2'];
 
 export const pollsDummyTeamsData = [
   {
