@@ -18,7 +18,7 @@ import { styles } from './styles';
 import MenuList from './MenuList';
 import * as screens from '../../../constants/screens';
 import { WebPageComponentProps } from '../../../types/common';
-import { Environments, SuperwallTypes } from '@enums/ENUM';
+import { SuperwallTypes } from '@enums/ENUM';
 import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { useGetUserRatings } from '@redux/hooks/useGetRatings';
@@ -27,6 +27,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import DeviceInfo from 'react-native-device-info';
 import Config from 'react-native-config';
+import { isiOS } from '@constants/platform';
 
 const MyAccount = () => {
   const { t } = useTranslation();
@@ -42,10 +43,8 @@ const MyAccount = () => {
   const capitalizedEnvLabel =
     envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
 
-  const finalVersion =
-    envLabel === Environments.PROD
-      ? ''
-      : `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`;
+  // Need to disbale this for prod versions
+  const finalVersion = isiOS ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})` : `PickleballGo V${appVersion} (${buildNumber})`;
 
   const menuList = [
     { image: <User />, label: 'Labels.myAccount.yourProfile' },
