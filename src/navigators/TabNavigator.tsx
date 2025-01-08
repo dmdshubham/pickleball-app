@@ -138,7 +138,7 @@ const TabNavigator = () => {
         screenOptions={({ route }) => ({
           headerShown: false,
           tabBarActiveBackgroundColor: Color.transparent,
-          tabBarStyle: { backgroundColor: Color.tabBackground },
+          tabBarStyle: styles.mainTabbarStyle, 
           tabBarHideOnKeyboard: true,
         })}>
         <Tab.Screen
@@ -208,7 +208,7 @@ const TabNavigator = () => {
       <CustomBottomSheet
         visible={showBottonSheet}
         onClose={hideCenterActionButtons}>
-        <View style={{ bottom: Height.height50 }}>
+        <View style={{ bottom: Height.height100 }}>
           {/* TODO: Need to set spacing and placing of action buttons */}
           <CenterActionButtons
             hideCenterActionButtons={hideCenterActionButtons}

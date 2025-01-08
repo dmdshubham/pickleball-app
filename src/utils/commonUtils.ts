@@ -635,7 +635,7 @@ export const getDateData = (dateObj: string) => {
     year: date.getFullYear(),
     month: date.getMonth() + 1,
     day: date.getDate(),
-    timestamp: '',
+    timestamp: moment(date).valueOf(),
     dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
     hour: date.getUTCHours(),
     minute: date.getUTCMinutes(),

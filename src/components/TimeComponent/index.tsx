@@ -35,7 +35,7 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
           onPress={showDatePicker}>
           <View style={[styles.dateTextContainer]}>
             <Text
-              content={selectedTime ? selectedTime.format(DateFormat.HH_MM_A) : label}
+              content={selectedTime ? moment(selectedTime).format(DateFormat.HH_MM_A) : label}
               fontFamily={Fonts.workSansMedium}
               fontSize={rf(FontSizes.fontLarge1)}
               color={selectedTime ? Color.white : Color.dimGray}
