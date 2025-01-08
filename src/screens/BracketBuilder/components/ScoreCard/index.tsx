@@ -7,7 +7,7 @@ import globalStyles from '@styles/globalStyles';
 import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
 import MoreIcon from '@assets/images/moreIcon';
 import { ScoreCardProps } from '@screens/BracketBuilder/types';
-import AbsoluteOptions from '@screens/BracketBuilder/AbsoluteOptions';
+import AbsoluteOptions from '@screens/BracketBuilder/components/AbsoluteOptions';
 import { ScoreCardOptionsData } from '../../../../data/DummyDataList';
 import { BracketBuilderEnum } from '@enums/ENUM';
 

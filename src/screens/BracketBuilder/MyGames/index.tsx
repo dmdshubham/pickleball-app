@@ -31,8 +31,8 @@ import {
 } from '../../../data/DummyDataList';
 import { CellRendererProps, SwitchHeaderButtonProps } from '../types';
 import { bracketBuilderStyles, gameCardStyles } from '../styles';
-import BracketsInviteCard from '../InviteCard';
-import GameCard from '../MyGameCard';
+import BracketsInviteCard from '../components/InviteCard';
+import GameCard from '../components/MyGameCard';
 import CalendarDateSeleteModal from '@components/CalendarModal';
 
 const SwitchHeaderButton = ({

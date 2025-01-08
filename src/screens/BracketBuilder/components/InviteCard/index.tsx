@@ -2,7 +2,7 @@ import { Image, View } from 'react-native';
 import { t } from 'i18next';
 
 import Text from '@components/Text';
-import { rf, rw } from '@utils/commonUtils';
+import { rf } from '@utils/commonUtils';
 import {
   ButtonRole,
   Color,
@@ -19,16 +19,15 @@ import {
   CheckMarkLime,
   CrossIcon,
   UsersIcon,
-  Location_marker
+  Location_marker,
 } from '@assets/images';
-import { InviteGameCardProps } from '../types';
+import { InviteGameCardProps } from '../../types';
 import {
   bracketBuilderStyles,
   gameCardStyles,
   inviteCardStyles,
-} from '../styles';
+} from '../../styles';
 import Button from '@components/Button';
-import LockYellow from '@assets/images/lockYellow';
 
 const BracketsInviteCard = ({
   tournamentName,

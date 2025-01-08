@@ -4,8 +4,8 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import { FontSizes } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import Text from '@components/Text';
-import { ToggleOptionsPropsType } from '../types';
-import { createAndPlayStyles } from '../styles';
+import { ToggleOptionsPropsType } from '../../types';
+import { createAndPlayStyles } from '../../styles';
 
 const ToggleOptions = ({
   title,

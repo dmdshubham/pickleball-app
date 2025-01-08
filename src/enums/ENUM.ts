@@ -268,6 +268,7 @@ export enum BracketBuilderEnum {
   SCORE_11 = '11',
   HEADER = 'header',
   PLAYER = 'player',
+  NOW = 'Now',
 }
 
 export enum BracketFormatEnum {
@@ -278,4 +279,7 @@ export enum BracketFormatEnum {
   TEAM = 'Team',
   SINGLE_ELIMINATION = 'Single elimination',
   DOUBLE_ELIMINATION = 'Double elimination',
+  DOUBLES = 'Doubles',
+  SINGLES = 'Singles',
+  SKINNY_SINGLES = 'Skinny singles',
 }

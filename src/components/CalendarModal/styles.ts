@@ -10,7 +10,7 @@ import {
   Spacing,
 } from '@constants/common';
 import { Overflow } from '@enums/ENUM';
-import { rf } from '@utils/commonUtils';
+import { rf, rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
 
@@ -41,6 +41,13 @@ export const calendarDateStyles = StyleSheet.create({
     alignSelf: Alignment.flex_end,
     padding: Spacing.small2,
     marginBottom: Spacing.small4,
+  },
+  transparentTextButton: {
+    marginBottom: rw(Spacing.medium3),
+    alignSelf: Alignment.center,
+  },
+  buttonTitleStyle: {
+    fontWeight: FontWeight.medium,
   },
 });
 

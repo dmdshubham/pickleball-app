@@ -277,6 +277,8 @@ export enum DateFormat {
   YYYY_MM = 'YYYY-MM',
   ddd_MMM_DD_h_MM_A = 'ddd MMM DD h:mm A',
   MMM_DD_h_MM_A = 'MMM DD h:mm A',
+  MMM_DD_YYYY = 'MMM DD, YYYY',
+  MMM_DD_YYY_h_MM_A = 'DD MMM YYYY, h:mm A',
 }
 
 export enum Alignment {
@@ -707,6 +709,7 @@ export const OpenEmailLink = {
 };
 export const Timeout = {
   timeout100: 100,
+  timeout200: 200,
   timeoutHalfSec: 500,
   Timeout700: 700,
   timeout1Sec: 1000,
@@ -751,3 +754,26 @@ export const zIndex = {
   zIndex4: 4,
   zIndex5: 5,
 };
+
+export enum PickerDisplayEnum {
+  default = 'default',
+  compact = 'compact',
+  inline = 'inline',
+  spinner = 'spinner',
+  clock = 'clock',
+}
+
+export enum PickerModeEnum {
+  date = 'date',
+  time = 'time',
+}
+
+export enum PickerTimeIntervalEnum {
+  interval10 = 10,
+  interval15 = 15,
+}
+export enum TimePickerButtonEnum {
+  dismissed = 'dismissed',
+  set = 'set',
+  neutralButtonPressed = 'neutralButtonPressed',
+}
