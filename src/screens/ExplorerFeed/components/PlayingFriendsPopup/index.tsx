@@ -38,6 +38,7 @@ const PlayingFriendListPopup = ({
             data={FirendsWantToPlayList}
             renderItem={({ item }) => RenderFriendsPlayingList({ item })}
             keyExtractor={({ index }) => index + ''}
+            showsVerticalScrollIndicator={false}
           />
         </View>
       </View>
