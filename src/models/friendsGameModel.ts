@@ -2,6 +2,7 @@ import { DATE_FORMATS } from '@constants/formats';
 import { FriendsGameProps } from '@screens/ExplorerFeed/components/FriendsListPopup/types';
 import { formatDate } from '@utils/commonUtils';
 import { getGameType } from './gameModel';
+import { UserDetailsProps } from "@components/ProfileRatingCard/types";
 
 export interface GameResultType {
   locations: GameLocationCollection[];
@@ -75,3 +76,20 @@ export const validateGameRequestData = (GameReqestRes: any) => {
   }
   return gameRequestResult;
 };
+
+
+export const changeFriendObj = (apiFriendObj: any) => {
+    let playerObj: UserDetailsProps = {
+        userId: 0,
+        ratings: '',
+        profileImage: '',
+        userName: '',
+    }
+    if(apiFriendObj){
+        playerObj.userId = apiFriendObj.uuid;
+        playerObj.ratings = '0.0';  // Rating to be decided
+        playerObj.profileImage = apiFriendObj.profile_image;
+        playerObj.userName = `${apiFriendObj.first_name} ${apiFriendObj.last_name}`;
+    }
+    return playerObj;
+  }
