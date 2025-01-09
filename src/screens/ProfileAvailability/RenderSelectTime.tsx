@@ -9,7 +9,7 @@ import { useState } from 'react';
 import { styles } from './styles';
 import { RenderSelectTimeProps } from '@types/common';
 import TimeComponent from '@components/TimeComponent';
-import { formatTimeInHHMM } from '@utils/commonUtils';
+import { formatTimeInHHMM, isTimeSame } from '@utils/commonUtils';
 
 const RenderSelectTime = ({
   handleBackPress,
@@ -23,7 +23,9 @@ const RenderSelectTime = ({
     const formattedEndTime = formatTimeInHHMM(endTimeValue);
     saveAvailableTime(`${formattedStartTime} - ${formattedEndTime}`);
   };
-
+  const checkIsDisabled = () => {
+    return isTimeSame(startTimeValue, endTimeValue);
+  };
   return (
     <ModalView isSwipable={false}>
       <View style={styles.selectTimeContainer}>
@@ -59,10 +61,11 @@ const RenderSelectTime = ({
             <TextWrapper style={styles.spacing16} />
             <Button
               onPress={handleSaveTime}
+              disabled={checkIsDisabled()}
               width={Percentages.percent45}
               color={Color.chineseBlack}
               title={'Buttons.SAVE'}
-              role={ButtonRole.primary}
+              role={checkIsDisabled() ? ButtonRole.default : ButtonRole.primary}
             />
           </View>
         </View>

@@ -1,4 +1,10 @@
-import { Alert, Linking, Platform, PixelRatio, PermissionsAndroid } from 'react-native';
+import {
+  Alert,
+  Linking,
+  Platform,
+  PixelRatio,
+  PermissionsAndroid,
+} from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
@@ -39,7 +45,10 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import DeviceInfo from 'react-native-device-info';
-import { OPEN_APP_SETTINGS, OPEN_LOCATION_SETTINGS } from '@constants/settingConstants';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
@@ -263,7 +272,8 @@ export const formatDate = (
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
   if (assetId) {
-    if (assetId.includes('https://')) { // Full Image URL
+    if (assetId.includes('https://')) {
+      // Full Image URL
       return assetId;
     }
     if (assetId.includes('/')) {
@@ -415,7 +425,9 @@ export const isValidUrl = (url: string) => {
 
 // Add decimal to number, fixed 1 digit after decimal
 export const insertDecimal = (num: number) => {
-  if (num) return num?.toFixed(1);
+  if (num) {
+    return num?.toFixed(1);
+  }
   return '0.0';
 };
 
@@ -481,8 +493,6 @@ function convertKM(valueInKM: number, countryCode: string): string {
   }
 }
 
-
-
 export function getConvertedDistance(meters: number): string {
   try {
     // Get the user's country code synchronously
@@ -497,11 +507,11 @@ export function getConvertedDistance(meters: number): string {
 export function getConvertedKmToMiles(km: number): string {
   try {
     // Get the user's country code synchronously
-    const countryCode = Localize.getCountry(); 
+    const countryCode = Localize.getCountry();
     return convertKM(km, countryCode);
   } catch (error) {
-      // Default to kilometers
-      return `${(km)} km`;
+    // Default to kilometers
+    return `${km} km`;
   }
 }
 
@@ -584,22 +594,22 @@ export const openDialer = async (phoneNumber: string) => {
   try {
     if (isAndroid) {
       const hasPermission = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.CALL_PHONE
+        PermissionsAndroid.PERMISSIONS.CALL_PHONE,
       );
       if (hasPermission === PermissionsAndroid.RESULTS.GRANTED) {
         await Linking.openURL(url);
         return;
-      }  
-    }else{
+      }
+    } else {
       Linking.canOpenURL(url)
-        .then((supported) => {
+        .then(supported => {
           if (supported) {
             Linking.openURL(url);
-          } 
+          }
         })
         .catch(() => {});
     }
-  }  catch (error) {
+  } catch (error) {
     sentryCaptureException(error, sentryEvents.PHONE_DIALER);
   }
 };
@@ -623,14 +633,14 @@ export const handleGoToSetting = async () => {
   } catch (error) {
     sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
   }
-}
+};
 
 export const foramtDateToTime = (time: string) => {
   return moment.utc(time).format(DateFormat.HH_MM_A);
 };
 
 export const getDateData = (dateObj: string) => {
-  const date = new Date(dateObj)
+  const date = new Date(dateObj);
   return {
     year: date.getFullYear(),
     month: date.getMonth() + 1,
@@ -639,14 +649,34 @@ export const getDateData = (dateObj: string) => {
     dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
     hour: date.getUTCHours(),
     minute: date.getUTCMinutes(),
-    isObjFormat: true
-  }
-}
-export const truncateText = (text: string, limit: number) => 
+    isObjFormat: true,
+  };
+};
+export const truncateText = (text: string, limit: number) =>
   text.length > limit ? `${text.substring(0, limit)}...` : text;
 
-export const formatTimeInHHMM = (time : string) => {
-  if (!time) {return 'Not Set';}
+export const formatTimeInHHMM = (time: string) => {
+  if (!time) {
+    return 'Not Set';
+  }
   const date = new Date(time);
-  return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+  return date.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+};
+
+export const isTimeSame = (date1, date2) => {
+  if (date1 && date2) {
+    const momentDate1 = moment(date1);
+    const momentDate2 = moment(date2);
+    if (momentDate1.isSame(momentDate2, 'minute')) {
+      return true;
+    } else {
+      return false;
+    }
+  } else {
+    return date1 === null || date2 === null;
+  }
 };
