@@ -9,12 +9,17 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { ProfileImages } from '../../../../../data/DummyDataList';
 import { styles } from './style';
+import { BracketFormatEnum } from '@enums/ENUM';
 
 const AlreadyAcceptedCard = () => {
   const showGameInfo = () => {
     navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
-      screen: screens.BRACKET_GAME_CREATED,
-      params: { isGameAccepted: true, isOrganiser: true },
+      screen: screens.PICKUP_CREATED_GAMES,
+      params: {
+        isGameAccepted: true,
+        isOrganiser: true,
+        format: BracketFormatEnum.KING_OF_THE_COURT, // TODO : format will dynamic once add API
+      },
     });
   };
 

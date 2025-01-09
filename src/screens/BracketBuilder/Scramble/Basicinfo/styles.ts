@@ -96,6 +96,9 @@ export const styles = StyleSheet.create({
   marginBottomSmall3: {
     marginVertical: Spacing.large1,
   },
+  marginBottomlarge1: {
+    marginBottom: Spacing.large1,
+  },
   rowFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,

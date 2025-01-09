@@ -15,7 +15,6 @@ import { rh, rw } from '@utils/commonUtils';
 export const styles = StyleSheet.create({
   container: {
     flex: Spacing.xSmall1,
-    paddingHorizontal: rw(Spacing.large3),
     marginTop: rh(Spacing.small2),
   },
   toggleContainer: {
@@ -79,5 +78,9 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
     marginTop: Spacing.medium3,
+  },
+  buttonContainer: {
+    marginBottom: Spacing.large2,
+    marginTop: Spacing.medium1,
   },
 });

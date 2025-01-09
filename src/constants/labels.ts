@@ -669,6 +669,8 @@ export const Labels = {
       'Didn’t find a player? Send an invite link or share qr code.',
     allowInvitePlayers: 'Allow players to invite others',
     addLocation: 'Add location',
+    roundRobin: 'Round Robin',
+    bracketType: 'Bracket type',
   },
   brackets: {
     pickupPickleball: 'Pickup Pickleball',

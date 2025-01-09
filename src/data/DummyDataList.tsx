@@ -718,6 +718,13 @@ export const countryPhoneLengthArr = [
   { countryCode: '+263', numberLength: 9 }, // Zimbabwe
 ];
 
+export const roundRobinBracketTypeDummyData = [
+  { label: 'Doubles', value: 1 },
+  { label: 'Mixed', value: 2 },
+  { label: 'Singles', value: 3 },
+  { label: 'Skinny', value: 4 },
+];
+
 export const scrambleGenderDummyData = [
   { label: 'Any', value: 1 },
   { label: 'Womens', value: 2 },
@@ -1105,9 +1112,16 @@ export const pollsDummyTeamsData = [
   },
 ];
 
-export const tabsWithIcon = [
+export const tabsWithRoundRobin = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },
+  { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
+  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
+  { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
+];
+export const tabsWithKingOfCourt = [
+  { id: 'players', label: 'Players', icon: <User /> },
+  { id: 'courts', label: 'Courts', icon: <PoolsIcon /> },
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
   { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
   { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },

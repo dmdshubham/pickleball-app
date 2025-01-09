@@ -31,7 +31,7 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
 
   return (
     <>
-      <View style={[globalStyles.flex1, { marginBottom: Spacing.xLarge2 }]}>
+      <View style={[globalStyles.flex1, { marginTop: Spacing.xLarge2 }]}>
         <View style={styles.card}>
           <View style={[styles.scoreContainer]}>
             <View style={styles.scoreView}>

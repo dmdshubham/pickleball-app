@@ -1,3 +1,4 @@
+import { BracketFormatEnum } from '@enums/ENUM';
 import { StyleProp, ViewStyle } from 'react-native';
 
 export interface CardData {
@@ -111,7 +112,13 @@ export interface CourtTeamsType {
   players: CourtPlayerType[];
 }
 
-export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';
+export type TabId =
+  | 'players'
+  | 'pools'
+  | 'courts'
+  | 'matches'
+  | 'stats'
+  | 'edit';
 
 export interface HeaderItem {
   id: string;
@@ -123,4 +130,14 @@ export interface PlayerItem {
   name: string;
   court: string;
   type: 'player';
+}
+
+export interface GamesCreatedProps {
+  isGameAccepted: boolean;
+}
+
+export interface PickupCreatedGamesParams {
+  isGameAccepted?: boolean;
+  isOrganiser?: boolean;
+  format?: BracketFormatEnum;
 }
