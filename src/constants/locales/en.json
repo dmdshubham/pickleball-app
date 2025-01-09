@@ -70,7 +70,10 @@
     "COMPLETE":"Complete",
     "CREATE":"Create",
     "ADD_A_MATCH":"Add a match",
-    "SAVE_GROUP_SETTING":"Save group settings"
+    "SAVE_GROUP_SETTING":"Save group settings",
+    "USE_THE_SAME_PLAYERS": "Use the same players",
+    "PICK_NEW_PLAYERS": "Pick new players",
+    "DONE": "Done"
   },
 
   "Placeholders": {
@@ -704,22 +707,22 @@
       "edit": "Edit",
       "delete": "Delete",
       "startOver": "Start over",
-      "cancelGame":"Cancel Game",
-      "subPlayer":"Sub a player",
-      "backRound":"Back to Round 2",
+      "cancelGame": "Cancel Game",
+      "subPlayer": "Sub a player",
+      "backRound": "Back to Round 2",
       "deleteAllRoundsDescription": "Are you sure you want to delete all rounds and matches and start the game day over?",
-      "cancelGameDesc":"Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.",
+      "cancelGameDesc": "Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.",
       "playNow": "Play now",
-      "bracketType":"Bracket type",
+      "bracketType": "Bracket type",
       "DateAndTime": "Date & time",
       "location": "Location",
       "selectFormat": "Select a format",
-      "deleteAllmMtchesRound":"Are you sure you want to delete all matches from Round 3 and unlock Round 2?",
+      "deleteAllmMtchesRound": "Are you sure you want to delete all matches from Round 3 and unlock Round 2?",
       "selectLocation": "Select location",
-      "lockOtp":"Lock Opt in/Out",
-      "lockOptText":"Click on Opt in/Out to create and edit courts and start the matches.",
-      "playersNumber":"17 Players",
-      "optOut":"Opt Out",
+      "lockOtp": "Lock Opt in/Out",
+      "lockOptText": "Click on Opt in/Out to create and edit courts and start the matches.",
+      "playersNumber": "17 Players",
+      "optOut": "Opt Out",
       "gameDay": "Game Day",
       "organizer": "Orgnaizer",
       "invited": "Invited:",
@@ -727,7 +730,13 @@
       "recordGameDescription":"Enter the details to set up and record your game.",
       "recordYourGames":"Record your games",
       "addLocation": "Add location",
-      "now": "Now"
+      "now": "Now",
+      "sendInvites": "Send Invites",
+      "searchName": "Search Name"
+      "addPlayer": "Add player",
+      "whatWouldYouLike": "What would you like to do?",
+      "deleteThisMatchDes": "Are you sure you want to delete this match?",
+      "dragPlayersToMove":"Drag players to move them and change teams."
     }
   },
 

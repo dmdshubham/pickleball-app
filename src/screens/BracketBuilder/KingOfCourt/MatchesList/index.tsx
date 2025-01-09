@@ -117,6 +117,8 @@ const MatchesList = ({}) => {
 
       <CommonAlertModal
         isSheetVisible={startOverModal}
+        onPressFilledButton={()=> setStartOverModal(false)}
+        onPressTransparentButton={()=> setStartOverModal(false)}
         setSheetVisible={setStartOverModal}
         content={'Labels.brackets.deleteAllRoundsDescription'}
       />
@@ -124,11 +126,15 @@ const MatchesList = ({}) => {
         isSheetVisible={openCancelGameModal}
         setSheetVisible={setOpenCancelGameModal}
         content={'Labels.brackets.cancelGameDesc'}
+        onPressFilledButton={()=> setStartOverModal(false)}
+        onPressTransparentButton={()=> setStartOverModal(false)}
       />
       <CommonAlertModal
         isSheetVisible={backToRoundModal}
         setSheetVisible={setBackToRoundModal}
         content={'Labels.brackets.deleteAllmMtchesRound'}
+        onPressFilledButton={()=> setStartOverModal(false)}
+        onPressTransparentButton={()=> setStartOverModal(false)}
       />
     </CommonSafeAreaView>
   );

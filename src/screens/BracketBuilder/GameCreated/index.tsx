@@ -17,6 +17,8 @@ import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcc
 import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
 import { GamesCreatedProps } from '../types';
 import { useTranslation } from 'react-i18next';
+import { push } from '@utils/navUtils';
+import { BRACKET_INVITE_PLAYERS, INVITE_FRIENDS_TAB } from '@constants/screens';
 
 const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
   const { t } = useTranslation();
@@ -29,7 +31,11 @@ const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
 
   const handleScrollableTabPress = (index: number) => {};
 
-  const handleInviteFriend = () => {};
+  const handleInviteFriend = () => {
+    push(BRACKET_INVITE_PLAYERS, {
+      initialTab: INVITE_FRIENDS_TAB,
+    });
+  };
   const removePlayer = () => {};
 
   const renderProfiles = ({ item, index }) => {

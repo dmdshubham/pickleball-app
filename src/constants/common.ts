@@ -218,6 +218,7 @@ export enum IconSize {
   large2 = 20,
   large3 = 22,
   large4 = 24,
+  large5 = 26,
   xlarge1 = 32,
 }
 
@@ -225,6 +226,7 @@ export enum FlexDirection {
   column = 'column',
   row = 'row',
   wrap = 'wrap',
+  columnReverse = 'column-reverse'
 }
 
 export enum FontWeight {
@@ -348,7 +350,7 @@ export enum Height {
   height14 = 14,
   height16 = 16,
   height20 = 20,
-  height24 =24,
+  height24 = 24,
   height30 = 30,
   height33 = 33,
   height40 = 40,
@@ -441,6 +443,9 @@ export enum Length {
   length4 = 4,
   length5 = 5,
   length6 = 6,
+  length7 = 7,
+  length8 = 8,
+  length9 = 9,
   length10 = 10,
   length15 = 15,
 }
@@ -776,4 +781,15 @@ export enum TimePickerButtonEnum {
   dismissed = 'dismissed',
   set = 'set',
   neutralButtonPressed = 'neutralButtonPressed',
+}
+
+export enum Flex {
+  flexPoint5 = 0.5,
+  flexPoint6 = 0.6,
+  flexPoint7 = 0.7,
+  flexPoint8 = 0.8,
+  flexPoint9 = 0.9,
+  flex1 = 1,
+  flex2 = 2,
+  flex3 = 3,
 }

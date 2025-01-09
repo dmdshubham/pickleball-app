@@ -648,3 +648,9 @@ export const showLayoutAnimation = () => {
     LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'),
   );
 };
+
+export const formatNumber=(phoneNumber: string)=> {
+  const phoneStr = String(phoneNumber);
+  const lastFourDigits = phoneStr.slice(-4);
+  return `*** *** ${lastFourDigits}`;
+}
