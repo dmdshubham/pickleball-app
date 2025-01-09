@@ -182,12 +182,10 @@ const CreateNewGame = ({ route }) => {
       if (gameDetails.start_date) {
         const dateData = getDateData(gameDetails.start_date);
         setSelectedDate(dateData);
-       
-        setStartTimeValue(dateData);
+       setStartTimeValue(dateData);
       }
       if (gameDetails.end_date) {
         const dateData = getDateData(gameDetails.end_date);
-       
         setEndTimeValue(dateData);
       }
       if (gameDetails.max_players === 0) {
@@ -316,8 +314,20 @@ const CreateNewGame = ({ route }) => {
       ? String(selectedDate?.month).padStart(2, '0')
       : '00';
 
-    const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${startTimeValue?.format(DateFormat.HH_mm)}:00Z`;
-    const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endTimeValue?.format(DateFormat.HH_mm)}:00Z`;
+    let startTime = ''
+    if(startTimeValue?.isObjFormat){
+      startTime = `${startTimeValue.hour}:${startTimeValue.minute}`
+    }else{
+      startTime = startTimeValue.format(DateFormat.HH_mm)
+    } 
+    let endTime = ''
+    if(endTimeValue?.isObjFormat){
+     endTime = `${endTimeValue.hour}:${endTimeValue.minute}`
+    }else{
+      endTime = endTimeValue.format(DateFormat.HH_mm)
+    } 
+    const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${startTime}:00Z`;
+    const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endTime}:00Z`;
 
     let gameData: CreateGamesParamsProps = {
       is_private: is_private,

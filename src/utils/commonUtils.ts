@@ -639,6 +639,7 @@ export const getDateData = (dateObj: string) => {
     dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
     hour: date.getUTCHours(),
     minute: date.getUTCMinutes(),
+    isObjFormat: true
   }
 }
 export const truncateText = (text: string, limit: number) => 
