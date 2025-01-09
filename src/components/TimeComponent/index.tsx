@@ -7,13 +7,11 @@ import { styles } from './styles';
 import TimePickerModal from 'react-native-modal-datetime-picker';
 import moment, { Moment } from 'moment';
 import { rf } from '@utils/commonUtils';
- 
 interface TimeComponentProps {
   selectedTime: string | null; 
   setSelectedTime: (val: Moment) => void; 
   label: string;
-}
- 
+} 
 const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentProps) => {
   const [isDatePickerVisible, setDatePickerVisibility] = useState<boolean>(false);
   const showDatePicker = () => {
@@ -28,7 +26,6 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
     hideDatePicker();
   };
  
-  const momentSelectedTime = selectedTime ? moment.utc(selectedTime) : null;
   return (
     <View style={styles.monthSubContainer}>
       <View style={styles.rowCenter}>
@@ -45,7 +42,7 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
               }
               fontFamily={Fonts.workSansMedium}
               fontSize={rf(FontSizes.fontLarge1)}
-              color={momentSelectedTime ? Color.white : Color.dimGray}
+              color={selectedTime ? Color.white : Color.dimGray}
             />
             <ArrowDown height={Dimension.xSmall1} width={Dimension.xSmall1} />
           </View>
