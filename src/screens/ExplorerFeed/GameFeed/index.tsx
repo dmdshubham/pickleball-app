@@ -271,7 +271,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   return (
     <View style={styles.container}>
       {loading ? (
-        <ActivityIndicatorComponent visible={loading} />
+        <ActivityIndicatorComponent visible={loading} withModal={false}  />
       ) : (
         <>
           {isListView ? listViewContent() : mapViewContent()}
