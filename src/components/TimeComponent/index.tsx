@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import { Color, DateFormat, Dimension, Fonts, FontSizes, Opacity, UnitOfTime } from '@constants/common';
+import { Color, DateFormat, Dimension, Fonts, FontSizes, Opacity } from '@constants/common';
 import { ArrowDown } from '@assets/images';
 import { styles } from './styles';
 import TimePickerModal from 'react-native-modal-datetime-picker';

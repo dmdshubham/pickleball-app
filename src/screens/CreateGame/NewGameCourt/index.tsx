@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { View, SafeAreaView } from 'react-native';
+import { View } from 'react-native';
 import {
   ButtonRole,
   Color,
@@ -7,7 +7,6 @@ import {
   Fonts,
   MapRadius,
 } from '@constants/common';
-import { Buttons, Labels, Placeholders } from '@constants/labels';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import OnboardingFooter from '@components/Footer/Onboarding';
