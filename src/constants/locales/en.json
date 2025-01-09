@@ -70,7 +70,10 @@
     "COMPLETE":"Complete",
     "CREATE":"Create",
     "ADD_A_MATCH":"Add a match",
-    "SAVE_GROUP_SETTING":"Save group settings"
+    "SAVE_GROUP_SETTING":"Save group settings",
+    "USE_THE_SAME_PLAYERS": "Use the same players",
+    "PICK_NEW_PLAYERS": "Pick new players",
+    "DONE": "Done"
   },
 
   "Placeholders": {
@@ -728,6 +731,10 @@
       "now": "Now",
       "sendInvites": "Send Invites",
       "searchName": "Search Name"
+      "addPlayer": "Add player",
+      "whatWouldYouLike": "What would you like to do?",
+      "deleteThisMatchDes": "Are you sure you want to delete this match?",
+      "dragPlayersToMove":"Drag players to move them and change teams."
     }
   },
 

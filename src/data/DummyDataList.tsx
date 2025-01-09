@@ -1126,6 +1126,7 @@ export const tabsForGameAttendee = [
   { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
 ];
 
+
 export const friendList = [
   {
     uuid: '1f160451-d75d-414f-bfda-ce2013986742',
@@ -1234,5 +1235,40 @@ export const friendList = [
     phone: '1234',
     phone_full: '+11234',
     is_followed: false,
+  }
+]
+export const gameRounds = [
+  { label: 'Best 2 out of 3', value: 1, totalRounds: 3 },
+  { label: '1 to 11 win by 2', value: 2, totalRounds: 1 },
+];
+
+export const playersListData = [
+  {
+    id: '1',
+    name: 'A. Waters',
+    image:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+    fixed: true,
+  },
+  {
+    id: '2',
+    name: 'J. Obama',
+    image:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+    fixed: false,
+  },
+  {
+    id: '3',
+    name: 'M. Smith',
+    image:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+    fixed: false,
+  },
+  {
+    id: '4',
+    name: 'J. Johnes',
+    image:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+    fixed: false,
   },
 ];
