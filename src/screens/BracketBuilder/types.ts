@@ -29,7 +29,7 @@ export interface GameCardItemProps {
   roundName: string;
   gameLevel: string;
   age: string;
-  date: string
+  date: string;
 }
 
 export interface InviteGameCardProps {
@@ -40,9 +40,9 @@ export interface InviteGameCardProps {
   gameFormat: string;
   inviterName: string;
   inviterUserImg: string;
-  date:string;
-  location:string;
-  invitedDate:string
+  date: string;
+  location: string;
+  invitedDate: string;
 }
 
 export interface AbsoluteOptionsProps {
@@ -93,5 +93,32 @@ export interface EditableRowPropTypes {
   iconComponent: JSX.Element;
   onPress: () => void;
 }
-export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';
 
+export interface CourtPlayerType {
+  id: string;
+  name: string;
+  court: string;
+}
+
+export interface CourtType {
+  court: string;
+  player: CourtPlayerType[];
+}
+export interface CourtTeamType {
+  court: string;
+  teams: CourtTeamsType[];
+}
+
+export interface CourtTeamsType {
+  id: string;
+  teamNumber: number;
+  players: CourtPlayerType[];
+}
+
+export interface RenderPlayerType {
+  item: CourtPlayerType;
+  drag: () => void;
+  isActive: boolean;
+}
+
+export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';

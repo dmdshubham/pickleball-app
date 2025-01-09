@@ -49,6 +49,7 @@ import PreviewGame from '@screens/BracketBuilder/PreviewGame';
 import MatchesList from '@screens/BracketBuilder/KingOfCourt/MatchesList';
 import InviteFriendsGroupContact from '@screens/BracketBuilder/Invite';
 import InviteSuccess from '@screens/BracketBuilder/Invite/InviteSuccess';
+import BracketCourtList from '@screens/BracketBuilder/KingOfCourt/BracketCourtList';
 
 const AppStack = createStackNavigator();
 
@@ -195,6 +196,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.BRACKET_MATCH_LIST}
         component={MatchesList}
+      />
+      <AppStack.Screen
+        name={screens.BRACKET_COURT_LIST}
+        component={BracketCourtList}
       />
     </AppStack.Navigator>
   );

@@ -773,6 +773,23 @@ export const pickupPickleball = [
       'Create a public or private pickup game for the future with players and groups.',
   },
 ];
+export const recordGameFormats = [
+  {
+    id: 1,
+    title: 'Doubles',
+    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+  },
+  {
+    id: 2,
+    title: 'Singles',
+    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+  },
+  {
+    id: 3,
+    title: 'Skinny singles',
+    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+  },
+];
 
 export const schedulePickupGames = [
   {
@@ -1029,6 +1046,71 @@ export const ScoreCardOptionsData = [
 ];
 
 export const MatchRoundArray = ['Round 1', 'Round 2', 'Round 3'];
+
+export const pollsDummyUserData = [
+  {
+    court: 'Court 1',
+    player: [
+      { id: '1', name: 'Dirk Dudley', court: 'Court 1' },
+      { id: '2', name: 'Susan Foster', court: 'Court 1' },
+      { id: '3', name: 'Laura Roberts', court: 'Court 1' },
+    ],
+  },
+  {
+    court: 'Court 2',
+    player: [
+      { id: '4', name: 'Dwaine Johns', court: 'Court 2' },
+      { id: '5', name: 'Dirk Dudley', court: 'Court 2' },
+      { id: '6', name: 'Susan Foster', court: 'Court 2' },
+    ],
+  },
+];
+
+export const pollsDummyTeamsData = [
+  {
+    court: 'Court 1',
+    teams: [
+      {
+        id: 'team1',
+        teamNumber: 1,
+        players: [
+          { id: '1', name: 'J. Wright', court: 'Court 1' },
+          { id: '2', name: 'E. Johns', court: 'Court 1' },
+        ],
+      },
+      {
+        id: 'team2',
+        teamNumber: 2,
+        players: [
+          { id: '3', name: 'L. Roberts', court: 'Court 1' },
+          { id: '4', name: 'D. Johns', court: 'Court 1' },
+        ],
+      },
+    ],
+  },
+  {
+    court: 'Court 2',
+    teams: [
+      {
+        id: 'team3',
+        teamNumber: 1,
+        players: [
+          { id: '5', name: 'Dirk Dudley', court: 'Court 2' },
+          { id: '6', name: 'Susan Foster', court: 'Court 2' },
+        ],
+      },
+      {
+        id: 'team4',
+        teamNumber: 2,
+        players: [
+          { id: '7', name: 'Laura Roberts', court: 'Court 2' },
+          { id: '8', name: 'Dwaine Johns', court: 'Court 2' },
+        ],
+      },
+    ],
+  },
+];
+
 export const tabsWithIcon = [
   { id: 'players', label: 'Players', icon: <User /> },
   { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },

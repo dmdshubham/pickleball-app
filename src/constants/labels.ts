@@ -61,7 +61,8 @@ export const Buttons = {
   DECLINE: 'Decline',
   COMPLETE: 'Complete',
   CREATE: 'Create',
-  INVITE_PLAYERS:"Invite Players"
+  SAVE_GROUP_SETTING: 'Save group settings',
+  INVITE_PLAYERS: 'Invite Players',
 };
 
 export const Placeholders = {
@@ -666,6 +667,8 @@ export const Labels = {
     specifyGroupMove: 'Specify how many per group move on',
     didntFindPlayer:
       'Didn’t find a player? Send an invite link or share qr code.',
+    allowInvitePlayers: 'Allow players to invite others',
+    addLocation: 'Add location',
   },
   brackets: {
     pickupPickleball: 'Pickup Pickleball',
@@ -678,6 +681,13 @@ export const Labels = {
       'Are you sure you want to delete all rounds and matches and start the game day over?',
     cancelGameDesc:
       'Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.',
+    deleteAllmMtchesRound:
+      'Are you sure you want to delete all matches from Round 3 and unlock Round 2?',
+    lockOtp: 'Lock Opt in/Out',
+    lockOptText:
+      'Click on Opt in/Out to create and edit courts and start the matches.',
+    playersNumber: '17 Players',
+    optOut: 'Opt Out',
   },
 };
 

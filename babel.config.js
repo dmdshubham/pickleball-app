@@ -19,10 +19,11 @@ module.exports = {
           '@types': './src/types',
           '@utils': './src/utils',
           '@apis': './src/apis',
-          '@analytics': './src/analytics'
+          '@analytics': './src/analytics',
           // Add more aliases as needed
         },
       },
     ],
+    'react-native-reanimated/plugin',
   ],
 };
