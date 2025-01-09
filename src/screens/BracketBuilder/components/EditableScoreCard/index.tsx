@@ -110,7 +110,7 @@ const EditableScoreCard = ({
             renderItem={({}) => (
               <View
                 style={
-                  totalRounds > 1
+                  totalRounds > Length.length1
                     ? editableScoreCardStyles.multipleScoreBoxStyle
                     : editableScoreCardStyles.singleScoreStyle
                 }>
