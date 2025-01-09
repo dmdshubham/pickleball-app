@@ -23,6 +23,8 @@ import { TabId } from '../types';
 import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcceptButton';
 import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
 import { useRoute } from '@react-navigation/native';
+import { push } from '@utils/navUtils';
+import { BRACKET_INVITE_PLAYERS, INVITE_FRIENDS_TAB } from '@constants/screens';
 
 const GamesCreated = () => {
   const route = useRoute();
@@ -40,7 +42,11 @@ const GamesCreated = () => {
     setActiveTabId(tabId);
   };
 
-  const handleInviteFriend = () => {};
+  const handleInviteFriend = () => {
+    push(BRACKET_INVITE_PLAYERS, {
+      initialTab: INVITE_FRIENDS_TAB,
+    });
+  };
   const removePlayer = () => {};
 
   const renderProfiles = ({ item, index }) => {
