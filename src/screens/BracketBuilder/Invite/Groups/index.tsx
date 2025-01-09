@@ -5,6 +5,7 @@ import GroupSelector from '@screens/GameInvite/components/GroupSelector';
 import { styles } from './style';
 import Button from '@components/Button';
 import { ButtonRole, Color } from '@constants/common';
+import { t } from 'i18next';
 
 const InviteGroups = () => {
   const [inviteGroupList, setInviteGroupList] = useState(InviteGroupList);
@@ -49,7 +50,7 @@ const InviteGroups = () => {
         onPress={() => {}}
         color={Color.arcticLime}
         role={ButtonRole.primary}
-        title={'Send Invite'}
+        title={t('Labels.brackets.sendInvites')}
       />
     </View>
   );

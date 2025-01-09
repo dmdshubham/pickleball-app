@@ -15,6 +15,7 @@ import { isiOS } from '@constants/platform';
 import { BehaviourType } from '@enums/ENUM';
 import { formatNumber } from '@utils/commonUtils';
 import { friendList } from '../../../data/DummyDataList';
+import { Buttons } from '@constants/labels';
 
 
 const InviteFriendsGroupContact = () => {
@@ -135,7 +136,7 @@ const InviteFriendsGroupContact = () => {
               onPress={()=>setIsSearchEnable(false)}
               style={styles.sendInviteButton}
               role={ButtonRole.secondary }
-              title={'Next'}// TODO yet to decide this button title
+              title={Buttons.NEXT}
               titleStyle={styles.buttonTitle}
             />
           </View>:<InviteTopTab friendListInfo={selectedFriends} setIsSearchEnable={setIsSearchEnable} initialTab={initialTab} />}

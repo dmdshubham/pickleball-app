@@ -26,6 +26,7 @@ import { navigate } from '@utils/navUtils';
 import { GameInviteLink } from '../../../../data/DummyDataList';
 import { FriendListTypes } from '../../../../types/common';
 import { friendListStyles } from './styls';
+import { t } from 'i18next';
 
 const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
   const [friendsList, setFirendsList] = useState(friendListInfo);
@@ -76,7 +77,10 @@ const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
       <TouchableOpacity
         onPress={() => setIsSearchEnable(true)}
         style={friendListStyles.searchContainer}>
-        <Text content={'Search Name'} style={friendListStyles.searchName} />
+        <Text
+          content={t('Labels.brackets.searchName')}
+          style={friendListStyles.searchName}
+        />
         <Search />
       </TouchableOpacity>
       <FlatList
@@ -108,7 +112,7 @@ const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
         style={friendListStyles.sendInviteButton}
         color={Color.arcticLime}
         role={ButtonRole.primary}
-        title={'Send Invites'}
+        title={t('Labels.brackets.sendInvites')}
         titleStyle={friendListStyles.buttonTitle}
       />
     </CommonSafeAreaView>
