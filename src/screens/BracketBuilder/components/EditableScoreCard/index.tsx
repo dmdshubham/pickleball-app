@@ -116,7 +116,7 @@ const EditableScoreCard = ({
                 }>
                 <ScoreInput
                   roundType={
-                    totalRounds > 1
+                    totalRounds > Length.length1
                       ? BracketBuilderEnum.MULTIPLE
                       : BracketBuilderEnum.SINGLE
                   }
