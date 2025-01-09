@@ -28,7 +28,7 @@ const GameCardDetails = ({
     isGuestLogin ? (
       <Location_marker color={Color.white} />
     ) : isPrivateCourt ? (
-      <HomeBottomImg height={Height.height16} width={Height.height16} />
+      <HomeBottomImg height={Height.height16} width={Height.height16} color={Color.iris} />
     ) : (
       <Pink_heart />
     ); // TODO: - isFavourite check will be implemented while API integration.

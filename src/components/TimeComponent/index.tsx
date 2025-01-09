@@ -5,12 +5,12 @@ import { Color, DateFormat, Dimension, Fonts, FontSizes, Opacity, UnitOfTime } f
 import { ArrowDown } from '@assets/images';
 import { styles } from './styles';
 import TimePickerModal from 'react-native-modal-datetime-picker';
-import moment from 'moment';
+import moment, { Moment } from 'moment';
 import { rf } from '@utils/commonUtils';
  
 interface TimeComponentProps {
-  selectedTime: string | null;
-  setSelectedTime: (val: moment.Moment) => void;
+  selectedTime: string | null; 
+  setSelectedTime: (val: Moment) => void; 
   label: string;
 }
  
@@ -23,7 +23,7 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
     setDatePickerVisibility(false);
   };
   const handleConfirm = (date: Date) => {
-    const formattedTime = moment(date);
+    const formattedTime = moment(date).local();
     setSelectedTime(formattedTime);
     hideDatePicker();
   };
@@ -34,22 +34,27 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
       <View style={styles.rowCenter}>
         <TouchableOpacity
           activeOpacity={Opacity.opacity7}
-          onPress={showDatePicker}>
+          onPress={showDatePicker}
+        >
           <View style={[styles.dateTextContainer]}>
             <Text
-              content={momentSelectedTime ? momentSelectedTime.format(DateFormat.HH_MM_A) : label}
+              content={
+                selectedTime
+                  ? moment(selectedTime).local().format(DateFormat.HH_MM_A)
+                  : label
+              }
               fontFamily={Fonts.workSansMedium}
               fontSize={rf(FontSizes.fontLarge1)}
               color={momentSelectedTime ? Color.white : Color.dimGray}
             />
-            <ArrowDown height={Dimension.xSmall1} width={Dimension.xSmall1}/>
+            <ArrowDown height={Dimension.xSmall1} width={Dimension.xSmall1} />
           </View>
         </TouchableOpacity>
       </View>
       <TimePickerModal
         isVisible={isDatePickerVisible}
-        date={selectedTime ? new Date(selectedTime) : new Date()}
-        mode={UnitOfTime.time}
+        mode="time"
+        date={selectedTime ? moment(selectedTime).toDate() : new Date()}
         onConfirm={handleConfirm}
         onCancel={hideDatePicker}
       />
