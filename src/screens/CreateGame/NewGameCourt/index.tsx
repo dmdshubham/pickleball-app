@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { View, SafeAreaView } from 'react-native';
+import { View, SafeAreaView, RefreshControl } from 'react-native';
 import {
   ButtonRole,
   Color,
   FontSizes,
   Fonts,
+  Length,
   MapRadius,
+  PointValue,
+  Timeout,
 } from '@constants/common';
 import { Buttons, Labels, Placeholders } from '@constants/labels';
 import Text from '@components/Text';
@@ -18,7 +21,7 @@ import CourtsList from '@components/CourtsList';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { useDispatch } from 'react-redux';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
-import { setCourts } from '@redux/reducers/courtsSlice';
+import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import {
   ADD_COURT_NAVIGATOR,
@@ -33,6 +36,10 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import useCreateNewGame from '@redux/hooks/useCreateNewGame';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { alertBox } from '@utils/commonUtils';
+import PaginationFooter from '@components/PaginationFooter';
+import { Status } from '@enums/ENUM';
+import { isiOS } from '@constants/platform';
+import { useLocation } from '@hooks/useLocation';
 
 const NewGameCourt = () => {
   const [filteredData, setFilteredData] = useState([]);
@@ -40,6 +47,8 @@ const NewGameCourt = () => {
   const [searchText, setSearchText] = useState('');
   const [selectedItem, setSelectedItem] = useState<number | null>(null);
   const { sendNewGameDetails, data, loading } = useCreateNewGame();
+  const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
   const route = useRoute();
   const { gameData, fromForm } = route.params;
@@ -52,6 +61,7 @@ const NewGameCourt = () => {
   const navigation = useNavigation();
   const { favCourtData, getFavCourt } = useFavCourtLocation();
   const { courtsData } = useFetchCourts(MapRadius);
+  const { lat: currentLat, long: currentLong } = useLocation();
 
   const handleToggleFavourite = (id: string | number) => {
     if (favCourtIds.includes(id)) {
@@ -104,6 +114,37 @@ const NewGameCourt = () => {
     }
   };
 
+  const _handleLoadMore = () => {
+    if (!isLoadMore) {
+      const pageValue =
+        filteredData && filteredData?.length / Length.length10 + Length.length1;
+      if (Number.isInteger(pageValue)) {
+        const courtParams = {
+          lat: currentLat,
+          long: currentLong,
+          page: pageValue,
+          radius: MapRadius,
+        };
+        setIsLoadMore(true);
+        dispatch(getCourts(courtParams))
+          .then(res => {
+            if (res?.meta?.requestStatus === Status.FULLFILLED) {
+              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+            }
+          })
+          .finally(() => setIsLoadMore(false));
+      } else {
+        null;
+      }
+    }
+  };
+
+  const onRefresh = async () => {
+    setIsRefreshing(true);
+    await getFavCourt();
+    setIsRefreshing(false);
+  };
+
   return (
     <CommonSafeAreaView>
       {loading ? (
@@ -152,10 +193,24 @@ const NewGameCourt = () => {
                 handleToggleFavourite={handleToggleFavourite}
                 favCourtIds={favCourtIds}
                 onPressCall={true}
+                ListFooterComponent={() => {
+                  return <>{isLoadMore ? <PaginationFooter /> : null}</>;
+                }}
+                onEndReached={_handleLoadMore}
+                onEndReachedThreshold={PointValue.point2}
                 isBorderSelection
                 selectedItem={selectedItem}
                 setSelectedItem={setSelectedItem}
                 scrollEnabled
+                scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
+                refreshControl={
+                  <RefreshControl
+                    refreshing={isRefreshing}
+                    onRefresh={onRefresh}
+                    tintColor={Color.white}
+                    colors={[Color.white]}
+                  />
+                }
               />
             </View>
           </View>
@@ -178,3 +233,4 @@ const NewGameCourt = () => {
 };
 
 export default NewGameCourt;
+
