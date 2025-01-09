@@ -10,7 +10,9 @@ import {
   Color,
   Length,
   MapRadius,
+  PointValue,
   Steps,
+  Timeout,
   ToastEnumType,
   windowHeight,
 } from '../../constants/common';
@@ -23,7 +25,7 @@ import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { setCourts } from '@redux/reducers/courtsSlice';
+import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isGuestUser } from '@utils/authRoles';
 import { goBack, navigate } from '@utils/navUtils';
@@ -48,6 +50,10 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import PaginationFooter from '@components/PaginationFooter';
+import { isiOS } from '@constants/platform';
+import { Status } from '@enums/ENUM';
+import { useLocation } from '@hooks/useLocation';
 
 const ProfileFavCourts = ({ route }) => {
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -74,6 +80,8 @@ const ProfileFavCourts = ({ route }) => {
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
   const [viewHeight, setViewHeight] = useState(windowHeight);
+  const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
+  const { lat: currentLat, long: currentLong } = useLocation();
 
   useEffect(() => {
     getFavCourt();
@@ -141,7 +149,10 @@ const ProfileFavCourts = ({ route }) => {
         return prevFavCourtIds.filter(item => item !== id);
       } else {
         if (favCourtIds.length === Length.length5) {
-          ShowGlobalToast(API_ERROR_RESPONSE.FAV_COURT_ERROR, ToastEnumType.error)
+          ShowGlobalToast(
+            API_ERROR_RESPONSE.FAV_COURT_ERROR,
+            ToastEnumType.error,
+          );
           return prevFavCourtIds;
         }
         return [...prevFavCourtIds, id];
@@ -162,6 +173,31 @@ const ProfileFavCourts = ({ route }) => {
     const { height } = event?.nativeEvent?.layout;
     setViewHeight(height);
   };
+
+  const _handleLoadMore = () => {
+    if (!isLoadMore) {
+      const pageValue =
+        filteredData && filteredData?.length / Length.length10 + Length.length1;
+      if (Number.isInteger(pageValue)) {
+        const courtParams = {
+          lat: currentLat,
+          long: currentLong,
+          page: pageValue,
+        };
+        setIsLoadMore(true);
+        dispatch(getCourts(courtParams))
+          .then(res => {
+            if (res?.meta?.requestStatus === Status.FULLFILLED) {
+              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+            }
+          })
+          .finally(() => setIsLoadMore(false));
+      } else {
+        null;
+      }
+    }
+  };
+
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
@@ -209,11 +245,38 @@ const ProfileFavCourts = ({ route }) => {
                   }>
                   {isListView ? (
                     <View style={styles.listView}>
-                      <CourtsList
+                      {/* <CourtsList
                         filteredData={filteredData}
                         handleToggleFavourite={handleToggleFavourite}
                         favCourtIds={favCourtIds}
                         onPressCall={true}
+                      /> */}
+                      <CourtsList
+                        filteredData={filteredData}
+                        handleToggleFavourite={val => {
+                          handleToggleFavourite(val);
+                          //toggleCourtSelection(val);
+                        }}
+                        favCourtIds={favCourtIds}
+                        onPressCall={true}
+                        ListFooterComponent={() => {
+                          return (
+                            <>{isLoadMore ? <PaginationFooter /> : null}</>
+                          );
+                        }}
+                        isBorderSelection={true}
+                        onEndReached={_handleLoadMore}
+                        onEndReachedThreshold={PointValue.point5}
+                        scrollEnabled
+                        scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
+                        refreshControl={
+                          <RefreshControl
+                            refreshing={isRefreshing}
+                            onRefresh={onRefresh}
+                            tintColor={Color.white}
+                            colors={[Color.white]}
+                          />
+                        }
                       />
                     </View>
                   ) : (
@@ -253,3 +316,4 @@ const ProfileFavCourts = ({ route }) => {
 };
 
 export default ProfileFavCourts;
+
