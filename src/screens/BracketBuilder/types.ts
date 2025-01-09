@@ -52,6 +52,7 @@ export interface AbsoluteOptionsProps {
     icon: JSX.Element;
   }[];
   onClickMenuItem: (id: number) => void;
+  style?: ViewStyle;
 }
 
 export type CellRendererProps<ItemT> = {
@@ -113,6 +114,35 @@ export interface CourtTeamsType {
 
 export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';
 
+export interface EditableScoreCardProp {
+  style?: ViewStyle;
+  addSecondPlayer?: () => void;
+  addThirdPlayer?: () => void;
+  addFourthPlayer?: () => void;
+  onPressDelete?: () => void;
+}
+
+export interface AddPlayerProps {
+  onPress?: () => void;
+  playerName?: string;
+  playerProfileUrl?: string;
+  addPlayerStyle?: ViewStyle;
+}
+
+export interface ScoreInpuTypeProps {
+  roundType?: 'single' | 'multiple';
+  totalRounds?: number;
+  value: string;
+  onChangeValue: (val: string) => void;
+}
+
+export interface AlertModalDataTypes {
+  filledButtonText: string;
+  TransparentButtonText: string;
+  alertTitle: string;
+  hideTitleText: boolean;
+  buttonDirection?: string
+}
 export interface HeaderItem {
   id: string;
   court: string;
