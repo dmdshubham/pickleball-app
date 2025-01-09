@@ -245,17 +245,10 @@ const ProfileFavCourts = ({ route }) => {
                   }>
                   {isListView ? (
                     <View style={styles.listView}>
-                      {/* <CourtsList
-                        filteredData={filteredData}
-                        handleToggleFavourite={handleToggleFavourite}
-                        favCourtIds={favCourtIds}
-                        onPressCall={true}
-                      /> */}
                       <CourtsList
                         filteredData={filteredData}
                         handleToggleFavourite={val => {
                           handleToggleFavourite(val);
-                          //toggleCourtSelection(val);
                         }}
                         favCourtIds={favCourtIds}
                         onPressCall={true}
