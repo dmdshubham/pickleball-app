@@ -119,7 +119,7 @@ const GameCard = ({
         gameRequestBy={gameRequestBy}
       />
       <View style={styles.listFooterView}>
-        <GameCardDetails item={item} />
+        <GameCardDetails item={item} isGameRequest={isGameRequest} />
         {isGameRequest ? deleteConfirmGameRqstBtn() : viewJoinGameBtn()}
       </View>
     </TouchableOpacity>

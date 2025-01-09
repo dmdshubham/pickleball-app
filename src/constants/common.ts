@@ -519,6 +519,7 @@ export enum SliceNames {
   blockUser = 'blockUser',
   unblockuser = 'unblockUser',
   reportUser = 'reportUser',
+  gameRequest = 'gameRequest',
 }
 
 export enum GameType {

@@ -52,6 +52,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
     time: '',
     address: '',
     players: '',
+    joinedPlayers: 0,
     is_joined: false,
     is_private: false,
     is_favorite: false,
@@ -68,10 +69,10 @@ export const changeApiGameObj = (apiGameObj: any) => {
   gameObj.address = getGameLocation(
     apiGameObj?.location ?? apiGameObj?.location_details,
   );
-  gameObj.players = getGamePlayerData(
-    apiGameObj.how_many_joined,
+  gameObj.players = getMaxPlayer(
     apiGameObj.max_players,
   );
+  gameObj.joinedPlayers = apiGameObj.how_many_joined;
   gameObj.joining_code = apiGameObj.joining_code;
   gameObj.is_joined = apiGameObj.is_joined;
   gameObj.is_private = apiGameObj.is_private;
@@ -163,9 +164,9 @@ const getGameLocation = location => {
   return location?.court_name ?? '';
 };
 
-const getGamePlayerData = (joined_player: number, max_players: number) => {
+const getMaxPlayer = (max_players: number) => {
   const maxPlayer = max_players === Length.length0
   ? Labels.calendarFeed.noLimit
   : `${max_players} players`;
-  return `${joined_player ?? 0}/${maxPlayer}`;
+  return maxPlayer
 };

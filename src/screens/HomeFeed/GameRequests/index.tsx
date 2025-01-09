@@ -8,21 +8,25 @@ import GameCard from '@components/GameCard';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import { useTranslation } from 'react-i18next';
 import { GameMemberList, ProfileImages, SinglesNewsDummyList } from '../../../data/DummyDataList';
+import { useGameRequest } from '@redux/hooks/useGameRequest';
+import { changeApiGameObj } from '../../../models/gameModel';
 
 const GameRequestPopup = ({ 
   handleClose,
 }: gameRequestPopupProps) => {
   const [listData, setListData] = useState(SinglesNewsDummyList);
   const { t } = useTranslation();
+  const { gameRequestData } = useGameRequest();
 
-  const renderGameCard = ({ item }: any) => (
+  const renderGameCard = ({ item }: any) => {
+    return(
     <GameCard
-      item={item}
+      item={changeApiGameObj(item.game)}
       closePopup={handleClose}
       isGameRequest={true}
       gameRequestBy={GameMemberList[0]}
     />
-  );
+  )};
 
   const gameRequestHeader = () => {
     return (
@@ -43,7 +47,7 @@ const GameRequestPopup = ({
         <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
           {gameRequestHeader()}
           <FlatList
-            data={listData}
+            data={gameRequestData?.data ?? []}
             extraData={listData}
             keyExtractor={(item, index) => index.toString()}
             style={styles.listMainStyle}
