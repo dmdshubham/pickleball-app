@@ -101,10 +101,6 @@ export interface CourtPlayerType {
   court: string;
 }
 
-export interface CourtType {
-  court: string;
-  player: CourtPlayerType[];
-}
 export interface CourtTeamType {
   court: string;
   teams: CourtTeamsType[];
@@ -114,12 +110,6 @@ export interface CourtTeamsType {
   id: string;
   teamNumber: number;
   players: CourtPlayerType[];
-}
-
-export interface RenderPlayerType {
-  item: CourtPlayerType;
-  drag: () => void;
-  isActive: boolean;
 }
 
 export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';
@@ -152,4 +142,15 @@ export interface AlertModalDataTypes {
   alertTitle: string;
   hideTitleText: boolean;
   buttonDirection?: string
+}
+export interface HeaderItem {
+  id: string;
+  court: string;
+  type: 'header';
+}
+export interface PlayerItem {
+  id: string;
+  name: string;
+  court: string;
+  type: 'player';
 }

@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
-import { View, ScrollView, TextInput } from 'react-native';
+import { View, ScrollView, TextInput, TouchableOpacity } from 'react-native';
 import {
   Color,
   FontSizes,
   Fonts,
+  IconSize,
   InputMode,
   Length,
+  Opacity,
   Spacing,
 } from '@constants/common';
 import { styles } from './styles';
@@ -26,6 +28,15 @@ import { useTranslation } from 'react-i18next';
 import { ADD_PLAYEERS } from '@constants/screens';
 import DateTimeComponent from './components/DateTimeComponent';
 import { DateData } from 'react-native-calendars';
+import CustomBottomSheet from '@components/CustomBottomSheet';
+import {
+  bracketBuilderStyles,
+  createAndPlayStyles,
+} from '@screens/BracketBuilder/styles';
+import { CrossIcon, LocBlack, ProfileEdit } from '@assets/images';
+import AddCourt from '@screens/SetStatus/AddCourt';
+import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
+import { EditableRowPropTypes } from '@screens/BracketBuilder/types';
 
 const ScrambleBasicinfo = ({}) => {
   const { t } = useTranslation();
@@ -43,6 +54,9 @@ const ScrambleBasicinfo = ({}) => {
   const [selectedDate, setSelectedDate] = useState<DateData | null>(null);
   const [automationValue, setAutomationValue] = useState('');
   const [selectedTime, setSelectedTime] = useState('');
+  const [allowInvite, setAllowInvite] = useState<boolean>(false);
+  const [showLocations, setShowLocations] = useState<boolean>(false);
+  const [location, setLocation] = useState<CourtTypeProps>();
 
   const checkNextButton = () => {};
 
@@ -62,6 +76,9 @@ const ScrambleBasicinfo = ({}) => {
   const onCountRatingToggle = (isEnabled: boolean) => {
     setCountRating(isEnabled);
   };
+  const allowPlayerInviteToggle = (isEnabled: boolean) => {
+    setAllowInvite(isEnabled);
+  };
 
   const handleRatingInput = (val: string) => {
     if (val === '') {
@@ -79,6 +96,39 @@ const ScrambleBasicinfo = ({}) => {
     if (regex.test(val)) {
       setRatingTo(val);
     }
+  };
+
+  const EditableRowWithIcon = ({
+    label,
+    value,
+    iconComponent,
+    onPress,
+  }: EditableRowPropTypes) => {
+    return (
+      <>
+        <Text
+          fontSize={FontSizes.fontMedium1}
+          fontFamily={Fonts.workSansMedium}
+          content={label}
+          style={createAndPlayStyles.enterTheDetailsText}
+        />
+        <View style={createAndPlayStyles.addLocationWrapper}>
+          {iconComponent}
+          <View style={createAndPlayStyles.valueTextWrapper}>
+            <Text
+              color={Color.lightGrey}
+              fontSize={FontSizes.fontMedium3}
+              content={value}
+            />
+          </View>
+          <TouchableOpacity
+            onPress={onPress}
+            style={createAndPlayStyles.profileEdit}>
+            <ProfileEdit size={IconSize.large4} />
+          </TouchableOpacity>
+        </View>
+      </>
+    );
   };
 
   return (
@@ -253,6 +303,23 @@ const ScrambleBasicinfo = ({}) => {
             placeholder={t('Labels.scramble.never')}
           />
 
+          <EditableRowWithIcon
+            iconComponent={
+              <LocBlack
+                fill={Color.lightGrey}
+                height={Spacing.xLarge3}
+                width={Spacing.xLarge3}
+              />
+            }
+            value={
+              location
+                ? location.court_name?.trim()
+                : t('Labels.scramble.addLocation')
+            }
+            label="Labels.brackets.location"
+            onPress={() => setShowLocations(true)}
+          />
+
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
@@ -310,6 +377,13 @@ const ScrambleBasicinfo = ({}) => {
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
+              content={'Labels.scramble.allowInvitePlayers'}
+            />
+            <ToggleSwitch onChangeToggle={allowPlayerInviteToggle} />
+          </View>
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
               content={'Labels.scramble.countDuprRating'}
             />
             <ToggleSwitch onChangeToggle={onCountRatingToggle} />
@@ -327,6 +401,36 @@ const ScrambleBasicinfo = ({}) => {
           />
         </View>
       </View>
+
+      <CustomBottomSheet
+        containerStyle={createAndPlayStyles.locationBottomSheet}
+        onClose={() => setShowLocations(false)}
+        visible={showLocations}>
+        <View style={bracketBuilderStyles.listHeaderContainerStyle}>
+          <Text
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge2}
+            content={'Labels.brackets.selectLocation'}
+          />
+          <TouchableOpacity
+            style={bracketBuilderStyles.popupHeaderCrossIcon}
+            activeOpacity={Opacity.opacity7}
+            onPress={() => setShowLocations(false)}>
+            <CrossIcon />
+          </TouchableOpacity>
+        </View>
+        <View style={createAndPlayStyles.locationListContainer}>
+          <AddCourt
+            handleClose={() => setShowLocations(false)}
+            onSaveCourts={() => {}}
+            singleSelectCourt={val => {
+              setLocation(val);
+              setShowLocations(false);
+            }}
+            selectedLocation={[location]}
+          />
+        </View>
+      </CustomBottomSheet>
     </CommonSafeAreaView>
   );
 };
