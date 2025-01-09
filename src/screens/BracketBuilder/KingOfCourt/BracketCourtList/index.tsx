@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { ButtonRole, Color, Spacing } from '@constants/common';
+import { ButtonRole, Color } from '@constants/common';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
 import { bracketBuilderStyles } from '@screens/BracketBuilder/styles';
@@ -11,60 +11,79 @@ import ArrowDown from '@assets/images/arrowDown 2';
 import {
   NestableScrollContainer,
   NestableDraggableFlatList,
-  RenderItem,
+  RenderItemParams,
 } from 'react-native-draggable-flatlist';
 import {
+  dummyCourtOrder,
   pollsDummyTeamsData,
   pollsDummyUserData,
 } from '../../../../data/DummyDataList';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
 import {
+  CourtPlayerType,
   CourtTeamType,
-  CourtType,
-  RenderPlayerType,
+  HeaderItem,
+  PlayerItem,
 } from '@screens/BracketBuilder/types';
 import CourtPlayerListView from '@screens/BracketBuilder/components/CourtPlayerListView';
+import { BracketBuilderEnum } from '@enums/ENUM';
+
+type ListItem = HeaderItem | PlayerItem;
 
 const BracketCourtList = ({}) => {
   const { t } = useTranslation();
   const [checkLockSwitch, setCheckLockSwitch] = useState(false);
   const [teamData, setTeamData] =
     useState<CourtTeamType[]>(pollsDummyTeamsData);
-  const [userData, setUserData] = useState<CourtType[]>(pollsDummyUserData);
+  const [userData, setUserData] =
+    useState<CourtPlayerType[]>(pollsDummyUserData);
 
   const onCheckLockSwitch = (isEnabled: boolean) => {
     setCheckLockSwitch(isEnabled);
   };
 
-  const renderCourt: RenderItem<CourtType> = ({ item }) => (
-    <View>
-      <Text style={styles.courtNameText} content={item.court} />
-      <NestableDraggableFlatList
-        data={item.player}
-        // data={item.teams}
-        renderItem={renderPlayer}
-        keyExtractor={player => player.id}
-        onDragEnd={({ data: updatedPlayers }) => {
-          if (item.player) {
-            const updatedCourts = userData.map(c =>
-              c.court === item.court ? { ...c, player: updatedPlayers } : c,
-            );
-            setUserData(updatedCourts);
-          } else {
-            const updatedCourts = teamData.map(c =>
-              c.court === item.court ? { ...c, player: updatedPlayers } : c,
-            );
-            setTeamData(updatedCourts);
-          }
-        }}
-      />
-    </View>
-  );
+  const prepareDataWithHeaders = (): ListItem[] => {
+    const result: ListItem[] = [];
+    dummyCourtOrder.forEach(court => {
+      result.push({
+        id: `${BracketBuilderEnum.HEADER}-${court}`,
+        court,
+        type: BracketBuilderEnum.HEADER,
+      });
+      const playersInCourt = userData.filter(player => player.court === court);
+      if (playersInCourt.length > 0) {
+        result.push(
+          ...playersInCourt.map(player => ({
+            ...player,
+            type: BracketBuilderEnum.PLAYER,
+          })),
+        );
+      }
+    });
+    return result;
+  };
+  const dataWithHeaders = prepareDataWithHeaders();
 
-  const renderPlayer = ({ item, drag, isActive }: RenderPlayerType) => (
-    <CourtPlayerListView item={item} drag={drag} isActive={isActive} />
-  );
+  const renderItem = ({ item, drag, isActive }: RenderItemParams<ListItem>) => {
+    if (item.type === BracketBuilderEnum.HEADER) {
+      return <Text style={styles.courtNameText} content={item.court} />;
+    }
+    return <CourtPlayerListView item={item} drag={drag} isActive={isActive} />;
+  };
+
+  const handleDragEnd = ({ data }: { data: ListItem[] }) => {
+    const updatedPlayers: CourtPlayerType[] = [];
+    let currentCourt: string | null = null;
+    data.forEach(item => {
+      if (item.type === BracketBuilderEnum.HEADER) {
+        currentCourt = item.court;
+      } else if (item.type === BracketBuilderEnum.PLAYER && currentCourt) {
+        updatedPlayers.push({ ...item, court: currentCourt });
+      }
+    });
+    setUserData(updatedPlayers);
+  };
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -84,6 +103,7 @@ const BracketCourtList = ({}) => {
           <View style={globalStyles.flex1}>
             <View style={styles.playerSelectionRowView}>
               <View style={styles.playerSelectionButonView}>
+                {/* TODO : This will get from API */}
                 <Text style={styles.courtNumberText} content={'3 Courts'} />
                 <View style={styles.marginLeftMedium}>
                   <ArrowDown />
@@ -107,14 +127,12 @@ const BracketCourtList = ({}) => {
             </View>
 
             {/* TODO: teamData is for team view */}
-            <NestableScrollContainer
-              style={{ marginTop: Spacing.medium3 }}
-              showsVerticalScrollIndicator={false}>
+            <NestableScrollContainer>
               <NestableDraggableFlatList
-                // data={teamData}
-                data={userData}
-                renderItem={renderCourt}
-                keyExtractor={item => item.court}
+                data={dataWithHeaders}
+                keyExtractor={item => item.id}
+                renderItem={renderItem}
+                onDragEnd={handleDragEnd}
               />
             </NestableScrollContainer>
             <Button

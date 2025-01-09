@@ -67,9 +67,10 @@
     "DECLINE": "Decline",
     "ALL_GAMES": "All games",
     "PICK_DATE": "Pick a date",
-    "COMPLETE": "Complete",
-    "CREATE": "Create",
-    "SAVE_GROUP_SETTING": "Save group settings"
+    "COMPLETE":"Complete",
+    "CREATE":"Create",
+    "ADD_A_MATCH":"Add a match",
+    "SAVE_GROUP_SETTING":"Save group settings"
   },
 
   "Placeholders": {
@@ -720,6 +721,11 @@
       "gameDay": "Game Day",
       "organizer": "Orgnaizer",
       "invited": "Invited:",
+      "recordGame": "Record game",
+      "recordGameDescription":"Enter the details to set up and record your game.",
+      "recordYourGames":"Record your games",
+      "addLocation": "Add location",
+      "now": "Now",
       "sendInvites": "Send Invites",
       "searchName": "Search Name"
     }

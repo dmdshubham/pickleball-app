@@ -5,6 +5,7 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
+  DateFormat,
   Fonts,
   FontSizes,
   IconSize,
@@ -24,19 +25,23 @@ import Button from '@components/Button';
 import { goBack } from '@utils/navUtils';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../../types/navigationTypes';
-import ToggleOptions from '../ToggleOption';
+import ToggleOptions from '../components/ToggleOption';
 import { EditableRowPropTypes } from '../types';
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
 import { bracketTypeData } from '../../../data/DummyDataList';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
+import { formatDate } from '@utils/commonUtils';
+import moment from 'moment';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
 const CreateAndPlay = () => {
   const route = useRoute<CreateAndPlayRouteProps>();
-  const [eventName, setEventName] = useState<string>('');
+  const [eventName, setEventName] = useState<string>(
+    formatDate(moment().toString(), DateFormat.MMM_DD_YYYY),
+  );
   const [bracketType, setBracketType] = useState<string>('');
   const [dateTime, setDateTime] = useState<string>('');
   const [location, setLocation] = useState<CourtTypeProps>();

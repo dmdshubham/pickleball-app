@@ -395,4 +395,6 @@ export interface CalendarDateSelectTypeProps {
   theme?:CalendarProps['theme'];
   onDayPress?:CalendarProps['onDayPress'];
   initialDate?:CalendarProps['initialDate'];
+  isTimeSelect?:boolean
+  selectedTime?:(val: number) => void
 }

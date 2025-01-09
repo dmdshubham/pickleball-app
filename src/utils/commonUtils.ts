@@ -267,7 +267,7 @@ export const getGameBgColor = (gameType: string) => {
 
 // Format the date object to specific format
 export const formatDate = (
-  dateObj: string,
+  dateObj: string | number,
   dateFormat: string = DATE_FORMATS.MMMDDYYYY,
 ) => {
   const dateString = moment(dateObj).format(dateFormat);

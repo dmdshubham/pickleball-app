@@ -266,14 +266,20 @@ export enum BracketBuilderEnum {
   SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
   INVITES = 'Invites',
   SCORE_11 = '11',
+  HEADER = 'header',
+  PLAYER = 'player',
+  NOW = 'Now',
 }
 
 export enum BracketFormatEnum {
   SCRAMBLE = 'Scramble',
-  ROUND_ROBIN  = 'Round robin',
+  ROUND_ROBIN = 'Round robin',
   KING_OF_THE_COURT = 'King of the court',
   DUPR_RATING_SESSION = 'DUPR Rating Session',
   TEAM = 'Team',
   SINGLE_ELIMINATION = 'Single elimination',
-  DOUBLE_ELIMINATION = 'Double elimination'
+  DOUBLE_ELIMINATION = 'Double elimination',
+  DOUBLES = 'Doubles',
+  SINGLES = 'Singles',
+  SKINNY_SINGLES = 'Skinny singles',
 }

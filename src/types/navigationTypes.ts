@@ -13,6 +13,9 @@ export type RootStackParamList = {
   CreateAndPlay: {
     titleName: string;
   };
+  RecordGame: {
+    titleName: string;
+  };
 };
 
 export interface NavigationProps {
