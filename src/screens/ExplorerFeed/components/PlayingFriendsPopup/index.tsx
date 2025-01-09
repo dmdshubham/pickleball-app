@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import ModalView from '@components/ModalView';
@@ -38,6 +38,7 @@ const PlayingFriendListPopup = ({
             data={FirendsWantToPlayList}
             renderItem={({ item }) => RenderFriendsPlayingList({ item })}
             keyExtractor={({ index }) => index + ''}
+            showsVerticalScrollIndicator={false}
           />
         </View>
       </View>

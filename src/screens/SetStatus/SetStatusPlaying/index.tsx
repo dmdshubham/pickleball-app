@@ -154,6 +154,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
             contentContainerStyle={styles.flatlistStyle}
             onEndReached={handleLoadMore}
             onEndReachedThreshold={PointValue.point5}
+            showsVerticalScrollIndicator={false}
             scrollEnabled
             scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
             ListFooterComponent={() =>

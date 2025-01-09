@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import { Color, DateFormat, Dimension, Fonts, FontSizes, Opacity, UnitOfTime } from '@constants/common';
+import { Color, DateFormat, Dimension, Fonts, FontSizes, Opacity } from '@constants/common';
 import { ArrowDown } from '@assets/images';
 import { styles } from './styles';
 import TimePickerModal from 'react-native-modal-datetime-picker';
@@ -11,7 +11,7 @@ interface TimeComponentProps {
   selectedTime: string | null; 
   setSelectedTime: (val: Moment) => void; 
   label: string;
-}
+} 
 const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentProps) => {
   const [isDatePickerVisible, setDatePickerVisibility] = useState<boolean>(false);
   const showDatePicker = () => {
@@ -25,6 +25,7 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
     setSelectedTime(formattedTime);
     hideDatePicker();
   };
+ 
   return (
     <View style={styles.monthSubContainer}>
       <View style={styles.rowCenter}>
@@ -57,4 +58,5 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
     </View>
   );
 };
+ 
 export default TimeComponent;
