@@ -13,7 +13,9 @@ const CustomeDropDown = ({
   dropDownStyle,
   placeholder,
   containerStyle,
-  itemContainer
+  itemContainer,
+  selectedTextStyle,
+  onChange,
 }: CustomeDropDownProps) => {
   const renderItem = item => {
     return (
@@ -27,7 +29,7 @@ const CustomeDropDown = ({
       style={[styles.dropDownMainStyle, dropDownStyle]}
       containerStyle={[styles.dropDownContainerStyle, containerStyle]}
       placeholderStyle={styles.placeHolderTextStyle}
-      selectedTextStyle={styles.selectedTextStyle}
+      selectedTextStyle={[styles.selectedTextStyle, selectedTextStyle]}
       iconStyle={styles.iconStyle}
       data={data}
       maxHeight={300}
@@ -37,6 +39,7 @@ const CustomeDropDown = ({
       value={value}
       onChange={item => {
         setValue(item.value);
+        onChange && onChange(item);
       }}
       renderRightIcon={visible => (visible ? <ArrowUp /> : <ArrowDown />)}
       renderItem={renderItem}

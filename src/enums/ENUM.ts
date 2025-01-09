@@ -266,7 +266,9 @@ export enum BracketBuilderEnum {
   SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
   INVITES = 'Invites',
   SCORE_11 = '11',
-  NOW = 'Now'
+  NOW = 'Now',
+  MULTIPLE = 'multiple',
+  SINGLE = 'single',
 }
 
 export enum BracketFormatEnum {
@@ -280,4 +282,13 @@ export enum BracketFormatEnum {
   DOUBLES = 'Doubles',
   SINGLES = 'Singles',
   SKINNY_SINGLES = 'Skinny singles',
+  ADD_A_MATCH = 'Add a match',
+  DELETE = 'Delete',
+  DONE = 'Done'
+}
+
+export enum BlurTypeEnum {
+  DARK = 'dark',
+  LIGHT = 'light',
+  XLIGHT = 'xlight',
 }
