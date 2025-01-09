@@ -1049,3 +1049,114 @@ export const tabsForGameAttendee = [
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
   { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
 ];
+
+export const friendList = [
+  {
+    uuid: '1f160451-d75d-414f-bfda-ce2013986742',
+    email: 'nivetha@gmail.com',
+    first_name: 'Nivetha',
+    last_name: 'Nivetha',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/1f160451-d75d-414f-bfda-ce2013986742/nfqggju910.jpg',
+    phone: '9943920743',
+    phone_full: '+19943920743',
+    is_followed: false,
+  },
+  {
+    uuid: '86f941ba-3de3-49d0-b942-b0204271651b',
+    email: 'tanima.halder@pickleballs1345.com',
+    first_name: 'Jack',
+    last_name: 'Johnes',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/86f941ba-3de3-49d0-b942-b0204271651b/qqmbmhoy2d.jpg',
+    phone: '9943920743',
+    phone_full: '',
+    is_followed: true,
+  },
+  {
+    uuid: '0d880acf-12c5-46d2-8335-dbb3cb909775',
+    email: 'tanima.halder@pickleball879.com',
+    first_name: 'Jack',
+    last_name: 'Smith',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/0d880acf-12c5-46d2-8335-dbb3cb909775/1ru6r2hftm.jpg',
+    phone: '9943920743',
+    phone_full: '+11234',
+    is_followed: false,
+  },
+  {
+    uuid: '1f160451-d75d-414f-bfda-ce201398674',
+    email: 'nivetha@gmail.com',
+    first_name: 'Jack',
+    last_name: 'Jovi',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/1f160451-d75d-414f-bfda-ce2013986742/nfqggju910.jpg',
+    phone: '9943920743',
+    phone_full: '+19943920743',
+    is_followed: false,
+  },
+  {
+    uuid: '86f941ba-3de3-49d0-b942-b0204271651',
+    email: 'tanima.halder@pickleballs1345.com',
+    first_name: 'Cara',
+    last_name: 'Tyson',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/86f941ba-3de3-49d0-b942-b0204271651b/qqmbmhoy2d.jpg',
+    phone: '9943920743',
+    phone_full: '',
+    is_followed: true,
+  },
+  {
+    uuid: '0d880acf-12c5-46d2-8335-dbb3cb90977',
+    email: 'tanima.halder@pickleball879.com',
+    first_name: 'Karen',
+    last_name: 'Hudson',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/0d880acf-12c5-46d2-8335-dbb3cb909775/1ru6r2hftm.jpg',
+    phone: '9943920743',
+    phone_full: '+11234',
+    is_followed: false,
+  },
+  {
+    uuid: '1f160451-d75d-414f-bfda-c2013986742',
+    email: 'nivetha@gmail.com',
+    first_name: 'Test',
+    last_name: 'Nivetha',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/1f160451-d75d-414f-bfda-ce2013986742/nfqggju910.jpg',
+    phone: '9943920743',
+    phone_full: '+19943920743',
+    is_followed: false,
+  },
+  {
+    uuid: '86f941ba-3de-49d0-b942-b0204271651b',
+    email: 'tanima.halder@pickleballs1345.com',
+    first_name: 'Testing',
+    last_name: 'Das',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/86f941ba-3de3-49d0-b942-b0204271651b/qqmbmhoy2d.jpg',
+    phone: '9943920743',
+    phone_full: '',
+    is_followed: true,
+  },
+  {
+    uuid: '0d80acf-12c5-46d2-8335-dbb3cb909775',
+    email: 'tanima.halder@pickleball879.com',
+    first_name: 'Test Friend',
+    last_name: 'sourav',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/0d880acf-12c5-46d2-8335-dbb3cb909775/1ru6r2hftm.jpg',
+    phone: '1234',
+    phone_full: '+11234',
+    is_followed: false,
+  },
+];
