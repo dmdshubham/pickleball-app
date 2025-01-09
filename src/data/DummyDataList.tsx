@@ -436,10 +436,6 @@ export const GameDirectoryData = {
       game_format: 'Singles',
     },
     {
-      id: 2,
-      game_format: 'Skinny Singles',
-    },
-    {
       id: 3,
       game_format: 'Doubles',
     },

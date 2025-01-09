@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     flexGrow: Spacing.xSmall1,
     paddingHorizontal: Spacing.large2,
   },
-  mainContainer:{
+  mainContainer: {
     backgroundColor: Color.black,
     flex: Spacing.xSmall1,
   },
@@ -37,7 +37,11 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     width: windowWidth,
   },
-  tabStyle: { height: Spacing.xxxLarge5, width: Percentages.hundred},
+  tabStyle: {
+    height: Spacing.xxxLarge2,
+    width: Percentages.hundred,
+    marginTop: Spacing.medium4,
+  },
   bottomSpace: {
     height: Dimension.xxxLarge1,
     backgroundColor: Color.black,
@@ -45,11 +49,11 @@ export const styles = StyleSheet.create({
     bottom: Dimension.xxxxSmall1,
     width: Percentages.percent110,
   },
-  crossIconStyle: { 
-    justifyContent: Alignment.center, 
+  crossIconStyle: {
+    justifyContent: Alignment.center,
   },
-  headerContainer:{
+  headerContainer: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
-  }
+  },
 });

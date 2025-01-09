@@ -19,6 +19,7 @@ import { ChatEnum } from './src/constants/common';
 import { navigate } from './src/utils/navUtils';
 import * as screens from './src/constants/screens';
 import { initializeSentry } from './src/analytics/sentryAnalytics';
+import { ToastProvider } from './src/utils/toastProvider';
 import { ThemeProvider } from './src/styles/theme/ThemeProvider';
 
 initializeSentry();
@@ -66,7 +67,9 @@ const App = () => {
         <SafeAreaProvider>
           <Provider store={store}>
             <PersistGate loading={null} persistor={persistor}>
-              <RootNavigator />
+              <ToastProvider>
+                <RootNavigator />
+              </ToastProvider>
             </PersistGate>
           </Provider>
         </SafeAreaProvider>

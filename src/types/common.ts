@@ -177,6 +177,7 @@ export interface GameEventProps {
     flags: null;
   };
   channel_url: string;
+  how_many_joined: number;
 }
 export interface CalendarDateEvents {
   date: string;
@@ -259,6 +260,7 @@ export interface ModalViewProps extends ModalProps {
   fromSignup?: boolean;
   animation?: ModalProps['animationType'];
   onRequestClose?: () => void;
+  isSwipable?: boolean;
 }
 
 export interface GameDirectoryTypeProps {
@@ -392,9 +394,23 @@ export interface CalendarDateSelectTypeProps {
   minDate?: number;
   maxDate?: number;
   markedDates?: CalendarProps['markedDates'];
-  theme?:CalendarProps['theme'];
-  onDayPress?:CalendarProps['onDayPress'];
-  initialDate?:CalendarProps['initialDate'];
-  isTimeSelect?:boolean
-  selectedTime?:(val: number) => void
+  theme?: CalendarProps['theme'];
+  onDayPress?: CalendarProps['onDayPress'];
+  initialDate?: CalendarProps['initialDate'];
+  isTimeSelect?: boolean;
+  selectedTime?: (val: number) => void;
+}
+export type ToastType = 'success' | 'error' | 'info' | 'warning';
+export interface ToastMessage {
+  message: string;
+  type?: ToastType;
+  duration?: number;
+}
+
+export interface ToastContextType {
+  showToast: (message: string, type?: ToastType, duration?: number) => void;
+}
+
+export interface ToastProviderProps {
+  children: ReactNode;
 }

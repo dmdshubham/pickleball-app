@@ -45,6 +45,7 @@ const API_ENDPOINTS = {
   CALENDAR_EVENTS: `${GAME_ENDPOINT}/calendar?`,
   GET_FRIENDS_LOOKING_TO_PLAY: `${GAME_ENDPOINT}/friends-looking-to-play`,
   GET_GAME_DETAIL: GAME_ENDPOINT,
+  EDIT_GAME: GAME_ENDPOINT,
 
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
@@ -69,6 +70,7 @@ const API_ENDPOINTS = {
   GET_FOLLOWING_LIST: 'v1/users/following/',
   GET_FOLLOWER_LIST: 'v1/users/followers/',
   GET_SEARCH_LIST: 'v1/users/search',
+  REPORT_USER: '/v1/users/report',
 };
 
 export default API_ENDPOINTS;

@@ -2,7 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Button from '@components/Button';
-import { ButtonRole, Percentages, Color } from '@constants/common';
+import {
+  ButtonRole,
+  Percentages,
+  Color,
+  ToastEnumType,
+} from '@constants/common';
 import * as screens from '@constants/screens';
 import { Buttons } from '@constants/labels';
 import { GameCardProps } from './types';
@@ -12,8 +17,7 @@ import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
 import { useJoinGame } from '@redux/hooks/useJoinGame';
 import SendButton from '@assets/images/sendButton';
-import { alertBox } from '@utils/commonUtils';
-import { useTranslation } from 'react-i18next';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const GameCard = ({
   item,
@@ -26,7 +30,6 @@ const GameCard = ({
     useJoinGame();
   const isGuestLogin = isGuestUser();
   const [isUserJoined, setIsUserJoined] = useState(item.is_joined);
-  const { t } = useTranslation();
 
   const showGameInfo = () => {
     closePopup && closePopup();
@@ -59,10 +62,7 @@ const GameCard = ({
         channelUrl: item?.channel_url,
       });
     } else {
-      alertBox({
-        title: t('Alert.channelAccessError'),
-        message: t('Alert.cannotAccessTheChannel'),
-      });
+      ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
     }
   };
 

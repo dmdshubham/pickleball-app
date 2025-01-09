@@ -21,14 +21,14 @@ import {
       flex: Dimension.xxxxSmall2,
     },
     tabContainer: {
-      alignItems: Alignment.center
+      alignItems: Alignment.center,
+      marginBottom: Spacing.large3
     },
     inviteHeader: {
       marginTop: Spacing.medium4,
       marginBottom: Spacing.small4,
     },
     friendsContainer: {
-      marginTop: Spacing.large3,
       flex: Dimension.xxxxSmall2
     },
     searchHeader: {

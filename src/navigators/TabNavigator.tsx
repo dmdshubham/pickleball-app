@@ -25,7 +25,7 @@ import SignUpModal from '@components/SignUpModal';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { replace } from '@utils/navUtils';
 import { BottomTabBarIconProps } from './../types/common';
-import { Color } from '../constants/common';
+import { Color, Height } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
 import {
@@ -103,7 +103,10 @@ const TabNavigator = () => {
 
   const TabBarIcon = ({ focused, TabIcon }: BottomTabBarIconProps) => (
     <View style={styles.dotViewStyle}>
-      <TabIcon style={[styles.bottomTabIcon, focused && styles.focusedTab]} />
+      <TabIcon
+        color={focused ? Color.white : Color.tabUnselected}
+        style={[styles.bottomTabIcon, focused && styles.focusedTab]}
+      />
       <View
         style={[styles.roundedViewStyle, focused && styles.roundedViewFocused]}
       />
@@ -136,7 +139,7 @@ const TabNavigator = () => {
         screenOptions={({ route }) => ({
           headerShown: false,
           tabBarActiveBackgroundColor: Color.transparent,
-          tabBarStyle: { backgroundColor: Color.tabBackground },
+          tabBarStyle: styles.mainTabbarStyle, 
           tabBarHideOnKeyboard: true,
         })}>
         <Tab.Screen
@@ -215,7 +218,7 @@ const TabNavigator = () => {
       <CustomBottomSheet
         visible={showBottonSheet}
         onClose={hideCenterActionButtons}>
-        <View style={{ bottom: 100 }}>
+        <View style={{ bottom: Height.height100 }}>
           {/* TODO: Need to set spacing and placing of action buttons */}
           <CenterActionButtons
             hideCenterActionButtons={hideCenterActionButtons}

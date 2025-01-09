@@ -81,30 +81,30 @@ const YourProfile = () => {
       setNickname,
     });
 
-    setPlayerProfile(userData)
+    setPlayerProfile(userData);
   }, [userData]);
 
-  const setPlayerProfile = (userData) => {
+  const setPlayerProfile = userData => {
     const userPlayerProfile = {
-      willing_to_travel_miles: userData?.willing_to_travel_miles ?? SliderValues.MIN,
+      willing_to_travel_miles:
+        userData?.willing_to_travel_miles ?? SliderValues.MIN,
       players_type: userData.players_type ?? 1,
-      game_format: userData.game_format ?? 1, 
-    }
-    if(userData.latitude && userData.longitude){
+      game_format: userData.game_format ?? 1,
+    };
+    if (userData.latitude && userData.longitude) {
       setSelectedLocation({
         latitude: userData.latitude,
-        longitude: userData.longitude
-      })
+        longitude: userData.longitude,
+      });
     }
-    setPlayerProfileData(userPlayerProfile)
-  }
+    setPlayerProfileData(userPlayerProfile);
+  };
 
   const updateUserDetails = () => {
     const params = {
       first_name: nameVal,
       last_name: surNameVal,
       dob: dob,
-      profile_step: Steps.Step3,
       display_age_consent: isChecked,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
       bio: aboutYourSelf ?? '',
@@ -199,7 +199,9 @@ const YourProfile = () => {
       <ActivityIndicatorComponent visible={loading} />
       <KeyboardAvoidView keyboardVerticalOffset100={Spacing.spacing100}>
         <Header title={'Labels.myAccount.yourProfile'} goBack={goBack} />
-        <ScrollView showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled">
           <View style={styles.container}>
             <AddProfilePic
               modalVisible={modalVisible}

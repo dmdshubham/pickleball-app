@@ -106,6 +106,7 @@
       "Log_In": "Log in",
       "Sign_Up": "Sign up",
       "Pickleball_Url": "Pickleball.com",
+      "Not_My_Account": "Not my account",
       "Password": "Password",
       "Do_Later": "Do this later",
       "Open": "Open",
@@ -125,7 +126,8 @@
       "Log_In_Note": "Enter your email to login to your Pickleball.com account.",
       "Dont_Have_Account": "Don’t have a Pickleball.com account? Sign up",
       "Account_Exist_I": "You already have an account",
-      "Account_Exist_II": "We found an existing Pickleball.com account for:",
+      "Account_Exist_II": "Please login with your email ID and password. Not my account",
+
       "Email_Link_Note": "We’ve sent you an email with a link to login. Alternatively, you can create a new account with a different email.",
       "No_Email_Link": "Didn’t receive a link? Resend",
       "Resend": "Resend",
@@ -726,6 +728,12 @@
       "recordYourGames":"Record your games",
       "addLocation": "Add location",
       "now": "Now"
+    },
+    "toast": {
+      "success": "Success",
+      "error": "Error",
+      "warning": "Warning",
+      "info": "Informational"
     }
   },
 

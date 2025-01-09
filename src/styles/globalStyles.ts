@@ -3,18 +3,23 @@ import {
   Alignment,
   BorderRadius,
   Color,
+  CountInt,
   Dimension,
   Elevation,
   FlexDirection,
   FontSizes,
+  FontWeight,
   Fonts,
   Height,
   Opacity,
   Percentages,
+  PointValue,
   Position,
   Radius,
   Spacing,
   Width,
+  windowHeight,
+  zIndex,
 } from '../constants/common';
 import { isAndroid } from '../constants/platform';
 
@@ -48,7 +53,7 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
-    marginLeft:Spacing.small2
+    marginLeft: Spacing.small2,
   },
   normalText: {
     color: Color.white,
@@ -215,8 +220,8 @@ const globalStyles = StyleSheet.create({
   listBottomView: {
     height: Dimension.xLarge2,
   },
-  flexGrow:{
-    flexGrow:Spacing.xSmall1
+  flexGrow: {
+    flexGrow: Spacing.xSmall1,
   },
   shadow: {
     elevation: Elevation.elevation3,
@@ -228,6 +233,35 @@ const globalStyles = StyleSheet.create({
     shadowOpacity: Opacity.opacity3,
     shadowRadius: Radius.radius4,
   },
+  modalStyle: { width: Percentages.hundred, alignSelf: Alignment.center },
 });
 
 export default globalStyles;
+
+export const toastStyles = StyleSheet.create({
+  toastContainer: {
+    position: Position.absolute,
+    top: windowHeight * PointValue.point1,
+    left: Spacing.large2,
+    right: Spacing.large2,
+    padding: Spacing.medium4,
+    borderRadius: BorderRadius.small4,
+    zIndex: zIndex.zIndex1000,
+    elevation: CountInt.count4,
+    backgroundColor: Color.chineseBlack2,
+  },
+  toastTitleWrapper: {
+    flexDirection: FlexDirection.row,
+    marginBottom: Spacing.small2,
+  },
+  toastTypeText: {
+    marginLeft: Spacing.medium1,
+  },
+  toastMessage: {
+    marginTop: Spacing.small2,
+  },
+  toastTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontWeight: FontWeight.medium,
+  },
+});

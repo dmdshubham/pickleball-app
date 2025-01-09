@@ -61,6 +61,7 @@ const CreateGroup = () => {
               }))
             }
             setCurrentStep={setCurrentStep}
+            preselectedValue={createGroupParams}
           />
         );
       case Steps.Step2:

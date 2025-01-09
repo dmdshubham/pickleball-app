@@ -10,7 +10,7 @@ const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
     showLayoutAnimation();
     setIsEnabled(!isEnabled);
   };
-  
+
   useEffect(() => {
     if (onChangeToggle) {
       onChangeToggle(isEnabled);
@@ -18,7 +18,7 @@ const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
   }, [isEnabled]);
 
   useEffect(() => {
-    if (isToggled) {      
+    if (isToggled) {
       setIsEnabled(isToggled);
     }
   }, [isToggled]);

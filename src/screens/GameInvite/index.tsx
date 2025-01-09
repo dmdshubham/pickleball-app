@@ -127,7 +127,6 @@ const GameInvite = ({
   return (
     <SafeAreaView style={styles.safeView}>
       <View style={styles.container}>
-        <ScrollView showsVerticalScrollIndicator={false}>
           <Text
             content={'Labels.gameInvite.Invite'}
             fontSize={FontSizes.fontLarge6}
@@ -145,6 +144,7 @@ const GameInvite = ({
               ]}
             />
           </View>
+        <ScrollView showsVerticalScrollIndicator={false}>
           {renderTabContent()}
           <View style={styles.footerView} />
         </ScrollView>

@@ -21,3 +21,8 @@ export interface UserPaddleDataProps {
   updated_at: string;
   is_disabled: boolean;
 }
+
+export interface ReportUserProps {
+  userId: string;
+  reason: string;
+}

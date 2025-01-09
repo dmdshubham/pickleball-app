@@ -1,5 +1,11 @@
 import { StyleSheet } from 'react-native';
-import { Color, Percentages, Spacing } from '@constants/common';
+import {
+  Alignment,
+  Color,
+  Percentages,
+  Position,
+  Spacing,
+} from '@constants/common';
 
 export const HeightWidth = {
   imageHeight: Spacing.spacing156,
@@ -19,12 +25,16 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.white,
   },
   profileEdit: {
-    bottom: Spacing.xxLarge1,
-    left: Spacing.spacing198,
+    position: Position.absolute,
+    bottom: Spacing.xxSmall,
+    right: Spacing.xxSmall,
   },
   imageStyle: {
     height: HeightWidth.imageHeight,
     width: HeightWidth.imageWidth,
     borderRadius: Spacing.medium4,
+  },
+  profileImageContainer: {
+    alignSelf: Alignment.flex_start,
   },
 });

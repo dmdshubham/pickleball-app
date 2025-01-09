@@ -1,8 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
-import {
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import moment from 'moment';
 import { FlatList } from 'react-native-gesture-handler';
 import { useTranslation } from 'react-i18next';
@@ -15,6 +12,7 @@ import {
   Length,
   Opacity,
   Thickness,
+  ToastEnumType,
 } from '@constants/common';
 import { ChevronDown, ChevronUp } from '@assets/images';
 import { Labels } from '@constants/labels';
@@ -30,7 +28,7 @@ import { styles } from './styles';
 import CalendarEventCard from '../../../components/CalendarEventCard';
 import { GameEventProps } from '../../../types/common';
 import { CalendarDateProps } from '../types';
-
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
   const [showEvents, setShowEvents] = useState<boolean>(false);
@@ -45,7 +43,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
   useEffect(() => {
     if (isToday) {
       setShowEvents(true);
-    }else{
+    } else {
       setShowEvents(false);
     }
   }, [isToday]);
@@ -62,10 +60,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
         ? navigate(GROUP_CHANNEL, {
             channelUrl: item?.channel_url,
           })
-        : alertBox({
-            title: t('Alert.channelAccessError'),
-            message: t('Alert.cannotAccessTheChannel'),
-          });
+        : ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
     };
     const startTime = item?.start_date;
     const endTIme = item?.end_date;
@@ -74,7 +69,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     let gamePlayers =
       item?.max_players === Length.length0
         ? t('Labels.calendarFeed.noLimit') + ' '
-        : `1/${item?.max_players} ${t('Labels.calendarFeed.Players')}`;
+        : `${item.how_many_joined}/${item?.max_players} ${t('Labels.calendarFeed.Players')}`;
 
     return (
       <CalendarEventCard

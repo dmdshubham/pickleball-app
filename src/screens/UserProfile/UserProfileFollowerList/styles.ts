@@ -43,7 +43,5 @@ export const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: Spacing.medium4,
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
   },
 });

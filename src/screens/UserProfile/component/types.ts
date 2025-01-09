@@ -24,7 +24,7 @@ export interface ProfileOptionModalProps {
 export interface ReportUserModalProps {
   isSheetVisible: boolean;
   setSheetVisible: (visible: boolean) => void;
-  reportUser?: () => void;
+  reportUser?: (groupDescription: string) => void;
 }
 
 export interface FollowCountsViewProps {
@@ -40,6 +40,12 @@ export interface UserPaddleListProps {
 export interface FollowingListItemProps {
   contact: FollowingUserType;
   onFollow: () => void;
+  onPressUser: () => void;
+}
+
+export interface BlockedItemProps {
+  contact: FollowingUserType;
+  onBlock: () => void;
   onPressUser: () => void;
 }
 

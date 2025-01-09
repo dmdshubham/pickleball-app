@@ -2,7 +2,7 @@ import { openPGAppHandle } from '@apis/Utils/utils';
 import DropdownList from '@components/DropdownList';
 import Text from '@components/Text';
 import { Color, GenderList, YourHandle } from '@constants/common';
-import { Labels, Placeholders } from '@constants/labels';
+import { Labels } from '@constants/labels';
 import { Links } from '@constants/links';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import globalStyles from '@styles/globalStyles';
@@ -99,7 +99,7 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
       <AboutYourSelfInput
         value={aboutYourSelf}
         onChangeText={value => handleOnChange(aboutYourSelf, value)}
-        placeholder={tellUsAboutYourSelf}
+        placeholder={'Labels.onboarding.Tell_Us_About_Yourself'}
         label={bio}
         error={""}
       />

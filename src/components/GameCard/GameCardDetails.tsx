@@ -28,7 +28,7 @@ const GameCardDetails = ({
     isGuestLogin ? (
       <Location_marker color={Color.white} />
     ) : isPrivateCourt ? (
-      <HomeBottomImg height={Height.height16} width={Height.height16} />
+      <HomeBottomImg height={Height.height16} width={Height.height16} color={Color.iris} />
     ) : (
       <Pink_heart />
     ); // TODO: - isFavourite check will be implemented while API integration.
@@ -44,9 +44,12 @@ const GameCardDetails = ({
           <TouchableOpacity style={globalStyles.editPencil} onPress={editGame}>
             <ProfileEdit />
           </TouchableOpacity>
-        ) : item?.players_profile_pic?.length ? (
-          <OverlappingProfileCircles images={item.players_profile_pic} />
-        ) : null}
+        ) 
+          // Note: removing this for time being as mentioned by Jason
+          // : item?.players_profile_pic?.length ? (
+          //   <OverlappingProfileCircles images={item.players_profile_pic} />
+          // ) 
+          : null}
       </View>
       <Text
         content={item.time}

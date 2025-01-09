@@ -194,9 +194,10 @@ const NearbyTab = () => {
             </View>
           ) : null}
           <NearbyGridView />
-          <NearbyHorizontalList
+          {/** time being removing this as per nick suggestion */}
+          {/* <NearbyHorizontalList
             showSignupModal={() => setShowGuestModal(true)}
-          />
+          /> */}
           {isVisibleFriendsPlayingList ? (
             <PlayingFriendListPopup
               handleClose={() => setIsVisibleFriendsPlayingList(false)}
