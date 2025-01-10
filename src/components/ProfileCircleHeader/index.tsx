@@ -4,7 +4,7 @@ import { styles } from './styles';
 import { ProfileCircleHeaderProps } from './type';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { CloseYellow, RightArrow } from '@assets/images';
-import { FontSizes } from '@constants/common';
+import { FontSizes, HitSlop } from '@constants/common';
 
 const ProfileCircleHeader = ({
   ProfileImages,
@@ -41,7 +41,9 @@ const ProfileCircleHeader = ({
         </Text>
       </View>
       {isPopupHeader ? (
-        <TouchableOpacity onPress={onClosePress}>
+        <TouchableOpacity 
+          onPress={onClosePress} 
+          hitSlop={{top: HitSlop.hitSlop30, bottom: HitSlop.hitSlop30, left: HitSlop.hitSlop50, right: HitSlop.hitSlop50}}>
           <CloseYellow />
         </TouchableOpacity>
       ) : (
