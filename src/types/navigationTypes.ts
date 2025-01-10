@@ -16,6 +16,9 @@ export type RootStackParamList = {
   RecordGame: {
     titleName: string;
   };
+  RecordYourGame:{
+    recordGameType:string
+  }
 };
 
 export interface NavigationProps {

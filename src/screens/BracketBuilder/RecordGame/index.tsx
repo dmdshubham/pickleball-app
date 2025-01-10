@@ -104,7 +104,9 @@ const RecordGame = () => {
       is_private: isPrivate,
       count_dupr_ratings: countInDupr,
     };
-    navigate(screens.RECORD_YOUR_GAMES);
+    navigate(screens.RECORD_YOUR_GAMES, {
+      recordGameType: route?.params?.titleName,
+    });
   }, [eventName, location, isPrivate, countInDupr, dateAndTime]);
 
   return (

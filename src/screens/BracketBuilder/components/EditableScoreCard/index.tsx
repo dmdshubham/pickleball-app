@@ -1,11 +1,17 @@
 import React, { useState } from 'react';
 import { View, Image, TouchableOpacity, FlatList } from 'react-native';
-import { CountInt, FontSizes, IconSize, Length, Opacity } from '@constants/common';
+import {
+  CountInt,
+  FontSizes,
+  IconSize,
+  Length,
+  Opacity,
+} from '@constants/common';
 import Text from '@components/Text';
 import { DelectTrashIcon, PlusBlack } from '@assets/images';
 import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import { rf, rw } from '@utils/commonUtils';
-import { BracketBuilderEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import ScoreInput from '../ScoreInput';
 import { AddPlayerProps, EditableScoreCardProp } from '../../types';
 import { gameRounds } from '../../../../data/DummyDataList';
@@ -46,9 +52,13 @@ const EditableScoreCard = ({
   addSecondPlayer,
   addThirdPlayer,
   style,
+  gameType,
+  scoreError,
 }: EditableScoreCardProp) => {
   const [totalRounds, setTotalRounds] = useState<number>(CountInt.count1);
-  const [optionValue, setOptionValue] = useState<string | number>(CountInt.count2);
+  const [optionValue, setOptionValue] = useState<string | number>(
+    CountInt.count2,
+  );
   return (
     <View
       style={[
@@ -100,9 +110,15 @@ const EditableScoreCard = ({
       <View style={editableScoreCardStyles.rowContainer}>
         <View style={editableScoreCardStyles.firstTeamWrapper}>
           <AddPlayer
-            addPlayerStyle={editableScoreCardStyles.playerMarginStyle}
+            addPlayerStyle={[
+              editableScoreCardStyles.playerMarginStyle,
+              gameType !== BracketFormatEnum.DOUBLES &&
+                editableScoreCardStyles.singlePlayermargin,
+            ]}
           />
-          <AddPlayer onPress={addSecondPlayer} />
+          {gameType === BracketFormatEnum.DOUBLES && (
+            <AddPlayer onPress={addSecondPlayer} />
+          )}
         </View>
         <View style={editableScoreCardStyles.gameScoreWrapper}>
           <FlatList
@@ -111,7 +127,10 @@ const EditableScoreCard = ({
               <View
                 style={
                   totalRounds > Length.length1
-                    ? editableScoreCardStyles.multipleScoreBoxStyle
+                    ? [
+                        editableScoreCardStyles.multipleScoreBoxStyle,
+                        scoreError && editableScoreCardStyles.errorBorder,
+                      ]
                     : editableScoreCardStyles.singleScoreStyle
                 }>
                 <ScoreInput
@@ -144,9 +163,15 @@ const EditableScoreCard = ({
         <View style={editableScoreCardStyles.secondTeamWrapper}>
           <AddPlayer
             onPress={addThirdPlayer}
-            addPlayerStyle={editableScoreCardStyles.playerMarginStyle}
+            addPlayerStyle={[
+              editableScoreCardStyles.playerMarginStyle,
+              gameType !== BracketFormatEnum.DOUBLES &&
+                editableScoreCardStyles.singlePlayermargin,
+            ]}
           />
-          <AddPlayer onPress={addFourthPlayer} />
+          {gameType === BracketFormatEnum.DOUBLES && (
+            <AddPlayer onPress={addFourthPlayer} />
+          )}
         </View>
       </View>
     </View>

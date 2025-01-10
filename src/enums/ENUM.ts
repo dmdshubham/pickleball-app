@@ -286,7 +286,10 @@ export enum BracketFormatEnum {
   SKINNY_SINGLES = 'Skinny singles',
   ADD_A_MATCH = 'Add a match',
   DELETE = 'Delete',
-  DONE = 'Done'
+  DONE = 'Done',
+  CONTINUE = 'Continue',
+  DRAG_PLAYER_COMPONENT = 'drag player component',
+  SUBSTITUTE_PLAYER_COMPONENT = 'Substitue player component',
 }
 
 export enum BlurTypeEnum {

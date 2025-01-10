@@ -120,6 +120,8 @@ export interface EditableScoreCardProp {
   addThirdPlayer?: () => void;
   addFourthPlayer?: () => void;
   onPressDelete?: () => void;
+  gameType?: String;
+  scoreError?: boolean
 }
 
 export interface AddPlayerProps {
@@ -134,6 +136,7 @@ export interface ScoreInpuTypeProps {
   totalRounds?: number;
   value: string;
   onChangeValue: (val: string) => void;
+  isError?:boolean
 }
 
 export interface AlertModalDataTypes {
@@ -153,4 +156,43 @@ export interface PlayerItem {
   name: string;
   court: string;
   type: 'player';
+}
+
+export interface PlayerSearchModalProps {
+  data: FriendsDataPropType[];
+  onPressNext?: () => void;
+  onPressUser?: (val: FriendsDataPropType) => void;
+  onPressArrowLeft: () => void;
+  isVisible: boolean;
+  selectedUser?: FriendsDataPropType[];
+  isMultiSelect?: boolean;
+  subPlayerDetails?: FriendsDataPropType;
+}
+export interface FriendsDataPropType {
+  uuid: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  handle: string | null;
+  profile_image: string;
+  phone: string;
+  phone_full: string;
+  is_followed: boolean;
+}
+
+export interface swapPlayersData {
+  id: string;
+  name: string;
+  image: string;
+  fixed: boolean;
+}
+
+export interface PlayerStatusBadgeProps {
+  profileUrl: string;
+  title: string;
+  subTitle: string;
+  onPress?: () => void;
+  disabled?: boolean;
+  buttonTitle?: string;
+  backgroundColor?: string
 }

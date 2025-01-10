@@ -71,6 +71,7 @@ export enum Color {
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
   transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
+  errorRed = '#DE5242'
 }
 
 export enum BorderRadius {
