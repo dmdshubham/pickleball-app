@@ -64,7 +64,7 @@ const CreateNewGame = ({ route }) => {
   const [startTimeValue, setStartTimeValue] = useState(null);
   const [endTimeValue, setEndTimeValue] = useState(null);
 
-  const [selectedUnlimited, setSelectedUnlimited] = useState(false);
+  const [selectedUnlimited, setSelectedUnlimited] = useState(true);
   const [numberOfPlayers, setNumberOfPlayers] = useState('');
   const [description, setDescription] = useState('');
   const { loading, editGameDetails, gameFormatInfo, gamePlayerInfo } =
@@ -113,7 +113,7 @@ const CreateNewGame = ({ route }) => {
         setGameType('');
         setPlayerType(0);
         setGameFormats(0);
-        setSelectedUnlimited(false);
+        setSelectedUnlimited(true);
         setIsDuprConnectionReq(false);
         setIsResultSubmitToDupr(false);
         setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));
@@ -425,7 +425,10 @@ const CreateNewGame = ({ route }) => {
 
               <View style={styles.row}>
                 <TouchableOpacity
-                  onPress={() => setSelectedUnlimited(!selectedUnlimited)}
+                  onPress={() => {
+                    setNumberOfPlayers("")
+                    setSelectedUnlimited(!selectedUnlimited)
+                  }}
                   style={[
                     {
                       backgroundColor: selectedUnlimited
@@ -447,8 +450,12 @@ const CreateNewGame = ({ route }) => {
                   placeholderTextColor={Color.dimGray}
                   keyboardType={InputMode.numeric}
                   value={numberOfPlayers}
-                  editable={!selectedUnlimited}
-                  onChangeText={val => setNumberOfPlayers(val)}
+                  // editable={!selectedUnlimited}
+                  onChangeText={val => {
+                    setSelectedUnlimited(false)
+                    setNumberOfPlayers(val)}
+                  }
+                  onFocus={()=>setSelectedUnlimited(false)}
                 />
               </View>
 

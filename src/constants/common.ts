@@ -529,6 +529,13 @@ export enum GameType {
   SKINNY_SINGLES = 'Skinny Singles', // removed from beta release, game_format_id = 2
 }
 
+export enum PlayerType {
+  MENS = 'Mens', // players_type_id = 1
+  WOMENS = 'Womens', // players_type_id = 2
+  MIXED = 'Mixed', // players_type_id = 3
+  COED = 'Co-ed', // players_type_id = 4
+}
+
 export const SkillLevelRange = [
   {
     label: Labels.ratings.Novice,
