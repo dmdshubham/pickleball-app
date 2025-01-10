@@ -500,7 +500,7 @@ export const Labels = {
     Calendar: 'Calendar',
     ViewMonth: 'View month',
     ViewWeek: 'View week',
-    Players: 'players',
+    Players: 'Players',
     noLimit: 'No limit',
   },
   gameInvite: {
