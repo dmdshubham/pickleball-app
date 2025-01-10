@@ -74,7 +74,7 @@ const BracketBuilder = () => {
   const _handleCreateAndPlay = (val: string) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
-        navigate(SCRAMBLE_BASICINFO);
+        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.SCRAMBLE });
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.ROUND_ROBIN:
@@ -104,7 +104,20 @@ const BracketBuilder = () => {
     });
     setIsPopupVisible(false);
   };
-  const __handleSchedulePickupOptions = () => {};
+  const __handleSchedulePickupOptions = (val: string) => {
+    switch (val) {
+      case BracketFormatEnum.SCRAMBLE:
+        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.SCRAMBLE });
+        setIsPopupVisible(false);
+        break;
+      case BracketFormatEnum.ROUND_ROBIN:
+        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.ROUND_ROBIN });
+        setIsPopupVisible(false);
+        break;
+      default:
+        break;
+    }
+  };
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -151,7 +164,7 @@ const BracketBuilder = () => {
                     ) {
                       _handleRecordGameOptions(val);
                     } else {
-                      __handleSchedulePickupOptions();
+                      __handleSchedulePickupOptions(val);
                     }
                   }}
                 />

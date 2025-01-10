@@ -22,7 +22,9 @@ const CourtPlayerListView = ({
       ]}
       onLongPress={drag}>
       <View style={styles.playerNameContainer}>
-        <PlayerDragIcon />
+        <TouchableOpacity style={styles.dragIconView} onPressIn={drag}>
+          <PlayerDragIcon />
+        </TouchableOpacity>
         {item?.players ? (
           <View>
             {item?.players?.map(i => {
