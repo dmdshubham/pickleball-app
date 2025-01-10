@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FlatList, Image, TouchableOpacity, View } from 'react-native';
 
 import {
@@ -29,7 +29,11 @@ import { friendListStyles } from './styls';
 import { t } from 'i18next';
 
 const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
-  const [friendsList, setFirendsList] = useState(friendListInfo);
+  const [friendsList, setFirendsList] = useState([]);
+
+  useEffect(() => {
+    setFirendsList(friendListInfo);
+  }, [friendListInfo]);
 
   const handleSendInvites = () => {
     navigate(INVITE_SUCCESS);

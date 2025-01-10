@@ -11,27 +11,39 @@ const ScoreInput = ({
   totalRounds,
   value,
   onChangeValue,
+  isError,
 }: ScoreInpuTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
   return (
     <View
       style={[
         editableScoreCardStyles.singleRoundInputWrapper,
+        isError && editableScoreCardStyles.inCorrectScore,
         roundType === BracketBuilderEnum.MULTIPLE &&
           editableScoreCardStyles.multipleRoundInputWrapper,
       ]}>
       <TextInput
         style={[
           editableScoreCardStyles.singleRoundInputStyle,
+          isError && editableScoreCardStyles.inCorrectInputScore,
           roundType === BracketBuilderEnum.MULTIPLE &&
             editableScoreCardStyles.multipleRoundInputStyle,
+          roundType === BracketBuilderEnum.MULTIPLE &&
+            isError &&
+            editableScoreCardStyles.multipleScoreInputError,
         ]}
         maxLength={Length.length2}
         onChangeText={setScoreValue}
         value={scoreValue}
         placeholder={String(CountInt.count0)}
         placeholderTextColor={
-          roundType === BracketBuilderEnum.MULTIPLE ? Color.white : Color.black
+          isError && roundType == BracketBuilderEnum.MULTIPLE
+            ? Color.errorRed
+            : isError && roundType === BracketBuilderEnum.SINGLE
+              ? Color.white
+              : roundType === BracketBuilderEnum.MULTIPLE
+                ? Color.white
+                : Color.black
         }
         keyboardType={KeyboardType.NUMBER_PAD}
       />

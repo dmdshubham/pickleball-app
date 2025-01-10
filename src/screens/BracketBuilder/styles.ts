@@ -14,6 +14,7 @@ import {
   Position,
   Radius,
   Spacing,
+  Thickness,
   Width,
   zIndex,
 } from '@constants/common';
@@ -300,6 +301,11 @@ export const createAndPlayStyles = StyleSheet.create({
     height: Percentages.percent90,
     padding: Spacing.xxSmall,
   },
+  willBeRelacedText: {
+    textAlign: Alignment.center,
+    fontWeight: FontWeight.medium,
+    marginVertical: rw(Spacing.small2),
+  },
 });
 
 export const gameCardStyles = StyleSheet.create({
@@ -399,13 +405,14 @@ export const recordYourGameStyles = StyleSheet.create({
     paddingBottom: rw(Spacing.small2),
     width: rw(Dimension.xxxLarge4),
     marginTop: rw(Spacing.small4),
+    flexDirection: FlexDirection.row,
   },
   fixedPlayerCard: {
     backgroundColor: Color.transparent,
   },
   playerNameText: {
-    marginTop: 4,
-    width: 50,
+    marginTop: rw(Spacing.small2),
+    width: Percentages.percent60,
     textAlign: Alignment.center,
   },
   numColumnStyle: {
@@ -501,6 +508,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     fontWeight: FontWeight.semiBold,
     fontSize: FontSizes.fontLarge2,
     color: Color.black,
+    paddingVertical:Spacing.xxSmall
   },
   dashTextStyle: {
     marginHorizontal: rw(Spacing.small1),
@@ -510,7 +518,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     backgroundColor: Color.transparent,
     padding: rw(Spacing.medium1),
     width: null,
-    height: null,
+    // height: null,
     borderRadius: Spacing.xxSmall,
   },
   multipleRoundInputStyle: {
@@ -563,9 +571,98 @@ export const editableScoreCardStyles = StyleSheet.create({
     marginBottom: rw(Spacing.small2),
   },
   dottedCircleWrapper: {
-    position: Position.absolute,
-    left: rw(Spacing.medium1),
     alignSelf: Alignment.center,
-    top: rw(Spacing.small4),
+    marginLeft: rw(Spacing.small3),
+  },
+  singlePlayermargin: {
+    marginBottom: Spacing.xxSmall,
+  },
+  playerProfileAndTexrStyle: {
+    alignItems: Alignment.center,
+    flex: Flex.flex1,
+  },
+  inCorrectScore: {
+    backgroundColor: Color.errorRed,
+  },
+  inCorrectInputScore: {
+    color: Color.white,
+    paddingVertical:Spacing.xxSmall
+  },
+  multipleScoreInputError: {
+    color: Color.errorRed,
+  },
+  errorBorder: {
+    borderColor: Color.errorRed,
+  },
+});
+
+export const playerSearchModalStyles = StyleSheet.create({
+  searchName: {
+    fontSize: FontSizes.fontLarge2,
+    fontWeight: FontWeight.medium,
+    color: Color.dimGray,
+    fontFamily: Fonts.workSansMedium,
+  },
+  searchContainer: {
+    height: Dimension.xLarge1,
+    flexDirection: FlexDirection.row,
+    backgroundColor: Color.greyDark,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.medium2,
+  },
+  friendsContainer: {
+    marginHorizontal: Spacing.large2,
+    marginBottom: Spacing.medium3,
+    flex: Dimension.xxxxSmall2,
+    flexDirection: FlexDirection.column,
+    justifyContent: Alignment.space_between,
+  },
+  inputContainer: {
+    width: Percentages.percent90,
+    justifyContent: Alignment.center,
+    height: Height.height30,
+  },
+  userInfoContainer: {
+    flex: Spacing.xSmall1,
+  },
+  username: {
+    fontSize: FontSizes.fontMedium4,
+    color: Color.white,
+    fontFamily: Fonts.workSansMedium,
+  },
+  cityDetail: {
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
+    fontFamily: Fonts.workSansMedium,
+  },
+  userItemContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingVertical: Spacing.medium2,
+  },
+  avatar: {
+    width: Spacing.xxLarge3,
+    height: Spacing.xxLarge3,
+    borderRadius: BorderRadius.large2,
+    marginRight: Spacing.medium4,
+    borderWidth: Thickness.small2,
+    borderColor: Color.white,
+  },
+  safeAreaStyles: {
+    flex: Flex.flex1,
+    backgroundColor: Color.chineseBlack,
+  },
+  subsPlayerStyle: {
+    paddingRight: rw(Spacing.medium4),
+    paddingLeft: rw(Spacing.medium2),
+    borderRadius: BorderRadius.medium4,
+    marginVertical: rw(Spacing.medium2),
+  },
+  searchInput: {
+    fontSize: FontSizes.fontMedium3,
+    color: Color.white,
+    fontWeight: FontWeight.medium,
+    paddingVertical:Spacing.xxSmall
   },
 });

@@ -4,6 +4,8 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
   ButtonRole,
+  Color,
+  CountInt,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -18,8 +20,12 @@ import globalStyles from '@styles/globalStyles';
 import { BehaviourType, BracketFormatEnum } from '@enums/ENUM';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Draggable from '@components/Draggeble';
-import { rf } from '@utils/commonUtils';
-import { AlertModalDataTypes } from '../types';
+import { formatNumber, rf } from '@utils/commonUtils';
+import {
+  AlertModalDataTypes,
+  FriendsDataPropType,
+  swapPlayersData,
+} from '../types';
 import { IDraggablePosition } from '../../../types/common';
 import EditableScoreCard from '../components/EditableScoreCard';
 import {
@@ -27,9 +33,17 @@ import {
   createAndPlayStyles,
   editableScoreCardStyles,
 } from '../styles';
-import { playersListData } from '../../../data/DummyDataList';
+import { friendList, playersListData } from '../../../data/DummyDataList';
+import { RouteProp, useRoute } from '@react-navigation/native';
+import { RootStackParamList } from '../../../types/navigationTypes';
+import PlayerSearchModal from '../components/PlayerSearchModal';
+import PlayerStatusBadge from '../components/PlayerStatusBadge';
+
+type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
 const RecordYourGames = () => {
+  const route = useRoute<RecordYourGameRouteProps>();
+
   const [showAddMatchAlert, setShowAddMatchAlert] = useState<boolean>(false);
   const [alertModalData, setAlertModalData] = useState<AlertModalDataTypes>({
     filledButtonText: '',
@@ -38,37 +52,20 @@ const RecordYourGames = () => {
     hideTitleText: false,
   });
   const [buttonTitle, setButtonTitle] = useState<string>('');
-  const [movingDraggable, setMovingDraggable] =
-    useState<IDraggablePosition>(null);
-  const [releaseDraggable, setReleaseDraggable] =
-    useState<IDraggablePosition>(null);
 
-  const [data, setData] = useState(playersListData);
+  const [showPlayerList, setShowPlayerList] = useState<boolean>(false);
+  const [subPlayerDetails, setSubPlayerDetails] = useState<
+    FriendsDataPropType | undefined
+  >();
+  const [newPlayerDetails, setNewPlayerDetails] = useState<
+    FriendsDataPropType | undefined
+  >();
+  const [data, setData] = useState<swapPlayersData[]>(playersListData);
+  const [alertChildrenType, setAlertChildrenType] = useState<string>('');
 
-  useEffect(() => {
-    setMovingDraggable(null);
-    setReleaseDraggable(null);
-    return () => {};
-  }, [JSON.stringify(data)]);
-
-  const onMovingDraggable = (movingDraggableP: IDraggablePosition) => {
-    setMovingDraggable(movingDraggableP);
-  };
-
-  const onReleaseDraggable = (releaseDraggableP: IDraggablePosition) => {
-    setMovingDraggable(null);
-    setReleaseDraggable(releaseDraggableP);
-  };
-
-  const swap = (index1: number, index2: number) => {
-    var arr = [...data];
-    var temp = arr[index1];
-    arr[index1] = arr[index2];
-    arr[index2] = temp;
-    setData(arr);
-  };
-
+  // TODO: THIS FUNCTION IS HANDELS ON PRESS EVENT OF ADD A MATCH BUTTON
   const _handleAddMatchButton = () => {
+    setButtonTitle(BracketFormatEnum.ADD_A_MATCH);
     setShowAddMatchAlert(true);
     setAlertModalData({
       ...alertModalData,
@@ -78,25 +75,32 @@ const RecordYourGames = () => {
       hideTitleText: false,
       buttonDirection: FlexDirection.column,
     });
-    setButtonTitle(BracketFormatEnum.ADD_A_MATCH);
   };
-
+  // TODO: THIS FUNCTION IS HANDELS ON PRESS EVENT OF FILLED BUTTON OF ALERT MODAL BASED ON THE TITLE OF THE BUTTON
   const _handlePressFilledButton = () => {
     if (buttonTitle === BracketFormatEnum.ADD_A_MATCH) {
-      setAlertModalData({
-        ...alertModalData,
-        filledButtonText: 'Buttons.DONE',
-        alertTitle: '',
-        TransparentButtonText: '',
-        hideTitleText: true,
-        buttonDirection: FlexDirection.row,
-      });
-      setButtonTitle(BracketFormatEnum.DONE);
+      if (route.params.recordGameType !== BracketFormatEnum.DOUBLES) {
+        // TODO :  Need to add a match card with the same palyers with here need to add the logic for that once api is completed.
+        setShowAddMatchAlert(false);
+      } else {
+        setAlertModalData({
+          ...alertModalData,
+          filledButtonText: 'Buttons.DONE',
+          alertTitle: '',
+          TransparentButtonText: '',
+          hideTitleText: true,
+          buttonDirection: FlexDirection.row,
+        });
+        setButtonTitle(BracketFormatEnum.DONE);
+        setAlertChildrenType(BracketFormatEnum.DRAG_PLAYER_COMPONENT);
+      }
     } else if (buttonTitle === BracketFormatEnum.DONE) {
+      setShowAddMatchAlert(false);
+    } else if (buttonTitle === BracketFormatEnum.CONTINUE) {
       setShowAddMatchAlert(false);
     }
   };
-
+  // TODO: THIS FUNCTION IS HANDELS ON PRESS EVENT OF TRANSPARENT BUTTON OF ALERT MODAL BASED ON THE TITLE OF THE BUTTON
   const _handlePressTransparentButton = () => {
     setShowAddMatchAlert(false);
   };
@@ -111,6 +115,151 @@ const RecordYourGames = () => {
       buttonDirection: FlexDirection.row,
     });
     setButtonTitle(BracketFormatEnum.DELETE);
+  };
+  // TODO: THIS FUNCTION IS HANDELS ON PRESS EVENT OF SEARCHED PLAYER CLCK.
+  const _handleSelectPlayer = (val: FriendsDataPropType) => {
+    if (subPlayerDetails) {
+      setShowPlayerList(false);
+      setShowAddMatchAlert(true);
+      setButtonTitle(BracketFormatEnum.CONTINUE);
+      setAlertChildrenType(BracketFormatEnum.SUBSTITUTE_PLAYER_COMPONENT);
+      setAlertModalData({
+        ...alertModalData,
+        filledButtonText: 'Buttons.CONTINUE',
+        alertTitle: '',
+        TransparentButtonText: '',
+        hideTitleText: true,
+        buttonDirection: FlexDirection.row,
+      });
+      setNewPlayerDetails(val);
+    }
+  };
+
+  const DragAndDropPlayerComponent = () => {
+    const [movingDraggable, setMovingDraggable] =
+      useState<IDraggablePosition>(null);
+    const [releaseDraggable, setReleaseDraggable] =
+      useState<IDraggablePosition>(null);
+
+    useEffect(() => {
+      setMovingDraggable(null);
+      setReleaseDraggable(null);
+      return () => {};
+    }, [JSON.stringify(data)]);
+    // TODO: FUNCTION TO MOVE THE  DRAG PLAYER
+    const onMovingDraggable = (movingDraggableP: IDraggablePosition) => {
+      setMovingDraggable(movingDraggableP);
+    };
+    // TODO: FUNCTION WHEN WE RELEASE THE DRAGGABLE PLAYER
+    const onReleaseDraggable = (releaseDraggableP: IDraggablePosition) => {
+      setMovingDraggable(null);
+      setReleaseDraggable(releaseDraggableP);
+    };
+    // TODO: REQUIRED FOR SWAPING THE PLAYER WHILE DRAG AND DROP
+    const swap = (index1: number, index2: number) => {
+      var arr = [...data];
+      var temp = arr[index1];
+      arr[index1] = arr[index2];
+      arr[index2] = temp;
+      setData(arr);
+    };
+
+    return (
+      <View>
+        <Text
+          fontSize={rf(FontSizes.fontMedium1)}
+          content="Labels.brackets.dragPlayersToMove"
+        />
+        <View style={recordYourGameStyles.dragViewContainer}>
+          {data.map((item, index) => (
+            <Draggable
+              key={index}
+              index={index}
+              movingDraggable={movingDraggable}
+              onMovingDraggable={onMovingDraggable}
+              releaseDraggable={releaseDraggable}
+              onReleaseDraggable={onReleaseDraggable}
+              swap={swap}
+              isDragItem={item.fixed}
+              renderChild={isMovedOver => (
+                <View
+                  style={[
+                    recordYourGameStyles.playerDragCard,
+                    item.fixed && recordYourGameStyles.fixedPlayerCard,
+                    isMovedOver &&
+                      !item.fixed &&
+                      recordYourGameStyles.moveOverCard,
+                  ]}>
+                  {!item.fixed ? (
+                    <View style={editableScoreCardStyles.dottedCircleWrapper}>
+                      {Array.from({ length: Length.length8 }).map(
+                        (item, index) => (
+                          <View
+                            key={index}
+                            style={editableScoreCardStyles.dottedLines}
+                          />
+                        ),
+                      )}
+                    </View>
+                  ) : null}
+                  <View
+                    style={editableScoreCardStyles.playerProfileAndTexrStyle}>
+                    <Image
+                      source={{ uri: item.image }}
+                      style={editableScoreCardStyles.playerProfileStyle}
+                    />
+                    <Text
+                      numberOfLines={CountInt.count2}
+                      fontSize={rf(FontSizes.fontSmall2)}
+                      style={recordYourGameStyles.playerNameText}
+                      content={item.name}
+                    />
+                  </View>
+                </View>
+              )}
+            />
+          ))}
+        </View>
+      </View>
+    );
+  };
+
+  const SubstitutePlayerComponent = () => {
+    return (
+      <View>
+        <PlayerStatusBadge
+          profileUrl={subPlayerDetails?.profile_image ?? ''}
+          disabled={true}
+          subTitle={subPlayerDetails?.last_name ?? ''}
+          title={subPlayerDetails?.first_name ?? ''}
+          buttonTitle="Labels.brackets.out"
+        />
+        <Text
+          fontSize={rf(FontSizes.fontMedium5)}
+          style={createAndPlayStyles.willBeRelacedText}
+          content={'Labels.brackets.willBeReplacedBy'}
+        />
+        <PlayerStatusBadge
+          profileUrl={newPlayerDetails?.profile_image ?? ''}
+          disabled={true}
+          subTitle={'US UT, ' + formatNumber(newPlayerDetails?.phone ?? '')}
+          title={newPlayerDetails?.first_name ?? ''}
+          buttonTitle="Labels.brackets.in"
+          backgroundColor={Color.dimGray}
+        />
+      </View>
+    );
+  };
+
+  const renderCommonAlertChildren = (childrenType: string) => {
+    switch (childrenType) {
+      case BracketFormatEnum.DRAG_PLAYER_COMPONENT:
+        return <DragAndDropPlayerComponent />;
+      case BracketFormatEnum.SUBSTITUTE_PLAYER_COMPONENT:
+        return <SubstitutePlayerComponent />;
+      default:
+        return null;
+    }
   };
 
   return (
@@ -135,15 +284,33 @@ const RecordYourGames = () => {
             titleStyle={recordYourGameStyles.addMatchButtonTextStyle}
             style={recordYourGameStyles.addMatchButton}
           />
+          {/* TODO: THIS IS THE FLATLIST TO RENDER THE GAME SCORE CARD IT IS STATIC NOW WILL MAKE IT DYNAMIC WITH API */}
           <FlatList
-            data={Array.from({length:Length.length2})}
+            data={Array.from({ length: Length.length2 })}
             renderItem={() => (
-              <EditableScoreCard onPressDelete={_handleDeleteMatchCard} />
+              <EditableScoreCard
+                scoreError={false}
+                gameType={route.params.recordGameType}
+                onPressDelete={_handleDeleteMatchCard}
+                addSecondPlayer={() => {
+                  setShowPlayerList(true);
+                  setSubPlayerDetails(undefined);
+                }}
+                addFourthPlayer={() => {
+                  setShowPlayerList(true);
+                  setSubPlayerDetails(undefined);
+                }}
+                addThirdPlayer={() => {
+                  setShowPlayerList(true);
+                  setSubPlayerDetails(friendList[CountInt.count1]);
+                }}
+              />
             )}
             showsVerticalScrollIndicator={false}
           />
         </View>
       </KeyboardAvoidingView>
+      {/* TODO: COMMON ALERT MODAL BASED ON THE CONDITION LIKE - "DELETE", DRAG PLAYER OR SUBS PLAYER */}
       <CommonAlertModal
         content={alertModalData.alertTitle}
         setSheetVisible={() => setShowAddMatchAlert(false)}
@@ -155,68 +322,18 @@ const RecordYourGames = () => {
         filledButtonTitle={alertModalData.filledButtonText}
         hideTextContent={alertModalData.hideTitleText}
         transparentButtonTitle={alertModalData.TransparentButtonText}>
-        {alertModalData.hideTitleText ? (
-          <>
-            <Text
-              fontSize={rf(FontSizes.fontMedium1)}
-              content="Labels.brackets.dragPlayersToMove"
-            />
-            <View style={recordYourGameStyles.dragViewContainer}>
-              {data.map((item, index) => {
-                return (
-                  <Draggable
-                    key={index}
-                    index={index}
-                    movingDraggable={movingDraggable}
-                    onMovingDraggable={onMovingDraggable}
-                    releaseDraggable={releaseDraggable}
-                    onReleaseDraggable={onReleaseDraggable}
-                    swap={swap}
-                    isDragItem={item.fixed}
-                    renderChild={isMovedOver => {
-                      return (
-                        <View
-                          style={[
-                            recordYourGameStyles.playerDragCard,
-                            item.fixed && recordYourGameStyles.fixedPlayerCard,
-                            isMovedOver &&
-                              !item.fixed &&
-                              recordYourGameStyles.moveOverCard,
-                          ]}>
-                          {!item.fixed ? (
-                            <View
-                              style={
-                                editableScoreCardStyles.dottedCircleWrapper
-                              }>
-                              {Array.from({ length: Length.length8 }).map(
-                                (item, index) => (
-                                  <View
-                                    key={index}
-                                    style={editableScoreCardStyles.dottedLines}
-                                  />
-                                ),
-                              )}
-                            </View>
-                          ) : null}
-                          <Image
-                            source={{ uri: item.image }}
-                            style={editableScoreCardStyles.playerProfileStyle}
-                          />
-                          <Text
-                            fontSize={rf(FontSizes.fontSmall2)}
-                            style={recordYourGameStyles.playerNameText}
-                            content={item.name}
-                          />
-                        </View>
-                      );
-                    }}
-                  />
-                );
-              })}
-            </View>
-          </>
-        ) : null}
+        {alertModalData.hideTitleText
+          ? renderCommonAlertChildren(alertChildrenType)
+          : null}
       </CommonAlertModal>
+      <PlayerSearchModal
+        onPressArrowLeft={() => setShowPlayerList(false)}
+        onPressUser={val => _handleSelectPlayer(val)}
+        isVisible={showPlayerList}
+        isMultiSelect={false}
+        data={friendList}
+        subPlayerDetails={subPlayerDetails}
+      />
     </CommonSafeAreaView>
   );
 };
