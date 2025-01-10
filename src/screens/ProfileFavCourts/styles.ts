@@ -33,7 +33,6 @@ export const styles = StyleSheet.create({
   listView: {
     paddingHorizontal: Spacing.large3,
     paddingBottom: Dimension.xxSmall1,
-    flex: Dimension.xxxxSmall2
   },
   mapView: { 
     flex:Dimension.xxxxSmall2,
@@ -111,5 +110,8 @@ export const styles = StyleSheet.create({
   },
   cardContainer:{
     flexDirection: FlexDirection.row,
+  },
+  courtListContainer: {
+    flex: Dimension.xxxxSmall2,
   }
 });
