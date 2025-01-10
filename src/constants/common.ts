@@ -757,3 +757,8 @@ export enum ToastEnumType {
   info = 'info',
   warning = 'warning',
 }
+
+export const HitSlop  = {
+  hitSlop30 : 30,
+  hitSlop50 : 50
+};
