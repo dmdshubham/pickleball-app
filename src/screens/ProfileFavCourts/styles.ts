@@ -110,5 +110,8 @@ export const styles = StyleSheet.create({
   },
   cardContainer:{
     flexDirection: FlexDirection.row,
+  },
+  courtListContainer: {
+    flex: Dimension.xxxxSmall2,
   }
 });

@@ -230,7 +230,7 @@ const ProfileFavCourts = ({ route }) => {
                   )}
                 </View>
               ) : (
-                <View>
+                <View style={styles.courtListContainer}>
                   {isListView ? (
                     <View style={styles.listView}>
                       <CourtsList
