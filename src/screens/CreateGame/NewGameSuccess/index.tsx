@@ -22,7 +22,7 @@ import { useRoute } from '@react-navigation/native';
 import { foramtDateToTime, formatDate } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import * as screens from '@constants/screens';
-import { changeApiGameObj } from '../../../models/gameModel';
+import { changeApiGameObj, getGamePlayerData } from '../../../models/gameModel';
 import { KeyboardPersistTapsEnum } from '@enums/ENUM';
 import { DATE_FORMATS } from '@constants/formats';
 
@@ -36,7 +36,7 @@ const NewGameSuccess = () => {
   const { response } = route.params;
 
   const gameType = response?.is_private ? 'Private' : 'Public';
-  const playersCount = response?.max_players;
+  const playersCount = getGamePlayerData(1, response?.max_players);
   const formattedDate = formatDate(response?.start_date, DATE_FORMATS.dddDDMMMM);
   const minRating = formatSkillLevel(response?.skill_min_level);
   const maxRating = formatSkillLevel(response?.skill_max_level);
@@ -78,7 +78,7 @@ const NewGameSuccess = () => {
             style={styles.dateText}
           />
           <Text
-            content={`${loc_name} . ${gameType} . ${playersCount} ${t('Labels.gameScreen.players')}`}
+            content={`${loc_name} . ${gameType} . ${playersCount}`}
             style={styles.gameInfoText}
           />
           <View style={styles.btnLogin}>
