@@ -18,8 +18,7 @@ export const styles = StyleSheet.create({
   },
   container: {
     flex: Spacing.xSmall1,
-    paddingHorizontal: rw(Spacing.large3),
-    marginTop: rh(Spacing.small2),
+    marginTop: Spacing.xLarge2,
   },
   startMatchContainer: {
     flexDirection: FlexDirection.row,
@@ -40,7 +39,6 @@ export const styles = StyleSheet.create({
   },
   list: {
     paddingVertical: Spacing.medium4,
-    marginTop: Spacing.xLarge2,
   },
   roundsView: {
     marginRight: Spacing.large2,

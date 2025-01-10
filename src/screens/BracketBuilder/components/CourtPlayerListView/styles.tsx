@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.large50,
     borderWidth: BorderWidth.extraSmall1,
     borderColor: Color.white,
-    marginLeft: Spacing.medium2,
+    marginLeft: Spacing.small4,
   },
   playerNameContainer: {
     flexDirection: FlexDirection.row,
@@ -39,9 +39,15 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
-    padding: Spacing.medium3,
+    paddingVertical: Spacing.medium3,
+    paddingRight: Spacing.medium3,
     backgroundColor: Color.greyDark,
     borderRadius: BorderRadius.medium1,
     marginBottom: Spacing.medium1,
+  },
+  dragIconView: {
+    width: Spacing.xLarge1,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
   },
 });
