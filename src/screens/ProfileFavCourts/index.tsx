@@ -1,7 +1,6 @@
 import {
   View,
   RefreshControl,
-  ScrollView,
   Animated,
   Alert,
 } from 'react-native';
@@ -58,7 +57,6 @@ import { useLocation } from '@hooks/useLocation';
 const ProfileFavCourts = ({ route }) => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [searchText, setSearchText] = useState('');
-
   const [favCourtIds, setFavCourtIds] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [isListView, setIsListView] = useState(true);
@@ -67,38 +65,35 @@ const ProfileFavCourts = ({ route }) => {
   const isGuestLogin = isGuestUser();
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const { courtsData, loading } = useFetchCourts(
-    route?.params?.radus || MapRadius,
+    route?.params?.radius || MapRadius,
   );
-
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
   const favCourtIdsRef = useRef(favCourtIds);
   const { updateUserDetailAPI } = useUpdateUserDetails();
-
   useFetchLocation({ setLocation });
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
   const [viewHeight, setViewHeight] = useState(windowHeight);
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
   const { lat: currentLat, long: currentLong } = useLocation();
-
+  
   useEffect(() => {
     getFavCourt();
   }, []);
-
+  
   const handleNavigation = () => {
     const params = {
       profile_step: Steps.Step6,
     };
     updateUserDetailAPI(params);
     navigate(PROFILE_AVAILABILITY);
-
     amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
       screenName: PROFILE_FAV_COURTS,
     });
   };
-
+  
   useEffect(() => {
     if (favCourtData?.data?.locations) {
       const locationIds = favCourtData.data.locations.map(
@@ -107,42 +102,42 @@ const ProfileFavCourts = ({ route }) => {
       setFavCourtIds(locationIds);
     }
   }, [favCourtData]);
-
+  
   useEffect(() => {
     if (courtsData && courtsData.length > 0) {
       setFilteredData(courtsData);
       dispatch(setCourts(courtsData));
     }
   }, [courtsData, dispatch]);
-
+  
   useEffect(() => {
     favCourtIdsRef.current = favCourtIds;
   }, [favCourtIds]);
-
+  
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
   }, []);
-
+  
   useEffect(() => {
     if (isFocused === false) {
       !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
     }
   }, [isFocused]);
-
+  
   const onRefresh = async () => {
     setIsRefreshing(true);
     await getFavCourt();
     setIsRefreshing(false);
   };
-
+  
   const handleSearch = useHandleSearchCourt({
     courts: route?.params?.courts || courtsData,
     setSearchText,
     setFilteredData,
   });
-
+  
   const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;
-
+  
   const handleToggleFavourite = id => {
     setFavCourtIds(prevFavCourtIds => {
       if (prevFavCourtIds.includes(id)) {
@@ -159,7 +154,7 @@ const ProfileFavCourts = ({ route }) => {
       }
     });
   };
-
+  
   const addCourtPress = () => {
     navigate(APP, {
       screen: ADD_COURT_NAVIGATOR,
@@ -168,12 +163,12 @@ const ProfileFavCourts = ({ route }) => {
       },
     });
   };
-
+  
   const handleLayout = event => {
     const { height } = event?.nativeEvent?.layout;
     setViewHeight(height);
   };
-
+  
   const _handleLoadMore = () => {
     if (!isLoadMore) {
       const pageValue =
@@ -183,6 +178,7 @@ const ProfileFavCourts = ({ route }) => {
           lat: currentLat,
           long: currentLong,
           page: pageValue,
+          radius: route?.params?.radius,
         };
         setIsLoadMore(true);
         dispatch(getCourts(courtParams))
@@ -197,7 +193,7 @@ const ProfileFavCourts = ({ route }) => {
       }
     }
   };
-
+  
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
@@ -234,42 +230,23 @@ const ProfileFavCourts = ({ route }) => {
                   )}
                 </View>
               ) : (
-                <ScrollView
-                  refreshControl={
-                    <RefreshControl
-                      refreshing={isRefreshing}
-                      onRefresh={onRefresh}
-                      tintColor={Color.white}
-                      colors={[Color.white]}
-                    />
-                  }>
+                <View>
                   {isListView ? (
                     <View style={styles.listView}>
                       <CourtsList
                         filteredData={filteredData}
-                        handleToggleFavourite={val => {
-                          handleToggleFavourite(val);
-                        }}
+                        handleToggleFavourite={handleToggleFavourite}
                         favCourtIds={favCourtIds}
-                        onPressCall={true}
                         ListFooterComponent={() => {
                           return (
                             <>{isLoadMore ? <PaginationFooter /> : null}</>
                           );
                         }}
-                        isBorderSelection={true}
+                        isBorderSelection={false}
                         onEndReached={_handleLoadMore}
-                        onEndReachedThreshold={PointValue.point5}
+                        onEndReachedThreshold={PointValue.point2}
                         scrollEnabled
                         scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
-                        refreshControl={
-                          <RefreshControl
-                            refreshing={isRefreshing}
-                            onRefresh={onRefresh}
-                            tintColor={Color.white}
-                            colors={[Color.white]}
-                          />
-                        }
                       />
                     </View>
                   ) : (
@@ -284,7 +261,7 @@ const ProfileFavCourts = ({ route }) => {
                       />
                     </View>
                   )}
-                </ScrollView>
+                </View>
               )}
             </View>
             {filteredData.length > 0 ? (
@@ -309,4 +286,3 @@ const ProfileFavCourts = ({ route }) => {
 };
 
 export default ProfileFavCourts;
-
