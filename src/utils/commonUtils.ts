@@ -648,7 +648,7 @@ export const getDateData = (dateObj: string) => {
     timestamp: moment(date).valueOf(),
     dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
     hour: date.getUTCHours(),
-    minute: date.getUTCMinutes(),
+    minute: date.getUTCMinutes() < 10 ? `0${date.getUTCMinutes()}` : date.getUTCMinutes(),
     isObjFormat: true,
   };
 };
