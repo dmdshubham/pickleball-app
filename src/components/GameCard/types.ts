@@ -3,6 +3,7 @@ import { GameType } from '@constants/common';
 
 export interface ItemProps {
   type: string;
+  gameFormat: string;
   levelRange: string;
   date: string;
   time: string;

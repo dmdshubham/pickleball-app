@@ -467,7 +467,7 @@ const CreateNewGame = ({ route }) => {
                     styles.optionWrapper,
                   ]}>
                   <Text
-                    content={'Buttons.UNLIMITED'}
+                    content={'Labels.calendarFeed.noLimit'}
                     style={styles.optionText}
                   />
                 </TouchableOpacity>

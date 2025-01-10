@@ -351,7 +351,7 @@ const GameInfo = ({ route }) => {
           />
           <View style={styles.addPlayerView}>
             <Text
-              content={'Labels.gameScreen.Player'}
+              content={'Labels.calendarFeed.Players'}
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />
