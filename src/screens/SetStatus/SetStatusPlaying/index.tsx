@@ -132,7 +132,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
       {loading && !isLoadMore && (
         <ActivityIndicatorComponent visible={loading} />
       )}
-      <Text
+      {/* <Text
         content={Labels.setStatus.Location}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontMedium1}
@@ -142,7 +142,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         content={Labels.setStatus.Based_On_Location}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontSmall2}
-      />
+      /> */}
       <View style={styles.locationContainer}>
         {filteredData.length === 0 && !loading ? (
           <NoCourtData addCourtPress={addCourtPress} />
