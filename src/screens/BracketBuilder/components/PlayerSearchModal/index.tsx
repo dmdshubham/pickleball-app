@@ -129,11 +129,7 @@ const PlayerSearchModal = ({
               value={searchText}
               placeholder={`${t('Labels.contacts.searchPlayers')}`}
               placeholderTextColor={Color.aquaMarine1}
-              style={{
-                fontSize: FontSizes.fontMedium3,
-                color: Color.white,
-                fontWeight: FontWeight.medium,
-              }}
+              style={playerSearchModalStyles.searchInput}
               autoFocus={true}
             />
           </View>

@@ -508,6 +508,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     fontWeight: FontWeight.semiBold,
     fontSize: FontSizes.fontLarge2,
     color: Color.black,
+    paddingVertical:Spacing.xxSmall
   },
   dashTextStyle: {
     marginHorizontal: rw(Spacing.small1),
@@ -517,7 +518,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     backgroundColor: Color.transparent,
     padding: rw(Spacing.medium1),
     width: null,
-    height: null,
+    // height: null,
     borderRadius: Spacing.xxSmall,
   },
   multipleRoundInputStyle: {
@@ -585,6 +586,7 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
   inCorrectInputScore: {
     color: Color.white,
+    paddingVertical:Spacing.xxSmall
   },
   multipleScoreInputError: {
     color: Color.errorRed,
@@ -656,5 +658,11 @@ export const playerSearchModalStyles = StyleSheet.create({
     paddingLeft: rw(Spacing.medium2),
     borderRadius: BorderRadius.medium4,
     marginVertical: rw(Spacing.medium2),
+  },
+  searchInput: {
+    fontSize: FontSizes.fontMedium3,
+    color: Color.white,
+    fontWeight: FontWeight.medium,
+    paddingVertical:Spacing.xxSmall
   },
 });
