@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -6,6 +7,7 @@ import {
   ScrollView,
   TextInput,
   KeyboardAvoidingView,
+  Alert,
 } from 'react-native';
 import { styles } from './styles';
 import {
@@ -304,16 +306,41 @@ const CreateNewGame = ({ route }) => {
   );
 
   const onNextPress = async () => {
+    // Check if end time is less than start time
+    if (endTimeValue && startTimeValue) {
+      let startTime = '';
+      let endTime = '';
+
+      if (startTimeValue?.isObjFormat) {
+        startTime = `${startTimeValue.hour}:${startTimeValue.minute}`;
+      } else {
+        startTime = startTimeValue.format(DateFormat.HH_mm);
+      }
+
+      if (endTimeValue?.isObjFormat) {
+        endTime = `${endTimeValue.hour}:${endTimeValue.minute}`;
+      } else {
+        endTime = endTimeValue.format(DateFormat.HH_mm);
+      }
+
+      const startTimeInMinutes = parseInt(startTime.split(':')[0]) * 60 + parseInt(startTime.split(':')[1]);
+      const endTimeInMinutes = parseInt(endTime.split(':')[0]) * 60 + parseInt(endTime.split(':')[1]);
+
+      if (endTimeInMinutes < startTimeInMinutes) {
+        Alert.alert(t('Labels.gameScreen.invalidTime'), t('Labels.gameScreen.errorTimes'));
+        return;
+      }
+    }
+
     const maxPlayers = selectedUnlimited ? 0 : parseInt(numberOfPlayers, 10);
     const is_private = gameType === NewGroup.PUBLIC ? false : true;
-
     const day = selectedDate?.day
       ? String(selectedDate?.day).padStart(2, '0')
       : '00';
     const month = selectedDate?.month
       ? String(selectedDate?.month).padStart(2, '0')
       : '00';
-
+    
     let startTime = ''
     if(startTimeValue?.isObjFormat){
       startTime = `${startTimeValue.hour}:${startTimeValue.minute}`
@@ -328,7 +355,7 @@ const CreateNewGame = ({ route }) => {
     } 
     const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${startTime}:00Z`;
     const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endTime}:00Z`;
-
+    
     let gameData: CreateGamesParamsProps = {
       is_private: is_private,
       start_date: startDateTimeString,
@@ -342,6 +369,7 @@ const CreateNewGame = ({ route }) => {
       require_dupr_submit: isResultSubmitToDupr || false,
       description: description,
     };
+
     if (isEdit) {
       gameData.location_id = gameDetails.location_id;
       const res = await editGameDetails(gameDetails.id, gameData);

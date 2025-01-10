@@ -303,7 +303,9 @@
       "gameTime": "at 7:00am",
       "players": "players",
       "Date": "Date",
-      "SelectDate": "Select Date"
+      "SelectDate": "Select Date",
+      "errorTimes": "Please enter proper times. End time cannot be earlier than start time.",
+      "invalidTime": "Invalid Time"
     },
     "homeFeed": {
       "Nearby": "Nearby",
