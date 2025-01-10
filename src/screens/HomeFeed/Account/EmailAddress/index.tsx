@@ -62,8 +62,8 @@ const ChangeEmail = () => {
               style={globalStyles.secondaryText}
               content={'Labels.myAccount.egEmail'}
             />
-            <View style={styles.dividerLine} />
-            <Text
+            {/* <View style={styles.dividerLine} /> */}
+            {/* <Text
               content={'Labels.myAccount.university'}
               style={globalStyles.primaryText}
             />
@@ -81,7 +81,7 @@ const ChangeEmail = () => {
             <Text
               style={globalStyles.secondaryText}
               content={'Labels.myAccount.egEmail'}
-            />
+            /> */}
           </KeyboardAvoidView>
         </View>
       </View>

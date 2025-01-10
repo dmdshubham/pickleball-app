@@ -179,6 +179,9 @@ const GameInfo = ({ route }) => {
   const isSelfOrOrganiser = (userId: string) => {
     const isSelf = userId === userData?.uuid;
     const isOrganiser = isUserOrganiser();
+    if(isSelf && isOrganiser){ // User can not remove himself if he is organizer ( Nick's suggestion )
+      return false;
+    }
     return isSelf || isOrganiser;
   };
 
