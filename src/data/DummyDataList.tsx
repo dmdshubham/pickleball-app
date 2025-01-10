@@ -4,7 +4,7 @@ import {
   UserYellow,
   Tournaments_near,
 } from '@assets/images';
-import { ChatEnum, GameType, ProfileEnum, SliceNames } from '@constants/common';
+import { ChatEnum, GameType, GameTypeToShow, ProfileEnum, SliceNames } from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
 import ChatGameIcon from '@assets/images/chatGameIcon';
@@ -71,6 +71,7 @@ export const NearbyDummyList = [
 export const SinglesNewsDummyList = [
   {
     type: GameType.DRILLS,
+    gameFormat: GameTypeToShow.DRILLS,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -79,6 +80,7 @@ export const SinglesNewsDummyList = [
   },
   {
     type: GameType.DOUBLES,
+    gameFormat: GameTypeToShow.DOUBLES,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -87,6 +89,7 @@ export const SinglesNewsDummyList = [
   },
   {
     type: GameType.PRACTICE,
+    gameFormat: GameTypeToShow.PRACTICE,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',

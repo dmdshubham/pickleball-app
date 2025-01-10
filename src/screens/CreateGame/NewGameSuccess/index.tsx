@@ -129,6 +129,9 @@ const NewGameSuccess = () => {
             onPress={() => {
               reset(screens.HOME_FEED);
               navigate(screens.GAME_FEED);
+              setTimeout(() => {  // Added for switch to game tab.
+                navigate(screens.EXPLORE_FEED, {isExploreGames : true});
+              }, 0);
             }}
             rightImageComponent={<ArrowRight />}
             width={Percentages.hundred}
