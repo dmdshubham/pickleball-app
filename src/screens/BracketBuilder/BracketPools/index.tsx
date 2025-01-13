@@ -94,7 +94,6 @@ const BracketPools = ({}) => {
             }}
             setValue={val => setOptionValue(val)}
             data={poolsCourtList}
-            placeholder=""
             dropDownStyle={[
               styles.bestOfPickerButton,
               styles.poolPlayerSelectionButonView,
@@ -156,7 +155,6 @@ const BracketPools = ({}) => {
                   }}
                   setValue={val => setOptionValue(val)}
                   data={poolsCourtList}
-                  placeholder=""
                   dropDownStyle={styles.bestOfPickerButton}
                   selectedTextStyle={
                     editableScoreCardStyles.selectedRoundOptionText
@@ -177,7 +175,6 @@ const BracketPools = ({}) => {
                   }}
                   setValue={val => setOptionValue(val)}
                   data={poolsDumyList}
-                  placeholder=""
                   dropDownStyle={styles.bestOfPickerButton}
                   selectedTextStyle={
                     editableScoreCardStyles.selectedRoundOptionText

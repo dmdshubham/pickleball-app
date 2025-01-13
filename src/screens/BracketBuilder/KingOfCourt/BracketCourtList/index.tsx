@@ -120,7 +120,6 @@ const BracketCourtList = ({}) => {
                   }}
                   setValue={val => setOptionValue(val)}
                   data={poolsCourtList}
-                  placeholder=""
                   dropDownStyle={styles.bestOfPickerButton}
                   selectedTextStyle={
                     editableScoreCardStyles.selectedRoundOptionText
@@ -141,7 +140,6 @@ const BracketCourtList = ({}) => {
                   }}
                   setValue={val => setOptionValue(val)}
                   data={poolsCourtList}
-                  placeholder=""
                   dropDownStyle={styles.bestOfPickerButton}
                   selectedTextStyle={
                     editableScoreCardStyles.selectedRoundOptionText
