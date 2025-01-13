@@ -1,5 +1,5 @@
 import { ItemProps } from '@components/GameCard/types';
-import { GameType, Length } from '@constants/common';
+import { GameTypeToShow, Length, PlayerType } from '@constants/common';
 import { DATE_FORMATS } from '@constants/formats';
 import { ProfileInfoProps } from '../types/common';
 import { foramtDateToTime, formatDate, insertDecimal } from '@utils/commonUtils';
@@ -46,7 +46,8 @@ export const validateNearByGameData = nearByGameRes => {
 
 export const changeApiGameObj = (apiGameObj: any) => {
   let gameObj: ItemProps = {
-    type: GameType.SINGLES,
+    type: '',
+    gameFormat: '',
     date: '',
     levelRange: '',
     time: '',
@@ -59,7 +60,11 @@ export const changeApiGameObj = (apiGameObj: any) => {
     id: '',
     channel_url: '',
   };
-  gameObj.type = getGameType(apiGameObj.game_format_id);
+
+  const gameType = getGameType(apiGameObj.game_format_id);
+  const playerType = getPlayerType(apiGameObj.players_type_id);
+  gameObj.type = `${playerType} ${gameType}`;
+  gameObj.gameFormat = gameType;
   gameObj.date = getGameDate(apiGameObj.start_date);
   gameObj.levelRange = getLevelRange(
     apiGameObj.skill_min_level,
@@ -134,17 +139,32 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
 export const getGameType = (game_format_id: number) => {
   switch (game_format_id) {
     case 1:
-      return GameType.SINGLES;
+      return GameTypeToShow.SINGLES;
     case 2: // New games type
-      return GameType.SKINNY_SINGLES;
+      return GameTypeToShow.SKINNY_SINGLES;
     case 3:
-      return GameType.DOUBLES;
+      return GameTypeToShow.DOUBLES;
     case 4:
-      return GameType.PRACTICE;
+      return GameTypeToShow.PRACTICE;
     case 5:
-      return GameType.DRILLS;
+      return GameTypeToShow.DRILLS;
     default:
-      return GameType.SINGLES;
+      return GameTypeToShow.SINGLES;
+  }
+};
+
+export const getPlayerType = (players_type_id: number) => {
+  switch (players_type_id) {
+    case 1:
+      return PlayerType.MENS;
+    case 2: 
+      return PlayerType.WOMENS;
+    case 3:
+      return PlayerType.MIXED;
+    case 4:
+      return PlayerType.COED;
+    default:
+      return PlayerType.MENS;
   }
 };
 
@@ -164,7 +184,7 @@ const getGameLocation = location => {
   return location?.court_name ?? '';
 };
 
-const getMaxPlayer = (max_players: number) => {
+export const getGamePlayerData = (max_players: number) => {
   const maxPlayer = max_players === Length.length0
   ? Labels.calendarFeed.noLimit
   : `${max_players} players`;

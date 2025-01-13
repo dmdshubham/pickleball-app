@@ -25,7 +25,8 @@ const ChatHeader = ({ onPressFriends, onPressChat }: ChatHeaderProps) => {
         color={Color.white}
       />
       <View style={chatHeaderStyle.buttonsRowContainer}>
-        <Button
+        
+        {/* <Button  // Commenting for now as per Nick suggestion
           title={'Labels.gameInvite.Friends'}
           role={ButtonRole.transparentContainerYellow}
           onPress={onPressFriends}
@@ -33,7 +34,7 @@ const ChatHeader = ({ onPressFriends, onPressChat }: ChatHeaderProps) => {
           style={chatHeaderStyle.friendsButton}
           sideImageComponent={<UserFriends />}
           titleStyle={chatHeaderStyle.friendsTitle}
-        />
+        /> */}
         <TouchableOpacity activeOpacity={0.7} onPress={onPressChat}>
           <ChatCircleYellow />
         </TouchableOpacity>

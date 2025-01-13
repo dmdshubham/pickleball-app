@@ -530,6 +530,21 @@ export enum GameType {
   SKINNY_SINGLES = 'Skinny Singles', // removed from beta release, game_format_id = 2
 }
 
+export enum GameTypeToShow {
+  SINGLES = 'Singles', // game_format_id = 1
+  DOUBLES = 'Doubles', // game_format_id = 3
+  PRACTICE = 'Practice', // game_format_id = 4
+  DRILLS = 'Drills', // game_format_id = 5
+  SKINNY_SINGLES = 'Skinny Singles', // removed from beta release, game_format_id = 2
+}
+
+export enum PlayerType {
+  MENS = `Men's`, // players_type_id = 1
+  WOMENS = `Women's`, // players_type_id = 2
+  MIXED = 'Mixed', // players_type_id = 3
+  COED = 'Co-ed', // players_type_id = 4
+}
+
 export const SkillLevelRange = [
   {
     label: Labels.ratings.Novice,
@@ -743,3 +758,8 @@ export enum ToastEnumType {
   info = 'info',
   warning = 'warning',
 }
+
+export const HitSlop  = {
+  hitSlop30 : 30,
+  hitSlop50 : 50
+};
