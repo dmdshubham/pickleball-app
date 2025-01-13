@@ -8,25 +8,22 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 
 export const useFetchCombinedCourts = () => {
   const [courtsData, setCourtsData] = useState({ locations: [] });
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
   const [page, setPage] = useState(1);
   const [hasMoreData, setHasMoreData] = useState(false);
-  const { lat, long, county } = useLocation();
-  
+  const { lat, long, county, loading: locationLoading } = useLocation();
+
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles = MapRadius } = userData || {};
 
-  const fetchCourtsData = async (currentPage) => {
+  const fetchCourtsData = async (currentPage: number) => {
     if (!lat || !long || !county) return;
 
-    if (currentPage === 1) {
-      setLoading(true);
-    } else {
-      setLoadingMore(true);
-    }
-
     try {
+      if (currentPage === 1) setLoading(true);
+      else setLoadingMore(true);
+
       const params = { county, lat, long, willing_to_travel_miles };
       const data = await getCombinedCourts(params, currentPage);
       const validatedData = validationDataLocations(data);
@@ -45,8 +42,8 @@ export const useFetchCombinedCourts = () => {
       sentryCaptureException(error, 'Error fetching courts data');
       setHasMoreData(false);
     } finally {
-      setLoading(false);
-      setLoadingMore(false);
+      if (currentPage === 1) setLoading(false);
+      else setLoadingMore(false);
     }
   };
 
@@ -57,11 +54,12 @@ export const useFetchCombinedCourts = () => {
   };
 
   useEffect(() => {
-    fetchCourtsData(page);
-    setTimeout(() => {
-      setLoading(false);
-    }, 5000);
-  }, [lat, long, county, page]);
+    if (!locationLoading) fetchCourtsData(page);
+  }, [lat, long, county, page, locationLoading]);
+
+  useEffect(() => {
+    setLoading(locationLoading || !lat || !long || !county);
+  }, [locationLoading, lat, long, county]);
 
   return {
     courtsData,
