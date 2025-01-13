@@ -69,7 +69,7 @@ const LoginWithPassword = ({ route }) => {
   const openPickleball = () => openPickleballWebsite();
 
   const openResetPasswordScreen = async () => {
-    navigate(RESET_PASSWORD);
+    navigate(RESET_PASSWORD, { email: email });
     amplitudeTrackEvent(amplitudeEvents.RESET_PASSWORD, userProps, {
       screenName: LOGIN_WITH_PASSWORD,
     });

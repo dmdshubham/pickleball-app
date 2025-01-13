@@ -16,13 +16,19 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 
-const ResetPassword = () => {
+const ResetPassword = ({ route }) => {
+  const {
+    params: { email },
+  } = route;
   const userProps = useUserTrackingProps();
 
   const navigateToResetPasswordEmailLink = (resetPassword = false) => {
-    navigate(RESET_PASSWORD_EMAIL_LINK, { resetPassword: resetPassword });
+    navigate(RESET_PASSWORD_EMAIL_LINK, {
+      resetPassword: resetPassword,
+      email: email,
+    });
     amplitudeTrackEvent(amplitudeEvents.RESET_PASSWORD, userProps, {
-      screenName: RESET_PASSWORD
+      screenName: RESET_PASSWORD,
     });
   };
 

@@ -15,18 +15,17 @@ import { navigate } from '@utils/navUtils';
 import { RESET_PASSWORD_SUCCESS } from '@constants/screens';
 
 const ResetPasswordEmailLink = ({ route }: ResetPasswordEmailLinkProps) => {
-  const { params } = route;
+  const {
+    params: { email, resetPassword },
+  } = route;
+
   return (
     <ImageBackground>
       <View style={styles.container}>
         <ResetPasswordEmailLinkHeader />
-        {params?.resetPassword ? (
-          <EmailLinkResetMessage />
-        ) : (
-          <EmailLinkSigninMessage />
-        )}
+        {resetPassword ? <EmailLinkResetMessage /> : <EmailLinkSigninMessage />}
         <TextWrapper style={styles.spaceStyle} />
-        <EmailExample />
+        <EmailExample email={email} />
         <TextWrapper style={styles.spaceStyle} />
         <Button
           onPress={() => navigate(RESET_PASSWORD_SUCCESS)}
