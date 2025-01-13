@@ -184,7 +184,7 @@ const getGameLocation = location => {
   return location?.court_name ?? '';
 };
 
-export const getGamePlayerData = (max_players: number) => {
+export const getMaxPlayer = (max_players: number) => {
   const maxPlayer = max_players === Length.length0
   ? Labels.calendarFeed.noLimit
   : `${max_players} players`;

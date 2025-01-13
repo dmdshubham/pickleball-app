@@ -9,6 +9,7 @@ export interface GroupGameInviteProps {
 
 export interface FriendsGameInviteProps {
   onFriendSelect: (friend: any) => void;
+  friendsList: any;
   inviteLink?: string;
 }
 
