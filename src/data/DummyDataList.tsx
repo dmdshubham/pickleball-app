@@ -1066,6 +1066,18 @@ export const pollsDummyUserData = [
 ];
 
 export const dummyCourtOrder = ['Court 1', 'Court 2'];
+export const dummyPoolsOrder = ['Pool 1', 'Pool 2'];
+
+export const poolsDummyUserData = [
+  { id: '1', name: 'Dirk Dudley', pool: 'Pool 1' },
+  { id: '2', name: 'Susan Foster', pool: 'Pool 1' },
+  { id: '3', name: 'Jake Moss', pool: 'Pool 1' },
+  { id: '4', name: 'Jon Johns', pool: 'Pool 1' },
+  { id: '5', name: 'Laura Roberts', pool: 'Pool 2' },
+  { id: '6', name: 'Dwaine Johns', pool: 'Pool 2' },
+  { id: '7', name: 'Jane Doe', pool: 'Pool 2' },
+  { id: '8', name: 'Cara Tyson', pool: 'Pool 2' },
+];
 
 export const pollsDummyTeamsData = [
   {
@@ -1139,7 +1151,6 @@ export const tabsForGameAttendee = [
   { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
   { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
 ];
-
 
 export const friendList = [
   {
@@ -1249,8 +1260,8 @@ export const friendList = [
     phone: '1234',
     phone_full: '+11234',
     is_followed: false,
-  }
-]
+  },
+];
 export const gameRounds = [
   { label: 'Best 2 out of 3', value: 1, totalRounds: 3 },
   { label: '1 to 11 win by 2', value: 2, totalRounds: 1 },
@@ -1285,4 +1296,13 @@ export const playersListData = [
       'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
     fixed: false,
   },
+];
+
+export const poolsCourtList = [
+  { label: 'Any Court Count', value: 1, totalRounds: 3 },
+  { label: '2 Court', value: 2, totalRounds: 1 },
+];
+export const poolsDumyList = [
+  { label: '5 pools of 5', value: 1, totalRounds: 3 },
+  { label: '4 pools of 4', value: 2, totalRounds: 1 },
 ];

@@ -8,6 +8,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Percentages,
   Spacing,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
@@ -82,5 +83,17 @@ export const styles = StyleSheet.create({
   buttonContainer: {
     marginBottom: Spacing.large2,
     marginTop: Spacing.medium1,
+  },
+  bestOfPickerButton: {
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    borderRadius: BorderRadius.medium4,
+    height: null,
+    paddingHorizontal: rw(Spacing.large2),
+    paddingVertical: rw(Spacing.small2),
+    marginVertical: rw(Spacing.small1),
+    width: Percentages.percent60,
+    alignSelf: Alignment.center,
+    borderBottomColor: Color.arcticLime,
   },
 });

@@ -16,6 +16,7 @@ import GamesCreated from '../GameCreated';
 import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
+import BracketPools from '../BracketPools';
 
 const PickupCreatedGames = () => {
   const route =
@@ -38,6 +39,8 @@ const PickupCreatedGames = () => {
     switch (activeTabId) {
       case BracketBuilderEnum.PLAYERS:
         return <GamesCreated isGameAccepted={isGameAccepted} />;
+      case BracketBuilderEnum.POOLS:
+        return <BracketPools />;
       case BracketBuilderEnum.COURTS:
         return <BracketCourtList />;
       case BracketBuilderEnum.MATCHES:

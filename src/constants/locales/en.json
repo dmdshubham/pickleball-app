@@ -751,7 +751,8 @@
       "dragPlayersToMove":"Drag players to move them and change teams.",
       "willBeReplacedBy": "Will be replaced by",
       "in": "In",
-      "out": "Out"
+      "out": "Out",
+      "lockOptPoolsText":"Click on Opt in/Out to create and edit pools and start the matches."
     }
   },
 
