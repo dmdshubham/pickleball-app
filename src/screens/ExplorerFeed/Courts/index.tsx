@@ -23,7 +23,7 @@ import { SearchLocationFilter, Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from '@react-navigation/native';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { unAuthUser } from '@redux/reducers/authRoles';
@@ -46,10 +46,9 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import Text from '../../../components/Text';
 import {
-  Alignment,
   Color,
   CountInt,
   FontSizes,

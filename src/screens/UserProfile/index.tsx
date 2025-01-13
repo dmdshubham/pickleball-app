@@ -21,11 +21,7 @@ import { ProfileActivityData } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
-import {
-  useFocusEffect,
-  useIsFocused,
-  useRoute,
-} from '@react-navigation/native';
+import { useFocusEffect, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import { ChatEnum, Color, IconSize, User } from '@constants/common';
 import {
@@ -108,10 +104,15 @@ const UserProfile = ({}) => {
       setData(userData);
     }
   }, [userData]);
-
   useFocusEffect(
     useCallback(() => {
-      getUserProfileDetails(userId);
+      let id = '';
+      if (userId) {
+        id = userId;
+      } else {
+        id = userData?.uuid;
+      }
+      id && getUserProfileDetails(id);
     }, []),
   );
 

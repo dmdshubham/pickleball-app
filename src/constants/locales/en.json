@@ -288,6 +288,7 @@
       "allPlayersDuprGame": "Require all players agree to submit results to DUPR prior to game start",
       "youAreOrganiser": "You’re the organiser",
       "GamePermission": "Game Permissions",
+      "GameOptions": "Game Options",
       "allowPlayerTo": "Allow players to",
       "gameRepeate": "Does this game repeat",
       "inviteOther": "Invite others",
@@ -310,7 +311,9 @@
       "gameTime": "at 7:00am",
       "players": "players",
       "Date": "Date",
-      "SelectDate": "Select Date"
+      "SelectDate": "Select Date",
+      "errorTimes": "Please enter proper times. End time cannot be earlier than start time.",
+      "invalidTime": "Invalid Time"
     },
     "homeFeed": {
       "Nearby": "Nearby",
@@ -530,7 +533,7 @@
       "Calendar": "Calendar",
       "ViewMonth": "View month",
       "ViewWeek": "View week",
-      "Players": "players",
+      "Players": "Players",
       "noLimit": "No limit",
       "noGamesToday": "No games today"
     },

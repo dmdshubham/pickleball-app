@@ -105,6 +105,7 @@ const YourProfile = () => {
       first_name: nameVal,
       last_name: surNameVal,
       dob: dob,
+      profile_step: Steps.Step3,
       display_age_consent: isChecked,
       gender: GenderPrefix[gender as keyof typeof GenderPrefix],
       bio: aboutYourSelf ?? '',
@@ -113,13 +114,17 @@ const YourProfile = () => {
       params.handle = nicknameVal;
     }
     updateUserDetailAPI(params);
-    goBack();
+    setTimeout(() => {
+      goBack();
+    }, 1000);
   };
 
   const updatePlayerProfile = () => {
     const params = playerProfileData;
     updateUserDetailAPI(params);
-    goBack();
+    setTimeout(() => {
+      goBack();
+    }, 1000);
   };
 
   const handleOnSave = () => {

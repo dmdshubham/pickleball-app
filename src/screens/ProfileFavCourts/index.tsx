@@ -1,7 +1,6 @@
 import {
   View,
   RefreshControl,
-  ScrollView,
   Animated,
   Alert,
 } from 'react-native';
@@ -10,7 +9,9 @@ import {
   Color,
   Length,
   MapRadius,
+  PointValue,
   Steps,
+  Timeout,
   ToastEnumType,
   windowHeight,
 } from '../../constants/common';
@@ -23,7 +24,7 @@ import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { setCourts } from '@redux/reducers/courtsSlice';
+import { getCourts, setCourts } from '@redux/reducers/courtsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { isGuestUser } from '@utils/authRoles';
 import { goBack, navigate } from '@utils/navUtils';
@@ -48,11 +49,14 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import PaginationFooter from '@components/PaginationFooter';
+import { isiOS } from '@constants/platform';
+import { Status } from '@enums/ENUM';
+import { useLocation } from '@hooks/useLocation';
 
 const ProfileFavCourts = ({ route }) => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [searchText, setSearchText] = useState('');
-
   const [favCourtIds, setFavCourtIds] = useState([]);
   const [filteredData, setFilteredData] = useState([]);
   const [isListView, setIsListView] = useState(true);
@@ -61,36 +65,35 @@ const ProfileFavCourts = ({ route }) => {
   const isGuestLogin = isGuestUser();
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const { courtsData, loading } = useFetchCourts(
-    route?.params?.radus || MapRadius,
+    route?.params?.radius || MapRadius,
   );
-
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
   );
   const favCourtIdsRef = useRef(favCourtIds);
   const { updateUserDetailAPI } = useUpdateUserDetails();
-
   useFetchLocation({ setLocation });
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
   const [viewHeight, setViewHeight] = useState(windowHeight);
-
+  const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
+  const { lat: currentLat, long: currentLong } = useLocation();
+  
   useEffect(() => {
     getFavCourt();
   }, []);
-
+  
   const handleNavigation = () => {
     const params = {
       profile_step: Steps.Step6,
     };
     updateUserDetailAPI(params);
     navigate(PROFILE_AVAILABILITY);
-
     amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
       screenName: PROFILE_FAV_COURTS,
     });
   };
-
+  
   useEffect(() => {
     if (favCourtData?.data?.locations) {
       const locationIds = favCourtData.data.locations.map(
@@ -99,56 +102,59 @@ const ProfileFavCourts = ({ route }) => {
       setFavCourtIds(locationIds);
     }
   }, [favCourtData]);
-
+  
   useEffect(() => {
     if (courtsData && courtsData.length > 0) {
       setFilteredData(courtsData);
       dispatch(setCourts(courtsData));
     }
   }, [courtsData, dispatch]);
-
+  
   useEffect(() => {
     favCourtIdsRef.current = favCourtIds;
   }, [favCourtIds]);
-
+  
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
   }, []);
-
+  
   useEffect(() => {
     if (isFocused === false) {
       !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
     }
   }, [isFocused]);
-
+  
   const onRefresh = async () => {
     setIsRefreshing(true);
     await getFavCourt();
     setIsRefreshing(false);
   };
-
+  
   const handleSearch = useHandleSearchCourt({
     courts: route?.params?.courts || courtsData,
     setSearchText,
     setFilteredData,
   });
-
+  
   const scrollY: Animated.Value = useRef(new Animated.Value(0)).current;
-
+  
   const handleToggleFavourite = id => {
     setFavCourtIds(prevFavCourtIds => {
       if (prevFavCourtIds.includes(id)) {
         return prevFavCourtIds.filter(item => item !== id);
       } else {
         if (favCourtIds.length === Length.length5) {
-          ShowGlobalToast(API_ERROR_RESPONSE.FAV_COURT_ERROR, ToastEnumType.error)
+          ShowGlobalToast(
+            API_ERROR_RESPONSE.FAV_COURT_ERROR,
+            ToastEnumType.error,
+          );
           return prevFavCourtIds;
         }
         return [...prevFavCourtIds, id];
       }
     });
   };
-
+  
   const addCourtPress = () => {
     navigate(APP, {
       screen: ADD_COURT_NAVIGATOR,
@@ -157,11 +163,37 @@ const ProfileFavCourts = ({ route }) => {
       },
     });
   };
-
+  
   const handleLayout = event => {
     const { height } = event?.nativeEvent?.layout;
     setViewHeight(height);
   };
+  
+  const _handleLoadMore = () => {
+    if (!isLoadMore) {
+      const pageValue =
+        filteredData && filteredData?.length / Length.length10 + Length.length1;
+      if (Number.isInteger(pageValue)) {
+        const courtParams = {
+          lat: currentLat,
+          long: currentLong,
+          page: pageValue,
+          radius: route?.params?.radius,
+        };
+        setIsLoadMore(true);
+        dispatch(getCourts(courtParams))
+          .then(res => {
+            if (res?.meta?.requestStatus === Status.FULLFILLED) {
+              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+            }
+          })
+          .finally(() => setIsLoadMore(false));
+      } else {
+        null;
+      }
+    }
+  };
+  
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
@@ -198,22 +230,23 @@ const ProfileFavCourts = ({ route }) => {
                   )}
                 </View>
               ) : (
-                <ScrollView
-                  refreshControl={
-                    <RefreshControl
-                      refreshing={isRefreshing}
-                      onRefresh={onRefresh}
-                      tintColor={Color.white}
-                      colors={[Color.white]}
-                    />
-                  }>
+                <View style={styles.courtListContainer}>
                   {isListView ? (
                     <View style={styles.listView}>
                       <CourtsList
                         filteredData={filteredData}
                         handleToggleFavourite={handleToggleFavourite}
                         favCourtIds={favCourtIds}
-                        onPressCall={true}
+                        ListFooterComponent={() => {
+                          return (
+                            <>{isLoadMore ? <PaginationFooter /> : null}</>
+                          );
+                        }}
+                        isBorderSelection={false}
+                        onEndReached={_handleLoadMore}
+                        onEndReachedThreshold={PointValue.point2}
+                        scrollEnabled
+                        scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
                       />
                     </View>
                   ) : (
@@ -228,7 +261,7 @@ const ProfileFavCourts = ({ route }) => {
                       />
                     </View>
                   )}
-                </ScrollView>
+                </View>
               )}
             </View>
             {filteredData.length > 0 ? (

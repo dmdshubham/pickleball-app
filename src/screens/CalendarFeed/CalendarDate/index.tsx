@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useState, useCallback, useEffect } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import moment from 'moment';
@@ -148,7 +149,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
           ) : null}
         </View>
       </TouchableOpacity>
-      {showEvents ? (
+      {showEvents && (dateEvents?.length > Length.length0 || isToday ) ? (
         <View style={styles.expandedContainer}>
           {dateEvents?.length === Length.length0 ? (
             <Text

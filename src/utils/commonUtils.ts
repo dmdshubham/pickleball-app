@@ -433,7 +433,9 @@ export const isValidUrl = (url: string) => {
 
 // Add decimal to number, fixed 1 digit after decimal
 export const insertDecimal = (num: number) => {
-  if (num) return num?.toFixed(1);
+  if (num) {
+    return num?.toFixed(1);
+  }
   return '0.0';
 };
 
@@ -660,7 +662,10 @@ export const getDateData = (dateObj: string) => {
     timestamp: moment(date).valueOf(),
     dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
     hour: date.getUTCHours(),
-    minute: date.getUTCMinutes(),
+    minute:
+      date.getUTCMinutes() < 10
+        ? `0${date.getUTCMinutes()}`
+        : date.getUTCMinutes(),
     isObjFormat: true,
   };
 };
@@ -677,4 +682,18 @@ export const formatTimeInHHMM = (time: string) => {
     minute: '2-digit',
     hour12: false,
   });
+};
+
+export const isTimeSame = (date1, date2) => {
+  if (date1 && date2) {
+    const momentDate1 = moment(date1);
+    const momentDate2 = moment(date2);
+    if (momentDate1.isSame(momentDate2, 'minute')) {
+      return true;
+    } else {
+      return false;
+    }
+  } else {
+    return date1 === null || date2 === null;
+  }
 };

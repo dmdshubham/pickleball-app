@@ -11,10 +11,11 @@ import {
 } from '@assets/images';
 import {
   ChatEnum,
-  Color,
   GameType,
+  GameTypeToShow,
   ProfileEnum,
   SliceNames,
+  Color,
 } from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
@@ -86,6 +87,7 @@ export const NearbyDummyList = [
 export const SinglesNewsDummyList = [
   {
     type: GameType.DRILLS,
+    gameFormat: GameTypeToShow.DRILLS,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -94,6 +96,7 @@ export const SinglesNewsDummyList = [
   },
   {
     type: GameType.DOUBLES,
+    gameFormat: GameTypeToShow.DOUBLES,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -102,6 +105,7 @@ export const SinglesNewsDummyList = [
   },
   {
     type: GameType.PRACTICE,
+    gameFormat: GameTypeToShow.PRACTICE,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
