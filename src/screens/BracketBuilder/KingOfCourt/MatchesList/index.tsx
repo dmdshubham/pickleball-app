@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, TouchableOpacity } from 'react-native';
+import { View, FlatList, TouchableOpacity, ScrollView } from 'react-native';
 import {
   ButtonRole,
   Color,
@@ -40,7 +40,7 @@ const MatchesList = ({}) => {
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      <View style={styles.container}>
+      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
         <View style={styles.startMatchContainer}>
           <Text
             content={'10 matches remain'} // TODO : wIt will receive from API
@@ -101,6 +101,7 @@ const MatchesList = ({}) => {
           data={tournamentResults}
           extraData={tournamentResults}
           renderItem={GameCard}
+          scrollEnabled={false}
           keyExtractor={item => item.id}
           contentContainerStyle={styles.list}
         />
@@ -110,11 +111,14 @@ const MatchesList = ({}) => {
           color={Color.chineseBlack}
           title={'Buttons.COMPLETE'}
           role={ButtonRole.primary}
+          style={bracketBuilderStyles.inviteCardTitleText}
         />
-      </View>
+      </ScrollView>
 
       <CommonAlertModal
         isSheetVisible={startOverModal}
+        onPressFilledButton={()=> setStartOverModal(false)}
+        onPressTransparentButton={()=> setStartOverModal(false)}
         setSheetVisible={setStartOverModal}
         content={'Labels.brackets.deleteAllRoundsDescription'}
       />
@@ -122,11 +126,15 @@ const MatchesList = ({}) => {
         isSheetVisible={openCancelGameModal}
         setSheetVisible={setOpenCancelGameModal}
         content={'Labels.brackets.cancelGameDesc'}
+        onPressFilledButton={()=> setStartOverModal(false)}
+        onPressTransparentButton={()=> setStartOverModal(false)}
       />
       <CommonAlertModal
         isSheetVisible={backToRoundModal}
         setSheetVisible={setBackToRoundModal}
         content={'Labels.brackets.deleteAllmMtchesRound'}
+        onPressFilledButton={()=> setStartOverModal(false)}
+        onPressTransparentButton={()=> setStartOverModal(false)}
       />
     </CommonSafeAreaView>
   );

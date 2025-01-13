@@ -18,6 +18,7 @@ import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
+  roundRobinBracketTypeDummyData,
   scrambleAgeData,
   scrambleGenderDummyData,
   scrambleRepeatDummyData,
@@ -37,11 +38,17 @@ import { CrossIcon, LocBlack, ProfileEdit } from '@assets/images';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import { EditableRowPropTypes } from '@screens/BracketBuilder/types';
+import { useRoute } from '@react-navigation/native';
+import { BracketFormatEnum } from '@enums/ENUM';
 
 const ScrambleBasicinfo = ({}) => {
   const { t } = useTranslation();
+  const route = useRoute();
+  const { format } = route.params;
   const [eventName, setEventName] = useState('');
+  const [bracketType, setBracketType] = useState('');
   const [scrambleType, setScrambleType] = useState('');
+  const [gender, setGender] = useState('');
   const [isWaitingList, setIsWaitingList] = useState(false);
   const [isPlayOff, setIsPlayOff] = useState(false);
   const [isPrivet, setIsPrivet] = useState(false);
@@ -136,7 +143,11 @@ const ScrambleBasicinfo = ({}) => {
       <View style={styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
           <Text
-            content={'Labels.scramble.scrambleTitle'}
+            content={
+              format == BracketFormatEnum.SCRAMBLE
+                ? 'Labels.scramble.scrambleTitle'
+                : 'Labels.scramble.roundRobin'
+            }
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge4}
             style={styles.setLoc}
@@ -157,13 +168,28 @@ const ScrambleBasicinfo = ({}) => {
               containerStyle={styles.innerInputStyle}
             />
           </View>
+          {format == BracketFormatEnum.ROUND_ROBIN ? (
+            <>
+              <Text
+                content={'Labels.scramble.bracketType'}
+                style={styles.label}
+              />
+              <CustomeDropDown
+                data={roundRobinBracketTypeDummyData}
+                value={bracketType}
+                setValue={setBracketType}
+                placeholder={t('Labels.scramble.any')}
+                dropDownStyle={styles.marginBottomlarge1}
+              />
+            </>
+          ) : null}
 
           <Text content={'Labels.scramble.gender'} style={styles.label} />
 
           <CustomeDropDown
             data={scrambleGenderDummyData}
-            value={scrambleType}
-            setValue={setScrambleType}
+            value={gender}
+            setValue={setGender}
             placeholder={t('Labels.scramble.any')}
           />
 
@@ -394,7 +420,7 @@ const ScrambleBasicinfo = ({}) => {
             style={styles.footerStyle}
             coverFullWidth={true}
             backTitle={'Buttons.CANCEL'}
-            nextTitle={'Buttons.NEXT'}
+            nextTitle={'Buttons.CONTINUE'}
             role={checkNextButton()}
             onBackPress={() => goBack()}
             onNextPress={onClickNext}

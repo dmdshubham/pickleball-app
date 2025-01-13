@@ -9,13 +9,15 @@ import { DummyUserImage } from '../../../../../data/DummyDataList';
 import GameNotAcceptedButton from '../GameNotAcceptButton';
 import { styles } from './style';
 import {t} from 'i18next'
-import { BRACKET_GAME_CREATED, BRACKET_PICKUP_PICKLEBALL } from '@constants/screens';
+import { BRACKET_PICKUP_PICKLEBALL, PICKUP_CREATED_GAMES } from '@constants/screens';
+import { BracketFormatEnum } from '@enums/ENUM';
 
 const GameNotAcceptedCard = () => {
+  // TODO : format will dynamic once add API
   const showGameInfo = () => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
-      screen:BRACKET_GAME_CREATED,
-      params: { isGameAccepted: false, isOrganiser: true },
+      screen:PICKUP_CREATED_GAMES,
+      params: { isGameAccepted: false, isOrganiser: true,format: BracketFormatEnum.ROUND_ROBIN, },
     });
   };
 

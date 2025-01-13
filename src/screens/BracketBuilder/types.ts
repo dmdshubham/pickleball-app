@@ -1,3 +1,4 @@
+import { BracketFormatEnum } from '@enums/ENUM';
 import { StyleProp, ViewStyle } from 'react-native';
 
 export interface CardData {
@@ -52,6 +53,7 @@ export interface AbsoluteOptionsProps {
     icon: JSX.Element;
   }[];
   onClickMenuItem: (id: number) => void;
+  style?: ViewStyle;
 }
 
 export type CellRendererProps<ItemT> = {
@@ -111,8 +113,46 @@ export interface CourtTeamsType {
   players: CourtPlayerType[];
 }
 
-export type TabId = 'players' | 'pools' | 'matches' | 'stats' | 'edit';
+export type TabId =
+  | 'players'
+  | 'pools'
+  | 'courts'
+  | 'matches'
+  | 'stats'
+  | 'edit';
 
+export interface EditableScoreCardProp {
+  style?: ViewStyle;
+  addSecondPlayer?: () => void;
+  addThirdPlayer?: () => void;
+  addFourthPlayer?: () => void;
+  onPressDelete?: () => void;
+  gameType?: String;
+  scoreError?: boolean
+}
+
+export interface AddPlayerProps {
+  onPress?: () => void;
+  playerName?: string;
+  playerProfileUrl?: string;
+  addPlayerStyle?: ViewStyle;
+}
+
+export interface ScoreInpuTypeProps {
+  roundType?: 'single' | 'multiple';
+  totalRounds?: number;
+  value: string;
+  onChangeValue: (val: string) => void;
+  isError?:boolean
+}
+
+export interface AlertModalDataTypes {
+  filledButtonText: string;
+  TransparentButtonText: string;
+  alertTitle: string;
+  hideTitleText: boolean;
+  buttonDirection?: string
+}
 export interface HeaderItem {
   id: string;
   court: string;
@@ -123,4 +163,52 @@ export interface PlayerItem {
   name: string;
   court: string;
   type: 'player';
+}
+
+export interface PlayerSearchModalProps {
+  data: FriendsDataPropType[];
+  onPressNext?: () => void;
+  onPressUser?: (val: FriendsDataPropType) => void;
+  onPressArrowLeft: () => void;
+  isVisible: boolean;
+  selectedUser?: FriendsDataPropType[];
+  isMultiSelect?: boolean;
+  subPlayerDetails?: FriendsDataPropType;
+}
+export interface FriendsDataPropType {
+  uuid: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  handle: string | null;
+  profile_image: string;
+  phone: string;
+  phone_full: string;
+  is_followed: boolean;
+}
+
+export interface swapPlayersData {
+  id: string;
+  name: string;
+  image: string;
+  fixed: boolean;
+}
+
+export interface PlayerStatusBadgeProps {
+  profileUrl: string;
+  title: string;
+  subTitle: string;
+  onPress?: () => void;
+  disabled?: boolean;
+  buttonTitle?: string;
+  backgroundColor?: string
+};
+export interface GamesCreatedProps {
+  isGameAccepted: boolean;
+}
+
+export interface PickupCreatedGamesParams {
+  isGameAccepted?: boolean;
+  isOrganiser?: boolean;
+  format?: BracketFormatEnum;
 }

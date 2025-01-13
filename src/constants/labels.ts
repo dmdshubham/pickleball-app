@@ -670,6 +670,8 @@ export const Labels = {
       'Didn’t find a player? Send an invite link or share qr code.',
     allowInvitePlayers: 'Allow players to invite others',
     addLocation: 'Add location',
+    roundRobin: 'Round Robin',
+    bracketType: 'Bracket type',
   },
   brackets: {
     pickupPickleball: 'Pickup Pickleball',
@@ -689,6 +691,8 @@ export const Labels = {
       'Click on Opt in/Out to create and edit courts and start the matches.',
     playersNumber: '17 Players',
     optOut: 'Opt Out',
+    sendInvites:'Send Invites',
+    searchName:'Search Name',
   },
 };
 

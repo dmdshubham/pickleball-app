@@ -100,48 +100,49 @@ const BracketCourtList = ({}) => {
             />
           </View>
         ) : (
-          <View style={globalStyles.flex1}>
-            <View style={styles.playerSelectionRowView}>
-              <View style={styles.playerSelectionButonView}>
+          <NestableScrollContainer showsVerticalScrollIndicator={false}>
+            <View style={globalStyles.flex1}>
+              <View style={styles.playerSelectionRowView}>
+                <View style={styles.playerSelectionButonView}>
+                  {/* TODO : This will get from API */}
+                  <Text style={styles.courtNumberText} content={'3 Courts'} />
+                  <View style={styles.marginLeftMedium}>
+                    <ArrowDown />
+                  </View>
+                </View>
+                <Text
+                  style={styles.courtNumberText}
+                  content={'Labels.brackets.playersNumber'}
+                />
+              </View>
+              <View
+                style={[
+                  styles.playerSelectionButonView,
+                  styles.marginTopMedium4,
+                ]}>
                 {/* TODO : This will get from API */}
-                <Text style={styles.courtNumberText} content={'3 Courts'} />
+                <Text style={styles.courtNumberText} content={'1 to 15 by 2'} />
                 <View style={styles.marginLeftMedium}>
                   <ArrowDown />
                 </View>
               </View>
-              <Text
-                style={styles.courtNumberText}
-                content={'Labels.brackets.playersNumber'}
-              />
-            </View>
-            <View
-              style={[
-                styles.playerSelectionButonView,
-                styles.marginTopMedium4,
-              ]}>
-              {/* TODO : This will get from API */}
-              <Text style={styles.courtNumberText} content={'1 to 15 by 2'} />
-              <View style={styles.marginLeftMedium}>
-                <ArrowDown />
-              </View>
-            </View>
 
-            {/* TODO: teamData is for team view */}
-            <NestableScrollContainer>
+              {/* TODO: teamData is for team view */}
               <NestableDraggableFlatList
                 data={dataWithHeaders}
                 keyExtractor={item => item.id}
                 renderItem={renderItem}
                 onDragEnd={handleDragEnd}
               />
-            </NestableScrollContainer>
-            <Button
-              onPress={() => {}}
-              color={Color.chineseBlack}
-              title={'Buttons.SAVE_GROUP_SETTING'}
-              role={ButtonRole.primary}
-            />
-          </View>
+              <Button
+                onPress={() => {}}
+                color={Color.chineseBlack}
+                title={'Buttons.SAVE_GROUP_SETTING'}
+                role={ButtonRole.primary}
+                style={styles.buttonContainer}
+              />
+            </View>
+          </NestableScrollContainer>
         )}
       </View>
     </CommonSafeAreaView>

@@ -4,30 +4,33 @@ import {
   BorderRadius,
   Color,
   Dimension,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
   Percentages,
+  Position,
   Spacing,
 } from '@constants/common';
+import { rf, rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   alertText: {
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontLarge4,
-    lineHeight: Spacing.xLarge3,
+    fontSize: rf(FontSizes.fontLarge6),
+    lineHeight: rw(Spacing.xxLarge3),
   },
   overlay: {
     flex: Dimension.xxxxSmall2,
-    backgroundColor: Color.transparentLightBlack,
+    backgroundColor: Color.rgbaBlack,
     justifyContent: Alignment.center,
   },
   bottomSheet: {
     backgroundColor: Color.chineseBlack,
     borderRadius: BorderRadius.large2,
-    padding: Spacing.large3,
-    width: Percentages.percent85,
+    padding: rw(Spacing.large3),
+    width: Percentages.percent90,
     alignSelf: Alignment.center,
   },
   btnLogin: {
@@ -37,5 +40,25 @@ export const styles = StyleSheet.create({
   },
   spacing16: {
     marginRight: Spacing.medium4,
+  },
+  blurViewStyle: {
+    position: Position.absolute,
+    top: Spacing.xxSmall,
+    left: Spacing.xxSmall,
+    bottom: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+  },
+  blurContainer: {
+    flex: Flex.flex1,
+    justifyContent: Alignment.center,
+  },
+  buttonColumnContainer: {
+    marginTop: rw(Spacing.medium4),
+    flexDirection: FlexDirection.columnReverse,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+  },
+  filledButtonStyle: {
+    marginBottom: rw(Spacing.medium4),
   },
 });

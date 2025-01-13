@@ -47,8 +47,11 @@ import MyGames from '@screens/BracketBuilder/MyGames';
 import CreateAndPlay from '@screens/BracketBuilder/CreateAndPlay';
 import PreviewGame from '@screens/BracketBuilder/PreviewGame';
 import MatchesList from '@screens/BracketBuilder/KingOfCourt/MatchesList';
+import InviteFriendsGroupContact from '@screens/BracketBuilder/Invite';
+import InviteSuccess from '@screens/BracketBuilder/Invite/InviteSuccess';
 import RecordGame from '@screens/BracketBuilder/RecordGame';
 import RecordYourGames from '@screens/BracketBuilder/RecordYourGame';
+
 import BracketCourtList from '@screens/BracketBuilder/KingOfCourt/BracketCourtList';
 
 const AppStack = createStackNavigator();
@@ -168,6 +171,14 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.USER_PROFILE_FOLLOWER_LIST}
         component={UserProfileFollowerList}
+      />
+      <AppStack.Screen
+        name={screens.BRACKET_INVITE_PLAYERS}
+        component={InviteFriendsGroupContact}
+      />
+      <AppStack.Screen
+        name={screens.INVITE_SUCCESS}
+        component={InviteSuccess}
       />
       <AppStack.Screen name={screens.GAME_RESULTS} component={GameResults} />
       <AppStack.Screen name={screens.SAVED_GAMES} component={SavedGames} />

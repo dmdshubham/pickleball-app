@@ -7,6 +7,8 @@ import {
   Text,
   TextProps,
   TouchableHighlightProps,
+  TouchableOpacity,
+  TouchableOpacityProps,
 } from 'react-native';
 import {
   ButtonRole,
@@ -18,6 +20,7 @@ import {
   IconSize,
   Spacing,
   Fonts,
+  Opacity,
 } from '../../constants/common';
 import { getContainerStyle, getTextStyle } from './buttonStyles';
 import { IconsLibrary } from '../Icon/iconsLibrary';
@@ -52,6 +55,7 @@ interface ButtonProps {
   style?: PressableProps['style'];
   titleStyle?: TextProps['style'];
   showLoadingIndicator?: boolean;
+  activeOpacity?: TouchableOpacityProps['activeOpacity'];
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -79,12 +83,14 @@ const Button: React.FC<ButtonProps> = ({
   style,
   titleStyle,
   showLoadingIndicator = false,
+  activeOpacity = Opacity.opacity10,
 }) => {
   const { t } = useTranslation();
 
   const onPressButton = (event: any) => onPress && onPress();
   return (
-    <Pressable
+    <TouchableOpacity
+      activeOpacity={activeOpacity}
       onPress={onPressButton}
       disabled={disabled || loading}
       style={[{ width: width }, role && getContainerStyle(role), style]}>
@@ -104,7 +110,7 @@ const Button: React.FC<ButtonProps> = ({
         </Text>
       )}
       {rightImageComponent ? rightImageComponent : null}
-    </Pressable>
+    </TouchableOpacity>
   );
 };
 
