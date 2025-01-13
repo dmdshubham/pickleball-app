@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
-import { ButtonRole, Color } from '@constants/common';
+import { ButtonRole, Color, CountInt } from '@constants/common';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
-import { bracketBuilderStyles } from '@screens/BracketBuilder/styles';
+import {
+  bracketBuilderStyles,
+  editableScoreCardStyles,
+} from '@screens/BracketBuilder/styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { styles } from './styles';
 import ToggleSwitch from '@components/ToggleSwitch';
-import ArrowDown from '@assets/images/arrowDown 2';
 import {
   NestableScrollContainer,
   NestableDraggableFlatList,
@@ -17,6 +19,7 @@ import {
   dummyCourtOrder,
   pollsDummyTeamsData,
   pollsDummyUserData,
+  poolsCourtList,
 } from '../../../../data/DummyDataList';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
@@ -28,6 +31,7 @@ import {
 } from '@screens/BracketBuilder/types';
 import CourtPlayerListView from '@screens/BracketBuilder/components/CourtPlayerListView';
 import { BracketBuilderEnum } from '@enums/ENUM';
+import CustomeDropDown from '@components/CustomeDropDown';
 
 type ListItem = HeaderItem | PlayerItem;
 
@@ -38,6 +42,12 @@ const BracketCourtList = ({}) => {
     useState<CourtTeamType[]>(pollsDummyTeamsData);
   const [userData, setUserData] =
     useState<CourtPlayerType[]>(pollsDummyUserData);
+  const [optionValue, setOptionValue] = useState<string | number>(
+    CountInt.count1,
+  );
+  const [totalRounds, setTotalRounds] = useState<number | string | undefined>(
+    CountInt.count1,
+  );
 
   const onCheckLockSwitch = (isEnabled: boolean) => {
     setCheckLockSwitch(isEnabled);
@@ -103,28 +113,40 @@ const BracketCourtList = ({}) => {
           <NestableScrollContainer showsVerticalScrollIndicator={false}>
             <View style={globalStyles.flex1}>
               <View style={styles.playerSelectionRowView}>
-                <View style={styles.playerSelectionButonView}>
-                  {/* TODO : This will get from API */}
-                  <Text style={styles.courtNumberText} content={'3 Courts'} />
-                  <View style={styles.marginLeftMedium}>
-                    <ArrowDown />
-                  </View>
-                </View>
+                <CustomeDropDown
+                  value={optionValue}
+                  onChange={val => {
+                    setTotalRounds(val?.totalRounds);
+                  }}
+                  setValue={val => setOptionValue(val)}
+                  data={poolsCourtList}
+                  dropDownStyle={styles.bestOfPickerButton}
+                  selectedTextStyle={
+                    editableScoreCardStyles.selectedRoundOptionText
+                  }
+                  containerStyle={editableScoreCardStyles.pickerListContainer}
+                  itemContainer={editableScoreCardStyles.listItemContainer}
+                />
                 <Text
                   style={styles.courtNumberText}
                   content={'Labels.brackets.playersNumber'}
                 />
               </View>
-              <View
-                style={[
-                  styles.playerSelectionButonView,
-                  styles.marginTopMedium4,
-                ]}>
-                {/* TODO : This will get from API */}
-                <Text style={styles.courtNumberText} content={'1 to 15 by 2'} />
-                <View style={styles.marginLeftMedium}>
-                  <ArrowDown />
-                </View>
+              <View style={styles.playerSelectionRowView}>
+                <CustomeDropDown
+                  value={optionValue}
+                  onChange={val => {
+                    setTotalRounds(val?.totalRounds);
+                  }}
+                  setValue={val => setOptionValue(val)}
+                  data={poolsCourtList}
+                  dropDownStyle={styles.bestOfPickerButton}
+                  selectedTextStyle={
+                    editableScoreCardStyles.selectedRoundOptionText
+                  }
+                  containerStyle={editableScoreCardStyles.pickerListContainer}
+                  itemContainer={editableScoreCardStyles.listItemContainer}
+                />
               </View>
 
               {/* TODO: teamData is for team view */}

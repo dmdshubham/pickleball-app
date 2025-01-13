@@ -102,6 +102,12 @@ export interface CourtPlayerType {
   court: string;
 }
 
+export interface PoolPlayerType {
+  id: string;
+  name: string;
+  pool: string;
+}
+
 export interface CourtTeamType {
   court: string;
   teams: CourtTeamsType[];
@@ -128,7 +134,7 @@ export interface EditableScoreCardProp {
   addFourthPlayer?: () => void;
   onPressDelete?: () => void;
   gameType?: String;
-  scoreError?: boolean
+  scoreError?: boolean;
 }
 
 export interface AddPlayerProps {
@@ -143,7 +149,7 @@ export interface ScoreInpuTypeProps {
   totalRounds?: number;
   value: string;
   onChangeValue: (val: string) => void;
-  isError?:boolean
+  isError?: boolean;
 }
 
 export interface AlertModalDataTypes {
@@ -151,7 +157,7 @@ export interface AlertModalDataTypes {
   TransparentButtonText: string;
   alertTitle: string;
   hideTitleText: boolean;
-  buttonDirection?: string
+  buttonDirection?: string;
 }
 export interface HeaderItem {
   id: string;
@@ -201,8 +207,8 @@ export interface PlayerStatusBadgeProps {
   onPress?: () => void;
   disabled?: boolean;
   buttonTitle?: string;
-  backgroundColor?: string
-};
+  backgroundColor?: string;
+}
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
 }
@@ -211,4 +217,16 @@ export interface PickupCreatedGamesParams {
   isGameAccepted?: boolean;
   isOrganiser?: boolean;
   format?: BracketFormatEnum;
+}
+
+export interface PoolHeaderItem {
+  id: string;
+  pool: string;
+  type: 'header';
+}
+export interface PoolPlayerItem {
+  id: string;
+  name: string;
+  pool: string;
+  type: 'player';
 }
