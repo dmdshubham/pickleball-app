@@ -274,6 +274,7 @@ export enum BracketBuilderEnum {
   PLAYERS = 'players',
   COURTS = 'courts',
   MATCHES = 'matches',
+  POOLS = 'pools',
 }
 
 export enum BracketFormatEnum {

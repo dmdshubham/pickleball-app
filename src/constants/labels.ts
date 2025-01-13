@@ -690,8 +690,10 @@ export const Labels = {
       'Click on Opt in/Out to create and edit courts and start the matches.',
     playersNumber: '17 Players',
     optOut: 'Opt Out',
-    sendInvites:'Send Invites',
-    searchName:'Search Name',
+    sendInvites: 'Send Invites',
+    searchName: 'Search Name',
+    lockOptPoolsText:
+      'Click on Opt in/Out to create and edit pools and start the matches.',
   },
 };
 
