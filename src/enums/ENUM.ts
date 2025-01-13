@@ -275,6 +275,12 @@ export enum BracketBuilderEnum {
   COURTS = 'courts',
   MATCHES = 'matches',
   POOLS = 'pools',
+  GAME_DAY = 'Game Day',
+  EDIT = 'Edit',
+  DUBLICATE = 'Dublicate',
+  DELETE = 'Delete',
+  UPCOMING = 'Upcoming',
+  PAST = 'Past',
 }
 
 export enum BracketFormatEnum {

@@ -21,8 +21,9 @@ export interface PickupCardItemProps {
 export interface SwitchHeaderButtonProps {
   title: string;
   selected: boolean;
-  count: number;
+  count?: number;
   onPress: () => void;
+  style?: ViewStyle
 }
 export interface GameCardItemProps {
   gameTitle: string;
@@ -31,6 +32,7 @@ export interface GameCardItemProps {
   gameLevel: string;
   age: string;
   date: string;
+  onPressOptions: (val: string) => void
 }
 
 export interface InviteGameCardProps {
@@ -51,8 +53,9 @@ export interface AbsoluteOptionsProps {
   data: {
     title: string;
     icon: JSX.Element;
+    value: string
   }[];
-  onClickMenuItem: (id: number) => void;
+  onClickMenuItem: (id: string) => void;
   style?: ViewStyle;
 }
 

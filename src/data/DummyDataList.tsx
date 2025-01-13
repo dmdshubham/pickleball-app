@@ -936,18 +936,22 @@ export const GameCardOptionsData = [
   {
     title: 'Labels.brackets.gameDay',
     icon: <UsersIcon />,
+    value: 'Game Day',
   },
   {
     title: 'Labels.brackets.edit',
     icon: <EditIconPencil />,
+    value: 'Edit',
   },
   {
     title: 'Labels.brackets.dublicate',
     icon: <DublicateIcon />,
+    value: 'Dublicate',
   },
   {
     title: 'Labels.brackets.delete',
     icon: <DelectTrashIcon />,
+    value: 'Delete',
   },
 ];
 
@@ -1305,4 +1309,16 @@ export const poolsCourtList = [
 export const poolsDumyList = [
   { label: '5 pools of 5', value: 1, totalRounds: 3 },
   { label: '4 pools of 4', value: 2, totalRounds: 1 },
+];
+
+export const scheduleGameDayData = [
+  { date: 'Mon Jan 13', isToday: true, time: '08:00 AM', isSelected: false },
+  { date: 'Wed Jan 15', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Thu Jan 16', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Fri Jan 17', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Sat Jan 18', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Mon Jan 20', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Wed Jan 22', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Thu Jan 23', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Fri Jan 24', isToday: false, time: '08:00 AM', isSelected: false },
 ];
