@@ -70,6 +70,7 @@ export interface UseHandleSignupProps {
   changePassword?: boolean;
   isResend?: boolean;
   resendPassword?: string;
+  secret?: string;
 }
 
 export interface EnterCodeProps {

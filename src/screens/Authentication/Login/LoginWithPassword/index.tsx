@@ -37,14 +37,14 @@ import PasswordInput from '@components/PasswordInput';
 const LoginWithPassword = ({ route }) => {
   const { login, loading, authData } = useAuth();
   const {
-    params: { email },
+    params: { email, password },
   } = route;
 
   useAuthNavigation(authData);
 
   const passwordInputRef = useRef(null);
 
-  const [passwordVal, setPasswordVal] = useState('');
+  const [passwordVal, setPasswordVal] = useState(password ? password : '');
   const [toggleEye, setToggleEye] = useState(true);
   const [inputError, setError] = useState<unknown | string>(null);
   const userProps = useUserTrackingProps();
