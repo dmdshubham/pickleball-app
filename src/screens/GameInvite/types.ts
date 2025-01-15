@@ -18,4 +18,5 @@ export interface GameInviteTypeProps {
   onPressCancle?: () => void;
   onCreateGroup?:() => void;
   joiningCode?: string;
+  gameId: number;
 }

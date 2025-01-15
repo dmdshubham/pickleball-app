@@ -520,6 +520,7 @@ export enum SliceNames {
   unblockuser = 'unblockUser',
   reportUser = 'reportUser',
   gameRequest = 'gameRequest',
+  gameInvite = 'gameInvite',
 }
 
 export enum GameType {

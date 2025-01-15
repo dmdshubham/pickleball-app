@@ -39,3 +39,8 @@ export interface GameRequestEndpointParams {
   page: Number;
   limit?: Number;
 }
+
+export interface GameInviteEndpointParams {
+  gameId: Number;
+  friends_ids?: string[];
+}

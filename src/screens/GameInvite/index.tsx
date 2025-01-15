@@ -27,12 +27,17 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useGetUserFollowingList from '@redux/hooks/useGetUserFollowingList';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import { Status } from '@enums/ENUM';
 
 const GameInvite = ({
   isGroupCreate,
   onPressCancle,
   onCreateGroup,
   joiningCode,
+  gameId
 }: GameInviteTypeProps) => {
   const route = useRoute();
   const [tabName, setTab] = useState('Labels.gameInvite.Friends');
@@ -40,9 +45,12 @@ const GameInvite = ({
   const [friendsList, setFriendsList] = useState([]);
   const [selectedFriendIds, setSelectedFriendIds] = useState<string[]>([]);
   const userProps = useUserTrackingProps();
+  const { inviteFriends, gameInviteData } = useGameInvite();
   const { getUserFollowingList, followingData, loading } =
     useGetUserFollowingList();
-
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
   const tabItemPress = (itemName: any) => {
     setTab(itemName);
     setSelectedGroups([]);
@@ -72,8 +80,28 @@ const GameInvite = ({
   }, [followingData, loading]);
 
   useEffect(() => {
-    getUserFollowingList('e1a72b0d-5967-4bee-8921-6108dfda72e4');
+    getUserFollowingList(userData?.uuid ?? '');
   }, []);
+
+  useEffect(()=>{
+    if(gameInviteData === Status.SUCCESS){
+      const invitedMembers = getInviteFriendName()
+      navigate(screens.GAME_INVITE_SUCCESS, {
+        inviteType: tabName,
+        inviteMemberList: invitedMembers,
+      });
+    }
+  },[gameInviteData])
+
+  const getInviteFriendName = () => {
+    let invitedFriendsName: string[] = [] 
+    friendsList.map((friend)=>{
+      if(selectedFriendIds.some((selectedId)=> selectedId === friend.userDetails.userId)){
+        invitedFriendsName.push(friend.userDetails.userName)
+      }
+    })
+    return invitedFriendsName;
+  }
 
   const desectAllFriends = () => {
     const friendList = friendsList?.map(friendData => {
@@ -142,10 +170,7 @@ const GameInvite = ({
       });
       onCreateGroup && onCreateGroup();
     } else {
-      navigate(screens.GAME_INVITE_SUCCESS, {
-        inviteType: tabName,
-        inviteMemberList: InvitedMembers,
-      });
+      inviteFriends({gameId: gameId, friends_ids: selectedFriendIds})
     }
     amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
       screenName: screens.GAME_INVITE,
