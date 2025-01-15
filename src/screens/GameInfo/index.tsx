@@ -179,6 +179,9 @@ const GameInfo = ({ route }) => {
   const isSelfOrOrganiser = (userId: string) => {
     const isSelf = userId === userData?.uuid;
     const isOrganiser = isUserOrganiser();
+    if(isSelf && isOrganiser){ // User can not remove himself if he is organizer ( Nick's suggestion )
+      return false;
+    }
     return isSelf || isOrganiser;
   };
 
@@ -348,7 +351,7 @@ const GameInfo = ({ route }) => {
           />
           <View style={styles.addPlayerView}>
             <Text
-              content={'Labels.gameScreen.Player'}
+              content={'Labels.calendarFeed.Players'}
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />

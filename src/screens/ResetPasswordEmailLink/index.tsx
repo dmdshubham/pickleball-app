@@ -1,7 +1,6 @@
 import ImageBackground from '@components/ImageBackground';
 import { View } from 'react-native';
 import { styles } from './styles';
-import { Buttons } from '@constants/labels';
 import TextWrapper from '@components/TextWrapper';
 import { ButtonRole, Color } from '@constants/common';
 import Button from '@components/Button';
@@ -12,24 +11,23 @@ import EmailExample from './EmailExample';
 import EmailLinkFooter from './EmailLinkFooter';
 import { ResetPasswordEmailLinkProps } from './types';
 import { navigate } from '@utils/navUtils';
-import { RESET_PASSWORD_SUCCESS } from '@constants/screens';
-
+import { openInbox } from 'react-native-email-link';
+export let emailId = '';
 const ResetPasswordEmailLink = ({ route }: ResetPasswordEmailLinkProps) => {
-  const { params } = route;
+  const {
+    params: { email, resetPassword },
+  } = route;
+  emailId = email;
   return (
     <ImageBackground>
       <View style={styles.container}>
         <ResetPasswordEmailLinkHeader />
-        {params?.resetPassword ? (
-          <EmailLinkResetMessage />
-        ) : (
-          <EmailLinkSigninMessage />
-        )}
+        {resetPassword ? <EmailLinkResetMessage /> : <EmailLinkSigninMessage />}
         <TextWrapper style={styles.spaceStyle} />
-        <EmailExample />
+        <EmailExample email={email} />
         <TextWrapper style={styles.spaceStyle} />
         <Button
-          onPress={() => navigate(RESET_PASSWORD_SUCCESS)}
+          onPress={() => openInbox()}
           color={Color.chineseBlack}
           title={'Buttons.OPEN_EMAIL_APP'}
           role={ButtonRole.primary}
