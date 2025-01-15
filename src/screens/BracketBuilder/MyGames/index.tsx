@@ -83,7 +83,7 @@ const MyGames = () => {
         break;
       case BracketBuilderEnum.EDIT:
         break;
-      case BracketBuilderEnum.DUBLICATE:
+      case BracketBuilderEnum.DUPLICATE:
         break;
       case BracketBuilderEnum.DELETE:
         break;

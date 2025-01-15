@@ -277,7 +277,7 @@ export enum BracketBuilderEnum {
   POOLS = 'pools',
   GAME_DAY = 'Game Day',
   EDIT = 'Edit',
-  DUBLICATE = 'Dublicate',
+  DUPLICATE = 'Duplicate',
   DELETE = 'Delete',
   UPCOMING = 'Upcoming',
   PAST = 'Past',
