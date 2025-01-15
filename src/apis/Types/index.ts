@@ -39,3 +39,8 @@ export interface SearchLocationParamsProps {
   city: string;
   page: number;
 }
+
+export interface GameRequestEndpointParams {
+  page: Number;
+  limit?: Number;
+}

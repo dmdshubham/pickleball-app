@@ -21,6 +21,7 @@ const GameCardDetails = ({
   editGame,
   canEdit,
   isPrivateCourt = false,
+  isGameRequest = false
 }: GameCardProps) => {
   const isGuestLogin = isGuestUser();
   const { t } = useTranslation();
@@ -32,6 +33,11 @@ const GameCardDetails = ({
     ) : (
       <Pink_heart />
     ); // TODO: - isFavourite check will be implemented while API integration.
+  
+  // Not showing joined player count of game requests
+  const getPlayerCount = () => (
+    isGameRequest ? `${item.players}` : `${item.joinedPlayers}/${item.players}`
+  )
   return (
     <>
       <View style={styles.editContainer}>
@@ -79,7 +85,7 @@ const GameCardDetails = ({
         />
         <View style={[globalStyles.dotSeperator, globalStyles.whiteDotSeparator]} />
         <Text
-          content={item.players}
+          content={getPlayerCount()}
           fontFamily={Fonts.sfProSemibold}
           fontSize={FontSizes.fontSmall2}
           style={styles.addressText}

@@ -47,6 +47,7 @@ import gameDetailSlice from './gameDetailSlice';
 import blockUsersSlice from '../../screens/UserProfile/reducers/blockUserSlice';
 import unblockUsersSlice from '../../screens/UserProfile/reducers/unblockUserSlice';
 import reportUsersSlice from '../../screens/UserProfile/reducers/reportUserSlice';
+import gameRequestSlice from './gameRequestSlice';
 import forgotPasswordSlice from '@screens/ResetPassword/reducers/forgotPasswordSlice';
 import ssoForgotPasswordSlice from './ssoForgotPasswordSlice';
 
@@ -98,6 +99,7 @@ const appReducer = combineReducers({
   blockUserSlice: blockUsersSlice,
   unblockUserSlice: unblockUsersSlice,
   reportUsersSlice: reportUsersSlice,
+  gameRequestSlice: gameRequestSlice,
   forgotPasswordSlice: forgotPasswordSlice,
   ssoForgotPasswordSlice: ssoForgotPasswordSlice,
 });

@@ -126,16 +126,6 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-export const GameMemberList = [
-  {
-    userId: 1,
-    ratings: '2.0',
-    profileImage:
-      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-    userName: 'Abhishek Agrawal',
-  },
-];
-
 export const InviteFriendsList = [
   {
     userDetails: {

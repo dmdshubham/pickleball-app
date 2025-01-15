@@ -2,6 +2,7 @@ import { DATE_FORMATS } from '@constants/formats';
 import { FriendsGameProps } from '@screens/ExplorerFeed/components/FriendsListPopup/types';
 import { formatDate } from '@utils/commonUtils';
 import { getGameType } from './gameModel';
+import { UserDetailsProps } from "@components/ProfileRatingCard/types";
 
 export interface GameResultType {
   locations: GameLocationCollection[];
@@ -12,8 +13,14 @@ export interface GameLocationCollection {
   games: any;
 }
 
-export const validateFriendsGameData = friendsGameRes => {
-  let friendsGameResult = {};
+export interface FriendsGameResType {
+  total_count?: number;
+  total_pages?: number;
+  data?: any;
+}
+
+export const validateFriendsGameData = (friendsGameRes: any) => {
+  let friendsGameResult: FriendsGameResType = {};
   if (friendsGameRes) {
     friendsGameResult.total_count = friendsGameRes?.total_count ?? 0;
     friendsGameResult.total_pages = friendsGameRes?.total_pages ?? 0;
@@ -59,3 +66,30 @@ const getGameTime = (start_date: string) =>
 const getGameLocation = location => {
   return location?.court_name ?? '';
 };
+
+export const validateGameRequestData = (GameReqestRes: any) => {
+  let gameRequestResult: FriendsGameResType = {};
+  if (GameReqestRes) {
+    gameRequestResult.total_count = GameReqestRes?.total_count ?? 0;
+    gameRequestResult.total_pages = GameReqestRes?.total_pages ?? 0;
+    gameRequestResult.data = GameReqestRes?.data ?? [];
+  }
+  return gameRequestResult;
+};
+
+
+export const changeFriendObj = (apiFriendObj: any) => {
+    let playerObj: UserDetailsProps = {
+        userId: 0,
+        ratings: '',
+        profileImage: '',
+        userName: '',
+    }
+    if(apiFriendObj){
+        playerObj.userId = apiFriendObj.uuid;
+        playerObj.ratings = '0.0';  // Rating to be decided
+        playerObj.profileImage = apiFriendObj.profile_image;
+        playerObj.userName = `${apiFriendObj.first_name} ${apiFriendObj.last_name}`;
+    }
+    return playerObj;
+  }
