@@ -665,6 +665,15 @@ export const playerSearchModalStyles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     paddingVertical:Spacing.xxSmall
   },
+  emptyListContainer:{
+    paddingHorizontal:Spacing.large1,
+    paddingVertical:Spacing.large3
+  },
+  emptyListText: {
+    fontSize: FontSizes.fontSmall5,
+    color: Color.gray,
+    fontFamily: Fonts.workSansMedium,
+  },
 });
 
 export const gameDayPopupStyles = StyleSheet.create({
