@@ -100,5 +100,9 @@ export const friendListStyles = StyleSheet.create({
   },
   paddingBottom10:{
     marginHorizontal:Spacing.medium1
-  }
+  },
+  qrButtonRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
 });

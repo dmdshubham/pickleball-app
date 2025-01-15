@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { FlatList, TouchableOpacity, View, ViewStyle } from 'react-native';
 import moment from 'moment';
 import { ANIMATION_TYPE } from '@constants/enum';
 import CustomBottomSheet from '@components/CustomBottomSheet';
@@ -108,8 +108,8 @@ const GameDayModal = ({
     );
   };
 
-  const itemSeparatorConponent = () => (
-    <View style={gameDayPopupStyles.itemSeparator} />
+  const ItemSeparatorConponent = ({ style }: { style?: ViewStyle }) => (
+    <View style={[gameDayPopupStyles.itemSeparator, style]} />
   );
 
   const renderPaginationItem = ({ index }: PaginationItemProps) => {
@@ -128,9 +128,6 @@ const GameDayModal = ({
         />
       </View>
     );
-  };
-  const paginationItemSeparator = () => {
-    return <View style={gameDayPopupStyles.paginationItemSeparatorStyle} />;
   };
 
   return (
@@ -171,12 +168,16 @@ const GameDayModal = ({
           data={data}
           keyExtractor={(_, index) => index?.toString()}
           renderItem={renderGameDayItem}
-          ItemSeparatorComponent={itemSeparatorConponent}
+          ItemSeparatorComponent={() => <ItemSeparatorConponent />}
         />
         <FlatList
           horizontal
           style={gameDayPopupStyles.horizontalListStyle}
-          ItemSeparatorComponent={paginationItemSeparator}
+          ItemSeparatorComponent={() => (
+            <ItemSeparatorConponent
+              style={gameDayPopupStyles.paginationItemSeparatorStyle}
+            />
+          )}
           data={Array.from({ length: Length.length5 })}
           keyExtractor={(_, index) => index?.toString()}
           renderItem={renderPaginationItem}
