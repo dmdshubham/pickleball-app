@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import Config from 'react-native-config';
 import Geolocation from '@react-native-community/geolocation';
 import { UseLocationEnum } from '@enums/ENUM';
+import { Timeout } from '@constants/common';
 
 export const useLocation = () => {
   const [locationData, setLocationData] = useState({
@@ -14,7 +15,7 @@ export const useLocation = () => {
     zipCode: '',
     loading: true,
   });
-  const isMounted = useRef(true);
+  const isMounted = useRef<boolean>(true);
 
   const updateLocationData = useCallback(async (position) => {
     try {
@@ -79,9 +80,9 @@ export const useLocation = () => {
       (error) => {},
       {
         enableHighAccuracy: true,
-        distanceFilter: 100, // Update only when user moves 100m
-        interval: 5000, // Polling interval
-        fastestInterval: 2000,
+        distanceFilter: Timeout.timeout100, // Update only when user moves 100m
+        interval: Timeout.timeout5Sec, // Polling interval
+        fastestInterval: Timeout.timeout2Sec,
       }
     );
 

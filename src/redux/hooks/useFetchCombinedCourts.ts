@@ -3,7 +3,7 @@ import { useLocation } from '../../hooks/useLocation';
 import { getCombinedCourts } from '@apis/Services/courtsApiService';
 import { validationDataLocations } from '../../models/combinedCourtsModel';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { MapRadius } from '@constants/common';
+import { CountInt, MapRadius } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 export const useFetchCombinedCourts = () => {
@@ -21,7 +21,7 @@ export const useFetchCombinedCourts = () => {
     if (!lat || !long || !county) return;
 
     try {
-      if (currentPage === 1) setLoading(true);
+      if (currentPage === CountInt.count1) setLoading(true);
       else setLoadingMore(true);
 
       const params = { county, lat, long, willing_to_travel_miles };
@@ -33,7 +33,7 @@ export const useFetchCombinedCourts = () => {
       } else {
         setHasMoreData(true);
         setCourtsData((prevData) => ({
-          locations: currentPage === 1
+          locations: currentPage === CountInt.count1
             ? validatedData.locations
             : [...prevData.locations, ...validatedData.locations],
         }));
@@ -42,7 +42,7 @@ export const useFetchCombinedCourts = () => {
       sentryCaptureException(error, 'Error fetching courts data');
       setHasMoreData(false);
     } finally {
-      if (currentPage === 1) setLoading(false);
+      if (currentPage === CountInt.count1) setLoading(false);
       else setLoadingMore(false);
     }
   };
