@@ -1,6 +1,7 @@
 export interface GroupProps {
   group_name: string;
   id: number;
+  group_image: string;
 }
 
 export interface GroupGameInviteProps {

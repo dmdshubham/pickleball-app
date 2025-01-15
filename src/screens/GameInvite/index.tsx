@@ -20,7 +20,7 @@ import {
   GroupInviteLink,
   InvitedMembers,
 } from '../../data/DummyDataList';
-import { GameInviteTypeProps } from './types';
+import { GameInviteTypeProps, GroupProps } from './types';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -44,7 +44,7 @@ const GameInvite = ({
   const [friendsList, setFriendsList] = useState([]);
   const [selectedFriendIds, setSelectedFriendIds] = useState<string[]>([]);
   const userProps = useUserTrackingProps();
-  const { inviteFriends, gameInviteData } = useGameInvite();
+  const { inviteFriends, inviteGroups, gameInviteData } = useGameInvite();
   const { getUserGroups, userGroupData } = useGetUserGroups();
   const { getUserFollowingList, followingData, loading } =
     useGetUserFollowingList();
@@ -86,7 +86,7 @@ const GameInvite = ({
 
   useEffect(() => {
     if (gameInviteData === Status.SUCCESS) {
-      const invitedMembers = getInviteFriendName();
+      const invitedMembers = getInvitedName();
       navigate(screens.GAME_INVITE_SUCCESS, {
         inviteType: tabName,
         inviteMemberList: invitedMembers,
@@ -94,18 +94,28 @@ const GameInvite = ({
     }
   }, [gameInviteData]);
 
-  const getInviteFriendName = () => {
-    let invitedFriendsName: string[] = [];
-    friendsList.map(friend => {
-      if (
-        selectedFriendIds.some(
-          selectedId => selectedId === friend?.userDetails?.userId,
-        )
-      ) {
-        invitedFriendsName.push(friend?.userDetails?.userName);
-      }
-    });
-    return invitedFriendsName;
+  const getInvitedName = () => {
+    if (tabName === 'Labels.gameInvite.Friends') {
+      let invitedFriendsName: string[] = [];
+      friendsList.map(friend => {
+        if (
+          selectedFriendIds.some(
+            selectedId => selectedId === friend?.userDetails?.userId,
+          )
+        ) {
+          invitedFriendsName.push(friend?.userDetails?.userName);
+        }
+      });
+      return invitedFriendsName;
+    } else {
+      let invitedGroupsName: string[] = [];
+      userGroupData.map((group: GroupProps) => {
+        if (selectedGroups.some(selectedId => selectedId === group?.id)) {
+          invitedGroupsName.push(group?.group_name);
+        }
+      });
+      return invitedGroupsName;
+    }
   };
 
   const desectAllFriends = () => {
@@ -168,14 +178,18 @@ const GameInvite = ({
   };
 
   const inviteFriendsOrGroup = () => {
-    if (isGroupCreate) {
+    if (isGroupCreate) { // Group invite flow pending
       navigate(screens.GROUP_INVITE_SUCCESS, {
         inviteType: tabName,
         inviteMemberList: InvitedMembers,
       });
       onCreateGroup && onCreateGroup();
     } else {
-      inviteFriends({ gameId: gameId, friends_ids: selectedFriendIds });
+      if (tabName === 'Labels.gameInvite.Friends') {
+        inviteFriends({ gameId, friends_ids: selectedFriendIds });
+      } else {
+        inviteGroups({ gameId, group_id: selectedGroups });
+      }
     }
     amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
       screenName: screens.GAME_INVITE,
