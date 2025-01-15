@@ -1,28 +1,37 @@
-import { windowWidth } from '@constants/common';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { View, PanResponder } from 'react-native';
+import debounce from 'lodash.debounce';
+import { Timeout, windowWidth } from '@constants/common';
 import { styles } from './styles';
 import { SliderValues } from '@enums/ENUM';
 
 interface SliderProps {
-  min?: number,
-  max?: number,
-  initialValue?: number,
+  min?: number;
+  max?: number;
+  initialValue?: number;
   onValueChange?: (value: number) => void;
   sliderValue?: number;
 }
 
-const Slider = ({ 
-  min = SliderValues.MIN, 
-  max = SliderValues.MAX, 
-  initialValue = SliderValues.MIN, 
+const Slider = ({
+  min = SliderValues.MIN,
+  max = SliderValues.MAX,
+  initialValue = SliderValues.MIN,
   onValueChange,
-  sliderValue
+  sliderValue,
 }: SliderProps) => {
   const [value, setValue] = useState(initialValue);
   const trackWidth = windowWidth - 50;
   const thumbSize = 40;
-  let startValue = value;
+
+  const debouncedUpdate = useCallback(
+    debounce((newValue: number) => {
+      if (onValueChange) {
+        onValueChange(newValue);
+      }
+    }, Timeout.timeout100),
+    [onValueChange]
+  );
 
   useEffect(() => {
     if (sliderValue) {
@@ -33,41 +42,35 @@ const Slider = ({
   const panResponder = PanResponder.create({
     onStartShouldSetPanResponder: () => true,
     onMoveShouldSetPanResponder: () => true,
-    onPanResponderGrant: () => {
-      startValue = value;
-    },
     onPanResponderMove: (evt, gestureState) => {
-      const newValue = Math.min(Math.max(startValue + (gestureState.dx / trackWidth) * (max - min), min), max);
-
-      if (onValueChange) {
-        onValueChange(newValue);
-        setValue(newValue);
-      }
-    },
-    onPanResponderRelease: () => {
+      const dx = gestureState.dx;
+      const newValue = Math.min(
+        Math.max(value + (dx / trackWidth) * (max - min), min),
+        max
+      );
+      setValue(newValue);
+      debouncedUpdate(newValue);
     },
   });
 
-  const leftPosVal = () => {
-    const leftVal = ((value - min) / (max - min)) * trackWidth - thumbSize / 2;
-    return leftVal;
+  const leftPos = () => {
+    const left = ((value - min) / (max - min)) * trackWidth - thumbSize / 2;
+    return left;
   };
 
-  const filledTrackWidth = () => {
+  const filledTrack = () => {
     return ((value - min) / (max - min)) * trackWidth;
   };
 
   return (
     <View style={styles.container}>
-      <View style={[{ width: trackWidth }, styles.inActiveTrack]}>
-        <View style={[{ width: filledTrackWidth() }, styles.activeTrack ]} />
+      <View style={[styles.inActiveTrack, { width: trackWidth }]}>
+        <View style={[styles.activeTrack, { width: filledTrack() }]} />
       </View>
       <View
         style={[
           styles.thumb,
-          {
-            left: leftPosVal()
-          },
+          { left: leftPos(), width: thumbSize, height: thumbSize },
         ]}
         {...panResponder.panHandlers}
       />
