@@ -35,6 +35,8 @@ const API_ENDPOINTS = {
   RECENT_COURTS: 'v1/users/Recent-location',
   COMBINED_COURTS: 'v1/users/combined-courts',
   DELETE_ACCOUNT: 'v1/users/delete-account',
+  FORGOT_PASSWORD: 'v1/users/sso/request-forgot-password',
+  SSO_FORGOT_PASSWORD: 'v1/users/sso/forgot-password',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,

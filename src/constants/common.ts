@@ -275,7 +275,7 @@ export enum DateFormat {
   DD = 'DD',
   MMM = 'MMM',
   YYYY_MM = 'YYYY-MM',
-  HH_mm = 'HH:mm'
+  HH_mm = 'HH:mm',
 }
 
 export enum Alignment {
@@ -519,6 +519,8 @@ export enum SliceNames {
   blockUser = 'blockUser',
   unblockuser = 'unblockUser',
   reportUser = 'reportUser',
+  forgotPassword = 'forgotPassword',
+  ssoForgotPassword = 'ssoForgotPassword',
 }
 
 export enum GameType {
