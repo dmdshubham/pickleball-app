@@ -26,6 +26,7 @@ const GameCard = ({
   players = CountInt.count0,
   gameLevel = '',
   date = '',
+  onPressOptions,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
@@ -45,7 +46,10 @@ const GameCard = ({
         </TouchableOpacity>
         {showOptions ? (
           <AbsoluteOptions
-            onClickMenuItem={() => {}}
+            onClickMenuItem={item => {
+              setShowOptions(false);
+              onPressOptions(item);
+            }}
             data={GameCardOptionsData}
             isVisible={showOptions}
           />

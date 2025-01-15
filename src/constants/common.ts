@@ -221,6 +221,7 @@ export enum IconSize {
   large4 = 24,
   large5 = 26,
   xlarge1 = 32,
+  iconSize36 = 36
 }
 
 export enum FlexDirection {
@@ -282,6 +283,7 @@ export enum DateFormat {
   MMM_DD_h_MM_A = 'MMM DD h:mm A',
   MMM_DD_YYYY = 'MMM DD, YYYY',
   MMM_DD_YYY_h_MM_A = 'DD MMM YYYY, h:mm A',
+  ddd_MMM_DD = 'ddd MMM DD'
 }
 
 export enum Alignment {

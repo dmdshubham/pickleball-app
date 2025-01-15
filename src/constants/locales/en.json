@@ -73,7 +73,9 @@
     "SAVE_GROUP_SETTING":"Save group settings",
     "USE_THE_SAME_PLAYERS": "Use the same players",
     "PICK_NEW_PLAYERS": "Pick new players",
-    "DONE": "Done"
+    "DONE": "Done",
+    "UPCOMING": "Upcoming",
+    "PAST": "Past"
   },
 
   "Placeholders": {
@@ -740,7 +742,8 @@
       "willBeReplacedBy": "Will be replaced by",
       "in": "In",
       "out": "Out",
-      "lockOptPoolsText":"Click on Opt in/Out to create and edit pools and start the matches."
+      "lockOptPoolsText":"Click on Opt in/Out to create and edit pools and start the matches.",
+      "today": "Today"
     }
   },
 

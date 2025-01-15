@@ -1,19 +1,35 @@
 import React, { useState } from 'react';
 import {
-  View, Modal, TouchableWithoutFeedback,
+  View,
+  Modal,
+  TouchableWithoutFeedback,
   Animated,
-  ViewStyle
+  ViewStyle,
+  ModalProps,
 } from 'react-native';
-import { styles } from './styles'
+import { styles } from './styles';
+import { BlurView } from '@react-native-community/blur';
+import { BlurTypeEnum } from '@enums/ENUM';
+import { Color, Radius } from '@constants/common';
+import { ANIMATION_TYPE } from '@constants/enum';
 
 interface CustomBottomSheetProps {
-  visible: boolean,
-  onClose: () => void,
-  children: any
-  containerStyle?: ViewStyle
+  visible: boolean;
+  onClose: () => void;
+  children: any;
+  containerStyle?: ViewStyle;
+  showBlurBackground?: boolean;
+  animationType?: ModalProps['animationType'];
 }
 
-const CustomBottomSheet = ({ visible, onClose, children, containerStyle }: CustomBottomSheetProps) => {
+const CustomBottomSheet = ({
+  visible,
+  onClose,
+  children,
+  containerStyle,
+  showBlurBackground = false,
+  animationType = ANIMATION_TYPE.FADE,
+}: CustomBottomSheetProps) => {
   const [animation] = useState(new Animated.Value(0));
 
   const closeModal = () => {
@@ -45,11 +61,19 @@ const CustomBottomSheet = ({ visible, onClose, children, containerStyle }: Custo
     <Modal
       transparent
       visible={visible}
-      animationType="fade"
+      animationType={animationType}
       onRequestClose={closeModal}
     >
       <TouchableWithoutFeedback onPress={closeModal}>
         <View style={styles.overlay}>
+          {showBlurBackground ? (
+            <BlurView
+              style={styles.blurViewStyle}
+              blurType={BlurTypeEnum.DARK}
+              blurAmount={Radius.radius2}
+              reducedTransparencyFallbackColor={Color.white}
+            />
+          ) : null}
           <TouchableWithoutFeedback>
             <Animated.View style={[styles.bottomSheet, { transform: [{ translateY }] }, containerStyle]}>
               {children}

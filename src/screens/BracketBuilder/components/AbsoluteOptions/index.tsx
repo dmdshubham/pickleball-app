@@ -24,7 +24,7 @@ const AbsoluteOptions = ({
           <TouchableOpacity
             style={bracketBuilderStyles.optionsButtonStyle}
             activeOpacity={Opacity.opacity7}
-            onPress={() => onClickMenuItem(index)}>
+            onPress={() => onClickMenuItem(val?.value)}>
             <Text
               style={bracketBuilderStyles.absoluteOptionsTitle}
               fontSize={rf(FontSizes.fontMedium1)}

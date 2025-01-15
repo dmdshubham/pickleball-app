@@ -666,3 +666,85 @@ export const playerSearchModalStyles = StyleSheet.create({
     paddingVertical:Spacing.xxSmall
   },
 });
+
+export const gameDayPopupStyles = StyleSheet.create({
+  container: {
+    padding: Spacing.xxSmall,
+    height: Percentages.percent95,
+    backgroundColor: Color.chineseBlack,
+  },
+  topButtonRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingBottom: rw(Spacing.large3),
+    alignSelf: Alignment.center,
+  },
+  childContainer: {
+    paddingHorizontal: rw(Spacing.medium4),
+  },
+  upcomingButton: {
+    marginRight: rw(Spacing.medium4),
+  },
+  gameDatItemContainer: {
+    borderRadius: BorderRadius.large4,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
+    paddingRight: rw(Spacing.medium4),
+    paddingLeft: rw(Spacing.large2),
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingVertical: rw(Spacing.small4),
+  },
+  itemSeparator: {
+    height: rw(Spacing.medium4),
+    width: Percentages.hundred,
+  },
+  itemDateText: {
+    fontWeight: FontWeight.medium,
+  },
+  timeAndIconWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  itemTimeText: {
+    fontWeight: FontWeight.medium,
+    marginLeft: rw(Spacing.medium2),
+  },
+  todayGameDayStyle: {
+    backgroundColor: Color.iris,
+    borderColor: Color.iris,
+  },
+  paginationContainer: {
+    height: rw(Dimension.xSmall4),
+    width: rw(Dimension.xSmall4),
+    borderRadius: rw(Dimension.xSmall4) / Spacing.small1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+  paginationItemSeparatorStyle: {
+    width: rw(Dimension.xxxSmall2),
+  },
+  horizontalListStyle: {
+    marginTop: rw(Spacing.medium4),
+    alignSelf: Alignment.center,
+  },
+  paginationNumberContainer: {
+    marginHorizontal: rw(Spacing.small4),
+  },
+  arrowRightButton: {
+    marginLeft: rw(Spacing.small4),
+  },
+  arrowLeftButton: {
+    marginRight: rw(Spacing.small4),
+  },
+  selectedPageNumberStyle: {
+    backgroundColor: Color.iris,
+    borderColor: Color.iris,
+  },
+  pageNumberText: {
+    fontWeight: FontWeight.medium,
+  },
+});
