@@ -74,6 +74,10 @@ const API_ENDPOINTS = {
   GET_FOLLOWER_LIST: 'v1/users/followers/',
   GET_SEARCH_LIST: 'v1/users/search',
   REPORT_USER: '/v1/users/report',
+
+  // invite
+  USERS_GROUPS: `${USER_ENDPOINT}/groups`,
+  GAME_INVITE_FRIENDS: 'invite-friends',  // v1/games/<GAME_ID>/invite-friends
 };
 
 export default API_ENDPOINTS;

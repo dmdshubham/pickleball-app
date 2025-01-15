@@ -520,6 +520,7 @@ export enum SliceNames {
   unblockuser = 'unblockUser',
   reportUser = 'reportUser',
   gameRequest = 'gameRequest',
+  gameInvite = 'gameInvite',
   forgotPassword = 'forgotPassword',
   ssoForgotPassword = 'ssoForgotPassword',
 }

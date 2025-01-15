@@ -9,6 +9,7 @@ export interface GroupGameInviteProps {
 
 export interface FriendsGameInviteProps {
   onFriendSelect: (friend: any) => void;
+  friendsList: any;
   inviteLink?: string;
 }
 
@@ -17,4 +18,5 @@ export interface GameInviteTypeProps {
   onPressCancle?: () => void;
   onCreateGroup?:() => void;
   joiningCode?: string;
+  gameId: number;
 }

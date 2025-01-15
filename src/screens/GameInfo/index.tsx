@@ -434,6 +434,7 @@ const GameInfo = ({ route }) => {
             onCreateGroup={() => setCurrentStep(Steps.Step1)}
             onPressCancle={_handleInviteBackPress}
             joiningCode={gameDetails.joining_code}
+            gameId={gameId ?? gameDetails.id}
           />
         );
     }
