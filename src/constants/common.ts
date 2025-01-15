@@ -275,7 +275,7 @@ export enum DateFormat {
   DD = 'DD',
   MMM = 'MMM',
   YYYY_MM = 'YYYY-MM',
-  HH_mm = 'HH:mm'
+  HH_mm = 'HH:mm',
 }
 
 export enum Alignment {
@@ -521,6 +521,8 @@ export enum SliceNames {
   reportUser = 'reportUser',
   gameRequest = 'gameRequest',
   gameInvite = 'gameInvite',
+  forgotPassword = 'forgotPassword',
+  ssoForgotPassword = 'ssoForgotPassword',
 }
 
 export enum GameType {
@@ -729,6 +731,7 @@ export const Timeout = {
   timeout2Sec: 2000,
   timeout3Sec: 3000,
   timeout4Sec: 4000,
+  timeout5Sec: 5000,
 };
 
 export const PointValue = {

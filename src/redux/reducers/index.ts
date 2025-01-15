@@ -49,6 +49,8 @@ import unblockUsersSlice from '../../screens/UserProfile/reducers/unblockUserSli
 import reportUsersSlice from '../../screens/UserProfile/reducers/reportUserSlice';
 import gameRequestSlice from './gameRequestSlice';
 import inviteToGameSlice from './inviteToGameSlice';
+import forgotPasswordSlice from '@screens/ResetPassword/reducers/forgotPasswordSlice';
+import ssoForgotPasswordSlice from './ssoForgotPasswordSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -99,7 +101,9 @@ const appReducer = combineReducers({
   unblockUserSlice: unblockUsersSlice,
   reportUsersSlice: reportUsersSlice,
   gameRequestSlice: gameRequestSlice,
-  inviteToGame: inviteToGameSlice
+  inviteToGame: inviteToGameSlice,
+  forgotPasswordSlice: forgotPasswordSlice,
+  ssoForgotPasswordSlice: ssoForgotPasswordSlice,
 });
 
 const rootReducer = (state, action) => {

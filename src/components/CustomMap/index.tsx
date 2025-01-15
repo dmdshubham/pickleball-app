@@ -125,12 +125,11 @@ const CustomMap = ({
 
   useEffect(() => {
     if (marker?.latitude && marker?.longitude) {
-      setRegion({
+      setRegion(prevRegion => ({
+        ...prevRegion,
         latitude: marker.latitude,
         longitude: marker.longitude,
-        latitudeDelta: region.latitudeDelta,
-        longitudeDelta: region.longitudeDelta,
-      });
+      }));
     }
   }, [marker]);
 
@@ -144,14 +143,15 @@ const CustomMap = ({
   };
  
   const handleRegionChangeComplete = (newRegion) => {
-      if (
-        Math.abs(region.latitude - newRegion.latitude) > 0.001 ||
-        Math.abs(region.longitude - newRegion.longitude) > 0.001 ||
-        Math.abs(region.latitudeDelta - newRegion.latitudeDelta) > 0.001 ||
-        Math.abs(region.longitudeDelta - newRegion.longitudeDelta) > 0.001
-      ) {
-        setRegion(newRegion);
-      }
+    const isRegionChanged =
+      Math.abs(region?.latitude - newRegion.latitude) > 0.001 ||
+      Math.abs(region?.longitude - newRegion.longitude) > 0.001 ||
+      Math.abs(region?.latitudeDelta - newRegion.latitudeDelta) > 0.001 ||
+      Math.abs(region?.longitudeDelta - newRegion.longitudeDelta) > 0.001;
+  
+    if (isRegionChanged) {
+      setRegion(newRegion);
+    }
   };
 
   return (

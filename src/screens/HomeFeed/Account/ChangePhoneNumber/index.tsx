@@ -39,7 +39,7 @@ import {
 } from '../../../../data/DummyDataList';
 import { KeyboardType, Status } from '@enums/ENUM';
 import InfoCircle from '@assets/images/info-circle';
-import { alertBox, rf } from '@utils/commonUtils';
+import { alertBox, formatPhoneNumberWithCountryCode, rf } from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
 import EnterCode from '@screens/PersonalInfo/EnterCode';
 import { useTranslation } from 'react-i18next';
@@ -188,7 +188,7 @@ const ChangePhoneNumber = () => {
         <View style={styles.otpView}>
           <StepHeader heading="Labels.onboarding.codeSentTo" />
           <StepHeader
-            heading={`${selectedCountry?.international_country_calling_code} ${formattedPhoneNumber(phoneNumberVal)}`}
+            heading={`${formatPhoneNumberWithCountryCode(selectedCountry?.international_country_calling_code, phoneNumberVal)}`}
           />
           <EnterCode
             onPressContinue={() => handleConfirmOtp()}
