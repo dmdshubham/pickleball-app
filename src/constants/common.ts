@@ -523,6 +523,7 @@ export enum SliceNames {
   gameInvite = 'gameInvite',
   forgotPassword = 'forgotPassword',
   ssoForgotPassword = 'ssoForgotPassword',
+  userGroup = 'userGroup',
 }
 
 export enum GameType {

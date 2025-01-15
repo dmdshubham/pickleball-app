@@ -5,15 +5,14 @@ import { InviteGroupList, ProfileImages } from '../../data/DummyDataList';
 import GroupSelector from './components/GroupSelector';
 import { GroupGameInviteProps, GroupProps } from './types';
 
-const GroupGameInvite = ({ onGroupSelect } : GroupGameInviteProps) => {
-  const [inviteGroupList, setInviteGroupList] = useState(InviteGroupList)
- 
+const GroupGameInvite = ({ onGroupSelect, userGroups } : GroupGameInviteProps) => {
+  const [inviteGroupList, setInviteGroupList] = useState(userGroups)
   const renderGroups = ({ item, index } : {item: GroupProps, index: number}) => {
     return (
       <GroupSelector 
         groupProfileImages={ProfileImages}
-        groupName={item.groupName}
-        onSelect={()=>onGroupSelect(item)}
+        groupName={item.group_name}
+        onSelect={()=>onGroupSelect(item.id)}
     />
     )
   }
