@@ -14,10 +14,10 @@ const useGetUserFollowingList = () => {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
 
-  const getUserFollowingList = async (id: string) => {
+  const getUserFollowingList = async (id: string, searchQuery?: string ) => {
     setLoading(true);
     try {
-      const response = await getFollowingList(id);
+      const response = await getFollowingList(id,searchQuery);
       setFollowingData(response);
       return response;
     } catch (err) {

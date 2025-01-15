@@ -6,34 +6,31 @@ import {
   View,
 } from 'react-native';
 
-import Button from '@components/Button';
-import {
-  ButtonRole,
-  Color,
-  FontSizes,
-  FontWeight,
-  Opacity,
-} from '@constants/common';
-import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
-import {
-  FriendsDataPropType,
-  PlayerSearchModalProps,
-} from '@screens/BracketBuilder/types';
-import Text from '@components/Text';
 import {
   ArrowLeft,
   CHAT_USER_DEFAULT_PIC,
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
-import { formatNumber, rf } from '@utils/commonUtils';
-import { Fragment, useState } from 'react';
-import globalStyles from '@styles/globalStyles';
-import { t } from 'i18next';
-import ModalView from '@components/ModalView';
+import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import ModalView from '@components/ModalView';
+import Text from '@components/Text';
+import { ButtonRole, Color, Timeout } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
+import useGetUserFollowingList from '@redux/hooks/useGetUserFollowingList';
+import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
+import {
+  FriendsDataPropType,
+  PlayerSearchModalProps,
+} from '@screens/BracketBuilder/types';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import globalStyles from '@styles/globalStyles';
+import { formatNumber } from '@utils/commonUtils';
+import { t } from 'i18next';
+import { Fragment, useEffect, useState } from 'react';
 import PlayerStatusBadge from '../PlayerStatusBadge';
+import EmptyStateComponent from '../../../UserProfile/component/EmptyStateComponent';
 
 const PlayerSearchModal = ({
   data,
@@ -46,28 +43,41 @@ const PlayerSearchModal = ({
   subPlayerDetails,
 }: PlayerSearchModalProps) => {
   const [searchText, setSearchText] = useState<string>('');
+  const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
 
-  const handleSearch = (query: string) => {
-    if (!query) {
-      setFilteredList([]); // Reset the list when search text is cleared
-      return;
+  const { userData } = useGetUserDetails();
+
+  const { followingData, loading, error, getUserFollowingList } =
+    useGetUserFollowingList();
+
+  useEffect(() => {
+    setFilteredList(followingData);
+  }, [followingData]);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearchText(searchText);
+    }, Timeout.timeout200);
+
+    return () => {
+      clearTimeout(handler);
+    };
+  }, [searchText]);
+
+  useEffect(() => {
+    if (debouncedSearchText) {
+      getUserFollowingList(userData?.uuid, debouncedSearchText);
+    } else {
+      setFilteredList([]);
     }
-    const filtered = data?.filter(({ first_name, last_name }) => {
-      const fullName = `${first_name} ${last_name}`.toLowerCase();
-      return (
-        first_name.toLowerCase().includes(query.toLowerCase()) ||
-        last_name.toLowerCase().includes(query.toLowerCase()) ||
-        fullName.includes(query.toLowerCase())
-      );
-    });
-    setFilteredList(filtered);
-  };
+  }, [debouncedSearchText]);
+
   const onChangeText = (text: string) => {
     const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
     setSearchText(q);
-    handleSearch(q?.trim());
   };
+
   const renderFriends = ({ item }: { item: FriendsDataPropType }) => {
     let profileUrl = item?.profile_image
       ? {
@@ -127,7 +137,7 @@ const PlayerSearchModal = ({
             <TextInput
               onChangeText={onChangeText}
               value={searchText}
-              placeholder={`${t('Labels.contacts.searchPlayers')}`}
+              placeholder={`${t('Labels.brackets.searchName')}`}
               placeholderTextColor={Color.aquaMarine1}
               style={playerSearchModalStyles.searchInput}
               autoFocus={true}
@@ -142,6 +152,14 @@ const PlayerSearchModal = ({
             scrollEnabled={true}
             renderItem={renderFriends}
             contentContainerStyle={{ marginBottom: 10 }}
+            ListEmptyComponent={
+              <View style={playerSearchModalStyles.emptyListContainer}>
+                <Text
+                  content={`${t('Labels.brackets.emptyFriendText')}`}
+                  style={playerSearchModalStyles.emptyListText}
+                />
+              </View>
+            }
           />
           {isMultiSelect && (
             <Button
