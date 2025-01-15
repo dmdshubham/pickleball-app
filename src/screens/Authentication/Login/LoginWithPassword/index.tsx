@@ -44,7 +44,9 @@ const LoginWithPassword = ({ route }) => {
 
   const passwordInputRef = useRef(null);
 
-  const [passwordVal, setPasswordVal] = useState(password ? password : '');
+  const [passwordVal, setPasswordVal] = useState<string | undefined>(
+    password ? password : '',
+  );
   const [toggleEye, setToggleEye] = useState(true);
   const [inputError, setError] = useState<unknown | string>(null);
   const userProps = useUserTrackingProps();
@@ -74,7 +76,7 @@ const LoginWithPassword = ({ route }) => {
       screenName: LOGIN_WITH_PASSWORD,
     });
   };
-  const handleOnChange = value => {
+  const handleOnChange = (value: string) => {
     setError('');
     setPasswordVal(value);
   };

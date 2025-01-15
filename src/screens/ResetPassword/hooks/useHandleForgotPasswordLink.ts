@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { Linking } from 'react-native';
 
 export const useHandleForgotPasswordLink = () => {
-  const [secretId, setSecretId] = useState(null);
+  const [secretId, setSecretId] = useState<string | null>(null);
   const handleDeepLink = (url: string) => {
     const queryString = url.split('?')[1];
     if (queryString) {
@@ -22,7 +22,6 @@ export const useHandleForgotPasswordLink = () => {
             changePassword: true,
             secret: secret,
           });
-          console.log(`Found secret: ${secret}`);
         }
       }
     }

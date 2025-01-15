@@ -4,11 +4,12 @@ import {
   resetData,
   ssoForgotPassword,
 } from '@redux/reducers/ssoForgotPasswordSlice';
+import { AppDispatch, RootState } from '@redux/store';
 
 export const useSsoForgotPassword = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const { loading, error, ssoForgotPasswordData } = useSelector(
-    state => state.reducer.ssoForgotPasswordSlice,
+    (state: RootState) => state.reducer.ssoForgotPasswordSlice,
   );
 
   const callChangeUserPassword = (params: SsoForgotPasswordProps) => {
