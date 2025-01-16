@@ -4,7 +4,13 @@ import {
   UserYellow,
   Tournaments_near,
 } from '@assets/images';
-import { ChatEnum, GameType, GameTypeToShow, ProfileEnum, SliceNames } from '@constants/common';
+import {
+  ChatEnum,
+  GameType,
+  GameTypeToShow,
+  ProfileEnum,
+  SliceNames,
+} from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
 import ChatGameIcon from '@assets/images/chatGameIcon';
@@ -178,6 +184,7 @@ const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
 export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
 export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
+export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
