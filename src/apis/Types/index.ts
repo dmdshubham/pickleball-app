@@ -41,11 +41,12 @@ export interface SearchLocationParamsProps {
 }
 
 export interface GameRequestEndpointParams {
-  page: Number;
-  limit?: Number;
+  page: number;
+  limit?: number;
 }
 
 export interface GameInviteEndpointParams {
-  gameId: Number;
+  gameId: number;
   friends_ids?: string[];
+  group_id?: number[];
 }

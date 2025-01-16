@@ -1,7 +1,11 @@
 import { useDispatch, useSelector } from 'react-redux';
-import {GameInviteEndpointParams } from '@apis/Types';
+import { GameInviteEndpointParams } from '@apis/Types';
 import { AppDispatch, RootState } from '@redux/store';
-import { inviteFriendsToGame, resetGameInviteData } from '@redux/reducers/inviteToGameSlice';
+import {
+  inviteFriendsToGame,
+  inviteGroupsToGame,
+  resetGameInviteData,
+} from '@redux/reducers/inviteToGameSlice';
 import { useEffect } from 'react';
 
 export const useGameInvite = () => {
@@ -21,5 +25,9 @@ export const useGameInvite = () => {
     dispatch(inviteFriendsToGame(params));
   };
 
-  return { loading, error, gameInviteData, inviteFriends };
+  const inviteGroups = (params: GameInviteEndpointParams) => {
+    dispatch(inviteGroupsToGame(params));
+  };
+
+  return { loading, error, gameInviteData, inviteFriends, inviteGroups };
 };

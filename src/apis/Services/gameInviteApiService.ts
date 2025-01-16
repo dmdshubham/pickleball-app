@@ -1,5 +1,4 @@
-
-import { postData } from '@apis/Config/commonRequests';
+import { getData, postData } from '@apis/Config/commonRequests';
 import { GameInviteEndpointParams } from '../Types';
 import API_ENDPOINTS, { GAME_ENDPOINT } from '@apis/Config/apiEndpoints';
 
@@ -11,5 +10,22 @@ export const inviteFriendsToGameApi = async (
     friends_ids: inviteToGameParam.friends_ids
   }
   const response = await postData(url, body);
+  return response;
+};
+
+export const inviteGroupToGameApi = async (
+  inviteToGameParam: GameInviteEndpointParams,
+) => {
+  const url = `${API_ENDPOINTS.GAME_INVITE_GROUPS}`;
+  const body = {
+    game_id: inviteToGameParam.gameId,
+    group_id: inviteToGameParam.group_id,
+  };
+  const response = await postData(url, body);
+  return response;
+};
+
+export const getUserGroupsApi = async () => {
+  const response = await getData(API_ENDPOINTS.USERS_GROUPS);
   return response;
 };
