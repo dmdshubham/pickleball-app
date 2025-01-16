@@ -1,6 +1,6 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
-import { ModalProps, ViewProps, ViewStyle } from 'react-native';
+import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
 import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
@@ -261,6 +261,8 @@ export interface ModalViewProps extends ModalProps {
   animation?: ModalProps['animationType'];
   onRequestClose?: () => void;
   isSwipable?: boolean;
+  showBlurBackground?: boolean;
+  style?: ViewStyle;
 }
 
 export interface GameDirectoryTypeProps {
@@ -433,3 +435,14 @@ export type IDraggablePosition = {
 } | null;
 
 export type IDraggablePositionStyle = ViewStyle | null | undefined;
+
+export interface ShareQRCodeProps {
+  qrValue: string;
+  isVisible: boolean;
+  onPressButton: () => void;
+  joinToDescription?: string;
+  qrTitle: string;
+  buttonTitle: string;
+  leftIconComponent?: ReactNode;
+  titleStyle?: TextStyle;
+}

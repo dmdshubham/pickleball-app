@@ -280,6 +280,12 @@ export enum BracketBuilderEnum {
   COURTS = 'courts',
   MATCHES = 'matches',
   POOLS = 'pools',
+  GAME_DAY = 'Game Day',
+  EDIT = 'Edit',
+  DUPLICATE = 'Duplicate',
+  DELETE = 'Delete',
+  UPCOMING = 'Upcoming',
+  PAST = 'Past',
 }
 
 export enum BracketFormatEnum {
@@ -305,4 +311,9 @@ export enum BlurTypeEnum {
   DARK = 'dark',
   LIGHT = 'light',
   XLIGHT = 'xlight',
+}
+
+export enum CameraTypeEnum {
+  front = 'front',
+  back = 'back'
 }

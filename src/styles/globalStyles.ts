@@ -234,6 +234,13 @@ const globalStyles = StyleSheet.create({
     shadowRadius: Radius.radius4,
   },
   modalStyle: { width: Percentages.hundred, alignSelf: Alignment.center },
+  blurViewStyle: {
+    position: Position.absolute,
+    top: Spacing.xxSmall,
+    left: Spacing.xxSmall,
+    bottom: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+  },
 });
 
 export default globalStyles;

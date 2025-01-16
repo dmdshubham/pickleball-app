@@ -28,6 +28,7 @@ const CommonAlertModal = ({
   transparentButtonTitle,
   hideTextContent,
   children,
+  hideTransparentButton,
 }: CommonAlertModalProps) => {
   return (
     <Modal
@@ -60,9 +61,14 @@ const CommonAlertModal = ({
                         ? styles.buttonColumnContainer
                         : null,
                     ]}>
+                    {!hideTransparentButton ? (
                     <Button
                       activeOpacity={Opacity.opacity7}
-                      onPress={onPressTransparentButton}
+                      onPress={() => {
+                          if (onPressTransparentButton) {
+                            onPressTransparentButton();
+                          }
+                        }}
                       width={
                         buttonDirection === FlexDirection.column
                           ? Percentages.hundred
@@ -76,6 +82,7 @@ const CommonAlertModal = ({
                       role={ButtonRole.transparentContainerYellow}
                       color={Color.white}
                     />
+                    ) : null}
                     <Button
                       activeOpacity={Opacity.opacity7}
                       onPress={onPressFilledButton}

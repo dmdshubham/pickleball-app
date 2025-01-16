@@ -28,34 +28,15 @@ import { CalendarImg } from '@assets/images';
 import {
   MyGamesData,
   BracketsInviteData,
+  scheduleGameDayData,
 } from '../../../data/DummyDataList';
-import { CellRendererProps, SwitchHeaderButtonProps } from '../types';
+import { CellRendererProps } from '../types';
 import { bracketBuilderStyles, gameCardStyles } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
 import GameCard from '../components/MyGameCard';
 import CalendarDateSeleteModal from '@components/CalendarModal';
-
-const SwitchHeaderButton = ({
-  title,
-  selected,
-  count,
-  onPress,
-}: SwitchHeaderButtonProps) => {
-  return (
-    <TouchableOpacity
-      activeOpacity={Opacity.opacity7}
-      onPress={onPress}
-      style={[
-        bracketBuilderStyles.switchButtonStyle,
-        selected && bracketBuilderStyles.selectedTab,
-      ]}>
-      <Text style={bracketBuilderStyles.switchButtonTitle} content={title} />
-      <View style={bracketBuilderStyles.countBackground}>
-        <Text content={String(count)} style={bracketBuilderStyles.countText} />
-      </View>
-    </TouchableOpacity>
-  );
-};
+import GameDayModal from '../components/GameDayModal';
+import { SwitchHeaderButton } from '../components/SwitchHeaderButton';
 
 const MyGames = () => {
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -69,6 +50,7 @@ const MyGames = () => {
     timestamp: CountInt.count0,
     dateString: '',
   });
+  const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
 
   const today = new Date();
   const maxDate = today.setMonth(today.getMonth() + Length.length1);
@@ -94,6 +76,19 @@ const MyGames = () => {
       </View>
     );
   };
+  const _handleOptionSelect = (val: string) => {
+    switch (val) {
+      case BracketBuilderEnum.GAME_DAY:
+        setShowGameDayModal(true);
+        break;
+      case BracketBuilderEnum.EDIT:
+        break;
+      case BracketBuilderEnum.DUPLICATE:
+        break;
+      case BracketBuilderEnum.DELETE:
+        break;
+    }
+  };
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -117,7 +112,7 @@ const MyGames = () => {
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
-        {MyGamesData?.length > 0 || BracketsInviteData?.length > 0 ? (
+        {MyGamesData?.length > Length.length0 || BracketsInviteData?.length > Length.length0 ? (
           <View style={bracketBuilderStyles.topButtonRowContainer}>
             <Button
               onPress={() => {}}
@@ -157,6 +152,7 @@ const MyGames = () => {
                 age={item?.age}
                 roundName={item?.round}
                 date={moment(item.date).format(DateFormat.ddd_MMM_DD_h_MM_A)}
+                onPressOptions={val => _handleOptionSelect(val)}
               />
             )}
           />
@@ -198,6 +194,11 @@ const MyGames = () => {
             setSelectedDate(day);
             setShowCalendar(false);
           }}
+        />
+        <GameDayModal
+          onRequestClose={() => setShowGameDayModal(false)}
+          isVisible={showGameDayModal}
+          data={scheduleGameDayData}
         />
       </View>
     </CommonSafeAreaView>

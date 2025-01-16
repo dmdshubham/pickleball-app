@@ -11,3 +11,17 @@ export interface UserTopTabProps {
   setIsSearchEnable: () => void;
   friendListInfo?:[]
 }
+export interface Friend {
+  uuid: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  handle: string | null;
+  profile_image: string | null;
+  phone: string;
+  phone_full: string;
+  is_followed: boolean;
+}
+export interface RenderFriendsProps {
+  item: Friend;
+}

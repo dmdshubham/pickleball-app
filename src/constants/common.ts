@@ -204,7 +204,10 @@ export enum Dimension {
   dimension110 = 110,
   dimension125 = 125,
   dimension129 = 129,
+  dimension194 = 194,
   dimension200 = 200,
+  dimension230 = 230,
+  dimension260 = 260,
   dimension295 = 295,
   dimension350 = 350,
   dimension680 = 350,
@@ -222,6 +225,7 @@ export enum IconSize {
   large4 = 24,
   large5 = 26,
   xlarge1 = 32,
+  iconSize36 = 36,
 }
 
 export enum FlexDirection {
@@ -284,6 +288,7 @@ export enum DateFormat {
   MMM_DD_YYYY = 'MMM DD, YYYY',
   MMM_DD_YYY_h_MM_A = 'DD MMM YYYY, h:mm A',
   HH_mm = 'HH:mm',
+  ddd_MMM_DD = 'ddd MMM DD',
 }
 
 export enum Alignment {
@@ -432,6 +437,7 @@ export enum Percentages {
   percent50 = '50%',
   percent110 = '110%',
   percent18 = '18%',
+  percent92 = '92%',
 }
 
 export enum Keys {
@@ -784,6 +790,8 @@ export const Radius = {
   radius3: 3,
   radius4: 4,
   radius5: 5,
+  radius10: 10,
+  radius20: 20,
 };
 
 export const zIndex = {
@@ -834,6 +842,8 @@ export const HitSlop = {
 };
 
 export enum Flex {
+  flexPoint2 = 0.2,
+  flexPoint3 = 0.3,
   flexPoint5 = 0.5,
   flexPoint6 = 0.6,
   flexPoint7 = 0.7,
