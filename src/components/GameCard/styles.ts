@@ -9,12 +9,12 @@ import {
   windowHeight,
   Dimension,
   BorderWidth,
+  Percentages,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   listMainView: {
     borderRadius: BorderRadius.medium4,
-    marginHorizontal: Spacing.medium4,
     marginTop: Spacing.medium4,
   },
   cardHeaderView: {
@@ -28,6 +28,10 @@ export const styles = StyleSheet.create({
   },
   gameTypeView: {
     flexDirection: FlexDirection.row,
+    width: Percentages.percent85
+  },
+  gameType: {
+    width: Percentages.percent75,
   },
   level: {
     marginLeft: Spacing.small4
