@@ -147,18 +147,6 @@ const ProfileAvailability = ({
     deleteAvailability(params);
   };
 
-  const isNextDisabled = fromAddAvailability
-    ? false
-    : availableData?.length === 0
-      ? true
-      : false;
-      
-  const nextButtonRole = fromAddAvailability
-    ? ButtonRole.primary
-    : availableData?.length > 0
-      ? ButtonRole.primary
-      : ButtonRole.default;
-
   const _handleNextPress = () => {
     navigate(FINAL_SUCCESS);
   };
@@ -218,8 +206,7 @@ const ProfileAvailability = ({
         <View style={[globalStyles.footer, styles.footerBg]}>
           {route?.params?.fromMyAccount ? null : (
             <OnboardingFooter
-              isNextDisable={isNextDisabled}
-              role={nextButtonRole}
+              role={ButtonRole.primary}
               onBackPress={() => {
                 fromAddAvailability ? handleClose && handleClose() : goBack();
               }}

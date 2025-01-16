@@ -274,7 +274,8 @@ export const Labels = {
     allPlayersDuprGame:
       'Require all players agree to submit results to DUPR prior to game start',
     youAreOrganiser: 'You’re the organiser',
-    GamePermission: 'Game Permissions',
+    GamePermission: 'Game Permissions', 
+    GameOptions: 'Game Options',
     allowPlayerTo: 'Allow players to',
     gameRepeate: 'Does this game repeat',
     inviteOther: 'Invite others',
@@ -499,7 +500,7 @@ export const Labels = {
     Calendar: 'Calendar',
     ViewMonth: 'View month',
     ViewWeek: 'View week',
-    Players: 'players',
+    Players: 'Players',
     noLimit: 'No limit',
   },
   gameInvite: {

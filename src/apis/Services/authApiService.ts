@@ -1,7 +1,11 @@
 // TODO: APIs related to Auth like login, logout, password change, forget password etc
 
 import { getData, patchData, postData } from '@apis/Config/commonRequests';
-import { ChangePasswordParams, LoginEndpointParams } from '../Types';
+import {
+  ChangePasswordParams,
+  LoginEndpointParams,
+  SsoForgotPasswordProps,
+} from '../Types';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import { PBGO_TOKEN_VALUE } from '@constants/common';
 import { UpdateUserDetailsApiPropType } from '@screens/PersonalInfo/types';
@@ -82,5 +86,10 @@ export const confirmVerificationCode = async (params: {
   phone_country_id: number;
 }) => {
   const response = await postData(API_ENDPOINTS.CONFRIM_OTP, params);
+  return response;
+};
+
+export const ssoForgotPasswordAPI = async (params: SsoForgotPasswordProps) => {
+  const response = await postData(API_ENDPOINTS.SSO_FORGOT_PASSWORD, params);
   return response;
 };

@@ -25,7 +25,9 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
     setSelectedTime(formattedTime);
     hideDatePicker();
   };
- 
+
+  moment.locale('en');
+
   return (
     <View style={styles.monthSubContainer}>
       <View style={styles.rowCenter}>
@@ -54,9 +56,10 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
         date={selectedTime ? moment(selectedTime).toDate() : new Date()}
         onConfirm={handleConfirm}
         onCancel={hideDatePicker}
+        is24Hour={false}
       />
     </View>
   );
 };
- 
+
 export default TimeComponent;

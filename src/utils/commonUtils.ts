@@ -52,6 +52,7 @@ import {
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import { ShowGlobalToast } from './toastProvider';
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -648,7 +649,7 @@ export const getDateData = (dateObj: string) => {
     timestamp: moment(date).valueOf(),
     dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
     hour: date.getUTCHours(),
-    minute: date.getUTCMinutes(),
+    minute: date.getUTCMinutes() < 10 ? `0${date.getUTCMinutes()}` : date.getUTCMinutes(),
     isObjFormat: true,
   };
 };
@@ -680,3 +681,22 @@ export const isTimeSame = (date1, date2) => {
     return date1 === null || date2 === null;
   }
 };
+
+export function formatPhoneNumberWithCountryCode(
+  countryCode: string,
+  phoneNumber: string
+): string {
+  const cleanedNumber = phoneNumber.replace(/\D/g, '');
+
+  if (countryCode === '+1') {
+    if (cleanedNumber.length !== 10) {
+      ShowGlobalToast('Invalid US phone number: must be 10 digits.');
+    }
+    return `+1 (${cleanedNumber.slice(0, 3)}) ${cleanedNumber.slice(
+      3,
+      6
+    )}-${cleanedNumber.slice(6)}`;
+  } else {
+    return `${countryCode}${cleanedNumber}`;
+  }
+}

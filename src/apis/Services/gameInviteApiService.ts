@@ -1,0 +1,15 @@
+
+import { postData } from '@apis/Config/commonRequests';
+import { GameInviteEndpointParams } from '../Types';
+import API_ENDPOINTS, { GAME_ENDPOINT } from '@apis/Config/apiEndpoints';
+
+export const inviteFriendsToGameApi = async (
+  inviteToGameParam: GameInviteEndpointParams,
+) => {
+  const url = `${GAME_ENDPOINT}/${inviteToGameParam.gameId}/${API_ENDPOINTS.GAME_INVITE_FRIENDS}`;
+  const body = {
+    friends_ids: inviteToGameParam.friends_ids
+  }
+  const response = await postData(url, body);
+  return response;
+};

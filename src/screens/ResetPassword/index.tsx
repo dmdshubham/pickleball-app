@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Buttons } from '@constants/labels';
 import ImageBackground from '@components/ImageBackground';
 import { View } from 'react-native';
@@ -15,15 +15,48 @@ import { RESET_PASSWORD, RESET_PASSWORD_EMAIL_LINK } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useForgotPassword } from './hooks/useForgotPassword';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useHandleForgotPasswordLink } from './hooks/useHandleForgotPasswordLink';
 
-const ResetPassword = () => {
+const ResetPassword = ({ route }) => {
+  const {
+    params: { email },
+  } = route;
   const userProps = useUserTrackingProps();
+  const {
+    loading,
+    forgotPasswordData,
+    postForgotPassword,
+    callClearForgotPasswordData,
+  } = useForgotPassword();
+  useEffect(() => {
+    callClearForgotPasswordData();
+  }, []);
+  useEffect(() => {
+    console.log('forgotPasswordData', forgotPasswordData);
+    if (forgotPasswordData?.message) {
+      callClearForgotPasswordData();
+      navigateToResetPasswordEmailLink(true);
+    }
+  }, [forgotPasswordData]);
 
   const navigateToResetPasswordEmailLink = (resetPassword = false) => {
-    navigate(RESET_PASSWORD_EMAIL_LINK, { resetPassword: resetPassword });
-    amplitudeTrackEvent(amplitudeEvents.RESET_PASSWORD, userProps, {
-      screenName: RESET_PASSWORD
+    navigate(RESET_PASSWORD_EMAIL_LINK, {
+      resetPassword: resetPassword,
+      email: email,
     });
+    amplitudeTrackEvent(amplitudeEvents.RESET_PASSWORD, userProps, {
+      screenName: RESET_PASSWORD,
+    });
+  };
+
+  const handleForPassword = () => {
+    const params = {
+      email: email,
+      request_type: 'email',
+    };
+    postForgotPassword(params);
   };
 
   return (
@@ -31,6 +64,7 @@ const ResetPassword = () => {
       <View style={globalStyles.imgBgContainer}>
         <KeyboardAvoidView>
           <ResetPasswordHeader />
+          <ActivityIndicatorComponent visible={loading} />
           <Button
             onPress={() => navigateToResetPasswordEmailLink(false)}
             title={'Buttons.EMAIL_SIGNIN_LINK'}
@@ -41,7 +75,7 @@ const ResetPassword = () => {
           <NoNeedToResetTxt />
           <DividerLine />
           <Button
-            onPress={() => navigateToResetPasswordEmailLink(true)}
+            onPress={handleForPassword}
             title={'Buttons.RESET_PASSWORD'}
             role={ButtonRole.transparentContainerYellow}
             color={Color.white}

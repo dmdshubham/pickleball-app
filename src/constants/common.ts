@@ -275,7 +275,7 @@ export enum DateFormat {
   DD = 'DD',
   MMM = 'MMM',
   YYYY_MM = 'YYYY-MM',
-  HH_mm = 'HH:mm'
+  HH_mm = 'HH:mm',
 }
 
 export enum Alignment {
@@ -519,6 +519,10 @@ export enum SliceNames {
   blockUser = 'blockUser',
   unblockuser = 'unblockUser',
   reportUser = 'reportUser',
+  gameRequest = 'gameRequest',
+  gameInvite = 'gameInvite',
+  forgotPassword = 'forgotPassword',
+  ssoForgotPassword = 'ssoForgotPassword',
 }
 
 export enum GameType {
@@ -527,6 +531,21 @@ export enum GameType {
   PRACTICE = 'Practice', // game_format_id = 4
   DRILLS = 'Drills', // game_format_id = 5
   SKINNY_SINGLES = 'Skinny Singles', // removed from beta release, game_format_id = 2
+}
+
+export enum GameTypeToShow {
+  SINGLES = 'Singles', // game_format_id = 1
+  DOUBLES = 'Doubles', // game_format_id = 3
+  PRACTICE = 'Practice', // game_format_id = 4
+  DRILLS = 'Drills', // game_format_id = 5
+  SKINNY_SINGLES = 'Skinny Singles', // removed from beta release, game_format_id = 2
+}
+
+export enum PlayerType {
+  MENS = `Men's`, // players_type_id = 1
+  WOMENS = `Women's`, // players_type_id = 2
+  MIXED = 'Mixed', // players_type_id = 3
+  COED = 'Co-ed', // players_type_id = 4
 }
 
 export const SkillLevelRange = [
@@ -712,6 +731,7 @@ export const Timeout = {
   timeout2Sec: 2000,
   timeout3Sec: 3000,
   timeout4Sec: 4000,
+  timeout5Sec: 5000,
 };
 
 export const PointValue = {
@@ -742,3 +762,8 @@ export enum ToastEnumType {
   info = 'info',
   warning = 'warning',
 }
+
+export const HitSlop  = {
+  hitSlop30 : 30,
+  hitSlop50 : 50
+};
