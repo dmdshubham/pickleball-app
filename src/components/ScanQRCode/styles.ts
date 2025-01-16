@@ -27,7 +27,7 @@ export const scanQRStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   bottomSheetContainer: {
-    padding: Spacing.xxSmall,
+    paddingHorizontal: Spacing.xxSmall,
     overflow: Overflow.HIDDEN,
     height: Percentages.percent92,
   },
