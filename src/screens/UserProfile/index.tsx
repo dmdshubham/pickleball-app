@@ -6,6 +6,7 @@ import {
   FlatList,
   Image,
   ScrollView,
+  Share,
 } from 'react-native';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
@@ -17,7 +18,7 @@ import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
 import ReportUserModal from './component/ReportUserModal';
-import { ProfileActivityData } from '../../data/DummyDataList';
+import { ProfileActivityData, UserProfileLink } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
@@ -146,7 +147,12 @@ const UserProfile = ({}) => {
     clearReportUserStateData();
   }, [reportUserData]);
 
-  const onPressShare = () => {};
+  const onPressShare = async () => {
+    const link = `${UserProfileLink}${userId}`;
+    const result = await Share.share({
+      message: link,
+    });
+  };
 
   const unfollowUser = () => {
     setAlertModal(false);

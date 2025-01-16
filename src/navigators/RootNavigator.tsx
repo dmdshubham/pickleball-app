@@ -19,6 +19,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import NoInternet from '@screens/NoInternet';
 import { useHandleForgotPasswordLink } from '@screens/ResetPassword/hooks/useHandleForgotPasswordLink';
+import { useHandleUserProfileLink } from '@screens/UserProfile/hooks/useHandleUserProfileLink';
 
 const RootStack = createStackNavigator();
 
@@ -51,6 +52,7 @@ const RootNavigator = () => {
   useInviteGroupLink();
   sentrySetUser(userData);
   useHandleForgotPasswordLink();
+  useHandleUserProfileLink();
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {

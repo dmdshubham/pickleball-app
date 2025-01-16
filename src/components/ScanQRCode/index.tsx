@@ -82,12 +82,14 @@ export const ScanQRCode = ({
         {device == null ? null : (
           <>
             <View style={scanQRStyles.scannerContainer}>
+              <View>
               <Camera
                 style={scanQRStyles.scanCameraStyle}
                 codeScanner={codeScanner}
                 device={device}
                 isActive={true}
               />
+              </View>
               <View style={scanQRStyles.overlayContainer}>
                 <View style={[scanQRStyles.corner, scanQRStyles.topLeft]} />
                 <View style={[scanQRStyles.corner, scanQRStyles.topRight]} />

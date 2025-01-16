@@ -123,7 +123,11 @@
       "currentPassword": "Current Password",
       "confirmPassword": "Confirm Password",
       "featureNextUp": "This feature is next up",
-      "featureNextDescription": "We’re always hustling to make your experience as awesome as it can be!"
+      "featureNextDescription": "We’re always hustling to make your experience as awesome as it can be!",
+      "deleteAccountHeading": "Delete Your PickleballGo Account",
+      "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
+      "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com.",
+      "pickleballUrl": "pickleball.com."
     },
     "authentication": {
       "Get_Started": "Let’s get started",

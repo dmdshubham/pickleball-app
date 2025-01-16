@@ -194,6 +194,7 @@ const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
 export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
 export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
+export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
@@ -724,7 +725,8 @@ export const pickupPickleball = [
   {
     id: 2,
     title: 'Record a game',
-    description: `You don't want to create a series of organized play although you want to enter results from games you play.`,
+    description:
+      "You don't want to create a series of organized play although you want to enter results from games you play.",
   },
   {
     id: 3,
@@ -743,17 +745,20 @@ export const recordGameFormats = [
   {
     id: 1,
     title: 'Doubles',
-    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+    description:
+      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
   },
   {
     id: 2,
     title: 'Singles',
-    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+    description:
+      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
   },
   {
     id: 3,
     title: 'Skinny singles',
-    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+    description:
+      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
   },
 ];
 
