@@ -1,6 +1,6 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
-import { ModalProps, ViewProps, ViewStyle } from 'react-native';
+import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
 import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
@@ -259,6 +259,8 @@ export interface ModalViewProps extends ModalProps {
   fromSignup?: boolean;
   animation?: ModalProps['animationType'];
   onRequestClose?: () => void;
+  showBlurBackground?: boolean;
+  style?: ViewStyle;
 }
 
 export interface GameDirectoryTypeProps {
@@ -392,11 +394,11 @@ export interface CalendarDateSelectTypeProps {
   minDate?: number;
   maxDate?: number;
   markedDates?: CalendarProps['markedDates'];
-  theme?:CalendarProps['theme'];
-  onDayPress?:CalendarProps['onDayPress'];
-  initialDate?:CalendarProps['initialDate'];
-  isTimeSelect?:boolean
-  selectedTime?:(val: number) => void
+  theme?: CalendarProps['theme'];
+  onDayPress?: CalendarProps['onDayPress'];
+  initialDate?: CalendarProps['initialDate'];
+  isTimeSelect?: boolean;
+  selectedTime?: (val: number) => void;
 }
 
 export interface IDraggableProps {
@@ -408,7 +410,7 @@ export interface IDraggableProps {
   onReleaseDraggable: (releaseDraggableP: IDraggablePosition) => void;
   swap: (index1: number, index2: number) => void;
   renderChild: (isMovedOver: boolean) => React.ReactNode;
-  isDragItem?:boolean
+  isDragItem?: boolean;
 }
 export type IDraggablePosition = {
   index: number;
@@ -417,3 +419,14 @@ export type IDraggablePosition = {
 } | null;
 
 export type IDraggablePositionStyle = ViewStyle | null | undefined;
+
+export interface ShareQRCodeProps {
+  qrValue: string;
+  isVisible: boolean;
+  onPressButton: () => void;
+  joinToDescription?: string;
+  qrTitle: string;
+  buttonTitle: string;
+  leftIconComponent?: ReactNode;
+  titleStyle?:TextStyle
+}
