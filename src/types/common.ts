@@ -1,6 +1,7 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
-import { ModalProps, ViewProps, ViewStyle } from 'react-native';
+import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
+import { CalendarProps } from 'react-native-calendars';
 import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
 interface CourtAvailability {
@@ -260,6 +261,8 @@ export interface ModalViewProps extends ModalProps {
   animation?: ModalProps['animationType'];
   onRequestClose?: () => void;
   isSwipable?: boolean;
+  showBlurBackground?: boolean;
+  style?: ViewStyle;
 }
 
 export interface GameDirectoryTypeProps {
@@ -386,6 +389,19 @@ export interface GeoAddressComponentType {
   short_name: string;
   types: string[];
 }
+
+export interface CalendarDateSelectTypeProps {
+  isVisible: boolean;
+  onPressClose: () => void;
+  minDate?: number;
+  maxDate?: number;
+  markedDates?: CalendarProps['markedDates'];
+  theme?: CalendarProps['theme'];
+  onDayPress?: CalendarProps['onDayPress'];
+  initialDate?: CalendarProps['initialDate'];
+  isTimeSelect?: boolean;
+  selectedTime?: (val: number) => void;
+}
 export type ToastType = 'success' | 'error' | 'info' | 'warning';
 export interface ToastMessage {
   message: string;
@@ -399,4 +415,34 @@ export interface ToastContextType {
 
 export interface ToastProviderProps {
   children: ReactNode;
+}
+
+export interface IDraggableProps {
+  index: number;
+  position?: IDraggablePositionStyle;
+  movingDraggable: IDraggablePosition;
+  onMovingDraggable: (movingDraggablePosition: IDraggablePosition) => void;
+  releaseDraggable: IDraggablePosition;
+  onReleaseDraggable: (releaseDraggableP: IDraggablePosition) => void;
+  swap: (index1: number, index2: number) => void;
+  renderChild: (isMovedOver: boolean) => React.ReactNode;
+  isDragItem?: boolean;
+}
+export type IDraggablePosition = {
+  index: number;
+  pageX: number;
+  pageY: number;
+} | null;
+
+export type IDraggablePositionStyle = ViewStyle | null | undefined;
+
+export interface ShareQRCodeProps {
+  qrValue: string;
+  isVisible: boolean;
+  onPressButton: () => void;
+  joinToDescription?: string;
+  qrTitle: string;
+  buttonTitle: string;
+  leftIconComponent?: ReactNode;
+  titleStyle?: TextStyle;
 }

@@ -1,0 +1,115 @@
+import { StyleSheet } from 'react-native';
+import {
+  Alignment,
+  BorderRadius,
+  BorderWidth,
+  Color,
+  Dimension,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Percentages,
+  Spacing,
+} from '@constants/common';
+import { rh, rw } from '@utils/commonUtils';
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: Spacing.xSmall1,
+    marginTop: rh(Spacing.small2),
+  },
+  toggleContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+    marginVertical: Spacing.small2,
+  },
+  marginTopLarge: {
+    marginTop: Spacing.xLarge2,
+  },
+  normalText: {
+    color: Color.white,
+    fontSize: FontSizes.fontSmall4,
+    lineHeight: Spacing.medium3,
+    fontFamily: Fonts.workSansMedium,
+  },
+  lockOptView: {
+    backgroundColor: Color.greyDark,
+    paddingHorizontal: Spacing.large2,
+    paddingVertical: Spacing.large1,
+    borderRadius: Spacing.medium4,
+    marginTop: Spacing.large2,
+  },
+  lockOptText: {
+    color: Color.lightWhite,
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large1,
+    fontFamily: Fonts.sfProRegular,
+  },
+  courtNumberText: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+  },
+  courtNameText: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium5,
+    fontFamily: Fonts.workSansMedium,
+    marginTop: Spacing.medium2,
+    marginBottom: Spacing.medium3,
+  },
+  playerSelectionButonView: {
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    borderRadius: BorderRadius.large4,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    width: Dimension.dimension200,
+    paddingVertical: Spacing.small2,
+  },
+  bestOfPickerButton: {
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    borderRadius: BorderRadius.medium4,
+    height: null,
+    paddingHorizontal: rw(Spacing.large2),
+    paddingVertical: rw(Spacing.small2),
+    marginVertical: rw(Spacing.small1),
+    width: Percentages.percent60,
+    alignSelf: Alignment.center,
+    borderBottomColor: Color.arcticLime,
+  },
+  poolPlayerSelectionButonView: {
+    alignSelf: Alignment.flex_end,
+    marginBottom: Spacing.medium3,
+  },
+  marginTopMedium4: {
+    marginTop: Spacing.medium4,
+  },
+  marginLeftMedium: {
+    marginLeft: Spacing.medium2,
+  },
+  playerSelectionRowView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    marginTop: Spacing.medium3,
+  },
+  rowSpaceBetween: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+  },
+  buttonContainer: {
+    marginBottom: Spacing.large2,
+    marginTop: Spacing.medium1,
+  },
+  totalPlayersText: {
+    color: Color.white,
+    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.workSansMedium,
+    marginTop: Spacing.medium2,
+    marginBottom: Spacing.medium3,
+  },
+});

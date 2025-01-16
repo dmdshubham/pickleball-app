@@ -4,6 +4,8 @@ import {
   Platform,
   PixelRatio,
   PermissionsAndroid,
+  UIManager,
+  LayoutAnimation,
 } from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
@@ -53,6 +55,12 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast } from './toastProvider';
+
+if (isAndroid) {
+  if (UIManager.setLayoutAnimationEnabledExperimental) {
+    UIManager.setLayoutAnimationEnabledExperimental(true);
+  }
+}
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -263,7 +271,7 @@ export const getGameBgColor = (gameType: string) => {
 
 // Format the date object to specific format
 export const formatDate = (
-  dateObj: string,
+  dateObj: string | number,
   dateFormat: string = DATE_FORMATS.MMMDDYYYY,
 ) => {
   const dateString = moment.utc(dateObj).format(dateFormat);
@@ -640,6 +648,12 @@ export const foramtDateToTime = (time: string) => {
   return moment.utc(time).format(DateFormat.HH_MM_A);
 };
 
+export const showLayoutAnimation = () => {
+  LayoutAnimation.configureNext(
+    LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'),
+  );
+};
+
 export const getDateData = (dateObj: string) => {
   const date = new Date(dateObj);
   return {
@@ -649,7 +663,10 @@ export const getDateData = (dateObj: string) => {
     timestamp: moment(date).valueOf(),
     dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
     hour: date.getUTCHours(),
-    minute: date.getUTCMinutes() < 10 ? `0${date.getUTCMinutes()}` : date.getUTCMinutes(),
+    minute:
+      date.getUTCMinutes() < 10
+        ? `0${date.getUTCMinutes()}`
+        : date.getUTCMinutes(),
     isObjFormat: true,
   };
 };
@@ -682,9 +699,15 @@ export const isTimeSame = (date1, date2) => {
   }
 };
 
+export const formatNumber = (phoneNumber: string) => {
+  const phoneStr = String(phoneNumber);
+  const lastFourDigits = phoneStr.slice(-4);
+  return `*** *** ${lastFourDigits}`;
+};
+
 export function formatPhoneNumberWithCountryCode(
   countryCode: string,
-  phoneNumber: string
+  phoneNumber: string,
 ): string {
   const cleanedNumber = phoneNumber.replace(/\D/g, '');
 
@@ -694,7 +717,7 @@ export function formatPhoneNumberWithCountryCode(
     }
     return `+1 (${cleanedNumber.slice(0, 3)}) ${cleanedNumber.slice(
       3,
-      6
+      6,
     )}-${cleanedNumber.slice(6)}`;
   } else {
     return `${countryCode}${cleanedNumber}`;

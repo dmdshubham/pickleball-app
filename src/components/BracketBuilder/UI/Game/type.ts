@@ -1,0 +1,45 @@
+import { TabId } from '@screens/BracketBuilder/types';
+import { StyleProp, TextStyle, ViewStyle } from 'react-native';
+
+export interface GameAcceptButtonProps {
+  onBackPress: () => void;
+  handleInviteFriend: () => void;
+}
+export interface GameNotAcceptedButtonProps {
+  handlePressAccept: () => void;
+  handlePressDecline: () => void;
+  onBackPress?: () => void;
+  isBackBtn?: boolean;
+  customStyle?: StyleProp<ViewStyle>;
+}
+export interface TabItem {
+  label: string;
+  count?: number;
+}
+export interface TabMeasurement {
+  width: number;
+  x: number;
+}
+export interface ScrollableTabsProps {
+  tabs: TabItem[];
+  activeTab?: number;
+  onTabChange?: (index: number) => void;
+  tabStyle?: ViewStyle;
+  activeTabStyle?: ViewStyle;
+  tabTextStyle?: TextStyle;
+  activeTabTextStyle?: TextStyle;
+  indicatorStyle?: ViewStyle;
+}
+export interface Tab {
+  id: string;
+  label: string;
+  icon?: JSX.Element;
+  isActive?: boolean;
+}
+export interface HeaderProps {
+  datetime: string;
+  tabs: Tab[];
+  onTabPress: (tabId: TabId) => void;
+  activeTabId: string;
+  containerStyle?: ViewStyle;
+}

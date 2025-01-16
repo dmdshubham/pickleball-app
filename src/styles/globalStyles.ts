@@ -5,6 +5,7 @@ import {
   Color,
   CountInt,
   Dimension,
+  Elevation,
   FlexDirection,
   FontSizes,
   FontWeight,
@@ -14,7 +15,9 @@ import {
   Percentages,
   PointValue,
   Position,
+  Radius,
   Spacing,
+  Width,
   windowHeight,
   zIndex,
 } from '../constants/common';
@@ -220,7 +223,24 @@ const globalStyles = StyleSheet.create({
   flexGrow: {
     flexGrow: Spacing.xSmall1,
   },
+  shadow: {
+    elevation: Elevation.elevation3,
+    shadowColor: Color.black,
+    shadowOffset: {
+      height: Height.height1,
+      width: Width.width1,
+    },
+    shadowOpacity: Opacity.opacity3,
+    shadowRadius: Radius.radius4,
+  },
   modalStyle: { width: Percentages.hundred, alignSelf: Alignment.center },
+  blurViewStyle: {
+    position: Position.absolute,
+    top: Spacing.xxSmall,
+    left: Spacing.xxSmall,
+    bottom: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+  },
 });
 
 export default globalStyles;
@@ -239,16 +259,16 @@ export const toastStyles = StyleSheet.create({
   },
   toastTitleWrapper: {
     flexDirection: FlexDirection.row,
-    marginBottom:Spacing.small2
+    marginBottom: Spacing.small2,
   },
-  toastTypeText :{
-    marginLeft: Spacing.medium1
+  toastTypeText: {
+    marginLeft: Spacing.medium1,
   },
-  toastMessage:{
-    marginTop:Spacing.small2
+  toastMessage: {
+    marginTop: Spacing.small2,
   },
-  toastTitle:{
-    fontFamily:Fonts.workSansMedium,
-    fontWeight:FontWeight.medium
-  }
-})
+  toastTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontWeight: FontWeight.medium,
+  },
+});

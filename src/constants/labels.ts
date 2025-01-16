@@ -58,6 +58,11 @@ export const Buttons = {
   REJECT: 'Reject',
   CLOSE: 'Close',
   SendMessage: 'Send Message',
+  DECLINE: 'Decline',
+  COMPLETE: 'Complete',
+  CREATE: 'Create',
+  SAVE_GROUP_SETTING: 'Save group settings',
+  INVITE_PLAYERS: 'Invite Players',
 };
 
 export const Placeholders = {
@@ -251,10 +256,13 @@ export const Labels = {
     IsPlaying: 'is Playing',
     FriendsPlaying: 'Friends Playing',
     No: 'No',
-    AllowAccess:'Allow Access',
-    NoLocationGameText:'Allow access to your location to see all the games near you.',
-    NoLocationCourtText:'Allow access to your location to see all the courts near you.',
-    NoLocationFriendsText:'Allow access to your location to see all the friends near you.'
+    AllowAccess: 'Allow Access',
+    NoLocationGameText:
+      'Allow access to your location to see all the games near you.',
+    NoLocationCourtText:
+      'Allow access to your location to see all the courts near you.',
+    NoLocationFriendsText:
+      'Allow access to your location to see all the friends near you.',
   },
   gameScreen: {
     Game: 'Game',
@@ -628,6 +636,67 @@ export const Labels = {
     resultsPending: 'Results Pending',
     recordResults: 'Record results',
   },
+  scramble: {
+    scrambleTitle: 'Scramble',
+    scrambleInfoDesc:
+      'Enter the details to set up your new pickleball tournament!',
+    eventName: 'Event Name',
+    enterEventName: 'enter event name',
+    ageRange: 'Age range',
+    waitingList: 'Use waiting list',
+    playoff: 'Playoff',
+    setPrivate: 'Set private',
+    countDuprRating: 'Count in DUPR Ratings',
+    gender: 'Gender',
+    from: 'From',
+    to: 'To',
+    any: 'any',
+    ratingRange: 'Rating range',
+    scoreFormat: 'Score format',
+    scoreFormatPlaceholder: '1 to 11 by 2',
+    maxPlayers: 'Max players',
+    unlimited: 'unlimited',
+    dateTime: 'Date & time',
+    repeat: 'Repeat',
+    never: 'never',
+    searchPlayers: 'Search Players',
+    addFriends: 'Add Friends',
+    playersLable: 'Players',
+    tournamentA: 'Tournament A',
+    selectTime: 'Select Time',
+    stopAutomationPrior: 'Stop automation prior to start',
+    specifyGroupMove: 'Specify how many per group move on',
+    didntFindPlayer:
+      'Didn’t find a player? Send an invite link or share qr code.',
+    allowInvitePlayers: 'Allow players to invite others',
+    addLocation: 'Add location',
+    roundRobin: 'Round Robin',
+    bracketType: 'Bracket type',
+  },
+  brackets: {
+    pickupPickleball: 'Pickup Pickleball',
+    invitesYouToPlay: 'Invites you to play',
+    startOver: 'Start over',
+    cancelGame: 'Cancel Game',
+    subPlayer: 'Sub a player',
+    backRound: 'Back to Round 2',
+    deleteAllRoundsDescription:
+      'Are you sure you want to delete all rounds and matches and start the game day over?',
+    cancelGameDesc:
+      'Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.',
+    deleteAllmMtchesRound:
+      'Are you sure you want to delete all matches from Round 3 and unlock Round 2?',
+    lockOtp: 'Lock Opt in/Out',
+    lockOptText:
+      'Click on Opt in/Out to create and edit courts and start the matches.',
+    playersNumber: '17 Players',
+    optOut: 'Opt Out',
+    sendInvites: 'Send Invites',
+    searchName: 'Search Name',
+    lockOptPoolsText:
+      'Click on Opt in/Out to create and edit pools and start the matches.',
+    emptyFriendText:'Search friends with your following list'  
+  },
 };
 
 export const ApiKeys = {
@@ -639,7 +708,7 @@ export const ApiKeys = {
   LATITUDE: 'latitude',
   LONGITUDE: 'longitude',
   CITY: 'city',
-  STATE: 'state'
+  STATE: 'state',
 };
 
 export const InputFieldError = {
@@ -667,4 +736,3 @@ export const ActionBottons = {
   CREATE_GAME: 'Create game',
   EXPLORE_FREINDS: 'Explore Friends',
 };
-
