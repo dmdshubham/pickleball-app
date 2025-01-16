@@ -87,6 +87,7 @@ export const Placeholders = {
   ENTER_NEW_EMAIL: 'Enter a new email',
   ENTER_UNIVERSITY_EMAIL: 'Enter university email',
   PLACEHOLDER_ZERO_NUMBER: 0,
+  RATTING_FROM_PLACEHOLDER: '2.000',
 };
 
 export const Labels = {
@@ -671,6 +672,9 @@ export const Labels = {
     addLocation: 'Add location',
     roundRobin: 'Round Robin',
     bracketType: 'Bracket type',
+    starts: 'Starts',
+    ends: 'Ends',
+    endRepeat: 'End repeat',
   },
   brackets: {
     pickupPickleball: 'Pickup Pickleball',

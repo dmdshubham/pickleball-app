@@ -101,7 +101,8 @@
     "ENTER_UNIVERSITY_EMAIL": "Enter university email",
     "PHONE_NUMBER": "phone number",
     "SEARCH_COUNTRY_CODE": "Search country code",
-    "SEARCH_COUNTRY": "Search country"
+    "SEARCH_COUNTRY": "Search country",
+    "RATTING_FROM_PLACEHOLDER":"2.000"
   },
 
   "Labels": {
@@ -696,7 +697,10 @@
       "allowInvitePlayers":"Allow players to invite others",
       "addLocation":"Add location",
       "roundRobin":"Round Robin",
-      "bracketType":"Bracket type"
+      "bracketType":"Bracket type",
+      "starts":"Starts",
+      "ends": "Ends",
+      "endRepeat":"End repeat"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",

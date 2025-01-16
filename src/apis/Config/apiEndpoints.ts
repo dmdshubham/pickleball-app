@@ -69,6 +69,10 @@ const API_ENDPOINTS = {
   GET_FOLLOWING_LIST: 'v1/users/following/',
   GET_FOLLOWER_LIST: 'v1/users/followers/',
   GET_SEARCH_LIST: 'v1/users/search',
+
+  //Bracket Endpoints
+  CREATE_PICKUP_GAMES: 'v1/pickup-games',
+  GET_SCORE_FORMATS_GAMES: 'v1/pickup-games/score-format-list',
 };
 
 export default API_ENDPOINTS;
