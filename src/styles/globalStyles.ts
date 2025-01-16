@@ -90,7 +90,7 @@ const globalStyles = StyleSheet.create({
     marginLeft: Spacing.small4,
   },
   centeredView: {
-    flex: 1,
+    flex: Spacing.xSmall1,
     justifyContent: Alignment.flex_end,
     alignItems: Alignment.center,
     backgroundColor: 'rgba(103, 101, 109, 0.7)',
@@ -239,16 +239,16 @@ export const toastStyles = StyleSheet.create({
   },
   toastTitleWrapper: {
     flexDirection: FlexDirection.row,
-    marginBottom:Spacing.small2
+    marginBottom: Spacing.small2,
   },
-  toastTypeText :{
-    marginLeft: Spacing.medium1
+  toastTypeText: {
+    marginLeft: Spacing.medium1,
   },
-  toastMessage:{
-    marginTop:Spacing.small2
+  toastMessage: {
+    marginTop: Spacing.small2,
   },
-  toastTitle:{
-    fontFamily:Fonts.workSansMedium,
-    fontWeight:FontWeight.medium
-  }
-})
+  toastTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontWeight: FontWeight.medium,
+  },
+});

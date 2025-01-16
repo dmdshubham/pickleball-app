@@ -1,4 +1,3 @@
-import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import TextWrapper from '@components/TextWrapper';
 import { ButtonRole, Color, Percentages } from '@constants/common';
@@ -7,7 +6,6 @@ import { openPickleballWebsite } from '@utils/authUtils';
 import React from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
-import OnboardingFooter from '@components/Footer/Onboarding';
 import { useTranslation } from 'react-i18next';
 import Button from '@components/Button';
 
@@ -27,11 +25,11 @@ export const DeleteAccountAlert = ({
         <View style={styles.subContainer}>
           <Text
             style={styles.heading}
-            content={t('Labels.common.deleteAccountHeading')}
+            content={'Labels.common.deleteAccountHeading'}
           />
           <Text
             style={[globalStyles.subHeading, globalStyles.marginTop24]}
-            content={t('Labels.common.deleteAccountMessage')}
+            content={'Labels.common.deleteAccountMessage'}
           />
           <TextWrapper>
             <Text
@@ -54,17 +52,17 @@ export const DeleteAccountAlert = ({
           <View style={styles.buttonsView}>
             <Button
               width={Percentages.percent45}
-              title={t('Buttons.CANCEL')}
+              title={'Buttons.CANCEL'}
               role={ButtonRole.transparentContainerYellow}
               color={Color.white}
-              onPress={() => onHandleCancel()}
+              onPress={onHandleCancel}
             />
             <Button
               width={Percentages.percent45}
-              title={t('Buttons.CONTINUE')}
+              title={'Buttons.CONTINUE'}
               role={ButtonRole.primary}
               color={Color.white}
-              onPress={() => onHandleContinue()}
+              onPress={onHandleContinue}
             />
           </View>
         </View>
