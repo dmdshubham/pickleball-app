@@ -7,6 +7,8 @@ import {
   Text,
   TextProps,
   TouchableHighlightProps,
+  TouchableOpacity,
+  TouchableOpacityProps,
 } from 'react-native';
 import {
   ButtonRole,
@@ -18,6 +20,7 @@ import {
   IconSize,
   Spacing,
   Fonts,
+  Opacity,
 } from '../../constants/common';
 import { getContainerStyle, getTextStyle } from './buttonStyles';
 import { IconsLibrary } from '../Icon/iconsLibrary';
@@ -44,7 +47,7 @@ interface ButtonProps {
   round?: boolean;
   subType?: ButtonSubType;
   title: string;
-  color: string;
+  color?: string;
   width?: string;
   image?: string;
   sideImageComponent?: ReactNode;
@@ -52,6 +55,7 @@ interface ButtonProps {
   style?: PressableProps['style'];
   titleStyle?: TextProps['style'];
   showLoadingIndicator?: boolean;
+  activeOpacity?: TouchableOpacityProps['activeOpacity'];
 }
 
 const Button: React.FC<ButtonProps> = ({
@@ -79,18 +83,20 @@ const Button: React.FC<ButtonProps> = ({
   style,
   titleStyle,
   showLoadingIndicator = false,
+  activeOpacity = Opacity.opacity10,
 }) => {
   const { t } = useTranslation();
 
   const onPressButton = (event: any) => onPress && onPress();
   return (
-    <Pressable
+    <TouchableOpacity
+      activeOpacity={activeOpacity}
       onPress={onPressButton}
       disabled={disabled || loading}
       style={[{ width: width }, role && getContainerStyle(role), style]}>
       {sideImageComponent ? sideImageComponent : null}
       {iconName ? (
-        <Icon iconName={iconName} color={Color.white} role={role} />
+        <Icon iconName={iconName} color={iconColor} role={role} />
       ) : null}
       {image ? (
         <Image source={image} style={globalStyles.marginRight12} />
@@ -104,7 +110,7 @@ const Button: React.FC<ButtonProps> = ({
         </Text>
       )}
       {rightImageComponent ? rightImageComponent : null}
-    </Pressable>
+    </TouchableOpacity>
   );
 };
 

@@ -13,7 +13,7 @@ import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate, push } from '@utils/navUtils';
-import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
@@ -24,7 +24,16 @@ import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
-import { ChatEnum, Color, IconSize, User } from '@constants/common';
+import {
+  ChatEnum,
+  Color,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  IconSize,
+  Thickness,
+  User,
+} from '@constants/common';
 import {
   COURT_INFO,
   GROUP_CHANNEL,
@@ -37,7 +46,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Settings from '@assets/images/settings';
-import { checkIsLoginUser } from '@utils/commonUtils';
+import { checkIsLoginUser, rf } from '@utils/commonUtils';
 import {
   SendbirdGroupChannel,
   SendbirdGroupChannelCreateParams,
@@ -56,6 +65,9 @@ import useUnblockUser from './hooks/useUnblockUser';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useSelector } from 'react-redux';
 import useReportUser from './hooks/useReportUser';
+import { ShareQRCode } from '@components/ShareQRCode';
+import { ScanQRCode } from '@components/ScanQRCode';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
@@ -92,6 +104,11 @@ const UserProfile = ({}) => {
     clearReportUserStateData,
     reportUserLoading,
   } = useReportUser();
+  const [showMyQRCode, setShowMyQRCode] = useState<boolean>(false);
+  const [showScanQRCode, setShowScanQRCode] = useState<boolean>(false);
+  const [QrScannedValue, setQrScannedValue] = useState<string>('');
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+
   useEffect(() => {
     getBlockList();
   }, [blockUserData, unblockUserData]);
@@ -253,8 +270,7 @@ const UserProfile = ({}) => {
   };
 
   const handleQRCode = () => {
-    //TODO
-    // QR code functionality will implement here
+    setShowMyQRCode(true);
   };
 
   const onClickDetail = (tabName: string) => {
@@ -265,9 +281,16 @@ const UserProfile = ({}) => {
     });
   };
 
+  const _handleQrValue = (val?: string) => {
+    if (val) {
+      setQrScannedValue(val);
+      setShowSuccessModal(true);
+    }
+  };
+
   return (
-    <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
-      <ActivityIndicatorComponent visible={loading || reportUserLoading} />
+    <CommonSafeAreaView style={styles.container}>
+      {!data && <ActivityIndicatorComponent visible={loading} />}
       <Header
         goBack={() => goBack()}
         title={
@@ -476,6 +499,45 @@ const UserProfile = ({}) => {
         isSheetVisible={reportSuccessModal}
         setSheetVisible={setReportSuccessModal}
       />
+      <ShareQRCode
+        qrValue="userqrcode"
+        leftIconComponent={
+          <QrScanIcon
+            strokeWidth={Thickness.small2}
+            strokeLinecap={ChatEnum.round}
+            strokeLinejoin={ChatEnum.round}
+            style={styles.scanIconStyle}
+          />
+        }
+        buttonTitle="Labels.brackets.scanQr"
+        titleStyle={styles.myQrCodeText}
+        qrTitle="Labels.brackets.myQrCode"
+        onPressButton={() => {
+          setShowMyQRCode(false);
+          setShowScanQRCode(true);
+        }}
+        isVisible={showMyQRCode}
+      />
+      <ScanQRCode
+        scannedValue={_handleQrValue}
+        isVisible={showScanQRCode}
+        onRequestClose={() => setShowScanQRCode(false)}
+      />
+      <CommonAlertModal
+        setSheetVisible={val => setShowSuccessModal(val)}
+        buttonDirection={FlexDirection.column}
+        hideTransparentButton
+        showBlurBackground
+        isSheetVisible={showSuccessModal}
+        onPressFilledButton={() => setShowSuccessModal(false)}
+        content="Labels.brackets.youHaveJoinedTheGame">
+        <Text
+          fontFamily={Fonts.sfProRegular}
+          fontSize={rf(FontSizes.fontMedium1)}
+          style={styles.joinedGameNameText}
+          content="Feb 3, 2025 Doubles Pickup Game" // TODO : STATIC AS OF NOW BECAUSE THIS TEXT SHOULD BE DYNAMIC
+        />
+      </CommonAlertModal>
     </CommonSafeAreaView>
   );
 };

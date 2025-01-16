@@ -1,0 +1,74 @@
+import { useState } from 'react';
+import { View } from 'react-native';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIconAndCalendar';
+import { RootState } from '@redux/store';
+import { useSelector } from 'react-redux';
+import {
+  tabsForGameAttendee,
+  tabsWithRoundRobin,
+  tabsWithKingOfCourt,
+} from '../../../data/DummyDataList';
+import { bracketBuilderStyles } from '../styles';
+import { PickupCreatedGamesParams, TabId } from '../types';
+import { RouteProp, useRoute } from '@react-navigation/native';
+import GamesCreated from '../GameCreated';
+import BracketCourtList from '../KingOfCourt/BracketCourtList';
+import MatchesList from '../KingOfCourt/MatchesList';
+import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
+import BracketPools from '../BracketPools';
+
+const PickupCreatedGames = () => {
+  const route =
+    useRoute<RouteProp<{ params: PickupCreatedGamesParams }, 'params'>>();
+  const { isGameAccepted = false, isOrganiser = false, format } = route.params;
+
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+
+  const [activeTabId, setActiveTabId] = useState<TabId>(
+    BracketBuilderEnum.PLAYERS,
+  );
+
+  const handleTabPress = (tabId: TabId) => {
+    setActiveTabId(tabId);
+  };
+
+  const renderTabContent = () => {
+    switch (activeTabId) {
+      case BracketBuilderEnum.PLAYERS:
+        return <GamesCreated isGameAccepted={isGameAccepted} />;
+      case BracketBuilderEnum.POOLS:
+        return <BracketPools />;
+      case BracketBuilderEnum.COURTS:
+        return <BracketCourtList />;
+      case BracketBuilderEnum.MATCHES:
+        return <MatchesList />;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
+      <View style={bracketBuilderStyles.myGameContainer}>
+        <TabWithIconAndCalendar
+          datetime="Fri Dec 22 8:00 AM" //todo this will came from api, time been not taking it from local
+          tabs={
+            isOrganiser
+              ? format == BracketFormatEnum.ROUND_ROBIN
+                ? tabsWithRoundRobin
+                : tabsWithKingOfCourt
+              : tabsForGameAttendee
+          }
+          onTabPress={handleTabPress}
+          activeTabId={activeTabId}
+        />
+        {renderTabContent()}
+      </View>
+    </CommonSafeAreaView>
+  );
+};
+
+export default PickupCreatedGames;

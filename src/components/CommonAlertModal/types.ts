@@ -1,0 +1,16 @@
+import { ReactNode } from "react";
+
+export interface CommonAlertModalProps {
+  isSheetVisible: boolean;
+  setSheetVisible: (visible: boolean) => void;
+  content: string;
+  showBlurBackground?: boolean;
+  buttonDirection?: string;
+  onPressFilledButton: () => void;
+  onPressTransparentButton?: () => void;
+  filledButtonTitle?: string;
+  transparentButtonTitle?: string;
+  hideTextContent?:boolean;
+  children?: ReactNode;
+  hideTransparentButton?: boolean
+}

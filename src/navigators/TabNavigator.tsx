@@ -13,11 +13,11 @@ import {
   MESSAGE_FEED,
   BRACKET_BUILDER,
   LOGIN_WELCOME,
+  BRACKET_PICKUP_PICKLEBALL,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import BracketBuilder from '@screens/BracketBuilder';
 import ChatFeed from '@screens/Chats';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
@@ -38,6 +38,7 @@ import {
 import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
 import { KeyboardShowEnum } from '@enums/ENUM';
+import BracketsNavigator from './BracketsNavigator';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -194,15 +195,24 @@ const TabNavigator = () => {
         />
 
         <Tab.Screen
-          name={BRACKET_BUILDER}
-          component={BracketBuilder}
+          name={BRACKET_PICKUP_PICKLEBALL}
+          component={BracketsNavigator}
           options={{
             tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (
               <TabBarIcon focused={focused} TabIcon={BracketBuilderIcon} />
             ),
             tabBarLabel: '',
+            unmountOnBlur: true,
           }}
+          listeners={({ navigation }) => ({
+            tabPress: e => {
+              e.preventDefault();
+              navigation.navigate(BRACKET_PICKUP_PICKLEBALL, {
+                screen: BRACKET_PICKUP_PICKLEBALL,
+              });
+            },
+          })}
         />
       </Tab.Navigator>
       <CustomBottomSheet

@@ -3,6 +3,11 @@ import {
   CalendarYellow,
   UserYellow,
   Tournaments_near,
+  DublicateIcon,
+  EditIconPencil,
+  DelectTrashIcon,
+  UsersIcon,
+  CrossIcon,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -10,6 +15,7 @@ import {
   GameTypeToShow,
   ProfileEnum,
   SliceNames,
+  Color,
 } from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
@@ -22,6 +28,10 @@ import UnfollowIcon from '@assets/images/unfollowIcon';
 import BlockIcon from '@assets/images/blockIcon';
 import ReportIcon from '@assets/images/reportIcon';
 import Config from 'react-native-config';
+import User from '@assets/images/user';
+import PoolsIcon from '@assets/images/poolsIcon';
+import MatchIcon from '@assets/images/matcheIcon';
+import StatsIcon from '@assets/images/statsIcon';
 
 export const FilterDummyList = [
   { title: 'All', isSelected: false },
@@ -666,4 +676,613 @@ export const countryPhoneLengthArr = [
   { countryCode: '+256', numberLength: 9 }, // Uganda
   { countryCode: '+260', numberLength: 9 }, // Zambia
   { countryCode: '+263', numberLength: 9 }, // Zimbabwe
+];
+
+export const roundRobinBracketTypeDummyData = [
+  { label: 'Doubles', value: 1 },
+  { label: 'Mixed', value: 2 },
+  { label: 'Singles', value: 3 },
+  { label: 'Skinny', value: 4 },
+];
+
+export const scrambleGenderDummyData = [
+  { label: 'Any', value: 1 },
+  { label: 'Womens', value: 2 },
+  { label: 'Mens', value: 3 },
+];
+
+export const scrambleRepeatDummyData = [
+  { label: 'Never', value: 1 },
+  { label: 'Every Day', value: 2 },
+  { label: 'Every Week', value: 3 },
+  { label: 'Every 2 Weeks', value: 4 },
+];
+
+export const scrambleAgeData = Array.from({ length: 90 }, (_, i) => {
+  const age = i + 10;
+  return { label: `${age}`, value: age };
+});
+export const scrambleStopAutomationPriorData = [
+  { label: '30 minutes', value: 1 },
+  { label: '60 minutes', value: 2 },
+  { label: '90 minutes', value: 3 },
+  { label: '1200 minutes', value: 4 },
+];
+
+export const friendsDummyData = [
+  { name: 'Cara Tyson', isSelected: false, id: 1, ratting: 4.5 },
+  { name: 'Dwaine Wright', isSelected: false, id: 2, ratting: 3.5 },
+  { name: 'Karen Hudson', isSelected: false, id: 3, ratting: 4.5 },
+];
+
+export const pickupPickleball = [
+  {
+    id: 1,
+    title: 'My Games',
+    description:
+      'View all unfinished games you’ve created, been invited to and are scheduled to play in.',
+  },
+  {
+    id: 2,
+    title: 'Record a game',
+    description:
+      "You don't want to create a series of organized play although you want to enter results from games you play.",
+  },
+  {
+    id: 3,
+    title: 'Create and Play now',
+    description:
+      'You and others are ready to play now. Pick your bracket type, enter the players and play.',
+  },
+  {
+    id: 4,
+    title: 'Schedule a Pickup Game',
+    description:
+      'Create a public or private pickup game for the future with players and groups.',
+  },
+];
+export const recordGameFormats = [
+  {
+    id: 1,
+    title: 'Doubles',
+    description:
+      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
+  },
+  {
+    id: 2,
+    title: 'Singles',
+    description:
+      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
+  },
+  {
+    id: 3,
+    title: 'Skinny singles',
+    description:
+      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
+  },
+];
+
+export const schedulePickupGames = [
+  {
+    id: 1,
+    title: 'Scramble',
+    description:
+      'Involves players rotating partners in each round with individual scores accumulating across rounds.',
+  },
+  {
+    id: 2,
+    title: 'Round robin',
+    description:
+      'Has players or teams competing against each other, with points scored per win.',
+  },
+  {
+    id: 3,
+    title: 'King of the court',
+    description:
+      'Teams or players move up or down a court based on their match win or loss.',
+  },
+  {
+    id: 4,
+    title: 'DUPR Rating Session',
+    description: 'Every match counts towards your DUPR rating.',
+  },
+  {
+    id: 5,
+    title: 'Team',
+    description:
+      'Each team has 4 players. Teams compete against each other to gain match points to form an overall team score.',
+  },
+  {
+    id: 6,
+    title: 'Single elimination',
+    description:
+      'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
+  },
+  {
+    id: 7,
+    title: 'Double elimination',
+    description:
+      'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
+  },
+];
+
+export const MyGamesData = [
+  {
+    title: 'Tournament A',
+    round: 'Round Robin',
+    age: '25-35',
+    players: 20,
+    gameLevel: 4.0,
+    date: '2025-01-07T14:30:00',
+  },
+  {
+    title: 'Tournament B',
+    round: 'Round Robin',
+    age: 'any',
+    players: 15,
+    gameLevel: 3.0,
+    date: '2025-01-15T09:00:00',
+  },
+  {
+    title: 'Tournament C',
+    round: 'Round Robin',
+    age: '23-40',
+    players: 10,
+    gameLevel: 2.0,
+    date: '2025-01-21T17:45:00',
+  },
+];
+
+export const BracketsInviteData = [
+  {
+    inviter: {
+      name: 'Jane Kelly',
+      avatar:
+        'https://images.pexels.com/photos/4725133/pexels-photo-4725133.jpeg',
+    },
+    tournamentName: 'Tournament A',
+    format: 'Round robin',
+    ageGroup: 'any',
+    matchDifficulty: '3.0',
+    playersCount: 4,
+    date: '2025-01-07T14:30:00',
+    location: 'Ahemdabad High tech court',
+    invitedDate: '2025-01-06T11:30:00',
+  },
+  {
+    inviter: {
+      name: 'John Doe',
+      avatar:
+        'https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250',
+    },
+    tournamentName: 'Tournament B',
+    format: 'Knockout',
+    ageGroup: '18+',
+    matchDifficulty: '4.0',
+    playersCount: 8,
+    date: '2025-01-019T18:30:00',
+    location: 'New york new pickleball court',
+    invitedDate: '2025-01-17T11:30:00',
+  },
+  {
+    inviter: {
+      name: 'Alice Smith',
+      avatar:
+        'https://images.pexels.com/photos/3228213/pexels-photo-3228213.jpeg',
+    },
+    tournamentName: 'Tournament C',
+    format: 'Double elimination',
+    ageGroup: 'any',
+    matchDifficulty: '2.5',
+    playersCount: 6,
+    date: '2025-02-04T08:30:00',
+    location: 'Pickle ball court',
+    invitedDate: '2025-01-31T11:30:00',
+  },
+  {
+    inviter: {
+      name: 'Bob Johnson',
+      avatar:
+        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpegg',
+    },
+    tournamentName: 'Tournament D',
+    format: 'Single elimination',
+    ageGroup: '21+',
+    matchDifficulty: '3.5',
+    playersCount: 10,
+    date: '2025-01-25T10:00:00',
+    location: 'Eureka valley rec center',
+    invitedDate: '2025-01-22T11:30:00',
+  },
+];
+
+export const GameCardOptionsData = [
+  {
+    title: 'Labels.brackets.gameDay',
+    icon: <UsersIcon />,
+    value: 'Game Day',
+  },
+  {
+    title: 'Labels.brackets.edit',
+    icon: <EditIconPencil />,
+    value: 'Edit',
+  },
+  {
+    title: 'Labels.brackets.dublicate',
+    icon: <DublicateIcon />,
+    value: 'Dublicate',
+  },
+  {
+    title: 'Labels.brackets.delete',
+    icon: <DelectTrashIcon />,
+    value: 'Delete',
+  },
+];
+
+export const bracketTypeData = [
+  { label: 'Doubles', value: 1 },
+  { label: 'Mixed', value: 2 },
+  { label: 'Singles', value: 3 },
+  { label: 'Skinny', value: 4 },
+];
+export const goingMemberList = [
+  {
+    first_name: 'Tamil',
+    handle: 'Tamil',
+    is_admin: false,
+    joined_at: '2024-12-12T07:02:11Z',
+    last_name: 'Tamil',
+    member_id: '1120202f-01d5-466f-8fe5-10763916c0a8',
+    profile_picture:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+  },
+  {
+    first_name: 'Rls',
+    handle: 'Rls',
+    is_admin: false,
+    joined_at: '2024-12-23T15:35:18Z',
+    last_name: 'Rls',
+    member_id: '35ea8591-3fc3-449c-b285-9aa055494d72',
+    profile_picture:
+      'https://pbgo-io.b-cdn.net/profile-images/35ea8591-3fc3-449c-b285-9aa055494d72/kxbg06wvda.jpg',
+  },
+  {
+    first_name: 'Kevin',
+    handle: 'Kevin',
+    is_admin: true,
+    joined_at: '2024-12-11T18:43:53Z',
+    last_name: 'Suman',
+    member_id: '4db64101-b830-480d-9c09-82d978211a27',
+    profile_picture:
+      'https://pbgo-io.b-cdn.net/profile-images/4db64101-b830-480d-9c09-82d978211a27/pzy3ce9gd3.jpg',
+  },
+  {
+    first_name: 'Shanthi',
+    handle: 'Shanthi',
+    is_admin: false,
+    joined_at: '2024-12-12T10:49:01Z',
+    last_name: 'Shanthi',
+    member_id: 'd91e1ab5-debd-4d85-9299-6139ffdfd448',
+    profile_picture:
+      'https://pbgo-io.b-cdn.net/profile-images/d91e1ab5-debd-4d85-9299-6139ffdfd448/1ru6r2hftm.jpg',
+  },
+];
+export const tournamentResults = [
+  {
+    id: '1',
+    match: 'Court: 1',
+    date: 'Sat, 13 April',
+    time: '9:00am',
+    location: 'Santa Barbara Municipal Tennis & Pickleball',
+    team1: [{ player: 'C. Johns' }, { player: 'A. Waters' }],
+    team2: [{ player: 'S. Johns' }, { player: 'K. West' }],
+    score: [
+      { team1: '11', team2: '11' },
+      { team1: '11', team2: '3' },
+      { team1: '2', team2: '2' },
+      { team1: '5', team2: '9' },
+    ],
+    totalScore: { team1: '2', team2: '2' },
+  },
+  {
+    id: '2',
+    match: 'Court: 2',
+    date: 'Sun, 14 April',
+    time: '9:00am',
+    location: 'Eureka Valley',
+    team1: [{ player: 'C. Johns' }],
+    team2: [{ player: 'K. West' }],
+    score: [
+      { team1: '11', team2: '9' },
+      { team1: '1', team2: '11' },
+      { team1: '2', team2: '11' },
+      { team1: '5', team2: '9' },
+    ],
+    totalScore: { team1: '1', team2: '3' },
+  },
+];
+
+export const ScoreCardOptionsData = [
+  {
+    title: 'Labels.brackets.cancelGame',
+    icon: <CrossIcon color={Color.arcticLime} />,
+    id: 1,
+  },
+  {
+    title: 'Labels.brackets.subPlayer',
+    icon: <EditIconPencil />,
+    id: 2,
+  },
+  {
+    title: '2 of 3 all to 11 by 2',
+    icon: <UsersIcon />,
+    id: 3,
+  },
+];
+
+export const MatchRoundArray = ['Round 1', 'Round 2', 'Round 3'];
+
+export const pollsDummyUserData = [
+  { id: '1', name: 'Dirk Dudley', court: 'Court 1' },
+  { id: '2', name: 'Susan Foster', court: 'Court 1' },
+  { id: '3', name: 'Jake Moss', court: 'Court 1' },
+  { id: '4', name: 'Jon Johns', court: 'Court 1' },
+  { id: '5', name: 'Laura Roberts', court: 'Court 2' },
+  { id: '6', name: 'Dwaine Johns', court: 'Court 2' },
+  { id: '7', name: 'Jane Doe', court: 'Court 2' },
+  { id: '8', name: 'Cara Tyson', court: 'Court 2' },
+];
+
+export const dummyCourtOrder = ['Court 1', 'Court 2'];
+export const dummyPoolsOrder = ['Pool 1', 'Pool 2'];
+
+export const poolsDummyUserData = [
+  { id: '1', name: 'Dirk Dudley', pool: 'Pool 1' },
+  { id: '2', name: 'Susan Foster', pool: 'Pool 1' },
+  { id: '3', name: 'Jake Moss', pool: 'Pool 1' },
+  { id: '4', name: 'Jon Johns', pool: 'Pool 1' },
+  { id: '5', name: 'Laura Roberts', pool: 'Pool 2' },
+  { id: '6', name: 'Dwaine Johns', pool: 'Pool 2' },
+  { id: '7', name: 'Jane Doe', pool: 'Pool 2' },
+  { id: '8', name: 'Cara Tyson', pool: 'Pool 2' },
+];
+
+export const pollsDummyTeamsData = [
+  {
+    court: 'Court 1',
+    teams: [
+      {
+        id: 'team1',
+        teamNumber: 1,
+        players: [
+          { id: '1', name: 'J. Wright', court: 'Court 1' },
+          { id: '2', name: 'E. Johns', court: 'Court 1' },
+        ],
+      },
+      {
+        id: 'team2',
+        teamNumber: 2,
+        players: [
+          { id: '3', name: 'L. Roberts', court: 'Court 1' },
+          { id: '4', name: 'D. Johns', court: 'Court 1' },
+        ],
+      },
+    ],
+  },
+  {
+    court: 'Court 2',
+    teams: [
+      {
+        id: 'team3',
+        teamNumber: 1,
+        players: [
+          { id: '5', name: 'Dirk Dudley', court: 'Court 2' },
+          { id: '6', name: 'Susan Foster', court: 'Court 2' },
+        ],
+      },
+      {
+        id: 'team4',
+        teamNumber: 2,
+        players: [
+          { id: '7', name: 'Laura Roberts', court: 'Court 2' },
+          { id: '8', name: 'Dwaine Johns', court: 'Court 2' },
+        ],
+      },
+    ],
+  },
+];
+
+export const tabsWithRoundRobin = [
+  { id: 'players', label: 'Players', icon: <User /> },
+  { id: 'pools', label: 'Pools', icon: <PoolsIcon /> },
+  { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
+  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
+  { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
+];
+export const tabsWithKingOfCourt = [
+  { id: 'players', label: 'Players', icon: <User /> },
+  { id: 'courts', label: 'Courts', icon: <PoolsIcon /> },
+  { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
+  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
+  { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
+];
+
+export const scollableTabs = [
+  { label: 'Playing', count: 3 },
+  { label: 'Not Playing', count: 3 },
+  { label: 'Waitlist', count: 3 },
+  { label: 'Invited', count: 5 },
+];
+
+export const tabsForGameAttendee = [
+  { id: 'players', label: 'Players', icon: <User /> },
+  { id: 'matches', label: 'Matches', icon: <MatchIcon /> },
+  { id: 'stats', label: 'Stats', icon: <StatsIcon /> },
+];
+
+export const friendList = [
+  {
+    uuid: '1f160451-d75d-414f-bfda-ce2013986742',
+    email: 'nivetha@gmail.com',
+    first_name: 'Nivetha',
+    last_name: 'Nivetha',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/1f160451-d75d-414f-bfda-ce2013986742/nfqggju910.jpg',
+    phone: '9943920743',
+    phone_full: '+19943920743',
+    is_followed: false,
+  },
+  {
+    uuid: '86f941ba-3de3-49d0-b942-b0204271651b',
+    email: 'tanima.halder@pickleballs1345.com',
+    first_name: 'Jack',
+    last_name: 'Johnes',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/86f941ba-3de3-49d0-b942-b0204271651b/qqmbmhoy2d.jpg',
+    phone: '9943920743',
+    phone_full: '',
+    is_followed: true,
+  },
+  {
+    uuid: '0d880acf-12c5-46d2-8335-dbb3cb909775',
+    email: 'tanima.halder@pickleball879.com',
+    first_name: 'Jack',
+    last_name: 'Smith',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/0d880acf-12c5-46d2-8335-dbb3cb909775/1ru6r2hftm.jpg',
+    phone: '9943920743',
+    phone_full: '+11234',
+    is_followed: false,
+  },
+  {
+    uuid: '1f160451-d75d-414f-bfda-ce201398674',
+    email: 'nivetha@gmail.com',
+    first_name: 'Jack',
+    last_name: 'Jovi',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/1f160451-d75d-414f-bfda-ce2013986742/nfqggju910.jpg',
+    phone: '9943920743',
+    phone_full: '+19943920743',
+    is_followed: false,
+  },
+  {
+    uuid: '86f941ba-3de3-49d0-b942-b0204271651',
+    email: 'tanima.halder@pickleballs1345.com',
+    first_name: 'Cara',
+    last_name: 'Tyson',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/86f941ba-3de3-49d0-b942-b0204271651b/qqmbmhoy2d.jpg',
+    phone: '9943920743',
+    phone_full: '',
+    is_followed: true,
+  },
+  {
+    uuid: '0d880acf-12c5-46d2-8335-dbb3cb90977',
+    email: 'tanima.halder@pickleball879.com',
+    first_name: 'Karen',
+    last_name: 'Hudson',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/0d880acf-12c5-46d2-8335-dbb3cb909775/1ru6r2hftm.jpg',
+    phone: '9943920743',
+    phone_full: '+11234',
+    is_followed: false,
+  },
+  {
+    uuid: '1f160451-d75d-414f-bfda-c2013986742',
+    email: 'nivetha@gmail.com',
+    first_name: 'Test',
+    last_name: 'Nivetha',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/1f160451-d75d-414f-bfda-ce2013986742/nfqggju910.jpg',
+    phone: '9943920743',
+    phone_full: '+19943920743',
+    is_followed: false,
+  },
+  {
+    uuid: '86f941ba-3de-49d0-b942-b0204271651b',
+    email: 'tanima.halder@pickleballs1345.com',
+    first_name: 'Testing',
+    last_name: 'Das',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/86f941ba-3de3-49d0-b942-b0204271651b/qqmbmhoy2d.jpg',
+    phone: '9943920743',
+    phone_full: '',
+    is_followed: true,
+  },
+  {
+    uuid: '0d80acf-12c5-46d2-8335-dbb3cb909775',
+    email: 'tanima.halder@pickleball879.com',
+    first_name: 'Test Friend',
+    last_name: 'sourav',
+    handle: null,
+    profile_image:
+      'https://pbgo-io.b-cdn.net/profile-images/0d880acf-12c5-46d2-8335-dbb3cb909775/1ru6r2hftm.jpg',
+    phone: '1234',
+    phone_full: '+11234',
+    is_followed: false,
+  },
+];
+export const gameRounds = [
+  { label: 'Best 2 out of 3', value: 1, totalRounds: 3 },
+  { label: '1 to 11 win by 2', value: 2, totalRounds: 1 },
+];
+
+export const playersListData = [
+  {
+    id: '1',
+    name: 'A. Waters',
+    image:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+    fixed: true,
+  },
+  {
+    id: '2',
+    name: 'J. Obama',
+    image:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+    fixed: false,
+  },
+  {
+    id: '3',
+    name: 'M. Smith',
+    image:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+    fixed: false,
+  },
+  {
+    id: '4',
+    name: 'J. Johnes',
+    image:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+    fixed: false,
+  },
+];
+
+export const poolsCourtList = [
+  { label: 'Any Court Count', value: 1, totalRounds: 3 },
+  { label: '2 Court', value: 2, totalRounds: 1 },
+];
+export const poolsDumyList = [
+  { label: '5 pools of 5', value: 1, totalRounds: 3 },
+  { label: '4 pools of 4', value: 2, totalRounds: 1 },
+];
+
+export const scheduleGameDayData = [
+  { date: 'Mon Jan 13', isToday: true, time: '08:00 AM', isSelected: false },
+  { date: 'Wed Jan 15', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Thu Jan 16', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Fri Jan 17', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Sat Jan 18', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Mon Jan 20', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Wed Jan 22', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Thu Jan 23', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Fri Jan 24', isToday: false, time: '08:00 AM', isSelected: false },
 ];

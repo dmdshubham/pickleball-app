@@ -72,6 +72,7 @@ export enum Color {
   transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
   toastBackground = '#272727',
+  errorRed = '#DE5242',
 }
 
 export enum BorderRadius {
@@ -98,6 +99,7 @@ export enum BorderWidth {
   extraSmall = 0,
   extraSmall1 = 1.5,
   small1 = 1,
+  extraSmall2 = 2,
   extraSmall3 = 3,
   small2 = 4,
   small3 = 6,
@@ -202,7 +204,10 @@ export enum Dimension {
   dimension110 = 110,
   dimension125 = 125,
   dimension129 = 129,
+  dimension194 = 194,
   dimension200 = 200,
+  dimension230 = 230,
+  dimension260 = 260,
   dimension295 = 295,
   dimension350 = 350,
   dimension680 = 350,
@@ -218,13 +223,16 @@ export enum IconSize {
   large2 = 20,
   large3 = 22,
   large4 = 24,
+  large5 = 26,
   xlarge1 = 32,
+  iconSize36 = 36,
 }
 
 export enum FlexDirection {
   column = 'column',
   row = 'row',
   wrap = 'wrap',
+  columnReverse = 'column-reverse',
 }
 
 export enum FontWeight {
@@ -275,7 +283,12 @@ export enum DateFormat {
   DD = 'DD',
   MMM = 'MMM',
   YYYY_MM = 'YYYY-MM',
+  ddd_MMM_DD_h_MM_A = 'ddd MMM DD h:mm A',
+  MMM_DD_h_MM_A = 'MMM DD h:mm A',
+  MMM_DD_YYYY = 'MMM DD, YYYY',
+  MMM_DD_YYY_h_MM_A = 'DD MMM YYYY, h:mm A',
   HH_mm = 'HH:mm',
+  ddd_MMM_DD = 'ddd MMM DD',
 }
 
 export enum Alignment {
@@ -342,15 +355,19 @@ export enum Fonts {
 export enum Height {
   height1 = 1,
   height5 = 5,
+  height14 = 14,
   height16 = 16,
   height20 = 20,
+  height24 = 24,
   height30 = 30,
+  height33 = 33,
   height40 = 40,
   height50 = 50,
   height56 = 56,
   height64 = 64,
   height70 = 70,
   height80 = 80,
+  height95 = 95,
   height100 = 100,
   height120 = 120,
   height150 = 150,
@@ -368,9 +385,11 @@ export enum Width {
   width5 = 5,
   width16 = 16,
   width20 = 20,
+  width26 = 26,
   width30 = 30,
   width40 = 40,
   width50 = 50,
+  width180 = 180,
 }
 
 export const windowHeight = Dimensions.get('window').height;
@@ -410,6 +429,7 @@ export enum Percentages {
   percent70 = '70%',
   percent75 = '75%',
   percent80 = '80%',
+  percent82 = '82%',
   percent85 = '85%',
   percent88 = '88%',
   percent40 = '40%',
@@ -417,6 +437,7 @@ export enum Percentages {
   percent50 = '50%',
   percent110 = '110%',
   percent18 = '18%',
+  percent92 = '92%',
 }
 
 export enum Keys {
@@ -434,6 +455,9 @@ export enum Length {
   length4 = 4,
   length5 = 5,
   length6 = 6,
+  length7 = 7,
+  length8 = 8,
+  length9 = 9,
   length10 = 10,
   length15 = 15,
   length30 = 30,
@@ -725,6 +749,7 @@ export const OpenEmailLink = {
 };
 export const Timeout = {
   timeout100: 100,
+  timeout200: 200,
   timeout150: 150,
   timeoutHalfSec: 500,
   Timeout700: 700,
@@ -750,12 +775,59 @@ export const ActionType = {
   LOGOUT: 'LOGOUT',
 };
 
-export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
-export const MILLISECONDS_PER_Minute = 60 * 1000;
+export const Elevation = {
+  elevation1: 1,
+  elevation2: 2,
+  elevation3: 3,
+  elevation4: 4,
+  elevation5: 5,
+  elevation6: 6,
+};
+
+export const Radius = {
+  radius1: 1,
+  radius2: 2,
+  radius3: 3,
+  radius4: 4,
+  radius5: 5,
+  radius10: 10,
+  radius20: 20,
+};
 
 export const zIndex = {
+  zIndex1: 1,
+  zIndex2: 2,
+  zIndex3: 3,
+  zIndex4: 4,
+  zIndex5: 5,
   zIndex1000: 1000,
 };
+
+export enum PickerDisplayEnum {
+  default = 'default',
+  compact = 'compact',
+  inline = 'inline',
+  spinner = 'spinner',
+  clock = 'clock',
+}
+
+export enum PickerModeEnum {
+  date = 'date',
+  time = 'time',
+}
+
+export enum PickerTimeIntervalEnum {
+  interval10 = 10,
+  interval15 = 15,
+}
+export enum TimePickerButtonEnum {
+  dismissed = 'dismissed',
+  set = 'set',
+  neutralButtonPressed = 'neutralButtonPressed',
+}
+
+export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
+export const MILLISECONDS_PER_Minute = 60 * 1000;
 
 export enum ToastEnumType {
   success = 'success',
@@ -764,7 +836,20 @@ export enum ToastEnumType {
   warning = 'warning',
 }
 
-export const HitSlop  = {
-  hitSlop30 : 30,
-  hitSlop50 : 50
+export const HitSlop = {
+  hitSlop30: 30,
+  hitSlop50: 50,
 };
+
+export enum Flex {
+  flexPoint2 = 0.2,
+  flexPoint3 = 0.3,
+  flexPoint5 = 0.5,
+  flexPoint6 = 0.6,
+  flexPoint7 = 0.7,
+  flexPoint8 = 0.8,
+  flexPoint9 = 0.9,
+  flex1 = 1,
+  flex2 = 2,
+  flex3 = 3,
+}

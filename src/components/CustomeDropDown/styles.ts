@@ -1,0 +1,51 @@
+import {
+  Alignment,
+  Color,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Height,
+  Opacity,
+  Spacing,
+  Width,
+} from '@constants/common';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  dropDownMainStyle: {
+    height: Spacing.xxxLarge4,
+    borderBottomColor: Color.dimGray,
+    borderBottomWidth: Opacity.opacity5,
+  },
+  dropDownContainerStyle: {
+    padding: Spacing.medium1,
+    backgroundColor: Color.black,
+    borderColor: Color.dimGray,
+  },
+  items: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+    backgroundColor: Color.black,
+  },
+  listTextStyle: {
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    paddingVertical: Spacing.small4,
+    fontFamily: Fonts.workSansMedium,
+  },
+  selectedTextStyle: {
+    fontSize: FontSizes.fontMedium3,
+    color: Color.white,
+    fontFamily: Fonts.workSansMedium,
+  },
+  placeHolderTextStyle: {
+    fontSize: FontSizes.fontLarge2,
+    color: Color.dimGray,
+    fontFamily: Fonts.workSansMedium,
+  },
+  iconStyle: {
+    width: Width.width20,
+    height: Height.height20,
+  },
+});
