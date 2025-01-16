@@ -694,6 +694,7 @@ export const Labels = {
     searchName: 'Search Name',
     lockOptPoolsText:
       'Click on Opt in/Out to create and edit pools and start the matches.',
+    emptyFriendText:'Search friends with your following list'  
   },
 };
 
