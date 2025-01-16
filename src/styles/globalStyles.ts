@@ -93,7 +93,7 @@ const globalStyles = StyleSheet.create({
     marginLeft: Spacing.small4,
   },
   centeredView: {
-    flex: 1,
+    flex: Spacing.xSmall1,
     justifyContent: Alignment.flex_end,
     alignItems: Alignment.center,
     backgroundColor: 'rgba(103, 101, 109, 0.7)',
