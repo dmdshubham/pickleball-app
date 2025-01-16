@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
@@ -11,7 +12,6 @@ import {
   Thickness,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
-import { StyleSheet } from 'react-native';
 
 export const friendListStyles = StyleSheet.create({
   safeAreaContainer: {
@@ -52,14 +52,14 @@ export const friendListStyles = StyleSheet.create({
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
-  cityDetail:{
+  cityDetail: {
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
-  searchName:{
+  searchName: {
     fontSize: FontSizes.fontLarge2,
-    fontWeight:FontWeight.medium,
+    fontWeight: FontWeight.medium,
     color: Color.dimGray,
     fontFamily: Fonts.workSansMedium,
   },
@@ -84,25 +84,29 @@ export const friendListStyles = StyleSheet.create({
   },
   sendInviteButton: {
     marginTop: rh(Spacing.medium1),
-    marginHorizontal:Spacing.large2
+    marginHorizontal: Spacing.large2,
   },
   buttonTitle: {
     marginLeft: rw(Spacing.small3),
   },
-  searchContainer:{
+  searchContainer: {
     backgroundColor: Color.greyDark,
-    paddingHorizontal:Spacing.medium4,
+    paddingHorizontal: Spacing.medium4,
     paddingVertical: Spacing.medium4,
     borderRadius: Spacing.medium4,
-    marginHorizontal:Spacing.medium3,
-    flexDirection:FlexDirection.row,
-    justifyContent:Alignment.space_between ,
+    marginHorizontal: Spacing.medium3,
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
   },
-  paddingBottom10:{
-    marginHorizontal:Spacing.medium1
+  paddingBottom10: {
+    marginHorizontal: Spacing.medium1,
   },
   qrButtonRowContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+  },
+  joinedGameNameText: {
+    marginVertical: rw(Spacing.medium4),
   },
 });

@@ -12,6 +12,7 @@ import {
   Spacing,
   windowHeight,
 } from '@constants/common';
+import { rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   container: {
@@ -129,4 +130,13 @@ export const styles = StyleSheet.create({
     gap: Spacing.large3,
     paddingHorizontal: Spacing.large3,
   },
+  myQrCodeText:{
+    alignSelf:Alignment.center
+  },
+  scanIconStyle:{
+    marginRight:rw(Spacing.medium1)
+  },
+  joinedGameNameText:{
+    marginVertical: rw(Spacing.medium4),
+  }
 });

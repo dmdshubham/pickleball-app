@@ -15,21 +15,33 @@ import {
   ButtonRole,
   ChatEnum,
   Color,
+  FlexDirection,
+  Fonts,
+  FontSizes,
   Height,
+  Opacity,
+  Percentages,
   Thickness,
   Width,
 } from '@constants/common';
 
 import { INVITE_SUCCESS } from '@constants/screens';
-import { formatNumber } from '@utils/commonUtils';
+import { formatNumber, rf } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { GameInviteLink } from '../../../../data/DummyDataList';
 import { FriendListTypes } from '../../../../types/common';
-import { friendListStyles } from './styls';
+import { friendListStyles } from './styles';
 import { t } from 'i18next';
+import { ShareQRCode } from '@components/ShareQRCode';
+import { ScanQRCode } from '@components/ScanQRCode';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
   const [friendsList, setFirendsList] = useState([]);
+  const [showQrCode, setShowQRCode] = useState<boolean>(false);
+  const [scanQrCode, setScanQRCode] = useState<boolean>(false);
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [QrValue, setQrValue] = useState<string>('');
 
   useEffect(() => {
     setFirendsList(friendListInfo);
@@ -95,21 +107,42 @@ const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
       />
       <View style={friendListStyles.bottomShareContainer}>
         <InviteLink link={GameInviteLink} />
-        <Button
-          sideImageComponent={
-            <QrScanIcon
-              strokeWidth={Thickness.small2}
-              strokeLinecap={ChatEnum.round}
-              strokeLinejoin={ChatEnum.round}
-            />
-          }
-          onPress={() => {}}
-          style={friendListStyles.scanQRButton}
-          color={Color.arcticLime}
-          role={ButtonRole.primary}
-          title={'Labels.chatFeed.scanQrCode'}
-          titleStyle={friendListStyles.buttonTitle}
-        />
+        <View style={friendListStyles.qrButtonRowContainer}>
+          <Button
+            width={Percentages.percent48}
+            activeOpacity={Opacity.opacity7}
+            sideImageComponent={
+              <QrScanIcon
+                strokeWidth={Thickness.small2}
+                strokeLinecap={ChatEnum.round}
+                strokeLinejoin={ChatEnum.round}
+              />
+            }
+            onPress={() => setScanQRCode(true)}
+            style={friendListStyles.scanQRButton}
+            color={Color.arcticLime}
+            role={ButtonRole.primary}
+            title={'Labels.brackets.scanQr'}
+            titleStyle={friendListStyles.buttonTitle}
+          />
+          <Button
+            width={Percentages.percent48}
+            activeOpacity={Opacity.opacity7}
+            sideImageComponent={
+              <QrScanIcon
+                strokeWidth={Thickness.small2}
+                strokeLinecap={ChatEnum.round}
+                strokeLinejoin={ChatEnum.round}
+              />
+            }
+            onPress={() => setShowQRCode(true)}
+            style={friendListStyles.scanQRButton}
+            color={Color.arcticLime}
+            role={ButtonRole.primary}
+            title={'Labels.brackets.shareQR'}
+            titleStyle={friendListStyles.buttonTitle}
+          />
+        </View>
       </View>
       <Button
         onPress={() => handleSendInvites()}
@@ -119,6 +152,39 @@ const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
         title={t('Labels.brackets.sendInvites')}
         titleStyle={friendListStyles.buttonTitle}
       />
+      <ShareQRCode
+        qrTitle="Labels.brackets.shareQRCode"
+        joinToDescription="Labels.brackets.shareQRDescription"
+        qrValue={GameInviteLink}
+        onPressButton={() => setShowQRCode(false)}
+        isVisible={showQrCode}
+        buttonTitle="Buttons.DONE"
+      />
+      <ScanQRCode
+        isVisible={scanQrCode}
+        onRequestClose={() => setScanQRCode(false)}
+        scannedValue={val => {
+          if (val) {
+            setShowSuccessModal(true);
+            setQrValue(val);
+          }
+        }}
+      />
+      <CommonAlertModal
+        setSheetVisible={(val) => setShowSuccessModal(val)}
+        buttonDirection={FlexDirection.column}
+        hideTransparentButton
+        showBlurBackground
+        isSheetVisible={showSuccessModal}
+        onPressFilledButton={() => setShowSuccessModal(false)}
+        content="Labels.brackets.addedUserToGame">
+        <Text
+          fontFamily={Fonts.sfProRegular}
+          fontSize={rf(FontSizes.fontMedium1)}
+          style={friendListStyles.joinedGameNameText}
+          content="Feb 3, 2025 Doubles Pickup Game" // TODO : STATIC AS OF NOW BECAUSE THIS TEXT SHOULD BE DYNAMIC
+        />
+      </CommonAlertModal>
     </CommonSafeAreaView>
   );
 };

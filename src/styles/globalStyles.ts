@@ -228,6 +228,13 @@ const globalStyles = StyleSheet.create({
     shadowOpacity: Opacity.opacity3,
     shadowRadius: Radius.radius4,
   },
+  blurViewStyle: {
+    position: Position.absolute,
+    top: Spacing.xxSmall,
+    left: Spacing.xxSmall,
+    bottom: Spacing.xxSmall,
+    right: Spacing.xxSmall,
+  },
 });
 
 export default globalStyles;

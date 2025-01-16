@@ -742,8 +742,17 @@
       "willBeReplacedBy": "Will be replaced by",
       "in": "In",
       "out": "Out",
-      "lockOptPoolsText": "Click on Opt in/Out to create and edit pools and start the matches.",
+      "lockOptPoolsText":"Click on Opt in/Out to create and edit pools and start the matches.",
       "today": "Today",
+      "scanQr": "Scan QR",
+      "shareQR":"Share QR",
+      "shareQRCode": "Share QR Code",
+      "shareQRDescription":"Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
+      "myQrCode" :"My QR Code",
+      "scanPlayerQR":"Scan player’s profile QR code to invite",
+      "alignTheCodeToFrame": "Align the code within the frame",
+      "addedUserToGame":"You’ve added John Doe to the Pickup Game!",
+      "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list"
     }
   },
