@@ -42,7 +42,7 @@ const NewGameSuccess = () => {
   const maxRating = formatSkillLevel(response?.skill_max_level);
   const game_format = response?.game_format?.game_format;
   const loc_name = response?.location_details?.court_name;
-
+  const gameDetails = `${loc_name} . ${gameType} . ${CountInt.count1}/${playersCount}`
   const handleNewGame = () => {
     navigate(CREATE_NEW_GAME, { isEdit: false });
   };
@@ -78,7 +78,7 @@ const NewGameSuccess = () => {
             style={styles.dateText}
           />
           <Text
-            content={`${loc_name} . ${gameType} . ${CountInt.count1}/${playersCount}`}
+            content={gameDetails}
             style={styles.gameInfoText}
           />
           <View style={styles.btnLogin}>
