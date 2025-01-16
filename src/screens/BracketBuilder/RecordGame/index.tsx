@@ -44,7 +44,7 @@ type RecordGameRouteProps = RouteProp<RootStackParamList, 'RecordGame'>;
 const RecordGame = () => {
   const route = useRoute<RecordGameRouteProps>();
   const [eventName, setEventName] = useState<string>(
-    formatDate(moment().toString(), DateFormat.MMM_DD_YYYY),
+    moment().format(DateFormat.MMM_DD_YYYY),
   );
   const [location, setLocation] = useState<CourtTypeProps>();
   const [isPrivate, setIsPrivate] = useState<boolean>(false);
