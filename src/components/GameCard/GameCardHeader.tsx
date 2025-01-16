@@ -12,6 +12,7 @@ import {
 import {
   Alignment,
   Color,
+  CountInt,
   Dimension,
   Fonts,
   FontSizes,
@@ -80,7 +81,9 @@ const GameCardHeader = ({
             content={item.type}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge2}
+            style={styles.gameType}
             color={getGameTitleColor(item.gameFormat)}
+            numberOfLines={CountInt.count1}
           />
           <Text
             content={item.levelRange}

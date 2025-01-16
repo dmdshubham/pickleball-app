@@ -142,16 +142,6 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-export const GameMemberList = [
-  {
-    userId: 1,
-    ratings: '2.0',
-    profileImage:
-      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-    userName: 'Abhishek Agrawal',
-  },
-];
-
 export const InviteFriendsList = [
   {
     userDetails: {
@@ -196,37 +186,6 @@ export const InviteFriendsList = [
     },
     isSelected: true,
     isAlreadySelected: true,
-  },
-];
-
-export const InviteGroupList = [
-  {
-    groupName: 'Ace Bouncers',
-    groupId: '1',
-  },
-  {
-    groupName: 'Group 2',
-    groupId: '2',
-  },
-  {
-    groupName: 'Group 3',
-    groupId: '3',
-  },
-  {
-    groupName: 'Group 4',
-    groupId: '4',
-  },
-  {
-    groupName: 'Group 5',
-    groupId: '5',
-  },
-  {
-    groupName: 'Group 6',
-    groupId: '6',
-  },
-  {
-    groupName: 'Group 7',
-    groupId: '7',
   },
 ];
 

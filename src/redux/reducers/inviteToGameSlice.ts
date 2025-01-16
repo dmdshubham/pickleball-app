@@ -1,0 +1,85 @@
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import {
+  inviteFriendsToGameApi,
+  inviteGroupToGameApi,
+} from '@apis/Services/gameInviteApiService';
+import { GameInviteEndpointParams } from '@apis/Types';
+import { SliceNames } from '@constants/common';
+import { Status } from '@enums/ENUM';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+
+export const inviteFriendsToGame = createAsyncThunk(
+  `${SliceNames.gameInvite}/gameFriendInvite`,
+  async (params: GameInviteEndpointParams, { rejectWithValue }) => {
+    try {
+      const response = await inviteFriendsToGameApi(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.INVITE_FRIENDS_GAME);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const inviteGroupsToGame = createAsyncThunk(
+  `${SliceNames.gameInvite}/gameGroupInvite`,
+  async (params: GameInviteEndpointParams, { rejectWithValue }) => {
+    try {
+      const response = await inviteGroupToGameApi(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.INVITE_GROUP_GAME);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+const inviteToGameSlice = createSlice({
+  name: SliceNames.gameInvite,
+  initialState: {
+    gameInviteData: null,
+    loading: false,
+    error: null,
+  },
+  reducers: {
+    resetGameInviteData: state => {
+      state.gameInviteData = null;
+    },
+  },
+  extraReducers: builder => {
+    builder
+      .addCase(inviteFriendsToGame.pending, state => {
+        state.loading = true;
+        state.error = null;
+        state.gameInviteData = null;
+      })
+      .addCase(inviteFriendsToGame.fulfilled, (state, action) => {
+        state.loading = false;
+        state.gameInviteData = Status.SUCCESS;
+      })
+      .addCase(inviteFriendsToGame.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+        state.gameInviteData = null;
+      });
+    builder
+      .addCase(inviteGroupsToGame.pending, state => {
+        state.loading = true;
+        state.error = null;
+        state.gameInviteData = null;
+      })
+      .addCase(inviteGroupsToGame.fulfilled, (state, action) => {
+        state.loading = false;
+        state.gameInviteData = Status.SUCCESS;
+      })
+      .addCase(inviteGroupsToGame.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+        state.gameInviteData = null;
+      });
+  },
+});
+
+export const { resetGameInviteData } = inviteToGameSlice.actions;
+export default inviteToGameSlice.reducer;

@@ -537,6 +537,11 @@ export enum SliceNames {
   blockUser = 'blockUser',
   unblockuser = 'unblockUser',
   reportUser = 'reportUser',
+  gameRequest = 'gameRequest',
+  gameInvite = 'gameInvite',
+  forgotPassword = 'forgotPassword',
+  ssoForgotPassword = 'ssoForgotPassword',
+  userGroup = 'userGroup',
 }
 
 export enum GameType {
@@ -746,6 +751,7 @@ export const Timeout = {
   timeout2Sec: 2000,
   timeout3Sec: 3000,
   timeout4Sec: 4000,
+  timeout5Sec: 5000,
 };
 
 export const PointValue = {

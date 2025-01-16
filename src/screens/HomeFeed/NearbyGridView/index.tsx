@@ -25,6 +25,7 @@ import { HOME_FEED } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import { CountString } from '@constants/common';
+import { useGameRequest } from '@redux/hooks/useGameRequest';
 
 const NearbyGridView = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
@@ -44,6 +45,7 @@ const NearbyGridView = () => {
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
   const { friendsLookingToPlayData } = useFriendsPlay();
+  const { gameRequestData } = useGameRequest();
 
   const getTournamentIcon = () => (
     <View style={styles.tourImgView}>
@@ -102,7 +104,7 @@ const NearbyGridView = () => {
           }}
         />
         <NearByGridComponent
-          count={isGuestLogin ? CountString.count0 : CountString.count3}
+          count={gameRequestData?.total_count ?? CountString.count0}
           title={'Labels.homeFeed.Game_requests'}
           icon={<Game_requests />}
           onGridPress={() => {

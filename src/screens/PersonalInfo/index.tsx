@@ -26,7 +26,7 @@ import { BOTTOM_TAB } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import EnterCode from './EnterCode';
-import { formatPhoneNumber } from '@utils/commonUtils';
+import { formatPhoneNumberWithCountryCode } from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -381,9 +381,10 @@ const PersonalInfo = () => {
   const _handleToggleModal = () => {
     setShowCountryModal(false);
   };
+
   const additionalText =
     step === StepsUI.enterCode
-      ? `\n${formatPhoneNumber(selectedCountry?.international_country_calling_code + phoneNumber)}`
+      ? `\n${formatPhoneNumberWithCountryCode(selectedCountry?.international_country_calling_code, phoneNumber)}`
       : '';
 
   return (

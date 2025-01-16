@@ -1,0 +1,18 @@
+import { useDispatch, useSelector } from 'react-redux';
+import { gameRequest } from '@redux/reducers/gameRequestSlice';
+import { GameRequestEndpointParams } from '@apis/Types';
+import { AppDispatch, RootState } from '@redux/store';
+
+export const useGameRequest = () => {
+  const dispatch = useDispatch<AppDispatch>();
+
+  const { loading, error, gameRequestData } = useSelector(
+    (state: RootState) => state.reducer.gameRequestSlice,
+  );
+
+  const getGameRequests = (params: GameRequestEndpointParams) => {
+    dispatch(gameRequest(params));
+  };
+
+  return { loading, error, gameRequestData, getGameRequests };
+};
