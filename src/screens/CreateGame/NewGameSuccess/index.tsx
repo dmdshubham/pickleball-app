@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
-import { ButtonRole, Color, Opacity, Percentages } from '@constants/common';
+import { ButtonRole, Color, CountInt, Opacity, Percentages } from '@constants/common';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
@@ -22,7 +22,7 @@ import { useRoute } from '@react-navigation/native';
 import { foramtDateToTime, formatDate } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import * as screens from '@constants/screens';
-import { changeApiGameObj, getGamePlayerData } from '../../../models/gameModel';
+import { changeApiGameObj, getMaxPlayer } from '../../../models/gameModel';
 import { KeyboardPersistTapsEnum } from '@enums/ENUM';
 import { DATE_FORMATS } from '@constants/formats';
 
@@ -36,7 +36,7 @@ const NewGameSuccess = () => {
   const { response } = route.params;
 
   const gameType = response?.is_private ? 'Private' : 'Public';
-  const playersCount = getGamePlayerData(1, response?.max_players);
+  const playersCount = getMaxPlayer(response?.max_players);
   const formattedDate = formatDate(response?.start_date, DATE_FORMATS.dddDDMMMM);
   const minRating = formatSkillLevel(response?.skill_min_level);
   const maxRating = formatSkillLevel(response?.skill_max_level);
@@ -78,7 +78,7 @@ const NewGameSuccess = () => {
             style={styles.dateText}
           />
           <Text
-            content={`${loc_name} . ${gameType} . ${playersCount}`}
+            content={`${loc_name} . ${gameType} . ${CountInt.count1}/${playersCount}`}
             style={styles.gameInfoText}
           />
           <View style={styles.btnLogin}>
