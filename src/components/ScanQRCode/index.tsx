@@ -10,7 +10,6 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
 import { rf, rw } from '@utils/commonUtils';
 import {
-  CameraTypeEnum,
   ChatEnum,
   Color,
   CountInt,
@@ -21,6 +20,7 @@ import {
 import { CrossIcon, QrScanIcon } from '@assets/images';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { scanQRStyles } from './styles';
+import { CameraTypeEnum } from '@enums/ENUM';
 
 interface ScanQRCodeProps {
   isVisible: boolean;

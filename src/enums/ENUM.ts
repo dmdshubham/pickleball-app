@@ -307,3 +307,8 @@ export enum BlurTypeEnum {
   LIGHT = 'light',
   XLIGHT = 'xlight',
 }
+
+export enum CameraTypeEnum {
+  front = 'front',
+  back = 'back'
+}
