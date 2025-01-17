@@ -96,7 +96,7 @@ const ScrambleBasicinfo = ({}) => {
   }, []);
 
   useEffect(() => {
-    if (scoreFormat.length > 0) {
+    if (scoreFormat.length > Length.length0) {
       const transformedScoreFormats = scoreFormat.map(
         ({ title, score_format_id }) => ({
           label: title,
