@@ -48,4 +48,7 @@ export const styles = StyleSheet.create({
     marginRight: Spacing.small1,
     marginTop: Spacing.small1,
   },
+  margin10: {
+    marginVertical: Spacing.medium1
+  }
 });
