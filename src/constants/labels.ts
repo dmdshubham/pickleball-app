@@ -282,7 +282,7 @@ export const Labels = {
     allPlayersDuprGame:
       'Require all players agree to submit results to DUPR prior to game start',
     youAreOrganiser: 'You’re the organiser',
-    GamePermission: 'Game Permissions', 
+    GamePermission: 'Game Permissions',
     GameOptions: 'Game Options',
     allowPlayerTo: 'Allow players to',
     gameRepeate: 'Does this game repeat',
@@ -695,7 +695,13 @@ export const Labels = {
     searchName: 'Search Name',
     lockOptPoolsText:
       'Click on Opt in/Out to create and edit pools and start the matches.',
-    emptyFriendText:'Search friends with your following list'  
+    emptyFriendText: 'Search friends with your following list',
+    completeStartNewRound: 'Complete & start a new round',
+    completeGameDay: 'Complete the game day',
+    startNewRoundAlertMessage:
+      'All unplayed matches will be marked as cancelled. This will start a new round.',
+    completeGameDayAlertMessage:
+      'All unplayed matches will be marked as cancelled. This will complete the game day.',
   },
 };
 

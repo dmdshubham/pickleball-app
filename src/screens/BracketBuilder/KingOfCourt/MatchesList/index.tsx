@@ -4,6 +4,7 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  FlexDirection,
   FontSizes,
   Fonts,
 } from '@constants/common';
@@ -28,6 +29,9 @@ const MatchesList = ({}) => {
   const [startOverModal, setStartOverModal] = useState(false);
   const [openCancelGameModal, setOpenCancelGameModal] = useState(false);
   const [backToRoundModal, setBackToRoundModal] = useState(false);
+  const [openCompletedModal, setOpenCompletedModal] = useState(false);
+  const [openNewRoundModal, setOpenNewRoundModal] = useState(false);
+  const [openCompleteGameModal, setOpenCompleteGameModal] = useState(false);
 
   const GameCard = ({ item }: { item: ScoreCardProps }) => {
     return (
@@ -107,7 +111,7 @@ const MatchesList = ({}) => {
         />
 
         <Button
-          onPress={() => {}}
+          onPress={() => setOpenCompletedModal(true)}
           color={Color.chineseBlack}
           title={'Buttons.COMPLETE'}
           role={ButtonRole.primary}
@@ -117,8 +121,8 @@ const MatchesList = ({}) => {
 
       <CommonAlertModal
         isSheetVisible={startOverModal}
-        onPressFilledButton={()=> setStartOverModal(false)}
-        onPressTransparentButton={()=> setStartOverModal(false)}
+        onPressFilledButton={() => setStartOverModal(false)}
+        onPressTransparentButton={() => setStartOverModal(false)}
         setSheetVisible={setStartOverModal}
         content={'Labels.brackets.deleteAllRoundsDescription'}
       />
@@ -126,15 +130,45 @@ const MatchesList = ({}) => {
         isSheetVisible={openCancelGameModal}
         setSheetVisible={setOpenCancelGameModal}
         content={'Labels.brackets.cancelGameDesc'}
-        onPressFilledButton={()=> setStartOverModal(false)}
-        onPressTransparentButton={()=> setStartOverModal(false)}
+        onPressFilledButton={() => setStartOverModal(false)}
+        onPressTransparentButton={() => setStartOverModal(false)}
       />
       <CommonAlertModal
         isSheetVisible={backToRoundModal}
         setSheetVisible={setBackToRoundModal}
         content={'Labels.brackets.deleteAllmMtchesRound'}
-        onPressFilledButton={()=> setStartOverModal(false)}
-        onPressTransparentButton={()=> setStartOverModal(false)}
+        onPressFilledButton={() => setStartOverModal(false)}
+        onPressTransparentButton={() => setStartOverModal(false)}
+      />
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={openCompletedModal}
+        setSheetVisible={setOpenCompletedModal}
+        content={'Labels.brackets.whatWouldYouLike'}
+        onPressFilledButton={() => {
+          setOpenCompletedModal(false), setOpenNewRoundModal(true);
+        }}
+        onPressTransparentButton={() => {
+          setOpenCompletedModal(false), setOpenCompleteGameModal(true);
+        }}
+        filledButtonTitle={'Labels.brackets.completeStartNewRound'}
+        transparentButtonTitle={'Labels.brackets.completeGameDay'}
+        buttonDirection={FlexDirection.column}
+      />
+
+      <CommonAlertModal
+        isSheetVisible={openNewRoundModal}
+        setSheetVisible={setOpenNewRoundModal}
+        content={'Labels.brackets.startNewRoundAlertMessage'}
+        onPressFilledButton={() => setOpenNewRoundModal(false)}
+        onPressTransparentButton={() => setOpenNewRoundModal(false)}
+      />
+      <CommonAlertModal
+        isSheetVisible={openCompleteGameModal}
+        setSheetVisible={setOpenCompleteGameModal}
+        content={'Labels.brackets.completeGameDayAlertMessage'}
+        onPressFilledButton={() => setOpenCompleteGameModal(false)}
+        onPressTransparentButton={() => setOpenCompleteGameModal(false)}
       />
     </CommonSafeAreaView>
   );

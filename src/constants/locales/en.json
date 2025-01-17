@@ -762,7 +762,11 @@
       "alignTheCodeToFrame": "Align the code within the frame",
       "addedUserToGame":"You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
-      "emptyFriendText": "Search friends with your following list"
+      "emptyFriendText": "Search friends with your following list",
+      "completeStartNewRound":"Complete & start a new round",
+      "completeGameDay":"Complete the game day",
+      "startNewRoundAlertMessage":"All unplayed matches will be marked as cancelled. This will start a new round.",
+      "completeGameDayAlertMessage":"All unplayed matches will be marked as cancelled. This will complete the game day."
     },
     "toast": {
       "success": "Success",
