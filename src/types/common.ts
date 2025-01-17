@@ -1,6 +1,6 @@
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
-import { ModalProps, ViewProps, ViewStyle } from 'react-native';
+import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
 import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
@@ -177,6 +177,7 @@ export interface GameEventProps {
     flags: null;
   };
   channel_url: string;
+  how_many_joined: number;
 }
 export interface CalendarDateEvents {
   date: string;
@@ -259,6 +260,9 @@ export interface ModalViewProps extends ModalProps {
   fromSignup?: boolean;
   animation?: ModalProps['animationType'];
   onRequestClose?: () => void;
+  isSwipable?: boolean;
+  showBlurBackground?: boolean;
+  style?: ViewStyle;
 }
 
 export interface GameDirectoryTypeProps {
@@ -392,11 +396,25 @@ export interface CalendarDateSelectTypeProps {
   minDate?: number;
   maxDate?: number;
   markedDates?: CalendarProps['markedDates'];
-  theme?:CalendarProps['theme'];
-  onDayPress?:CalendarProps['onDayPress'];
-  initialDate?:CalendarProps['initialDate'];
-  isTimeSelect?:boolean
-  selectedTime?:(val: number) => void
+  theme?: CalendarProps['theme'];
+  onDayPress?: CalendarProps['onDayPress'];
+  initialDate?: CalendarProps['initialDate'];
+  isTimeSelect?: boolean;
+  selectedTime?: (val: number) => void;
+}
+export type ToastType = 'success' | 'error' | 'info' | 'warning';
+export interface ToastMessage {
+  message: string;
+  type?: ToastType;
+  duration?: number;
+}
+
+export interface ToastContextType {
+  showToast: (message: string, type?: ToastType, duration?: number) => void;
+}
+
+export interface ToastProviderProps {
+  children: ReactNode;
 }
 
 export interface IDraggableProps {
@@ -408,7 +426,7 @@ export interface IDraggableProps {
   onReleaseDraggable: (releaseDraggableP: IDraggablePosition) => void;
   swap: (index1: number, index2: number) => void;
   renderChild: (isMovedOver: boolean) => React.ReactNode;
-  isDragItem?:boolean
+  isDragItem?: boolean;
 }
 export type IDraggablePosition = {
   index: number;
@@ -417,3 +435,14 @@ export type IDraggablePosition = {
 } | null;
 
 export type IDraggablePositionStyle = ViewStyle | null | undefined;
+
+export interface ShareQRCodeProps {
+  qrValue: string;
+  isVisible: boolean;
+  onPressButton: () => void;
+  joinToDescription?: string;
+  qrTitle: string;
+  buttonTitle: string;
+  leftIconComponent?: ReactNode;
+  titleStyle?: TextStyle;
+}

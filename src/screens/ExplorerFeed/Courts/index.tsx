@@ -23,7 +23,7 @@ import { SearchLocationFilter, Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import { useIsFocused } from '@react-navigation/native';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { unAuthUser } from '@redux/reducers/authRoles';
@@ -41,16 +41,14 @@ import { navigate, replace } from '@utils/navUtils';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  Alert,
   RefreshControl,
   ScrollView,
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import Text from '../../../components/Text';
 import {
-  Alignment,
   Color,
   CountInt,
   FontSizes,
@@ -61,6 +59,7 @@ import {
   SkillLevelRange,
   Spacing,
   Timeout,
+  ToastEnumType,
   windowHeight,
 } from '../../../constants/common';
 import { filterCourtsData } from './filterCourtsData';
@@ -68,6 +67,7 @@ import { styles } from './styles';
 import { CourtsProps } from './types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { isiOS } from '@constants/platform';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const Courts = ({
   searchedLocation,
@@ -169,7 +169,7 @@ const Courts = ({
           return prevFavCourtIds.filter(item => item !== id);
         } else {
           if (favCourtIds.length === Length.length5) {
-            Alert.alert(API_ERROR_RESPONSE.FAV_COURT_ERROR);
+            ShowGlobalToast(API_ERROR_RESPONSE.FAV_COURT_ERROR, ToastEnumType.error)
             return prevFavCourtIds;
           }
           return [...prevFavCourtIds, id];

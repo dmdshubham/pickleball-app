@@ -45,7 +45,10 @@ export const loginUser = createAsyncThunk(
       return response; // Adjust according to your API response structure
     } catch (error) {
       sentryCaptureException(error, sentryEvents.LOGIN_WITH_PASSWORD);
-      return rejectWithValue(error);
+      return rejectWithValue({
+        message: error?.response?.data?.error || error?.message,
+        status: error?.response?.status,
+      });
     }
   },
 );
@@ -57,7 +60,10 @@ export const getCoutryCodeList = createAsyncThunk(
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_COUNTRY_CODE_LIST);
-      return rejectWithValue(error);
+      return rejectWithValue({
+        message: error?.response?.data?.error || error?.message,
+        status: error?.response?.status,
+      });
     }
   },
 );
@@ -76,7 +82,10 @@ export const postSendVerificationCode = createAsyncThunk(
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.SEND_VERIFICATION_CODE);
-      return rejectWithValue(error);
+      return rejectWithValue({
+        message: error?.response?.data?.error || error?.message,
+        status: error?.response?.status,
+      });
     }
   },
 );
@@ -94,10 +103,13 @@ export const postConfirmVerificationCode = createAsyncThunk(
   ) => {
     try {
       const response = await confirmVerificationCode(options);
-      return response; // Adjust according to your API response structure
+      return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.CONFIRM_VERIFICATION_CODE);
-      return rejectWithValue(error);
+      return rejectWithValue({
+        message: error?.response?.data?.error || error?.message,
+        status: error?.response?.status,
+      });
     }
   },
 );

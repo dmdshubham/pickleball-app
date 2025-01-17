@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Alignment, Color, InputMode } from '../constants/common';
+import { Spacing, Alignment, Color, InputMode, Height } from '../constants/common';
+import { isiOS } from '@constants/platform';
 
 export const styles = StyleSheet.create({
   container: {
@@ -9,6 +10,8 @@ export const styles = StyleSheet.create({
   },
   mainTabbarStyle: {
     backgroundColor: Color.tabBackground,
+    paddingBottom: isiOS ? Spacing.xLarge4 : Spacing.medium4,
+    height: isiOS ? Height.height80 : Height.height64
   },
   roundedViewStyle: {
     height: Spacing.small4,

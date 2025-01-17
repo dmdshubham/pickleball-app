@@ -29,13 +29,12 @@ import EditIconYellow from '@assets/images/editIconYellow';
 import CameraIconYellow from '@assets/images/cameraIconYellow';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
-import { ButtonRole, ChatEnum, Color, Percentages } from '@constants/common';
+import { ButtonRole, ChatEnum, Color, Percentages, ToastEnumType } from '@constants/common';
 import ImagePicker from 'react-native-image-crop-picker';
 import Text from '@components/Text';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { navigate } from '@utils/navUtils';
 import {
-  alertBox,
   getChannelName,
   getChannelProfileUrl,
   leaveFromGroup,
@@ -53,6 +52,7 @@ import { Status } from '@enums/ENUM';
 import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
 import { t } from 'i18next';
 import formats from '@constants/formats';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -133,10 +133,7 @@ const GroupChannelSettings = () => {
               channelUrl: params.channelUrl,
             });
           } else {
-            alertBox({
-              title: t('Alert.AccessDenied'),
-              message: t('Alert.JoinChannel'),
-            });
+            ShowGlobalToast('Alert.JoinChannel', ToastEnumType.error)
           }
         }}
         onPressLeaveGroup={() => leaveGroup()}

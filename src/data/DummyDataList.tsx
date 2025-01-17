@@ -11,10 +11,11 @@ import {
 } from '@assets/images';
 import {
   ChatEnum,
-  Color,
   GameType,
+  GameTypeToShow,
   ProfileEnum,
   SliceNames,
+  Color,
 } from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
@@ -86,6 +87,7 @@ export const NearbyDummyList = [
 export const SinglesNewsDummyList = [
   {
     type: GameType.DRILLS,
+    gameFormat: GameTypeToShow.DRILLS,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -94,6 +96,7 @@ export const SinglesNewsDummyList = [
   },
   {
     type: GameType.DOUBLES,
+    gameFormat: GameTypeToShow.DOUBLES,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -102,6 +105,7 @@ export const SinglesNewsDummyList = [
   },
   {
     type: GameType.PRACTICE,
+    gameFormat: GameTypeToShow.PRACTICE,
     levelRange: '2.0-3.0',
     date: 'Sat, 13 April',
     time: '9:00am - 10:00am',
@@ -137,16 +141,6 @@ export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
-
-export const GameMemberList = [
-  {
-    userId: 1,
-    ratings: '2.0',
-    profileImage:
-      'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-    userName: 'Abhishek Agrawal',
-  },
-];
 
 export const InviteFriendsList = [
   {
@@ -195,42 +189,12 @@ export const InviteFriendsList = [
   },
 ];
 
-export const InviteGroupList = [
-  {
-    groupName: 'Ace Bouncers',
-    groupId: '1',
-  },
-  {
-    groupName: 'Group 2',
-    groupId: '2',
-  },
-  {
-    groupName: 'Group 3',
-    groupId: '3',
-  },
-  {
-    groupName: 'Group 4',
-    groupId: '4',
-  },
-  {
-    groupName: 'Group 5',
-    groupId: '5',
-  },
-  {
-    groupName: 'Group 6',
-    groupId: '6',
-  },
-  {
-    groupName: 'Group 7',
-    groupId: '7',
-  },
-];
-
 export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
 export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
 export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
+export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
@@ -434,10 +398,6 @@ export const GameDirectoryData = {
     {
       id: 1,
       game_format: 'Singles',
-    },
-    {
-      id: 2,
-      game_format: 'Skinny Singles',
     },
     {
       id: 3,
@@ -765,7 +725,8 @@ export const pickupPickleball = [
   {
     id: 2,
     title: 'Record a game',
-    description: `You don't want to create a series of organized play although you want to enter results from games you play.`,
+    description:
+      "You don't want to create a series of organized play although you want to enter results from games you play.",
   },
   {
     id: 3,
@@ -784,17 +745,20 @@ export const recordGameFormats = [
   {
     id: 1,
     title: 'Doubles',
-    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+    description:
+      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
   },
   {
     id: 2,
     title: 'Singles',
-    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+    description:
+      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
   },
   {
     id: 3,
     title: 'Skinny singles',
-    description: `Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.`,
+    description:
+      "Lorem Ipsum is simply dummy text of the printing and  typesetting industry. Lorem Ipsum has been the industry's standard.",
   },
 ];
 

@@ -4,17 +4,24 @@ import { styles } from './styles';
 import { FontSizes, Fonts } from '@constants/common';
 import Text from '@components/Text';
 import ProfileRatingCard from '@components/ProfileRatingCard';
-import { InviteFriendsList } from '../../data/DummyDataList';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import InviteLink from '@components/InviteLink';
 import { FriendListProps } from '@components/ProfileRatingCard/types';
 import { FriendsGameInviteProps } from './types';
 
-const FriendsGameInvite = ({ onFriendSelect, inviteLink }: FriendsGameInviteProps) => {
+const FriendsGameInvite = ({ onFriendSelect, inviteLink, friendsList }: FriendsGameInviteProps) => {
   const [searchText, setSearchText] = useState('');
-  const [inviteFriendsList, setInviteFriendsList] = useState(InviteFriendsList);
+  const [inviteFriendsList, setInviteFriendsList] = useState(friendsList);
+
   // TODO : Need to pass invitationCode
   const selectFriend = (friendId: number) => {
+    const updatedFriendsList = inviteFriendsList.map((friend)=>{
+      if(friend.userDetails.userId === friendId){
+        friend.isSelected = !friend.isSelected
+      }
+      return friend
+    })
+    setInviteFriendsList(updatedFriendsList)
     onFriendSelect(friendId);
   };
 

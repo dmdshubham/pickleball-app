@@ -26,9 +26,7 @@ import { BOTTOM_TAB } from '@constants/screens';
 import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import EnterCode from './EnterCode';
-import {
-  formatPhoneNumber,
-} from '@utils/commonUtils';
+import { formatPhoneNumberWithCountryCode } from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -199,7 +197,10 @@ const PersonalInfo = () => {
       .finally(() => setIsLoading(false));
   };
 
-  const _handleConfirmOtp = (apiParams: ConfirmOtpParamsTypes, updateProfileparams?: StepOneProfileParams) => {
+  const _handleConfirmOtp = (
+    apiParams: ConfirmOtpParamsTypes,
+    updateProfileparams?: StepOneProfileParams,
+  ) => {
     setIsLoading(true);
     dispatch(postConfirmVerificationCode(apiParams))
       .then(response => {
@@ -242,7 +243,7 @@ const PersonalInfo = () => {
         first_name: nameVal,
         last_name: surNameVal,
         // handle: nicknameVal,
-        profile_step: Steps.Step1
+        profile_step: Steps.Step1,
       };
       _handleConfirmOtp(confirmOtpParams, userDetailsParams);
     } else if (step === StepsUI.uploadProfile) {
@@ -344,6 +345,7 @@ const PersonalInfo = () => {
             setProfilePic={setProfilePic}
             setModalVisible={setModalVisible}
             handleEdit={handleEdit}
+            fromOnboarding={true}
           />
         );
       default:
@@ -379,9 +381,10 @@ const PersonalInfo = () => {
   const _handleToggleModal = () => {
     setShowCountryModal(false);
   };
+
   const additionalText =
     step === StepsUI.enterCode
-      ? `\n${formatPhoneNumber(selectedCountry?.international_country_calling_code + phoneNumber)}`
+      ? `\n${formatPhoneNumberWithCountryCode(selectedCountry?.international_country_calling_code, phoneNumber)}`
       : '';
 
   return (

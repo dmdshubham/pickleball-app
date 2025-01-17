@@ -37,14 +37,16 @@ import PasswordInput from '@components/PasswordInput';
 const LoginWithPassword = ({ route }) => {
   const { login, loading, authData } = useAuth();
   const {
-    params: { email },
+    params: { email, password },
   } = route;
 
   useAuthNavigation(authData);
 
   const passwordInputRef = useRef(null);
 
-  const [passwordVal, setPasswordVal] = useState('');
+  const [passwordVal, setPasswordVal] = useState<string | undefined>(
+    password ? password : '',
+  );
   const [toggleEye, setToggleEye] = useState(true);
   const [inputError, setError] = useState<unknown | string>(null);
   const userProps = useUserTrackingProps();
@@ -69,12 +71,12 @@ const LoginWithPassword = ({ route }) => {
   const openPickleball = () => openPickleballWebsite();
 
   const openResetPasswordScreen = async () => {
-    navigate(RESET_PASSWORD);
+    navigate(RESET_PASSWORD, { email: email });
     amplitudeTrackEvent(amplitudeEvents.RESET_PASSWORD, userProps, {
       screenName: LOGIN_WITH_PASSWORD,
     });
   };
-  const handleOnChange = value => {
+  const handleOnChange = (value: string) => {
     setError('');
     setPasswordVal(value);
   };

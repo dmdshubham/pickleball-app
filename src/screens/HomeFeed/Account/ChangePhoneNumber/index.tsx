@@ -33,10 +33,13 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { ChevronDown, ChevronUp, Phone } from '@assets/images';
 import { useAuth } from '@redux/hooks/useAuth';
 import { CountryCodeListProps } from '../../../../types/common';
-import { countryPhoneLengthArr, defaultCountryObj } from '../../../../data/DummyDataList';
+import {
+  countryPhoneLengthArr,
+  defaultCountryObj,
+} from '../../../../data/DummyDataList';
 import { KeyboardType, Status } from '@enums/ENUM';
 import InfoCircle from '@assets/images/info-circle';
-import { alertBox, rf } from '@utils/commonUtils';
+import { alertBox, formatPhoneNumberWithCountryCode, rf } from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
 import EnterCode from '@screens/PersonalInfo/EnterCode';
 import { useTranslation } from 'react-i18next';
@@ -146,11 +149,6 @@ const ChangePhoneNumber = () => {
               pop(1);
             },
           });
-        } else {
-          alertBox({
-            title: t('Alert.otpErrorTitle'),
-            message: t('Alert.otpErrorMessage'),
-          });
         }
       })
       .finally(() => setIsLoading(false));
@@ -163,7 +161,6 @@ const ChangePhoneNumber = () => {
       const userDetailsParams = {
         first_name: userData?.first_name,
         last_name: userData?.last_name,
-        profile_step: Steps.Step1,
       };
       _handleOtpSend(ProfileEnum.sendOtp, userDetailsParams);
     }
@@ -191,7 +188,7 @@ const ChangePhoneNumber = () => {
         <View style={styles.otpView}>
           <StepHeader heading="Labels.onboarding.codeSentTo" />
           <StepHeader
-            heading={`${selectedCountry?.international_country_calling_code} ${formattedPhoneNumber(phoneNumberVal)}`}
+            heading={`${formatPhoneNumberWithCountryCode(selectedCountry?.international_country_calling_code, phoneNumberVal)}`}
           />
           <EnterCode
             onPressContinue={() => handleConfirmOtp()}

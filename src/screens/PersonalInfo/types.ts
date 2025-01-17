@@ -9,7 +9,7 @@ export interface AddInfoProps {
   phoneNumberError: string;
   onPressCode: () => void;
   isShowModal: boolean;
-  maxPhoneNumberLength?: number
+  maxPhoneNumberLength?: number;
 }
 
 export interface AddProfilePicProps {
@@ -22,6 +22,7 @@ export interface AddProfilePicProps {
   profileViewStyle?: Object;
   profileEditStyle?: Object;
   imageStyle?: Object;
+  fromOnboarding?: boolean;
 }
 
 export interface AddBirthdayProps {
@@ -69,6 +70,7 @@ export interface UseHandleSignupProps {
   changePassword?: boolean;
   isResend?: boolean;
   resendPassword?: string;
+  secret?: string;
 }
 
 export interface EnterCodeProps {
@@ -100,5 +102,5 @@ export interface UpdateUserDetailsApiPropType {
   display_age_consent?: boolean;
   gender?: string;
   bio?: string;
-  willing_to_travel_miles?: number
+  willing_to_travel_miles?: number;
 }

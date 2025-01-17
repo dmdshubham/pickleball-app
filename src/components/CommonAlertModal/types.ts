@@ -7,9 +7,10 @@ export interface CommonAlertModalProps {
   showBlurBackground?: boolean;
   buttonDirection?: string;
   onPressFilledButton: () => void;
-  onPressTransparentButton: () => void;
+  onPressTransparentButton?: () => void;
   filledButtonTitle?: string;
   transparentButtonTitle?: string;
   hideTextContent?:boolean;
-  children?: ReactNode
+  children?: ReactNode;
+  hideTransparentButton?: boolean
 }

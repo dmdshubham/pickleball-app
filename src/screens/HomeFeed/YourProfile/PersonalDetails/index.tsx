@@ -2,7 +2,7 @@ import { openPGAppHandle } from '@apis/Utils/utils';
 import DropdownList from '@components/DropdownList';
 import Text from '@components/Text';
 import { Color, GenderList, YourHandle } from '@constants/common';
-import { Labels, Placeholders } from '@constants/labels';
+import { Labels } from '@constants/labels';
 import { Links } from '@constants/links';
 import AddBirthday from '@screens/PersonalInfo/AddBirthday';
 import globalStyles from '@styles/globalStyles';
@@ -72,8 +72,8 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
         isChecked={isChecked}
         setIsChecked={setIsChecked}
       />
-      <View style={globalStyles.marginBottom40} />
-      <NickNameInput
+     <View style={globalStyles.marginBottom40} />
+     {/*   <NickNameInput // Code commented as per Nick suggestion.
         value={nicknameVal}
         subLabel={'Labels.onboarding.This_Will_Be_Your_PickleballGo_Handle'}
         onChangeText={value =>
@@ -94,12 +94,12 @@ const PersonalDetails = ({ personalDetailsParams }: PersonalDetailsProps) => {
             style: { color: Color.aquaMarine1 },
           },
         ]}
-      />
-      <View style={globalStyles.marginBottom16} />
+      /> */}
+      {/* <View style={globalStyles.marginBottom16} /> */}
       <AboutYourSelfInput
         value={aboutYourSelf}
         onChangeText={value => handleOnChange(aboutYourSelf, value)}
-        placeholder={tellUsAboutYourSelf}
+        placeholder={'Labels.onboarding.Tell_Us_About_Yourself'}
         label={bio}
         error={""}
       />

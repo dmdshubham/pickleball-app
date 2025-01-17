@@ -1,5 +1,5 @@
 import { ItemProps } from '@components/GameCard/types';
-import { GameType, Length } from '@constants/common';
+import { GameTypeToShow, Length, PlayerType } from '@constants/common';
 import { DATE_FORMATS } from '@constants/formats';
 import { ProfileInfoProps } from '../types/common';
 import { foramtDateToTime, formatDate, insertDecimal } from '@utils/commonUtils';
@@ -15,11 +15,26 @@ export interface GameLocationCollection {
 }
 
 export interface GameDetailResponse {
+  id: number;
   is_admin: boolean;
+  is_private: boolean;
   players_joined: ProfileInfoProps[];
   players_invited: ProfileInfoProps[];
   allow_invite_others?: boolean;
   allow_private_message_admin?: boolean;
+  start_date: string;
+  end_date: string;
+  game_format_id: number;
+  players_type_id: number;
+  max_players: number;
+  skill_min_level: number;
+  skill_max_level: number;
+  description: string;
+  location_id: number;
+  how_many_joined?: number,
+  location: {
+    court_name?: string,
+  }
 }
 
 export const validateNearByGameData = nearByGameRes => {
@@ -31,19 +46,25 @@ export const validateNearByGameData = nearByGameRes => {
 
 export const changeApiGameObj = (apiGameObj: any) => {
   let gameObj: ItemProps = {
-    type: GameType.SINGLES,
+    type: '',
+    gameFormat: '',
     date: '',
     levelRange: '',
     time: '',
     address: '',
     players: '',
+    joinedPlayers: 0,
     is_joined: false,
     is_private: false,
     is_favorite: false,
     id: '',
     channel_url: '',
   };
-  gameObj.type = getGameType(apiGameObj.game_format_id);
+
+  const gameType = getGameType(apiGameObj.game_format_id);
+  const playerType = getPlayerType(apiGameObj.players_type_id);
+  gameObj.type = `${playerType} ${gameType}`;
+  gameObj.gameFormat = gameType;
   gameObj.date = getGameDate(apiGameObj.start_date);
   gameObj.levelRange = getLevelRange(
     apiGameObj.skill_min_level,
@@ -53,10 +74,10 @@ export const changeApiGameObj = (apiGameObj: any) => {
   gameObj.address = getGameLocation(
     apiGameObj?.location ?? apiGameObj?.location_details,
   );
-  gameObj.players = getGamePlayerData(
-    apiGameObj.how_many_joined,
+  gameObj.players = getMaxPlayer(
     apiGameObj.max_players,
   );
+  gameObj.joinedPlayers = apiGameObj.how_many_joined;
   gameObj.joining_code = apiGameObj.joining_code;
   gameObj.is_joined = apiGameObj.is_joined;
   gameObj.is_private = apiGameObj.is_private;
@@ -69,19 +90,48 @@ export const changeApiGameObj = (apiGameObj: any) => {
 
 export const changeGameDetailObj = (apiGameDetailObj: any) => {
   let gameDetailObj: GameDetailResponse = {
+    id: 0,
     is_admin: false,
+    is_private: false,
     players_invited: [],
     players_joined: [],
     allow_invite_others: false,
     allow_private_message_admin: false,
+    start_date: '',
+    end_date: '',
+    game_format_id: 0,
+    players_type_id: 0,
+    max_players: 0,
+    skill_min_level: 0,
+    skill_max_level: 0,
+    description: '',
+    location_id: 0,
+    how_many_joined: 0,
+    location: {
+      court_name: ''
+    },
+    
   };
   if (apiGameDetailObj) {
+    gameDetailObj.id = apiGameDetailObj.id;
     gameDetailObj.is_admin = apiGameDetailObj.is_admin;
+    gameDetailObj.is_private = apiGameDetailObj.is_private;
     gameDetailObj.players_invited = apiGameDetailObj.players_invited;
     gameDetailObj.players_joined = apiGameDetailObj.players_joined;
     gameDetailObj.allow_invite_others = apiGameDetailObj.allow_invite_others;
     gameDetailObj.allow_private_message_admin =
       apiGameDetailObj.allow_private_message_admin;
+    gameDetailObj.start_date = apiGameDetailObj.start_date;
+    gameDetailObj.end_date = apiGameDetailObj.end_date;
+    gameDetailObj.game_format_id = apiGameDetailObj.game_format_id;
+    gameDetailObj.players_type_id = apiGameDetailObj.players_type_id;
+    gameDetailObj.max_players = apiGameDetailObj.max_players;
+    gameDetailObj.skill_min_level = apiGameDetailObj.skill_min_level;
+    gameDetailObj.skill_max_level = apiGameDetailObj.skill_max_level;
+    gameDetailObj.description = apiGameDetailObj.description;
+    gameDetailObj.location_id = apiGameDetailObj.location_id;
+    gameDetailObj.how_many_joined = apiGameDetailObj.how_many_joined;
+    gameDetailObj.location.court_name = apiGameDetailObj.location.court_name;
   }
   return gameDetailObj;
 };
@@ -89,17 +139,32 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
 export const getGameType = (game_format_id: number) => {
   switch (game_format_id) {
     case 1:
-      return GameType.SINGLES;
+      return GameTypeToShow.SINGLES;
     case 2: // New games type
-      return GameType.SKINNY_SINGLES;
+      return GameTypeToShow.SKINNY_SINGLES;
     case 3:
-      return GameType.DOUBLES;
+      return GameTypeToShow.DOUBLES;
     case 4:
-      return GameType.PRACTICE;
+      return GameTypeToShow.PRACTICE;
     case 5:
-      return GameType.DRILLS;
+      return GameTypeToShow.DRILLS;
     default:
-      return GameType.SINGLES;
+      return GameTypeToShow.SINGLES;
+  }
+};
+
+export const getPlayerType = (players_type_id: number) => {
+  switch (players_type_id) {
+    case 1:
+      return PlayerType.MENS;
+    case 2: 
+      return PlayerType.WOMENS;
+    case 3:
+      return PlayerType.MIXED;
+    case 4:
+      return PlayerType.COED;
+    default:
+      return PlayerType.MENS;
   }
 };
 
@@ -119,9 +184,9 @@ const getGameLocation = location => {
   return location?.court_name ?? '';
 };
 
-const getGamePlayerData = (joined_player: number, max_players: number) => {
+export const getMaxPlayer = (max_players: number) => {
   const maxPlayer = max_players === Length.length0
   ? Labels.calendarFeed.noLimit
   : `${max_players} players`;
-  return `${joined_player ?? 0}/${maxPlayer}`;
+  return maxPlayer
 };

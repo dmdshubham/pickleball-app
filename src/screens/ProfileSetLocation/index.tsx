@@ -7,7 +7,7 @@ import ProgressView from '@components/ProgressView';
 import Slider from '@components/Slider';
 import StepHeader from '@components/StepHeader';
 import Text from '@components/Text';
-import { Fonts, FontSizes, Steps } from '@constants/common';
+import { Fonts, FontSizes, Steps, Timeout } from '@constants/common';
 import { Labels } from '@constants/labels';
 import { isiOS } from '@constants/platform';
 import { PROFILE_FAV_COURTS, PROFILE_SET_LOCATION } from '@constants/screens';
@@ -36,6 +36,7 @@ import { AppDispatch } from '@redux/store';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
+import { debounce } from 'lodash'; 
 interface LocationTypeProps {
   latitude: number;
   longitude: number;
@@ -115,10 +116,15 @@ const ProfileSetLocation = () => {
 
   const updatePlayerProfile = () => {
     const params = {
-      willing_to_travel_miles: Math.round(sliderValue)
+      willing_to_travel_miles: Math.round(sliderValue),
+      profile_step: Steps.Step5,
     };
     updateUserDetailAPI(params);
   };
+
+  const handleSliderChange = debounce((value) => {
+    setSliderValue(value);
+  }, Timeout.timeoutHalfSec);
 
   return (
     <CommonSafeAreaView>
@@ -168,7 +174,7 @@ const ProfileSetLocation = () => {
                 min={SliderValues.MIN}
                 max={SliderValues.MAX}
                 sliderValue={sliderValue}
-                onValueChange={setSliderValue}
+                onValueChange={handleSliderChange}
                 initialValue={SliderValues.MIN}
               />
             </BottomView>

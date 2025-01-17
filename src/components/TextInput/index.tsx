@@ -17,6 +17,7 @@ import {
   Fonts,
   Height,
   IconSize,
+  Length,
   Position,
   Spacing,
 } from '../../constants/common';
@@ -24,6 +25,7 @@ import Icon from '../Icon';
 import globalStyles from '../../styles/globalStyles';
 import InfoCircle from '@assets/images/info-circle';
 import { useTranslation } from 'react-i18next';
+import { truncateText } from '@utils/commonUtils';
 
 interface InputProps extends TextInputProps {
   value: string;
@@ -88,10 +90,11 @@ const Input = forwardRef<TextInput, InputProps>(
             onChangeText={onChangeText}
             onEndEditing={onEndEditing}
             value={value}
-            placeholder={t(placeholder)}
+            placeholder={truncateText(t(placeholder), Length.length30)}         
             placeholderTextColor={Color.dimGray}
             secureTextEntry={secureTextEntry}
             keyboardType={keyboardType}
+            maxLength={Length.length200}
             {...props}
           />
           <TouchableOpacity
@@ -143,7 +146,7 @@ const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     borderBottomWidth: Dimension.xxxxSmall2,
     borderBottomColor: Color.dimGray,
-    paddingBottom: Spacing.small4,
+    paddingVertical: Spacing.xxSmall,
     color: Color.white,
     alignItems: Alignment.center,
     fontFamily: Fonts.workSansMedium,

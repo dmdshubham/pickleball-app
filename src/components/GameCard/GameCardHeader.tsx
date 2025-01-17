@@ -12,6 +12,7 @@ import {
 import {
   Alignment,
   Color,
+  CountInt,
   Dimension,
   Fonts,
   FontSizes,
@@ -63,7 +64,7 @@ const GameCardHeader = ({
       style={[
         styles.cardHeaderView,
         {
-          backgroundColor: getGameBgColor(item.type),
+          backgroundColor: getGameBgColor(item.gameFormat),
           justifyContent: isGameInfoHeader
             ? Alignment.flex_start
             : Alignment.space_between,
@@ -71,7 +72,7 @@ const GameCardHeader = ({
       ]}>
       {isGameInfoHeader && (
         <View style={[styles.singlesBatImg, styles.rightMargin]}>
-          {getGameIcon(item.type)}
+          {getGameIcon(item.gameFormat)}
         </View>
       )}
       <View>
@@ -80,13 +81,15 @@ const GameCardHeader = ({
             content={item.type}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge2}
-            color={getGameTitleColor(item.type)}
+            style={styles.gameType}
+            color={getGameTitleColor(item.gameFormat)}
+            numberOfLines={CountInt.count1}
           />
           <Text
             content={item.levelRange}
             fontFamily={Fonts.workSansLight}
             fontSize={FontSizes.fontLarge2}
-            color={getGameTitleColor(item.type)}
+            color={getGameTitleColor(item.gameFormat)}
             style={styles.level}
           />
         </View>
@@ -113,7 +116,7 @@ const GameCardHeader = ({
         ) : null}
       </View>
       {!isGameInfoHeader && (
-        <View style={styles.singlesBatImg}>{getGameIcon(item.type)}</View>
+        <View style={styles.singlesBatImg}>{getGameIcon(item.gameFormat)}</View>
       )}
       {isGameInfoHeader && (
         <TouchableOpacity style={styles.crossContainer} onPress={goBack}>

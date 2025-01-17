@@ -15,6 +15,11 @@ export const Themes = Object.freeze({
   SYSTEM: 'system',
 });
 
+export const STORAGE_KEYS =  Object.freeze({
+  IS_AUTOMATIC: 'IS_AUTOMATIC',
+  IS_DARK: 'IS_DARK',
+});
+
 export const MapType = Object.freeze({
   HYBRID: 'hybrid',
 });
@@ -306,4 +311,9 @@ export enum BlurTypeEnum {
   DARK = 'dark',
   LIGHT = 'light',
   XLIGHT = 'xlight',
+}
+
+export enum CameraTypeEnum {
+  front = 'front',
+  back = 'back'
 }

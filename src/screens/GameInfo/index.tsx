@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   FlatList,
   Image,
@@ -15,6 +15,7 @@ import {
   FontSizes,
   Fonts,
   Steps,
+  ToastEnumType,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import GameCardHeader from '@components/GameCard/GameCardHeader';
@@ -42,11 +43,13 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useGameDetail } from '@redux/hooks/useGameDetails';
 import { changePlayerObj } from '../../models/playerModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { alertBox } from '@utils/commonUtils';
 import { GoingMemberListTypeProps } from './types';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import globalStyles from '@styles/globalStyles';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { useFocusEffect } from '@react-navigation/native';
+import { changeApiGameObj } from '../../models/gameModel';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -65,6 +68,7 @@ const GameInfo = ({ route }) => {
   const { getGameDetail, gameDetailData, loading, resetGameDetail } =
     useGameDetail();
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const [gameCardDetail, setGameCardDetail] = useState(gameDetails);
   const [isOrganiser, setIsOrganiser] = useState(false);
   const { joinGameWithCode, joinGameData } = useJoinGame();
   const { t } = useTranslation();
@@ -78,12 +82,15 @@ const GameInfo = ({ route }) => {
     member_id: userData?.uuid,
     profile_picture: userData?.profile_image,
   };
-  useEffect(() => {
-    if ((gameId || gameDetails.id) && !isGuestLogin) {
-      getGameDetail(gameId ?? gameDetails.id);
-    }
-    return () => resetGameDetail();
-  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      if ((gameId || gameDetails.id) && !isGuestLogin) {
+        getGameDetail(gameId ?? gameDetails.id);
+      }
+      return () => resetGameDetail();
+    }, []),
+  );
 
   useEffect(() => {
     if (joinGameData && joinGameData?.id === gameDetails.id) {
@@ -96,11 +103,14 @@ const GameInfo = ({ route }) => {
   }, [joinGameData]);
 
   useEffect(() => {
+    if(gameDetailData){
     setGoingMemberList(gameDetailData?.players_joined ?? []);
     setInvitedMemberList(gameDetailData?.players_invited ?? []);
     setIsOrganiser(gameDetailData?.is_admin ?? false);
     setCanInviteOther(gameDetailData?.allow_invite_others ?? false);
     setCanMsgToAdmin(gameDetailData?.allow_private_message_admin ?? false);
+    setGameCardDetail(changeApiGameObj(gameDetailData))
+  }
   }, [gameDetailData]);
 
   const checkIfUserJoined = (
@@ -169,6 +179,9 @@ const GameInfo = ({ route }) => {
   const isSelfOrOrganiser = (userId: string) => {
     const isSelf = userId === userData?.uuid;
     const isOrganiser = isUserOrganiser();
+    if(isSelf && isOrganiser){ // User can not remove himself if he is organizer ( Nick's suggestion )
+      return false;
+    }
     return isSelf || isOrganiser;
   };
 
@@ -209,7 +222,7 @@ const GameInfo = ({ route }) => {
   };
 
   const onEditGame = () => {
-    // push(screens.CREATE_NEW_GAME, { isEdit: true });
+    push(screens.CREATE_NEW_GAME, { isEdit: true, gameDetails:gameDetailData });
   };
 
   const organiserSettingsView = () => (
@@ -255,10 +268,7 @@ const GameInfo = ({ route }) => {
         channelUrl: gameDetails?.channel_url,
       });
     } else {
-      alertBox({
-        title: t('Alert.channelAccessError'),
-        message: t('Alert.cannotAccessTheChannel'),
-      });
+      ShowGlobalToast('Alert.cannotAccessTheChanne', ToastEnumType.error);
     }
   };
 
@@ -330,18 +340,18 @@ const GameInfo = ({ route }) => {
   const gameInfoUI = () => {
     return (
       <>
-        <GameCardHeader item={gameDetails} isGameInfoHeader={true} />
+        <GameCardHeader item={gameCardDetail} isGameInfoHeader={true} />
         <View style={styles.gameDetailView}>
           {isUserOrganiser() && organiserSettingsView()}
           <GameCardDetails
-            item={gameDetails}
+            item={gameCardDetail}
             canEdit={isUserOrganiser()}
             editGame={onEditGame}
             isPrivateCourt={true}
           />
           <View style={styles.addPlayerView}>
             <Text
-              content={'Labels.gameScreen.Player'}
+              content={'Labels.calendarFeed.Players'}
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />
@@ -424,6 +434,7 @@ const GameInfo = ({ route }) => {
             onCreateGroup={() => setCurrentStep(Steps.Step1)}
             onPressCancle={_handleInviteBackPress}
             joiningCode={gameDetails.joining_code}
+            gameId={gameId ?? gameDetails.id}
           />
         );
     }

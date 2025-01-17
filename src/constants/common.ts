@@ -71,7 +71,8 @@ export enum Color {
   transparentLightBlack = 'rgba(0, 0, 0, 0.5)',
   transparentBlack80Percent = 'rgba(0, 0, 0, 0.8)',
   spanishDarkGray = '#475467',
-  errorRed = '#DE5242'
+  toastBackground = '#272727',
+  errorRed = '#DE5242',
 }
 
 export enum BorderRadius {
@@ -203,7 +204,10 @@ export enum Dimension {
   dimension110 = 110,
   dimension125 = 125,
   dimension129 = 129,
+  dimension194 = 194,
   dimension200 = 200,
+  dimension230 = 230,
+  dimension260 = 260,
   dimension295 = 295,
   dimension350 = 350,
   dimension680 = 350,
@@ -221,14 +225,14 @@ export enum IconSize {
   large4 = 24,
   large5 = 26,
   xlarge1 = 32,
-  iconSize36 = 36
+  iconSize36 = 36,
 }
 
 export enum FlexDirection {
   column = 'column',
   row = 'row',
   wrap = 'wrap',
-  columnReverse = 'column-reverse'
+  columnReverse = 'column-reverse',
 }
 
 export enum FontWeight {
@@ -283,7 +287,8 @@ export enum DateFormat {
   MMM_DD_h_MM_A = 'MMM DD h:mm A',
   MMM_DD_YYYY = 'MMM DD, YYYY',
   MMM_DD_YYY_h_MM_A = 'DD MMM YYYY, h:mm A',
-  ddd_MMM_DD = 'ddd MMM DD'
+  HH_mm = 'HH:mm',
+  ddd_MMM_DD = 'ddd MMM DD',
 }
 
 export enum Alignment {
@@ -359,9 +364,11 @@ export enum Height {
   height40 = 40,
   height50 = 50,
   height56 = 56,
+  height64 = 64,
   height70 = 70,
   height80 = 80,
   height95 = 95,
+  height100 = 100,
   height120 = 120,
   height150 = 150,
   height170 = 170,
@@ -374,6 +381,7 @@ export enum Height {
 
 export enum Width {
   width1 = 1,
+  width2 = 2,
   width5 = 5,
   width16 = 16,
   width20 = 20,
@@ -429,6 +437,7 @@ export enum Percentages {
   percent50 = '50%',
   percent110 = '110%',
   percent18 = '18%',
+  percent92 = '92%',
 }
 
 export enum Keys {
@@ -451,6 +460,8 @@ export enum Length {
   length9 = 9,
   length10 = 10,
   length15 = 15,
+  length30 = 30,
+  length200 = 200,
 }
 
 export enum InputMode {
@@ -531,6 +542,12 @@ export enum SliceNames {
   gameDetail = 'gameDetail',
   blockUser = 'blockUser',
   unblockuser = 'unblockUser',
+  reportUser = 'reportUser',
+  gameRequest = 'gameRequest',
+  gameInvite = 'gameInvite',
+  forgotPassword = 'forgotPassword',
+  ssoForgotPassword = 'ssoForgotPassword',
+  userGroup = 'userGroup',
 }
 
 export enum GameType {
@@ -539,6 +556,21 @@ export enum GameType {
   PRACTICE = 'Practice', // game_format_id = 4
   DRILLS = 'Drills', // game_format_id = 5
   SKINNY_SINGLES = 'Skinny Singles', // removed from beta release, game_format_id = 2
+}
+
+export enum GameTypeToShow {
+  SINGLES = 'Singles', // game_format_id = 1
+  DOUBLES = 'Doubles', // game_format_id = 3
+  PRACTICE = 'Practice', // game_format_id = 4
+  DRILLS = 'Drills', // game_format_id = 5
+  SKINNY_SINGLES = 'Skinny Singles', // removed from beta release, game_format_id = 2
+}
+
+export enum PlayerType {
+  MENS = `Men's`, // players_type_id = 1
+  WOMENS = `Women's`, // players_type_id = 2
+  MIXED = 'Mixed', // players_type_id = 3
+  COED = 'Co-ed', // players_type_id = 4
 }
 
 export const SkillLevelRange = [
@@ -581,7 +613,7 @@ export const METERS_TO_KILOMETERS = 0.001; // 1 km = 1000 m
 export const METERS_TO_MILES = 0.000621371; // 1 mile = 1609.34 m
 export const KM_TO_MILES = 0.621371;
 
-export const GenderList = ['Male', 'Female', 'Other'];
+export const GenderList = ['Male', 'Female'];
 export const distanse = [
   'Within 10 miles',
   'Within 20 miles',
@@ -718,21 +750,26 @@ export const OpenEmailLink = {
 export const Timeout = {
   timeout100: 100,
   timeout200: 200,
+  timeout150: 150,
   timeoutHalfSec: 500,
   Timeout700: 700,
   timeout1Sec: 1000,
   timeout2Sec: 2000,
+  timeout3Sec: 3000,
   timeout4Sec: 4000,
+  timeout5Sec: 5000,
 };
 
 export const PointValue = {
   point1: 0.1,
   point2: 0.2,
   point3: 0.3,
+  point5: 0.5,
   point8: 0.8,
 };
 export enum UnitOfTime {
   day = 'day',
+  time = 'time',
 }
 export const ActionType = {
   LOGOUT: 'LOGOUT',
@@ -753,6 +790,8 @@ export const Radius = {
   radius3: 3,
   radius4: 4,
   radius5: 5,
+  radius10: 10,
+  radius20: 20,
 };
 
 export const zIndex = {
@@ -761,6 +800,7 @@ export const zIndex = {
   zIndex3: 3,
   zIndex4: 4,
   zIndex5: 5,
+  zIndex1000: 1000,
 };
 
 export enum PickerDisplayEnum {
@@ -786,7 +826,24 @@ export enum TimePickerButtonEnum {
   neutralButtonPressed = 'neutralButtonPressed',
 }
 
+export const MILLISECONDS_PER_HOUR = 60 * 60 * 1000;
+export const MILLISECONDS_PER_Minute = 60 * 1000;
+
+export enum ToastEnumType {
+  success = 'success',
+  error = 'error',
+  info = 'info',
+  warning = 'warning',
+}
+
+export const HitSlop = {
+  hitSlop30: 30,
+  hitSlop50: 50,
+};
+
 export enum Flex {
+  flexPoint2 = 0.2,
+  flexPoint3 = 0.3,
   flexPoint5 = 0.5,
   flexPoint6 = 0.6,
   flexPoint7 = 0.7,

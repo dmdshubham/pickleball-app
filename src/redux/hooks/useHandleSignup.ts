@@ -8,6 +8,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { SIGNUP_PASSWORD } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useSsoForgotPassword } from './useSsoForgotPassword';
 
 export const useHandleSignup = ({
   email,
@@ -16,13 +17,14 @@ export const useHandleSignup = ({
   isResend = false,
   resendPassword,
   changePassword,
+  secret,
 }: UseHandleSignupProps) => {
   const { signup, data, loading, error } = useSignup();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [inputError, setError] = useState('');
   const [passwordError, setPasswordError] = useState('');
-  const { changeUserPassword } = useChangePassword();
+  const { callChangeUserPassword } = useSsoForgotPassword();
   const userProps = useUserTrackingProps();
 
   const handleContinue = () => {
@@ -38,7 +40,7 @@ export const useHandleSignup = ({
         country_id: 231,
         state_id: 3956,
         zip: '00000',
-        gender: 'Z',
+        gender: 'M',
         dob: '1982-07-19T09:56:25.083Z',
         created_from_platform_id: 0,
         custom_url: '',
@@ -46,15 +48,7 @@ export const useHandleSignup = ({
       };
       signup(params);
     }
-    if (changePassword) {
-      const params = {
-        email: email,
-        password: confirmPassword,
-        old_password: password,
-      };
-
-      changeUserPassword(params);
-    } else if (password === '') {
+    if (password === '') {
       setPasswordError('InputFieldError.EMPTY_PASSWORD');
     } else if (!isPasswordValid(password)) {
       setPasswordError('InputFieldError.VALID_PASSWORD');
@@ -64,6 +58,13 @@ export const useHandleSignup = ({
       setError('Labels.authentication.Error_Message');
     } else if (password.length < 8) {
       setError('Labels.authentication.Password_Length_Error');
+    } else if (changePassword) {
+      const params = {
+        url: secret,
+        password: password,
+      };
+
+      callChangeUserPassword(params);
     } else {
       const params = {
         first_name: firstName,
@@ -76,7 +77,7 @@ export const useHandleSignup = ({
         country_id: 231,
         state_id: 3956,
         zip: '00000',
-        gender: 'Z',
+        gender: 'M',
         dob: '1982-07-19T09:56:25.083Z',
         created_from_platform_id: 0,
         custom_url: '',

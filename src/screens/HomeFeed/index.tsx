@@ -127,6 +127,9 @@ const HomeFeed = () => {
       case step === Steps.Step5:
         navigate(screen.PROFILE_FAV_COURTS);
         break;
+      case step === Steps.Step6:
+        navigate(screen.PROFILE_AVAILABILITY);
+        break;
 
       default:
     }
@@ -194,7 +197,7 @@ const HomeFeed = () => {
               width={Spacing.medium4}
             />
             <Text
-              content={`${userData?.profile_step}/${Steps.Step6}`}
+              content={`${userData?.profile_step}/${Steps.Step7}`}
               style={styles.textStep}
             />
             <ProgressView
@@ -223,7 +226,7 @@ const HomeFeed = () => {
   };
 
   const shouldContentScroll = () => {
-    return tabName !== 'Labels.homeFeed.Nearby';
+    return true;
   };
 
   const onRefresh = async () => {
@@ -273,7 +276,7 @@ const HomeFeed = () => {
                   />
                 ) : null
               }>
-              {userData && userData?.profile_step < Steps.Step6
+              {userData && userData?.profile_step < Steps.Step7
                 ? completeProfileCard()
                 : null}
               <>

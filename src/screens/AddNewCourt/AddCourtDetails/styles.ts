@@ -47,9 +47,8 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large2,
   },
   tabContainer: {
-    height: Dimension.medium4, 
     marginBottom: Spacing.large3,
-    marginTop: -Spacing.large3,
+    marginTop: Spacing.large3,
   },
   courtName: {
     fontFamily: Fonts.sfProRegular,

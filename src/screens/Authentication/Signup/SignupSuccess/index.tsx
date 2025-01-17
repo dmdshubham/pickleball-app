@@ -1,5 +1,5 @@
 import React from 'react';
-import {View } from 'react-native';
+import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import globalStyles from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
@@ -12,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import Button from '@components/Button';
 import EmailLinkFooter from '@screens/ResetPasswordEmailLink/EmailLinkFooter';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
-import { openInbox } from "react-native-email-link";
+import { openInbox } from 'react-native-email-link';
 import { RootState } from '@redux/store';
 
 interface SignupSuccessProps {
@@ -28,7 +28,9 @@ interface SignupSuccessProps {
 const SignupSuccess = ({ route }: SignupSuccessProps) => {
   const { email, firstName, surName, resendPassword } = route?.params;
 
-  const { loading } = useSelector((state:RootState) => state.reducer.emailVerification);
+  const { loading } = useSelector(
+    (state: RootState) => state.reducer.emailVerification,
+  );
   const { t } = useTranslation();
 
   const openSpecificEmailApp = async () => {
@@ -54,18 +56,8 @@ const SignupSuccess = ({ route }: SignupSuccessProps) => {
           content={'Labels.authentication.Welcome'}
         />
         <ActivityIndicatorComponent visible={loading || resendLoading} />
-        <TextWrapper>
-          <Text
-            content={t('Labels.authentication.Account_Created')}
-            links={[
-              {
-                text: t('Labels.common.Pickleball_Url'),
-                onPress: openPickleballWebsite,
-                style: { color: Color.arcticLime },
-              },
-            ]}
-          />
-        </TextWrapper>
+        <TextWrapper />
+
         <Text
           style={[globalStyles.secondaryText, globalStyles.marginBottom8]}
           content={'Labels.authentication.Go_To_Login_Message'}

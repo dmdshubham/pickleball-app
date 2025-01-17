@@ -12,7 +12,6 @@ import {
   FontWeight,
   BorderWidth,
   Dimension,
-  Height,
 } from '@constants/common';
 import { isAndroid, isiOS } from '@constants/platform';
 
@@ -144,6 +143,8 @@ export const styles = StyleSheet.create({
   },
   selectSubContainer: {
     flexDirection: FlexDirection.row,
+    width: Percentages.hundred,
+    justifyContent: Alignment.space_between,
   },
   selectSubView: {
     borderBottomWidth: 1,
@@ -156,10 +157,13 @@ export const styles = StyleSheet.create({
     fontSize: Spacing.large2
   },
   margin30: {
-    marginLeft: Spacing.xLarge2
+    marginLeft: Spacing.xxxLarge4
   },
   maxPlayers: {
     marginTop: Spacing.large3,
     marginBottom: Spacing.medium4
-  }
+  },
+  timeComponentContainer: {
+    flex: Dimension.xxxxSmall2
+  },
 });

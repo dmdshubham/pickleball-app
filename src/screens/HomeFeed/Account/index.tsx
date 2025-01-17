@@ -12,38 +12,44 @@ import {
   CHANGE_PHONE_NUMBER,
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import Language from '@assets/images/language';
-import { alertBox } from '@utils/commonUtils';
-import { useTranslation } from 'react-i18next';
 import { useDeleteAccount } from './hooks/useDeleteAccount';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import Settings from '@assets/images/settings';
 import { Color, IconSize } from '@constants/common';
+import ModalView from '@components/ModalView';
+import { DeleteAccountAlert } from '@components/DeleteAccountAlert';
+import { useState } from 'react';
 
 export const AccountSettingList = [
   { icon: <Mail />, itemName: 'Labels.myAccount.emailAddress' },
   { icon: <Phone />, itemName: 'Labels.myAccount.changePhone' },
   { icon: <LockYellow />, itemName: 'Labels.myAccount.changePassword' },
-  { icon: <Settings color={Color.arcticLime} width={IconSize.large2} height={IconSize.large2}/>, itemName: 'Labels.myAccount.appSettings' },
+  {
+    icon: (
+      <Settings
+        color={Color.arcticLime}
+        width={IconSize.large2}
+        height={IconSize.large2}
+      />
+    ),
+    itemName: 'Labels.myAccount.appSettings',
+  },
   { icon: <DeleteAccount />, itemName: 'Labels.myAccount.deleteMyAccount' },
 ];
 
 const Account = () => {
-  const { t } = useTranslation();
+  const [deleteAccountAlertVisible, setDeleteAccountAlertVisible] =
+    useState<boolean>(false);
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
   const { deleteMyAccount, loading } = useDeleteAccount();
 
   const deleteAccountConfirmation = () => {
-    alertBox({
-      title: t('Labels.myAccount.deleteAccountHeading'),
-      message: t('Labels.myAccount.deleteAccountMessage'),
-      cancel: true,
-      onOkClick: () => deleteMyAccount(),
-    });
+    setDeleteAccountAlertVisible(false);
+    deleteMyAccount();
   };
 
   const handleAccountSetting = (itemName: string) => {
@@ -58,7 +64,7 @@ const Account = () => {
         navigate(APP_SETTINGS);
         break;
       case 'Labels.myAccount.deleteMyAccount':
-        deleteAccountConfirmation();
+        setDeleteAccountAlertVisible(true);
         break;
       case 'Labels.myAccount.addPhone':
       case 'Labels.myAccount.changePhone':
@@ -89,6 +95,12 @@ const Account = () => {
           RenderAccountSettings({ item, handleAccountSetting })
         }
       />
+      <ModalView visible={deleteAccountAlertVisible}>
+        <DeleteAccountAlert
+          onHandleContinue={deleteAccountConfirmation}
+          onHandleCancel={() => setDeleteAccountAlertVisible(false)}
+        />
+      </ModalView>
     </CommonSafeAreaView>
   );
 };

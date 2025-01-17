@@ -16,8 +16,9 @@ export const getBlockedAccountList = async () => {
   return response;
 };
 
-export const getFollowingList = async (id: string) => {
-  const response = await getData(API_ENDPOINTS.GET_FOLLOWING_LIST + id);
+export const getFollowingList = async (id: string,  searchQuery?: string) => {
+  const queryParam = searchQuery ? `?query=${searchQuery}` : '';
+  const response = await getData(`${API_ENDPOINTS.GET_FOLLOWING_LIST + id}${queryParam}`);
   return response;
 };
 

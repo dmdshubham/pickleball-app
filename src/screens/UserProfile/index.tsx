@@ -6,28 +6,34 @@ import {
   FlatList,
   Image,
   ScrollView,
+  Share,
 } from 'react-native';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate, push } from '@utils/navUtils';
-import { CHAT_USER_DEFAULT_PIC } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
 import ReportUserModal from './component/ReportUserModal';
-import { ProfileActivityData } from '../../data/DummyDataList';
+import { ProfileActivityData, UserProfileLink } from '../../data/DummyDataList';
 import { UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
-import {
-  useFocusEffect,
-  useIsFocused,
-  useRoute,
-} from '@react-navigation/native';
+import { useFocusEffect, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
-import { ChatEnum, Color, IconSize, User } from '@constants/common';
+import {
+  ChatEnum,
+  Color,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  IconSize,
+  Thickness,
+  User,
+} from '@constants/common';
 import {
   COURT_INFO,
   GROUP_CHANNEL,
@@ -40,7 +46,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Settings from '@assets/images/settings';
-import { checkIsLoginUser } from '@utils/commonUtils';
+import { checkIsLoginUser, rf } from '@utils/commonUtils';
 import {
   SendbirdGroupChannel,
   SendbirdGroupChannelCreateParams,
@@ -58,13 +64,17 @@ import useBlockUser from './hooks/useBlockUser';
 import useUnblockUser from './hooks/useUnblockUser';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
 import { useSelector } from 'react-redux';
+import useReportUser from './hooks/useReportUser';
+import { ShareQRCode } from '@components/ShareQRCode';
+import { ScanQRCode } from '@components/ScanQRCode';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 const UserProfile = ({}) => {
   const { t } = useTranslation();
   const { sdk, currentUser } = useSendbirdChat();
   const userProps = useUserTrackingProps();
   const route = useRoute();
-  const { userId } = route.params;
+  const { userId } = route?.params;
   const isLoggedinUser = checkIsLoginUser(userId);
   const [selectedTab, setSelectedTab] = useState(UserProfileEnum.ACTIVITIES);
   const [isSheetVisible, setSheetVisible] = useState(false);
@@ -79,17 +89,26 @@ const UserProfile = ({}) => {
     userData,
     paddleData,
     loading,
-    error,
     getUserProfileDetails,
     getUserPaddleDetails,
   } = useGetUserProfile();
-  const isFocused = useIsFocused();
 
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
   const { getBlockList } = useBlockedAccounts();
   const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
   const [isBlocked, setIsBlocked] = useState(false);
+  const {
+    handleReportUser,
+    reportUserData,
+    clearReportUserStateData,
+    reportUserLoading,
+  } = useReportUser();
+  const [showMyQRCode, setShowMyQRCode] = useState<boolean>(false);
+  const [showScanQRCode, setShowScanQRCode] = useState<boolean>(false);
+  const [QrScannedValue, setQrScannedValue] = useState<string>('');
+  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+
   useEffect(() => {
     getBlockList();
   }, [blockUserData, unblockUserData]);
@@ -103,10 +122,15 @@ const UserProfile = ({}) => {
       setData(userData);
     }
   }, [userData]);
-
   useFocusEffect(
     useCallback(() => {
-      getUserProfileDetails(userId);
+      let id = '';
+      if (userId) {
+        id = userId;
+      } else {
+        id = userData?.uuid;
+      }
+      id && getUserProfileDetails(id);
     }, []),
   );
 
@@ -116,7 +140,19 @@ const UserProfile = ({}) => {
     }
   }, [userId]);
 
-  const onPressShare = () => {};
+  useEffect(() => {
+    if (reportUserData?.success) {
+      setReportSuccessModal(true);
+    }
+    clearReportUserStateData();
+  }, [reportUserData]);
+
+  const onPressShare = async () => {
+    const link = `${UserProfileLink}${userId}`;
+    const result = await Share.share({
+      message: link,
+    });
+  };
 
   const unfollowUser = () => {
     setAlertModal(false);
@@ -131,9 +167,13 @@ const UserProfile = ({}) => {
     setAlertModal(false);
   };
 
-  const reportUser = () => {
+  const reportUser = (groupDescription: string) => {
+    const params = {
+      user_id: userId,
+      reason: groupDescription,
+    };
+    handleReportUser(params);
     setReportModal(false);
-    setReportSuccessModal(true);
   };
 
   const onPressUnfollow = () => {
@@ -230,8 +270,7 @@ const UserProfile = ({}) => {
   };
 
   const handleQRCode = () => {
-    //TODO
-    // QR code functionality will implement here
+    setShowMyQRCode(true);
   };
 
   const onClickDetail = (tabName: string) => {
@@ -242,8 +281,15 @@ const UserProfile = ({}) => {
     });
   };
 
+  const _handleQrValue = (val?: string) => {
+    if (val) {
+      setQrScannedValue(val);
+      setShowSuccessModal(true);
+    }
+  };
+
   return (
-    <CommonSafeAreaView style={[globalStyles.flex1, styles.container]}>
+    <CommonSafeAreaView style={styles.container}>
       {!data && <ActivityIndicatorComponent visible={loading} />}
       <Header
         goBack={() => goBack()}
@@ -453,6 +499,45 @@ const UserProfile = ({}) => {
         isSheetVisible={reportSuccessModal}
         setSheetVisible={setReportSuccessModal}
       />
+      <ShareQRCode
+        qrValue="userqrcode"
+        leftIconComponent={
+          <QrScanIcon
+            strokeWidth={Thickness.small2}
+            strokeLinecap={ChatEnum.round}
+            strokeLinejoin={ChatEnum.round}
+            style={styles.scanIconStyle}
+          />
+        }
+        buttonTitle="Labels.brackets.scanQr"
+        titleStyle={styles.myQrCodeText}
+        qrTitle="Labels.brackets.myQrCode"
+        onPressButton={() => {
+          setShowMyQRCode(false);
+          setShowScanQRCode(true);
+        }}
+        isVisible={showMyQRCode}
+      />
+      <ScanQRCode
+        scannedValue={_handleQrValue}
+        isVisible={showScanQRCode}
+        onRequestClose={() => setShowScanQRCode(false)}
+      />
+      <CommonAlertModal
+        setSheetVisible={val => setShowSuccessModal(val)}
+        buttonDirection={FlexDirection.column}
+        hideTransparentButton
+        showBlurBackground
+        isSheetVisible={showSuccessModal}
+        onPressFilledButton={() => setShowSuccessModal(false)}
+        content="Labels.brackets.youHaveJoinedTheGame">
+        <Text
+          fontFamily={Fonts.sfProRegular}
+          fontSize={rf(FontSizes.fontMedium1)}
+          style={styles.joinedGameNameText}
+          content="Feb 3, 2025 Doubles Pickup Game" // TODO : STATIC AS OF NOW BECAUSE THIS TEXT SHOULD BE DYNAMIC
+        />
+      </CommonAlertModal>
     </CommonSafeAreaView>
   );
 };

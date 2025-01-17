@@ -34,7 +34,7 @@ const GamePermissionPopup = ({ handleClose, canInviteOther, canMsgToAdmin, setCa
         <View style={styles.modalView} >
           <View style={styles.permissionHeader}>
             <Text
-              content={'Labels.gameScreen.GamePermission'}
+              content={'Labels.gameScreen.GameOptions'}
               style={globalStyles.topTabText}
             />
             <TouchableOpacity onPress={handleClose}>

@@ -6,6 +6,6 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large2,
   },
   bottomHight: {
-    height: Height.height300,
+    height: Height.height120,
   },
 });
