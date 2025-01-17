@@ -20,3 +20,8 @@ export interface NewPickupGameDetailsTypes {
   allow_players_to_invite_others: boolean;
   count_in_dupr_ratings: boolean;
 }
+
+export interface ScoreFormatOption {
+  label: string;
+  value: number;
+}

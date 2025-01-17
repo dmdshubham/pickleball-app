@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
   normalText: {
     color: Color.white,
     fontSize: FontSizes.fontSmall4,
-    lineHeight: Spacing.medium3,
+    lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
     width: windowWidth * 0.7,
   },

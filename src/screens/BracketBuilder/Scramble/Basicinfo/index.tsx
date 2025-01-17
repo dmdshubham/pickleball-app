@@ -23,6 +23,7 @@ import {
   scrambleAgeData,
   scrambleEndRepeatDummyData,
   scrambleGenderDummyData,
+  scramblePlayOffFormatData,
   scrambleRepeatDummyData,
   scrambleStopAutomationPriorData,
 } from '../../../../data/DummyDataList';
@@ -44,6 +45,8 @@ import { useRoute } from '@react-navigation/native';
 import { BracketFormatEnum } from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
+import moment from 'moment';
+import { ScoreFormatOption } from './types';
 
 const ScrambleBasicinfo = ({}) => {
   const { t } = useTranslation();
@@ -57,8 +60,8 @@ const ScrambleBasicinfo = ({}) => {
   const [isPlayOff, setIsPlayOff] = useState(false);
   const [isPrivet, setIsPrivet] = useState(false);
   const [countRating, setCountRating] = useState(false);
-  const [fromValue, setFromValue] = useState('');
-  const [toValue, setToValue] = useState('');
+  const [fromValue, setFromValue] = useState<number | string>('');
+  const [toValue, setToValue] = useState<number | string>('');
   const [repeatValue, setRepeatValue] = useState<string | number>('');
   const [repeatEndValue, setRepeatEndValue] = useState<string | number>('');
   const [ratingFrom, setRatingFrom] = useState('');
@@ -68,13 +71,22 @@ const ScrambleBasicinfo = ({}) => {
   );
   const [selectedEndDate, setSelectedEndDate] = useState<DateData | null>(null);
   const [automationValue, setAutomationValue] = useState<string | number>('');
+  const [specifyGroupMoveValue, setSpecifyGroupMoveValue] = useState<
+    string | number
+  >('');
+  const [playoffFormatValue, setPlayoffFormatValue] = useState<string | number>(
+    '',
+  );
   const [selectedStartTime, setSelectedStartTime] = useState('');
   const [selectedEndTime, setSelectedEndTime] = useState('');
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
+  const [allowToEditScore, setAllowToEditScore] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<CourtTypeProps>();
-  const [allScoreFormat, setAllScoreFormat] = useState([]);
-  const [selectedScoreFormat, setSelectedScoreFormat] = useState('');
+  const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
+  const [selectedScoreFormat, setSelectedScoreFormat] = useState<
+    number | string
+  >('');
 
   const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
   const { getScoreFormatsLsit, scoreFormat } = useGetBracketLookupField();
@@ -112,6 +124,8 @@ const ScrambleBasicinfo = ({}) => {
   };
 
   const onClickNext = async () => {
+    // TODO : Some fields are static because still lookup table is not ready
+    // allowToEditScore , max_players , bracket_format_id , repeat , playoff
     const data = {
       bracket_format_id: 1,
       name: eventName,
@@ -122,8 +136,11 @@ const ScrambleBasicinfo = ({}) => {
       rating_range_to: parseInt(ratingTo),
       score_format_id: parseInt(selectedScoreFormat),
       max_players: 12,
-      date_time_start: '2025-01-24T22:23:00Z',
-      date_time_end: '2024-11-08T09:15:00Z',
+      date_time_start: formatTime(
+        selectedStartDate?.dateString,
+        selectedStartTime,
+      ),
+      date_time_end: formatTime(selectedEndDate?.dateString, selectedEndTime),
       repeated: repeatValue,
       end_repeated: repeatEndValue,
       location_description: location?.court_name?.trim(),
@@ -137,6 +154,10 @@ const ScrambleBasicinfo = ({}) => {
     const response = await sendNewPickupGameDetails(data);
 
     // navigate(ADD_PLAYEERS);
+  };
+
+  const formatTime = (date: string, time: string) => {
+    return moment(`${date} ${time}`, 'YYYY-MM-DD hh:mm a').utc().toISOString();
   };
 
   const onWaitingListToggle = (isEnabled: boolean) => {
@@ -153,6 +174,10 @@ const ScrambleBasicinfo = ({}) => {
   };
   const allowPlayerInviteToggle = (isEnabled: boolean) => {
     setAllowInvite(isEnabled);
+  };
+
+  const allowPlayerToScoreToggle = (isEnabled: boolean) => {
+    setAllowToEditScore(isEnabled);
   };
 
   const handleRatingInput = (
@@ -504,8 +529,18 @@ const ScrambleBasicinfo = ({}) => {
               />
               <CustomeDropDown
                 data={scrambleStopAutomationPriorData}
-                value={automationValue}
-                setValue={setAutomationValue}
+                value={specifyGroupMoveValue}
+                setValue={setSpecifyGroupMoveValue}
+                placeholder={t('Labels.scramble.any')}
+              />
+              <Text
+                content={'Labels.scramble.playoffFormat'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+              <CustomeDropDown
+                data={scramblePlayOffFormatData}
+                value={playoffFormatValue}
+                setValue={setPlayoffFormatValue}
                 placeholder={t('Labels.scramble.any')}
               />
             </>
@@ -523,6 +558,13 @@ const ScrambleBasicinfo = ({}) => {
               content={'Labels.scramble.allowInvitePlayers'}
             />
             <ToggleSwitch onChangeToggle={allowPlayerInviteToggle} />
+          </View>
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.allowPlayersToEnterScore'}
+            />
+            <ToggleSwitch onChangeToggle={allowPlayerToScoreToggle} />
           </View>
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text

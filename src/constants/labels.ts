@@ -675,6 +675,9 @@ export const Labels = {
     starts: 'Starts',
     ends: 'Ends',
     endRepeat: 'End repeat',
+    playoffFormat: 'Playoff format',
+    allowPlayersToEnterScore:
+      'Allow players in the pool/court to enter their own scores',
   },
   brackets: {
     pickupPickleball: 'Pickup Pickleball',
