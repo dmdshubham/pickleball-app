@@ -9,7 +9,7 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import { Color, Length, MapRadius, ToastEnumType } from '@constants/common';
 import { useTranslation } from 'react-i18next';
-import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
+import { cleanAddress, getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
 import LocationDeniedView from '@components/LocationDeniedView';
 import DeviceInfo from 'react-native-device-info';
 import { isiOS } from '@constants/platform';
@@ -57,7 +57,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
     ) {
       setMarkerPosition(newMarkerPosition);
       const addressDetails = await getGeocodeFromLatLng(latitude, longitude);
-      googlePlacesRef.current?.setAddressText(addressDetails?.address);
+      googlePlacesRef.current?.setAddressText(cleanAddress(addressDetails?.address));
       const locationData = {
         addressDetails: addressDetails,
         geometry: {
