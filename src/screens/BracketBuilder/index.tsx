@@ -74,7 +74,9 @@ const BracketBuilder = () => {
   const _handleCreateAndPlay = (val: string) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
-        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.SCRAMBLE });
+        navigate(screens.CREATE_AND_PLAY, {
+          titleName: BracketFormatEnum.SCRAMBLE,
+        });
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.ROUND_ROBIN:
@@ -84,7 +86,9 @@ const BracketBuilder = () => {
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.KING_OF_THE_COURT:
-        navigate(screens.BRACKET_MATCH_LIST);
+        navigate(screens.CREATE_AND_PLAY, {
+          titleName: BracketFormatEnum.KING_OF_THE_COURT,
+        });
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.DUPR_RATING_SESSION:
@@ -97,7 +101,6 @@ const BracketBuilder = () => {
         break;
     }
   };
-
   const _handleRecordGameOptions = (val: String) => {
     navigate(screens.RECORD_GAME_SCREEN, {
       titleName: val,

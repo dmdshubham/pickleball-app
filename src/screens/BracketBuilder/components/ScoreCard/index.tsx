@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import { Color, Spacing } from '@constants/common';
+import { Color, CountInt, Spacing } from '@constants/common';
 import Text from '@components/Text';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
@@ -14,17 +14,24 @@ import { BracketBuilderEnum } from '@enums/ENUM';
 type ScoreCardComponentProps = {
   item: ScoreCardProps;
   onClickCancelGame: () => void;
+  onPressSubPlayer: () => void;
 };
 
 const ScoreCard: React.FC<ScoreCardComponentProps> = ({
   item,
   onClickCancelGame,
+  onPressSubPlayer,
 }) => {
   const [showOptions, setShowOptions] = useState(false);
 
-  const onClickMenuItem = (id: number) => {
-    if (id == 0) {
+  const onClickMenuItem = (id: string | number) => {
+    if (id === CountInt.count1) {
       onClickCancelGame();
+      setShowOptions(false);
+    } else if (id === CountInt.count2) {
+      onPressSubPlayer();
+      setShowOptions(false);
+    } else {
       setShowOptions(false);
     }
   };
@@ -108,6 +115,7 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
       </View>
       {showOptions ? (
         <AbsoluteOptions
+          style={styles.absoluteOptions}
           data={ScoreCardOptionsData}
           isVisible={showOptions}
           onClickMenuItem={id => onClickMenuItem(id)}
