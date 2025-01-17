@@ -3,6 +3,7 @@ import { View, ScrollView, TextInput, TouchableOpacity } from 'react-native';
 import {
   ButtonRole,
   Color,
+  CountInt,
   FontSizes,
   Fonts,
   IconSize,
@@ -47,6 +48,7 @@ import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import moment from 'moment';
 import { ScoreFormatOption } from './types';
+import { regex } from '@utils/commonUtils';
 
 const ScrambleBasicinfo = ({}) => {
   const { t } = useTranslation();
@@ -77,8 +79,8 @@ const ScrambleBasicinfo = ({}) => {
   const [playoffFormatValue, setPlayoffFormatValue] = useState<string | number>(
     '',
   );
-  const [selectedStartTime, setSelectedStartTime] = useState('');
-  const [selectedEndTime, setSelectedEndTime] = useState('');
+  const [selectedStartTime, setSelectedStartTime] = useState<string>('');
+  const [selectedEndTime, setSelectedEndTime] = useState<string>('');
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
   const [allowToEditScore, setAllowToEditScore] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
@@ -89,10 +91,10 @@ const ScrambleBasicinfo = ({}) => {
   >('');
 
   const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
-  const { getScoreFormatsLsit, scoreFormat } = useGetBracketLookupField();
+  const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
 
   useEffect(() => {
-    getScoreFormatsLsit();
+    getScoreFormatsList();
   }, []);
 
   useEffect(() => {
@@ -107,9 +109,8 @@ const ScrambleBasicinfo = ({}) => {
     }
   }, [scoreFormat]);
 
-  const checkNextButton = () => {
-    return hasAllRequiredFields() ? ButtonRole.primary : ButtonRole.default;
-  };
+  const checkNextButton = () =>
+    hasAllRequiredFields() ? ButtonRole.primary : ButtonRole.default;
 
   const hasAllRequiredFields = () => {
     return (
@@ -188,8 +189,11 @@ const ScrambleBasicinfo = ({}) => {
       setValue('');
       return;
     }
-    let formattedValue = val.replace(/[^0-9.]/g, '');
-    if (!formattedValue.includes('.') && formattedValue.length > 1) {
+    let formattedValue = val.replace(regex.rattingInput, '');
+    if (
+      !formattedValue.includes('.') &&
+      formattedValue.length > Length.length1
+    ) {
       formattedValue = formattedValue[0] + '.' + formattedValue.slice(1);
     }
     const [integerPart, decimalPart = ''] = formattedValue.split('.');
@@ -211,10 +215,13 @@ const ScrambleBasicinfo = ({}) => {
     setValue(finalValue);
   };
 
-  const scrambleAgeToData = Array.from({ length: 90 }, (_, i) => {
-    const age = i + fromValue;
-    return { label: `${age}`, value: age };
-  });
+  const scrambleAgeToData = Array.from(
+    { length: Length.length90 - fromValue + CountInt.count1 },
+    (_, i) => {
+      const age = i + fromValue;
+      return { label: `${age}`, value: age };
+    },
+  );
 
   const EditableRowWithIcon = ({
     label,

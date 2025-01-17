@@ -25,3 +25,14 @@ export interface ScoreFormatOption {
   label: string;
   value: number;
 }
+
+export interface ScoreFormatResponseType {
+  score_format_id: string;
+  title: string;
+  shorthand: string;
+  max_games: number;
+  game_best: number;
+  is_enabled: boolean;
+  max_score: number;
+  win_difference: number;
+}
