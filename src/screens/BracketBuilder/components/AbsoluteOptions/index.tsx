@@ -11,9 +11,10 @@ const AbsoluteOptions = ({
   isVisible,
   data,
   onClickMenuItem,
+  style
 }: AbsoluteOptionsProps) => {
   return isVisible ? (
-    <View style={bracketBuilderStyles.absoluteOptionContainer}>
+    <View style={[bracketBuilderStyles.absoluteOptionContainer, style]}>
       <FlatList
         data={data}
         keyExtractor={(_, index) => index?.toString()}

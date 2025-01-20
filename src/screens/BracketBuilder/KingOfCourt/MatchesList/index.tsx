@@ -8,33 +8,97 @@ import {
   Fonts,
 } from '@constants/common';
 import Text from '@components/Text';
-import { useTranslation } from 'react-i18next';
-import { bracketBuilderStyles } from '@screens/BracketBuilder/styles';
+import {
+  bracketBuilderStyles,
+  createAndPlayStyles,
+} from '@screens/BracketBuilder/styles';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { styles } from './styles';
 import RefreshIcon from '@assets/images/refreshIcon';
 import {
+  friendList,
   MatchRoundArray,
   tournamentResults,
 } from '../../../../data/DummyDataList';
 import ScoreCard from '@screens/BracketBuilder/components/ScoreCard';
-import { ScoreCardProps } from '@screens/BracketBuilder/types';
+import {
+  FriendsDataPropType,
+  ScoreCardProps,
+} from '@screens/BracketBuilder/types';
 import Button from '@components/Button';
 import CommonAlertModal from '@components/CommonAlertModal';
+import SubPlayerModal from '@screens/BracketBuilder/components/SubPlayerModal';
+import PlayerSearchModal from '@screens/BracketBuilder/components/PlayerSearchModal';
+import PlayerStatusBadge from '@screens/BracketBuilder/components/PlayerStatusBadge';
+import { formatNumber, rf } from '@utils/commonUtils';
 
 const MatchesList = ({}) => {
-  const { t } = useTranslation();
   const [activeRound, setActiveRound] = useState(CountInt.count2);
-  const [startOverModal, setStartOverModal] = useState(false);
-  const [openCancelGameModal, setOpenCancelGameModal] = useState(false);
-  const [backToRoundModal, setBackToRoundModal] = useState(false);
+  const [startOverModal, setStartOverModal] = useState<boolean>(false);
+  const [openCancelGameModal, setOpenCancelGameModal] =
+    useState<boolean>(false);
+  const [backToRoundModal, setBackToRoundModal] = useState<boolean>(false);
+  const [showSubPlayerModal, setShowSubPlayerModal] = useState<boolean>(false);
+  const [showSearchPlayerModal, setShowSearchPlayerModal] =
+    useState<boolean>(false);
+  const [showSubstituteAlert, setShowSubstituteAlert] =
+    useState<boolean>(false);
+  const [outPlayerDetails, setOutPlayerDetails] = useState<
+    FriendsDataPropType | undefined
+  >(undefined);
+  const [inPlayerDetails, setInPlayerDetails] = useState<
+    FriendsDataPropType | undefined
+  >(undefined);
 
   const GameCard = ({ item }: { item: ScoreCardProps }) => {
     return (
       <ScoreCard
         onClickCancelGame={() => setOpenCancelGameModal(true)}
+        onPressSubPlayer={() => setShowSubPlayerModal(true)}
         item={item}
       />
+    );
+  };
+
+  const _handleSelectPlayer = (val: FriendsDataPropType) => {
+    setInPlayerDetails(val);
+    setShowSearchPlayerModal(false);
+    setShowSubstituteAlert(true);
+  };
+
+  const _handleBlankSubstitution = () => {
+    setInPlayerDetails(undefined);
+    setShowSearchPlayerModal(false);
+    setShowSubstituteAlert(true);
+  };
+
+  const SubstitutePlayerComponent = () => {
+    return (
+      <View>
+        <PlayerStatusBadge
+          profileUrl={outPlayerDetails?.profile_image ?? ''}
+          disabledTextButton={true}
+          subTitle={outPlayerDetails?.last_name ?? ''}
+          title={outPlayerDetails?.first_name ?? ''}
+          buttonTitle="Labels.brackets.out"
+        />
+        <Text
+          fontSize={rf(FontSizes.fontMedium5)}
+          style={createAndPlayStyles.willBeReplacedText}
+          content={'Labels.brackets.willBeReplacedBy'}
+        />
+        <PlayerStatusBadge
+          profileUrl={inPlayerDetails?.profile_image ?? ''}
+          disabledTextButton={true}
+          subTitle={'US UT, ' + formatNumber(inPlayerDetails?.phone ?? '')}
+          title={
+            inPlayerDetails?.first_name ?? 'Labels.brackets.unnamedSubstitution'
+          }
+          buttonTitle="Labels.brackets.in"
+          backgroundColor={Color.dimGray}
+          isBlankSubstitution={!inPlayerDetails}
+        />
+      </View>
     );
   };
 
@@ -116,6 +180,7 @@ const MatchesList = ({}) => {
       </ScrollView>
 
       <CommonAlertModal
+        showBlurBackground
         isSheetVisible={startOverModal}
         onPressFilledButton={()=> setStartOverModal(false)}
         onPressTransparentButton={()=> setStartOverModal(false)}
@@ -123,19 +188,53 @@ const MatchesList = ({}) => {
         content={'Labels.brackets.deleteAllRoundsDescription'}
       />
       <CommonAlertModal
+        showBlurBackground
         isSheetVisible={openCancelGameModal}
         setSheetVisible={setOpenCancelGameModal}
         content={'Labels.brackets.cancelGameDesc'}
-        onPressFilledButton={()=> setStartOverModal(false)}
-        onPressTransparentButton={()=> setStartOverModal(false)}
+        onPressFilledButton={() => setOpenCancelGameModal(false)}
+        onPressTransparentButton={() => setOpenCancelGameModal(false)}
       />
       <CommonAlertModal
+        showBlurBackground
         isSheetVisible={backToRoundModal}
         setSheetVisible={setBackToRoundModal}
-        content={'Labels.brackets.deleteAllmMtchesRound'}
-        onPressFilledButton={()=> setStartOverModal(false)}
-        onPressTransparentButton={()=> setStartOverModal(false)}
+        content={'Labels.brackets.deleteAllMatchesRound'}
+        onPressFilledButton={() => setBackToRoundModal(false)}
+        onPressTransparentButton={() => setBackToRoundModal(false)}
       />
+      <SubPlayerModal
+        data={friendList.slice(CountInt.count0, CountInt.count4)}
+        onRequestClose={() => setShowSubPlayerModal(false)}
+        isVisible={showSubPlayerModal}
+        selectedPlayer={outPlayerDetails}
+        onPressItem={val => {
+          setOutPlayerDetails(val);
+          setShowSubPlayerModal(false);
+          setShowSearchPlayerModal(true);
+        }}
+      />
+      <PlayerSearchModal
+        onPressArrowLeft={() => setShowSearchPlayerModal(false)}
+        onPressUser={_handleSelectPlayer}
+        isVisible={showSearchPlayerModal}
+        isMultiSelect={false}
+        data={friendList}
+        subPlayerDetails={outPlayerDetails}
+        onPressBlankSubstitution={_handleBlankSubstitution}
+      />
+      <CommonAlertModal
+        content={''}
+        setSheetVisible={() => setShowSubstituteAlert(false)}
+        isSheetVisible={showSubstituteAlert}
+        showBlurBackground
+        onPressFilledButton={() => setShowSubstituteAlert(false)}
+        onPressTransparentButton={() => setShowSubstituteAlert(false)}
+        filledButtonTitle={'Buttons.CONTINUE'}
+        hideTextContent={true}
+        transparentButtonTitle={'Buttons.CANCEL'}>
+        <SubstitutePlayerComponent />
+      </CommonAlertModal>
     </CommonSafeAreaView>
   );
 };

@@ -32,7 +32,6 @@ import { bracketTypeData } from '../../../data/DummyDataList';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
-import { formatDate } from '@utils/commonUtils';
 import moment from 'moment';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
@@ -40,7 +39,7 @@ type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 const CreateAndPlay = () => {
   const route = useRoute<CreateAndPlayRouteProps>();
   const [eventName, setEventName] = useState<string>(
-    formatDate(moment().toString(), DateFormat.MMM_DD_YYYY),
+    moment().format(DateFormat.MMM_DD_YYYY),
   );
   const [bracketType, setBracketType] = useState<string>('');
   const [dateTime, setDateTime] = useState<string>('');

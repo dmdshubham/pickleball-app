@@ -1,5 +1,5 @@
 import { BracketFormatEnum } from '@enums/ENUM';
-import { StyleProp, ViewStyle } from 'react-native';
+import { StyleProp, ViewProps, ViewStyle } from 'react-native';
 
 export interface CardData {
   title: string;
@@ -23,7 +23,7 @@ export interface SwitchHeaderButtonProps {
   selected: boolean;
   count?: number;
   onPress: () => void;
-  style?: ViewStyle
+  style?: ViewStyle;
 }
 export interface GameCardItemProps {
   gameTitle: string;
@@ -32,7 +32,7 @@ export interface GameCardItemProps {
   gameLevel: string;
   age: string;
   date: string;
-  onPressOptions: (val: string) => void
+  onPressOptions: (val: string) => void;
 }
 
 export interface InviteGameCardProps {
@@ -53,9 +53,9 @@ export interface AbsoluteOptionsProps {
   data: {
     title: string;
     icon: JSX.Element;
-    value: string
+    value: string | number;
   }[];
-  onClickMenuItem: (id: string) => void;
+  onClickMenuItem: (id: string | number) => void;
   style?: ViewStyle;
 }
 
@@ -183,6 +183,7 @@ export interface PlayerSearchModalProps {
   selectedUser?: FriendsDataPropType[];
   isMultiSelect?: boolean;
   subPlayerDetails?: FriendsDataPropType;
+  onPressBlankSubstitution?: () => void
 }
 export interface FriendsDataPropType {
   uuid: string;
@@ -208,9 +209,13 @@ export interface PlayerStatusBadgeProps {
   title: string;
   subTitle: string;
   onPress?: () => void;
-  disabled?: boolean;
+  disabledTextButton?: boolean;
   buttonTitle?: string;
   backgroundColor?: string;
+  style?: ViewProps['style'];
+  onPressPlayer?: () => void;
+  isTouchable?: boolean;
+  isBlankSubstitution?: boolean
 }
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
@@ -232,4 +237,16 @@ export interface PoolPlayerItem {
   name: string;
   pool: string;
   type: 'player';
+}
+export interface SubPlayerModalProps {
+  isVisible: boolean;
+  onRequestClose: () => void;
+  data?: FriendsDataPropType[];
+  onPressItem: (val: FriendsDataPropType) => void;
+  selectedPlayer?: FriendsDataPropType;
+}
+
+export interface SubPlayerItemProps {
+  item: FriendsDataPropType;
+  index: number
 }
