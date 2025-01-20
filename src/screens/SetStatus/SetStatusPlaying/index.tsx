@@ -63,7 +63,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
 
   useEffect(() => {
     if (
-      status?.status === Labels.setStatus.playing &&
+      status?.status === Labels.setStatus.playingAt &&
       status?.playing_location_id
     ) {
       const courtFromStore = courtsData.find(

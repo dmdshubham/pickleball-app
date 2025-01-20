@@ -44,6 +44,7 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
+import { Labels } from '@constants/labels';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.News');
@@ -83,7 +84,11 @@ const HomeFeed = () => {
   }, [isFocused]);
 
   useEffect(() => {
-    setUserStatus(status);
+    if (status == Labels.setStatus.playing) {
+      setUserStatus(Labels.setStatus.playingAt);
+    } else {
+      setUserStatus(status);
+    }
   }, [status]);
 
   const dispatch = useDispatch();

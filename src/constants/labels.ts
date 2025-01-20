@@ -282,7 +282,7 @@ export const Labels = {
     allPlayersDuprGame:
       'Require all players agree to submit results to DUPR prior to game start',
     youAreOrganiser: 'You’re the organiser',
-    GamePermission: 'Game Permissions', 
+    GamePermission: 'Game Permissions',
     GameOptions: 'Game Options',
     allowPlayerTo: 'Allow players to',
     gameRepeate: 'Does this game repeat',
@@ -358,6 +358,7 @@ export const Labels = {
     Not_Playing: 'Not playing',
     Want_To_Play: 'Want to play',
     playing: 'Playing',
+    playingAt: 'Playing at',
     You_Not_Looking: 'You’re not looking to play right now.',
     Let_Others_Know:
       'Let others know when you’re available to play by selecting courts & times.',
@@ -695,7 +696,7 @@ export const Labels = {
     searchName: 'Search Name',
     lockOptPoolsText:
       'Click on Opt in/Out to create and edit pools and start the matches.',
-    emptyFriendText:'Search friends with your following list'  
+    emptyFriendText: 'Search friends with your following list',
   },
 };
 
