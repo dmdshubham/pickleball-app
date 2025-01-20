@@ -122,15 +122,15 @@ const ListItem = ({
               </View>
             ) : null}
 
-            {item?.courts_availabilities?.length > 0 ? (
+            {item?.court_availability ? (
               <Text
-                content={`${courtAvailabilityMessage}`}
+                content={`${item?.court_availability}`}
                 links={[
                   {
                     text: t('Labels.common.Open'),
                     onPress: () => {},
                     style: {
-                      color: courtAvailabilityMessage
+                      color: item?.court_availability
                         ? Color.arcticLime
                         : Color.white,
                     },

@@ -25,9 +25,7 @@ const SetStatusAvailable = ({
   useEffect(() => {
     if (currentStep === CourtAndTimeListType.COURTS) {
       setSaveDisabled(selectedCourts.length === 0);
-    } else if (currentStep === CourtAndTimeListType.TIMES) {
-      setSaveDisabled(selectedTimes.length === 0);
-    }
+    } 
   }, [currentStep, selectedCourts, selectedTimes]);
 
   const handleSaveCourts = (courts: Court[]) => {
