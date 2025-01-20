@@ -59,7 +59,7 @@ const NewGameCourt = () => {
   }, []);
   const navigation = useNavigation();
   const { favCourtData, getFavCourt } = useFavCourtLocation();
-  const { courtsData } = useFetchCourts(MapRadius);
+  const { courtsData, loading: courtLoading } = useFetchCourts(MapRadius);
   const { lat: currentLat, long: currentLong } = useLocation();
 
   const handleToggleFavourite = (id: string | number) => {
@@ -146,8 +146,8 @@ const NewGameCourt = () => {
 
   return (
     <CommonSafeAreaView>
-      {loading ? (
-        <ActivityIndicatorComponent visible={loading} />
+      {loading || courtLoading ? (
+        <ActivityIndicatorComponent visible={loading || courtLoading} />
       ) : (
         <View style={styles.container}>
           <Text
@@ -232,4 +232,3 @@ const NewGameCourt = () => {
 };
 
 export default NewGameCourt;
-
