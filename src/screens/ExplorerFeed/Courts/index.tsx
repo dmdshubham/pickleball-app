@@ -85,18 +85,15 @@ const Courts = ({
   const [location, setLocation] = useState(null);
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const { courtsData, loading, refetch } = useFetchCourts(MapRadius);
-  const favCourtIdsRef = useRef(favCourtIds);
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
     isRefreshing,
   });
   const { t } = useTranslation();
-  const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
-
   const [viewHeight, setViewHeight] = useState(windowHeight);
 
   const { userData } = useGetUserDetails();
@@ -126,7 +123,7 @@ const Courts = ({
       );
       setFavCourtIds(locationIds);
     }
-  }, [favCourtData]);
+  }, [favCourtData?.data?.locations]);
 
   useEffect(() => {
     if (courtsData && courtsData.length > 0) {
@@ -156,23 +153,26 @@ const Courts = ({
     fetchLocationData();
   }, [searchedLocation]);
 
-  useEffect(() => {
-    favCourtIdsRef.current = favCourtIds;
-  }, [favCourtIds]);
-
-  const handleToggleFavourite = id => {
+  const handleToggleFavorite = id => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
       setFavCourtIds(prevFavCourtIds => {
         if (prevFavCourtIds.includes(id)) {
-          return prevFavCourtIds.filter(item => item !== id);
+          let updatedFavCourtIds = prevFavCourtIds.filter(item => item !== id);
+          toggleFavourite(updatedFavCourtIds)
+          return updatedFavCourtIds;
         } else {
           if (favCourtIds.length === Length.length5) {
-            ShowGlobalToast(API_ERROR_RESPONSE.FAV_COURT_ERROR, ToastEnumType.error)
+            ShowGlobalToast(
+              API_ERROR_RESPONSE.FAV_COURT_ERROR,
+              ToastEnumType.error,
+            );
             return prevFavCourtIds;
           }
-          return [...prevFavCourtIds, id];
+          let FavCourtsIds = [...prevFavCourtIds, id];
+          toggleFavourite(FavCourtsIds)
+          return FavCourtsIds;
         }
       });
     }
@@ -181,12 +181,6 @@ const Courts = ({
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
   }, []);
-
-  useEffect(() => {
-    if (isFocused === false) {
-      !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
-    }
-  }, [isFocused]);
 
   const addCourtPress = () => {
     if (isGuestLogin) {
@@ -355,7 +349,7 @@ const Courts = ({
                   <View style={styles.listView}>
                     <CourtsList
                       filteredData={filteredData}
-                      handleToggleFavourite={handleToggleFavourite}
+                      handleToggleFavourite={handleToggleFavorite}
                       favCourtIds={favCourtIds}
                       onPressCall={true}
                       ListFooterComponent={() => {
