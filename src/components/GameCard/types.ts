@@ -14,7 +14,7 @@ export interface ItemProps {
   is_private?: boolean;
   is_favorite?: boolean;
   players_profile_pic?: any;
-  id?: string;
+  id?: number;
   channel_url?: string;
   joinedPlayers?: number
 }
