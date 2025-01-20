@@ -78,7 +78,10 @@ const MatchesList = ({}) => {
           />
         </TouchableOpacity>
 
-        <View style={styles.roundsRow}>
+        <ScrollView
+          showsHorizontalScrollIndicator={false}
+          horizontal
+          style={styles.roundsRow}>
           {MatchRoundArray.map((round, index) => (
             <TouchableOpacity
               style={styles.roundsView}
@@ -99,7 +102,7 @@ const MatchesList = ({}) => {
               ) : null}
             </TouchableOpacity>
           ))}
-        </View>
+        </ScrollView>
 
         <FlatList
           data={tournamentResults}
