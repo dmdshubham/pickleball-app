@@ -189,7 +189,7 @@ const ScrambleBasicinfo = ({}) => {
       setValue('');
       return;
     }
-    let formattedValue = val.replace(regex.rattingInput, '');
+    let formattedValue = val.replace(regex.skillReplace, '');
     if (
       !formattedValue.includes('.') &&
       formattedValue.length > Length.length1
