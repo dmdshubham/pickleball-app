@@ -262,7 +262,8 @@ export interface ModalViewProps extends ModalProps {
   onRequestClose?: () => void;
   isSwipable?: boolean;
   showBlurBackground?: boolean;
-  style?: ViewStyle;
+  style?: ViewProps['style'];
+  containerStyle?: ViewProps['style'];
 }
 
 export interface GameDirectoryTypeProps {

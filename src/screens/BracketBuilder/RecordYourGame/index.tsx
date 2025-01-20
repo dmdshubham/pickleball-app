@@ -63,7 +63,7 @@ const RecordYourGames = () => {
   const [data, setData] = useState<swapPlayersData[]>(playersListData);
   const [alertChildrenType, setAlertChildrenType] = useState<string>('');
 
-  // TODO: THIS FUNCTION IS HANDELS ON PRESS EVENT OF ADD A MATCH BUTTON
+  // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF ADD A MATCH BUTTON
   const _handleAddMatchButton = () => {
     setButtonTitle(BracketFormatEnum.ADD_A_MATCH);
     setShowAddMatchAlert(true);
@@ -76,11 +76,11 @@ const RecordYourGames = () => {
       buttonDirection: FlexDirection.column,
     });
   };
-  // TODO: THIS FUNCTION IS HANDELS ON PRESS EVENT OF FILLED BUTTON OF ALERT MODAL BASED ON THE TITLE OF THE BUTTON
+  // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF FILLED BUTTON OF ALERT MODAL BASED ON THE TITLE OF THE BUTTON
   const _handlePressFilledButton = () => {
     if (buttonTitle === BracketFormatEnum.ADD_A_MATCH) {
       if (route.params.recordGameType !== BracketFormatEnum.DOUBLES) {
-        // TODO :  Need to add a match card with the same palyers with here need to add the logic for that once api is completed.
+        // TODO :  Need to add a match card with the same players with here need to add the logic for that once api is completed.
         setShowAddMatchAlert(false);
       } else {
         setAlertModalData({
@@ -100,7 +100,7 @@ const RecordYourGames = () => {
       setShowAddMatchAlert(false);
     }
   };
-  // TODO: THIS FUNCTION IS HANDELS ON PRESS EVENT OF TRANSPARENT BUTTON OF ALERT MODAL BASED ON THE TITLE OF THE BUTTON
+  // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF TRANSPARENT BUTTON OF ALERT MODAL BASED ON THE TITLE OF THE BUTTON
   const _handlePressTransparentButton = () => {
     setShowAddMatchAlert(false);
   };
@@ -116,7 +116,7 @@ const RecordYourGames = () => {
     });
     setButtonTitle(BracketFormatEnum.DELETE);
   };
-  // TODO: THIS FUNCTION IS HANDELS ON PRESS EVENT OF SEARCHED PLAYER CLCK.
+  // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF SEARCHED PLAYER CLCK.
   const _handleSelectPlayer = (val: FriendsDataPropType) => {
     if (subPlayerDetails) {
       setShowPlayerList(false);
@@ -155,7 +155,7 @@ const RecordYourGames = () => {
       setMovingDraggable(null);
       setReleaseDraggable(releaseDraggableP);
     };
-    // TODO: REQUIRED FOR SWAPING THE PLAYER WHILE DRAG AND DROP
+    // TODO: REQUIRED FOR SWAPPING THE PLAYER WHILE DRAG AND DROP
     const swap = (index1: number, index2: number) => {
       var arr = [...data];
       var temp = arr[index1];
@@ -229,19 +229,19 @@ const RecordYourGames = () => {
       <View>
         <PlayerStatusBadge
           profileUrl={subPlayerDetails?.profile_image ?? ''}
-          disabled={true}
+          disabledTextButton={true}
           subTitle={subPlayerDetails?.last_name ?? ''}
           title={subPlayerDetails?.first_name ?? ''}
           buttonTitle="Labels.brackets.out"
         />
         <Text
           fontSize={rf(FontSizes.fontMedium5)}
-          style={createAndPlayStyles.willBeRelacedText}
+          style={createAndPlayStyles.willBeReplacedText}
           content={'Labels.brackets.willBeReplacedBy'}
         />
         <PlayerStatusBadge
           profileUrl={newPlayerDetails?.profile_image ?? ''}
-          disabled={true}
+          disabledTextButton={true}
           subTitle={'US UT, ' + formatNumber(newPlayerDetails?.phone ?? '')}
           title={newPlayerDetails?.first_name ?? ''}
           buttonTitle="Labels.brackets.in"

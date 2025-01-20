@@ -1006,17 +1006,17 @@ export const ScoreCardOptionsData = [
   {
     title: 'Labels.brackets.cancelGame',
     icon: <CrossIcon color={Color.arcticLime} />,
-    id: 1,
+    value: 1
   },
   {
     title: 'Labels.brackets.subPlayer',
     icon: <EditIconPencil />,
-    id: 2,
+    value: 2,
   },
   {
     title: '2 of 3 all to 11 by 2',
     icon: <UsersIcon />,
-    id: 3,
+    value: 3,
   },
 ];
 

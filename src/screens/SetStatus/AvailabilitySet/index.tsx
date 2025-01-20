@@ -4,10 +4,9 @@ import { useNavigation, useRoute } from '@react-navigation/native';
 import { styles } from './styles';
 import { AVAILABILITY_IMAGE } from '@assets/images';
 import Text from '@components/Text';
-import { Buttons, Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import Button from '@components/Button';
-import { ButtonRole, Opacity } from '@constants/common';
+import { ButtonRole, CountInt, Opacity } from '@constants/common';
 import ImageBackground from '@components/ImageBackground';
 import { RenderCourtList } from './RenderCourtList';
 import { RenderDayTime } from './RenderDayTime';
@@ -43,12 +42,16 @@ const AvailabilitySet = () => {
             content={'Labels.setStatus.Days_Times'}
             style={styles.courtTxt}
           />
-          <FlatList
-            data={selectedTimes}
-            style={globalStyles.marginTop8}
-            renderItem={({ item }) => <RenderDayTime dayTime={item} />}
-            keyExtractor={item => item.id.toString()}
-          />
+          {selectedTimes.length === CountInt.count0 ? (
+            <Text content={'Labels.setStatus.Anytime'} style={styles.margin10} />
+          ) : (
+            <FlatList
+              data={selectedTimes}
+              style={globalStyles.marginTop8}
+              renderItem={({ item }) => <RenderDayTime dayTime={item} />}
+              keyExtractor={item => item.id.toString()}
+            />
+          )}
         </View>
 
         <Button

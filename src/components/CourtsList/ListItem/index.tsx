@@ -56,6 +56,9 @@ const ListItem = ({
     if (!isGuestLogin) {
       handleToggleFavourite(item?.location_id);
     }
+    if (isGuestLogin) {
+      handleToggleFavourite(item?.location_id);
+    }
     amplitudeTrackEvent(amplitudeEvents.FAV_CLICKED, userProps);
   };
 
@@ -72,6 +75,9 @@ const ListItem = ({
           courtId: item.location_id,
           isFavoriteCourt: checkIfFav(item),
         });
+      }
+      if (isGuestLogin) {
+        handleToggleFavourite(item?.location_id);
       }
       amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }

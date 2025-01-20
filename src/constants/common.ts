@@ -842,6 +842,7 @@ export const HitSlop = {
 };
 
 export enum Flex {
+  flex0 = 0,
   flexPoint2 = 0.2,
   flexPoint3 = 0.3,
   flexPoint5 = 0.5,

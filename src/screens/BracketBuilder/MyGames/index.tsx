@@ -34,7 +34,7 @@ import { CellRendererProps } from '../types';
 import { bracketBuilderStyles, gameCardStyles } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
 import GameCard from '../components/MyGameCard';
-import CalendarDateSeleteModal from '@components/CalendarModal';
+import CalendarDateSelectModal from '@components/CalendarModal';
 import GameDayModal from '../components/GameDayModal';
 import { SwitchHeaderButton } from '../components/SwitchHeaderButton';
 
@@ -179,7 +179,7 @@ const MyGames = () => {
             )}
           />
         )}
-        <CalendarDateSeleteModal
+        <CalendarDateSelectModal
           isVisible={showCalendar}
           minDate={minDate}
           maxDate={maxDate}

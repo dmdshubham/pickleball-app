@@ -719,7 +719,6 @@
       "delete": "Delete",
       "startOver": "Start over",
       "cancelGame": "Cancel Game",
-      "subPlayer": "Sub a player",
       "backRound": "Back to Round 2",
       "deleteAllRoundsDescription": "Are you sure you want to delete all rounds and matches and start the game day over?",
       "cancelGameDesc": "Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.",
@@ -728,14 +727,14 @@
       "DateAndTime": "Date & time",
       "location": "Location",
       "selectFormat": "Select a format",
-      "deleteAllmMtchesRound": "Are you sure you want to delete all matches from Round 3 and unlock Round 2?",
+      "deleteAllMatchesRound": "Are you sure you want to delete all matches from Round 3 and unlock Round 2?",
       "selectLocation": "Select location",
       "lockOtp": "Lock Opt in/Out",
       "lockOptText": "Click on Opt in/Out to create and edit courts and start the matches.",
       "playersNumber": "17 Players",
       "optOut": "Opt Out",
       "gameDay": "Game Day",
-      "organizer": "Orgnaizer",
+      "organizer": "Organizer",
       "invited": "Invited:",
       "recordGame": "Record game",
       "recordGameDescription": "Enter the details to set up and record your game.",
@@ -766,7 +765,10 @@
       "completeStartNewRound":"Complete & start a new round",
       "completeGameDay":"Complete the game day",
       "startNewRoundAlertMessage":"All unplayed matches will be marked as cancelled. This will start a new round.",
-      "completeGameDayAlertMessage":"All unplayed matches will be marked as cancelled. This will complete the game day."
+      "completeGameDayAlertMessage":"All unplayed matches will be marked as cancelled. This will complete the game day.",
+      "subPlayer":"Sub player",
+      "sub": "Sub",
+      "unnamedSubstitution":"Unnamed Substitution"
     },
     "toast": {
       "success": "Success",
@@ -865,6 +867,8 @@
     "PhoneNumberChanged": "Phone Number Changed",
     "PhoneNumberChangedMessage": "Your phone number has been successfully updated.",
     "AccessDenied": "Access Denied",
-    "JoinChannel": "Join the channel to see its members."
+    "JoinChannel": "Join the channel to see its members.",
+    "gameRequestAccpeted": "You have successfully accepted the game request.",
+    "gameRequestRejected": "You have successfully rejected the game request."
   }
 }

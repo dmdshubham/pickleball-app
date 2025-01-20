@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   TouchableWithoutFeedback,
 } from 'react-native';
-import { Color, Spacing } from '@constants/common';
+import { Color, CountInt } from '@constants/common';
 import Text from '@components/Text';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
@@ -19,17 +19,24 @@ import { BracketBuilderEnum } from '@enums/ENUM';
 type ScoreCardComponentProps = {
   item: ScoreCardProps;
   onClickCancelGame: () => void;
+  onPressSubPlayer: () => void;
 };
 
 const ScoreCard: React.FC<ScoreCardComponentProps> = ({
   item,
   onClickCancelGame,
+  onPressSubPlayer,
 }) => {
   const [showOptions, setShowOptions] = useState(false);
 
-  const onClickMenuItem = (id: number) => {
-    if (id == 0) {
+  const onClickMenuItem = (id: string | number) => {
+    if (id === CountInt.count1) {
       onClickCancelGame();
+      setShowOptions(false);
+    } else if (id === CountInt.count2) {
+      onPressSubPlayer();
+      setShowOptions(false);
+    } else {
       setShowOptions(false);
     }
   };
@@ -37,7 +44,7 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
   return (
     <>
       <TouchableWithoutFeedback onPress={() => setShowOptions(false)}>
-        <View style={[globalStyles.flex1, { marginTop: Spacing.xLarge2 }]}>
+        <View style={[globalStyles.flex1, styles.scoreCardContainer]}>
           <View style={styles.card}>
             <View style={[styles.scoreContainer]}>
               <View style={styles.scoreView}>
@@ -56,61 +63,52 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
             </View>
             <View style={styles.matchDetails}>
               <View>
-                {item.team1.map(i => {
-                  return (
-                    <View style={styles.team}>
-                      <Image
-                        style={styles.userIconStyle}
-                        source={CHAT_USER_DEFAULT_PIC}
-                      />
-                      <Text content={i.player} style={styles.playerName} />
-                    </View>
-                  );
-                })}
+                {item.team1.map((i, index) => (
+                  <View key={index} style={styles.team}>
+                    <Image
+                      style={styles.userIconStyle}
+                      source={CHAT_USER_DEFAULT_PIC}
+                    />
+                    <Text content={i.player} style={styles.playerName} />
+                  </View>
+                ))}
               </View>
 
               <View>
-                {item?.score.map(i => {
-                  return (
-                    <View style={styles.internalScoreContainer}>
-                      <Text
-                        content={i.team1}
-                        style={[
-                          styles.internalScorText,
-                          i.team1 == BracketBuilderEnum.SCORE_11
-                            ? { color: Color.arcticLime }
-                            : { color: Color.white },
-                        ]}
-                      />
-                      <Text
-                        content={' - '}
-                        style={styles.internalScoreDevider}
-                      />
-                      <Text
-                        content={i.team2}
-                        style={[
-                          styles.internalScorText,
-                          i.team2 == BracketBuilderEnum.SCORE_11
-                            ? { color: Color.arcticLime }
-                            : { color: Color.white },
-                        ]}
-                      />
-                    </View>
-                  );
-                })}
+                {item?.score.map((i, index) => (
+                  <View key={index} style={styles.internalScoreContainer}>
+                    <Text
+                      content={i.team1}
+                      style={[
+                        styles.internalScorText,
+                        i.team1 == BracketBuilderEnum.SCORE_11
+                          ? { color: Color.arcticLime }
+                          : { color: Color.white },
+                      ]}
+                    />
+                    <Text content={' - '} style={styles.internalScoreDevider} />
+                    <Text
+                      content={i.team2}
+                      style={[
+                        styles.internalScorText,
+                        i.team2 == BracketBuilderEnum.SCORE_11
+                          ? { color: Color.arcticLime }
+                          : { color: Color.white },
+                      ]}
+                    />
+                  </View>
+                ))}
               </View>
               <View>
-                {item.team2.map(i => {
-                  return (
-                    <View key={i?.player} style={styles.team}>
-                      <Image
-                        style={styles.userIconStyle}
-                        source={CHAT_USER_DEFAULT_PIC}
-                      />
-                      <Text content={i?.player} style={styles.playerName} />
-                    </View>
-                  );
-                })}
+                {item.team2.map(i => (
+                  <View key={i?.player} style={styles.team}>
+                    <Image
+                      style={styles.userIconStyle}
+                      source={CHAT_USER_DEFAULT_PIC}
+                    />
+                    <Text content={i?.player} style={styles.playerName} />
+                  </View>
+                ))}
               </View>
             </View>
           </View>
@@ -118,10 +116,10 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
       </TouchableWithoutFeedback>
       {showOptions ? (
         <AbsoluteOptions
+          style={styles.absoluteOptions}
           data={ScoreCardOptionsData}
           isVisible={showOptions}
           onClickMenuItem={id => onClickMenuItem(id)}
-          style={styles.absoluteViewStyle}
         />
       ) : null}
     </>
