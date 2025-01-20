@@ -110,7 +110,7 @@ const GameCardHeader = ({
               content={invitedBy()}
               fontFamily={Fonts.sfProRegular}
               fontSize={FontSizes.fontSmall2}
-              color={getGameTitleColor(item.type)}
+              color={getGameTitleColor(item.gameFormat)}
             />
           </View>
         ) : null}

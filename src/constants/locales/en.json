@@ -861,6 +861,8 @@
     "PhoneNumberChanged": "Phone Number Changed",
     "PhoneNumberChangedMessage": "Your phone number has been successfully updated.",
     "AccessDenied": "Access Denied",
-    "JoinChannel": "Join the channel to see its members."
+    "JoinChannel": "Join the channel to see its members.",
+    "gameRequestAccpeted": "You have successfully accepted the game request.",
+    "gameRequestRejected": "You have successfully rejected the game request."
   }
 }
