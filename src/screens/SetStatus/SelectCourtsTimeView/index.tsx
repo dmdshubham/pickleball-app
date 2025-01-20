@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import Text from '@components/Text';
 import { Alignment, Color, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View, FlatList } from 'react-native';
@@ -39,6 +40,8 @@ const SelectCourtsTimeView = ({
   const [selectedCourts, setSelectedCourts] = useState([]);
   const [selectedTimes, setSelectedTimes] = useState([]);
   const { status } = useSelector(state => state?.reducer?.userStatus);
+  const [isAnytimeSelected, setIsAnytimeSelected] = useState<boolean>(false);
+  const ANYTIME_ID = 'anytime';
 
   useEffect(() => {
     if (addedCourts) {
@@ -48,9 +51,12 @@ const SelectCourtsTimeView = ({
   }, [addedCourts]);
 
   useEffect(() => {
+    status?.play_anytime ? setIsAnytimeSelected(true) : setIsAnytimeSelected(false);
+  }, [status]);
+
+  useEffect(() => {
     if (status?.status === Labels.setStatus.Want_To_Play) {
       if (status?.preferred_locations && listData?.length > 0) {
-        // Pre-select courts by filtering listData based on preferred court names
         const courtsFromStore = listData
           .filter(court =>
             status.preferred_locations?.some(
@@ -62,11 +68,9 @@ const SelectCourtsTimeView = ({
             court_name: court?.court_name,
             location_id: court?.location_id,
           }));
-
         setSelectedCourts(courtsFromStore);
         onSelectCourts && onSelectCourts(courtsFromStore);
       }
-
       if (status?.preferred_time && listData?.length > 0) {
         const timesFromStore = listData
           .filter(time =>
@@ -83,20 +87,17 @@ const SelectCourtsTimeView = ({
             time_from: time.time_from,
             time_to: time.time_to,
           }));
-
         setSelectedTimes(timesFromStore);
         onTimeSelect && onTimeSelect(timesFromStore);
       }
     }
   }, [status?.preferred_locations, status?.preferred_time, listData]);
 
-  // Handle court selection
   const handleCourtSelection = court => {
     const isSelected = selectedCourts?.some(
       item => item.court_id === court.court_id,
     );
     let updatedCourts;
-
     if (isSelected) {
       updatedCourts = selectedCourts?.filter(
         item => item.court_id !== court.court_id,
@@ -111,35 +112,40 @@ const SelectCourtsTimeView = ({
         },
       ];
     }
-
     setSelectedCourts(updatedCourts);
     onSelectCourts(updatedCourts);
   };
 
   const handleTimeSelection = time => {
-    const isSelected = selectedTimes?.some(
-      item => item.id === time.id && item.dow === time.dow,
-    );
-
-    let updatedTimes;
-    if (isSelected) {
-      updatedTimes = selectedTimes?.filter(
-        item => !(item.id === time.id && item.dow === time.dow),
-      );
+    if (time.id === ANYTIME_ID) {
+      // If "Anytime" is selected, clear selected times
+      setIsAnytimeSelected(true);
+      setSelectedTimes([]);
+      onTimeSelect([]);
     } else {
-      updatedTimes = [
-        ...selectedTimes,
-        {
-          id: time?.id,
-          dow: time?.dow,
-          time_from: time?.time_from,
-          time_to: time?.time_to,
-        },
-      ];
+      const isSelected = selectedTimes?.some(
+        item => item.id === time.id && item.dow === time.dow,
+      );
+      let updatedTimes;
+      if (isSelected) {
+        updatedTimes = selectedTimes?.filter(
+          item => !(item.id === time.id && item.dow === time.dow),
+        );
+      } else {
+        updatedTimes = [
+          ...selectedTimes,
+          {
+            id: time?.id,
+            dow: time?.dow,
+            time_from: time?.time_from,
+            time_to: time?.time_to,
+          },
+        ];
+      }
+      setIsAnytimeSelected(false);
+      setSelectedTimes(updatedTimes);
+      onTimeSelect(updatedTimes);
     }
-
-    setSelectedTimes(updatedTimes);
-    onTimeSelect(updatedTimes);
   };
 
   const handleSelectAll = () => {
@@ -169,7 +175,6 @@ const SelectCourtsTimeView = ({
     }
   };
 
-  // ------ Heading View ------ //
   const selectCourtsView = () => {
     return (
       <View>
@@ -190,7 +195,6 @@ const SelectCourtsTimeView = ({
     );
   };
 
-  // ------ Toggle Button View ------ //
   const toggleButtonView = () => {
     return (
       <TouchableOpacity
@@ -209,14 +213,11 @@ const SelectCourtsTimeView = ({
     );
   };
 
-  // ------ List View ------ //
-  // eslint-disable-next-line complexity
   const courtsTimeListView = () => {
     const sortedListData =
       type === CourtAndTimeListType.COURTS
         ? sortItems([...listData], selectedCourts)
         : listData;
-
     return (
       <View>
         <View style={styles.courtListFirstItem}>
@@ -245,7 +246,6 @@ const SelectCourtsTimeView = ({
             </TouchableOpacity>
           </View>
           <TouchableOpacity onPress={handleSelectAll}>
-            {/* Check if all courts or times are selected, and show the icon accordingly */}
             {(() => {
               switch (type) {
               case CourtAndTimeListType.COURTS:
@@ -268,21 +268,17 @@ const SelectCourtsTimeView = ({
         </View>
         {type === CourtAndTimeListType.TIMES && (
           <View style={styles.courtListViewItem}>
-            {/* TODO: time being commenting this anytime option           
             <Text
               content={'Labels.setStatus.Anytime'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.courtName}
-            /> */}
-            {/** TODO: for anytime selection works need BE changes to be done */}
-            {/* <TouchableOpacity onPress={() => {}}> */}
-            {/* {isAnytimeSelected ? <RadioSelected /> : <RadioUnseleted />} */}
-            {/* <RadioUnseleted />
-            </TouchableOpacity> */}
+            />
+            <TouchableOpacity onPress={() => handleTimeSelection({ id: ANYTIME_ID })}>
+              {isAnytimeSelected ? <RadioSelected /> : <RadioUnseleted />}
+            </TouchableOpacity>
           </View>
         )}
-        {/* Conditional rendering for no data */}
         {type === CourtAndTimeListType.COURTS && listData.length === 0 ? (
           <View style={styles.noCourts}>
             <NoCourtData addCourtPress={addCourtPress} />
@@ -303,7 +299,7 @@ const SelectCourtsTimeView = ({
                 ? (sortedListData || []).slice(0, 5)
                 : listData || []
             }
-            extraData={[selectedCourts, selectedTimes]}
+            extraData={[selectedCourts, selectedTimes, isAnytimeSelected]}
             renderItem={({ item, index }: ListItemProps) =>
               renderCourtTimeListItem(item, index, type)
             }
@@ -322,7 +318,6 @@ const SelectCourtsTimeView = ({
     });
   };
 
-  // ------ List Item View ------ //
   const renderCourtTimeListItem = (item, index, type) => {
     const isSelected =
       type === CourtAndTimeListType.COURTS
@@ -348,11 +343,9 @@ const SelectCourtsTimeView = ({
             fontSize={FontSizes.fontMedium1}
             style={styles.courtName}
           />
-       
           {isSelected ? <RadioSelected /> : <RadioUnseleted />}
         </View>
       </TouchableOpacity>
-
     );
   };
 

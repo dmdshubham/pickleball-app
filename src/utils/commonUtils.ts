@@ -723,3 +723,14 @@ export function formatPhoneNumberWithCountryCode(
     return `${countryCode}${cleanedNumber}`;
   }
 }
+
+export const cleanAddress = (formattedAddress: string) => {
+  // this will remove leading commas and whitespace
+  let cleanedAddress = formattedAddress.replace(/^[,\s]+/, '');
+
+  // this will remove Plus Codes : "3JHW+J9"
+  cleanedAddress = cleanedAddress.replace(/\b[A-Z0-9]{3,7}\+\w+\b\s*,?/g, '');
+
+  // Return the cleaned address, trimming extra spaces if any
+  return cleanedAddress.trim();
+};

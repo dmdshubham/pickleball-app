@@ -62,6 +62,7 @@ const GameRequestPopup = ({
             extraData={listData}
             keyExtractor={(item, index) => index.toString()}
             style={styles.listMainStyle}
+            showsVerticalScrollIndicator={false}
             renderItem={renderGameCard}
           />
         </View>

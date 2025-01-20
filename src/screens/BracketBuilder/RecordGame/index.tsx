@@ -32,7 +32,7 @@ import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import { formatDate } from '@utils/commonUtils';
 import * as screens from '@constants/screens';
-import CalendarDateSeleteModal from '@components/CalendarModal';
+import CalendarDateSelectModal from '@components/CalendarModal';
 import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
 import { EditableRowPropTypes } from '../types';
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
@@ -210,7 +210,7 @@ const RecordGame = () => {
           />
         </View>
       </CustomBottomSheet>
-      <CalendarDateSeleteModal
+      <CalendarDateSelectModal
         onPressClose={() => setShowDatePicker(false)}
         isVisible={showDatePicker}
         minDate={minDate}

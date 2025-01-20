@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
@@ -86,18 +85,15 @@ const Courts = ({
   const [location, setLocation] = useState(null);
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const { courtsData, loading, refetch } = useFetchCourts(MapRadius);
-  const favCourtIdsRef = useRef(favCourtIds);
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
     isRefreshing,
   });
   const { t } = useTranslation();
-  const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
-
   const [viewHeight, setViewHeight] = useState(windowHeight);
 
   const { userData } = useGetUserDetails();
@@ -127,7 +123,7 @@ const Courts = ({
       );
       setFavCourtIds(locationIds);
     }
-  }, [favCourtData]);
+  }, [favCourtData?.data?.locations]);
 
   useEffect(() => {
     if (courtsData && courtsData.length > Length.length0) {
@@ -157,23 +153,26 @@ const Courts = ({
     fetchLocationData();
   }, [searchedLocation]);
 
-  useEffect(() => {
-    favCourtIdsRef.current = favCourtIds;
-  }, [favCourtIds]);
-
-  const handleToggleFavourite = id => {
+  const handleToggleFavorite = id => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
       setFavCourtIds(prevFavCourtIds => {
         if (prevFavCourtIds.includes(id)) {
-          return prevFavCourtIds.filter(item => item !== id);
+          let updatedFavCourtIds = prevFavCourtIds.filter(item => item !== id);
+          toggleFavourite(updatedFavCourtIds);
+          return updatedFavCourtIds;
         } else {
           if (favCourtIds.length === Length.length5) {
-            ShowGlobalToast(API_ERROR_RESPONSE.FAV_COURT_ERROR, ToastEnumType.error)
+            ShowGlobalToast(
+              API_ERROR_RESPONSE.FAV_COURT_ERROR,
+              ToastEnumType.error,
+            );
             return prevFavCourtIds;
           }
-          return [...prevFavCourtIds, id];
+          let FavCourtsIds = [...prevFavCourtIds, id];
+          toggleFavourite(FavCourtsIds);
+          return FavCourtsIds;
         }
       });
     }
@@ -182,12 +181,6 @@ const Courts = ({
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
   }, []);
-
-  useEffect(() => {
-    if (isFocused === false) {
-      !isGuestLogin ? toggleFavourite(favCourtIdsRef?.current) : null;
-    }
-  }, [isFocused]);
 
   const addCourtPress = () => {
     if (isGuestLogin) {
@@ -281,20 +274,20 @@ const Courts = ({
 
   return (
     <View style={styles.container}>
-      <ActivityIndicatorComponent
-        visible={!filteredData || loading}
-      />
+      <ActivityIndicatorComponent visible={!filteredData || loading} />
       {isListView ? (
         <View style={styles.hrFlex}>
           <View style={styles.TextRowWrapper}>
-            <Text
-              content={`${filteredData?.length} ${t(
-                'Labels.exploreScreen.CourtsNearBy',
-              )}`}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge2}
-              style={[globalStyles.header2]}
-            />
+            {filteredData ? (
+              <Text
+                content={`${filteredData?.length} ${t(
+                  'Labels.exploreScreen.CourtsNearBy',
+                )}`}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontLarge2}
+                style={[globalStyles.header2]}
+              />
+            ) : null}
             {filteredData && filteredData?.length > Length.length0 && (
               <Text
                 content={t('Labels.exploreScreen.AddCourt')}
@@ -355,7 +348,7 @@ const Courts = ({
               <View style={styles.listView}>
                 <CourtsList
                   filteredData={filteredData}
-                  handleToggleFavourite={handleToggleFavourite}
+                  handleToggleFavourite={handleToggleFavorite}
                   favCourtIds={favCourtIds}
                   onPressCall={true}
                   ListFooterComponent={() => {
@@ -364,7 +357,7 @@ const Courts = ({
                   onEndReached={_handleLoadMore}
                   onEndReachedThreshold={PointValue.point2}
                   scrollEnabled
-                  scrollEventThrottle={isiOS ? Timeout.Timeout700 : CountInt.count0}
+                  scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
                   refreshControl={
                     <RefreshControl
                       refreshing={isRefreshing}

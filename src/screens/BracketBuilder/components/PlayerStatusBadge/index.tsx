@@ -10,37 +10,47 @@ const PlayerStatusBadge = ({
   title,
   subTitle,
   onPress,
-  disabled,
+  disabledTextButton,
   buttonTitle,
   backgroundColor = Color.iris,
+  style,
+  onPressPlayer,
+  isTouchable,
+  isBlankSubstitution,
 }: PlayerStatusBadgeProps) => {
   return (
+    <TouchableOpacity
+      onPress={onPressPlayer}
+      activeOpacity={isTouchable ? Opacity.opacity7 : Opacity.opacity10}>
     <View
       style={[
         playerSearchModalStyles.subsPlayerStyle,
-        {
-          backgroundColor: backgroundColor,
-        },
+        style,
+        { backgroundColor: backgroundColor },
       ]}>
       <View style={playerSearchModalStyles.userItemContainer}>
+          {!isBlankSubstitution ? (
         <Image
           source={{ uri: profileUrl }}
           style={playerSearchModalStyles.avatar}
         />
+          ) : null}
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
             fontSize={rf(FontSizes.fontMedium1)}
             content={title}
             style={playerSearchModalStyles.username}
           />
+            {!isBlankSubstitution ? (
           <Text
             fontSize={rf(FontSizes.fontMedium1)}
             content={subTitle}
             style={playerSearchModalStyles.username}
           />
+            ) : null}
         </View>
         <TouchableOpacity
-          disabled={disabled}
+          disabled={disabledTextButton}
           activeOpacity={Opacity.opacity6}
           onPress={onPress && onPress}>
           <Text
@@ -51,6 +61,7 @@ const PlayerStatusBadge = ({
         </TouchableOpacity>
       </View>
     </View>
+    </TouchableOpacity>
   );
 };
 
