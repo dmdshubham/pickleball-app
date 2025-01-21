@@ -699,7 +699,7 @@ export const isTimeSame = (date1, date2) => {
   }
 };
 
-export const formatNumber = (phoneNumber: string) => {
+export const formatNumber = (phoneNumber: string | undefined) => {
   const phoneStr = String(phoneNumber);
   const lastFourDigits = phoneStr.slice(-4);
   return `*** *** ${lastFourDigits}`;

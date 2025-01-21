@@ -1286,3 +1286,5 @@ export const scheduleGameDayData = [
   { date: 'Thu Jan 23', isToday: false, time: '08:00 AM', isSelected: false },
   { date: 'Fri Jan 24', isToday: false, time: '08:00 AM', isSelected: false },
 ];
+
+export const gameId = '3bdd13a2-fe6b-4340-9704-853552fd8d52';

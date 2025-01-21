@@ -30,7 +30,6 @@ import { formatNumber } from '@utils/commonUtils';
 import { t } from 'i18next';
 import { Fragment, useEffect, useState } from 'react';
 import PlayerStatusBadge from '../PlayerStatusBadge';
-import EmptyStateComponent from '../../../UserProfile/component/EmptyStateComponent';
 
 const PlayerSearchModal = ({
   data,
@@ -69,7 +68,7 @@ const PlayerSearchModal = ({
     if (debouncedSearchText) {
       getUserFollowingList(userData?.uuid, debouncedSearchText);
     } else {
-      setFilteredList([]);
+      getUserFollowingList(userData?.uuid);
     }
   }, [debouncedSearchText]);
 
