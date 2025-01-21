@@ -50,6 +50,9 @@ export const bracketBuilderStyles = StyleSheet.create({
     flex: Spacing.xSmall1,
     paddingHorizontal: rw(Spacing.large3),
   },
+  flex1: {
+    flex: Spacing.xSmall1,
+  },
   myGamesTitle: {
     fontWeight: FontWeight.medium,
   },
@@ -124,7 +127,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   popupLitContainerStyle: {
     padding: Spacing.xxSmall,
-    height:Percentages.percent95
+    height: Percentages.percent95,
   },
   listHeaderContainerStyle: {
     flexDirection: FlexDirection.row,
@@ -177,9 +180,9 @@ export const bracketBuilderStyles = StyleSheet.create({
     padding: Spacing.small2,
     marginBottom: Spacing.small4,
   },
-  popupContainerStyle:{
-    height:Percentages.hundred
-  }
+  popupContainerStyle: {
+    height: Percentages.hundred,
+  },
 });
 
 export const inviteCardStyles = StyleSheet.create({
@@ -508,7 +511,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     fontWeight: FontWeight.semiBold,
     fontSize: FontSizes.fontLarge2,
     color: Color.black,
-    paddingVertical:Spacing.xxSmall
+    paddingVertical: Spacing.xxSmall,
   },
   dashTextStyle: {
     marginHorizontal: rw(Spacing.small1),
@@ -586,7 +589,7 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
   inCorrectInputScore: {
     color: Color.white,
-    paddingVertical:Spacing.xxSmall
+    paddingVertical: Spacing.xxSmall,
   },
   multipleScoreInputError: {
     color: Color.errorRed,
@@ -663,11 +666,11 @@ export const playerSearchModalStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     color: Color.white,
     fontWeight: FontWeight.medium,
-    paddingVertical:Spacing.xxSmall
+    paddingVertical: Spacing.xxSmall,
   },
-  emptyListContainer:{
-    paddingHorizontal:Spacing.large1,
-    paddingVertical:Spacing.large3
+  emptyListContainer: {
+    paddingHorizontal: Spacing.large1,
+    paddingVertical: Spacing.large3,
   },
   emptyListText: {
     fontSize: FontSizes.fontSmall5,

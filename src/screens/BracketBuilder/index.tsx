@@ -110,11 +110,17 @@ const BracketBuilder = () => {
   const __handleSchedulePickupOptions = (val: string) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
-        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.SCRAMBLE });
+        navigate(SCRAMBLE_BASICINFO, {
+          format: BracketFormatEnum.SCRAMBLE,
+          isEdit: false,
+        });
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.ROUND_ROBIN:
-        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.ROUND_ROBIN });
+        navigate(SCRAMBLE_BASICINFO, {
+          format: BracketFormatEnum.ROUND_ROBIN,
+          isEdit: false,
+        });
         setIsPopupVisible(false);
         break;
       default:

@@ -10,6 +10,7 @@ import {
   InputMode,
   Length,
   Opacity,
+  Percentages,
   Spacing,
 } from '@constants/common';
 import { styles } from './styles';
@@ -38,7 +39,12 @@ import {
   bracketBuilderStyles,
   createAndPlayStyles,
 } from '@screens/BracketBuilder/styles';
-import { CrossIcon, LocBlack, ProfileEdit } from '@assets/images';
+import {
+  CrossIcon,
+  DelectTrashIcon,
+  LocBlack,
+  ProfileEdit,
+} from '@assets/images';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import { EditableRowPropTypes } from '@screens/BracketBuilder/types';
@@ -47,13 +53,23 @@ import { BracketFormatEnum } from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import moment from 'moment';
-import { ScoreFormatOption } from './types';
+import { ScoreFormatOption, ScrambleBasicInfoProps } from './types';
 import { regex } from '@utils/commonUtils';
+import Button from '@components/Button';
+import { Buttons } from '@constants/labels';
+import { DuplicateIcon } from '@assets/images/duplicateIcon';
+import CommonAlertModal from '@components/CommonAlertModal';
 
-const ScrambleBasicinfo = ({}) => {
+const ScrambleBasicinfo: React.FC<ScrambleBasicInfoProps> = ({
+  format: propFormat,
+  isEdit: propIsEdit,
+}) => {
   const { t } = useTranslation();
   const route = useRoute();
-  const { format } = route.params;
+  const { format: routeFormat, isEdit: routeIsEdit } = route.params || {};
+  const format = propFormat || routeFormat;
+  const isEdit = propIsEdit !== undefined ? propIsEdit : routeIsEdit;
+
   const [eventName, setEventName] = useState('');
   const [bracketType, setBracketType] = useState<string | number>('');
   const [scrambleType, setScrambleType] = useState<string | number>('');
@@ -89,6 +105,8 @@ const ScrambleBasicinfo = ({}) => {
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
     number | string
   >('');
+  const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
+  const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
 
   const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
@@ -257,9 +275,30 @@ const ScrambleBasicinfo = ({}) => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeAreaContainer}>
-      <View style={styles.container}>
+    <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
+      <View style={isEdit ? styles.editContainer : styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
+          {isEdit ? (
+            <View style={styles.notAcceptBtnContainer}>
+              <Button
+                rightImageComponent={<DelectTrashIcon />}
+                width={Percentages.percent45}
+                title={Buttons.DELETE + ' '}
+                role={ButtonRole.transparentContainerYellow}
+                color={Color.white}
+                onPress={() => setOpenDeleteAlert(true)}
+              />
+              <Button
+                rightImageComponent={<DuplicateIcon />}
+                iconColor={Color.chineseBlack}
+                width={Percentages.percent48}
+                color={Color.white}
+                title={Buttons.DUPLICATE + ' '}
+                role={ButtonRole.transparentContainerYellow}
+                onPress={() => setOpenDuplicateAlert(true)}
+              />
+            </View>
+          ) : null}
           <Text
             content={
               format == BracketFormatEnum.SCRAMBLE
@@ -581,18 +620,45 @@ const ScrambleBasicinfo = ({}) => {
             <ToggleSwitch onChangeToggle={onCountRatingToggle} />
           </View>
         </ScrollView>
-        <View style={styles.footerBg}>
-          <OnboardingFooter
-            style={styles.footerStyle}
-            coverFullWidth={true}
-            backTitle={'Buttons.CANCEL'}
-            nextTitle={'Buttons.CONTINUE'}
-            role={checkNextButton()}
-            onBackPress={() => goBack()}
-            onNextPress={onClickNext}
+        {isEdit ? (
+          <Button
+            onPress={() => {}}
+            color={Color.chineseBlack}
+            title={'Buttons.SAVE_CHANGES'}
+            role={ButtonRole.primary}
+            style={bracketBuilderStyles.inviteCardTitleText}
           />
-        </View>
+        ) : (
+          <View style={styles.footerBg}>
+            <OnboardingFooter
+              style={styles.footerStyle}
+              coverFullWidth={true}
+              backTitle={'Buttons.CANCEL'}
+              nextTitle={'Buttons.CONTINUE'}
+              role={checkNextButton()}
+              onBackPress={() => goBack()}
+              onNextPress={onClickNext}
+            />
+          </View>
+        )}
       </View>
+
+      <CommonAlertModal
+        isSheetVisible={openDeleteAlert}
+        setSheetVisible={setOpenDeleteAlert}
+        content={'Labels.scramble.deleteGameText'}
+        onPressFilledButton={() => setOpenDeleteAlert(false)}
+        onPressTransparentButton={() => setOpenDeleteAlert(false)}
+        filledButtonTitle={'Buttons.YES'}
+      />
+      <CommonAlertModal
+        isSheetVisible={openDuplicateAlert}
+        setSheetVisible={setOpenDuplicateAlert}
+        content={'Labels.scramble.duplicateGameText'}
+        onPressFilledButton={() => setOpenDuplicateAlert(false)}
+        onPressTransparentButton={() => setOpenDuplicateAlert(false)}
+        filledButtonTitle={'Buttons.YES'}
+      />
 
       <CustomBottomSheet
         containerStyle={createAndPlayStyles.locationBottomSheet}
