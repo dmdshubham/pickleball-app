@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import { TouchableOpacity, View, ScrollView, Image } from 'react-native';
 import {

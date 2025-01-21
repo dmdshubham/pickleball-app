@@ -19,45 +19,28 @@ const SkillRatingsFilter = ({
   resetRating,
   isBackPress,
   skillLevel,
+  selectionMode = "multiple", // Added selectionMode prop, default to multiple
 }: SkillRatingProps) => {
   const { t } = useTranslation();
-  const [showCustomInput, setShowCustomInput] = useState(
-    resetRating ? resetRating : false,
-  );
-  const [selectedSkillRange, setSelectedSkillRange] = useState<{
-    min?: string;
-    max?: string;
-  } | null>();
+  const [showCustomInput, setShowCustomInput] = useState(resetRating || false);
+  const [selectedSkillRanges, setSelectedSkillRanges] = useState<{ min: string; max: string }[]>([]);
   const [startRange, setStartRange] = useState<string>('');
   const [endRange, setEndRange] = useState<string>('');
 
   useEffect(() => {
-    if (!showCustomInput && selectedSkillRange) {
-      selectedSkillRating && selectedSkillRating(selectedSkillRange);
+    if (selectedSkillRanges.length > 0) {
+      const minValues = selectedSkillRanges.map(range => parseFloat(range.min));
+      const maxValues = selectedSkillRanges.map(range => parseFloat(range.max));
+      const min = Math.min(...minValues);
+      const max = Math.max(...maxValues);
+
+      console.log("selectedSkillRating", min.toFixed(1), max.toFixed(1));
+
+      selectedSkillRating({ min: min.toFixed(1), max: max.toFixed(1) });
     } else {
-      selectedSkillRating &&
-        selectedSkillRating({
-          min: startRange,
-          max: endRange,
-        });
+      selectedSkillRating({ min: '', max: '' });
     }
-  }, [selectedSkillRange, startRange, endRange, showCustomInput]);
-
-  useEffect(() => {
-    setShowCustomInput(resetRating ?? false);
-    if(skillLevel){
-      setStartRange(skillLevel?.min ? skillLevel.min.toString() : "")
-      setEndRange(skillLevel?.max ? skillLevel.max.toString() : "")
-    }
-  }, [resetRating, skillLevel])
-
-  useEffect(() => {
-    if (selectedSkillRange) {
-      setShowCustomInput(false);
-      setStartRange('');
-      setEndRange('');
-    }
-  }, [selectedSkillRange]);
+  }, [selectedSkillRanges]);
 
   const onChangeToggle = (isEnabled: boolean) => {
     setShowCustomInput(isEnabled);
@@ -67,10 +50,7 @@ const SkillRatingsFilter = ({
     const filteredVal = val.replace(regex.skillReplace, '');
     if (filteredVal === '' || regex.skillInput.test(filteredVal)) {
       setStartRange(filteredVal);
-      selectedSkillRating &&
-        selectedSkillRating({
-          min: filteredVal,
-        });
+      selectedSkillRating && selectedSkillRating({ min: filteredVal });
     }
   };
 
@@ -78,10 +58,24 @@ const SkillRatingsFilter = ({
     const filteredVal = val.replace(regex.skillReplace, '');
     if (filteredVal === '' || regex.skillInput.test(filteredVal)) {
       setEndRange(filteredVal);
-      selectedSkillRating &&
-        selectedSkillRating({
-          max: filteredVal,
-        });
+      selectedSkillRating && selectedSkillRating({ max: filteredVal });
+    }
+  };
+
+  const handleSkillRangeUpdate = (newRanges: { min: string; max: string }[]) => {
+    console.log("handleSkillRangeUpdate", newRanges);
+
+    if (selectionMode === "single") {
+      // For single selection, only keep the last selected range
+      setSelectedSkillRanges(newRanges.slice(-1));
+    } else {
+      setSelectedSkillRanges(prevRanges => {
+        const uniqueRanges = [...prevRanges, ...newRanges].filter(
+          (range, index, self) =>
+            index === self.findIndex(r => r.min === range.min && r.max === range.max)
+        );
+        return uniqueRanges;
+      });
     }
   };
 
@@ -107,10 +101,7 @@ const SkillRatingsFilter = ({
     <View style={styles.levelContainer}>
       <View style={styles.toggleContainer}>
         <Text content={'Labels.gameScreen.customLevelFilter'} />
-        <ToggleSwitch
-          isToggled={showCustomInput}
-          onChangeToggle={onChangeToggle}
-        />
+        <ToggleSwitch isToggled={showCustomInput} onChangeToggle={onChangeToggle} />
       </View>
       {showCustomInput && (
         <View style={styles.inputContainer}>
@@ -156,13 +147,14 @@ const SkillRatingsFilter = ({
       />
       {CustomLevelToggle()}
       <SkillRatingsList
-        isToggled={resetRating ? resetRating : showCustomInput ? true : false}
-        selectedSkill={setSelectedSkillRange}
+        isToggled={resetRating ? resetRating : showCustomInput}
+        selectedSkill={handleSkillRangeUpdate}
         style={ratingListStyle}
         SkillLevelRangeData={SkillLevelRangeData}
         setRatingRangeData={setRatingRangeData}
         scrollEnabled={scrollEnabled}
         isBackPress={isBackPress}
+        selectionMode={selectionMode} // Pass selectionMode
       />
     </View>
   );

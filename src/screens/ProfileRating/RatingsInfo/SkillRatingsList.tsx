@@ -1,5 +1,5 @@
 import { FlatList, ViewStyle } from 'react-native';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 import { ProMaxLevel, ProMinLevel, RatingRange, SkillLevelRange } from '@constants/common';
 import RenderRange from '../RenderRange';
 import { useFocusEffect } from '@react-navigation/native';
@@ -12,20 +12,19 @@ const SkillRatingsList = ({
   setRatingRangeData,
   scrollEnabled = true,
   isBackPress,
+  selectionMode = "single", // Added selectionMode prop, default to multiple
 }: {
-  selectedSkill: (val: { min: string; max: string } | null) => void;
+  selectedSkill: (val: { min: string; max: string }[]) => void;
   isToggled?: boolean;
   style?: ViewStyle;
   SkillLevelRangeData: any;
   setRatingRangeData: any;
   scrollEnabled?: boolean;
   isBackPress?: boolean;
+  selectionMode?: "single" | "multiple";
 }) => {
-  // const [ratingRangeData, setRatingRangeData] = useState(initialSelection);
-
   useFocusEffect(
     useCallback(() => {
-      // setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));
       !isBackPress ? setRatingRangeData(SkillLevelRangeData) : null;
     }, [isBackPress]),
   );
@@ -37,30 +36,41 @@ const SkillRatingsList = ({
         isSelect: false,
       }));
       setRatingRangeData(resetData);
-      selectedSkill(null);
+      selectedSkill([]);
     }
   }, [isToggled]);
 
   const onSelect = (label: string, range: string) => {
-    const updatedData = SkillLevelRangeData.map(item => ({
-      ...item,
-      isSelect: item.label === label ? !item.isSelect : false,
-    }));
+    let updatedData = SkillLevelRangeData.map(item => {
+      if (item.label === label) {
+        return { ...item, isSelect: selectionMode === "single" ? true : !item.isSelect };
+      }
+      return selectionMode === "single" ? { ...item, isSelect: false } : item;
+    });
+
+    if (selectionMode === "single") {
+      // Ensure only one item can be selected
+      updatedData = updatedData.map(item =>
+        item.label === label ? { ...item, isSelect: true } : { ...item, isSelect: false },
+      );
+    }
+
     setRatingRangeData(updatedData);
 
-    const selectedItem = updatedData.find(item => item.label === label);
-    if (selectedItem?.isSelect) {
-      let [min, max] = range.includes('-')
-        ? range.split('-').map(String)
-        : [String(range), String(range)];
-      if(range === RatingRange.pro){
-        min = ProMinLevel;
-        max = ProMaxLevel;
-      }
-      selectedSkill({ min, max });
-    } else {
-      selectedSkill({ min: '', max: '' });
-    }
+    const selectedRanges = updatedData
+      .filter(item => item.isSelect)
+      .map(item => {
+        let [min, max] = item.range.includes('-')
+          ? item.range.split('-').map(String)
+          : [item.range, item.range];
+        if (item.range === RatingRange.pro) {
+          min = ProMinLevel;
+          max = ProMaxLevel;
+        }
+        return { min, max };
+      });
+
+    selectedSkill(selectedRanges);
   };
 
   const renderItem = ({ item }) => (
