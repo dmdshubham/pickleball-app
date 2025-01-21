@@ -51,7 +51,7 @@ const API_ENDPOINTS = {
   GAME_REQUEST: `${GAME_ENDPOINT}/game-requests`,
   GAME_REQUEST_ACCEPT: `requests/accepted`, // v1/games/<GAME_ID>/requests/accepted
   GAME_REQUEST_REJECT: `requests/deleted`, // v1/games/<GAME_ID>/requests/deleted
-  
+
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
   CREATE_NEW_GROUP: `${GROUP_ENDPOINT}/`,
@@ -79,6 +79,7 @@ const API_ENDPOINTS = {
   //Bracket Endpoints
   CREATE_PICKUP_GAMES: 'v1/pickup-games',
   GET_SCORE_FORMATS_GAMES: 'v1/pickup-games/score-format-list',
+  GET_PICKUP_GAME_FORMAT_LIST: 'v1/pickup-games/format-list',
   REPORT_USER: '/v1/users/report',
 
   // invite
