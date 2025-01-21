@@ -5,7 +5,7 @@ import {
   Tournaments_near,
   DublicateIcon,
   EditIconPencil,
-  DelectTrashIcon,
+  DeleteTrashIcon,
   UsersIcon,
   CrossIcon,
 } from '@assets/images';
@@ -914,7 +914,7 @@ export const GameCardOptionsData = [
   },
   {
     title: 'Labels.brackets.delete',
-    icon: <DelectTrashIcon />,
+    icon: <DeleteTrashIcon />,
     value: 'Delete',
   },
 ];
@@ -1107,7 +1107,7 @@ export const tabsWithKingOfCourt = [
   { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
 ];
 
-export const scollableTabs = [
+export const scrollableTabs = [
   { label: 'Playing', count: 3 },
   { label: 'Not Playing', count: 3 },
   { label: 'Waitlist', count: 3 },

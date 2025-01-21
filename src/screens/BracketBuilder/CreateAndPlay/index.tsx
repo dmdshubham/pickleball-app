@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { RouteProp, useRoute } from '@react-navigation/native';
+import moment from 'moment';
+
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
@@ -13,6 +16,7 @@ import {
   Percentages,
   Spacing,
 } from '@constants/common';
+import * as screens from '@constants/screens';
 import Input from '@components/TextInput';
 import CustomDropDown from '@components/CustomeDropDown';
 import {
@@ -22,17 +26,15 @@ import {
   ProfileEdit,
 } from '@assets/images';
 import Button from '@components/Button';
-import { goBack } from '@utils/navUtils';
-import { RouteProp, useRoute } from '@react-navigation/native';
-import { RootStackParamList } from '../../../types/navigationTypes';
-import ToggleOptions from '../components/ToggleOption';
-import { EditableRowPropTypes } from '../types';
-import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
-import { bracketTypeData } from '../../../data/DummyDataList';
+import { goBack, navigate } from '@utils/navUtils';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
-import moment from 'moment';
+import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
+import { EditableRowPropTypes } from '../types';
+import { bracketTypeData } from '../../../data/DummyDataList';
+import { RootStackParamList } from '../../../types/navigationTypes';
+import ToggleOptions from '../components/ToggleOption';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
@@ -85,7 +87,7 @@ const CreateAndPlay = () => {
   const isDisabled = !eventName || !bracketType || !location;
 
   const _handleContinueButton = React.useCallback(() => {
-    let playNowParamas = {
+    let playNowParams = {
       event_name: eventName,
       bracket_type: bracketType,
       date_time: dateTime,
@@ -94,6 +96,7 @@ const CreateAndPlay = () => {
       is_private: isPrivate,
       count_dupr_ratings: countInDupr,
     };
+    navigate(screens.BRACKET_GAME_DETAILS);
   }, [
     eventName,
     bracketType,
@@ -178,6 +181,7 @@ const CreateAndPlay = () => {
           </View>
           <View style={createAndPlayStyles.buttonWrapper}>
             <Button
+              activeOpacity={Opacity.opacity7}
               role={ButtonRole.transparentContainerYellow}
               width={Percentages.percent45}
               onPress={goBack}
@@ -185,6 +189,7 @@ const CreateAndPlay = () => {
               title="Buttons.CANCEL"
             />
             <Button
+              activeOpacity={Opacity.opacity7}
               role={isDisabled ? ButtonRole.default : ButtonRole.primary}
               width={Percentages.percent45}
               onPress={_handleContinueButton}

@@ -183,7 +183,7 @@ export interface PlayerSearchModalProps {
   selectedUser?: FriendsDataPropType[];
   isMultiSelect?: boolean;
   subPlayerDetails?: FriendsDataPropType;
-  onPressBlankSubstitution?: () => void
+  onPressBlankSubstitution?: () => void;
 }
 export interface FriendsDataPropType {
   uuid: string;
@@ -219,6 +219,16 @@ export interface PlayerStatusBadgeProps {
 }
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
+  playersPlayingData: {
+    first_name: string;
+    handle: string;
+    is_admin: boolean;
+    joined_at: string;
+    last_name: string;
+    member_id: string;
+    profile_picture: string;
+  }[];
+  showPlayerNameWithIcon?: boolean
 }
 
 export interface PickupCreatedGamesParams {
