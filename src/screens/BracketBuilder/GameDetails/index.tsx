@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { View } from 'react-native';
+import moment from 'moment';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIconAndCalendar';
 import { BracketBuilderEnum } from '@enums/ENUM';
+import { DateFormat } from '@constants/common';
 import { TabId } from '../types';
 import { GameInfoStyles } from '../styles';
 import { tabsWithRoundRobin, goingMemberList } from '../../../data/DummyDataList';
@@ -28,7 +30,7 @@ const BracketGameDetails = () => {
         return (
           <GamesCreated
             playersPlayingData={goingMemberList}
-            isGameAccepted={isOrganizer ? true : false}
+            isGameAccepted={isOrganizer}
             showPlayerNameWithIcon
           />
         );
@@ -43,15 +45,13 @@ const BracketGameDetails = () => {
     }
   };
 
-  const handleTabPress = (tabId: TabId) => {
-    setActiveTabId(tabId);
-  };
+  const handleTabPress = (tabId: TabId) => setActiveTabId(tabId);
 
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
       <View style={GameInfoStyles.topTabHeaderStyle}>
         <TabWithIconAndCalendar
-          datetime="Fri Dec 22 8:00 AM" //todo this will came from api, time been not taking it from local
+          datetime={moment().format(DateFormat.ddd_MMM_DD_h_MM_A)} //TODO: this will came from api, time been not taking it from local
           tabs={filteredTabs}
           onTabPress={handleTabPress}
           activeTabId={activeTabId}
