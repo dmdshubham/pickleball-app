@@ -15,7 +15,12 @@ import globalStyles from '@styles/globalStyles';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { ProfileImages } from '../../data/DummyDataList';
 import SendButton from '@assets/images/sendButton';
-import { alertBox, getGameBgColor } from '@utils/commonUtils';
+import {
+  alertBox,
+  getGameBgColor,
+  getTimeInAmPmFormat,
+  isTodayOrTomorrow,
+} from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import { useTranslation } from 'react-i18next';
@@ -50,35 +55,35 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
   };
 
   const showGameInfo = () => {
-    // navigate(screens.GAME_INFO, {
-    //   gameDetails: item,
-    // });
+    navigate(screens.GAME_INFO, {
+      gameDetails: item,
+    });
   };
 
   const openGameChat = () => {
-    // if (item?.channel_url) {
-    //   navigate(screens.GROUP_CHANNEL, {
-    //     channelUrl: item?.channel_url,
-    //   });
-    // } else {
-    //   alertBox({
-    //     title: t('Alert.channelAccessError'),
-    //     message: t('Alert.cannotAccessTheChannel'),
-    //   });
-    // }
-  }
+    if (item?.channel_url) {
+      navigate(screens.GROUP_CHANNEL, {
+        channelUrl: item?.channel_url,
+      });
+    } else {
+      alertBox({
+        title: t('Alert.channelAccessError'),
+        message: t('Alert.cannotAccessTheChannel'),
+      });
+    }
+  };
 
   return (
     <TouchableOpacity onPress={showGameInfo} style={styles.container}>
       <View style={styles.topContainer}>
         <View style={globalStyles.points}>
           <Text
-            content={'Labels.gameScreen.tomorrow'}
+            content={isTodayOrTomorrow(item?.start_date)}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge2}
           />
           <Text
-            content={'Labels.gameScreen.gameTime'} // Todo: time will come from API.
+            content={getTimeInAmPmFormat(item?.start_date)}
             style={styles.textStyle}
             fontFamily={Fonts.workSansLight}
             fontSize={FontSizes.fontMedium3}
@@ -92,13 +97,13 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
       <View style={[styles.rowView, styles.marginTop]}>
         <View
           style={[
-            { backgroundColor: getGameBgColor(item.type) },
+            { backgroundColor: getGameBgColor(item.game_format.game_format) },
             styles.iconContainer,
           ]}>
-          {getGameIcon(item.type)}
+          {getGameIcon(item.game_format.game_format)}
         </View>
         <Text
-          content={item.type}
+          content={item.game_format.game_format}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium5}
           style={[styles.gameTitleStyle]}
@@ -108,7 +113,7 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
         <View style={styles.rowView}>
           <Pink_heart />
           <Text
-            content={item.address}
+            content={item?.location_details.full_address}
             style={[styles.textStyle, globalStyles.secondaryText]}
           />
         </View>

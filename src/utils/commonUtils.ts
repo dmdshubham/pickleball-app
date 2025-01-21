@@ -734,3 +734,36 @@ export const cleanAddress = (formattedAddress: string) => {
   // Return the cleaned address, trimming extra spaces if any
   return cleanedAddress.trim();
 };
+export const isTodayOrTomorrow = (dateString: string) => {
+  const inputDate = new Date(dateString);
+  const today = new Date();
+  const tomorrow = new Date();
+
+  tomorrow.setDate(today.getDate() + 1);
+
+  // Reset time for comparison
+  const isToday = inputDate.toDateString() === today.toDateString();
+  const isTomorrow = inputDate.toDateString() === tomorrow.toDateString();
+
+  if (isToday) {
+    return 'Labels.gameScreen.today';
+  } else if (isTomorrow) {
+    return 'Labels.gameScreen.tomorrow';
+  } else {
+    const day = String(inputDate.getDate()).padStart(2, '0');
+    const month = String(inputDate.getMonth() + 1).padStart(2, '0');
+    const year = inputDate.getFullYear();
+    return `${day}.${month}.${year}`;
+  }
+};
+export const getTimeInAmPmFormat = (dateString: string) => {
+  const date = new Date(dateString);
+
+  let hours = date.getHours();
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12;
+  hours = hours ? hours : 12;
+
+  return `${hours}:${minutes} ${ampm}`;
+};

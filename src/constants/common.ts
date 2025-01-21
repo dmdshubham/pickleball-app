@@ -549,6 +549,7 @@ export enum SliceNames {
   forgotPassword = 'forgotPassword',
   ssoForgotPassword = 'ssoForgotPassword',
   userGroup = 'userGroup',
+  upcomingGame = 'upcomingGame',
 }
 
 export enum GameType {
@@ -568,8 +569,8 @@ export enum GameTypeToShow {
 }
 
 export enum PlayerType {
-  MENS = `Men's`, // players_type_id = 1
-  WOMENS = `Women's`, // players_type_id = 2
+  MENS = "Men's", // players_type_id = 1
+  WOMENS = "Women's", // players_type_id = 2
   MIXED = 'Mixed', // players_type_id = 3
   COED = 'Co-ed', // players_type_id = 4
 }
