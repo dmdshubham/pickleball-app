@@ -686,16 +686,16 @@ export const roundRobinBracketTypeDummyData = [
 ];
 
 export const scrambleGenderDummyData = [
-  { label: 'Any', value: 1 },
-  { label: 'Womens', value: 2 },
-  { label: 'Mens', value: 3 },
+  { label: 'Any', value: 'Any' },
+  { label: 'Womens', value: 'Female' },
+  { label: 'Mens', value: 'Male' },
 ];
 
 export const scrambleRepeatDummyData = [
-  { label: 'Never', value: 1 },
+  { label: 'Does not repeat', value: 1 },
   { label: 'Every Day', value: 2 },
   { label: 'Every Week', value: 3 },
-  { label: 'Every 2 Weeks', value: 4 },
+  { label: 'Every month', value: 4 },
 ];
 
 export const scrambleAgeData = Array.from({ length: 90 }, (_, i) => {
@@ -1285,4 +1285,15 @@ export const scheduleGameDayData = [
   { date: 'Wed Jan 22', isToday: false, time: '08:00 AM', isSelected: true },
   { date: 'Thu Jan 23', isToday: false, time: '08:00 AM', isSelected: false },
   { date: 'Fri Jan 24', isToday: false, time: '08:00 AM', isSelected: false },
+];
+
+export const scrambleEndRepeatDummyData = [
+  { label: 'End after 3 times', value: 'End after 3 times' },
+  { label: 'End after 5 times', value: 'End after 5 times' },
+];
+
+export const scramblePlayOffFormatData = [
+  { label: 'Round Robin', value: 1 },
+  { label: 'Single Elimination', value: 2 },
+  { label: 'Double Elimination', value: 3 },
 ];

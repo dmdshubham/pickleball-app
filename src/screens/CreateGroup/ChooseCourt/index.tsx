@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { RefreshControl, View } from 'react-native';
 import { useDispatch } from 'react-redux';
 
@@ -15,6 +15,7 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Length,
@@ -49,7 +50,7 @@ const ChooseFavCourt = ({
   const { lat: currentLat, long: currentLong } = useLocation();
 
   const [searchText, setSearchText] = useState<string>('');
-  const [filteredData, setFilteredData] = useState<Court[]>([]);
+  const [filteredData, setFilteredData] = useState<Court[] | null>(null);
   const [favCourtIds, setFavCourtIds] = useState<any>([]);
   const [isListView, setIsListView] = useState(true);
   const [location, setLocation] = useState<Location>({
@@ -172,9 +173,10 @@ const ChooseFavCourt = ({
   };
   return (
     <View style={globalStyles.flex1}>
+      <ActivityIndicator visible={!filteredData || loading} />
       <View style={createGroupStyles.topContainer}>
         {isListView ? (
-          <>
+          <Fragment>
             <View style={createGroupStyles.chooseCourtHeader}>
               <Text
                 fontSize={rf(FontSizes.fontLarge6)}
@@ -214,14 +216,14 @@ const ChooseFavCourt = ({
               />
             </View>
             <View style={createGroupStyles.subContainer}>
-              {filteredData.length === 0 ? <NoCourtData /> : null}
+              {filteredData?.length === Length.length0 ? <NoCourtData /> : null}
               <View
                 style={
                   isListView
                     ? createGroupStyles.listView
                     : createGroupStyles?.mapView
                 }>
-                {!loading && isListView ? (
+                {isListView ? (
                   <CourtsList
                     filteredData={filteredData}
                     handleToggleFavourite={val => {
@@ -231,13 +233,19 @@ const ChooseFavCourt = ({
                     favCourtIds={favCourtIds}
                     onPressCall={true}
                     ListFooterComponent={() => {
-                      return <>{isLoadMore ? <PaginationFooter /> : null}</>;
+                      return (
+                        <Fragment>
+                          {isLoadMore ? <PaginationFooter /> : null}
+                        </Fragment>
+                      );
                     }}
                     isBorderSelection={true}
                     onEndReached={_handleLoadMore}
                     onEndReachedThreshold={PointValue.point5}
                     scrollEnabled
-                    scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
+                    scrollEventThrottle={
+                      isiOS ? Timeout.Timeout700 : CountInt.count0
+                    }
                     refreshControl={
                       <RefreshControl
                         refreshing={isRefreshing}
@@ -247,12 +255,10 @@ const ChooseFavCourt = ({
                       />
                     }
                   />
-                ) : (
-                  <ActivityIndicator visible={loading} />
-                )}
+                ) : null}
               </View>
             </View>
-          </>
+          </Fragment>
         ) : null}
         {!isListView ? (
           <>
