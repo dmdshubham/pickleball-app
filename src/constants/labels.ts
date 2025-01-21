@@ -688,22 +688,11 @@ export const Labels = {
     cancelGame: 'Cancel Game',
     subPlayer: 'Sub a player',
     backRound: 'Back to Round 2',
-    deleteAllRoundsDescription:
-      'Are you sure you want to delete all rounds and matches and start the game day over?',
-    cancelGameDesc:
-      'Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.',
-    deleteAllmMtchesRound:
-      'Are you sure you want to delete all matches from Round 3 and unlock Round 2?',
     lockOtp: 'Lock Opt in/Out',
-    lockOptText:
-      'Click on Opt in/Out to create and edit courts and start the matches.',
     playersNumber: '17 Players',
     optOut: 'Opt Out',
     sendInvites: 'Send Invites',
     searchName: 'Search Name',
-    lockOptPoolsText:
-      'Click on Opt in/Out to create and edit pools and start the matches.',
-    emptyFriendText: 'Search friends with your following list',
   },
 };
 

@@ -112,6 +112,9 @@ export const styles = StyleSheet.create({
   },
   absoluteOptions: {
     top: rh(Spacing.xLarge3),
-    right:rw(Spacing.large3)
+    right: rw(Spacing.large3),
+  },
+  scoreCardContainer: {
+    marginTop: Spacing.xLarge2,
   },
 });

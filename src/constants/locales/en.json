@@ -726,7 +726,6 @@
       "delete": "Delete",
       "startOver": "Start over",
       "cancelGame": "Cancel Game",
-      "subPlayer": "Sub a player",
       "backRound": "Back to Round 2",
       "deleteAllRoundsDescription": "Are you sure you want to delete all rounds and matches and start the game day over?",
       "cancelGameDesc": "Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.",
@@ -770,6 +769,10 @@
       "addedUserToGame":"You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list",
+      "completeStartNewRound":"Complete & start a new round",
+      "completeGameDay":"Complete the game day",
+      "startNewRoundAlertMessage":"All unplayed matches will be marked as cancelled. This will start a new round.",
+      "completeGameDayAlertMessage":"All unplayed matches will be marked as cancelled. This will complete the game day.",
       "subPlayer":"Sub player",
       "sub": "Sub",
       "unnamedSubstitution":"Unnamed Substitution"
