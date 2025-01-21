@@ -97,9 +97,10 @@ const RecordGame = () => {
   const _handleContinueButton = React.useCallback(() => {
     let playNowParamas = {
       event_name: eventName,
-      date_time: dateAndTime !== BracketBuilderEnum.NOW
-        ? dateAndTime
-        : formatDate(moment().toString(), DateFormat.MMM_DD_YYYY),
+      date_time:
+        dateAndTime !== BracketBuilderEnum.NOW
+          ? dateAndTime
+          : moment().format(DateFormat.MMM_DD_YYYY),
       court_location: location?.court_name,
       is_private: isPrivate,
       count_dupr_ratings: countInDupr,
@@ -227,7 +228,7 @@ const RecordGame = () => {
         }}
         isTimeSelect
         selectedTime={val =>
-          setDateAndTime(formatDate(val, DateFormat.MMM_DD_YYY_h_MM_A))
+          setDateAndTime(moment(val).format(DateFormat.MMM_DD_YYY_h_MM_A))
         }
       />
     </CommonSafeAreaView>

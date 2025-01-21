@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import moment from 'moment';
+import { DateData } from 'react-native-calendars';
 
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
+  CountInt,
   DateFormat,
   Fonts,
   FontSizes,
@@ -30,6 +32,9 @@ import { goBack, navigate } from '@utils/navUtils';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
+import CalendarDateSelectModal from '@components/CalendarModal';
+import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
+
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
 import { EditableRowPropTypes } from '../types';
 import { bracketTypeData } from '../../../data/DummyDataList';
@@ -50,6 +55,14 @@ const CreateAndPlay = () => {
   const [isPrivate, setIsPrivate] = useState<boolean>(false);
   const [countInDupr, setCountInDupr] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
+  const [showDatePicker, setShowDatePicker] = useState<boolean>(false);
+  const [selectedDate, setSelectedDate] = useState<DateData>();
+  const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
+
+  const maxDate = moment()
+    .add(CountInt.count1, CalendarGameType.MONTH)
+    .valueOf();
+  const minDate = moment().valueOf();
 
   const EditableRowWithIcon = ({
     label,
@@ -90,7 +103,10 @@ const CreateAndPlay = () => {
     let playNowParams = {
       event_name: eventName,
       bracket_type: bracketType,
-      date_time: dateTime,
+      date_time:
+        dateAndTime !== BracketBuilderEnum.NOW
+          ? dateAndTime
+          : moment().format(DateFormat.MMM_DD_YYYY),
       court_location: location?.court_name,
       is_play_off: playOff,
       is_private: isPrivate,
@@ -146,9 +162,9 @@ const CreateAndPlay = () => {
           />
           <EditableRowWithIcon
             iconComponent={<ClockWithBackgroundIcon />}
-            value="Now"
+            value={dateAndTime}
             label="Labels.brackets.DateAndTime"
-            onPress={() => {}}
+            onPress={() => setShowDatePicker(true)}
           />
           <EditableRowWithIcon
             iconComponent={
@@ -228,6 +244,26 @@ const CreateAndPlay = () => {
           />
         </View>
       </CustomBottomSheet>
+      <CalendarDateSelectModal
+        onPressClose={() => setShowDatePicker(false)}
+        isVisible={showDatePicker}
+        minDate={minDate}
+        maxDate={maxDate}
+        initialDate={moment().toString()}
+        onDayPress={(day: DateData) => {
+          setSelectedDate(day);
+        }}
+        markedDates={{
+          [selectedDate?.dateString]: {
+            selected: true,
+            disableTouchEvent: true,
+          },
+        }}
+        isTimeSelect
+        selectedTime={val =>
+          setDateAndTime(moment(val).format(DateFormat.MMM_DD_YYY_h_MM_A))
+        }
+      />
     </CommonSafeAreaView>
   );
 };
