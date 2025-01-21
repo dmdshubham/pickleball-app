@@ -90,9 +90,9 @@ import NoRatings from './noRatings';
 import GpsCurrentLocation from './gpsCurrentLocation';
 import { QrScanIcon } from './qrScan';
 import DeleteAccount from './deleteAccount';
-import {BracketBuilderIcon} from './bracketbuilder';
-import {CalendarCircleIcon} from './calendarWithCircle';
-import {CalendarOutlineIcon} from './CalendarOutline';
+import { BracketBuilderIcon } from './bracketbuilder';
+import { CalendarCircleIcon } from './calendarWithCircle';
+import { CalendarOutlineIcon } from './CalendarOutline';
 import PlayingStatus from './playingStatus';
 import { UnionIcon } from './unionIcon';
 import { ChatRoundIcon } from './chatRound';
@@ -100,15 +100,15 @@ import { LocationCircleMarker } from './locationMarker';
 import PickleballGo from './pickleballLogo';
 import PickleballLogo from './pickleballIcon';
 import LoginButtonIcon from './loginButtonIcon';
-import {ToastSuccessIcon} from './toastSuccess';
-import {ToastInfoIcon} from './toastInfo';
-import {ToastErrorIcon} from './toastError';
-import {ToastWarningIcon} from './toastWarning'
+import { ToastSuccessIcon } from './toastSuccess';
+import { ToastInfoIcon } from './toastInfo';
+import { ToastErrorIcon } from './toastError';
+import { ToastWarningIcon } from './toastWarning';
 import Automatic from './automatic';
 import Theme from './theme';
 import { UsersIcon } from './users';
 import { VerticalDotsIcon } from './verticalDots';
-import { DublicateIcon } from './dublicateIcon';
+import { DuplicateIcon } from './duplicateIcon';
 import { EditIconPencil } from './editIcon';
 import { DelectTrashIcon } from './deleteTrash';
 import { ClockWithBackgroundIcon } from './clockIcon';
@@ -223,10 +223,10 @@ export {
   Theme,
   VerticalDotsIcon,
   UsersIcon,
-  DublicateIcon,
+  DuplicateIcon,
   EditIconPencil,
   DelectTrashIcon,
-  ClockWithBackgroundIcon
+  ClockWithBackgroundIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
@@ -238,4 +238,4 @@ export const WON_GAME = require('./wonGame.png');
 export const LOST_GAME = require('./lostGame.png');
 export const AVAILABILITY_IMAGE = require('./availability.png');
 export const INVITE_SUCCESS = require('./inviteSuccess.png');
-export const TRANSPARENT_BG = require('./transparent.png')
+export const TRANSPARENT_BG = require('./transparent.png');

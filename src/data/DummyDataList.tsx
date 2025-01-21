@@ -3,7 +3,7 @@ import {
   CalendarYellow,
   UserYellow,
   Tournaments_near,
-  DublicateIcon,
+  DuplicateIcon,
   EditIconPencil,
   DelectTrashIcon,
   UsersIcon,
@@ -909,7 +909,7 @@ export const GameCardOptionsData = [
   },
   {
     title: 'Labels.brackets.dublicate',
-    icon: <DublicateIcon />,
+    icon: <DuplicateIcon />,
     value: 'Dublicate',
   },
   {
@@ -1006,7 +1006,7 @@ export const ScoreCardOptionsData = [
   {
     title: 'Labels.brackets.cancelGame',
     icon: <CrossIcon color={Color.arcticLime} />,
-    value: 1
+    value: 1,
   },
   {
     title: 'Labels.brackets.subPlayer',
