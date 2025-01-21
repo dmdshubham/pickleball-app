@@ -21,6 +21,7 @@ import { SCRAMBLE_BASICINFO } from '@constants/screens';
 import { PickupCardItemProps, PickupGameFormatListProps } from './types';
 import { CrossIcon } from '@assets/images';
 import useGetGameFormatList from '@redux/hooks/useGetGameFormatList';
+import globalStyles from '@styles/globalStyles';
 
 const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
@@ -157,7 +158,7 @@ const BracketBuilder = () => {
         visible={isPopupVisible}
         containerStyle={bracketBuilderStyles.popupLitContainerStyle}
         onClose={() => setIsPopupVisible(false)}>
-        <View style={{ flex: 1 }}>
+        <View style={globalStyles.flex1}>
           {popupListHeaderComponent()}
           <FlatList
             showsVerticalScrollIndicator={false}
