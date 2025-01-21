@@ -51,7 +51,7 @@ export const bracketBuilderStyles = StyleSheet.create({
     paddingHorizontal: rw(Spacing.large3),
   },
   flex1: {
-    flex: Spacing.xSmall1,
+    flex: Flex.flex1,
   },
   myGamesTitle: {
     fontWeight: FontWeight.medium,

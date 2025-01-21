@@ -60,7 +60,7 @@ import { Buttons } from '@constants/labels';
 import { DuplicateIcon } from '@assets/images/duplicateIcon';
 import CommonAlertModal from '@components/CommonAlertModal';
 
-const ScrambleBasicinfo: React.FC<ScrambleBasicInfoProps> = ({
+const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   format: propFormat,
   isEdit: propIsEdit,
 }) => {
@@ -68,7 +68,7 @@ const ScrambleBasicinfo: React.FC<ScrambleBasicInfoProps> = ({
   const route = useRoute();
   const { format: routeFormat, isEdit: routeIsEdit } = route.params || {};
   const format = propFormat || routeFormat;
-  const isEdit = propIsEdit !== undefined ? propIsEdit : routeIsEdit;
+  const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
 
   const [eventName, setEventName] = useState('');
   const [bracketType, setBracketType] = useState<string | number>('');
@@ -693,4 +693,4 @@ const ScrambleBasicinfo: React.FC<ScrambleBasicInfoProps> = ({
   );
 };
 
-export default ScrambleBasicinfo;
+export default ScrambleBasicInfo;

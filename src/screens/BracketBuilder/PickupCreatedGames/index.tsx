@@ -17,7 +17,7 @@ import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import BracketPools from '../BracketPools';
-import ScrambleBasicinfo from '../Scramble/Basicinfo';
+import ScrambleBasicInfo from '../Scramble/Basicinfo';
 
 const PickupCreatedGames = () => {
   const route =
@@ -46,9 +46,9 @@ const PickupCreatedGames = () => {
         return <BracketCourtList />;
       case BracketBuilderEnum.MATCHES:
         return <MatchesList />;
-      case BracketBuilderEnum.EDIT_ENUM:
+      case BracketBuilderEnum.EDIT.toLowerCase():
         return (
-          <ScrambleBasicinfo
+          <ScrambleBasicInfo
             format={BracketFormatEnum.SCRAMBLE}
             isEdit={true}
           />
