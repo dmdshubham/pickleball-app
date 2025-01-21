@@ -4,25 +4,34 @@ import { styles } from './styles';
 import GroupSelector from './components/GroupSelector';
 import { GroupGameInviteProps, GroupProps } from './types';
 
-const GroupGameInvite = ({ onGroupSelect, userGroups } : GroupGameInviteProps) => {
-  const [inviteGroupList, setInviteGroupList] = useState(userGroups ?? [])
-  const renderGroups = ({ item, index } : {item: GroupProps, index: number}) => {
+const GroupGameInvite = ({
+  onGroupSelect,
+  userGroups,
+}: GroupGameInviteProps) => {
+  const [inviteGroupList, setInviteGroupList] = useState(userGroups ?? []);
+  const renderGroups = ({
+    item,
+    index,
+  }: {
+    item: GroupProps;
+    index: number;
+  }) => {
     return (
-      <GroupSelector 
+      <GroupSelector
         groupProfileImages={[item.group_image]}
         groupName={item.group_name}
-        onSelect={()=>onGroupSelect(item.id)}
-    />
-    )
-  }
+        onSelect={() => onGroupSelect(item.id)}
+      />
+    );
+  };
 
   return (
     <View style={styles.friendsContainer}>
       <FlatList
         data={inviteGroupList}
         extraData={inviteGroupList}
-        keyExtractor={(item, index)=> index.toString()}
-        scrollEnabled={false}
+        keyExtractor={(item, index) => index.toString()}
+        scrollEnabled={true}
         renderItem={renderGroups}
         contentContainerStyle={styles.playerList}
       />
