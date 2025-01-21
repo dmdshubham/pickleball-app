@@ -21,6 +21,7 @@ const ModalView = ({
   animationType,
   showBlurBackground = false,
   style,
+  containerStyle
 }: ModalViewProps) => {
   /**
    * Handles swipe down gesture to close the modal.
@@ -47,7 +48,7 @@ const ModalView = ({
       onRequestClose={onRequestClose}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <PanGestureHandler onGestureEvent={handleGesture}>
-          <View style={globalStyles.flex1}>
+          <View style={[globalStyles.flex1, containerStyle]}>
             {showBlurBackground ? (
               <BlurView
                 style={globalStyles.blurViewStyle}

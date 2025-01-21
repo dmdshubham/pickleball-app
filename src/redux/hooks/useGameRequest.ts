@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { gameRequest } from '@redux/reducers/gameRequestSlice';
+import { gameRequest, gameRequestAccept, gameRequestReject } from '@redux/reducers/gameRequestSlice';
 import { GameRequestEndpointParams } from '@apis/Types';
 import { AppDispatch, RootState } from '@redux/store';
 
@@ -14,5 +14,13 @@ export const useGameRequest = () => {
     dispatch(gameRequest(params));
   };
 
-  return { loading, error, gameRequestData, getGameRequests };
+  const accpetGameRequest = (gameId: number) => {
+    dispatch(gameRequestAccept(gameId));
+  };
+
+  const rejectGameRequest = (gameId: number) => {
+    dispatch(gameRequestReject(gameId));
+  };
+
+  return { loading, error, gameRequestData, getGameRequests, accpetGameRequest, rejectGameRequest };
 };

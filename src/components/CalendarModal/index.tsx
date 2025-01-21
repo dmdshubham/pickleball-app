@@ -24,7 +24,7 @@ import { rf } from '@utils/commonUtils';
 import { CalendarDateSelectTypeProps } from './../../types/common';
 import { calendarDateStyles, CalendarThemeStyle } from './styles';
 
-const CalendarDateSeleteModal = ({
+const CalendarDateSelectModal = ({
   isVisible,
   onPressClose,
   minDate,
@@ -165,4 +165,4 @@ const CalendarDateSeleteModal = ({
   );
 };
 
-export default CalendarDateSeleteModal;
+export default CalendarDateSelectModal;

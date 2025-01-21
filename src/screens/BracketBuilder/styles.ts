@@ -133,7 +133,7 @@ export const bracketBuilderStyles = StyleSheet.create({
     paddingVertical: Spacing.large3,
     paddingHorizontal: Spacing.medium4,
     backgroundColor: Color.greyDark,
-    marginBottom: Spacing.large2,
+    marginBottom: Spacing.large3,
     borderTopLeftRadius: BorderRadius.large2,
     borderTopRightRadius: BorderRadius.large2,
   },
@@ -301,7 +301,7 @@ export const createAndPlayStyles = StyleSheet.create({
     height: Percentages.percent90,
     padding: Spacing.xxSmall,
   },
-  willBeRelacedText: {
+  willBeReplacedText: {
     textAlign: Alignment.center,
     fontWeight: FontWeight.medium,
     marginVertical: rw(Spacing.small2),
@@ -674,6 +674,18 @@ export const playerSearchModalStyles = StyleSheet.create({
     color: Color.gray,
     fontFamily: Fonts.workSansMedium,
   },
+  blackSubstitutionStyle: {
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
+    borderRadius: BorderRadius.medium4,
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+    marginVertical: rw(Spacing.large3),
+    paddingLeft: rw(Spacing.medium2),
+    paddingRight: rw(Spacing.medium4),
+    paddingVertical: rw(Spacing.small4),
+  },
 });
 
 export const gameDayPopupStyles = StyleSheet.create({
@@ -681,6 +693,7 @@ export const gameDayPopupStyles = StyleSheet.create({
     padding: Spacing.xxSmall,
     height: Percentages.percent95,
     backgroundColor: Color.chineseBlack,
+    flex: Flex.flex0,
   },
   topButtonRowContainer: {
     flexDirection: FlexDirection.row,
@@ -739,6 +752,7 @@ export const gameDayPopupStyles = StyleSheet.create({
   horizontalListStyle: {
     marginTop: rw(Spacing.medium4),
     alignSelf: Alignment.center,
+    paddingBottom: rw(Spacing.xLarge3),
   },
   paginationNumberContainer: {
     marginHorizontal: rw(Spacing.small4),
@@ -755,5 +769,41 @@ export const gameDayPopupStyles = StyleSheet.create({
   },
   pageNumberText: {
     fontWeight: FontWeight.medium,
+  },
+  modalParentContainer: {
+    justifyContent: Alignment.flex_end,
+  },
+});
+
+export const subPlayerModalStyles = StyleSheet.create({
+  subPlayerStyle: {
+    borderColor: Color.white,
+    borderWidth: BorderWidth.small1,
+    marginVertical: Spacing.xxSmall,
+  },
+  subPlayerModalHeader: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    paddingVertical: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
+    backgroundColor: Color.greyDark,
+    borderTopLeftRadius: BorderRadius.large2,
+    borderTopRightRadius: BorderRadius.large2,
+  },
+  childContainer: {
+    paddingHorizontal: rw(Spacing.medium4),
+    paddingVertical: rw(Spacing.xLarge2),
+    marginBottom: rh(Spacing.medium1),
+  },
+  container: {
+    paddingHorizontal: Spacing.xxSmall,
+    backgroundColor: Color.chineseBlack,
+    flex: Flex.flex0,
+    borderTopLeftRadius: BorderRadius.large2,
+    borderTopRightRadius: BorderRadius.large2,
+  },
+  selectedPlayerStyle: {
+    borderWidth: BorderWidth.extraSmall,
   },
 });

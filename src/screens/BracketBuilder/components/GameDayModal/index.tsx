@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { FlatList, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { TouchableOpacity, View, ViewStyle, FlatList } from 'react-native';
 import moment from 'moment';
 import { ANIMATION_TYPE } from '@constants/enum';
 import CustomBottomSheet from '@components/CustomBottomSheet';
@@ -27,6 +27,7 @@ import {
 import { rf, rw } from '@utils/commonUtils';
 import { SwitchHeaderButton } from '../SwitchHeaderButton';
 import { BracketBuilderEnum } from '@enums/ENUM';
+import ModalView from '@components/ModalView';
 
 interface GameDayModalProps {
   isVisible: boolean;
@@ -108,7 +109,7 @@ const GameDayModal = ({
     );
   };
 
-  const ItemSeparatorConponent = ({ style }: { style?: ViewStyle }) => (
+  const ItemSeparatorComponent = ({ style }: { style?: ViewStyle }) => (
     <View style={[gameDayPopupStyles.itemSeparator, style]} />
   );
 
@@ -131,11 +132,12 @@ const GameDayModal = ({
   };
 
   return (
-    <CustomBottomSheet
+    <ModalView
       showBlurBackground
       animationType={ANIMATION_TYPE.SLIDE}
-      containerStyle={gameDayPopupStyles.container}
-      onClose={onRequestClose}
+      style={gameDayPopupStyles.container}
+      containerStyle={gameDayPopupStyles.modalParentContainer}
+      onRequestClose={onRequestClose}
       visible={isVisible}>
       <View style={bracketBuilderStyles.listHeaderContainerStyle}>
         <Text
@@ -168,13 +170,13 @@ const GameDayModal = ({
           data={data}
           keyExtractor={(_, index) => index?.toString()}
           renderItem={renderGameDayItem}
-          ItemSeparatorComponent={() => <ItemSeparatorConponent />}
+          ItemSeparatorComponent={() => <ItemSeparatorComponent />}
         />
         <FlatList
           horizontal
           style={gameDayPopupStyles.horizontalListStyle}
           ItemSeparatorComponent={() => (
-            <ItemSeparatorConponent
+            <ItemSeparatorComponent
               style={gameDayPopupStyles.paginationItemSeparatorStyle}
             />
           )}
@@ -205,7 +207,7 @@ const GameDayModal = ({
           )}
         />
       </View>
-    </CustomBottomSheet>
+    </ModalView>
   );
 };
 

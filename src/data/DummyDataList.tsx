@@ -686,16 +686,16 @@ export const roundRobinBracketTypeDummyData = [
 ];
 
 export const scrambleGenderDummyData = [
-  { label: 'Any', value: 1 },
-  { label: 'Womens', value: 2 },
-  { label: 'Mens', value: 3 },
+  { label: 'Any', value: 'Any' },
+  { label: 'Womens', value: 'Female' },
+  { label: 'Mens', value: 'Male' },
 ];
 
 export const scrambleRepeatDummyData = [
-  { label: 'Never', value: 1 },
+  { label: 'Does not repeat', value: 1 },
   { label: 'Every Day', value: 2 },
   { label: 'Every Week', value: 3 },
-  { label: 'Every 2 Weeks', value: 4 },
+  { label: 'Every month', value: 4 },
 ];
 
 export const scrambleAgeData = Array.from({ length: 90 }, (_, i) => {
@@ -1006,17 +1006,17 @@ export const ScoreCardOptionsData = [
   {
     title: 'Labels.brackets.cancelGame',
     icon: <CrossIcon color={Color.arcticLime} />,
-    id: 1,
+    value: 1,
   },
   {
     title: 'Labels.brackets.subPlayer',
     icon: <EditIconPencil />,
-    id: 2,
+    value: 2,
   },
   {
     title: '2 of 3 all to 11 by 2',
     icon: <UsersIcon />,
-    id: 3,
+    value: 3,
   },
 ];
 
@@ -1288,3 +1288,13 @@ export const scheduleGameDayData = [
 ];
 
 export const gameId = '3bdd13a2-fe6b-4340-9704-853552fd8d52';
+export const scrambleEndRepeatDummyData = [
+  { label: 'End after 3 times', value: 'End after 3 times' },
+  { label: 'End after 5 times', value: 'End after 5 times' },
+];
+
+export const scramblePlayOffFormatData = [
+  { label: 'Round Robin', value: 1 },
+  { label: 'Single Elimination', value: 2 },
+  { label: 'Double Elimination', value: 3 },
+];
