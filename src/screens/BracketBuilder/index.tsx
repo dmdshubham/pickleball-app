@@ -53,6 +53,7 @@ const BracketBuilder = () => {
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         listformatData.current = pickupGameFormatList;
+        //TODO : This is required for now until API not giving us proper response.
         // listformatData.current = schedulePickupGames;
         setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
         setIsPopupVisible(true);
