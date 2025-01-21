@@ -21,6 +21,7 @@ import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
+  maxPlayerData,
   roundRobinBracketTypeDummyData,
   scrambleAgeData,
   scrambleEndRepeatDummyData,
@@ -31,7 +32,7 @@ import {
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import { ADD_PLAYEERS } from '@constants/screens';
+import { ADD_PLAYEERS, PICKUP_CREATED_GAMES } from '@constants/screens';
 import DateTimeComponent from './components/DateTimeComponent';
 import { DateData } from 'react-native-calendars';
 import CustomBottomSheet from '@components/CustomBottomSheet';
@@ -72,7 +73,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   const [eventName, setEventName] = useState('');
   const [bracketType, setBracketType] = useState<string | number>('');
-  const [scrambleType, setScrambleType] = useState<string | number>('');
+  const [maxPlayer, setMaxPlayer] = useState<string | number>('');
   const [gender, setGender] = useState<string | number>('');
   const [isWaitingList, setIsWaitingList] = useState(false);
   const [isPlayOff, setIsPlayOff] = useState(false);
@@ -143,10 +144,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   const onClickNext = async () => {
-    // TODO : Some fields are static because still lookup table is not ready
-    // allowToEditScore , max_players , bracket_format_id , repeat , playoff
+    // TODO : Some fields are static because still discussion going on
+    // allowToEditScore,format_id,playoff
     const data = {
       bracket_format_id: 1,
+      format_id: 1,
       name: eventName,
       gender: gender,
       age_range_from: parseInt(fromValue),
@@ -154,7 +156,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       rating_range_from: parseInt(ratingFrom),
       rating_range_to: parseInt(ratingTo),
       score_format_id: parseInt(selectedScoreFormat),
-      max_players: 12,
+      max_players: maxPlayer,
       date_time_start: formatTime(
         selectedStartDate?.dateString,
         selectedStartTime,
@@ -169,10 +171,19 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       set_private: isPrivet,
       allow_players_to_invite_others: allowInvite,
       count_in_dupr_ratings: countRating,
+      end_repeated_time: '2024-11-27T00:00:00Z', // This is mandatory, static for now
+      custom_number_of_days: 5, // This is mandatory, static for now
     };
     const response = await sendNewPickupGameDetails(data);
-
-    // navigate(ADD_PLAYEERS);
+    if (response) {
+      //TODO : Will remove this navigate and screen in new PR
+      // navigate(ADD_PLAYEERS);
+      navigate(PICKUP_CREATED_GAMES, {
+        isGameAccepted: true,
+        isOrganiser: true,
+        format: BracketFormatEnum.SCRAMBLE,
+      });
+    }
   };
 
   const formatTime = (date: string, time: string) => {
@@ -455,13 +466,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
-          {/*TODO: maxplayer data comes from backend as per discuss with nick */}
-
           <CustomeDropDown
-            data={scrambleGenderDummyData}
-            value={scrambleType}
-            setValue={val => setScrambleType(val)}
-            placeholder={t('Labels.scramble.unlimited')}
+            data={maxPlayerData}
+            value={maxPlayer}
+            setValue={val => setMaxPlayer(val)}
+            placeholder={t('Labels.scramble.any')}
           />
 
           <Text
@@ -579,7 +588,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 setValue={setSpecifyGroupMoveValue}
                 placeholder={t('Labels.scramble.any')}
               />
-              <Text
+              {/* TODO : We are temporary hiding this as per discuss with Tanima and Lovepreet */}
+              {/* <Text
                 content={'Labels.scramble.playoffFormat'}
                 style={[styles.label, styles.marginBottomSmall3]}
               />
@@ -588,7 +598,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 value={playoffFormatValue}
                 setValue={setPlayoffFormatValue}
                 placeholder={t('Labels.scramble.any')}
-              />
+              /> */}
             </>
           )}
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
@@ -605,13 +615,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             />
             <ToggleSwitch onChangeToggle={allowPlayerInviteToggle} />
           </View>
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+          {/* TODO : We are temporary hiding this as per discuss with Tanima and Lovepreet */}
+          {/* <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
               content={'Labels.scramble.allowPlayersToEnterScore'}
             />
             <ToggleSwitch onChangeToggle={allowPlayerToScoreToggle} />
-          </View>
+          </View> */}
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}

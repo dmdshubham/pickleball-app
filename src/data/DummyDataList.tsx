@@ -16,6 +16,8 @@ import {
   ProfileEnum,
   SliceNames,
   Color,
+  Length,
+  CountInt,
 } from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
@@ -687,26 +689,34 @@ export const roundRobinBracketTypeDummyData = [
 
 export const scrambleGenderDummyData = [
   { label: 'Any', value: 'Any' },
-  { label: 'Womens', value: 'Female' },
-  { label: 'Mens', value: 'Male' },
+  { label: 'Womens', value: 'Womens' },
+  { label: 'Mens', value: 'Mens' },
 ];
 
 export const scrambleRepeatDummyData = [
-  { label: 'Does not repeat', value: 1 },
-  { label: 'Every Day', value: 2 },
-  { label: 'Every Week', value: 3 },
-  { label: 'Every month', value: 4 },
+  { label: 'Does not repeat', value: 'Does not repeat' },
+  { label: 'Every Day', value: 'Every Day' },
+  { label: 'Every Week', value: 'Every Week' },
+  { label: 'Every month', value: 'Every month' },
 ];
 
-export const scrambleAgeData = Array.from({ length: 90 }, (_, i) => {
-  const age = i + 10;
-  return { label: `${age}`, value: age };
+export const scrambleAgeData = Array.from(
+  { length: Length.length80 },
+  (_, i) => {
+    const age = i + CountInt.count11;
+    return { label: `${age}`, value: age };
+  },
+);
+
+export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
+  const maxPlayer = i + CountInt.count2;
+  return { label: `${maxPlayer}`, value: maxPlayer };
 });
 export const scrambleStopAutomationPriorData = [
-  { label: '30 minutes', value: 1 },
-  { label: '60 minutes', value: 2 },
-  { label: '90 minutes', value: 3 },
-  { label: '1200 minutes', value: 4 },
+  { label: '30 minutes', value: '30 minutes' },
+  { label: '60 minutes', value: '60 minutes' },
+  { label: '90 minutes', value: '90 minutes' },
+  { label: '120 minutes', value: '120 minutes' },
 ];
 
 export const friendsDummyData = [
