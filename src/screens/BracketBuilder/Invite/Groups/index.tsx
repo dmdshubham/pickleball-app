@@ -1,8 +1,7 @@
 import Button from '@components/Button';
-import { ButtonRole, Color, Length } from '@constants/common';
+import { ButtonRole, Color, CountInt, Length } from '@constants/common';
 import { useGetUserGroups } from '@redux/hooks/useGetUserGroups';
 import GroupGameInvite from '@screens/GameInvite/GroupGameInvite';
-import { t } from 'i18next';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './style';
@@ -19,7 +18,7 @@ const InviteGroups = () => {
   }, []);
 
   const onGroupSelect = (groupId: number) => {
-    if (selectedGroups.indexOf(groupId) !== -1) {
+    if (selectedGroups.indexOf(groupId) !== -CountInt.count1) {
       setSelectedGroups(selectedGroups.filter(id => id !== groupId));
     } else {
       setSelectedGroups([...selectedGroups, groupId]);
@@ -45,7 +44,7 @@ const InviteGroups = () => {
           color={Color.arcticLime}
           role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
           disabled={isButtonDisabled}
-          title={t('Labels.brackets.sendInvites')}
+          title={'Labels.brackets.sendInvites'}
         />
       </View>
     </View>

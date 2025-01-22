@@ -30,7 +30,7 @@ const GroupGameInvite = ({
       <FlatList
         data={inviteGroupList}
         extraData={inviteGroupList}
-        keyExtractor={(item, index) => index.toString()}
+        keyExtractor={(_, index) => index.toString()}
         scrollEnabled={true}
         renderItem={renderGroups}
         contentContainerStyle={styles.playerList}

@@ -56,7 +56,7 @@ export interface RouteParams {
 }
 
 export interface invitedList {
-  uuid?: string | number  ;
+  uuid?: string | number;
   name?: string;
   profileUrl?: string;
   first_name?: string;
