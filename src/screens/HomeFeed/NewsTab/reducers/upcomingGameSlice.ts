@@ -4,6 +4,18 @@ import { getUpcomingGameApi } from '@apis/Services/homeApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { UpcomingGameParams } from '../hooks/useUpcomingGame';
+import { Game } from '@types/common';
+interface UpcomingGameState {
+  upcomingGameData: Game | null;
+  loading: boolean;
+  error: null;
+}
+
+const initialState: UpcomingGameState = {
+  upcomingGameData: null,
+  loading: false,
+  error: null,
+};
 
 // Async thunk for handling user login
 export const getUpcomingGame = createAsyncThunk(
@@ -21,11 +33,7 @@ export const getUpcomingGame = createAsyncThunk(
 
 const upcomingGameSlice = createSlice({
   name: SliceNames.upcomingGame,
-  initialState: {
-    upcomingGameData: null,
-    loading: false,
-    error: null,
-  },
+  initialState: initialState,
   reducers: {
     setUpcomingGameData: (state, action) => {
       state.upcomingGameData = action.payload;

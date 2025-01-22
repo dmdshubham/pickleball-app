@@ -30,7 +30,7 @@ import { useDispatch } from 'react-redux';
 import { getToken } from '@utils/storageUtils';
 import AlreadyAcceptedCard from '@components/BracketBuilder/UI/Game/AlreadyAcceptedCard';
 import GameNotAcceptedCard from '@components/BracketBuilder/UI/Game/NotAcceptedCard';
-import { Length } from '@constants/common';
+import { CountInt, Length } from '@constants/common';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 
 const NewsList = ({ newsData }) => {
@@ -49,8 +49,8 @@ const NewsList = ({ newsData }) => {
       if (token) {
         getUserRecentPaddle();
         const params = {
-          page: 0,
-          limit: 2,
+          page: CountInt.count0,
+          limit: CountInt.count2,
         };
         handleUpcomingGame(params);
       }
@@ -154,7 +154,7 @@ const NewsList = ({ newsData }) => {
           />
         ) : null}
         {/* TODO: Condition needs to be modify according to API data */}
-        {!isGuestLogin && index === 0 && upcomingGameData ? (
+        {!isGuestLogin && index === CountInt.count0 && upcomingGameData ? (
           <UpcomingGameCard item={upcomingGameData.data[0]} />
         ) : null}
         {renderNewsCardUi(item)}

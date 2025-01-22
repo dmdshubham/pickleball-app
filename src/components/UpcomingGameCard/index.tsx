@@ -8,7 +8,13 @@ import {
   PracticeNet,
   SinglesBat,
 } from '@assets/images';
-import { Dimension, Fonts, FontSizes, GameType } from '@constants/common';
+import {
+  Dimension,
+  Fonts,
+  FontSizes,
+  GameType,
+  ToastEnumType,
+} from '@constants/common';
 import Text from '@components/Text';
 import { GameCardProps } from '../GameCard/types';
 import globalStyles from '@styles/globalStyles';
@@ -24,6 +30,7 @@ import {
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import { useTranslation } from 'react-i18next';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const UpcomingGameCard = ({ item }: GameCardProps) => {
   const { t } = useTranslation();
@@ -66,10 +73,7 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
         channelUrl: item?.channel_url,
       });
     } else {
-      alertBox({
-        title: t('Alert.channelAccessError'),
-        message: t('Alert.cannotAccessTheChannel'),
-      });
+      ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
     }
   };
 
