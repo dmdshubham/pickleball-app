@@ -50,8 +50,8 @@ const API_ENDPOINTS = {
   GET_GAME_DETAIL: GAME_ENDPOINT,
   EDIT_GAME: GAME_ENDPOINT,
   GAME_REQUEST: `${GAME_ENDPOINT}/game-requests`,
-  GAME_REQUEST_ACCEPT: `requests/accepted`, // v1/games/<GAME_ID>/requests/accepted
-  GAME_REQUEST_REJECT: `requests/deleted`, // v1/games/<GAME_ID>/requests/deleted
+  GAME_REQUEST_ACCEPT: 'requests/accepted', // v1/games/<GAME_ID>/requests/accepted
+  GAME_REQUEST_REJECT: 'requests/deleted', // v1/games/<GAME_ID>/requests/deleted
 
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
@@ -76,6 +76,7 @@ const API_ENDPOINTS = {
   GET_FOLLOWING_LIST: 'v1/users/following/',
   GET_FOLLOWER_LIST: 'v1/users/followers/',
   GET_SEARCH_LIST: 'v1/users/search',
+  GET_FRIENDS_PLAYING: `${USER_ENDPOINT}/friends-playing`,
 
   //Bracket Endpoints
   CREATE_PICKUP_GAMES: 'v1/pickup-games',
@@ -85,9 +86,9 @@ const API_ENDPOINTS = {
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
-  GAME_INVITE_FRIENDS: 'invite-friends',  // v1/games/<GAME_ID>/invite-friends
-  GAME_INVITE_GROUPS:`${GAME_ENDPOINT}/invite-groups`,
-  PICKUP_GAME_INVITE_GROUPS:`${PICKUP_GAME_ENDPOINT}/invite-groups`,
+  GAME_INVITE_FRIENDS: 'invite-friends', // v1/games/<GAME_ID>/invite-friends
+  GAME_INVITE_GROUPS: `${GAME_ENDPOINT}/invite-groups`,
+  PICKUP_GAME_INVITE_GROUPS: `${PICKUP_GAME_ENDPOINT}/invite-groups`,
 };
 
 export default API_ENDPOINTS;
