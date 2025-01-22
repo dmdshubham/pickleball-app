@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
@@ -17,16 +17,23 @@ import {
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
 import { navigate } from '@utils/navUtils';
-import { SCRAMBLE_BASICINFO } from '@constants/screens';
-import { PickupCardItemProps } from './types';
+import { PickupCardItemProps, PickupGameFormatListProps } from './types';
 import { CrossIcon } from '@assets/images';
+import useGetGameFormatList from '@redux/hooks/useGetGameFormatList';
+import globalStyles from '@styles/globalStyles';
 
 const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
   const [optionType, setOptionType] = useState<string>('');
   const { t } = useTranslation();
-  const listformatData =
-    useRef<{ id: number; title: string; description: string }[]>();
+  const listformatData = useRef<PickupGameFormatListProps[]>();
+
+  const { pickupGameFormatList, loading, error, getPickupGameFormatList } =
+    useGetGameFormatList();
+
+  useEffect(() => {
+    getPickupGameFormatList();
+  }, []);
 
   const handlePress = (item: PickupCardItemProps) => {
     switch (item?.title) {
@@ -44,7 +51,9 @@ const BracketBuilder = () => {
         setIsPopupVisible(true);
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
-        listformatData.current = schedulePickupGames;
+        listformatData.current = pickupGameFormatList;
+        //TODO : This is required for now until API not giving us proper response.
+        // listformatData.current = schedulePickupGames;
         setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
         setIsPopupVisible(true);
         break;
@@ -110,11 +119,17 @@ const BracketBuilder = () => {
   const __handleSchedulePickupOptions = (val: string) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
-        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.SCRAMBLE });
+        navigate(screens.SCRAMBLE_BASIC_INFO, {
+          format: BracketFormatEnum.SCRAMBLE,
+          isEdit: false,
+        });
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.ROUND_ROBIN:
-        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.ROUND_ROBIN });
+        navigate(screens.SCRAMBLE_BASIC_INFO, {
+          format: BracketFormatEnum.ROUND_ROBIN,
+          isEdit: false,
+        });
         setIsPopupVisible(false);
         break;
       default:
@@ -149,11 +164,10 @@ const BracketBuilder = () => {
         visible={isPopupVisible}
         containerStyle={bracketBuilderStyles.popupLitContainerStyle}
         onClose={() => setIsPopupVisible(false)}>
-        <View>
+        <View style={globalStyles.flex1}>
+          {popupListHeaderComponent()}
           <FlatList
             showsVerticalScrollIndicator={false}
-            ListHeaderComponent={popupListHeaderComponent}
-            contentContainerStyle={bracketBuilderStyles.popupContainerStyle}
             data={listformatData.current}
             renderItem={({ item }) => (
               <View style={bracketBuilderStyles.renderItemStyle}>

@@ -19,10 +19,13 @@ import * as screens from '../../../../constants/screens';
 import globalStyles from '../../../../styles/globalStyles';
 import { styles } from './styles';
 import { Buttons } from '@constants/labels';
+import { useRoute } from '@react-navigation/native';
+import { invitedList, RouteParams } from '../types';
 
 const InviteSuccess = () => {
+  const route = useRoute();
   const userProps = useUserTrackingProps();
-  const inviteMemberList = ['Cara Tyson', 'Karen Hudson', 'Peter Smith']; //TODO we will make it dynamic
+  const { inviteMemberList = [] } = route?.params as RouteParams;
 
   const handleViewGame = () => {
     pop(2);
@@ -31,10 +34,13 @@ const InviteSuccess = () => {
     });
   };
 
-  const renderNames = (name: string) => (
-    <View style={styles.inviteName} key={name}>
+  const renderList = (item: invitedList) => (
+    <View style={styles.inviteName} key={item.uuid}>
       <CheckYello />
-      <Text content={name} style={[globalStyles.subHeading, styles.name]} />
+      <Text
+        content={item.first_name + ' ' + item.last_name}
+        style={[globalStyles.subHeading, styles.name]}
+      />
     </View>
   );
 
@@ -49,7 +55,7 @@ const InviteSuccess = () => {
           style={globalStyles.primaryText}
         />
         <View style={styles.listContainer}>
-          {inviteMemberList.map(renderNames)}
+          {inviteMemberList.map(renderList)}
         </View>
         <View style={styles.btnContainer}>
           <Button

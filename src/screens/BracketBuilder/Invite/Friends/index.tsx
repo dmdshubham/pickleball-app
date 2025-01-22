@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { FlatList, Image, TouchableOpacity, View } from 'react-native';
 
 import {
   CHAT_USER_DEFAULT_PIC,
-  DelectTrashIcon,
+  DeleteTrashIcon,
   QrScanIcon,
   Search,
 } from '@assets/images';
@@ -19,6 +19,7 @@ import {
   Fonts,
   FontSizes,
   Height,
+  Length,
   Opacity,
   Percentages,
   Thickness,
@@ -28,40 +29,65 @@ import {
 import { INVITE_SUCCESS } from '@constants/screens';
 import { formatNumber, rf } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
-import { GameInviteLink } from '../../../../data/DummyDataList';
-import { FriendListTypes } from '../../../../types/common';
+import { GameInviteLink, gameId } from '../../../../data/DummyDataList';
 import { friendListStyles } from './styles';
 import { t } from 'i18next';
 import { ShareQRCode } from '@components/ShareQRCode';
 import { ScanQRCode } from '@components/ScanQRCode';
 import CommonAlertModal from '@components/CommonAlertModal';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
+import { Status } from '@enums/ENUM';
+import { FriendItem, FriendListTypes, FriendsGameInviteProps } from '../types';
 
-const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
-  const [friendsList, setFirendsList] = useState([]);
+const InviteFriends = ({
+  setIsSearchEnable,
+  friendListInfo,
+}: FriendsGameInviteProps) => {
+  const [friendsList, setFriendsList] = useState<FriendListTypes[]>([]);
   const [showQrCode, setShowQRCode] = useState<boolean>(false);
   const [scanQrCode, setScanQRCode] = useState<boolean>(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [QrValue, setQrValue] = useState<string>('');
 
+  const { gameInviteData, loading, pickupGameInviteFriends } = useGameInvite();
+
   useEffect(() => {
-    setFirendsList(friendListInfo);
+    setFriendsList(friendListInfo);
   }, [friendListInfo]);
 
   const handleSendInvites = () => {
-    navigate(INVITE_SUCCESS);
+    const uuids = friendsList?.map(item => item.uuid);
+    pickupGameInviteFriends({ gameId, friends_ids: uuids });
+  };
+
+  const isButtonDisabled = useMemo(() => {
+    return friendsList.length === Length.length0;
+  }, [friendsList.length, Length.length0]);
+
+  useEffect(() => {
+    if (gameInviteData === Status.SUCCESS) {
+      navigate(INVITE_SUCCESS, {
+        inviteMemberList: friendsList,
+      });
+    }
+  }, [gameInviteData]);
+
+  const handleDelete = (uuid: string | number | undefined) => {
+    const filteredArray: FriendListTypes[] = friendsList.filter(
+      (item: FriendListTypes) => item.uuid !== uuid,
+    );
+
+    setFriendsList(filteredArray);
   };
 
   const renderSelectedFriends = ({
     item,
-    index,
   }: {
-    item: FriendListTypes;
+    item: FriendItem;
     index: number;
   }) => {
-    let profileUrl = item?.profile_image
-      ? {
-          url: item?.profile_image,
-        }
+    const profileUrl = item?.profile_image
+      ? { url: item?.profile_image }
       : CHAT_USER_DEFAULT_PIC;
     return (
       <>
@@ -74,14 +100,14 @@ const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
             />
             {/* TODO US UT will be the city country from api */}
             <Text
-              content={'US UT, ' + formatNumber(item.phone)}
+              content={'US UT, ' + formatNumber(item?.phone)}
               style={friendListStyles.cityDetail}
             />
           </View>
           <TouchableOpacity
-            onPress={() => {}}
+            onPress={() => handleDelete(item?.uuid)}
             style={friendListStyles.moreOptionsButton}>
-            <DelectTrashIcon height={Height.height20} width={Width.width20} />
+            <DeleteTrashIcon height={Height.height20} width={Width.width20} />
           </TouchableOpacity>
         </View>
       </>
@@ -148,7 +174,8 @@ const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
         onPress={() => handleSendInvites()}
         style={friendListStyles.sendInviteButton}
         color={Color.arcticLime}
-        role={ButtonRole.primary}
+        role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
+        disabled={isButtonDisabled}
         title={t('Labels.brackets.sendInvites')}
         titleStyle={friendListStyles.buttonTitle}
       />
@@ -171,7 +198,7 @@ const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
         }}
       />
       <CommonAlertModal
-        setSheetVisible={(val) => setShowSuccessModal(val)}
+        setSheetVisible={val => setShowSuccessModal(val)}
         buttonDirection={FlexDirection.column}
         hideTransparentButton
         showBlurBackground

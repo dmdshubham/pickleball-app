@@ -5,6 +5,8 @@ import {
   inviteFriendsToGame,
   inviteGroupsToGame,
   resetGameInviteData,
+  inviteFriendsToPickupGame,
+  invitePickupGroupsToGame
 } from '@redux/reducers/inviteToGameSlice';
 import { useEffect } from 'react';
 
@@ -29,5 +31,13 @@ export const useGameInvite = () => {
     dispatch(inviteGroupsToGame(params));
   };
 
-  return { loading, error, gameInviteData, inviteFriends, inviteGroups };
+  const pickupGameInviteFriends = (params: GameInviteEndpointParams) => {
+    dispatch(inviteFriendsToPickupGame(params));
+  };
+
+  const pickupGameInviteGroups = (params: GameInviteEndpointParams) => {
+    dispatch(invitePickupGroupsToGame(params));
+  };
+
+  return { loading, error, gameInviteData, inviteFriends, inviteGroups, pickupGameInviteGroups ,pickupGameInviteFriends};
 };
