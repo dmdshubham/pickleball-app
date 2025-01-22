@@ -63,6 +63,9 @@ export const Buttons = {
   CREATE: 'Create',
   SAVE_GROUP_SETTING: 'Save group settings',
   INVITE_PLAYERS: 'Invite Players',
+  SAVE_CHANGES: 'Save changes',
+  DUPLICATE: 'Duplicate',
+  YES: 'Yes',
 };
 
 export const Placeholders = {

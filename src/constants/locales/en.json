@@ -75,7 +75,10 @@
     "PICK_NEW_PLAYERS": "Pick new players",
     "DONE": "Done",
     "UPCOMING": "Upcoming",
-    "PAST": "Past"
+    "PAST": "Past",
+    "SAVE_CHANGES":"Save changes",
+    "DUPLICATE": "Duplicate",
+    "YES":"Yes"
   },
 
   "Placeholders": {
@@ -128,7 +131,8 @@
       "deleteAccountHeading": "Delete Your PickleballGo Account",
       "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com.",
-      "pickleballUrl": "pickleball.com."
+      "pickleballUrl": "pickleball.com.",
+      "notInvitedAnyPlayersDes":"You didn’t invite any players. Click “Invite players” above add players."
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -712,7 +716,9 @@
       "ends": "Ends",
       "endRepeat":"End repeat",
       "playoffFormat": "Playoff format",
-      "allowPlayersToEnterScore":"Allow players in the pool/court to enter their own scores"
+      "allowPlayersToEnterScore":"Allow players in the pool/court to enter their own scores",
+      "deleteGameText":"Are you sure you want to delete this game?",
+      "duplicateGameText":"Are you sure you want to duplicate this game?"
     },
  "brackets": {
       "pickupPickleball": "Pickup Pickleball",

@@ -3,7 +3,7 @@ import { FlatList, Image, TouchableOpacity, View } from 'react-native';
 
 import {
   CHAT_USER_DEFAULT_PIC,
-  DelectTrashIcon,
+  DeleteTrashIcon,
   QrScanIcon,
   Search,
 } from '@assets/images';
@@ -81,7 +81,7 @@ const InviteFriends = ({ setIsSearchEnable, friendListInfo }) => {
           <TouchableOpacity
             onPress={() => {}}
             style={friendListStyles.moreOptionsButton}>
-            <DelectTrashIcon height={Height.height20} width={Width.width20} />
+            <DeleteTrashIcon height={Height.height20} width={Width.width20} />
           </TouchableOpacity>
         </View>
       </>

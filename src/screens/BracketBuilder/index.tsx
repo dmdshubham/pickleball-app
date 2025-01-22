@@ -17,7 +17,6 @@ import {
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
 import { navigate } from '@utils/navUtils';
-import { SCRAMBLE_BASICINFO } from '@constants/screens';
 import { PickupCardItemProps, PickupGameFormatListProps } from './types';
 import { CrossIcon } from '@assets/images';
 import useGetGameFormatList from '@redux/hooks/useGetGameFormatList';
@@ -120,11 +119,17 @@ const BracketBuilder = () => {
   const __handleSchedulePickupOptions = (val: string) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
-        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.SCRAMBLE });
+        navigate(screens.SCRAMBLE_BASIC_INFO, {
+          format: BracketFormatEnum.SCRAMBLE,
+          isEdit: false,
+        });
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.ROUND_ROBIN:
-        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.ROUND_ROBIN });
+        navigate(screens.SCRAMBLE_BASIC_INFO, {
+          format: BracketFormatEnum.ROUND_ROBIN,
+          isEdit: false,
+        });
         setIsPopupVisible(false);
         break;
       default:

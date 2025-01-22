@@ -42,7 +42,7 @@ import UserProfileFollowerList from '@screens/UserProfile/UserProfileFollowerLis
 import GameResults from '@screens/SetStatus/GameResults';
 import SavedGames from '@screens/SetStatus/SavedGames';
 import AddPlayers from '@screens/BracketBuilder/Scramble/AddPlayers';
-import ScrambleBasicinfo from '@screens/BracketBuilder/Scramble/Basicinfo';
+import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 import MyGames from '@screens/BracketBuilder/MyGames';
 import CreateAndPlay from '@screens/BracketBuilder/CreateAndPlay';
 import PreviewGame from '@screens/BracketBuilder/PreviewGame';
@@ -53,6 +53,7 @@ import RecordGame from '@screens/BracketBuilder/RecordGame';
 import RecordYourGames from '@screens/BracketBuilder/RecordYourGame';
 
 import BracketCourtList from '@screens/BracketBuilder/KingOfCourt/BracketCourtList';
+import BracketGameDetails from '@screens/BracketBuilder/GameDetails';
 
 const AppStack = createStackNavigator();
 
@@ -183,8 +184,8 @@ const AppNavigator = () => {
       <AppStack.Screen name={screens.GAME_RESULTS} component={GameResults} />
       <AppStack.Screen name={screens.SAVED_GAMES} component={SavedGames} />
       <AppStack.Screen
-        name={screens.SCRAMBLE_BASICINFO}
-        component={ScrambleBasicinfo}
+        name={screens.SCRAMBLE_BASIC_INFO}
+        component={ScrambleBasicInfo}
       />
       <AppStack.Screen name={screens.ADD_PLAYEERS} component={AddPlayers} />
       <AppStack.Screen name={screens.MY_GAMES} component={MyGames} />
@@ -211,6 +212,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.BRACKET_COURT_LIST}
         component={BracketCourtList}
+      />
+      <AppStack.Screen
+        name={screens.BRACKET_GAME_DETAILS}
+        component={BracketGameDetails}
       />
     </AppStack.Navigator>
   );
