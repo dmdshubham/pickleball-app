@@ -317,3 +317,9 @@ export enum CameraTypeEnum {
   front = 'front',
   back = 'back'
 }
+
+export enum CourtFeaturesTypes {
+  AMENITY = 'amenity',
+  NETLINE = 'netline',
+  SURFACE = 'surface',
+}

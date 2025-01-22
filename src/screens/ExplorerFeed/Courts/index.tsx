@@ -56,18 +56,18 @@ import {
   Length,
   MapRadius,
   PointValue,
-  SkillLevelRange,
   Spacing,
   Timeout,
   ToastEnumType,
   windowHeight,
 } from '../../../constants/common';
-import { filterCourtsData } from './filterCourtsData';
 import { styles } from './styles';
 import { CourtsProps } from './types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { isiOS } from '@constants/platform';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { Court, Location } from '@types/common';
+import CourtFilters from '@components/Filters/CourtFilters';
 
 const Courts = ({
   searchedLocation,
@@ -76,16 +76,16 @@ const Courts = ({
 }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const isGuestLogin = isGuestUser();
-  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
+  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [favCourtIds, setFavCourtIds] = useState([]);
-  const [filteredData, setFilteredData] = useState([]);
-  const [isListView, setIsListView] = useState(true);
-  const [location, setLocation] = useState(null);
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [favCourtIds, setFavCourtIds] = useState<number[]>([]);
+  const [filteredData, setFilteredData] = useState<Court[]>([]);
+  const [isListView, setIsListView] = useState<boolean>(true);
+  const [location, setLocation] = useState<Location | null>(null);
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const { courtsData, loading, refetch } = useFetchCourts(MapRadius);
-  const favCourtIdsRef = useRef(favCourtIds);
+  const favCourtIdsRef = useRef<number[]>(favCourtIds);
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
     isRefreshing,
@@ -93,21 +93,18 @@ const Courts = ({
   const { t } = useTranslation();
   const isFocused = useIsFocused();
   const userProps = useUserTrackingProps();
-  const [ratingRangeData, setRatingRangeData] = useState(
-    JSON.parse(JSON.stringify(SkillLevelRange)),
-  );
-
-  const [viewHeight, setViewHeight] = useState(windowHeight);
-
+  
+  const [viewHeight, setViewHeight] = useState<number>(windowHeight);
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles = MapRadius } = userData || {};
-
-  const [sliderValue, setSliderValue] = useState(
+  const [sliderValue, setSliderValue] = useState<number>(
     willing_to_travel_miles ?? MapRadius,
   );
-
   const hasPermission = useLocationPermission();
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
+  const [selectedAmenities, setSelectedAmenities] = useState<number[]>([]);
+  const [selectedNetlines, setSelectedNetlines] = useState<number[]>([]);
+  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<number[]>([]);
 
   useEffect(() => {
     locationChange(location);
@@ -122,7 +119,7 @@ const Courts = ({
   useEffect(() => {
     if (favCourtData?.data?.locations) {
       const locationIds = favCourtData.data.locations.map(
-        location => location?.location_id,
+        (location: { location_id: number }) => location?.location_id,
       );
       setFavCourtIds(locationIds);
     }
@@ -148,19 +145,22 @@ const Courts = ({
           long: searchedLocation?.longitude,
           filter_by: SearchLocationFilter.CITY,
           page: CountInt.count1,
+          amenities: selectedAmenities,
+          surface_features: selectedSurfaceFeatures,
+          netlines: selectedNetlines,
         };
         const data = await getCourtAPI(params);
         setFilteredData(data);
       }
     };
     fetchLocationData();
-  }, [searchedLocation]);
+  }, [searchedLocation, selectedAmenities, selectedNetlines, selectedSurfaceFeatures]);
 
   useEffect(() => {
     favCourtIdsRef.current = favCourtIds;
   }, [favCourtIds]);
 
-  const handleToggleFavourite = id => {
+  const handleToggleFavourite = (id: number) => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
     } else {
@@ -169,7 +169,10 @@ const Courts = ({
           return prevFavCourtIds.filter(item => item !== id);
         } else {
           if (favCourtIds.length === Length.length5) {
-            ShowGlobalToast(API_ERROR_RESPONSE.FAV_COURT_ERROR, ToastEnumType.error)
+            ShowGlobalToast(
+              API_ERROR_RESPONSE.FAV_COURT_ERROR,
+              ToastEnumType.error,
+            );
             return prevFavCourtIds;
           }
           return [...prevFavCourtIds, id];
@@ -237,6 +240,9 @@ const Courts = ({
         lat: searchedLocation?.latitude,
         long: searchedLocation?.longitude,
         filter_by: SearchLocationFilter.CITY,
+        amenities: selectedAmenities,
+        surface_features: selectedSurfaceFeatures,
+        netlines: selectedNetlines,
         page: CountInt.count1,
         radius: sliderValue,
       };
@@ -392,7 +398,6 @@ const Courts = ({
               </View>
             )}
           </View>
-
           {!location?.latitude && !isLocationFetching && (
             <View style={styles.noLocationContainer}>
               <NoLocationCourt />
@@ -403,7 +408,6 @@ const Courts = ({
               />
             </View>
           )}
-
           {filteredData?.length > Length.length0 && (
             <ToggleButton
               isListView={isListView}
@@ -412,13 +416,16 @@ const Courts = ({
             />
           )}
           {isVisibleGamesNear ? (
-            <Filters
-              filterData={filterCourtsData}
+            <CourtFilters
               handleClose={handleCloseFilter}
-              SkillLevelRangeData={ratingRangeData}
-              setRatingRangeData={setRatingRangeData}
               sliderValue={sliderValue}
               setSliderValue={setSliderValue}
+              selectedAmenities={selectedAmenities}
+              setSelectedAmenities={setSelectedAmenities}
+              selectedNetlines={selectedNetlines}
+              setSelectedNetlines={setSelectedNetlines}
+              selectedSurfaceFeatures={selectedSurfaceFeatures}
+              setSelectedSurfaceFeatures={setSelectedSurfaceFeatures}
             />
           ) : null}
           {showSignUpModal ? (
