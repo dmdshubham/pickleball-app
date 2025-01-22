@@ -26,6 +26,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: rw(Spacing.large3),
     marginTop: rh(Spacing.small2),
   },
+  editContainer: {
+    flex: Spacing.xSmall1,
+    marginTop: rh(Spacing.small2),
+  },
   setLoc: {
     marginBottom: Spacing.small4,
   },
@@ -115,5 +119,17 @@ export const styles = StyleSheet.create({
   },
   marginTopLarge: {
     marginTop: Spacing.xLarge2,
+  },
+  buttonContainer: {
+    position: Position.absolute,
+    bottom: Spacing.large4,
+    alignSelf: Alignment.center,
+    backgroundColor: Color.chineseBlack,
+    paddingTop: Spacing.small4,
+  },
+  notAcceptBtnContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    marginVertical: Spacing.medium4,
   },
 });

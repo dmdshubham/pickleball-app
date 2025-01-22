@@ -2,7 +2,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { createNewPickupGame } from '@apis/Services/bracketApiService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/Basicinfo/types';
+import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 import { useState } from 'react';
 
 const useCreateNewPickupGame = () => {
