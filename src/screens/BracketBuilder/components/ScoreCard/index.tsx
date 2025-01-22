@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
-import { View, Image, TouchableOpacity } from 'react-native';
-import { Color, CountInt, Spacing } from '@constants/common';
+import {
+  View,
+  Image,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+} from 'react-native';
+import { Color, CountInt } from '@constants/common';
 import Text from '@components/Text';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
@@ -38,42 +43,40 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
 
   return (
     <>
-      <View style={[globalStyles.flex1, { marginTop: Spacing.xLarge2 }]}>
-        <View style={styles.card}>
-          <View style={[styles.scoreContainer]}>
-            <View style={styles.scoreView}>
-              <Text content={item.totalScore.team1} style={styles.score} />
+      <TouchableWithoutFeedback onPress={() => setShowOptions(false)}>
+        <View style={[globalStyles.flex1, styles.scoreCardContainer]}>
+          <View style={styles.card}>
+            <View style={[styles.scoreContainer]}>
+              <View style={styles.scoreView}>
+                <Text content={item.totalScore.team1} style={styles.score} />
+              </View>
+              <Text content={'-'} style={styles.scoreDivider} />
+              <View style={styles.scoreView}>
+                <Text content={item.totalScore.team2} style={styles.score} />
+              </View>
             </View>
-            <Text content={'-'} style={styles.scoreDivider} />
-            <View style={styles.scoreView}>
-              <Text content={item.totalScore.team2} style={styles.score} />
+            <View style={styles.scoreViewHeader}>
+              <Text content={item?.match} style={styles.scoreTitle} />
+              <TouchableOpacity onPress={() => setShowOptions(!showOptions)}>
+                <MoreIcon color={Color.arcticLime} />
+              </TouchableOpacity>
             </View>
-          </View>
-          <View style={styles.scoreViewHeader}>
-            <Text content={item?.match} style={styles.scoreTitle} />
-            <TouchableOpacity onPress={() => setShowOptions(!showOptions)}>
-              <MoreIcon color={Color.arcticLime} />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.matchDetails}>
-            <View>
-              {item.team1.map(i => {
-                return (
-                  <View style={styles.team}>
+            <View style={styles.matchDetails}>
+              <View>
+                {item.team1.map((i, index) => (
+                  <View key={index} style={styles.team}>
                     <Image
                       style={styles.userIconStyle}
                       source={CHAT_USER_DEFAULT_PIC}
                     />
                     <Text content={i.player} style={styles.playerName} />
                   </View>
-                );
-              })}
-            </View>
+                ))}
+              </View>
 
-            <View>
-              {item?.score.map(i => {
-                return (
-                  <View style={styles.internalScoreContainer}>
+              <View>
+                {item?.score.map((i, index) => (
+                  <View key={index} style={styles.internalScoreContainer}>
                     <Text
                       content={i.team1}
                       style={[
@@ -94,12 +97,10 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
                       ]}
                     />
                   </View>
-                );
-              })}
-            </View>
-            <View>
-              {item.team2.map(i => {
-                return (
+                ))}
+              </View>
+              <View>
+                {item.team2.map(i => (
                   <View key={i?.player} style={styles.team}>
                     <Image
                       style={styles.userIconStyle}
@@ -107,12 +108,12 @@ const ScoreCard: React.FC<ScoreCardComponentProps> = ({
                     />
                     <Text content={i?.player} style={styles.playerName} />
                   </View>
-                );
-              })}
+                ))}
+              </View>
             </View>
           </View>
         </View>
-      </View>
+      </TouchableWithoutFeedback>
       {showOptions ? (
         <AbsoluteOptions
           style={styles.absoluteOptions}

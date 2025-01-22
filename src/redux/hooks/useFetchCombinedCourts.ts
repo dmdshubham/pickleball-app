@@ -42,8 +42,8 @@ export const useFetchCombinedCourts = () => {
       sentryCaptureException(error, 'Error fetching courts data');
       setHasMoreData(false);
     } finally {
-      if (currentPage === CountInt.count1) setLoading(false);
-      else setLoadingMore(false);
+      setLoading(false);
+      setLoadingMore(false);
     }
   };
 

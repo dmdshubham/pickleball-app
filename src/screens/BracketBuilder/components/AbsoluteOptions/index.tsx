@@ -11,7 +11,7 @@ const AbsoluteOptions = ({
   isVisible,
   data,
   onClickMenuItem,
-  style
+  style,
 }: AbsoluteOptionsProps) => {
   return isVisible ? (
     <View style={[bracketBuilderStyles.absoluteOptionContainer, style]}>

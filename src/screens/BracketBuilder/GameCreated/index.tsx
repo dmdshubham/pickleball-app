@@ -1,26 +1,41 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import { FlatList, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { useSelector } from 'react-redux';
+
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { PlusBlack } from '@assets/images';
+import { EmptyFriendsIcon, PlusBlack } from '@assets/images';
 import ScrollableTabs from '@components/BracketBuilder/UI/Game/ScrollableTabs';
 import Button from '@components/Button';
 import ProfileRatingCard from '@components/ProfileRatingCard';
-import { ButtonRole, Color, FontSizes, Percentages } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  Fonts,
+  FontSizes,
+  Length,
+  Percentages,
+} from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { RootState } from '@redux/store';
-import { useSelector } from 'react-redux';
-import { goingMemberList, scollableTabs } from '../../../data/DummyDataList';
+import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcceptButton';
+import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
+import { BRACKET_INVITE_PLAYERS, INVITE_FRIENDS_TAB } from '@constants/screens';
+import { push } from '@utils/navUtils';
+import Text from '@components/Text';
+import { rf } from '@utils/commonUtils';
+
+import { scrollableTabs } from '../../../data/DummyDataList';
 import { changePlayerObj } from '../../../models/playerModel';
 import { bracketBuilderStyles } from '../styles';
 import { styles } from './style';
-import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcceptButton';
-import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
 import { GamesCreatedProps } from '../types';
-import { useTranslation } from 'react-i18next';
-import { push } from '@utils/navUtils';
-import { BRACKET_INVITE_PLAYERS, INVITE_FRIENDS_TAB } from '@constants/screens';
 
-const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
+const GamesCreated = ({
+  isGameAccepted,
+  playersPlayingData,
+  showPlayerNameWithIcon
+}: GamesCreatedProps) => {
   const { t } = useTranslation();
 
   const { userData } = useSelector(
@@ -48,6 +63,7 @@ const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
       <ProfileRatingCard
         userDetails={playerDetail}
         removePlayer={removePlayer}
+        canRemove={showPlayerNameWithIcon}
       />
     );
   };
@@ -63,6 +79,22 @@ const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
   const undoJoinGame = () => {
     setShowJoinSuccess(false);
   };
+  const ListEmptyComponent = () => {
+    return (
+      <View>
+        <EmptyFriendsIcon fillRule="evenodd" style={styles.emptyFriendsIcon} />
+        <View style={bracketBuilderStyles.descriptionText}>
+          <Text
+            content="Labels.common.notInvitedAnyPlayersDes"
+            fontFamily={Fonts.sfProRegular}
+            fontSize={rf(FontSizes.fontMedium1)}
+            color={Color.lightWhite}
+          />
+        </View>
+      </View>
+    );
+  };
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={styles.buttonContainer}>
@@ -77,18 +109,24 @@ const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
           rightImageComponent={<PlusBlack />}
         />
       </View>
-      <ScrollableTabs
-        tabs={scollableTabs}
-        onTabChange={handleScrollableTabPress}
-      />
-      <FlatList
-        data={goingMemberList}
-        extraData={goingMemberList}
-        scrollEnabled={true}
-        renderItem={renderProfiles}
-        contentContainerStyle={styles.playerList}
-      />
-
+      {!playersPlayingData || playersPlayingData?.length === Length.length0 ? (
+        <ListEmptyComponent />
+      ) : null}
+      {playersPlayingData?.length > Length.length0 ? (
+        <Fragment>
+          <ScrollableTabs
+            tabs={scrollableTabs}
+            onTabChange={handleScrollableTabPress}
+          />
+          <FlatList
+            data={playersPlayingData}
+            extraData={playersPlayingData}
+            scrollEnabled={true}
+            renderItem={renderProfiles}
+            contentContainerStyle={styles.playerList}
+          />
+        </Fragment>
+      ) : null}
       {!isGameAccepted && (
         <GameNotAcceptedButton
           handlePressAccept={handlePressAccept}

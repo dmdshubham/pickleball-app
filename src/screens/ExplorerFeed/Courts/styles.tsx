@@ -54,4 +54,7 @@ export const styles = StyleSheet.create({
   fullFlex: {
     flex: Dimension.xxxxSmall2,
   },
+  TextRowWrapper:{
+    flexDirection:FlexDirection.row
+  }
 });

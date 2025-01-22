@@ -1,3 +1,4 @@
+
 export interface TabBarProps {
   route: any;
   index: number;
@@ -24,4 +25,40 @@ export interface Friend {
 }
 export interface RenderFriendsProps {
   item: Friend;
+}
+
+export interface FriendsGameInviteProps {
+  friendListInfo?: FriendListTypes
+  setIsSearchEnable: (isEnabled: boolean) => void;
+}
+
+export type FriendListTypes =
+  | FriendItem[] 
+  | FriendItem;  
+
+export interface FriendItem {
+  uuid?: string | number  ;
+  name: string;
+  profileUrl?: string;
+  inviteAccepted?: boolean;
+  userId: string | number;
+  profile_image?: string;
+  first_name?: string;
+  last_name?: string;
+  phone?: string;
+  phone_full?: string;
+  email?: string;
+  handle?: string | null;
+  is_followed?: boolean;
+}
+export interface RouteParams {
+  inviteMemberList?: FriendListTypes[];
+}
+
+export interface invitedList {
+  uuid?: string | number;
+  name?: string;
+  profileUrl?: string;
+  first_name?: string;
+  last_name?: string;
 }

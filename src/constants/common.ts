@@ -461,6 +461,9 @@ export enum Length {
   length10 = 10,
   length15 = 15,
   length30 = 30,
+  length31 = 31,
+  length90 = 90,
+  length80 = 80,
   length200 = 200,
 }
 
@@ -731,6 +734,7 @@ export const CountInt = {
   count2: 2,
   count3: 3,
   count4: 4,
+  count11: 11,
 };
 
 export const CountString = {

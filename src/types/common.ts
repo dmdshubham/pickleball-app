@@ -53,6 +53,10 @@ export interface Court {
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
+  location_owner: string;
+  type: string;
+  joiningCode: string;
+  channel_url: string;
 }
 
 export interface Location {
