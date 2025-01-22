@@ -137,4 +137,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.transparent,
     borderColor: Color.white,
   },
+  marginTop10: {
+    marginTop: Spacing.medium1
+  }
 });

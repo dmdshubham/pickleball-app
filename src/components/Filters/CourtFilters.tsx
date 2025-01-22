@@ -172,7 +172,7 @@ const CourtFilters = ({
             <View
               style={[
                 styles.sectionBlockWrapper,
-                { marginTop: Spacing.medium1 },
+                styles.marginTop10,
               ]}>
               <Text
                 content={'Labels.exploreCourtScreen.Amenities'}
