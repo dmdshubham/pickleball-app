@@ -17,7 +17,7 @@ import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import BracketPools from '../BracketPools';
-import ScrambleBasicInfo from '../Scramble/Basicinfo';
+import ScrambleBasicInfo from '../Scramble/BasicInfo';
 
 const PickupCreatedGames = () => {
   const route =

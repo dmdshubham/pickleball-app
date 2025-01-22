@@ -42,7 +42,7 @@ import UserProfileFollowerList from '@screens/UserProfile/UserProfileFollowerLis
 import GameResults from '@screens/SetStatus/GameResults';
 import SavedGames from '@screens/SetStatus/SavedGames';
 import AddPlayers from '@screens/BracketBuilder/Scramble/AddPlayers';
-import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/Basicinfo';
+import ScrambleBasicInfo from '@screens/BracketBuilder/Scramble/BasicInfo';
 import MyGames from '@screens/BracketBuilder/MyGames';
 import CreateAndPlay from '@screens/BracketBuilder/CreateAndPlay';
 import PreviewGame from '@screens/BracketBuilder/PreviewGame';
