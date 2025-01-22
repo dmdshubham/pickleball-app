@@ -315,5 +315,11 @@ export enum BlurTypeEnum {
 
 export enum CameraTypeEnum {
   front = 'front',
-  back = 'back',
+  back = 'back'
+}
+
+export enum CourtFeaturesTypes {
+  AMENITY = 'amenity',
+  NETLINE = 'netline',
+  SURFACE = 'surface',
 }

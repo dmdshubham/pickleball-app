@@ -38,6 +38,7 @@ const API_ENDPOINTS = {
   DELETE_ACCOUNT: 'v1/users/delete-account',
   FORGOT_PASSWORD: 'v1/users/sso/request-forgot-password',
   SSO_FORGOT_PASSWORD: 'v1/users/sso/forgot-password',
+  UPCOMING_GAME: `${GAME_ENDPOINT}/upcoming`,
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -50,8 +51,8 @@ const API_ENDPOINTS = {
   GET_GAME_DETAIL: GAME_ENDPOINT,
   EDIT_GAME: GAME_ENDPOINT,
   GAME_REQUEST: `${GAME_ENDPOINT}/game-requests`,
-  GAME_REQUEST_ACCEPT: 'requests/accepted', // v1/games/<GAME_ID>/requests/accepted
-  GAME_REQUEST_REJECT: 'requests/deleted', // v1/games/<GAME_ID>/requests/deleted
+  GAME_REQUEST_ACCEPT: 'requests/accepted',
+  GAME_REQUEST_REJECT: 'requests/deleted',
 
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,

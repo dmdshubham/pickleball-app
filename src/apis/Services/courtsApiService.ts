@@ -1,7 +1,7 @@
 import API_ENDPOINTS, { LOCATION_ENDPOINT } from '@apis/Config/apiEndpoints';
 import { getData, postData } from '@apis/Config/commonRequests';
 import { SearchLocationParamsProps } from '@apis/Types';
-import { MapRadius } from '@constants/common';
+import { Length, MapRadius } from '@constants/common';
 import { calculateRadiusInMeter } from '@utils/commonUtils';
 
 export const favCourtAPI = async (params: Array<string>) => {
@@ -16,9 +16,23 @@ export const getFavCourtAPI = async () => {
 
 export const getCourtAPI = async (params: SearchLocationParamsProps) => {
   const radius = params?.radius || MapRadius;
-  const response = await getData(
-    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?centre_at_lat=${params?.lat}&centre_at_long=${params?.long}&radius_in_meters=${calculateRadiusInMeter(radius)}&page=${params?.page}&limit=10`
-  );
+  const amenities = params?.amenities || [];
+  const surfaceFeatures = params?.surface_features || [];
+  const netlines = params?.netlines || [];
+  const limit = Length.length20;
+
+  const queryParams = [
+    `centre_at_lat=${params?.lat}`,
+    `centre_at_long=${params?.long}`,
+    `radius_in_meters=${calculateRadiusInMeter(radius)}`,
+    `page=${params?.page}`,
+    `limit=${limit}`,
+    ...amenities.map(amenity => `amenities=${amenity}`),
+    ...netlines.map(netline => `netlines=${netline}`),
+    ...surfaceFeatures.map(feature => `surface_features=${feature}`),
+  ].join('&');
+
+  const response = await getData(`${API_ENDPOINTS.COURT_LOCATION_SEARCH}?${queryParams}`);
   return response;
 };
 

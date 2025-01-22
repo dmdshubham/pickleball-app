@@ -734,3 +734,20 @@ export const cleanAddress = (formattedAddress: string) => {
   // Return the cleaned address, trimming extra spaces if any
   return cleanedAddress.trim();
 };
+
+export const isTodayOrTomorrow = (dateString: string) => {
+  const inputDate = moment(dateString);
+  const today = moment();
+  const tomorrow = moment().add(1, 'day');
+
+  if (inputDate.isSame(today, 'day')) {
+    return 'Labels.gameScreen.today';
+  } else if (inputDate.isSame(tomorrow, 'day')) {
+    return 'Labels.gameScreen.tomorrow';
+  } else {
+    return inputDate.format('DD.MM.YYYY');
+  }
+};
+export const getTimeInAmPmFormat = (dateString: string) => {
+  return moment(dateString).format('h:mm A');
+};

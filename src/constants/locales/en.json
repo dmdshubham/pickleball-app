@@ -76,9 +76,9 @@
     "DONE": "Done",
     "UPCOMING": "Upcoming",
     "PAST": "Past",
-    "SAVE_CHANGES":"Save changes",
+    "SAVE_CHANGES": "Save changes",
     "DUPLICATE": "Duplicate",
-    "YES":"Yes"
+    "YES": "Yes"
   },
 
   "Placeholders": {
@@ -105,7 +105,7 @@
     "PHONE_NUMBER": "phone number",
     "SEARCH_COUNTRY_CODE": "Search country code",
     "SEARCH_COUNTRY": "Search country",
-    "RATTING_FROM_PLACEHOLDER":"2.000"
+    "RATTING_FROM_PLACEHOLDER": "2.000"
   },
 
   "Labels": {
@@ -132,7 +132,7 @@
       "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com.",
       "pickleballUrl": "pickleball.com.",
-      "notInvitedAnyPlayersDes":"You didn’t invite any players. Click “Invite players” above add players."
+      "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players."
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -322,6 +322,7 @@
       "description": "Description",
       "descriptionText": "E.g. I’ve reserved court 2 under the name Pete Pete.",
       "tomorrow": "Tomorrow",
+      "today": "Today",
       "gameTime": "at 7:00am",
       "players": "players",
       "Date": "Date",
@@ -542,7 +543,10 @@
       "Business_Hrs": "Business hours",
       "Amenities": "Amenities",
       "Contact": "Contact",
-      "Getting_There": "Getting there"
+      "Getting_There": "Getting there",
+      "Netlines": "Netlines",
+      "Surface_Features": "Surface Features"
+
     },
     "calendarFeed": {
       "Calendar": "Calendar",
@@ -689,38 +693,38 @@
       "setPrivate": "Set private",
       "countDuprRating": "Count in DUPR Ratings",
       "gender": "Gender",
-      "from":"From",
-      "to":"To",
-      "any":"any",
-      "ratingRange":"Rating range",
-      "scoreFormat":"Score format",
-      "scoreFormatPlaceholder":"1 to 11 by 2",
-      "maxPlayers":"Max players",
-      "unlimited":"unlimited",
-      "dateTime":"Date & time",
-      "repeat":"Repeat",
-      "never":"never",
-      "searchPlayers":"Search Players",
-      "addFriends":"Add Friends",
-      "playersLable":"Players",
-      "tournamentA":"Tournament A",
-      "selectTime":"Select Time",
-      "stopAutomationPrior":"Stop automation prior to start",
-      "specifyGroupMove":"Specify how many per group move on",
-      "didntFindPlayer":"Didn’t find a player? Send an invite link or share qr code.",
-      "allowInvitePlayers":"Allow players to invite others",
-      "addLocation":"Add location",
-      "roundRobin":"Round Robin",
-      "bracketType":"Bracket type",
-      "starts":"Starts",
+      "from": "From",
+      "to": "To",
+      "any": "any",
+      "ratingRange": "Rating range",
+      "scoreFormat": "Score format",
+      "scoreFormatPlaceholder": "1 to 11 by 2",
+      "maxPlayers": "Max players",
+      "unlimited": "unlimited",
+      "dateTime": "Date & time",
+      "repeat": "Repeat",
+      "never": "never",
+      "searchPlayers": "Search Players",
+      "addFriends": "Add Friends",
+      "playersLable": "Players",
+      "tournamentA": "Tournament A",
+      "selectTime": "Select Time",
+      "stopAutomationPrior": "Stop automation prior to start",
+      "specifyGroupMove": "Specify how many per group move on",
+      "didntFindPlayer": "Didn’t find a player? Send an invite link or share qr code.",
+      "allowInvitePlayers": "Allow players to invite others",
+      "addLocation": "Add location",
+      "roundRobin": "Round Robin",
+      "bracketType": "Bracket type",
+      "starts": "Starts",
       "ends": "Ends",
-      "endRepeat":"End repeat",
+      "endRepeat": "End repeat",
       "playoffFormat": "Playoff format",
-      "allowPlayersToEnterScore":"Allow players in the pool/court to enter their own scores",
-      "deleteGameText":"Are you sure you want to delete this game?",
-      "duplicateGameText":"Are you sure you want to duplicate this game?"
+      "allowPlayersToEnterScore": "Allow players in the pool/court to enter their own scores",
+      "deleteGameText": "Are you sure you want to delete this game?",
+      "duplicateGameText": "Are you sure you want to duplicate this game?"
     },
- "brackets": {
+    "brackets": {
       "pickupPickleball": "Pickup Pickleball",
       "players": "Players",
       "age": "Age:",
@@ -763,25 +767,25 @@
       "willBeReplacedBy": "Will be replaced by",
       "in": "In",
       "out": "Out",
-      "lockOptPoolsText":"Click on Opt in/Out to create and edit pools and start the matches.",
+      "lockOptPoolsText": "Click on Opt in/Out to create and edit pools and start the matches.",
       "today": "Today",
       "scanQr": "Scan QR",
-      "shareQR":"Share QR",
+      "shareQR": "Share QR",
       "shareQRCode": "Share QR Code",
-      "shareQRDescription":"Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
-      "myQrCode" :"My QR Code",
-      "scanPlayerQR":"Scan player’s profile QR code to invite",
+      "shareQRDescription": "Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
+      "myQrCode": "My QR Code",
+      "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
-      "addedUserToGame":"You’ve added John Doe to the Pickup Game!",
+      "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list",
-      "completeStartNewRound":"Complete & start a new round",
-      "completeGameDay":"Complete the game day",
-      "startNewRoundAlertMessage":"All unplayed matches will be marked as cancelled. This will start a new round.",
-      "completeGameDayAlertMessage":"All unplayed matches will be marked as cancelled. This will complete the game day.",
-      "subPlayer":"Sub player",
+      "completeStartNewRound": "Complete & start a new round",
+      "completeGameDay": "Complete the game day",
+      "startNewRoundAlertMessage": "All unplayed matches will be marked as cancelled. This will start a new round.",
+      "completeGameDayAlertMessage": "All unplayed matches will be marked as cancelled. This will complete the game day.",
+      "subPlayer": "Sub player",
       "sub": "Sub",
-      "unnamedSubstitution":"Unnamed Substitution"
+      "unnamedSubstitution": "Unnamed Substitution"
     },
     "toast": {
       "success": "Success",
@@ -798,16 +802,16 @@
       "willBeReplacedBy": "Will be replaced by",
       "in": "In",
       "out": "Out",
-      "lockOptPoolsText":"Click on Opt in/Out to create and edit pools and start the matches.",
+      "lockOptPoolsText": "Click on Opt in/Out to create and edit pools and start the matches.",
       "today": "Today",
       "scanQr": "Scan QR",
-      "shareQR":"Share QR",
+      "shareQR": "Share QR",
       "shareQRCode": "Share QR Code",
-      "shareQRDescription":"Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
-      "myQrCode" :"My QR Code",
-      "scanPlayerQR":"Scan player’s profile QR code to invite",
+      "shareQRDescription": "Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
+      "myQrCode": "My QR Code",
+      "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
-      "addedUserToGame":"You’ve added John Doe to the Pickup Game!",
+      "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list"
     }
