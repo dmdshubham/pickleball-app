@@ -4,9 +4,10 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { friendsPlayingApi } from '@apis/Services/friendsPlayService';
 import { LocationProps } from '../hooks/useFriendsPlaying';
+import { FriendsPlayingListProps } from '../Types/types';
 
 interface FriendsPlayingProps {
-  friendsPlayingList: any;
+  friendsPlayingList: FriendsPlayingListProps | null;
   loading: boolean;
   error: string | null;
 }

@@ -41,9 +41,14 @@ const ProfileCircleHeader = ({
         </Text>
       </View>
       {isPopupHeader ? (
-        <TouchableOpacity 
-          onPress={onClosePress} 
-          hitSlop={{top: HitSlop.hitSlop30, bottom: HitSlop.hitSlop30, left: HitSlop.hitSlop50, right: HitSlop.hitSlop50}}>
+        <TouchableOpacity
+          onPress={onClosePress}
+          hitSlop={{
+            top: HitSlop.hitSlop30,
+            bottom: HitSlop.hitSlop30,
+            left: HitSlop.hitSlop50,
+            right: HitSlop.hitSlop50,
+          }}>
           <CloseYellow />
         </TouchableOpacity>
       ) : (

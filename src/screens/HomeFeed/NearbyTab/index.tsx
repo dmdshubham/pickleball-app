@@ -1,10 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
-import NearbyHorizontalList from '../NearbyHorizontalList';
 import NearbyGridView from '../NearbyGridView';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
-import { ProfileImages } from '../../../data/DummyDataList';
 import PlayingFriendListPopup from '@screens/ExplorerFeed/components/PlayingFriendsPopup';
 import { isGuestUser } from '@utils/authRoles';
 import { useGetTournaments } from '@redux/hooks/useGetTournaments';
@@ -38,6 +36,7 @@ import { useGameRequest } from '@redux/hooks/useGameRequest';
 import useFriendsPlaying from './hooks/useFriendsPlaying';
 import { navigate } from '@utils/navUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { ItemsProps } from './Types/types';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -73,12 +72,11 @@ const NearbyTab = () => {
         location.longitude,
         willing_to_travel_miles ?? SliderValues.MIN,
       );
-      const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
         location.latitude,
         location.longitude,
-        extraParam
+        willing_to_travel_miles ?? SliderValues.MIN,
       );
       handleFriendsPlaying({
         latitude: location.latitude,
@@ -184,7 +182,7 @@ const NearbyTab = () => {
       closePermissionPopUp();
     }
   };
-  const handleRedirection = item => {
+  const handleRedirection = (item: ItemsProps) => {
     if (item?.channel_url) {
       setIsVisibleFriendsPlayingList(false);
       navigate(GROUP_CHANNEL, {
@@ -193,6 +191,11 @@ const NearbyTab = () => {
     } else {
       ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
     }
+  };
+  const getTitle = () => {
+    return profileImages?.length > 1
+      ? t('Labels.homeFeed.Friends')
+      : t('Labels.exploreScreen.friend');
   };
   return (
     <View style={styles.container}>
@@ -204,7 +207,7 @@ const NearbyTab = () => {
             <View style={styles.friendsPlaying}>
               <ProfileCircleHeader
                 ProfileImages={profileImages}
-                title={t('Labels.homeFeed.Friends')}
+                title={getTitle()}
                 subTitle={t('Labels.homeFeed.Playing')}
                 onPressHeader={() => {
                   amplitudeTrackEvent(
@@ -229,7 +232,7 @@ const NearbyTab = () => {
               profileImages={profileImages}
               friendsPlayingList={friendsPlayingList?.data}
               handleClose={() => setIsVisibleFriendsPlayingList(false)}
-              headerTitle={t('Labels.homeFeed.Friends')}
+              headerTitle={getTitle()}
               headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
               handleRedirection={item => handleRedirection(item)}
             />
