@@ -129,4 +129,15 @@ export const styles = StyleSheet.create({
     width: Percentages.hundred,
     paddingHorizontal: Spacing.large3,
   },
+  selectedOption: {
+    backgroundColor: Color.iris,
+    borderColor: Color.iris,
+  },
+  unselectedOption: {
+    backgroundColor: Color.transparent,
+    borderColor: Color.white,
+  },
+  marginTop10: {
+    marginTop: Spacing.medium1
+  }
 });

@@ -154,8 +154,8 @@ const NewsList = ({ newsData }) => {
           />
         ) : null}
         {/* TODO: Condition needs to be modify according to API data */}
-        {!isGuestLogin && index === CountInt.count0 && upcomingGameData ? (
-          <UpcomingGameCard item={upcomingGameData.data[0]} />
+        {!isGuestLogin && index === CountInt.count0 && upcomingGameData?.data ? (
+          <UpcomingGameCard item={upcomingGameData?.data[0]} />
         ) : null}
         {renderNewsCardUi(item)}
 
