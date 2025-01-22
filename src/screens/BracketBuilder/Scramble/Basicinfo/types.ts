@@ -1,3 +1,8 @@
+export interface ScrambleBasicInfoProps {
+  format: string;
+  isEdit: boolean;
+}
+
 export interface NewPickupGameDetailsTypes {
   bracket_format_id: number;
   name: string;
