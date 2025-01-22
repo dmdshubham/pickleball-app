@@ -13,7 +13,6 @@ import {
   Percentages,
   Spacing,
 } from '@constants/common';
-import { styles } from './styles';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
@@ -33,7 +32,6 @@ import {
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
 import { ADD_PLAYEERS, PICKUP_CREATED_GAMES } from '@constants/screens';
-import DateTimeComponent from './components/DateTimeComponent';
 import { DateData } from 'react-native-calendars';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
@@ -42,7 +40,7 @@ import {
 } from '@screens/BracketBuilder/styles';
 import {
   CrossIcon,
-  DelectTrashIcon,
+  DeleteTrashIcon,
   LocBlack,
   ProfileEdit,
 } from '@assets/images';
@@ -54,12 +52,14 @@ import { BracketFormatEnum } from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import moment from 'moment';
-import { ScoreFormatOption, ScrambleBasicInfoProps } from './types';
 import { regex } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { DuplicateIcon } from '@assets/images/duplicateIcon';
 import CommonAlertModal from '@components/CommonAlertModal';
+import { ScoreFormatOption, ScrambleBasicInfoProps } from './types';
+import { styles } from './styles';
+import DateTimeComponent from './components/DateTimeComponent';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   format: propFormat,
@@ -292,7 +292,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           {isEdit ? (
             <View style={styles.notAcceptBtnContainer}>
               <Button
-                rightImageComponent={<DelectTrashIcon />}
+                rightImageComponent={<DeleteTrashIcon />}
                 width={Percentages.percent45}
                 title={Buttons.DELETE + ' '}
                 role={ButtonRole.transparentContainerYellow}
