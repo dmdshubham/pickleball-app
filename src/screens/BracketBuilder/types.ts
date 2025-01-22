@@ -215,7 +215,7 @@ export interface PlayerStatusBadgeProps {
   style?: ViewProps['style'];
   onPressPlayer?: () => void;
   isTouchable?: boolean;
-  isBlankSubstitution?: boolean
+  isBlankSubstitution?: boolean;
 }
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
@@ -258,5 +258,15 @@ export interface SubPlayerModalProps {
 
 export interface SubPlayerItemProps {
   item: FriendsDataPropType;
-  index: number
+  index: number;
+}
+
+export interface PickupGameFormatListProps {
+  description: string;
+  display_order?: string;
+  elimination_number?: string;
+  id: string | number;
+  include_in_small_group_option?: boolean;
+  is_enabled?: boolean;
+  title: string;
 }
