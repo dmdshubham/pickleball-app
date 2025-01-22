@@ -70,28 +70,25 @@ const CourtFilters = ({
     data: object[],
     selectedItems: string[],
     type: CourtFeaturesTypes,
-  ) =>{
-    return data?.map(item => (
-      <TouchableOpacity
-        key={item?.id}
-        onPress={() => toggleSelection(item?.id, type)}
-        style={[
-          {
-            backgroundColor: selectedItems.includes(item?.id)
-              ? Color.iris
-              : Color.transparent,
-            borderColor: selectedItems.includes(item?.id)
-              ? Color.iris
-              : Color.white,
-          },
-          styles.optionWrapper,
-        ]}>
-        <Text
-          content={item?.name || item?.court_type}
-          style={styles.optionText}
-        />
-      </TouchableOpacity>
-    ));
+  ) => {
+    return data?.map(item => {
+      const isSelected = selectedItems.includes(item?.id);
+      return (
+        <TouchableOpacity
+          key={item?.id}
+          onPress={() => toggleSelection(item?.id, type)}
+          style={[
+            isSelected ? styles.selectedOption : styles.unselectedOption,
+            styles.optionWrapper,
+          ]}
+        >
+          <Text
+            content={item?.name || item?.court_type}
+            style={styles.optionText}
+          />
+        </TouchableOpacity>
+      );
+    });
   };
     
   const amenitiesOptions = useMemo(

@@ -1,7 +1,7 @@
 import API_ENDPOINTS, { LOCATION_ENDPOINT } from '@apis/Config/apiEndpoints';
 import { getData, postData } from '@apis/Config/commonRequests';
 import { SearchLocationParamsProps } from '@apis/Types';
-import { MapRadius } from '@constants/common';
+import { Length, MapRadius } from '@constants/common';
 import { calculateRadiusInMeter } from '@utils/commonUtils';
 
 export const favCourtAPI = async (params: Array<string>) => {
@@ -19,7 +19,7 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
   const amenities = params?.amenities || [];
   const surfaceFeatures = params?.surface_features || [];
   const netlines = params?.netlines || [];
-  const limit = 20;
+  const limit = Length.length20;
 
   const queryParams = [
     `centre_at_lat=${params?.lat}`,

@@ -80,12 +80,11 @@ const Courts = ({
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
   const [favCourtIds, setFavCourtIds] = useState<number[]>([]);
-  const [filteredData, setFilteredData] = useState<Court[]>([]);
+  const [filteredData, setFilteredData] = useState<null | Court[]>(null);
   const [isListView, setIsListView] = useState<boolean>(true);
   const [location, setLocation] = useState<Location | null>(null);
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const { courtsData, loading, refetch } = useFetchCourts(MapRadius);
-  const favCourtIdsRef = useRef<number[]>(favCourtIds);
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
     isRefreshing,
