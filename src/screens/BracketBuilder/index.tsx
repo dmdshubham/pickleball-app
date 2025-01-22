@@ -155,9 +155,9 @@ const BracketBuilder = () => {
         containerStyle={bracketBuilderStyles.popupLitContainerStyle}
         onClose={() => setIsPopupVisible(false)}>
         <View>
+          {popupListHeaderComponent()}
           <FlatList
             showsVerticalScrollIndicator={false}
-            ListHeaderComponent={popupListHeaderComponent}
             contentContainerStyle={bracketBuilderStyles.popupContainerStyle}
             data={listformatData.current}
             renderItem={({ item }) => (

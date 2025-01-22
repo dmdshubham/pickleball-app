@@ -131,7 +131,8 @@
       "deleteAccountHeading": "Delete Your PickleballGo Account",
       "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com.",
-      "pickleballUrl": "pickleball.com."
+      "pickleballUrl": "pickleball.com.",
+      "notInvitedAnyPlayersDes":"You didn’t invite any players. Click “Invite players” above add players."
     },
     "authentication": {
       "Get_Started": "Let’s get started",

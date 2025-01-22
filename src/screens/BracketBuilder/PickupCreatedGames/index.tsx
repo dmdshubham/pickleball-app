@@ -8,6 +8,7 @@ import {
   tabsForGameAttendee,
   tabsWithRoundRobin,
   tabsWithKingOfCourt,
+  goingMemberList,
 } from '../../../data/DummyDataList';
 import { bracketBuilderStyles } from '../styles';
 import { PickupCreatedGamesParams, TabId } from '../types';
@@ -39,7 +40,7 @@ const PickupCreatedGames = () => {
   const renderTabContent = () => {
     switch (activeTabId) {
       case BracketBuilderEnum.PLAYERS:
-        return <GamesCreated isGameAccepted={isGameAccepted} />;
+        return <GamesCreated playersPlayingData={goingMemberList} isGameAccepted={isGameAccepted} />;
       case BracketBuilderEnum.POOLS:
         return <BracketPools />;
       case BracketBuilderEnum.COURTS:

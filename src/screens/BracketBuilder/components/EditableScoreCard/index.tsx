@@ -8,7 +8,7 @@ import {
   Opacity,
 } from '@constants/common';
 import Text from '@components/Text';
-import { DelectTrashIcon, PlusBlack } from '@assets/images';
+import { DeleteTrashIcon, PlusBlack } from '@assets/images';
 import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import { rf, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
@@ -89,7 +89,7 @@ const EditableScoreCard = ({
         style={editableScoreCardStyles.deleteIconButton}
         onPress={onPressDelete}
         activeOpacity={Opacity.opacity6}>
-        <DelectTrashIcon
+        <DeleteTrashIcon
           width={rw(IconSize.large2)}
           height={rw(IconSize.large2)}
         />
