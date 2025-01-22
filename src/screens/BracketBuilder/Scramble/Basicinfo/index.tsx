@@ -1,0 +1,630 @@
+import React, { useEffect, useState } from 'react';
+import { View, ScrollView, TextInput, TouchableOpacity } from 'react-native';
+import {
+  ButtonRole,
+  Color,
+  CountInt,
+  FontSizes,
+  Fonts,
+  IconSize,
+  InputMode,
+  Length,
+  Opacity,
+  Spacing,
+} from '@constants/common';
+import { styles } from './styles';
+import Text from '@components/Text';
+import Input from '@components/TextInput';
+import OnboardingFooter from '@components/Footer/Onboarding';
+import { goBack, navigate } from '@utils/navUtils';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import ToggleSwitch from '@components/ToggleSwitch';
+import {
+  roundRobinBracketTypeDummyData,
+  scrambleAgeData,
+  scrambleEndRepeatDummyData,
+  scrambleGenderDummyData,
+  scramblePlayOffFormatData,
+  scrambleRepeatDummyData,
+  scrambleStopAutomationPriorData,
+} from '../../../../data/DummyDataList';
+import CustomeDropDown from '@components/CustomeDropDown';
+import { useTranslation } from 'react-i18next';
+import { ADD_PLAYEERS } from '@constants/screens';
+import DateTimeComponent from './components/DateTimeComponent';
+import { DateData } from 'react-native-calendars';
+import CustomBottomSheet from '@components/CustomBottomSheet';
+import {
+  bracketBuilderStyles,
+  createAndPlayStyles,
+} from '@screens/BracketBuilder/styles';
+import { CrossIcon, LocBlack, ProfileEdit } from '@assets/images';
+import AddCourt from '@screens/SetStatus/AddCourt';
+import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
+import { EditableRowPropTypes } from '@screens/BracketBuilder/types';
+import { useRoute } from '@react-navigation/native';
+import { BracketFormatEnum } from '@enums/ENUM';
+import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
+import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
+import moment from 'moment';
+import { ScoreFormatOption } from './types';
+import { regex } from '@utils/commonUtils';
+
+const ScrambleBasicinfo = ({}) => {
+  const { t } = useTranslation();
+  const route = useRoute();
+  const { format } = route.params;
+  const [eventName, setEventName] = useState('');
+  const [bracketType, setBracketType] = useState<string | number>('');
+  const [scrambleType, setScrambleType] = useState<string | number>('');
+  const [gender, setGender] = useState<string | number>('');
+  const [isWaitingList, setIsWaitingList] = useState(false);
+  const [isPlayOff, setIsPlayOff] = useState(false);
+  const [isPrivet, setIsPrivet] = useState(false);
+  const [countRating, setCountRating] = useState(false);
+  const [fromValue, setFromValue] = useState<number | string>('');
+  const [toValue, setToValue] = useState<number | string>('');
+  const [repeatValue, setRepeatValue] = useState<string | number>('');
+  const [repeatEndValue, setRepeatEndValue] = useState<string | number>('');
+  const [ratingFrom, setRatingFrom] = useState('');
+  const [ratingTo, setRatingTo] = useState('');
+  const [selectedStartDate, setSelectedStartDate] = useState<DateData | null>(
+    null,
+  );
+  const [selectedEndDate, setSelectedEndDate] = useState<DateData | null>(null);
+  const [automationValue, setAutomationValue] = useState<string | number>('');
+  const [specifyGroupMoveValue, setSpecifyGroupMoveValue] = useState<
+    string | number
+  >('');
+  const [playoffFormatValue, setPlayoffFormatValue] = useState<string | number>(
+    '',
+  );
+  const [selectedStartTime, setSelectedStartTime] = useState<string>('');
+  const [selectedEndTime, setSelectedEndTime] = useState<string>('');
+  const [allowInvite, setAllowInvite] = useState<boolean>(false);
+  const [allowToEditScore, setAllowToEditScore] = useState<boolean>(false);
+  const [showLocations, setShowLocations] = useState<boolean>(false);
+  const [location, setLocation] = useState<CourtTypeProps>();
+  const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
+  const [selectedScoreFormat, setSelectedScoreFormat] = useState<
+    number | string
+  >('');
+
+  const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
+  const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
+
+  useEffect(() => {
+    getScoreFormatsList();
+  }, []);
+
+  useEffect(() => {
+    if (scoreFormat.length > Length.length0) {
+      const transformedScoreFormats = scoreFormat.map(
+        ({ title, score_format_id }) => ({
+          label: title,
+          value: score_format_id,
+        }),
+      );
+      setAllScoreFormat(transformedScoreFormats);
+    }
+  }, [scoreFormat]);
+
+  const checkNextButton = () =>
+    hasAllRequiredFields() ? ButtonRole.primary : ButtonRole.default;
+
+  const hasAllRequiredFields = () => {
+    return (
+      eventName &&
+      gender &&
+      fromValue &&
+      toValue &&
+      ratingFrom &&
+      ratingTo &&
+      repeatValue
+    );
+  };
+
+  const onClickNext = async () => {
+    // TODO : Some fields are static because still lookup table is not ready
+    // allowToEditScore , max_players , bracket_format_id , repeat , playoff
+    const data = {
+      bracket_format_id: 1,
+      name: eventName,
+      gender: gender,
+      age_range_from: parseInt(fromValue),
+      age_range_to: parseInt(toValue),
+      rating_range_from: parseInt(ratingFrom),
+      rating_range_to: parseInt(ratingTo),
+      score_format_id: parseInt(selectedScoreFormat),
+      max_players: 12,
+      date_time_start: formatTime(
+        selectedStartDate?.dateString,
+        selectedStartTime,
+      ),
+      date_time_end: formatTime(selectedEndDate?.dateString, selectedEndTime),
+      repeated: repeatValue,
+      end_repeated: repeatEndValue,
+      location_description: location?.court_name?.trim(),
+      use_waiting_list: isWaitingList,
+      stop_automation_prior_to_start: automationValue,
+      playoff_format: isPlayOff,
+      set_private: isPrivet,
+      allow_players_to_invite_others: allowInvite,
+      count_in_dupr_ratings: countRating,
+    };
+    const response = await sendNewPickupGameDetails(data);
+
+    // navigate(ADD_PLAYEERS);
+  };
+
+  const formatTime = (date: string, time: string) => {
+    return moment(`${date} ${time}`, 'YYYY-MM-DD hh:mm a').utc().toISOString();
+  };
+
+  const onWaitingListToggle = (isEnabled: boolean) => {
+    setIsWaitingList(isEnabled);
+  };
+  const onPlayoffToggle = (isEnabled: boolean) => {
+    setIsPlayOff(isEnabled);
+  };
+  const onPrivetToggle = (isEnabled: boolean) => {
+    setIsPrivet(isEnabled);
+  };
+  const onCountRatingToggle = (isEnabled: boolean) => {
+    setCountRating(isEnabled);
+  };
+  const allowPlayerInviteToggle = (isEnabled: boolean) => {
+    setAllowInvite(isEnabled);
+  };
+
+  const allowPlayerToScoreToggle = (isEnabled: boolean) => {
+    setAllowToEditScore(isEnabled);
+  };
+
+  const handleRatingInput = (
+    val: string,
+    setValue: React.Dispatch<React.SetStateAction<string>>,
+  ) => {
+    if (val === '') {
+      setValue('');
+      return;
+    }
+    let formattedValue = val.replace(regex.skillReplace, '');
+    if (
+      !formattedValue.includes('.') &&
+      formattedValue.length > Length.length1
+    ) {
+      formattedValue = formattedValue[0] + '.' + formattedValue.slice(1);
+    }
+    const [integerPart, decimalPart = ''] = formattedValue.split('.');
+    const clampedInteger = Math.min(
+      Math.max(parseInt(integerPart || '0', 10), 2),
+      8,
+    );
+    formattedValue = `${clampedInteger}.${decimalPart}`;
+    setValue(formattedValue);
+  };
+
+  const onBlurFunction = (
+    value: string,
+    setValue: React.Dispatch<React.SetStateAction<string>>,
+  ) => {
+    const [integerPart, decimalPart = ''] = value.split('.');
+    const paddedDecimal = decimalPart.padEnd(3, '0').slice(0, 3);
+    const finalValue = `${integerPart}.${paddedDecimal}`;
+    setValue(finalValue);
+  };
+
+  const scrambleAgeToData = Array.from(
+    { length: Length.length90 - fromValue + CountInt.count1 },
+    (_, i) => {
+      const age = i + fromValue;
+      return { label: `${age}`, value: age };
+    },
+  );
+
+  const EditableRowWithIcon = ({
+    label,
+    value,
+    iconComponent,
+    onPress,
+  }: EditableRowPropTypes) => {
+    return (
+      <>
+        <Text
+          fontSize={FontSizes.fontMedium1}
+          fontFamily={Fonts.workSansMedium}
+          content={label}
+          style={createAndPlayStyles.enterTheDetailsText}
+        />
+        <View style={createAndPlayStyles.addLocationWrapper}>
+          {iconComponent}
+          <View style={createAndPlayStyles.valueTextWrapper}>
+            <Text
+              color={Color.lightGrey}
+              fontSize={FontSizes.fontMedium3}
+              content={value}
+            />
+          </View>
+          <TouchableOpacity
+            onPress={onPress}
+            style={createAndPlayStyles.profileEdit}>
+            <ProfileEdit size={IconSize.large4} />
+          </TouchableOpacity>
+        </View>
+      </>
+    );
+  };
+
+  return (
+    <CommonSafeAreaView style={styles.safeAreaContainer}>
+      <View style={styles.container}>
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <Text
+            content={
+              format == BracketFormatEnum.SCRAMBLE
+                ? 'Labels.scramble.scrambleTitle'
+                : 'Labels.scramble.roundRobin'
+            }
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge4}
+            style={styles.setLoc}
+          />
+          <Text
+            content={'Labels.scramble.scrambleInfoDesc'}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            style={styles.setDesc}
+          />
+
+          <View style={styles.inputContainerStyle}>
+            <Input
+              value={eventName}
+              onChangeText={value => setEventName(value)}
+              placeholder={'Labels.scramble.enterEventName'}
+              label={'Labels.scramble.eventName'}
+              containerStyle={styles.innerInputStyle}
+            />
+          </View>
+          {format == BracketFormatEnum.ROUND_ROBIN ? (
+            <>
+              <Text
+                content={'Labels.scramble.bracketType'}
+                style={styles.label}
+              />
+              <CustomeDropDown
+                data={roundRobinBracketTypeDummyData}
+                value={bracketType}
+                setValue={setBracketType}
+                placeholder={t('Labels.scramble.any')}
+                dropDownStyle={styles.marginBottomlarge1}
+              />
+            </>
+          ) : null}
+
+          <Text content={'Labels.scramble.gender'} style={styles.label} />
+
+          <CustomeDropDown
+            data={scrambleGenderDummyData}
+            value={gender}
+            setValue={setGender}
+            placeholder={t('Labels.scramble.any')}
+          />
+
+          <Text
+            content={'Labels.scramble.ageRange'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          <View style={styles.rowFlex}>
+            <View>
+              <Text
+                content={'Labels.scramble.from'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+
+              <CustomeDropDown
+                data={scrambleAgeData}
+                value={fromValue}
+                setValue={setFromValue}
+                dropDownStyle={{ width: Spacing.spacing100 }}
+                placeholder={t('Labels.scramble.any')}
+              />
+            </View>
+            <View>
+              <Text
+                content={'Labels.scramble.to'}
+                style={[
+                  styles.label,
+                  styles.marginBottomSmall3,
+                  { marginLeft: Spacing.large2 },
+                ]}
+              />
+              <CustomeDropDown
+                data={scrambleAgeToData}
+                value={toValue}
+                setValue={setToValue}
+                dropDownStyle={{
+                  width: Spacing.spacing100,
+                  marginLeft: Spacing.large2,
+                }}
+                placeholder={t('Labels.scramble.any')}
+              />
+            </View>
+          </View>
+
+          <Text
+            content={'Labels.scramble.ratingRange'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          <View style={styles.rowFlex}>
+            <View>
+              <Text
+                content={'Labels.scramble.from'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+              <TextInput
+                style={styles.maxPlayerInput}
+                placeholder={t('Placeholders.RATTING_FROM_PLACEHOLDER')}
+                placeholderTextColor={Color.dimGray}
+                keyboardType={InputMode.numeric}
+                defaultValue={ratingFrom}
+                onChangeText={val => handleRatingInput(val, setRatingFrom)}
+                onBlur={() => onBlurFunction(ratingFrom, setRatingFrom)}
+                maxLength={Length.length5}
+              />
+            </View>
+            <View>
+              <Text
+                content={'Labels.scramble.to'}
+                style={[
+                  styles.label,
+                  styles.marginBottomSmall3,
+                  { marginLeft: Spacing.large2 },
+                ]}
+              />
+              <TextInput
+                style={[styles.maxPlayerInput, { marginLeft: Spacing.large2 }]}
+                placeholder={t('Placeholders.RATTING_FROM_PLACEHOLDER')}
+                placeholderTextColor={Color.dimGray}
+                keyboardType={InputMode.numeric}
+                defaultValue={ratingTo}
+                onChangeText={val => handleRatingInput(val, setRatingTo)}
+                onBlur={() => onBlurFunction(ratingTo, setRatingTo)}
+                maxLength={Length.length5}
+              />
+            </View>
+          </View>
+
+          <Text
+            content={'Labels.scramble.scoreFormat'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          {/*TODO: scoreFormat data comes from backend as per discuss with nick */}
+
+          <CustomeDropDown
+            data={allScoreFormat}
+            value={selectedScoreFormat}
+            setValue={setSelectedScoreFormat}
+            placeholder={t('Labels.scramble.scoreFormatPlaceholder')}
+          />
+
+          <Text
+            content={'Labels.scramble.maxPlayers'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          {/*TODO: maxplayer data comes from backend as per discuss with nick */}
+
+          <CustomeDropDown
+            data={scrambleGenderDummyData}
+            value={scrambleType}
+            setValue={val => setScrambleType(val)}
+            placeholder={t('Labels.scramble.unlimited')}
+          />
+
+          <Text
+            content={'Labels.scramble.dateTime'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          <Text
+            content={'Labels.scramble.starts'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          <DateTimeComponent
+            selectedDate={selectedStartDate}
+            setSelectedDate={setSelectedStartDate}
+            setSelectedTime={setSelectedStartTime}
+            selectedTime={selectedStartTime}
+          />
+
+          <Text
+            content={'Labels.scramble.ends'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          <DateTimeComponent
+            selectedDate={selectedEndDate}
+            setSelectedDate={setSelectedEndDate}
+            setSelectedTime={setSelectedEndTime}
+            selectedTime={selectedEndTime}
+          />
+
+          <Text
+            content={'Labels.scramble.repeat'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          <CustomeDropDown
+            data={scrambleRepeatDummyData}
+            value={repeatValue}
+            setValue={val => setRepeatValue(val)}
+            placeholder={t('Labels.scramble.never')}
+          />
+
+          <Text
+            content={'Labels.scramble.endRepeat'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          <CustomeDropDown
+            data={scrambleEndRepeatDummyData}
+            value={repeatEndValue}
+            setValue={val => setRepeatEndValue(val)}
+            placeholder={t('Labels.scramble.never')}
+          />
+
+          <EditableRowWithIcon
+            iconComponent={
+              <LocBlack
+                fill={Color.lightGrey}
+                height={Spacing.xLarge3}
+                width={Spacing.xLarge3}
+              />
+            }
+            value={
+              location
+                ? location.court_name?.trim()
+                : t('Labels.scramble.addLocation')
+            }
+            label="Labels.brackets.location"
+            onPress={() => setShowLocations(true)}
+          />
+
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.waitingList'}
+            />
+            <ToggleSwitch onChangeToggle={onWaitingListToggle} />
+          </View>
+
+          {isWaitingList && (
+            <>
+              <Text
+                content={'Labels.scramble.stopAutomationPrior'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+              <CustomeDropDown
+                data={scrambleStopAutomationPriorData}
+                value={automationValue}
+                setValue={val => setAutomationValue(val)}
+                placeholder={t('Labels.scramble.any')}
+              />
+            </>
+          )}
+
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.playoff'}
+            />
+            <ToggleSwitch onChangeToggle={onPlayoffToggle} />
+          </View>
+
+          {/*TODO: specifyGroupMove data comes from backend as per discuss with nick */}
+
+          {isPlayOff && (
+            <>
+              <Text
+                content={'Labels.scramble.specifyGroupMove'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+              <CustomeDropDown
+                data={scrambleStopAutomationPriorData}
+                value={specifyGroupMoveValue}
+                setValue={setSpecifyGroupMoveValue}
+                placeholder={t('Labels.scramble.any')}
+              />
+              <Text
+                content={'Labels.scramble.playoffFormat'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+              <CustomeDropDown
+                data={scramblePlayOffFormatData}
+                value={playoffFormatValue}
+                setValue={setPlayoffFormatValue}
+                placeholder={t('Labels.scramble.any')}
+              />
+            </>
+          )}
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.setPrivate'}
+            />
+            <ToggleSwitch onChangeToggle={onPrivetToggle} />
+          </View>
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.allowInvitePlayers'}
+            />
+            <ToggleSwitch onChangeToggle={allowPlayerInviteToggle} />
+          </View>
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.allowPlayersToEnterScore'}
+            />
+            <ToggleSwitch onChangeToggle={allowPlayerToScoreToggle} />
+          </View>
+          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.countDuprRating'}
+            />
+            <ToggleSwitch onChangeToggle={onCountRatingToggle} />
+          </View>
+        </ScrollView>
+        <View style={styles.footerBg}>
+          <OnboardingFooter
+            style={styles.footerStyle}
+            coverFullWidth={true}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={'Buttons.CONTINUE'}
+            role={checkNextButton()}
+            onBackPress={() => goBack()}
+            onNextPress={onClickNext}
+          />
+        </View>
+      </View>
+
+      <CustomBottomSheet
+        containerStyle={createAndPlayStyles.locationBottomSheet}
+        onClose={() => setShowLocations(false)}
+        visible={showLocations}>
+        <View style={bracketBuilderStyles.listHeaderContainerStyle}>
+          <Text
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontLarge2}
+            content={'Labels.brackets.selectLocation'}
+          />
+          <TouchableOpacity
+            style={bracketBuilderStyles.popupHeaderCrossIcon}
+            activeOpacity={Opacity.opacity7}
+            onPress={() => setShowLocations(false)}>
+            <CrossIcon />
+          </TouchableOpacity>
+        </View>
+        <View style={createAndPlayStyles.locationListContainer}>
+          <AddCourt
+            handleClose={() => setShowLocations(false)}
+            onSaveCourts={() => {}}
+            singleSelectCourt={val => {
+              setLocation(val);
+              setShowLocations(false);
+            }}
+            selectedLocation={[location]}
+          />
+        </View>
+      </CustomBottomSheet>
+    </CommonSafeAreaView>
+  );
+};
+
+export default ScrambleBasicinfo;

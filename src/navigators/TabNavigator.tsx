@@ -13,11 +13,11 @@ import {
   MESSAGE_FEED,
   BRACKET_BUILDER,
   LOGIN_WELCOME,
+  BRACKET_PICKUP_PICKLEBALL,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
 import CustomBottomSheet from '@components/CustomBottomSheet';
-import BracketBuilder from '@screens/BracketBuilder';
 import ChatFeed from '@screens/Chats';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
@@ -33,11 +33,12 @@ import {
   HomeBottomImg,
   MessageImg,
   PlusBottom,
-  BracketBuilderIcon
+  BracketBuilderIcon,
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
 import { KeyboardShowEnum } from '@enums/ENUM';
+import BracketsNavigator from './BracketsNavigator';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -102,7 +103,10 @@ const TabNavigator = () => {
 
   const TabBarIcon = ({ focused, TabIcon }: BottomTabBarIconProps) => (
     <View style={styles.dotViewStyle}>
-      <TabIcon style={[styles.bottomTabIcon, focused && styles.focusedTab]} />
+      <TabIcon
+        color={focused ? Color.white : Color.tabUnselected}
+        style={[styles.bottomTabIcon, focused && styles.focusedTab]}
+      />
       <View
         style={[styles.roundedViewStyle, focused && styles.roundedViewFocused]}
       />
@@ -135,7 +139,7 @@ const TabNavigator = () => {
         screenOptions={({ route }) => ({
           headerShown: false,
           tabBarActiveBackgroundColor: Color.transparent,
-          tabBarStyle: { backgroundColor: Color.tabBackground },
+          tabBarStyle: styles.mainTabbarStyle, 
           tabBarHideOnKeyboard: true,
         })}>
         <Tab.Screen
@@ -191,21 +195,30 @@ const TabNavigator = () => {
         />
 
         <Tab.Screen
-          name={BRACKET_BUILDER}
-          component={BracketBuilder}
+          name={BRACKET_PICKUP_PICKLEBALL}
+          component={BracketsNavigator}
           options={{
             tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (
               <TabBarIcon focused={focused} TabIcon={BracketBuilderIcon} />
             ),
             tabBarLabel: '',
+            unmountOnBlur: true,
           }}
+          listeners={({ navigation }) => ({
+            tabPress: e => {
+              e.preventDefault();
+              navigation.navigate(BRACKET_PICKUP_PICKLEBALL, {
+                screen: BRACKET_PICKUP_PICKLEBALL,
+              });
+            },
+          })}
         />
       </Tab.Navigator>
       <CustomBottomSheet
         visible={showBottonSheet}
         onClose={hideCenterActionButtons}>
-        <View style={{ bottom: Height.height50 }}>
+        <View style={{ bottom: Height.height100 }}>
           {/* TODO: Need to set spacing and placing of action buttons */}
           <CenterActionButtons
             hideCenterActionButtons={hideCenterActionButtons}

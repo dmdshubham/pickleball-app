@@ -63,7 +63,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
 
   useEffect(() => {
     if (
-      status?.status === Labels.setStatus.playing &&
+      status?.status === Labels.setStatus.playingAt &&
       status?.playing_location_id
     ) {
       const courtFromStore = courtsData.find(
@@ -132,7 +132,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
       {loading && !isLoadMore && (
         <ActivityIndicatorComponent visible={loading} />
       )}
-      <Text
+      {/* <Text
         content={Labels.setStatus.Location}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontMedium1}
@@ -142,7 +142,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         content={Labels.setStatus.Based_On_Location}
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontSmall2}
-      />
+      /> */}
       <View style={styles.locationContainer}>
         {filteredData.length === 0 && !loading ? (
           <NoCourtData addCourtPress={addCourtPress} />
@@ -154,6 +154,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
             contentContainerStyle={styles.flatlistStyle}
             onEndReached={handleLoadMore}
             onEndReachedThreshold={PointValue.point5}
+            showsVerticalScrollIndicator={false}
             scrollEnabled
             scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
             ListFooterComponent={() =>

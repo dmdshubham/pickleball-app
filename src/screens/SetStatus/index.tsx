@@ -43,24 +43,23 @@ const SetStatus = ({ route }: SetStatusProps) => {
     (state: RootState) => state?.reducer?.userStatus?.status,
   );
   const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
-  const { getRecentCourtsData } = useRecentCourts();
   const userProps = useUserTrackingProps();
 
   useEffect(() => {
     getStatus();
-    getRecentCourtsData();
+    getAd();
   }, []);
 
   useEffect(() => {
     if (route?.params?.fromActionButton) {
-      setTab(Labels.setStatus.playing);
+      setTab(Labels.setStatus.playingAt);
     } else {
       switch (status) {
         case Labels.setStatus.Want_To_Play:
           setTab(Labels.setStatus.Want_To_Play);
           break;
         case Labels.setStatus.playing:
-          setTab(Labels.setStatus.playing);
+          setTab(Labels.setStatus.playingAt);
           break;
         default:
           setTab(Labels.setStatus.Not_Playing);
@@ -79,7 +78,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
     switch (tabName) {
       case Labels.setStatus.Want_To_Play:
         return !selectedCourts?.length || !selectedTimes?.length;
-      case Labels.setStatus.playing:
+      case Labels.setStatus.playingAt:
         return !selectedPlayingCourt;
       default:
         return false;
@@ -96,7 +95,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
         navigate(PADDLE_UNLOCKED);
       }
       amplitudeTrackEvent(
-        status === Labels.setStatus.playing
+        status === Labels.setStatus.playingAt
           ? amplitudeEvents.CHECK_IN
           : amplitudeEvents.SAVE,
         userProps,
@@ -121,10 +120,10 @@ const SetStatus = ({ route }: SetStatusProps) => {
         };
         commonActions(statusPayload, AVAILABILITY_SET);
         break;
-      case Labels.setStatus.playing:
+      case Labels.setStatus.playingAt:
         commonActions(
           {
-            status: Labels.setStatus.playing,
+            status: Labels.setStatus.playingAt,
             playing_location_id: selectedPlayingCourt?.location_id,
           },
           HOME_FEED,
@@ -138,18 +137,6 @@ const SetStatus = ({ route }: SetStatusProps) => {
     }
   };
 
-  useEffect(() => {
-    getAd();
-  }, []);
-
-  const handleCourtSelection = courts => {
-    setSelectedCourts(courts);
-  };
-
-  const handleTimeSelection = times => {
-    setSelectedTimes(times);
-  };
-
   const handleOnCourtSelect = court => {
     setSelectedPlayingCourt(court);
   };
@@ -157,8 +144,6 @@ const SetStatus = ({ route }: SetStatusProps) => {
   useEffect(() => {
     setSaveDisabled(isSaveDisable());
   }, [selectedPlayingCourt, tabName]);
-
-  const handleOnSaveCourts = courts => setSelectedCourts(courts);
 
   const renderContent = (tabName: string) => {
     switch (tabName) {
@@ -176,7 +161,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
             }}
           />
         );
-      case Labels.setStatus.playing:
+      case Labels.setStatus.playingAt:
         return <SetStatusPlaying onCourtSelect={handleOnCourtSelect} />;
       default:
         return null;
@@ -184,7 +169,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
   };
 
   const getNextTitle = () => {
-    if (tabName === Labels.setStatus.playing) {
+    if (tabName === Labels.setStatus.playingAt) {
       return Buttons.CHECKIN;
     } else if (
       tabName === Labels.setStatus.Want_To_Play &&
@@ -218,7 +203,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
               tabHeaders={[
                 Labels.setStatus.Not_Playing,
                 Labels.setStatus.Want_To_Play,
-                Labels.setStatus.playing,
+                Labels.setStatus.playingAt,
               ]}
               fromSetStatus={true}
             />

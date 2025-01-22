@@ -16,8 +16,10 @@ import { sentrySetUser } from '@analytics/sentryAnalytics';
 import { useInviteGameLink } from '@redux/hooks/useInviteGameLInk';
 import { useInviteGroupLink } from '@redux/hooks/useInviteGroupLInk';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import useUserTrackingProps  from '@hooks/useUserTrackingProps';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import NoInternet from '@screens/NoInternet';
+import { useHandleForgotPasswordLink } from '@screens/ResetPassword/hooks/useHandleForgotPasswordLink';
+import { useHandleUserProfileLink } from '@screens/UserProfile/hooks/useHandleUserProfileLink';
 
 const RootStack = createStackNavigator();
 
@@ -47,8 +49,10 @@ const RootNavigator = () => {
 
   useEmailVarification();
   useInviteGameLink();
-  useInviteGroupLink()
+  useInviteGroupLink();
   sentrySetUser(userData);
+  useHandleForgotPasswordLink();
+  useHandleUserProfileLink();
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {
@@ -64,20 +68,19 @@ const RootNavigator = () => {
   };
 
   return (
-    <NavigationContainer 
+    <NavigationContainer
       ref={navigationRef}
       onStateChange={() => {
         const currentRoute = navigationRef?.current?.getCurrentRoute();
         const currentRouteName = currentRoute?.name || '';
         amplitudeTrackEvent(`${currentRouteName} Screen`, userProps, {
-          screenName: currentRouteName,     
+          screenName: currentRouteName,
         });
-      }}
-    >
+      }}>
       <RootStack.Navigator screenOptions={{ headerShown: false }}>
         {renderScreensBasedOnRole(role)}
       </RootStack.Navigator>
-      <NoInternet/>
+      <NoInternet />
     </NavigationContainer>
   );
 };

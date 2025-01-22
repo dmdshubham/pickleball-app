@@ -2,19 +2,21 @@ import { UserDetailsProps } from '@components/ProfileRatingCard/types';
 import { GameType } from '@constants/common';
 
 export interface ItemProps {
-  type: GameType;
+  type: string;
+  gameFormat: string;
   levelRange: string;
   date: string;
   time: string;
   address: string;
   players: string;
-  joining_code: string;
+  joining_code?: string;
   is_joined?: boolean;
   is_private?: boolean;
   is_favorite?: boolean;
   players_profile_pic?: any;
-  id?: string;
+  id?: number;
   channel_url?: string;
+  joinedPlayers?: number
 }
 export interface GameCardProps {
   item: ItemProps;

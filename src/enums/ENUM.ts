@@ -12,7 +12,7 @@ export const PasswordStrength = Object.freeze({
 export const Themes = Object.freeze({
   DARK: 'dark',
   LIGHT: 'light',
-  SYSTEM: 'system'
+  SYSTEM: 'system',
 });
 
 export const STORAGE_KEYS =  Object.freeze({
@@ -73,7 +73,7 @@ export enum Status {
   FULLFILLED = 'fulfilled',
   REJECTED = 'rejected',
   STATUS409 = 409,
-  Status400 = '400'
+  Status400 = '400',
 }
 
 export enum GameInfoType {
@@ -262,4 +262,58 @@ export enum ClearButtonMode {
 export enum GameResult {
   RECORDED = 'Recorded',
   PENDING = 'Pending',
+}
+
+export enum BracketBuilderEnum {
+  MY_GAMES = 'My Games',
+  CREATE_AND_PLAY = 'Create and Play now',
+  RECORD_A_GAME = 'Record a game',
+  SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
+  INVITES = 'Invites',
+  SCORE_11 = '11',
+  MULTIPLE = 'multiple',
+  SINGLE = 'single',
+  HEADER = 'header',
+  PLAYER = 'player',
+  NOW = 'Now',
+  PLAYERS = 'players',
+  COURTS = 'courts',
+  MATCHES = 'matches',
+  POOLS = 'pools',
+  GAME_DAY = 'Game Day',
+  EDIT = 'Edit',
+  DUPLICATE = 'Duplicate',
+  DELETE = 'Delete',
+  UPCOMING = 'Upcoming',
+  PAST = 'Past',
+}
+
+export enum BracketFormatEnum {
+  SCRAMBLE = 'Scramble',
+  ROUND_ROBIN = 'Round robin',
+  KING_OF_THE_COURT = 'King of the court',
+  DUPR_RATING_SESSION = 'DUPR Rating Session',
+  TEAM = 'Team',
+  SINGLE_ELIMINATION = 'Single elimination',
+  DOUBLE_ELIMINATION = 'Double elimination',
+  DOUBLES = 'Doubles',
+  SINGLES = 'Singles',
+  SKINNY_SINGLES = 'Skinny singles',
+  ADD_A_MATCH = 'Add a match',
+  DELETE = 'Delete',
+  DONE = 'Done',
+  CONTINUE = 'Continue',
+  DRAG_PLAYER_COMPONENT = 'drag player component',
+  SUBSTITUTE_PLAYER_COMPONENT = 'Substitue player component',
+}
+
+export enum BlurTypeEnum {
+  DARK = 'dark',
+  LIGHT = 'light',
+  XLIGHT = 'xlight',
+}
+
+export enum CameraTypeEnum {
+  front = 'front',
+  back = 'back'
 }

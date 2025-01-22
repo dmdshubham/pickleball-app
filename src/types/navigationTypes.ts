@@ -10,6 +10,18 @@ export type RootStackParamList = {
   ChangePhoneNumber: {
     title: string;
   };
+  CreateAndPlay: {
+    titleName: string;
+  };
+  RecordGame: {
+    titleName: string;
+  };
+  RecordYourGame:{
+    recordGameType:string
+  };
+  BracketGameDetails:{
+    gameInfo: undefined
+  }
 };
 
 export interface NavigationProps {

@@ -1,10 +1,16 @@
-import React, { useCallback, useState } from 'react';
-import { Keyboard, View, TouchableWithoutFeedback } from 'react-native';
-import Modal from 'react-native-modal';
+import React from 'react';
+import { Modal, TouchableWithoutFeedback, Keyboard, View } from 'react-native';
+import {
+  GestureEvent,
+  PanGestureHandler,
+  PanGestureHandlerEventPayload,
+} from 'react-native-gesture-handler';
+import { ANIMATION_TYPE } from '@constants/enum';
 import { ModalViewProps } from '../../types/common';
 import globalStyles from '@styles/globalStyles';
-import { useFocusEffect } from '@react-navigation/native';
-import { ANIMATION_TYPE, MODAL_ANIMATION_TYPE } from '@constants/enum';
+import { BlurView } from '@react-native-community/blur';
+import { BlurTypeEnum } from '@enums/ENUM';
+import { Color, Radius } from '@constants/common';
 
 const ModalView = ({
   children,
@@ -13,41 +19,49 @@ const ModalView = ({
   visible = true,
   onRequestClose,
   animationType,
-  isSwipable = true,
+  showBlurBackground = false,
+  style,
+  containerStyle
 }: ModalViewProps) => {
-  const [typeIn, setTypeIn] = useState(MODAL_ANIMATION_TYPE.SLIDE_IN_UP);
-  const [typeOut, setTypeOut] = useState(MODAL_ANIMATION_TYPE.SLIDE_OUT_DOWN);
+  /**
+   * Handles swipe down gesture to close the modal.
+   */
+  const handleGesture = (
+    event: GestureEvent<PanGestureHandlerEventPayload>,
+  ) => {
+    if (event.nativeEvent.translationY > 100) {
+      onRequestClose && onRequestClose();
+    }
+  };
 
-  useFocusEffect(
-    useCallback(() => {
-      if (animationType === ANIMATION_TYPE.FADE) {
-        setTypeIn(MODAL_ANIMATION_TYPE.FADE_IN);
-        setTypeOut(MODAL_ANIMATION_TYPE.FADE_OUT);
-      } else if (animationType === ANIMATION_TYPE.SLIDE) {
-        setTypeIn(MODAL_ANIMATION_TYPE.SLIDE_IN_UP);
-        setTypeOut(MODAL_ANIMATION_TYPE.SLIDE_OUT_DOWN);
-      }
-    }, [animationType]),
-  );
   return (
     <Modal
-      isVisible={visible}
-      onBackdropPress={onRequestClose}
-      onSwipeComplete={isSwipable ? onRequestClose : null}
-      swipeDirection={
-        isSwipable ? MODAL_ANIMATION_TYPE.SWIPE_DIRECTION_DOWN : null
-      }
-      animationIn={
+      animationType={
         fromSignup
           ? ANIMATION_TYPE.NONE
-          : typeIn || MODAL_ANIMATION_TYPE.SLIDE_IN_UP
+          : animationType
+            ? animationType
+            : ANIMATION_TYPE.SLIDE
       }
-      animationOut={typeOut || MODAL_ANIMATION_TYPE.SLIDE_OUT_DOWN}
-      animationInTiming={500}
-      animationOutTiming={500}
-      style={globalStyles.modalStyle}>
+      transparent={transparent}
+      visible={visible}
+      onRequestClose={onRequestClose}>
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={globalStyles.flex1}>{children}</View>
+        <PanGestureHandler onGestureEvent={handleGesture}>
+          <View style={[globalStyles.flex1, containerStyle]}>
+            {showBlurBackground ? (
+              <BlurView
+                style={globalStyles.blurViewStyle}
+                blurType={BlurTypeEnum.DARK}
+                blurAmount={Radius.radius5}
+                reducedTransparencyFallbackColor={Color.white}
+              />
+            ) : null}
+            {/* <TouchableWithoutFeedback onPress={onRequestClose}>  // Commenting due to scroll issue   */}
+            <View style={[globalStyles.flex1, style]}>{children}</View>
+            {/* </TouchableWithoutFeedback> */}
+          </View>
+        </PanGestureHandler>
       </TouchableWithoutFeedback>
     </Modal>
   );

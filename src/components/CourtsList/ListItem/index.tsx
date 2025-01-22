@@ -56,6 +56,9 @@ const ListItem = ({
     if (!isGuestLogin) {
       handleToggleFavourite(item?.location_id);
     }
+    if (isGuestLogin) {
+      handleToggleFavourite(item?.location_id);
+    }
     amplitudeTrackEvent(amplitudeEvents.FAV_CLICKED, userProps);
   };
 
@@ -72,6 +75,9 @@ const ListItem = ({
           courtId: item.location_id,
           isFavoriteCourt: checkIfFav(item),
         });
+      }
+      if (isGuestLogin) {
+        handleToggleFavourite(item?.location_id);
       }
       amplitudeTrackEvent(`${item?.court_name} clicked`, userProps);
     }
@@ -122,15 +128,15 @@ const ListItem = ({
               </View>
             ) : null}
 
-            {item?.courts_availabilities?.length > 0 ? (
+            {item?.court_availability ? (
               <Text
-                content={`${courtAvailabilityMessage}`}
+                content={`${item?.court_availability}`}
                 links={[
                   {
                     text: t('Labels.common.Open'),
                     onPress: () => {},
                     style: {
-                      color: courtAvailabilityMessage
+                      color: item?.court_availability
                         ? Color.arcticLime
                         : Color.white,
                     },

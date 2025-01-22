@@ -1,34 +1,185 @@
-import React from 'react';
-import { View } from 'react-native';
-
+import React, { useRef, useState } from 'react';
+import { FlatList, TouchableOpacity, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
+import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/card';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { bracketBuilderStyles } from './styles';
+import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, Fonts, FontSizes, Opacity } from '@constants/common';
 import { rf } from '@utils/commonUtils';
-import { UnionIcon } from '@assets/images';
+import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
+import * as screens from '@constants/screens';
+import {
+  pickupPickleball,
+  schedulePickupGames,
+  recordGameFormats,
+} from '../../data/DummyDataList';
+import { bracketBuilderStyles } from './styles';
+import { navigate } from '@utils/navUtils';
+import { SCRAMBLE_BASICINFO } from '@constants/screens';
+import { PickupCardItemProps } from './types';
+import { CrossIcon } from '@assets/images';
 
 const BracketBuilder = () => {
+  const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
+  const [optionType, setOptionType] = useState<string>('');
+  const { t } = useTranslation();
+  const listformatData =
+    useRef<{ id: number; title: string; description: string }[]>();
+
+  const handlePress = (item: PickupCardItemProps) => {
+    switch (item?.title) {
+      case BracketBuilderEnum.MY_GAMES:
+        navigate(screens.MY_GAMES);
+        break;
+      case BracketBuilderEnum.RECORD_A_GAME:
+        listformatData.current = recordGameFormats;
+        setOptionType(BracketBuilderEnum.RECORD_A_GAME);
+        setIsPopupVisible(true);
+        break;
+      case BracketBuilderEnum.CREATE_AND_PLAY:
+        listformatData.current = schedulePickupGames;
+        setOptionType(BracketBuilderEnum.CREATE_AND_PLAY);
+        setIsPopupVisible(true);
+        break;
+      case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
+        listformatData.current = schedulePickupGames;
+        setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
+        setIsPopupVisible(true);
+        break;
+      default:
+        break;
+    }
+  };
+
+  const popupListHeaderComponent = () => {
+    return (
+      <View style={bracketBuilderStyles.listHeaderContainerStyle}>
+        <Text
+          color={Color.white}
+          fontSize={FontSizes.fontLarge2}
+          content="Labels.brackets.selectFormat"
+        />
+        <TouchableOpacity
+          style={bracketBuilderStyles.popupHeaderCrossIcon}
+          activeOpacity={Opacity.opacity7}
+          onPress={() => setIsPopupVisible(false)}>
+          <CrossIcon />
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  const _handleCreateAndPlay = (val: string) => {
+    switch (val) {
+      case BracketFormatEnum.SCRAMBLE:
+        navigate(screens.CREATE_AND_PLAY, {
+          titleName: BracketFormatEnum.SCRAMBLE,
+        });
+        setIsPopupVisible(false);
+        break;
+      case BracketFormatEnum.ROUND_ROBIN:
+        navigate(screens.CREATE_AND_PLAY, {
+          titleName: BracketFormatEnum.ROUND_ROBIN,
+        });
+        setIsPopupVisible(false);
+        break;
+      case BracketFormatEnum.KING_OF_THE_COURT:
+        navigate(screens.CREATE_AND_PLAY, {
+          titleName: BracketFormatEnum.KING_OF_THE_COURT,
+        });
+        setIsPopupVisible(false);
+        break;
+      case BracketFormatEnum.DUPR_RATING_SESSION:
+        navigate(screens.CREATE_AND_PLAY, {
+          titleName: BracketFormatEnum.DUPR_RATING_SESSION,
+        });
+        setIsPopupVisible(false);
+        break;
+      default:
+        break;
+    }
+  };
+  const _handleRecordGameOptions = (val: String) => {
+    navigate(screens.RECORD_GAME_SCREEN, {
+      titleName: val,
+    });
+    setIsPopupVisible(false);
+  };
+  const __handleSchedulePickupOptions = (val: string) => {
+    switch (val) {
+      case BracketFormatEnum.SCRAMBLE:
+        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.SCRAMBLE });
+        setIsPopupVisible(false);
+        break;
+      case BracketFormatEnum.ROUND_ROBIN:
+        navigate(SCRAMBLE_BASICINFO, { format: BracketFormatEnum.ROUND_ROBIN });
+        setIsPopupVisible(false);
+        break;
+      default:
+        break;
+    }
+  };
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      <View style={bracketBuilderStyles.featureIsNextUpContainer}>
+      <View style={bracketBuilderStyles.wrapper}>
         <Text
-          content="Labels.common.featureNextUp"
+          content={t('Labels.brackets.pickupPickleball')}
           fontFamily={Fonts.workSansMedium}
-          fontSize={rf(FontSizes.fontLarge2)}
-          color={Color.lightWhite}
+          fontSize={rf(FontSizes.fontLarge6)}
+          color={Color.white}
           style={bracketBuilderStyles.featureText}
         />
-        <UnionIcon fillRule="evenodd" />
-        <View style={bracketBuilderStyles.descriptionText}>
-          <Text
-            content="Labels.common.featureNextDescription"
-            fontFamily={Fonts.sfProRegular}
-            fontSize={rf(FontSizes.fontSmall2)}
-            color={Color.lightWhite}
+
+        <FlatList
+          showsVerticalScrollIndicator={false}
+          data={pickupPickleball}
+          renderItem={({ item }) => (
+            <Card data={item} handlePress={() => handlePress(item)} />
+          )}
+          keyExtractor={(_, index) => index?.toString()}
+          ItemSeparatorComponent={() => (
+            <View style={bracketBuilderStyles.saperatorHeight} />
+          )}
+        />
+      </View>
+      <CustomBottomSheet
+        visible={isPopupVisible}
+        containerStyle={bracketBuilderStyles.popupLitContainerStyle}
+        onClose={() => setIsPopupVisible(false)}>
+        <View>
+          {popupListHeaderComponent()}
+          <FlatList
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={bracketBuilderStyles.popupContainerStyle}
+            data={listformatData.current}
+            renderItem={({ item }) => (
+              <View style={bracketBuilderStyles.renderItemStyle}>
+                <ScheduleGameCard
+                  data={item}
+                  handlePress={val => {
+                    if (optionType === BracketBuilderEnum.CREATE_AND_PLAY) {
+                      _handleCreateAndPlay(val);
+                    } else if (
+                      optionType === BracketBuilderEnum.RECORD_A_GAME
+                    ) {
+                      _handleRecordGameOptions(val);
+                    } else {
+                      __handleSchedulePickupOptions(val);
+                    }
+                  }}
+                />
+              </View>
+            )}
+            keyExtractor={(_, index) => index?.toString()}
+            ItemSeparatorComponent={() => (
+              <View style={bracketBuilderStyles.saperatorHeight} />
+            )}
           />
         </View>
-      </View>
+      </CustomBottomSheet>
     </CommonSafeAreaView>
   );
 };

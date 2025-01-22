@@ -1,4 +1,12 @@
-import { Alert, Linking, Platform, PixelRatio, PermissionsAndroid } from 'react-native';
+import {
+  Alert,
+  Linking,
+  Platform,
+  PixelRatio,
+  PermissionsAndroid,
+  UIManager,
+  LayoutAnimation,
+} from 'react-native';
 import moment, { Moment } from 'moment';
 import Geolocation from '@react-native-community/geolocation';
 import Config from 'react-native-config';
@@ -39,10 +47,20 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import DeviceInfo from 'react-native-device-info';
-import { OPEN_APP_SETTINGS, OPEN_LOCATION_SETTINGS } from '@constants/settingConstants';
+import {
+  OPEN_APP_SETTINGS,
+  OPEN_LOCATION_SETTINGS,
+} from '@constants/settingConstants';
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import { ShowGlobalToast } from './toastProvider';
+
+if (isAndroid) {
+  if (UIManager.setLayoutAnimationEnabledExperimental) {
+    UIManager.setLayoutAnimationEnabledExperimental(true);
+  }
+}
 
 const guidelineBaseWidth = 360;
 const guidelineBaseHeight = 812;
@@ -253,17 +271,18 @@ export const getGameBgColor = (gameType: string) => {
 
 // Format the date object to specific format
 export const formatDate = (
-  dateObj: string,
+  dateObj: string | number,
   dateFormat: string = DATE_FORMATS.MMMDDYYYY,
 ) => {
-  const dateString = moment(dateObj).format(dateFormat);
+  const dateString = moment.utc(dateObj).format(dateFormat);
   return dateString;
 };
 
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
   if (assetId) {
-    if (assetId.includes('https://')) { // Full Image URL
+    if (assetId.includes('https://')) {
+      // Full Image URL
       return assetId;
     }
     if (assetId.includes('/')) {
@@ -415,7 +434,9 @@ export const isValidUrl = (url: string) => {
 
 // Add decimal to number, fixed 1 digit after decimal
 export const insertDecimal = (num: number) => {
-  if (num) return num?.toFixed(1);
+  if (num) {
+    return num?.toFixed(1);
+  }
   return '0.0';
 };
 
@@ -481,8 +502,6 @@ function convertKM(valueInKM: number, countryCode: string): string {
   }
 }
 
-
-
 export function getConvertedDistance(meters: number): string {
   try {
     // Get the user's country code synchronously
@@ -497,11 +516,11 @@ export function getConvertedDistance(meters: number): string {
 export function getConvertedKmToMiles(km: number): string {
   try {
     // Get the user's country code synchronously
-    const countryCode = Localize.getCountry(); 
+    const countryCode = Localize.getCountry();
     return convertKM(km, countryCode);
   } catch (error) {
-      // Default to kilometers
-      return `${(km)} km`;
+    // Default to kilometers
+    return `${km} km`;
   }
 }
 
@@ -584,22 +603,22 @@ export const openDialer = async (phoneNumber: string) => {
   try {
     if (isAndroid) {
       const hasPermission = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.CALL_PHONE
+        PermissionsAndroid.PERMISSIONS.CALL_PHONE,
       );
       if (hasPermission === PermissionsAndroid.RESULTS.GRANTED) {
         await Linking.openURL(url);
         return;
-      }  
-    }else{
+      }
+    } else {
       Linking.canOpenURL(url)
-        .then((supported) => {
+        .then(supported => {
           if (supported) {
             Linking.openURL(url);
-          } 
+          }
         })
         .catch(() => {});
     }
-  }  catch (error) {
+  } catch (error) {
     sentryCaptureException(error, sentryEvents.PHONE_DIALER);
   }
 };
@@ -623,23 +642,95 @@ export const handleGoToSetting = async () => {
   } catch (error) {
     sentryCaptureException(error, sentryEvents.GPS_ON_OFF);
   }
-}
+};
 
 export const foramtDateToTime = (time: string) => {
   return moment.utc(time).format(DateFormat.HH_MM_A);
 };
 
+export const showLayoutAnimation = () => {
+  LayoutAnimation.configureNext(
+    LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'),
+  );
+};
+
 export const getDateData = (dateObj: string) => {
-  const date = new Date(dateObj)
+  const date = new Date(dateObj);
   return {
     year: date.getFullYear(),
     month: date.getMonth() + 1,
     day: date.getDate(),
-    timestamp: '',
+    timestamp: moment(date).valueOf(),
     dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
     hour: date.getUTCHours(),
-    minute: date.getUTCMinutes(),
+    minute:
+      date.getUTCMinutes() < 10
+        ? `0${date.getUTCMinutes()}`
+        : date.getUTCMinutes(),
+    isObjFormat: true,
+  };
+};
+export const truncateText = (text: string, limit: number) =>
+  text.length > limit ? `${text.substring(0, limit)}...` : text;
+
+export const formatTimeInHHMM = (time: string) => {
+  if (!time) {
+    return 'Not Set';
+  }
+  const date = new Date(time);
+  return date.toLocaleTimeString([], {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  });
+};
+
+export const isTimeSame = (date1, date2) => {
+  if (date1 && date2) {
+    const momentDate1 = moment(date1);
+    const momentDate2 = moment(date2);
+    if (momentDate1.isSame(momentDate2, 'minute')) {
+      return true;
+    } else {
+      return false;
+    }
+  } else {
+    return date1 === null || date2 === null;
+  }
+};
+
+export const formatNumber = (phoneNumber: string) => {
+  const phoneStr = String(phoneNumber);
+  const lastFourDigits = phoneStr.slice(-4);
+  return `*** *** ${lastFourDigits}`;
+};
+
+export function formatPhoneNumberWithCountryCode(
+  countryCode: string,
+  phoneNumber: string,
+): string {
+  const cleanedNumber = phoneNumber.replace(/\D/g, '');
+
+  if (countryCode === '+1') {
+    if (cleanedNumber.length !== 10) {
+      ShowGlobalToast('Invalid US phone number: must be 10 digits.');
+    }
+    return `+1 (${cleanedNumber.slice(0, 3)}) ${cleanedNumber.slice(
+      3,
+      6,
+    )}-${cleanedNumber.slice(6)}`;
+  } else {
+    return `${countryCode}${cleanedNumber}`;
   }
 }
-export const truncateText = (text: string, limit: number) => 
-  text.length > limit ? `${text.substring(0, limit)}...` : text;
+
+export const cleanAddress = (formattedAddress: string) => {
+  // this will remove leading commas and whitespace
+  let cleanedAddress = formattedAddress.replace(/^[,\s]+/, '');
+
+  // this will remove Plus Codes : "3JHW+J9"
+  cleanedAddress = cleanedAddress.replace(/\b[A-Z0-9]{3,7}\+\w+\b\s*,?/g, '');
+
+  // Return the cleaned address, trimming extra spaces if any
+  return cleanedAddress.trim();
+};

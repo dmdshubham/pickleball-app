@@ -139,7 +139,7 @@ export const styles = StyleSheet.create({
   },
   joinGameModal: {
     width: Percentages.percent95,
-    backgroundColor: Color.black,
+    backgroundColor: Color.chineseBlack,
     borderRadius: BorderRadius.medium4,
     shadowColor: Color.black,
     shadowOffset: {

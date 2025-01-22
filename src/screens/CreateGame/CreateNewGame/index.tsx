@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
@@ -6,12 +7,14 @@ import {
   ScrollView,
   TextInput,
   KeyboardAvoidingView,
+  Alert,
 } from 'react-native';
 import { styles } from './styles';
 import {
   ButtonRole,
   Color,
   CountInt,
+  DateFormat,
   FontSizes,
   Fonts,
   InputMode,
@@ -21,9 +24,7 @@ import {
   ProMinLevel,
   RatingRange,
   SkillLevelRange,
-  Spacing,
   ToastEnumType,
-  UnitOfTime,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import Text from '@components/Text';
@@ -42,7 +43,6 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { SelectedValueProps } from '@screens/CreateGroup/types';
 import SectionBlock from '@screens/CreateGroup/components/SectionBlock';
 import { useTranslation } from 'react-i18next';
-import TimePicker from '@components/TimePicker';
 import { isiOS } from '@constants/platform';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
@@ -52,29 +52,21 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFocusEffect } from '@react-navigation/native';
 import { DateData } from 'react-native-calendars';
-import moment from 'moment';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import TimeComponent from '@components/TimeComponent';
 import { getDateData } from '@utils/commonUtils';
 import { SkillLevelRangeItem } from '@components/Filters/types';
 import { CreateGamesParamsProps } from './types';
 import { ShowGlobalToast } from '@utils/toastProvider';
 
-const wheelProps = {
-  wheelHeight: 90,
-  itemHeight: 32,
-};
-
 const CreateNewGame = ({ route }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { isEdit, isBackPress, gameDetails } = route?.params;
   const [selectedDate, setSelectedDate] = useState<DateData>();
-  const [startTimeValue, setStartTimeValue] = useState(
-    moment().diff(moment().startOf(UnitOfTime.day)),
-  );
-  const [endTimeValue, setEndTimeValue] = useState(
-    moment().diff(moment().startOf(UnitOfTime.day)),
-  );
-  const [selectedUnlimited, setSelectedUnlimited] = useState(false);
+  const [startTimeValue, setStartTimeValue] = useState(null);
+  const [endTimeValue, setEndTimeValue] = useState(null);
+
+  const [selectedUnlimited, setSelectedUnlimited] = useState(gameDetails?.max_players > 0 ? false: true);
   const [numberOfPlayers, setNumberOfPlayers] = useState('');
   const [description, setDescription] = useState('');
   const { loading, editGameDetails, gameFormatInfo, gamePlayerInfo } =
@@ -110,6 +102,7 @@ const CreateNewGame = ({ route }) => {
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
   const userProps = useUserTrackingProps();
+  const [selectedTime, setSelectedTime] = useState('');
   const { t } = useTranslation();
 
   useFocusEffect(
@@ -122,7 +115,7 @@ const CreateNewGame = ({ route }) => {
         setGameType('');
         setPlayerType(0);
         setGameFormats(0);
-        setSelectedUnlimited(false);
+        setSelectedUnlimited(gameDetails?.max_players > 0 ? false: true);
         setIsDuprConnectionReq(false);
         setIsResultSubmitToDupr(false);
         setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));
@@ -191,17 +184,11 @@ const CreateNewGame = ({ route }) => {
       if (gameDetails.start_date) {
         const dateData = getDateData(gameDetails.start_date);
         setSelectedDate(dateData);
-        const startTime =
-          dateData.hour * MILLISECONDS_PER_HOUR +
-          dateData.minute * MILLISECONDS_PER_Minute;
-        setStartTimeValue(startTime);
+       setStartTimeValue(dateData);
       }
       if (gameDetails.end_date) {
         const dateData = getDateData(gameDetails.end_date);
-        const endTime =
-          dateData.hour * MILLISECONDS_PER_HOUR +
-          dateData.minute * MILLISECONDS_PER_Minute;
-        setEndTimeValue(endTime);
+        setEndTimeValue(dateData);
       }
       if (gameDetails.max_players === 0) {
         setSelectedUnlimited(true);
@@ -319,34 +306,56 @@ const CreateNewGame = ({ route }) => {
   );
 
   const onNextPress = async () => {
+    // Check if end time is less than start time
+    if (endTimeValue && startTimeValue) {
+      let startTime = '';
+      let endTime = '';
+
+      if (startTimeValue?.isObjFormat) {
+        startTime = `${startTimeValue.hour}:${startTimeValue.minute}`;
+      } else {
+        startTime = startTimeValue.format(DateFormat.HH_mm);
+      }
+
+      if (endTimeValue?.isObjFormat) {
+        endTime = `${endTimeValue.hour}:${endTimeValue.minute}`;
+      } else {
+        endTime = endTimeValue.format(DateFormat.HH_mm);
+      }
+
+      const startTimeInMinutes = parseInt(startTime.split(':')[0]) * 60 + parseInt(startTime.split(':')[1]);
+      const endTimeInMinutes = parseInt(endTime.split(':')[0]) * 60 + parseInt(endTime.split(':')[1]);
+
+      if (endTimeInMinutes < startTimeInMinutes) {
+        Alert.alert(t('Labels.gameScreen.invalidTime'), t('Labels.gameScreen.errorTimes'));
+        return;
+      }
+    }
+
     const maxPlayers = selectedUnlimited ? 0 : parseInt(numberOfPlayers, 10);
     const is_private = gameType === NewGroup.PUBLIC ? false : true;
-
     const day = selectedDate?.day
       ? String(selectedDate?.day).padStart(2, '0')
       : '00';
     const month = selectedDate?.month
       ? String(selectedDate?.month).padStart(2, '0')
       : '00';
-    const hours = Math.floor(startTimeValue / MILLISECONDS_PER_HOUR)
-      .toString()
-      .padStart(2, '0');
-    const minutes = Math.floor((startTimeValue % MILLISECONDS_PER_HOUR) / 60000)
-      .toString()
-      .padStart(2, '0');
-
-    const endHours = Math.floor(endTimeValue / MILLISECONDS_PER_HOUR)
-      .toString()
-      .padStart(2, '0');
-    const endMinutes = Math.floor(
-      (endTimeValue % MILLISECONDS_PER_HOUR) / 60000,
-    )
-      .toString()
-      .padStart(2, '0');
-
-    const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${hours}:${minutes}:00Z`;
-    const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endHours}:${endMinutes}:00Z`;
-
+    
+    let startTime = ''
+    if(startTimeValue?.isObjFormat){
+      startTime = `${startTimeValue.hour}:${startTimeValue.minute}`
+    }else{
+      startTime = startTimeValue.format(DateFormat.HH_mm)
+    } 
+    let endTime = ''
+    if(endTimeValue?.isObjFormat){
+     endTime = `${endTimeValue.hour}:${endTimeValue.minute}`
+    }else{
+      endTime = endTimeValue.format(DateFormat.HH_mm)
+    } 
+    const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${startTime}:00Z`;
+    const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endTime}:00Z`;
+    
     let gameData: CreateGamesParamsProps = {
       is_private: is_private,
       start_date: startDateTimeString,
@@ -360,6 +369,7 @@ const CreateNewGame = ({ route }) => {
       require_dupr_submit: isResultSubmitToDupr || false,
       description: description,
     };
+
     if (isEdit) {
       gameData.location_id = gameDetails.location_id;
       const res = await editGameDetails(gameDetails.id, gameData);
@@ -406,35 +416,18 @@ const CreateNewGame = ({ route }) => {
               />
 
               <View style={styles.selectSubContainer}>
-                <View style={styles.selectSubView}>
-                  <Text
-                    content={'Labels.availability.Start_Time'}
-                    style={[
-                      globalStyles.header2,
-                      { marginBottom: Spacing.medium2 },
-                    ]}
-                  />
-                  <TimePicker
-                    value={startTimeValue}
-                    wheelProps={wheelProps}
-                    textStyle={styles.textStyle}
-                    onChange={newValue => setStartTimeValue(newValue)}
+                <View style={styles.timeComponentContainer}>
+                  <TimeComponent
+                    selectedTime={startTimeValue}
+                    setSelectedTime={setStartTimeValue}
+                    label={'Labels.availability.Start_Time'}
                   />
                 </View>
-                <View style={[styles.selectSubView, styles.margin30]}>
-                  <Text
-                    content={'Labels.availability.End_Time'}
-                    style={[
-                      globalStyles.header2,
-                      { marginBottom: Spacing.medium2 },
-                    ]}
-                  />
-
-                  <TimePicker
-                    value={endTimeValue}
-                    wheelProps={wheelProps}
-                    textStyle={styles.textStyle}
-                    onChange={newValue => setEndTimeValue(newValue)}
+                <View style={styles.timeComponentContainer}>
+                  <TimeComponent
+                    selectedTime={endTimeValue}
+                    setSelectedTime={setEndTimeValue}
+                    label={'Labels.availability.End_Time'}
                   />
                 </View>
               </View>
@@ -460,7 +453,10 @@ const CreateNewGame = ({ route }) => {
 
               <View style={styles.row}>
                 <TouchableOpacity
-                  onPress={() => setSelectedUnlimited(!selectedUnlimited)}
+                  onPress={() => {
+                    setNumberOfPlayers("")
+                    setSelectedUnlimited(!selectedUnlimited)
+                  }}
                   style={[
                     {
                       backgroundColor: selectedUnlimited
@@ -471,7 +467,7 @@ const CreateNewGame = ({ route }) => {
                     styles.optionWrapper,
                   ]}>
                   <Text
-                    content={'Buttons.UNLIMITED'}
+                    content={'Labels.calendarFeed.noLimit'}
                     style={styles.optionText}
                   />
                 </TouchableOpacity>
@@ -482,8 +478,12 @@ const CreateNewGame = ({ route }) => {
                   placeholderTextColor={Color.dimGray}
                   keyboardType={InputMode.numeric}
                   value={numberOfPlayers}
-                  editable={!selectedUnlimited}
-                  onChangeText={val => setNumberOfPlayers(val)}
+                  // editable={!selectedUnlimited}
+                  onChangeText={val => {
+                    setSelectedUnlimited(false)
+                    setNumberOfPlayers(val)}
+                  }
+                  onFocus={()=>setSelectedUnlimited(false)}
                 />
               </View>
 

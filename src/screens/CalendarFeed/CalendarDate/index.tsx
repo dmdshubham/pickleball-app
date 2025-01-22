@@ -1,10 +1,6 @@
+/* eslint-disable complexity */
 import React, { useState, useCallback, useEffect } from 'react';
-import {
-  TouchableOpacity,
-  View,
-  LayoutAnimation,
-  UIManager,
-} from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import moment from 'moment';
 import { FlatList } from 'react-native-gesture-handler';
 import { useTranslation } from 'react-i18next';
@@ -20,30 +16,26 @@ import {
   ToastEnumType,
 } from '@constants/common';
 import { ChevronDown, ChevronUp } from '@assets/images';
-import { isAndroid } from '@constants/platform';
 import { Labels } from '@constants/labels';
 import { navigate } from '@utils/navUtils';
 import { GAME_INFO, GROUP_CHANNEL } from '@constants/screens';
-import { foramtDateToTime, rf } from '@utils/commonUtils';
+import {
+  alertBox,
+  foramtDateToTime,
+  rf,
+  showLayoutAnimation,
+} from '@utils/commonUtils';
 import { styles } from './styles';
 import CalendarEventCard from '../../../components/CalendarEventCard';
 import { GameEventProps } from '../../../types/common';
 import { CalendarDateProps } from '../types';
 import { ShowGlobalToast } from '@utils/toastProvider';
 
-if (isAndroid) {
-  if (UIManager.setLayoutAnimationEnabledExperimental) {
-    UIManager.setLayoutAnimationEnabledExperimental(true);
-  }
-}
-
 const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
   const [showEvents, setShowEvents] = useState<boolean>(false);
   const { t } = useTranslation();
   const _handleDateButton = useCallback(() => {
-    LayoutAnimation.configureNext(
-      LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'),
-    );
+    showLayoutAnimation();
     setShowEvents(!showEvents);
   }, [showEvents]);
 
@@ -52,7 +44,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
   useEffect(() => {
     if (isToday) {
       setShowEvents(true);
-    }else{
+    } else {
       setShowEvents(false);
     }
   }, [isToday]);
@@ -78,7 +70,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     let gamePlayers =
       item?.max_players === Length.length0
         ? t('Labels.calendarFeed.noLimit') + ' '
-        : `1/${item?.max_players} ${t('Labels.calendarFeed.Players')}`;
+        : `${item.how_many_joined}/${item?.max_players} ${t('Labels.calendarFeed.Players')}`;
 
     return (
       <CalendarEventCard
@@ -157,7 +149,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
           ) : null}
         </View>
       </TouchableOpacity>
-      {showEvents ? (
+      {showEvents && (dateEvents?.length > Length.length0 || isToday ) ? (
         <View style={styles.expandedContainer}>
           {dateEvents?.length === Length.length0 ? (
             <Text

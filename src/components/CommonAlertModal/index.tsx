@@ -1,0 +1,117 @@
+import React from 'react';
+import { Modal, View, TouchableWithoutFeedback } from 'react-native';
+import Text from '@components/Text';
+import {
+  ButtonRole,
+  Color,
+  FlexDirection,
+  Opacity,
+  Percentages,
+  Radius,
+} from '@constants/common';
+import Button from '@components/Button';
+import { styles } from './styles';
+import { CommonAlertModalProps } from './types';
+import { BlurView } from '@react-native-community/blur';
+import { ANIMATION_TYPE } from '@constants/enum';
+import { BlurTypeEnum } from '@enums/ENUM';
+
+const CommonAlertModal = ({
+  isSheetVisible,
+  setSheetVisible,
+  content,
+  showBlurBackground = false,
+  buttonDirection,
+  onPressFilledButton,
+  onPressTransparentButton,
+  filledButtonTitle,
+  transparentButtonTitle,
+  hideTextContent,
+  children,
+  hideTransparentButton,
+}: CommonAlertModalProps) => {
+  return (
+    <Modal
+      transparent
+      visible={isSheetVisible}
+      animationType={ANIMATION_TYPE.FADE}
+      onRequestClose={() => setSheetVisible(false)}>
+      <TouchableWithoutFeedback onPress={() => setSheetVisible(false)}>
+        <View style={styles.overlay}>
+          <TouchableWithoutFeedback>
+            <View style={styles.blurContainer}>
+              {showBlurBackground ? (
+                <BlurView
+                  style={styles.blurViewStyle}
+                  blurType={BlurTypeEnum.DARK}
+                  blurAmount={Radius.radius5}
+                  reducedTransparencyFallbackColor={Color.white}
+                />
+              ) : null}
+              <View style={styles.bottomSheet}>
+                <View>
+                  {!hideTextContent ? (
+                    <Text content={content} style={styles.alertText} />
+                  ) : null}
+                  {children}
+                  <View
+                    style={[
+                      styles.btnLogin,
+                      buttonDirection === FlexDirection.column
+                        ? styles.buttonColumnContainer
+                        : null,
+                    ]}>
+                    {!hideTransparentButton ? (
+                    <Button
+                      activeOpacity={Opacity.opacity7}
+                      onPress={() => {
+                          if (onPressTransparentButton) {
+                            onPressTransparentButton();
+                          }
+                        }}
+                      width={
+                        buttonDirection === FlexDirection.column
+                          ? Percentages.hundred
+                          : Percentages.percent45
+                      }
+                      title={
+                        transparentButtonTitle
+                          ? transparentButtonTitle
+                          : 'Buttons.CANCEL'
+                      }
+                      role={ButtonRole.transparentContainerYellow}
+                      color={Color.white}
+                    />
+                    ) : null}
+                    <Button
+                      activeOpacity={Opacity.opacity7}
+                      onPress={onPressFilledButton}
+                      width={
+                        buttonDirection === FlexDirection.column
+                          ? Percentages.hundred
+                          : Percentages.percent45
+                      }
+                      color={Color.chineseBlack}
+                      title={
+                        filledButtonTitle
+                          ? filledButtonTitle
+                          : 'Buttons.CONTINUE'
+                      }
+                      role={ButtonRole.primary}
+                      style={
+                        buttonDirection === FlexDirection.column &&
+                        styles.filledButtonStyle
+                      }
+                    />
+                  </View>
+                </View>
+              </View>
+            </View>
+          </TouchableWithoutFeedback>
+        </View>
+      </TouchableWithoutFeedback>
+    </Modal>
+  );
+};
+
+export default CommonAlertModal;

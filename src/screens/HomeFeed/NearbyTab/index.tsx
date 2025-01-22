@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Linking, ScrollView, View } from 'react-native';
+import { Linking, View } from 'react-native';
 import { styles } from './styles';
 import NearbyHorizontalList from '../NearbyHorizontalList';
 import NearbyGridView from '../NearbyGridView';
@@ -23,7 +23,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys, MapRadius, Timeout } from '@constants/common';
+import { Keys, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -33,9 +33,8 @@ import { openSettings } from 'react-native-permissions';
 import DeviceInfo from 'react-native-device-info';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { useGameRequest } from '@redux/hooks/useGameRequest';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -55,6 +54,8 @@ const NearbyTab = () => {
     useState(false);
 
   const { getFriendsLookingToPlay } = useFriendsPlay();
+  const { getGameRequests } = useGameRequest();
+  
   useFetchLocation({ setLocation });
 
   const { userData } = useGetUserDetails();
@@ -79,6 +80,7 @@ const NearbyTab = () => {
   useEffect(() => {
     if (!isGuestLogin) {
       getFriendsLookingToPlay(initialPageCount);
+      getGameRequests({page: initialPageCount})
     }
   }, []);
 

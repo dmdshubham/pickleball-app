@@ -1,14 +1,13 @@
 import * as React from 'react';
-import Svg, { G, Path, Defs, ClipPath } from 'react-native-svg';
+import Svg, { G, Path, Defs, ClipPath, SvgProps } from 'react-native-svg';
 
-function CalendarImg(props) {
+function CalendarImg(props:SvgProps) {
   return (
     <Svg
       width={25}
       height={25}
       viewBox="0 0 25 25"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
       <G clipPath="url(#clip0_3540_66252)">

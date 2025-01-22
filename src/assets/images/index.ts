@@ -106,6 +106,13 @@ import {ToastErrorIcon} from './toastError';
 import {ToastWarningIcon} from './toastWarning'
 import Automatic from './automatic';
 import Theme from './theme';
+import { UsersIcon } from './users';
+import { VerticalDotsIcon } from './verticalDots';
+import { DublicateIcon } from './dublicateIcon';
+import { EditIconPencil } from './editIcon';
+import { DeleteTrashIcon } from './deleteTrash';
+import { ClockWithBackgroundIcon } from './clockIcon';
+import { EmptyFriendsIcon } from './emptyFriendsIcon';
 export {
   ProfileEdit,
   Camera,
@@ -214,7 +221,14 @@ export {
   ToastErrorIcon,
   ToastWarningIcon,
   Automatic,
-  Theme
+  Theme,
+  VerticalDotsIcon,
+  UsersIcon,
+  DublicateIcon,
+  EditIconPencil,
+  DeleteTrashIcon,
+  ClockWithBackgroundIcon,
+  EmptyFriendsIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

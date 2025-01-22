@@ -1,6 +1,6 @@
 import React from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
-import { ButtonRole, Color, Opacity, Percentages } from '@constants/common';
+import { ButtonRole, Color, CountInt, Opacity, Percentages } from '@constants/common';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
@@ -19,21 +19,13 @@ import { GameInviteLink } from '../../../data/DummyDataList';
 import { navigate, reset } from '@utils/navUtils';
 import { CREATE_NEW_GAME, GAME_INFO } from '@constants/screens';
 import { useRoute } from '@react-navigation/native';
-import { foramtDateToTime } from '@utils/commonUtils';
+import { foramtDateToTime, formatDate } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import * as screens from '@constants/screens';
-import { changeApiGameObj } from '../../../models/gameModel';
+import { changeApiGameObj, getMaxPlayer } from '../../../models/gameModel';
 import { KeyboardPersistTapsEnum } from '@enums/ENUM';
+import { DATE_FORMATS } from '@constants/formats';
 
-const formatDate = (startDate: string) => {
-  const date = new Date(startDate);
-  const options: Intl.DateTimeFormatOptions = {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-  };
-  return date.toLocaleDateString('en-US', options);
-};
 
 const formatSkillLevel = (level: number): string => {
   return level % 1 === 0 ? `${level}.0` : level?.toString();
@@ -44,13 +36,13 @@ const NewGameSuccess = () => {
   const { response } = route.params;
 
   const gameType = response?.is_private ? 'Private' : 'Public';
-  const playersCount = response?.max_players;
-  const formattedDate = formatDate(response?.start_date);
+  const playersCount = getMaxPlayer(response?.max_players);
+  const formattedDate = formatDate(response?.start_date, DATE_FORMATS.dddDDMMMM);
   const minRating = formatSkillLevel(response?.skill_min_level);
   const maxRating = formatSkillLevel(response?.skill_max_level);
   const game_format = response?.game_format?.game_format;
   const loc_name = response?.location_details?.court_name;
-
+  const gameDetails = `${loc_name} . ${gameType} . ${CountInt.count1}/${playersCount}`
   const handleNewGame = () => {
     navigate(CREATE_NEW_GAME, { isEdit: false });
   };
@@ -86,7 +78,7 @@ const NewGameSuccess = () => {
             style={styles.dateText}
           />
           <Text
-            content={`${loc_name} . ${gameType} . ${playersCount} ${t('Labels.gameScreen.players')}`}
+            content={gameDetails}
             style={styles.gameInfoText}
           />
           <View style={styles.btnLogin}>
@@ -137,6 +129,9 @@ const NewGameSuccess = () => {
             onPress={() => {
               reset(screens.HOME_FEED);
               navigate(screens.GAME_FEED);
+              setTimeout(() => {  // Added for switch to game tab.
+                navigate(screens.EXPLORE_FEED, {isExploreGames : true});
+              }, 0);
             }}
             rightImageComponent={<ArrowRight />}
             width={Percentages.hundred}

@@ -47,7 +47,7 @@ const TopBar = ({
     <View>
       <View style={styles.container}>
         <TouchableOpacity onPress={_handleSuperwall} style={styles.leftIconImg}>
-          <UserXIcon/>
+          <UserXIcon />
         </TouchableOpacity>
         <View style={styles.centerView}>
           <Text
@@ -55,21 +55,19 @@ const TopBar = ({
             fontSize={FontSizes.fontMedium1}
             content={title ?? ''}
           />
-          {!isGuestLogin ? 
+          {!isGuestLogin ? (
             <>
               <TouchableOpacity
                 onPress={statusPress}
                 disabled={disabled}
                 style={styles.availabilityView}>
-                {
-                  availabilityText === Labels.setStatus.Want_To_Play ? (
-                    <Search color={Color.black} />
-                  ) : availabilityText === Labels.setStatus.playing ? (
-                    <PlayingStatus />
-                  ) : (
-                    <CrossBlackBg />
-                  )
-                }
+                {availabilityText === Labels.setStatus.Want_To_Play ? (
+                  <Search color={Color.black} />
+                ) : availabilityText === Labels.setStatus.playingAt ? (
+                  <PlayingStatus />
+                ) : (
+                  <CrossBlackBg />
+                )}
                 <Text
                   content={availabilityText}
                   fontFamily={Fonts.sfProRegular}
@@ -78,7 +76,8 @@ const TopBar = ({
                 />
                 <RightAngleIcon />
               </TouchableOpacity>
-            </> : null}
+            </>
+          ) : null}
         </View>
         <TouchableOpacity style={styles.bellIconView} onPress={bellIconPress}>
           <CalendarCircleIcon />

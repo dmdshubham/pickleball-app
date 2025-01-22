@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, FlatList } from 'react-native';
+import { View, FlatList, ActivityIndicator } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import ListItem from './ListItem';
 import { CourtListingProps } from './Types/types';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
-import { Color } from '@constants/common';
+import { Color, LoaderSize } from '@constants/common';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
@@ -18,7 +18,12 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { RootState } from '@redux/store';
 import { Court } from '../SelectCourtsTimeView/Types/types';
 
-const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
+const AddCourt = ({
+  handleClose,
+  onSaveCourts,
+  singleSelectCourt,
+  selectedLocation,
+}: CourtListingProps) => {
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState([]);
   const isGuestLogin = isGuestUser();
@@ -33,6 +38,12 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const listData = courtsData?.locations;
 
   const onEndReachedCalledDuringMomentum = useRef(false);
+  
+  useEffect(() => {
+    if (selectedLocation && selectedLocation?.length > 0) {
+      setSelectedCourts(selectedLocation);
+    }
+  }, [selectedLocation, selectedCourts]);
 
   useEffect(() => {
     if (searchText.trim() === '') {
@@ -64,24 +75,29 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
   const handleSearch = value => setSearchText(value);
 
   const handleSelectCourt = (court: Court) => {
-    setSelectedCourts(prevSelected => {
-      const exists = prevSelected.some(
-        selectedCourt => selectedCourt?.location_id === court?.location_id,
-      );
-      if (exists) {
-        return prevSelected?.filter(
-          selectedCourt => selectedCourt?.location_id !== court?.location_id,
+    if (singleSelectCourt) {
+      singleSelectCourt(court);
+      setSelectedCourts([court]);
+    } else {
+      setSelectedCourts(prevSelected => {
+        const exists = prevSelected.some(
+          selectedCourt => selectedCourt?.location_id === court?.location_id,
         );
-      }
-      return [
-        ...prevSelected,
-        {
-          court_id: court?.court_id,
-          court_name: court?.court_name,
-          location_id: court?.location_id,
-        },
-      ];
-    });
+        if (exists) {
+          return prevSelected?.filter(
+            selectedCourt => selectedCourt?.location_id !== court?.location_id,
+          );
+        }
+        return [
+          ...prevSelected,
+          {
+            court_id: court?.court_id,
+            court_name: court?.court_name,
+            location_id: court?.location_id,
+          },
+        ];
+      });
+    }
   };
 
   useEffect(() => {
@@ -129,12 +145,9 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
               ]}
               style={styles.textBottomSpace}
             />
-
-            {loading ? (
-              <ActivityIndicatorComponent visible={loading} />
-            ) : (
               <FlatList
                 data={filteredData}
+                contentContainerStyle={styles.courtListContainerStyle}
                 keyExtractor={(item, index) =>
                   item?.court_id?.toString() || index.toString()
                 }
@@ -145,6 +158,18 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
                     selectedCourts={selectedCourts}
                   />
                 )}
+                ListEmptyComponent={() => (
+                  <>
+                    {loading ? (
+                      <View style={styles.indicatorWrapper}>
+                        <ActivityIndicator
+                          color={Color.white}
+                          size={LoaderSize.Large}
+                        />
+                      </View>
+                    ) : null}
+                  </>
+                )}
                 onEndReachedThreshold={0.5}
                 onEndReached={handleLoadMore}
                 onMomentumScrollBegin={resetMomentumFlag}
@@ -152,7 +177,6 @@ const AddCourt = ({ handleClose, onSaveCourts }: CourtListingProps) => {
                   loadingMore ? <PaginationFooter /> : null
                 }
               />
-            )}
           </View>
         </View>
       </View>

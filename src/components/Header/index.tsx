@@ -14,6 +14,7 @@ import { styles } from './styles';
 import { Opacity } from '@constants/common';
 
 interface props {
+  title?:string
   rightText?: string;
   goBack: () => void;
   titleStyle?: TextStyle;
