@@ -11,7 +11,6 @@ import {
   Color,
   FontSizes,
   Fonts,
-  SkillLevelRange,
   TimeInSeconds,
 } from '../../constants/common';
 import SkillRatingsFilter from './SkillRatingsFilter';
@@ -26,24 +25,25 @@ const Filters = ({
   isMultiSelection,
   sliderValue,
   setSliderValue,
+  skillLevel,
+  setSkillLevel,
+  clearFilter
 }: closeButtonProps) => {
-  const [skillRatingSelection, setSkillRatingSelection] = useState(
-    JSON.parse(JSON.stringify(SkillLevelRange)),
-  );
-  const [resetRating, setResetRating] = useState(undefined);
+  const [resetRating, setResetRating] = useState(false);
   const [data, setData] = useState(filterData);
 
   const clearSelections = () => {
-    const clearedItems = data.map(group => ({
+    const clearedItems = filterData.map(group => ({
       ...group,
       content: group.content.map(item => ({ ...item, isSelected: false })),
     }));
     setData(clearedItems);
+    clearFilter && clearFilter();
     setResetRating(true);
   };
   useEffect(() => {
     setTimeout(() => {
-      setResetRating(undefined);
+      setResetRating(false);
     }, TimeInSeconds.TIME_1000);
   }, [resetRating]);
   const SectionBlock = ({ slugIndex, title, content }: ItemProps) => (
@@ -88,9 +88,11 @@ const Filters = ({
     if (item.slug === FilterType.SKILL_LEVELS) {
       return (
         <SkillRatingsFilter
+          selectedSkillRating={setSkillLevel}
           SkillLevelRangeData={SkillLevelRangeData}
           setRatingRangeData={setRatingRangeData}
           resetRating={resetRating}
+          skillLevel={skillLevel}
         />
       );
     } else {

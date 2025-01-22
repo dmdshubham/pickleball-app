@@ -68,11 +68,12 @@ const NearbyTab = () => {
         location.longitude,
         willing_to_travel_miles ?? SliderValues.MIN,
       );
+      const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
         location.latitude,
         location.longitude,
-        willing_to_travel_miles ?? SliderValues.MIN,
+        extraParam
       );
     }
   }, [location]);

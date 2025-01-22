@@ -63,6 +63,10 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
   );
+  const [skillLevel, setSkillLevel] = useState<{ min?: string; max?: string }>({
+    min: '',
+    max: '',
+  });
   const userProps = useUserTrackingProps();
   const { friendsLookingToPlayData, getFriendsLookingToPlay } =
     useFriendsPlay();
@@ -76,13 +80,17 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   );
   useEffect(() => {
     if (location?.latitude && location?.longitude) {
-      getGameCourtList(location.latitude, location.longitude, sliderValue);
-      if (!friendsLookingToPlayData) {
-        // If API not already hit in nearby
-        !isGuestLogin && getFriendsLookingToPlay(initialPageCount);
-      }
+      getFilteredCourtList(location);
     }
   }, [location]);
+
+  useEffect(()=>{
+    if (!friendsLookingToPlayData) {
+      // If API not already hit in nearby
+      !isGuestLogin && getFriendsLookingToPlay(initialPageCount);
+    }
+    return clearFilter()
+  }, [])
 
   useEffect(() => {
     if (searchedLocation) setLocation(searchedLocation);
@@ -103,6 +111,17 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
     }
   }, [nearByGameData]);
 
+  const clearFilter = () => {
+    GameFilterData.map((filters)=>{
+      const filterContent = filters.content.map((filterOption)=>{
+        filterOption.isSelected = false;
+        return filterOption
+      })
+      filters.content = filterContent;
+      return filters
+    })
+  }
+
   const createGame = () => {
     if (isGuestLogin) {
       setShowGuestModal(true);
@@ -115,14 +134,31 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
   };
 
   const handleClose = () => {
+    getFilteredCourtList(location)
+    setIsVisibleGamesFilter(false);
+  };
+
+  const getFilteredCourtList = (location) => {
+    let filterParam = '';
+    GameFilterData.map((filters)=>{
+      filters.content.map((filterOption)=>{
+        if(filterOption.isSelected){
+          filterParam += `&${filters.apiKey}=${filterOption.apiValue}`
+        }
+      })
+    })
+    if(skillLevel.min){ // if Skill selected
+      filterParam += `&skill_min_level=${skillLevel.min}&skill_max_level=${skillLevel.max}`
+    }
     if (location?.latitude && location?.longitude) {
-      getGameCourtList(location.latitude, location.longitude, sliderValue);
+      const extraParam = `radius=${sliderValue}${filterParam}`
+      getGameCourtList(location.latitude, location.longitude, extraParam );
       if (!friendsLookingToPlayData) {
         getFriendsLookingToPlay(initialPageCount);
       }
     }
-    setIsVisibleGamesFilter(false);
-  };
+  }
+
   const { t } = useTranslation();
 
   const { isLoading: isLocationFetching } = useFetchLocation({});
@@ -317,6 +353,8 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
           isMultiSelection={true}
           sliderValue={sliderValue}
           setSliderValue={setSliderValue}
+          setSkillLevel={setSkillLevel}
+          clearFilter={clearFilter}
         />
       ) : null}
       {showGuestModal ? (
