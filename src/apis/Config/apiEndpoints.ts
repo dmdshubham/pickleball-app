@@ -4,6 +4,7 @@ export const GAME_ENDPOINT = 'v1/games';
 export const GROUP_ENDPOINT = 'v1/groups';
 export const USER_ENDPOINT = 'v1/users';
 export const DATA_ENDPOINT = '/v2/data';
+export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
@@ -84,8 +85,9 @@ const API_ENDPOINTS = {
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
-  GAME_INVITE_FRIENDS: 'invite-friends', // v1/games/<GAME_ID>/invite-friends
-  GAME_INVITE_GROUPS: `${GAME_ENDPOINT}/invite-groups`,
+  GAME_INVITE_FRIENDS: 'invite-friends',  // v1/games/<GAME_ID>/invite-friends
+  GAME_INVITE_GROUPS:`${GAME_ENDPOINT}/invite-groups`,
+  PICKUP_GAME_INVITE_GROUPS:`${PICKUP_GAME_ENDPOINT}/invite-groups`,
 };
 
 export default API_ENDPOINTS;

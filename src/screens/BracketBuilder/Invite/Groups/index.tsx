@@ -1,57 +1,52 @@
-import { InviteGroupList, ProfileImages } from '../../../../data/DummyDataList';
-import React, { useState } from 'react';
-import { FlatList, Text, View } from 'react-native';
-import GroupSelector from '@screens/GameInvite/components/GroupSelector';
-import { styles } from './style';
 import Button from '@components/Button';
-import { ButtonRole, Color } from '@constants/common';
-import { t } from 'i18next';
+import { ButtonRole, Color, CountInt, Length } from '@constants/common';
+import { useGetUserGroups } from '@redux/hooks/useGetUserGroups';
+import GroupGameInvite from '@screens/GameInvite/GroupGameInvite';
+import React, { useEffect, useMemo, useState } from 'react';
+import { View } from 'react-native';
+import { styles } from './style';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
+import { gameId } from '../../../../data/DummyDataList';
 
 const InviteGroups = () => {
-  const [inviteGroupList, setInviteGroupList] = useState(InviteGroupList);
-  const [selectedGroups, setSelectedGroups] = useState([]);
+  const [selectedGroups, setSelectedGroups] = useState<number[]>([]);
+  const { userGroupData, getUserGroups } = useGetUserGroups();
+  const { pickupGameInviteGroups } = useGameInvite();
 
-  const onGroupSelect = group => {
-    if (selectedGroups.indexOf(group.groupId) != -1) {
-      setSelectedGroups(selectedGroups.filter(id => id !== group.groupId));
+  useEffect(() => {
+    getUserGroups();
+  }, []);
+
+  const onGroupSelect = (groupId: number) => {
+    if (selectedGroups.indexOf(groupId) !== -CountInt.count1) {
+      setSelectedGroups(selectedGroups.filter(id => id !== groupId));
     } else {
-      setSelectedGroups([...selectedGroups, group.groupId]);
+      setSelectedGroups([...selectedGroups, groupId]);
     }
   };
-
-  const renderGroups = ({
-    item,
-    index,
-  }: {
-    item: GroupProps;
-    index: number;
-  }) => {
-    return (
-      <GroupSelector
-        groupProfileImages={ProfileImages}
-        groupName={item.groupName}
-        onSelect={() => onGroupSelect(item)}
-      />
-    );
+  const handleSendInvite = () => {
+    pickupGameInviteGroups({ gameId, group_id: selectedGroups });
   };
+
+  const isButtonDisabled = useMemo(() => {
+    return selectedGroups.length === Length.length0;
+  }, [selectedGroups.length, Length.length0]);
 
   return (
     <View style={styles.friendsContainer}>
-      <FlatList
-        showsVerticalScrollIndicator={false}
-        data={inviteGroupList}
-        extraData={inviteGroupList}
-        keyExtractor={(item, index) => index.toString()}
-        scrollEnabled={true}
-        renderItem={renderGroups}
-        contentContainerStyle={styles.playerList}
+      <GroupGameInvite
+        onGroupSelect={onGroupSelect}
+        userGroups={userGroupData ?? []}
       />
-      <Button
-        onPress={() => {}}
-        color={Color.arcticLime}
-        role={ButtonRole.primary}
-        title={t('Labels.brackets.sendInvites')}
-      />
+      <View style={styles.buttonContainer}>
+        <Button
+          onPress={handleSendInvite}
+          color={Color.arcticLime}
+          role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
+          disabled={isButtonDisabled}
+          title={'Labels.brackets.sendInvites'}
+        />
+      </View>
     </View>
   );
 };

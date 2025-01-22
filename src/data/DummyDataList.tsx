@@ -1297,6 +1297,7 @@ export const scheduleGameDayData = [
   { date: 'Fri Jan 24', isToday: false, time: '08:00 AM', isSelected: false },
 ];
 
+export const gameId = '3bdd13a2-fe6b-4340-9704-853552fd8d52';
 export const scrambleEndRepeatDummyData = [
   { label: 'End after 3 times', value: 'End after 3 times' },
   { label: 'End after 5 times', value: 'End after 5 times' },
