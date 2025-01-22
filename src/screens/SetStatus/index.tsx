@@ -52,17 +52,17 @@ const SetStatus = ({ route }: SetStatusProps) => {
 
   useEffect(() => {
     if (route?.params?.fromActionButton) {
-      setTab(Labels.setStatus.playing);
+      setTab(Labels.setStatus.playingAt);
     } else {
       switch (status) {
-      case Labels.setStatus.Want_To_Play:
-        setTab(Labels.setStatus.Want_To_Play);
-        break;
-      case Labels.setStatus.playing:
-        setTab(Labels.setStatus.playing);
-        break;
-      default:
-        setTab(Labels.setStatus.Not_Playing);
+        case Labels.setStatus.Want_To_Play:
+          setTab(Labels.setStatus.Want_To_Play);
+          break;
+        case Labels.setStatus.playing:
+          setTab(Labels.setStatus.playingAt);
+          break;
+        default:
+          setTab(Labels.setStatus.Not_Playing);
       }
     }
   }, [status]);
@@ -76,12 +76,12 @@ const SetStatus = ({ route }: SetStatusProps) => {
 
   const isSaveDisable = () => {
     switch (tabName) {
-    case Labels.setStatus.Want_To_Play:
-      return !selectedCourts?.length || !selectedTimes?.length;
-    case Labels.setStatus.playing:
-      return !selectedPlayingCourt;
-    default:
-      return false;
+      case Labels.setStatus.Want_To_Play:
+        return !selectedCourts?.length || !selectedTimes?.length;
+      case Labels.setStatus.playingAt:
+        return !selectedPlayingCourt;
+      default:
+        return false;
     }
   };
 
@@ -95,7 +95,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
         navigate(PADDLE_UNLOCKED);
       }
       amplitudeTrackEvent(
-        status === Labels.setStatus.playing
+        status === Labels.setStatus.playingAt
           ? amplitudeEvents.CHECK_IN
           : amplitudeEvents.SAVE,
         userProps,
@@ -107,36 +107,36 @@ const SetStatus = ({ route }: SetStatusProps) => {
     };
 
     switch (tabName) {
-    case Labels.setStatus.Want_To_Play:
-      setCurrentStep(CourtAndTimeListType.TIMES);
-      const preferredLocationsId = selectedCourts?.map(court =>
-        Number(court?.location_id),
-      );
-      const preferredTimeId = selectedTimes?.map(time => time?.id);
-      const statusPayload = {
-        status: Labels.setStatus.Want_To_Play,
-        preferred_time_id: preferredTimeId,
-        preferred_locations_id: preferredLocationsId,
-      };
-      commonActions(statusPayload, AVAILABILITY_SET);
-      break;
-    case Labels.setStatus.playing:
-      commonActions(
-        {
-          status: Labels.setStatus.playing,
-          playing_location_id: selectedPlayingCourt?.location_id,
-        },
-        HOME_FEED,
-      );
-      break;
-    case Labels.setStatus.Not_Playing:
-      commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
-      break;
-    default:
-      break;
+      case Labels.setStatus.Want_To_Play:
+        setCurrentStep(CourtAndTimeListType.TIMES);
+        const preferredLocationsId = selectedCourts?.map(court =>
+          Number(court?.location_id),
+        );
+        const preferredTimeId = selectedTimes?.map(time => time?.id);
+        const statusPayload = {
+          status: Labels.setStatus.Want_To_Play,
+          preferred_time_id: preferredTimeId,
+          preferred_locations_id: preferredLocationsId,
+        };
+        commonActions(statusPayload, AVAILABILITY_SET);
+        break;
+      case Labels.setStatus.playingAt:
+        commonActions(
+          {
+            status: Labels.setStatus.playingAt,
+            playing_location_id: selectedPlayingCourt?.location_id,
+          },
+          HOME_FEED,
+        );
+        break;
+      case Labels.setStatus.Not_Playing:
+        commonActions({ status: Labels.setStatus.Not_Playing }, HOME_FEED);
+        break;
+      default:
+        break;
     }
   };
- 
+
   const handleOnCourtSelect = court => {
     setSelectedPlayingCourt(court);
   };
@@ -147,29 +147,29 @@ const SetStatus = ({ route }: SetStatusProps) => {
 
   const renderContent = (tabName: string) => {
     switch (tabName) {
-    case Labels.setStatus.Not_Playing:
-      return <NotAvailableView adData={null} />;
-    case Labels.setStatus.Want_To_Play:
-      return (
-        <SetStatusAvailable
-          onSelectCourts={setSelectedCourts}
-          onSelectTimes={setSelectedTimes}
-          onSave={(courts, times) => {
-            setSelectedCourts(courts);
-            setSelectedTimes(times);
-            handleSave();
-          }}
-        />
-      );
-    case Labels.setStatus.playing:
-      return <SetStatusPlaying onCourtSelect={handleOnCourtSelect} />;
-    default:
-      return null;
+      case Labels.setStatus.Not_Playing:
+        return <NotAvailableView adData={null} />;
+      case Labels.setStatus.Want_To_Play:
+        return (
+          <SetStatusAvailable
+            onSelectCourts={setSelectedCourts}
+            onSelectTimes={setSelectedTimes}
+            onSave={(courts, times) => {
+              setSelectedCourts(courts);
+              setSelectedTimes(times);
+              handleSave();
+            }}
+          />
+        );
+      case Labels.setStatus.playingAt:
+        return <SetStatusPlaying onCourtSelect={handleOnCourtSelect} />;
+      default:
+        return null;
     }
   };
 
   const getNextTitle = () => {
-    if (tabName === Labels.setStatus.playing) {
+    if (tabName === Labels.setStatus.playingAt) {
       return Buttons.CHECKIN;
     } else if (
       tabName === Labels.setStatus.Want_To_Play &&
@@ -203,7 +203,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
               tabHeaders={[
                 Labels.setStatus.Not_Playing,
                 Labels.setStatus.Want_To_Play,
-                Labels.setStatus.playing,
+                Labels.setStatus.playingAt,
               ]}
               fromSetStatus={true}
             />

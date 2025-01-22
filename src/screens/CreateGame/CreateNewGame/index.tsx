@@ -66,7 +66,7 @@ const CreateNewGame = ({ route }) => {
   const [startTimeValue, setStartTimeValue] = useState(null);
   const [endTimeValue, setEndTimeValue] = useState(null);
 
-  const [selectedUnlimited, setSelectedUnlimited] = useState(true);
+  const [selectedUnlimited, setSelectedUnlimited] = useState(gameDetails?.max_players > 0 ? false: true);
   const [numberOfPlayers, setNumberOfPlayers] = useState('');
   const [description, setDescription] = useState('');
   const { loading, editGameDetails, gameFormatInfo, gamePlayerInfo } =
@@ -115,7 +115,7 @@ const CreateNewGame = ({ route }) => {
         setGameType('');
         setPlayerType(0);
         setGameFormats(0);
-        setSelectedUnlimited(true);
+        setSelectedUnlimited(gameDetails?.max_players > 0 ? false: true);
         setIsDuprConnectionReq(false);
         setIsResultSubmitToDupr(false);
         setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));

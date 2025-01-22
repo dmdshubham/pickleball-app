@@ -63,6 +63,9 @@ export const Buttons = {
   CREATE: 'Create',
   SAVE_GROUP_SETTING: 'Save group settings',
   INVITE_PLAYERS: 'Invite Players',
+  SAVE_CHANGES: 'Save changes',
+  DUPLICATE: 'Duplicate',
+  YES: 'Yes',
 };
 
 export const Placeholders = {
@@ -87,6 +90,7 @@ export const Placeholders = {
   ENTER_NEW_EMAIL: 'Enter a new email',
   ENTER_UNIVERSITY_EMAIL: 'Enter university email',
   PLACEHOLDER_ZERO_NUMBER: 0,
+  RATTING_FROM_PLACEHOLDER: '2.000',
 };
 
 export const Labels = {
@@ -282,7 +286,7 @@ export const Labels = {
     allPlayersDuprGame:
       'Require all players agree to submit results to DUPR prior to game start',
     youAreOrganiser: 'You’re the organiser',
-    GamePermission: 'Game Permissions', 
+    GamePermission: 'Game Permissions',
     GameOptions: 'Game Options',
     allowPlayerTo: 'Allow players to',
     gameRepeate: 'Does this game repeat',
@@ -358,6 +362,7 @@ export const Labels = {
     Not_Playing: 'Not playing',
     Want_To_Play: 'Want to play',
     playing: 'Playing',
+    playingAt: 'Playing at',
     You_Not_Looking: 'You’re not looking to play right now.',
     Let_Others_Know:
       'Let others know when you’re available to play by selecting courts & times.',
@@ -672,6 +677,12 @@ export const Labels = {
     addLocation: 'Add location',
     roundRobin: 'Round Robin',
     bracketType: 'Bracket type',
+    starts: 'Starts',
+    ends: 'Ends',
+    endRepeat: 'End repeat',
+    playoffFormat: 'Playoff format',
+    allowPlayersToEnterScore:
+      'Allow players in the pool/court to enter their own scores',
   },
   brackets: {
     pickupPickleball: 'Pickup Pickleball',
@@ -680,22 +691,11 @@ export const Labels = {
     cancelGame: 'Cancel Game',
     subPlayer: 'Sub a player',
     backRound: 'Back to Round 2',
-    deleteAllRoundsDescription:
-      'Are you sure you want to delete all rounds and matches and start the game day over?',
-    cancelGameDesc:
-      'Are you sure you wan to cancel this game? Cancelled games are not used for statistics or ratings.',
-    deleteAllmMtchesRound:
-      'Are you sure you want to delete all matches from Round 3 and unlock Round 2?',
     lockOtp: 'Lock Opt in/Out',
-    lockOptText:
-      'Click on Opt in/Out to create and edit courts and start the matches.',
     playersNumber: '17 Players',
     optOut: 'Opt Out',
     sendInvites: 'Send Invites',
     searchName: 'Search Name',
-    lockOptPoolsText:
-      'Click on Opt in/Out to create and edit pools and start the matches.',
-    emptyFriendText:'Search friends with your following list'  
   },
 };
 

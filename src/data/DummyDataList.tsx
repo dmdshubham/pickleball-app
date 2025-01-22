@@ -3,9 +3,9 @@ import {
   CalendarYellow,
   UserYellow,
   Tournaments_near,
-  DublicateIcon,
+  DuplicateIcon,
   EditIconPencil,
-  DelectTrashIcon,
+  DeleteTrashIcon,
   UsersIcon,
   CrossIcon,
 } from '@assets/images';
@@ -16,6 +16,8 @@ import {
   ProfileEnum,
   SliceNames,
   Color,
+  Length,
+  CountInt,
 } from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
@@ -686,27 +688,35 @@ export const roundRobinBracketTypeDummyData = [
 ];
 
 export const scrambleGenderDummyData = [
-  { label: 'Any', value: 1 },
-  { label: 'Womens', value: 2 },
-  { label: 'Mens', value: 3 },
+  { label: 'Any', value: 'Any' },
+  { label: 'Womens', value: 'Womens' },
+  { label: 'Mens', value: 'Mens' },
 ];
 
 export const scrambleRepeatDummyData = [
-  { label: 'Never', value: 1 },
-  { label: 'Every Day', value: 2 },
-  { label: 'Every Week', value: 3 },
-  { label: 'Every 2 Weeks', value: 4 },
+  { label: 'Does not repeat', value: 'Does not repeat' },
+  { label: 'Every Day', value: 'Every Day' },
+  { label: 'Every Week', value: 'Every Week' },
+  { label: 'Every month', value: 'Every month' },
 ];
 
-export const scrambleAgeData = Array.from({ length: 90 }, (_, i) => {
-  const age = i + 10;
-  return { label: `${age}`, value: age };
+export const scrambleAgeData = Array.from(
+  { length: Length.length80 },
+  (_, i) => {
+    const age = i + CountInt.count11;
+    return { label: `${age}`, value: age };
+  },
+);
+
+export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
+  const maxPlayer = i + CountInt.count2;
+  return { label: `${maxPlayer}`, value: maxPlayer };
 });
 export const scrambleStopAutomationPriorData = [
-  { label: '30 minutes', value: 1 },
-  { label: '60 minutes', value: 2 },
-  { label: '90 minutes', value: 3 },
-  { label: '1200 minutes', value: 4 },
+  { label: '30 minutes', value: '30 minutes' },
+  { label: '60 minutes', value: '60 minutes' },
+  { label: '90 minutes', value: '90 minutes' },
+  { label: '120 minutes', value: '120 minutes' },
 ];
 
 export const friendsDummyData = [
@@ -909,12 +919,12 @@ export const GameCardOptionsData = [
   },
   {
     title: 'Labels.brackets.dublicate',
-    icon: <DublicateIcon />,
+    icon: <DuplicateIcon />,
     value: 'Dublicate',
   },
   {
     title: 'Labels.brackets.delete',
-    icon: <DelectTrashIcon />,
+    icon: <DeleteTrashIcon />,
     value: 'Delete',
   },
 ];
@@ -1006,17 +1016,17 @@ export const ScoreCardOptionsData = [
   {
     title: 'Labels.brackets.cancelGame',
     icon: <CrossIcon color={Color.arcticLime} />,
-    id: 1,
+    value: 1,
   },
   {
     title: 'Labels.brackets.subPlayer',
     icon: <EditIconPencil />,
-    id: 2,
+    value: 2,
   },
   {
     title: '2 of 3 all to 11 by 2',
     icon: <UsersIcon />,
-    id: 3,
+    value: 3,
   },
 ];
 
@@ -1107,7 +1117,7 @@ export const tabsWithKingOfCourt = [
   { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
 ];
 
-export const scollableTabs = [
+export const scrollableTabs = [
   { label: 'Playing', count: 3 },
   { label: 'Not Playing', count: 3 },
   { label: 'Waitlist', count: 3 },
@@ -1285,4 +1295,16 @@ export const scheduleGameDayData = [
   { date: 'Wed Jan 22', isToday: false, time: '08:00 AM', isSelected: true },
   { date: 'Thu Jan 23', isToday: false, time: '08:00 AM', isSelected: false },
   { date: 'Fri Jan 24', isToday: false, time: '08:00 AM', isSelected: false },
+];
+
+export const gameId = '3bdd13a2-fe6b-4340-9704-853552fd8d52';
+export const scrambleEndRepeatDummyData = [
+  { label: 'End after 3 times', value: 'End after 3 times' },
+  { label: 'End after 5 times', value: 'End after 5 times' },
+];
+
+export const scramblePlayOffFormatData = [
+  { label: 'Round Robin', value: 1 },
+  { label: 'Single Elimination', value: 2 },
+  { label: 'Double Elimination', value: 3 },
 ];

@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { RouteProp, useRoute } from '@react-navigation/native';
+import moment from 'moment';
+import { DateData } from 'react-native-calendars';
+
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
+  CountInt,
   DateFormat,
   Fonts,
   FontSizes,
@@ -13,6 +18,7 @@ import {
   Percentages,
   Spacing,
 } from '@constants/common';
+import * as screens from '@constants/screens';
 import Input from '@components/TextInput';
 import CustomDropDown from '@components/CustomeDropDown';
 import {
@@ -22,25 +28,25 @@ import {
   ProfileEdit,
 } from '@assets/images';
 import Button from '@components/Button';
-import { goBack } from '@utils/navUtils';
-import { RouteProp, useRoute } from '@react-navigation/native';
-import { RootStackParamList } from '../../../types/navigationTypes';
-import ToggleOptions from '../components/ToggleOption';
-import { EditableRowPropTypes } from '../types';
-import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
-import { bracketTypeData } from '../../../data/DummyDataList';
+import { goBack, navigate } from '@utils/navUtils';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
-import { formatDate } from '@utils/commonUtils';
-import moment from 'moment';
+import CalendarDateSelectModal from '@components/CalendarModal';
+import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
+
+import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
+import { EditableRowPropTypes } from '../types';
+import { bracketTypeData } from '../../../data/DummyDataList';
+import { RootStackParamList } from '../../../types/navigationTypes';
+import ToggleOptions from '../components/ToggleOption';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
 const CreateAndPlay = () => {
   const route = useRoute<CreateAndPlayRouteProps>();
   const [eventName, setEventName] = useState<string>(
-    formatDate(moment().toString(), DateFormat.MMM_DD_YYYY),
+    moment().format(DateFormat.MMM_DD_YYYY),
   );
   const [bracketType, setBracketType] = useState<string>('');
   const [dateTime, setDateTime] = useState<string>('');
@@ -49,6 +55,14 @@ const CreateAndPlay = () => {
   const [isPrivate, setIsPrivate] = useState<boolean>(false);
   const [countInDupr, setCountInDupr] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
+  const [showDatePicker, setShowDatePicker] = useState<boolean>(false);
+  const [selectedDate, setSelectedDate] = useState<DateData>();
+  const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
+
+  const maxDate = moment()
+    .add(CountInt.count1, CalendarGameType.MONTH)
+    .valueOf();
+  const minDate = moment().valueOf();
 
   const EditableRowWithIcon = ({
     label,
@@ -86,15 +100,19 @@ const CreateAndPlay = () => {
   const isDisabled = !eventName || !bracketType || !location;
 
   const _handleContinueButton = React.useCallback(() => {
-    let playNowParamas = {
+    let playNowParams = {
       event_name: eventName,
       bracket_type: bracketType,
-      date_time: dateTime,
+      date_time:
+        dateAndTime !== BracketBuilderEnum.NOW
+          ? dateAndTime
+          : moment().format(DateFormat.MMM_DD_YYYY),
       court_location: location?.court_name,
       is_play_off: playOff,
       is_private: isPrivate,
       count_dupr_ratings: countInDupr,
     };
+    navigate(screens.BRACKET_GAME_DETAILS);
   }, [
     eventName,
     bracketType,
@@ -144,9 +162,9 @@ const CreateAndPlay = () => {
           />
           <EditableRowWithIcon
             iconComponent={<ClockWithBackgroundIcon />}
-            value="Now"
+            value={dateAndTime}
             label="Labels.brackets.DateAndTime"
-            onPress={() => {}}
+            onPress={() => setShowDatePicker(true)}
           />
           <EditableRowWithIcon
             iconComponent={
@@ -179,6 +197,7 @@ const CreateAndPlay = () => {
           </View>
           <View style={createAndPlayStyles.buttonWrapper}>
             <Button
+              activeOpacity={Opacity.opacity7}
               role={ButtonRole.transparentContainerYellow}
               width={Percentages.percent45}
               onPress={goBack}
@@ -186,6 +205,7 @@ const CreateAndPlay = () => {
               title="Buttons.CANCEL"
             />
             <Button
+              activeOpacity={Opacity.opacity7}
               role={isDisabled ? ButtonRole.default : ButtonRole.primary}
               width={Percentages.percent45}
               onPress={_handleContinueButton}
@@ -224,6 +244,26 @@ const CreateAndPlay = () => {
           />
         </View>
       </CustomBottomSheet>
+      <CalendarDateSelectModal
+        onPressClose={() => setShowDatePicker(false)}
+        isVisible={showDatePicker}
+        minDate={minDate}
+        maxDate={maxDate}
+        initialDate={moment().toString()}
+        onDayPress={(day: DateData) => {
+          setSelectedDate(day);
+        }}
+        markedDates={{
+          [selectedDate?.dateString]: {
+            selected: true,
+            disableTouchEvent: true,
+          },
+        }}
+        isTimeSelect
+        selectedTime={val =>
+          setDateAndTime(moment(val).format(DateFormat.MMM_DD_YYY_h_MM_A))
+        }
+      />
     </CommonSafeAreaView>
   );
 };

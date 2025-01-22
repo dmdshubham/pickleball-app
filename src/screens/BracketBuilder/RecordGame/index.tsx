@@ -32,7 +32,7 @@ import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import { formatDate } from '@utils/commonUtils';
 import * as screens from '@constants/screens';
-import CalendarDateSeleteModal from '@components/CalendarModal';
+import CalendarDateSelectModal from '@components/CalendarModal';
 import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
 import { EditableRowPropTypes } from '../types';
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
@@ -97,9 +97,10 @@ const RecordGame = () => {
   const _handleContinueButton = React.useCallback(() => {
     let playNowParamas = {
       event_name: eventName,
-      date_time: dateAndTime !== BracketBuilderEnum.NOW
-        ? dateAndTime
-        : formatDate(moment().toString(), DateFormat.MMM_DD_YYYY),
+      date_time:
+        dateAndTime !== BracketBuilderEnum.NOW
+          ? dateAndTime
+          : moment().format(DateFormat.MMM_DD_YYYY),
       court_location: location?.court_name,
       is_private: isPrivate,
       count_dupr_ratings: countInDupr,
@@ -210,7 +211,7 @@ const RecordGame = () => {
           />
         </View>
       </CustomBottomSheet>
-      <CalendarDateSeleteModal
+      <CalendarDateSelectModal
         onPressClose={() => setShowDatePicker(false)}
         isVisible={showDatePicker}
         minDate={minDate}
@@ -227,7 +228,7 @@ const RecordGame = () => {
         }}
         isTimeSelect
         selectedTime={val =>
-          setDateAndTime(formatDate(val, DateFormat.MMM_DD_YYY_h_MM_A))
+          setDateAndTime(moment(val).format(DateFormat.MMM_DD_YYY_h_MM_A))
         }
       />
     </CommonSafeAreaView>

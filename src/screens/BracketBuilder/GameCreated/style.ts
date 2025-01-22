@@ -5,6 +5,7 @@ import {
   Position,
   Spacing
 } from '@constants/common';
+import { rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -26,6 +27,8 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     backgroundColor: Color.transparent,
     paddingTop: Spacing.xxSmall,
-  }
-  
+  },
+  emptyFriendsIcon: {
+    marginVertical: rw(Spacing.large3),
+  },
 });

@@ -1,16 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, ScrollView, TextInput, TouchableOpacity } from 'react-native';
 import {
+  ButtonRole,
   Color,
+  CountInt,
   FontSizes,
   Fonts,
   IconSize,
   InputMode,
   Length,
   Opacity,
+  Percentages,
   Spacing,
 } from '@constants/common';
-import { styles } from './styles';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
@@ -18,57 +20,174 @@ import { goBack, navigate } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
+  maxPlayerData,
   roundRobinBracketTypeDummyData,
   scrambleAgeData,
+  scrambleEndRepeatDummyData,
   scrambleGenderDummyData,
+  scramblePlayOffFormatData,
   scrambleRepeatDummyData,
   scrambleStopAutomationPriorData,
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import { ADD_PLAYEERS } from '@constants/screens';
-import DateTimeComponent from './components/DateTimeComponent';
+import { ADD_PLAYEERS, PICKUP_CREATED_GAMES } from '@constants/screens';
 import { DateData } from 'react-native-calendars';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
   bracketBuilderStyles,
   createAndPlayStyles,
 } from '@screens/BracketBuilder/styles';
-import { CrossIcon, LocBlack, ProfileEdit } from '@assets/images';
+import {
+  CrossIcon,
+  DeleteTrashIcon,
+  LocBlack,
+  ProfileEdit,
+} from '@assets/images';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import { EditableRowPropTypes } from '@screens/BracketBuilder/types';
 import { useRoute } from '@react-navigation/native';
 import { BracketFormatEnum } from '@enums/ENUM';
+import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
+import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
+import moment from 'moment';
+import { regex } from '@utils/commonUtils';
+import Button from '@components/Button';
+import { Buttons } from '@constants/labels';
+import { DuplicateIcon } from '@assets/images/duplicateIcon';
+import CommonAlertModal from '@components/CommonAlertModal';
+import { ScoreFormatOption, ScrambleBasicInfoProps } from './types';
+import { styles } from './styles';
+import DateTimeComponent from './components/DateTimeComponent';
 
-const ScrambleBasicinfo = ({}) => {
+const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
+  format: propFormat,
+  isEdit: propIsEdit,
+}) => {
   const { t } = useTranslation();
   const route = useRoute();
-  const { format } = route.params;
+  const { format: routeFormat, isEdit: routeIsEdit } = route.params || {};
+  const format = propFormat || routeFormat;
+  const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
+
   const [eventName, setEventName] = useState('');
-  const [bracketType, setBracketType] = useState('');
-  const [scrambleType, setScrambleType] = useState('');
-  const [gender, setGender] = useState('');
+  const [bracketType, setBracketType] = useState<string | number>('');
+  const [maxPlayer, setMaxPlayer] = useState<string | number>('');
+  const [gender, setGender] = useState<string | number>('');
   const [isWaitingList, setIsWaitingList] = useState(false);
   const [isPlayOff, setIsPlayOff] = useState(false);
   const [isPrivet, setIsPrivet] = useState(false);
   const [countRating, setCountRating] = useState(false);
-  const [fromValue, setFromValue] = useState('');
-  const [toValue, setToValue] = useState('');
-  const [repeatValue, setRepeatValue] = useState('');
+  const [fromValue, setFromValue] = useState<number | string>('');
+  const [toValue, setToValue] = useState<number | string>('');
+  const [repeatValue, setRepeatValue] = useState<string | number>('');
+  const [repeatEndValue, setRepeatEndValue] = useState<string | number>('');
   const [ratingFrom, setRatingFrom] = useState('');
   const [ratingTo, setRatingTo] = useState('');
-  const [selectedDate, setSelectedDate] = useState<DateData | null>(null);
-  const [automationValue, setAutomationValue] = useState('');
-  const [selectedTime, setSelectedTime] = useState('');
+  const [selectedStartDate, setSelectedStartDate] = useState<DateData | null>(
+    null,
+  );
+  const [selectedEndDate, setSelectedEndDate] = useState<DateData | null>(null);
+  const [automationValue, setAutomationValue] = useState<string | number>('');
+  const [specifyGroupMoveValue, setSpecifyGroupMoveValue] = useState<
+    string | number
+  >('');
+  const [playoffFormatValue, setPlayoffFormatValue] = useState<string | number>(
+    '',
+  );
+  const [selectedStartTime, setSelectedStartTime] = useState<string>('');
+  const [selectedEndTime, setSelectedEndTime] = useState<string>('');
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
+  const [allowToEditScore, setAllowToEditScore] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [location, setLocation] = useState<CourtTypeProps>();
+  const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
+  const [selectedScoreFormat, setSelectedScoreFormat] = useState<
+    number | string
+  >('');
+  const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
+  const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
 
-  const checkNextButton = () => {};
+  const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
+  const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
 
-  const onClickNext = () => {
-    navigate(ADD_PLAYEERS);
+  useEffect(() => {
+    getScoreFormatsList();
+  }, []);
+
+  useEffect(() => {
+    if (scoreFormat.length > Length.length0) {
+      const transformedScoreFormats = scoreFormat.map(
+        ({ title, score_format_id }) => ({
+          label: title,
+          value: score_format_id,
+        }),
+      );
+      setAllScoreFormat(transformedScoreFormats);
+    }
+  }, [scoreFormat]);
+
+  const checkNextButton = () =>
+    hasAllRequiredFields() ? ButtonRole.primary : ButtonRole.default;
+
+  const hasAllRequiredFields = () => {
+    return (
+      eventName &&
+      gender &&
+      fromValue &&
+      toValue &&
+      ratingFrom &&
+      ratingTo &&
+      repeatValue
+    );
+  };
+
+  const onClickNext = async () => {
+    // TODO : Some fields are static because still discussion going on
+    // allowToEditScore,format_id,playoff
+    const data = {
+      bracket_format_id: 1,
+      format_id: 1,
+      name: eventName,
+      gender: gender,
+      age_range_from: parseInt(fromValue),
+      age_range_to: parseInt(toValue),
+      rating_range_from: parseInt(ratingFrom),
+      rating_range_to: parseInt(ratingTo),
+      score_format_id: parseInt(selectedScoreFormat),
+      max_players: maxPlayer,
+      date_time_start: formatTime(
+        selectedStartDate?.dateString,
+        selectedStartTime,
+      ),
+      date_time_end: formatTime(selectedEndDate?.dateString, selectedEndTime),
+      repeated: repeatValue,
+      end_repeated: repeatEndValue,
+      location_description: location?.court_name?.trim(),
+      use_waiting_list: isWaitingList,
+      stop_automation_prior_to_start: automationValue,
+      playoff_format: isPlayOff,
+      set_private: isPrivet,
+      allow_players_to_invite_others: allowInvite,
+      count_in_dupr_ratings: countRating,
+      end_repeated_time: '2024-11-27T00:00:00Z', // This is mandatory, static for now
+      custom_number_of_days: 5, // This is mandatory, static for now
+    };
+    const response = await sendNewPickupGameDetails(data);
+    if (response) {
+      //TODO : Will remove this navigate and screen in new PR
+      // navigate(ADD_PLAYEERS);
+      navigate(PICKUP_CREATED_GAMES, {
+        isGameAccepted: true,
+        isOrganiser: true,
+        format: BracketFormatEnum.SCRAMBLE,
+      });
+    }
+  };
+
+  const formatTime = (date: string, time: string) => {
+    return moment(`${date} ${time}`, 'YYYY-MM-DD hh:mm a').utc().toISOString();
   };
 
   const onWaitingListToggle = (isEnabled: boolean) => {
@@ -87,23 +206,51 @@ const ScrambleBasicinfo = ({}) => {
     setAllowInvite(isEnabled);
   };
 
-  const handleRatingInput = (val: string) => {
-    if (val === '') {
-      setRatingTo('');
-      return;
-    }
-    if (val === '.' || /^[2-8]\.?$/.test(val)) {
-      setRatingTo(val);
-      return;
-    }
-    if (/^[2-8]$/.test(val)) {
-      val = `${val}.`;
-    }
-    const regex = /^[2-8]\.\d{0,3}$/;
-    if (regex.test(val)) {
-      setRatingTo(val);
-    }
+  const allowPlayerToScoreToggle = (isEnabled: boolean) => {
+    setAllowToEditScore(isEnabled);
   };
+
+  const handleRatingInput = (
+    val: string,
+    setValue: React.Dispatch<React.SetStateAction<string>>,
+  ) => {
+    if (val === '') {
+      setValue('');
+      return;
+    }
+    let formattedValue = val.replace(regex.skillReplace, '');
+    if (
+      !formattedValue.includes('.') &&
+      formattedValue.length > Length.length1
+    ) {
+      formattedValue = formattedValue[0] + '.' + formattedValue.slice(1);
+    }
+    const [integerPart, decimalPart = ''] = formattedValue.split('.');
+    const clampedInteger = Math.min(
+      Math.max(parseInt(integerPart || '0', 10), 2),
+      8,
+    );
+    formattedValue = `${clampedInteger}.${decimalPart}`;
+    setValue(formattedValue);
+  };
+
+  const onBlurFunction = (
+    value: string,
+    setValue: React.Dispatch<React.SetStateAction<string>>,
+  ) => {
+    const [integerPart, decimalPart = ''] = value.split('.');
+    const paddedDecimal = decimalPart.padEnd(3, '0').slice(0, 3);
+    const finalValue = `${integerPart}.${paddedDecimal}`;
+    setValue(finalValue);
+  };
+
+  const scrambleAgeToData = Array.from(
+    { length: Length.length90 - fromValue + CountInt.count1 },
+    (_, i) => {
+      const age = i + fromValue;
+      return { label: `${age}`, value: age };
+    },
+  );
 
   const EditableRowWithIcon = ({
     label,
@@ -139,9 +286,30 @@ const ScrambleBasicinfo = ({}) => {
   };
 
   return (
-    <CommonSafeAreaView style={styles.safeAreaContainer}>
-      <View style={styles.container}>
+    <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
+      <View style={isEdit ? styles.editContainer : styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
+          {isEdit ? (
+            <View style={styles.notAcceptBtnContainer}>
+              <Button
+                rightImageComponent={<DeleteTrashIcon />}
+                width={Percentages.percent45}
+                title={Buttons.DELETE + ' '}
+                role={ButtonRole.transparentContainerYellow}
+                color={Color.white}
+                onPress={() => setOpenDeleteAlert(true)}
+              />
+              <Button
+                rightImageComponent={<DuplicateIcon />}
+                iconColor={Color.chineseBlack}
+                width={Percentages.percent48}
+                color={Color.white}
+                title={Buttons.DUPLICATE + ' '}
+                role={ButtonRole.transparentContainerYellow}
+                onPress={() => setOpenDuplicateAlert(true)}
+              />
+            </View>
+          ) : null}
           <Text
             content={
               format == BracketFormatEnum.SCRAMBLE
@@ -223,7 +391,7 @@ const ScrambleBasicinfo = ({}) => {
                 ]}
               />
               <CustomeDropDown
-                data={scrambleAgeData}
+                data={scrambleAgeToData}
                 value={toValue}
                 setValue={setToValue}
                 dropDownStyle={{
@@ -248,11 +416,12 @@ const ScrambleBasicinfo = ({}) => {
               />
               <TextInput
                 style={styles.maxPlayerInput}
-                placeholder={t('Placeholders.PLACEHOLDER_ZERO')}
+                placeholder={t('Placeholders.RATTING_FROM_PLACEHOLDER')}
                 placeholderTextColor={Color.dimGray}
                 keyboardType={InputMode.numeric}
-                value={ratingFrom}
-                onChangeText={val => setRatingFrom(val)}
+                defaultValue={ratingFrom}
+                onChangeText={val => handleRatingInput(val, setRatingFrom)}
+                onBlur={() => onBlurFunction(ratingFrom, setRatingFrom)}
                 maxLength={Length.length5}
               />
             </View>
@@ -267,12 +436,13 @@ const ScrambleBasicinfo = ({}) => {
               />
               <TextInput
                 style={[styles.maxPlayerInput, { marginLeft: Spacing.large2 }]}
-                placeholder={t('Placeholders.PLACEHOLDER_ZERO')}
+                placeholder={t('Placeholders.RATTING_FROM_PLACEHOLDER')}
                 placeholderTextColor={Color.dimGray}
                 keyboardType={InputMode.numeric}
-                value={ratingTo}
-                onChangeText={val => handleRatingInput(val)}
-                maxLength={5}
+                defaultValue={ratingTo}
+                onChangeText={val => handleRatingInput(val, setRatingTo)}
+                onBlur={() => onBlurFunction(ratingTo, setRatingTo)}
+                maxLength={Length.length5}
               />
             </View>
           </View>
@@ -285,9 +455,9 @@ const ScrambleBasicinfo = ({}) => {
           {/*TODO: scoreFormat data comes from backend as per discuss with nick */}
 
           <CustomeDropDown
-            data={scrambleGenderDummyData}
-            value={scrambleType}
-            setValue={setScrambleType}
+            data={allScoreFormat}
+            value={selectedScoreFormat}
+            setValue={setSelectedScoreFormat}
             placeholder={t('Labels.scramble.scoreFormatPlaceholder')}
           />
 
@@ -296,13 +466,11 @@ const ScrambleBasicinfo = ({}) => {
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
-          {/*TODO: maxplayer data comes from backend as per discuss with nick */}
-
           <CustomeDropDown
-            data={scrambleGenderDummyData}
-            value={scrambleType}
-            setValue={setScrambleType}
-            placeholder={t('Labels.scramble.unlimited')}
+            data={maxPlayerData}
+            value={maxPlayer}
+            setValue={val => setMaxPlayer(val)}
+            placeholder={t('Labels.scramble.any')}
           />
 
           <Text
@@ -310,11 +478,28 @@ const ScrambleBasicinfo = ({}) => {
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
+          <Text
+            content={'Labels.scramble.starts'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
           <DateTimeComponent
-            selectedDate={selectedDate}
-            setSelectedDate={setSelectedDate}
-            setSelectedTime={setSelectedTime}
-            selectedTime={selectedTime}
+            selectedDate={selectedStartDate}
+            setSelectedDate={setSelectedStartDate}
+            setSelectedTime={setSelectedStartTime}
+            selectedTime={selectedStartTime}
+          />
+
+          <Text
+            content={'Labels.scramble.ends'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          <DateTimeComponent
+            selectedDate={selectedEndDate}
+            setSelectedDate={setSelectedEndDate}
+            setSelectedTime={setSelectedEndTime}
+            selectedTime={selectedEndTime}
           />
 
           <Text
@@ -325,7 +510,19 @@ const ScrambleBasicinfo = ({}) => {
           <CustomeDropDown
             data={scrambleRepeatDummyData}
             value={repeatValue}
-            setValue={setRepeatValue}
+            setValue={val => setRepeatValue(val)}
+            placeholder={t('Labels.scramble.never')}
+          />
+
+          <Text
+            content={'Labels.scramble.endRepeat'}
+            style={[styles.label, styles.marginBottomSmall3]}
+          />
+
+          <CustomeDropDown
+            data={scrambleEndRepeatDummyData}
+            value={repeatEndValue}
+            setValue={val => setRepeatEndValue(val)}
             placeholder={t('Labels.scramble.never')}
           />
 
@@ -363,7 +560,7 @@ const ScrambleBasicinfo = ({}) => {
               <CustomeDropDown
                 data={scrambleStopAutomationPriorData}
                 value={automationValue}
-                setValue={setAutomationValue}
+                setValue={val => setAutomationValue(val)}
                 placeholder={t('Labels.scramble.any')}
               />
             </>
@@ -387,10 +584,21 @@ const ScrambleBasicinfo = ({}) => {
               />
               <CustomeDropDown
                 data={scrambleStopAutomationPriorData}
-                value={automationValue}
-                setValue={setAutomationValue}
+                value={specifyGroupMoveValue}
+                setValue={setSpecifyGroupMoveValue}
                 placeholder={t('Labels.scramble.any')}
               />
+              {/* TODO : We are temporary hiding this as per discuss with Tanima and Lovepreet */}
+              {/* <Text
+                content={'Labels.scramble.playoffFormat'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+              <CustomeDropDown
+                data={scramblePlayOffFormatData}
+                value={playoffFormatValue}
+                setValue={setPlayoffFormatValue}
+                placeholder={t('Labels.scramble.any')}
+              /> */}
             </>
           )}
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
@@ -407,6 +615,14 @@ const ScrambleBasicinfo = ({}) => {
             />
             <ToggleSwitch onChangeToggle={allowPlayerInviteToggle} />
           </View>
+          {/* TODO : We are temporary hiding this as per discuss with Tanima and Lovepreet */}
+          {/* <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+            <Text
+              style={styles.normalText}
+              content={'Labels.scramble.allowPlayersToEnterScore'}
+            />
+            <ToggleSwitch onChangeToggle={allowPlayerToScoreToggle} />
+          </View> */}
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
@@ -415,18 +631,45 @@ const ScrambleBasicinfo = ({}) => {
             <ToggleSwitch onChangeToggle={onCountRatingToggle} />
           </View>
         </ScrollView>
-        <View style={styles.footerBg}>
-          <OnboardingFooter
-            style={styles.footerStyle}
-            coverFullWidth={true}
-            backTitle={'Buttons.CANCEL'}
-            nextTitle={'Buttons.CONTINUE'}
-            role={checkNextButton()}
-            onBackPress={() => goBack()}
-            onNextPress={onClickNext}
+        {isEdit ? (
+          <Button
+            onPress={() => {}}
+            color={Color.chineseBlack}
+            title={'Buttons.SAVE_CHANGES'}
+            role={ButtonRole.primary}
+            style={bracketBuilderStyles.inviteCardTitleText}
           />
-        </View>
+        ) : (
+          <View style={styles.footerBg}>
+            <OnboardingFooter
+              style={styles.footerStyle}
+              coverFullWidth={true}
+              backTitle={'Buttons.CANCEL'}
+              nextTitle={'Buttons.CONTINUE'}
+              role={checkNextButton()}
+              onBackPress={() => goBack()}
+              onNextPress={onClickNext}
+            />
+          </View>
+        )}
       </View>
+
+      <CommonAlertModal
+        isSheetVisible={openDeleteAlert}
+        setSheetVisible={setOpenDeleteAlert}
+        content={'Labels.scramble.deleteGameText'}
+        onPressFilledButton={() => setOpenDeleteAlert(false)}
+        onPressTransparentButton={() => setOpenDeleteAlert(false)}
+        filledButtonTitle={'Buttons.YES'}
+      />
+      <CommonAlertModal
+        isSheetVisible={openDuplicateAlert}
+        setSheetVisible={setOpenDuplicateAlert}
+        content={'Labels.scramble.duplicateGameText'}
+        onPressFilledButton={() => setOpenDuplicateAlert(false)}
+        onPressTransparentButton={() => setOpenDuplicateAlert(false)}
+        filledButtonTitle={'Buttons.YES'}
+      />
 
       <CustomBottomSheet
         containerStyle={createAndPlayStyles.locationBottomSheet}
@@ -461,4 +704,4 @@ const ScrambleBasicinfo = ({}) => {
   );
 };
 
-export default ScrambleBasicinfo;
+export default ScrambleBasicInfo;

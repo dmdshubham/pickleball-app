@@ -53,6 +53,10 @@ export interface Court {
   created_at: string;
   updated_at: string;
   deleted_at: string | null;
+  location_owner: string;
+  type: string;
+  joiningCode: string;
+  channel_url: string;
 }
 
 export interface Location {
@@ -262,7 +266,8 @@ export interface ModalViewProps extends ModalProps {
   onRequestClose?: () => void;
   isSwipable?: boolean;
   showBlurBackground?: boolean;
-  style?: ViewStyle;
+  style?: ViewProps['style'];
+  containerStyle?: ViewProps['style'];
 }
 
 export interface GameDirectoryTypeProps {
@@ -445,4 +450,33 @@ export interface ShareQRCodeProps {
   buttonTitle: string;
   leftIconComponent?: ReactNode;
   titleStyle?: TextStyle;
+}
+type Member = any;
+type GameFormat = Record<string, any>;
+type LocationDetail = Record<string, any>;
+type PlayerType = Record<string, any>;
+
+export interface Game {
+  Members: Member[];
+  allow_invite_others: boolean;
+  allow_private_message_admin: boolean;
+  channel_url: string;
+  description: string;
+  end_date: string;
+  game_format: GameFormat[];
+  game_format_id: number;
+  id: number;
+  is_private: boolean;
+  joining_code: string;
+  location_details: LocationDetail[];
+  location_id: number;
+  max_players: number;
+  players_type: PlayerType[];
+  players_type_id: number;
+  require_dupr_account: boolean;
+  require_dupr_submit: boolean;
+  skill_max_level: number;
+  skill_min_level: number;
+  start_date: string;
+  uuid: string;
 }

@@ -18,6 +18,7 @@ import { isGuestUser } from '@utils/authRoles';
 import { useJoinGame } from '@redux/hooks/useJoinGame';
 import SendButton from '@assets/images/sendButton';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { useGameRequest } from '@redux/hooks/useGameRequest';
 
 const GameCard = ({
   item,
@@ -30,6 +31,7 @@ const GameCard = ({
     useJoinGame();
   const isGuestLogin = isGuestUser();
   const [isUserJoined, setIsUserJoined] = useState(item.is_joined);
+  const { accpetGameRequest, rejectGameRequest } = useGameRequest();
 
   const showGameInfo = () => {
     closePopup && closePopup();
@@ -53,8 +55,15 @@ const GameCard = ({
     }
   };
 
-  const deleteGameRequest = () => {};
-  const confirmGameRequest = () => {};
+  const deleteGameRequest = () => {
+    closePopup && closePopup();
+    rejectGameRequest(item.id ?? 0)
+  };
+  const confirmGameRequest = () => {
+    closePopup && closePopup();
+    accpetGameRequest(item.id ?? 0);
+  };
+
   const openGameChat = () => {
     closePopup && closePopup();
     if (item?.channel_url) {

@@ -8,6 +8,7 @@ import {
   tabsForGameAttendee,
   tabsWithRoundRobin,
   tabsWithKingOfCourt,
+  goingMemberList,
 } from '../../../data/DummyDataList';
 import { bracketBuilderStyles } from '../styles';
 import { PickupCreatedGamesParams, TabId } from '../types';
@@ -17,6 +18,7 @@ import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import BracketPools from '../BracketPools';
+import ScrambleBasicInfo from '../Scramble/BasicInfo';
 
 const PickupCreatedGames = () => {
   const route =
@@ -38,13 +40,20 @@ const PickupCreatedGames = () => {
   const renderTabContent = () => {
     switch (activeTabId) {
       case BracketBuilderEnum.PLAYERS:
-        return <GamesCreated isGameAccepted={isGameAccepted} />;
+        return <GamesCreated playersPlayingData={goingMemberList} isGameAccepted={isGameAccepted} />;
       case BracketBuilderEnum.POOLS:
         return <BracketPools />;
       case BracketBuilderEnum.COURTS:
         return <BracketCourtList />;
       case BracketBuilderEnum.MATCHES:
         return <MatchesList />;
+      case BracketBuilderEnum.EDIT.toLowerCase():
+        return (
+          <ScrambleBasicInfo
+            format={BracketFormatEnum.SCRAMBLE}
+            isEdit={true}
+          />
+        );
       default:
         return null;
     }

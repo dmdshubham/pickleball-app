@@ -3,7 +3,7 @@ import ListItem from './ListItem';
 import { Court } from '../../types/common';
 
 interface CourtsListProps {
-  filteredData: Court[];
+  filteredData: Court[] | null;
   handleToggleFavourite: (id: string | number) => void;
   favCourtIds: Array<number>;
   onPressCall?: boolean;
@@ -36,7 +36,7 @@ const CourtsList = ({
 }: CourtsListProps) => {
   return (
     <FlatList
-      data={filteredData}
+      data={filteredData ?? []}
       onEndReachedThreshold={onEndReachedThreshold}
       onEndReached={onEndReached}
       showsVerticalScrollIndicator={false}

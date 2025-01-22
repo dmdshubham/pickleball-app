@@ -11,6 +11,7 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
+import { rh, rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   card: {
@@ -108,5 +109,12 @@ export const styles = StyleSheet.create({
     marginVertical: Spacing.small5,
     paddingHorizontal: Spacing.small4,
     paddingVertical: Spacing.small1,
+  },
+  absoluteOptions: {
+    top: rh(Spacing.xLarge3),
+    right: rw(Spacing.large3),
+  },
+  scoreCardContainer: {
+    marginTop: Spacing.xLarge2,
   },
 });

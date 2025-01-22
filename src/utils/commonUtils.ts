@@ -699,7 +699,7 @@ export const isTimeSame = (date1, date2) => {
   }
 };
 
-export const formatNumber = (phoneNumber: string) => {
+export const formatNumber = (phoneNumber: string | undefined) => {
   const phoneStr = String(phoneNumber);
   const lastFourDigits = phoneStr.slice(-4);
   return `*** *** ${lastFourDigits}`;
@@ -723,3 +723,31 @@ export function formatPhoneNumberWithCountryCode(
     return `${countryCode}${cleanedNumber}`;
   }
 }
+
+export const cleanAddress = (formattedAddress: string) => {
+  // this will remove leading commas and whitespace
+  let cleanedAddress = formattedAddress.replace(/^[,\s]+/, '');
+
+  // this will remove Plus Codes : "3JHW+J9"
+  cleanedAddress = cleanedAddress.replace(/\b[A-Z0-9]{3,7}\+\w+\b\s*,?/g, '');
+
+  // Return the cleaned address, trimming extra spaces if any
+  return cleanedAddress.trim();
+};
+
+export const isTodayOrTomorrow = (dateString: string) => {
+  const inputDate = moment(dateString);
+  const today = moment();
+  const tomorrow = moment().add(1, 'day');
+
+  if (inputDate.isSame(today, 'day')) {
+    return 'Labels.gameScreen.today';
+  } else if (inputDate.isSame(tomorrow, 'day')) {
+    return 'Labels.gameScreen.tomorrow';
+  } else {
+    return inputDate.format('DD.MM.YYYY');
+  }
+};
+export const getTimeInAmPmFormat = (dateString: string) => {
+  return moment(dateString).format('h:mm A');
+};

@@ -1,60 +1,17 @@
 import {
-  Alignment,
   Color,
   Dimension,
-  FlexDirection,
-  Height,
-  Percentages,
-  Position,
-  Spacing,
+  Spacing
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
   
 export const styles = StyleSheet.create({
-  safeView: {
-    backgroundColor: Color.chineseBlack,
-    flex: Dimension.xxxxSmall2, 
-  },
-  container: {
-    backgroundColor: Color.chineseBlack,
-    paddingHorizontal: Spacing.large3,
-    flex: Dimension.xxxxSmall2,
-  },
-  tabContainer: {
-    alignItems: Alignment.center
-  },
-  inviteHeader: {
-    marginTop: Spacing.medium4,
-    marginBottom: Spacing.small4,
-  },
   friendsContainer: {
     paddingHorizontal:Spacing.medium3,
     backgroundColor:Color.chineseBlack,
     flex: Dimension.xxxxSmall2
   },
-  searchHeader: {
-    marginTop: Spacing.large3,
-    marginBottom: Spacing.small4,
-  },
-  playerList: {
-    gap: Spacing.small4,
-  },
-  listTitle: {
-    marginVertical: Spacing.medium4
-  },
-  buttonContainer: {
-    position: Position.absolute,
-    bottom: Spacing.xxSmall,
-    paddingBottom: Spacing.small4,
-    paddingTop: Spacing.small4,
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
-    backgroundColor: Color.chineseBlack,
-    width: Percentages.hundred,
-    alignSelf: Alignment.center,
-  },
-  footerView: {
-    height: Height.height50
-  },
+  buttonContainer:{
+    paddingTop:Spacing.medium3,
+  }
 });
-  

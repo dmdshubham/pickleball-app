@@ -461,6 +461,9 @@ export enum Length {
   length10 = 10,
   length15 = 15,
   length30 = 30,
+  length31 = 31,
+  length90 = 90,
+  length80 = 80,
   length200 = 200,
 }
 
@@ -548,6 +551,7 @@ export enum SliceNames {
   forgotPassword = 'forgotPassword',
   ssoForgotPassword = 'ssoForgotPassword',
   userGroup = 'userGroup',
+  upcomingGame = 'upcomingGame',
 }
 
 export enum GameType {
@@ -567,8 +571,8 @@ export enum GameTypeToShow {
 }
 
 export enum PlayerType {
-  MENS = `Men's`, // players_type_id = 1
-  WOMENS = `Women's`, // players_type_id = 2
+  MENS = "Men's", // players_type_id = 1
+  WOMENS = "Women's", // players_type_id = 2
   MIXED = 'Mixed', // players_type_id = 3
   COED = 'Co-ed', // players_type_id = 4
 }
@@ -731,6 +735,7 @@ export const CountInt = {
   count2: 2,
   count3: 3,
   count4: 4,
+  count11: 11,
 };
 
 export const CountString = {
@@ -842,6 +847,7 @@ export const HitSlop = {
 };
 
 export enum Flex {
+  flex0 = 0,
   flexPoint2 = 0.2,
   flexPoint3 = 0.3,
   flexPoint5 = 0.5,

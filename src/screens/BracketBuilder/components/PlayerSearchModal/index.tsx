@@ -16,7 +16,14 @@ import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ModalView from '@components/ModalView';
 import Text from '@components/Text';
-import { ButtonRole, Color, Timeout } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  Fonts,
+  FontSizes,
+  Opacity,
+  Timeout,
+} from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
 import useGetUserFollowingList from '@redux/hooks/useGetUserFollowingList';
 import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
@@ -26,11 +33,10 @@ import {
 } from '@screens/BracketBuilder/types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import globalStyles from '@styles/globalStyles';
-import { formatNumber } from '@utils/commonUtils';
+import { formatNumber, rf } from '@utils/commonUtils';
 import { t } from 'i18next';
 import { Fragment, useEffect, useState } from 'react';
 import PlayerStatusBadge from '../PlayerStatusBadge';
-import EmptyStateComponent from '../../../UserProfile/component/EmptyStateComponent';
 
 const PlayerSearchModal = ({
   data,
@@ -41,6 +47,7 @@ const PlayerSearchModal = ({
   selectedUser,
   isMultiSelect = true,
   subPlayerDetails,
+  onPressBlankSubstitution,
 }: PlayerSearchModalProps) => {
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
@@ -69,7 +76,7 @@ const PlayerSearchModal = ({
     if (debouncedSearchText) {
       getUserFollowingList(userData?.uuid, debouncedSearchText);
     } else {
-      setFilteredList([]);
+      getUserFollowingList(userData?.uuid);
     }
   }, [debouncedSearchText]);
 
@@ -122,7 +129,7 @@ const PlayerSearchModal = ({
         {subPlayerDetails && (
           <PlayerStatusBadge
             profileUrl={subPlayerDetails.profile_image}
-            disabled={false}
+            disabledTextButton={false}
             subTitle={subPlayerDetails.last_name}
             title={subPlayerDetails?.first_name}
             onPress={onPressArrowLeft}
@@ -145,6 +152,23 @@ const PlayerSearchModal = ({
           </View>
         </View>
         <View style={playerSearchModalStyles.friendsContainer}>
+          {subPlayerDetails ? (
+            <TouchableOpacity
+              activeOpacity={Opacity.opacity7}
+              onPress={onPressBlankSubstitution}
+              style={playerSearchModalStyles.blackSubstitutionStyle}>
+              <Text
+                fontFamily={Fonts.sfProRegular}
+                fontSize={rf(FontSizes.fontMedium1)}
+                content={'Labels.brackets.unnamedSubstitution'}
+              />
+              <Text
+                fontFamily={Fonts.sfProRegular}
+                fontSize={rf(FontSizes.fontMedium1)}
+                content={'Labels.brackets.sub'}
+              />
+            </TouchableOpacity>
+          ) : null}
           <FlatList
             data={filteredList}
             extraData={filteredList}

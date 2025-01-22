@@ -20,6 +20,9 @@ export interface closeButtonProps {
   isMultiSelection?: boolean;
   sliderValue?: number;
   setSliderValue?: void;
+  skillLevel?: skillLevelProp
+  setSkillLevel?: (skillLevelProp:skillLevelProp) => void;
+  clearFilter?: () => void;
 }
 export interface CustomInputProps {
   value: TextInputProps['value'];

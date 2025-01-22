@@ -117,6 +117,7 @@ const InviteTopTab = ({
             <InviteFriends
               friendListInfo={friendListInfo}
               setIsSearchEnable={setIsSearchEnable}
+              tabName={INVITE_FRIENDS_TAB}
             />
           )}
           initialParams={{ userId }}
