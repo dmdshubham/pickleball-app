@@ -109,9 +109,7 @@ const CreateNewGroup = ({
     if (
       groupName &&
       groupDescription &&
-      profilePic &&
-      skillLevel.max &&
-      skillLevel.min
+      profilePic
     ) {
       return ButtonRole.primary;
     } else {

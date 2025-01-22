@@ -245,8 +245,6 @@ const CreateNewGame = ({ route }) => {
       startTimeValue &&
       playerType &&
       gameFormats &&
-      skillLevel?.min &&
-      skillLevel?.max &&
       checkMaxPlayer()
     );
   };
