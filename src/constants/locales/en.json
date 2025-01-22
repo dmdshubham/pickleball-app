@@ -254,7 +254,8 @@
       "Dupr_Success_Msg": "Your DUPR account has connected successfully!",
       "Setup_Ac_Note": "Now you can continue to set up your PickleballGo account.",
       "Here": "here",
-      "Disconnect_Dupr": "Disconnect DUPR"
+      "Disconnect_Dupr": "Disconnect DUPR",
+      "All_Skills": "All skill levels"
     },
     "exploreScreen": {
       "FindNearBy": "Find nearby",
@@ -289,7 +290,7 @@
       "Game": "Game",
       "openPlay": "Open play",
       "kiloMeter": "km",
-      "filterSkillLevel": "Skill Level",
+      "filterSkillLevel": "Skill Level (Optional)",
       "filterSkillDesc": "Select multiple skill levels or enter a specific range.",
       "customLevelFilter": "Custom",
       "Player": "Player",

@@ -1,8 +1,25 @@
 import { FlatList, ViewStyle } from 'react-native';
 import { useCallback, useEffect } from 'react';
-import { ProMaxLevel, ProMinLevel, RatingRange, SkillLevelRange } from '@constants/common';
+import {
+  ProMaxLevel,
+  ProMinLevel,
+  RatingRange,
+} from '@constants/common';
 import RenderRange from '../RenderRange';
 import { useFocusEffect } from '@react-navigation/native';
+import { SkillSelectionMode } from '@enums/ENUM';
+import { SkillLevelRangeItem } from '@components/Filters/types';
+
+interface SkillRatingsListProps {
+  selectedSkill: (val: { min: string; max: string }[]) => void;
+  isToggled?: boolean;
+  style?: ViewStyle;
+  SkillLevelRangeData?: SkillLevelRangeItem[];
+  setRatingRangeData: any;
+  scrollEnabled?: boolean;
+  isBackPress?: boolean;
+  selectionMode?: SkillSelectionMode.single | SkillSelectionMode.multiple;
+}
 
 const SkillRatingsList = ({
   selectedSkill,
@@ -12,17 +29,8 @@ const SkillRatingsList = ({
   setRatingRangeData,
   scrollEnabled = true,
   isBackPress,
-  selectionMode = "single", // Added selectionMode prop, default to multiple
-}: {
-  selectedSkill: (val: { min: string; max: string }[]) => void;
-  isToggled?: boolean;
-  style?: ViewStyle;
-  SkillLevelRangeData: any;
-  setRatingRangeData: any;
-  scrollEnabled?: boolean;
-  isBackPress?: boolean;
-  selectionMode?: "single" | "multiple";
-}) => {
+  selectionMode = SkillSelectionMode.single, // Added selectionMode prop, default to multiple
+}: SkillRatingsListProps) => {
   useFocusEffect(
     useCallback(() => {
       !isBackPress ? setRatingRangeData(SkillLevelRangeData) : null;
@@ -31,7 +39,7 @@ const SkillRatingsList = ({
 
   useEffect(() => {
     if (isToggled) {
-      const resetData = SkillLevelRangeData.map(item => ({
+      const resetData = SkillLevelRangeData?.map(item => ({
         ...item,
         isSelect: false,
       }));
@@ -41,24 +49,32 @@ const SkillRatingsList = ({
   }, [isToggled]);
 
   const onSelect = (label: string, range: string) => {
-    let updatedData = SkillLevelRangeData.map(item => {
+    let updatedData = SkillLevelRangeData?.map(item => {
       if (item.label === label) {
-        return { ...item, isSelect: selectionMode === "single" ? true : !item.isSelect };
+        return {
+          ...item,
+          isSelect:
+            selectionMode === SkillSelectionMode.single ? true : !item.isSelect,
+        };
       }
-      return selectionMode === "single" ? { ...item, isSelect: false } : item;
+      return selectionMode === SkillSelectionMode.single
+        ? { ...item, isSelect: false }
+        : item;
     });
 
-    if (selectionMode === "single") {
+    if (selectionMode === SkillSelectionMode.single) {
       // Ensure only one item can be selected
-      updatedData = updatedData.map(item =>
-        item.label === label ? { ...item, isSelect: true } : { ...item, isSelect: false },
+      updatedData = updatedData?.map(item =>
+        item.label === label
+          ? { ...item, isSelect: true }
+          : { ...item, isSelect: false },
       );
     }
 
     setRatingRangeData(updatedData);
 
     const selectedRanges = updatedData
-      .filter(item => item.isSelect)
+      ?.filter(item => item.isSelect)
       .map(item => {
         let [min, max] = item.range.includes('-')
           ? item.range.split('-').map(String)
@@ -70,10 +86,10 @@ const SkillRatingsList = ({
         return { min, max };
       });
 
-    selectedSkill(selectedRanges);
+    selectedSkill(selectedRanges ? selectedRanges : []);
   };
 
-  const renderItem = ({ item }) => (
+  const renderItem = ({ item }: { item: SkillLevelRangeItem }) => (
     <RenderRange
       label={item.label}
       range={item.range}

@@ -479,7 +479,8 @@ export enum InputMode {
 }
 
 export enum RatingRange {
-  noive = '2.0-3.0',
+  all = '2.0-8.0',
+  novice = '2.0-3.0',
   intermediate = '3.0-4.0',
   advanced = '4.0-5.0',
   expert = '5.0-5.5',
@@ -578,33 +579,39 @@ export enum PlayerType {
 
 export const SkillLevelRange = [
   {
-    label: Labels.ratings.Novice,
-    range: RatingRange.noive,
-    note: Labels.ratings.Novice_Note,
+    label: 'Labels.ratings.All_Skills',
+    range: RatingRange.all,
+    note: '',
     isSelect: false,
   },
   {
-    label: Labels.ratings.Intermediate,
+    label: 'Labels.ratings.Novice',
+    range: RatingRange.novice,
+    note: 'Labels.ratings.Novice_Note',
+    isSelect: false,
+  },
+  {
+    label: 'Labels.ratings.Intermediate',
     range: RatingRange.intermediate,
-    note: Labels.ratings.Intermediate_Note,
+    note: 'Labels.ratings.Intermediate_Note',
     isSelect: false,
   },
   {
-    label: Labels.ratings.Advanced,
+    label:'Labels.ratings.Advanced',
     range: RatingRange.advanced,
-    note: Labels.ratings.Advanced_Note,
+    note: 'Labels.ratings.Advanced_Note',
     isSelect: false,
   },
   {
-    label: Labels.ratings.Expert,
+    label: 'Labels.ratings.Expert',
     range: RatingRange.expert,
-    note: Labels.ratings.Expert_Note,
+    note: 'Labels.ratings.Expert_Note',
     isSelect: false,
   },
   {
-    label: Labels.ratings.Pro,
+    label: 'Labels.ratings.Pro',
     range: RatingRange.pro,
-    note: Labels.ratings.Pro_Note,
+    note: 'Labels.ratings.Pro_Note',
     isSelect: false,
   },
 ];

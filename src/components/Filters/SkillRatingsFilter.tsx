@@ -3,9 +3,9 @@ import { TextInput, View } from 'react-native';
 import Text from '@components/Text';
 import SkillRatingsList from '@screens/ProfileRating/RatingsInfo/SkillRatingsList';
 import { styles } from './styles';
-import { Color, Fonts, FontSizes, Length } from '@constants/common';
+import { Color, CountInt, Fonts, FontSizes, Length } from '@constants/common';
 import ToggleSwitch from '@components/ToggleSwitch';
-import { KeyboardType } from '@enums/ENUM';
+import { KeyboardType, SkillSelectionMode } from '@enums/ENUM';
 import { alertBox, regex } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import { SkillRatingProps } from './types';
@@ -19,26 +19,31 @@ const SkillRatingsFilter = ({
   resetRating,
   isBackPress,
   skillLevel,
-  selectionMode = "multiple", // Added selectionMode prop, default to multiple
+  selectionMode = SkillSelectionMode.single, // Added selectionMode prop, default to single
 }: SkillRatingProps) => {
   const { t } = useTranslation();
   const [showCustomInput, setShowCustomInput] = useState(resetRating || false);
-  const [selectedSkillRanges, setSelectedSkillRanges] = useState<{ min: string; max: string }[]>([]);
+  const [selectedSkillRanges, setSelectedSkillRanges] = useState<
+    { min: string; max: string }[]
+  >([]);
+
   const [startRange, setStartRange] = useState<string>('');
   const [endRange, setEndRange] = useState<string>('');
 
   useEffect(() => {
-    if (selectedSkillRanges.length > 0) {
+    if (selectedSkillRanges.length > Length.length0) {
       const minValues = selectedSkillRanges.map(range => parseFloat(range.min));
       const maxValues = selectedSkillRanges.map(range => parseFloat(range.max));
       const min = Math.min(...minValues);
       const max = Math.max(...maxValues);
 
-      console.log("selectedSkillRating", min.toFixed(1), max.toFixed(1));
-
-      selectedSkillRating({ min: min.toFixed(1), max: max.toFixed(1) });
+      selectedSkillRating &&
+        selectedSkillRating({
+          min: min.toFixed(CountInt.count1),
+          max: max.toFixed(CountInt.count1),
+        });
     } else {
-      selectedSkillRating({ min: '', max: '' });
+      selectedSkillRating && selectedSkillRating({ min: '', max: '' });
     }
   }, [selectedSkillRanges]);
 
@@ -62,17 +67,18 @@ const SkillRatingsFilter = ({
     }
   };
 
-  const handleSkillRangeUpdate = (newRanges: { min: string; max: string }[]) => {
-    console.log("handleSkillRangeUpdate", newRanges);
-
-    if (selectionMode === "single") {
+  const handleSkillRangeUpdate = (
+    newRanges: { min: string; max: string }[],
+  ) => {
+    if (selectionMode === SkillSelectionMode.single) {
       // For single selection, only keep the last selected range
-      setSelectedSkillRanges(newRanges.slice(-1));
+      setSelectedSkillRanges(newRanges.slice(-CountInt.count1));
     } else {
       setSelectedSkillRanges(prevRanges => {
         const uniqueRanges = [...prevRanges, ...newRanges].filter(
           (range, index, self) =>
-            index === self.findIndex(r => r.min === range.min && r.max === range.max)
+            index ===
+            self.findIndex(r => r.min === range.min && r.max === range.max),
         );
         return uniqueRanges;
       });
@@ -101,7 +107,10 @@ const SkillRatingsFilter = ({
     <View style={styles.levelContainer}>
       <View style={styles.toggleContainer}>
         <Text content={'Labels.gameScreen.customLevelFilter'} />
-        <ToggleSwitch isToggled={showCustomInput} onChangeToggle={onChangeToggle} />
+        <ToggleSwitch
+          isToggled={showCustomInput}
+          onChangeToggle={onChangeToggle}
+        />
       </View>
       {showCustomInput && (
         <View style={styles.inputContainer}>
@@ -138,14 +147,15 @@ const SkillRatingsFilter = ({
         fontSize={FontSizes.fontMedium1}
         fontFamily={Fonts.workSansMedium}
         color={Color.white}
+        style={styles.skillOptionalText}
       />
       <Text
         content={'Labels.gameScreen.filterSkillDesc'}
         fontSize={FontSizes.fontSmall2}
         fontFamily={Fonts.sfProRegular}
         color={Color.white}
+        style={styles.skillDesText}
       />
-      {CustomLevelToggle()}
       <SkillRatingsList
         isToggled={resetRating ? resetRating : showCustomInput}
         selectedSkill={handleSkillRangeUpdate}
@@ -156,6 +166,7 @@ const SkillRatingsFilter = ({
         isBackPress={isBackPress}
         selectionMode={selectionMode} // Pass selectionMode
       />
+      {CustomLevelToggle()}
     </View>
   );
 };

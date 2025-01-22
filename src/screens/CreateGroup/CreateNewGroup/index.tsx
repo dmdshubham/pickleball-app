@@ -12,7 +12,7 @@ import {
 } from '@constants/common';
 import SectionBlock from '../components/SectionBlock';
 import { CreateGroupTypeData } from '../../../data/createGameData';
-import { NewGroup } from '@enums/ENUM';
+import { NewGroup, SkillSelectionMode } from '@enums/ENUM';
 import { styles } from './styles';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
@@ -243,6 +243,7 @@ const CreateNewGroup = ({
           SkillLevelRangeData={ratingRangeData}
           setRatingRangeData={setRatingRangeData}
           scrollEnabled={false}
+          selectionMode={SkillSelectionMode.single}
         />
         <Text
           content={'Labels.newGroup.GroupFormats'}

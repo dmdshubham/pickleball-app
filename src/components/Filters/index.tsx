@@ -2,7 +2,7 @@ import { CloseYellow } from '@assets/images';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import { Labels } from '@constants/labels';
-import { CourtFilterSliderValues, FilterType } from '@enums/ENUM';
+import { CourtFilterSliderValues, FilterType, SkillSelectionMode } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
 import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
@@ -91,6 +91,7 @@ const Filters = ({
           SkillLevelRangeData={SkillLevelRangeData}
           setRatingRangeData={setRatingRangeData}
           resetRating={resetRating}
+          selectionMode={SkillSelectionMode.single}
         />
       );
     } else {

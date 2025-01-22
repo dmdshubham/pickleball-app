@@ -34,7 +34,7 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import DateMonthComponent from '../components/DateMonthComponent';
 import { CreateGameTypeData } from '../../../data/createGameData';
 import { goBack, navigate } from '@utils/navUtils';
-import { KeyboardPersistTapsEnum, NewGame, NewGroup } from '@enums/ENUM';
+import { KeyboardPersistTapsEnum, NewGame, NewGroup, SkillSelectionMode } from '@enums/ENUM';
 import { CREATE_NEW_GAME, NEW_GAME_COURT } from '@constants/screens';
 import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
 import Input from '@components/TextInput';
@@ -495,6 +495,7 @@ const CreateNewGame = ({ route }) => {
                 isBackPress={isBackPress}
                 resetRating={isCustomPreSelected}
                 skillLevel={preSelectedSkillLevel}
+                selectionMode={SkillSelectionMode.single}
               />
 
               <View style={styles.toggleContainer}>

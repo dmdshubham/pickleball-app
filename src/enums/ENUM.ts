@@ -317,3 +317,8 @@ export enum CameraTypeEnum {
   front = 'front',
   back = 'back',
 }
+
+export enum SkillSelectionMode {
+  single = 'single',
+  multiple = 'multiple'
+}

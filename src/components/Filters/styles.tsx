@@ -10,7 +10,9 @@ import {
   FontWeight,
   FontSizes,
   BorderWidth,
+  Height,
 } from '@constants/common';
+import { rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   modalView: {
@@ -129,4 +131,10 @@ export const styles = StyleSheet.create({
     width: Percentages.hundred,
     paddingHorizontal: Spacing.large3,
   },
+  skillDesText:{
+    marginBottom:rw(Spacing.medium4)
+  },
+  skillOptionalText:{
+    lineHeight:rw(Height.height24)
+  }
 });
