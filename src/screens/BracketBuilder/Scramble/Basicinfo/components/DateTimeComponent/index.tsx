@@ -14,9 +14,9 @@ import ModalView from '@components/ModalView';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { Calendar, DateData } from 'react-native-calendars';
 import { rf } from '@utils/commonUtils';
-import { CalendarThemeStyle, styles } from './styles';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import moment from 'moment';
+import { CalendarThemeStyle, styles } from './styles';
 
 interface DateMonthComponentTypes {
   selectedDate: DateData | null;
