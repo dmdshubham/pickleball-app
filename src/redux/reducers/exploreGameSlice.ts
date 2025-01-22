@@ -9,8 +9,8 @@ export const getNearByGame = createAsyncThunk(
   `${SliceNames.exploreGame}/getNearByGame`,
   async (params, { rejectWithValue }) => {
     try {
-      const { latitude, longitude, distance } = params;
-      let response = await getNearByGameApi(latitude, longitude, distance);
+      const { latitude, longitude, extraParam } = params;
+      let response = await getNearByGameApi(latitude, longitude, extraParam);
       response = validateNearByGameData(response);
       return response;
     } catch (error) {
