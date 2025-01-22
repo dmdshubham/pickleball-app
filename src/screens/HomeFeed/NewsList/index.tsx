@@ -30,22 +30,29 @@ import { useDispatch } from 'react-redux';
 import { getToken } from '@utils/storageUtils';
 import AlreadyAcceptedCard from '@components/BracketBuilder/UI/Game/AlreadyAcceptedCard';
 import GameNotAcceptedCard from '@components/BracketBuilder/UI/Game/NotAcceptedCard';
-import { Length } from '@constants/common';
+import { CountInt, Length } from '@constants/common';
+import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
   const { getAd, advertiseData } = useGetAdvertise();
   const { getUserRecentPaddle, newsPaddle } = useGetPaddles();
+  const { handleUpcomingGame, upcomingGameData } = useUpcomingGame();
+
   const { zonesData } = useGetZones();
   const userProps = useUserTrackingProps();
   const dispatch = useDispatch();
-
   const isGuestLogin = isGuestUser();
   useEffect(() => {
     const getUserRecentPaddleCall = async () => {
       const token = await getToken();
       if (token) {
         getUserRecentPaddle();
+        const params = {
+          page: CountInt.count0,
+          limit: CountInt.count2,
+        };
+        handleUpcomingGame(params);
       }
     };
     getUserRecentPaddleCall();
@@ -147,8 +154,8 @@ const NewsList = ({ newsData }) => {
           />
         ) : null}
         {/* TODO: Condition needs to be modify according to API data */}
-        {!isGuestLogin && index === 0 ? (
-          <UpcomingGameCard item={SinglesNewsDummyList[1]} />
+        {!isGuestLogin && index === CountInt.count0 && upcomingGameData ? (
+          <UpcomingGameCard item={upcomingGameData.data[0]} />
         ) : null}
         {renderNewsCardUi(item)}
 
