@@ -64,7 +64,6 @@ import {
     removeContainer: {
       paddingHorizontal: Spacing.medium4,
       paddingVertical: Spacing.small3,
-      borderWidth: BorderWidth.small1,
       borderRadius: BorderRadius.large4,
       borderColor: Color.arcticLime,
     },

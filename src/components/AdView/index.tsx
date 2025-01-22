@@ -18,11 +18,13 @@ const AdView = ({ url, imageUrl, height, width, imageStyle }: AdViewProps) => {
     <TouchableOpacity
       onPress={openAdWeb}
       style={[styles.adMargin, { height, width }]}>
+    {imageUrl ? (
       <Image 
         style={[{ height, width }, imageStyle]}
         source={{ uri: imageUrl }} 
         resizeMode={'cover'}
       />
+      ): null}
     </TouchableOpacity>
   );
 };

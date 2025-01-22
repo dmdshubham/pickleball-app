@@ -18,6 +18,9 @@ export type RootStackParamList = {
   };
   RecordYourGame:{
     recordGameType:string
+  };
+  BracketGameDetails:{
+    gameInfo: undefined
   }
 };
 
