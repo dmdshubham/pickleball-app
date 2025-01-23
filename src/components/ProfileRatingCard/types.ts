@@ -1,7 +1,7 @@
 import { TextStyle, ViewStyle } from 'react-native';
 
 export interface UserDetailsProps {
-  userId: number | string;
+  userId: string;
   ratings?: string;
   profileImage?: string;
   userName?: string;
@@ -13,7 +13,7 @@ export interface FriendListProps {
   isAlreadySelected?: boolean;
   onSelect?: (id: number|string) => void;
   canRemove?: boolean;
-  removePlayer?: () => void;
+  removePlayer?: (uuid: string) => void;
   showRating?: boolean;
   profileImageStyle?: ViewStyle;
   style?: ViewStyle;

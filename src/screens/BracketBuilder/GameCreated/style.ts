@@ -6,6 +6,7 @@ import {
   Radius,
   Spacing
 } from '@constants/common';
+import { rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -28,10 +29,12 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.transparent,
     marginTop: Spacing.medium1,
   },
+  emptyFriendsIcon: {
+    marginVertical: rw(Spacing.large3),
+  },
   wrapper: {
     backgroundColor: Color.greyDark,
     borderRadius: Radius.radius20,
     padding: Spacing.medium4,
   },
-  
 });

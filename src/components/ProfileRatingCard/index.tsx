@@ -6,6 +6,7 @@ import { FriendListProps } from './types';
 import { TouchableOpacity } from 'react-native-gesture-handler';
 import {
   CHAT_USER_DEFAULT_PIC,
+  DeleteTrashIcon,
   RadioAlreadySeleted,
   RadioSelected,
   RadioUnseleted,
@@ -92,8 +93,10 @@ const ProfileRatingCard = ({
         </TouchableOpacity>
       ) : null}
       {canRemove ? (
-        <TouchableOpacity onPress={removePlayer} style={styles.removeContainer}>
-          <Text content={'Labels.gameScreen.remove'} />
+        <TouchableOpacity
+          onPress={() => removePlayer && removePlayer(userDetails.userId)}
+          style={styles.removeContainer}>
+          <DeleteTrashIcon />
         </TouchableOpacity>
       ) : null}
     </TouchableOpacity>

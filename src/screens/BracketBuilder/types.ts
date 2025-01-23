@@ -183,7 +183,7 @@ export interface PlayerSearchModalProps {
   selectedUser?: FriendsDataPropType[];
   isMultiSelect?: boolean;
   subPlayerDetails?: FriendsDataPropType;
-  onPressBlankSubstitution?: () => void
+  onPressBlankSubstitution?: () => void;
 }
 export interface FriendsDataPropType {
   uuid: string;
@@ -215,10 +215,20 @@ export interface PlayerStatusBadgeProps {
   style?: ViewProps['style'];
   onPressPlayer?: () => void;
   isTouchable?: boolean;
-  isBlankSubstitution?: boolean
+  isBlankSubstitution?: boolean;
 }
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
+  playersPlayingData: {
+    first_name: string;
+    handle: string;
+    is_admin: boolean;
+    joined_at: string;
+    last_name: string;
+    member_id: string;
+    profile_picture: string;
+  }[];
+  showPlayerNameWithIcon?: boolean
 }
 
 export interface PickupCreatedGamesParams {
@@ -248,7 +258,17 @@ export interface SubPlayerModalProps {
 
 export interface SubPlayerItemProps {
   item: FriendsDataPropType;
-  index: number
+  index: number;
+}
+
+export interface PickupGameFormatListProps {
+  description: string;
+  display_order?: string;
+  elimination_number?: string;
+  id: string | number;
+  include_in_small_group_option?: boolean;
+  is_enabled?: boolean;
+  title: string;
 }
 
 interface GameInvitationResponse {

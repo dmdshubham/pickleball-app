@@ -4,16 +4,17 @@ import { styles } from './styles';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { FriendsListPopupProps } from '../FriendsListPopup/types';
-import { ProfileImages } from '../../../../data/DummyDataList';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import RenderFriendsPlayingList from './RenderFriendsPlayingList';
-import { FirendsWantToPlayList } from '@screens/ExplorerFeed/FriendsFeed/filterFriendsData';
 import { useTranslation } from 'react-i18next';
 
 const PlayingFriendListPopup = ({
   handleClose,
   headerTitle,
   headerSubTitle,
+  friendsPlayingList,
+  handleRedirection,
+  profileImages,
 }: FriendsListPopupProps) => {
   const { t } = useTranslation();
   return (
@@ -21,7 +22,7 @@ const PlayingFriendListPopup = ({
       <View style={globalStyles.centeredView}>
         <View style={styles.modalView}>
           <ProfileCircleHeader
-            ProfileImages={ProfileImages}
+            profileImages={profileImages}
             title={
               headerTitle ? headerTitle : t('Labels.exploreScreen.friends')
             }
@@ -35,8 +36,10 @@ const PlayingFriendListPopup = ({
           />
           <FlatList
             style={globalStyles.marginTop16}
-            data={FirendsWantToPlayList}
-            renderItem={({ item }) => RenderFriendsPlayingList({ item })}
+            data={friendsPlayingList}
+            renderItem={({ item }) =>
+              RenderFriendsPlayingList({ item, handleRedirection })
+            }
             keyExtractor={({ index }) => index + ''}
             showsVerticalScrollIndicator={false}
           />

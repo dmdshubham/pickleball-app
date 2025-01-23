@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, FlatList } from 'react-native';
+import { View, FlatList, ActivityIndicator } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import ListItem from './ListItem';
 import { CourtListingProps } from './Types/types';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
-import { Color } from '@constants/common';
+import { Color, LoaderSize } from '@constants/common';
 import { setShowSignupModal } from '@redux/reducers/bottomTabActionSlice';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
@@ -145,12 +145,9 @@ const AddCourt = ({
               ]}
               style={styles.textBottomSpace}
             />
-
-            {loading ? (
-              <ActivityIndicatorComponent visible={loading} />
-            ) : (
               <FlatList
                 data={filteredData}
+                contentContainerStyle={styles.courtListContainerStyle}
                 keyExtractor={(item, index) =>
                   item?.court_id?.toString() || index.toString()
                 }
@@ -161,6 +158,18 @@ const AddCourt = ({
                     selectedCourts={selectedCourts}
                   />
                 )}
+                ListEmptyComponent={() => (
+                  <>
+                    {loading ? (
+                      <View style={styles.indicatorWrapper}>
+                        <ActivityIndicator
+                          color={Color.white}
+                          size={LoaderSize.Large}
+                        />
+                      </View>
+                    ) : null}
+                  </>
+                )}
                 onEndReachedThreshold={0.5}
                 onEndReached={handleLoadMore}
                 onMomentumScrollBegin={resetMomentumFlag}
@@ -168,7 +177,6 @@ const AddCourt = ({
                   loadingMore ? <PaginationFooter /> : null
                 }
               />
-            )}
           </View>
         </View>
       </View>

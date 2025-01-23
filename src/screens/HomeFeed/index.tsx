@@ -44,10 +44,12 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
+import { useAmenities } from '@redux/hooks/useAmenities';
+import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import { Labels } from '@constants/labels';
 
 const HomeFeed = () => {
-  const [tabName, setTab] = useState('Labels.homeFeed.News');
+  const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
   const status = useSelector(
     (state: RootState) => state?.reducer?.userStatus?.status?.status || '',
@@ -68,12 +70,17 @@ const HomeFeed = () => {
   const isGuestLogin = isGuestUser();
   const userProps = useUserTrackingProps();
 
+  const { getAmenitiesData } = useAmenities();
+  const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
+
   useEffect(() => {
     if (!isGuestLogin) {
       getUserDetailAPI();
       getStatus();
       getFavCourt(); // get fav courts
       getData(); // get availibility
+      getAmenitiesData();
+      getNetlinesAndSurfaceData();
     }
   }, []);
 
@@ -290,8 +297,8 @@ const HomeFeed = () => {
                     selectedTitle={tabName}
                     tabSelectedItem={tabItemPress}
                     tabHeaders={[
-                      'Labels.homeFeed.Nearby',
                       'Labels.homeFeed.News',
+                      'Labels.homeFeed.Nearby',
                       'Labels.homeFeed.Deals',
                     ]}
                   />

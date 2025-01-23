@@ -8,6 +8,7 @@ import {
   Thickness,
   Alignment,
   Position,
+  Flex,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -64,6 +65,13 @@ export const styles = StyleSheet.create({
     position: Position.absolute,
     bottom: Percentages.zero,
     width: Percentages.percent110,
-    paddingHorizontal: Spacing.large3
+    paddingHorizontal: Spacing.large3,
+  },
+  indicatorWrapper: {
+    justifyContent: Alignment.center,
+    flex: Flex.flexPoint7,
+  },
+  courtListContainerStyle: {
+    height: Percentages.hundred,
   },
 });

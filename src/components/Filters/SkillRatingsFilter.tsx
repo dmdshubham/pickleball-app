@@ -3,9 +3,9 @@ import { TextInput, View } from 'react-native';
 import Text from '@components/Text';
 import SkillRatingsList from '@screens/ProfileRating/RatingsInfo/SkillRatingsList';
 import { styles } from './styles';
-import { Color, Fonts, FontSizes, Length } from '@constants/common';
+import { Color, CountInt, Fonts, FontSizes, Length } from '@constants/common';
 import ToggleSwitch from '@components/ToggleSwitch';
-import { KeyboardType } from '@enums/ENUM';
+import { KeyboardType, SkillSelectionMode } from '@enums/ENUM';
 import { alertBox, regex } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import { SkillRatingProps } from './types';
@@ -19,45 +19,33 @@ const SkillRatingsFilter = ({
   resetRating,
   isBackPress,
   skillLevel,
+  selectionMode = SkillSelectionMode.single, // Added selectionMode prop, default to single
 }: SkillRatingProps) => {
   const { t } = useTranslation();
-  const [showCustomInput, setShowCustomInput] = useState(
-    resetRating ? resetRating : false,
-  );
-  const [selectedSkillRange, setSelectedSkillRange] = useState<{
-    min?: string;
-    max?: string;
-  } | null>();
+  const [showCustomInput, setShowCustomInput] = useState(resetRating || false);
+  const [selectedSkillRanges, setSelectedSkillRanges] = useState<
+    { min: string; max: string }[]
+  >([]);
+
   const [startRange, setStartRange] = useState<string>('');
   const [endRange, setEndRange] = useState<string>('');
 
   useEffect(() => {
-    if (!showCustomInput && selectedSkillRange) {
-      selectedSkillRating && selectedSkillRating(selectedSkillRange);
-    } else {
+    if (selectedSkillRanges.length > Length.length0) {
+      const minValues = selectedSkillRanges.map(range => parseFloat(range.min));
+      const maxValues = selectedSkillRanges.map(range => parseFloat(range.max));
+      const min = Math.min(...minValues);
+      const max = Math.max(...maxValues);
+
       selectedSkillRating &&
         selectedSkillRating({
-          min: startRange,
-          max: endRange,
+          min: min.toFixed(CountInt.count1),
+          max: max.toFixed(CountInt.count1),
         });
+    } else {
+      selectedSkillRating && selectedSkillRating({ min: '', max: '' });
     }
-  }, [selectedSkillRange, startRange, endRange, showCustomInput]);
-
-  useEffect(() => {
-    setShowCustomInput(resetRating ?? false);
-    if(skillLevel){
-      setStartRange(skillLevel?.min ? skillLevel.min.toString() : "")
-      setEndRange(skillLevel?.max ? skillLevel.max.toString() : "")
-    }
-  }, [resetRating, skillLevel])
-
-  useEffect(() => {
-    if (selectedSkillRange) {
-      setShowCustomInput(false);
-      setStartRange('');
-      setEndRange('');
-    }
-  }, [selectedSkillRange]);
+  }, [selectedSkillRanges]);
 
   const onChangeToggle = (isEnabled: boolean) => {
     setShowCustomInput(isEnabled);
@@ -67,10 +55,7 @@ const SkillRatingsFilter = ({
     const filteredVal = val.replace(regex.skillReplace, '');
     if (filteredVal === '' || regex.skillInput.test(filteredVal)) {
       setStartRange(filteredVal);
-      selectedSkillRating &&
-        selectedSkillRating({
-          min: filteredVal,
-        });
+      selectedSkillRating && selectedSkillRating({ min: filteredVal });
     }
   };
 
@@ -78,10 +63,25 @@ const SkillRatingsFilter = ({
     const filteredVal = val.replace(regex.skillReplace, '');
     if (filteredVal === '' || regex.skillInput.test(filteredVal)) {
       setEndRange(filteredVal);
-      selectedSkillRating &&
-        selectedSkillRating({
-          max: filteredVal,
-        });
+      selectedSkillRating && selectedSkillRating({ max: filteredVal });
+    }
+  };
+
+  const handleSkillRangeUpdate = (
+    newRanges: { min: string; max: string }[],
+  ) => {
+    if (selectionMode === SkillSelectionMode.single) {
+      // For single selection, only keep the last selected range
+      setSelectedSkillRanges(newRanges.slice(-CountInt.count1));
+    } else {
+      setSelectedSkillRanges(prevRanges => {
+        const uniqueRanges = [...prevRanges, ...newRanges].filter(
+          (range, index, self) =>
+            index ===
+            self.findIndex(r => r.min === range.min && r.max === range.max),
+        );
+        return uniqueRanges;
+      });
     }
   };
 
@@ -147,23 +147,27 @@ const SkillRatingsFilter = ({
         fontSize={FontSizes.fontMedium1}
         fontFamily={Fonts.workSansMedium}
         color={Color.white}
+        style={styles.skillOptionalText}
       />
-      <Text
+      {/** Time being removing this note as per nick, will rollback if required in future */}
+      {/* <Text
         content={'Labels.gameScreen.filterSkillDesc'}
         fontSize={FontSizes.fontSmall2}
         fontFamily={Fonts.sfProRegular}
         color={Color.white}
-      />
-      {CustomLevelToggle()}
+        style={styles.skillDesText}
+      /> */}
       <SkillRatingsList
-        isToggled={resetRating ? resetRating : showCustomInput ? true : false}
-        selectedSkill={setSelectedSkillRange}
+        isToggled={resetRating ? resetRating : showCustomInput}
+        selectedSkill={handleSkillRangeUpdate}
         style={ratingListStyle}
         SkillLevelRangeData={SkillLevelRangeData}
         setRatingRangeData={setRatingRangeData}
         scrollEnabled={scrollEnabled}
         isBackPress={isBackPress}
+        selectionMode={selectionMode} // Pass selectionMode
       />
+      {CustomLevelToggle()}
     </View>
   );
 };

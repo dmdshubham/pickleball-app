@@ -15,7 +15,7 @@ export const Themes = Object.freeze({
   SYSTEM: 'system',
 });
 
-export const STORAGE_KEYS =  Object.freeze({
+export const STORAGE_KEYS = Object.freeze({
   IS_AUTOMATIC: 'IS_AUTOMATIC',
   IS_DARK: 'IS_DARK',
 });
@@ -316,4 +316,15 @@ export enum BlurTypeEnum {
 export enum CameraTypeEnum {
   front = 'front',
   back = 'back'
+}
+
+export enum CourtFeaturesTypes {
+  AMENITY = 'amenity',
+  NETLINE = 'netline',
+  SURFACE = 'surface',
+}
+
+export enum SkillSelectionMode {
+  single = 'single',
+  multiple = 'multiple'
 }

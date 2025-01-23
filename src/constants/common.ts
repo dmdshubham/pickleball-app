@@ -460,8 +460,11 @@ export enum Length {
   length9 = 9,
   length10 = 10,
   length15 = 15,
+  length20 = 20,
   length30 = 30,
+  length31 = 31,
   length90 = 90,
+  length80 = 80,
   length200 = 200,
 }
 
@@ -477,7 +480,8 @@ export enum InputMode {
 }
 
 export enum RatingRange {
-  noive = '2.0-3.0',
+  all = '2.0-8.0',
+  novice = '2.0-3.0',
   intermediate = '3.0-4.0',
   advanced = '4.0-5.0',
   expert = '5.0-5.5',
@@ -549,6 +553,9 @@ export enum SliceNames {
   forgotPassword = 'forgotPassword',
   ssoForgotPassword = 'ssoForgotPassword',
   userGroup = 'userGroup',
+  friendsPlayingList = 'friendsPlayingList',
+  upcomingGame = 'upcomingGame',
+  removePlayer = 'removePlayer',
 }
 
 export enum GameType {
@@ -568,41 +575,47 @@ export enum GameTypeToShow {
 }
 
 export enum PlayerType {
-  MENS = `Men's`, // players_type_id = 1
-  WOMENS = `Women's`, // players_type_id = 2
+  MENS = "Men's", // players_type_id = 1
+  WOMENS = "Women's", // players_type_id = 2
   MIXED = 'Mixed', // players_type_id = 3
   COED = 'Co-ed', // players_type_id = 4
 }
 
 export const SkillLevelRange = [
   {
-    label: Labels.ratings.Novice,
-    range: RatingRange.noive,
-    note: Labels.ratings.Novice_Note,
+    label: 'Labels.ratings.All_Skills',
+    range: RatingRange.all,
+    note: '',
     isSelect: false,
   },
   {
-    label: Labels.ratings.Intermediate,
+    label: 'Labels.ratings.Novice',
+    range: RatingRange.novice,
+    note: 'Labels.ratings.Novice_Note',
+    isSelect: false,
+  },
+  {
+    label: 'Labels.ratings.Intermediate',
     range: RatingRange.intermediate,
-    note: Labels.ratings.Intermediate_Note,
+    note: 'Labels.ratings.Intermediate_Note',
     isSelect: false,
   },
   {
-    label: Labels.ratings.Advanced,
+    label:'Labels.ratings.Advanced',
     range: RatingRange.advanced,
-    note: Labels.ratings.Advanced_Note,
+    note: 'Labels.ratings.Advanced_Note',
     isSelect: false,
   },
   {
-    label: Labels.ratings.Expert,
+    label: 'Labels.ratings.Expert',
     range: RatingRange.expert,
-    note: Labels.ratings.Expert_Note,
+    note: 'Labels.ratings.Expert_Note',
     isSelect: false,
   },
   {
-    label: Labels.ratings.Pro,
+    label: 'Labels.ratings.Pro',
     range: RatingRange.pro,
-    note: Labels.ratings.Pro_Note,
+    note: 'Labels.ratings.Pro_Note',
     isSelect: false,
   },
 ];
@@ -732,6 +745,7 @@ export const CountInt = {
   count2: 2,
   count3: 3,
   count4: 4,
+  count11: 11,
 };
 
 export const CountString = {

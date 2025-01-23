@@ -1,27 +1,41 @@
 import { PlusBlack } from '@assets/images';
 import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcceptButton';
+import { Fragment, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { FlatList, View } from 'react-native';
+import { useSelector } from 'react-redux';
+
+import { EmptyFriendsIcon } from '@assets/images';
 import ScrollableTabs from '@components/BracketBuilder/UI/Game/ScrollableTabs';
 import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ProfileRatingCard from '@components/ProfileRatingCard';
-import { ButtonRole, Color, FontSizes, Percentages } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  Fonts,
+  FontSizes,
+  Percentages,
+} from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { BRACKET_INVITE_PLAYERS, INVITE_FRIENDS_TAB } from '@constants/screens';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import { RootState } from '@redux/store';
 import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
 import { push } from '@utils/navUtils';
-import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { FlatList, View } from 'react-native';
-import { useSelector } from 'react-redux';
+import { useEffect } from 'react';
 import { gameId, scollableTabs } from '../../../data/DummyDataList';
 import GameListEmptyView from '../components/GameListEmptyView';
 import { bracketBuilderStyles } from '../styles';
 import { GamesCreatedProps, Members, UpdatedGameInvitations } from '../types';
 import { styles } from './style';
+import { rf } from '@utils/commonUtils';
 
-const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
+const GamesCreated = ({
+  isGameAccepted,
+  playersPlayingData,
+  showPlayerNameWithIcon,
+}: GamesCreatedProps) => {
   const { t } = useTranslation();
 
   const { userData } = useSelector(
@@ -105,6 +119,7 @@ const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
       <ProfileRatingCard
         userDetails={userDetails}
         removePlayer={removePlayer}
+        canRemove={showPlayerNameWithIcon}
       />
     );
   };
@@ -119,6 +134,21 @@ const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
 
   const undoJoinGame = () => {
     setShowJoinSuccess(false);
+  };
+  const ListEmptyComponent = () => {
+    return (
+      <View>
+        <EmptyFriendsIcon fillRule="evenodd" style={styles.emptyFriendsIcon} />
+        <View style={bracketBuilderStyles.descriptionText}>
+          <Text
+            content="Labels.common.notInvitedAnyPlayersDes"
+            fontFamily={Fonts.sfProRegular}
+            fontSize={rf(FontSizes.fontMedium1)}
+            color={Color.lightWhite}
+          />
+        </View>
+      </View>
+    );
   };
 
   return (
@@ -135,21 +165,27 @@ const GamesCreated = ({ isGameAccepted }: GamesCreatedProps) => {
           rightImageComponent={<PlusBlack />}
         />
       </View>
-      {updatedGameInvitations?.response && (
-        <ScrollableTabs
-          tabs={updatedGameInvitations?.response}
-          onTabChange={handleScrollableTabPress}
-        />
-      )}
-      <FlatList
-        data={memberList}
-        extraData={memberList}
-        scrollEnabled={true}
-        renderItem={renderProfiles}
-        contentContainerStyle={styles.playerList}
-        ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
-      />
-
+      {!playersPlayingData || playersPlayingData?.length === Length.length0 ? (
+        <ListEmptyComponent />
+      ) : null}
+      {playersPlayingData?.length > Length.length0 ? (
+        <Fragment>
+          {updatedGameInvitations?.response && (
+            <ScrollableTabs
+              tabs={updatedGameInvitations?.response}
+              onTabChange={handleScrollableTabPress}
+            />
+          )}
+          <FlatList
+            data={memberList}
+            extraData={memberList}
+            scrollEnabled={true}
+            renderItem={renderProfiles}
+            contentContainerStyle={styles.playerList}
+            ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
+          />
+        </Fragment>
+      ) : null}
       {!isGameAccepted && (
         <GameNotAcceptedButton
           handlePressAccept={handlePressAccept}

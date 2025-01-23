@@ -12,6 +12,8 @@ import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
 import { postCreateGroup } from '@redux/reducers/createGroupSlice';
 import { Status } from '@enums/ENUM';
+import { navigate } from '@utils/navUtils';
+import * as Screens from '@constants/screens'
 
 const CreateGroup = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -32,8 +34,8 @@ const CreateGroup = () => {
     });
 
   const _handleInviteBackPress = useCallback(() => {
-    setCurrentStep(Steps.Step2);
-  }, [Steps.Step2]);
+    navigate(Screens.HOME_FEED)
+  }, [navigate]);
 
   const _handleGroupCreate = useCallback(() => {
     setLoading(true);

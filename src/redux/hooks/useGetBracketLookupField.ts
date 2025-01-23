@@ -2,7 +2,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { getScoreFormats } from '@apis/Services/bracketApiService';
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
-import { ScoreFormatResponseType } from '@screens/BracketBuilder/Scramble/Basicinfo/types';
+import { ScoreFormatResponseType } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 import { useState } from 'react';
 
 const useGetBracketLookupField = () => {

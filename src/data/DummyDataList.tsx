@@ -3,9 +3,9 @@ import {
   CalendarYellow,
   UserYellow,
   Tournaments_near,
-  DublicateIcon,
+  DuplicateIcon,
   EditIconPencil,
-  DelectTrashIcon,
+  DeleteTrashIcon,
   UsersIcon,
   CrossIcon,
 } from '@assets/images';
@@ -16,6 +16,8 @@ import {
   ProfileEnum,
   SliceNames,
   Color,
+  Length,
+  CountInt,
 } from '@constants/common';
 import { Labels } from '@constants/labels';
 import MemberIcon from '@assets/images/members';
@@ -141,53 +143,6 @@ export const DummyUserImage =
   'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg';
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
-
-export const InviteFriendsList = [
-  {
-    userDetails: {
-      userId: null,
-      ratings: '2.0',
-      profileImage:
-        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-      userName: 'Abhishek Agrawal',
-    },
-    isSelected: true,
-    isAlreadySelected: false,
-  },
-  {
-    userDetails: {
-      userId: null,
-      ratings: '3.0',
-      profileImage:
-        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-      userName: 'Sagar Chavan',
-    },
-    isSelected: false,
-    isAlreadySelected: false,
-  },
-  {
-    userDetails: {
-      userId: null,
-      ratings: '2.5',
-      profileImage:
-        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-      userName: 'Lovepreet',
-    },
-    isSelected: true,
-    isAlreadySelected: true,
-  },
-  {
-    userDetails: {
-      userId: null,
-      ratings: '5',
-      profileImage:
-        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-      userName: 'Abhi',
-    },
-    isSelected: true,
-    isAlreadySelected: true,
-  },
-];
 
 export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
@@ -687,26 +642,34 @@ export const roundRobinBracketTypeDummyData = [
 
 export const scrambleGenderDummyData = [
   { label: 'Any', value: 'Any' },
-  { label: 'Womens', value: 'Female' },
-  { label: 'Mens', value: 'Male' },
+  { label: 'Womens', value: 'Womens' },
+  { label: 'Mens', value: 'Mens' },
 ];
 
 export const scrambleRepeatDummyData = [
-  { label: 'Does not repeat', value: 1 },
-  { label: 'Every Day', value: 2 },
-  { label: 'Every Week', value: 3 },
-  { label: 'Every month', value: 4 },
+  { label: 'Does not repeat', value: 'Does not repeat' },
+  { label: 'Every Day', value: 'Every Day' },
+  { label: 'Every Week', value: 'Every Week' },
+  { label: 'Every month', value: 'Every month' },
 ];
 
-export const scrambleAgeData = Array.from({ length: 90 }, (_, i) => {
-  const age = i + 10;
-  return { label: `${age}`, value: age };
+export const scrambleAgeData = Array.from(
+  { length: Length.length80 },
+  (_, i) => {
+    const age = i + CountInt.count11;
+    return { label: `${age}`, value: age };
+  },
+);
+
+export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
+  const maxPlayer = i + CountInt.count2;
+  return { label: `${maxPlayer}`, value: maxPlayer };
 });
 export const scrambleStopAutomationPriorData = [
-  { label: '30 minutes', value: 1 },
-  { label: '60 minutes', value: 2 },
-  { label: '90 minutes', value: 3 },
-  { label: '1200 minutes', value: 4 },
+  { label: '30 minutes', value: '30 minutes' },
+  { label: '60 minutes', value: '60 minutes' },
+  { label: '90 minutes', value: '90 minutes' },
+  { label: '120 minutes', value: '120 minutes' },
 ];
 
 export const friendsDummyData = [
@@ -909,12 +872,12 @@ export const GameCardOptionsData = [
   },
   {
     title: 'Labels.brackets.dublicate',
-    icon: <DublicateIcon />,
+    icon: <DuplicateIcon />,
     value: 'Dublicate',
   },
   {
     title: 'Labels.brackets.delete',
-    icon: <DelectTrashIcon />,
+    icon: <DeleteTrashIcon />,
     value: 'Delete',
   },
 ];

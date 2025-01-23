@@ -38,6 +38,7 @@ const API_ENDPOINTS = {
   DELETE_ACCOUNT: 'v1/users/delete-account',
   FORGOT_PASSWORD: 'v1/users/sso/request-forgot-password',
   SSO_FORGOT_PASSWORD: 'v1/users/sso/forgot-password',
+  UPCOMING_GAME: `${GAME_ENDPOINT}/upcoming`,
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -50,9 +51,10 @@ const API_ENDPOINTS = {
   GET_GAME_DETAIL: GAME_ENDPOINT,
   EDIT_GAME: GAME_ENDPOINT,
   GAME_REQUEST: `${GAME_ENDPOINT}/game-requests`,
-  GAME_REQUEST_ACCEPT: `requests/accepted`, // v1/games/<GAME_ID>/requests/accepted
-  GAME_REQUEST_REJECT: `requests/deleted`, // v1/games/<GAME_ID>/requests/deleted
-  
+  GAME_REQUEST_ACCEPT: 'requests/accepted',
+  GAME_REQUEST_REJECT: 'requests/deleted',
+  REMOVE_GAME_PLAYER: '/player/',  //  games/{game id}/player/{user-uuid}
+
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
   CREATE_NEW_GROUP: `${GROUP_ENDPOINT}/`,
@@ -76,10 +78,12 @@ const API_ENDPOINTS = {
   GET_FOLLOWING_LIST: 'v1/users/following/',
   GET_FOLLOWER_LIST: 'v1/users/followers/',
   GET_SEARCH_LIST: 'v1/users/search',
+  GET_FRIENDS_PLAYING: `${USER_ENDPOINT}/friends-playing`,
 
   //Bracket Endpoints
   CREATE_PICKUP_GAMES: 'v1/pickup-games',
   GET_SCORE_FORMATS_GAMES: 'v1/pickup-games/score-format-list',
+  GET_PICKUP_GAME_FORMAT_LIST: 'v1/pickup-games/format-list',
   REPORT_USER: '/v1/users/report',
 
   // invite

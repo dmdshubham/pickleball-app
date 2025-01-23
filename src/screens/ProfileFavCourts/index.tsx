@@ -104,11 +104,11 @@ const ProfileFavCourts = ({ route }) => {
   }, [favCourtData]);
   
   useEffect(() => {
-    if (courtsData && courtsData.length > 0) {
-      setFilteredData(courtsData);
-      dispatch(setCourts(courtsData));
+    if (courtsData?.Data && courtsData?.Data?.length > 0) {
+      setFilteredData(courtsData?.Data);
+      dispatch(setCourts(courtsData?.Data));
     }
-  }, [courtsData, dispatch]);
+  }, [courtsData?.Data, dispatch]);
   
   useEffect(() => {
     favCourtIdsRef.current = favCourtIds;
@@ -131,7 +131,7 @@ const ProfileFavCourts = ({ route }) => {
   };
   
   const handleSearch = useHandleSearchCourt({
-    courts: route?.params?.courts || courtsData,
+    courts: route?.params?.courts || courtsData?.Data,
     setSearchText,
     setFilteredData,
   });
@@ -172,7 +172,7 @@ const ProfileFavCourts = ({ route }) => {
   const _handleLoadMore = () => {
     if (!isLoadMore) {
       const pageValue =
-        filteredData && filteredData?.length / Length.length10 + Length.length1;
+        filteredData && filteredData?.length / Length.length20 + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
           lat: currentLat,
@@ -184,7 +184,7 @@ const ProfileFavCourts = ({ route }) => {
         dispatch(getCourts(courtParams))
           .then(res => {
             if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+              setFilteredData(prevRes => prevRes?.concat(res?.payload?.Data));
             }
           })
           .finally(() => setIsLoadMore(false));
@@ -210,7 +210,7 @@ const ProfileFavCourts = ({ route }) => {
               handleSearch={handleSearch}
             />
             <View style={styles.subContainer} onLayout={handleLayout}>
-              {!loading && filteredData.length === 0 ? (
+              {!loading && filteredData?.length === 0 ? (
                 <View>
                   {isListView ? (
                     <View style={styles.noCourtsView}>
@@ -264,7 +264,7 @@ const ProfileFavCourts = ({ route }) => {
                 </View>
               )}
             </View>
-            {filteredData.length > 0 ? (
+            {filteredData?.length > 0 ? (
               <ToggleButton isListView={isListView} toggleView={toggleView} />
             ) : null}
             <View style={styles.footerContainer}>

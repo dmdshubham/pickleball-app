@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
@@ -7,7 +8,6 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import ToggleButton from '@components/Button/ToggleButton';
 import CourtsList from '@components/CourtsList';
 import CustomMap from '@components/CustomMap';
-import Filters from '@components/Filters';
 import LocationDeniedView from '@components/LocationDeniedView';
 import PaginationFooter from '@components/PaginationFooter';
 import SignUpModal from '@components/SignUpModal';
@@ -22,7 +22,6 @@ import { SearchLocationFilter, Status } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import useLocationPermission from '@hooks/useLocationPermission';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useIsFocused } from '@react-navigation/native';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import { unAuthUser } from '@redux/reducers/authRoles';
@@ -55,19 +54,18 @@ import {
   Length,
   MapRadius,
   PointValue,
-  SkillLevelRange,
   Spacing,
   Timeout,
   ToastEnumType,
   windowHeight,
 } from '../../../constants/common';
-import { filterCourtsData } from './filterCourtsData';
 import { styles } from './styles';
 import { CourtsProps } from './types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { isiOS } from '@constants/platform';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { Court } from '../../../types/common';
+import CourtFilters from '@components/Filters/CourtFilters';
+import { Court, Location } from '../../../types/common';
 
 const Courts = ({
   searchedLocation,
@@ -76,35 +74,32 @@ const Courts = ({
 }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const isGuestLogin = isGuestUser();
-  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState(false);
+  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [favCourtIds, setFavCourtIds] = useState([]);
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [favCourtIds, setFavCourtIds] = useState<number[]>([]);
   const [filteredData, setFilteredData] = useState<null | Court[]>(null);
-  const [isListView, setIsListView] = useState(true);
-  const [location, setLocation] = useState(null);
+  const [isListView, setIsListView] = useState<boolean>(true);
+  const [location, setLocation] = useState<Location | null>(null);
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
-  const { courtsData, loading, refetch } = useFetchCourts(MapRadius);
   const { isLoading: isLocationFetching } = useFetchLocation({
     setLocation,
     isRefreshing,
   });
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
-  const [ratingRangeData, setRatingRangeData] = useState(
-    JSON.parse(JSON.stringify(SkillLevelRange)),
-  );
-  const [viewHeight, setViewHeight] = useState(windowHeight);
-
+  const [viewHeight, setViewHeight] = useState<number>(windowHeight);
   const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles = MapRadius } = userData || {};
-
-  const [sliderValue, setSliderValue] = useState(
-    willing_to_travel_miles ?? MapRadius,
-  );
-
+  const { willing_to_travel_miles } = userData || {};
+  const radius = willing_to_travel_miles || MapRadius;
+  const [sliderValue, setSliderValue] = useState<number>(radius);
   const hasPermission = useLocationPermission();
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
+  const [selectedAmenities, setSelectedAmenities] = useState<number[]>([]);
+  const [selectedNetlines, setSelectedNetlines] = useState<number[]>([]);
+  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<number[]>([]);
+  const [totalCourts, setTotalCourts] = useState<number>(0);
+  const { courtsData, loading, refetch } = useFetchCourts(radius);
 
   useEffect(() => {
     locationChange(location);
@@ -119,18 +114,22 @@ const Courts = ({
   useEffect(() => {
     if (favCourtData?.data?.locations) {
       const locationIds = favCourtData.data.locations.map(
-        location => location?.location_id,
+        (location: { location_id: number }) => location?.location_id,
       );
       setFavCourtIds(locationIds);
     }
   }, [favCourtData?.data?.locations]);
 
   useEffect(() => {
-    if (courtsData && courtsData.length > Length.length0) {
-      setFilteredData(courtsData);
-      dispatch(setCourts(courtsData));
+    if (courtsData?.Total && courtsData?.Data?.length > Length.length0) {
+      setFilteredData(courtsData?.Data);
+      dispatch(setCourts(courtsData?.Data));
+      setTotalCourts(courtsData?.Total);
+    } else {
+      setFilteredData([]);
+      setTotalCourts(0);
     }
-  }, [courtsData, dispatch]);
+  }, [courtsData?.Total, courtsData?.Data, dispatch]);
 
   useEffect(() => {
     const fetchLocationData = async () => {
@@ -145,13 +144,24 @@ const Courts = ({
           long: searchedLocation?.longitude,
           filter_by: SearchLocationFilter.CITY,
           page: CountInt.count1,
+          amenities: selectedAmenities,
+          surface_features: selectedSurfaceFeatures,
+          netlines: selectedNetlines,
+          radius: sliderValue,
         };
         const data = await getCourtAPI(params);
-        setFilteredData(data);
+        setFilteredData(data?.Data || []);
+        setTotalCourts(data?.Total);
       }
     };
     fetchLocationData();
-  }, [searchedLocation]);
+  }, [
+    searchedLocation,
+    selectedAmenities,
+    selectedNetlines,
+    selectedSurfaceFeatures,
+    sliderValue,
+  ]);
 
   const handleToggleFavorite = id => {
     if (isGuestLogin) {
@@ -231,11 +241,15 @@ const Courts = ({
         lat: searchedLocation?.latitude,
         long: searchedLocation?.longitude,
         filter_by: SearchLocationFilter.CITY,
+        amenities: selectedAmenities,
+        surface_features: selectedSurfaceFeatures,
+        netlines: selectedNetlines,
         page: CountInt.count1,
         radius: sliderValue,
       };
       const data = await getCourtAPI(params);
-      setFilteredData(data);
+      setFilteredData(data?.Data || []);
+      setTotalCourts(data?.Total)
     } else {
       refetch(sliderValue);
     }
@@ -244,7 +258,7 @@ const Courts = ({
   const _handleLoadMore = () => {
     if (!isLoadMore) {
       const pageValue =
-        filteredData && filteredData?.length / Length.length10 + Length.length1;
+        filteredData && filteredData?.length / Length.length20 + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
           lat: searchedLocation?.latitude,
@@ -256,15 +270,14 @@ const Courts = ({
         dispatch(getCourts(courtParams))
           .then(res => {
             if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+              setFilteredData(prevRes => prevRes?.concat(res?.payload?.Data || []));
             }
           })
           .finally(() => setIsLoadMore(false));
-      } else {
-        null;
       }
     }
   };
+
   const handleLayout = event => {
     const { height } = event?.nativeEvent?.layout;
     setViewHeight(height);
@@ -274,21 +287,19 @@ const Courts = ({
 
   return (
     <View style={styles.container}>
-      <ActivityIndicatorComponent visible={!filteredData || loading} />
+      <ActivityIndicatorComponent visible={loading || (filteredData === null)} />
       {isListView ? (
         <View style={styles.hrFlex}>
           <View style={styles.TextRowWrapper}>
-            {filteredData ? (
-              <Text
-                content={`${filteredData?.length} ${t(
-                  'Labels.exploreScreen.CourtsNearBy',
-                )}`}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontLarge2}
-                style={[globalStyles.header2]}
-              />
-            ) : null}
-            {filteredData && filteredData?.length > Length.length0 && (
+            <Text
+              content={`${totalCourts} ${t(
+                'Labels.exploreScreen.CourtsNearBy',
+              )}`}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontLarge2}
+              style={[globalStyles.header2]}
+            />
+            {filteredData && filteredData.length > Length.length0 && (
               <Text
                 content={t('Labels.exploreScreen.AddCourt')}
                 links={[
@@ -316,7 +327,7 @@ const Courts = ({
         </View>
       ) : null}
       <View style={styles.subContainer}>
-        {!loading && filteredData?.length === Length.length0 ? (
+        {(!loading && filteredData?.length === Length.length0) || filteredData === null ? (
           <ScrollView
             refreshControl={
               <RefreshControl
@@ -334,7 +345,7 @@ const Courts = ({
               <View style={styles.mapView}>
                 <CustomMap
                   location={mapLocation}
-                  radius={MapRadius}
+                  radius={radius}
                   courts={filteredData}
                   showBottomSheet={true}
                   favCourtIds={favCourtIds}
@@ -373,7 +384,7 @@ const Courts = ({
                 <View style={{ ...styles.mapView, height: viewHeight }}>
                   <CustomMap
                     location={mapLocation}
-                    radius={MapRadius}
+                    radius={radius}
                     courts={filteredData}
                     showBottomSheet={true}
                     isFullScreenMap
@@ -385,7 +396,6 @@ const Courts = ({
           </View>
         )}
       </View>
-
       {!location?.latitude && !isLocationFetching && (
         <View style={styles.noLocationContainer}>
           <NoLocationCourt />
@@ -396,8 +406,7 @@ const Courts = ({
           />
         </View>
       )}
-
-      {filteredData && filteredData?.length > Length.length0 && (
+      {filteredData && filteredData.length > Length.length0 && (
         <ToggleButton
           isListView={isListView}
           toggleView={toggleView}
@@ -405,13 +414,16 @@ const Courts = ({
         />
       )}
       {isVisibleGamesNear ? (
-        <Filters
-          filterData={filterCourtsData}
+        <CourtFilters
           handleClose={handleCloseFilter}
-          SkillLevelRangeData={ratingRangeData}
-          setRatingRangeData={setRatingRangeData}
           sliderValue={sliderValue}
           setSliderValue={setSliderValue}
+          selectedAmenities={selectedAmenities}
+          setSelectedAmenities={setSelectedAmenities}
+          selectedNetlines={selectedNetlines}
+          setSelectedNetlines={setSelectedNetlines}
+          selectedSurfaceFeatures={selectedSurfaceFeatures}
+          setSelectedSurfaceFeatures={setSelectedSurfaceFeatures}
         />
       ) : null}
       {showSignUpModal ? (

@@ -1,6 +1,6 @@
 import Svg, { SvgProps, Path, G, Defs, Rect, ClipPath } from 'react-native-svg';
 
-export const DublicateIcon = (props: SvgProps) => {
+export const DuplicateIcon = (props: SvgProps) => {
   return (
     <Svg width="16" height="16" viewBox="0 0 16 16" fill="none" {...props}>
       <G clip-path="url(#clip0_1172_18558)">

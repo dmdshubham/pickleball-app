@@ -75,7 +75,10 @@
     "PICK_NEW_PLAYERS": "Pick new players",
     "DONE": "Done",
     "UPCOMING": "Upcoming",
-    "PAST": "Past"
+    "PAST": "Past",
+    "SAVE_CHANGES": "Save changes",
+    "DUPLICATE": "Duplicate",
+    "YES": "Yes"
   },
 
   "Placeholders": {
@@ -128,7 +131,8 @@
       "deleteAccountHeading": "Delete Your PickleballGo Account",
       "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com.",
-      "pickleballUrl": "pickleball.com."
+      "pickleballUrl": "pickleball.com.",
+      "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players."
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -250,7 +254,8 @@
       "Dupr_Success_Msg": "Your DUPR account has connected successfully!",
       "Setup_Ac_Note": "Now you can continue to set up your PickleballGo account.",
       "Here": "here",
-      "Disconnect_Dupr": "Disconnect DUPR"
+      "Disconnect_Dupr": "Disconnect DUPR",
+      "All_Skills": "All skill levels"
     },
     "exploreScreen": {
       "FindNearBy": "Find nearby",
@@ -285,7 +290,7 @@
       "Game": "Game",
       "openPlay": "Open play",
       "kiloMeter": "km",
-      "filterSkillLevel": "Skill Level",
+      "filterSkillLevel": "Skill Level (Optional)",
       "filterSkillDesc": "Select multiple skill levels or enter a specific range.",
       "customLevelFilter": "Custom",
       "Player": "Player",
@@ -318,6 +323,7 @@
       "description": "Description",
       "descriptionText": "E.g. I’ve reserved court 2 under the name Pete Pete.",
       "tomorrow": "Tomorrow",
+      "today": "Today",
       "gameTime": "at 7:00am",
       "players": "players",
       "Date": "Date",
@@ -538,7 +544,9 @@
       "Business_Hrs": "Business hours",
       "Amenities": "Amenities",
       "Contact": "Contact",
-      "Getting_There": "Getting there"
+      "Getting_There": "Getting there",
+      "Netlines": "Netlines",
+      "Surface_Features": "Surface Features"
     },
     "calendarFeed": {
       "Calendar": "Calendar",
@@ -712,7 +720,9 @@
       "ends": "Ends",
       "endRepeat": "End repeat",
       "playoffFormat": "Playoff format",
-      "allowPlayersToEnterScore": "Allow players in the pool/court to enter their own scores"
+      "allowPlayersToEnterScore": "Allow players in the pool/court to enter their own scores",
+      "deleteGameText": "Are you sure you want to delete this game?",
+      "duplicateGameText": "Are you sure you want to duplicate this game?"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -764,7 +774,7 @@
       "shareQRCode": "Share QR Code",
       "shareQRDescription": "Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
       "myQrCode": "My QR Code",
-      "scanPlayerQR": "Scan player’s profile QRcode to invite",
+      "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
       "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
@@ -803,7 +813,7 @@
       "shareQRCode": "Share QR Code",
       "shareQRDescription": "Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
       "myQrCode": "My QR Code",
-      "scanPlayerQR": "Scan player’s profile QRcode to invite",
+      "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
       "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
