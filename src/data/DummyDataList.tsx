@@ -636,9 +636,10 @@ export const countryPhoneLengthArr = [
 
 export const roundRobinBracketTypeDummyData = [
   { label: 'Doubles', value: 1 },
-  { label: 'Mixed', value: 2 },
-  { label: 'Singles', value: 3 },
-  { label: 'Skinny', value: 4 },
+  { label: 'Singles', value: 2 },
+  { label: 'Doubles Blind Draw', value: 3 },
+  { label: 'Skinny Singles', value: 6 },
+  { label: 'Doubles Scramble', value: 7 },
 ];
 
 export const scrambleGenderDummyData = [
@@ -648,10 +649,10 @@ export const scrambleGenderDummyData = [
 ];
 
 export const scrambleRepeatDummyData = [
-  { label: 'Does not repeat', value: 'Does not repeat' },
-  { label: 'Every Day', value: 'Every Day' },
+  { label: 'Everyday', value: 'Everyday' },
   { label: 'Every Week', value: 'Every Week' },
-  { label: 'Every month', value: 'Every month' },
+  { label: 'Every 2 weeks', value: 'Every 2 weeks' },
+  { label: 'Never', value: 'Never' },
 ];
 
 export const scrambleAgeData = Array.from(
@@ -1253,12 +1254,20 @@ export const scheduleGameDayData = [
 
 export const gameId = '3bdd13a2-fe6b-4340-9704-853552fd8d52';
 export const scrambleEndRepeatDummyData = [
-  { label: 'End after 3 times', value: 'End after 3 times' },
-  { label: 'End after 5 times', value: 'End after 5 times' },
+  { label: 'Never', value: 'Never' },
+  { label: 'On date', value: 'On date' },
 ];
 
 export const scramblePlayOffFormatData = [
-  { label: 'Round Robin', value: 1 },
-  { label: 'Single Elimination', value: 2 },
-  { label: 'Double Elimination', value: 3 },
+  { label: 'Round Robin', value: 0 },
+  { label: 'Single Elimination', value: 1 },
+  { label: 'Double Elimination', value: 2 },
 ];
+
+export const specifyGroupMoveOnData = Array.from(
+  { length: Length.length9 },
+  (_, i) => {
+    const maxPlayer = i + CountInt.count2;
+    return { label: `${maxPlayer}`, value: maxPlayer };
+  },
+);

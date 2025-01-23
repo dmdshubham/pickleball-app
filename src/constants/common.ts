@@ -553,6 +553,7 @@ export enum SliceNames {
   forgotPassword = 'forgotPassword',
   ssoForgotPassword = 'ssoForgotPassword',
   userGroup = 'userGroup',
+  pickupGameDetails = 'pickupGameDetails',
   friendsPlayingList = 'friendsPlayingList',
   upcomingGame = 'upcomingGame',
   removePlayer = 'removePlayer',
@@ -601,7 +602,7 @@ export const SkillLevelRange = [
     isSelect: false,
   },
   {
-    label:'Labels.ratings.Advanced',
+    label: 'Labels.ratings.Advanced',
     range: RatingRange.advanced,
     note: 'Labels.ratings.Advanced_Note',
     isSelect: false,

@@ -58,9 +58,7 @@ const DateTimeComponent = ({
           <View style={styles.dateTextContainer}>
             <Text
               content={
-                selectedDate?.dateString
-                  ? selectedDate?.dateString
-                  : 'Labels.gameScreen.SelectDate'
+                selectedDate ? selectedDate : 'Labels.gameScreen.SelectDate'
               }
               fontFamily={Fonts.workSansMedium}
               fontSize={rf(FontSizes.fontMedium5)}
@@ -103,7 +101,7 @@ const DateTimeComponent = ({
             <Calendar
               minDate={new Date()}
               onDayPress={(day: DateData) => {
-                setSelectedDate(day);
+                setSelectedDate(day?.dateString);
                 setShowCalendar(false);
               }}
               disableMonthChange
@@ -111,7 +109,7 @@ const DateTimeComponent = ({
               maxDate={maxDate}
               initialDate={new Date()}
               markedDates={{
-                [selectedDate?.dateString]: {
+                [selectedDate]: {
                   selected: true,
                   disableTouchEvent: true,
                 },

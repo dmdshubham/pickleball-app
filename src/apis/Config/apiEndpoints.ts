@@ -84,6 +84,7 @@ const API_ENDPOINTS = {
   CREATE_PICKUP_GAMES: 'v1/pickup-games',
   GET_SCORE_FORMATS_GAMES: 'v1/pickup-games/score-format-list',
   GET_PICKUP_GAME_FORMAT_LIST: 'v1/pickup-games/format-list',
+  GET_PICKUP_GAME_DETAILS: 'v1/pickup-games/getgamedetails/',
   REPORT_USER: '/v1/users/report',
 
   // invite
