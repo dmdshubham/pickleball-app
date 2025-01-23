@@ -228,7 +228,7 @@ export interface GamesCreatedProps {
     member_id: string;
     profile_picture: string;
   }[];
-  showPlayerNameWithIcon?: boolean
+  showPlayerNameWithIcon?: boolean;
 }
 
 export interface PickupCreatedGamesParams {
@@ -293,4 +293,18 @@ export interface Members {
   profile_image: string;
   status: string;
   uuid: string;
+}
+export interface BracketCourtTypeProps {
+  city?: string;
+  court_id?: string;
+  court_name?: string;
+  flags?: string[];
+  full_address?: string;
+  is_favorite?: boolean;
+  latitude?: number;
+  location_id?: number;
+  longitude?: number;
+  state?: string;
+  total_courts?: number;
+  zipcode?: string;
 }

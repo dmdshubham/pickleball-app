@@ -28,12 +28,12 @@ const BracketBuilder = () => {
   const { t } = useTranslation();
   const listformatData = useRef<PickupGameFormatListProps[]>();
 
-  const { pickupGameFormatList, loading, error, getPickupGameFormatList } =
-    useGetGameFormatList();
-
-  useEffect(() => {
-    getPickupGameFormatList();
-  }, []);
+  //TODO : Currently comment this API as per discuss with nick
+  // const { pickupGameFormatList, loading, error, getPickupGameFormatList } =
+  // useGetGameFormatList();
+  // useEffect(() => {
+  // getPickupGameFormatList();
+  // }, []);
 
   const handlePress = (item: PickupCardItemProps) => {
     switch (item?.title) {
@@ -51,9 +51,9 @@ const BracketBuilder = () => {
         setIsPopupVisible(true);
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
-        listformatData.current = pickupGameFormatList;
         //TODO : This is required for now until API not giving us proper response.
-        // listformatData.current = schedulePickupGames;
+        // listformatData.current = pickupGameFormatList;
+        listformatData.current = schedulePickupGames;
         setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
         setIsPopupVisible(true);
         break;

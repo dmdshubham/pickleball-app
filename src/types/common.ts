@@ -480,3 +480,32 @@ export interface Game {
   start_date: string;
   uuid: string;
 }
+
+export interface GetPickupGameTypes {
+  age_range_from: number;
+  age_range_to: number;
+  allow_players_to_invite_others: boolean;
+  bracket_format_id: number;
+  count_in_dupr_ratings: boolean;
+  custom_number_of_days: number;
+  date_time_end: string;
+  date_time_start: string;
+  end_repeated: string;
+  end_repeated_time: string;
+  format_id: number;
+  gender: string;
+  location_description: string;
+  max_players: number;
+  name: string;
+  playoff_format: boolean;
+  playoff_format_type: number;
+  rating_range_from: number;
+  rating_range_to: number;
+  repeated: string;
+  score_format_id: number;
+  set_private: boolean;
+  specify_how_many_per_group_move_on: number;
+  system_location_id: number;
+  use_waiting_list: boolean;
+  uuid: string;
+}

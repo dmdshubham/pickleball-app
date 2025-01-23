@@ -16,3 +16,10 @@ export const getPickupGameFormat = async () => {
   const response = await getData(API_ENDPOINTS.GET_PICKUP_GAME_FORMAT_LIST);
   return response;
 };
+
+export const getPickupGameDetails = async (gameId: string) => {
+  const response = await getData(
+    API_ENDPOINTS.GET_PICKUP_GAME_DETAILS + gameId,
+  );
+  return response;
+};
