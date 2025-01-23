@@ -36,7 +36,7 @@ const GameInviteSuccess = () => {
   };
 
   const handleViewGame = () => {
-    pop(2);
+    pop(1);
     amplitudeTrackEvent(amplitudeEvents.VIEW_GAME, userProps, {
       screenName: screens.GAME_INVITE_SUCCESS,
     });
