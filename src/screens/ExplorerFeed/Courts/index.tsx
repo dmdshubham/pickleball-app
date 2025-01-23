@@ -104,6 +104,8 @@ const Courts = ({
   const [selectedNetlines, setSelectedNetlines] = useState<number[]>([]);
   const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<number[]>([]);
 
+  const totalCourts = useRef<number>(0);
+  
   useEffect(() => {
     locationChange(location);
   }, [location]);
@@ -124,11 +126,12 @@ const Courts = ({
   }, [favCourtData?.data?.locations]);
 
   useEffect(() => {
-    if (courtsData && courtsData.length > Length.length0) {
-      setFilteredData(courtsData);
-      dispatch(setCourts(courtsData));
+    if (courtsData?.Total && courtsData?.Data?.length > Length.length0) {
+      setFilteredData(courtsData?.Data);
+      dispatch(setCourts(courtsData?.Data));
+      totalCourts.current = courtsData?.Total;
     }
-  }, [courtsData, dispatch]);
+  }, [courtsData?.Total, courtsData?.Data, dispatch]);
 
   useEffect(() => {
     const fetchLocationData = async () => {
@@ -148,11 +151,18 @@ const Courts = ({
           netlines: selectedNetlines,
         };
         const data = await getCourtAPI(params);
-        setFilteredData(data);
+        setFilteredData(data?.Data);
+        totalCourts.current = data?.Total;
       }
     };
     fetchLocationData();
-  }, [searchedLocation, selectedAmenities, selectedNetlines, selectedSurfaceFeatures]);
+  }, [
+    searchedLocation,
+    selectedAmenities,
+    selectedNetlines,
+    selectedSurfaceFeatures,
+    totalCourts.current,
+  ]);
 
   const handleToggleFavorite = id => {
     if (isGuestLogin) {
@@ -239,7 +249,8 @@ const Courts = ({
         radius: sliderValue,
       };
       const data = await getCourtAPI(params);
-      setFilteredData(data);
+      setFilteredData(data?.Data);
+      totalCourts.current = data?.Total;
     } else {
       refetch(sliderValue);
     }
@@ -248,7 +259,7 @@ const Courts = ({
   const _handleLoadMore = () => {
     if (!isLoadMore) {
       const pageValue =
-        filteredData && filteredData?.length / Length.length10 + Length.length1;
+        filteredData && filteredData?.length / Length.length20 + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
           lat: searchedLocation?.latitude,
@@ -260,7 +271,7 @@ const Courts = ({
         dispatch(getCourts(courtParams))
           .then(res => {
             if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+              setFilteredData(prevRes => prevRes?.concat(res?.payload?.Data));
             }
           })
           .finally(() => setIsLoadMore(false));
@@ -282,16 +293,14 @@ const Courts = ({
       {isListView ? (
         <View style={styles.hrFlex}>
           <View style={styles.TextRowWrapper}>
-            {filteredData ? (
               <Text
-                content={`${filteredData?.length} ${t(
+                content={`${totalCourts.current} ${t(
                   'Labels.exploreScreen.CourtsNearBy',
                 )}`}
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontLarge2}
                 style={[globalStyles.header2]}
               />
-            ) : null}
             {filteredData && filteredData?.length > Length.length0 && (
               <Text
                 content={t('Labels.exploreScreen.AddCourt')}
@@ -320,7 +329,7 @@ const Courts = ({
         </View>
       ) : null}
       <View style={styles.subContainer}>
-        {!loading && filteredData?.length === Length.length0 ? (
+        {(!loading && filteredData?.length === Length.length0) || !filteredData ? (
           <ScrollView
             refreshControl={
               <RefreshControl
