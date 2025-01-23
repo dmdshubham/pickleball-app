@@ -136,5 +136,16 @@ export const styles = StyleSheet.create({
   },
   skillOptionalText:{
     lineHeight:rw(Height.height24)
+  },
+  selectedOption: {
+    backgroundColor: Color.iris,
+    borderColor: Color.iris,
+  },
+  unselectedOption: {
+    backgroundColor: Color.transparent,
+    borderColor: Color.white,
+  },
+  marginTop10: {
+    marginTop: Spacing.medium1
   }
 });

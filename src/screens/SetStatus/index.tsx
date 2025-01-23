@@ -123,7 +123,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
       case Labels.setStatus.playingAt:
         commonActions(
           {
-            status: Labels.setStatus.playingAt,
+            status: Labels.setStatus.playing,
             playing_location_id: selectedPlayingCourt?.location_id,
           },
           HOME_FEED,

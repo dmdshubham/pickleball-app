@@ -544,7 +544,10 @@
       "Business_Hrs": "Business hours",
       "Amenities": "Amenities",
       "Contact": "Contact",
-      "Getting_There": "Getting there"
+      "Getting_There": "Getting there",
+      "Netlines": "Netlines",
+      "Surface_Features": "Surface Features"
+
     },
     "calendarFeed": {
       "Calendar": "Calendar",

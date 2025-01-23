@@ -62,8 +62,8 @@ export interface Court {
 export interface Location {
   latitude: number;
   longitude: number;
-  latitudeDelta: number;
-  longitudeDelta: number;
+  latitudeDelta?: number;
+  longitudeDelta?: number;
 }
 
 export interface CustomMapProps extends MapViewProps {

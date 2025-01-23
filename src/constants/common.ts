@@ -460,6 +460,7 @@ export enum Length {
   length9 = 9,
   length10 = 10,
   length15 = 15,
+  length20 = 20,
   length30 = 30,
   length31 = 31,
   length90 = 90,
