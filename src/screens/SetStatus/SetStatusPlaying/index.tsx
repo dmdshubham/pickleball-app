@@ -8,7 +8,6 @@ import {
   Timeout,
 } from '@constants/common';
 import { FlatList, TouchableOpacity, View } from 'react-native';
-import { Labels } from '@constants/labels';
 import { styles } from './styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
@@ -27,25 +26,22 @@ import { isiOS } from '@constants/platform';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
-  const { courts } = useSelector((state: RootState) => state?.reducer?.courts);
   const [selectedCourt, setSelectedCourt] = useState(null);
   const { status } = useSelector(
     (state: RootState) => state?.reducer?.userStatus,
   );
   const dispatch = useDispatch();
-
   const isGuestLogin = isGuestUser();
-
   const { courtsData, loading, loadMoreData } = useFetchCourts(MapRadius);
   const [isLoadMore, setIsLoadMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [filteredData, setFilteredData] = useState([]);
 
   useEffect(() => {
-    if (courtsData?.length > 0) {
+    if (courtsData?.Data?.length > 0) {
       setFilteredData(prev => {
         const newCourtsData =
-          currentPage === 1 ? courtsData : [...prev, ...courtsData];
+          currentPage === 1 ? courtsData?.Data : [...prev, ...courtsData.Data];
         const uniqueData = Array.from(
           new Map(
             newCourtsData.map(item => [item?.location_id, item]),
@@ -53,20 +49,19 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         );
         return uniqueData;
       });
-
       if (currentPage === 1) {
-        dispatch(setCourts(courtsData));
+        dispatch(setCourts(courtsData?.Data));
       }
     }
     setIsLoadMore(false);
-  }, [courtsData, currentPage, dispatch]);
+  }, [courtsData?.Data, currentPage, dispatch]);
 
   useEffect(() => {
     if (
-      status?.status === Labels.setStatus.playingAt &&
       status?.playing_location_id
     ) {
-      const courtFromStore = courtsData.find(
+
+      const courtFromStore = courtsData?.Data?.find(
         court => status.playing_location_id === court.location_id,
       );
       if (courtFromStore) {
@@ -74,11 +69,10 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         onCourtSelect && onCourtSelect(courtFromStore);
       }
     }
-  }, [status?.playing_location_id, courtsData]);
+  }, [status?.playing_location_id, courtsData?.Data]);
 
   const renderCourtTimeListItem = ({ item, index }) => {
     const isSelected = selectedCourt?.location_id === item?.location_id;
-
     return (
       <TouchableOpacity onPress={() => handleCourtSelection(item)}>
         <View key={index} style={styles.courtListViewItem}>
@@ -98,7 +92,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   };
 
   const handleCourtSelection = court => {
-    if (selectedCourt?.location_id === court.location_id) {
+    if (selectedCourt?.location_id === court?.location_id) {
       setSelectedCourt(null);
       onCourtSelect && onCourtSelect(null);
     } else {
@@ -132,17 +126,6 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
       {loading && !isLoadMore && (
         <ActivityIndicatorComponent visible={loading} />
       )}
-      {/* <Text
-        content={Labels.setStatus.Location}
-        fontFamily={Fonts.workSansMedium}
-        fontSize={FontSizes.fontMedium1}
-        style={styles.locTxt}
-      />
-      <Text
-        content={Labels.setStatus.Based_On_Location}
-        fontFamily={Fonts.workSansMedium}
-        fontSize={FontSizes.fontSmall2}
-      /> */}
       <View style={styles.locationContainer}>
         {filteredData.length === 0 && !loading ? (
           <NoCourtData addCourtPress={addCourtPress} />
