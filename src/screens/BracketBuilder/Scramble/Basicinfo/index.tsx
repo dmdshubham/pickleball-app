@@ -12,6 +12,7 @@ import {
   Opacity,
   Percentages,
   Spacing,
+  ToastEnumType,
 } from '@constants/common';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
@@ -28,6 +29,7 @@ import {
   scramblePlayOffFormatData,
   scrambleRepeatDummyData,
   scrambleStopAutomationPriorData,
+  specifyGroupMoveOnData,
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
@@ -45,10 +47,12 @@ import {
   ProfileEdit,
 } from '@assets/images';
 import AddCourt from '@screens/SetStatus/AddCourt';
-import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
-import { EditableRowPropTypes } from '@screens/BracketBuilder/types';
+import {
+  BracketCourtTypeProps,
+  EditableRowPropTypes,
+} from '@screens/BracketBuilder/types';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
-import { BracketFormatEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import moment from 'moment';
@@ -62,6 +66,7 @@ import { styles } from './styles';
 import DateTimeComponent from './components/DateTimeComponent';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { DATE_FORMATS } from '@constants/formats';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   format: propFormat,
@@ -74,7 +79,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
 
   const [eventName, setEventName] = useState('');
-  const [bracketType, setBracketType] = useState<string | number>('');
+  const [bracketType, setBracketType] = useState<string | number>(0);
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
   const [gender, setGender] = useState<string | number>('');
   const [isWaitingList, setIsWaitingList] = useState(false);
@@ -96,16 +101,16 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [automationValue, setAutomationValue] = useState<string | number>('');
   const [specifyGroupMoveValue, setSpecifyGroupMoveValue] = useState<
     string | number
-  >('');
+  >(0);
   const [playoffFormatValue, setPlayoffFormatValue] = useState<string | number>(
-    '',
+    0,
   );
   const [selectedStartTime, setSelectedStartTime] = useState<string>('');
   const [selectedEndTime, setSelectedEndTime] = useState<string>('');
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
   const [allowToEditScore, setAllowToEditScore] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
-  const [location, setLocation] = useState<CourtTypeProps>();
+  const [location, setLocation] = useState<BracketCourtTypeProps>();
   const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
     number | string
@@ -126,7 +131,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useCallback(() => {
       if (isEdit) {
         // TODO : Game id is static for now
-        getPickupGameData('ee7e2fc3-52b2-4b6c-ab37-d11df76ed98f');
+        getPickupGameData('6b84b9f9-54a0-4378-8f56-25dcd77e8be5');
       }
       return () => resetPickupGameDetail();
     }, []),
@@ -138,9 +143,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       setGender(pickupGameData?.gender);
       setFromValue(pickupGameData?.age_range_from);
       setToValue(pickupGameData?.age_range_to);
-      setRatingFrom(pickupGameData?.rating_range_from);
-      setRatingTo(pickupGameData?.rating_range_to);
-      setSelectedScoreFormat(pickupGameData?.score_format_id);
+      setRatingFrom(String(pickupGameData?.rating_range_from));
+      setRatingTo(String(pickupGameData?.rating_range_to));
+      setSelectedScoreFormat(String(pickupGameData?.score_format_id));
       setMaxPlayer(pickupGameData?.max_players);
       setSelectedStartDate(
         formatDate(pickupGameData?.date_time_start, DATE_FORMATS.YYYYMMDD),
@@ -156,10 +161,19 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       );
       setRepeatValue(pickupGameData?.repeated);
       setRepeatEndValue(pickupGameData?.end_repeated);
+      setSelectedEndRepeatDate(
+        formatDate(pickupGameData?.end_repeated_time, DATE_FORMATS.YYYYMMDD),
+      );
+      setSelectedEndRepeatTime(
+        formatDate(pickupGameData?.end_repeated_time, DATE_FORMATS.hmma),
+      );
+      setLocation({
+        location_id: pickupGameData.system_location_id,
+        court_name: pickupGameData.location_description,
+      });
       setIsWaitingList(pickupGameData?.use_waiting_list);
       setAutomationValue(pickupGameData?.stop_automation_prior_to_start);
       setIsPlayOff(pickupGameData?.playoff_format);
-      setIsPrivet(pickupGameData?.set_private);
       setIsPrivet(pickupGameData?.set_private);
       setAllowInvite(pickupGameData?.allow_players_to_invite_others);
       setCountRating(pickupGameData?.count_in_dupr_ratings);
@@ -189,30 +203,44 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       toValue &&
       ratingFrom &&
       ratingTo &&
-      repeatValue
+      selectedScoreFormat &&
+      maxPlayer &&
+      selectedStartDate &&
+      selectedStartTime &&
+      selectedEndDate &&
+      selectedEndTime &&
+      repeatValue &&
+      repeatEndValue &&
+      location &&
+      repeatEndValue &&
+      (repeatEndValue !== BracketBuilderEnum.ON_DATE ||
+        (selectedEndRepeatDate && selectedEndRepeatTime))
     );
   };
 
-  console.log(selectedStartDate, '--selectedStartDate--');
-
   const onClickNext = async () => {
-    // TODO : Some fields are static because still discussion going on
-    // allowToEditScore,format_id,playoff
+    if (selectedStartDate != selectedEndDate) {
+      return ShowGlobalToast('Alert.startDateValidation', ToastEnumType.error);
+    }
     const data = {
-      bracket_format_id: 1,
-      format_id: 1,
+      bracket_format_id: format == BracketFormatEnum.SCRAMBLE ? 1 : 4,
+      format_id: bracketType,
       name: eventName,
       gender: gender,
       age_range_from: parseInt(fromValue),
       age_range_to: parseInt(toValue),
-      rating_range_from: parseInt(ratingFrom),
-      rating_range_to: parseInt(ratingTo),
+      rating_range_from: parseFloat(ratingFrom),
+      rating_range_to: parseFloat(ratingTo),
       score_format_id: parseInt(selectedScoreFormat),
       max_players: maxPlayer,
       date_time_start: formatTime(selectedStartDate, selectedStartTime),
       date_time_end: formatTime(selectedEndDate, selectedEndTime),
       repeated: repeatValue,
       end_repeated: repeatEndValue,
+      end_repeated_time: formatTime(
+        selectedEndRepeatDate,
+        selectedEndRepeatTime,
+      ),
       location_description: location?.court_name?.trim(),
       use_waiting_list: isWaitingList,
       stop_automation_prior_to_start: automationValue,
@@ -220,11 +248,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       set_private: isPrivet,
       allow_players_to_invite_others: allowInvite,
       count_in_dupr_ratings: countRating,
-      end_repeated_time: formatTime(
-        selectedEndRepeatDate,
-        selectedEndRepeatTime,
-      ),
-      custom_number_of_days: 5, // This is mandatory, static for now
+      specify_how_many_per_group_move_on: specifyGroupMoveValue,
+      system_location_id: location?.location_id,
+      playoff_format_type: playoffFormatValue,
     };
     const response = await sendNewPickupGameDetails(data);
     if (response) {
@@ -616,7 +642,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               style={styles.normalText}
               content={'Labels.scramble.waitingList'}
             />
-            <ToggleSwitch onChangeToggle={onWaitingListToggle} />
+
+            <ToggleSwitch
+              isSwitchEnable={isWaitingList}
+              onChangeToggle={val => onWaitingListToggle(val)}
+            />
           </View>
 
           {isWaitingList && (
@@ -639,7 +669,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               style={styles.normalText}
               content={'Labels.scramble.playoff'}
             />
-            <ToggleSwitch onChangeToggle={onPlayoffToggle} />
+            <ToggleSwitch
+              isSwitchEnable={isPlayOff}
+              onChangeToggle={onPlayoffToggle}
+            />
           </View>
 
           {/*TODO: specifyGroupMove data comes from backend as per discuss with nick */}
@@ -651,13 +684,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 style={[styles.label, styles.marginBottomSmall3]}
               />
               <CustomeDropDown
-                data={scrambleStopAutomationPriorData}
+                data={specifyGroupMoveOnData}
                 value={specifyGroupMoveValue}
                 setValue={setSpecifyGroupMoveValue}
                 placeholder={t('Labels.scramble.any')}
               />
               {/* TODO : We are temporary hiding this as per discuss with Tanima and Lovepreet */}
-              {/* <Text
+              <Text
                 content={'Labels.scramble.playoffFormat'}
                 style={[styles.label, styles.marginBottomSmall3]}
               />
@@ -666,7 +699,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 value={playoffFormatValue}
                 setValue={setPlayoffFormatValue}
                 placeholder={t('Labels.scramble.any')}
-              /> */}
+              />
             </>
           )}
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
@@ -674,14 +707,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               style={styles.normalText}
               content={'Labels.scramble.setPrivate'}
             />
-            <ToggleSwitch onChangeToggle={onPrivetToggle} />
+            <ToggleSwitch
+              isSwitchEnable={isPrivet}
+              onChangeToggle={onPrivetToggle}
+            />
           </View>
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
               content={'Labels.scramble.allowInvitePlayers'}
             />
-            <ToggleSwitch onChangeToggle={allowPlayerInviteToggle} />
+            <ToggleSwitch
+              isSwitchEnable={allowInvite}
+              onChangeToggle={allowPlayerInviteToggle}
+            />
           </View>
           {/* TODO : We are temporary hiding this as per discuss with Tanima and Lovepreet */}
           {/* <View style={[styles.toggleContainer, styles.marginTopLarge]}>
@@ -689,14 +728,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               style={styles.normalText}
               content={'Labels.scramble.allowPlayersToEnterScore'}
             />
-            <ToggleSwitch onChangeToggle={allowPlayerToScoreToggle} />
+            <ToggleSwitch isSwitchEnable={allowToEditScore} onChangeToggle={allowPlayerToScoreToggle} />
           </View> */}
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
               content={'Labels.scramble.countDuprRating'}
             />
-            <ToggleSwitch onChangeToggle={onCountRatingToggle} />
+            <ToggleSwitch
+              isSwitchEnable={countRating}
+              onChangeToggle={onCountRatingToggle}
+            />
           </View>
         </ScrollView>
         {isEdit ? (

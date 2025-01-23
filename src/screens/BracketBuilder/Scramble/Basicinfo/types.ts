@@ -5,6 +5,7 @@ export interface ScrambleBasicInfoProps {
 
 export interface NewPickupGameDetailsTypes {
   bracket_format_id: number;
+  format_id: number | string;
   name: string;
   gender: string | number;
   age_range_from: number;
@@ -12,11 +13,12 @@ export interface NewPickupGameDetailsTypes {
   rating_range_from: number;
   rating_range_to: number;
   score_format_id: number;
-  max_players: number;
+  max_players: number | string;
   date_time_start: string;
   date_time_end: string;
   repeated: string | number;
   end_repeated: string | number;
+  end_repeated_time: string | number;
   location_description?: string;
   use_waiting_list: boolean;
   stop_automation_prior_to_start: string | number;
@@ -24,6 +26,9 @@ export interface NewPickupGameDetailsTypes {
   set_private: boolean;
   allow_players_to_invite_others: boolean;
   count_in_dupr_ratings: boolean;
+  specify_how_many_per_group_move_on: string | number;
+  system_location_id: number | string;
+  playoff_format_type: number;
 }
 
 export interface ScoreFormatOption {

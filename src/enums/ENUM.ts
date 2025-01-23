@@ -286,6 +286,7 @@ export enum BracketBuilderEnum {
   DELETE = 'Delete',
   UPCOMING = 'Upcoming',
   PAST = 'Past',
+  ON_DATE = 'On date',
 }
 
 export enum BracketFormatEnum {

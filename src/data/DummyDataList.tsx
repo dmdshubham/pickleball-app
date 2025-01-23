@@ -682,9 +682,10 @@ export const countryPhoneLengthArr = [
 
 export const roundRobinBracketTypeDummyData = [
   { label: 'Doubles', value: 1 },
-  { label: 'Mixed', value: 2 },
-  { label: 'Singles', value: 3 },
-  { label: 'Skinny', value: 4 },
+  { label: 'Singles', value: 2 },
+  { label: 'Doubles Blind Draw', value: 3 },
+  { label: 'Skinny Singles', value: 6 },
+  { label: 'Doubles Scramble', value: 7 },
 ];
 
 export const scrambleGenderDummyData = [
@@ -1304,7 +1305,15 @@ export const scrambleEndRepeatDummyData = [
 ];
 
 export const scramblePlayOffFormatData = [
-  { label: 'Round Robin', value: 1 },
-  { label: 'Single Elimination', value: 2 },
-  { label: 'Double Elimination', value: 3 },
+  { label: 'Round Robin', value: 0 },
+  { label: 'Single Elimination', value: 1 },
+  { label: 'Double Elimination', value: 2 },
 ];
+
+export const specifyGroupMoveOnData = Array.from(
+  { length: Length.length9 },
+  (_, i) => {
+    const maxPlayer = i + CountInt.count2;
+    return { label: `${maxPlayer}`, value: maxPlayer };
+  },
+);

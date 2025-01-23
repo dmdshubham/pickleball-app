@@ -9,7 +9,7 @@ export const pickupGameDetails = createAsyncThunk(
   async (gameId: string, { rejectWithValue }) => {
     try {
       const response = await getPickupGameDetails(gameId);
-      return response;
+      return response.pickup_game;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_PICKUP_GAME_DETAILS);
       return rejectWithValue(error);
