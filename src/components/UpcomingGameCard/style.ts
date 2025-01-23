@@ -6,6 +6,7 @@ import {
   FlexDirection,
   Alignment,
   Dimension,
+  Percentages,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -28,6 +29,7 @@ export const styles = StyleSheet.create({
   rowView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
+    width: Percentages.percent75,
   },
   marginTop: {
     marginTop: Spacing.medium2

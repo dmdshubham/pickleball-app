@@ -12,7 +12,7 @@ import { Color, Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
-import { GamesNearList, ProfileImages } from '../../../data/DummyDataList';
+import { GamesNearList } from '../../../data/DummyDataList';
 import { FavouriteSelected } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
