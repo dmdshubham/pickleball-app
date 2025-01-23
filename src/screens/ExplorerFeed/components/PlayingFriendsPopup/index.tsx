@@ -22,7 +22,7 @@ const PlayingFriendListPopup = ({
       <View style={globalStyles.centeredView}>
         <View style={styles.modalView}>
           <ProfileCircleHeader
-            ProfileImages={profileImages}
+            profileImages={profileImages}
             title={
               headerTitle ? headerTitle : t('Labels.exploreScreen.friends')
             }

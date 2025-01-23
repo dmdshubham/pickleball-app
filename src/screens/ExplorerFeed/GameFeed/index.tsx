@@ -209,7 +209,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
     if (!profilePics.length) return null;
     return (
       <ProfileCircleHeader
-        ProfileImages={profilePics}
+        profileImages={profilePics}
         title={t('Labels.exploreScreen.People')}
         subTitle={t('Labels.exploreScreen.WantToPlay')}
         onPressHeader={() => setIsVisibleFriendsPopup(true)}

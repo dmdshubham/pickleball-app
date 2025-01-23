@@ -1,5 +1,5 @@
 export interface ProfileCircleHeaderProps {
-    ProfileImages: string[];
+    profileImages: string[];
     title: string;
     subTitle: string;
     isPopupHeader?: boolean;

@@ -40,7 +40,7 @@ const RenderFriendsPlayingList = ({ item, handleRedirection }) => {
               <View style={styles.rowView}>
                 <Pink_heart />
                 <Text
-                  content={item.court_name}
+                  content={item?.court_name}
                   style={[styles.textStyle, globalStyles.secondaryText]}
                 />
               </View>

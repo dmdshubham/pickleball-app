@@ -210,7 +210,7 @@ const NearbyTab = () => {
           {!isGuestLogin ? (
             <View style={styles.friendsPlaying}>
               <ProfileCircleHeader
-                ProfileImages={profileImages}
+                profileImages={profileImages}
                 title={getTitle()}
                 subTitle={t('Labels.homeFeed.Playing')}
                 onPressHeader={() => {
