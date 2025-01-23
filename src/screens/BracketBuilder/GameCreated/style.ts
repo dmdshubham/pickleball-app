@@ -3,6 +3,7 @@ import {
   Color,
   FontWeight,
   Position,
+  Radius,
   Spacing
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
@@ -25,7 +26,12 @@ export const styles = StyleSheet.create({
     position: Position.relative,
     alignSelf: Alignment.center,
     backgroundColor: Color.transparent,
-    paddingTop: Spacing.xxSmall,
-  }
+    marginTop: Spacing.medium1,
+  },
+  wrapper: {
+    backgroundColor: Color.greyDark,
+    borderRadius: Radius.radius20,
+    padding: Spacing.medium4,
+  },
   
 });

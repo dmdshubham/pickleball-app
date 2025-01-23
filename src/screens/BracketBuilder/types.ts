@@ -250,3 +250,27 @@ export interface SubPlayerItemProps {
   item: FriendsDataPropType;
   index: number
 }
+
+interface GameInvitationResponse {
+  count: number;
+  label: string;
+  list: any[]; 
+}
+export interface UpdatedGameInvitations {
+  gameId: number | null; 
+  response: {
+    invited: GameInvitationResponse;
+    not_playing: GameInvitationResponse;
+    playing: GameInvitationResponse;
+    waitlisted: GameInvitationResponse;
+  };
+}
+export interface Members {
+  email: string;
+  first_name: string;
+  handle: string;
+  last_name: string;
+  profile_image: string;
+  status: string;
+  uuid: string;
+}
