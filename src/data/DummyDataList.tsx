@@ -1071,7 +1071,7 @@ export const tabsWithKingOfCourt = [
   { id: 'edit', label: 'Edit', icon: <EditIconPencil /> },
 ];
 
-export const scollableTabs = [
+export const scrollableTabs = [
   { label: 'Playing' },
   { label: 'Not Playing' },
   { label: 'Waitlisted' },

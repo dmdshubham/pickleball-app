@@ -25,7 +25,7 @@ import { RootState } from '@redux/store';
 import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
 import { push } from '@utils/navUtils';
 import { useEffect } from 'react';
-import { gameId, scollableTabs } from '../../../data/DummyDataList';
+import { gameId, scrollableTabs } from '../../../data/DummyDataList';
 import GameListEmptyView from '../components/GameListEmptyView';
 import { bracketBuilderStyles } from '../styles';
 import { GamesCreatedProps, Members, UpdatedGameInvitations } from '../types';
@@ -60,7 +60,7 @@ const GamesCreated = ({
       const updatedResponse = JSON.parse(
         JSON.stringify(gameInvitations.response),
       );
-      scollableTabs.forEach(item => {
+      scrollableTabs.forEach(item => {
         const key = item.label.toLowerCase().replace(' ', '_');
         if (updatedResponse[key] !== undefined) {
           updatedResponse[key] = {
@@ -74,7 +74,7 @@ const GamesCreated = ({
         response: updatedResponse,
       });
     }
-  }, [gameInvitations, scollableTabs]);
+  }, [gameInvitations, scrollableTabs]);
 
   const [showJoinSuccess, setShowJoinSuccess] = useState<boolean>(false);
 
