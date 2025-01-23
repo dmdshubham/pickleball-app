@@ -3,6 +3,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { getPickupGameDetails } from '@apis/Services/bracketApiService';
+import { GetPickupGameTypes } from '../../types/common';
 
 export const pickupGameDetails = createAsyncThunk(
   `${SliceNames.pickupGameDetails}/pickupGameDetailsSlice`,
@@ -17,13 +18,21 @@ export const pickupGameDetails = createAsyncThunk(
   },
 );
 
+export interface PickupGameDetailStateTypes {
+  pickupGameData: GetPickupGameTypes | null;
+  loading: boolean;
+  error: string | null;
+}
+
+const pickupGameDetailState: PickupGameDetailStateTypes = {
+  pickupGameData: null,
+  loading: false,
+  error: null,
+};
+
 const pickupGameDetailsSlice = createSlice({
   name: SliceNames.pickupGameDetails,
-  initialState: {
-    pickupGameData: null,
-    loading: false,
-    error: null,
-  },
+  initialState: pickupGameDetailState,
   reducers: {
     setPickupGameDetailData: (state, action) => {
       state.pickupGameData = action.payload;
@@ -37,7 +46,7 @@ const pickupGameDetailsSlice = createSlice({
       .addCase(pickupGameDetails.pending, state => {
         state.loading = true;
         state.error = null;
-        state.pickupGameData = [];
+        state.pickupGameData = null;
       })
       .addCase(pickupGameDetails.fulfilled, (state, action) => {
         state.loading = false;
@@ -46,7 +55,7 @@ const pickupGameDetailsSlice = createSlice({
       .addCase(pickupGameDetails.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
-        state.pickupGameData = [];
+        state.pickupGameData = null;
       });
   },
 });

@@ -4,17 +4,8 @@ import { ToggleSwitchProps } from './types';
 import { styles } from './styles';
 import { showLayoutAnimation } from '@utils/commonUtils';
 
-const ToggleSwitch = ({
-  onChangeToggle,
-  isToggled,
-  isSwitchEnable,
-}: ToggleSwitchProps) => {
+const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
   const [isEnabled, setIsEnabled] = useState(false);
-  useEffect(() => {
-    if (isSwitchEnable) {
-      setIsEnabled(isSwitchEnable);
-    }
-  }, [isSwitchEnable]);
 
   const toggleSwitch = () => {
     showLayoutAnimation();

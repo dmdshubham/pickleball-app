@@ -131,7 +131,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useCallback(() => {
       if (isEdit) {
         // TODO : Game id is static for now
-        getPickupGameData('6b84b9f9-54a0-4378-8f56-25dcd77e8be5');
+        getPickupGameData('525fe7c7-5548-4620-a967-b45f9c55efe6');
       }
       return () => resetPickupGameDetail();
     }, []),
@@ -604,7 +604,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             placeholder={t('Labels.scramble.never')}
           />
 
-          {repeatEndValue == 'On date' ? (
+          {repeatEndValue === BracketBuilderEnum.ON_DATE ? (
             <>
               <Text
                 content={'Labels.scramble.endRepeatDate'}
@@ -644,7 +644,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             />
 
             <ToggleSwitch
-              isSwitchEnable={isWaitingList}
+              isToggled={isWaitingList}
               onChangeToggle={val => onWaitingListToggle(val)}
             />
           </View>
@@ -670,7 +670,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               content={'Labels.scramble.playoff'}
             />
             <ToggleSwitch
-              isSwitchEnable={isPlayOff}
+              isToggled={isPlayOff}
               onChangeToggle={onPlayoffToggle}
             />
           </View>
@@ -708,7 +708,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               content={'Labels.scramble.setPrivate'}
             />
             <ToggleSwitch
-              isSwitchEnable={isPrivet}
+              isToggled={isPrivet}
               onChangeToggle={onPrivetToggle}
             />
           </View>
@@ -718,7 +718,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               content={'Labels.scramble.allowInvitePlayers'}
             />
             <ToggleSwitch
-              isSwitchEnable={allowInvite}
+              isToggled={allowInvite}
               onChangeToggle={allowPlayerInviteToggle}
             />
           </View>
@@ -728,7 +728,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               style={styles.normalText}
               content={'Labels.scramble.allowPlayersToEnterScore'}
             />
-            <ToggleSwitch isSwitchEnable={allowToEditScore} onChangeToggle={allowPlayerToScoreToggle} />
+            <ToggleSwitch isToggled={allowToEditScore} onChangeToggle={allowPlayerToScoreToggle} />
           </View> */}
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
@@ -736,7 +736,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               content={'Labels.scramble.countDuprRating'}
             />
             <ToggleSwitch
-              isSwitchEnable={countRating}
+              isToggled={countRating}
               onChangeToggle={onCountRatingToggle}
             />
           </View>
