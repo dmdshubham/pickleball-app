@@ -718,7 +718,8 @@
       "playoffFormat": "Playoff format",
       "allowPlayersToEnterScore":"Allow players in the pool/court to enter their own scores",
       "deleteGameText":"Are you sure you want to delete this game?",
-      "duplicateGameText":"Are you sure you want to duplicate this game?"
+      "duplicateGameText":"Are you sure you want to duplicate this game?",
+      "endRepeatDate":"End repeat date"
     },
  "brackets": {
       "pickupPickleball": "Pickup Pickleball",

@@ -694,10 +694,10 @@ export const scrambleGenderDummyData = [
 ];
 
 export const scrambleRepeatDummyData = [
-  { label: 'Does not repeat', value: 'Does not repeat' },
-  { label: 'Every Day', value: 'Every Day' },
+  { label: 'Everyday', value: 'Everyday' },
   { label: 'Every Week', value: 'Every Week' },
-  { label: 'Every month', value: 'Every month' },
+  { label: 'Every 2 weeks', value: 'Every 2 weeks' },
+  { label: 'Never', value: 'Never' },
 ];
 
 export const scrambleAgeData = Array.from(
@@ -1299,8 +1299,8 @@ export const scheduleGameDayData = [
 
 export const gameId = '3bdd13a2-fe6b-4340-9704-853552fd8d52';
 export const scrambleEndRepeatDummyData = [
-  { label: 'End after 3 times', value: 'End after 3 times' },
-  { label: 'End after 5 times', value: 'End after 5 times' },
+  { label: 'Never', value: 'Never' },
+  { label: 'On date', value: 'On date' },
 ];
 
 export const scramblePlayOffFormatData = [

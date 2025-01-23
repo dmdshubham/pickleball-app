@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, ScrollView, TextInput, TouchableOpacity } from 'react-native';
 import {
   ButtonRole,
@@ -47,12 +47,12 @@ import {
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import { EditableRowPropTypes } from '@screens/BracketBuilder/types';
-import { useRoute } from '@react-navigation/native';
+import { useFocusEffect, useRoute } from '@react-navigation/native';
 import { BracketFormatEnum } from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import moment from 'moment';
-import { regex } from '@utils/commonUtils';
+import { formatDate, regex } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { DuplicateIcon } from '@assets/images/duplicateIcon';
@@ -60,6 +60,8 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import { ScoreFormatOption, ScrambleBasicInfoProps } from './types';
 import { styles } from './styles';
 import DateTimeComponent from './components/DateTimeComponent';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import { DATE_FORMATS } from '@constants/formats';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   format: propFormat,
@@ -83,12 +85,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [toValue, setToValue] = useState<number | string>('');
   const [repeatValue, setRepeatValue] = useState<string | number>('');
   const [repeatEndValue, setRepeatEndValue] = useState<string | number>('');
+  const [selectedEndRepeatDate, setSelectedEndRepeatDate] =
+    useState<string>('');
+  const [selectedEndRepeatTime, setSelectedEndRepeatTime] =
+    useState<string>('');
   const [ratingFrom, setRatingFrom] = useState('');
   const [ratingTo, setRatingTo] = useState('');
-  const [selectedStartDate, setSelectedStartDate] = useState<DateData | null>(
-    null,
-  );
-  const [selectedEndDate, setSelectedEndDate] = useState<DateData | null>(null);
+  const [selectedStartDate, setSelectedStartDate] = useState<string>('');
+  const [selectedEndDate, setSelectedEndDate] = useState<string>('');
   const [automationValue, setAutomationValue] = useState<string | number>('');
   const [specifyGroupMoveValue, setSpecifyGroupMoveValue] = useState<
     string | number
@@ -111,10 +115,56 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
+  const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
+    useGetPickupGameDetails();
 
   useEffect(() => {
     getScoreFormatsList();
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (isEdit) {
+        // TODO : Game id is static for now
+        getPickupGameData('ee7e2fc3-52b2-4b6c-ab37-d11df76ed98f');
+      }
+      return () => resetPickupGameDetail();
+    }, []),
+  );
+
+  useEffect(() => {
+    if (pickupGameData) {
+      setEventName(pickupGameData?.name);
+      setGender(pickupGameData?.gender);
+      setFromValue(pickupGameData?.age_range_from);
+      setToValue(pickupGameData?.age_range_to);
+      setRatingFrom(pickupGameData?.rating_range_from);
+      setRatingTo(pickupGameData?.rating_range_to);
+      setSelectedScoreFormat(pickupGameData?.score_format_id);
+      setMaxPlayer(pickupGameData?.max_players);
+      setSelectedStartDate(
+        formatDate(pickupGameData?.date_time_start, DATE_FORMATS.YYYYMMDD),
+      );
+      setSelectedStartTime(
+        formatDate(pickupGameData?.date_time_start, DATE_FORMATS.hmma),
+      );
+      setSelectedEndDate(
+        formatDate(pickupGameData?.date_time_end, DATE_FORMATS.YYYYMMDD),
+      );
+      setSelectedEndTime(
+        formatDate(pickupGameData?.date_time_end, DATE_FORMATS.hmma),
+      );
+      setRepeatValue(pickupGameData?.repeated);
+      setRepeatEndValue(pickupGameData?.end_repeated);
+      setIsWaitingList(pickupGameData?.use_waiting_list);
+      setAutomationValue(pickupGameData?.stop_automation_prior_to_start);
+      setIsPlayOff(pickupGameData?.playoff_format);
+      setIsPrivet(pickupGameData?.set_private);
+      setIsPrivet(pickupGameData?.set_private);
+      setAllowInvite(pickupGameData?.allow_players_to_invite_others);
+      setCountRating(pickupGameData?.count_in_dupr_ratings);
+    }
+  }, [pickupGameData]);
 
   useEffect(() => {
     if (scoreFormat.length > Length.length0) {
@@ -143,6 +193,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     );
   };
 
+  console.log(selectedStartDate, '--selectedStartDate--');
+
   const onClickNext = async () => {
     // TODO : Some fields are static because still discussion going on
     // allowToEditScore,format_id,playoff
@@ -157,11 +209,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       rating_range_to: parseInt(ratingTo),
       score_format_id: parseInt(selectedScoreFormat),
       max_players: maxPlayer,
-      date_time_start: formatTime(
-        selectedStartDate?.dateString,
-        selectedStartTime,
-      ),
-      date_time_end: formatTime(selectedEndDate?.dateString, selectedEndTime),
+      date_time_start: formatTime(selectedStartDate, selectedStartTime),
+      date_time_end: formatTime(selectedEndDate, selectedEndTime),
       repeated: repeatValue,
       end_repeated: repeatEndValue,
       location_description: location?.court_name?.trim(),
@@ -171,7 +220,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       set_private: isPrivet,
       allow_players_to_invite_others: allowInvite,
       count_in_dupr_ratings: countRating,
-      end_repeated_time: '2024-11-27T00:00:00Z', // This is mandatory, static for now
+      end_repeated_time: formatTime(
+        selectedEndRepeatDate,
+        selectedEndRepeatTime,
+      ),
       custom_number_of_days: 5, // This is mandatory, static for now
     };
     const response = await sendNewPickupGameDetails(data);
@@ -526,6 +578,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             placeholder={t('Labels.scramble.never')}
           />
 
+          {repeatEndValue == 'On date' ? (
+            <>
+              <Text
+                content={'Labels.scramble.endRepeatDate'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
+
+              <DateTimeComponent
+                selectedDate={selectedEndRepeatDate}
+                setSelectedDate={setSelectedEndRepeatDate}
+                setSelectedTime={setSelectedEndRepeatTime}
+                selectedTime={selectedEndRepeatTime}
+              />
+            </>
+          ) : null}
+
           <EditableRowWithIcon
             iconComponent={
               <LocBlack
@@ -636,7 +704,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             onPress={() => {}}
             color={Color.chineseBlack}
             title={'Buttons.SAVE_CHANGES'}
-            role={ButtonRole.primary}
+            role={checkNextButton()}
             style={bracketBuilderStyles.inviteCardTitleText}
           />
         ) : (
