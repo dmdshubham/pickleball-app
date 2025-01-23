@@ -6,8 +6,16 @@ import { SearchLocationFilter } from '@enums/ENUM';
 import { CountInt } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
+interface CourtsDataTypeProps {
+  Data: Court[];
+  Total:number
+}
+
 export const useFetchCourts = (initialRadius: number, latitude?: number, longitude?: number) => {
-  const [courtsData, setCourtsData] = useState<Court[]>([]);
+  const [courtsData, setCourtsData] = useState<CourtsDataTypeProps>({
+    Data:[],
+    Total:CountInt.count0
+  });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 

@@ -72,15 +72,15 @@ const NewGameCourt = () => {
   };
 
   useEffect(() => {
-    if (courtsData && courtsData.length > Length.length0) {
-      setFilteredData(courtsData);
-      dispatch(setCourts(courtsData));
+    if (courtsData?.Data && courtsData?.Data?.length > Length.length0) {
+      setFilteredData(courtsData?.Data);
+      dispatch(setCourts(courtsData?.Data));
     }
   }, [courtsData, dispatch]);
 
   useEffect(() => {
     if (searchText?.length > Length.length0) {
-      const courtsFilteredData = courtsData.filter(court =>
+      const courtsFilteredData = courtsData?.Data.filter(court =>
         court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
       );
       setFilteredData(courtsFilteredData);
@@ -119,7 +119,7 @@ const NewGameCourt = () => {
   const _handleLoadMore = () => {
     if (!isLoadMore) {
       const pageValue =
-        filteredData && filteredData?.length / Length.length10 + Length.length1;
+        filteredData && filteredData?.length / Length.length20 + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
           lat: currentLat,
@@ -131,7 +131,7 @@ const NewGameCourt = () => {
         dispatch(getCourts(courtParams))
           .then(res => {
             if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+              setFilteredData(prevRes => prevRes?.concat(res?.payload?.Data));
             }
           })
           .finally(() => setIsLoadMore(false));
