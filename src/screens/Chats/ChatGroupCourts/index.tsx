@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import Header from '@components/Header';
 import { Labels } from '@constants/labels';
 import { useEffect, useState } from 'react';
@@ -8,11 +8,13 @@ import { goBack, navigate } from '@utils/navUtils';
 import styles from './styles';
 import PlusYellowHeader from '@assets/images/plusYellowHeader';
 import CourtsList from '@components/CourtsList';
-import { useDispatch } from 'react-redux';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import { setCourts } from '@redux/reducers/courtsSlice';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
-import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, CHAT_GROUP_COURTS } from '@constants/screens';
+import {
+  ADD_COURT_NAVIGATOR,
+  ADD_NEW_COURT,
+  CHAT_GROUP_COURTS,
+} from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -23,14 +25,11 @@ const ChatGroupCourts = () => {
   const { courtsData, loading, error } = useFetchCourts(MapRadius);
   const userProps = useUserTrackingProps();
 
-  const dispatch = useDispatch();
-
   useEffect(() => {
-    if (courtsData && courtsData.length > 0) {
-      setFilteredData(courtsData);
-      dispatch(setCourts(courtsData));
+    if (courtsData?.Data && courtsData?.Data?.length > 0) {
+      setFilteredData(courtsData?.Data);
     }
-  }, [courtsData, dispatch]);
+  }, [courtsData?.Data]);
 
   const handleToggleFavourite = (id: string) => {
     if (favCourtIds.includes(id)) {
@@ -60,12 +59,14 @@ const ChatGroupCourts = () => {
       <View style={styles.subContainer}>
         {filteredData.length === 0 && <NoCourtData />}
         <View style={styles.listView}>
-          <CourtsList
-            filteredData={filteredData}
-            handleToggleFavourite={handleToggleFavourite}
-            favCourtIds={favCourtIds}
-            onPressCall={true}
-          />
+          <ScrollView>
+            <CourtsList
+              filteredData={filteredData}
+              handleToggleFavourite={handleToggleFavourite}
+              favCourtIds={favCourtIds}
+              onPressCall={true}
+            />
+          </ScrollView>
         </View>
       </View>
     </CommonSafeAreaView>
