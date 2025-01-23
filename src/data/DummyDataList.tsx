@@ -144,52 +144,6 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-export const InviteFriendsList = [
-  {
-    userDetails: {
-      userId: null,
-      ratings: '2.0',
-      profileImage:
-        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-      userName: 'Abhishek Agrawal',
-    },
-    isSelected: true,
-    isAlreadySelected: false,
-  },
-  {
-    userDetails: {
-      userId: null,
-      ratings: '3.0',
-      profileImage:
-        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-      userName: 'Sagar Chavan',
-    },
-    isSelected: false,
-    isAlreadySelected: false,
-  },
-  {
-    userDetails: {
-      userId: null,
-      ratings: '2.5',
-      profileImage:
-        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-      userName: 'Lovepreet',
-    },
-    isSelected: true,
-    isAlreadySelected: true,
-  },
-  {
-    userDetails: {
-      userId: null,
-      ratings: '5',
-      profileImage:
-        'https://images.pexels.com/photos/3812944/pexels-photo-3812944.jpeg',
-      userName: 'Abhi',
-    },
-    isSelected: true,
-    isAlreadySelected: true,
-  },
-];
 
 export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';

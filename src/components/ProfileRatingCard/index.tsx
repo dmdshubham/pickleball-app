@@ -93,8 +93,10 @@ const ProfileRatingCard = ({
         </TouchableOpacity>
       ) : null}
       {canRemove ? (
-        <TouchableOpacity onPress={removePlayer} style={styles.removeContainer}>
-          <DeleteTrashIcon/>
+        <TouchableOpacity
+          onPress={() => removePlayer && removePlayer(userDetails.userId)}
+          style={styles.removeContainer}>
+          <DeleteTrashIcon />
         </TouchableOpacity>
       ) : null}
     </TouchableOpacity>

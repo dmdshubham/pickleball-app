@@ -555,6 +555,7 @@ export enum SliceNames {
   userGroup = 'userGroup',
   friendsPlayingList = 'friendsPlayingList',
   upcomingGame = 'upcomingGame',
+  removePlayer = 'removePlayer',
 }
 
 export enum GameType {

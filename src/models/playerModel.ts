@@ -2,7 +2,7 @@ import { UserDetailsProps } from "@components/ProfileRatingCard/types";
 
 export const changePlayerObj = (apiPlayerObj: any) => {
     let playerObj: UserDetailsProps = {
-        userId: 0,
+        userId: "",
         ratings: '',
         profileImage: '',
         userName: '',
