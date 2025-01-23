@@ -94,7 +94,7 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   skillContainer: {
-    marginTop: Spacing.large3,
+    marginTop: Spacing.medium2,
   },
   levelContainer: {
     padding: Spacing.medium4,
@@ -135,7 +135,8 @@ export const styles = StyleSheet.create({
     marginBottom:rw(Spacing.medium4)
   },
   skillOptionalText:{
-    lineHeight:rw(Height.height24)
+    lineHeight:rw(Height.height24),
+    marginBottom:rw(Spacing.medium4)
   },
   selectedOption: {
     backgroundColor: Color.iris,
