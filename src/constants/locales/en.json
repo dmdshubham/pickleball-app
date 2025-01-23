@@ -786,7 +786,11 @@
       "completeGameDayAlertMessage": "All unplayed matches will be marked as cancelled. This will complete the game day.",
       "subPlayer": "Sub player",
       "sub": "Sub",
-      "unnamedSubstitution": "Unnamed Substitution"
+      "unnamedSubstitution": "Unnamed Substitution",
+      "playingText": "No players currently marked as playing. Click \"Invite players\" above to add players.",
+      "notPlayingText": "No players currently marked as Not Playing.",
+      "waitlistedText": "No players currently marked as Waitlisted.",
+      "invitedText": "No players currently marked as Invited."
     },
     "toast": {
       "success": "Success",

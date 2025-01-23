@@ -144,7 +144,6 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-
 export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
@@ -1073,10 +1072,10 @@ export const tabsWithKingOfCourt = [
 ];
 
 export const scrollableTabs = [
-  { label: 'Playing', count: 3 },
-  { label: 'Not Playing', count: 3 },
-  { label: 'Waitlist', count: 3 },
-  { label: 'Invited', count: 5 },
+  { label: 'Playing' },
+  { label: 'Not Playing' },
+  { label: 'Waitlisted' },
+  { label: 'Invited' },
 ];
 
 export const tabsForGameAttendee = [
@@ -1253,6 +1252,7 @@ export const scheduleGameDayData = [
 ];
 
 export const gameId = '3bdd13a2-fe6b-4340-9704-853552fd8d52';
+
 export const scrambleEndRepeatDummyData = [
   { label: 'Never', value: 'Never' },
   { label: 'On date', value: 'On date' },

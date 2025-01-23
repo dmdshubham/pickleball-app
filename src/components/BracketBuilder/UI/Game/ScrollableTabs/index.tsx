@@ -66,6 +66,7 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
       });
     }
   };
+  const tabsArray = Object.values(tabs);
 
   return (
     <View>
@@ -74,7 +75,7 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
         horizontal
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}>
-        {tabs.map((tab, index) => (
+        {tabsArray.map((tab, index) => (
           <TouchableOpacity
             key={index}
             onLayout={event => measureTab(event, index)}
@@ -98,17 +99,15 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
               ]}>
               {tab.label}
             </Text>
-            {tab?.count && (
-              <View style={styles.countContainer}>
-                <Text
-                  style={[
-                    styles.countText,
-                    selectedIndex === index && styles.activeCountText,
-                  ]}>
-                  {tab.count}
-                </Text>
-              </View>
-            )}
+            <View style={styles.countContainer}>
+              <Text
+                style={[
+                  styles.countText,
+                  selectedIndex === index && styles.activeCountText,
+                ]}>
+                {tab.count}
+              </Text>
+            </View>
           </TouchableOpacity>
         ))}
         <Animated.View

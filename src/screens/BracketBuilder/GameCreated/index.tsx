@@ -1,12 +1,14 @@
+import { PlusBlack } from '@assets/images';
+import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcceptButton';
 import { Fragment, useState } from 'react';
-import { FlatList, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { FlatList, View } from 'react-native';
 import { useSelector } from 'react-redux';
 
-import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { EmptyFriendsIcon, PlusBlack } from '@assets/images';
+import { EmptyFriendsIcon } from '@assets/images';
 import ScrollableTabs from '@components/BracketBuilder/UI/Game/ScrollableTabs';
 import Button from '@components/Button';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ProfileRatingCard from '@components/ProfileRatingCard';
 import {
   ButtonRole,
@@ -17,34 +19,85 @@ import {
   Percentages,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
-import { RootState } from '@redux/store';
-import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcceptButton';
-import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
 import { BRACKET_INVITE_PLAYERS, INVITE_FRIENDS_TAB } from '@constants/screens';
+import { useGameRequest } from '@redux/hooks/useGameRequest';
+import { RootState } from '@redux/store';
+import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
 import { push } from '@utils/navUtils';
-import Text from '@components/Text';
-import { rf } from '@utils/commonUtils';
-
-import { scrollableTabs } from '../../../data/DummyDataList';
-import { changePlayerObj } from '../../../models/playerModel';
+import { useEffect } from 'react';
+import { gameId, scrollableTabs } from '../../../data/DummyDataList';
+import GameListEmptyView from '../components/GameListEmptyView';
 import { bracketBuilderStyles } from '../styles';
+import { GamesCreatedProps, Members, UpdatedGameInvitations } from '../types';
 import { styles } from './style';
-import { GamesCreatedProps } from '../types';
+import { rf } from '@utils/commonUtils';
 
 const GamesCreated = ({
   isGameAccepted,
   playersPlayingData,
-  showPlayerNameWithIcon
+  showPlayerNameWithIcon,
 }: GamesCreatedProps) => {
   const { t } = useTranslation();
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+  const { gameInvitations, getPickupGameInvitations } = useGameRequest();
+  const [updatedGameInvitations, setUpdatedGameInvitations] =
+    useState<UpdatedGameInvitations | null>(null);
+
+  const [activeTab, setActiveTab] = useState<number>(0);
+  const [memberList, setMemberList] = useState<Members[] | null>(null);
+
+  useEffect(() => {
+    if (gameId) {
+      getPickupGameInvitations(gameId);
+    }
+  }, [gameId]);
+
+  useEffect(() => {
+    if (gameInvitations?.response) {
+      const updatedResponse = JSON.parse(
+        JSON.stringify(gameInvitations.response),
+      );
+      scrollableTabs.forEach(item => {
+        const key = item.label.toLowerCase().replace(' ', '_');
+        if (updatedResponse[key] !== undefined) {
+          updatedResponse[key] = {
+            ...updatedResponse[key],
+            label: item?.label,
+          };
+        }
+      });
+      setUpdatedGameInvitations({
+        ...gameInvitations,
+        response: updatedResponse,
+      });
+    }
+  }, [gameInvitations, scrollableTabs]);
 
   const [showJoinSuccess, setShowJoinSuccess] = useState<boolean>(false);
 
-  const handleScrollableTabPress = (index: number) => {};
+  const handleScrollableTabPress = (index: number) => {
+    setActiveTab(index);
+  };
+
+  const getMemberListByTabId = (tabId: number) => {
+    const tabsArray = Object.values(updatedGameInvitations?.response || {});
+    if (tabId >= Length.length0 && tabId < tabsArray.length) {
+      setMemberList(tabsArray[tabId].list);
+      return tabsArray[tabId].list;
+    } else {
+      setMemberList([]);
+      return [];
+    }
+  };
+
+  useEffect(() => {
+    if (updatedGameInvitations?.response) {
+      getMemberListByTabId(activeTab);
+    }
+  }, [activeTab]);
 
   const handleInviteFriend = () => {
     push(BRACKET_INVITE_PLAYERS, {
@@ -53,15 +106,19 @@ const GamesCreated = ({
   };
   const removePlayer = () => {};
 
-  const renderProfiles = ({ item, index }) => {
-    const playerDetail = changePlayerObj(item);
-    const isLoggedInUser = playerDetail.userId === userData?.uuid;
+  const renderProfiles = ({ item }) => {
+    const userDetails = {
+      userName: item?.first_name + ' ' + item?.last_name,
+      userId: item?.uuid,
+      profileImage: item?.profile_image,
+    };
+    const isLoggedInUser = userDetails.userId === userData?.uuid;
     if (isLoggedInUser) {
-      playerDetail.userName = t('Labels.setStatus.You');
+      userDetails.userName = t('Labels.setStatus.You');
     }
     return (
       <ProfileRatingCard
-        userDetails={playerDetail}
+        userDetails={userDetails}
         removePlayer={removePlayer}
         canRemove={showPlayerNameWithIcon}
       />
@@ -114,16 +171,19 @@ const GamesCreated = ({
       ) : null}
       {playersPlayingData?.length > Length.length0 ? (
         <Fragment>
-          <ScrollableTabs
-            tabs={scrollableTabs}
-            onTabChange={handleScrollableTabPress}
-          />
+          {updatedGameInvitations?.response && (
+            <ScrollableTabs
+              tabs={updatedGameInvitations?.response}
+              onTabChange={handleScrollableTabPress}
+            />
+          )}
           <FlatList
-            data={playersPlayingData}
-            extraData={playersPlayingData}
+            data={memberList}
+            extraData={memberList}
             scrollEnabled={true}
             renderItem={renderProfiles}
             contentContainerStyle={styles.playerList}
+            ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
           />
         </Fragment>
       ) : null}

@@ -3,6 +3,7 @@ import {
   Color,
   FontWeight,
   Position,
+  Radius,
   Spacing
 } from '@constants/common';
 import { rw } from '@utils/commonUtils';
@@ -26,9 +27,14 @@ export const styles = StyleSheet.create({
     position: Position.relative,
     alignSelf: Alignment.center,
     backgroundColor: Color.transparent,
-    paddingTop: Spacing.xxSmall,
+    marginTop: Spacing.medium1,
   },
   emptyFriendsIcon: {
     marginVertical: rw(Spacing.large3),
+  },
+  wrapper: {
+    backgroundColor: Color.greyDark,
+    borderRadius: Radius.radius20,
+    padding: Spacing.medium4,
   },
 });

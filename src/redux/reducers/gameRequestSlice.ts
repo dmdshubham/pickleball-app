@@ -2,6 +2,7 @@ import {
   gameRequestAcceptApi,
   gameRequestApi,
   gameRequestRejectApi,
+  pickupGameInvitationsApi,
 } from '@apis/Services/gameRequestApiService';
 import { GameRequestEndpointParams } from '@apis/Types';
 import { SliceNames, ToastEnumType } from '@constants/common';
@@ -52,9 +53,23 @@ export const gameRequestReject = createAsyncThunk(
   },
 );
 
+export const pickupGameInvitations = createAsyncThunk(
+  `${SliceNames.gameRequest}/pickupGameInvitationsSlice`,
+  async (gameId: number, { rejectWithValue }) => {
+    try {
+      const response = await pickupGameInvitationsApi(gameId);
+      return { response, gameId };
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GAME_REQUEST_REJECT);
+      return rejectWithValue(error);
+    }
+  },
+);
+
 const gameRequestSlice = createSlice({
   name: SliceNames.gameRequest,
   initialState: {
+    gameInvitations:null,
     gameRequestData: null,
     requestActionSuccess: false,
     actionGameId: 0,
@@ -129,6 +144,21 @@ const gameRequestSlice = createSlice({
         state.loading = false;
         gameRequestSlice.error = action.error.message;
         state.requestActionSuccess = false;
+      });
+    builder
+      .addCase(pickupGameInvitations.pending, state => {
+        state.loading = true;
+        state.error = null;
+        state.gameInvitations = null;
+      })
+      .addCase(pickupGameInvitations.fulfilled, (state, action) => {
+        state.loading = false;
+        state.gameInvitations = action.payload;
+      })
+      .addCase(pickupGameInvitations.rejected, (state, action) => {
+        state.loading = false;
+        gameRequestSlice.error = action.error.message;
+        state.gameInvitations = null;
       });
   },
 });
