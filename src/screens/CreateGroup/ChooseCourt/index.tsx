@@ -73,9 +73,9 @@ const ChooseFavCourt = ({
   const handleSearch = (text: string) => {
     setSearchText(text);
     if (text === '') {
-      setFilteredData(courtsData);
+      setFilteredData(courtsData?.Data);
     } else {
-      const filtered = courtsData?.filter(court =>
+      const filtered = courtsData?.Data?.filter(court =>
         court?.court_name.toLowerCase().includes(text.toLowerCase()),
       );
       setFilteredData(filtered);
@@ -124,11 +124,11 @@ const ChooseFavCourt = ({
   }, [selectedCourts]);
 
   useEffect(() => {
-    if (courtsData && courtsData.length > 0) {
-      setFilteredData(courtsData);
-      dispatch(setCourts(courtsData));
+    if (courtsData?.Data && courtsData?.Data.length > 0) {
+      setFilteredData(courtsData?.Data);
+      dispatch(setCourts(courtsData?.Data));
     }
-  }, [courtsData, dispatch]);
+  }, [courtsData?.Data, dispatch]);
 
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
@@ -151,7 +151,7 @@ const ChooseFavCourt = ({
   const _handleLoadMore = () => {
     if (!isLoadMore) {
       const pageValue =
-        filteredData && filteredData?.length / Length.length10 + Length.length1;
+        filteredData && filteredData?.length / Length.length20 + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
           lat: currentLat,
@@ -162,7 +162,7 @@ const ChooseFavCourt = ({
         dispatch(getCourts(courtParams))
           .then(res => {
             if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes => prevRes?.concat(res?.payload));
+              setFilteredData(prevRes => prevRes?.concat(res?.payload?.Data));
             }
           })
           .finally(() => setIsLoadMore(false));

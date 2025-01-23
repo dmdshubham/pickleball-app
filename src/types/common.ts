@@ -62,8 +62,8 @@ export interface Court {
 export interface Location {
   latitude: number;
   longitude: number;
-  latitudeDelta: number;
-  longitudeDelta: number;
+  latitudeDelta?: number;
+  longitudeDelta?: number;
 }
 
 export interface CustomMapProps extends MapViewProps {
@@ -450,4 +450,33 @@ export interface ShareQRCodeProps {
   buttonTitle: string;
   leftIconComponent?: ReactNode;
   titleStyle?: TextStyle;
+}
+type Member = any;
+type GameFormat = Record<string, any>;
+type LocationDetail = Record<string, any>;
+type PlayerType = Record<string, any>;
+
+export interface Game {
+  Members: Member[];
+  allow_invite_others: boolean;
+  allow_private_message_admin: boolean;
+  channel_url: string;
+  description: string;
+  end_date: string;
+  game_format: GameFormat[];
+  game_format_id: number;
+  id: number;
+  is_private: boolean;
+  joining_code: string;
+  location_details: LocationDetail[];
+  location_id: number;
+  max_players: number;
+  players_type: PlayerType[];
+  players_type_id: number;
+  require_dupr_account: boolean;
+  require_dupr_submit: boolean;
+  skill_max_level: number;
+  skill_min_level: number;
+  start_date: string;
+  uuid: string;
 }

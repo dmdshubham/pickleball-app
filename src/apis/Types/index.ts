@@ -32,12 +32,28 @@ export interface GameSettingParams {
 }
 
 export interface SearchLocationParamsProps {
+  filter_by: string;
   county: string;
   lat: number;
   long: number;
-  radius: number;
+  radius?: number;
   city: string;
   page: number;
+  amenities?: string[];
+  surface_features?: string[];
+  netlines?: string[];
+}
+
+export interface CourtFiltersProps {
+  sliderValue: number;
+  setSliderValue: React.Dispatch<React.SetStateAction<number>>;
+  selectedAmenities: number[];
+  selectedNetlines: number[];
+  selectedSurfaceFeatures: number[];
+  setSelectedAmenities: React.Dispatch<React.SetStateAction<number[]>>;
+  setSelectedNetlines: React.Dispatch<React.SetStateAction<number[]>>;
+  setSelectedSurfaceFeatures: React.Dispatch<React.SetStateAction<number[]>>;
+  handleClose: () => void;
 }
 
 export interface GameRequestEndpointParams {
@@ -49,4 +65,9 @@ export interface GameInviteEndpointParams {
   gameId: number;
   friends_ids?: string[];
   group_id?: number[];
+}
+
+export interface RemovePlayerEndpointParams {
+  gameId: number;
+  player_id: string;
 }

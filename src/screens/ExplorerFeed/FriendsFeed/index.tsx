@@ -113,7 +113,7 @@ const FriendsFeed = () => {
     if (!isGuestLogin) {
       return (
         <ProfileCircleHeader
-          ProfileImages={profilePics}
+          profileImages={profilePics}
           title={t('Labels.exploreScreen.friends')}
           subTitle={t('Labels.exploreScreen.WantToPlay')}
           onPressHeader={() => setIsVisibleFriendsPopup(true)}

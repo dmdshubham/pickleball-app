@@ -71,10 +71,10 @@ const ProfileSetLocation = () => {
   }, [hasPermission]);
 
   useEffect(() => {
-    if (courtsData && courtsData.length > 0) {
-      dispatch(setCourts(courtsData));
+    if (courtsData?.Data && courtsData?.Data.length > 0) {
+      dispatch(setCourts(courtsData?.Data));
     }
-  }, [courtsData, dispatch]);
+  }, [courtsData?.Data, dispatch]);
 
   const handleGoToSetting = async () => {
     try {
@@ -106,7 +106,7 @@ const ProfileSetLocation = () => {
   const _handleNextPress = () => {
     navigate(PROFILE_FAV_COURTS, {
       radius: sliderValue,
-      courts: courtsData,
+      courts: courtsData?.Data,
     });
     updatePlayerProfile();
     amplitudeTrackEvent(amplitudeEvents.NEXT_CLICK, userProps, {
@@ -139,7 +139,7 @@ const ProfileSetLocation = () => {
               mapRef={mapRef}
               location={location}
               radius={sliderValue}
-              courts={courtsData}
+              courts={courtsData?.Data}
               showBottomSheet={false}
               isFullScreenMap={false}
               resetToMaxZoom={true}

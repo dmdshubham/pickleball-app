@@ -1,10 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
-import NearbyHorizontalList from '../NearbyHorizontalList';
 import NearbyGridView from '../NearbyGridView';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
-import { ProfileImages } from '../../../data/DummyDataList';
 import PlayingFriendListPopup from '@screens/ExplorerFeed/components/PlayingFriendsPopup';
 import { isGuestUser } from '@utils/authRoles';
 import { useGetTournaments } from '@redux/hooks/useGetTournaments';
@@ -16,14 +14,14 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { HOME_FEED } from '@constants/screens';
+import { GROUP_CHANNEL, HOME_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys, Timeout } from '@constants/common';
+import { Keys, Length, Timeout, ToastEnumType } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -35,6 +33,10 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
+import useFriendsPlaying from './hooks/useFriendsPlaying';
+import { navigate } from '@utils/navUtils';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { ItemsProps } from './Types/types';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -43,6 +45,7 @@ const NearbyTab = () => {
   const { getTournaments } = useGetTournaments();
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, loading } = useExploreGame(); // For near by Games
+  const [profileImages, setProfileImages] = useState<string[]>([]);
   const [location, setLocation] = useState();
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
@@ -55,7 +58,8 @@ const NearbyTab = () => {
 
   const { getFriendsLookingToPlay } = useFriendsPlay();
   const { getGameRequests } = useGameRequest();
-  
+  const { handleFriendsPlaying, friendsPlayingList } = useFriendsPlaying();
+
   useFetchLocation({ setLocation });
 
   const { userData } = useGetUserDetails();
@@ -68,19 +72,24 @@ const NearbyTab = () => {
         location.longitude,
         willing_to_travel_miles ?? SliderValues.MIN,
       );
+      const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
         location.latitude,
         location.longitude,
-        willing_to_travel_miles ?? SliderValues.MIN,
+        extraParam,
       );
+      handleFriendsPlaying({
+        latitude: location.latitude,
+        longitude: location.longitude,
+      });
     }
   }, [location]);
 
   useEffect(() => {
     if (!isGuestLogin) {
       getFriendsLookingToPlay(initialPageCount);
-      getGameRequests({page: initialPageCount})
+      getGameRequests({ page: initialPageCount });
     }
   }, []);
 
@@ -97,7 +106,15 @@ const NearbyTab = () => {
     () => Boolean(hasPermission) === hasPermission,
     [hasPermission],
   );
-
+  useEffect(() => {
+    let profileImages:string[] = [];
+    if(friendsPlayingList && friendsPlayingList.data.length){
+      profileImages = friendsPlayingList && friendsPlayingList.data.map(
+        item => item.profile_image,
+      );
+    }
+    setProfileImages(profileImages);
+  }, [friendsPlayingList]);
   useEffect(() => {
     if (hasPermission) {
       fetchLocation();
@@ -169,7 +186,21 @@ const NearbyTab = () => {
       closePermissionPopUp();
     }
   };
-
+  const handleRedirection = (item: ItemsProps) => {
+    if (item?.channel_url) {
+      setIsVisibleFriendsPlayingList(false);
+      navigate(GROUP_CHANNEL, {
+        channelUrl: item?.channel_url,
+      });
+    } else {
+      ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
+    }
+  };
+  const getTitle = () => {
+    return profileImages?.length > Length.length1
+      ? t('Labels.homeFeed.Friends')
+      : t('Labels.exploreScreen.friend');
+  };
   return (
     <View style={styles.container}>
       {loading ? (
@@ -179,8 +210,8 @@ const NearbyTab = () => {
           {!isGuestLogin ? (
             <View style={styles.friendsPlaying}>
               <ProfileCircleHeader
-                ProfileImages={ProfileImages}
-                title={t('Labels.homeFeed.Friends')}
+                profileImages={profileImages}
+                title={getTitle()}
                 subTitle={t('Labels.homeFeed.Playing')}
                 onPressHeader={() => {
                   amplitudeTrackEvent(
@@ -202,9 +233,12 @@ const NearbyTab = () => {
           /> */}
           {isVisibleFriendsPlayingList ? (
             <PlayingFriendListPopup
+              profileImages={profileImages}
+              friendsPlayingList={friendsPlayingList?.data}
               handleClose={() => setIsVisibleFriendsPlayingList(false)}
-              headerTitle={t('Labels.homeFeed.Friends')}
+              headerTitle={getTitle()}
               headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
+              handleRedirection={item => handleRedirection(item)}
             />
           ) : null}
           {showGuestModal ? (

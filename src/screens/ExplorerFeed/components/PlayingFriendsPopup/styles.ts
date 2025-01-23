@@ -71,11 +71,13 @@ export const styles = StyleSheet.create({
   cardContainer: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
   },
   rowView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     marginLeft: Spacing.medium4,
+    width: Percentages.percent80,
   },
   subContainer: {
     flexDirection: FlexDirection.row,
@@ -103,4 +105,14 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium4,
   },
   gameType: { color: Color.arcticLime },
+  userImgView: {
+    height: Percentages.hundred,
+    width: Percentages.hundred,
+    backgroundColor: Color.lightGrey,
+    borderRadius: BorderRadius.large50,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
 });

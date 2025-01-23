@@ -13,12 +13,12 @@ export const useExploreGame = () => {
   const getGameCourtList = (
     latitude: number,
     longitude: number,
-    distance: number,
+    extraParam: string,
   ) => {
     const params = {
       latitude,
       longitude,
-      distance,
+      extraParam,
     };
     dispatch(getNearByGame(params));
   };

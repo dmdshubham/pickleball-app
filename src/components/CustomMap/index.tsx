@@ -10,7 +10,7 @@ import {
   GpsCurrentLocation,
 } from '../../assets/images';
 import { LocationDeltas, MapType, SliderValues, Themes } from '@enums/ENUM';
-import { Court, CustomMapProps } from '../../types/common';
+import { Court, CustomMapProps, Location } from '../../types/common';
 import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
 import { styles } from './styles';
 import { TouchableOpacity, View } from 'react-native';
@@ -20,6 +20,7 @@ import {
   calculateDeltas,
   calculateDistance,
   getCourtAvailabilityMessage,
+  getCurrentPosition,
 } from '@utils/commonUtils';
 import { useSelector } from 'react-redux';
 import { useTranslation } from 'react-i18next';
@@ -58,10 +59,20 @@ const CustomMap = ({
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
   const [distance, setDistance] = useState<string | null>(null);
+  const [userCurrentLocation, setUserCurrentLocation] = useState<Location>();  
 
   const radiusInMeters = milesToMeters(radius);
 
   const { userData, getUserDetailAPI } = useGetUserDetails();
+
+  useEffect(() => {
+    const getUserLocation = async () => {
+      await getCurrentPosition().then(res => {
+        setUserCurrentLocation(res);
+      });
+    };
+    getUserLocation();
+  }, []);
 
   useEffect(() => {
     if (location) {
@@ -72,11 +83,6 @@ const CustomMap = ({
   useEffect(() => {
     getUserDetailAPI();
   }, []);
-
-  const userLocation = {
-    latitude: location?.latitude,
-    longitude: location?.longitude,
-  };
 
   useEffect(() => {
     const { latitudeDelta, longitudeDelta } = calculateDeltas(
@@ -94,16 +100,16 @@ const CustomMap = ({
   const resetToUserLocation = () => {
     if (resetToMaxZoom) {
       setRegion({
-        latitude: userLocation?.latitude ?? 0,
-        longitude: userLocation?.longitude ?? 0,
+        latitude: userCurrentLocation?.latitude ?? 0,
+        longitude: userCurrentLocation?.longitude ?? 0,
         latitudeDelta: LocationDeltas.MAX_LATITUDE_DELTA,
         longitudeDelta: LocationDeltas.MAX_LONGITUDE_DELTA,
       });
       resetSliderValue && resetSliderValue(SliderValues.MIN);
     } else {
       setRegion({
-        latitude: userLocation?.latitude ?? 0,
-        longitude: userLocation?.longitude ?? 0,
+        latitude: userCurrentLocation?.latitude ?? 0,
+        longitude: userCurrentLocation?.longitude ?? 0,
         latitudeDelta: milesToLatitudeDelta(radius),
         longitudeDelta: milesToLatitudeDelta(radius),
       });
@@ -173,8 +179,8 @@ const CustomMap = ({
         onLongPress={handleLongPress}>
         <Marker
           coordinate={{
-            latitude: location?.latitude ?? 0,
-            longitude: location?.longitude ?? 0,
+            latitude: userCurrentLocation?.latitude ?? 0,
+            longitude: userCurrentLocation?.longitude ?? 0,
           }}>
           {isCourtIconAsMarker ? (
             isFavoriteCourt ? (
@@ -185,7 +191,7 @@ const CustomMap = ({
           ) : (
             <UserCurrectLocation
               userProfilePicUri={userData?.profile_image}
-              coordinate={userLocation}
+              coordinate={userCurrentLocation}
             />
           )}
         </Marker>
