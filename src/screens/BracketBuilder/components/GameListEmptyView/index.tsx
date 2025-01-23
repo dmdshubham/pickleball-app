@@ -1,7 +1,7 @@
 import { View } from 'react-native';
 
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import { styles } from './style';
 import { t } from 'i18next';
@@ -9,13 +9,13 @@ import { t } from 'i18next';
 const GameListEmptyView = ({ tab }) => {
   const getDynamicEmptyText = () => {
     let dynamicText: string = '';
-    if (tab === 0) {
+    if (tab === CountInt.count0) {
       dynamicText = t('Labels.brackets.playingText');
-    } else if (tab === 1) {
+    } else if (tab === CountInt.count1) {
       dynamicText = t('Labels.brackets.notPlayingText');
-    } else if (tab === 2) {
+    } else if (tab === CountInt.count2) {
       dynamicText = t('Labels.brackets.waitlistedText');
-    } else if (tab === 3) {
+    } else if (tab === CountInt.count3) {
       dynamicText = t('Labels.brackets.invitedText');
     }
     return dynamicText;
