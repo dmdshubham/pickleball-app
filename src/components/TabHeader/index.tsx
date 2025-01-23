@@ -5,8 +5,7 @@ import { styles } from './style';
 import { ADD_NEW_COURT, SET_STATUS } from '@constants/screens';
 import DisablePickleball from '@assets/images/disablePickleball';
 import EnablePickleball from '@assets/images/enablePickleball';
-import { FontSizes, Spacing } from '@constants/common';
-import { Labels } from '@constants/labels';
+import { Spacing } from '@constants/common';
 import { TabHeaderPorps } from './types';
 
 const TabHeader = ({
@@ -37,8 +36,8 @@ const TabHeader = ({
           isDualButtonLayout ? styles.tabView : null,
           fromSetStatus ? styles.justifyCenter : null,
         ]}>
-        {item === 'Labels.homeFeed.News' ? (
-          selectedTitle === 'Labels.homeFeed.News' ? (
+        {item === 'Labels.homeFeed.Nearby' ? (
+          selectedTitle === 'Labels.homeFeed.Nearby' ? (
             <EnablePickleball width={Spacing.xxxxLarge3} />
           ) : (
             <DisablePickleball width={Spacing.xxxxLarge3} />
