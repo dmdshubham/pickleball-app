@@ -65,6 +65,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
+    paddingRight:Spacing.small2
   },
   rightMargin: {
     marginRight: Spacing.medium4,
