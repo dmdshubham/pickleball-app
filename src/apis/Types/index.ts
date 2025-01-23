@@ -69,5 +69,5 @@ export interface GameInviteEndpointParams {
 
 export interface RemovePlayerEndpointParams {
   gameId: number;
-  player_id?: string;
+  player_id: string;
 }

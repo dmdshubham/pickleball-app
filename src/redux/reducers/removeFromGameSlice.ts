@@ -13,7 +13,7 @@ export const removePlayerFromGame = createAsyncThunk(
   async (params: RemovePlayerEndpointParams, { rejectWithValue }) => {
     try {
       const response = await removePlayerFromGameApi(params);
-      return response;
+      return {response, player_id: params.player_id};
     } catch (error) {
       sentryCaptureException(error, sentryEvents.REMOVE_PLAYER_GAME);
       return rejectWithValue(error);
@@ -42,7 +42,10 @@ const removeFromGameSlice = createSlice({
       })
       .addCase(removePlayerFromGame.fulfilled, (state, action) => {
         state.loading = false;
-        state.removePlayerData = Status.SUCCESS;
+        state.removePlayerData = {
+          status: Status.SUCCESS, 
+          userId: action.payload.player_id
+        };
       })
       .addCase(removePlayerFromGame.rejected, (state, action) => {
         state.loading = false;

@@ -80,7 +80,7 @@ export const validateGameRequestData = (GameReqestRes: any) => {
 
 export const changeFriendObj = (apiFriendObj: any) => {
     let playerObj: UserDetailsProps = {
-        userId: 0,
+        userId: "",
         ratings: '',
         profileImage: '',
         userName: '',

@@ -50,6 +50,8 @@ import globalStyles from '@styles/globalStyles';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useFocusEffect } from '@react-navigation/native';
 import { changeApiGameObj } from '../../models/gameModel';
+import { useRemovePlayer } from '@redux/hooks/useRemovePlayer';
+import { Status } from '@enums/ENUM';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -77,6 +79,7 @@ const GameInfo = ({ route }) => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+  const { removePlayer, removePlayerData } = useRemovePlayer();
 
   const userDetailToJoin = {
     member_id: userData?.uuid,
@@ -96,7 +99,7 @@ const GameInfo = ({ route }) => {
     if (joinGameData && joinGameData?.id === gameDetails.id) {
       setIsJoined(true);
       if (goingMemberList.some(member => member.member_id != userData?.uuid)) {
-        // setShowJoinSuccess(true);  // TODO: Implement when undo API is ready
+        setShowJoinSuccess(true);
         setGoingMemberList(prev => [...prev, userDetailToJoin]);
       }
     }
@@ -112,6 +115,12 @@ const GameInfo = ({ route }) => {
     setGameCardDetail(changeApiGameObj(gameDetailData))
   }
   }, [gameDetailData]);
+
+  useEffect(()=>{
+    if(removePlayerData && (removePlayerData.status === Status.SUCCESS)){
+      setGoingMemberList(goingList => goingList.filter((member)=> member.member_id != removePlayerData.userId ));
+    }
+  }, [removePlayerData])
 
   const checkIfUserJoined = (
     userId: string,
@@ -150,8 +159,8 @@ const GameInfo = ({ route }) => {
     }
   };
 
-  const removePlayer = () => {
-    // TODO: Remove player logic
+  const removePlayerOrSelf = (uuid: string) => {
+    removePlayer({gameId: gameCardDetail.id, player_id: uuid})    
   };
 
   const inviteFriends = () => {
@@ -161,17 +170,18 @@ const GameInfo = ({ route }) => {
     });
   };
 
-  const renderProfiles = ({ item, index }) => {
+  const renderProfiles = ({ item, index }, isJoinedMember: boolean) => {
     const playerDetail = changePlayerObj(item);
     const isLoggedInUser = playerDetail.userId === userData?.uuid;
     if (isLoggedInUser) {
       playerDetail.userName = t('Labels.setStatus.You');
     }
+    const showRemoveOption = isSelfOrOrganiser(playerDetail.userId) && isJoinedMember  // TODO: - remove invited player API not ready.
     return (
       <ProfileRatingCard
         userDetails={playerDetail}
-        canRemove={isSelfOrOrganiser(playerDetail.userId)}
-        removePlayer={removePlayer}
+        canRemove={showRemoveOption}
+        removePlayer={removePlayerOrSelf}
       />
     );
   };
@@ -179,7 +189,7 @@ const GameInfo = ({ route }) => {
   const isSelfOrOrganiser = (userId: string) => {
     const isSelf = userId === userData?.uuid;
     const isOrganiser = isUserOrganiser();
-    if(isSelf && isOrganiser){ // User can not remove himself if he is organizer ( Nick's suggestion )
+    if(isSelf && isOrganiser){
       return false;
     }
     return isSelf || isOrganiser;
@@ -287,7 +297,7 @@ const GameInfo = ({ route }) => {
   };
 
   const undoJoinGame = () => {
-    // TODO: undo join game API required
+    removePlayerOrSelf(userData?.uuid ?? "")
     setIsJoined(false);
     setShowJoinSuccess(false);
   };
@@ -380,7 +390,7 @@ const GameInfo = ({ route }) => {
                 data={goingMemberList}
                 extraData={goingMemberList}
                 scrollEnabled={false}
-                renderItem={renderProfiles}
+                renderItem={(val)=>renderProfiles(val, true)}
                 contentContainerStyle={styles.playerList}
               />
               <View style={styles.flexRow}>
@@ -394,7 +404,7 @@ const GameInfo = ({ route }) => {
                 data={invitedMemberList}
                 extraData={invitedMemberList}
                 scrollEnabled={false}
-                renderItem={renderProfiles}
+                renderItem={(val)=>renderProfiles(val, false)}
                 contentContainerStyle={styles.playerList}
               />
               <View style={styles.bottonView} />
