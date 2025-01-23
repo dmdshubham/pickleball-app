@@ -15,6 +15,7 @@ import {
   Color,
   Fonts,
   FontSizes,
+  Length,
   Percentages,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
@@ -83,7 +84,7 @@ const GamesCreated = ({
 
   const getMemberListByTabId = (tabId: number) => {
     const tabsArray = Object.values(updatedGameInvitations?.response || {});
-    if (tabId >= 0 && tabId < tabsArray.length) {
+    if (tabId >= Length.length0 && tabId < tabsArray.length) {
       setMemberList(tabsArray[tabId].list);
       return tabsArray[tabId].list;
     } else {
