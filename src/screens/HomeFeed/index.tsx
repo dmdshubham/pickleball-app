@@ -297,8 +297,8 @@ const HomeFeed = () => {
                     selectedTitle={tabName}
                     tabSelectedItem={tabItemPress}
                     tabHeaders={[
-                      'Labels.homeFeed.Nearby',
                       'Labels.homeFeed.News',
+                      'Labels.homeFeed.Nearby',
                       'Labels.homeFeed.Deals',
                     ]}
                   />

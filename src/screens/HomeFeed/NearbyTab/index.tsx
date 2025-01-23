@@ -206,8 +206,9 @@ const NearbyTab = () => {
       {loading ? (
         <ActivityIndicatorComponent visible={loading} />
       ) : (
-        <>
-          {!isGuestLogin ? (
+        <>         
+          <NearbyGridView />
+          {!isGuestLogin && profileImages?.length > 0 ? (
             <View style={styles.friendsPlaying}>
               <ProfileCircleHeader
                 profileImages={profileImages}
@@ -226,7 +227,6 @@ const NearbyTab = () => {
               />
             </View>
           ) : null}
-          <NearbyGridView />
           {/** time being removing this as per nick suggestion */}
           {/* <NearbyHorizontalList
             showSignupModal={() => setShowGuestModal(true)}
