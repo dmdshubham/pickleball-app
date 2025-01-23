@@ -42,7 +42,7 @@ const GameRequestPopup = ({
   const gameRequestHeader = () => {
     return (
       <ProfileCircleHeader
-        ProfileImages={getFriendsPics()}
+        profileImages={getFriendsPics()}
         title={t('Labels.exploreScreen.Game')}
         subTitle={t('Labels.homeFeed.Requests')}
         isPopupHeader

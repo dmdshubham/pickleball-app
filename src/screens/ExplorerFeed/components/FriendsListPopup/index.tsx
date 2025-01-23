@@ -90,7 +90,7 @@ const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
       <View style={globalStyles.centeredView}>
         <View style={globalStyles.modalView}>
           <ProfileCircleHeader
-            ProfileImages={getFriendsProfileImages()}
+            profileImages={getFriendsProfileImages()}
             title={t('Labels.exploreScreen.friends')}
             subTitle={t('Labels.exploreScreen.WantToPlay')}
             isPopupHeader={true}

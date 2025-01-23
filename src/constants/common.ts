@@ -553,6 +553,7 @@ export enum SliceNames {
   forgotPassword = 'forgotPassword',
   ssoForgotPassword = 'ssoForgotPassword',
   userGroup = 'userGroup',
+  friendsPlayingList = 'friendsPlayingList',
   upcomingGame = 'upcomingGame',
 }
 
