@@ -49,7 +49,7 @@ import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import { Labels } from '@constants/labels';
 
 const HomeFeed = () => {
-  const [tabName, setTab] = useState('Labels.homeFeed.News');
+  const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
   const status = useSelector(
     (state: RootState) => state?.reducer?.userStatus?.status?.status || '',
