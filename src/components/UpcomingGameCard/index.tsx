@@ -31,6 +31,7 @@ import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import { useTranslation } from 'react-i18next';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { changeApiGameObj, getGameFullFormat } from '../../models/gameModel';
 
 const UpcomingGameCard = ({ item }: GameCardProps) => {
   const { t } = useTranslation();
@@ -63,7 +64,7 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
 
   const showGameInfo = () => {
     navigate(screens.GAME_INFO, {
-      gameDetails: item,
+      gameDetails: changeApiGameObj(item),
     });
   };
 
@@ -107,7 +108,7 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
           {getGameIcon(item.game_format.game_format)}
         </View>
         <Text
-          content={item.game_format.game_format}
+          content={getGameFullFormat(item.game_format_id, item.players_type_id)}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium5}
           style={[styles.gameTitleStyle]}
@@ -117,8 +118,9 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
         <View style={styles.rowView}>
           <Pink_heart />
           <Text
-            content={item?.location_details.full_address}
+            content={item?.location_details.court_name}
             style={[styles.textStyle, globalStyles.secondaryText]}
+            numberOfLines={1}
           />
         </View>
         <TouchableOpacity onPress={openGameChat}>

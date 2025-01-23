@@ -62,8 +62,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
   };
 
   const gameType = getGameType(apiGameObj.game_format_id);
-  const playerType = getPlayerType(apiGameObj.players_type_id);
-  gameObj.type = `${playerType} ${gameType}`;
+  gameObj.type = getGameFullFormat(apiGameObj.game_format_id, apiGameObj.players_type_id);
   gameObj.gameFormat = gameType;
   gameObj.date = getGameDate(apiGameObj.start_date);
   gameObj.levelRange = getLevelRange(
@@ -190,3 +189,9 @@ export const getMaxPlayer = (max_players: number) => {
   : `${max_players} players`;
   return maxPlayer
 };
+
+export const getGameFullFormat = (game_format_id: number, players_type_id: number) => {
+  const gameType = getGameType(game_format_id);
+  const playerType = getPlayerType(players_type_id);
+  return `${playerType} ${gameType}`;
+}

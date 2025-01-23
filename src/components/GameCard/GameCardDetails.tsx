@@ -36,7 +36,7 @@ const GameCardDetails = ({
   
   // Not showing joined player count of game requests
   const getPlayerCount = () => (
-    isGameRequest ? `${item.players}` : `${item.joinedPlayers}/${item.players}`
+    isGameRequest ? `${item.players}` : `${item?.joinedPlayers ?? 0}/${item.players}`
   )
   return (
     <>

@@ -120,7 +120,7 @@ const GameCardHeader = ({
       )}
       {isGameInfoHeader && (
         <TouchableOpacity style={styles.crossContainer} onPress={goBack}>
-          <CrossIcon color={getGameTitleColor(item.type)} />
+          <CrossIcon color={getGameTitleColor(item.gameFormat)} />
         </TouchableOpacity>
       )}
     </View>
