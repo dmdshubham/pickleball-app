@@ -21,7 +21,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys, Timeout, ToastEnumType } from '@constants/common';
+import { Keys, Length, Timeout, ToastEnumType } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -45,7 +45,7 @@ const NearbyTab = () => {
   const { getTournaments } = useGetTournaments();
   const [showGuestModal, setShowGuestModal] = useState(false);
   const { getGameCourtList, loading } = useExploreGame(); // For near by Games
-  const [profileImages, setProfileImages] = useState([]);
+  const [profileImages, setProfileImages] = useState<string[]>([]);
   const [location, setLocation] = useState();
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
@@ -72,11 +72,12 @@ const NearbyTab = () => {
         location.longitude,
         willing_to_travel_miles ?? SliderValues.MIN,
       );
+      const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
         location.latitude,
         location.longitude,
-        willing_to_travel_miles ?? SliderValues.MIN,
+        extraParam,
       );
       handleFriendsPlaying({
         latitude: location.latitude,
@@ -106,9 +107,12 @@ const NearbyTab = () => {
     [hasPermission],
   );
   useEffect(() => {
-    const profileImages = friendsPlayingList.data.map(
-      item => item.profile_image,
-    );
+    let profileImages:string[] = [];
+    if(friendsPlayingList && friendsPlayingList.data.length){
+      profileImages = friendsPlayingList && friendsPlayingList.data.map(
+        item => item.profile_image,
+      );
+    }
     setProfileImages(profileImages);
   }, [friendsPlayingList]);
   useEffect(() => {
@@ -193,7 +197,7 @@ const NearbyTab = () => {
     }
   };
   const getTitle = () => {
-    return profileImages?.length > 1
+    return profileImages?.length > Length.length1
       ? t('Labels.homeFeed.Friends')
       : t('Labels.exploreScreen.friend');
   };
