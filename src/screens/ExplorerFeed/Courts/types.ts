@@ -2,6 +2,8 @@ import { ReactNode } from "react";
 
 export interface CourtsProps {
   searchedLocation: CourtLocation;
+  locationChange?: () => void;
+  refreshController?: () => void;
 }
 
 export interface CourtAvailabilitiesProps {

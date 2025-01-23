@@ -44,6 +44,8 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
+import { useAmenities } from '@redux/hooks/useAmenities';
+import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 import { Labels } from '@constants/labels';
 
 const HomeFeed = () => {
@@ -68,12 +70,17 @@ const HomeFeed = () => {
   const isGuestLogin = isGuestUser();
   const userProps = useUserTrackingProps();
 
+  const { getAmenitiesData } = useAmenities();
+  const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
+
   useEffect(() => {
     if (!isGuestLogin) {
       getUserDetailAPI();
       getStatus();
       getFavCourt(); // get fav courts
       getData(); // get availibility
+      getAmenitiesData();
+      getNetlinesAndSurfaceData();
     }
   }, []);
 
