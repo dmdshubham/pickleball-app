@@ -53,6 +53,7 @@ import forgotPasswordSlice from '@screens/ResetPassword/reducers/forgotPasswordS
 import ssoForgotPasswordSlice from './ssoForgotPasswordSlice';
 import userGroupSlice from './getUserGroupsSlice';
 import upcomingGameSlice from '@screens/HomeFeed/NewsTab/reducers/upcomingGameSlice';
+import removeFromGameSlice from './removeFromGameSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -108,6 +109,7 @@ const appReducer = combineReducers({
   ssoForgotPasswordSlice: ssoForgotPasswordSlice,
   userGroup: userGroupSlice,
   upcomingGameSlice: upcomingGameSlice,
+  removePlayerFromGame: removeFromGameSlice,
 });
 
 const rootReducer = (state, action) => {

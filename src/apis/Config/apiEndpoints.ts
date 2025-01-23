@@ -53,6 +53,7 @@ const API_ENDPOINTS = {
   GAME_REQUEST: `${GAME_ENDPOINT}/game-requests`,
   GAME_REQUEST_ACCEPT: 'requests/accepted',
   GAME_REQUEST_REJECT: 'requests/deleted',
+  REMOVE_GAME_PLAYER: '/player/',  //  games/{game id}/player/{user-uuid}
 
   // Group Endpoints :
   UPLOAD_GROUP_IMAGE: `${GROUP_ENDPOINT}/upload-image`,
