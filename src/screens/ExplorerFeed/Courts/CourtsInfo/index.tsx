@@ -255,7 +255,10 @@ const CourtsInfo = () => {
         )}
 
         <View style={styles.courtContainer}>
-          <View style={{ flexDirection: 'row' }}>
+          <View style={styles.titleContainer}>
+            <Text style={styles.title} content={courtDetails?.court_name} />
+          </View>
+          <View style={styles.distanceTimeRow}>
             {courtDetails?.courts_availabilities?.length > 0 && (
               <Text
                 content={`${courtAvailabilityMessage}`}
@@ -291,9 +294,6 @@ const CourtsInfo = () => {
                 />
               </View>
             ) : null}
-          </View>
-          <View style={styles.titleContainer}>
-            <Text style={styles.title} content={courtDetails?.court_name} />
           </View>
           {courtDetails?.badges && (
             <View style={styles.courtInfo}>

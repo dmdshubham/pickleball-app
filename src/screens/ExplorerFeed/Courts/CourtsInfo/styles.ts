@@ -108,5 +108,8 @@ export const styles = StyleSheet.create({
   distanceContainer:{
     flexDirection: FlexDirection.row,
   },
-
+  distanceTimeRow: {
+    flexDirection: FlexDirection.row, 
+    marginVertical: Spacing.medium1
+  }
 });

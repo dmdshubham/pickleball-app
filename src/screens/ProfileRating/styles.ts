@@ -44,6 +44,7 @@ export const styles = StyleSheet.create({
   },
   marginTop6: {
     marginTop: Spacing.small3,
+    width:Percentages.percent95
   },
   flexStyle: {
     flexDirection: FlexDirection.row,

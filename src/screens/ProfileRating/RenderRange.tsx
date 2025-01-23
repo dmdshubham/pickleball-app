@@ -32,7 +32,7 @@ const RenderRange = ({
       />
       {isSelect ? (
         <View style={styles.flexStyle}>
-          <Text content=".  " />
+          {note ? <Text content=".  " /> : null}
           <Text
             content={note}
             style={[globalStyles.secondaryText, styles.marginTop6]}

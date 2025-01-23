@@ -1,24 +1,22 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
-import { TouchableOpacity, View, ScrollView, Image } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import {
   ButtonRole,
   FontSizes,
   Fonts,
-  ResizeMode,
   SkillLevelRange,
-  Spacing,
   Steps,
 } from '@constants/common';
 import SectionBlock from '../components/SectionBlock';
 import { CreateGroupTypeData } from '../../../data/createGameData';
-import { NewGroup } from '@enums/ENUM';
+import { NewGroup, SkillSelectionMode } from '@enums/ENUM';
 import { styles } from './styles';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { goBack } from '@utils/navUtils';
-import { ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
 import { CreateNewGroupProps, SelectedValueProps } from '../types';
 import useCreateNewGroup from '@redux/hooks/useCreateNewGroup';
@@ -99,19 +97,12 @@ const CreateNewGroup = ({
     }
   }, [preselectedValue]);
 
-
   useEffect(() => {
     dispatch(fetchGameDictionaryInfo());
   }, []);
 
   const checkNextButton = () => {
-    if (
-      groupName &&
-      groupDescription &&
-      profilePic &&
-      skillLevel.max &&
-      skillLevel.min
-    ) {
+    if (groupName) {
       return ButtonRole.primary;
     } else {
       return ButtonRole.default;
@@ -177,9 +168,7 @@ const CreateNewGroup = ({
   }, [setCurrentStep, Steps.Step2, createGameParams]);
 
   const isButtonDisabled =
-    groupName && groupName && profilePic && skillLevel.max && skillLevel.min
-      ? false
-      : true;
+    groupName ? false : true;
 
   return (
     <View style={styles.container}>
@@ -196,8 +185,8 @@ const CreateNewGroup = ({
           fontSize={FontSizes.fontMedium1}
           style={styles.setLoc}
         />
-
-        <View style={styles.profilePicWrapper}>
+        {/** Time being removing this as per nick, will rollback if required in future */}
+        {/* <View style={styles.profilePicWrapper}>
           {profilePic ? (
             <Image
               style={[styles.imageStyle]}
@@ -213,12 +202,9 @@ const CreateNewGroup = ({
           <TouchableOpacity onPress={handleEdit} style={[styles.profileEdit]}>
             <ProfileEdit size={Spacing.large2} />
           </TouchableOpacity>
-        </View>
+        </View> */}
 
-        {data &&
-        data?.map((item, index) =>
-            renderGameType({ item, index })
-          )}
+        {data && data?.map((item, index) => renderGameType({ item, index }))}
 
         <View style={styles.inputContainerStyle}>
           <Input
@@ -229,19 +215,21 @@ const CreateNewGroup = ({
             containerStyle={styles.innerInputStyle}
           />
         </View>
-        <Input
+        {/** Time being removing this as per nick, will rollback if required in future */}
+        {/* <Input
           value={groupDescription}
           onChangeText={value => setGroupDescription(value)}
           label={'Labels.newGroup.GroupDescription'}
           placeholder={'Labels.newGroup.GroupDescriptionPlaceholder'}
           containerStyle={styles.innerInputStyle}
-        />
+        /> */}
         <SkillRatingsFilter
           selectedSkillRating={setSkillLevel}
           ratingListStyle={styles.ratingButtonBg}
           SkillLevelRangeData={ratingRangeData}
           setRatingRangeData={setRatingRangeData}
           scrollEnabled={false}
+          selectionMode={SkillSelectionMode.single}
         />
         <Text
           content={'Labels.newGroup.GroupFormats'}
