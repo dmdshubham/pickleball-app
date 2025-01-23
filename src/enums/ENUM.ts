@@ -323,3 +323,8 @@ export enum CourtFeaturesTypes {
   NETLINE = 'netline',
   SURFACE = 'surface',
 }
+
+export enum SkillSelectionMode {
+  single = 'single',
+  multiple = 'multiple'
+}
