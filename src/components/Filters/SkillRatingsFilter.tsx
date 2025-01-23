@@ -149,13 +149,14 @@ const SkillRatingsFilter = ({
         color={Color.white}
         style={styles.skillOptionalText}
       />
-      <Text
+      {/** Time being removing this note as per nick, will rollback if required in future */}
+      {/* <Text
         content={'Labels.gameScreen.filterSkillDesc'}
         fontSize={FontSizes.fontSmall2}
         fontFamily={Fonts.sfProRegular}
         color={Color.white}
         style={styles.skillDesText}
-      />
+      /> */}
       <SkillRatingsList
         isToggled={resetRating ? resetRating : showCustomInput}
         selectedSkill={handleSkillRangeUpdate}

@@ -44,7 +44,6 @@ export const styles = StyleSheet.create({
   },
   inputContainerStyle: {
     marginTop: Spacing.medium3,
-    marginBottom: Spacing.medium1,
   },
   footerStyle: {
     backgroundColor: Color.transparent,
