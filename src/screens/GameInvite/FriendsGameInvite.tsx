@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { styles } from './styles';
 import { FontSizes, Fonts } from '@constants/common';
@@ -8,10 +8,18 @@ import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 import InviteLink from '@components/InviteLink';
 import { FriendListProps } from '@components/ProfileRatingCard/types';
 import { FriendsGameInviteProps } from './types';
+import useGetUserFollowingList from '@redux/hooks/useGetUserFollowingList';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const FriendsGameInvite = ({ onFriendSelect, inviteLink, friendsList }: FriendsGameInviteProps) => {
   const [searchText, setSearchText] = useState('');
   const [inviteFriendsList, setInviteFriendsList] = useState(friendsList);
+  const [searchedFriendList, setSearchedFriendList] = useState(friendsList);
+  const { getUserFollowingList, followingData } = useGetUserFollowingList();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   // TODO : Need to pass invitationCode
   const selectFriend = (friendId: number) => {
@@ -24,6 +32,18 @@ const FriendsGameInvite = ({ onFriendSelect, inviteLink, friendsList }: FriendsG
     setInviteFriendsList(updatedFriendsList)
     onFriendSelect(friendId);
   };
+
+  useEffect(()=>{
+    getUserFollowingList(userData?.uuid ?? '', searchText);
+  },[searchText])
+
+  useEffect(()=>{
+    const filteredList = inviteFriendsList?.filter((existingUser)=>{
+      return followingData?.some((filteredUser)=> filteredUser.uuid === existingUser.userDetails.userId)
+    })
+    setSearchedFriendList(filteredList)
+  },[followingData])
+
 
   const renderProfiles = ({
     item,
@@ -71,8 +91,8 @@ const FriendsGameInvite = ({ onFriendSelect, inviteLink, friendsList }: FriendsG
         placeHolder={'Labels.gameInvite.SearchName'}
       />
       <FlatList
-        data={inviteFriendsList}
-        extraData={inviteFriendsList}
+        data={searchedFriendList}
+        extraData={searchedFriendList}
         keyExtractor={item => item?.userDetails?.userId?.toString()}
         scrollEnabled={false}
         ListHeaderComponent={renderListTitle}
