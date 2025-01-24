@@ -113,7 +113,7 @@ const DateTimeComponent = ({
             <TouchableWithoutFeedback accessible={false}>
               <View style={styles.calendarStyle}>
                 <Calendar
-                  minDate={new Date()}
+                  minDate={moment().valueOf()}
                   onDayPress={(day: DateData) => {
                     setSelectedDate(day?.dateString);
                     setShowCalendar(false);
@@ -121,7 +121,7 @@ const DateTimeComponent = ({
                   disableMonthChange
                   hideExtraDays
                   maxDate={maxDate}
-                  initialDate={new Date()}
+                  initialDate={moment().valueOf()}
                   markedDates={{
                     [selectedDate]: {
                       selected: true,
