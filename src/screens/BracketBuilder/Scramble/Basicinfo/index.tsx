@@ -228,7 +228,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (
       parseInt(fromValue) < CountInt.count9 ||
       parseInt(toValue) > CountInt.count91 ||
-      parseInt(fromValue) > parseInt(toValue)
+      parseInt(fromValue) > parseInt(toValue) ||
+      parseInt(fromValue) !== parseInt(toValue)
     ) {
       return ShowGlobalToast('Alert.ageRangeError', ToastEnumType.error);
     } else if (selectedStartDate != selectedEndDate) {
