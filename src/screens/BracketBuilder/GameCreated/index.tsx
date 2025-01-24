@@ -97,11 +97,13 @@ const GamesCreated = ({
     }
   };
 
-  useEffect(() => {
-    if (updatedGameInvitations?.response) {
-      getMemberListByTabId(activeTab);
-    }
-  }, [activeTab]);
+  useFocusEffect(
+    useCallback(() => {
+      if (updatedGameInvitations?.response) {
+        getMemberListByTabId(activeTab);
+      }
+    }, [activeTab]),
+  );
 
   const handleInviteFriend = () => {
     push(BRACKET_INVITE_PLAYERS, {
