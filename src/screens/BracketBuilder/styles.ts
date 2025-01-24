@@ -285,8 +285,8 @@ export const createAndPlayStyles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
-    marginTop: rh(Spacing.large3),
-    marginBottom: Spacing.medium1,
+    paddingHorizontal: rw(Spacing.large3),
+    paddingVertical: rw(Spacing.small2),
   },
   valueTextWrapper: {
     flex: Spacing.xSmall1,

@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity, TouchableWithoutFeedback } from 'react-native';
 import moment from 'moment';
 import { Calendar, DateData } from 'react-native-calendars';
 import { t } from 'i18next';
@@ -57,7 +57,15 @@ const CalendarDateSelectModal = ({
   };
   return (
     <ModalView animationType={ANIMATION_TYPE.FADE} visible={isVisible}>
-      <View style={calendarDateStyles.calendarModal}>
+      <TouchableWithoutFeedback
+        accessible={false}
+        onPress={() => {
+          onPressClose();
+          setShowTimePicker(false);
+        }}>
+        <View style={calendarDateStyles.calendarModal}>
+        <TouchableWithoutFeedback accessible={false}>
+        <View>
         {!hideCalendarView.current && (
           <Fragment>
             <TouchableOpacity
@@ -161,6 +169,9 @@ const CalendarDateSelectModal = ({
           />
         ) : null}
       </View>
+        </TouchableWithoutFeedback>
+        </View>
+      </TouchableWithoutFeedback>
     </ModalView>
   );
 };

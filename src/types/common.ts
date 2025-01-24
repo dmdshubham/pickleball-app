@@ -450,6 +450,7 @@ export interface ShareQRCodeProps {
   buttonTitle: string;
   leftIconComponent?: ReactNode;
   titleStyle?: TextStyle;
+  onRequestClose?: () => void;
 }
 type Member = any;
 type GameFormat = Record<string, any>;
