@@ -186,6 +186,7 @@ const GamesCreated = ({
             data={memberList}
             extraData={memberList}
             scrollEnabled={true}
+            keyExtractor={(_, index) => index?.toString()}
             renderItem={renderProfiles}
             contentContainerStyle={styles.playerList}
             ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
