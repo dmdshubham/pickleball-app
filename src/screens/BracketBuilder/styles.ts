@@ -128,7 +128,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   popupLitContainerStyle: {
     paddingHorizontal: Spacing.xxSmall,
-    height: Percentages.percent92,
+    height: Percentages.hundred,
   },
   listHeaderContainerStyle: {
     flexDirection: FlexDirection.row,

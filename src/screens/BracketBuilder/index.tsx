@@ -164,35 +164,37 @@ const BracketBuilder = () => {
         visible={isPopupVisible}
         containerStyle={bracketBuilderStyles.popupLitContainerStyle}
         onClose={() => setIsPopupVisible(false)}>
-        <View style={globalStyles.flex1}>
-          {popupListHeaderComponent()}
-          <FlatList
-            showsVerticalScrollIndicator={false}
-            data={listformatData.current}
-            renderItem={({ item }) => (
-              <View style={bracketBuilderStyles.renderItemStyle}>
-                <ScheduleGameCard
-                  data={item}
-                  handlePress={val => {
-                    if (optionType === BracketBuilderEnum.CREATE_AND_PLAY) {
-                      _handleCreateAndPlay(val);
-                    } else if (
-                      optionType === BracketBuilderEnum.RECORD_A_GAME
-                    ) {
-                      _handleRecordGameOptions(val);
-                    } else {
-                      __handleSchedulePickupOptions(val);
-                    }
-                  }}
-                />
-              </View>
-            )}
-            keyExtractor={(_, index) => index?.toString()}
-            ItemSeparatorComponent={() => (
-              <View style={bracketBuilderStyles.saperatorHeight} />
-            )}
-          />
-        </View>
+        <CommonSafeAreaView style={globalStyles.flex1}>
+          <View style={globalStyles.flex1}>
+            {popupListHeaderComponent()}
+            <FlatList
+              showsVerticalScrollIndicator={false}
+              data={listformatData.current}
+              renderItem={({ item }) => (
+                <View style={bracketBuilderStyles.renderItemStyle}>
+                  <ScheduleGameCard
+                    data={item}
+                    handlePress={val => {
+                      if (optionType === BracketBuilderEnum.CREATE_AND_PLAY) {
+                        _handleCreateAndPlay(val);
+                      } else if (
+                        optionType === BracketBuilderEnum.RECORD_A_GAME
+                      ) {
+                        _handleRecordGameOptions(val);
+                      } else {
+                        __handleSchedulePickupOptions(val);
+                      }
+                    }}
+                  />
+                </View>
+              )}
+              keyExtractor={(_, index) => index?.toString()}
+              ItemSeparatorComponent={() => (
+                <View style={bracketBuilderStyles.saperatorHeight} />
+              )}
+            />
+          </View>
+        </CommonSafeAreaView>
       </CustomBottomSheet>
     </CommonSafeAreaView>
   );
