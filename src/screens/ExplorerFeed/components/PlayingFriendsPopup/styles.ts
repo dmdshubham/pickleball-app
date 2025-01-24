@@ -76,8 +76,10 @@ export const styles = StyleSheet.create({
   rowView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginLeft: Spacing.medium4,
-    width: Percentages.percent80,
+  },
+  detailView:{
+    paddingLeft: Spacing.medium4,
+    flex: Dimension.xxxxSmall2,
   },
   subContainer: {
     flexDirection: FlexDirection.row,
@@ -99,7 +101,7 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium5,
     lineHeight: Spacing.large3,
     color: Color.white,
-    marginLeft: Spacing.medium4,
+    width: Percentages.percent80,
   },
   mainView: {
     marginHorizontal: Spacing.medium4,
