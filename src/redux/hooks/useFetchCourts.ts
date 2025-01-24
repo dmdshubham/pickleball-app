@@ -16,7 +16,7 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
     Data:[],
     Total:CountInt.count0
   });
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const { userData } = useGetUserDetails();
