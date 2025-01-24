@@ -208,7 +208,7 @@ const MatchesList = ({}) => {
         showBlurBackground
         isSheetVisible={backToRoundModal}
         setSheetVisible={setBackToRoundModal}
-        content={'Labels.brackets.deleteAllmMtchesRound'}
+        content={'Labels.brackets.deleteAllMatchesRound'}
         onPressFilledButton={() => setBackToRoundModal(false)}
         onPressTransparentButton={() => setBackToRoundModal(false)}
       />
@@ -229,6 +229,7 @@ const MatchesList = ({}) => {
       />
 
       <CommonAlertModal
+        showBlurBackground
         isSheetVisible={openNewRoundModal}
         setSheetVisible={setOpenNewRoundModal}
         content={'Labels.brackets.startNewRoundAlertMessage'}
@@ -236,6 +237,7 @@ const MatchesList = ({}) => {
         onPressTransparentButton={() => setOpenNewRoundModal(false)}
       />
       <CommonAlertModal
+        showBlurBackground
         isSheetVisible={openCompleteGameModal}
         setSheetVisible={setOpenCompleteGameModal}
         content={'Labels.brackets.completeGameDayAlertMessage'}
