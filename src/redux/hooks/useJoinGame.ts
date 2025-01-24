@@ -1,9 +1,10 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { joinGame } from '@redux/reducers/joinGameSlice';
+import { joinGame, resetjoinGameData } from '@redux/reducers/joinGameSlice';
 import { AppDispatch, RootState } from '@redux/store';
 import { errorMessage } from '@constants/errorMessage';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { ToastEnumType } from '@constants/common';
+import { useEffect } from 'react';
 
 export const useJoinGame = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -11,6 +12,12 @@ export const useJoinGame = () => {
   const { loading, error, joinGameData, gameJoiningCode } = useSelector(
     (state: RootState) => state.reducer.joinGame,
   );
+
+  useEffect(() => {
+    if (joinGameData) {
+      dispatch(resetjoinGameData());
+    }
+  }, [joinGameData]);
 
   const joinGameWithCode = (joiningCode: string) => {
     if(joiningCode){
