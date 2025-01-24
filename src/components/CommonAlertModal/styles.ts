@@ -12,13 +12,13 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
-import { rf, rw } from '@utils/commonUtils';
+import { rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   alertText: {
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
-    fontSize: rf(FontSizes.fontLarge6),
+    fontSize: FontSizes.fontLarge6,
     lineHeight: rw(Spacing.xxLarge3),
   },
   overlay: {
