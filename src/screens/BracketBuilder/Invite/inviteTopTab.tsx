@@ -104,6 +104,7 @@ const InviteTopTab = ({
   setIsSearchEnable,
   friendListInfo,
   gameId,
+  setSelectedFriends,
 }: UserTopTabProps) => {
   return (
     <View style={globalStyles.flex1}>
@@ -120,6 +121,7 @@ const InviteTopTab = ({
               setIsSearchEnable={setIsSearchEnable}
               tabName={INVITE_FRIENDS_TAB}
               gameId={gameId}
+              setSelectedFriends={setSelectedFriends}
             />
           )}
           initialParams={{ userId }}
