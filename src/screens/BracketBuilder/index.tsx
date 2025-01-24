@@ -143,7 +143,7 @@ const BracketBuilder = () => {
         <Text
           content={t('Labels.brackets.pickupPickleball')}
           fontFamily={Fonts.workSansMedium}
-          fontSize={rf(FontSizes.fontLarge6)}
+          fontSize={FontSizes.fontLarge6}
           color={Color.white}
           style={bracketBuilderStyles.featureText}
         />

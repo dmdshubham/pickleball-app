@@ -6,9 +6,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './style';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
-import { gameId } from '../../../../data/DummyDataList';
 
-const InviteGroups = () => {
+const InviteGroups = ({
+  route,
+}: {
+  route: { params: { userId: number; gameId: string } };
+}) => {
+  const { gameId } = route.params;
   const [selectedGroups, setSelectedGroups] = useState<number[]>([]);
   const { userGroupData, getUserGroups } = useGetUserGroups();
   const { pickupGameInviteGroups } = useGameInvite();

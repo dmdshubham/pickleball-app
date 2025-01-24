@@ -114,7 +114,7 @@ const RecordYourGames = () => {
       hideTitleText: false,
       buttonDirection: FlexDirection.row,
     });
-    setButtonTitle(BracketFormatEnum.DELETE);
+    setButtonTitle(BracketFormatEnum.CONTINUE);
   };
   // TODO: THIS FUNCTION IS HANDLES ON PRESS EVENT OF SEARCHED PLAYER CLCK.
   const _handleSelectPlayer = (val: FriendsDataPropType) => {
@@ -132,6 +132,9 @@ const RecordYourGames = () => {
         buttonDirection: FlexDirection.row,
       });
       setNewPlayerDetails(val);
+    }else{
+      setNewPlayerDetails(val);
+      setShowPlayerList(false);
     }
   };
 

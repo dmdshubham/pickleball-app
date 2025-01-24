@@ -129,8 +129,7 @@ const CreateAndPlay = () => {
           <Text
             fontSize={FontSizes.fontLarge6}
             fontFamily={Fonts.workSansMedium}
-            content="Labels.brackets.playNow"
-            additionalText={route?.params?.titleName}
+            content={route?.params?.titleName}
             style={createAndPlayStyles.playNowText}
           />
           <Text
@@ -195,26 +194,26 @@ const CreateAndPlay = () => {
               onChangeToggle={setCountInDupr}
             />
           </View>
-          <View style={createAndPlayStyles.buttonWrapper}>
-            <Button
-              activeOpacity={Opacity.opacity7}
-              role={ButtonRole.transparentContainerYellow}
-              width={Percentages.percent45}
-              onPress={goBack}
-              color={Color.white}
-              title="Buttons.CANCEL"
-            />
-            <Button
-              activeOpacity={Opacity.opacity7}
-              role={isDisabled ? ButtonRole.default : ButtonRole.primary}
-              width={Percentages.percent45}
-              onPress={_handleContinueButton}
-              title="Buttons.CONTINUE"
-              disabled={isDisabled}
-            />
-          </View>
         </View>
       </ScrollView>
+      <View style={createAndPlayStyles.buttonWrapper}>
+        <Button
+          activeOpacity={Opacity.opacity7}
+          role={ButtonRole.transparentContainerYellow}
+          width={Percentages.percent45}
+          onPress={goBack}
+          color={Color.white}
+          title="Buttons.CANCEL"
+        />
+        <Button
+          activeOpacity={Opacity.opacity7}
+          role={isDisabled ? ButtonRole.default : ButtonRole.primary}
+          width={Percentages.percent45}
+          onPress={_handleContinueButton}
+          title="Buttons.CONTINUE"
+          disabled={isDisabled}
+        />
+      </View>
       <CustomBottomSheet
         containerStyle={createAndPlayStyles.locationBottomSheet}
         onClose={() => setShowLocations(false)}
