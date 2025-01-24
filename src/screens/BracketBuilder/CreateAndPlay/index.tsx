@@ -33,7 +33,7 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import CalendarDateSelectModal from '@components/CalendarModal';
-import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum, CalendarGameType } from '@enums/ENUM';
 
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
 import { EditableRowPropTypes } from '../types';
@@ -112,7 +112,12 @@ const CreateAndPlay = () => {
       is_private: isPrivate,
       count_dupr_ratings: countInDupr,
     };
-    navigate(screens.BRACKET_GAME_DETAILS);
+    //navigate(screens.BRACKET_GAME_DETAILS); TODO : uncomment it once we get the dynamic data from api
+    navigate(screens.PICKUP_CREATED_GAMES,{
+      isGameAccepted : true,
+      isOrganiser : true,
+      format: BracketFormatEnum.ROUND_ROBIN,
+    });
   }, [
     eventName,
     bracketType,
