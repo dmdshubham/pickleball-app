@@ -750,24 +750,24 @@ export const schedulePickupGames = [
     title: 'DUPR Rating Session',
     description: 'Every match counts towards your DUPR rating.',
   },
-  {
-    id: 5,
-    title: 'Team',
-    description:
-      'Each team has 4 players. Teams compete against each other to gain match points to form an overall team score.',
-  },
-  {
-    id: 6,
-    title: 'Single elimination',
-    description:
-      'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
-  },
-  {
-    id: 7,
-    title: 'Double elimination',
-    description:
-      'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
-  },
+  // {
+  //   id: 5,
+  //   title: 'Team',
+  //   description:
+  //     'Each team has 4 players. Teams compete against each other to gain match points to form an overall team score.',
+  // },
+  // {
+  //   id: 6,
+  //   title: 'Single elimination',
+  //   description:
+  //     'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
+  // },
+  // {
+  //   id: 7,
+  //   title: 'Double elimination',
+  //   description:
+  //     'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
+  // },
 ];
 
 export const MyGamesData = [
@@ -872,9 +872,9 @@ export const GameCardOptionsData = [
     value: 'Edit',
   },
   {
-    title: 'Labels.brackets.dublicate',
+    title: 'Labels.brackets.duplicate',
     icon: <DuplicateIcon />,
-    value: 'Dublicate',
+    value: 'Duplicate',
   },
   {
     title: 'Labels.brackets.delete',

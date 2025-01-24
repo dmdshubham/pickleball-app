@@ -30,4 +30,8 @@ export const shareQRStyles = StyleSheet.create({
     backgroundColor: Color.white,
     padding: rw(Spacing.small3),
   },
+  closeButton:{
+    alignSelf:Alignment.flex_end,
+    padding:rw(Spacing.small2)
+  }
 });

@@ -224,14 +224,14 @@ const globalStyles = StyleSheet.create({
     flexGrow: Spacing.xSmall1,
   },
   shadow: {
-    elevation: Elevation.elevation3,
-    shadowColor: Color.black,
+    elevation: Elevation.elevation5,
+    shadowColor: Color.dimGray,
     shadowOffset: {
-      height: Height.height1,
+      height: Height.height10,
       width: Width.width1,
     },
     shadowOpacity: Opacity.opacity3,
-    shadowRadius: Radius.radius4,
+    shadowRadius: Radius.radius10,
   },
   modalStyle: { width: Percentages.hundred, alignSelf: Alignment.center },
   blurViewStyle: {
