@@ -2,17 +2,16 @@ import { CloseYellow } from '@assets/images';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
 import { Labels } from '@constants/labels';
-import { CourtFilterSliderValues, FilterType, SkillSelectionMode } from '@enums/ENUM';
+import {
+  CourtFilterSliderValues,
+  FilterType,
+  SkillSelectionMode,
+} from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
 import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
 import Text from '../../components/Text';
-import {
-  Color,
-  FontSizes,
-  Fonts,
-  TimeInSeconds,
-} from '../../constants/common';
+import { Color, FontSizes, Fonts, TimeInSeconds } from '../../constants/common';
 import SkillRatingsFilter from './SkillRatingsFilter';
 import { styles } from './styles';
 import { ItemProps, closeButtonProps } from './types';
@@ -27,7 +26,7 @@ const Filters = ({
   setSliderValue,
   skillLevel,
   setSkillLevel,
-  clearFilter
+  clearFilter,
 }: closeButtonProps) => {
   const [resetRating, setResetRating] = useState(false);
   const [data, setData] = useState(filterData);
@@ -127,12 +126,12 @@ const Filters = ({
                     style={styles.countStyle}
                   />
                 </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={handleClose}
+                  style={styles.closeImgStyle}>
+                  <CloseYellow />
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                onPress={handleClose}
-                style={styles.closeImgStyle}>
-                <CloseYellow />
-              </TouchableOpacity>
             </View>
           </View>
           <ScrollView>

@@ -80,8 +80,7 @@ const CourtFilters = ({
           style={[
             isSelected ? styles.selectedOption : styles.unselectedOption,
             styles.optionWrapper,
-          ]}
-        >
+          ]}>
           <Text
             content={item?.name || item?.court_type}
             style={styles.optionText}
@@ -90,7 +89,7 @@ const CourtFilters = ({
       );
     });
   };
-    
+
   const amenitiesOptions = useMemo(
     () =>
       renderOptions(
@@ -141,12 +140,12 @@ const CourtFilters = ({
                     style={styles.countStyle}
                   />
                 </TouchableOpacity>
+                <TouchableOpacity
+                  onPress={handleClose}
+                  style={styles.closeImgStyle}>
+                  <CloseYellow />
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                onPress={handleClose}
-                style={styles.closeImgStyle}>
-                <CloseYellow />
-              </TouchableOpacity>
             </View>
           </View>
           <ScrollView>
@@ -169,11 +168,7 @@ const CourtFilters = ({
                 initialValue={CourtFilterSliderValues.MIN}
               />
             </View>
-            <View
-              style={[
-                styles.sectionBlockWrapper,
-                styles.marginTop10,
-              ]}>
+            <View style={[styles.sectionBlockWrapper, styles.marginTop10]}>
               <Text
                 content={'Labels.exploreCourtScreen.Amenities'}
                 style={styles.sectionBlockTitleText}
