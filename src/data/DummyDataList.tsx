@@ -144,7 +144,6 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
 export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
