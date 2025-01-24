@@ -509,3 +509,8 @@ export interface GetPickupGameTypes {
   use_waiting_list: boolean;
   uuid: string;
 }
+
+export interface EditPickupGameSuccessTypes {
+  status: string;
+  message: string;
+}

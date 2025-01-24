@@ -67,6 +67,7 @@ import DateTimeComponent from './components/DateTimeComponent';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { DATE_FORMATS } from '@constants/formats';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   format: propFormat,
@@ -102,9 +103,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [specifyGroupMoveValue, setSpecifyGroupMoveValue] = useState<
     string | number
   >(0);
-  const [playoffFormatValue, setPlayoffFormatValue] = useState<string | number>(
-    0,
-  );
+  const [playoffFormatValue, setPlayoffFormatValue] = useState<number>(0);
   const [selectedStartTime, setSelectedStartTime] = useState<string>('');
   const [selectedEndTime, setSelectedEndTime] = useState<string>('');
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
@@ -122,6 +121,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
+  const { editGameResponse, editPickupGame } = useEditPickupGameDetails();
 
   useEffect(() => {
     getScoreFormatsList();
@@ -131,7 +131,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useCallback(() => {
       if (isEdit) {
         // TODO : Game id is static for now
-        getPickupGameData('525fe7c7-5548-4620-a967-b45f9c55efe6');
+        getPickupGameData('acb410f9-af3b-4913-9540-777e4035471d');
       }
       return () => resetPickupGameDetail();
     }, []),
@@ -218,7 +218,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     );
   };
 
-  const onClickNext = async () => {
+  const onClickNext = async (apiType: string) => {
     if (selectedStartDate != selectedEndDate) {
       return ShowGlobalToast('Alert.startDateValidation', ToastEnumType.error);
     }
@@ -252,15 +252,21 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       system_location_id: location?.location_id,
       playoff_format_type: playoffFormatValue,
     };
-    const response = await sendNewPickupGameDetails(data);
-    if (response) {
-      //TODO : Will remove this navigate and screen in new PR
-      // navigate(ADD_PLAYEERS);
-      navigate(PICKUP_CREATED_GAMES, {
-        isGameAccepted: true,
-        isOrganiser: true,
-        format: BracketFormatEnum.SCRAMBLE,
-      });
+    if (apiType === BracketBuilderEnum.NEW_GAME) {
+      const response = await sendNewPickupGameDetails(data);
+      if (response) {
+        navigate(PICKUP_CREATED_GAMES, {
+          isGameAccepted: true,
+          isOrganiser: true,
+          format: BracketFormatEnum.SCRAMBLE,
+        });
+      }
+    } else {
+      // TODO : Game id is static for now
+      const response = editPickupGame(
+        data,
+        'acb410f9-af3b-4913-9540-777e4035471d',
+      );
     }
   };
 
@@ -743,7 +749,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         </ScrollView>
         {isEdit ? (
           <Button
-            onPress={() => {}}
+            onPress={() => onClickNext(BracketBuilderEnum.EDIT)}
             color={Color.chineseBlack}
             title={'Buttons.SAVE_CHANGES'}
             role={checkNextButton()}
@@ -758,7 +764,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               nextTitle={'Buttons.CONTINUE'}
               role={checkNextButton()}
               onBackPress={() => goBack()}
-              onNextPress={onClickNext}
+              onNextPress={() => onClickNext(BracketBuilderEnum.NEW_GAME)}
             />
           </View>
         )}

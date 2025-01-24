@@ -287,6 +287,7 @@ export enum BracketBuilderEnum {
   UPCOMING = 'Upcoming',
   PAST = 'Past',
   ON_DATE = 'On date',
+  NEW_GAME = 'NewGame',
 }
 
 export enum BracketFormatEnum {
@@ -316,7 +317,7 @@ export enum BlurTypeEnum {
 
 export enum CameraTypeEnum {
   front = 'front',
-  back = 'back'
+  back = 'back',
 }
 
 export enum CourtFeaturesTypes {
@@ -327,5 +328,5 @@ export enum CourtFeaturesTypes {
 
 export enum SkillSelectionMode {
   single = 'single',
-  multiple = 'multiple'
+  multiple = 'multiple',
 }
