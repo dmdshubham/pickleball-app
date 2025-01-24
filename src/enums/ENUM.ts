@@ -316,7 +316,7 @@ export enum BlurTypeEnum {
 
 export enum CameraTypeEnum {
   front = 'front',
-  back = 'back'
+  back = 'back',
 }
 
 export enum CourtFeaturesTypes {
@@ -327,5 +327,9 @@ export enum CourtFeaturesTypes {
 
 export enum SkillSelectionMode {
   single = 'single',
-  multiple = 'multiple'
+  multiple = 'multiple',
+}
+
+export enum CalenderMode {
+  TIME = 'time',
 }

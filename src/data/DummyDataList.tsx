@@ -144,7 +144,6 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
 export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
@@ -653,14 +652,6 @@ export const scrambleRepeatDummyData = [
   { label: 'Every 2 weeks', value: 'Every 2 weeks' },
   { label: 'Never', value: 'Never' },
 ];
-
-export const scrambleAgeData = Array.from(
-  { length: Length.length80 },
-  (_, i) => {
-    const age = i + CountInt.count11;
-    return { label: `${age}`, value: age };
-  },
-);
 
 export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
   const maxPlayer = i + CountInt.count2;

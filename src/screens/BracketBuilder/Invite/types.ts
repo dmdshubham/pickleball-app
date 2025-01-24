@@ -11,6 +11,8 @@ export interface UserTopTabProps {
   userId: string;
   setIsSearchEnable: () => void;
   friendListInfo?:[]
+  gameId:string
+  setSelectedFriends: () => void;
 }
 export interface Friend {
   uuid: string;
@@ -30,6 +32,8 @@ export interface RenderFriendsProps {
 export interface FriendsGameInviteProps {
   friendListInfo?: FriendListTypes
   setIsSearchEnable: (isEnabled: boolean) => void;
+  setSelectedFriends: () => void;
+  gameId?:string
 }
 
 export type FriendListTypes =
