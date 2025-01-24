@@ -63,7 +63,7 @@ const TopBar = ({
                 style={styles.availabilityView}>
                 {availabilityText === Labels.setStatus.Want_To_Play ? (
                   <Search color={Color.black} />
-                ) : availabilityText === Labels.setStatus.playingAt ? (
+                ) : availabilityText === Labels.setStatus.playing ? (
                   <PlayingStatus />
                 ) : (
                   <CrossBlackBg />

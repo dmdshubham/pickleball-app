@@ -87,9 +87,11 @@ const GameInvite = ({
   useEffect(() => {
     if (gameInviteData === Status.SUCCESS) {
       const invitedMembers = getInvitedName();
+      onPressCancle && onPressCancle();
       navigate(screens.GAME_INVITE_SUCCESS, {
         inviteType: tabName,
         inviteMemberList: invitedMembers,
+        gameId: gameId,
       });
     }
   }, [gameInviteData]);
@@ -179,6 +181,7 @@ const GameInvite = ({
 
   const inviteFriendsOrGroup = () => {
     if (isGroupCreate) { // Group invite flow pending
+      onPressCancle && onPressCancle();
       navigate(screens.GROUP_INVITE_SUCCESS, {
         inviteType: tabName,
         inviteMemberList: InvitedMembers,
