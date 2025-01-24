@@ -21,7 +21,8 @@ export const styles = StyleSheet.create({
   },
   playerList: {
     gap: Spacing.medium4,
-    marginTop: Spacing.large3,
+    paddingTop: Spacing.medium2,
+    paddingBottom:Spacing.medium1
   },
   bottomBtnContainer:{
     position: Position.relative,

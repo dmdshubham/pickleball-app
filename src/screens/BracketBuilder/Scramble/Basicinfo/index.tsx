@@ -71,13 +71,18 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   format: propFormat,
   isEdit: propIsEdit,
+  gameId: propGameId,
 }) => {
   const { t } = useTranslation();
   const route = useRoute();
-  const { format: routeFormat, isEdit: routeIsEdit } = route.params || {};
+  const {
+    format: routeFormat,
+    isEdit: routeIsEdit,
+    gameId: routeGameId,
+  } = route.params || {};
   const format = propFormat || routeFormat;
   const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
-
+  const gameId = propGameId ? propGameId : routeGameId;
   const [eventName, setEventName] = useState('');
   const [bracketType, setBracketType] = useState<string | number>(0);
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
@@ -131,7 +136,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useCallback(() => {
       if (isEdit) {
         // TODO : Game id is static for now
-        getPickupGameData('525fe7c7-5548-4620-a967-b45f9c55efe6');
+        getPickupGameData(gameId);
       }
       return () => resetPickupGameDetail();
     }, []),
@@ -260,6 +265,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         isGameAccepted: true,
         isOrganiser: true,
         format: BracketFormatEnum.SCRAMBLE,
+        gameId: response?.data?.results?.pickup_game?.uuid,
       });
     }
   };
