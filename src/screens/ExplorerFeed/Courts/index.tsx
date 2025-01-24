@@ -157,9 +157,6 @@ const Courts = ({
     fetchLocationData();
   }, [
     searchedLocation,
-    selectedAmenities,
-    selectedNetlines,
-    selectedSurfaceFeatures,
     sliderValue,
   ]);
 
