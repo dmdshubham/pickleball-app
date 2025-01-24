@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import Text from '@components/Text';
 import {
   Color,
+  DateFormat,
   Dimension,
   Fonts,
   FontSizes,
@@ -14,9 +15,10 @@ import ModalView from '@components/ModalView';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { Calendar, DateData } from 'react-native-calendars';
 import { rf } from '@utils/commonUtils';
-import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import moment from 'moment';
 import { CalendarThemeStyle, styles } from './styles';
+import CalendarDateSelectModal from '@components/CalendarModal';
+import { CalenderMode } from '@enums/ENUM';
 
 interface DateMonthComponentTypes {
   selectedDate: DateData | null;
@@ -35,6 +37,7 @@ const DateTimeComponent = ({
   const today = new Date();
   const maxDate = today.setMonth(today.getMonth() + Length.length1);
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
+  const [isSelectedTime, setIsSelectedTime] = useState<Date>();
 
   const showDatePicker = () => {
     setDatePickerVisibility(true);
@@ -83,41 +86,54 @@ const DateTimeComponent = ({
           </View>
         </TouchableOpacity>
       </View>
-      <DateTimePickerModal
+      <CalendarDateSelectModal
+        onPressClose={() => hideDatePicker()}
         isVisible={isDatePickerVisible}
-        mode="time"
-        onConfirm={handleConfirm}
-        onCancel={hideDatePicker}
+        initialDate={moment().toString()}
+        isTimeSelect
+        selectedTime={val => {
+          setSelectedTime(moment(val).format(DateFormat.HH_MM_A));
+          setIsSelectedTime(moment(val).toDate());
+        }}
+        mode={CalenderMode.TIME}
+        timeValue={isSelectedTime}
       />
+
       <ModalView animationType={ANIMATION_TYPE.FADE} visible={showCalendar}>
-        <View style={styles.calendarModal}>
-          <TouchableOpacity
-            style={styles.crossIconbutton}
-            activeOpacity={Opacity.opacity7}
-            onPress={() => setShowCalendar(false)}>
-            <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-          </TouchableOpacity>
-          <View style={styles.calendarStyle}>
-            <Calendar
-              minDate={new Date()}
-              onDayPress={(day: DateData) => {
-                setSelectedDate(day?.dateString);
-                setShowCalendar(false);
-              }}
-              disableMonthChange
-              hideExtraDays
-              maxDate={maxDate}
-              initialDate={new Date()}
-              markedDates={{
-                [selectedDate]: {
-                  selected: true,
-                  disableTouchEvent: true,
-                },
-              }}
-              theme={CalendarThemeStyle}
-            />
+        <TouchableWithoutFeedback
+          accessible={false}
+          onPress={() => setShowCalendar(false)}>
+          <View style={styles.calendarModal}>
+            <TouchableOpacity
+              style={styles.crossIconbutton}
+              activeOpacity={Opacity.opacity7}
+              onPress={() => setShowCalendar(false)}>
+              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+            </TouchableOpacity>
+            <TouchableWithoutFeedback accessible={false}>
+              <View style={styles.calendarStyle}>
+                <Calendar
+                  minDate={new Date()}
+                  onDayPress={(day: DateData) => {
+                    setSelectedDate(day?.dateString);
+                    setShowCalendar(false);
+                  }}
+                  disableMonthChange
+                  hideExtraDays
+                  maxDate={maxDate}
+                  initialDate={new Date()}
+                  markedDates={{
+                    [selectedDate]: {
+                      selected: true,
+                      disableTouchEvent: true,
+                    },
+                  }}
+                  theme={CalendarThemeStyle}
+                />
+              </View>
+            </TouchableWithoutFeedback>
           </View>
-        </View>
+        </TouchableWithoutFeedback>
       </ModalView>
     </View>
   );

@@ -23,7 +23,6 @@ import ToggleSwitch from '@components/ToggleSwitch';
 import {
   maxPlayerData,
   roundRobinBracketTypeDummyData,
-  scrambleAgeData,
   scrambleEndRepeatDummyData,
   scrambleGenderDummyData,
   scramblePlayOffFormatData,
@@ -79,7 +78,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
 
   const [eventName, setEventName] = useState('');
-  const [bracketType, setBracketType] = useState<string | number>(0);
+  const [bracketType, setBracketType] = useState<string | number>(
+    CountInt.count0,
+  );
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
   const [gender, setGender] = useState<string | number>('');
   const [isWaitingList, setIsWaitingList] = useState(false);
@@ -101,9 +102,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [automationValue, setAutomationValue] = useState<string | number>('');
   const [specifyGroupMoveValue, setSpecifyGroupMoveValue] = useState<
     string | number
-  >(0);
+  >(CountInt.count0);
   const [playoffFormatValue, setPlayoffFormatValue] = useState<string | number>(
-    0,
+    CountInt.count10,
   );
   const [selectedStartTime, setSelectedStartTime] = useState<string>('');
   const [selectedEndTime, setSelectedEndTime] = useState<string>('');
@@ -219,7 +220,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   const onClickNext = async () => {
-    if (selectedStartDate != selectedEndDate) {
+    if (
+      parseInt(fromValue) < CountInt.count9 ||
+      parseInt(toValue) > CountInt.count91 ||
+      parseInt(fromValue) > parseInt(toValue)
+    ) {
+      return ShowGlobalToast('Alert.ageRangeError', ToastEnumType.error);
+    } else if (selectedStartDate != selectedEndDate) {
       return ShowGlobalToast('Alert.startDateValidation', ToastEnumType.error);
     }
     const data = {
@@ -321,14 +328,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     const finalValue = `${integerPart}.${paddedDecimal}`;
     setValue(finalValue);
   };
-
-  const scrambleAgeToData = Array.from(
-    { length: Length.length90 - fromValue + CountInt.count1 },
-    (_, i) => {
-      const age = i + fromValue;
-      return { label: `${age}`, value: age };
-    },
-  );
 
   const EditableRowWithIcon = ({
     label,
@@ -450,13 +449,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 content={'Labels.scramble.from'}
                 style={[styles.label, styles.marginBottomSmall3]}
               />
-
-              <CustomeDropDown
-                data={scrambleAgeData}
-                value={fromValue}
-                setValue={setFromValue}
-                dropDownStyle={{ width: Spacing.spacing100 }}
+              <TextInput
+                style={styles.maxPlayerInput}
                 placeholder={t('Labels.scramble.any')}
+                placeholderTextColor={Color.dimGray}
+                keyboardType={InputMode.numeric}
+                defaultValue={String(fromValue)}
+                onChangeText={val => setFromValue(val)}
+                maxLength={Length.length2}
               />
             </View>
             <View>
@@ -468,15 +468,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                   { marginLeft: Spacing.large2 },
                 ]}
               />
-              <CustomeDropDown
-                data={scrambleAgeToData}
-                value={toValue}
-                setValue={setToValue}
-                dropDownStyle={{
-                  width: Spacing.spacing100,
-                  marginLeft: Spacing.large2,
-                }}
+              <TextInput
+                style={[styles.maxPlayerInput, { marginLeft: Spacing.large2 }]}
                 placeholder={t('Labels.scramble.any')}
+                placeholderTextColor={Color.dimGray}
+                keyboardType={InputMode.numeric}
+                defaultValue={String(toValue)}
+                onChangeText={val => setToValue(val)}
+                maxLength={Length.length2}
               />
             </View>
           </View>
@@ -748,6 +747,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             title={'Buttons.SAVE_CHANGES'}
             role={checkNextButton()}
             style={bracketBuilderStyles.inviteCardTitleText}
+            activeOpacity={Opacity.opacity5}
           />
         ) : (
           <View style={styles.footerBg}>
@@ -771,6 +771,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         onPressFilledButton={() => setOpenDeleteAlert(false)}
         onPressTransparentButton={() => setOpenDeleteAlert(false)}
         filledButtonTitle={'Buttons.YES'}
+        showBlurBackground={true}
       />
       <CommonAlertModal
         isSheetVisible={openDuplicateAlert}
@@ -779,6 +780,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         onPressFilledButton={() => setOpenDuplicateAlert(false)}
         onPressTransparentButton={() => setOpenDuplicateAlert(false)}
         filledButtonTitle={'Buttons.YES'}
+        showBlurBackground={true}
       />
 
       <CustomBottomSheet

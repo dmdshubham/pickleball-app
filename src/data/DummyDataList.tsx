@@ -654,14 +654,6 @@ export const scrambleRepeatDummyData = [
   { label: 'Never', value: 'Never' },
 ];
 
-export const scrambleAgeData = Array.from(
-  { length: Length.length80 },
-  (_, i) => {
-    const age = i + CountInt.count11;
-    return { label: `${age}`, value: age };
-  },
-);
-
 export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
   const maxPlayer = i + CountInt.count2;
   return { label: `${maxPlayer}`, value: maxPlayer };
@@ -872,7 +864,7 @@ export const GameCardOptionsData = [
     value: 'Edit',
   },
   {
-    title: 'Labels.brackets.dublicate',
+    title: 'Labels.brackets.duplicate',
     icon: <DuplicateIcon />,
     value: 'Dublicate',
   },
