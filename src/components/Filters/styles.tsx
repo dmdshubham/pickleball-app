@@ -58,8 +58,11 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large3,
   },
   clearFiltersWrapper: {
-    flexGrow: 1,
     marginLeft: Spacing.medium4,
+    flexDirection: FlexDirection.row,
+    width: Percentages.percent80,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
   },
   optionWrapper: {
     borderRadius: Spacing.large3,
