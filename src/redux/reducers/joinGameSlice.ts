@@ -26,8 +26,8 @@ const joinGameSlice = createSlice({
     error: null,
   },
   reducers: {
-    setjoinGameData: (state, action) => {
-      state.joinGameData = action.payload;
+    resetjoinGameData: (state) => {
+      state.joinGameData = null;
     },
   },
   extraReducers: builder => {
@@ -51,5 +51,5 @@ const joinGameSlice = createSlice({
   },
 });
 
-export const { setjoinGameData } = joinGameSlice.actions;
+export const { resetjoinGameData } = joinGameSlice.actions;
 export default joinGameSlice.reducer;
