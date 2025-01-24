@@ -59,6 +59,7 @@ const InviteFriendsGroupContact = () => {
             setIsSearchEnable={setIsSearchEnable}
             initialTab={initialTab}
             gameId={gameId}
+            setSelectedFriends={setSelectedFriends}
           />
         </View>
         <PlayerSearchModal

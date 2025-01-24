@@ -6,8 +6,8 @@ import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/c
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, Opacity } from '@constants/common';
-import { rf } from '@utils/commonUtils';
+import { Color, Fonts, FontSizes, IconSize, Opacity } from '@constants/common';
+import { rf, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
 import {
@@ -74,7 +74,7 @@ const BracketBuilder = () => {
           style={bracketBuilderStyles.popupHeaderCrossIcon}
           activeOpacity={Opacity.opacity7}
           onPress={() => setIsPopupVisible(false)}>
-          <CrossIcon />
+          <CrossIcon height={rw(IconSize.large4)} width={rw(IconSize.large4)} />
         </TouchableOpacity>
       </View>
     );
@@ -164,35 +164,37 @@ const BracketBuilder = () => {
         visible={isPopupVisible}
         containerStyle={bracketBuilderStyles.popupLitContainerStyle}
         onClose={() => setIsPopupVisible(false)}>
-        <View style={globalStyles.flex1}>
-          {popupListHeaderComponent()}
-          <FlatList
-            showsVerticalScrollIndicator={false}
-            data={listformatData.current}
-            renderItem={({ item }) => (
-              <View style={bracketBuilderStyles.renderItemStyle}>
-                <ScheduleGameCard
-                  data={item}
-                  handlePress={val => {
-                    if (optionType === BracketBuilderEnum.CREATE_AND_PLAY) {
-                      _handleCreateAndPlay(val);
-                    } else if (
-                      optionType === BracketBuilderEnum.RECORD_A_GAME
-                    ) {
-                      _handleRecordGameOptions(val);
-                    } else {
-                      __handleSchedulePickupOptions(val);
-                    }
-                  }}
-                />
-              </View>
-            )}
-            keyExtractor={(_, index) => index?.toString()}
-            ItemSeparatorComponent={() => (
-              <View style={bracketBuilderStyles.saperatorHeight} />
-            )}
-          />
-        </View>
+        <CommonSafeAreaView style={globalStyles.flex1}>
+          <View style={globalStyles.flex1}>
+            {popupListHeaderComponent()}
+            <FlatList
+              showsVerticalScrollIndicator={false}
+              data={listformatData.current}
+              renderItem={({ item }) => (
+                <View style={bracketBuilderStyles.renderItemStyle}>
+                  <ScheduleGameCard
+                    data={item}
+                    handlePress={val => {
+                      if (optionType === BracketBuilderEnum.CREATE_AND_PLAY) {
+                        _handleCreateAndPlay(val);
+                      } else if (
+                        optionType === BracketBuilderEnum.RECORD_A_GAME
+                      ) {
+                        _handleRecordGameOptions(val);
+                      } else {
+                        __handleSchedulePickupOptions(val);
+                      }
+                    }}
+                  />
+                </View>
+              )}
+              keyExtractor={(_, index) => index?.toString()}
+              ItemSeparatorComponent={() => (
+                <View style={bracketBuilderStyles.saperatorHeight} />
+              )}
+            />
+          </View>
+        </CommonSafeAreaView>
       </CustomBottomSheet>
     </CommonSafeAreaView>
   );

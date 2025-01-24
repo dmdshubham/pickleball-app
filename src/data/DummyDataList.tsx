@@ -653,14 +653,6 @@ export const scrambleRepeatDummyData = [
   { label: 'Never', value: 'Never' },
 ];
 
-export const scrambleAgeData = Array.from(
-  { length: Length.length80 },
-  (_, i) => {
-    const age = i + CountInt.count11;
-    return { label: `${age}`, value: age };
-  },
-);
-
 export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
   const maxPlayer = i + CountInt.count2;
   return { label: `${maxPlayer}`, value: maxPlayer };
@@ -819,7 +811,7 @@ export const BracketsInviteData = [
         'https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250',
     },
     tournamentName: 'Tournament B',
-    format: 'Knockout',
+    format: 'Scramble',
     ageGroup: '18+',
     matchDifficulty: '4.0',
     playersCount: 8,
@@ -1248,6 +1240,9 @@ export const scheduleGameDayData = [
   { date: 'Wed Jan 22', isToday: false, time: '08:00 AM', isSelected: true },
   { date: 'Thu Jan 23', isToday: false, time: '08:00 AM', isSelected: false },
   { date: 'Fri Jan 24', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Sat Jan 27', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Sun Jan 28', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Mon Jan 29', isToday: false, time: '08:00 AM', isSelected: false },
 ];
 
 export const gameId = '3bdd13a2-fe6b-4340-9704-853552fd8d52';

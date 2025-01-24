@@ -1,5 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { FlatList, Image, KeyboardAvoidingView, View } from 'react-native';
+import {
+  FlatList,
+  Image,
+  KeyboardAvoidingView,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Text from '@components/Text';
 import {
@@ -9,18 +15,19 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  IconSize,
   Length,
   Opacity,
   Percentages,
 } from '@constants/common';
 import Button from '@components/Button';
-import { PlusBlack } from '@assets/images';
+import { CrossIcon, PlusBlack } from '@assets/images';
 import { isiOS } from '@constants/platform';
 import globalStyles from '@styles/globalStyles';
 import { BehaviourType, BracketFormatEnum } from '@enums/ENUM';
 import CommonAlertModal from '@components/CommonAlertModal';
 import Draggable from '@components/Draggeble';
-import { formatNumber, rf } from '@utils/commonUtils';
+import { formatNumber, rf, rw } from '@utils/commonUtils';
 import {
   AlertModalDataTypes,
   FriendsDataPropType,
@@ -38,6 +45,8 @@ import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import PlayerSearchModal from '../components/PlayerSearchModal';
 import PlayerStatusBadge from '../components/PlayerStatusBadge';
+import { navigate } from '@utils/navUtils';
+import * as screens from '@constants/screens';
 
 type RecordYourGameRouteProps = RouteProp<RootStackParamList, 'RecordYourGame'>;
 
@@ -246,9 +255,10 @@ const RecordYourGames = () => {
           profileUrl={newPlayerDetails?.profile_image ?? ''}
           disabledTextButton={true}
           subTitle={'US UT, ' + formatNumber(newPlayerDetails?.phone ?? '')}
-          title={newPlayerDetails?.first_name ?? ''}
+          title={newPlayerDetails?.first_name ?? 'Labels.brackets.unnamedSubstitution'}
           buttonTitle="Labels.brackets.in"
           backgroundColor={Color.dimGray}
+          isBlankSubstitution={!newPlayerDetails}
         />
       </View>
     );
@@ -264,6 +274,22 @@ const RecordYourGames = () => {
         return null;
     }
   };
+  const _handleBlankSubstitution = () => {
+    setShowPlayerList(false);
+    setShowAddMatchAlert(true);
+    setButtonTitle(BracketFormatEnum.CONTINUE);
+    setAlertChildrenType(BracketFormatEnum.SUBSTITUTE_PLAYER_COMPONENT);
+    setAlertModalData({
+      ...alertModalData,
+      filledButtonText: 'Buttons.CONTINUE',
+      alertTitle: '',
+      TransparentButtonText: '',
+      hideTitleText: true,
+      buttonDirection: FlexDirection.row,
+    });
+    setNewPlayerDetails(undefined);
+
+  };
 
   return (
     <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
@@ -271,6 +297,15 @@ const RecordYourGames = () => {
         behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}
         style={globalStyles.flex1}>
         <View style={recordYourGameStyles.container}>
+          <TouchableOpacity
+            style={recordYourGameStyles.crossIcon}
+            activeOpacity={Opacity.opacity7}
+            onPress={() => navigate(screens.BRACKET_PICKUP_PICKLEBALL)}>
+            <CrossIcon
+              height={rw(IconSize.large4)}
+              width={rw(IconSize.large4)}
+            />
+          </TouchableOpacity>
           <Text
             fontSize={FontSizes.fontLarge6}
             fontFamily={Fonts.workSansMedium}
@@ -336,6 +371,7 @@ const RecordYourGames = () => {
         isMultiSelect={false}
         data={friendList}
         subPlayerDetails={subPlayerDetails}
+        onPressBlankSubstitution={_handleBlankSubstitution}
       />
     </CommonSafeAreaView>
   );
