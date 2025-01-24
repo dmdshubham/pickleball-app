@@ -17,7 +17,6 @@ const RenderFriendsPlayingList = ({ item, handleRedirection }) => {
     <View style={styles.mainView}>
       <Card>
         <View style={styles.cardContainer}>
-          <View style={styles.rowView}>
             <View style={styles.circle}>
               {item?.profile_image ? (
                 <Image
@@ -32,7 +31,7 @@ const RenderFriendsPlayingList = ({ item, handleRedirection }) => {
                 </View>
               )}
             </View>
-            <View>
+            <View style={styles.detailView}>
               <Text
                 content={`${item?.first_name} ${item?.last_name} ${Labels.exploreScreen.IsPlaying}`}
                 style={styles.nameStyle}
@@ -45,8 +44,7 @@ const RenderFriendsPlayingList = ({ item, handleRedirection }) => {
                 />
               </View>
             </View>
-          </View>
-          <TouchableOpacity onPress={() => handleRedirection(item)}>
+            <TouchableOpacity onPress={() => handleRedirection(item)}>
             <SendButton />
           </TouchableOpacity>
         </View>
