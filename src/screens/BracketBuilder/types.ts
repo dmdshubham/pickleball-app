@@ -144,7 +144,8 @@ export interface AddPlayerProps {
   onPress?: () => void;
   playerName?: string;
   playerProfileUrl?: string;
-  addPlayerStyle?: ViewStyle;
+  addPlayerStyle?: ViewProps['style'];
+  disabled?:boolean
 }
 
 export interface ScoreInpuTypeProps {

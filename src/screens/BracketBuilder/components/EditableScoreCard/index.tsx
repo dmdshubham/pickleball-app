@@ -22,9 +22,11 @@ const AddPlayer = ({
   playerName,
   playerProfileUrl,
   addPlayerStyle,
+  disabled = false,
 }: AddPlayerProps) => {
   return (
     <TouchableOpacity
+      disabled={disabled}
       style={[editableScoreCardStyles.addPlayerWrapper, addPlayerStyle]}
       activeOpacity={Opacity.opacity6}
       onPress={onPress}>
@@ -110,6 +112,7 @@ const EditableScoreCard = ({
       <View style={editableScoreCardStyles.rowContainer}>
         <View style={editableScoreCardStyles.firstTeamWrapper}>
           <AddPlayer
+            disabled
             addPlayerStyle={[
               editableScoreCardStyles.playerMarginStyle,
               gameType !== BracketFormatEnum.DOUBLES &&

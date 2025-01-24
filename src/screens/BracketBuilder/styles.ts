@@ -26,6 +26,7 @@ import { StyleSheet } from 'react-native';
 export const bracketBuilderStyles = StyleSheet.create({
   safeArea: {
     backgroundColor: Color.chineseBlack,
+    paddingTop:Spacing.xxSmall
   },
   wrapper: {
     flex: Spacing.xSmall1,
@@ -66,8 +67,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   switchButtonTitle: {
     fontFamily: Fonts.workSansMedium,
-    fontSize: rf(FontSizes.fontLarge2),
-    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontLarge2
   },
   switchButtonStyle: {
     paddingVertical: Spacing.small4,
@@ -80,8 +80,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   countText: {
     fontFamily: Fonts.workSansMedium,
-    fontSize: rf(FontSizes.fontSmall2),
-    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontSmall2,
   },
   countBackground: {
     borderRadius: rw(Spacing.large2) / Spacing.small1,
@@ -91,6 +90,7 @@ export const bracketBuilderStyles = StyleSheet.create({
     marginLeft: rw(Spacing.medium1),
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
+    marginTop:rw(Spacing.small2)
   },
   inviteCardTitleText: {
     marginBottom: Spacing.large1,
@@ -142,7 +142,7 @@ export const bracketBuilderStyles = StyleSheet.create({
     borderTopRightRadius: BorderRadius.large2,
   },
   popupHeaderCrossIcon: {
-    padding: Spacing.small1,
+    padding: Spacing.small2,
   },
   renderItemStyle: { paddingHorizontal: rw(Spacing.large2) },
   topButtonRowContainer: {
@@ -377,7 +377,7 @@ export const recordYourGameStyles = StyleSheet.create({
     paddingHorizontal: rw(Spacing.large3),
   },
   recordYourGamesText: {
-    marginTop: Spacing.large3,
+    marginTop: Spacing.medium1,
     fontWeight: FontWeight.medium,
     marginBottom: rw(Spacing.large3),
     textAlign: Alignment.center,
@@ -426,6 +426,10 @@ export const recordYourGameStyles = StyleSheet.create({
   moveOverCard: {
     borderWidth: BorderWidth.extraSmall2,
     borderColor: Color.arcticLime,
+  },
+  crossIcon: {
+    alignSelf: Alignment.flex_end,
+    padding: rw(Spacing.small2),
   },
 });
 
@@ -705,6 +709,7 @@ export const gameDayPopupStyles = StyleSheet.create({
   },
   childContainer: {
     paddingHorizontal: rw(Spacing.medium4),
+    flex:Flex.flex1
   },
   upcomingButton: {
     marginRight: rw(Spacing.medium4),
@@ -775,6 +780,9 @@ export const gameDayPopupStyles = StyleSheet.create({
   modalParentContainer: {
     justifyContent: Alignment.flex_end,
   },
+  gameDayListWrapper:{
+    flex:Flex.flex1
+  }
 });
 
 export const subPlayerModalStyles = StyleSheet.create({

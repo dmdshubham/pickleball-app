@@ -72,6 +72,6 @@ export const styles = StyleSheet.create({
     flex: Flex.flexPoint7,
   },
   courtListContainerStyle: {
-    height: Percentages.hundred,
+    flexGrow:Flex.flex1
   },
 });

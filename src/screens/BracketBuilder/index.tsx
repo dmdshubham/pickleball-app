@@ -6,8 +6,8 @@ import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/c
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, Opacity } from '@constants/common';
-import { rf } from '@utils/commonUtils';
+import { Color, Fonts, FontSizes, IconSize, Opacity } from '@constants/common';
+import { rf, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
 import {
@@ -74,7 +74,7 @@ const BracketBuilder = () => {
           style={bracketBuilderStyles.popupHeaderCrossIcon}
           activeOpacity={Opacity.opacity7}
           onPress={() => setIsPopupVisible(false)}>
-          <CrossIcon />
+          <CrossIcon height={rw(IconSize.large4)} width={rw(IconSize.large4)} />
         </TouchableOpacity>
       </View>
     );
