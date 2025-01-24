@@ -3,6 +3,7 @@ import { TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
 import Text from '@components/Text';
 import {
   Color,
+  CountInt,
   DateFormat,
   Dimension,
   Fonts,
@@ -18,7 +19,7 @@ import { rf } from '@utils/commonUtils';
 import moment from 'moment';
 import { CalendarThemeStyle, styles } from './styles';
 import CalendarDateSelectModal from '@components/CalendarModal';
-import { CalenderMode } from '@enums/ENUM';
+import { CalendarGameType, CalenderMode } from '@enums/ENUM';
 
 interface DateMonthComponentTypes {
   selectedDate: DateData | null;
@@ -35,7 +36,9 @@ const DateTimeComponent = ({
 }: DateMonthComponentTypes) => {
   const [showCalendar, setShowCalendar] = useState<boolean>(false);
   const today = new Date();
-  const maxDate = today.setMonth(today.getMonth() + Length.length1);
+  const maxDate = moment()
+    .add(CountInt.count1, CalendarGameType.MONTH)
+    .valueOf();
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isSelectedTime, setIsSelectedTime] = useState<Date>();
 
