@@ -13,7 +13,7 @@ export const useGameRequest = () => {
   const getGameRequests = (params: GameRequestEndpointParams) => {
     dispatch(gameRequest(params));
   };
-  const getPickupGameInvitations = (gameId: number) => {
+  const getPickupGameInvitations = (gameId: string) => {
     dispatch(pickupGameInvitations(gameId));
   };
 

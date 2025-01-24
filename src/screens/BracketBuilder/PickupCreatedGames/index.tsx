@@ -23,7 +23,12 @@ import ScrambleBasicInfo from '../Scramble/BasicInfo';
 const PickupCreatedGames = () => {
   const route =
     useRoute<RouteProp<{ params: PickupCreatedGamesParams }, 'params'>>();
-  const { isGameAccepted = false, isOrganiser = false, format } = route.params;
+  const {
+    gameId,
+    isGameAccepted = false,
+    isOrganiser = false,
+    format,
+  } = route.params;
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -40,7 +45,13 @@ const PickupCreatedGames = () => {
   const renderTabContent = () => {
     switch (activeTabId) {
       case BracketBuilderEnum.PLAYERS:
-        return <GamesCreated playersPlayingData={goingMemberList} isGameAccepted={isGameAccepted} />;
+        return (
+          <GamesCreated
+            playersPlayingData={goingMemberList}
+            isGameAccepted={isGameAccepted}
+            gameId={gameId}
+          />
+        );
       case BracketBuilderEnum.POOLS:
         return <BracketPools />;
       case BracketBuilderEnum.COURTS:
@@ -52,6 +63,7 @@ const PickupCreatedGames = () => {
           <ScrambleBasicInfo
             format={BracketFormatEnum.SCRAMBLE}
             isEdit={true}
+            gameId={gameId}
           />
         );
       default:

@@ -29,7 +29,7 @@ import {
 import { INVITE_SUCCESS } from '@constants/screens';
 import { formatNumber, rf } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
-import { GameInviteLink, gameId } from '../../../../data/DummyDataList';
+import { GameInviteLink } from '../../../../data/DummyDataList';
 import { friendListStyles } from './styles';
 import { t } from 'i18next';
 import { ShareQRCode } from '@components/ShareQRCode';
@@ -42,6 +42,7 @@ import { FriendItem, FriendListTypes, FriendsGameInviteProps } from '../types';
 const InviteFriends = ({
   setIsSearchEnable,
   friendListInfo,
+  gameId,
 }: FriendsGameInviteProps) => {
   const [friendsList, setFriendsList] = useState<FriendListTypes[]>([]);
   const [showQrCode, setShowQRCode] = useState<boolean>(false);

@@ -1,6 +1,6 @@
 import { PlusBlack } from '@assets/images';
 import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcceptButton';
-import { Fragment, useState } from 'react';
+import { Fragment, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
 import { useSelector } from 'react-redux';
@@ -25,14 +25,16 @@ import { RootState } from '@redux/store';
 import JoinGameSuccessPopup from '@screens/GameInfo/JoinGameSuccessPopup';
 import { push } from '@utils/navUtils';
 import { useEffect } from 'react';
-import { gameId, scrollableTabs } from '../../../data/DummyDataList';
+import { scrollableTabs } from '../../../data/DummyDataList';
 import GameListEmptyView from '../components/GameListEmptyView';
 import { bracketBuilderStyles } from '../styles';
 import { GamesCreatedProps, Members, UpdatedGameInvitations } from '../types';
 import { styles } from './style';
 import { rf } from '@utils/commonUtils';
+import { useFocusEffect } from '@react-navigation/native';
 
 const GamesCreated = ({
+  gameId,
   isGameAccepted,
   playersPlayingData,
   showPlayerNameWithIcon,
@@ -49,11 +51,13 @@ const GamesCreated = ({
   const [activeTab, setActiveTab] = useState<number>(0);
   const [memberList, setMemberList] = useState<Members[] | null>(null);
 
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameInvitations(gameId);
-    }
-  }, [gameId]);
+  useFocusEffect(
+    useCallback(() => {
+      if (gameId) {
+        getPickupGameInvitations(gameId);
+      }
+    }, [gameId]),
+  );
 
   useEffect(() => {
     if (gameInvitations?.response) {
@@ -102,6 +106,7 @@ const GamesCreated = ({
   const handleInviteFriend = () => {
     push(BRACKET_INVITE_PLAYERS, {
       initialTab: INVITE_FRIENDS_TAB,
+      gameId: gameId,
     });
   };
   const removePlayer = () => {};
