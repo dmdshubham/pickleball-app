@@ -10,7 +10,6 @@ import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect } from '@react-navigation/native';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { EXPLORE_FEED } from '@constants/screens';
@@ -27,7 +26,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 
 const ExploreFeed = ({route}) => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Courts');
-  const { updateLocation, loading } = useLocation();
+  const { updateLocation } = useLocation();
   const userProps = useUserTrackingProps();
   const [location, setLocation] = useState(null);
   const googlePlacesRef = useRef(null);

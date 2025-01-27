@@ -204,7 +204,7 @@ const NearbyTab = () => {
   return (
     <View style={styles.container}>
       {loading ? (
-        <ActivityIndicatorComponent visible={loading} />
+        <ActivityIndicatorComponent visible={loading} withModal={false} style={styles.loaderMargin} />
       ) : (
         <>         
           <NearbyGridView />
