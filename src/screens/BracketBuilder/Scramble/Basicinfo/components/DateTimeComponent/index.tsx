@@ -16,7 +16,7 @@ import { CalendarGameType, CalenderMode } from '@enums/ENUM';
 import { rf } from '@utils/commonUtils';
 import { t } from 'i18next';
 import moment from 'moment';
-import { default as React, default as React, useState } from 'react';
+import { default as React, useState } from 'react';
 import {
   Alert,
   TouchableOpacity,
@@ -44,21 +44,12 @@ const DateTimeComponent = ({
   minimumDate,
 }: DateMonthComponentTypes) => {
   const [showCalendar, setShowCalendar] = useState<boolean>(false);
-  const today = new Date();
+
   const maxDate = moment()
     .add(CountInt.count1, CalendarGameType.MONTH)
     .valueOf();
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
   const [isSelectedTime, setIsSelectedTime] = useState<Date>();
-
-  const parseTime = (timeString: string, baseDate: Date): Date => {
-    const parsedTime = moment(timeString, 'hh:mm A');
-    const date = new Date(baseDate);
-    date.setHours(parsedTime.hour());
-    date.setMinutes(parsedTime.minute());
-    date.setSeconds(parsedTime.second());
-    return date;
-  };
 
   const showDatePicker = () => {
     setDatePickerVisibility(true);
@@ -68,21 +59,21 @@ const DateTimeComponent = ({
     setDatePickerVisibility(false);
   };
 
-  const handleConfirm = (date: Date) => {
+  const handleConfirm = (time: number) => {
     if (minimumTime && minimumDate) {
-      const minTime = parseTime(minimumTime, minimumDate);
-      const selectedTimeOnly = date.getHours() * 60 + date.getMinutes();
-      const minTimeOnly = minTime.getHours() * 60 + minTime.getMinutes();
-      if (selectedTimeOnly < minTimeOnly) {
+      const minTime = moment(minimumTime, 'hh:mm A').valueOf();
+      if (time < minTime) {
         Alert.alert(
           t('Labels.gameScreen.invalidTime'),
           t('Labels.gameScreen.errorTimes'),
         );
       } else {
-        setSelectedTime(moment(date).format('hh:mm a'));
+        setSelectedTime(moment(time).format('hh:mm a'));
+        setIsSelectedTime(moment(time).toDate());
       }
     } else {
-      setSelectedTime(moment(date).format('hh:mm a'));
+      setSelectedTime(moment(time).format('hh:mm a'));
+      setIsSelectedTime(moment(time).toDate());
     }
 
     hideDatePicker();
@@ -128,8 +119,7 @@ const DateTimeComponent = ({
         initialDate={moment().toString()}
         isTimeSelect
         selectedTime={val => {
-          setSelectedTime(moment(val).format(DateFormat.HH_MM_A));
-          setIsSelectedTime(moment(val).toDate());
+          handleConfirm(val);
         }}
         mode={CalenderMode.TIME}
         timeValue={isSelectedTime}
