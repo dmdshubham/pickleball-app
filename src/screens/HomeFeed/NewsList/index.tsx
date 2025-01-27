@@ -159,12 +159,12 @@ const NewsList = ({ newsData }) => {
         ) : null}
         {renderNewsCardUi(item)}
 
-        {index === Length.length0 && (
+        {(!isGuestLogin && index === Length.length0) ? (
           <View style={styles.listContainer}>
             <AlreadyAcceptedCard />
             <GameNotAcceptedCard />
           </View>
-        )}
+        ) : null}
 
         {advertiseData && advertiseData?.length ? renderAdView(index) : null}
         {isGuestLogin && index === 3 ? <SignupBox /> : null}

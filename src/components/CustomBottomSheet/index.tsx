@@ -1,17 +1,26 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   Modal,
   TouchableWithoutFeedback,
-  Animated,
   ViewStyle,
   ModalProps,
 } from 'react-native';
-import { styles } from './styles';
+import {
+  GestureEvent,
+  GestureHandlerRootView,
+  HandlerStateChangeEvent,
+  PanGestureHandler,
+  PanGestureHandlerEventPayload,
+  State
+} from 'react-native-gesture-handler';
 import { BlurView } from '@react-native-community/blur';
+
 import { BlurTypeEnum } from '@enums/ENUM';
 import { Color, Radius } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
+import globalStyles from '@styles/globalStyles';
+import { styles } from './styles';
 
 interface CustomBottomSheetProps {
   visible: boolean;
@@ -30,41 +39,31 @@ const CustomBottomSheet = ({
   showBlurBackground = false,
   animationType = ANIMATION_TYPE.FADE,
 }: CustomBottomSheetProps) => {
-  const [animation] = useState(new Animated.Value(0));
-
-  const closeModal = () => {
-    Animated.timing(animation, {
-      toValue: 0,
-      duration: 300,
-      useNativeDriver: true,
-    }).start(() => onClose());
+  let translationY = 0;
+  const handleGestureEvent = (
+    event: GestureEvent<PanGestureHandlerEventPayload>,
+  ) => {
+    translationY = event.nativeEvent.translationY;
   };
 
-  const openModal = () => {
-    Animated.timing(animation, {
-      toValue: 1,
-      duration: 300,
-      useNativeDriver: true,
-    }).start();
+  const handleGestureStateChange = (
+    event: HandlerStateChangeEvent<PanGestureHandlerEventPayload>,
+  ) => {
+    if (
+      event.nativeEvent.state === State.END &&
+      translationY > 100 // Adjust threshold as needed
+    ) {
+      onClose && onClose();
+    }
   };
-
-  if (visible) {
-    openModal();
-  }
-
-  const translateY = animation.interpolate({
-    inputRange: [0, 1],
-    outputRange: [300, 0],
-  });
 
   return (
     <Modal
       transparent
       visible={visible}
       animationType={animationType}
-      onRequestClose={closeModal}
-    >
-      <TouchableWithoutFeedback onPress={closeModal}>
+      onRequestClose={onClose}>
+      <TouchableWithoutFeedback onPress={onClose}>
         <View style={styles.overlay}>
           {showBlurBackground ? (
             <BlurView
@@ -75,9 +74,15 @@ const CustomBottomSheet = ({
             />
           ) : null}
           <TouchableWithoutFeedback>
-            <Animated.View style={[styles.bottomSheet, { transform: [{ translateY }] }, containerStyle]}>
-              {children}
-            </Animated.View>
+            <GestureHandlerRootView style={globalStyles.flex1}>
+              <PanGestureHandler
+                onGestureEvent={handleGestureEvent}
+                onHandlerStateChange={handleGestureStateChange}>
+                <View style={[styles.bottomSheet, containerStyle]}>
+                  {children}
+                </View>
+              </PanGestureHandler>
+            </GestureHandlerRootView>
           </TouchableWithoutFeedback>
         </View>
       </TouchableWithoutFeedback>
