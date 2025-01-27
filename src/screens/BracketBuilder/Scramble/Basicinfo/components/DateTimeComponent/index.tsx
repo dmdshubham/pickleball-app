@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native';
+import { ArrowDown, CrossIcon } from '@assets/images';
+import CalendarDateSelectModal from '@components/CalendarModal';
+import ModalView from '@components/ModalView';
 import Text from '@components/Text';
 import {
   Color,
@@ -8,23 +9,29 @@ import {
   Dimension,
   Fonts,
   FontSizes,
-  Length,
   Opacity,
 } from '@constants/common';
-import { ArrowDown, CrossIcon } from '@assets/images';
-import ModalView from '@components/ModalView';
 import { ANIMATION_TYPE } from '@constants/enum';
-import { Calendar, DateData } from 'react-native-calendars';
-import { rf } from '@utils/commonUtils';
-import moment from 'moment';
-import { CalendarThemeStyle, styles } from './styles';
-import CalendarDateSelectModal from '@components/CalendarModal';
 import { CalendarGameType, CalenderMode } from '@enums/ENUM';
+import { rf } from '@utils/commonUtils';
+import { t } from 'i18next';
+import moment from 'moment';
+import { default as React, useState } from 'react';
+import {
+  Alert,
+  TouchableOpacity,
+  TouchableWithoutFeedback,
+  View,
+} from 'react-native';
+import { Calendar, DateData } from 'react-native-calendars';
+import { CalendarThemeStyle, styles } from './styles';
 
 interface DateMonthComponentTypes {
   selectedDate: DateData | null;
   setSelectedDate: (val: DateData) => void;
   selectedTime: string;
+  minimumTime: string;
+  minimumDate: DateData | null;
   setSelectedTime: (val: string) => void;
 }
 
@@ -33,9 +40,11 @@ const DateTimeComponent = ({
   setSelectedDate,
   setSelectedTime,
   selectedTime,
+  minimumTime,
+  minimumDate,
 }: DateMonthComponentTypes) => {
   const [showCalendar, setShowCalendar] = useState<boolean>(false);
-  const today = new Date();
+
   const maxDate = moment()
     .add(CountInt.count1, CalendarGameType.MONTH)
     .valueOf();
@@ -50,8 +59,23 @@ const DateTimeComponent = ({
     setDatePickerVisibility(false);
   };
 
-  const handleConfirm = date => {
-    setSelectedTime(moment(date).format('hh:mm a'));
+  const handleConfirm = (time: number) => {
+    if (minimumTime && minimumDate) {
+      const minTime = moment(minimumTime, DateFormat.hh_mm_a).valueOf();
+      if (time < minTime) {
+        Alert.alert(
+          t('Labels.gameScreen.invalidTime'),
+          t('Labels.gameScreen.errorTimes'),
+        );
+      } else {
+        setSelectedTime(moment(time).format(DateFormat.hh_mm_a));
+        setIsSelectedTime(moment(time).toDate());
+      }
+    } else {
+      setSelectedTime(moment(time).format(DateFormat.hh_mm_a));
+      setIsSelectedTime(moment(time).toDate());
+    }
+
     hideDatePicker();
   };
 
@@ -95,8 +119,7 @@ const DateTimeComponent = ({
         initialDate={moment().toString()}
         isTimeSelect
         selectedTime={val => {
-          setSelectedTime(moment(val).format(DateFormat.HH_MM_A));
-          setIsSelectedTime(moment(val).toDate());
+          handleConfirm(val);
         }}
         mode={CalenderMode.TIME}
         timeValue={isSelectedTime}

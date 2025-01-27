@@ -18,3 +18,4 @@ export const DATE_FORMATS = {
 export const TIME_FORMAT = {
   NUMERIC: 'numeric',
 };
+
