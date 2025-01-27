@@ -13,7 +13,4 @@ export const styles = StyleSheet.create({
   bottomContainer: {
     height: verticalScale(Height.height120)
   },
-  loaderMargin: {
-    marginTop: Spacing.spacing100,
-  }
 });

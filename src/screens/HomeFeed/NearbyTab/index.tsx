@@ -37,6 +37,7 @@ import useFriendsPlaying from './hooks/useFriendsPlaying';
 import { navigate } from '@utils/navUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { ItemsProps } from './Types/types';
+import { useIsFocused } from '@react-navigation/native';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -49,6 +50,7 @@ const NearbyTab = () => {
   const [location, setLocation] = useState();
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
+  const isFocused = useIsFocused();
   const initialPageCount = 1;
 
   const [askLocationPermission, setAskLocationPermission] = useState(false);
@@ -206,7 +208,7 @@ const NearbyTab = () => {
   return (
     <View style={styles.container}>
       {loading ? (
-        <ActivityIndicatorComponent visible={loading} withModal={false} style={styles.loaderMargin} />
+        <ActivityIndicatorComponent visible={loading && isFocused}  />
       ) : (
         <>         
           <NearbyGridView />
