@@ -17,6 +17,5 @@ export const DATE_FORMATS = {
 
 export const TIME_FORMAT = {
   NUMERIC: 'numeric',
-  FORMAT_IN_12HR :'hh:mm a'
 };
 
