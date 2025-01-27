@@ -330,3 +330,7 @@ export enum SkillSelectionMode {
   single = 'single',
   multiple = 'multiple',
 }
+
+export enum CalenderMode {
+  TIME = 'time',
+}

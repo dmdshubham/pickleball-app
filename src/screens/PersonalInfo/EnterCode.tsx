@@ -10,9 +10,11 @@ import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Length,
+  Timeout,
 } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import Button from '@components/Button';
@@ -23,6 +25,7 @@ import {
 } from '@enums/ENUM';
 import { styles } from './styles';
 import { EnterCodeProps } from './types';
+import { useIsFocused } from '@react-navigation/native';
 
 const EnterCode = ({
   onPressContinue,
@@ -35,6 +38,7 @@ const EnterCode = ({
   const inputRefs = useRef<(TextInput | null)[]>([]);
   const [timer, setTimer] = useState<number>(TimerValue.SECOND_60);
   const [isRunning, setIsRunning] = useState<boolean>(true);
+  const isFocused = useIsFocused();
 
   const handleKeyPress = (
     event: NativeSyntheticEvent<TextInputKeyPressEventData>,
@@ -91,6 +95,13 @@ const EnterCode = ({
       ? ButtonRole.primary
       : ButtonRole.default;
 
+  useEffect(() => {
+    if (isFocused) {
+      setTimeout(() => {
+        inputRefs.current[CountInt.count0]?.focus();
+      }, Timeout.timeout100);
+    }
+  }, [isFocused]);
   return (
       <View style={styles.enterCodeContainer}>
         <View style={styles.topContainer}>

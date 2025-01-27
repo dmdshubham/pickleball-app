@@ -1,15 +1,16 @@
 import React from 'react';
-import { View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
 
 import Text from '@components/Text';
 import ModalView from '@components/ModalView';
 import Button from '@components/Button';
-import { ButtonRole, Dimension, FontSizes } from '@constants/common';
+import { ButtonRole, Dimension, FontSizes, IconSize } from '@constants/common';
 import { rf, rw } from '@utils/commonUtils';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { ShareQRCodeProps } from '../../types/common';
 import { shareQRStyles } from './styles';
+import { CrossIcon } from '@assets/images';
 
 export const ShareQRCode = ({
   qrValue,
@@ -19,7 +20,8 @@ export const ShareQRCode = ({
   qrTitle,
   buttonTitle,
   leftIconComponent,
-  titleStyle
+  titleStyle,
+  onRequestClose,
 }: ShareQRCodeProps) => {
   return (
     <>
@@ -28,8 +30,17 @@ export const ShareQRCode = ({
         style={shareQRStyles.container}
         showBlurBackground
         transparent={true}
+        onRequestClose={onRequestClose}
         visible={isVisible}>
         <View style={shareQRStyles.qrCodeContainer}>
+          <TouchableOpacity
+            onPress={onRequestClose}
+            style={shareQRStyles.closeButton}>
+            <CrossIcon
+              height={rw(IconSize.large3)}
+              width={rw(IconSize.large3)}
+            />
+          </TouchableOpacity>
           <Text
             style={[shareQRStyles.shareTitleStyle, titleStyle]}
             fontSize={rf(FontSizes.fontLarge6)}

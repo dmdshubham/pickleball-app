@@ -166,12 +166,16 @@ const GameDayModal = ({
             onPress={() => setSelectedTab(BracketBuilderEnum.PAST)}
           />
         </View>
+        <View style={gameDayPopupStyles.gameDayListWrapper}>
         <FlatList
           data={data}
+          showsVerticalScrollIndicator={false}
           keyExtractor={(_, index) => index?.toString()}
           renderItem={renderGameDayItem}
           ItemSeparatorComponent={() => <ItemSeparatorComponent />}
         />
+        </View>
+        <View>
         <FlatList
           horizontal
           style={gameDayPopupStyles.horizontalListStyle}
@@ -206,6 +210,7 @@ const GameDayModal = ({
             </TouchableOpacity>
           )}
         />
+        </View>
       </View>
     </ModalView>
   );

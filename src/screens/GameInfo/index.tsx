@@ -52,6 +52,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { changeApiGameObj } from '../../models/gameModel';
 import { useRemovePlayer } from '@redux/hooks/useRemovePlayer';
 import { Status } from '@enums/ENUM';
+import { useGameRequest } from '@redux/hooks/useGameRequest';
 
 const GameInfo = ({ route }) => {
   const [isJoined, setIsJoined] = useState(false);
@@ -70,6 +71,7 @@ const GameInfo = ({ route }) => {
   const { getGameDetail, gameDetailData, loading, resetGameDetail } =
     useGameDetail();
   const [showSignupModal, setShowSignupModal] = useState(false);
+  const [isGameRequested, setIsGameRequested] = useState(isGameRequest);
   const [gameCardDetail, setGameCardDetail] = useState(gameDetails);
   const [isOrganiser, setIsOrganiser] = useState(false);
   const { joinGameWithCode, joinGameData } = useJoinGame();
@@ -80,6 +82,8 @@ const GameInfo = ({ route }) => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
   const { removePlayer, removePlayerData } = useRemovePlayer();
+  const { accpetGameRequest, rejectGameRequest } = useGameRequest();
+  const [ isFetchDetail, setIsFetchDetail ] = useState<boolean>(false)
 
   const userDetailToJoin = {
     member_id: userData?.uuid,
@@ -92,7 +96,7 @@ const GameInfo = ({ route }) => {
         getGameDetail(gameId ?? gameDetails.id);
       }
       return () => resetGameDetail();
-    }, []),
+    }, [isFetchDetail]),
   );
 
   useEffect(() => {
@@ -151,7 +155,7 @@ const GameInfo = ({ route }) => {
     if (isGuestLogin) {
       setShowSignupModal(true);
     } else {
-      joinGameWithCode(gameDetails.joining_code);
+      joinGameWithCode(gameDetails.joining_code ?? gameCardDetail.joining_code);
       amplitudeTrackEvent(amplitudeEvents.JOIN_GAME, userProps, {
         screenName: screens.GAME_INFO,
         joining_code: gameDetails.joining_code,
@@ -306,8 +310,18 @@ const GameInfo = ({ route }) => {
     setCurrentStep(Steps.Step1);
   };
 
-  const deleteGameRequest = () => {};
-  const confirmGameRequest = () => {};
+  const deleteGameRequest = () => {
+    rejectGameRequest(gameCardDetail.id);
+    setIsFetchDetail(true);
+    setIsJoined(false)
+    setIsGameRequested(false)
+  };
+  const confirmGameRequest = () => {
+    accpetGameRequest(gameCardDetail.id);
+    setIsFetchDetail(true);
+    setIsJoined(true)
+    setIsGameRequested(false)
+  };
 
   const viewJoinGameBtn = () => (
     <View style={styles.buttonContainer}>
@@ -411,7 +425,7 @@ const GameInfo = ({ route }) => {
             </ScrollView>
           )}
         </View>
-        {isGameRequest ? deleteConfirmGameRqstBtn() : viewJoinGameBtn()}
+        {isGameRequested ? deleteConfirmGameRqstBtn() : viewJoinGameBtn()}
         {showGamePermissions && (
           <GamePermissionPopup
             canInviteOther={canInviteOther}
@@ -443,7 +457,7 @@ const GameInfo = ({ route }) => {
           <GameInvite
             onCreateGroup={() => setCurrentStep(Steps.Step1)}
             onPressCancle={_handleInviteBackPress}
-            joiningCode={gameDetails.joining_code}
+            joiningCode={gameDetails.joining_code ?? gameCardDetail.joining_code}
             gameId={gameId ?? gameDetails.id}
           />
         );

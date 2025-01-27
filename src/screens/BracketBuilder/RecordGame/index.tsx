@@ -164,24 +164,24 @@ const RecordGame = () => {
               onChangeToggle={setCountInDupr}
             />
           </View>
-          <View style={createAndPlayStyles.buttonWrapper}>
-            <Button
-              role={ButtonRole.transparentContainerYellow}
-              width={Percentages.percent45}
-              onPress={goBack}
-              color={Color.white}
-              title="Buttons.CANCEL"
-            />
-            <Button
-              role={isDisabled ? ButtonRole.default : ButtonRole.primary}
-              width={Percentages.percent45}
-              onPress={_handleContinueButton}
-              title="Buttons.CONTINUE"
-              disabled={isDisabled}
-            />
-          </View>
         </View>
       </ScrollView>
+      <View style={createAndPlayStyles.buttonWrapper}>
+        <Button
+          role={ButtonRole.transparentContainerYellow}
+          width={Percentages.percent45}
+          onPress={goBack}
+          color={Color.white}
+          title="Buttons.CANCEL"
+        />
+        <Button
+          role={isDisabled ? ButtonRole.default : ButtonRole.primary}
+          width={Percentages.percent45}
+          onPress={_handleContinueButton}
+          title="Buttons.CONTINUE"
+          disabled={isDisabled}
+        />
+      </View>
       <CustomBottomSheet
         containerStyle={createAndPlayStyles.locationBottomSheet}
         onClose={() => setShowLocations(false)}

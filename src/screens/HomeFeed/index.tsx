@@ -92,7 +92,7 @@ const HomeFeed = () => {
 
   useEffect(() => {
     if (status == Labels.setStatus.playing) {
-      setUserStatus(Labels.setStatus.playingAt);
+      setUserStatus(Labels.setStatus.playing);
     } else {
       setUserStatus(status);
     }

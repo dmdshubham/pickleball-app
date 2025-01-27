@@ -144,7 +144,8 @@ export interface AddPlayerProps {
   onPress?: () => void;
   playerName?: string;
   playerProfileUrl?: string;
-  addPlayerStyle?: ViewStyle;
+  addPlayerStyle?: ViewProps['style'];
+  disabled?:boolean
 }
 
 export interface ScoreInpuTypeProps {
@@ -219,6 +220,7 @@ export interface PlayerStatusBadgeProps {
 }
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
+  gameId?:string;
   playersPlayingData: {
     first_name: string;
     handle: string;
@@ -235,6 +237,7 @@ export interface PickupCreatedGamesParams {
   isGameAccepted?: boolean;
   isOrganiser?: boolean;
   format?: BracketFormatEnum;
+  gameId?:string
 }
 
 export interface PoolHeaderItem {

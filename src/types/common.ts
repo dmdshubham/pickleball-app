@@ -406,6 +406,8 @@ export interface CalendarDateSelectTypeProps {
   initialDate?: CalendarProps['initialDate'];
   isTimeSelect?: boolean;
   selectedTime?: (val: number) => void;
+  mode?: string;
+  timeValue?: Date;
 }
 export type ToastType = 'success' | 'error' | 'info' | 'warning';
 export interface ToastMessage {
@@ -450,6 +452,7 @@ export interface ShareQRCodeProps {
   buttonTitle: string;
   leftIconComponent?: ReactNode;
   titleStyle?: TextStyle;
+  onRequestClose?: () => void;
 }
 type Member = any;
 type GameFormat = Record<string, any>;

@@ -18,7 +18,6 @@ import * as screens from '../../constants/screens';
 import {
   GameInviteLink,
   GroupInviteLink,
-  InvitedMembers,
 } from '../../data/DummyDataList';
 import { GameInviteTypeProps, GroupProps } from './types';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
@@ -182,9 +181,10 @@ const GameInvite = ({
   const inviteFriendsOrGroup = () => {
     if (isGroupCreate) { // Group invite flow pending
       onPressCancle && onPressCancle();
+      const invitedMembers = getInvitedName();
       navigate(screens.GROUP_INVITE_SUCCESS, {
         inviteType: tabName,
-        inviteMemberList: InvitedMembers,
+        inviteMemberList: invitedMembers,
       });
       onCreateGroup && onCreateGroup();
     } else {

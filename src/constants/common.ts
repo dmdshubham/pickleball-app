@@ -354,7 +354,9 @@ export enum Fonts {
 
 export enum Height {
   height1 = 1,
+  height2 = 2,
   height5 = 5,
+  height10 = 10,
   height14 = 14,
   height16 = 16,
   height20 = 20,
@@ -747,7 +749,10 @@ export const CountInt = {
   count2: 2,
   count3: 3,
   count4: 4,
+  count9: 9,
+  count10: 10,
   count11: 11,
+  count91: 91,
 };
 
 export const CountString = {

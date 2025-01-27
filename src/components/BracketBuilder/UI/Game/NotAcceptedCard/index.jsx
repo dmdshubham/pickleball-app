@@ -5,7 +5,7 @@ import globalStyles from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import React from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
-import { DummyUserImage } from '../../../../../data/DummyDataList';
+import { DummyUserImage, gameId } from '../../../../../data/DummyDataList';
 import GameNotAcceptedButton from '../GameNotAcceptButton';
 import { styles } from './style';
 import {t} from 'i18next'
@@ -17,7 +17,7 @@ const GameNotAcceptedCard = () => {
   const showGameInfo = () => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen:PICKUP_CREATED_GAMES,
-      params: { isGameAccepted: false, isOrganiser: true,format: BracketFormatEnum.ROUND_ROBIN, },
+      params: {gameId:gameId, isGameAccepted: false, isOrganiser: true,format: BracketFormatEnum.ROUND_ROBIN, },
     });
   };
 

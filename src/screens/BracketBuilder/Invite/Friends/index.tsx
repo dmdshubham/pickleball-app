@@ -29,7 +29,7 @@ import {
 import { INVITE_SUCCESS } from '@constants/screens';
 import { formatNumber, rf } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
-import { GameInviteLink, gameId } from '../../../../data/DummyDataList';
+import { GameInviteLink } from '../../../../data/DummyDataList';
 import { friendListStyles } from './styles';
 import { t } from 'i18next';
 import { ShareQRCode } from '@components/ShareQRCode';
@@ -42,8 +42,9 @@ import { FriendItem, FriendListTypes, FriendsGameInviteProps } from '../types';
 const InviteFriends = ({
   setIsSearchEnable,
   friendListInfo,
+  gameId,
+  setSelectedFriends,
 }: FriendsGameInviteProps) => {
-  const [friendsList, setFriendsList] = useState<FriendListTypes[]>([]);
   const [showQrCode, setShowQRCode] = useState<boolean>(false);
   const [scanQrCode, setScanQRCode] = useState<boolean>(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
@@ -51,33 +52,29 @@ const InviteFriends = ({
 
   const { gameInviteData, loading, pickupGameInviteFriends } = useGameInvite();
 
-  useEffect(() => {
-    setFriendsList(friendListInfo);
-  }, [friendListInfo]);
-
   const handleSendInvites = () => {
-    const uuids = friendsList?.map(item => item.uuid);
+    const uuids = friendListInfo?.map(item => item.uuid);
     pickupGameInviteFriends({ gameId, friends_ids: uuids });
   };
 
   const isButtonDisabled = useMemo(() => {
-    return friendsList.length === Length.length0;
-  }, [friendsList.length, Length.length0]);
+    return friendListInfo.length === Length.length0;
+  }, [friendListInfo.length, Length.length0]);
 
   useEffect(() => {
     if (gameInviteData === Status.SUCCESS) {
       navigate(INVITE_SUCCESS, {
-        inviteMemberList: friendsList,
+        inviteMemberList: friendListInfo,
       });
     }
   }, [gameInviteData]);
 
   const handleDelete = (uuid: string | number | undefined) => {
-    const filteredArray: FriendListTypes[] = friendsList.filter(
+    const filteredArray: FriendListTypes[] = friendListInfo.filter(
       (item: FriendListTypes) => item.uuid !== uuid,
     );
-
-    setFriendsList(filteredArray);
+    setSelectedFriends(filteredArray);
+    setSelectedFriends(filteredArray);
   };
 
   const renderSelectedFriends = ({
@@ -126,7 +123,7 @@ const InviteFriends = ({
         <Search />
       </TouchableOpacity>
       <FlatList
-        data={friendsList}
+        data={friendListInfo}
         keyExtractor={(_, index) => index?.toString()}
         renderItem={renderSelectedFriends}
         contentContainerStyle={friendListStyles.paddingBottom10}
