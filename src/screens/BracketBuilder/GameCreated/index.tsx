@@ -102,7 +102,7 @@ const GamesCreated = ({
       if (updatedGameInvitations?.response) {
         getMemberListByTabId(activeTab);
       }
-    }, [activeTab]),
+    }, [activeTab, updatedGameInvitations?.response]),
   );
 
   const handleInviteFriend = () => {
