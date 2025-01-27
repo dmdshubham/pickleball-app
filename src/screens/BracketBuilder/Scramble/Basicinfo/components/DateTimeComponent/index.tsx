@@ -25,6 +25,7 @@ import {
 } from 'react-native';
 import { Calendar, DateData } from 'react-native-calendars';
 import { CalendarThemeStyle, styles } from './styles';
+import { TIME_FORMAT } from '@constants/formats';
 
 interface DateMonthComponentTypes {
   selectedDate: DateData | null;
@@ -61,18 +62,18 @@ const DateTimeComponent = ({
 
   const handleConfirm = (time: number) => {
     if (minimumTime && minimumDate) {
-      const minTime = moment(minimumTime, 'hh:mm A').valueOf();
+      const minTime = moment(minimumTime, TIME_FORMAT.FORMAT_IN_12HR).valueOf();
       if (time < minTime) {
         Alert.alert(
           t('Labels.gameScreen.invalidTime'),
           t('Labels.gameScreen.errorTimes'),
         );
       } else {
-        setSelectedTime(moment(time).format('hh:mm a'));
+        setSelectedTime(moment(time).format(TIME_FORMAT.FORMAT_IN_12HR));
         setIsSelectedTime(moment(time).toDate());
       }
     } else {
-      setSelectedTime(moment(time).format('hh:mm a'));
+      setSelectedTime(moment(time).format(TIME_FORMAT.FORMAT_IN_12HR));
       setIsSelectedTime(moment(time).toDate());
     }
 
