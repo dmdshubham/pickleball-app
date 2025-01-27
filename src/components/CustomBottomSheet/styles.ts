@@ -1,4 +1,4 @@
-import { Alignment, BorderRadius, Color, Dimension, Position, Spacing } from "@constants/common";
+import { Alignment, BorderRadius, Color, Dimension, Flex, Position, Spacing } from "@constants/common";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
@@ -19,5 +19,9 @@ export const styles = StyleSheet.create({
           left: Spacing.xxSmall,
           bottom: Spacing.xxSmall,
           right: Spacing.xxSmall,
+        },
+        gestureHandlerStyle: {
+          flex: Flex.flex1,
+          justifyContent: Alignment.flex_end,
         },
 })

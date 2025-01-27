@@ -74,7 +74,7 @@ const CustomBottomSheet = ({
             />
           ) : null}
           <TouchableWithoutFeedback>
-            <GestureHandlerRootView style={globalStyles.flex1}>
+            <GestureHandlerRootView style={styles.gestureHandlerStyle}>
               <PanGestureHandler
                 onGestureEvent={handleGestureEvent}
                 onHandlerStateChange={handleGestureStateChange}>
