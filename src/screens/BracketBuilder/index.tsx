@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { FlatList } from 'react-native-gesture-handler';
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/card';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
