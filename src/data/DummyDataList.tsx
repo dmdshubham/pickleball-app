@@ -144,7 +144,6 @@ export const DummyUserImage =
 
 export const ProfileImages = [DummyUserImage, DummyUserImage, DummyUserImage];
 
-export const InvitedMembers = ['Abhishek', 'Lovepreet'];
 const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
 export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
@@ -654,14 +653,6 @@ export const scrambleRepeatDummyData = [
   { label: 'Never', value: 'Never' },
 ];
 
-export const scrambleAgeData = Array.from(
-  { length: Length.length80 },
-  (_, i) => {
-    const age = i + CountInt.count11;
-    return { label: `${age}`, value: age };
-  },
-);
-
 export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
   const maxPlayer = i + CountInt.count2;
   return { label: `${maxPlayer}`, value: maxPlayer };
@@ -750,24 +741,24 @@ export const schedulePickupGames = [
     title: 'DUPR Rating Session',
     description: 'Every match counts towards your DUPR rating.',
   },
-  {
-    id: 5,
-    title: 'Team',
-    description:
-      'Each team has 4 players. Teams compete against each other to gain match points to form an overall team score.',
-  },
-  {
-    id: 6,
-    title: 'Single elimination',
-    description:
-      'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
-  },
-  {
-    id: 7,
-    title: 'Double elimination',
-    description:
-      'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
-  },
+  // {
+  //   id: 5,
+  //   title: 'Team',
+  //   description:
+  //     'Each team has 4 players. Teams compete against each other to gain match points to form an overall team score.',
+  // },
+  // {
+  //   id: 6,
+  //   title: 'Single elimination',
+  //   description:
+  //     'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
+  // },
+  // {
+  //   id: 7,
+  //   title: 'Double elimination',
+  //   description:
+  //     'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
+  // },
 ];
 
 export const MyGamesData = [
@@ -820,7 +811,7 @@ export const BracketsInviteData = [
         'https://www.gravatar.com/avatar/2c7d99fe281ecd3bcd65ab915bac6dd5?s=250',
     },
     tournamentName: 'Tournament B',
-    format: 'Knockout',
+    format: 'Scramble',
     ageGroup: '18+',
     matchDifficulty: '4.0',
     playersCount: 8,
@@ -872,9 +863,9 @@ export const GameCardOptionsData = [
     value: 'Edit',
   },
   {
-    title: 'Labels.brackets.dublicate',
+    title: 'Labels.brackets.duplicate',
     icon: <DuplicateIcon />,
-    value: 'Dublicate',
+    value: 'Duplicate',
   },
   {
     title: 'Labels.brackets.delete',
@@ -1249,6 +1240,9 @@ export const scheduleGameDayData = [
   { date: 'Wed Jan 22', isToday: false, time: '08:00 AM', isSelected: true },
   { date: 'Thu Jan 23', isToday: false, time: '08:00 AM', isSelected: false },
   { date: 'Fri Jan 24', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Sat Jan 27', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Sun Jan 28', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Mon Jan 29', isToday: false, time: '08:00 AM', isSelected: false },
 ];
 
 export const gameId = '3bdd13a2-fe6b-4340-9704-853552fd8d52';

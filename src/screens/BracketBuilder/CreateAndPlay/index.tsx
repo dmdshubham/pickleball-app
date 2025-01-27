@@ -33,7 +33,7 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import CalendarDateSelectModal from '@components/CalendarModal';
-import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum, CalendarGameType } from '@enums/ENUM';
 
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
 import { EditableRowPropTypes } from '../types';
@@ -112,7 +112,12 @@ const CreateAndPlay = () => {
       is_private: isPrivate,
       count_dupr_ratings: countInDupr,
     };
-    navigate(screens.BRACKET_GAME_DETAILS);
+    //navigate(screens.BRACKET_GAME_DETAILS); TODO : uncomment it once we get the dynamic data from api
+    navigate(screens.PICKUP_CREATED_GAMES,{
+      isGameAccepted : true,
+      isOrganiser : true,
+      format: BracketFormatEnum.ROUND_ROBIN,
+    });
   }, [
     eventName,
     bracketType,
@@ -129,8 +134,7 @@ const CreateAndPlay = () => {
           <Text
             fontSize={FontSizes.fontLarge6}
             fontFamily={Fonts.workSansMedium}
-            content="Labels.brackets.playNow"
-            additionalText={route?.params?.titleName}
+            content={route?.params?.titleName}
             style={createAndPlayStyles.playNowText}
           />
           <Text
@@ -195,26 +199,26 @@ const CreateAndPlay = () => {
               onChangeToggle={setCountInDupr}
             />
           </View>
-          <View style={createAndPlayStyles.buttonWrapper}>
-            <Button
-              activeOpacity={Opacity.opacity7}
-              role={ButtonRole.transparentContainerYellow}
-              width={Percentages.percent45}
-              onPress={goBack}
-              color={Color.white}
-              title="Buttons.CANCEL"
-            />
-            <Button
-              activeOpacity={Opacity.opacity7}
-              role={isDisabled ? ButtonRole.default : ButtonRole.primary}
-              width={Percentages.percent45}
-              onPress={_handleContinueButton}
-              title="Buttons.CONTINUE"
-              disabled={isDisabled}
-            />
-          </View>
         </View>
       </ScrollView>
+      <View style={createAndPlayStyles.buttonWrapper}>
+        <Button
+          activeOpacity={Opacity.opacity7}
+          role={ButtonRole.transparentContainerYellow}
+          width={Percentages.percent45}
+          onPress={goBack}
+          color={Color.white}
+          title="Buttons.CANCEL"
+        />
+        <Button
+          activeOpacity={Opacity.opacity7}
+          role={isDisabled ? ButtonRole.default : ButtonRole.primary}
+          width={Percentages.percent45}
+          onPress={_handleContinueButton}
+          title="Buttons.CONTINUE"
+          disabled={isDisabled}
+        />
+      </View>
       <CustomBottomSheet
         containerStyle={createAndPlayStyles.locationBottomSheet}
         onClose={() => setShowLocations(false)}

@@ -36,28 +36,28 @@ export const styles = StyleSheet.create({
   },
   listMainStyle: {
     marginTop: Spacing.large1,
-    marginBottom: Spacing.xLarge2
+    marginBottom: Spacing.xLarge2,
   },
   textView: {
-    marginBottom: Dimension.xLarge4
+    marginBottom: Dimension.xLarge4,
   },
   textBottomSpace: {
-    marginBottom: Spacing.large3
+    marginBottom: Spacing.large3,
   },
-  flatlistContainer:{
-    paddingBottom: Spacing.large2
+  flatlistContainer: {
+    paddingBottom: Spacing.large2,
   },
   horizontalLine: {
     height: Dimension.xxxxSmall2,
     backgroundColor: Color.aquaMarine1,
-    marginTop: Spacing.small4
+    marginTop: Spacing.small4,
   },
-  topHeadingText: { 
-    marginBottom: Spacing.large2 
+  topHeadingText: {
+    marginBottom: Spacing.large2,
   },
-  sectionTitleView: { 
-    marginBottom: Spacing.medium1, 
-    marginTop: Spacing.large2, 
+  sectionTitleView: {
+    marginBottom: Spacing.medium1,
+    marginTop: Spacing.large2,
   },
   bottomSpace: {
     height: Dimension.xxxLarge1,
@@ -72,6 +72,6 @@ export const styles = StyleSheet.create({
     flex: Flex.flexPoint7,
   },
   courtListContainerStyle: {
-    height: Percentages.hundred,
+    flexGrow: Flex.flex1,
   },
 });

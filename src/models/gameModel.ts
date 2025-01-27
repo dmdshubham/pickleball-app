@@ -59,6 +59,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
     is_favorite: false,
     id: '',
     channel_url: '',
+    joining_code: '',
   };
 
   const gameType = getGameType(apiGameObj.game_format_id);

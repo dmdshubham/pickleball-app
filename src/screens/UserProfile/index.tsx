@@ -509,6 +509,7 @@ const UserProfile = ({}) => {
             style={styles.scanIconStyle}
           />
         }
+        onRequestClose={()=> setShowMyQRCode(false)}
         buttonTitle="Labels.brackets.scanQr"
         titleStyle={styles.myQrCodeText}
         qrTitle="Labels.brackets.myQrCode"

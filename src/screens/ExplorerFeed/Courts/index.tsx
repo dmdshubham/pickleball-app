@@ -285,7 +285,7 @@ const Courts = ({
   return (
     <View style={styles.container}>
       <ActivityIndicatorComponent visible={loading || (filteredData === null)} />
-      {isListView ? (
+      {!loading && isListView ? (
         <View style={styles.hrFlex}>
           <View style={styles.TextRowWrapper}>
             <Text
