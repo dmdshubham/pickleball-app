@@ -1,13 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { FlatList } from 'react-native-gesture-handler';
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/card';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes, IconSize, Opacity } from '@constants/common';
-import { rf, rw } from '@utils/commonUtils';
+import { rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
 import {
@@ -19,8 +20,8 @@ import { bracketBuilderStyles } from './styles';
 import { navigate } from '@utils/navUtils';
 import { PickupCardItemProps, PickupGameFormatListProps } from './types';
 import { CrossIcon } from '@assets/images';
-import useGetGameFormatList from '@redux/hooks/useGetGameFormatList';
 import globalStyles from '@styles/globalStyles';
+import { ANIMATION_TYPE } from '@constants/enum';
 
 const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
@@ -161,6 +162,7 @@ const BracketBuilder = () => {
         />
       </View>
       <CustomBottomSheet
+        animationType={ANIMATION_TYPE.SLIDE}
         visible={isPopupVisible}
         containerStyle={bracketBuilderStyles.popupLitContainerStyle}
         onClose={() => setIsPopupVisible(false)}>
