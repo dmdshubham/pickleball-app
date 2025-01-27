@@ -79,10 +79,12 @@ const NearbyTab = () => {
         location.longitude,
         extraParam,
       );
+    if (!isGuestLogin) {
       handleFriendsPlaying({
         latitude: location.latitude,
         longitude: location.longitude,
       });
+    }
     }
   }, [location]);
 
