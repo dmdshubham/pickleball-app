@@ -580,6 +580,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
 
           <DateTimeComponent
+            minimumDate={selectedStartDate}
+            minimumTime={selectedStartTime}
             selectedDate={selectedEndDate}
             setSelectedDate={setSelectedEndDate}
             setSelectedTime={setSelectedEndTime}

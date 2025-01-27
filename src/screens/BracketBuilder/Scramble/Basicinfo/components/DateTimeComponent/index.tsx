@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { Alert, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import {
   Color,
@@ -17,11 +17,14 @@ import { rf } from '@utils/commonUtils';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import moment from 'moment';
 import { CalendarThemeStyle, styles } from './styles';
+import { t } from 'i18next';
 
 interface DateMonthComponentTypes {
   selectedDate: DateData | null;
   setSelectedDate: (val: DateData) => void;
   selectedTime: string;
+  minimumTime: string;
+  minimumDate: DateData | null;
   setSelectedTime: (val: string) => void;
 }
 
@@ -30,11 +33,22 @@ const DateTimeComponent = ({
   setSelectedDate,
   setSelectedTime,
   selectedTime,
+  minimumTime,
+  minimumDate,
 }: DateMonthComponentTypes) => {
   const [showCalendar, setShowCalendar] = useState<boolean>(false);
   const today = new Date();
   const maxDate = today.setMonth(today.getMonth() + Length.length1);
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false);
+
+  const parseTime = (timeString: string, baseDate: Date): Date => {
+    const parsedTime = moment(timeString, 'hh:mm A');
+    const date = new Date(baseDate);
+    date.setHours(parsedTime.hour());
+    date.setMinutes(parsedTime.minute());
+    date.setSeconds(parsedTime.second());
+    return date;
+  };
 
   const showDatePicker = () => {
     setDatePickerVisibility(true);
@@ -44,8 +58,23 @@ const DateTimeComponent = ({
     setDatePickerVisibility(false);
   };
 
-  const handleConfirm = date => {
-    setSelectedTime(moment(date).format('hh:mm a'));
+  const handleConfirm = (date: Date) => {
+    if (minimumTime && minimumDate) {
+      const minTime = parseTime(minimumTime, minimumDate);
+      const selectedTimeOnly = date.getHours() * 60 + date.getMinutes();
+      const minTimeOnly = minTime.getHours() * 60 + minTime.getMinutes();
+      if (selectedTimeOnly < minTimeOnly) {
+        Alert.alert(
+          t('Labels.gameScreen.invalidTime'),
+          t('Labels.gameScreen.errorTimes'),
+        );
+      } else {
+        setSelectedTime(moment(date).format('hh:mm a'));
+      }
+    } else {
+      setSelectedTime(moment(date).format('hh:mm a'));
+    }
+
     hideDatePicker();
   };
 
