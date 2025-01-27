@@ -1,20 +1,20 @@
 import { useState, useEffect, useCallback } from 'react';
-import { useLocation } from '../../hooks/useLocation';
 import { Court } from '../../types/common';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
 import { SearchLocationFilter } from '@enums/ENUM';
 import { CountInt } from '@constants/common';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
 
 interface CourtsDataTypeProps {
   Data: Court[];
-  Total:number
+  Total: number;
 }
 
 export const useFetchCourts = (initialRadius: number, latitude?: number, longitude?: number) => {
   const [courtsData, setCourtsData] = useState<CourtsDataTypeProps>({
-    Data:[],
-    Total:CountInt.count0
+    Data: [],
+    Total: CountInt.count0,
   });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -22,11 +22,27 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles } = userData || {};
 
-  const [radius, setRadius] = useState(() => willing_to_travel_miles ?? initialRadius); // Initialize radius
-
-  const { lat: currentLat, long: currentLong, city } = useLocation();
-
+  const [radius, setRadius] = useState(() => willing_to_travel_miles ?? initialRadius);
+  const [currentLat, setCurrentLat] = useState<number | null>(null);
+  const [currentLong, setCurrentLong] = useState<number | null>(null);
+  const [city, setCity] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(CountInt.count1);
+  const [isApiCalling, setIsApiCalling] = useState<boolean>(true);
+
+  const fetchLocationDetails = useCallback(async () => {
+    try {
+      setLoading(true);
+      const location = await getCurrentPosition();
+      setCurrentLat(location.latitude);
+      setCurrentLong(location.longitude);
+      const geocodeData = await getGeocodeFromLatLng(location.latitude, location.longitude);
+      setCity(geocodeData.city);
+    } catch (err) {
+      setError(err);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   const fetchCourts = useCallback(
     async (radiusToUse: number) => {
@@ -51,23 +67,29 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
           setError(err);
         } finally {
           setLoading(false);
+          setIsApiCalling(false);
         }
       }
     },
     [latitude, longitude, currentLat, currentLong, city, currentPage]
   );
 
-  // Update radius when initialRadius or willing_to_travel_miles changes
+  useEffect(() => {
+    fetchLocationDetails();
+  }, [fetchLocationDetails]);
+
+  useEffect(() => {
+    if (currentLat && currentLong) {
+      fetchCourts(radius);
+    }
+  }, [radius, currentLat, currentLong, fetchCourts]);
+
   useEffect(() => {
     const updatedRadius = willing_to_travel_miles ?? initialRadius;
     if (updatedRadius !== radius) {
       setRadius(updatedRadius);
     }
   }, [initialRadius, willing_to_travel_miles, radius]);
-
-  useEffect(() => {
-    fetchCourts(radius);
-  }, [radius, fetchCourts]);
 
   const refetch = (newRadius: number) => {
     setRadius(newRadius);
@@ -83,5 +105,6 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
     error,
     refetch,
     loadMoreData,
+    isApiCalling
   };
 };
