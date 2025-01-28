@@ -24,7 +24,9 @@ import {
   View,
 } from 'react-native';
 import { Calendar, DateData } from 'react-native-calendars';
+import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import { CalendarThemeStyle, styles } from './styles';
+import { isAndroid, isiOS } from '@constants/platform';
 
 interface DateMonthComponentTypes {
   selectedDate: DateData | null;
@@ -113,17 +115,28 @@ const DateTimeComponent = ({
           </View>
         </TouchableOpacity>
       </View>
-      <CalendarDateSelectModal
-        onPressClose={() => hideDatePicker()}
-        isVisible={isDatePickerVisible}
-        initialDate={moment().toString()}
-        isTimeSelect
-        selectedTime={val => {
-          handleConfirm(val);
-        }}
-        mode={CalenderMode.TIME}
-        timeValue={isSelectedTime}
-      />
+      {isiOS && (
+        <CalendarDateSelectModal
+          onPressClose={() => hideDatePicker()}
+          isVisible={isDatePickerVisible}
+          initialDate={moment().toString()}
+          isTimeSelect
+          selectedTime={val => {
+            handleConfirm(val);
+          }}
+          mode={CalenderMode.TIME}
+          timeValue={isSelectedTime}
+        />
+      )}
+
+      {isAndroid && (
+        <DateTimePickerModal
+          isVisible={isDatePickerVisible}
+          mode="time"
+          onConfirm={handleConfirm}
+          onCancel={hideDatePicker}          
+        />
+      )}
 
       <ModalView animationType={ANIMATION_TYPE.FADE} visible={showCalendar}>
         <TouchableWithoutFeedback
