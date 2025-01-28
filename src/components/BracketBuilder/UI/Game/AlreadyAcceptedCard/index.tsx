@@ -7,7 +7,7 @@ import globalStyles from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
-import { ProfileImages } from '../../../../../data/DummyDataList';
+import { gameId, ProfileImages } from '../../../../../data/DummyDataList';
 import { styles } from './style';
 import { BracketFormatEnum } from '@enums/ENUM';
 
@@ -16,6 +16,7 @@ const AlreadyAcceptedCard = () => {
     navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
       screen: screens.PICKUP_CREATED_GAMES,
       params: {
+        gameId: gameId,
         isGameAccepted: true,
         isOrganiser: true,
         format: BracketFormatEnum.KING_OF_THE_COURT, // TODO : format will dynamic once add API
