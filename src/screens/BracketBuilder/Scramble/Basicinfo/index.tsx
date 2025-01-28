@@ -785,7 +785,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         ) : (
           <View style={styles.footerBg}>
             <OnboardingFooter
-              isNextDisable={hasAllRequiredFields() ? false : true}
+              isNextDisable={!hasAllRequiredFields()}
               style={styles.footerStyle}
               coverFullWidth={true}
               backTitle={'Buttons.CANCEL'}
