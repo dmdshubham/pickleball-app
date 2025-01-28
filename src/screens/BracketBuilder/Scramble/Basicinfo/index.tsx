@@ -147,6 +147,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (pickupGameData) {
       setEventName(pickupGameData?.name);
+      setBracketType(pickupGameData?.format_id);
       setGender(pickupGameData?.gender);
       setFromValue(pickupGameData?.age_range_from);
       setToValue(pickupGameData?.age_range_to);
@@ -288,7 +289,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         navigate(PICKUP_CREATED_GAMES, {
           isGameAccepted: true,
           isOrganiser: true,
-          format: BracketFormatEnum.SCRAMBLE,
+          format: format,
           gameId: response?.data?.results?.pickup_game?.uuid,
         });
       }
@@ -782,6 +783,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         ) : (
           <View style={styles.footerBg}>
             <OnboardingFooter
+              isNextDisable={hasAllRequiredFields() ? false : true}
               style={styles.footerStyle}
               coverFullWidth={true}
               backTitle={'Buttons.CANCEL'}
