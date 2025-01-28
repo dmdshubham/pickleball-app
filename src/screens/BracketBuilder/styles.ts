@@ -26,7 +26,7 @@ import { StyleSheet } from 'react-native';
 export const bracketBuilderStyles = StyleSheet.create({
   safeArea: {
     backgroundColor: Color.chineseBlack,
-    paddingTop:Spacing.xxSmall
+    paddingTop: Spacing.xxSmall,
   },
   wrapper: {
     flex: Spacing.xSmall1,
@@ -67,7 +67,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   switchButtonTitle: {
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontLarge2
+    fontSize: FontSizes.fontLarge2,
   },
   switchButtonStyle: {
     paddingVertical: Spacing.small4,
@@ -90,7 +90,7 @@ export const bracketBuilderStyles = StyleSheet.create({
     marginLeft: rw(Spacing.medium1),
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    marginTop:rw(Spacing.small2)
+    marginTop: rw(Spacing.small2),
   },
   inviteCardTitleText: {
     marginBottom: Spacing.large1,
@@ -368,6 +368,9 @@ export const gameCardStyles = StyleSheet.create({
     justifyContent: Alignment.center,
     padding: rw(Spacing.medium4),
     borderRadius: BorderRadius.medium4,
+  },
+  locationTextWidth: {
+    width: Percentages.percent95,
   },
 });
 
@@ -709,7 +712,7 @@ export const gameDayPopupStyles = StyleSheet.create({
   },
   childContainer: {
     paddingHorizontal: rw(Spacing.medium4),
-    flex:Flex.flex1
+    flex: Flex.flex1,
   },
   upcomingButton: {
     marginRight: rw(Spacing.medium4),
@@ -780,9 +783,9 @@ export const gameDayPopupStyles = StyleSheet.create({
   modalParentContainer: {
     justifyContent: Alignment.flex_end,
   },
-  gameDayListWrapper:{
-    flex:Flex.flex1
-  }
+  gameDayListWrapper: {
+    flex: Flex.flex1,
+  },
 });
 
 export const subPlayerModalStyles = StyleSheet.create({

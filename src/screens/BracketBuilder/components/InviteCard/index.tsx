@@ -103,6 +103,7 @@ const BracketsInviteCard = ({
           fontFamily={Fonts.workSansRegular}
           color={Color.white}
           content={location}
+          style={gameCardStyles.locationTextWidth}
         />
       </View>
       <View style={gameCardStyles.ageAndLevelTextWrapper}>
