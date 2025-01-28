@@ -373,7 +373,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           content={label}
           style={createAndPlayStyles.enterTheDetailsText}
         />
-        <View style={createAndPlayStyles.addLocationWrapper}>
+        <TouchableOpacity
+          onPress={onPress}
+          style={createAndPlayStyles.addLocationWrapper}>
           {iconComponent}
           <View style={createAndPlayStyles.valueTextWrapper}>
             <Text
@@ -387,7 +389,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             style={createAndPlayStyles.profileEdit}>
             <ProfileEdit size={IconSize.large4} />
           </TouchableOpacity>
-        </View>
+        </TouchableOpacity>
       </>
     );
   };

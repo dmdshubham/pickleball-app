@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { View, FlatList, ActivityIndicator } from 'react-native';
+import { View, ActivityIndicator } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import ListItem from './ListItem';
@@ -17,6 +17,7 @@ import PaginationFooter from '@components/PaginationFooter';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { RootState } from '@redux/store';
 import { Court } from '../SelectCourtsTimeView/Types/types';
+import { FlatList } from 'react-native-gesture-handler';
 
 const AddCourt = ({
   handleClose,
@@ -38,7 +39,7 @@ const AddCourt = ({
   const listData = courtsData?.locations;
 
   const onEndReachedCalledDuringMomentum = useRef(false);
-  
+
   useEffect(() => {
     if (selectedLocation && selectedLocation?.length > 0) {
       setSelectedCourts(selectedLocation);
@@ -145,38 +146,39 @@ const AddCourt = ({
               ]}
               style={styles.textBottomSpace}
             />
-              <FlatList
-                data={filteredData}
-                contentContainerStyle={styles.courtListContainerStyle}
-                keyExtractor={(item, index) =>
-                  item?.court_id?.toString() || index.toString()
-                }
-                renderItem={({ item }) => (
-                  <ListItem
-                    item={item}
-                    handleSelectCourt={() => handleSelectCourt(item)}
-                    selectedCourts={selectedCourts}
-                  />
-                )}
-                ListEmptyComponent={() => (
-                  <>
-                    {loading ? (
-                      <View style={styles.indicatorWrapper}>
-                        <ActivityIndicator
-                          color={Color.white}
-                          size={LoaderSize.Large}
-                        />
-                      </View>
-                    ) : null}
-                  </>
-                )}
-                onEndReachedThreshold={0.5}
-                onEndReached={handleLoadMore}
-                onMomentumScrollBegin={resetMomentumFlag}
-                ListFooterComponent={() =>
-                  loadingMore ? <PaginationFooter /> : null
-                }
-              />
+            <FlatList
+              data={filteredData}
+              contentContainerStyle={styles.courtListContainerStyle}
+              showsVerticalScrollIndicator={false}
+              keyExtractor={(item, index) =>
+                item?.court_id?.toString() || index.toString()
+              }
+              renderItem={({ item }) => (
+                <ListItem
+                  item={item}
+                  handleSelectCourt={() => handleSelectCourt(item)}
+                  selectedCourts={selectedCourts}
+                />
+              )}
+              ListEmptyComponent={() => (
+                <>
+                  {loading ? (
+                    <View style={styles.indicatorWrapper}>
+                      <ActivityIndicator
+                        color={Color.white}
+                        size={LoaderSize.Large}
+                      />
+                    </View>
+                  ) : null}
+                </>
+              )}
+              onEndReachedThreshold={0.5}
+              onEndReached={handleLoadMore}
+              onMomentumScrollBegin={resetMomentumFlag}
+              ListFooterComponent={() =>
+                loadingMore ? <PaginationFooter /> : null
+              }
+            />
           </View>
         </View>
       </View>
