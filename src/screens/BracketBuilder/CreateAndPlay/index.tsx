@@ -33,11 +33,15 @@ import CustomBottomSheet from '@components/CustomBottomSheet';
 import AddCourt from '@screens/SetStatus/AddCourt';
 import { CourtTypeProps } from '@screens/SetStatus/AddCourt/Types/types';
 import CalendarDateSelectModal from '@components/CalendarModal';
-import { BracketBuilderEnum, BracketFormatEnum, CalendarGameType } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  BracketFormatEnum,
+  CalendarGameType,
+} from '@enums/ENUM';
 
 import { bracketBuilderStyles, createAndPlayStyles } from '../styles';
 import { EditableRowPropTypes } from '../types';
-import { bracketTypeData } from '../../../data/DummyDataList';
+import { bracketTypeData, gameId } from '../../../data/DummyDataList';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import ToggleOptions from '../components/ToggleOption';
 
@@ -113,9 +117,10 @@ const CreateAndPlay = () => {
       count_dupr_ratings: countInDupr,
     };
     //navigate(screens.BRACKET_GAME_DETAILS); TODO : uncomment it once we get the dynamic data from api
-    navigate(screens.PICKUP_CREATED_GAMES,{
-      isGameAccepted : true,
-      isOrganiser : true,
+    navigate(screens.PICKUP_CREATED_GAMES, {
+      gameId: gameId,
+      isGameAccepted: true,
+      isOrganiser: true,
       format: BracketFormatEnum.ROUND_ROBIN,
     });
   }, [
