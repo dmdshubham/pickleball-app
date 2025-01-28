@@ -1,21 +1,16 @@
 import React from 'react';
+import { Modal, TouchableWithoutFeedback, Keyboard, View } from 'react-native';
 import {
-  Modal,
-  TouchableWithoutFeedback,
-  Keyboard,
-  View,
-} from 'react-native';
-import {
+  GestureEvent,
   PanGestureHandler,
-  GestureHandlerRootView,
-  State,
+  PanGestureHandlerEventPayload,
 } from 'react-native-gesture-handler';
 import { ANIMATION_TYPE } from '@constants/enum';
+import { ModalViewProps } from '../../types/common';
 import globalStyles from '@styles/globalStyles';
 import { BlurView } from '@react-native-community/blur';
 import { BlurTypeEnum } from '@enums/ENUM';
 import { Color, Radius } from '@constants/common';
-import { ModalViewProps } from '../../types/common';
 
 const ModalView = ({
   children,
@@ -26,22 +21,15 @@ const ModalView = ({
   animationType,
   showBlurBackground = false,
   style,
-  containerStyle,
+  containerStyle
 }: ModalViewProps) => {
-  let translationY = 0;
-
   /**
    * Handles swipe down gesture to close the modal.
    */
-  const handleGestureEvent = (event) => {
-    translationY = event.nativeEvent.translationY;
-  };
-
-  const handleGestureStateChange = (event) => {
-    if (
-      event.nativeEvent.state === State.END &&
-      translationY > 100 // Adjust threshold as needed
-    ) {
+  const handleGesture = (
+    event: GestureEvent<PanGestureHandlerEventPayload>,
+  ) => {
+    if (event.nativeEvent.translationY > 1) {
       onRequestClose && onRequestClose();
     }
   };
@@ -51,30 +39,30 @@ const ModalView = ({
       animationType={
         fromSignup
           ? ANIMATION_TYPE.NONE
-          : animationType || ANIMATION_TYPE.SLIDE
+          : animationType
+            ? animationType
+            : ANIMATION_TYPE.SLIDE
       }
       transparent={transparent}
       visible={visible}
       onRequestClose={onRequestClose}>
-      <GestureHandlerRootView style={globalStyles.flex1}>
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <PanGestureHandler
-            onGestureEvent={handleGestureEvent}
-            onHandlerStateChange={handleGestureStateChange}>
-            <View style={[globalStyles.flex1, containerStyle]}>
-              {showBlurBackground && (
-                <BlurView
-                  style={globalStyles.blurViewStyle}
-                  blurType={BlurTypeEnum.DARK}
-                  blurAmount={Radius.radius5}
-                  reducedTransparencyFallbackColor={Color.white}
-                />
-              )}
-              <View style={[globalStyles.flex1, style]}>{children}</View>
-            </View>
-          </PanGestureHandler>
-        </TouchableWithoutFeedback>
-      </GestureHandlerRootView>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <PanGestureHandler onGestureEvent={handleGesture}>
+          <View style={[globalStyles.flex1, containerStyle]}>
+            {showBlurBackground ? (
+              <BlurView
+                style={globalStyles.blurViewStyle}
+                blurType={BlurTypeEnum.DARK}
+                blurAmount={Radius.radius5}
+                reducedTransparencyFallbackColor={Color.white}
+              />
+            ) : null}
+            {/* <TouchableWithoutFeedback onPress={onRequestClose}>  // Commenting due to scroll issue   */}
+            <View style={[globalStyles.flex1, style]}>{children}</View>
+            {/* </TouchableWithoutFeedback> */}
+          </View>
+        </PanGestureHandler>
+      </TouchableWithoutFeedback>
     </Modal>
   );
 };
