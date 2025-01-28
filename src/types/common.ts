@@ -511,4 +511,10 @@ export interface GetPickupGameTypes {
   system_location_id: number;
   use_waiting_list: boolean;
   uuid: string;
+  stop_automation_prior_to_start: string;
+}
+
+export interface EditPickupGameSuccessTypes {
+  status: string;
+  message: string;
 }

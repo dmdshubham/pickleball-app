@@ -287,6 +287,7 @@ export enum BracketBuilderEnum {
   UPCOMING = 'Upcoming',
   PAST = 'Past',
   ON_DATE = 'On date',
+  NEW_GAME = 'NewGame',
 }
 
 export enum BracketFormatEnum {

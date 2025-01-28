@@ -1,6 +1,7 @@
 export interface ScrambleBasicInfoProps {
   format: string;
   isEdit: boolean;
+  gameId: string;
 }
 
 export interface NewPickupGameDetailsTypes {

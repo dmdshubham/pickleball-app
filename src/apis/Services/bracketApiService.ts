@@ -1,5 +1,5 @@
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
-import { getData, postData } from '@apis/Config/commonRequests';
+import { getData, patchData, postData } from '@apis/Config/commonRequests';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 
 export const createNewPickupGame = async (param: NewPickupGameDetailsTypes) => {
@@ -21,5 +21,13 @@ export const getPickupGameDetails = async (gameId: string) => {
   const response = await getData(
     API_ENDPOINTS.GET_PICKUP_GAME_DETAILS + gameId,
   );
+  return response;
+};
+
+export const editPickupGameDetailsCall = async (
+  params: NewPickupGameDetailsTypes,
+  id: string,
+) => {
+  const response = await patchData(API_ENDPOINTS.EDIT_PICKUP_GAME + id, params);
   return response;
 };
