@@ -19,7 +19,8 @@ const AlreadyAcceptedCard = () => {
         gameId: gameId,
         isGameAccepted: true,
         isOrganiser: true,
-        format: BracketFormatEnum.KING_OF_THE_COURT, // TODO : format will dynamic once add API
+        format: BracketFormatEnum.SCRAMBLE,
+        // format: BracketFormatEnum.KING_OF_THE_COURT, // TODO : format will dynamic once add API
       },
     });
   };

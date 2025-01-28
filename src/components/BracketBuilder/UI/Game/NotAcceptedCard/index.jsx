@@ -17,7 +17,7 @@ const GameNotAcceptedCard = () => {
   const showGameInfo = () => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen:PICKUP_CREATED_GAMES,
-      params: {gameId:gameId, isGameAccepted: false, isOrganiser: true,format: BracketFormatEnum.ROUND_ROBIN, },
+      params: {gameId:gameId, isGameAccepted: false, isOrganiser: true,format: BracketFormatEnum.SCRAMBLE, },
     });
   };
 
