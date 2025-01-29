@@ -1,4 +1,6 @@
 /* eslint-disable complexity */
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
@@ -36,7 +38,6 @@ import {
   handleGoToSetting,
 } from '@utils/commonUtils';
 import { navigate, replace } from '@utils/navUtils';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   RefreshControl,
@@ -44,7 +45,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useDispatch } from 'react-redux';
 import Text from '../../../components/Text';
 import {
   Color,
@@ -99,8 +99,13 @@ const Courts = ({
   const [selectedNetlines, setSelectedNetlines] = useState<number[]>([]);
   const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<number[]>([]);
   const [totalCourts, setTotalCourts] = useState<number>(0);
-  const { courtsData, loading, refetch } = useFetchCourts(radius);
-
+  
+  const { courtsData, loading, refetch } = useFetchCourts(
+    radius,
+    searchedLocation?.latitude,
+    searchedLocation?.longitude
+  );
+  
   useEffect(() => {
     locationChange(location);
   }, [location]);
@@ -130,35 +135,6 @@ const Courts = ({
       setTotalCourts(0);
     }
   }, [courtsData?.Total, courtsData?.Data, dispatch]);
-
-  useEffect(() => {
-    const fetchLocationData = async () => {
-      if (searchedLocation) {
-        const addr = await getGeocodeFromLatLng(
-          searchedLocation?.latitude,
-          searchedLocation?.longitude,
-        );
-        const params = {
-          county: addr?.city,
-          lat: searchedLocation?.latitude,
-          long: searchedLocation?.longitude,
-          filter_by: SearchLocationFilter.CITY,
-          page: CountInt.count1,
-          amenities: selectedAmenities,
-          surface_features: selectedSurfaceFeatures,
-          netlines: selectedNetlines,
-          radius: sliderValue,
-        };
-        const data = await getCourtAPI(params);
-        setFilteredData(data?.Data || []);
-        setTotalCourts(data?.Total);
-      }
-    };
-    fetchLocationData();
-  }, [
-    searchedLocation,
-    sliderValue,
-  ]);
 
   const handleToggleFavorite = id => {
     if (isGuestLogin) {
@@ -434,3 +410,4 @@ const Courts = ({
 };
 
 export default Courts;
+
