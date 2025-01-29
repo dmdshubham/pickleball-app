@@ -21,7 +21,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys, Length, Timeout, ToastEnumType } from '@constants/common';
+import { ChatEnum, Keys, Length, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -35,9 +35,10 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import useFriendsPlaying from './hooks/useFriendsPlaying';
 import { navigate } from '@utils/navUtils';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import { ItemsProps } from './Types/types';
 import { useIsFocused } from '@react-navigation/native';
+import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
+import { useSendbirdChat } from '@sendbird/uikit-react-native';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -61,6 +62,7 @@ const NearbyTab = () => {
   const { getFriendsLookingToPlay } = useFriendsPlay();
   const { getGameRequests } = useGameRequest();
   const { handleFriendsPlaying, friendsPlayingList } = useFriendsPlaying();
+  const { sdk, currentUser } = useSendbirdChat();
 
   useFetchLocation({ setLocation });
 
@@ -190,16 +192,23 @@ const NearbyTab = () => {
       closePermissionPopUp();
     }
   };
-  const handleRedirection = (item: ItemsProps) => {
-    if (item?.channel_url) {
+
+  const handleRedirection = async(item: ItemsProps) => {
       setIsVisibleFriendsPlayingList(false);
-      navigate(GROUP_CHANNEL, {
-        channelUrl: item?.channel_url,
-      });
-    } else {
-      ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
-    }
+      const params: SendbirdGroupChannelCreateParams = {
+        invitedUserIds: [currentUser?.userId, item.uuid],
+        name: ChatEnum.PrivateChat,
+        isDistinct: true,
+        isDiscoverable: false,
+        isPublic: false,
+        isStrict: true,
+        operatorUserIds: [item.uuid],
+        customType: ChatEnum.PrivateChat,
+      };
+      const channel = await sdk.groupChannel.createChannel(params);
+      navigate(GROUP_CHANNEL, { channelUrl: channel.url });
   };
+
   const getTitle = () => {
     return profileImages?.length > Length.length1
       ? t('Labels.homeFeed.Friends')
