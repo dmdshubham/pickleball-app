@@ -29,7 +29,7 @@ const ProfileCircleHeader = ({
             styles.titleStyle,
             isPopupHeader ? { fontSize: FontSizes.fontMedium5 } : null,
           ]}>
-          {`${countToShow ? countToShow : profileImages.length} ${title} `}
+          {`${countToShow ? countToShow : profileImages?.length} ${title} `}
           <Text
             style={[
               styles.titleStyle,
