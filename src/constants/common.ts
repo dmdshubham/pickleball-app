@@ -753,6 +753,7 @@ export const CountInt = {
   count9: 9,
   count10: 10,
   count11: 11,
+  count60: 60,
   count91: 91,
 };
 
