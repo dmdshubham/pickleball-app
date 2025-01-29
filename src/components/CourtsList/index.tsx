@@ -40,7 +40,7 @@ const CourtsList = ({
       onEndReachedThreshold={onEndReachedThreshold}
       onEndReached={onEndReached}
       showsVerticalScrollIndicator={false}
-      keyExtractor={(item, index) => `${item.court_id}-${index}`}
+      keyExtractor={(item, index) => `${item?.court_id}-${index}`}
       scrollEnabled={scrollEnabled}
       nestedScrollEnabled
       refreshControl={refreshControl}
