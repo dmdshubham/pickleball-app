@@ -153,9 +153,6 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
     if (location?.latitude && location?.longitude) {
       const extraParam = `radius=${sliderValue}${filterParam}`
       getGameCourtList(location.latitude, location.longitude, extraParam );
-      if (!friendsLookingToPlayData) {
-        getFriendsLookingToPlay(initialPageCount);
-      }
     }
   }
 
