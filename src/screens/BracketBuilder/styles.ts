@@ -308,6 +308,10 @@ export const createAndPlayStyles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     marginVertical: rw(Spacing.small2),
   },
+  toggleWrapper: {
+    flex: Flex.flexPoint2,
+    alignItems:Alignment.flex_end
+  },
 });
 
 export const gameCardStyles = StyleSheet.create({
