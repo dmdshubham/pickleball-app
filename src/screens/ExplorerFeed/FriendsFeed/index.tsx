@@ -45,6 +45,7 @@ import NoLocationFriends from '@assets/images/noLocationFriends';
 import DeviceInfo from 'react-native-device-info';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
+import useFriendsPlaying from '@screens/HomeFeed/NearbyTab/hooks/useFriendsPlaying';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
@@ -73,18 +74,31 @@ const FriendsFeed = () => {
 
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
 
+  const [profileImages, setProfileImages] = useState<string[]>([]);
+  const { friendsPlayingList } = useFriendsPlaying();
+
+  useEffect(() => {
+    let profileImages:string[] = [];
+    if(friendsPlayingList && friendsPlayingList.data.length) {
+      profileImages = friendsPlayingList && friendsPlayingList.data.map(
+        item => item.profile_image,
+      );
+    }
+    setProfileImages(profileImages);
+  }, [friendsPlayingList]);
+
   const toggleView = useCallback(() => {
     setIsListView(prevState => !prevState);
   }, []);
   const getNearByContent = () => {
     switch (listData.length) {
-      case 0:
-        const no = t('Labels.exploreScreen.No');
-        return `${no} ${t('Labels.exploreScreen.friends')} `;
-      case 1:
-        return `1 ${t('Labels.exploreScreen.friend')} `;
-      default:
-        return `${listData.length} ${t('Labels.exploreScreen.friends')} `;
+    case 0:
+      const no = t('Labels.exploreScreen.No');
+      return `${no} ${t('Labels.exploreScreen.friends')} `;
+    case 1:
+      return `1 ${t('Labels.exploreScreen.friend')} `;
+    default:
+      return `${listData.length} ${t('Labels.exploreScreen.friends')} `;
     }
   };
 
@@ -109,7 +123,7 @@ const FriendsFeed = () => {
         friendsData => friendsData.friends[0].profile_image,
       );
     }
-    if (!profilePics.length) return null;
+    if (!profilePics.length) {return null;}
     if (!isGuestLogin) {
       return (
         <ProfileCircleHeader
@@ -252,6 +266,7 @@ const FriendsFeed = () => {
       {isVisibleFriendsPlayingList ? (
         <PlayingFriendListPopup
           handleClose={() => setIsVisibleFriendsPlayingList(false)}
+          profileImages={profileImages}
         />
       ) : null}
       {showGuestModal ? (
