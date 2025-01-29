@@ -3,6 +3,8 @@ import {
   gameRequestApi,
   gameRequestRejectApi,
   pickupGameInvitationsApi,
+  pickupGameRequestAcceptApi,
+  pickupGameRequestRejectApi,
 } from '@apis/Services/gameRequestApiService';
 import { GameRequestEndpointParams } from '@apis/Types';
 import { SliceNames, ToastEnumType } from '@constants/common';
@@ -65,6 +67,33 @@ export const pickupGameInvitations = createAsyncThunk(
     }
   },
 );
+
+export const pickupGameRequestAccept = createAsyncThunk(
+  `${SliceNames.gameRequest}/pickupGameRequestAcceptSlice`,
+  async (gameId: number, { rejectWithValue }) => {
+    try {
+      const response = await pickupGameRequestAcceptApi(gameId);
+      return { response, gameId };
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GAME_REQUEST_ACCEPT);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const pickupGameRequestReject = createAsyncThunk(
+  `${SliceNames.gameRequest}/pickupGameRequestRejectSlice`,
+  async (gameId: number, { rejectWithValue }) => {
+    try {
+      const response = await pickupGameRequestRejectApi(gameId);
+      return { response, gameId };
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GAME_REQUEST_REJECT);
+      return rejectWithValue(error);
+    }
+  },
+);
+
 
 const gameRequestSlice = createSlice({
   name: SliceNames.gameRequest,
@@ -159,6 +188,38 @@ const gameRequestSlice = createSlice({
         state.loading = false;
         gameRequestSlice.error = action.error.message;
         state.gameInvitations = null;
+      });
+    builder
+      .addCase(pickupGameRequestAccept.pending, state => {
+        state.loading = true;
+        state.error = null;
+        state.requestActionSuccess = false;
+      })
+      .addCase(pickupGameRequestAccept.fulfilled, (state, action) => {
+        state.loading = false;
+        state.requestActionSuccess = true;
+        ShowGlobalToast('Alert.gameRequestAccpeted', ToastEnumType.success);
+      })
+      .addCase(pickupGameRequestAccept.rejected, (state, action) => {
+        state.loading = false;
+        gameRequestSlice.error = action.error.message;
+        state.requestActionSuccess = false;
+      });
+    builder
+      .addCase(pickupGameRequestReject.pending, state => {
+        state.loading = true;
+        state.error = null;
+        state.requestActionSuccess = false;
+      })
+      .addCase(pickupGameRequestReject.fulfilled, (state, action) => {
+        state.loading = false;
+        state.requestActionSuccess = true;
+        ShowGlobalToast('Alert.gameRequestRejected', ToastEnumType.success);
+      })
+      .addCase(pickupGameRequestReject.rejected, (state, action) => {
+        state.loading = false;
+        state.requestActionSuccess = false;
+        gameRequestSlice.error = action.error.message;
       });
   },
 });
