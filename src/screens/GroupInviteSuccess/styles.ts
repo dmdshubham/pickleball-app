@@ -1,11 +1,12 @@
 import {
   Alignment,
   Color,
+  Dimension,
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
   Percentages,
-  Position,
   Spacing,
   windowHeight,
 } from '@constants/common';
@@ -13,12 +14,15 @@ import { isiOS } from '@constants/platform';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
+  container: {
+    flex: Dimension.xxxxSmall2,
+    justifyContent: Alignment.flex_end,
+    marginBottom: isiOS ? windowHeight * 0.12 : windowHeight * 0.16,
+  },
   modalView: {
     width: Percentages.percent85,
     backgroundColor: Color.black,
-    position: Position.absolute,
     alignSelf: Alignment.center,
-    top: windowHeight * 0.35,
     paddingVertical: Spacing.large3,
     paddingHorizontal: Spacing.large2,
     borderRadius: Spacing.medium4,
@@ -33,6 +37,7 @@ export const styles = StyleSheet.create({
   },
   listContainer: {
     marginTop: Spacing.medium2,
+    maxHeight: Height.height150,
   },
   invitedLable: {
     color: Color.white,
@@ -43,9 +48,8 @@ export const styles = StyleSheet.create({
   secondModalView: {
     width: Percentages.percent85,
     backgroundColor: Color.black,
-    position: Position.absolute,
     alignSelf: Alignment.center,
-    bottom: isiOS ? windowHeight * 0.12 : windowHeight * 0.16,
+    marginTop: Spacing.large3,
     paddingVertical: Spacing.large3,
     paddingHorizontal: Spacing.large2,
     borderRadius: Spacing.medium4,
