@@ -6,13 +6,15 @@ import { ArrowDown } from '@assets/images';
 import { styles } from './styles';
 import TimePickerModal from 'react-native-modal-datetime-picker';
 import moment, { Moment } from 'moment';
-import { rf } from '@utils/commonUtils';
+import { getTimeDifferenceFromUTC, rf } from '@utils/commonUtils';
+import { SignEnum, Times } from '@enums/ENUM';
 interface TimeComponentProps {
   selectedTime: string | null; 
   setSelectedTime: (val: Moment) => void; 
   label: string;
 } 
 const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentProps) => {
+  const { hours, minutes, sign } = getTimeDifferenceFromUTC();
   const [isDatePickerVisible, setDatePickerVisibility] = useState<boolean>(false);
   const showDatePicker = () => {
     setDatePickerVisibility(true);
@@ -26,6 +28,22 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
     hideDatePicker();
   };
 
+  let timeWithTimeZone = () => {
+    const timeInTimeZone = moment(selectedTime?.timestamp);
+    if (sign === SignEnum.plus) {
+      timeInTimeZone
+        .subtract(hours, Times.HOURS)
+        .subtract(minutes, Times.MINUTES);
+    } else if (sign === SignEnum.minus) {
+      timeInTimeZone.add(hours, Times.HOURS).add(minutes, Times.MINUTES);
+    }
+    return timeInTimeZone;
+  };
+
+  const updatedTime = selectedTime?.timestamp
+    ? timeWithTimeZone()
+    : selectedTime;
+
   moment.locale('en');
 
   return (
@@ -38,8 +56,8 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
           <View style={[styles.dateTextContainer]}>
             <Text
               content={
-                selectedTime
-                  ? moment(selectedTime).local().format(DateFormat.HH_MM_A)
+                updatedTime
+                  ? moment(updatedTime).format(DateFormat.HH_MM_A)
                   : label
               }
               fontFamily={Fonts.workSansMedium}
@@ -53,7 +71,7 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
       <TimePickerModal
         isVisible={isDatePickerVisible}
         mode="time"
-        date={selectedTime ? moment(selectedTime).toDate() : new Date()}
+        date={updatedTime ? moment(updatedTime).toDate() : moment().toDate()}
         onConfirm={handleConfirm}
         onCancel={hideDatePicker}
         is24Hour={false}

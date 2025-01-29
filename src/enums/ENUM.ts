@@ -60,6 +60,8 @@ export enum Times {
   HOUR = 'hour',
   MINUTE = 'minute',
   SECOND = 'second',
+  HOURS = 'hours',
+  MINUTES = 'minutes'
 }
 
 export const Affirmatives = Object.freeze({
@@ -333,4 +335,9 @@ export enum SkillSelectionMode {
 
 export enum CalenderMode {
   TIME = 'time',
+}
+
+export enum SignEnum {
+  plus = '+',
+  minus = '-'
 }
