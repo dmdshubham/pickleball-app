@@ -100,6 +100,7 @@ const NewGameCourt = () => {
   };
 
   const nextPress = async () => {
+    if (!selectedItem) return;
     const updatedGameData = {
       ...gameData,
       location_id: selectedItem,
@@ -108,8 +109,6 @@ const NewGameCourt = () => {
       const response = await sendNewGameDetails(updatedGameData);
       if (response) {
         navigate(NEW_GAME_SUCCESS, { response: response });
-      } else {
-        return;
       }
     } catch (error) {
       alertBox(error);
@@ -117,9 +116,10 @@ const NewGameCourt = () => {
   };
 
   const _handleLoadMore = () => {
-    if (!isLoadMore) {
+    if (!isLoadMore && currentLat !== null && currentLong !== null) {
       const pageValue =
-        filteredData && filteredData?.length / Length.length20 + Length.length1;
+        filteredData &&
+        Math.ceil(filteredData?.length / Length.length20) + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
           lat: currentLat,
@@ -130,13 +130,17 @@ const NewGameCourt = () => {
         setIsLoadMore(true);
         dispatch(getCourts(courtParams))
           .then(res => {
-            if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes => prevRes?.concat(res?.payload?.Data));
+            if (
+              res?.meta?.requestStatus === Status.FULLFILLED &&
+              res?.payload?.Data?.length
+            ) {
+              setFilteredData(prevRes => [
+                ...(prevRes || []),
+                ...res.payload.Data,
+              ]);
             }
           })
           .finally(() => setIsLoadMore(false));
-      } else {
-        null;
       }
     }
   };
@@ -152,7 +156,7 @@ const NewGameCourt = () => {
       <ActivityIndicatorComponent
         visible={!filteredData || loading || courtLoading}
       />
-     <View style={styles.container}>
+      <View style={styles.container}>
         <Text
           content={'Labels.gameScreen.selectCourt'}
           fontFamily={Fonts.workSansMedium}
@@ -195,9 +199,9 @@ const NewGameCourt = () => {
               handleToggleFavourite={handleToggleFavourite}
               favCourtIds={favCourtIds}
               onPressCall={true}
-              ListFooterComponent={() => {
-                return <>{isLoadMore ? <PaginationFooter /> : null}</>;
-              }}
+              ListFooterComponent={() =>
+                isLoadMore ? <PaginationFooter /> : null
+              }
               onEndReached={_handleLoadMore}
               onEndReachedThreshold={PointValue.point2}
               isBorderSelection
