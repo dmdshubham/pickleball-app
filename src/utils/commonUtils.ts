@@ -16,6 +16,7 @@ import {
   CalendarGameType,
   LocationDeltas,
   SearchLocationFilter,
+  SignEnum,
 } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, Labels } from '@constants/labels';
@@ -757,6 +758,6 @@ export const getTimeDifferenceFromUTC = () => {
 
     const hours = Math.floor(offsetMinutes / CountInt.count60);
     const minutes = Math.abs(offsetMinutes % CountInt.count60);
-    const sign = offsetMinutes >= CountInt.count0 ? '+' : '-';
+    const sign = offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
     return { hours, minutes, sign };
   };
