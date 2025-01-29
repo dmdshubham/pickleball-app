@@ -756,7 +756,7 @@ export const getTimeDifferenceFromUTC = () => {
     const localTime = moment();
     const offsetMinutes = localTime.utcOffset();
 
-    const hours = Math.floor(offsetMinutes / CountInt.count60);
+    const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
     const minutes = Math.abs(offsetMinutes % CountInt.count60);
     const sign = offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
     return { hours, minutes, sign };
