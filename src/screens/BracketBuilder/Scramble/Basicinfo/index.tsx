@@ -249,6 +249,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     ) {
       return ShowGlobalToast('Alert.ageRangeError', ToastEnumType.error);
     }
+    else if (
+      parseFloat(ratingFrom) > parseFloat(ratingTo) ||
+      parseFloat(ratingFrom) == parseFloat(ratingTo)
+    ) {
+      return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
+    }
     //TODO : Not confirm login meanwhile come from backend
     // else if (selectedStartDate != selectedEndDate) {
     //   return ShowGlobalToast('Alert.startDateValidation', ToastEnumType.error);
