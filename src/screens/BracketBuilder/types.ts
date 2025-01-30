@@ -332,6 +332,7 @@ export interface PickupGamesDataType {
   is_organizer: boolean;
   location_description: string;
   max_players: number;
+  players_count: number;
   name: string;
   player_group_id: number;
   playoff_format: boolean;

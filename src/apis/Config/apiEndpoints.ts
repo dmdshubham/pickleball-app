@@ -90,6 +90,7 @@ const API_ENDPOINTS = {
   REPORT_USER: '/v1/users/report',
   EDIT_PICKUP_GAME: 'v1/pickup-games/pickup_games/',
   GET_MY_PICKUP_GAMES: 'v1/pickup-games/mypickup-games?',
+  DELETE_PICKUP_GAMES: 'v1/pickup-games/',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -98,7 +99,7 @@ const API_ENDPOINTS = {
   PICKUP_GAME_INVITE_GROUPS: `${PICKUP_GAME_ENDPOINT}/invite-groups`,
   GAME_INVITATIONS: 'invitations',
   PICKUP_UPCOMING_GAME: `${PICKUP_GAME_ENDPOINT}/mypickup-games`,
-  PICKUP_GAME_INVITES:`${PICKUP_GAME_ENDPOINT}/user/invited`,
+  PICKUP_GAME_INVITES: `${PICKUP_GAME_ENDPOINT}/user/invited`,
 };
 
 export default API_ENDPOINTS;

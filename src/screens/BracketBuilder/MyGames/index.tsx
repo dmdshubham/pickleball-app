@@ -258,8 +258,8 @@ const MyGames = () => {
               <GameCard
                 gameTitle={item?.name}
                 gameLevel={'10'} //TODO : This is static for now. WIll do it once get from API
-                players={String(item?.max_players)}
-                age={String(item?.age_range_from + ' - ' + item?.age_range_to)}
+                players={String(5)} // item?.players_count  TODO : This is static for now. WIll do it once get from API
+                age={String(item?.age_range_from + '-' + item?.age_range_to)}
                 roundName={getPickupGameFormat(item?.bracket_format_id)}
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
@@ -285,21 +285,23 @@ const MyGames = () => {
             onMomentumScrollBegin={resetMomentumInvited}
             renderItem={({ item }) => (
               <BracketsInviteCard
-                inviterUserImg={
-                  'https://images.pexels.com/photos/4725133/pexels-photo-4725133.jpeg'
-                } //TODO : not getting
-                inviterName={'Jane Kelly'} // TODO : not getting
+                inviterUserImg={item?.organizer?.organizer_profile_image}
+                inviterName={
+                  item?.organizer?.organizer_first_name +
+                  ' ' +
+                  item?.organizer?.organizer_last_name
+                }
                 age={String(item?.age_range_from + ' - ' + item?.age_range_to)}
                 gameLevel={'10'} // TODO : not getting
                 tournamentName={item?.name}
-                players={String(item?.max_players)} // TODO : Confirm it
+                players={String(item?.players_count)}
                 gameFormat={getPickupGameFormat(item?.bracket_format_id)}
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
-                invitedDate={moment('2025-01-06T11:30:00').format(
+                invitedDate={moment(item.invited_on).format(
                   DateFormat.MMM_DD_h_MM_A,
-                )} // TODO : not getting
+                )}
                 location={item.location_description}
                 acceptInvitedGame={() => handlePressAccept(item?.uuid)}
                 declineInvitedGame={() => handlePressReject(item?.uuid)}

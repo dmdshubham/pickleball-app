@@ -57,6 +57,7 @@ import friendsPlayingListSlice from '@screens/HomeFeed/NearbyTab/reducers/friend
 import upcomingGameSlice from '@screens/HomeFeed/NewsTab/reducers/upcomingGameSlice';
 import removeFromGameSlice from './removeFromGameSlice';
 import editPickupGameDetailsSlice from './editPickupGameDetailsSlice';
+import deletePickupGameSlice from './deletePickupGameSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -116,6 +117,7 @@ const appReducer = combineReducers({
   upcomingGameSlice: upcomingGameSlice,
   removePlayerFromGame: removeFromGameSlice,
   editPickupGameDetails: editPickupGameDetailsSlice,
+  deletePickupGame: deletePickupGameSlice,
 });
 
 const rootReducer = (state, action) => {
