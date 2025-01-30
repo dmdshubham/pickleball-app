@@ -3,9 +3,9 @@ import Text from '@components/Text';
 import { Alignment, Color, DateFormat, Dimension, Fonts, FontSizes } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
-import React, { useEffect } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
-import { DummyUserImage, gameId } from '../../../../../data/DummyDataList';
+import { DummyUserImage } from '../../../../../data/DummyDataList';
 import GameNotAcceptedButton from '../GameNotAcceptButton';
 import { styles } from './style';
 import {t} from 'i18next'
@@ -14,29 +14,39 @@ import { BracketFormatEnum } from '@enums/ENUM';
 import moment from 'moment';
 import { getPickupGameFormat } from '@utils/commonUtils';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
+import { useDispatch } from 'react-redux';
+import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
+import { useIsFocused } from '@react-navigation/native';
 
 const GameNotAcceptedCard = ({gameData,handleAction}) => {
+  const isFocused= useIsFocused();
   const {  acceptPickupGameRequest, rejectPickupGameRequest,requestActionSuccess} = useGameRequest();
+
+  const dispatch=useDispatch();
 
   const showGameInfo = () => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen:PICKUP_CREATED_GAMES,
-      params: {gameId:gameId, isGameAccepted: false, isOrganiser: true,format: BracketFormatEnum.SCRAMBLE, },
+      params: {gameId:gameData.uuid, isGameAccepted: false, isOrganiser: true,format: BracketFormatEnum.SCRAMBLE, },
     });
   };
 
-  const handlePressAccept=(()=>{
-    acceptPickupGameRequest(gameData.uuid)
-  });
-  const handlePressDecline=(()=>{
-    rejectPickupGameRequest(gameData.uuid)
-  });
+  const handlePressAccept=(useCallback(()=>{
+    acceptPickupGameRequest(gameData.uuid);
+  },[]));
+
+  const handlePressDecline=(useCallback(()=>{
+    rejectPickupGameRequest(gameData.uuid);
+  },[]));
   
   useEffect(()=>{
-    if(requestActionSuccess) {
+    if(requestActionSuccess && isFocused) {
       handleAction(gameData.uuid);
     }
-  },[requestActionSuccess]);
+    return ()=>{
+      dispatch(resetActionStatus());
+    };
+  },[requestActionSuccess,isFocused]);
 
   return (
     <TouchableOpacity onPress={showGameInfo} style={styles.wrapper}>
