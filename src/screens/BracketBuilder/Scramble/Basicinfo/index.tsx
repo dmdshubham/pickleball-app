@@ -248,19 +248,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       parseInt(fromValue) == parseInt(toValue)
     ) {
       return ShowGlobalToast('Alert.ageRangeError', ToastEnumType.error);
-    }
-    else if (
+    } else if (
       parseFloat(ratingFrom) > parseFloat(ratingTo) ||
       parseFloat(ratingFrom) == parseFloat(ratingTo)
     ) {
       return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
     }
-    //TODO : Not confirm login meanwhile come from backend
-    // else if (selectedStartDate != selectedEndDate) {
-    //   return ShowGlobalToast('Alert.startDateValidation', ToastEnumType.error);
-    // }
     const data = {
-      bracket_format_id: format == BracketFormatEnum.SCRAMBLE ? 1 : 4,
+      bracket_format_id: format == BracketFormatEnum.SCRAMBLE ? 1 : 4, // TODO : static for now
       format_id: bracketType,
       name: eventName,
       gender: gender,
