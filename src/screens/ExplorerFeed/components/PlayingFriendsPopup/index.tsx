@@ -7,16 +7,38 @@ import { FriendsListPopupProps } from '../FriendsListPopup/types';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import RenderFriendsPlayingList from './RenderFriendsPlayingList';
 import { useTranslation } from 'react-i18next';
+import { ItemsProps } from '@screens/HomeFeed/NearbyTab/Types/types';
+import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
+import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import { ChatEnum } from '@constants/common';
+import { GROUP_CHANNEL } from '@constants/screens';
+import { navigate } from '@utils/navUtils';
 
 const PlayingFriendListPopup = ({
   handleClose,
   headerTitle,
   headerSubTitle,
   friendsPlayingList,
-  handleRedirection,
   profileImages,
 }: FriendsListPopupProps) => {
   const { t } = useTranslation();
+  const { sdk, currentUser } = useSendbirdChat();
+
+  const handleRedirection = async (item: ItemsProps) => {
+    handleClose();
+    const params: SendbirdGroupChannelCreateParams = {
+      invitedUserIds: [currentUser?.userId, item.uuid],
+      name: ChatEnum.PrivateChat,
+      isDistinct: true,
+      isDiscoverable: false,
+      isPublic: false,
+      isStrict: true,
+      operatorUserIds: [item.uuid],
+      customType: ChatEnum.PrivateChat,
+    };
+    const channel = await sdk.groupChannel.createChannel(params);
+    navigate(GROUP_CHANNEL, { channelUrl: channel.url });
+  };
   return (
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>

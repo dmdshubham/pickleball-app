@@ -8,7 +8,7 @@ import {
   Linking,
 } from 'react-native';
 import { styles } from './styles';
-import { ChatEnum, Color, Length, Spacing } from '../../../constants/common';
+import { Color, Length, Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
@@ -38,7 +38,7 @@ import {
 } from '@constants/settingConstants';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { EXPLORE_FEED, GROUP_CHANNEL } from '@constants/screens';
+import { EXPLORE_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import NoLocationFriends from '@assets/images/noLocationFriends';
@@ -46,10 +46,7 @@ import DeviceInfo from 'react-native-device-info';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import useFriendsPlaying from '@screens/HomeFeed/NearbyTab/hooks/useFriendsPlaying';
-import { ItemsProps } from '@screens/HomeFeed/NearbyTab/Types/types';
-import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
-import { navigate } from '@utils/navUtils';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
@@ -235,21 +232,6 @@ const FriendsFeed = () => {
     );
   };
 
-  const handleRedirection = async (item: ItemsProps) => {
-    setIsVisibleFriendsPlayingList(false);
-    const params: SendbirdGroupChannelCreateParams = {
-      invitedUserIds: [currentUser?.userId, item.uuid],
-      name: ChatEnum.PrivateChat,
-      isDistinct: true,
-      isDiscoverable: false,
-      isPublic: false,
-      isStrict: true,
-      operatorUserIds: [item.uuid],
-      customType: ChatEnum.PrivateChat,
-    };
-    const channel = await sdk.groupChannel.createChannel(params);
-    navigate(GROUP_CHANNEL, { channelUrl: channel.url });
-  };
   const getTitle = () => {
     return profileImages?.length > Length.length1
       ? t('Labels.homeFeed.Friends')
@@ -299,7 +281,6 @@ const FriendsFeed = () => {
           handleClose={() => setIsVisibleFriendsPlayingList(false)}
           headerTitle={getTitle()}
           headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
-          handleRedirection={item => handleRedirection(item)}
         />
       ) : null}
       {showGuestModal ? (
