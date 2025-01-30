@@ -27,7 +27,7 @@ const GameNotAcceptedCard = ({gameData,handleAction}) => {
   const showGameInfo = () => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen:PICKUP_CREATED_GAMES,
-      params: {gameId:gameData.uuid, isGameAccepted: false, isOrganiser: true,format: BracketFormatEnum.SCRAMBLE, },
+      params: {gameId:gameData.uuid, isGameAccepted: false, isOrganiser: true,format: getPickupGameFormat(gameData.bracket_format_id) },
     });
   };
 
@@ -38,7 +38,7 @@ const GameNotAcceptedCard = ({gameData,handleAction}) => {
   const handlePressDecline=(useCallback(()=>{
     rejectPickupGameRequest(gameData.uuid);
   },[]));
-  
+
   useEffect(()=>{
     if(requestActionSuccess && isFocused) {
       handleAction(gameData.uuid);

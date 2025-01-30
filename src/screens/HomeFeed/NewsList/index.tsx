@@ -44,8 +44,9 @@ const NewsList = ({ newsData }) => {
   const { getUserRecentPaddle, newsPaddle } = useGetPaddles();
   const [pickupGameInviteList, setPickupGameInviteList] =
     useState<PickupInvitesResponse>();
+
   const isFocused = useIsFocused();
-  const { invitedList } = usePickupInvites();
+  const { invitedList, fetchPickupInvitations } = usePickupInvites();
 
   const {
     handleUpcomingGame,
@@ -62,10 +63,11 @@ const NewsList = ({ newsData }) => {
     useCallback(() => {
       const pickupParams = {
         page: CountInt.count1,
-        limit: CountInt.count10,
+        limit: CountInt.count1,
         view: pickupGameViewType.upcomingGames,
       };
       getPickupUpcomingGameData(pickupParams);
+      fetchPickupInvitations(CountInt.count1, CountInt.count2);
     }, [isFocused]),
   );
 

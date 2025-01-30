@@ -1,8 +1,8 @@
 interface ItemProps {
   title: string;
   date: string;
-  time: string;  // minutes of read
-  image?: string
+  time: string; // minutes of read
+  image?: string;
 }
 export interface ListItemProps {
   item: ItemProps;
@@ -46,8 +46,9 @@ export interface PickupInvitesResponse {
 }
 export interface UsePickupInvites {
   invitedList: PickupInvitesResponse | null;
-  loading: boolean;
-  loadingMore: boolean;
-  hasMoreData: boolean;
-  loadMoreCourts: () => void;
+  inviteLoading: boolean;
+  inviteLoadMore: boolean;
+  inviteHasMoreData: boolean;
+  loadMoreInvitedList: () => void;
+  fetchPickupInvitations: (page: number, limit: number) => void;
 }

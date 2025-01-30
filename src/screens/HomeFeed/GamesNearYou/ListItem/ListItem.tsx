@@ -8,7 +8,7 @@ import {
   LocBlack,
 } from '@assets/images';
 import Text from '@components/Text';
-import { Fonts, FontSizes } from '@constants/common';
+import { Fonts, FontSizes, HitSlop } from '@constants/common';
 import { LocationListItemProps } from '../Types/types';
 import { Labels } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
@@ -78,7 +78,14 @@ const ListItem = ({
         </View>
       </View>
       {isPopupHeader ? (
-        <TouchableOpacity onPress={onClosePress}>
+        <TouchableOpacity
+          hitSlop={{
+            top: HitSlop.hitSlop30,
+            bottom: HitSlop.hitSlop30,
+            left: HitSlop.hitSlop50,
+            right: HitSlop.hitSlop50,
+          }}
+          onPress={onClosePress}>
           <CloseYellow />
         </TouchableOpacity>
       ) : (

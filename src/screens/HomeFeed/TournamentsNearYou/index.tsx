@@ -3,7 +3,7 @@ import { View, FlatList, TouchableOpacity, Linking } from 'react-native';
 import { styles } from './styles';
 import { CloseYellow, Tournaments_near, TableList } from '@assets/images';
 import Text from '@components/Text';
-import { Color, FontSizes, Fonts } from '@constants/common';
+import { Color, FontSizes, Fonts, HitSlop } from '@constants/common';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import ListItem from './ListItem/ListItem';
@@ -113,6 +113,12 @@ const TournamentsNearYou = ({
             </View>
             <TouchableOpacity
               onPress={handleCloseTournaments}
+              hitSlop={{
+                top: HitSlop.hitSlop30,
+                bottom: HitSlop.hitSlop30,
+                left: HitSlop.hitSlop50,
+                right: HitSlop.hitSlop50,
+              }}
               style={styles.closeImgStyle}>
               <CloseYellow />
             </TouchableOpacity>
