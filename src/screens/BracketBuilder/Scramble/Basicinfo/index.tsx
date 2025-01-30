@@ -249,12 +249,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     ) {
       return ShowGlobalToast('Alert.ageRangeError', ToastEnumType.error);
     }
-    //TODO : Not confirm login meanwhile come from backend
-    // else if (selectedStartDate != selectedEndDate) {
-    //   return ShowGlobalToast('Alert.startDateValidation', ToastEnumType.error);
-    // }
     const data = {
-      bracket_format_id: format == BracketFormatEnum.SCRAMBLE ? 1 : 4,
+      bracket_format_id: 4, //TODO : It will static for now as discuss with Sourav. Will Change once discussion over
       format_id: bracketType,
       name: eventName,
       gender: gender,
