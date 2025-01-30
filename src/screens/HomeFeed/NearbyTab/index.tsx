@@ -14,14 +14,14 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { GROUP_CHANNEL, HOME_FEED } from '@constants/screens';
+import { HOME_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { ChatEnum, Keys, Length, Timeout } from '@constants/common';
+import { Keys, Length, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -34,10 +34,7 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import useFriendsPlaying from './hooks/useFriendsPlaying';
-import { navigate } from '@utils/navUtils';
-import { ItemsProps } from './Types/types';
 import { useIsFocused } from '@react-navigation/native';
-import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 
 const NearbyTab = () => {
@@ -76,19 +73,19 @@ const NearbyTab = () => {
         location.longitude,
         willing_to_travel_miles ?? SliderValues.MIN,
       );
-      const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`
+      const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`;
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
         location.latitude,
         location.longitude,
         extraParam,
       );
-    if (!isGuestLogin) {
-      handleFriendsPlaying({
-        latitude: location.latitude,
-        longitude: location.longitude,
-      });
-    }
+      if (!isGuestLogin) {
+        handleFriendsPlaying({
+          latitude: location.latitude,
+          longitude: location.longitude,
+        });
+      }
     }
   }, [location]);
 
@@ -113,11 +110,11 @@ const NearbyTab = () => {
     [hasPermission],
   );
   useEffect(() => {
-    let profileImages:string[] = [];
-    if(friendsPlayingList && friendsPlayingList.data.length){
-      profileImages = friendsPlayingList && friendsPlayingList.data.map(
-        item => item.profile_image,
-      );
+    let profileImages: string[] = [];
+    if (friendsPlayingList && friendsPlayingList.data.length) {
+      profileImages =
+        friendsPlayingList &&
+        friendsPlayingList.data.map(item => item.profile_image);
     }
     setProfileImages(profileImages);
   }, [friendsPlayingList]);
@@ -193,22 +190,6 @@ const NearbyTab = () => {
     }
   };
 
-  const handleRedirection = async(item: ItemsProps) => {
-      setIsVisibleFriendsPlayingList(false);
-      const params: SendbirdGroupChannelCreateParams = {
-        invitedUserIds: [currentUser?.userId, item.uuid],
-        name: ChatEnum.PrivateChat,
-        isDistinct: true,
-        isDiscoverable: false,
-        isPublic: false,
-        isStrict: true,
-        operatorUserIds: [item.uuid],
-        customType: ChatEnum.PrivateChat,
-      };
-      const channel = await sdk.groupChannel.createChannel(params);
-      navigate(GROUP_CHANNEL, { channelUrl: channel.url });
-  };
-
   const getTitle = () => {
     return profileImages?.length > Length.length1
       ? t('Labels.homeFeed.Friends')
@@ -217,9 +198,9 @@ const NearbyTab = () => {
   return (
     <View style={styles.container}>
       {loading ? (
-        <ActivityIndicatorComponent visible={loading && isFocused}  />
+        <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
-        <>         
+        <>
           <NearbyGridView />
           {!isGuestLogin && profileImages?.length > 0 ? (
             <View style={styles.friendsPlaying}>
@@ -251,7 +232,6 @@ const NearbyTab = () => {
               handleClose={() => setIsVisibleFriendsPlayingList(false)}
               headerTitle={getTitle()}
               headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
-              handleRedirection={item => handleRedirection(item)}
             />
           ) : null}
           {showGuestModal ? (
