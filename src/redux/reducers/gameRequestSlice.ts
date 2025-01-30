@@ -57,7 +57,7 @@ export const gameRequestReject = createAsyncThunk(
 
 export const pickupGameInvitations = createAsyncThunk(
   `${SliceNames.gameRequest}/pickupGameInvitationsSlice`,
-  async (gameId: number, { rejectWithValue }) => {
+  async (gameId: string, { rejectWithValue }) => {
     try {
       const response = await pickupGameInvitationsApi(gameId);
       return { response, gameId };
@@ -70,7 +70,7 @@ export const pickupGameInvitations = createAsyncThunk(
 
 export const pickupGameRequestAccept = createAsyncThunk(
   `${SliceNames.gameRequest}/pickupGameRequestAcceptSlice`,
-  async (gameId: number, { rejectWithValue }) => {
+  async (gameId: string, { rejectWithValue }) => {
     try {
       const response = await pickupGameRequestAcceptApi(gameId);
       return { response, gameId };
@@ -83,7 +83,7 @@ export const pickupGameRequestAccept = createAsyncThunk(
 
 export const pickupGameRequestReject = createAsyncThunk(
   `${SliceNames.gameRequest}/pickupGameRequestRejectSlice`,
-  async (gameId: number, { rejectWithValue }) => {
+  async (gameId: string, { rejectWithValue }) => {
     try {
       const response = await pickupGameRequestRejectApi(gameId);
       return { response, gameId };
@@ -94,11 +94,10 @@ export const pickupGameRequestReject = createAsyncThunk(
   },
 );
 
-
 const gameRequestSlice = createSlice({
   name: SliceNames.gameRequest,
   initialState: {
-    gameInvitations:null,
+    gameInvitations: null,
     gameRequestData: null,
     requestActionSuccess: false,
     actionGameId: 0,
@@ -111,12 +110,12 @@ const gameRequestSlice = createSlice({
         let updatedRequests = state?.gameRequestData?.data.filter(
           (gameRequest: any) => gameRequest.game.id !== action.payload,
         );
-        const updatedCount = state?.gameRequestData.total_count - 1
-        state.gameRequestData = { 
-          ...state.gameRequestData, 
+        const updatedCount = state?.gameRequestData.total_count - 1;
+        state.gameRequestData = {
+          ...state.gameRequestData,
           data: updatedRequests,
-          total_count: updatedCount
-        }
+          total_count: updatedCount,
+        };
       }
     },
   },
