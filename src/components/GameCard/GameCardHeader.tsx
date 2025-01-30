@@ -17,6 +17,7 @@ import {
   Fonts,
   FontSizes,
   GameType,
+  HitSlop,
   ResizeMode,
   Spacing,
 } from '@constants/common';
@@ -51,7 +52,9 @@ const GameCardHeader = ({
   };
 
   const getGameTitleColor = (gameType: string) => {
-    if (gameType === GameType.DOUBLES) return Color.white;
+    if (gameType === GameType.DOUBLES) {
+      return Color.white;
+    }
     return Color.black;
   };
 
@@ -103,7 +106,10 @@ const GameCardHeader = ({
                   style={styles.userImage}
                 />
               ) : (
-                <DefaultUserImg height={Spacing.medium2} width={Spacing.medium2} />
+                <DefaultUserImg
+                  height={Spacing.medium2}
+                  width={Spacing.medium2}
+                />
               )}
             </View>
             <Text
@@ -119,7 +125,15 @@ const GameCardHeader = ({
         <View style={styles.singlesBatImg}>{getGameIcon(item.gameFormat)}</View>
       )}
       {isGameInfoHeader && (
-        <TouchableOpacity style={styles.crossContainer} onPress={goBack}>
+        <TouchableOpacity
+          hitSlop={{
+            top: HitSlop.hitSlop30,
+            bottom: HitSlop.hitSlop30,
+            left: HitSlop.hitSlop50,
+            right: HitSlop.hitSlop50,
+          }}
+          style={styles.crossContainer}
+          onPress={goBack}>
           <CrossIcon color={getGameTitleColor(item.gameFormat)} />
         </TouchableOpacity>
       )}
