@@ -6,7 +6,7 @@ import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { GamePermissionPopupProps } from './types';
 import Text from '@components/Text';
-import { GameRepeateOptions, InviteOtherOption, MsgAdminOption } from '@constants/common';
+import { GameRepeateOptions, HitSlop, InviteOtherOption, MsgAdminOption } from '@constants/common';
 import SelectorWithRadio from '@components/SelectorWithRadio';
 import ToggleSwitch from '@components/ToggleSwitch';
 
@@ -37,7 +37,12 @@ const GamePermissionPopup = ({ handleClose, canInviteOther, canMsgToAdmin, setCa
               content={'Labels.gameScreen.GameOptions'}
               style={globalStyles.topTabText}
             />
-            <TouchableOpacity onPress={handleClose}>
+            <TouchableOpacity  hitSlop={{
+                        top: HitSlop.hitSlop30,
+                        bottom: HitSlop.hitSlop30,
+                        left: HitSlop.hitSlop50,
+                        right: HitSlop.hitSlop50,
+                      }} onPress={handleClose}>
               <CloseYellow />
             </TouchableOpacity>
           </View>
