@@ -43,11 +43,19 @@ const SkillRatingsFilter = ({
           max: max.toFixed(CountInt.count1),
         });
     } else {
-      selectedSkillRating && selectedSkillRating({ min: '', max: '' });
+      if(resetRating){
+        setStartRange(skillLevel?.min?.toString() ?? '')
+        setEndRange(skillLevel?.max?.toString() ?? '')
+      }
     }
   }, [selectedSkillRanges]);
 
+  useEffect(()=>{
+    setShowCustomInput(resetRating ?? false)
+  },[resetRating])
+
   const onChangeToggle = (isEnabled: boolean) => {
+    setSelectedSkillRanges([])
     setShowCustomInput(isEnabled);
   };
 
@@ -55,7 +63,7 @@ const SkillRatingsFilter = ({
     const filteredVal = val.replace(regex.skillReplace, '');
     if (filteredVal === '' || regex.skillInput.test(filteredVal)) {
       setStartRange(filteredVal);
-      selectedSkillRating && selectedSkillRating({ min: filteredVal });
+      selectedSkillRating && selectedSkillRating({ min: filteredVal, max: endRange });
     }
   };
 
@@ -63,7 +71,7 @@ const SkillRatingsFilter = ({
     const filteredVal = val.replace(regex.skillReplace, '');
     if (filteredVal === '' || regex.skillInput.test(filteredVal)) {
       setEndRange(filteredVal);
-      selectedSkillRating && selectedSkillRating({ max: filteredVal });
+      selectedSkillRating && selectedSkillRating({ max: filteredVal, min: startRange });
     }
   };
 
@@ -140,6 +148,16 @@ const SkillRatingsFilter = ({
     </View>
   );
 
+  const setRatingResetCustom = (ratings) => {
+    if(ratings.length){
+      let anySkillSelected = ratings.some((skillType)=> skillType.isSelect)
+      if(anySkillSelected){
+        setShowCustomInput(false)
+      }
+    }
+    setRatingRangeData && setRatingRangeData(ratings)
+  }
+
   return (
     <View style={styles.skillContainer}>
       <Text
@@ -158,11 +176,11 @@ const SkillRatingsFilter = ({
         style={styles.skillDesText}
       /> */}
       <SkillRatingsList
-        isToggled={resetRating ? resetRating : showCustomInput}
+        isToggled={showCustomInput}
         selectedSkill={handleSkillRangeUpdate}
         style={ratingListStyle}
         SkillLevelRangeData={SkillLevelRangeData}
-        setRatingRangeData={setRatingRangeData}
+        setRatingRangeData={(ratings)=>setRatingResetCustom(ratings)}
         scrollEnabled={scrollEnabled}
         isBackPress={isBackPress}
         selectionMode={selectionMode} // Pass selectionMode
