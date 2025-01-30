@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useEffect, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
@@ -25,19 +26,36 @@ import NewsTextView from './NewsTextView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useGetZones } from '@redux/hooks/useGetZones';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { removeadvertiseData } from '@redux/reducers/getAdvertiseSlice';
 import { useDispatch } from 'react-redux';
 import { getToken } from '@utils/storageUtils';
 import AlreadyAcceptedCard from '@components/BracketBuilder/UI/Game/AlreadyAcceptedCard';
 import GameNotAcceptedCard from '@components/BracketBuilder/UI/Game/NotAcceptedCard';
-import { CountInt, Length } from '@constants/common';
+import { CountInt, Length, pickupGameViewType } from '@constants/common';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
+import { usePickupInvites } from '@redux/hooks/usePickupInvites';
+import { PickupInvitesResponse } from './Types/types';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
   const { getAd, advertiseData } = useGetAdvertise();
   const { getUserRecentPaddle, newsPaddle } = useGetPaddles();
-  const { handleUpcomingGame, upcomingGameData } = useUpcomingGame();
+  const [pickupGameInviteList, setPickupGameInviteList] =
+    useState<PickupInvitesResponse>();
+
+  const { invitedList } = usePickupInvites();
+
+  const {
+    handleUpcomingGame,
+    upcomingGameData,
+    pickupUpcomingGameData,
+    getPickupUpcomingGameData,
+  } = useUpcomingGame();
+
+  useEffect(() => {
+    setPickupGameInviteList(invitedList);
+  }, [invitedList]);
 
   const { zonesData } = useGetZones();
   const userProps = useUserTrackingProps();
@@ -53,6 +71,12 @@ const NewsList = ({ newsData }) => {
           limit: CountInt.count2,
         };
         handleUpcomingGame(params);
+        const pickupParams = {
+          page: CountInt.count1,
+          limit: CountInt.count2,
+          view: pickupGameViewType.upcomingGames,
+        };
+        getPickupUpcomingGameData(pickupParams);
       }
     };
     getUserRecentPaddleCall();
@@ -69,6 +93,23 @@ const NewsList = ({ newsData }) => {
     zonesData.forEach(zone => {
       getAd(zone.id);
     });
+  };
+
+  const removeInviteByUuid = (
+    obj: PickupInvitesResponse,
+    uuid: string,
+  ): PickupInvitesResponse => {
+    const filteredData = obj.data.filter(invite => invite.uuid !== uuid);
+    return {
+      ...obj,
+      data: filteredData,
+      total_count: filteredData.length,
+    };
+  };
+
+  const handleAction = (uuid: string) => {
+    const filteredData = removeInviteByUuid(pickupGameInviteList, uuid);
+    setPickupGameInviteList(filteredData);
   };
 
   const openNewsDetails = item => {
@@ -154,15 +195,25 @@ const NewsList = ({ newsData }) => {
           />
         ) : null}
         {/* TODO: Condition needs to be modify according to API data */}
-        {!isGuestLogin && index === CountInt.count0 && upcomingGameData?.data ? (
+        {!isGuestLogin &&
+        index === CountInt.count0 &&
+        upcomingGameData?.data ? (
           <UpcomingGameCard item={upcomingGameData?.data[0]} />
         ) : null}
         {renderNewsCardUi(item)}
 
-        {(!isGuestLogin && index === Length.length0) ? (
+        {!isGuestLogin && index === Length.length0 ? (
           <View style={styles.listContainer}>
-            <AlreadyAcceptedCard />
-            <GameNotAcceptedCard />
+            {pickupUpcomingGameData?.data?.map(item => (
+              <AlreadyAcceptedCard key={item.uuid} gameData={item} />
+            ))}
+            {pickupGameInviteList?.data?.map(item => (
+              <GameNotAcceptedCard
+                key={item.uuid}
+                handleAction={handleAction}
+                gameData={item}
+              />
+            ))}
           </View>
         ) : null}
 

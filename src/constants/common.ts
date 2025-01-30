@@ -878,3 +878,6 @@ export enum Flex {
   flex2 = 2,
   flex3 = 3,
 }
+export enum pickupGameViewType {
+  upcomingGames = 'upcoming-games',
+}

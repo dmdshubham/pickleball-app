@@ -4,6 +4,8 @@ import {
   gameRequestAccept,
   gameRequestReject,
   pickupGameInvitations,
+  pickupGameRequestAccept,
+  pickupGameRequestReject,
 } from '@redux/reducers/gameRequestSlice';
 import { GameRequestEndpointParams } from '@apis/Types';
 import { AppDispatch, RootState } from '@redux/store';
@@ -11,7 +13,7 @@ import { AppDispatch, RootState } from '@redux/store';
 export const useGameRequest = () => {
   const dispatch = useDispatch<AppDispatch>();
 
-  const { loading, error, gameRequestData, gameInvitations } = useSelector(
+  const { loading, error, gameRequestData, gameInvitations,requestActionSuccess } = useSelector(
     (state: RootState) => state.reducer.gameRequestSlice,
   );
 
@@ -30,6 +32,14 @@ export const useGameRequest = () => {
     dispatch(gameRequestReject(gameId));
   };
 
+  const acceptPickupGameRequest = (gameId: number) => {
+    dispatch(pickupGameRequestAccept(gameId));
+  };
+
+  const rejectPickupGameRequest = (gameId: number) => {
+    dispatch(pickupGameRequestReject(gameId));
+  };
+
   return {
     loading,
     error,
@@ -39,5 +49,8 @@ export const useGameRequest = () => {
     accpetGameRequest,
     rejectGameRequest,
     getPickupGameInvitations,
+    acceptPickupGameRequest,
+    rejectPickupGameRequest,
+    requestActionSuccess,
   };
 };

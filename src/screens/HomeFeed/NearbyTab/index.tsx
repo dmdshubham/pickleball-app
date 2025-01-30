@@ -76,19 +76,19 @@ const NearbyTab = () => {
         location.longitude,
         willing_to_travel_miles ?? SliderValues.MIN,
       );
-      const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`
+      const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`;
       getGameCourtList(
         // TODO: Will shift this API call to popup, only count API will be hit at this page.
         location.latitude,
         location.longitude,
         extraParam,
       );
-    if (!isGuestLogin) {
-      handleFriendsPlaying({
-        latitude: location.latitude,
-        longitude: location.longitude,
-      });
-    }
+      if (!isGuestLogin) {
+        handleFriendsPlaying({
+          latitude: location.latitude,
+          longitude: location.longitude,
+        });
+      }
     }
   }, [location]);
 
@@ -113,11 +113,11 @@ const NearbyTab = () => {
     [hasPermission],
   );
   useEffect(() => {
-    let profileImages:string[] = [];
-    if(friendsPlayingList && friendsPlayingList.data.length){
-      profileImages = friendsPlayingList && friendsPlayingList.data.map(
-        item => item.profile_image,
-      );
+    let profileImages: string[] = [];
+    if (friendsPlayingList && friendsPlayingList.data.length) {
+      profileImages =
+        friendsPlayingList &&
+        friendsPlayingList.data.map(item => item.profile_image);
     }
     setProfileImages(profileImages);
   }, [friendsPlayingList]);
@@ -193,20 +193,20 @@ const NearbyTab = () => {
     }
   };
 
-  const handleRedirection = async(item: ItemsProps) => {
-      setIsVisibleFriendsPlayingList(false);
-      const params: SendbirdGroupChannelCreateParams = {
-        invitedUserIds: [currentUser?.userId, item.uuid],
-        name: ChatEnum.PrivateChat,
-        isDistinct: true,
-        isDiscoverable: false,
-        isPublic: false,
-        isStrict: true,
-        operatorUserIds: [item.uuid],
-        customType: ChatEnum.PrivateChat,
-      };
-      const channel = await sdk.groupChannel.createChannel(params);
-      navigate(GROUP_CHANNEL, { channelUrl: channel.url });
+  const handleRedirection = async (item: ItemsProps) => {
+    setIsVisibleFriendsPlayingList(false);
+    const params: SendbirdGroupChannelCreateParams = {
+      invitedUserIds: [currentUser?.userId, item.uuid],
+      name: ChatEnum.PrivateChat,
+      isDistinct: true,
+      isDiscoverable: false,
+      isPublic: false,
+      isStrict: true,
+      operatorUserIds: [item.uuid],
+      customType: ChatEnum.PrivateChat,
+    };
+    const channel = await sdk.groupChannel.createChannel(params);
+    navigate(GROUP_CHANNEL, { channelUrl: channel.url });
   };
 
   const getTitle = () => {
@@ -217,11 +217,11 @@ const NearbyTab = () => {
   return (
     <View style={styles.container}>
       {loading ? (
-        <ActivityIndicatorComponent visible={loading && isFocused}  />
+        <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
-        <>         
+        <>
           <NearbyGridView />
-          {!isGuestLogin && profileImages?.length > 0 ? (
+          {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>
               <ProfileCircleHeader
                 profileImages={profileImages}
