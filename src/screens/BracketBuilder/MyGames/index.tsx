@@ -258,7 +258,7 @@ const MyGames = () => {
               <GameCard
                 gameTitle={item?.name}
                 gameLevel={'10'} //TODO : This is static for now. WIll do it once get from API
-                players={String(5)} // item?.players_count  TODO : This is static for now. WIll do it once get from API
+                players={String(item?.players_count)}
                 age={String(item?.age_range_from + '-' + item?.age_range_to)}
                 roundName={getPickupGameFormat(item?.bracket_format_id)}
                 date={moment(item.date_time_start).format(
