@@ -1,5 +1,5 @@
 /* eslint-disable complexity */
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { styles } from './styles';
 import ListItem from './ListItem/ListItem';
@@ -36,6 +36,7 @@ import { CountInt, Length, pickupGameViewType } from '@constants/common';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { PickupInvitesResponse } from './Types/types';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -44,6 +45,7 @@ const NewsList = ({ newsData }) => {
   const [pickupGameInviteList, setPickupGameInviteList] =
     useState<PickupInvitesResponse>();
 
+  const isFocused = useIsFocused();
   const { invitedList, fetchPickupInvitations } = usePickupInvites();
 
   const {
@@ -54,12 +56,20 @@ const NewsList = ({ newsData }) => {
   } = useUpcomingGame();
 
   useEffect(() => {
-    fetchPickupInvitations(CountInt.count1, CountInt.count1);
-  }, []);
-
-  useEffect(() => {
     setPickupGameInviteList(invitedList);
-  }, [invitedList]);
+  }, [invitedList, isFocused]);
+
+  useFocusEffect(
+    useCallback(() => {
+      const pickupParams = {
+        page: CountInt.count1,
+        limit: CountInt.count1,
+        view: pickupGameViewType.upcomingGames,
+      };
+      getPickupUpcomingGameData(pickupParams);
+      fetchPickupInvitations(CountInt.count1, CountInt.count2);
+    }, [isFocused]),
+  );
 
   const { zonesData } = useGetZones();
   const userProps = useUserTrackingProps();
@@ -75,12 +85,6 @@ const NewsList = ({ newsData }) => {
           limit: CountInt.count2,
         };
         handleUpcomingGame(params);
-        const pickupParams = {
-          page: CountInt.count1,
-          limit: CountInt.count2,
-          view: pickupGameViewType.upcomingGames,
-        };
-        getPickupUpcomingGameData(pickupParams);
       }
     };
     getUserRecentPaddleCall();
@@ -214,7 +218,7 @@ const NewsList = ({ newsData }) => {
             {pickupGameInviteList?.data?.map(item => (
               <GameNotAcceptedCard
                 key={item.uuid}
-                handleAction={handleAction}
+                handleAction={id => handleAction(id)}
                 gameData={item}
               />
             ))}

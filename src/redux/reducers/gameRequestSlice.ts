@@ -118,6 +118,9 @@ const gameRequestSlice = createSlice({
         };
       }
     },
+    resetActionStatus: state => {
+      state.requestActionSuccess = false;
+    },
   },
   extraReducers: builder => {
     builder
@@ -222,4 +225,5 @@ const gameRequestSlice = createSlice({
       });
   },
 });
+export const { resetActionStatus } = gameRequestSlice.actions;
 export default gameRequestSlice.reducer;
