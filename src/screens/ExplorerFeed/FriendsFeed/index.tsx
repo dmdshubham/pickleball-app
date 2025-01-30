@@ -8,7 +8,7 @@ import {
   Linking,
 } from 'react-native';
 import { styles } from './styles';
-import { Color, Spacing } from '../../../constants/common';
+import { ChatEnum, Color, Length, Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
@@ -38,7 +38,7 @@ import {
 } from '@constants/settingConstants';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { EXPLORE_FEED } from '@constants/screens';
+import { EXPLORE_FEED, GROUP_CHANNEL } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import NoLocationFriends from '@assets/images/noLocationFriends';
@@ -46,6 +46,10 @@ import DeviceInfo from 'react-native-device-info';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import useFriendsPlaying from '@screens/HomeFeed/NearbyTab/hooks/useFriendsPlaying';
+import { ItemsProps } from '@screens/HomeFeed/NearbyTab/Types/types';
+import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
+import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import { navigate } from '@utils/navUtils';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
@@ -76,13 +80,14 @@ const FriendsFeed = () => {
 
   const [profileImages, setProfileImages] = useState<string[]>([]);
   const { friendsPlayingList } = useFriendsPlaying();
+  const { sdk, currentUser } = useSendbirdChat();
 
   useEffect(() => {
-    let profileImages:string[] = [];
-    if(friendsPlayingList && friendsPlayingList.data.length) {
-      profileImages = friendsPlayingList && friendsPlayingList.data.map(
-        item => item.profile_image,
-      );
+    let profileImages: string[] = [];
+    if (friendsPlayingList && friendsPlayingList.data.length) {
+      profileImages =
+        friendsPlayingList &&
+        friendsPlayingList.data.map(item => item.profile_image);
     }
     setProfileImages(profileImages);
   }, [friendsPlayingList]);
@@ -92,13 +97,13 @@ const FriendsFeed = () => {
   }, []);
   const getNearByContent = () => {
     switch (listData.length) {
-    case 0:
-      const no = t('Labels.exploreScreen.No');
-      return `${no} ${t('Labels.exploreScreen.friends')} `;
-    case 1:
-      return `1 ${t('Labels.exploreScreen.friend')} `;
-    default:
-      return `${listData.length} ${t('Labels.exploreScreen.friends')} `;
+      case 0:
+        const no = t('Labels.exploreScreen.No');
+        return `${no} ${t('Labels.exploreScreen.friends')} `;
+      case 1:
+        return `1 ${t('Labels.exploreScreen.friend')} `;
+      default:
+        return `${listData.length} ${t('Labels.exploreScreen.friends')} `;
     }
   };
 
@@ -112,7 +117,7 @@ const FriendsFeed = () => {
   useEffect(() => {
     if (hasPermission && !isGuestLogin) {
       fetchLocation();
-      setListData(GamesNearList);
+      setListData(friendsPlayingList?.data);
     }
   }, [hasPermission]);
 
@@ -123,7 +128,9 @@ const FriendsFeed = () => {
         friendsData => friendsData.friends[0].profile_image,
       );
     }
-    if (!profilePics.length) {return null;}
+    if (!profilePics.length) {
+      return null;
+    }
     if (!isGuestLogin) {
       return (
         <ProfileCircleHeader
@@ -178,8 +185,8 @@ const FriendsFeed = () => {
         </TouchableOpacity>
       </View>
       <FlatList
-        data={listData}
-        extraData={listData}
+        data={GamesNearList}
+        extraData={GamesNearList}
         keyExtractor={(item, index) => index.toString()}
         renderItem={renderLocationCard}
         ListHeaderComponent={locationListHeader}
@@ -228,6 +235,27 @@ const FriendsFeed = () => {
     );
   };
 
+  const handleRedirection = async (item: ItemsProps) => {
+    setIsVisibleFriendsPlayingList(false);
+    const params: SendbirdGroupChannelCreateParams = {
+      invitedUserIds: [currentUser?.userId, item.uuid],
+      name: ChatEnum.PrivateChat,
+      isDistinct: true,
+      isDiscoverable: false,
+      isPublic: false,
+      isStrict: true,
+      operatorUserIds: [item.uuid],
+      customType: ChatEnum.PrivateChat,
+    };
+    const channel = await sdk.groupChannel.createChannel(params);
+    navigate(GROUP_CHANNEL, { channelUrl: channel.url });
+  };
+  const getTitle = () => {
+    return profileImages?.length > Length.length1
+      ? t('Labels.homeFeed.Friends')
+      : t('Labels.exploreScreen.friend');
+  };
+
   return (
     <View style={styles.container}>
       <SafeAreaView />
@@ -267,6 +295,11 @@ const FriendsFeed = () => {
         <PlayingFriendListPopup
           handleClose={() => setIsVisibleFriendsPlayingList(false)}
           profileImages={profileImages}
+          friendsPlayingList={listData}
+          handleClose={() => setIsVisibleFriendsPlayingList(false)}
+          headerTitle={getTitle()}
+          headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
+          handleRedirection={item => handleRedirection(item)}
         />
       ) : null}
       {showGuestModal ? (
