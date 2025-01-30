@@ -13,9 +13,13 @@ import { AppDispatch, RootState } from '@redux/store';
 export const useGameRequest = () => {
   const dispatch = useDispatch<AppDispatch>();
 
-  const { loading, error, gameRequestData, gameInvitations,requestActionSuccess } = useSelector(
-    (state: RootState) => state.reducer.gameRequestSlice,
-  );
+  const {
+    loading,
+    error,
+    gameRequestData,
+    gameInvitations,
+    requestActionSuccess,
+  } = useSelector((state: RootState) => state.reducer.gameRequestSlice);
 
   const getGameRequests = (params: GameRequestEndpointParams) => {
     dispatch(gameRequest(params));
@@ -32,11 +36,11 @@ export const useGameRequest = () => {
     dispatch(gameRequestReject(gameId));
   };
 
-  const acceptPickupGameRequest = (gameId: number) => {
+  const acceptPickupGameRequest = (gameId: string) => {
     dispatch(pickupGameRequestAccept(gameId));
   };
 
-  const rejectPickupGameRequest = (gameId: number) => {
+  const rejectPickupGameRequest = (gameId: string) => {
     dispatch(pickupGameRequestReject(gameId));
   };
 

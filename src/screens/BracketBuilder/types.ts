@@ -47,6 +47,9 @@ export interface InviteGameCardProps {
   date: string;
   location: string;
   invitedDate: string;
+  acceptInvitedGame: () => void;
+  declineInvitedGame: () => void;
+  onPressInviteCard: () => void;
 }
 
 export interface AbsoluteOptionsProps {

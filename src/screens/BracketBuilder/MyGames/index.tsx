@@ -22,12 +22,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { getPickupGameFormat, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { CalendarImg } from '@assets/images';
-
-import {
-  MyGamesData,
-  BracketsInviteData,
-  scheduleGameDayData,
-} from '../../../data/DummyDataList';
+import { scheduleGameDayData } from '../../../data/DummyDataList';
 import { CellRendererProps } from '../types';
 import { bracketBuilderStyles, gameCardStyles } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
@@ -42,9 +37,12 @@ import {
   BRACKET_PICKUP_PICKLEBALL,
   PICKUP_CREATED_GAMES,
 } from '@constants/screens';
+import { usePickupInvites } from '@redux/hooks/usePickupInvites';
+import { useGameRequest } from '@redux/hooks/useGameRequest';
 
 const MyGames = () => {
   const onEndReachedCalledDuringMomentum = useRef(false);
+  const onEndReachedInvitedList = useRef(false);
   const [selectedTab, setSelectedTab] = useState<string>(
     BracketBuilderEnum.MY_GAMES,
   );
@@ -66,6 +64,19 @@ const MyGames = () => {
     hasMoreData,
     fetchUserData,
   } = useGetMyPickupGames();
+  const {
+    invitedList,
+    inviteLoading,
+    loadMoreInvitedList,
+    inviteLoadMore,
+    inviteHasMoreData,
+    fetchPickupInvitations,
+  } = usePickupInvites();
+  const {
+    acceptPickupGameRequest,
+    rejectPickupGameRequest,
+    requestActionSuccess,
+  } = useGameRequest();
 
   const today = new Date();
   const maxDate = today.setMonth(today.getMonth() + Length.length1);
@@ -73,6 +84,7 @@ const MyGames = () => {
 
   useEffect(() => {
     fetchUserData(CountInt.count1);
+    fetchPickupInvitations(CountInt.count1, CountInt.count10);
   }, []);
 
   const gameEmptyList = () => {
@@ -129,11 +141,20 @@ const MyGames = () => {
   const resetMomentumFlag = () => {
     onEndReachedCalledDuringMomentum.current = false;
   };
+  const resetMomentumInvited = () => {
+    onEndReachedInvitedList.current = false;
+  };
 
   const handleLoadMore = () => {
     if (hasMoreData && !loadingMore) {
       onEndReachedCalledDuringMomentum.current = true;
       loadMoreUser();
+    }
+  };
+  const handleLoadMoreInvited = () => {
+    if (inviteHasMoreData && !inviteLoadMore) {
+      onEndReachedInvitedList.current = true;
+      loadMoreInvitedList();
     }
   };
 
@@ -144,6 +165,31 @@ const MyGames = () => {
         gameId: gameId,
         isGameAccepted: true,
         isOrganiser: true,
+        format: getPickupGameFormat(bracketFormatId),
+      },
+    });
+  };
+
+  const handlePressAccept = (gameId: string) => {
+    acceptPickupGameRequest(gameId);
+  };
+  const handlePressReject = (gameId: string) => {
+    rejectPickupGameRequest(gameId);
+  };
+
+  useEffect(() => {
+    if (requestActionSuccess) {
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+    }
+  }, [requestActionSuccess]);
+
+  const onPressInviteCard = (gameId: string, bracketFormatId: number) => {
+    navigate(BRACKET_PICKUP_PICKLEBALL, {
+      screen: PICKUP_CREATED_GAMES,
+      params: {
+        gameId: gameId,
+        isGameAccepted: false,
+        isOrganiser: false,
         format: getPickupGameFormat(bracketFormatId),
       },
     });
@@ -168,12 +214,12 @@ const MyGames = () => {
           <SwitchHeaderButton
             selected={selectedTab === BracketBuilderEnum.INVITES}
             title={BracketBuilderEnum.INVITES}
-            count={BracketsInviteData?.length}
+            count={invitedList?.total_count}
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
         {myPickupGames?.data?.length > Length.length0 ||
-        BracketsInviteData?.length > Length.length0 ? (
+        invitedList?.data?.length > Length.length0 ? (
           <View style={bracketBuilderStyles.topButtonRowContainer}>
             <Button
               onPress={() => {}}
@@ -232,25 +278,39 @@ const MyGames = () => {
           />
         ) : (
           <FlatList
-            data={BracketsInviteData}
-            extraData={BracketsInviteData}
+            data={invitedList.data}
+            extraData={invitedList.data}
             showsVerticalScrollIndicator={false}
+            onEndReached={handleLoadMoreInvited}
+            onMomentumScrollBegin={resetMomentumInvited}
             renderItem={({ item }) => (
               <BracketsInviteCard
-                inviterUserImg={item?.inviter.avatar}
-                inviterName={item?.inviter.name}
-                age={item?.ageGroup}
-                gameLevel={item?.matchDifficulty}
-                tournamentName={item?.tournamentName}
-                players={item?.playersCount}
-                gameFormat={item?.format}
-                date={moment(item?.date).format(DateFormat.ddd_MMM_DD_h_MM_A)}
-                invitedDate={moment(item?.invitedDate).format(
-                  DateFormat.MMM_DD_h_MM_A,
+                inviterUserImg={
+                  'https://images.pexels.com/photos/4725133/pexels-photo-4725133.jpeg'
+                } //TODO : not getting
+                inviterName={'Jane Kelly'} // TODO : not getting
+                age={String(item?.age_range_from + ' - ' + item?.age_range_to)}
+                gameLevel={'10'} // TODO : not getting
+                tournamentName={item?.name}
+                players={String(item?.max_players)} // TODO : Confirm it
+                gameFormat={getPickupGameFormat(item?.bracket_format_id)}
+                date={moment(item.date_time_start).format(
+                  DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
-                location={item.location}
+                invitedDate={moment('2025-01-06T11:30:00').format(
+                  DateFormat.MMM_DD_h_MM_A,
+                )} // TODO : not getting
+                location={item.location_description}
+                acceptInvitedGame={() => handlePressAccept(item?.uuid)}
+                declineInvitedGame={() => handlePressReject(item?.uuid)}
+                onPressInviteCard={() =>
+                  onPressInviteCard(item?.uuid, item?.bracket_format_id)
+                }
               />
             )}
+            ListFooterComponent={() =>
+              inviteLoadMore ? <PaginationFooter /> : null
+            }
           />
         )}
         <CalendarDateSelectModal

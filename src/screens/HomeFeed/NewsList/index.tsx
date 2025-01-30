@@ -44,7 +44,7 @@ const NewsList = ({ newsData }) => {
   const [pickupGameInviteList, setPickupGameInviteList] =
     useState<PickupInvitesResponse>();
 
-  const { invitedList } = usePickupInvites();
+  const { invitedList, fetchPickupInvitations } = usePickupInvites();
 
   const {
     handleUpcomingGame,
@@ -52,6 +52,10 @@ const NewsList = ({ newsData }) => {
     pickupUpcomingGameData,
     getPickupUpcomingGameData,
   } = useUpcomingGame();
+
+  useEffect(() => {
+    fetchPickupInvitations(CountInt.count1, CountInt.count1);
+  }, []);
 
   useEffect(() => {
     setPickupGameInviteList(invitedList);
