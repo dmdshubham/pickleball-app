@@ -7,20 +7,23 @@ import globalStyles from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
-import { gameId, ProfileImages } from '../../../../../data/DummyDataList';
+import { ProfileImages } from '../../../../../data/DummyDataList';
 import { styles } from './style';
-import { BracketFormatEnum } from '@enums/ENUM';
+import {
+  getPickupGameFormat,
+  getTimeInAmPmFormat,
+  isTodayOrTomorrow,
+} from '@utils/commonUtils';
 
-const AlreadyAcceptedCard = () => {
+const AlreadyAcceptedCard = ({ gameData }) => {
   const showGameInfo = () => {
     navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
       screen: screens.PICKUP_CREATED_GAMES,
       params: {
-        gameId: gameId,
+        gameId: gameData?.uuid,
         isGameAccepted: true,
         isOrganiser: true,
-        format: BracketFormatEnum.SCRAMBLE,
-        // format: BracketFormatEnum.KING_OF_THE_COURT, // TODO : format will dynamic once add API
+        format: getPickupGameFormat(gameData.bracket_format_id),
       },
     });
   };
@@ -30,12 +33,12 @@ const AlreadyAcceptedCard = () => {
       <View style={styles.topContainer}>
         <View style={globalStyles.points}>
           <Text
-            content={'Labels.gameScreen.tomorrow'}
+            content={isTodayOrTomorrow(gameData?.date_time_start)}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge2}
           />
           <Text
-            content={'Labels.gameScreen.gameTime'}
+            content={getTimeInAmPmFormat(gameData?.date_time_start)}
             style={styles.textStyle}
             fontFamily={Fonts.workSansLight}
             fontSize={FontSizes.fontMedium3}
@@ -56,7 +59,7 @@ const AlreadyAcceptedCard = () => {
           />
         </View>
         <Text
-          content={'Tournament A'} // todo this will came from api, so time been not taking it from local
+          content={gameData?.name}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium5}
           style={[styles.gameTitleStyle]}
@@ -65,7 +68,7 @@ const AlreadyAcceptedCard = () => {
       <View style={styles.subContainer}>
         <View style={styles.rowView}>
           <Text
-            content={'Pickup Pickleball Round Robin'} // todo this will came from api, so time been not taking it from local
+            content={`Pickup Pickleball • ${getPickupGameFormat(gameData.bracket_format_id)}`}
             style={[styles.textStyle, globalStyles.secondaryText]}
           />
         </View>

@@ -43,6 +43,7 @@ export const styles = StyleSheet.create({
   },
   gameTitleStyle: {
     marginLeft: Spacing.small4,
+    marginRight:Spacing.small4,
   },
   iconContainer: {
     height: Dimension.xSmall1,

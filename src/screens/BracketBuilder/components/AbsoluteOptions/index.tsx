@@ -1,11 +1,11 @@
 import React from 'react';
-import { FlatList, TouchableOpacity, View } from 'react-native';
-
+import { FlatList, View } from 'react-native';
 import Text from '@components/Text';
 import { rf } from '@utils/commonUtils';
 import { FontSizes, Opacity } from '@constants/common';
 import { bracketBuilderStyles } from '../../styles';
 import { AbsoluteOptionsProps } from '../../types';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
 const AbsoluteOptions = ({
   isVisible,

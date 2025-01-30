@@ -202,7 +202,7 @@ const NearbyTab = () => {
       ) : (
         <>
           <NearbyGridView />
-          {!isGuestLogin && profileImages?.length > 0 ? (
+          {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>
               <ProfileCircleHeader
                 profileImages={profileImages}

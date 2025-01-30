@@ -13,6 +13,7 @@ import Config from 'react-native-config';
 import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import axios from 'axios';
 import {
+  BracketFormatEnum,
   CalendarGameType,
   LocationDeltas,
   SearchLocationFilter,
@@ -226,14 +227,14 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
-    case nameVal === '':
-      setNameError('InputFieldError.EMPTY_NAME');
-      break;
-    case surNameVal === '':
-      setSurnameError('InputFieldError.EMPTY_SURNAME');
-      break;
-    default:
-      updateUserDetails();
+  case nameVal === '':
+    setNameError('InputFieldError.EMPTY_NAME');
+    break;
+  case surNameVal === '':
+    setSurnameError('InputFieldError.EMPTY_SURNAME');
+    break;
+  default:
+    updateUserDetails();
   }
 };
 
@@ -258,16 +259,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-    case GameType.SINGLES:
-      return Color.skyBlue;
-    case GameType.DOUBLES:
-      return Color.iris;
-    case GameType.PRACTICE:
-      return Color.pink;
-    case GameType.DRILLS:
-      return Color.americanOrange;
-    default:
-      return Color.skyBlue;
+  case GameType.SINGLES:
+    return Color.skyBlue;
+  case GameType.DOUBLES:
+    return Color.iris;
+  case GameType.PRACTICE:
+    return Color.pink;
+  case GameType.DRILLS:
+    return Color.americanOrange;
+  default:
+    return Color.skyBlue;
   }
 };
 
@@ -753,11 +754,22 @@ export const getTimeInAmPmFormat = (dateString: string) => {
 };
 
 export const getTimeDifferenceFromUTC = () => {
-    const localTime = moment();
-    const offsetMinutes = localTime.utcOffset();
+  const localTime = moment();
+  const offsetMinutes = localTime.utcOffset();
 
-    const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
-    const minutes = Math.abs(offsetMinutes % CountInt.count60);
-    const sign = offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
-    return { hours, minutes, sign };
-  };
+  const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
+  const minutes = Math.abs(offsetMinutes % CountInt.count60);
+  const sign = offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
+  return { hours, minutes, sign };
+};
+  
+export const getPickupGameFormat = (formatId: number) => {
+  switch (formatId) {
+  case 1:
+    return BracketFormatEnum.SCRAMBLE;
+  case 4:
+    return BracketFormatEnum.ROUND_ROBIN;
+  default:
+    return BracketFormatEnum.SCRAMBLE;
+  }
+};

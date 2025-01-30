@@ -1,4 +1,4 @@
-import { Image, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { t } from 'i18next';
 
 import Text from '@components/Text';
@@ -40,9 +40,14 @@ const BracketsInviteCard = ({
   date,
   location,
   invitedDate,
+  acceptInvitedGame,
+  declineInvitedGame,
+  onPressInviteCard,
 }: InviteGameCardProps) => {
   return (
-    <View style={gameCardStyles.gameCard}>
+    <TouchableOpacity
+      onPress={() => onPressInviteCard()}
+      style={gameCardStyles.gameCard}>
       <View style={inviteCardStyles.inviterUserWrapper}>
         <Image
           resizeMode={ResizeMode.contain}
@@ -143,7 +148,7 @@ const BracketsInviteCard = ({
       />
       <View style={inviteCardStyles.buttonRowContainer}>
         <Button
-          onPress={() => {}}
+          onPress={() => declineInvitedGame()}
           role={ButtonRole.default}
           color={Color.arcticLime}
           style={inviteCardStyles.buttonDecline}
@@ -154,7 +159,7 @@ const BracketsInviteCard = ({
           sideImageComponent={<CrossIcon />}
         />
         <Button
-          onPress={() => {}}
+          onPress={() => acceptInvitedGame()}
           role={ButtonRole.primary}
           color={Color.transparent}
           title={'Buttons.ACCEPT'}
@@ -168,7 +173,7 @@ const BracketsInviteCard = ({
           }
         />
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 

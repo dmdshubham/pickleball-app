@@ -27,11 +27,15 @@ const GameCard = ({
   gameLevel = '',
   date = '',
   onPressOptions,
+  onPressGame,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
   return (
-    <View style={gameCardStyles.gameCard}>
+    <TouchableOpacity
+      activeOpacity={Opacity.opacity5}
+      onPress={() => onPressGame()}
+      style={[gameCardStyles.gameCard]}>
       <View style={gameCardStyles.gameTitleRowContainer}>
         <Text
           fontSize={rf(FontSizes.fontMedium5)}
@@ -103,7 +107,7 @@ const GameCard = ({
           style={gameCardStyles.gameCardPlayersText}
         />
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 
