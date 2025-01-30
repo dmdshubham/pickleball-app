@@ -42,10 +42,8 @@ const GameNotAcceptedCard = ({gameData,handleAction}) => {
   useEffect(()=>{
     if(requestActionSuccess && isFocused) {
       handleAction(gameData.uuid);
-    }
-    return ()=>{
       dispatch(resetActionStatus());
-    };
+    }
   },[requestActionSuccess,isFocused]);
 
   return (

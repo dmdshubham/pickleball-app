@@ -21,7 +21,7 @@ const AlreadyAcceptedCard = ({ gameData }) => {
       screen: screens.PICKUP_CREATED_GAMES,
       params: {
         gameId: gameData?.uuid,
-        isGameAccepted: false,
+        isGameAccepted: true,
         isOrganiser: true,
         format: getPickupGameFormat(gameData.bracket_format_id),
       },
