@@ -128,7 +128,6 @@ const PlayerSearchModal = ({
       visible={isVisible}>
       <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
         {loading ? <ActivityIndicatorComponent visible={loading} /> : null}
-
         {subPlayerDetails && (
           <PlayerStatusBadge
             profileUrl={subPlayerDetails.profile_image}
