@@ -248,9 +248,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       parseInt(fromValue) == parseInt(toValue)
     ) {
       return ShowGlobalToast('Alert.ageRangeError', ToastEnumType.error);
+    } else if (
+      parseFloat(ratingFrom) > parseFloat(ratingTo) ||
+      parseFloat(ratingFrom) == parseFloat(ratingTo)
+    ) {
+      return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
     }
     const data = {
-      bracket_format_id: 4, //TODO : It will static for now as discuss with Sourav. Will Change once discussion over
+      bracket_format_id: format == BracketFormatEnum.SCRAMBLE ? 1 : 4, // TODO : static for now
       format_id: bracketType,
       name: eventName,
       gender: gender,

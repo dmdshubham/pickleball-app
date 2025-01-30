@@ -19,7 +19,7 @@ import {
   PointValue,
 } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { rf } from '@utils/commonUtils';
+import { getPickupGameFormat, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { CalendarImg } from '@assets/images';
 
@@ -99,12 +99,25 @@ const MyGames = () => {
       </View>
     );
   };
-  const _handleOptionSelect = (val: string) => {
+  const _handleOptionSelect = (
+    val: string,
+    gameId: string,
+    bracketFormatId: number,
+  ) => {
     switch (val) {
       case BracketBuilderEnum.GAME_DAY:
         setShowGameDayModal(true);
         break;
       case BracketBuilderEnum.EDIT:
+        navigate(BRACKET_PICKUP_PICKLEBALL, {
+          screen: PICKUP_CREATED_GAMES,
+          params: {
+            gameId: gameId,
+            isGameAccepted: true,
+            isOrganiser: true,
+            format: getPickupGameFormat(bracketFormatId),
+          },
+        });
         break;
       case BracketBuilderEnum.DUPLICATE:
         break;
@@ -124,14 +137,14 @@ const MyGames = () => {
     }
   };
 
-  const onPressGameCard = (gameId: string) => {
+  const onPressGameCard = (gameId: string, bracketFormatId: number) => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen: PICKUP_CREATED_GAMES,
       params: {
         gameId: gameId,
         isGameAccepted: true,
         isOrganiser: true,
-        format: BracketFormatEnum.SCRAMBLE,
+        format: getPickupGameFormat(bracketFormatId),
       },
     });
   };
@@ -201,16 +214,16 @@ const MyGames = () => {
                 gameLevel={'10'} //TODO : This is static for now. WIll do it once get from API
                 players={String(item?.max_players)}
                 age={String(item?.age_range_from + ' - ' + item?.age_range_to)}
-                roundName={
-                  item?.bracket_format_id == 4
-                    ? BracketFormatEnum.ROUND_ROBIN
-                    : BracketFormatEnum.SCRAMBLE
-                }
+                roundName={getPickupGameFormat(item?.bracket_format_id)}
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
-                onPressOptions={val => _handleOptionSelect(val)}
-                onPressGame={() => onPressGameCard(item?.uuid)}
+                onPressOptions={val =>
+                  _handleOptionSelect(val, item?.uuid, item?.bracket_format_id)
+                }
+                onPressGame={() =>
+                  onPressGameCard(item?.uuid, item?.bracket_format_id)
+                }
               />
             )}
             ListFooterComponent={() =>

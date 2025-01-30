@@ -242,6 +242,7 @@ const CustomMap = ({
       )}
       {isSheetVisible && showBottomSheet ? (
         <CustomBottomSheet
+          closeActionSheet
           visible={isSheetVisible}
           onClose={() => setSheetVisible(false)}>
           <View style={styles.bottomsheetView}>

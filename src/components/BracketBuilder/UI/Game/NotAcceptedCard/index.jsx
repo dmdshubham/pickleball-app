@@ -1,9 +1,9 @@
 import { BracketBuilderIcon, CalendarYellow, UserFriends } from '@assets/images';
 import Text from '@components/Text';
-import { Alignment, Color, Dimension, Fonts, FontSizes } from '@constants/common';
+import { Alignment, Color, DateFormat, Dimension, Fonts, FontSizes } from '@constants/common';
 import globalStyles from '@styles/globalStyles';
 import { navigate } from '@utils/navUtils';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { DummyUserImage, gameId } from '../../../../../data/DummyDataList';
 import GameNotAcceptedButton from '../GameNotAcceptButton';
@@ -11,9 +11,13 @@ import { styles } from './style';
 import {t} from 'i18next'
 import { BRACKET_PICKUP_PICKLEBALL, PICKUP_CREATED_GAMES } from '@constants/screens';
 import { BracketFormatEnum } from '@enums/ENUM';
+import moment from 'moment';
+import { getPickupGameFormat } from '@utils/commonUtils';
+import { useGameRequest } from '@redux/hooks/useGameRequest';
 
-const GameNotAcceptedCard = () => {
-  // TODO : format will dynamic once add API
+const GameNotAcceptedCard = ({gameData,handleAction}) => {
+  const {  acceptPickupGameRequest, rejectPickupGameRequest,requestActionSuccess} = useGameRequest();
+
   const showGameInfo = () => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen:PICKUP_CREATED_GAMES,
@@ -21,9 +25,18 @@ const GameNotAcceptedCard = () => {
     });
   };
 
+  const handlePressAccept=(()=>{
+    acceptPickupGameRequest(gameData.uuid)
+  });
+  const handlePressDecline=(()=>{
+    rejectPickupGameRequest(gameData.uuid)
+  });
   
-  const handlePressAccept=(()=>{});
-  const handlePressDecline=(()=>{});
+  useEffect(()=>{
+    if(requestActionSuccess) {
+      handleAction(gameData.uuid);
+    }
+  },[requestActionSuccess]);
 
   return (
     <TouchableOpacity onPress={showGameInfo} style={styles.wrapper}>
@@ -63,12 +76,12 @@ const GameNotAcceptedCard = () => {
         </View>
         <View style={styles.topContainer}>
           <Text
-            content={'Pickup Game Name B'}// todo this will came from api, so time been not taking it from local
+            content={gameData?.name}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium5}
           />
           <Text
-            content={'Round robin'}// todo this will came from api, so time been not taking it from local
+            content={ getPickupGameFormat(gameData?.bracket_format_id)}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
@@ -78,13 +91,13 @@ const GameNotAcceptedCard = () => {
               width={Dimension.xxSmall3}
             />
             <Text
-              content={'  Fri Dec 22 8:00 AM'}// todo this will came from api, so time been not taking it from local
+              content={`${moment.utc(gameData.date_time_start).local().format(DateFormat.ddd_MMM_DD_h_MM_A)}`}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium3}
             />
           </View>
           <Text
-            content={'Age: any MD: 3.0'}// todo this will came from api, so time been not taking it from local
+            content={`Age: ${gameData.age_range_from}-${gameData.age_range_to}`}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
@@ -95,7 +108,7 @@ const GameNotAcceptedCard = () => {
               color={Color.arcticLime}
             />
             <Text
-              content={'  4 players'}// todo this will came from api, so time been not taking it from local
+              content={` ${gameData?.max_players} players`}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium3}
             />

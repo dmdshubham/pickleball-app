@@ -18,10 +18,26 @@ export const gameRequestAcceptApi = async (
   return response;
 };
 
+export const pickupGameRequestRejectApi = async (
+  gameId: number,
+) => {
+  const url = `${PICKUP_GAME_ENDPOINT}/${gameId}/${API_ENDPOINTS.PICKUP_GAME_REQUEST_REJECT}`;
+  const response = await putData(url);
+  return response;
+};
+
+export const pickupGameRequestAcceptApi = async (
+  gameId: number,
+) => {
+  const url = `${PICKUP_GAME_ENDPOINT}/${gameId}/${API_ENDPOINTS.PICKUP_GAME_REQUEST_ACCEPT}`;
+  const response = await putData(url);
+  return response;
+};
+
 export const gameRequestRejectApi = async (
   gameId: number,
 ) => {
-  const url = `${GAME_ENDPOINT}/${gameId}/${API_ENDPOINTS.GAME_REQUEST_REJECT}`;
+  const url = `${GAME_ENDPOINT}/${gameId}/${API_ENDPOINTS.PICKUP_GAME_REQUEST_REJECT}`;
   const response = await putData(url);
   return response;
 };

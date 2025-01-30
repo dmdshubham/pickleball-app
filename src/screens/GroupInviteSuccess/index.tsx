@@ -1,5 +1,5 @@
 import React from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import Button from '../../components/Button';
 import globalStyles from '../../styles/globalStyles';
 import Text from '../../components/Text';
@@ -9,7 +9,7 @@ import {
   Opacity,
   Percentages,
 } from '../../constants/common';
-import { Buttons, Labels } from '../../constants/labels';
+import { Labels } from '../../constants/labels';
 import {
   ArrowRight,
   INVITE_SUCCESS,
@@ -66,6 +66,7 @@ const GroupInviteSuccess = () => {
       image={INVITE_SUCCESS}
       startShadow={Opacity.opacity1}
       shadow={Opacity.opacity10}>
+      <View style={styles.container}>
       <View style={styles.modalView}>
         <Text
           content={'Labels.newGroup.InviteSent'}
@@ -75,9 +76,9 @@ const GroupInviteSuccess = () => {
           content={'Labels.newGroup.InvitedLable'}
           style={styles.invitedLable}
         />
-        <View style={styles.listContainer}>
+        <ScrollView style={styles.listContainer}>
           {inviteMemberList.map(renderNames)}
-        </View>
+        </ScrollView>
       </View>
 
       <View style={styles.secondModalView}>
@@ -114,6 +115,7 @@ const GroupInviteSuccess = () => {
           title={'Buttons.EXPLORE_APP'}
           style={styles.exploreButton}
         />
+      </View>
       </View>
     </ImageBackground>
   );

@@ -58,6 +58,7 @@ const CreateAndPlay = () => {
   const [playOff, setPlayOff] = useState<boolean>(false);
   const [isPrivate, setIsPrivate] = useState<boolean>(false);
   const [countInDupr, setCountInDupr] = useState<boolean>(false);
+  const [allowEnterScore, setAllowEnterScore] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false);
   const [selectedDate, setSelectedDate] = useState<DateData>();
@@ -197,6 +198,11 @@ const CreateAndPlay = () => {
               title="Labels.scramble.setPrivate"
               isToggled={isPrivate}
               onChangeToggle={setIsPrivate}
+            />
+            <ToggleOptions
+              title="Labels.scramble.allowPlayersToEnterScore"
+              isToggled={allowEnterScore}
+              onChangeToggle={setAllowEnterScore}
             />
             <ToggleOptions
               title="Labels.scramble.countDuprRating"

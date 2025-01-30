@@ -97,15 +97,17 @@ const Courts = ({
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
   const [selectedAmenities, setSelectedAmenities] = useState<number[]>([]);
   const [selectedNetlines, setSelectedNetlines] = useState<number[]>([]);
-  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<number[]>([]);
+  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<
+    number[]
+  >([]);
   const [totalCourts, setTotalCourts] = useState<number>(0);
-  
+
   const { courtsData, loading, refetch } = useFetchCourts(
     radius,
     searchedLocation?.latitude,
-    searchedLocation?.longitude
+    searchedLocation?.longitude,
   );
-  
+
   useEffect(() => {
     locationChange(location);
   }, [location]);
@@ -222,7 +224,7 @@ const Courts = ({
       };
       const data = await getCourtAPI(params);
       setFilteredData(data?.Data || []);
-      setTotalCourts(data?.Total)
+      setTotalCourts(data?.Total);
     } else {
       refetch(sliderValue);
     }
@@ -243,7 +245,9 @@ const Courts = ({
         dispatch(getCourts(courtParams))
           .then(res => {
             if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes => prevRes?.concat(res?.payload?.Data || []));
+              setFilteredData(prevRes =>
+                prevRes?.concat(res?.payload?.Data || []),
+              );
             }
           })
           .finally(() => setIsLoadMore(false));
@@ -260,7 +264,12 @@ const Courts = ({
 
   return (
     <View style={styles.container}>
-      <ActivityIndicatorComponent visible={loading || (filteredData === null)} />
+      {loading || filteredData === null ? (
+        <ActivityIndicatorComponent
+          visible={loading || filteredData === null}
+          withModal={false}
+        />
+      ) : null}
       {!loading && isListView ? (
         <View style={styles.hrFlex}>
           <View style={styles.TextRowWrapper}>
@@ -300,7 +309,8 @@ const Courts = ({
         </View>
       ) : null}
       <View style={styles.subContainer}>
-        {(!loading && filteredData?.length === Length.length0) || filteredData === null ? (
+        {(!loading && filteredData?.length === Length.length0) ||
+        filteredData === null ? (
           <ScrollView
             refreshControl={
               <RefreshControl
@@ -410,4 +420,3 @@ const Courts = ({
 };
 
 export default Courts;
-

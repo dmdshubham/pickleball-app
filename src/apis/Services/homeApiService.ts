@@ -1,6 +1,6 @@
 import { getData } from '@apis/Config/commonRequests';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
-import { UpcomingGameParams } from '@screens/HomeFeed/NewsTab/hooks/useUpcomingGame';
+import { pickupUpcomingGameParams, UpcomingGameParams } from '@screens/HomeFeed/NewsTab/hooks/useUpcomingGame';
 
 export const homeFeedNewsApi = async () => {
   try {
@@ -49,6 +49,14 @@ export const getNearByTournamentApi = async (
 export const getUpcomingGameApi = async (params: UpcomingGameParams) => {
   try {
     const url = `${API_ENDPOINTS.UPCOMING_GAME}?page=${params?.page}&limit=${params?.limit}`;
+    const response = await getData(url);
+    return response;
+  } catch (errror) {}
+};
+
+export const getPickupUpcomingGameApi = async (params: pickupUpcomingGameParams) => {
+  try {
+    const url = `${API_ENDPOINTS.PICKUP_UPCOMING_GAME}?page=${params?.page}&limit=${params?.limit}&view=${params?.view}`;
     const response = await getData(url);
     return response;
   } catch (errror) {}

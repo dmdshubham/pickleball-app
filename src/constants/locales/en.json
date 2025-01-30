@@ -893,6 +893,7 @@
     "gameRequestAccpeted": "You have successfully accepted the game request.",
     "gameRequestRejected": "You have successfully rejected the game request.",
     "startDateValidation":"Please select same start date and end date",
-    "ageRangeError":"Please enter a valid age range (e.g. 10 to 90)."
+    "ageRangeError":"Please enter a valid age range (e.g. 10 to 90).",
+    "ratingRangeError":"Please enter a valid rating range."
   }
 }

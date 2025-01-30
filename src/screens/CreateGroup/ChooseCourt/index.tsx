@@ -149,25 +149,31 @@ const ChooseFavCourt = ({
     setIsRefreshing(false);
   };
   const _handleLoadMore = () => {
-    if (!isLoadMore) {
+    if (!isLoadMore && currentLat !== null && currentLong !== null) {
       const pageValue =
-        filteredData && filteredData?.length / Length.length20 + Length.length1;
+        filteredData &&
+        Math.ceil(filteredData?.length / Length.length20) + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
           lat: currentLat,
           long: currentLong,
           page: pageValue,
+          radius: MapRadius,
         };
         setIsLoadMore(true);
         dispatch(getCourts(courtParams))
           .then(res => {
-            if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes => prevRes?.concat(res?.payload?.Data));
+            if (
+              res?.meta?.requestStatus === Status.FULLFILLED &&
+              res?.payload?.Data?.length
+            ) {
+              setFilteredData(prevRes => [
+                ...(prevRes || []),
+                ...res.payload.Data,
+              ]);
             }
           })
           .finally(() => setIsLoadMore(false));
-      } else {
-        null;
       }
     }
   };

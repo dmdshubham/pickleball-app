@@ -8,3 +8,46 @@ export interface ListItemProps {
   item: ItemProps;
   onNewsPress: () => void;
 }
+interface Invite {
+  uuid: string;
+  name: string;
+  gender: string;
+  age_range_from: number;
+  age_range_to: number;
+  allow_players_to_invite_others: boolean;
+  bracket_format_id: number;
+  count_in_dupr_ratings: boolean;
+  custom_number_of_days: number;
+  date_time_start: string;
+  date_time_end: string;
+  end_repeated: string;
+  end_repeated_time: string;
+  format_id: number;
+  location_description: string;
+  max_players: number;
+  player_group_id: number;
+  playoff_format: boolean;
+  playoff_format_type: number;
+  rating_range_from: number;
+  rating_range_to: number;
+  repeated: string;
+  score_format_id: number;
+  set_private: boolean;
+  specify_how_many_per_group_move_on: number;
+  stop_automation_prior_to_start: string;
+  system_location_id: number;
+  use_waiting_list: boolean;
+}
+
+export interface PickupInvitesResponse {
+  data: Invite[];
+  total_count: number;
+  total_pages: number;
+}
+export interface UsePickupInvites {
+  invitedList: PickupInvitesResponse | null;
+  loading: boolean;
+  loadingMore: boolean;
+  hasMoreData: boolean;
+  loadMoreCourts: () => void;
+}
