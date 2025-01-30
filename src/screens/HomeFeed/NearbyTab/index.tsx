@@ -193,20 +193,20 @@ const NearbyTab = () => {
     }
   };
 
-  const handleRedirection = async(item: ItemsProps) => {
-      setIsVisibleFriendsPlayingList(false);
-      const params: SendbirdGroupChannelCreateParams = {
-        invitedUserIds: [currentUser?.userId, item.uuid],
-        name: ChatEnum.PrivateChat,
-        isDistinct: true,
-        isDiscoverable: false,
-        isPublic: false,
-        isStrict: true,
-        operatorUserIds: [item.uuid],
-        customType: ChatEnum.PrivateChat,
-      };
-      const channel = await sdk.groupChannel.createChannel(params);
-      navigate(GROUP_CHANNEL, { channelUrl: channel.url });
+  const handleRedirection = async (item: ItemsProps) => {
+    setIsVisibleFriendsPlayingList(false);
+    const params: SendbirdGroupChannelCreateParams = {
+      invitedUserIds: [currentUser?.userId, item.uuid],
+      name: ChatEnum.PrivateChat,
+      isDistinct: true,
+      isDiscoverable: false,
+      isPublic: false,
+      isStrict: true,
+      operatorUserIds: [item.uuid],
+      customType: ChatEnum.PrivateChat,
+    };
+    const channel = await sdk.groupChannel.createChannel(params);
+    navigate(GROUP_CHANNEL, { channelUrl: channel.url });
   };
 
   const getTitle = () => {
@@ -221,7 +221,7 @@ const NearbyTab = () => {
       ) : (
         <>
           <NearbyGridView />
-          {!isGuestLogin && profileImages?.length > 0 ? (
+          {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>
               <ProfileCircleHeader
                 profileImages={profileImages}

@@ -44,3 +44,10 @@ export interface PickupInvitesResponse {
   total_count: number;
   total_pages: number;
 }
+export interface UsePickupInvites {
+  invitedList: PickupInvitesResponse | null;
+  loading: boolean;
+  loadingMore: boolean;
+  hasMoreData: boolean;
+  loadMoreCourts: () => void;
+}
