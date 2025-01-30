@@ -79,6 +79,7 @@ const ProfileOptionModal = ({
   return (
     <CustomBottomSheet
       visible={isSheetVisible}
+      closeActionSheet={true}
       onClose={() => setSheetVisible(false)}>
       <View style={styles.bottomsheetView}>
         <FlatList
