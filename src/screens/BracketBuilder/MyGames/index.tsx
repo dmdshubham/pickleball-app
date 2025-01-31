@@ -65,7 +65,7 @@ const MyGames = () => {
     loadMoreUser,
     loadingMore,
     hasMoreData,
-    fetchUserData,
+    fetchMyGames,
   } = useGetMyPickupGames();
   const {
     invitedList,
@@ -90,9 +90,16 @@ const MyGames = () => {
   );
 
   useEffect(() => {
-    fetchUserData(CountInt.count1);
+    fetchMyGames(CountInt.count1);
     fetchPickupInvitations(CountInt.count1, CountInt.count10);
-  }, []);
+  }, [selectedTab]);
+
+  useEffect(() => {
+    if (requestActionSuccess) {
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+      fetchMyGames(CountInt.count1);
+    }
+  }, [requestActionSuccess]);
 
   const gameEmptyList = () => {
     return (
@@ -188,12 +195,6 @@ const MyGames = () => {
     rejectPickupGameRequest(gameId);
   };
 
-  useEffect(() => {
-    if (requestActionSuccess) {
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    }
-  }, [requestActionSuccess]);
-
   const isUserOrganizer = (organizerUuid: string) => {
     return !isGuestLogin && userData?.uuid === organizerUuid;
   };
@@ -283,6 +284,7 @@ const MyGames = () => {
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
+                location={item.location_description}
                 onPressOptions={val =>
                   _handleOptionSelect(val, item?.uuid, item?.bracket_format_id)
                 }
