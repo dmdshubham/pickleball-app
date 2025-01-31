@@ -32,6 +32,7 @@ export interface GameCardItemProps {
   gameLevel: string;
   age: string;
   date: string;
+  location: string;
   onPressOptions: (val: string) => void;
   onPressGame: () => void;
 }
