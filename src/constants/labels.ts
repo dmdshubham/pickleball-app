@@ -301,7 +301,7 @@ export const Labels = {
     selectCourt: 'Select your court',
     selectCourtSubHeading: 'Select the court you want to play at.',
     gameCreated: 'Your game was created!',
-    gameJoined: 'You’ve joined\nthe Game!',
+    gameJoined: 'You’ve joined the Game!',
     remove: 'Remove',
     editGame: 'Edit game',
     description: 'Description',
