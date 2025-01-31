@@ -1,50 +1,93 @@
-import { BracketBuilderIcon, CalendarYellow, UserFriends } from '@assets/images';
+import {
+  BracketBuilderIcon,
+  CalendarYellow,
+  CHAT_USER_DEFAULT_PIC,
+  UserFriends,
+} from '@assets/images';
 import Text from '@components/Text';
-import { Alignment, Color, DateFormat, Dimension, Fonts, FontSizes } from '@constants/common';
+import {
+  Alignment,
+  Color,
+  DateFormat,
+  Dimension,
+  Fonts,
+  FontSizes,
+} from '@constants/common';
+import {
+  BRACKET_PICKUP_PICKLEBALL,
+  PICKUP_CREATED_GAMES,
+} from '@constants/screens';
+import { useIsFocused } from '@react-navigation/native';
+import { useGameRequest } from '@redux/hooks/useGameRequest';
+import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
 import globalStyles from '@styles/globalStyles';
+import { getPickupGameFormat } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
+import { t } from 'i18next';
+import moment from 'moment';
 import React, { useCallback, useEffect } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
-import { DummyUserImage } from '../../../../../data/DummyDataList';
+import { useDispatch, useSelector } from 'react-redux';
 import GameNotAcceptedButton from '../GameNotAcceptButton';
 import { styles } from './style';
-import {t} from 'i18next'
-import { BRACKET_PICKUP_PICKLEBALL, PICKUP_CREATED_GAMES } from '@constants/screens';
-import { BracketFormatEnum } from '@enums/ENUM';
-import moment from 'moment';
-import { getPickupGameFormat } from '@utils/commonUtils';
-import { useGameRequest } from '@redux/hooks/useGameRequest';
-import { useDispatch } from 'react-redux';
-import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
-import { useIsFocused } from '@react-navigation/native';
+import { isGuestUser } from '@utils/authRoles';
+import { RootState } from '@redux/store';
+import { GameNotAcceptedCardProps } from './types';
 
-const GameNotAcceptedCard = ({gameData,handleAction}) => {
-  const isFocused= useIsFocused();
-  const {  acceptPickupGameRequest, rejectPickupGameRequest,requestActionSuccess} = useGameRequest();
+const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
+  gameData,
+  handleAction,
+}) => {
+  const isFocused = useIsFocused();
+  const {
+    acceptPickupGameRequest,
+    rejectPickupGameRequest,
+    requestActionSuccess,
+  } = useGameRequest();
 
-  const dispatch=useDispatch();
+  const dispatch = useDispatch();
+
+  const isGuestLogin = isGuestUser();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
+
+  const isUserOrganiser = () => {
+    return (
+      !isGuestLogin && userData.uuid === gameData?.organizer?.organizer_uuid
+    );
+  };
 
   const showGameInfo = () => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
-      screen:PICKUP_CREATED_GAMES,
-      params: {gameId:gameData.uuid, isGameAccepted: false, isOrganiser: true,format: getPickupGameFormat(gameData.bracket_format_id) },
+      screen: PICKUP_CREATED_GAMES,
+      params: {
+        gameId: gameData.uuid,
+        isGameAccepted: false,
+        isOrganiser: isUserOrganiser(),
+        format: getPickupGameFormat(gameData.bracket_format_id),
+      },
     });
   };
 
-  const handlePressAccept=(useCallback(()=>{
+  const handlePressAccept = useCallback(() => {
     acceptPickupGameRequest(gameData.uuid);
-  },[]));
+  }, []);
 
-  const handlePressDecline=(useCallback(()=>{
+  const handlePressDecline = useCallback(() => {
     rejectPickupGameRequest(gameData.uuid);
-  },[]));
+  }, []);
 
-  useEffect(()=>{
-    if(requestActionSuccess && isFocused) {
+  useEffect(() => {
+    if (requestActionSuccess && isFocused) {
       handleAction(gameData.uuid);
       dispatch(resetActionStatus());
     }
-  },[requestActionSuccess,isFocused]);
+  }, [requestActionSuccess, isFocused]);
+
+  const profileUrl = gameData?.organizer?.organizer_profile_image
+    ? { url: gameData?.organizer?.organizer_profile_image }
+    : CHAT_USER_DEFAULT_PIC;
 
   return (
     <TouchableOpacity onPress={showGameInfo} style={styles.wrapper}>
@@ -53,7 +96,7 @@ const GameNotAcceptedCard = ({gameData,handleAction}) => {
           styles.cardHeaderView,
           {
             backgroundColor: Color.arcticLime,
-            justifyContent:Alignment.space_between
+            justifyContent: Alignment.space_between,
           },
         ]}>
         <Text
@@ -68,16 +111,20 @@ const GameNotAcceptedCard = ({gameData,handleAction}) => {
         </View>
       </View>
       <View style={styles.container}>
-        <View style={{flexDirection:'row'}}>
-          <Image source={{uri:DummyUserImage}} style={styles.profileIcon}/>
+        <View style={{ flexDirection: 'row' }}>
+          <Image source={profileUrl} style={styles.profileIcon} />
           <View style={styles.gameTitleStyle}>
             <Text
-              content={'Jane Kelly'} // todo this will came from api, so time been not taking it from local
+              content={
+                gameData?.organizer?.organizer_first_name +
+                ' ' +
+                gameData?.organizer?.organizer_last_name
+              }
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
             />
             <Text
-              content={t('Labels.gameScreen.youAreOrganiser')}
+              content={t('Labels.brackets.organizer')}
               style={[styles.textStyle, globalStyles.secondaryText]}
             />
           </View>
@@ -89,7 +136,7 @@ const GameNotAcceptedCard = ({gameData,handleAction}) => {
             fontSize={FontSizes.fontMedium5}
           />
           <Text
-            content={ getPickupGameFormat(gameData?.bracket_format_id)}
+            content={getPickupGameFormat(gameData?.bracket_format_id)}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />
@@ -116,15 +163,23 @@ const GameNotAcceptedCard = ({gameData,handleAction}) => {
               color={Color.arcticLime}
             />
             <Text
-              content={` ${gameData?.max_players} players`}
+              content={` ${gameData?.players_count} players`}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium3}
             />
           </View>
-          <Text
-            content={t('Labels.brackets.invitesYouToPlay')}
-            style={[styles.textStyle, globalStyles.secondaryText]}
-          />
+          <View style={styles.rowView}>
+            <Text
+              content={t('Labels.brackets.invited')}
+              style={[styles.textStyle, globalStyles.secondaryText]}
+            />
+            <Text
+              content={moment(gameData.invited_on).format(
+                DateFormat.MMM_DD_h_MM_A,
+              )}
+              style={[styles.textStyle, globalStyles.secondaryText]}
+            />
+          </View>
         </View>
       </View>
       <GameNotAcceptedButton

@@ -699,7 +699,8 @@ export const Labels = {
     playingText:'No players currently marked as playing. Click "Invite players" above to add players.',
     notPlayingText:'No players currently marked as Not Playing.',
     waitlistedText:'No players currently marked as Waitlisted.',
-    invitedText:'No players currently marked as Invited.'
+    invitedText:'No players currently marked as Invited.',
+    invited:'Invited:'
   },
 };
 

@@ -22,7 +22,7 @@ const AlreadyAcceptedCard = ({ gameData }) => {
       params: {
         gameId: gameData?.uuid,
         isGameAccepted: true,
-        isOrganiser: true,
+        isOrganiser: !!gameData?.is_organizer,
         format: getPickupGameFormat(gameData.bracket_format_id),
       },
     });
