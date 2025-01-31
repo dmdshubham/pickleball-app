@@ -21,14 +21,11 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
   const netlines = params?.netlines || [];
   const limit = Length.length20;
 
-  const court_location_id = 15403;
-
   const queryParams = [
     `centre_at_lat=${params?.lat}`,
     `centre_at_long=${params?.long}`,
     `radius_in_meters=${calculateRadiusInMeter(radius)}`,
     `page=${params?.page}`,
-    `fav=${court_location_id}`,
     `limit=${limit}`,
     ...amenities.map(amenity => `amenities=${amenity}`),
     ...netlines.map(netline => `netlines=${netline}`),
