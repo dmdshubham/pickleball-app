@@ -561,6 +561,7 @@ export enum SliceNames {
   upcomingGame = 'upcomingGame',
   removePlayer = 'removePlayer',
   editPickupGameDetails = 'editPickupGameDetails',
+  deletePickupGame = 'deletePickupGame',
 }
 
 export enum GameType {

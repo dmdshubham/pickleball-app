@@ -37,6 +37,19 @@ interface Invite {
   stop_automation_prior_to_start: string;
   system_location_id: number;
   use_waiting_list: boolean;
+  players_count: number;
+  invited_on: string;
+  organizer: GamesOrganizerDataType;
+}
+
+export interface GamesOrganizerDataType {
+  organizer_uuid: string;
+  organizer_game_id: string;
+  organizer_email: string;
+  organizer_first_name: string;
+  organizer_last_name: string;
+  organizer_handle: null;
+  organizer_profile_image: string;
 }
 
 export interface PickupInvitesResponse {

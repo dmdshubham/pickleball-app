@@ -17,7 +17,7 @@ import {
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, replace } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
@@ -32,7 +32,11 @@ import {
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import { ADD_PLAYEERS, PICKUP_CREATED_GAMES } from '@constants/screens';
+import {
+  ADD_PLAYEERS,
+  BRACKET_PICKUP_PICKLEBALL,
+  PICKUP_CREATED_GAMES,
+} from '@constants/screens';
 import { DateData } from 'react-native-calendars';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
@@ -67,6 +71,9 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { DATE_FORMATS } from '@constants/formats';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails';
+import { useDeletePickupGame } from '@redux/hooks/useDeletePickupGame';
+import { useDispatch } from 'react-redux';
+import { resetDeleteGameAction } from '@redux/reducers/deletePickupGameSlice';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   format: propFormat,
@@ -130,75 +137,93 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
   const { editGameResponse, editPickupGame } = useEditPickupGameDetails();
+  const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
+  const dispatch = useDispatch();
 
   useEffect(() => {
     getScoreFormatsList();
   }, []);
+  useEffect(() => {
+    if (deleteGameResponse) {
+      replace(BRACKET_PICKUP_PICKLEBALL);
+    }
+  }, [deleteGameResponse]);
 
   useFocusEffect(
     useCallback(() => {
       if (isEdit) {
         getPickupGameData(gameId);
       }
-      return () => resetPickupGameDetail();
+      return () => {
+        resetPickupGameDetail();
+        dispatch(resetDeleteGameAction());
+      };
     }, []),
   );
 
   useEffect(() => {
-    if (pickupGameData) {
-      setEventName(pickupGameData?.name);
-      setBracketType(pickupGameData?.format_id);
-      setGender(pickupGameData?.gender);
-      setFromValue(pickupGameData?.age_range_from);
-      setToValue(pickupGameData?.age_range_to);
-      setRatingFrom(String(pickupGameData?.rating_range_from));
-      setRatingTo(String(pickupGameData?.rating_range_to));
-      setSelectedScoreFormat(String(pickupGameData?.score_format_id));
-      setMaxPlayer(pickupGameData?.max_players);
+    if (pickupGameData?.pickup_game) {
+      setEventName(pickupGameData?.pickup_game?.name);
+      setBracketType(pickupGameData?.pickup_game?.format_id);
+      setGender(pickupGameData?.pickup_game?.gender);
+      setFromValue(pickupGameData?.pickup_game?.age_range_from);
+      setToValue(pickupGameData?.pickup_game?.age_range_to);
+      setRatingFrom(String(pickupGameData?.pickup_game?.rating_range_from));
+      setRatingTo(String(pickupGameData?.pickup_game?.rating_range_to));
+      setSelectedScoreFormat(
+        String(pickupGameData?.pickup_game?.score_format_id),
+      );
+      setMaxPlayer(pickupGameData?.pickup_game?.max_players);
       setSelectedStartDate(
-        moment(pickupGameData?.date_time_start)
+        moment(pickupGameData?.pickup_game?.date_time_start)
           .local()
           .format(DATE_FORMATS.YYYYMMDD),
       );
       setSelectedStartTime(
-        moment(pickupGameData?.date_time_start)
+        moment(pickupGameData?.pickup_game?.date_time_start)
           .local()
           .format(DATE_FORMATS.hmma),
       );
       setSelectedEndDate(
-        moment(pickupGameData?.date_time_end)
+        moment(pickupGameData?.pickup_game?.date_time_end)
           .local()
           .format(DATE_FORMATS.YYYYMMDD),
       );
       setSelectedEndTime(
-        moment(pickupGameData?.date_time_end).local().format(DATE_FORMATS.hmma),
+        moment(pickupGameData?.pickup_game?.date_time_end)
+          .local()
+          .format(DATE_FORMATS.hmma),
       );
-      setRepeatValue(pickupGameData?.repeated);
-      setRepeatEndValue(pickupGameData?.end_repeated);
+      setRepeatValue(pickupGameData?.pickup_game?.repeated);
+      setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
       setSelectedEndRepeatDate(
-        moment(pickupGameData?.end_repeated_time)
+        moment(pickupGameData?.pickup_game?.end_repeated_time)
           .local()
           .format(DATE_FORMATS.YYYYMMDD),
       );
       setSelectedEndRepeatTime(
-        moment(pickupGameData?.end_repeated_time)
+        moment(pickupGameData?.pickup_game?.end_repeated_time)
           .local()
           .format(DATE_FORMATS.hmma),
       );
       setLocation({
-        location_id: pickupGameData.system_location_id,
-        court_name: pickupGameData.location_description,
+        location_id: pickupGameData?.pickup_game?.system_location_id,
+        court_name: pickupGameData?.pickup_game?.location_description,
       });
-      setIsWaitingList(pickupGameData?.use_waiting_list);
-      setAutomationValue(pickupGameData?.stop_automation_prior_to_start);
-      setIsPlayOff(pickupGameData?.playoff_format);
-      setSpecifyGroupMoveValue(
-        pickupGameData?.specify_how_many_per_group_move_on,
+      setIsWaitingList(pickupGameData?.pickup_game?.use_waiting_list);
+      setAutomationValue(
+        pickupGameData?.pickup_game?.stop_automation_prior_to_start,
       );
-      setPlayoffFormatValue(pickupGameData?.playoff_format_type);
-      setIsPrivet(pickupGameData?.set_private);
-      setAllowInvite(pickupGameData?.allow_players_to_invite_others);
-      setCountRating(pickupGameData?.count_in_dupr_ratings);
+      setIsPlayOff(pickupGameData?.pickup_game?.playoff_format);
+      setSpecifyGroupMoveValue(
+        pickupGameData?.pickup_game?.specify_how_many_per_group_move_on,
+      );
+      setPlayoffFormatValue(pickupGameData?.pickup_game?.playoff_format_type);
+      setIsPrivet(pickupGameData?.pickup_game?.set_private);
+      setAllowInvite(
+        pickupGameData?.pickup_game?.allow_players_to_invite_others,
+      );
+      setCountRating(pickupGameData?.pickup_game?.count_in_dupr_ratings);
     }
   }, [pickupGameData]);
 
@@ -296,9 +321,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       }
     } else {
       editPickupGame(data, gameId);
-      if (editGameResponse?.status == Status.SUCCESS) {
-        ShowGlobalToast(editGameResponse?.message, ToastEnumType.success);
-      }
     }
   };
 
@@ -395,20 +417,27 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     );
   };
 
+  const deleteGameCall = () => {
+    setOpenDeleteAlert(false);
+    deletePickupGameCall(pickupGameData?.pickup_game?.uuid);
+  };
+
   return (
     <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
       <View style={isEdit ? styles.editContainer : styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
           {isEdit ? (
             <View style={styles.notAcceptBtnContainer}>
-              <Button
-                rightImageComponent={<DeleteTrashIcon />}
-                width={Percentages.percent45}
-                title={Buttons.DELETE + ' '}
-                role={ButtonRole.transparentContainerYellow}
-                color={Color.white}
-                onPress={() => setOpenDeleteAlert(true)}
-              />
+              {pickupGameData?.is_Delete_enabled ? (
+                <Button
+                  rightImageComponent={<DeleteTrashIcon />}
+                  width={Percentages.percent45}
+                  title={Buttons.DELETE + ' '}
+                  role={ButtonRole.transparentContainerYellow}
+                  color={Color.white}
+                  onPress={() => setOpenDeleteAlert(true)}
+                />
+              ) : null}
               <Button
                 rightImageComponent={<DuplicateIcon />}
                 iconColor={Color.chineseBlack}
@@ -803,7 +832,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         isSheetVisible={openDeleteAlert}
         setSheetVisible={setOpenDeleteAlert}
         content={'Labels.scramble.deleteGameText'}
-        onPressFilledButton={() => setOpenDeleteAlert(false)}
+        onPressFilledButton={() => deleteGameCall()}
         onPressTransparentButton={() => setOpenDeleteAlert(false)}
         filledButtonTitle={'Buttons.YES'}
         showBlurBackground={true}
