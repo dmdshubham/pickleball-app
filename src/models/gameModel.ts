@@ -173,8 +173,12 @@ export const getPlayerType = (players_type_id: number) => {
   }
 };
 
-const getLevelRange = (skill_min_level: number, skill_max_level: number) =>
-  `${insertDecimal(skill_min_level)}-${insertDecimal(skill_max_level)}`;
+export const getLevelRange = (skill_min_level: number, skill_max_level: number) =>{
+  if(skill_min_level === 0 && skill_max_level === 0) {
+    return '';
+  }
+  return `${insertDecimal(skill_min_level)}-${insertDecimal(skill_max_level)}`;
+};
 
 const getGameDate = (start_date: string) =>
   formatDate(start_date, DATE_FORMATS.dddDDMMMM);

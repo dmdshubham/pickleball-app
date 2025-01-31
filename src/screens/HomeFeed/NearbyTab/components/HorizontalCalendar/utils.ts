@@ -1,18 +1,17 @@
-import { DAYS_OF_WEEK } from '@constants/common';
+import { DateFormat, DAYS_OF_WEEK } from '@constants/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
+import moment from 'moment';
 
 export const getDaysOfWeek = () => {
-  const today = new Date();
-  const daysOfWeek = DAYS_OF_WEEK;
-  const startOfWeek = new Date(today);
-  startOfWeek.setDate(today.getDate() - today.getDay());
+  const today = moment();
+  const startDate = today.clone().subtract(2, DateFormat.days);
+  const endDate = startDate.clone().add(6, DateFormat.days);
 
   return Array.from({ length: 7 }, (_, i) => {
-    const currentDay = new Date(startOfWeek);
-    currentDay.setDate(startOfWeek.getDate() + i);
+    const currentDay = startDate.clone().add(i, DateFormat.days);
     return {
-      day: daysOfWeek[currentDay.getDay()],
-      date: currentDay.toISOString().split('T')[0],
+      day: DAYS_OF_WEEK[currentDay.day()],
+      date: currentDay.format(DateFormat.YYYY_MM_DD),
     };
   });
 };
