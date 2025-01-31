@@ -152,7 +152,7 @@ const ChooseFavCourt = ({
     if (!isLoadMore && currentLat !== null && currentLong !== null) {
       const pageValue =
         filteredData &&
-        Math.ceil(filteredData?.length / Length.length20) + Length.length1;
+        filteredData?.length / Length.length20 + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
           lat: currentLat,
