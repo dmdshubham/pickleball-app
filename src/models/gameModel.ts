@@ -32,6 +32,8 @@ export interface GameDetailResponse {
   description: string;
   location_id: number;
   how_many_joined?: number,
+  require_dupr_account: boolean;
+  require_dupr_submit: boolean;
   location: {
     court_name?: string,
   }
@@ -57,7 +59,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
     is_joined: false,
     is_private: false,
     is_favorite: false,
-    id: '',
+    id: 0,
     channel_url: '',
     joining_code: '',
   };
@@ -110,7 +112,8 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
     location: {
       court_name: ''
     },
-    
+    require_dupr_account: false,
+    require_dupr_submit: false,
   };
   if (apiGameDetailObj) {
     gameDetailObj.id = apiGameDetailObj.id;
@@ -132,6 +135,8 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
     gameDetailObj.location_id = apiGameDetailObj.location_id;
     gameDetailObj.how_many_joined = apiGameDetailObj.how_many_joined;
     gameDetailObj.location.court_name = apiGameDetailObj.location.court_name;
+    gameDetailObj.require_dupr_account = apiGameDetailObj.require_dupr_account;
+    gameDetailObj.require_dupr_submit = apiGameDetailObj.require_dupr_submit;
   }
   return gameDetailObj;
 };
