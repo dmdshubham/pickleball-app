@@ -66,3 +66,29 @@ export interface invitedList {
   first_name?: string;
   last_name?: string;
 }
+
+export interface GameFormat {
+  id: number;
+  game_format: string;
+}
+
+export interface Group {
+  id: number;
+  created_by_uuid: string;
+  group_name: string;
+  group_description: string;
+  skill_min_level: number;
+  skill_max_level: number;
+  is_private: boolean;
+  joining_code: string;
+  group_image: string;
+  created_at: string;
+  updated_at: string;
+  game_formats: GameFormat[];
+  locations?: string | null;
+  channel_url: string;
+}
+
+export interface GroupsState {
+  groups: Group[];
+}

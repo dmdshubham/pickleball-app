@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import { styles } from './styles';
 import GroupSelector from './components/GroupSelector';
@@ -9,6 +9,11 @@ const GroupGameInvite = ({
   userGroups,
 }: GroupGameInviteProps) => {
   const [inviteGroupList, setInviteGroupList] = useState(userGroups ?? []);
+
+  useEffect(() => {
+    setInviteGroupList(userGroups);
+  }, [userGroups]);
+
   const renderGroups = ({
     item,
     index,
