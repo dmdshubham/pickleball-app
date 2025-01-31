@@ -879,6 +879,9 @@ export enum Flex {
   flex2 = 2,
   flex3 = 3,
 }
+
+export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
+
 export enum pickupGameViewType {
   upcomingGames = 'upcoming-games',
   myGames = 'my-games',

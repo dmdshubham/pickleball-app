@@ -21,7 +21,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys, Length, Timeout } from '@constants/common';
+import { DateFormat, Keys, Length, Timeout, ToastEnumType } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -35,6 +35,10 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import useFriendsPlaying from './hooks/useFriendsPlaying';
 import { useIsFocused } from '@react-navigation/native';
+import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
+import { CalendarDateEvents } from '@types/common';
+import HorizontalEventCalendar from './components/HorizontalCalendar';
+import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 
 const NearbyTab = () => {
@@ -59,6 +63,12 @@ const NearbyTab = () => {
   const { getFriendsLookingToPlay } = useFriendsPlay();
   const { getGameRequests } = useGameRequest();
   const { handleFriendsPlaying, friendsPlayingList } = useFriendsPlaying();
+  const [calendarEventsInfo, setCalendarEventsInfo] = useState<
+      CalendarDateEvents[]
+    >([]);
+  const { CalenderEventGameInfo, fetchCalendarMonthEvents } =
+      useCalendarGameInfo();
+  const [currentDate, setCurrentDate] = useState<Moment>(moment());
   const { sdk, currentUser } = useSendbirdChat();
 
   useFetchLocation({ setLocation });
@@ -93,8 +103,16 @@ const NearbyTab = () => {
     if (!isGuestLogin) {
       getFriendsLookingToPlay(initialPageCount);
       getGameRequests({ page: initialPageCount });
+      fetchCalendarMonthEvents(
+        currentDate.format(DateFormat.MM),
+        currentDate.format(DateFormat.YYYY),
+      );
     }
   }, []);
+
+  useEffect(() => {
+    setCalendarEventsInfo(CalenderEventGameInfo);
+  }, [CalenderEventGameInfo]);
 
   const hasPermission = useLocationPermission();
 
@@ -200,7 +218,10 @@ const NearbyTab = () => {
       {loading ? (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
-        <>
+        <>   
+          <HorizontalEventCalendar
+            events={calendarEventsInfo}
+          />
           <NearbyGridView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>
