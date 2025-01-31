@@ -35,7 +35,9 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
     ...surfaceFeatures.map(feature => `surface_features=${feature}`),
   ].join('&');
 
-  const response = await getData(`${API_ENDPOINTS.COURT_LOCATION_SEARCH}?${queryParams}`);
+  const response = await getData(
+    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?${queryParams}`,
+  );
   return response;
 };
 
@@ -69,8 +71,10 @@ export const getRecentCourtsList = async () => {
   return response;
 };
 
-export const getCombinedCourts = async (params, page = 1, limit = 15) => {
-  const radius = calculateRadiusInMeter(params?.willing_to_travel_miles ?? MapRadius);
+export const getCombinedCourts = async (params, page = 1, limit = 25) => {
+  const radius = calculateRadiusInMeter(
+    params?.willing_to_travel_miles ?? MapRadius,
+  );
   const response = await getData(
     `${API_ENDPOINTS.COMBINED_COURTS}?centre_at_lat=${params.lat}&centre_at_long=${params.long}&radius_in_meters=${radius}&page=${page}&limit=${limit}`,
   );
