@@ -1,10 +1,11 @@
-import { SliceNames } from '@constants/common';
+import { SliceNames, ToastEnumType } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { editPickupGameDetailsCall } from '@apis/Services/bracketApiService';
 import { EditPickupGameSuccessTypes } from '../../types/common';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 export const editPickupGameDetails = createAsyncThunk(
   `${SliceNames.editPickupGameDetails}/editPickupGameDetailsSlice`,
@@ -58,6 +59,7 @@ const editPickupGameDetailsSlice = createSlice({
       .addCase(editPickupGameDetails.fulfilled, (state, action) => {
         state.loading = false;
         state.editGameResponse = action.payload;
+        ShowGlobalToast(state.editGameResponse.message, ToastEnumType.success);
       })
       .addCase(editPickupGameDetails.rejected, (state, action) => {
         state.loading = false;

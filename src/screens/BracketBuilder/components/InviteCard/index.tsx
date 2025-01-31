@@ -20,6 +20,7 @@ import {
   CrossIcon,
   UsersIcon,
   Location_marker,
+  CHAT_USER_DEFAULT_PIC,
 } from '@assets/images';
 import { InviteGameCardProps } from '../../types';
 import {
@@ -52,7 +53,9 @@ const BracketsInviteCard = ({
         <Image
           resizeMode={ResizeMode.contain}
           style={inviteCardStyles.inviterUserImage}
-          source={{ uri: inviterUserImg }}
+          source={
+            inviterUserImg ? { uri: inviterUserImg } : CHAT_USER_DEFAULT_PIC
+          }
         />
         <View>
           <Text
