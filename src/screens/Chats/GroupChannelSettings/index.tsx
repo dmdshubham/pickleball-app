@@ -297,7 +297,10 @@ const GroupChannelSettings = () => {
       )}
       <CustomBottomSheet
         visible={isSheetVisible}
-        onClose={() => setSheetVisible(false)}>
+        onClose={() => setSheetVisible(false)}
+        showBlurBackground
+        closeActionSheet
+      >
         <View style={styles.bottomsheetView}>
           <Text
             content={'Labels.chatFeed.EditGroup'}
@@ -338,7 +341,10 @@ const GroupChannelSettings = () => {
 
       <CustomBottomSheet
         visible={openImageModal}
-        onClose={() => setOpenImageModal(false)}>
+        onClose={() => setOpenImageModal(false)}
+        closeActionSheet
+        showBlurBackground
+      >
         <View style={styles.bottomsheetView}>
           <Text
             content={'Labels.chatFeed.ChangeGroupImage'}
