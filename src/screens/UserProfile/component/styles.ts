@@ -20,6 +20,7 @@ export const styles = StyleSheet.create({
   bottomsheetView: {
     height: windowHeight / 4,
     padding: Spacing.medium3,
+    marginBottom: Spacing.xxxLarge4,
   },
   editSubText: {
     fontFamily: Fonts.workSansMedium,
