@@ -60,6 +60,7 @@ const HorizontalEventCalendar = ({ events }: Props) => {
 
   const renderEventItem = ({ item }) => {
     const handleChatNavigation = () => {
+      setSheetVisible(false);
       item?.channel_url
         ? navigate(GROUP_CHANNEL, { channelUrl: item.channel_url })
         : ShowGlobalToast('Alert.cannotAccessTheChannel', 'error');
@@ -74,6 +75,7 @@ const HorizontalEventCalendar = ({ events }: Props) => {
     return (
       <CalendarEventCard
         onPressEventCard={() => {
+          setSheetVisible(false);
           const gameDetails = {
             type: item.game_format?.game_format,
             levelRange: gameLevel,
