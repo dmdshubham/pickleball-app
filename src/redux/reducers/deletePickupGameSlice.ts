@@ -3,7 +3,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { deletePickupGameCall } from '@apis/Services/bracketApiService';
-import { DeletePickupGameSuccessTypes } from '../../types/common';
+import { DeletePickupGameStateTypes } from '../../types/common';
 import { ShowGlobalToast } from '@utils/toastProvider';
 
 export const deletePickupGame = createAsyncThunk(
@@ -24,13 +24,7 @@ export const deletePickupGame = createAsyncThunk(
   },
 );
 
-export interface PickupGameDetailStateTypes {
-  deleteGameResponse: DeletePickupGameSuccessTypes | null;
-  loading: boolean;
-  error: string | undefined | null;
-}
-
-const pickupGameDetailState: PickupGameDetailStateTypes = {
+const pickupGameDetailState: DeletePickupGameStateTypes = {
   deleteGameResponse: null,
   loading: false,
   error: null,

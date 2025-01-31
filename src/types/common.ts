@@ -536,3 +536,9 @@ export interface EditPickupGameSuccessTypes {
 export interface DeletePickupGameSuccessTypes {
   message: string;
 }
+
+export interface DeletePickupGameStateTypes {
+  deleteGameResponse: DeletePickupGameSuccessTypes | null;
+  loading: boolean;
+  error: string | undefined | null;
+}
