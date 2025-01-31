@@ -14,6 +14,7 @@ import {
   Color,
   FontSizes,
   Fonts,
+  HitSlop,
   Spacing,
   TimeInSeconds,
 } from '../../constants/common';
@@ -142,6 +143,12 @@ const CourtFilters = ({
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={handleClose}
+                  hitSlop={{
+                    top: HitSlop.hitSlop30,
+                    bottom: HitSlop.hitSlop30,
+                    left: HitSlop.hitSlop50,
+                    right: HitSlop.hitSlop50,
+                  }}
                   style={styles.closeImgStyle}>
                   <CloseYellow />
                 </TouchableOpacity>

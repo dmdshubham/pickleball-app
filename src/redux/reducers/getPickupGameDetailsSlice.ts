@@ -3,14 +3,14 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { getPickupGameDetails } from '@apis/Services/bracketApiService';
-import { GetPickupGameTypes } from '../../types/common';
+import { GetPickupGameResponseTypes } from '../../types/common';
 
 export const pickupGameDetails = createAsyncThunk(
   `${SliceNames.pickupGameDetails}/pickupGameDetailsSlice`,
   async (gameId: string, { rejectWithValue }) => {
     try {
       const response = await getPickupGameDetails(gameId);
-      return response.pickup_game;
+      return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_PICKUP_GAME_DETAILS);
       return rejectWithValue(error);
@@ -19,7 +19,7 @@ export const pickupGameDetails = createAsyncThunk(
 );
 
 export interface PickupGameDetailStateTypes {
-  pickupGameData: GetPickupGameTypes | null;
+  pickupGameData: GetPickupGameResponseTypes | null;
   loading: boolean;
   error: string | null;
 }

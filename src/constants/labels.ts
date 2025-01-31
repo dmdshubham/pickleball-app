@@ -301,7 +301,7 @@ export const Labels = {
     selectCourt: 'Select your court',
     selectCourtSubHeading: 'Select the court you want to play at.',
     gameCreated: 'Your game was created!',
-    gameJoined: 'You’ve joined\nthe Game!',
+    gameJoined: 'You’ve joined the Game!',
     remove: 'Remove',
     editGame: 'Edit game',
     description: 'Description',
@@ -699,7 +699,8 @@ export const Labels = {
     playingText:'No players currently marked as playing. Click "Invite players" above to add players.',
     notPlayingText:'No players currently marked as Not Playing.',
     waitlistedText:'No players currently marked as Waitlisted.',
-    invitedText:'No players currently marked as Invited.'
+    invitedText:'No players currently marked as Invited.',
+    invited:'Invited:'
   },
 };
 

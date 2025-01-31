@@ -13,9 +13,11 @@ import Config from 'react-native-config';
 import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import axios from 'axios';
 import {
+  BracketFormatEnum,
   CalendarGameType,
   LocationDeltas,
   SearchLocationFilter,
+  SignEnum,
 } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, Labels } from '@constants/labels';
@@ -33,6 +35,7 @@ import {
   METERS_TO_MILES,
   KM_TO_MILES,
   METERS_TO_KILOMETERS,
+  CountInt,
 } from '@constants/common';
 import {
   AlertBoxProps,
@@ -224,14 +227,14 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
-    case nameVal === '':
-      setNameError('InputFieldError.EMPTY_NAME');
-      break;
-    case surNameVal === '':
-      setSurnameError('InputFieldError.EMPTY_SURNAME');
-      break;
-    default:
-      updateUserDetails();
+  case nameVal === '':
+    setNameError('InputFieldError.EMPTY_NAME');
+    break;
+  case surNameVal === '':
+    setSurnameError('InputFieldError.EMPTY_SURNAME');
+    break;
+  default:
+    updateUserDetails();
   }
 };
 
@@ -256,16 +259,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-    case GameType.SINGLES:
-      return Color.skyBlue;
-    case GameType.DOUBLES:
-      return Color.iris;
-    case GameType.PRACTICE:
-      return Color.pink;
-    case GameType.DRILLS:
-      return Color.americanOrange;
-    default:
-      return Color.skyBlue;
+  case GameType.SINGLES:
+    return Color.skyBlue;
+  case GameType.DOUBLES:
+    return Color.iris;
+  case GameType.PRACTICE:
+    return Color.pink;
+  case GameType.DRILLS:
+    return Color.americanOrange;
+  default:
+    return Color.skyBlue;
   }
 };
 
@@ -655,19 +658,17 @@ export const showLayoutAnimation = () => {
 };
 
 export const getDateData = (dateObj: string) => {
-  const date = new Date(dateObj);
+  const momentDate = moment(dateObj);
   return {
-    year: date.getFullYear(),
-    month: date.getMonth() + 1,
-    day: date.getDate(),
-    timestamp: moment(date).valueOf(),
-    dateString: formatDate(dateObj, DATE_FORMATS.YYYYMMDD),
-    hour: date.getUTCHours(),
-    minute:
-      date.getUTCMinutes() < 10
-        ? `0${date.getUTCMinutes()}`
-        : date.getUTCMinutes(),
+    year: momentDate.year(),
+    month: momentDate.month() + CountInt.count1,
+    day: momentDate.date(),
+    timestamp: momentDate.valueOf(),
+    dateString: moment.utc(momentDate).format(DATE_FORMATS.YYYYMMDD),
+    hour: momentDate.utc().hour(),
+    minute: momentDate.utc().minute() < CountInt.count10 ? `0${momentDate.utc().minute()}` : momentDate.utc().minute(),
     isObjFormat: true,
+    date: momentDate
   };
 };
 export const truncateText = (text: string, limit: number) =>
@@ -750,4 +751,25 @@ export const isTodayOrTomorrow = (dateString: string) => {
 };
 export const getTimeInAmPmFormat = (dateString: string) => {
   return moment(dateString).format('h:mm A');
+};
+
+export const getTimeDifferenceFromUTC = () => {
+  const localTime = moment();
+  const offsetMinutes = localTime.utcOffset();
+
+  const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
+  const minutes = Math.abs(offsetMinutes % CountInt.count60);
+  const sign = offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
+  return { hours, minutes, sign };
+};
+  
+export const getPickupGameFormat = (formatId: number) => {
+  switch (formatId) {
+  case 1:
+    return BracketFormatEnum.SCRAMBLE;
+  case 4:
+    return BracketFormatEnum.ROUND_ROBIN;
+  default:
+    return BracketFormatEnum.SCRAMBLE;
+  }
 };

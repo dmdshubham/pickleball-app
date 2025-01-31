@@ -71,3 +71,8 @@ export interface RemovePlayerEndpointParams {
   gameId: number;
   player_id: string;
 }
+
+export interface pickupGameInviteEndpointParams {
+  page?: number,
+  limit?: number,
+}

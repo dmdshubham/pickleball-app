@@ -317,7 +317,7 @@
       "selectCourt": "Select your court",
       "selectCourtSubHeading": "Select the court you want to play at.",
       "gameCreated": "Your game was created!",
-      "gameJoined": "You’ve joined\nthe Game!",
+      "gameJoined": "You’ve joined the Game!",
       "remove": "Remove",
       "editGame": "Edit game",
       "description": "Description",
@@ -720,10 +720,10 @@
       "ends": "Ends",
       "endRepeat": "End repeat",
       "playoffFormat": "Playoff format",
-      "allowPlayersToEnterScore":"Allow players in the pool/court to enter their own scores",
-      "deleteGameText":"Are you sure you want to delete this game?",
-      "duplicateGameText":"Are you sure you want to duplicate this game?",
-      "endRepeatDate":"End repeat date"
+      "allowPlayersToEnterScore": "Allow players in the pool/court to enter their own scores",
+      "deleteGameText": "Are you sure you want to delete this game?",
+      "duplicateGameText": "Are you sure you want to duplicate this game?",
+      "endRepeatDate": "End repeat date"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -892,7 +892,8 @@
     "JoinChannel": "Join the channel to see its members.",
     "gameRequestAccpeted": "You have successfully accepted the game request.",
     "gameRequestRejected": "You have successfully rejected the game request.",
-    "startDateValidation":"Please select same start date and end date",
-    "ageRangeError":"Please enter a valid age range (e.g. 10 to 90)."
+    "startDateValidation": "Please select same start date and end date",
+    "ageRangeError": "Please enter a valid age range (e.g. 10 to 90).",
+    "ratingRangeError": "Please enter a valid rating range."
   }
 }

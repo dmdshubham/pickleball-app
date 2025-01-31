@@ -6,6 +6,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './style';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const InviteGroups = ({
   route,
@@ -14,7 +15,7 @@ const InviteGroups = ({
 }) => {
   const { gameId } = route.params;
   const [selectedGroups, setSelectedGroups] = useState<number[]>([]);
-  const { userGroupData, getUserGroups } = useGetUserGroups();
+  const { userGroupData, getUserGroups, loading } = useGetUserGroups();
   const { pickupGameInviteGroups } = useGameInvite();
 
   useEffect(() => {
@@ -38,6 +39,7 @@ const InviteGroups = ({
 
   return (
     <View style={styles.friendsContainer}>
+      {loading ? <ActivityIndicatorComponent visible={loading} /> : null}
       <GroupGameInvite
         onGroupSelect={onGroupSelect}
         userGroups={userGroupData ?? []}

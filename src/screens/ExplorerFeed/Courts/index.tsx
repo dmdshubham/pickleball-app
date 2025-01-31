@@ -1,4 +1,6 @@
 /* eslint-disable complexity */
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { getCourtAPI } from '@apis/Services/courtsApiService';
@@ -36,7 +38,6 @@ import {
   handleGoToSetting,
 } from '@utils/commonUtils';
 import { navigate, replace } from '@utils/navUtils';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   RefreshControl,
@@ -44,7 +45,6 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import { useDispatch } from 'react-redux';
 import Text from '../../../components/Text';
 import {
   Color,
@@ -97,9 +97,16 @@ const Courts = ({
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
   const [selectedAmenities, setSelectedAmenities] = useState<number[]>([]);
   const [selectedNetlines, setSelectedNetlines] = useState<number[]>([]);
-  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<number[]>([]);
+  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<
+    number[]
+  >([]);
   const [totalCourts, setTotalCourts] = useState<number>(0);
-  const { courtsData, loading, refetch } = useFetchCourts(radius);
+
+  const { courtsData, loading, refetch } = useFetchCourts(
+    radius,
+    searchedLocation?.latitude,
+    searchedLocation?.longitude,
+  );
 
   useEffect(() => {
     locationChange(location);
@@ -130,35 +137,6 @@ const Courts = ({
       setTotalCourts(0);
     }
   }, [courtsData?.Total, courtsData?.Data, dispatch]);
-
-  useEffect(() => {
-    const fetchLocationData = async () => {
-      if (searchedLocation) {
-        const addr = await getGeocodeFromLatLng(
-          searchedLocation?.latitude,
-          searchedLocation?.longitude,
-        );
-        const params = {
-          county: addr?.city,
-          lat: searchedLocation?.latitude,
-          long: searchedLocation?.longitude,
-          filter_by: SearchLocationFilter.CITY,
-          page: CountInt.count1,
-          amenities: selectedAmenities,
-          surface_features: selectedSurfaceFeatures,
-          netlines: selectedNetlines,
-          radius: sliderValue,
-        };
-        const data = await getCourtAPI(params);
-        setFilteredData(data?.Data || []);
-        setTotalCourts(data?.Total);
-      }
-    };
-    fetchLocationData();
-  }, [
-    searchedLocation,
-    sliderValue,
-  ]);
 
   const handleToggleFavorite = id => {
     if (isGuestLogin) {
@@ -246,7 +224,7 @@ const Courts = ({
       };
       const data = await getCourtAPI(params);
       setFilteredData(data?.Data || []);
-      setTotalCourts(data?.Total)
+      setTotalCourts(data?.Total);
     } else {
       refetch(sliderValue);
     }
@@ -267,7 +245,9 @@ const Courts = ({
         dispatch(getCourts(courtParams))
           .then(res => {
             if (res?.meta?.requestStatus === Status.FULLFILLED) {
-              setFilteredData(prevRes => prevRes?.concat(res?.payload?.Data || []));
+              setFilteredData(prevRes =>
+                prevRes?.concat(res?.payload?.Data || []),
+              );
             }
           })
           .finally(() => setIsLoadMore(false));
@@ -284,7 +264,12 @@ const Courts = ({
 
   return (
     <View style={styles.container}>
-      <ActivityIndicatorComponent visible={loading || (filteredData === null)} />
+      {loading || filteredData === null ? (
+        <ActivityIndicatorComponent
+          visible={loading || filteredData === null}
+          withModal={false}
+        />
+      ) : null}
       {!loading && isListView ? (
         <View style={styles.hrFlex}>
           <View style={styles.TextRowWrapper}>
@@ -324,7 +309,8 @@ const Courts = ({
         </View>
       ) : null}
       <View style={styles.subContainer}>
-        {(!loading && filteredData?.length === Length.length0) || filteredData === null ? (
+        {(!loading && filteredData?.length === Length.length0) ||
+        filteredData === null ? (
           <ScrollView
             refreshControl={
               <RefreshControl

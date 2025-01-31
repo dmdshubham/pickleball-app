@@ -30,3 +30,7 @@ export interface CourtListingProps {
   singleSelectCourt?: (val: CourtTypeProps) => void;
   selectedLocation?: CourtTypeProps[];
 }
+
+export interface EmptyListComponentProps {
+  loading: boolean;
+}

@@ -60,11 +60,7 @@ const PickupCreatedGames = () => {
         return <MatchesList />;
       case BracketBuilderEnum.EDIT.toLowerCase():
         return (
-          <ScrambleBasicInfo
-            format={BracketFormatEnum.SCRAMBLE}
-            isEdit={true}
-            gameId={gameId}
-          />
+          <ScrambleBasicInfo format={format} isEdit={true} gameId={gameId} />
         );
       default:
         return null;
@@ -78,7 +74,8 @@ const PickupCreatedGames = () => {
           datetime="Fri Dec 22 8:00 AM" //todo this will came from api, time been not taking it from local
           tabs={
             isOrganiser
-              ? format == BracketFormatEnum.ROUND_ROBIN
+              ? format == BracketFormatEnum.ROUND_ROBIN ||
+                format == BracketFormatEnum.SCRAMBLE
                 ? tabsWithRoundRobin
                 : tabsWithKingOfCourt
               : tabsForGameAttendee

@@ -2,9 +2,9 @@ import React from 'react';
 import {
   View,
   Modal,
-  TouchableWithoutFeedback,
   ViewStyle,
   ModalProps,
+  TouchableWithoutFeedback,
 } from 'react-native';
 import {
   GestureEvent,
@@ -29,6 +29,7 @@ interface CustomBottomSheetProps {
   containerStyle?: ViewStyle;
   showBlurBackground?: boolean;
   animationType?: ModalProps['animationType'];
+  closeActionSheet?: boolean;
 }
 
 const CustomBottomSheet = ({
@@ -38,6 +39,7 @@ const CustomBottomSheet = ({
   containerStyle,
   showBlurBackground = false,
   animationType = ANIMATION_TYPE.FADE,
+  closeActionSheet = false,
 }: CustomBottomSheetProps) => {
   let translationY = 0;
   const handleGestureEvent = (
@@ -73,7 +75,12 @@ const CustomBottomSheet = ({
               reducedTransparencyFallbackColor={Color.white}
             />
           ) : null}
-          <TouchableWithoutFeedback>
+          <TouchableWithoutFeedback
+            onPress={() => {
+              if (closeActionSheet) {
+                onClose();
+              }
+            }}>
             <GestureHandlerRootView style={styles.gestureHandlerStyle}>
               <PanGestureHandler
                 onGestureEvent={handleGestureEvent}

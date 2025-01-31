@@ -37,6 +37,7 @@ import { formatNumber, rf } from '@utils/commonUtils';
 import { t } from 'i18next';
 import { Fragment, useEffect, useState } from 'react';
 import PlayerStatusBadge from '../PlayerStatusBadge';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const PlayerSearchModal = ({
   data,
@@ -126,6 +127,7 @@ const PlayerSearchModal = ({
       animationType={ANIMATION_TYPE.FADE}
       visible={isVisible}>
       <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
+        {loading ? <ActivityIndicatorComponent visible={loading} /> : null}
         {subPlayerDetails && (
           <PlayerStatusBadge
             profileUrl={subPlayerDetails.profile_image}

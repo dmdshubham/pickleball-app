@@ -18,8 +18,6 @@ import {
   FontSizes,
   Fonts,
   InputMode,
-  MILLISECONDS_PER_HOUR,
-  MILLISECONDS_PER_Minute,
   ProMaxLevel,
   ProMinLevel,
   RatingRange,
@@ -203,6 +201,10 @@ const CreateNewGame = ({ route }) => {
         gameDetails.skill_min_level,
         gameDetails.skill_max_level,
       );
+      setSkillLevel({
+        min: gameDetails.skill_min_level,
+        max: gameDetails.skill_max_level,
+      })
       setDescription(gameDetails.description);
     }
   }, [isEdit, gameDetails]);
