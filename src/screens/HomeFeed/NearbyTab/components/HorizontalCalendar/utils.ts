@@ -1,8 +1,9 @@
+import { DAYS_OF_WEEK } from '@constants/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
 
 export const getDaysOfWeek = () => {
   const today = new Date();
-  const daysOfWeek = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const daysOfWeek = DAYS_OF_WEEK;
   const startOfWeek = new Date(today);
   startOfWeek.setDate(today.getDate() - today.getDay());
 
