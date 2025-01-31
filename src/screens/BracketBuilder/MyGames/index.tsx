@@ -39,6 +39,9 @@ import {
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
+import { isGuestUser } from '@utils/authRoles';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const MyGames = () => {
   const onEndReachedCalledDuringMomentum = useRef(false);
@@ -81,6 +84,10 @@ const MyGames = () => {
   const today = new Date();
   const maxDate = today.setMonth(today.getMonth() + Length.length1);
   const minDate = today.setMonth(today.getMonth() - Length.length2);
+  const isGuestLogin = isGuestUser();
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   useEffect(() => {
     fetchUserData(CountInt.count1);
@@ -158,13 +165,17 @@ const MyGames = () => {
     }
   };
 
-  const onPressGameCard = (gameId: string, bracketFormatId: number) => {
+  const onPressGameCard = (
+    gameId: string,
+    bracketFormatId: number,
+    isOrganizer: boolean,
+  ) => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen: PICKUP_CREATED_GAMES,
       params: {
         gameId: gameId,
         isGameAccepted: true,
-        isOrganiser: true,
+        isOrganiser: isOrganizer,
         format: getPickupGameFormat(bracketFormatId),
       },
     });
@@ -183,13 +194,21 @@ const MyGames = () => {
     }
   }, [requestActionSuccess]);
 
-  const onPressInviteCard = (gameId: string, bracketFormatId: number) => {
+  const isUserOrganizer = (organizerUuid: string) => {
+    return !isGuestLogin && userData?.uuid === organizerUuid;
+  };
+
+  const onPressInviteCard = (
+    gameId: string,
+    bracketFormatId: number,
+    organizerUuid: string,
+  ) => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen: PICKUP_CREATED_GAMES,
       params: {
         gameId: gameId,
         isGameAccepted: false,
-        isOrganiser: false,
+        isOrganiser: isUserOrganizer(organizerUuid),
         format: getPickupGameFormat(bracketFormatId),
       },
     });
@@ -268,7 +287,11 @@ const MyGames = () => {
                   _handleOptionSelect(val, item?.uuid, item?.bracket_format_id)
                 }
                 onPressGame={() =>
-                  onPressGameCard(item?.uuid, item?.bracket_format_id)
+                  onPressGameCard(
+                    item?.uuid,
+                    item?.bracket_format_id,
+                    item?.is_organizer,
+                  )
                 }
               />
             )}
@@ -283,6 +306,7 @@ const MyGames = () => {
             showsVerticalScrollIndicator={false}
             onEndReached={handleLoadMoreInvited}
             onMomentumScrollBegin={resetMomentumInvited}
+            ListEmptyComponent={gameEmptyList}
             renderItem={({ item }) => (
               <BracketsInviteCard
                 inviterUserImg={item?.organizer?.organizer_profile_image}
@@ -306,7 +330,11 @@ const MyGames = () => {
                 acceptInvitedGame={() => handlePressAccept(item?.uuid)}
                 declineInvitedGame={() => handlePressReject(item?.uuid)}
                 onPressInviteCard={() =>
-                  onPressInviteCard(item?.uuid, item?.bracket_format_id)
+                  onPressInviteCard(
+                    item?.uuid,
+                    item?.bracket_format_id,
+                    item?.organizer?.organizer_uuid,
+                  )
                 }
               />
             )}
