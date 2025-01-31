@@ -258,8 +258,8 @@ const MyGames = () => {
               <GameCard
                 gameTitle={item?.name}
                 gameLevel={'10'} //TODO : This is static for now. WIll do it once get from API
-                players={String(item?.players_count)}
-                age={String(item?.age_range_from + '-' + item?.age_range_to)}
+                players={item?.players_count}
+                age={item?.age_range_from + '-' + item?.age_range_to}
                 roundName={getPickupGameFormat(item?.bracket_format_id)}
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
@@ -291,10 +291,10 @@ const MyGames = () => {
                   ' ' +
                   item?.organizer?.organizer_last_name
                 }
-                age={String(item?.age_range_from + ' - ' + item?.age_range_to)}
+                age={item?.age_range_from + ' - ' + item?.age_range_to}
                 gameLevel={'10'} // TODO : not getting
                 tournamentName={item?.name}
-                players={String(item?.players_count)}
+                players={item?.players_count}
                 gameFormat={getPickupGameFormat(item?.bracket_format_id)}
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
