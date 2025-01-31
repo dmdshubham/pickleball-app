@@ -49,6 +49,7 @@ export const styles = StyleSheet.create({
   countStyle: {
     color: Color.arcticLime,
     marginTop: Spacing.small2,
+    marginLeft: Spacing.medium4,
   },
   flatlistStyle: {
     gap: Spacing.medium4,
@@ -58,7 +59,6 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large3,
   },
   clearFiltersWrapper: {
-    marginLeft: Spacing.medium4,
     flexDirection: FlexDirection.row,
     width: Percentages.percent80,
     justifyContent: Alignment.space_between,

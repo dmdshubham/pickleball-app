@@ -15,6 +15,7 @@ import { getDaysOfWeek, formatDate } from './utils';
 import styles from './styles';
 import { Color, DateFormat, HitSlop } from '@constants/common';
 import Text from '@components/Text';
+import { getLevelRange } from '../../../../../models/gameModel';
 
 const HorizontalEventCalendar = ({ events }: Props) => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -67,7 +68,7 @@ const HorizontalEventCalendar = ({ events }: Props) => {
     };
 
     const eventTime = `${foramtDateToTime(item.start_date)} - ${foramtDateToTime(item.end_date)}`;
-    const gameLevel = `${item.skill_min_level.toFixed(1)} - ${item.skill_max_level.toFixed(1)}`;
+    const gameLevel = `${getLevelRange(item.skill_min_level, item.skill_max_level)}`;
     const gamePlayers = item.max_players === 0
       ? t('Labels.calendarFeed.noLimit')
       : `${item.how_many_joined}/${item.max_players} ${t('Labels.calendarFeed.Players')}`;
@@ -77,23 +78,25 @@ const HorizontalEventCalendar = ({ events }: Props) => {
         onPressEventCard={() => {
           setSheetVisible(false);
           const gameDetails = {
-            type: item.game_format?.game_format,
+            type: item?.game_format?.game_format,
             levelRange: gameLevel,
-            date: moment(item.start_date).format(DateFormat.ddd_d_MMMM),
+            date: moment(item?.start_date).format(DateFormat.ddd_d_MMMM),
             time: eventTime,
-            address: item.location_details.court_name,
+            address: item?.location_details.court_name,
             players: gamePlayers,
           };
-          navigate(GAME_INFO, { gameDetails, gameId: item.id });
+          navigate(GAME_INFO, { gameDetails, gameId: item?.id });
         }}
-        eventLocation={item.location_details.court_name}
+        eventLocation={item?.location_details.court_name}
         eventTime={eventTime}
-        eventType={item.game_format?.game_format}
+        eventType={item?.game_format?.game_format}
         onPressShare={handleChatNavigation}
-        status={item.is_private ? t('Labels.homeFeed.PrivateGame') : t('Labels.homeFeed.Public')}
+        status={item?.is_private ? t('Labels.homeFeed.PrivateGame') : t('Labels.homeFeed.Public')}
         gameLevel={gameLevel}
         participants={gamePlayers}
         style={styles.eventCardStyle}
+        playersTypeId= {item?.players_type_id}
+        gameFormatId= {item?.game_format_id}
       />
     );
   };

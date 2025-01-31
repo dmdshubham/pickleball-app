@@ -290,6 +290,7 @@ export enum DateFormat {
   HH_mm = 'HH:mm',
   ddd_MMM_DD = 'ddd MMM DD',
   hh_mm_a = 'hh:mm a',
+  days= 'days'
 }
 
 export enum Alignment {
@@ -751,6 +752,7 @@ export const CountInt = {
   count2: 2,
   count3: 3,
   count4: 4,
+  count6: 6,
   count9: 9,
   count10: 10,
   count11: 11,

@@ -30,6 +30,7 @@ import CalendarEventCard from '../../../components/CalendarEventCard';
 import { GameEventProps } from '../../../types/common';
 import { CalendarDateProps } from '../types';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { getLevelRange } from '../../../models/gameModel';
 
 const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
   const [showEvents, setShowEvents] = useState<boolean>(false);
@@ -66,7 +67,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
     const startTime = item?.start_date;
     const endTIme = item?.end_date;
     let eventTime = `${foramtDateToTime(startTime)}-${foramtDateToTime(endTIme)}`;
-    let gameLevel = `${item?.skill_min_level.toFixed(1)}-${item?.skill_max_level.toFixed(1)}`;
+    const gameLevel = `${getLevelRange(item.skill_min_level, item.skill_max_level)}`;
     let gamePlayers =
       item?.max_players === Length.length0
         ? t('Labels.calendarFeed.noLimit') + ' '
