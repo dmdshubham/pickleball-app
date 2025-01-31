@@ -60,7 +60,6 @@ const HorizontalEventCalendar = ({ events }: Props) => {
   };
 
   const renderEventItem = ({ item }) => {
-    console.log("item::", item.skill_min_level, item.skill_max_level, typeof item.skill_min_level);
     const handleChatNavigation = () => {
       setSheetVisible(false);
       item?.channel_url
