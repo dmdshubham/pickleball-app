@@ -1,9 +1,9 @@
-import { Alignment, BorderRadius, Color, Dimension, Position, Spacing } from '@constants/common';
+import { Alignment, BorderRadius, Color, Dimension, Height, Position, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    height: Dimension.medium1,
+    height:Height.height30,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
