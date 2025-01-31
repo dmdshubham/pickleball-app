@@ -21,7 +21,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys, Length, Timeout, ToastEnumType } from '@constants/common';
+import { DateFormat, Keys, Length, Timeout, ToastEnumType } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -38,6 +38,10 @@ import { navigate } from '@utils/navUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { ItemsProps } from './Types/types';
 import { useIsFocused } from '@react-navigation/native';
+import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
+import { CalendarDateEvents } from '@types/common';
+import HorizontalEventCalendar from './components/HorizontalCalendar';
+import moment, { Moment } from 'moment';
 
 const NearbyTab = () => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -61,6 +65,12 @@ const NearbyTab = () => {
   const { getFriendsLookingToPlay } = useFriendsPlay();
   const { getGameRequests } = useGameRequest();
   const { handleFriendsPlaying, friendsPlayingList } = useFriendsPlaying();
+  const [calendarEventsInfo, setCalendarEventsInfo] = useState<
+      CalendarDateEvents[]
+    >([]);
+  const { CalenderEventGameInfo, fetchCalendarMonthEvents } =
+      useCalendarGameInfo();
+  const [currentDate, setCurrentDate] = useState<Moment>(moment());
 
   useFetchLocation({ setLocation });
 
@@ -81,12 +91,12 @@ const NearbyTab = () => {
         location.longitude,
         extraParam,
       );
-    if (!isGuestLogin) {
-      handleFriendsPlaying({
-        latitude: location.latitude,
-        longitude: location.longitude,
-      });
-    }
+      if (!isGuestLogin) {
+        handleFriendsPlaying({
+          latitude: location.latitude,
+          longitude: location.longitude,
+        });
+      }
     }
   }, [location]);
 
@@ -94,8 +104,16 @@ const NearbyTab = () => {
     if (!isGuestLogin) {
       getFriendsLookingToPlay(initialPageCount);
       getGameRequests({ page: initialPageCount });
+      fetchCalendarMonthEvents(
+        currentDate.format(DateFormat.MM),
+        currentDate.format(DateFormat.YYYY),
+      );
     }
   }, []);
+
+  useEffect(() => {
+    setCalendarEventsInfo(CalenderEventGameInfo);
+  }, [CalenderEventGameInfo]);
 
   const hasPermission = useLocationPermission();
 
@@ -210,7 +228,10 @@ const NearbyTab = () => {
       {loading ? (
         <ActivityIndicatorComponent visible={loading && isFocused}  />
       ) : (
-        <>         
+        <>   
+          <HorizontalEventCalendar
+            events={calendarEventsInfo}
+          />
           <NearbyGridView />
           {!isGuestLogin && profileImages?.length > 0 ? (
             <View style={styles.friendsPlaying}>
