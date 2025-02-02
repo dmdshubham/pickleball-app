@@ -1,16 +1,17 @@
-import { CountInt, DateFormat, DAYS_OF_WEEK, Length } from '@constants/common';
+import { CountInt, DateFormat, Length } from '@constants/common';
 import { LANGUAGE_CODE } from '@constants/languageCode';
+import { Times } from '@enums/ENUM';
 import moment from 'moment';
 
 export const getDaysOfWeek = () => {
-  const today = moment();
+  const today = moment().tz(Times.UTC).startOf(DateFormat.day);
   const startDate = today.clone().subtract(CountInt.count2, DateFormat.days);
   const endDate = startDate.clone().add(CountInt.count6, DateFormat.days);
 
   return Array.from({ length: Length.length7 }, (_, i) => {
     const currentDay = startDate.clone().add(i, DateFormat.days);
     return {
-      day: DAYS_OF_WEEK[currentDay.day()],
+      day:  currentDay.format(DateFormat.ddd).toUpperCase(),
       date: currentDay.format(DateFormat.YYYY_MM_DD),
     };
   });
