@@ -42,13 +42,14 @@ const ListItem = ({
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
+  const ZERO_MILES = '0.00 miles';
 
   const checkIfFav = (court: Court) => {
     return favCourtIds?.locations
       ? favCourtIds?.locations?.some(
-          (location: { location_id: number }) =>
-            location?.location_id === court?.location_id,
-        )
+        (location: { location_id: number }) =>
+          location?.location_id === court?.location_id,
+      )
       : favCourtIds?.includes(court?.location_id);
   };
 
@@ -66,8 +67,8 @@ const ListItem = ({
     if (isBorderSelection) {
       setSelectedItem
         ? setSelectedItem(
-            selectedItem === item?.location_id ? null : item?.location_id,
-          )
+          selectedItem === item?.location_id ? null : item?.location_id,
+        )
         : handleToggleFavourite(item?.location_id);
     } else {
       if (!isGuestLogin) {
@@ -112,21 +113,26 @@ const ListItem = ({
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />
-            {item?.distance_from_loc ? (
-              <View style={styles.distanceContainer}>
-                <Location_marker
-                  color={Color.aquaMarine1}
-                  width={Dimension.xxSmall3}
-                  height={Dimension.xxSmall3}
-                />
-                <Text
-                  content={` ${getConvertedDistance(item.distance_from_loc)}`}
-                  color={Color.aquaMarine1}
-                  fontSize={FontSizes.fontSmall4}
-                  fontFamily={Fonts.sfProRegular}
-                />
-              </View>
-            ) : null}
+            {item?.distance_from_loc
+              ? (() => {
+                const distance = getConvertedDistance(item.distance_from_loc);
+                return distance !== ZERO_MILES ? (
+                  <View style={styles.distanceContainer}>
+                    <Location_marker
+                      color={Color.aquaMarine1}
+                      width={Dimension.xxSmall3}
+                      height={Dimension.xxSmall3}
+                    />
+                    <Text
+                      content={` ${distance}`}
+                      color={Color.aquaMarine1}
+                      fontSize={FontSizes.fontSmall4}
+                      fontFamily={Fonts.sfProRegular}
+                    />
+                  </View>
+                ) : null;
+              })()
+              : null}
 
             {item?.court_availability ? (
               <Text
