@@ -293,6 +293,7 @@ export enum DateFormat {
   days= 'days',
   ddd = 'ddd',
   day= 'day',
+  dddd_DD_MMM = 'dddd, DD MMM'
 }
 
 export enum Alignment {

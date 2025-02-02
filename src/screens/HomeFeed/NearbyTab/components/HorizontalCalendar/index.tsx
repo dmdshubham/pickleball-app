@@ -16,7 +16,6 @@ import styles from './styles';
 import { Color, DateFormat, HitSlop } from '@constants/common';
 import Text from '@components/Text';
 import { getLevelRange } from '../../../../../models/gameModel';
-import { Times } from '@enums/ENUM';
 
 const HorizontalEventCalendar = ({ events }: Props) => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -24,7 +23,7 @@ const HorizontalEventCalendar = ({ events }: Props) => {
   const { t } = useTranslation();
 
   const daysOfWeekData = getDaysOfWeek();
-  const todayDate = moment().tz(Times.UTC).format(DateFormat.YYYY_MM_DD);
+  const todayDate = moment().tz(moment.tz.guess()).format(DateFormat.YYYY_MM_DD);
 
   const isEventDay = (date: string) => events.some(event => event.date === date);
 
@@ -150,3 +149,4 @@ const HorizontalEventCalendar = ({ events }: Props) => {
 };
 
 export default HorizontalEventCalendar;
+
