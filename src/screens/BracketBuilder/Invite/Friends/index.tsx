@@ -67,8 +67,9 @@ const InviteFriends = ({
       if (gameInviteData === Status.SUCCESS) {
         navigate(INVITE_SUCCESS, {
           inviteMemberList: friendListInfo,
+        });
       }
-    }, [gameInviteData, friendListInfo]),
+    }, [gameInviteData, friendListInfo])
   );
 
   const handleDelete = (uuid: string | number | undefined) => {
