@@ -14,6 +14,7 @@ import {
   getTimeInAmPmFormat,
   isTodayOrTomorrow,
 } from '@utils/commonUtils';
+import { t } from 'i18next';
 
 const AlreadyAcceptedCard = ({ gameData }) => {
   const showGameInfo = () => {
@@ -38,7 +39,11 @@ const AlreadyAcceptedCard = ({ gameData }) => {
             fontSize={FontSizes.fontLarge2}
           />
           <Text
-            content={getTimeInAmPmFormat(gameData?.date_time_start)}
+            content={
+              t('Labels.brackets.at') +
+              ' ' +
+              getTimeInAmPmFormat(gameData?.date_time_start)
+            }
             style={styles.textStyle}
             fontFamily={Fonts.workSansLight}
             fontSize={FontSizes.fontMedium3}

@@ -23,17 +23,17 @@ const JoinGameSuccessPopup = ({
             />
           </View>
           <View style={styles.buttonContainer}>
-            <Button
-              width={Percentages.percent45}
+            {/* <Button
+              width={Percentages.percent60}
               title={'Buttons.UNDO'}
               role={ButtonRole.transparentContainerYellow}
               color={Color.white}
               onPress={undoJoin}
               sideImageComponent={<UndoWhite />}
               titleStyle={styles.spaceIcon}
-            />
+            /> */}
             <Button
-              width={Percentages.percent45}
+              width={Percentages.percent60}
               color={Color.chineseBlack}
               title={'Buttons.CONTINUE'}
               role={ButtonRole.primary}
