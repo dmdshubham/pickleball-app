@@ -7,8 +7,13 @@ import { BracketBuilderEnum } from '@enums/ENUM';
 import { DateFormat } from '@constants/common';
 import { TabId } from '../types';
 import { GameInfoStyles } from '../styles';
-import { tabsWithRoundRobin, goingMemberList } from '../../../data/DummyDataList';
+import {
+  tabsWithRoundRobin,
+  goingMemberList,
+} from '../../../data/DummyDataList';
 import GamesCreated from '../GameCreated';
+import BracketPools from '../BracketPools';
+import LeaderBoard from '../LeaderBoard';
 
 const BracketGameDetails = () => {
   const [activeTabId, setActiveTabId] = useState<TabId>(
@@ -35,11 +40,11 @@ const BracketGameDetails = () => {
           />
         );
       case BracketBuilderEnum.POOLS:
-        return;
-      case BracketBuilderEnum.COURTS:
-        return;
+        return <BracketPools />;
       case BracketBuilderEnum.MATCHES:
         return;
+      case BracketBuilderEnum.STATS:
+        return <LeaderBoard />;
       default:
         return null;
     }

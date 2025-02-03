@@ -1176,3 +1176,133 @@ export const specifyGroupMoveOnData = Array.from(
     return { label: `${maxPlayer}`, value: maxPlayer };
   },
 );
+
+export const playerData = [
+  {
+    id: '1',
+    playerName: 'John. Wright',
+    playerProfile:
+      'https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=800',
+    stat1: 321,
+    stat2: 8,
+    stat3: 0,
+    stat4: 20,
+    stat5: 12,
+    stat6: 20.345,
+    stat7: 19.223,
+  },
+  {
+    id: '2',
+    playerName: 'Kenan Ignatovcichovski',
+    playerProfile:
+      'https://pbgo-io.b-cdn.net/profile-images/0d880acf-12c5-46d2-8335-dbb3cb909775/1ru6r2hftm.jpg',
+    stat1: 310,
+    stat2: 10,
+    stat3: 0,
+    stat4: 22,
+    stat5: 14,
+    stat6: 19,
+    stat7: 12.123,
+  },
+  {
+    id: '3',
+    playerName: 'Geralt Rivia',
+    playerProfile:
+      'https://pbgo-io.b-cdn.net/profile-images/86f941ba-3de3-49d0-b942-b0204271651b/qqmbmhoy2d.jpg',
+    stat1: 210,
+    stat2: 9,
+    stat3: 0,
+    stat4: 21,
+    stat5: 13,
+    stat6: 4,
+    stat7: 0,
+  },
+  {
+    id: '4',
+    playerName: 'Liam Hadzihafizbeg',
+    playerProfile:
+      'https://pbgo-io.b-cdn.net/profile-images/1f160451-d75d-414f-bfda-ce2013986742/nfqggju910.jpg',
+    stat1: 180,
+    stat2: 12,
+    stat3: 0,
+    stat4: 19,
+    stat5: 15,
+    stat6: 15.908,
+    stat7: 15.908,
+  },
+  {
+    id: '5',
+    playerName: 'Christiano Ronaldo',
+    playerProfile:
+      'https://pbgo-io.b-cdn.net/profile-images/1120202f-01d5-466f-8fe5-10763916c0a8/iyv2k3gj99.jpg',
+    stat1: 150,
+    stat2: 7,
+    stat3: 0,
+    stat4: 18,
+    stat5: 11,
+    stat6: 12,
+    stat7: 12.98,
+  },
+];
+
+export const leaderBoardTitles = [
+  {
+    id: 1,
+    title: 'Labels.scramble.w',
+  },
+  {
+    id: 2,
+    title: 'Labels.scramble.l',
+  },
+  {
+    id: 3,
+    title: 'Labels.scramble.PE',
+  },
+  {
+    id: 4,
+    title: 'Labels.scramble.PA',
+  },
+  {
+    id: 5,
+    title: 'Labels.scramble.H2H',
+  },
+  {
+    id: 6,
+    title: 'Labels.scramble.PD%',
+  },
+  {
+    id: 7,
+    title: 'Labels.scramble.H2H%',
+  },
+];
+
+export const tableDataArray = [
+  {
+    id: 1,
+    value: '',
+  },
+  {
+    id: 2,
+    value: '',
+  },
+  {
+    id: 3,
+    value: '',
+  },
+  {
+    id: 4,
+    value: '',
+  },
+  {
+    id: 5,
+    value: '',
+  },
+  {
+    id: 6,
+    value: '',
+  },
+  {
+    id: 7,
+    value: '',
+  },
+];

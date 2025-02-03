@@ -760,12 +760,23 @@ export const getTimeDifferenceFromUTC = () => {
   const localTime = moment();
   const offsetMinutes = localTime.utcOffset();
 
-  const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
-  const minutes = Math.abs(offsetMinutes % CountInt.count60);
-  const sign =
-    offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
-  return { hours, minutes, sign };
-};
+    const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
+    const minutes = Math.abs(offsetMinutes % CountInt.count60);
+    const sign = offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
+    return { hours, minutes, sign };
+  };
+
+  export const formatPlayerName = (
+    playerName: string,
+    isDoubleGame: boolean,
+  ): string => {
+    if (isDoubleGame) {
+      const [firstName, lastName] = playerName?.split(' ');
+      return `${firstName?.charAt(0).toUpperCase()}. ${lastName}`;
+    } else {
+      return playerName.replace(' ', '\n');
+    }
+  };
 
 export const getPickupGameFormat = (formatId: number) => {
   switch (formatId) {
