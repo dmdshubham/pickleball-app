@@ -1,19 +1,15 @@
 import React, { useRef, useState } from 'react';
-import { View, FlatList, Image, ScrollView } from 'react-native';
-import Text from '@components/Text';
+import { View, FlatList, ScrollView } from 'react-native';
 import {
   Color,
   CountInt,
   Dimension,
   Fonts,
   FontSizes,
-  ResizeMode,
 } from '@constants/common';
 import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
 import { LeaderBoardTableEnums, SignEnum } from '@enums/ENUM';
 import {
-  CellTextComponentTypes,
-  LeaderBoardPlayerTypes,
   LeaderBoardTableProps,
   RenderLeaderBoardItemProps,
 } from '@screens/BracketBuilder/types';
@@ -21,88 +17,8 @@ import {
   leaderBoardTitles,
   tableDataArray,
 } from '../../../../data/DummyDataList';
-import { formatPlayerName } from '@utils/commonUtils';
-
-const CellTextComponent = ({
-  title,
-  style,
-  titleStyle,
-  color,
-  fontFamily,
-  fontSize,
-  onLayout,
-}: CellTextComponentTypes) => {
-  return (
-    <View onLayout={onLayout} style={style}>
-      <Text
-        color={color}
-        fontSize={fontSize}
-        fontFamily={fontFamily}
-        content={title}
-        style={titleStyle}
-      />
-    </View>
-  );
-};
-
-const LeaderBoardPlayer = ({
-  style,
-  isDoubles = false,
-  serialNumber,
-  playerName,
-  playerProfile,
-  partnerProfile,
-  partnerName,
-}: LeaderBoardPlayerTypes) => {
-  return (
-    <View style={style}>
-      <Text
-        content={serialNumber}
-        fontSize={FontSizes.fontSmall2}
-        fontFamily={Fonts.sfProRegular}
-        color={Color.white}
-        style={leaderBoardStyles.numberCountText}
-      />
-      <View>
-        <View style={leaderBoardStyles.playerImageNameContainer}>
-          <Image
-            resizeMode={ResizeMode.contain}
-            style={[
-              leaderBoardStyles.profileStyle,
-              isDoubles && leaderBoardStyles.playerDoublesProfileImage,
-            ]}
-            source={{ uri: playerProfile }}
-          />
-          <Text
-            style={leaderBoardStyles.playerNameTextStyle}
-            content={formatPlayerName(playerName, isDoubles)}
-            numberOfLines={isDoubles ? CountInt.count1 : CountInt.count2}
-            fontSize={FontSizes.fontSmall2}
-            fontFamily={Fonts.sfProRegular}
-            color={Color.white}
-          />
-        </View>
-        {isDoubles && (
-          <View style={leaderBoardStyles.partnerImageNameContainer}>
-            <Image
-              resizeMode={ResizeMode.contain}
-              style={leaderBoardStyles.partnerProfileImageStyle}
-              source={{ uri: playerProfile }}
-            />
-            <Text
-              style={leaderBoardStyles.playerNameTextStyle}
-              content={formatPlayerName(playerName, isDoubles)}
-              numberOfLines={CountInt.count1}
-              fontSize={FontSizes.fontSmall2}
-              fontFamily={Fonts.sfProRegular}
-              color={Color.white}
-            />
-          </View>
-        )}
-      </View>
-    </View>
-  );
-};
+import { LeaderBoardPlayer } from '../LeaderBoardPlayer';
+import { CellTextComponent } from '../LeaderBoardCellText';
 
 const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   data,
