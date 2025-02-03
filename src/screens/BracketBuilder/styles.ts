@@ -923,4 +923,9 @@ export const leaderBoardStyles = StyleSheet.create({
   playerNameTextStyle: {
     width: Percentages.percent70,
   },
+  completeButtonStyle: {
+    position: Position.absolute,
+    bottom: rh(Spacing.small2),
+    alignSelf: Alignment.center,
+  },
 });

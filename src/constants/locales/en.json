@@ -798,7 +798,8 @@
       "notPlayingText": "No players currently marked as Not Playing.",
       "waitlistedText": "No players currently marked as Waitlisted.",
       "invitedText": "No players currently marked as Invited.",
-      "at": "at"
+      "at": "at",
+      "allMatchedMarkedAsCompleted": "All unplayed matches will be marked as completed. This will complete the game day."
     },
     "toast": {
       "success": "Success",
