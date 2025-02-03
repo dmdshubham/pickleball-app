@@ -22,8 +22,6 @@ export const useFetchCombinedCourts = () => {
 
     try {
       if (currentPage === CountInt.count1) setLoading(true);
-      else setLoadingMore(true);
-
       const params = { county, lat, long, willing_to_travel_miles };
       const data = await getCombinedCourts(params, currentPage);
       const validatedData = validationDataLocations(data);
@@ -32,10 +30,11 @@ export const useFetchCombinedCourts = () => {
         setHasMoreData(false); // No more data to load
       } else {
         setHasMoreData(true);
-        setCourtsData((prevData) => ({
-          locations: currentPage === CountInt.count1
-            ? validatedData.locations
-            : [...prevData.locations, ...validatedData.locations],
+        setCourtsData(prevData => ({
+          locations:
+            currentPage === CountInt.count1
+              ? validatedData.locations
+              : [...prevData.locations, ...validatedData.locations],
         }));
       }
     } catch (error) {
@@ -49,12 +48,15 @@ export const useFetchCombinedCourts = () => {
 
   const loadMoreCourts = () => {
     if (!loadingMore && hasMoreData) {
-      setPage((prevPage) => prevPage + 1);
+      setLoadingMore(true);
+      setPage(prevPage => prevPage + 1);
     }
   };
 
   useEffect(() => {
-    if (!locationLoading) fetchCourtsData(page);
+    if (!locationLoading || page > CountInt.count1) {
+      fetchCourtsData(page);
+    }
   }, [lat, long, county, page, locationLoading]);
 
   useEffect(() => {

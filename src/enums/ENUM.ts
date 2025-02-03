@@ -61,7 +61,8 @@ export enum Times {
   MINUTE = 'minute',
   SECOND = 'second',
   HOURS = 'hours',
-  MINUTES = 'minutes'
+  MINUTES = 'minutes',
+  UTC = 'UTC'
 }
 
 export const Affirmatives = Object.freeze({

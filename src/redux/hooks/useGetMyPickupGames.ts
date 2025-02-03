@@ -1,0 +1,60 @@
+import { useEffect, useState } from 'react';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import { getMyPickupGameCall } from '@apis/Services/bracketApiService';
+import { MyPickupGamesResponseType } from '@screens/BracketBuilder/types';
+import { CountInt } from '@constants/common';
+
+const useGetMyPickupGames = () => {
+  const [myPickupGames, setMyPickupGames] =
+    useState<MyPickupGamesResponseType | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [loadingMore, setLoadingMore] = useState<boolean>(false);
+  const [page, setPage] = useState<number>(CountInt.count1);
+  const [hasMoreData, setHasMoreData] = useState<boolean>(false);
+
+  const fetchMyGames = async (currentPage: number) => {
+    try {
+      const response = await getMyPickupGameCall(currentPage);
+      const isFirstPage = currentPage === CountInt.count1;
+
+      setMyPickupGames(prevData => ({
+        ...response,
+        data: isFirstPage
+          ? response.data
+          : [...(prevData?.data || []), ...response.data],
+      }));
+
+      setHasMoreData(currentPage < response?.total_pages);
+    } catch (err) {
+      sentryCaptureException(err, sentryEvents.GET_MY_PICKUP_GAMES);
+    } finally {
+      setLoading(false);
+      setLoadingMore(false);
+    }
+  };
+
+  const loadMoreUser = () => {
+    if (hasMoreData && !loadingMore) {
+      setLoadingMore(true);
+      setPage(prevPage => prevPage + CountInt.count1);
+    }
+  };
+
+  useEffect(() => {
+    if (page > CountInt.count1) {
+      fetchMyGames(page);
+    }
+  }, [page]);
+
+  return {
+    myPickupGames,
+    loading,
+    loadMoreUser,
+    loadingMore,
+    hasMoreData,
+    fetchMyGames,
+  };
+};
+
+export default useGetMyPickupGames;

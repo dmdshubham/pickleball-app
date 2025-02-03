@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, PanResponder } from 'react-native';
 import debounce from 'lodash.debounce';
-import { Timeout, windowWidth } from '@constants/common';
+import { Height, Timeout, Width, windowWidth } from '@constants/common';
 import { styles } from './styles';
 import { SliderValues } from '@enums/ENUM';
 
@@ -21,8 +21,8 @@ const Slider = ({
   sliderValue,
 }: SliderProps) => {
   const [value, setValue] = useState(initialValue);
-  const trackWidth = windowWidth - 50;
-  const thumbSize = 40;
+  const trackWidth = windowWidth - Width.width50;
+  const thumbSize = Height.height30;
 
   const debouncedUpdate = useCallback(
     debounce((newValue: number) => {
@@ -30,7 +30,7 @@ const Slider = ({
         onValueChange(newValue);
       }
     }, Timeout.timeout100),
-    [onValueChange]
+    [onValueChange],
   );
 
   useEffect(() => {
@@ -46,7 +46,7 @@ const Slider = ({
       const dx = gestureState.dx;
       const newValue = Math.min(
         Math.max(value + (dx / trackWidth) * (max - min), min),
-        max
+        max,
       );
       setValue(newValue);
       debouncedUpdate(newValue);
@@ -55,7 +55,7 @@ const Slider = ({
 
   const leftPos = () => {
     const left = ((value - min) / (max - min)) * trackWidth - thumbSize / 2;
-    return left;
+    return left + Height.height10;
   };
 
   const filledTrack = () => {

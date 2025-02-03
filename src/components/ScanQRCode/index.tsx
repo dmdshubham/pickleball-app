@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import {
   Camera,
@@ -35,14 +35,15 @@ export const ScanQRCode = ({
 }: ScanQRCodeProps) => {
   const { hasPermission, requestPermission } = useCameraPermission();
   const [hasScanned, setHasScanned] = useState<boolean>(false);
+  const [isPermissionRequested, setIsPermissionRequested] = useState<boolean>(false);
 
   const device = useCameraDevice(CameraTypeEnum.back);
 
-  React.useEffect(() => {
-    if (!hasPermission) {
-      requestPermission();
+  useEffect(() => {
+    if (isVisible && !hasPermission && !isPermissionRequested) {
+      requestPermission().then(() => setIsPermissionRequested(true));
     }
-  }, [hasPermission]);
+  }, [isVisible, hasPermission, isPermissionRequested]);
 
   const codeScanner = useCodeScanner({
     codeTypes: ['qr', 'ean-13'],
@@ -83,12 +84,12 @@ export const ScanQRCode = ({
           <>
             <View style={scanQRStyles.scannerContainer}>
               <View>
-              <Camera
-                style={scanQRStyles.scanCameraStyle}
-                codeScanner={codeScanner}
-                device={device}
-                isActive={true}
-              />
+                <Camera
+                  style={scanQRStyles.scanCameraStyle}
+                  codeScanner={codeScanner}
+                  device={device}
+                  isActive={true}
+                />
               </View>
               <View style={scanQRStyles.overlayContainer}>
                 <View style={[scanQRStyles.corner, scanQRStyles.topLeft]} />

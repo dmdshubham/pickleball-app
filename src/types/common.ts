@@ -197,6 +197,8 @@ export interface EventCardProps {
   gameLevel: string;
   style?: ViewProps['style'];
   onPressEventCard: () => void;
+  gameFormatId: number,
+  playersTypeId: number,
 }
 
 export interface CalendarEventsItemProps {
@@ -514,7 +516,31 @@ export interface GetPickupGameTypes {
   stop_automation_prior_to_start: string;
 }
 
+export interface PickupGameDaysTypes {
+  uuid: string;
+  pickup_game_uuid: string;
+  start_time: string;
+  end_time: string;
+  status: string;
+}
+
+export interface GetPickupGameResponseTypes {
+  pickup_game: GetPickupGameTypes;
+  pickup_game_days: PickupGameDaysTypes[] | null;
+  is_Delete_enabled: boolean;
+}
+
 export interface EditPickupGameSuccessTypes {
   status: string;
   message: string;
+}
+
+export interface DeletePickupGameSuccessTypes {
+  message: string;
+}
+
+export interface DeletePickupGameStateTypes {
+  deleteGameResponse: DeletePickupGameSuccessTypes | null;
+  loading: boolean;
+  error: string | undefined | null;
 }

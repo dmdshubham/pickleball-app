@@ -11,7 +11,13 @@ import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
 import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
 import Text from '../../components/Text';
-import { Color, FontSizes, Fonts, TimeInSeconds } from '../../constants/common';
+import {
+  Color,
+  FontSizes,
+  Fonts,
+  HitSlop,
+  TimeInSeconds,
+} from '../../constants/common';
 import SkillRatingsFilter from './SkillRatingsFilter';
 import { styles } from './styles';
 import { ItemProps, closeButtonProps } from './types';
@@ -128,6 +134,12 @@ const Filters = ({
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={handleClose}
+                  hitSlop={{
+                    top: HitSlop.hitSlop30,
+                    bottom: HitSlop.hitSlop30,
+                    left: HitSlop.hitSlop50,
+                    right: HitSlop.hitSlop50,
+                  }}
                   style={styles.closeImgStyle}>
                   <CloseYellow />
                 </TouchableOpacity>

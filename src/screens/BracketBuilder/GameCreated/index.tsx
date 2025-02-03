@@ -3,7 +3,7 @@ import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcc
 import { Fragment, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, View } from 'react-native';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import { EmptyFriendsIcon } from '@assets/images';
 import ScrollableTabs from '@components/BracketBuilder/UI/Game/ScrollableTabs';
@@ -31,8 +31,13 @@ import { bracketBuilderStyles } from '../styles';
 import { GamesCreatedProps, Members, UpdatedGameInvitations } from '../types';
 import { styles } from './style';
 import { rf } from '@utils/commonUtils';
-import { useFocusEffect } from '@react-navigation/native';
+import {
+  NavigationProp,
+  useFocusEffect,
+  useNavigation,
+} from '@react-navigation/native';
 import Text from '@components/Text';
+import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
 
 const GamesCreated = ({
   gameId,
@@ -42,10 +47,24 @@ const GamesCreated = ({
 }: GamesCreatedProps) => {
   const { t } = useTranslation();
 
+  const navigation = useNavigation<NavigationProp<any>>();
+  const dispatch = useDispatch();
+  const [isAcceptPressed, setIsAcceptPressed] = useState<boolean>(false);
+  const [isDeclinePressed, setIsDeclinePressed] = useState<boolean>(false);
+  const [isInviteAccepted, setIsInviteAccepted] =
+    useState<boolean>(isGameAccepted);
+
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  const { gameInvitations, getPickupGameInvitations } = useGameRequest();
+  const {
+    gameInvitations,
+    getPickupGameInvitations,
+    acceptPickupGameRequest,
+    rejectPickupGameRequest,
+    requestActionSuccess,
+  } = useGameRequest();
+
   const [updatedGameInvitations, setUpdatedGameInvitations] =
     useState<UpdatedGameInvitations | null>(null);
 
@@ -133,15 +152,34 @@ const GamesCreated = ({
     );
   };
 
-  const handlePressAccept = () => {
-    setShowJoinSuccess(true);
-  };
-  const handlePressDecline = () => {};
+  const handlePressAccept = useCallback(() => {
+    setIsAcceptPressed(true);
+    acceptPickupGameRequest(gameId);
+  }, []);
+  const handlePressDecline = useCallback(() => {
+    setIsDeclinePressed(true);
+    rejectPickupGameRequest(gameId);
+  }, []);
+
   const continueJoinGame = () => {
+    setIsInviteAccepted(true);
     setShowJoinSuccess(false);
   };
 
+  useEffect(() => {
+    if (requestActionSuccess && isAcceptPressed) {
+      setShowJoinSuccess(true);
+      getPickupGameInvitations(gameId);
+    } else if (requestActionSuccess && isDeclinePressed) {
+      navigation.goBack();
+    }
+    return () => {
+      dispatch(resetActionStatus());
+    };
+  }, [requestActionSuccess, isDeclinePressed, isAcceptPressed]);
+
   const undoJoinGame = () => {
+    setIsInviteAccepted(true);
     setShowJoinSuccess(false);
   };
   const ListEmptyComponent = () => {
@@ -167,7 +205,8 @@ const GamesCreated = ({
           width={Percentages.hundred}
           color={Color.chineseBlack}
           title={Buttons.INVITE_PLAYERS}
-          role={ButtonRole.primary}
+          disabled={!isInviteAccepted}
+          role={!isInviteAccepted ? ButtonRole.default : ButtonRole.primary}
           fontSize={FontSizes.fontMedium3}
           onPress={handleInviteFriend}
           titleStyle={styles.buttonTitleStyle}
@@ -196,7 +235,7 @@ const GamesCreated = ({
           />
         </Fragment>
       ) : null}
-      {!isGameAccepted && (
+      {!isInviteAccepted && (
         <GameNotAcceptedButton
           handlePressAccept={handlePressAccept}
           handlePressDecline={handlePressDecline}

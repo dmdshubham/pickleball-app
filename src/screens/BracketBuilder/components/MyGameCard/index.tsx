@@ -13,7 +13,12 @@ import {
   IconSize,
   Opacity,
 } from '@constants/common';
-import { CalendarImg, UsersIcon, VerticalDotsIcon } from '@assets/images';
+import {
+  CalendarImg,
+  Location_marker,
+  UsersIcon,
+  VerticalDotsIcon,
+} from '@assets/images';
 import { GameCardItemProps } from '../../types';
 import { gameCardStyles } from '../../styles';
 import { GameCardOptionsData } from '../../../../data/DummyDataList';
@@ -26,12 +31,17 @@ const GameCard = ({
   players = CountInt.count0,
   gameLevel = '',
   date = '',
+  location,
   onPressOptions,
+  onPressGame,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
   return (
-    <View style={gameCardStyles.gameCard}>
+    <TouchableOpacity
+      activeOpacity={Opacity.opacity5}
+      onPress={() => onPressGame()}
+      style={[gameCardStyles.gameCard]}>
       <View style={gameCardStyles.gameTitleRowContainer}>
         <Text
           fontSize={rf(FontSizes.fontMedium5)}
@@ -75,6 +85,20 @@ const GameCard = ({
           content={date}
         />
       </View>
+      <View style={gameCardStyles.locationRowWrapper}>
+        <Location_marker
+          height={IconSize.large4}
+          width={IconSize.large4}
+          style={gameCardStyles.locationIconStyle}
+        />
+        <Text
+          fontSize={rf(FontSizes.fontMedium3)}
+          fontFamily={Fonts.workSansRegular}
+          color={Color.white}
+          content={location}
+          style={gameCardStyles.locationTextWidth}
+        />
+      </View>
       <View style={gameCardStyles.ageAndLevelTextWrapper}>
         <Text
           fontSize={rf(FontSizes.fontMedium3)}
@@ -103,7 +127,7 @@ const GameCard = ({
           style={gameCardStyles.gameCardPlayersText}
         />
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 

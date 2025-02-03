@@ -82,10 +82,9 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.medium4,
   },
   buttonContainer: {
-    position: Position.absolute,
-    bottom: Spacing.large4,
+    bottom: Spacing.small4,
     flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
+    justifyContent: Alignment.center,
     alignSelf: Alignment.center,
     backgroundColor: Color.chineseBlack,
     paddingTop: Spacing.small4,

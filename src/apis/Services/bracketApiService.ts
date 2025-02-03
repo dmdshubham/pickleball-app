@@ -1,5 +1,11 @@
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
-import { getData, patchData, postData } from '@apis/Config/commonRequests';
+import {
+  deleteData,
+  getData,
+  patchData,
+  postData,
+} from '@apis/Config/commonRequests';
+import { CountInt, pickupGameViewType } from '@constants/common';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 
 export const createNewPickupGame = async (param: NewPickupGameDetailsTypes) => {
@@ -29,5 +35,18 @@ export const editPickupGameDetailsCall = async (
   id: string,
 ) => {
   const response = await patchData(API_ENDPOINTS.EDIT_PICKUP_GAME + id, params);
+  return response;
+};
+
+export const getMyPickupGameCall = async (page: number) => {
+  const response = await getData(
+    API_ENDPOINTS.GET_MY_PICKUP_GAMES +
+      `page=${page}&limit=${CountInt.count10}&view=${pickupGameViewType.myGames}`,
+  );
+  return response;
+};
+
+export const deletePickupGameCall = async (id: string) => {
+  const response = await deleteData(API_ENDPOINTS.DELETE_PICKUP_GAMES + id);
   return response;
 };

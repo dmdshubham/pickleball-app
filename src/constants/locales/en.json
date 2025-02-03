@@ -317,7 +317,7 @@
       "selectCourt": "Select your court",
       "selectCourtSubHeading": "Select the court you want to play at.",
       "gameCreated": "Your game was created!",
-      "gameJoined": "You’ve joined\nthe Game!",
+      "gameJoined": "You’ve joined the Game!",
       "remove": "Remove",
       "editGame": "Edit game",
       "description": "Description",
@@ -797,7 +797,8 @@
       "playingText": "No players currently marked as playing. Click \"Invite players\" above to add players.",
       "notPlayingText": "No players currently marked as Not Playing.",
       "waitlistedText": "No players currently marked as Waitlisted.",
-      "invitedText": "No players currently marked as Invited."
+      "invitedText": "No players currently marked as Invited.",
+      "at": "at"
     },
     "toast": {
       "success": "Success",
@@ -899,8 +900,8 @@
     "JoinChannel": "Join the channel to see its members.",
     "gameRequestAccpeted": "You have successfully accepted the game request.",
     "gameRequestRejected": "You have successfully rejected the game request.",
-    "startDateValidation":"Please select same start date and end date",
-    "ageRangeError":"Please enter a valid age range (e.g. 10 to 90).",
-    "ratingRangeError":"Please enter a valid rating range."
+    "startDateValidation": "Please select same start date and end date",
+    "ageRangeError": "Please enter a valid age range (e.g. 10 to 90).",
+    "ratingRangeError": "Please enter a valid rating range."
   }
 }

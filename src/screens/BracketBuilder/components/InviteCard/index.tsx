@@ -1,4 +1,4 @@
-import { Image, View } from 'react-native';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { t } from 'i18next';
 
 import Text from '@components/Text';
@@ -20,6 +20,7 @@ import {
   CrossIcon,
   UsersIcon,
   Location_marker,
+  CHAT_USER_DEFAULT_PIC,
 } from '@assets/images';
 import { InviteGameCardProps } from '../../types';
 import {
@@ -40,14 +41,21 @@ const BracketsInviteCard = ({
   date,
   location,
   invitedDate,
+  acceptInvitedGame,
+  declineInvitedGame,
+  onPressInviteCard,
 }: InviteGameCardProps) => {
   return (
-    <View style={gameCardStyles.gameCard}>
+    <TouchableOpacity
+      onPress={() => onPressInviteCard()}
+      style={gameCardStyles.gameCard}>
       <View style={inviteCardStyles.inviterUserWrapper}>
         <Image
           resizeMode={ResizeMode.contain}
           style={inviteCardStyles.inviterUserImage}
-          source={{ uri: inviterUserImg }}
+          source={
+            inviterUserImg ? { uri: inviterUserImg } : CHAT_USER_DEFAULT_PIC
+          }
         />
         <View>
           <Text
@@ -143,7 +151,7 @@ const BracketsInviteCard = ({
       />
       <View style={inviteCardStyles.buttonRowContainer}>
         <Button
-          onPress={() => {}}
+          onPress={() => declineInvitedGame()}
           role={ButtonRole.default}
           color={Color.arcticLime}
           style={inviteCardStyles.buttonDecline}
@@ -154,7 +162,7 @@ const BracketsInviteCard = ({
           sideImageComponent={<CrossIcon />}
         />
         <Button
-          onPress={() => {}}
+          onPress={() => acceptInvitedGame()}
           role={ButtonRole.primary}
           color={Color.transparent}
           title={'Buttons.ACCEPT'}
@@ -168,7 +176,7 @@ const BracketsInviteCard = ({
           }
         />
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 

@@ -6,20 +6,29 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './style';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useIsFocused } from '@react-navigation/native';
+import { GroupsState } from '../types';
 
 const InviteGroups = ({
   route,
 }: {
   route: { params: { userId: number; gameId: string } };
 }) => {
+  const isFocus = useIsFocused();
   const { gameId } = route.params;
   const [selectedGroups, setSelectedGroups] = useState<number[]>([]);
-  const { userGroupData, getUserGroups } = useGetUserGroups();
+  const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
+  const { userGroupData, getUserGroups, loading } = useGetUserGroups();
   const { pickupGameInviteGroups } = useGameInvite();
 
   useEffect(() => {
     getUserGroups();
-  }, []);
+  }, [isFocus]);
+
+  useEffect(() => {
+    setGroupData(userGroupData);
+  }, [userGroupData]);
 
   const onGroupSelect = (groupId: number) => {
     if (selectedGroups.indexOf(groupId) !== -CountInt.count1) {
@@ -38,9 +47,10 @@ const InviteGroups = ({
 
   return (
     <View style={styles.friendsContainer}>
+      {loading ? <ActivityIndicatorComponent visible={loading} /> : null}
       <GroupGameInvite
         onGroupSelect={onGroupSelect}
-        userGroups={userGroupData ?? []}
+        userGroups={groupData ?? []}
       />
       <View style={styles.buttonContainer}>
         <Button

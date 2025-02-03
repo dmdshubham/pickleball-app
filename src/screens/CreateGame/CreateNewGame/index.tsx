@@ -18,8 +18,6 @@ import {
   FontSizes,
   Fonts,
   InputMode,
-  MILLISECONDS_PER_HOUR,
-  MILLISECONDS_PER_Minute,
   ProMaxLevel,
   ProMinLevel,
   RatingRange,
@@ -203,6 +201,12 @@ const CreateNewGame = ({ route }) => {
         gameDetails.skill_min_level,
         gameDetails.skill_max_level,
       );
+      setSkillLevel({
+        min: gameDetails.skill_min_level,
+        max: gameDetails.skill_max_level,
+      })
+      setIsDuprConnectionReq(gameDetails?.require_dupr_account ?? false);
+      setIsResultSubmitToDupr(gameDetails?.require_dupr_submit ?? false);
       setDescription(gameDetails.description);
     }
   }, [isEdit, gameDetails]);
@@ -501,7 +505,10 @@ const CreateNewGame = ({ route }) => {
                   style={styles.normalText}
                   content={'Labels.gameScreen.requireDuprAccount'}
                 />
-                <ToggleSwitch onChangeToggle={onRequireDuprAccountToggle} />
+                <ToggleSwitch
+                  isToggled={isDuprConnectionReq}
+                  onChangeToggle={onRequireDuprAccountToggle} 
+                />
               </View>
               <View
                 style={[styles.toggleContainer, styles.paddingVerticalLarge1]}>
@@ -509,7 +516,10 @@ const CreateNewGame = ({ route }) => {
                   style={styles.normalText}
                   content={'Labels.gameScreen.allPlayersDuprGame'}
                 />
-                <ToggleSwitch onChangeToggle={onSubmitReportToDuprToggle} />
+                <ToggleSwitch 
+                  isToggled={isResultSubmitToDupr}
+                  onChangeToggle={onSubmitReportToDuprToggle} 
+                />
               </View>
               <View style={styles.sectionBlockWrapper}>
                 <Input

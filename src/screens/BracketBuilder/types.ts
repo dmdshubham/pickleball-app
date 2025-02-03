@@ -38,7 +38,9 @@ export interface GameCardItemProps {
   gameLevel: string;
   age: string;
   date: string;
+  location: string;
   onPressOptions: (val: string) => void;
+  onPressGame: () => void;
 }
 
 export interface InviteGameCardProps {
@@ -52,6 +54,9 @@ export interface InviteGameCardProps {
   date: string;
   location: string;
   invitedDate: string;
+  acceptInvitedGame: () => void;
+  declineInvitedGame: () => void;
+  onPressInviteCard: () => void;
 }
 
 export interface AbsoluteOptionsProps {
@@ -151,7 +156,7 @@ export interface AddPlayerProps {
   playerName?: string;
   playerProfileUrl?: string;
   addPlayerStyle?: ViewProps['style'];
-  disabled?:boolean
+  disabled?: boolean;
 }
 
 export interface ScoreInpuTypeProps {
@@ -226,7 +231,7 @@ export interface PlayerStatusBadgeProps {
 }
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
-  gameId?:string;
+  gameId?: string;
   playersPlayingData: {
     first_name: string;
     handle: string;
@@ -243,7 +248,7 @@ export interface PickupCreatedGamesParams {
   isGameAccepted?: boolean;
   isOrganiser?: boolean;
   format?: BracketFormatEnum;
-  gameId?:string
+  gameId?: string;
 }
 
 export interface PoolHeaderItem {
@@ -283,10 +288,10 @@ export interface PickupGameFormatListProps {
 interface GameInvitationResponse {
   count: number;
   label: string;
-  list: any[]; 
+  list: any[];
 }
 export interface UpdatedGameInvitations {
-  gameId: number | null; 
+  gameId: number | null;
   response: {
     invited: GameInvitationResponse;
     not_playing: GameInvitationResponse;
@@ -355,4 +360,42 @@ export interface LeaderBoardPlayerTypes {
   partnerName?: string;
   partnerProfile?: string;
   serialNumber: string;
+}
+export interface PickupGamesDataType {
+  age_range_from: number;
+  age_range_to: number;
+  allow_players_to_invite_others: boolean;
+  bracket_format_id: number;
+  count_in_dupr_ratings: boolean;
+  custom_number_of_days: number;
+  date_time_end: string;
+  date_time_start: string;
+  end_repeated: string;
+  end_repeated_time: string;
+  format_id: number;
+  gender: string;
+  is_organizer: boolean;
+  location_description: string;
+  max_players: number;
+  players_count: number;
+  name: string;
+  player_group_id: number;
+  playoff_format: boolean;
+  playoff_format_type: number;
+  rating_range_from: number;
+  rating_range_to: number;
+  repeated: string;
+  score_format_id: number;
+  set_private: boolean;
+  specify_how_many_per_group_move_on: number;
+  stop_automation_prior_to_start: string;
+  system_location_id: number;
+  use_waiting_list: boolean;
+  uuid: string;
+}
+
+export interface MyPickupGamesResponseType {
+  data: Array<PickupGamesDataType>;
+  total_count: number;
+  total_pages: number;
 }

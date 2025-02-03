@@ -13,6 +13,7 @@ import Config from 'react-native-config';
 import type { GroupChannel } from '@sendbird/chat/groupChannel';
 import axios from 'axios';
 import {
+  BracketFormatEnum,
   CalendarGameType,
   LocationDeltas,
   SearchLocationFilter,
@@ -665,9 +666,12 @@ export const getDateData = (dateObj: string) => {
     timestamp: momentDate.valueOf(),
     dateString: moment.utc(momentDate).format(DATE_FORMATS.YYYYMMDD),
     hour: momentDate.utc().hour(),
-    minute: momentDate.utc().minute() < CountInt.count10 ? `0${momentDate.utc().minute()}` : momentDate.utc().minute(),
+    minute:
+      momentDate.utc().minute() < CountInt.count10
+        ? `0${momentDate.utc().minute()}`
+        : momentDate.utc().minute(),
     isObjFormat: true,
-    date: momentDate
+    date: momentDate,
   };
 };
 export const truncateText = (text: string, limit: number) =>
@@ -749,12 +753,12 @@ export const isTodayOrTomorrow = (dateString: string) => {
   }
 };
 export const getTimeInAmPmFormat = (dateString: string) => {
-  return moment(dateString).format('h:mm A');
+  return moment.utc(dateString).format('h:mm A');
 };
 
 export const getTimeDifferenceFromUTC = () => {
-    const localTime = moment();
-    const offsetMinutes = localTime.utcOffset();
+  const localTime = moment();
+  const offsetMinutes = localTime.utcOffset();
 
     const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
     const minutes = Math.abs(offsetMinutes % CountInt.count60);
@@ -773,3 +777,14 @@ export const getTimeDifferenceFromUTC = () => {
       return playerName.replace(' ', '\n');
     }
   };
+
+export const getPickupGameFormat = (formatId: number) => {
+  switch (formatId) {
+    case 1:
+      return BracketFormatEnum.SCRAMBLE;
+    case 4:
+      return BracketFormatEnum.ROUND_ROBIN;
+    default:
+      return BracketFormatEnum.SCRAMBLE;
+  }
+};

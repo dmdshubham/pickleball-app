@@ -9,7 +9,10 @@ import {
   Dimension,
   FontWeight,
   Position,
+  Percentages,
+  BorderWidth,
 } from '@constants/common';
+import { rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   wrapper: {
@@ -86,14 +89,34 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row, gap: Spacing.medium1, marginTop: Spacing.medium3
   },
   profileIcon:{
-    borderRadius:Spacing.spacing100,
-    height:Dimension.xSmall3, 
-    width:Dimension.xSmall3
+    height: rw(Dimension.xSmall3),
+    width: rw(Dimension.xSmall3),
+    borderRadius: rw(Dimension.xSmall3) / Spacing.small1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
   },
   bottomBtnContainer:{
     position: Position.relative,
     alignSelf: Alignment.center,
     backgroundColor: Color.transparent,
     paddingTop: Spacing.xxSmall,
-  }
+  },
+  locationRowWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginBottom: rw(Spacing.medium2),
+  },
+  iconStyle: {
+    marginRight: rw(Spacing.small2),
+    right: rw(Spacing.small1),
+  },
+  listEmptyContainer: {
+    backgroundColor: Color.greyDark,
+    justifyContent: Alignment.center,
+    padding: rw(Spacing.medium4),
+    borderRadius: BorderRadius.medium4,
+  },
+  locationTextWidth: {
+    width: Percentages.percent95,
+  },
 });
