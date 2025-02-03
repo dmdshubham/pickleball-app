@@ -38,7 +38,11 @@ const InviteSuccess = () => {
     <View style={styles.inviteName} key={item.uuid}>
       <CheckYello />
       <Text
-        content={item.first_name + ' ' + item.last_name}
+        content={
+          item?.group_name
+            ? item.group_name
+            : item.first_name + ' ' + item.last_name
+        }
         style={[globalStyles.subHeading, styles.name]}
       />
     </View>

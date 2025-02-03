@@ -38,6 +38,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { Status } from '@enums/ENUM';
 import { FriendItem, FriendListTypes, FriendsGameInviteProps } from '../types';
+import { useIsFocused } from '@react-navigation/native';
 
 const InviteFriends = ({
   setIsSearchEnable,
@@ -52,6 +53,7 @@ const InviteFriends = ({
 
   const { gameInviteData, loading, pickupGameInviteFriends } = useGameInvite();
 
+  const isFocused = useIsFocused();
   const handleSendInvites = () => {
     const uuids = friendListInfo?.map(item => item.uuid);
     pickupGameInviteFriends({ gameId, friends_ids: uuids });
@@ -62,12 +64,12 @@ const InviteFriends = ({
   }, [friendListInfo.length, Length.length0]);
 
   useEffect(() => {
-    if (gameInviteData === Status.SUCCESS) {
+    if (gameInviteData === Status.SUCCESS && isFocused) {
       navigate(INVITE_SUCCESS, {
         inviteMemberList: friendListInfo,
       });
     }
-  }, [gameInviteData]);
+  }, [gameInviteData, isFocused]);
 
   const handleDelete = (uuid: string | number | undefined) => {
     const filteredArray: FriendListTypes[] = friendListInfo.filter(
