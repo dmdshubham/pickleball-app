@@ -723,7 +723,14 @@
       "allowPlayersToEnterScore":"Allow players in the pool/court to enter their own scores",
       "deleteGameText":"Are you sure you want to delete this game?",
       "duplicateGameText":"Are you sure you want to duplicate this game?",
-      "endRepeatDate":"End repeat date"
+      "endRepeatDate":"End repeat date",
+      "w" :"W",
+      "l": "L",
+      "PE": "PE",
+      "PA": "PA",
+      "H2H": "H2H",
+      "PD%": "PD%",
+      "H2H%": "H2H%"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",

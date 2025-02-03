@@ -32,6 +32,7 @@ import { GamesCreatedProps, Members, UpdatedGameInvitations } from '../types';
 import { styles } from './style';
 import { rf } from '@utils/commonUtils';
 import { useFocusEffect } from '@react-navigation/native';
+import Text from '@components/Text';
 
 const GamesCreated = ({
   gameId,

@@ -1,5 +1,11 @@
 import { BracketFormatEnum } from '@enums/ENUM';
-import { StyleProp, ViewProps, ViewStyle } from 'react-native';
+import {
+  StyleProp,
+  TextProps,
+  TextStyle,
+  ViewProps,
+  ViewStyle,
+} from 'react-native';
 
 export interface CardData {
   title: string;
@@ -310,4 +316,43 @@ export interface BracketCourtTypeProps {
   state?: string;
   total_courts?: number;
   zipcode?: string;
+}
+
+export const statKeys = ["stat1", "stat2", "stat3", "stat4", "stat5", "stat6", "stat7"] as const
+
+export interface PlayerData {
+  id: string;
+  playerName: string;
+  playerProfile: string;
+  stat1: number;
+  stat2: number;
+  stat3: number;
+  stat4: number;
+  stat5: number;
+  stat6: number;
+  stat7: number;
+}
+export interface LeaderBoardTableProps {
+  data: PlayerData[];
+  poolTitle?: string;
+  isDoubleTables?: boolean;
+}
+
+export interface CellTextComponentTypes {
+  title: string;
+  color?: string;
+  style?: ViewProps['style'];
+  titleStyle?: TextProps['style'];
+  onLayout?: ViewProps['onLayout'];
+  fontFamily?: TextStyle['fontFamily'];
+  fontSize?: TextStyle['fontSize'];
+}
+export interface LeaderBoardPlayerTypes {
+  style?: ViewProps['style'];
+  isDoubles?: boolean;
+  playerName: string;
+  playerProfile: string;
+  partnerName?: string;
+  partnerProfile?: string;
+  serialNumber: string;
 }
