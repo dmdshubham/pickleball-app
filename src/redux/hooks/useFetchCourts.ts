@@ -11,7 +11,11 @@ interface CourtsDataTypeProps {
   Total: number;
 }
 
-export const useFetchCourts = (initialRadius: number, latitude?: number, longitude?: number) => {
+export const useFetchCourts = (
+  initialRadius: number,
+  latitude?: number,
+  longitude?: number,
+) => {
   const [courtsData, setCourtsData] = useState<CourtsDataTypeProps>({
     Data: [],
     Total: CountInt.count0,
@@ -22,7 +26,9 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles } = userData || {};
 
-  const [radius, setRadius] = useState(() => willing_to_travel_miles ?? initialRadius);
+  const [radius, setRadius] = useState(
+    () => willing_to_travel_miles ?? initialRadius,
+  );
   const [currentLat, setCurrentLat] = useState<number | null>(null);
   const [currentLong, setCurrentLong] = useState<number | null>(null);
   const [city, setCity] = useState<string | null>(null);
@@ -35,7 +41,10 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
       const location = await getCurrentPosition();
       setCurrentLat(location.latitude);
       setCurrentLong(location.longitude);
-      const geocodeData = await getGeocodeFromLatLng(location.latitude, location.longitude);
+      const geocodeData = await getGeocodeFromLatLng(
+        location.latitude,
+        location.longitude,
+      );
       setCity(geocodeData.city);
     } catch (err) {
       setError(err);
@@ -46,7 +55,6 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
 
   const fetchCourts = useCallback(
     async (radiusToUse: number) => {
-
       const latToUse = latitude || currentLat;
       const longToUse = longitude || currentLong;
 
@@ -71,7 +79,7 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
         }
       }
     },
-    [latitude, longitude, currentLat, currentLong, city, currentPage]
+    [latitude, longitude, currentLat, currentLong, city, currentPage],
   );
 
   useEffect(() => {
@@ -105,6 +113,7 @@ export const useFetchCourts = (initialRadius: number, latitude?: number, longitu
     error,
     refetch,
     loadMoreData,
-    isApiCalling
+    isApiCalling,
+    fetchCourts,
   };
 };
