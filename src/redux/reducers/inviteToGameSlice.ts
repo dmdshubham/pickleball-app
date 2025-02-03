@@ -67,12 +67,16 @@ const inviteToGameSlice = createSlice({
   name: SliceNames.gameInvite,
   initialState: {
     gameInviteData: null,
+    pickupGameInviteData: null,
     loading: false,
     error: null,
   },
   reducers: {
     resetGameInviteData: state => {
       state.gameInviteData = null;
+    },
+    resetPickupGameInviteData: state => {
+      state.pickupGameInviteData=null;
     },
   },
   extraReducers: builder => {
@@ -125,19 +129,19 @@ const inviteToGameSlice = createSlice({
       .addCase(invitePickupGroupsToGame.pending, state => {
         state.loading = true;
         state.error = null;
-        state.gameInviteData = null;
+        pickupGameInviteData=null;
       })
       .addCase(invitePickupGroupsToGame.fulfilled, (state, action) => {
         state.loading = false;
-        state.gameInviteData = Status.SUCCESS;
+        state.pickupGameInviteData = Status.SUCCESS;
       })
       .addCase(invitePickupGroupsToGame.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
-        state.gameInviteData = null;
+        state.pickupGameInviteData = null;
       });
   },
 });
 
-export const { resetGameInviteData } = inviteToGameSlice.actions;
+export const { resetGameInviteData,resetPickupGameInviteData } = inviteToGameSlice.actions;
 export default inviteToGameSlice.reducer;
