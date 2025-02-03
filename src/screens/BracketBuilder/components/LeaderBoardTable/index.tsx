@@ -15,18 +15,13 @@ import {
   CellTextComponentTypes,
   LeaderBoardPlayerTypes,
   LeaderBoardTableProps,
-  PlayerData,
+  RenderLeaderBoardItemProps,
 } from '@screens/BracketBuilder/types';
 import {
   leaderBoardTitles,
   tableDataArray,
 } from '../../../../data/DummyDataList';
 import { formatPlayerName } from '@utils/commonUtils';
-
-interface RenderItemProps {
-  item: PlayerData;
-  index: number;
-}
 
 const CellTextComponent = ({
   title,
@@ -167,7 +162,7 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
     );
   };
 
-  const renderItem = ({ item, index }: RenderItemProps) => {
+  const renderItem = ({ item, index }: RenderLeaderBoardItemProps) => {
     const updatedTableDataArray = tableDataArray.map((data, idx) => ({
       ...data,
       value:

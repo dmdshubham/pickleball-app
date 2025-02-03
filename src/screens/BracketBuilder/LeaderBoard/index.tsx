@@ -21,8 +21,8 @@ const LeaderBoard = () => {
   return (
     <View style={leaderBoardStyles.container}>
       <LeaderBoardTable
-        isDoubleTables={false}
-        poolTitle="Pool 1"
+        isDoubleTables={true}
+        poolTitle="Pool 1" // TODO: THIS POOL TITLE WILL BE COMING FROM API SO KEEP THIS AS STATIC AS OF NOW.
         data={playerData}
       />
       <Button
