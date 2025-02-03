@@ -740,16 +740,16 @@ export const cleanAddress = (formattedAddress: string) => {
 };
 
 export const isTodayOrTomorrow = (dateString: string) => {
-  const inputDate = moment(dateString);
-  const today = moment();
-  const tomorrow = moment().add(1, 'day');
+  const inputDate = moment.utc(dateString); // Parse the date as UTC
+  const today = moment.utc(); // Get today's date in UTC
+  const tomorrow = moment.utc().add(1, 'day'); // Get tomorrow's date in UTC
 
   if (inputDate.isSame(today, 'day')) {
     return 'Labels.gameScreen.today';
   } else if (inputDate.isSame(tomorrow, 'day')) {
     return 'Labels.gameScreen.tomorrow';
   } else {
-    return inputDate.format('DD.MM.YYYY');
+    return inputDate.format('DD.MM.YYYY'); // Format in DD.MM.YYYY
   }
 };
 export const getTimeInAmPmFormat = (dateString: string) => {
@@ -760,23 +760,24 @@ export const getTimeDifferenceFromUTC = () => {
   const localTime = moment();
   const offsetMinutes = localTime.utcOffset();
 
-    const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
-    const minutes = Math.abs(offsetMinutes % CountInt.count60);
-    const sign = offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
-    return { hours, minutes, sign };
-  };
+  const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
+  const minutes = Math.abs(offsetMinutes % CountInt.count60);
+  const sign =
+    offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
+  return { hours, minutes, sign };
+};
 
-  export const formatPlayerName = (
-    playerName: string,
-    isDoubleGame: boolean,
-  ): string => {
-    if (isDoubleGame) {
-      const [firstName, lastName] = playerName?.split(' ');
-      return `${firstName?.charAt(0).toUpperCase()}. ${lastName}`;
-    } else {
-      return playerName.replace(' ', '\n');
-    }
-  };
+export const formatPlayerName = (
+  playerName: string,
+  isDoubleGame: boolean,
+): string => {
+  if (isDoubleGame) {
+    const [firstName, lastName] = playerName?.split(' ');
+    return `${firstName?.charAt(0).toUpperCase()}. ${lastName}`;
+  } else {
+    return playerName.replace(' ', '\n');
+  }
+};
 
 export const getPickupGameFormat = (formatId: number) => {
   switch (formatId) {
