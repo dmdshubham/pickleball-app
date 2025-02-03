@@ -227,14 +227,14 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
-  case nameVal === '':
-    setNameError('InputFieldError.EMPTY_NAME');
-    break;
-  case surNameVal === '':
-    setSurnameError('InputFieldError.EMPTY_SURNAME');
-    break;
-  default:
-    updateUserDetails();
+    case nameVal === '':
+      setNameError('InputFieldError.EMPTY_NAME');
+      break;
+    case surNameVal === '':
+      setSurnameError('InputFieldError.EMPTY_SURNAME');
+      break;
+    default:
+      updateUserDetails();
   }
 };
 
@@ -259,16 +259,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-  case GameType.SINGLES:
-    return Color.skyBlue;
-  case GameType.DOUBLES:
-    return Color.iris;
-  case GameType.PRACTICE:
-    return Color.pink;
-  case GameType.DRILLS:
-    return Color.americanOrange;
-  default:
-    return Color.skyBlue;
+    case GameType.SINGLES:
+      return Color.skyBlue;
+    case GameType.DOUBLES:
+      return Color.iris;
+    case GameType.PRACTICE:
+      return Color.pink;
+    case GameType.DRILLS:
+      return Color.americanOrange;
+    default:
+      return Color.skyBlue;
   }
 };
 
@@ -666,9 +666,12 @@ export const getDateData = (dateObj: string) => {
     timestamp: momentDate.valueOf(),
     dateString: moment.utc(momentDate).format(DATE_FORMATS.YYYYMMDD),
     hour: momentDate.utc().hour(),
-    minute: momentDate.utc().minute() < CountInt.count10 ? `0${momentDate.utc().minute()}` : momentDate.utc().minute(),
+    minute:
+      momentDate.utc().minute() < CountInt.count10
+        ? `0${momentDate.utc().minute()}`
+        : momentDate.utc().minute(),
     isObjFormat: true,
-    date: momentDate
+    date: momentDate,
   };
 };
 export const truncateText = (text: string, limit: number) =>
@@ -737,20 +740,20 @@ export const cleanAddress = (formattedAddress: string) => {
 };
 
 export const isTodayOrTomorrow = (dateString: string) => {
-  const inputDate = moment(dateString);
-  const today = moment();
-  const tomorrow = moment().add(1, 'day');
+  const inputDate = moment.utc(dateString); // Parse the date as UTC
+  const today = moment.utc(); // Get today's date in UTC
+  const tomorrow = moment.utc().add(1, 'day'); // Get tomorrow's date in UTC
 
   if (inputDate.isSame(today, 'day')) {
     return 'Labels.gameScreen.today';
   } else if (inputDate.isSame(tomorrow, 'day')) {
     return 'Labels.gameScreen.tomorrow';
   } else {
-    return inputDate.format('DD.MM.YYYY');
+    return inputDate.format('DD.MM.YYYY'); // Format in DD.MM.YYYY
   }
 };
 export const getTimeInAmPmFormat = (dateString: string) => {
-  return moment(dateString).format('h:mm A');
+  return moment.utc(dateString).format('h:mm A');
 };
 
 export const getTimeDifferenceFromUTC = () => {
@@ -759,17 +762,18 @@ export const getTimeDifferenceFromUTC = () => {
 
   const hours = Math.abs(Math.floor(offsetMinutes / CountInt.count60));
   const minutes = Math.abs(offsetMinutes % CountInt.count60);
-  const sign = offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
+  const sign =
+    offsetMinutes >= CountInt.count0 ? SignEnum.plus : SignEnum.minus;
   return { hours, minutes, sign };
 };
-  
+
 export const getPickupGameFormat = (formatId: number) => {
   switch (formatId) {
-  case 1:
-    return BracketFormatEnum.SCRAMBLE;
-  case 4:
-    return BracketFormatEnum.ROUND_ROBIN;
-  default:
-    return BracketFormatEnum.SCRAMBLE;
+    case 1:
+      return BracketFormatEnum.SCRAMBLE;
+    case 4:
+      return BracketFormatEnum.ROUND_ROBIN;
+    default:
+      return BracketFormatEnum.SCRAMBLE;
   }
 };
