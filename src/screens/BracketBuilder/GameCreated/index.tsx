@@ -42,6 +42,7 @@ import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
 const GamesCreated = ({
   gameId,
   isGameAccepted,
+  isOrganiser,
   playersPlayingData,
   showPlayerNameWithIcon,
 }: GamesCreatedProps) => {
@@ -198,6 +199,15 @@ const GamesCreated = ({
     );
   };
 
+  const isInvitable = () => {
+    if (isOrganiser) {
+      return false;
+    } else if (isInviteAccepted) {
+      return false;
+    } else {
+      return true;
+    }
+  };
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={styles.buttonContainer}>
@@ -205,8 +215,8 @@ const GamesCreated = ({
           width={Percentages.hundred}
           color={Color.chineseBlack}
           title={Buttons.INVITE_PLAYERS}
-          disabled={!isInviteAccepted}
-          role={!isInviteAccepted ? ButtonRole.default : ButtonRole.primary}
+          disabled={isInvitable()}
+          role={isInvitable() ? ButtonRole.default : ButtonRole.primary}
           fontSize={FontSizes.fontMedium3}
           onPress={handleInviteFriend}
           titleStyle={styles.buttonTitleStyle}

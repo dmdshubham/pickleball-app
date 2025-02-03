@@ -51,6 +51,7 @@ const PickupCreatedGames = () => {
             playersPlayingData={goingMemberList}
             isGameAccepted={isGameAccepted}
             gameId={gameId}
+            isOrganiser={isOrganiser}
           />
         );
       case BracketBuilderEnum.POOLS:

@@ -232,6 +232,7 @@ export interface PlayerStatusBadgeProps {
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
   gameId?: string;
+  isOrganiser?:boolean;
   playersPlayingData: {
     first_name: string;
     handle: string;
