@@ -1,4 +1,4 @@
-import { ReactNode, useMemo } from 'react';
+import { ReactNode, useEffect, useMemo, useState } from 'react';
 import {
   View,
   ImageBackground,
@@ -6,7 +6,7 @@ import {
   FlatList,
   Image,
 } from 'react-native';
-import { FavouriteUnselected } from '@assets/images';
+import { FavouriteSelected, FavouriteUnselected } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { styles } from './styles';
@@ -22,6 +22,7 @@ import DefaultCourt1 from '@assets/images/defaultCourt1';
 import DefaultCourt2 from '@assets/images/defaultCourt2';
 import DefaultCourt3 from '@assets/images/defaultCourt3';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 
 interface AmenitiesListProps {
   icon: ReactNode;
@@ -34,11 +35,15 @@ const getRandomSVG = () => {
   const randomIndex = Math.floor(Math.random() * randomSVG.length);
   return randomSVG[randomIndex];
 };
+
 const ViewCourt = () => {
   const route = useRoute();
   const { courtDetails } = route.params;
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
   const dispatch = useDispatch();
+  const [favCourtIds, setFavCourtIds] = useState([]);
+  const [isFavorite, setIsFavorite] = useState<boolean>(false);
+  const { toggleFavourite, favCourtData } = useFavCourtLocation();
 
   const renderAmenities = (item: AmenitiesListProps, type: string) => (
     <View style={styles.listItem}>
@@ -67,6 +72,42 @@ const ViewCourt = () => {
 
   const RandomSVG = useMemo(() => getRandomSVG(), [courtDetails.id]);
 
+  const handleToggleFavourite = (id: any) => {
+    setFavCourtIds(prevFavCourtIds => {
+      const isFavourite = prevFavCourtIds.includes(id);
+      const updatedFavCourtIds = isFavourite
+        ? prevFavCourtIds.filter(item => item !== id)
+        : [...prevFavCourtIds, id];
+
+      setIsFavorite(!isFavourite);
+      toggleFavourite(updatedFavCourtIds);
+
+      return updatedFavCourtIds;
+    });
+  };
+
+  useEffect(() => {
+    if (favCourtData?.data?.locations) {
+      const locationIds = favCourtData.data.locations.map(
+        location => location?.location_id,
+      );
+      setFavCourtIds(locationIds);
+    }
+  }, [favCourtData]);
+
+  useEffect(() => {
+    if (
+      favCourtData?.data?.locations?.length > 0 &&
+      courtDetails?.[0]?.location_id
+    ) {
+      const locationIds = favCourtData.data.locations.map(location =>
+        Number(location.location_id),
+      );
+      const isFav = locationIds.includes(Number(courtDetails[0]?.location_id));
+      setIsFavorite(isFav);
+    }
+  }, [favCourtData, courtDetails]);
+
   return (
     <CommonSafeAreaView style={styles.mainContainer}>
       <View style={styles.container}>
@@ -74,34 +115,36 @@ const ViewCourt = () => {
           <ImageBackground
             source={{ uri: courtPicData?.url }}
             style={styles.image}>
-            <TouchableOpacity style={styles.favoriteIcon}>
-              <FavouriteUnselected />
+            <TouchableOpacity
+              style={styles.favoriteIcon}
+              onPress={() =>
+                handleToggleFavourite(courtDetails[0]?.location_id)
+              }>
+              {isFavorite ? <FavouriteSelected /> : <FavouriteUnselected />}
             </TouchableOpacity>
           </ImageBackground>
         ) : (
           <View>
             <RandomSVG />
-            <TouchableOpacity style={styles.favoriteIcon}>
-              <FavouriteUnselected />
+            <TouchableOpacity
+              style={styles.favoriteIcon}
+              onPress={() =>
+                handleToggleFavourite(courtDetails[0]?.location_id)
+              }>
+              {isFavorite ? <FavouriteSelected /> : <FavouriteUnselected />}
             </TouchableOpacity>
           </View>
         )}
-
         <View style={styles.courtContainer}>
           <View style={styles.titleContainer}>
-            <Text
-              style={styles.title}
-              content={courtDetails[0]?.court_name}
-            />
+            <Text style={styles.title} content={courtDetails[0]?.court_name} />
           </View>
-
           <View style={styles.courtInfo}>
             <Text
               style={styles.courtsCount}
               content={`${pluralizeCourt(courtDetails[0]?.total_courts)} • ${courtDetails[0]?.type}`}
             />
           </View>
-
           <View>
             <FlatList
               data={courtDetails[0]?.surface_features}
@@ -120,7 +163,6 @@ const ViewCourt = () => {
               }
             />
           </View>
-
           <View style={styles.horizontalRule} />
         </View>
       </View>

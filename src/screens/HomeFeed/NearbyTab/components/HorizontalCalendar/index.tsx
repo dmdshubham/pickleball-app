@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { View, FlatList, Pressable, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import { navigate } from '@utils/navUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { GAME_INFO, GROUP_CHANNEL } from '@constants/screens';
@@ -23,6 +23,8 @@ const HorizontalEventCalendar = ({ events }: Props) => {
   const { t } = useTranslation();
 
   const daysOfWeekData = getDaysOfWeek();
+  const todayDate = moment().tz(moment.tz.guess()).format(DateFormat.YYYY_MM_DD);
+
   const isEventDay = (date: string) => events.some(event => event.date === date);
 
   const handleDatePress = (date: string) => {
@@ -35,7 +37,7 @@ const HorizontalEventCalendar = ({ events }: Props) => {
   const selectedEvents = events.find(event => event.date === selectedDate);
 
   const renderDayItem = ({ item }) => {
-    const isToday = item.date === moment().format(DateFormat.YYYY_MM_DD);
+    const isToday = item.date === todayDate;
     return (
       <Pressable onPress={() => handleDatePress(item.date)}>
         <View style={styles.itemContainer}>
@@ -50,7 +52,7 @@ const HorizontalEventCalendar = ({ events }: Props) => {
             }]}
           >
             <Text
-              content={`${new Date(item.date).getDate()}`}
+              content={`${moment(item.date).date()}`}
               style={[styles.dateText, isEventDay(item.date) && styles.eventText]}
             />
           </View>
@@ -147,3 +149,4 @@ const HorizontalEventCalendar = ({ events }: Props) => {
 };
 
 export default HorizontalEventCalendar;
+
