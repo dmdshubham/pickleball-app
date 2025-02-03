@@ -33,6 +33,9 @@ export const styles = StyleSheet.create({
   gameType: {
     width: Percentages.percent75,
   },
+  gameTypeFull: {
+    width: Percentages.hundred,
+  },
   level: {
     marginLeft: Spacing.small4
   },
