@@ -188,6 +188,9 @@ export const bracketBuilderStyles = StyleSheet.create({
   childContainer: {
     paddingHorizontal: rw(Spacing.large2),
   },
+  leaderBoardContainer: {
+    paddingHorizontal: Spacing.xxSmall,
+  },
 });
 
 export const inviteCardStyles = StyleSheet.create({
@@ -925,7 +928,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   completeButtonStyle: {
     position: Position.absolute,
-    bottom: rh(Spacing.small2),
+    bottom: rh(Spacing.xxxxLarge2),
     alignSelf: Alignment.center,
   },
 });
