@@ -700,7 +700,7 @@ export const Labels = {
     notPlayingText:'No players currently marked as Not Playing.',
     waitlistedText:'No players currently marked as Waitlisted.',
     invitedText:'No players currently marked as Invited.',
-    invited:'Invited:'
+    invited:'Invited:',
   },
 };
 

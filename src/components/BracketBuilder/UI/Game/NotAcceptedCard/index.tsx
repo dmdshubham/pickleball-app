@@ -2,6 +2,7 @@ import {
   BracketBuilderIcon,
   CalendarYellow,
   CHAT_USER_DEFAULT_PIC,
+  Location_marker,
   UserFriends,
 } from '@assets/images';
 import Text from '@components/Text';
@@ -12,6 +13,7 @@ import {
   Dimension,
   Fonts,
   FontSizes,
+  IconSize,
 } from '@constants/common';
 import {
   BRACKET_PICKUP_PICKLEBALL,
@@ -21,7 +23,7 @@ import { useIsFocused } from '@react-navigation/native';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
 import globalStyles from '@styles/globalStyles';
-import { getPickupGameFormat } from '@utils/commonUtils';
+import { getPickupGameFormat, rf } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
 import { t } from 'i18next';
 import moment from 'moment';
@@ -86,7 +88,7 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
   }, [requestActionSuccess, isFocused]);
 
   const profileUrl = gameData?.organizer?.organizer_profile_image
-    ? { url: gameData?.organizer?.organizer_profile_image }
+    ? { uri: gameData?.organizer?.organizer_profile_image }
     : CHAT_USER_DEFAULT_PIC;
 
   return (
@@ -142,8 +144,9 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
           />
           <View style={styles.rowView}>
             <CalendarYellow
-              height={Dimension.xxSmall3}
-              width={Dimension.xxSmall3}
+              height={IconSize.large4}
+              width={IconSize.large4}
+              style={styles.iconStyle}
             />
             <Text
               content={`${moment.utc(gameData.date_time_start).local().format(DateFormat.ddd_MMM_DD_h_MM_A)}`}
@@ -151,6 +154,22 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
               fontSize={FontSizes.fontMedium3}
             />
           </View>
+          {gameData?.location_description && (
+            <View style={styles.rowView}>
+              <Location_marker
+                height={IconSize.large4}
+                width={IconSize.large4}
+                style={styles.iconStyle}
+              />
+              <Text
+                fontSize={rf(FontSizes.fontMedium3)}
+                fontFamily={Fonts.workSansRegular}
+                color={Color.white}
+                content={gameData?.location_description}
+                style={styles.locationTextWidth}
+              />
+            </View>
+          )}
           <Text
             content={`Age: ${gameData.age_range_from}-${gameData.age_range_to}`}
             fontFamily={Fonts.workSansMedium}
@@ -158,12 +177,13 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
           />
           <View style={styles.rowView}>
             <UserFriends
-              height={Dimension.xxSmall3}
-              width={Dimension.xxSmall3}
+              height={IconSize.large4}
+              width={IconSize.large4}
               color={Color.arcticLime}
+              style={styles.iconStyle}
             />
             <Text
-              content={` ${gameData?.players_count} players`}
+              content={`${gameData?.players_count} players`}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium3}
             />

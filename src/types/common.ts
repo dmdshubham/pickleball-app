@@ -197,6 +197,8 @@ export interface EventCardProps {
   gameLevel: string;
   style?: ViewProps['style'];
   onPressEventCard: () => void;
+  gameFormatId: number,
+  playersTypeId: number,
 }
 
 export interface CalendarEventsItemProps {

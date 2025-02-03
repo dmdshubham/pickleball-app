@@ -13,6 +13,7 @@ import {
 import { GameInfoType } from '@enums/ENUM';
 import { styles } from './styles';
 import { EventCardProps } from '../../types/common';
+import { getGameFullFormat } from '../../models/gameModel';
 
 const CalendarEventCard = ({
   onPressShare,
@@ -24,6 +25,8 @@ const CalendarEventCard = ({
   gameLevel,
   onPressEventCard,
   style,
+  playersTypeId,
+  gameFormatId
 }: EventCardProps) => {
   const backgroundColor: any = {
     Practice: styles.practiceBackground,
@@ -49,7 +52,7 @@ const CalendarEventCard = ({
         <View style={[styles.cardHeader, backgroundColor[eventType]]}>
           <View style={styles.headingTextWrapper}>
             <Text
-              content={eventType}
+              content={getGameFullFormat(gameFormatId, playersTypeId)}
               fontSize={FontSizes.fontMedium3}
               fontFamily={Fonts.workSansMedium}
               color={titleColor}

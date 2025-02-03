@@ -34,7 +34,7 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import useFriendsPlaying from './hooks/useFriendsPlaying';
-import { useIsFocused } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
 import { CalendarDateEvents } from '@types/common';
 import HorizontalEventCalendar from './components/HorizontalCalendar';
@@ -76,6 +76,15 @@ const NearbyTab = () => {
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles } = userData || {};
 
+  useFocusEffect(
+    useCallback(() => {
+      fetchCalendarMonthEvents(
+        currentDate.format(DateFormat.MM),
+        currentDate.format(DateFormat.YYYY)
+      );
+    }, [currentDate])
+  );
+
   useEffect(() => {
     if (location) {
       getTournaments(
@@ -103,10 +112,6 @@ const NearbyTab = () => {
     if (!isGuestLogin) {
       getFriendsLookingToPlay(initialPageCount);
       getGameRequests({ page: initialPageCount });
-      fetchCalendarMonthEvents(
-        currentDate.format(DateFormat.MM),
-        currentDate.format(DateFormat.YYYY),
-      );
     }
   }, []);
 

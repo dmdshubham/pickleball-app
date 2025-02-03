@@ -1,27 +1,22 @@
-import { DAYS_OF_WEEK } from '@constants/common';
-import { LANGUAGE_CODE } from '@constants/languageCode';
+import { CountInt, DateFormat, Length } from '@constants/common';
+import moment from 'moment-timezone';
 
 export const getDaysOfWeek = () => {
-  const today = new Date();
-  const daysOfWeek = DAYS_OF_WEEK;
-  const startOfWeek = new Date(today);
-  startOfWeek.setDate(today.getDate() - today.getDay());
-
-  return Array.from({ length: 7 }, (_, i) => {
-    const currentDay = new Date(startOfWeek);
-    currentDay.setDate(startOfWeek.getDate() + i);
+  const today = moment().tz(moment.tz.guess()).startOf(DateFormat.day);
+  
+  const startDate = today.clone().subtract(CountInt.count2, DateFormat.days);
+  
+  return Array.from({ length: Length.length7 + CountInt.count2 }, (_, i) => {
+    const currentDay = startDate.clone().add(i, DateFormat.days);
     return {
-      day: daysOfWeek[currentDay.getDay()],
-      date: currentDay.toISOString().split('T')[0],
+      day: currentDay.format(DateFormat.ddd).toUpperCase(),
+      date: currentDay.format(DateFormat.YYYY_MM_DD),
     };
   });
 };
 
 export const formatDate = (dateString: string) => {
-  const date = new Date(dateString);
-  const weekday = date.toLocaleDateString(LANGUAGE_CODE.EN_US, { weekday: 'long' });
-  const day = date.toLocaleDateString(LANGUAGE_CODE.EN_US, { day: '2-digit' });
-  const month = date.toLocaleDateString(LANGUAGE_CODE.EN_US, { month: 'short' });
-  
-  return `${weekday}, ${day} ${month}`;
+  const date = moment.tz(dateString, DateFormat.YYYY_MM_DD, moment.tz.guess());
+  return date.format(DateFormat.dddd_DD_MMM);
 };
+

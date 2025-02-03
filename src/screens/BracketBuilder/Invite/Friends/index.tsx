@@ -84,7 +84,7 @@ const InviteFriends = ({
     index: number;
   }) => {
     const profileUrl = item?.profile_image
-      ? { url: item?.profile_image }
+      ? { uri: item?.profile_image }
       : CHAT_USER_DEFAULT_PIC;
     return (
       <>

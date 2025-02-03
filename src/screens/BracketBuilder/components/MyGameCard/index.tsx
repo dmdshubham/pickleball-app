@@ -13,7 +13,12 @@ import {
   IconSize,
   Opacity,
 } from '@constants/common';
-import { CalendarImg, UsersIcon, VerticalDotsIcon } from '@assets/images';
+import {
+  CalendarImg,
+  Location_marker,
+  UsersIcon,
+  VerticalDotsIcon,
+} from '@assets/images';
 import { GameCardItemProps } from '../../types';
 import { gameCardStyles } from '../../styles';
 import { GameCardOptionsData } from '../../../../data/DummyDataList';
@@ -26,6 +31,7 @@ const GameCard = ({
   players = CountInt.count0,
   gameLevel = '',
   date = '',
+  location,
   onPressOptions,
   onPressGame,
 }: GameCardItemProps) => {
@@ -77,6 +83,20 @@ const GameCard = ({
           fontFamily={Fonts.workSansRegular}
           color={Color.white}
           content={date}
+        />
+      </View>
+      <View style={gameCardStyles.locationRowWrapper}>
+        <Location_marker
+          height={IconSize.large4}
+          width={IconSize.large4}
+          style={gameCardStyles.locationIconStyle}
+        />
+        <Text
+          fontSize={rf(FontSizes.fontMedium3)}
+          fontFamily={Fonts.workSansRegular}
+          color={Color.white}
+          content={location}
+          style={gameCardStyles.locationTextWidth}
         />
       </View>
       <View style={gameCardStyles.ageAndLevelTextWrapper}>
