@@ -325,6 +325,7 @@ const RecordYourGames = () => {
           {/* TODO: THIS IS THE FLATLIST TO RENDER THE GAME SCORE CARD IT IS STATIC NOW WILL MAKE IT DYNAMIC WITH API */}
           <FlatList
             data={Array.from({ length: Length.length2 })}
+            contentContainerStyle={recordYourGameStyles.scoreCardListContainer}
             renderItem={() => (
               <EditableScoreCard
                 scoreError={false}
@@ -347,6 +348,13 @@ const RecordYourGames = () => {
             showsVerticalScrollIndicator={false}
           />
         </View>
+        <Button
+          title="Buttons.COMPLETE_ALL_MATCHES"
+          role={ButtonRole.primary}
+          onPress={() => {}}
+          style={recordYourGameStyles.completeAllMatchesButton}
+          width={Percentages.percent90}
+        />
       </KeyboardAvoidingView>
       {/* TODO: COMMON ALERT MODAL BASED ON THE CONDITION LIKE - "DELETE", DRAG PLAYER OR SUBS PLAYER */}
       <CommonAlertModal

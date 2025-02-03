@@ -8,8 +8,8 @@ import {
 } from '@screens/BracketBuilder/styles';
 import { CrossIcon } from '@assets/images';
 import Text from '@components/Text';
-import { Color, FontSizes, Opacity } from '@constants/common';
-import { rf } from '@utils/commonUtils';
+import { Color, FontSizes, IconSize, Opacity } from '@constants/common';
+import { rf, rw } from '@utils/commonUtils';
 import ModalView from '@components/ModalView';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 import {
@@ -67,7 +67,11 @@ const SubPlayerModal = ({
           style={bracketBuilderStyles.popupHeaderCrossIcon}
           activeOpacity={Opacity.opacity7}
           onPress={onRequestClose}>
-          <CrossIcon />
+          <CrossIcon
+            width={rw(IconSize.large3)}
+            height={rw(IconSize.large3)}
+            color={Color.arcticLime}
+          />
         </TouchableOpacity>
       </View>
       <View style={subPlayerModalStyles.childContainer}>

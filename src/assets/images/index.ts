@@ -113,6 +113,7 @@ import { EditIconPencil } from './editIcon';
 import { DeleteTrashIcon } from './deleteTrash';
 import { ClockWithBackgroundIcon } from './clockIcon';
 import { EmptyFriendsIcon } from './emptyFriendsIcon';
+import { ReplaceIcon } from './Replace';
 export {
   ProfileEdit,
   Camera,
@@ -229,6 +230,7 @@ export {
   DeleteTrashIcon,
   ClockWithBackgroundIcon,
   EmptyFriendsIcon,
+  ReplaceIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');
