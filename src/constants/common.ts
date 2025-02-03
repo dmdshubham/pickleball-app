@@ -204,6 +204,7 @@ export enum Dimension {
   dimension110 = 110,
   dimension125 = 125,
   dimension129 = 129,
+  dimension164 = 164,
   dimension194 = 194,
   dimension200 = 200,
   dimension230 = 230,
@@ -290,6 +291,10 @@ export enum DateFormat {
   HH_mm = 'HH:mm',
   ddd_MMM_DD = 'ddd MMM DD',
   hh_mm_a = 'hh:mm a',
+  days= 'days',
+  ddd = 'ddd',
+  day= 'day',
+  dddd_DD_MMM = 'dddd, DD MMM'
 }
 
 export enum Alignment {
@@ -751,6 +756,9 @@ export const CountInt = {
   count2: 2,
   count3: 3,
   count4: 4,
+  count5: 5,
+  count6: 6,
+  count7: 7,
   count9: 9,
   count10: 10,
   count11: 11,

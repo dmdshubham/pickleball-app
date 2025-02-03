@@ -1,14 +1,13 @@
 import React from 'react';
-import { Text as RNText } from 'react-native';
-import { TextProps as RNTextProps } from 'react-native';
-import { Color } from '../../constants/common';
+import { Text as RNText, TextProps as RNTextProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
+import { Color } from '../../constants/common';
 
 interface TextProps extends RNTextProps {
   content: string;
   fontSize?: number;
   links?: LinkText[];
-  style?: object;
+  style?: RNTextProps['style'];
   color?: string;
   fontFamily?: string;
   additionalText?: string;
@@ -17,7 +16,7 @@ interface TextProps extends RNTextProps {
 interface LinkText {
   text?: string;
   onPress: () => void;
-  style?: object;
+  style?: RNTextProps['style'];
 }
 
 const Text = ({

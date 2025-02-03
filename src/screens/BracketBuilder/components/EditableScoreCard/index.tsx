@@ -14,7 +14,7 @@ import { rf, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import ScoreInput from '../ScoreInput';
 import { AddPlayerProps, EditableScoreCardProp } from '../../types';
-import { gameRounds } from '../../../../data/DummyDataList';
+import { gameRounds, playersListData } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 
 const AddPlayer = ({
@@ -41,6 +41,7 @@ const AddPlayer = ({
         </View>
       )}
       <Text
+        style={editableScoreCardStyles.playerNameText}
         fontSize={rf(FontSizes.fontSmall2)}
         content={playerName ?? 'Labels.brackets.addPlayer'}
       />
@@ -112,6 +113,8 @@ const EditableScoreCard = ({
       <View style={editableScoreCardStyles.rowContainer}>
         <View style={editableScoreCardStyles.firstTeamWrapper}>
           <AddPlayer
+            playerName={'A.\n Waters'} // Todo: this will come from api so as of now keeping this static
+            playerProfileUrl={playersListData[0].image} // Todo: this will come from api so as of now keeping this static
             disabled
             addPlayerStyle={[
               editableScoreCardStyles.playerMarginStyle,

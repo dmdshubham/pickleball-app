@@ -19,6 +19,7 @@ import MatchesList from '../KingOfCourt/MatchesList';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import BracketPools from '../BracketPools';
 import ScrambleBasicInfo from '../Scramble/BasicInfo';
+import LeaderBoard from '../LeaderBoard';
 
 const PickupCreatedGames = () => {
   const route =
@@ -58,6 +59,8 @@ const PickupCreatedGames = () => {
         return <BracketCourtList />;
       case BracketBuilderEnum.MATCHES:
         return <MatchesList />;
+      case BracketBuilderEnum.STATS:
+        return <LeaderBoard />;
       case BracketBuilderEnum.EDIT.toLowerCase():
         return (
           <ScrambleBasicInfo format={format} isEdit={true} gameId={gameId} />
@@ -69,7 +72,12 @@ const PickupCreatedGames = () => {
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      <View style={bracketBuilderStyles.myGameContainer}>
+      <View
+        style={[
+          bracketBuilderStyles.myGameContainer,
+          activeTabId === BracketBuilderEnum.STATS &&
+            bracketBuilderStyles.leaderBoardContainer,
+        ]}>
         <TabWithIconAndCalendar
           datetime="Fri Dec 22 8:00 AM" //todo this will came from api, time been not taking it from local
           tabs={

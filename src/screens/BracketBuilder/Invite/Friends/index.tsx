@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FlatList, Image, TouchableOpacity, View } from 'react-native';
 
 import {
@@ -38,6 +38,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { Status } from '@enums/ENUM';
 import { FriendItem, FriendListTypes, FriendsGameInviteProps } from '../types';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 
 const InviteFriends = ({
   setIsSearchEnable,
@@ -61,13 +62,15 @@ const InviteFriends = ({
     return friendListInfo.length === Length.length0;
   }, [friendListInfo.length, Length.length0]);
 
-  useEffect(() => {
-    if (gameInviteData === Status.SUCCESS) {
-      navigate(INVITE_SUCCESS, {
-        inviteMemberList: friendListInfo,
-      });
-    }
-  }, [gameInviteData]);
+  useFocusEffect(
+    useCallback(() => {
+      if (gameInviteData === Status.SUCCESS) {
+        navigate(INVITE_SUCCESS, {
+          inviteMemberList: friendListInfo,
+        });
+      }
+    }, [gameInviteData, friendListInfo])
+  );
 
   const handleDelete = (uuid: string | number | undefined) => {
     const filteredArray: FriendListTypes[] = friendListInfo.filter(
@@ -84,7 +87,7 @@ const InviteFriends = ({
     index: number;
   }) => {
     const profileUrl = item?.profile_image
-      ? { url: item?.profile_image }
+      ? { uri: item?.profile_image }
       : CHAT_USER_DEFAULT_PIC;
     return (
       <>

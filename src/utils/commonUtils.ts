@@ -767,6 +767,18 @@ export const getTimeDifferenceFromUTC = () => {
   return { hours, minutes, sign };
 };
 
+export const formatPlayerName = (
+  playerName: string,
+  isDoubleGame: boolean,
+): string => {
+  if (isDoubleGame) {
+    const [firstName, lastName] = playerName?.split(' ');
+    return `${firstName?.charAt(0).toUpperCase()}. ${lastName}`;
+  } else {
+    return playerName.replace(' ', '\n');
+  }
+};
+
 export const getPickupGameFormat = (formatId: number) => {
   switch (formatId) {
     case 1:

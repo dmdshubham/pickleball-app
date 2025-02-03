@@ -1,10 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  FlatList,
-  Image,
-  View,
-  TouchableOpacity,
-} from 'react-native';
+import { FlatList, Image, View, TouchableOpacity } from 'react-native';
 
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import PlusYellowHeader from '@assets/images/plusYellowHeader';
@@ -41,7 +36,7 @@ const FriendList = () => {
   useEffect(() => {
     setFirendsList(friendListInfo);
   }, [friendListInfo]);
-  
+
   const renderAllUser = ({
     item,
     index,
@@ -51,7 +46,7 @@ const FriendList = () => {
   }) => {
     let profileUrl = item?.profileUrl
       ? {
-          url: item?.profileUrl,
+          uri: item?.profileUrl,
         }
       : CHAT_USER_DEFAULT_PIC;
     return (

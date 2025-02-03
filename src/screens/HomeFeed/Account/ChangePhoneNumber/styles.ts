@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     borderBottomWidth: Thickness.small1,
     borderColor: Color.dimGray,
-    paddingVertical: Spacing.medium1,
+    paddingVertical:Spacing.small2
   },
   countryCodeText: {
     marginRight: Spacing.small2,
@@ -48,6 +48,10 @@ export const styles = StyleSheet.create({
   phoneInputWrapper: {
     flex: Spacing.xSmall1,
     marginLeft: Spacing.small3,
+    borderBottomWidth: Thickness.small1,
+    borderColor: Color.dimGray,
+    height: Percentages.hundred,
+    paddingVertical:Spacing.small2
   },
   errorViewStyle: {
     flexDirection: FlexDirection.row,
@@ -64,13 +68,14 @@ export const styles = StyleSheet.create({
 
   phoneNumber: {
     paddingBottom: Spacing.xxSmall,
+    borderBottomWidth: Spacing.xxSmall,
   },
   otpView: {
     flex: Spacing.xSmall1,
     paddingHorizontal: Spacing.large3,
     paddingTop: Spacing.xLarge3,
   },
-  keyboardAware:{
-    height:Percentages.hundred
-  }
+  keyboardAware: {
+    height: Percentages.hundred,
+  },
 });

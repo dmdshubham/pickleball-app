@@ -13,7 +13,7 @@ import { useEffect } from 'react';
 export const useGameInvite = () => {
   const dispatch = useDispatch<AppDispatch>();
 
-  const { loading, error, gameInviteData } = useSelector(
+  const { loading, error, gameInviteData,pickupGameInviteData } = useSelector(
     (state: RootState) => state.reducer.inviteToGame,
   );
 
@@ -39,5 +39,5 @@ export const useGameInvite = () => {
     dispatch(invitePickupGroupsToGame(params));
   };
 
-  return { loading, error, gameInviteData, inviteFriends, inviteGroups, pickupGameInviteGroups ,pickupGameInviteFriends};
+  return { loading, error, gameInviteData, inviteFriends, inviteGroups, pickupGameInviteGroups ,pickupGameInviteFriends,pickupGameInviteData};
 };

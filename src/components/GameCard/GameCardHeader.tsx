@@ -84,17 +84,19 @@ const GameCardHeader = ({
             content={item.type}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge2}
-            style={styles.gameType}
+            style={item.levelRange ? styles.gameType : styles.gameTypeFull}
             color={getGameTitleColor(item.gameFormat)}
             numberOfLines={CountInt.count1}
           />
-          <Text
-            content={item.levelRange}
-            fontFamily={Fonts.workSansLight}
-            fontSize={FontSizes.fontLarge2}
-            color={getGameTitleColor(item.gameFormat)}
-            style={styles.level}
-          />
+          {item.levelRange ? (
+            <Text
+              content={item.levelRange}
+              fontFamily={Fonts.workSansLight}
+              fontSize={FontSizes.fontLarge2}
+              color={getGameTitleColor(item.gameFormat)}
+              style={styles.level}
+            />
+          ) : null}
         </View>
         {isGameRequest ? (
           <View style={styles.invitedView}>

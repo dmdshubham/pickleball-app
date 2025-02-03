@@ -22,14 +22,9 @@ import { useRoute } from '@react-navigation/native';
 import { foramtDateToTime, formatDate } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import * as screens from '@constants/screens';
-import { changeApiGameObj, getMaxPlayer } from '../../../models/gameModel';
+import { changeApiGameObj, getLevelRange, getMaxPlayer } from '../../../models/gameModel';
 import { KeyboardPersistTapsEnum } from '@enums/ENUM';
 import { DATE_FORMATS } from '@constants/formats';
-
-
-const formatSkillLevel = (level: number): string => {
-  return level % 1 === 0 ? `${level}.0` : level?.toString();
-};
 
 const NewGameSuccess = () => {
   const route = useRoute();
@@ -38,8 +33,7 @@ const NewGameSuccess = () => {
   const gameType = response?.is_private ? 'Private' : 'Public';
   const playersCount = getMaxPlayer(response?.max_players);
   const formattedDate = formatDate(response?.start_date, DATE_FORMATS.dddDDMMMM);
-  const minRating = formatSkillLevel(response?.skill_min_level);
-  const maxRating = formatSkillLevel(response?.skill_max_level);
+  const gameRating = getLevelRange(response?.skill_min_level, response?.skill_max_level )
   const game_format = response?.game_format?.game_format;
   const loc_name = response?.location_details?.court_name;
   const gameDetails = `${loc_name} . ${gameType} . ${CountInt.count1}/${playersCount}`
@@ -69,7 +63,7 @@ const NewGameSuccess = () => {
             style={globalStyles.primaryText}
           />
           <Text
-            content={`${game_format} ${minRating}-${maxRating}`}
+            content={`${game_format} ${gameRating}`}
             style={styles.subHeading}
           />
           <Text content={formattedDate} style={styles.dateText} />

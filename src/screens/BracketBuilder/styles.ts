@@ -3,6 +3,7 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  CountInt,
   Dimension,
   Flex,
   FlexDirection,
@@ -183,6 +184,12 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   popupContainerStyle: {
     paddingBottom: rh(Spacing.xxxLarge4),
+  },
+  childContainer: {
+    paddingHorizontal: rw(Spacing.large2),
+  },
+  leaderBoardContainer: {
+    paddingHorizontal: Spacing.xxSmall,
   },
 });
 
@@ -438,6 +445,14 @@ export const recordYourGameStyles = StyleSheet.create({
     alignSelf: Alignment.flex_end,
     padding: rw(Spacing.small2),
   },
+  completeAllMatchesButton: {
+    position: Position.absolute,
+    bottom: rh(Spacing.small2),
+    alignSelf: Alignment.center,
+  },
+  scoreCardListContainer:{
+    paddingBottom:rh(Spacing.medium4)
+  }
 });
 
 export const editableScoreCardStyles = StyleSheet.create({
@@ -606,6 +621,9 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
   errorBorder: {
     borderColor: Color.errorRed,
+  },
+  playerNameText: {
+    textAlign: Alignment.center,
   },
 });
 
@@ -834,7 +852,94 @@ export const GameInfoStyles = StyleSheet.create({
     paddingHorizontal: rw(Spacing.medium4),
   },
   renderTabsWrapper: {
-    paddingHorizontal: rw(Spacing.large3),
     flex: Flex.flex1,
+  },
+});
+
+export const leaderBoardStyles = StyleSheet.create({
+  container: {
+    height: Percentages.hundred,
+  },
+  headerRow: {
+    flexDirection: FlexDirection.row,
+    marginVertical: Spacing.medium2,
+  },
+  headerText: {
+    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.sfProRegular,
+    color: Color.aquaMarine1,
+  },
+  row: {
+    flexDirection: FlexDirection.row,
+  },
+  cellText: {
+    fontSize: FontSizes.fontSmall4,
+    color: Color.arcticLime,
+    fontFamily: Fonts.workSansMedium,
+  },
+  borderStyle: {
+    borderBottomWidth: BorderWidth.small1,
+    borderRightWidth: BorderWidth.small1,
+    borderColor: Color.aquaMarine1,
+  },
+  playerNameWrapper: {
+    width: rw(Dimension.dimension164),
+    paddingVertical: Spacing.medium4,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  cellWrapper: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    minWidth: rw(Dimension.xSmall3),
+  },
+  numberCountText: {
+    marginRight: Spacing.medium2,
+  },
+  profileStyle: {
+    height: rw(Dimension.xSmall3),
+    width: rw(Dimension.xSmall3),
+    borderRadius: rw(Dimension.xSmall3) / CountInt.count2,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
+    marginRight: Spacing.small4,
+  },
+  horizontalContainerStyle: {
+    flexGrow: Flex.flex1,
+  },
+  cellPercentWrapper: {
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.small3,
+  },
+  playerDoublesProfileImage: {
+    height: rw(Dimension.xSmall1),
+    width: rw(Dimension.xSmall1),
+    borderRadius: rw(Dimension.xSmall1) / CountInt.count2,
+  },
+  partnerProfileImageStyle: {
+    height: rw(Dimension.xSmall1),
+    width: rw(Dimension.xSmall1),
+    borderRadius: rw(Dimension.xSmall1) / CountInt.count2,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
+    marginRight: Spacing.small4,
+  },
+  playerImageNameContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  partnerImageNameContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    top: -Spacing.small1,
+  },
+  playerNameTextStyle: {
+    width: Percentages.percent70,
+  },
+  completeButtonStyle: {
+    position: Position.absolute,
+    bottom: rh(Spacing.xxxxLarge2),
+    alignSelf: Alignment.center,
   },
 });

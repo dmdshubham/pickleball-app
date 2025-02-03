@@ -149,7 +149,11 @@ const GameDayModal = ({
           style={bracketBuilderStyles.popupHeaderCrossIcon}
           activeOpacity={Opacity.opacity7}
           onPress={onRequestClose}>
-          <CrossIcon />
+          <CrossIcon
+            width={rw(IconSize.large3)}
+            height={rw(IconSize.large3)}
+            color={Color.arcticLime}
+          />
         </TouchableOpacity>
       </View>
       <View style={gameDayPopupStyles.childContainer}>

@@ -61,7 +61,8 @@ export enum Times {
   MINUTE = 'minute',
   SECOND = 'second',
   HOURS = 'hours',
-  MINUTES = 'minutes'
+  MINUTES = 'minutes',
+  UTC = 'UTC'
 }
 
 export const Affirmatives = Object.freeze({
@@ -290,6 +291,7 @@ export enum BracketBuilderEnum {
   PAST = 'Past',
   ON_DATE = 'On date',
   NEW_GAME = 'NewGame',
+  STATS = 'stats',
 }
 
 export enum BracketFormatEnum {
@@ -340,4 +342,14 @@ export enum CalenderMode {
 export enum SignEnum {
   plus = '+',
   minus = '-'
+}
+
+export enum LeaderBoardTableEnums {
+  WIN = 'W',
+  LOSE = 'L',
+  POINT_EARNED = 'PE',
+  POINTS_AGAINST = 'PA',
+  HEAD_TO_HEAD = 'H2H',
+  POINT_DIFF_PERCENT = 'PD%',
+  HEAD_TO_HEAD_PERCENT = 'H2H%',
 }
