@@ -8,6 +8,7 @@ import {
   DeleteTrashIcon,
   UsersIcon,
   CrossIcon,
+  ReplaceIcon,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -875,7 +876,7 @@ export const ScoreCardOptionsData = [
   },
   {
     title: 'Labels.brackets.subPlayer',
-    icon: <EditIconPencil />,
+    icon: <ReplaceIcon />,
     value: 2,
   },
   {

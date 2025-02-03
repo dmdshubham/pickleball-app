@@ -78,7 +78,8 @@
     "PAST": "Past",
     "SAVE_CHANGES": "Save changes",
     "DUPLICATE": "Duplicate",
-    "YES": "Yes"
+    "YES": "Yes",
+    "COMPLETE_ALL_MATCHES": "Complete all matches"
   },
 
   "Placeholders": {
@@ -782,7 +783,7 @@
       "shareQRCode": "Share QR Code",
       "shareQRDescription": "Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
       "myQrCode": "My QR Code",
-      "scanPlayerQR": "Scan player’s profile QR code to invite",
+      "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
       "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
@@ -791,7 +792,7 @@
       "completeGameDay": "Complete the game day",
       "startNewRoundAlertMessage": "All unplayed matches will be marked as cancelled. This will start a new round.",
       "completeGameDayAlertMessage": "All unplayed matches will be marked as cancelled. This will complete the game day.",
-      "subPlayer": "Sub player",
+      "subPlayer": "Substitute a player",
       "sub": "Sub",
       "unnamedSubstitution": "Unnamed Substitution",
       "playingText": "No players currently marked as playing. Click \"Invite players\" above to add players.",
@@ -823,7 +824,7 @@
       "shareQRCode": "Share QR Code",
       "shareQRDescription": "Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
       "myQrCode": "My QR Code",
-      "scanPlayerQR": "Scan player’s profile QR code to invite",
+      "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
       "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",

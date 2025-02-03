@@ -445,6 +445,14 @@ export const recordYourGameStyles = StyleSheet.create({
     alignSelf: Alignment.flex_end,
     padding: rw(Spacing.small2),
   },
+  completeAllMatchesButton: {
+    position: Position.absolute,
+    bottom: rh(Spacing.small2),
+    alignSelf: Alignment.center,
+  },
+  scoreCardListContainer:{
+    paddingBottom:rh(Spacing.medium4)
+  }
 });
 
 export const editableScoreCardStyles = StyleSheet.create({
@@ -613,6 +621,9 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
   errorBorder: {
     borderColor: Color.errorRed,
+  },
+  playerNameText: {
+    textAlign: Alignment.center,
   },
 });
 

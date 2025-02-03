@@ -69,13 +69,14 @@ const BracketBuilder = () => {
         <Text
           color={Color.white}
           fontSize={FontSizes.fontLarge2}
+          fontFamily={Fonts.workSansMedium}
           content="Labels.brackets.selectFormat"
         />
         <TouchableOpacity
           style={bracketBuilderStyles.popupHeaderCrossIcon}
           activeOpacity={Opacity.opacity7}
           onPress={() => setIsPopupVisible(false)}>
-          <CrossIcon height={rw(IconSize.large4)} width={rw(IconSize.large4)} />
+          <CrossIcon color={Color.arcticLime} height={rw(IconSize.large4)} width={rw(IconSize.large4)} />
         </TouchableOpacity>
       </View>
     );
