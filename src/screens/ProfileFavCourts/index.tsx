@@ -121,7 +121,7 @@ const ProfileFavCourts = ({ route }) => {
 
   const onRefresh = async () => {
     setIsRefreshing(true);
-    fetchCourts(route?.params?.radius || MapRadius);
+    await fetchCourts(route?.params?.radius || MapRadius);
     setIsRefreshing(false);
   };
 
@@ -192,7 +192,7 @@ const ProfileFavCourts = ({ route }) => {
   return (
     <CommonSafeAreaView>
       <View style={styles.container}>
-        {loading ? (
+        {loading && !isRefreshing ? (
           <ActivityIndicatorComponent visible={loading} />
         ) : (
           <>
