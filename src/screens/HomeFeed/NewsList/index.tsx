@@ -47,6 +47,7 @@ const NewsList = ({ newsData }) => {
 
   const isFocused = useIsFocused();
   const { invitedList, fetchPickupInvitations } = usePickupInvites();
+  const isGuestLogin = isGuestUser();
 
   const {
     handleUpcomingGame,
@@ -61,20 +62,21 @@ const NewsList = ({ newsData }) => {
 
   useFocusEffect(
     useCallback(() => {
-      const pickupParams = {
-        page: CountInt.count1,
-        limit: CountInt.count1,
-        view: pickupGameViewType.upcomingGames,
-      };
-      getPickupUpcomingGameData(pickupParams);
-      fetchPickupInvitations(CountInt.count1, CountInt.count2);
+      if(!isGuestLogin){
+        const pickupParams = {
+          page: CountInt.count1,
+          limit: CountInt.count1,
+          view: pickupGameViewType.upcomingGames,
+        };
+        getPickupUpcomingGameData(pickupParams);
+        fetchPickupInvitations(CountInt.count1, CountInt.count2);
+      }
     }, [isFocused]),
   );
 
   const { zonesData } = useGetZones();
   const userProps = useUserTrackingProps();
   const dispatch = useDispatch();
-  const isGuestLogin = isGuestUser();
   useEffect(() => {
     const getUserRecentPaddleCall = async () => {
       const token = await getToken();
