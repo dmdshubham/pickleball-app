@@ -8,7 +8,7 @@ export interface ListItemProps {
   item: ItemProps;
   onNewsPress: () => void;
 }
-interface Invite {
+export interface Invite {
   uuid: string;
   name: string;
   gender: string;
