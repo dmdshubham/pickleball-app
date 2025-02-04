@@ -82,12 +82,17 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.medium4,
   },
   buttonContainer: {
-    bottom: Spacing.small4,
+    bottom: Spacing.xxSmall,
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.center,
     alignSelf: Alignment.center,
     backgroundColor: Color.chineseBlack,
     paddingTop: Spacing.small4,
+    position: Position.absolute,
+    paddingBottom: Spacing.large4,
+  },
+  buttonGap: {
+    width: Spacing.medium4
   },
   modalView: {
     width: Percentages.hundred,

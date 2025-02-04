@@ -332,6 +332,7 @@ const GameInfo = ({ route }) => {
         color={Color.white}
         onPress={onBackPress}
       />
+      <View style={styles.buttonGap} />
       <Button
         width={Percentages.percent45}
         color={Color.chineseBlack}
@@ -351,6 +352,7 @@ const GameInfo = ({ route }) => {
         color={Color.white}
         onPress={deleteGameRequest}
       />
+      <View style={styles.buttonGap} />
       <Button
         width={Percentages.percent45}
         color={Color.chineseBlack}
