@@ -2,10 +2,12 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import CheckYello from '@assets/images/checkYellow';
 import ImageBackground from '@components/ImageBackground';
+import { Buttons } from '@constants/labels';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useRoute } from '@react-navigation/native';
 import { pop } from '@utils/navUtils';
 import React from 'react';
-import { View } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { INVITE_SUCCESS } from '../../../../assets/images';
 import Button from '../../../../components/Button';
 import Text from '../../../../components/Text';
@@ -17,10 +19,8 @@ import {
 } from '../../../../constants/common';
 import * as screens from '../../../../constants/screens';
 import globalStyles from '../../../../styles/globalStyles';
-import { styles } from './styles';
-import { Buttons } from '@constants/labels';
-import { useRoute } from '@react-navigation/native';
 import { invitedList, RouteParams } from '../types';
+import { styles } from './styles';
 
 const InviteSuccess = () => {
   const route = useRoute();
@@ -34,7 +34,7 @@ const InviteSuccess = () => {
     });
   };
 
-  const renderList = (item: invitedList) => (
+  const renderList = ({ item }: { item: invitedList }) => (
     <View style={styles.inviteName} key={item.uuid}>
       <CheckYello />
       <Text
@@ -59,7 +59,13 @@ const InviteSuccess = () => {
           style={globalStyles.primaryText}
         />
         <View style={styles.listContainer}>
-          {inviteMemberList.map(renderList)}
+          <FlatList
+            data={inviteMemberList}
+            renderItem={renderList}
+            keyExtractor={(_, index) => index.toString()}
+            scrollEnabled={true}
+            showsVerticalScrollIndicator={false}
+          />
         </View>
         <View style={styles.btnContainer}>
           <Button
