@@ -21,7 +21,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { DateFormat, Keys, Length, Timeout, ToastEnumType } from '@constants/common';
+import { DateFormat, Keys, Length, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -64,10 +64,10 @@ const NearbyTab = () => {
   const { getGameRequests } = useGameRequest();
   const { handleFriendsPlaying, friendsPlayingList } = useFriendsPlaying();
   const [calendarEventsInfo, setCalendarEventsInfo] = useState<
-      CalendarDateEvents[]
-    >([]);
+    CalendarDateEvents[]
+  >([]);
   const { CalenderEventGameInfo, fetchCalendarMonthEvents } =
-      useCalendarGameInfo();
+    useCalendarGameInfo();
   const [currentDate, setCurrentDate] = useState<Moment>(moment());
   const { sdk, currentUser } = useSendbirdChat();
 
@@ -78,11 +78,13 @@ const NearbyTab = () => {
 
   useFocusEffect(
     useCallback(() => {
-      fetchCalendarMonthEvents(
-        currentDate.format(DateFormat.MM),
-        currentDate.format(DateFormat.YYYY)
-      );
-    }, [currentDate])
+      if (!isGuestLogin) {
+        fetchCalendarMonthEvents(
+          currentDate.format(DateFormat.MM),
+          currentDate.format(DateFormat.YYYY),
+        );
+      }
+    }, [currentDate]),
   );
 
   useEffect(() => {
@@ -223,10 +225,10 @@ const NearbyTab = () => {
       {loading ? (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
-        <>   
-          <HorizontalEventCalendar
-            events={calendarEventsInfo}
-          />
+        <>
+          {!isGuestLogin ? (
+            <HorizontalEventCalendar events={calendarEventsInfo} />
+          ) : null}
           <NearbyGridView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>
