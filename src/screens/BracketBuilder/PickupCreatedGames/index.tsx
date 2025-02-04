@@ -81,6 +81,8 @@ const PickupCreatedGames = () => {
         ]}>
         <TabWithIconAndCalendar
           datetime="Fri Dec 22 8:00 AM" //todo this will came from api, time been not taking it from local
+          containerStyle={activeTabId === BracketBuilderEnum.STATS &&
+            bracketBuilderStyles.headerContainerStyle}
           tabs={
             isOrganiser
               ? format == BracketFormatEnum.ROUND_ROBIN ||

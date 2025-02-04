@@ -1,5 +1,5 @@
 import { TabId } from '@screens/BracketBuilder/types';
-import { StyleProp, TextStyle, ViewStyle } from 'react-native';
+import { StyleProp, TextStyle, ViewProps, ViewStyle } from 'react-native';
 
 export interface GameAcceptButtonProps {
   onBackPress: () => void;
@@ -41,5 +41,5 @@ export interface HeaderProps {
   tabs: Tab[];
   onTabPress: (tabId: TabId) => void;
   activeTabId: string;
-  containerStyle?: ViewStyle;
+  containerStyle?: ViewProps['style'];
 }
