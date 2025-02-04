@@ -187,7 +187,9 @@ const Courts = ({
   const onRefresh = async () => {
     setIsRefreshing(true);
     refreshController();
-    await getFavCourt();
+    if (!isGuestLogin) {
+      getFavCourt();
+    }
     setIsRefreshing(false);
   };
 
