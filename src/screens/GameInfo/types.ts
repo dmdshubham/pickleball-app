@@ -9,6 +9,7 @@ export interface GamePermissionPopupProps {
 export interface JoinGameSuccessProps {
   undoJoin: () => void;
   onContinue: () => void;
+  isUndoEnable?:boolean
 }
 
 export interface GoingMemberListTypeProps {
