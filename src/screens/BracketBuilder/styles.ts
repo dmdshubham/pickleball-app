@@ -191,6 +191,9 @@ export const bracketBuilderStyles = StyleSheet.create({
   leaderBoardContainer: {
     paddingHorizontal: Spacing.xxSmall,
   },
+  headerContainerStyle: {
+    paddingHorizontal: rw(Spacing.large3),
+  },
 });
 
 export const inviteCardStyles = StyleSheet.create({
