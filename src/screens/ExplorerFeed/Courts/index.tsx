@@ -106,6 +106,7 @@ const Courts = ({
     radius,
     searchedLocation?.latitude,
     searchedLocation?.longitude,
+    favCourtIds
   );
 
   useEffect(() => {
@@ -221,6 +222,7 @@ const Courts = ({
         netlines: selectedNetlines,
         page: CountInt.count1,
         radius: sliderValue,
+        fav: favCourtIds
       };
       const data = await getCourtAPI(params);
       setFilteredData(data?.Data || []);
@@ -240,6 +242,7 @@ const Courts = ({
           long: searchedLocation?.longitude,
           page: pageValue,
           radius: sliderValue,
+          fav: favCourtIds
         };
         setIsLoadMore(true);
         dispatch(getCourts(courtParams))

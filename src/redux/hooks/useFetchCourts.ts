@@ -12,9 +12,10 @@ interface CourtsDataTypeProps {
 }
 
 export const useFetchCourts = (
-  initialRadius: number,
-  latitude?: number,
-  longitude?: number,
+  initialRadius: number, 
+  latitude?: number, 
+  longitude?: number, 
+  favCourtIds?: number[]
 ) => {
   const [courtsData, setCourtsData] = useState<CourtsDataTypeProps>({
     Data: [],
@@ -68,6 +69,7 @@ export const useFetchCourts = (
             filter_by: SearchLocationFilter.CITY,
             radius: radiusToUse,
             page: currentPage,
+            fav: favCourtIds,
           };
           const courtsData = await getCourtAPI(params);
           setCourtsData(courtsData);
