@@ -41,7 +41,7 @@ import HorizontalEventCalendar from './components/HorizontalCalendar';
 import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 
-const NearbyTab = () => {
+const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
     useState(false);
   const isGuestLogin = isGuestUser();
@@ -116,6 +116,36 @@ const NearbyTab = () => {
       getGameRequests({ page: initialPageCount });
     }
   }, []);
+
+  useEffect(() => {
+    if (isRefreshing) {
+      if (!isGuestLogin) {
+        getFriendsLookingToPlay(initialPageCount);
+        getGameRequests({ page: initialPageCount });
+        if(location){
+          handleFriendsPlaying({
+            latitude: location.latitude,
+            longitude: location.longitude,
+          });
+          const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`;
+          getGameCourtList(
+            // TODO: Will shift this API call to popup, only count API will be hit at this page.
+            location.latitude,
+            location.longitude,
+            extraParam,
+          );
+        }
+        if(currentDate){
+          fetchCalendarMonthEvents(
+            currentDate.format(DateFormat.MM),
+            currentDate.format(DateFormat.YYYY),
+          );
+        }
+        
+       
+      }
+    }
+  }, [isRefreshing]);
 
   useEffect(() => {
     setCalendarEventsInfo(CalenderEventGameInfo);
