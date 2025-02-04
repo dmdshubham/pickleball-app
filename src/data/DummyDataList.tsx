@@ -1156,8 +1156,8 @@ export const scheduleGameDayData = [
   { date: 'Sat Feb 08', isToday: false, time: '08:00 AM', isSelected: true },
 ];
 
-export const gameId = 'd2aad755-39b8-4e99-a0a1-a64079df969b'; // DEV static gameId
-// export const gameId = 'a7cb9095-797a-4a0e-bde8-633e4aacac40'; // UAT static gameIDd
+// export const gameId = 'd2aad755-39b8-4e99-a0a1-a64079df969b'; // DEV static gameId
+export const gameId = 'a7cb9095-797a-4a0e-bde8-633e4aacac40'; // UAT static gameIDd
 
 export const scrambleEndRepeatDummyData = [
   { label: 'Never', value: 'Never' },

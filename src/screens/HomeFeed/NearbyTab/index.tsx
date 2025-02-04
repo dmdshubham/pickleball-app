@@ -21,7 +21,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { DateFormat, Keys, Length, Timeout, ToastEnumType } from '@constants/common';
+import { DateFormat, Keys, Length, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -41,7 +41,7 @@ import HorizontalEventCalendar from './components/HorizontalCalendar';
 import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 
-const NearbyTab = () => {
+const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
     useState(false);
   const isGuestLogin = isGuestUser();
@@ -64,10 +64,10 @@ const NearbyTab = () => {
   const { getGameRequests } = useGameRequest();
   const { handleFriendsPlaying, friendsPlayingList } = useFriendsPlaying();
   const [calendarEventsInfo, setCalendarEventsInfo] = useState<
-      CalendarDateEvents[]
-    >([]);
+    CalendarDateEvents[]
+  >([]);
   const { CalenderEventGameInfo, fetchCalendarMonthEvents } =
-      useCalendarGameInfo();
+    useCalendarGameInfo();
   const [currentDate, setCurrentDate] = useState<Moment>(moment());
   const { sdk, currentUser } = useSendbirdChat();
 
@@ -78,11 +78,13 @@ const NearbyTab = () => {
 
   useFocusEffect(
     useCallback(() => {
-      fetchCalendarMonthEvents(
-        currentDate.format(DateFormat.MM),
-        currentDate.format(DateFormat.YYYY)
-      );
-    }, [currentDate])
+      if (!isGuestLogin) {
+        fetchCalendarMonthEvents(
+          currentDate.format(DateFormat.MM),
+          currentDate.format(DateFormat.YYYY),
+        );
+      }
+    }, [currentDate]),
   );
 
   useEffect(() => {
@@ -114,6 +116,36 @@ const NearbyTab = () => {
       getGameRequests({ page: initialPageCount });
     }
   }, []);
+
+  useEffect(() => {
+    if (isRefreshing) {
+      if (!isGuestLogin) {
+        getFriendsLookingToPlay(initialPageCount);
+        getGameRequests({ page: initialPageCount });
+        if(location){
+          handleFriendsPlaying({
+            latitude: location.latitude,
+            longitude: location.longitude,
+          });
+          const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`;
+          getGameCourtList(
+            // TODO: Will shift this API call to popup, only count API will be hit at this page.
+            location.latitude,
+            location.longitude,
+            extraParam,
+          );
+        }
+        if(currentDate){
+          fetchCalendarMonthEvents(
+            currentDate.format(DateFormat.MM),
+            currentDate.format(DateFormat.YYYY),
+          );
+        }
+        
+       
+      }
+    }
+  }, [isRefreshing]);
 
   useEffect(() => {
     setCalendarEventsInfo(CalenderEventGameInfo);
@@ -223,10 +255,10 @@ const NearbyTab = () => {
       {loading ? (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
-        <>   
-          <HorizontalEventCalendar
-            events={calendarEventsInfo}
-          />
+        <>
+          {!isGuestLogin ? (
+            <HorizontalEventCalendar events={calendarEventsInfo} />
+          ) : null}
           <NearbyGridView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>

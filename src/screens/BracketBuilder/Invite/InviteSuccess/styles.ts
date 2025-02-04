@@ -1,4 +1,4 @@
-import { Alignment, Color, FlexDirection, Percentages, Position, Spacing } from "@constants/common";
+import { Alignment, Color, FlexDirection, Percentages, Position, Spacing, windowHeight } from "@constants/common";
 import { isiOS } from "@constants/platform";
 import { StyleSheet } from "react-native";
 
@@ -27,6 +27,7 @@ export const styles = StyleSheet.create({
   },
   listContainer: {
     marginTop: Spacing.medium4,
-    marginBottom: Spacing.xxxLarge3
+    marginBottom: Spacing.xLarge1,
+    maxHeight: windowHeight * Spacing.spacingPoint4
   },
 });

@@ -163,7 +163,7 @@ const HomeFeed = () => {
   const renderHomeFeedTabs = () => {
     switch (tabName) {
       case 'Labels.homeFeed.Nearby':
-        return <NearbyTab />;
+        return <NearbyTab isRefreshing={isRefreshing} />;
       case 'Labels.homeFeed.News':
         return <NewsTab isRefreshing={isRefreshing} />;
       case 'Labels.homeFeed.Deals':
