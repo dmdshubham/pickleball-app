@@ -127,6 +127,13 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
             latitude: location.latitude,
             longitude: location.longitude,
           });
+          const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`;
+          getGameCourtList(
+            // TODO: Will shift this API call to popup, only count API will be hit at this page.
+            location.latitude,
+            location.longitude,
+            extraParam,
+          );
         }
         if(currentDate){
           fetchCalendarMonthEvents(
@@ -134,6 +141,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
             currentDate.format(DateFormat.YYYY),
           );
         }
+        
        
       }
     }
