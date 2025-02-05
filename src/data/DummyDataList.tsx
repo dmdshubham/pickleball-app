@@ -1142,18 +1142,18 @@ export const poolsDumyList = [
 ];
 
 export const scheduleGameDayData = [
-  { date: 'Mon Jan 13', isToday: true, time: '08:00 AM', isSelected: false },
-  { date: 'Wed Jan 15', isToday: false, time: '08:00 AM', isSelected: true },
-  { date: 'Thu Jan 16', isToday: false, time: '08:00 AM', isSelected: false },
-  { date: 'Fri Jan 17', isToday: false, time: '08:00 AM', isSelected: true },
-  { date: 'Sat Jan 18', isToday: false, time: '08:00 AM', isSelected: false },
-  { date: 'Mon Jan 20', isToday: false, time: '08:00 AM', isSelected: false },
-  { date: 'Wed Jan 22', isToday: false, time: '08:00 AM', isSelected: true },
-  { date: 'Thu Jan 23', isToday: false, time: '08:00 AM', isSelected: false },
-  { date: 'Fri Jan 24', isToday: false, time: '08:00 AM', isSelected: false },
-  { date: 'Sat Jan 27', isToday: false, time: '08:00 AM', isSelected: true },
-  { date: 'Sun Jan 28', isToday: false, time: '08:00 AM', isSelected: false },
-  { date: 'Mon Jan 29', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Tue Jan 28', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Wed Jan 29', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Thu Jan 30', isToday: true, time: '08:00 AM', isSelected: false },
+  { date: 'Fri Jan 31', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Sat Feb 01', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Sun Feb 02', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Mon Feb 03', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Tue Feb 04', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Wed Feb 05', isToday: false, time: '08:00 AM', isSelected: true },
+  { date: 'Thu Feb 06', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Fri Feb 07', isToday: false, time: '08:00 AM', isSelected: false },
+  { date: 'Sat Feb 08', isToday: false, time: '08:00 AM', isSelected: true },
 ];
 
 // export const gameId = 'd2aad755-39b8-4e99-a0a1-a64079df969b'; // DEV static gameId

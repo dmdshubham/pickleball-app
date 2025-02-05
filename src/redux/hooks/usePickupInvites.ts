@@ -2,12 +2,9 @@ import { useEffect, useState } from 'react';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { pickupGameInvitesApi } from '@apis/Services/gameInviteApiService';
 import { CountInt, Length } from '@constants/common';
-import {
-  PickupInvitesResponse,
-  UsePickupInvites,
-} from '@screens/HomeFeed/NewsList/Types/types';
+import { PickupInvitesResponse } from '@screens/HomeFeed/NewsList/Types/types';
 
-export const usePickupInvites = (): UsePickupInvites => {
+export const usePickupInvites = () => {
   const [invitedList, setInvitedList] = useState<PickupInvitesResponse | null>(
     null,
   );
