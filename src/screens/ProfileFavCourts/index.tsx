@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import { View, RefreshControl, Animated, Alert } from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -46,7 +47,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
 import PaginationFooter from '@components/PaginationFooter';
 import { isiOS } from '@constants/platform';
-import { Status } from '@enums/ENUM';
+import { LocationCordinatesTypes, Status } from '@enums/ENUM';
 import { useLocation } from '@hooks/useLocation';
 
 const ProfileFavCourts = ({ route }) => {
@@ -61,6 +62,9 @@ const ProfileFavCourts = ({ route }) => {
   const { favCourtData, getFavCourt, toggleFavourite } = useFavCourtLocation();
   const { courtsData, loading, fetchCourts } = useFetchCourts(
     route?.params?.radius || MapRadius,
+    LocationCordinatesTypes.latitude,
+    LocationCordinatesTypes.longitude,
+    favCourtIds
   );
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
