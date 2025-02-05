@@ -11,6 +11,7 @@ import UndoWhite from '@assets/images/undoWhite';
 const JoinGameSuccessPopup = ({
   undoJoin,
   onContinue,
+  isUndoEnable = true,
 }: JoinGameSuccessProps) => {
   return (
     <ModalView>
@@ -23,17 +24,21 @@ const JoinGameSuccessPopup = ({
             />
           </View>
           <View style={styles.buttonContainer}>
-            {/* <Button
-              width={Percentages.percent60}
-              title={'Buttons.UNDO'}
-              role={ButtonRole.transparentContainerYellow}
-              color={Color.white}
-              onPress={undoJoin}
-              sideImageComponent={<UndoWhite />}
-              titleStyle={styles.spaceIcon}
-            /> */}
+            {isUndoEnable && (
+              <Button
+                width={Percentages.percent45}
+                title={'Buttons.UNDO'}
+                role={ButtonRole.transparentContainerYellow}
+                color={Color.white}
+                onPress={undoJoin}
+                sideImageComponent={<UndoWhite />}
+                titleStyle={styles.spaceIcon}
+              />
+            )}
             <Button
-              width={Percentages.percent60}
+              width={
+                isUndoEnable ? Percentages.percent45 : Percentages.percent60
+              }
               color={Color.chineseBlack}
               title={'Buttons.CONTINUE'}
               role={ButtonRole.primary}

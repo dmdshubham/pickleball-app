@@ -256,6 +256,7 @@ const GamesCreated = ({
       {showJoinSuccess && (
         <JoinGameSuccessPopup
           onContinue={continueJoinGame}
+          isUndoEnable={false}
           undoJoin={undoJoinGame}
         />
       )}
