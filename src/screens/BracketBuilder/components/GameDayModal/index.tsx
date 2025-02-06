@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TouchableOpacity, View, ViewStyle, FlatList } from 'react-native';
+import { TouchableOpacity, View, ViewStyle } from 'react-native';
 import moment from 'moment';
 import { ANIMATION_TYPE } from '@constants/enum';
 import CustomBottomSheet from '@components/CustomBottomSheet';
@@ -28,6 +28,7 @@ import { rf, rw } from '@utils/commonUtils';
 import { SwitchHeaderButton } from '../SwitchHeaderButton';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import ModalView from '@components/ModalView';
+import { FlatList } from 'react-native-gesture-handler';
 
 interface GameDayModalProps {
   isVisible: boolean;

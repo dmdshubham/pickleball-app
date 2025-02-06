@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { View, ScrollView, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { useSelector } from 'react-redux';
 import ModalView from '@components/ModalView';
 import Slider from '@components/Slider';
@@ -19,6 +19,7 @@ import {
   TimeInSeconds,
 } from '../../constants/common';
 import { styles } from './styles';
+import { ScrollView } from 'react-native-gesture-handler';
 
 const CourtFilters = ({
   handleClose,

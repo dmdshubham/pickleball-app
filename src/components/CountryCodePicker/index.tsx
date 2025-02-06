@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   View,
   TouchableOpacity,
-  FlatList,
   TouchableWithoutFeedback,
   KeyboardAvoidingView,
 } from 'react-native';
@@ -20,6 +19,7 @@ import { isiOS } from '@constants/platform';
 import globalStyles from '@styles/globalStyles';
 import { BehaviourType, KeyboardPersistTapsEnum } from '@enums/ENUM';
 import { CrossIcon } from '@assets/images';
+import { FlatList } from 'react-native-gesture-handler';
 
 const CountryCodePicker = ({
   isVisible,

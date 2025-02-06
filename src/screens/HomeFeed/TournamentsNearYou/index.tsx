@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, FlatList, TouchableOpacity, Linking } from 'react-native';
+import { View, TouchableOpacity, Linking } from 'react-native';
 import { styles } from './styles';
 import { CloseYellow, Tournaments_near, TableList } from '@assets/images';
 import Text from '@components/Text';
@@ -21,6 +21,7 @@ import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
 import { openSettings } from 'react-native-permissions';
 import LocationDeniedView from '@components/LocationDeniedView';
 import { Links } from '@constants/links';
+import { FlatList } from 'react-native-gesture-handler';
 
 const TournamentsNearYou = ({
   handleCloseTournaments,

@@ -1,5 +1,5 @@
 import React from 'react';
-import { TouchableOpacity, View, FlatList } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { ANIMATION_TYPE } from '@constants/enum';
 import {
   bracketBuilderStyles,
@@ -16,6 +16,7 @@ import {
   SubPlayerItemProps,
   SubPlayerModalProps,
 } from '@screens/BracketBuilder/types';
+import { FlatList } from 'react-native-gesture-handler';
 
 const SubPlayerModal = ({
   isVisible,
