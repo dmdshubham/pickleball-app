@@ -308,6 +308,7 @@ export const Labels = {
     descriptionText: 'E.g. I’ve reserved court 2 under the name Pete Pete.',
     tomorrow: 'Tomorrow',
     gameTime: 'at 7:00am',
+    numberOfGames:'Number of Games',
   },
   homeFeed: {
     Nearby: 'Nearby',

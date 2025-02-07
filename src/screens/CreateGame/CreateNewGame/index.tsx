@@ -1,15 +1,15 @@
 /* eslint-disable complexity */
-import React, { useCallback, useEffect, useState } from 'react';
-import {
-  TouchableOpacity,
-  View,
-  SafeAreaView,
-  ScrollView,
-  TextInput,
-  KeyboardAvoidingView,
-  Alert,
-} from 'react-native';
-import { styles } from './styles';
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import CustomeDropDown from '@components/CustomeDropDown';
+import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
+import { SkillLevelRangeItem } from '@components/Filters/types';
+import OnboardingFooter from '@components/Footer/Onboarding';
+import Text from '@components/Text';
+import Input from '@components/TextInput';
+import TimeComponent from '@components/TimeComponent';
+import ToggleSwitch from '@components/ToggleSwitch';
 import {
   ButtonRole,
   Color,
@@ -25,46 +25,54 @@ import {
   ToastEnumType,
 } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
-import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
-import OnboardingFooter from '@components/Footer/Onboarding';
-import ToggleSwitch from '@components/ToggleSwitch';
-import DateMonthComponent from '../components/DateMonthComponent';
-import { CreateGameTypeData } from '../../../data/createGameData';
-import { goBack, navigate } from '@utils/navUtils';
-import { KeyboardPersistTapsEnum, NewGame, NewGroup, SkillSelectionMode } from '@enums/ENUM';
-import { CREATE_NEW_GAME, NEW_GAME_COURT } from '@constants/screens';
-import SkillRatingsFilter from '@components/Filters/SkillRatingsFilter';
-import Input from '@components/TextInput';
-import useCreateNewGame from '@redux/hooks/useCreateNewGame';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { SelectedValueProps } from '@screens/CreateGroup/types';
-import SectionBlock from '@screens/CreateGroup/components/SectionBlock';
-import { useTranslation } from 'react-i18next';
 import { isiOS } from '@constants/platform';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@redux/store';
-import { fetchGameDictionaryInfo } from '@redux/reducers/createGroupSlice';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
+import { CREATE_NEW_GAME, NEW_GAME_COURT } from '@constants/screens';
+import {
+  KeyboardPersistTapsEnum,
+  NewGame,
+  NewGroup,
+  SkillSelectionMode,
+} from '@enums/ENUM';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFocusEffect } from '@react-navigation/native';
-import { DateData } from 'react-native-calendars';
+import useCreateNewGame from '@redux/hooks/useCreateNewGame';
+import { fetchGameDictionaryInfo } from '@redux/reducers/createGroupSlice';
+import { AppDispatch } from '@redux/store';
+import SectionBlock from '@screens/CreateGroup/components/SectionBlock';
+import { SelectedValueProps } from '@screens/CreateGroup/types';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import TimeComponent from '@components/TimeComponent';
+import globalStyles from '@styles/globalStyles';
 import { getDateData } from '@utils/commonUtils';
-import { SkillLevelRangeItem } from '@components/Filters/types';
-import { CreateGamesParamsProps } from './types';
+import { goBack, navigate } from '@utils/navUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import {
+  KeyboardAvoidingView,
+  SafeAreaView,
+  ScrollView,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { DateData } from 'react-native-calendars';
+import { useDispatch } from 'react-redux';
+import { CreateGameTypeData } from '../../../data/createGameData';
+import { maxGameNumber } from '../../../data/DummyDataList';
+import DateMonthComponent from '../components/DateMonthComponent';
+import { styles } from './styles';
+import { CreateGamesParamsProps } from './types';
 
 const CreateNewGame = ({ route }) => {
   const dispatch = useDispatch<AppDispatch>();
   const { isEdit, isBackPress, gameDetails } = route?.params;
   const [selectedDate, setSelectedDate] = useState<DateData>();
   const [startTimeValue, setStartTimeValue] = useState(null);
-  const [endTimeValue, setEndTimeValue] = useState(null);
+  const [numberOfGames, setNumberOfGames] = useState<string | number>('');
 
-  const [selectedUnlimited, setSelectedUnlimited] = useState(gameDetails?.max_players > 0 ? false: true);
+  const [selectedUnlimited, setSelectedUnlimited] = useState(
+    gameDetails?.max_players > 0 ? false : true,
+  );
   const [numberOfPlayers, setNumberOfPlayers] = useState('');
   const [description, setDescription] = useState('');
   const { loading, editGameDetails, gameFormatInfo, gamePlayerInfo } =
@@ -113,7 +121,7 @@ const CreateNewGame = ({ route }) => {
         setGameType('');
         setPlayerType(0);
         setGameFormats(0);
-        setSelectedUnlimited(gameDetails?.max_players > 0 ? false: true);
+        setSelectedUnlimited(gameDetails?.max_players > 0 ? false : true);
         setIsDuprConnectionReq(false);
         setIsResultSubmitToDupr(false);
         setRatingRangeData(JSON.parse(JSON.stringify(SkillLevelRange)));
@@ -182,11 +190,7 @@ const CreateNewGame = ({ route }) => {
       if (gameDetails.start_date) {
         const dateData = getDateData(gameDetails.start_date);
         setSelectedDate(dateData);
-       setStartTimeValue(dateData);
-      }
-      if (gameDetails.end_date) {
-        const dateData = getDateData(gameDetails.end_date);
-        setEndTimeValue(dateData);
+        setStartTimeValue(dateData);
       }
       if (gameDetails.max_players === 0) {
         setSelectedUnlimited(true);
@@ -204,10 +208,11 @@ const CreateNewGame = ({ route }) => {
       setSkillLevel({
         min: gameDetails.skill_min_level,
         max: gameDetails.skill_max_level,
-      })
+      });
       setIsDuprConnectionReq(gameDetails?.require_dupr_account ?? false);
       setIsResultSubmitToDupr(gameDetails?.require_dupr_submit ?? false);
       setDescription(gameDetails.description);
+      setNumberOfGames(gameDetails?.num_of_games);
     }
   }, [isEdit, gameDetails]);
 
@@ -249,7 +254,8 @@ const CreateNewGame = ({ route }) => {
       startTimeValue &&
       playerType &&
       gameFormats &&
-      checkMaxPlayer()
+      checkMaxPlayer() &&
+      numberOfGames
     );
   };
 
@@ -308,32 +314,6 @@ const CreateNewGame = ({ route }) => {
   );
 
   const onNextPress = async () => {
-    // Check if end time is less than start time
-    if (endTimeValue && startTimeValue) {
-      let startTime = '';
-      let endTime = '';
-
-      if (startTimeValue?.isObjFormat) {
-        startTime = `${startTimeValue.hour}:${startTimeValue.minute}`;
-      } else {
-        startTime = startTimeValue.format(DateFormat.HH_mm);
-      }
-
-      if (endTimeValue?.isObjFormat) {
-        endTime = `${endTimeValue.hour}:${endTimeValue.minute}`;
-      } else {
-        endTime = endTimeValue.format(DateFormat.HH_mm);
-      }
-
-      const startTimeInMinutes = parseInt(startTime.split(':')[0]) * 60 + parseInt(startTime.split(':')[1]);
-      const endTimeInMinutes = parseInt(endTime.split(':')[0]) * 60 + parseInt(endTime.split(':')[1]);
-
-      if (endTimeInMinutes < startTimeInMinutes) {
-        Alert.alert(t('Labels.gameScreen.invalidTime'), t('Labels.gameScreen.errorTimes'));
-        return;
-      }
-    }
-
     const maxPlayers = selectedUnlimited ? 0 : parseInt(numberOfPlayers, 10);
     const is_private = gameType === NewGroup.PUBLIC ? false : true;
     const day = selectedDate?.day
@@ -342,26 +322,18 @@ const CreateNewGame = ({ route }) => {
     const month = selectedDate?.month
       ? String(selectedDate?.month).padStart(2, '0')
       : '00';
-    
-    let startTime = ''
-    if(startTimeValue?.isObjFormat){
-      startTime = `${startTimeValue.hour}:${startTimeValue.minute}`
-    }else{
-      startTime = startTimeValue.format(DateFormat.HH_mm)
-    } 
-    let endTime = ''
-    if(endTimeValue?.isObjFormat){
-     endTime = `${endTimeValue.hour}:${endTimeValue.minute}`
-    }else{
-      endTime = endTimeValue.format(DateFormat.HH_mm)
-    } 
+
+    let startTime = '';
+    if (startTimeValue?.isObjFormat) {
+      startTime = `${startTimeValue.hour}:${startTimeValue.minute}`;
+    } else {
+      startTime = startTimeValue.format(DateFormat.HH_mm);
+    }
     const startDateTimeString = `${selectedDate?.year}-${month}-${day}T${startTime}:00Z`;
-    const endDateTimeString = `${selectedDate?.year}-${month}-${day}T${endTime}:00Z`;
-    
+
     let gameData: CreateGamesParamsProps = {
       is_private: is_private,
       start_date: startDateTimeString,
-      end_date: endDateTimeString,
       players_type: playerType,
       game_format: gameFormats,
       skill_min_level: Number(skillLevel?.min),
@@ -370,6 +342,7 @@ const CreateNewGame = ({ route }) => {
       require_dupr_account: isDuprConnectionReq || false,
       require_dupr_submit: isResultSubmitToDupr || false,
       description: description,
+      num_of_games: numberOfGames,
     };
 
     if (isEdit) {
@@ -419,6 +392,10 @@ const CreateNewGame = ({ route }) => {
 
               <View style={styles.selectSubContainer}>
                 <View style={styles.timeComponentContainer}>
+                  <Text
+                    content={'Labels.availability.Start_Time'}
+                    style={[styles.sectionBlockTitleText]}
+                  />
                   <TimeComponent
                     selectedTime={startTimeValue}
                     setSelectedTime={setStartTimeValue}
@@ -426,10 +403,16 @@ const CreateNewGame = ({ route }) => {
                   />
                 </View>
                 <View style={styles.timeComponentContainer}>
-                  <TimeComponent
-                    selectedTime={endTimeValue}
-                    setSelectedTime={setEndTimeValue}
-                    label={'Labels.availability.End_Time'}
+                  <Text
+                    content={'Labels.gameScreen.numberOfGames'}
+                    style={[styles.sectionBlockTitleText]}
+                  />
+
+                  <CustomeDropDown
+                    data={maxGameNumber}
+                    value={numberOfGames}
+                    setValue={val => setNumberOfGames(val)}
+                    placeholder={t('Labels.scramble.any')}
                   />
                 </View>
               </View>
@@ -456,8 +439,8 @@ const CreateNewGame = ({ route }) => {
               <View style={styles.row}>
                 <TouchableOpacity
                   onPress={() => {
-                    setNumberOfPlayers("")
-                    setSelectedUnlimited(!selectedUnlimited)
+                    setNumberOfPlayers('');
+                    setSelectedUnlimited(!selectedUnlimited);
                   }}
                   style={[
                     {
@@ -482,10 +465,10 @@ const CreateNewGame = ({ route }) => {
                   value={numberOfPlayers}
                   // editable={!selectedUnlimited}
                   onChangeText={val => {
-                    setSelectedUnlimited(false)
-                    setNumberOfPlayers(val)}
-                  }
-                  onFocus={()=>setSelectedUnlimited(false)}
+                    setSelectedUnlimited(false);
+                    setNumberOfPlayers(val);
+                  }}
+                  onFocus={() => setSelectedUnlimited(false)}
                 />
               </View>
 
@@ -507,7 +490,7 @@ const CreateNewGame = ({ route }) => {
                 />
                 <ToggleSwitch
                   isToggled={isDuprConnectionReq}
-                  onChangeToggle={onRequireDuprAccountToggle} 
+                  onChangeToggle={onRequireDuprAccountToggle}
                 />
               </View>
               <View
@@ -516,9 +499,9 @@ const CreateNewGame = ({ route }) => {
                   style={styles.normalText}
                   content={'Labels.gameScreen.allPlayersDuprGame'}
                 />
-                <ToggleSwitch 
+                <ToggleSwitch
                   isToggled={isResultSubmitToDupr}
-                  onChangeToggle={onSubmitReportToDuprToggle} 
+                  onChangeToggle={onSubmitReportToDuprToggle}
                 />
               </View>
               <View style={styles.sectionBlockWrapper}>

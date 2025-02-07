@@ -11,4 +11,5 @@ export interface CreateGamesParamsProps {
   require_dupr_account: boolean;
   require_dupr_submit: boolean;
   description: string;
+  num_of_games?:number;
 }

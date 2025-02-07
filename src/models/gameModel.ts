@@ -37,6 +37,7 @@ export interface GameDetailResponse {
   location: {
     court_name?: string,
   }
+  num_of_games?:number
 }
 
 export const validateNearByGameData = nearByGameRes => {
@@ -62,6 +63,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
     id: 0,
     channel_url: '',
     joining_code: '',
+    num_of_games:''
   };
 
   const gameType = getGameType(apiGameObj.game_format_id);
@@ -72,7 +74,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
     apiGameObj.skill_min_level,
     apiGameObj.skill_max_level,
   );
-  gameObj.time = getGameTiming(apiGameObj.start_date, apiGameObj.end_date);
+  gameObj.time = getGameTiming(apiGameObj.start_date, apiGameObj.num_of_games);
   gameObj.address = getGameLocation(
     apiGameObj?.location ?? apiGameObj?.location_details,
   );
@@ -86,6 +88,7 @@ export const changeApiGameObj = (apiGameObj: any) => {
   gameObj.players_profile_pic = apiGameObj.players_profile_pic ?? [];
   gameObj.id = apiGameObj.id;
   gameObj.channel_url = apiGameObj.channel_url;
+  gameObj.num_of_games=apiGameObj.num_of_games;
   // gameObj.is_favorite = apiGameObj.is_favorite  // TODO: API key required.
   return gameObj;
 };
@@ -114,6 +117,7 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
     },
     require_dupr_account: false,
     require_dupr_submit: false,
+    num_of_games:0
   };
   if (apiGameDetailObj) {
     gameDetailObj.id = apiGameDetailObj.id;
@@ -137,6 +141,7 @@ export const changeGameDetailObj = (apiGameDetailObj: any) => {
     gameDetailObj.location.court_name = apiGameDetailObj.location.court_name;
     gameDetailObj.require_dupr_account = apiGameDetailObj.require_dupr_account;
     gameDetailObj.require_dupr_submit = apiGameDetailObj.require_dupr_submit;
+    gameDetailObj.num_of_games=apiGameDetailObj.num_of_games;
   }
   return gameDetailObj;
 };
@@ -183,10 +188,9 @@ export const getLevelRange = (skill_min_level: number, skill_max_level: number) 
 const getGameDate = (start_date: string) =>
   formatDate(start_date, DATE_FORMATS.dddDDMMMM);
 
-const getGameTiming = (start_date: string, end_date: string) => {
+const getGameTiming = (start_date: string, numberOfGames: string) => {
   const startTime = foramtDateToTime(start_date);
-  const endTime = foramtDateToTime(end_date);
-  return `${startTime} - ${endTime}`;
+  return `${startTime} | ${numberOfGames} ${Labels.exploreScreen.Games}`;
 };
 
 const getGameLocation = location => {
