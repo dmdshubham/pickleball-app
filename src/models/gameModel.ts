@@ -4,6 +4,7 @@ import { DATE_FORMATS } from '@constants/formats';
 import { ProfileInfoProps } from '../types/common';
 import { foramtDateToTime, formatDate, insertDecimal } from '@utils/commonUtils';
 import { Labels } from '@constants/labels';
+import { t } from 'i18next';
 
 export interface GameResultType {
   locations: GameLocationCollection[];
@@ -190,7 +191,7 @@ const getGameDate = (start_date: string) =>
 
 const getGameTiming = (start_date: string, numberOfGames: string) => {
   const startTime = foramtDateToTime(start_date);
-  return `${startTime} | ${numberOfGames} ${Labels.exploreScreen.Games}`;
+  return `${startTime} | ${numberOfGames} ${t('Labels.exploreScreen.Games')}`;
 };
 
 const getGameLocation = location => {

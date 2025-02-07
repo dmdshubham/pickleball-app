@@ -182,6 +182,7 @@ export interface GameEventProps {
   };
   channel_url: string;
   how_many_joined: number;
+  num_of_games:number
 }
 export interface CalendarDateEvents {
   date: string;
