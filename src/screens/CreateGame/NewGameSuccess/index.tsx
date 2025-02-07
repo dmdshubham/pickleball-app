@@ -1,6 +1,12 @@
 import React from 'react';
 import { ScrollView, TouchableOpacity, View } from 'react-native';
-import { ButtonRole, Color, CountInt, Opacity, Percentages } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  CountInt,
+  Opacity,
+  Percentages,
+} from '@constants/common';
 import Text from '@components/Text';
 import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
@@ -22,7 +28,11 @@ import { useRoute } from '@react-navigation/native';
 import { foramtDateToTime, formatDate } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import * as screens from '@constants/screens';
-import { changeApiGameObj, getLevelRange, getMaxPlayer } from '../../../models/gameModel';
+import {
+  changeApiGameObj,
+  getLevelRange,
+  getMaxPlayer,
+} from '../../../models/gameModel';
 import { KeyboardPersistTapsEnum } from '@enums/ENUM';
 import { DATE_FORMATS } from '@constants/formats';
 
@@ -32,11 +42,17 @@ const NewGameSuccess = () => {
 
   const gameType = response?.is_private ? 'Private' : 'Public';
   const playersCount = getMaxPlayer(response?.max_players);
-  const formattedDate = formatDate(response?.start_date, DATE_FORMATS.dddDDMMMM);
-  const gameRating = getLevelRange(response?.skill_min_level, response?.skill_max_level )
+  const formattedDate = formatDate(
+    response?.start_date,
+    DATE_FORMATS.dddDDMMMM,
+  );
+  const gameRating = getLevelRange(
+    response?.skill_min_level,
+    response?.skill_max_level,
+  );
   const game_format = response?.game_format?.game_format;
   const loc_name = response?.location_details?.court_name;
-  const gameDetails = `${loc_name} . ${gameType} . ${CountInt.count1}/${playersCount}`
+  const gameDetails = `${loc_name} . ${gameType} . ${CountInt.count1}/${playersCount}`;
   const handleNewGame = () => {
     navigate(CREATE_NEW_GAME, { isEdit: false });
   };
@@ -68,13 +84,10 @@ const NewGameSuccess = () => {
           />
           <Text content={formattedDate} style={styles.dateText} />
           <Text
-            content={`${foramtDateToTime(response?.start_date)} - ${foramtDateToTime(response?.end_date)}`}
+            content={`${foramtDateToTime(response?.start_date)} | ${response?.num_of_games} ${t('Labels.exploreScreen.Games')}`}
             style={styles.dateText}
           />
-          <Text
-            content={gameDetails}
-            style={styles.gameInfoText}
-          />
+          <Text content={gameDetails} style={styles.gameInfoText} />
           <View style={styles.btnLogin}>
             <Button
               onPress={handleViewGame}
@@ -123,8 +136,9 @@ const NewGameSuccess = () => {
             onPress={() => {
               reset(screens.HOME_FEED);
               navigate(screens.GAME_FEED);
-              setTimeout(() => {  // Added for switch to game tab.
-                navigate(screens.EXPLORE_FEED, {isExploreGames : true});
+              setTimeout(() => {
+                // Added for switch to game tab.
+                navigate(screens.EXPLORE_FEED, { isExploreGames: true });
               }, 0);
             }}
             rightImageComponent={<ArrowRight />}
