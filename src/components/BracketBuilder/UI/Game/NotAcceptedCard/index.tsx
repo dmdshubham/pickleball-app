@@ -67,7 +67,7 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
         gameId: gameData.uuid,
         isGameAccepted: false,
         isOrganiser: isUserOrganiser(),
-        format: getPickupGameFormat(gameData.bracket_format_id),
+        gameFormatId: gameData.game_format_id,
       },
     });
   };
@@ -138,7 +138,7 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
             fontSize={FontSizes.fontMedium5}
           />
           <Text
-            content={getPickupGameFormat(gameData?.bracket_format_id)}
+            content={getPickupGameFormat(gameData?.game_format_id)}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />

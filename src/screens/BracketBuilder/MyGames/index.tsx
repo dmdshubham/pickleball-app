@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { FlatList, View, RefreshControl } from 'react-native';
 import moment from 'moment';
 import { DateData } from 'react-native-calendars';
 import Text from '@components/Text';
@@ -23,7 +23,7 @@ import { getPickupGameFormat, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { CalendarImg } from '@assets/images';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
-import { CellRendererProps } from '../types';
+import { CellRendererProps, PickupGamesDataType } from '../types';
 import { bracketBuilderStyles, gameCardStyles } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
 import GameCard from '../components/MyGameCard';
@@ -42,6 +42,7 @@ import { useGameRequest } from '@redux/hooks/useGameRequest';
 import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
 
 const MyGames = () => {
   const onEndReachedCalledDuringMomentum = useRef(false);
@@ -58,6 +59,11 @@ const MyGames = () => {
     dateString: '',
   });
   const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
+  const [filterInvitesByDate, setFilterInvitesByDate] = useState<Invite[]>([]);
+  const [filterGamesByDate, setFilterGamesByDate] = useState<
+    PickupGamesDataType[]
+  >([]);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   const {
     myPickupGames,
@@ -80,6 +86,18 @@ const MyGames = () => {
     rejectPickupGameRequest,
     requestActionSuccess,
   } = useGameRequest();
+
+  useEffect(() => {
+    if (invitedList?.data) {
+      setFilterInvitesByDate(invitedList?.data);
+    }
+  }, [invitedList?.data]);
+
+  useEffect(() => {
+    if (myPickupGames?.data) {
+      setFilterGamesByDate(myPickupGames?.data);
+    }
+  }, [myPickupGames?.data]);
 
   const today = new Date();
   const maxDate = today.setMonth(today.getMonth() + Length.length1);
@@ -119,7 +137,9 @@ const MyGames = () => {
       <View
         style={[
           props.style,
-          { zIndex: myPickupGames?.data?.length - props.index },
+          myPickupGames && {
+            zIndex: myPickupGames?.data?.length - props.index,
+          },
         ]}>
         {props.children}
       </View>
@@ -128,7 +148,7 @@ const MyGames = () => {
   const _handleOptionSelect = (
     val: string,
     gameId: string,
-    bracketFormatId: number,
+    gameFormatId: number,
   ) => {
     switch (val) {
       case BracketBuilderEnum.GAME_DAY:
@@ -141,7 +161,7 @@ const MyGames = () => {
             gameId: gameId,
             isGameAccepted: true,
             isOrganiser: true,
-            format: getPickupGameFormat(bracketFormatId),
+            format: gameFormatId,
           },
         });
         break;
@@ -174,7 +194,7 @@ const MyGames = () => {
 
   const onPressGameCard = (
     gameId: string,
-    bracketFormatId: number,
+    gameFormatId: number,
     isOrganizer: boolean,
   ) => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
@@ -183,7 +203,7 @@ const MyGames = () => {
         gameId: gameId,
         isGameAccepted: true,
         isOrganiser: isOrganizer,
-        format: getPickupGameFormat(bracketFormatId),
+        gameFormatId: gameFormatId,
       },
     });
   };
@@ -201,7 +221,7 @@ const MyGames = () => {
 
   const onPressInviteCard = (
     gameId: string,
-    bracketFormatId: number,
+    gameFormatId: number,
     organizerUuid: string,
   ) => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
@@ -210,8 +230,54 @@ const MyGames = () => {
         gameId: gameId,
         isGameAccepted: false,
         isOrganiser: isUserOrganizer(organizerUuid),
-        format: getPickupGameFormat(bracketFormatId),
+        gameFormatId: gameFormatId,
       },
+    });
+  };
+
+  const _filterInvites = useCallback(
+    (date: string) => {
+      if (invitedList?.data) {
+        let updateData = invitedList?.data.filter(
+          item =>
+            moment(item?.date_time_start).format(DateFormat.MMM_DD_YYYY) ===
+            moment(date).format(DateFormat.MMM_DD_YYYY),
+        );
+        setFilterInvitesByDate(updateData);
+      }
+    },
+    [invitedList?.data],
+  );
+
+  const _filterGames = useCallback(
+    (date: string) => {
+      if (myPickupGames?.data) {
+        let updateData = myPickupGames?.data.filter(
+          item =>
+            moment(item?.date_time_start).format(DateFormat.MMM_DD_YYYY) ===
+            moment(date).format(DateFormat.MMM_DD_YYYY),
+        );
+        setFilterGamesByDate(updateData);
+      }
+    },
+    [myPickupGames?.data],
+  );
+
+  const onRefresh = () => {
+    setRefreshing(true);
+    if (selectedTab === BracketBuilderEnum.MY_GAMES) {
+      fetchMyGames(CountInt.count1).finally(() => setRefreshing(false));
+    } else {
+      fetchPickupInvitations(CountInt.count1, CountInt.count10).finally(() =>
+        setRefreshing(false),
+      );
+    }
+    setSelectedDate({
+      year: CountInt.count0,
+      month: CountInt.count0,
+      day: CountInt.count0,
+      timestamp: CountInt.count0,
+      dateString: '',
     });
   };
 
@@ -238,8 +304,8 @@ const MyGames = () => {
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
-        {myPickupGames?.data?.length > Length.length0 ||
-        invitedList?.data?.length > Length.length0 ? (
+        {(myPickupGames && myPickupGames?.data?.length > Length.length0) ||
+        (invitedList && invitedList?.data?.length > Length.length0) ? (
           <View style={bracketBuilderStyles.topButtonRowContainer}>
             <Button
               onPress={() => {}}
@@ -266,8 +332,11 @@ const MyGames = () => {
         ) : null}
         {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <FlatList
-            data={myPickupGames?.data}
-            extraData={myPickupGames?.data}
+            data={filterGamesByDate}
+            extraData={filterGamesByDate}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
             showsVerticalScrollIndicator={false}
             onEndReachedThreshold={PointValue.point5}
             onEndReached={handleLoadMore}
@@ -280,18 +349,18 @@ const MyGames = () => {
                 gameLevel={'10'} //TODO : This is static for now. WIll do it once get from API
                 players={item?.players_count}
                 age={item?.age_range_from + '-' + item?.age_range_to}
-                roundName={getPickupGameFormat(item?.bracket_format_id)}
+                roundName={getPickupGameFormat(item?.game_format_id)}
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
                 location={item.location_description}
                 onPressOptions={val =>
-                  _handleOptionSelect(val, item?.uuid, item?.bracket_format_id)
+                  _handleOptionSelect(val, item?.uuid, item?.game_format_id)
                 }
                 onPressGame={() =>
                   onPressGameCard(
                     item?.uuid,
-                    item?.bracket_format_id,
+                    item?.game_format_id,
                     item?.is_organizer,
                   )
                 }
@@ -303,12 +372,15 @@ const MyGames = () => {
           />
         ) : (
           <FlatList
-            data={invitedList.data}
-            extraData={invitedList.data}
+            data={filterInvitesByDate}
+            extraData={filterInvitesByDate}
             showsVerticalScrollIndicator={false}
             onEndReached={handleLoadMoreInvited}
             onMomentumScrollBegin={resetMomentumInvited}
             ListEmptyComponent={gameEmptyList}
+            refreshControl={
+              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+            }
             renderItem={({ item }) => (
               <BracketsInviteCard
                 inviterUserImg={item?.organizer?.organizer_profile_image}
@@ -321,7 +393,7 @@ const MyGames = () => {
                 gameLevel={'10'} // TODO : not getting
                 tournamentName={item?.name}
                 players={item?.players_count}
-                gameFormat={getPickupGameFormat(item?.bracket_format_id)}
+                gameFormat={getPickupGameFormat(item?.game_format_id)}
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
@@ -334,7 +406,7 @@ const MyGames = () => {
                 onPressInviteCard={() =>
                   onPressInviteCard(
                     item?.uuid,
-                    item?.bracket_format_id,
+                    item?.game_format_id,
                     item?.organizer?.organizer_uuid,
                   )
                 }
@@ -359,6 +431,11 @@ const MyGames = () => {
           onDayPress={(day: DateData) => {
             setSelectedDate(day);
             setShowCalendar(false);
+            if (selectedTab === BracketBuilderEnum.MY_GAMES) {
+              _filterGames(day.dateString);
+            } else {
+              _filterInvites(day.dateString);
+            }
           }}
         />
         <GameDayModal

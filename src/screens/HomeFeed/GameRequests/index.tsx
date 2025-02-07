@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
@@ -11,6 +11,7 @@ import { SinglesNewsDummyList } from '../../../data/DummyDataList';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import { changeApiGameObj } from '../../../models/gameModel';
 import { changeFriendObj } from '../../../models/friendsGameModel';
+import { FlatList } from 'react-native-gesture-handler';
 
 const GameRequestPopup = ({ 
   handleClose,

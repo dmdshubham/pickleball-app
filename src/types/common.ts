@@ -197,8 +197,8 @@ export interface EventCardProps {
   gameLevel: string;
   style?: ViewProps['style'];
   onPressEventCard: () => void;
-  gameFormatId: number,
-  playersTypeId: number,
+  gameFormatId: number;
+  playersTypeId: number;
 }
 
 export interface CalendarEventsItemProps {
@@ -514,6 +514,7 @@ export interface GetPickupGameTypes {
   use_waiting_list: boolean;
   uuid: string;
   stop_automation_prior_to_start: string;
+  game_format_id: number;
 }
 
 export interface PickupGameDaysTypes {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, TouchableOpacity } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import { CloseYellow } from '@assets/images';
 import ModalView from '@components/ModalView';
@@ -9,6 +9,7 @@ import Text from '@components/Text';
 import { GameRepeateOptions, HitSlop, InviteOtherOption, MsgAdminOption } from '@constants/common';
 import SelectorWithRadio from '@components/SelectorWithRadio';
 import ToggleSwitch from '@components/ToggleSwitch';
+import { FlatList } from 'react-native-gesture-handler';
 
 const GamePermissionPopup = ({ handleClose, canInviteOther, canMsgToAdmin, setCanInviteOther, setCanMsgToAdmin } : GamePermissionPopupProps) => {
   const [gameRepeateOptions, setGameRepeateOptions] = useState(GameRepeateOptions)

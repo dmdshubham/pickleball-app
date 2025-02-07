@@ -19,6 +19,7 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
   const amenities = params?.amenities || [];
   const surfaceFeatures = params?.surface_features || [];
   const netlines = params?.netlines || [];
+  const favs = params?.fav || [];
   const limit = Length.length20;
 
   const queryParams = [
@@ -30,10 +31,11 @@ export const getCourtAPI = async (params: SearchLocationParamsProps) => {
     ...amenities.map(amenity => `amenities=${amenity}`),
     ...netlines.map(netline => `netlines=${netline}`),
     ...surfaceFeatures.map(feature => `surface_features=${feature}`),
-  ].join('&');
+    favs.length ? `fav=${favs.join(',')}` : '',
+  ].filter(Boolean).join('&');
 
   const response = await getData(
-    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?${queryParams}`,
+    `${API_ENDPOINTS.COURT_LOCATION_SEARCH}?${queryParams}`
   );
   return response;
 };

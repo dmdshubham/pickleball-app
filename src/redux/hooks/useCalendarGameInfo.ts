@@ -9,12 +9,12 @@ export const useCalendarGameInfo = () => {
     (state: RootState) => state.reducer.calenderGameEvents,
   );
   const [loading, setLoading] = useState<boolean>(false);
-  const fetchCalendarMonthEvents = (month: string, year: string) => {
+  const fetchCalendarMonthEvents = (from_date: string, to_date: string) => {
     setLoading(true);
     dispatch(
       fetchCalendarEvents({
-        month: month,
-        year: year,
+        from_date: from_date,
+        to_date: to_date,
       }),
     ).finally(() => setLoading(false));
   };

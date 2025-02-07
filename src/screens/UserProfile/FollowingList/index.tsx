@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import globalStyles from '@styles/globalStyles';
@@ -14,15 +14,26 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import EmptyStateComponent from '../component/EmptyStateComponent';
 import { push } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
+import PaginationFooter from '@components/PaginationFooter';
+import { CountInt, PointValue } from '@constants/common';
 
 const FollowingList = ({}) => {
+  const onEndReachedCalledDuringMomentum = useRef(false);
   const { t } = useTranslation();
   const route = useRoute();
   const { userId } = route?.params;
   const [searchText, setSearchText] = useState('');
   const [followingList, setFollowingList] = useState([]);
-  const { followingData, loading, error, getUserFollowingList } =
-    useGetUserFollowingList();
+  const {
+    followingData,
+    loading,
+    error,
+    getUserFollowingList,
+    hasMoreData,
+    loadingMore,
+    loadMoreUser,
+    page,
+  } = useGetUserFollowingList();
   const { followUser, unFollowUser } = useFollowUser();
 
   useEffect(() => {
@@ -31,9 +42,15 @@ const FollowingList = ({}) => {
 
   useFocusEffect(
     useCallback(() => {
-      getUserFollowingList(userId);
+      getUserFollowingList(userId, page);
     }, []),
   );
+
+  useEffect(() => {
+    if (page > CountInt.count1) {
+      getUserFollowingList(userId, page);
+    }
+  }, [page]);
 
   const handleSearch = () => {};
 
@@ -68,6 +85,17 @@ const FollowingList = ({}) => {
     );
   };
 
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
+
+  const handleLoadMore = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedCalledDuringMomentum.current = true;
+      loadMoreUser();
+    }
+  };
+
   return (
     <View style={[globalStyles.flex1, styles.container]}>
       <ActivityIndicatorComponent visible={loading} />
@@ -86,13 +114,17 @@ const FollowingList = ({}) => {
         data={followingList}
         extraData={followingList}
         renderItem={renderContactItem}
-        keyExtractor={item => item?.uuid}
+        keyExtractor={(item, index) => index.toString()}
         ItemSeparatorComponent={() => <View style={styles.sepreterView} />}
+        onMomentumScrollBegin={resetMomentumFlag}
+        onEndReachedThreshold={PointValue.point5}
+        onEndReached={handleLoadMore}
         ListEmptyComponent={() => (
           <View style={styles.alignCenter}>
             {!loading && <EmptyStateComponent text={''} />}
           </View>
         )}
+        ListFooterComponent={() => (loadingMore ? <PaginationFooter /> : null)}
       />
     </View>
   );

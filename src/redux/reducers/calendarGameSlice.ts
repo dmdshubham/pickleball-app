@@ -20,13 +20,13 @@ export const fetchCalendarEvents = createAsyncThunk(
   `${SliceNames.calendarGame}/fetchCalendarEvents`,
   async (
     options: {
-      month: string;
-      year: string;
+      from_date: string;
+      to_date: string;
     },
     { rejectWithValue },
   ) => {
     try {
-      const response = await getCalendarEvents(options.month, options.year);
+      const response = await getCalendarEvents(options.from_date, options.to_date);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_CALENDAR_GAME_EVENTS);

@@ -48,11 +48,13 @@ const CalendarFeed = () => {
 
   const flatListRef = useRef<FlatList>(null);
 
-  useEffect(() => {
-    fetchCalendarMonthEvents(
-      currentDate.format(DateFormat.MM),
-      currentDate.format(DateFormat.YYYY),
-    );
+  const today = moment();
+  const currentMonth = today.month();
+
+  const fetchEventsForCurrentMonth = useCallback((date: Moment) => {
+    const startOfMonth = date.clone().startOf(CalendarGameType.MONTH).toISOString();
+    const endOfMonth = date.clone().endOf(CalendarGameType.MONTH).toISOString();
+    fetchCalendarMonthEvents(startOfMonth, endOfMonth);
   }, []);
 
   useEffect(() => {
@@ -62,10 +64,7 @@ const CalendarFeed = () => {
   const _handleChangeMonth = useCallback((increment: number): void => {
     setCurrentDate((prev: Moment) => {
       const nextMonth = moment(prev).add(increment, CalendarGameType.MONTHS);
-      fetchCalendarMonthEvents(
-        nextMonth.format(DateFormat.MM),
-        nextMonth.format(DateFormat.YYYY),
-      );
+      fetchEventsForCurrentMonth(nextMonth);
       return nextMonth;
     });
   }, []);
@@ -73,10 +72,7 @@ const CalendarFeed = () => {
   const _handleChangeWeek = useCallback((increment: number) => {
     setCurrentDate(prev => {
       const nextWeek = moment(prev).add(increment, CalendarGameType.WEEKS);
-      fetchCalendarMonthEvents(
-        nextWeek.format(DateFormat.MM),
-        nextWeek.format(DateFormat.YYYY),
-      );
+      fetchEventsForCurrentMonth(nextWeek);
       return nextWeek;
     });
   }, []);
@@ -87,7 +83,7 @@ const CalendarFeed = () => {
         ? _handleChangeMonth(val)
         : _handleChangeWeek(val);
     },
-    [viewType],
+    [viewType, _handleChangeMonth, _handleChangeWeek],
   );
 
   const _handleViewType = useCallback(() => {
@@ -152,8 +148,6 @@ const CalendarFeed = () => {
   const ITEM_HEIGHT = Dimension.medium4;
 
   const scrollToCurrentDate = () => {
-    const today = moment();
-    const currentMonth = today.month();
     const firstItemDate = moment(updatedCalendarData[CountInt.count0]?.date);
     const firstItemMonth = firstItemDate.month();
     if (currentMonth !== firstItemMonth && flatListRef.current) {
