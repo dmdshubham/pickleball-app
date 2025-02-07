@@ -83,7 +83,7 @@ const GameCardHeader = ({
           <Text
             content={item.type}
             fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontLarge2}
+            fontSize={FontSizes.fontMedium5}
             style={item.levelRange ? styles.gameType : styles.gameTypeFull}
             color={getGameTitleColor(item.gameFormat)}
             numberOfLines={CountInt.count1}
@@ -92,7 +92,7 @@ const GameCardHeader = ({
             <Text
               content={item.levelRange}
               fontFamily={Fonts.workSansLight}
-              fontSize={FontSizes.fontLarge2}
+              fontSize={FontSizes.fontMedium5}
               color={getGameTitleColor(item.gameFormat)}
               style={styles.level}
             />
