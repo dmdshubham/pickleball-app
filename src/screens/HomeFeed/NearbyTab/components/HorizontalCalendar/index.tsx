@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, Pressable, TouchableOpacity } from 'react-native';
+import { View, Pressable, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import moment from 'moment-timezone';
 import { navigate } from '@utils/navUtils';
@@ -16,6 +16,7 @@ import styles from './styles';
 import { Color, DateFormat, HitSlop } from '@constants/common';
 import Text from '@components/Text';
 import { getLevelRange } from '../../../../../models/gameModel';
+import { FlatList } from 'react-native-gesture-handler';
 
 const HorizontalEventCalendar = ({ events }: Props) => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);

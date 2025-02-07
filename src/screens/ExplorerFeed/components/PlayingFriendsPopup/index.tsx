@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, FlatList } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
@@ -13,6 +13,7 @@ import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { ChatEnum } from '@constants/common';
 import { GROUP_CHANNEL } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
+import { FlatList } from 'react-native-gesture-handler';
 
 const PlayingFriendListPopup = ({
   handleClose,

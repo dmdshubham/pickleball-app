@@ -1,4 +1,4 @@
-import { View, FlatList } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { FontSizes, Fonts } from '@constants/common';
@@ -12,6 +12,7 @@ import { replace } from '@utils/navUtils';
 import { LOGIN_WELCOME } from '@constants/screens';
 import { unAuthUser } from '@redux/reducers/authRoles';
 import { useDispatch } from 'react-redux';
+import { FlatList } from 'react-native-gesture-handler';
 
 const SignUpModal = ({ handleClose, handleSignUp }: SignUpModalListProps) => {
   const dispatch = useDispatch();

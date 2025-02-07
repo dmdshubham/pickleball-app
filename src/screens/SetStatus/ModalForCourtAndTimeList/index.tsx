@@ -1,4 +1,4 @@
-import { View, FlatList, TouchableOpacity, ImageBackground } from 'react-native';
+import { View, TouchableOpacity, ImageBackground } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { Color, Dimension, FontSizes, Fonts, Opacity } from '@constants/common';
@@ -9,6 +9,7 @@ import OnboardingFooter from '@components/Footer/Onboarding';
 import { CourtAndTimeListType } from '@enums/ENUM';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { CrossIcon, TRANSPARENT_BG } from '@assets/images';
+import { FlatList } from 'react-native-gesture-handler';
 
 const ModalForCourtAndTimeList = ({
   handleClose,
