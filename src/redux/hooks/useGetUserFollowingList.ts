@@ -51,7 +51,6 @@ const useGetUserFollowingList = () => {
       );
 
       setHasMoreData(currentPage < response?.total_pages);
-      // return response;
     } catch (err) {
       setError(API_ERROR_RESPONSE.SOMETHING_WENT_WRONG);
       sentryCaptureException(error, sentryEvents.GET_USER_PROFILE);
