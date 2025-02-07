@@ -20,6 +20,7 @@ import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import BracketPools from '../BracketPools';
 import ScrambleBasicInfo from '../Scramble/BasicInfo';
 import LeaderBoard from '../LeaderBoard';
+import { CountInt } from '@constants/common';
 
 const PickupCreatedGames = () => {
   const route =
@@ -28,7 +29,7 @@ const PickupCreatedGames = () => {
     gameId,
     isGameAccepted = false,
     isOrganiser = false,
-    format,
+    gameFormatId,
   } = route.params;
 
   const { userData } = useSelector(
@@ -64,7 +65,11 @@ const PickupCreatedGames = () => {
         return <LeaderBoard />;
       case BracketBuilderEnum.EDIT.toLowerCase():
         return (
-          <ScrambleBasicInfo format={format} isEdit={true} gameId={gameId} />
+          <ScrambleBasicInfo
+            gameFormatId={gameFormatId}
+            isEdit={true}
+            gameId={gameId}
+          />
         );
       default:
         return null;
@@ -81,12 +86,14 @@ const PickupCreatedGames = () => {
         ]}>
         <TabWithIconAndCalendar
           datetime="Fri Dec 22 8:00 AM" //todo this will came from api, time been not taking it from local
-          containerStyle={activeTabId === BracketBuilderEnum.STATS &&
-            bracketBuilderStyles.headerContainerStyle}
+          containerStyle={
+            activeTabId === BracketBuilderEnum.STATS &&
+            bracketBuilderStyles.headerContainerStyle
+          }
           tabs={
             isOrganiser
-              ? format == BracketFormatEnum.ROUND_ROBIN ||
-                format == BracketFormatEnum.SCRAMBLE
+              ? gameFormatId == CountInt.count2 ||
+                gameFormatId == CountInt.count1
                 ? tabsWithRoundRobin
                 : tabsWithKingOfCourt
               : tabsForGameAttendee

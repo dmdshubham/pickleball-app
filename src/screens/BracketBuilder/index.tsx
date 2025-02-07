@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { FlatList } from 'react-native-gesture-handler';
@@ -22,6 +22,7 @@ import { PickupCardItemProps, PickupGameFormatListProps } from './types';
 import { CrossIcon } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { ANIMATION_TYPE } from '@constants/enum';
+import useGetGameFormatList from '@redux/hooks/useGetGameFormatList';
 
 const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
@@ -29,12 +30,13 @@ const BracketBuilder = () => {
   const { t } = useTranslation();
   const listformatData = useRef<PickupGameFormatListProps[]>();
 
-  //TODO : Currently comment this API as per discuss with nick
-  // const { pickupGameFormatList, loading, error, getPickupGameFormatList } =
-  // useGetGameFormatList();
-  // useEffect(() => {
-  // getPickupGameFormatList();
-  // }, []);
+  //TODO : Game format list is now dynamic from this API
+  const { pickupGameFormatList, loading, error, getPickupGameFormatList } =
+    useGetGameFormatList();
+
+  useEffect(() => {
+    getPickupGameFormatList();
+  }, []);
 
   const handlePress = (item: PickupCardItemProps) => {
     switch (item?.title) {
@@ -53,8 +55,8 @@ const BracketBuilder = () => {
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         //TODO : This is required for now until API not giving us proper response.
-        // listformatData.current = pickupGameFormatList;
-        listformatData.current = schedulePickupGames;
+        listformatData.current = pickupGameFormatList;
+        // listformatData.current = schedulePickupGames;
         setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
         setIsPopupVisible(true);
         break;
@@ -76,7 +78,11 @@ const BracketBuilder = () => {
           style={bracketBuilderStyles.popupHeaderCrossIcon}
           activeOpacity={Opacity.opacity7}
           onPress={() => setIsPopupVisible(false)}>
-          <CrossIcon color={Color.arcticLime} height={rw(IconSize.large4)} width={rw(IconSize.large4)} />
+          <CrossIcon
+            color={Color.arcticLime}
+            height={rw(IconSize.large4)}
+            width={rw(IconSize.large4)}
+          />
         </TouchableOpacity>
       </View>
     );
@@ -118,19 +124,19 @@ const BracketBuilder = () => {
     });
     setIsPopupVisible(false);
   };
-  const __handleSchedulePickupOptions = (val: string) => {
+  const __handleSchedulePickupOptions = (val: string, id: number) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
         navigate(screens.SCRAMBLE_BASIC_INFO, {
-          format: BracketFormatEnum.SCRAMBLE,
           isEdit: false,
+          gameFormatId: id,
         });
         setIsPopupVisible(false);
         break;
       case BracketFormatEnum.ROUND_ROBIN:
         navigate(screens.SCRAMBLE_BASIC_INFO, {
-          format: BracketFormatEnum.ROUND_ROBIN,
           isEdit: false,
+          gameFormatId: id,
         });
         setIsPopupVisible(false);
         break;
@@ -177,7 +183,7 @@ const BracketBuilder = () => {
                 <View style={bracketBuilderStyles.renderItemStyle}>
                   <ScheduleGameCard
                     data={item}
-                    handlePress={val => {
+                    handlePress={(val: string, id: number) => {
                       if (optionType === BracketBuilderEnum.CREATE_AND_PLAY) {
                         _handleCreateAndPlay(val);
                       } else if (
@@ -185,7 +191,7 @@ const BracketBuilder = () => {
                       ) {
                         _handleRecordGameOptions(val);
                       } else {
-                        __handleSchedulePickupOptions(val);
+                        __handleSchedulePickupOptions(val, id);
                       }
                     }}
                   />

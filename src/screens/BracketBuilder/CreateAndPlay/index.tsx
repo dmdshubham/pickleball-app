@@ -122,7 +122,7 @@ const CreateAndPlay = () => {
       gameId: gameId,
       isGameAccepted: true,
       isOrganiser: true,
-      format: BracketFormatEnum.ROUND_ROBIN,
+      gameFormatId: CountInt.count2, // TODO : static round robin ID for now
     });
   }, [
     eventName,

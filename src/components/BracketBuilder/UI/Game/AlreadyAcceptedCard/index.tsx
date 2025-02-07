@@ -24,7 +24,7 @@ const AlreadyAcceptedCard = ({ gameData }) => {
         gameId: gameData?.uuid,
         isGameAccepted: true,
         isOrganiser: !!gameData?.is_organizer,
-        format: getPickupGameFormat(gameData.bracket_format_id),
+        gameFormatId: gameData.game_format_id,
       },
     });
   };
@@ -73,7 +73,7 @@ const AlreadyAcceptedCard = ({ gameData }) => {
       <View style={styles.subContainer}>
         <View style={styles.rowView}>
           <Text
-            content={`Pickup Pickleball • ${getPickupGameFormat(gameData.bracket_format_id)}`}
+            content={`Pickup Pickleball • ${getPickupGameFormat(gameData.game_format_id)}`}
             style={[styles.textStyle, globalStyles.secondaryText]}
           />
         </View>

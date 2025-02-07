@@ -7,6 +7,7 @@ export interface GameData {
   date_time_start: string;
   invited_on: string;
   players_count: number;
+  game_format_id: number;
   organizer?: {
     organizer_uuid: string;
     organizer_first_name: string;
