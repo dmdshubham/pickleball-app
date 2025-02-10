@@ -73,13 +73,14 @@ const PlayerSearchModal = ({
     };
   }, [searchText]);
 
-  useEffect(() => {
-    if (debouncedSearchText) {
-      getUserFollowingList(userData?.uuid, debouncedSearchText);
-    } else {
-      getUserFollowingList(userData?.uuid);
-    }
-  }, [debouncedSearchText]);
+  //TODO: GETTING CRASH IN RECORD A GAME SCREEN BECAUSE OF THIS API CALL SO COMMENTED THIS AS OF NOW JAY AND SHUBHAM WILL CHANGE THE API
+  // useEffect(() => {
+  //   if (debouncedSearchText) {
+  //     getUserFollowingList(userData?.uuid, debouncedSearchText);
+  //   } else {
+  //     getUserFollowingList(userData?.uuid);
+  //   }
+  // }, [debouncedSearchText]);
 
   const onChangeText = (text: string) => {
     const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
