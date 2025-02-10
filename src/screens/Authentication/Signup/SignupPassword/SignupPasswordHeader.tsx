@@ -1,11 +1,14 @@
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import React from 'react';
 import { View } from 'react-native';
 import { Labels } from '@constants/labels';
 import { styles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SignupPasswordHeader = ({ changePassword }) => {
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   return (
     <View>
       <Text

@@ -14,7 +14,7 @@ import {
 } from '../../../../constants/screens';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
-import { ButtonRole } from '../../../../constants/common';
+import { ButtonRole, Color } from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { useSignupNavigation } from '@redux/hooks/useSignupNavigation';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
@@ -24,6 +24,7 @@ import { useChangePassword } from '@redux/hooks/useChangePassword';
 import { navigate, replace } from '@utils/navUtils';
 import { useSsoForgotPassword } from '@redux/hooks/useSsoForgotPassword';
 import { emailId } from '@screens/ResetPasswordEmailLink';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SignupPassword = ({ route }) => {
   const [toggleEyePassword, setToggleEyePassword] = useState(true);
@@ -34,6 +35,7 @@ const SignupPassword = ({ route }) => {
   const {
     params: { email, firstName, surName, changePassword, secret },
   } = route;
+  const { theme } = useTheme();
   useEffect(() => {
     if (ssoForgotPasswordData?.success) {
       replace(LOGIN_WITH_PASSWORD, { email: emailId, password });
@@ -127,6 +129,13 @@ const SignupPassword = ({ route }) => {
             onPress={handleContinue}
             title={'Buttons.CONTINUE'}
             role={handleButtonRole()}
+            color={
+              (changePassword && password && confirmPassword) ||
+              password !== confirmPassword ||
+              password.length < 8
+                ? theme.colors.textActive
+                : Color.white
+            }
           />
           {!changePassword ? (
             <FooterSignupLink
