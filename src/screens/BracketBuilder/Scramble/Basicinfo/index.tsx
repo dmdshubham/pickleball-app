@@ -76,23 +76,23 @@ import { useDispatch } from 'react-redux';
 import { resetDeleteGameAction } from '@redux/reducers/deletePickupGameSlice';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
-  format: propFormat,
   isEdit: propIsEdit,
   gameId: propGameId,
+  gameFormatId: propGameFormatId,
 }) => {
   const { t } = useTranslation();
   const route = useRoute();
   const {
-    format: routeFormat,
     isEdit: routeIsEdit,
     gameId: routeGameId,
+    gameFormatId: routeGameFormatId,
   } = route.params || {};
-  const format = propFormat || routeFormat;
   const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
   const gameId = propGameId ? propGameId : routeGameId;
+  const gameFormatId = propGameFormatId ? propGameFormatId : routeGameFormatId;
   const [eventName, setEventName] = useState('');
   const [bracketType, setBracketType] = useState<string | number>(
-    CountInt.count0,
+    gameFormatId == CountInt.count1 ? CountInt.count7 : CountInt.count0,
   );
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
   const [gender, setGender] = useState<string | number>('');
@@ -131,6 +131,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   >('');
   const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
+  const [pickupGameFormatId, setPickupGameFormatId] =
+    useState<number>(gameFormatId);
 
   const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
@@ -224,6 +226,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         pickupGameData?.pickup_game?.allow_players_to_invite_others,
       );
       setCountRating(pickupGameData?.pickup_game?.count_in_dupr_ratings);
+      setPickupGameFormatId(pickupGameData?.pickup_game?.game_format_id);
     }
   }, [pickupGameData]);
 
@@ -280,7 +283,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
     }
     const data = {
-      bracket_format_id: format == BracketFormatEnum.SCRAMBLE ? 1 : 4, // TODO : static for now
+      bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
       format_id: bracketType,
       name: eventName,
       gender: gender,
@@ -308,6 +311,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       specify_how_many_per_group_move_on: specifyGroupMoveValue,
       system_location_id: location?.location_id,
       playoff_format_type: playoffFormatValue,
+      game_format_id: pickupGameFormatId,
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
@@ -315,7 +319,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         navigate(PICKUP_CREATED_GAMES, {
           isGameAccepted: true,
           isOrganiser: true,
-          format: format,
+          gameFormatId: pickupGameFormatId,
           gameId: response?.data?.results?.pickup_game?.uuid,
         });
       }
@@ -451,7 +455,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           ) : null}
           <Text
             content={
-              format == BracketFormatEnum.SCRAMBLE
+              pickupGameFormatId == CountInt.count1
                 ? 'Labels.scramble.scrambleTitle'
                 : 'Labels.scramble.roundRobin'
             }
@@ -475,7 +479,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               containerStyle={styles.innerInputStyle}
             />
           </View>
-          {format == BracketFormatEnum.ROUND_ROBIN ? (
+          {pickupGameFormatId == CountInt.count2 ? (
             <>
               <Text
                 content={'Labels.scramble.bracketType'}

@@ -14,7 +14,7 @@ export interface CardData {
 
 export interface CardProps {
   data: CardData;
-  handlePress: (val: string) => void;
+  handlePress: (val: string, id: number) => void;
   style?: ViewStyle;
 }
 
@@ -234,7 +234,7 @@ export interface PlayerStatusBadgeProps {
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
   gameId?: string;
-  isOrganiser?:boolean;
+  isOrganiser?: boolean;
   playersPlayingData: {
     first_name: string;
     handle: string;
@@ -280,12 +280,10 @@ export interface SubPlayerItemProps {
 
 export interface PickupGameFormatListProps {
   description: string;
-  display_order?: string;
-  elimination_number?: string;
   id: string | number;
-  include_in_small_group_option?: boolean;
-  is_enabled?: boolean;
   title: string;
+  created_at?: string;
+  updated_at?: string;
 }
 
 interface GameInvitationResponse {
@@ -403,6 +401,7 @@ export interface PickupGamesDataType {
   system_location_id: number;
   use_waiting_list: boolean;
   uuid: string;
+  game_format_id: number;
 }
 
 export interface MyPickupGamesResponseType {

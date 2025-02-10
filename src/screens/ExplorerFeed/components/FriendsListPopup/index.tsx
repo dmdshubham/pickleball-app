@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList } from 'react-native';
+import { View } from 'react-native';
 import ModalView from '@components/ModalView';
 import globalStyles from '@styles/globalStyles';
 import { FriendsListPopupProps } from './types';
@@ -20,6 +20,7 @@ import { friendsLookingToPlay } from '@redux/reducers/friendsPlaySlice';
 import { Status } from '@enums/ENUM';
 import PaginationFooter from '@components/PaginationFooter';
 
+import { FlatList } from 'react-native-gesture-handler';
 
 const FriendListPopup = ({ handleClose }: FriendsListPopupProps) => {
   const { t } = useTranslation();

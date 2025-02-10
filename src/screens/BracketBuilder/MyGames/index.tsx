@@ -137,7 +137,9 @@ const MyGames = () => {
       <View
         style={[
           props.style,
-          myPickupGames && { zIndex: myPickupGames?.data?.length - props.index },
+          myPickupGames && {
+            zIndex: myPickupGames?.data?.length - props.index,
+          },
         ]}>
         {props.children}
       </View>
@@ -146,7 +148,7 @@ const MyGames = () => {
   const _handleOptionSelect = (
     val: string,
     gameId: string,
-    bracketFormatId: number,
+    gameFormatId: number,
   ) => {
     switch (val) {
       case BracketBuilderEnum.GAME_DAY:
@@ -159,7 +161,7 @@ const MyGames = () => {
             gameId: gameId,
             isGameAccepted: true,
             isOrganiser: true,
-            format: getPickupGameFormat(bracketFormatId),
+            format: gameFormatId,
           },
         });
         break;
@@ -192,7 +194,7 @@ const MyGames = () => {
 
   const onPressGameCard = (
     gameId: string,
-    bracketFormatId: number,
+    gameFormatId: number,
     isOrganizer: boolean,
   ) => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
@@ -201,7 +203,7 @@ const MyGames = () => {
         gameId: gameId,
         isGameAccepted: true,
         isOrganiser: isOrganizer,
-        format: getPickupGameFormat(bracketFormatId),
+        gameFormatId: gameFormatId,
       },
     });
   };
@@ -219,7 +221,7 @@ const MyGames = () => {
 
   const onPressInviteCard = (
     gameId: string,
-    bracketFormatId: number,
+    gameFormatId: number,
     organizerUuid: string,
   ) => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
@@ -228,7 +230,7 @@ const MyGames = () => {
         gameId: gameId,
         isGameAccepted: false,
         isOrganiser: isUserOrganizer(organizerUuid),
-        format: getPickupGameFormat(bracketFormatId),
+        gameFormatId: gameFormatId,
       },
     });
   };
@@ -347,18 +349,18 @@ const MyGames = () => {
                 gameLevel={'10'} //TODO : This is static for now. WIll do it once get from API
                 players={item?.players_count}
                 age={item?.age_range_from + '-' + item?.age_range_to}
-                roundName={getPickupGameFormat(item?.bracket_format_id)}
+                roundName={getPickupGameFormat(item?.game_format_id)}
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
                 location={item.location_description}
                 onPressOptions={val =>
-                  _handleOptionSelect(val, item?.uuid, item?.bracket_format_id)
+                  _handleOptionSelect(val, item?.uuid, item?.game_format_id)
                 }
                 onPressGame={() =>
                   onPressGameCard(
                     item?.uuid,
-                    item?.bracket_format_id,
+                    item?.game_format_id,
                     item?.is_organizer,
                   )
                 }
@@ -391,7 +393,7 @@ const MyGames = () => {
                 gameLevel={'10'} // TODO : not getting
                 tournamentName={item?.name}
                 players={item?.players_count}
-                gameFormat={getPickupGameFormat(item?.bracket_format_id)}
+                gameFormat={getPickupGameFormat(item?.game_format_id)}
                 date={moment(item.date_time_start).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
@@ -404,7 +406,7 @@ const MyGames = () => {
                 onPressInviteCard={() =>
                   onPressInviteCard(
                     item?.uuid,
-                    item?.bracket_format_id,
+                    item?.game_format_id,
                     item?.organizer?.organizer_uuid,
                   )
                 }

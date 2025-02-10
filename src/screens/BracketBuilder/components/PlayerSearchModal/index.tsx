@@ -1,5 +1,4 @@
 import {
-  FlatList,
   Image,
   TextInput,
   TouchableOpacity,
@@ -38,6 +37,7 @@ import { t } from 'i18next';
 import { Fragment, useEffect, useState } from 'react';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { FlatList } from 'react-native-gesture-handler';
 
 const PlayerSearchModal = ({
   data,

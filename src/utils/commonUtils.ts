@@ -783,7 +783,7 @@ export const getPickupGameFormat = (formatId: number) => {
   switch (formatId) {
     case 1:
       return BracketFormatEnum.SCRAMBLE;
-    case 4:
+    case 2:
       return BracketFormatEnum.ROUND_ROBIN;
     default:
       return BracketFormatEnum.SCRAMBLE;
