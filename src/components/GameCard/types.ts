@@ -16,7 +16,9 @@ export interface ItemProps {
   players_profile_pic?: any;
   id?: number;
   channel_url?: string;
-  joinedPlayers?: number
+  joinedPlayers?: number,
+  num_of_games?:number
+
 }
 export interface GameCardProps {
   item: ItemProps;

@@ -7,6 +7,7 @@ import { CourtNameNumberViewProps } from './Types/Types';
 const CourtNameNumberView = ({
   min = 0,
   max = 49,
+  label = 'Labels.addCourt.Number',
   onValueChange,
 }: CourtNameNumberViewProps) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -70,7 +71,7 @@ const CourtNameNumberView = ({
 
   return (
     <View style={styles.container}>
-      <Text content={'Labels.addCourt.Number'} style={styles.courtName} />
+      <Text content={label} style={styles.courtName} />
       <View style={styles.numberView}>{renderNumberView()}</View>
     </View>
   );

@@ -1307,3 +1307,8 @@ export const tableDataArray = [
     value: '',
   },
 ];
+
+export const maxGameNumber = Array.from({ length: Length.length15 }, (_, i) => {
+  const maxPlayer = i + CountInt.count1;
+  return { label: `${maxPlayer}`, value: maxPlayer };
+});
