@@ -1,12 +1,15 @@
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import React from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 import TextWrapper from '@components/TextWrapper';
 import { Labels } from '@constants/labels';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const LoginHeader = () => {
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   return (
     <View>
       <Text style={globalStyles.primaryText} content={'Labels.common.Log_In'} />

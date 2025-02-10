@@ -1,13 +1,26 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native';
-import { Alignment, BorderRadius, BorderWidth, ButtonRole, Color, Dimension, FlexDirection, FontSizes, Fonts, Spacing } from '../../constants/common';
+import {
+  Alignment,
+  BorderRadius,
+  BorderWidth,
+  ButtonRole,
+  Color,
+  Dimension,
+  FlexDirection,
+  FontSizes,
+  Fonts,
+  Spacing,
+} from '../../constants/common';
 import { rf } from '@utils/commonUtils';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const baseButtonContainer: ViewStyle = {
   height: Dimension.medium2,
   borderRadius: BorderRadius.large5,
   justifyContent: Alignment.center,
   alignItems: Alignment.center,
-  flexDirection: FlexDirection.row
+  flexDirection: FlexDirection.row,
 };
 
 const smallButtonContainer: ViewStyle = {
@@ -15,7 +28,7 @@ const smallButtonContainer: ViewStyle = {
   borderRadius: BorderRadius.large5,
   justifyContent: Alignment.center,
   alignItems: Alignment.center,
-  flexDirection: FlexDirection.row
+  flexDirection: FlexDirection.row,
 };
 
 const baseTextStyle: TextStyle = {
@@ -28,24 +41,32 @@ const smallTextStyle: TextStyle = {
   fontFamily: Fonts.workSansMedium,
 };
 
-const getContainerStyle = (role: ButtonRole) : object | undefined => {
+const getContainerStyle = (role: ButtonRole): object | undefined => {
+  const { theme } = useTheme();
+  const style = buttonStyles(theme);
   const containerStylesMap = new Map<ButtonRole, object>([
-    [ButtonRole.primary, styles.primaryContainer],
-    [ButtonRole.secondary, styles.secondaryContainer],
-    [ButtonRole.default, styles.defaultContainer],
-    [ButtonRole.transparentContainer, styles.transparentContainer],
-    [ButtonRole.transparentContainerActive, styles.transparentContainerActive],
-    [ButtonRole.transparentContainerYellow, styles.transparentContainerYellow],
-    [ButtonRole.transparentContainerYellowWithRightIcon, styles.transparentContainerYellowWithRightIcon],
-    [ButtonRole.duprConnectButton, styles.duprConnectButton],
-    [ButtonRole.transparentContainerActiveGreen, styles.transparentContainerActiveGreen],
-    [ButtonRole.primarySmallHeight, styles.primarySmallContainer],
-    [ButtonRole.primarySelected, styles.primarySelectedContainer]
+    [ButtonRole.primary, style.primaryContainer],
+    [ButtonRole.secondary, style.secondaryContainer],
+    [ButtonRole.default, style.defaultContainer],
+    [ButtonRole.transparentContainer, style.transparentContainer],
+    [ButtonRole.transparentContainerActive, style.transparentContainerActive],
+    [ButtonRole.transparentContainerYellow, style.transparentContainerYellow],
+    [
+      ButtonRole.transparentContainerYellowWithRightIcon,
+      style.transparentContainerYellowWithRightIcon,
+    ],
+    [ButtonRole.duprConnectButton, style.duprConnectButton],
+    [
+      ButtonRole.transparentContainerActiveGreen,
+      style.transparentContainerActiveGreen,
+    ],
+    [ButtonRole.primarySmallHeight, style.primarySmallContainer],
+    [ButtonRole.primarySelected, style.primarySelectedContainer],
   ]);
   return containerStylesMap.get(role);
 };
 
-const getTextStyle = (role: ButtonRole) : object | undefined => {
+const getTextStyle = (role: ButtonRole): object | undefined => {
   const containerStylesMap = new Map<ButtonRole, object>([
     [ButtonRole.primary, styles.primaryText],
     [ButtonRole.secondary, styles.secondaryText],
@@ -53,11 +74,14 @@ const getTextStyle = (role: ButtonRole) : object | undefined => {
     [ButtonRole.transparentContainer, styles.transparentText],
     [ButtonRole.transparentContainerActive, styles.transparentText],
     [ButtonRole.transparentContainerYellow, styles.transparentText],
-    [ButtonRole.transparentContainerYellowWithRightIcon, styles.transparentText],
+    [
+      ButtonRole.transparentContainerYellowWithRightIcon,
+      styles.transparentText,
+    ],
     [ButtonRole.duprConnectButton, styles.duprConnectText],
     [ButtonRole.transparentContainerActiveGreen, styles.transparentText],
     [ButtonRole.primarySmallHeight, styles.primaryTextSmall],
-    [ButtonRole.primarySelected, styles.primarySelectedText]
+    [ButtonRole.primarySelected, styles.primarySelectedText],
   ]);
   return containerStylesMap.get(role);
 };
@@ -68,14 +92,14 @@ const styles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
     color: Color.chineseBlack,
     fontSize: FontSizes.fontMedium3,
-    fontFamily: Fonts.workSansMedium
+    fontFamily: Fonts.workSansMedium,
   },
   secondaryContainer: {
     ...baseButtonContainer,
     backgroundColor: Color.black,
     borderColor: Color.arcticLime,
     borderWidth: 1,
-    color: Color.white
+    color: Color.white,
   },
   defaultContainer: {
     ...baseButtonContainer,
@@ -93,7 +117,7 @@ const styles = StyleSheet.create({
     borderWidth: BorderWidth.small1,
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansRegular,
-    paddingHorizontal: Spacing.small3
+    paddingHorizontal: Spacing.small3,
   },
   transparentContainerYellow: {
     ...baseButtonContainer,
@@ -109,37 +133,37 @@ const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansMedium,
     justifyContent: Alignment.space_between,
-    paddingHorizontal: Spacing.large2
+    paddingHorizontal: Spacing.large2,
   },
   transparentText: {
     ...baseTextStyle,
   },
   primaryText: {
     ...baseTextStyle,
-    color: Color.chineseBlack
+    // color: Color.chineseBlack, //commented because it is overwrapping theme font color
   },
   primaryTextSmall: {
     ...smallTextStyle,
-    color: Color.chineseBlack
+    color: Color.chineseBlack,
   },
   secondaryText: {
     ...baseTextStyle,
-    color: Color.white
+    color: Color.white,
   },
   defaultText: {
     ...baseTextStyle,
-    color: Color.eerieBlack
+    color: Color.eerieBlack,
   },
   duprConnectButton: {
     alignItems: Alignment.center,
     borderColor: Color.arcticLime,
     borderWidth: BorderWidth.small1,
     paddingVertical: Spacing.small4,
-    borderRadius: BorderRadius.large5
+    borderRadius: BorderRadius.large5,
   },
   duprConnectText: {
     fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.workSansMedium, 
+    fontFamily: Fonts.workSansMedium,
   },
   transparentContainerActiveGreen: {
     ...baseButtonContainer,
@@ -153,21 +177,128 @@ const styles = StyleSheet.create({
     backgroundColor: Color.arcticLime,
     color: Color.chineseBlack,
     fontSize: FontSizes.fontMedium3,
-    fontFamily: Fonts.workSansMedium
+    fontFamily: Fonts.workSansMedium,
   },
-  primarySelectedContainer:{
+  primarySelectedContainer: {
     ...baseButtonContainer,
     backgroundColor: Color.iris,
     color: Color.white,
     fontSize: rf(FontSizes.fontSmall4),
-    fontFamily: Fonts.workSansMedium
+    fontFamily: Fonts.workSansMedium,
   },
-  primarySelectedText:{
+  primarySelectedText: {
     ...smallTextStyle,
     color: Color.white,
-    fontSize:rf(FontSizes.fontSmall4),
-
-  }
+    fontSize: rf(FontSizes.fontSmall4),
+  },
 });
 
-export { getContainerStyle, getTextStyle };
+const buttonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    primaryContainer: {
+      ...baseButtonContainer,
+      backgroundColor: theme.colors.primary,
+      color: theme.colors.textActive,
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansMedium,
+    },
+    secondaryContainer: {
+      ...baseButtonContainer,
+      backgroundColor: Color.black,
+      borderColor: theme.colors.primary,
+      borderWidth: 1,
+      color: Color.white,
+    },
+    defaultContainer: {
+      ...baseButtonContainer,
+      backgroundColor: theme.colors.defalutButtonBackground,
+      color: theme.colors.text,
+      borderColor: theme.colors.border,
+    },
+    transparentContainer: {
+      ...baseButtonContainer,
+      borderColor: Color.dimGray,
+      borderWidth: BorderWidth.small1,
+    },
+    transparentContainerActive: {
+      ...baseButtonContainer,
+      borderColor: theme.colors.text,
+      borderWidth: BorderWidth.small1,
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansRegular,
+      paddingHorizontal: Spacing.small3,
+    },
+    transparentContainerYellow: {
+      ...baseButtonContainer,
+      borderColor: theme.colors.primary,
+      borderWidth: BorderWidth.small1,
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansMedium,
+    },
+    transparentContainerYellowWithRightIcon: {
+      ...baseButtonContainer,
+      borderColor: theme.colors.primary,
+      borderWidth: BorderWidth.small1,
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansMedium,
+      justifyContent: Alignment.space_between,
+      paddingHorizontal: Spacing.large2,
+    },
+    transparentText: {
+      ...baseTextStyle,
+    },
+    primaryText: {
+      ...baseTextStyle,
+      color: theme.colors.text,
+    },
+    primaryTextSmall: {
+      ...smallTextStyle,
+      color: theme.colors.text,
+    },
+    secondaryText: {
+      ...baseTextStyle,
+      color: Color.white,
+    },
+    defaultText: {
+      ...baseTextStyle,
+      color: Color.eerieBlack,
+    },
+    duprConnectButton: {
+      alignItems: Alignment.center,
+      borderColor: theme.colors.primary,
+      borderWidth: BorderWidth.small1,
+      paddingVertical: Spacing.small4,
+      borderRadius: BorderRadius.large5,
+    },
+    duprConnectText: {
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+    },
+    transparentContainerActiveGreen: {
+      ...baseButtonContainer,
+      borderColor: theme.colors.primary,
+      borderWidth: BorderWidth.small1,
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansMedium,
+    },
+    primarySmallContainer: {
+      ...smallButtonContainer,
+      backgroundColor: theme.colors.primary,
+      color: Color.chineseBlack,
+      fontSize: FontSizes.fontMedium3,
+      fontFamily: Fonts.workSansMedium,
+    },
+    primarySelectedContainer: {
+      ...baseButtonContainer,
+      backgroundColor: Color.iris,
+      color: Color.white,
+      fontSize: rf(FontSizes.fontSmall4),
+      fontFamily: Fonts.workSansMedium,
+    },
+    primarySelectedText: {
+      ...smallTextStyle,
+      color: Color.white,
+      fontSize: rf(FontSizes.fontSmall4),
+    },
+  });
+export { getContainerStyle, getTextStyle, buttonStyles };

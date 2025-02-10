@@ -10,7 +10,7 @@ import {
   isEmailValid,
   openPickleballWebsite,
 } from '../../../../utils/authUtils';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import LoginEmailHeader from './LoginEmailHeader';
 import LoginFooterLink from './FooterLoginLink';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
@@ -23,6 +23,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { KeyboardType } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const Login = () => {
   const [emailVal, setEmail] = useState('');
@@ -32,6 +33,8 @@ const Login = () => {
   const userProps = useUserTrackingProps();
 
   const dispatch = useDispatch();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   useEffect(() => {
     if (data?.found === true) {
       navigate(LOGIN_WITH_PASSWORD, { email: emailVal });
@@ -93,7 +96,9 @@ const Login = () => {
           />
           <Button
             onPress={handleEmailValidation}
-            color={isEmailValid(emailVal) ? Color.chineseBlack : Color.white}
+            color={
+              isEmailValid(emailVal) ? theme.colors.textActive : Color.white
+            }
             title={'Buttons.LOGIN_WITH_PASSWORD'}
             role={
               isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default

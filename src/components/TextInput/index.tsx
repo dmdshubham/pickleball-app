@@ -26,6 +26,8 @@ import globalStyles from '../../styles/globalStyles';
 import InfoCircle from '@assets/images/info-circle';
 import { useTranslation } from 'react-i18next';
 import { truncateText } from '@utils/commonUtils';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface InputProps extends TextInputProps {
   value: string;
@@ -43,7 +45,7 @@ interface InputProps extends TextInputProps {
   rightImageComponent?: ReactNode;
   inputStyle?: TextInputProps['style'];
   containerStyle?: ViewStyle;
-  parentStyle?:ViewStyle
+  parentStyle?: ViewStyle;
 }
 
 const Input = forwardRef<TextInput, InputProps>(
@@ -70,9 +72,14 @@ const Input = forwardRef<TextInput, InputProps>(
     ref,
   ) => {
     const { t } = useTranslation();
-
+    const { theme } = useTheme();
+    const styles = createStyles(theme);
     return (
-      <View style={[belowLink ? styles.withLinkContainer : styles.container, parentStyle]}>
+      <View
+        style={[
+          belowLink ? styles.withLinkContainer : styles.container,
+          parentStyle,
+        ]}>
         {label && <Text style={styles.label}>{t(label)}</Text>}
         {subLabel && (
           <Text
@@ -90,7 +97,7 @@ const Input = forwardRef<TextInput, InputProps>(
             onChangeText={onChangeText}
             onEndEditing={onEndEditing}
             value={value}
-            placeholder={truncateText(t(placeholder), Length.length30)}         
+            placeholder={truncateText(t(placeholder), Length.length30)}
             placeholderTextColor={Color.dimGray}
             secureTextEntry={secureTextEntry}
             keyboardType={keyboardType}
@@ -103,7 +110,7 @@ const Input = forwardRef<TextInput, InputProps>(
             {iconName && (
               <Icon
                 iconName={iconName}
-                color={Color.arcticLime}
+                color={theme.colors.linkColor}
                 size={IconSize.medium4}
               />
             )}
@@ -123,51 +130,52 @@ const Input = forwardRef<TextInput, InputProps>(
   },
 );
 
-const styles = StyleSheet.create({
-  container: {
-    marginBottom: Spacing.large3,
-  },
-  withLinkContainer: {
-    marginBottom: Spacing.medium2,
-  },
-  subContainer: {
-    position: Position.relative,
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    height: Dimension.xSmall3,
-  },
-  label: {
-    marginBottom: Spacing.small3,
-    color: Color.white,
-    fontSize: FontSizes.fontMedium1,
-    fontFamily: Fonts.workSansMedium,
-  },
-  input: {
-    flex: Spacing.xSmall1,
-    borderBottomWidth: Dimension.xxxxSmall2,
-    borderBottomColor: Color.dimGray,
-    paddingVertical: Spacing.xxSmall,
-    color: Color.white,
-    alignItems: Alignment.center,
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontLarge2,
-    height: Height.height50,
-  },
-  errorText: {
-    color: Color.lightSalmonPink,
-    fontSize: FontSizes.fontSmall2,
-    fontFamily: Fonts.sfProRegular,
-    marginLeft: Spacing.small3,
-  },
-  iconContainer: {
-    position: Position.absolute,
-    paddingHorizontal: Spacing.medium1,
-    right: Spacing.xSmall1,
-  },
-  errorViewStyle: {
-    flexDirection: FlexDirection.row,
-    marginTop: Spacing.medium4,
-  },
-});
+const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    container: {
+      marginBottom: Spacing.large3,
+    },
+    withLinkContainer: {
+      marginBottom: Spacing.medium2,
+    },
+    subContainer: {
+      position: Position.relative,
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+      height: Dimension.xSmall3,
+    },
+    label: {
+      marginBottom: Spacing.small3,
+      color: theme.colors.text,
+      fontSize: FontSizes.fontMedium1,
+      fontFamily: Fonts.workSansMedium,
+    },
+    input: {
+      flex: Spacing.xSmall1,
+      borderBottomWidth: Dimension.xxxxSmall2,
+      borderBottomColor: Color.dimGray,
+      paddingVertical: Spacing.xxSmall,
+      color: theme.colors.text,
+      alignItems: Alignment.center,
+      fontFamily: Fonts.workSansMedium,
+      fontSize: FontSizes.fontLarge2,
+      height: Height.height50,
+    },
+    errorText: {
+      color: Color.lightSalmonPink,
+      fontSize: FontSizes.fontSmall2,
+      fontFamily: Fonts.sfProRegular,
+      marginLeft: Spacing.small3,
+    },
+    iconContainer: {
+      position: Position.absolute,
+      paddingHorizontal: Spacing.medium1,
+      right: Spacing.xSmall1,
+    },
+    errorViewStyle: {
+      flexDirection: FlexDirection.row,
+      marginTop: Spacing.medium4,
+    },
+  });
 
 export default Input;

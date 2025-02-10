@@ -122,7 +122,7 @@ const LoginWelcome = () => {
         </TextWrapper>
         <View style={styles.btnLogin}>
           <Button
-            sideImageComponent={<LoginButtonIcon />}
+            sideImageComponent={<LoginButtonIcon color={theme.colors.text} />}
             titleStyle={styles.LoginButtonIconStyle}
             onPress={login}
             width={Percentages.percent45}
@@ -134,9 +134,9 @@ const LoginWelcome = () => {
           <Button
             onPress={signUp}
             width={Percentages.percent45}
-            color={Color.chineseBlack}
             title={'Buttons.SIGN_UP'}
             role={ButtonRole.primary}
+            color={theme.colors.textActive}
           />
         </View>
         <TextWrapper style={styles.spacingBtns} />

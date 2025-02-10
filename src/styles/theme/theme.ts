@@ -11,8 +11,10 @@ export const LightTheme = {
     ...NavigationDefaultTheme.colors,
     background: Color.white,
     text: Color.black,
-    primary: Color.paleViolet,
+    primary: Color.iris,
     linkColor: Color.iris,
+    textActive: Color.white,
+    defalutButtonBackground: Color.white,
   },
 };
 
@@ -24,5 +26,7 @@ export const DarkTheme = {
     text: Color.white,
     primary: Color.arcticLime,
     linkColor: Color.arcticLime,
+    textActive: Color.black,
+    defalutButtonBackground: Color.dimGray,
   },
 };
