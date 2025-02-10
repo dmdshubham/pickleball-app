@@ -1,5 +1,8 @@
 import { Color } from '@constants/common';
-import { DefaultTheme as NavigationDefaultTheme, DarkTheme as NavigationDarkTheme } from '@react-navigation/native';
+import {
+  DefaultTheme as NavigationDefaultTheme,
+  DarkTheme as NavigationDarkTheme,
+} from '@react-navigation/native';
 
 // TODO: need to set a color palette here, will do in upcoming PRs
 export const LightTheme = {
@@ -9,6 +12,7 @@ export const LightTheme = {
     background: Color.white,
     text: Color.black,
     primary: Color.paleViolet,
+    linkColor: Color.iris,
   },
 };
 
@@ -19,5 +23,6 @@ export const DarkTheme = {
     background: Color.black,
     text: Color.white,
     primary: Color.arcticLime,
+    linkColor: Color.arcticLime,
   },
 };

@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Platform, View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
-import globalStyles from '../../../../styles/globalStyles';
+import globalStyles, { commonStyles } from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import {
   ButtonRole,
@@ -24,7 +24,7 @@ import {
   PickleballLogo,
   SPLASH_IMAGE,
 } from '../../../../assets/images';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { navigate } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { guestUser } from '@redux/reducers/authRoles';
@@ -40,12 +40,18 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
   const { loading } = useSelector(state => state.reducer.emailVerification);
   const userProps = useUserTrackingProps();
+  const { theme } = useTheme();
+  console.log('theme', theme.dark);
+
+  const styles = createStyles(theme);
+  const globalStyle = commonStyles(theme);
 
   const requestLocationPermission = async () => {
     const permission = Platform.select({
@@ -100,18 +106,18 @@ const LoginWelcome = () => {
 
   return (
     <ImageBackground image={SPLASH_IMAGE} startShadow={Opacity.opacity5}>
-      <View style={styles.container}>
+      <View style={[styles.container]}>
         <ActivityIndicatorComponent visible={loading} />
         <PickleballLogo />
         <Text
-          style={globalStyles.primaryText}
+          style={globalStyle.primaryText}
           content={'Labels.authentication.Welcome_to'}
         />
         <PickleballGo />
         <TextWrapper>
           <Text
             content={'Labels.authentication.Welcome_Note'}
-            style={[globalStyles.subHeading, styles.paddingHorizontal5]}
+            style={[globalStyle.subHeading, styles.paddingHorizontal5]}
           />
         </TextWrapper>
         <View style={styles.btnLogin}>
@@ -122,7 +128,7 @@ const LoginWelcome = () => {
             width={Percentages.percent45}
             title={'Buttons.LOGIN'}
             role={ButtonRole.transparentContainerYellow}
-            color={Color.white}
+            color={theme.colors.text}
           />
           <TextWrapper style={styles.spacing16} />
           <Button
@@ -139,7 +145,7 @@ const LoginWelcome = () => {
           width={Percentages.percent95}
           title={'Buttons.EXPLORE_PICKLEBALL_GO'}
           role={ButtonRole.transparentContainerActive}
-          color={Color.white}
+          color={theme.colors.text}
         />
         <TextWrapper style={styles.footer}>
           <Text
