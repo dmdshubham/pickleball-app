@@ -106,7 +106,8 @@
     "PHONE_NUMBER": "phone number",
     "SEARCH_COUNTRY_CODE": "Search country code",
     "SEARCH_COUNTRY": "Search country",
-    "RATTING_FROM_PLACEHOLDER": "2.000"
+    "RATTING_FROM_PLACEHOLDER": "2.000",
+    "SELECT_SCORE_FORMAT":"Select score format"
   },
 
   "Labels": {

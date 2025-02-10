@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity, FlatList } from 'react-native';
 import {
   CountInt,
@@ -11,11 +11,13 @@ import Text from '@components/Text';
 import { DeleteTrashIcon, PlusBlack } from '@assets/images';
 import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import { rf, rw } from '@utils/commonUtils';
-import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum, TeamsEnum } from '@enums/ENUM';
 import ScoreInput from '../ScoreInput';
 import { AddPlayerProps, EditableScoreCardProp } from '../../types';
-import { gameRounds, playersListData } from '../../../../data/DummyDataList';
+import { playersListData } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
+import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
+import { updateScoreFormatList } from '../../../../models/scoreFormatListModal';
 
 const AddPlayer = ({
   onPress,
@@ -58,10 +60,85 @@ const EditableScoreCard = ({
   gameType,
   scoreError,
 }: EditableScoreCardProp) => {
+  const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const [totalRounds, setTotalRounds] = useState<number>(CountInt.count1);
   const [optionValue, setOptionValue] = useState<string | number>(
-    CountInt.count2,
+    CountInt.count9.toString(),
   );
+  const [maxScore, setMaxScore] = useState<number | string>(CountInt.count11);
+  const [maxGames, setMaxGames] = useState<number | string>(CountInt.count1);
+
+  useEffect(() => {
+    getScoreFormatsList();
+  }, []);
+
+  const scoreFormatList = updateScoreFormatList(scoreFormat);
+
+  const [errorIndexes, setErrorIndexes] = useState<number[]>([]);
+
+  const handleInputChange = (val: number, index: number) => {
+    setErrorIndexes(prevState => {
+      if (val > Number(maxScore)) {
+        if (!prevState.includes(index)) {
+          return [...prevState, index];
+        }
+      } else {
+        return prevState.filter(i => i !== index);
+      }
+      return prevState;
+    });
+  };
+
+  const [scores, setScores] = useState<{ teamA: number; teamB: number }[]>(
+    Array.from({ length: totalRounds }, () => ({ teamA: 0, teamB: 0 })),
+  );
+
+  const [result, setResult] = useState<{
+    teamAWins: number;
+    teamBWins: number;
+  }>({
+    teamAWins: 0,
+    teamBWins: 0,
+  });
+
+  const handleScoreChange = (
+    val: number,
+    index: number,
+    team: TeamsEnum.TEAM_A | TeamsEnum.TEAM_B,
+  ) => {
+    setScores(prevScores => {
+      const updatedScores = [...prevScores];
+      if (!updatedScores[index]) {
+        updatedScores[index] = { teamA: 0, teamB: 0 };
+      }
+      updatedScores[index][team] = val;
+      calculateResult(updatedScores);
+      return updatedScores;
+    });
+  };
+
+  const calculateResult = (
+    updatedScores: { teamA: number; teamB: number }[],
+  ) => {
+    let teamAWins = 0;
+    let teamBWins = 0;
+
+    updatedScores.forEach(score => {
+      if (score.teamA >= Number(maxScore) || score.teamB >= Number(maxScore)) {
+        if (score.teamA > score.teamB && score.teamA >= Number(maxScore)) {
+          teamAWins++;
+        } else if (
+          score.teamB > score.teamA &&
+          score.teamB >= Number(maxScore)
+        ) {
+          teamBWins++;
+        }
+      }
+    });
+
+    setResult({ teamAWins, teamBWins });
+  };
+
   return (
     <View
       style={[
@@ -70,11 +147,13 @@ const EditableScoreCard = ({
         style,
       ]}>
       {totalRounds > Length.length1 ? (
-        <View style={editableScoreCardStyles.mainScoreAbsolouteStyle}>
+        <View style={editableScoreCardStyles.mainScoreAbsoluteStyle}>
           <ScoreInput
             roundType={BracketBuilderEnum.SINGLE}
-            value="0"
+            value={result.teamAWins.toString()}
             onChangeValue={() => {}}
+            maxScore={maxScore}
+            maxLength={Length.length1}
           />
           <Text
             fontSize={rf(FontSizes.fontSmall2)}
@@ -83,8 +162,10 @@ const EditableScoreCard = ({
           />
           <ScoreInput
             roundType={BracketBuilderEnum.SINGLE}
-            value="0"
+            value={result.teamBWins.toString()}
             onChangeValue={() => {}}
+            maxScore={maxScore}
+            maxLength={Length.length1}
           />
         </View>
       ) : null}
@@ -100,10 +181,12 @@ const EditableScoreCard = ({
       <CustomeDropDown
         value={optionValue}
         onChange={val => {
-          setTotalRounds(val?.totalRounds);
+          val?.max_games && setTotalRounds(val?.max_games);
+          val?.max_score && setMaxScore(val.max_score);
+          val?.max_games && setMaxGames(val?.max_games);
         }}
         setValue={val => setOptionValue(val)}
-        data={gameRounds}
+        data={scoreFormatList}
         placeholder=""
         dropDownStyle={editableScoreCardStyles.bestOfPickerButton}
         selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
@@ -119,7 +202,7 @@ const EditableScoreCard = ({
             addPlayerStyle={[
               editableScoreCardStyles.playerMarginStyle,
               gameType !== BracketFormatEnum.DOUBLES &&
-                editableScoreCardStyles.singlePlayermargin,
+                editableScoreCardStyles.singlePlayerMargin,
             ]}
           />
           {gameType === BracketFormatEnum.DOUBLES && (
@@ -129,41 +212,52 @@ const EditableScoreCard = ({
         <View style={editableScoreCardStyles.gameScoreWrapper}>
           <FlatList
             data={Array.from({ length: totalRounds })}
-            renderItem={({}) => (
-              <View
-                style={
-                  totalRounds > Length.length1
-                    ? [
-                        editableScoreCardStyles.multipleScoreBoxStyle,
-                        scoreError && editableScoreCardStyles.errorBorder,
-                      ]
-                    : editableScoreCardStyles.singleScoreStyle
-                }>
-                <ScoreInput
-                  roundType={
+            renderItem={({ index }) => {
+              const hasError = errorIndexes.includes(index);
+              return (
+                <View
+                  style={
                     totalRounds > Length.length1
-                      ? BracketBuilderEnum.MULTIPLE
-                      : BracketBuilderEnum.SINGLE
-                  }
-                  value="0"
-                  onChangeValue={() => {}}
-                />
-                <Text
-                  fontSize={rf(FontSizes.fontSmall2)}
-                  style={editableScoreCardStyles.dashTextStyle}
-                  content="-"
-                />
-                <ScoreInput
-                  roundType={
-                    totalRounds > Length.length1
-                      ? BracketBuilderEnum.MULTIPLE
-                      : BracketBuilderEnum.SINGLE
-                  }
-                  value="0"
-                  onChangeValue={() => {}}
-                />
-              </View>
-            )}
+                      ? [
+                          editableScoreCardStyles.multipleScoreBoxStyle,
+                          hasError && editableScoreCardStyles.errorBorder,
+                        ]
+                      : editableScoreCardStyles.singleScoreStyle
+                  }>
+                  <ScoreInput
+                    roundType={
+                      totalRounds > Length.length1
+                        ? BracketBuilderEnum.MULTIPLE
+                        : BracketBuilderEnum.SINGLE
+                    }
+                    value="0"
+                    onChangeValue={val => {
+                      handleInputChange(Number(val), index);
+                      handleScoreChange(Number(val), index, TeamsEnum.TEAM_A);
+                    }}
+                    maxScore={maxScore}
+                  />
+                  <Text
+                    fontSize={rf(FontSizes.fontSmall2)}
+                    style={editableScoreCardStyles.dashTextStyle}
+                    content="-"
+                  />
+                  <ScoreInput
+                    roundType={
+                      totalRounds > Length.length1
+                        ? BracketBuilderEnum.MULTIPLE
+                        : BracketBuilderEnum.SINGLE
+                    }
+                    value="0"
+                    onChangeValue={val => {
+                      handleInputChange(Number(val), index);
+                      handleScoreChange(Number(val), index, TeamsEnum.TEAM_B);
+                    }}
+                    maxScore={maxScore}
+                  />
+                </View>
+              );
+            }}
           />
         </View>
         <View style={editableScoreCardStyles.secondTeamWrapper}>
@@ -172,7 +266,7 @@ const EditableScoreCard = ({
             addPlayerStyle={[
               editableScoreCardStyles.playerMarginStyle,
               gameType !== BracketFormatEnum.DOUBLES &&
-                editableScoreCardStyles.singlePlayermargin,
+                editableScoreCardStyles.singlePlayerMargin,
             ]}
           />
           {gameType === BracketFormatEnum.DOUBLES && (

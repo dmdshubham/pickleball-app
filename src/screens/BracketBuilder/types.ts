@@ -159,12 +159,14 @@ export interface AddPlayerProps {
   disabled?: boolean;
 }
 
-export interface ScoreInpuTypeProps {
+export interface ScoreInputTypeProps {
   roundType?: 'single' | 'multiple';
   totalRounds?: number;
   value: string;
   onChangeValue: (val: string) => void;
   isError?: boolean;
+  maxScore?: number | string
+  maxLength?: number
 }
 
 export interface AlertModalDataTypes {

@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, TextInput } from 'react-native';
 
 import { Color, CountInt, Length } from '@constants/common';
 import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
-import { ScoreInpuTypeProps } from '@screens/BracketBuilder/types';
+import { ScoreInputTypeProps } from '@screens/BracketBuilder/types';
 import { BracketBuilderEnum, KeyboardType } from '@enums/ENUM';
 
 const ScoreInput = ({
@@ -11,9 +11,31 @@ const ScoreInput = ({
   totalRounds,
   value,
   onChangeValue,
-  isError,
-}: ScoreInpuTypeProps) => {
+  maxScore,
+  maxLength = Length.length2,
+}: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
+
+  useEffect(() => {
+    if (maxScore) {
+      setScoreValue('');
+    }
+  }, [maxScore]);
+
+  useEffect(()=> {
+    if (scoreValue) {
+      onChangeValue(scoreValue)
+    }
+  },[scoreValue])
+
+  useEffect(()=>{
+    if (value) {
+      setScoreValue(value)
+    }
+  },[value])
+
+  const isError = Number(scoreValue) > Number(maxScore);
+  const scoreAchieved =  Number(scoreValue) === Number(maxScore);
   return (
     <View
       style={[
@@ -31,8 +53,11 @@ const ScoreInput = ({
           roundType === BracketBuilderEnum.MULTIPLE &&
             isError &&
             editableScoreCardStyles.multipleScoreInputError,
+            roundType === BracketBuilderEnum.MULTIPLE &&
+            scoreAchieved &&
+            editableScoreCardStyles.multipleScoreInputAchieved,
         ]}
-        maxLength={Length.length2}
+        maxLength={maxLength}
         onChangeText={setScoreValue}
         value={scoreValue}
         placeholder={String(CountInt.count0)}
