@@ -159,12 +159,14 @@ export interface AddPlayerProps {
   disabled?: boolean;
 }
 
-export interface ScoreInpuTypeProps {
+export interface ScoreInputTypeProps {
   roundType?: 'single' | 'multiple';
   totalRounds?: number;
   value: string;
   onChangeValue: (val: string) => void;
   isError?: boolean;
+  maxScore?: number | string
+  maxLength?: number
 }
 
 export interface AlertModalDataTypes {
@@ -324,7 +326,15 @@ export interface BracketCourtTypeProps {
   zipcode?: string;
 }
 
-export const statKeys = ["stat1", "stat2", "stat3", "stat4", "stat5", "stat6", "stat7"] as const
+export const statKeys = [
+  'stat1',
+  'stat2',
+  'stat3',
+  'stat4',
+  'stat5',
+  'stat6',
+  'stat7',
+] as const;
 
 export interface PlayerData {
   id: string;

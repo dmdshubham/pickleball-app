@@ -1,10 +1,10 @@
 import React from 'react';
 import { View } from 'react-native';
 import Text from '@components/Text';
-import { ArrowDown, ArrowUp } from '@assets/images';
+import { ArrowDown, ArrowUp, CheckCircle } from '@assets/images';
 import { Dropdown } from 'react-native-element-dropdown';
 import { styles } from './styles';
-import { CustomeDropDownProps } from './types';
+import { CustomDropDownProps, DropDownDataProps } from './types';
 
 const CustomeDropDown = ({
   data,
@@ -16,11 +16,13 @@ const CustomeDropDown = ({
   itemContainer,
   selectedTextStyle,
   onChange,
-}: CustomeDropDownProps) => {
-  const renderItem = item => {
+  placeholderStyle,
+}: CustomDropDownProps) => {
+  const renderItem = (item: DropDownDataProps) => {
     return (
       <View style={[styles.items, itemContainer]}>
         <Text content={item.label} style={styles.listTextStyle} />
+        {value === item?.value && <CheckCircle />}
       </View>
     );
   };
@@ -28,7 +30,7 @@ const CustomeDropDown = ({
     <Dropdown
       style={[styles.dropDownMainStyle, dropDownStyle]}
       containerStyle={[styles.dropDownContainerStyle, containerStyle]}
-      placeholderStyle={styles.placeHolderTextStyle}
+      placeholderStyle={[styles.placeHolderTextStyle, placeholderStyle]}
       selectedTextStyle={[styles.selectedTextStyle, selectedTextStyle]}
       iconStyle={styles.iconStyle}
       data={data}
@@ -43,6 +45,7 @@ const CustomeDropDown = ({
       }}
       renderRightIcon={visible => (visible ? <ArrowUp /> : <ArrowDown />)}
       renderItem={renderItem}
+      showsVerticalScrollIndicator={false}
     />
   );
 };
