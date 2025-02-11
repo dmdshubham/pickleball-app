@@ -1,5 +1,5 @@
 /* eslint-disable complexity */
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -101,6 +101,7 @@ const Courts = ({
     number[]
   >([]);
   const [totalCourts, setTotalCourts] = useState<number>(0);
+  const [hideDistance, setHideDistance] = useState<boolean>(false);
 
   const { courtsData, loading, refetch } = useFetchCourts(
     radius,
@@ -108,6 +109,15 @@ const Courts = ({
     searchedLocation?.longitude,
     favCourtIds
   );
+
+  useEffect(() => {
+    if (searchedLocation?.latitude === location?.latitude && 
+      searchedLocation?.longitude === location?.longitude) {
+      setHideDistance(false);
+    } else {
+      setHideDistance(true);
+    }
+  }, [searchedLocation, location]);
 
   useEffect(() => {
     locationChange(location);
@@ -365,6 +375,7 @@ const Courts = ({
                       colors={[Color.white]}
                     />
                   }
+                  hideDistance={hideDistance}
                 />
               </View>
             ) : (
