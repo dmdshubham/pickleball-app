@@ -17,6 +17,7 @@ interface CourtsListProps {
   ListFooterComponent?: FlatListProps<FlatList>['ListFooterComponent'];
   refreshControl?: FlatListProps<FlatList>['refreshControl']
   scrollEventThrottle?:FlatListProps<FlatList>['scrollEventThrottle']
+  hideDistance?: boolean
 }
 
 const CourtsList = ({
@@ -32,7 +33,8 @@ const CourtsList = ({
   onEndReachedThreshold,
   ListFooterComponent,
   refreshControl,
-  scrollEventThrottle
+  scrollEventThrottle,
+  hideDistance
 }: CourtsListProps) => {
   return (
     <FlatList
@@ -53,6 +55,7 @@ const CourtsList = ({
           selectedItem={selectedItem}
           setSelectedItem={setSelectedItem}
           isBorderSelection={isBorderSelection}
+          hideDistance={hideDistance}
         />
       )}
       ListFooterComponent={ListFooterComponent}

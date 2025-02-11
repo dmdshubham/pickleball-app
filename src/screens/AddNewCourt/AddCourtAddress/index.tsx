@@ -25,6 +25,9 @@ import { ClearButtonMode } from '@enums/ENUM';
 import { LongPressEvent } from 'react-native-maps';
 import { ShowGlobalToast } from '@utils/toastProvider';
 
+const NEW_LOCATION_LAT_DELTA = 0.0052;
+const NEW_LOCATION_LONG_DELTA = 0.0071;
+
 const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
   const customMapViewRef = useRef(null);
   const googlePlacesRef = useRef(null);
@@ -46,7 +49,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
     setMarkerPosition(null);
   };
 
-  const handleLongPress = async (event:LongPressEvent) => {
+  const handleLongPress = async (event: LongPressEvent) => {
     const { latitude, longitude } = event.nativeEvent.coordinate;
     const newMarkerPosition = { latitude, longitude };
 
@@ -94,8 +97,15 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
   const fetchLocation = useCallback(async () => {
     try {
       const position = await getCurrentPosition();
-      setLocation(position);
-    } catch (error) {}
+      const updatedPosition = {
+        ...position,
+        latitudeDelta: NEW_LOCATION_LAT_DELTA,
+        longitudeDelta: NEW_LOCATION_LONG_DELTA
+      };
+      setLocation(updatedPosition);
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.CREATE_LOCATION);
+    }
   }, []);
 
   useEffect(() => {

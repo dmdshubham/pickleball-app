@@ -28,12 +28,11 @@ import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
   APP,
-  FINAL_SUCCESS,
   PROFILE_AVAILABILITY,
   PROFILE_FAV_COURTS,
 } from '@constants/screens';
 import { RootState } from '@redux/store';
-import { useIsFocused } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
@@ -77,6 +76,15 @@ const ProfileFavCourts = ({ route }) => {
   const [viewHeight, setViewHeight] = useState(windowHeight);
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
   const { lat: currentLat, long: currentLong } = useLocation();
+
+  useFocusEffect(
+    useCallback(() => {
+      const fetchData = async () => {
+        await fetchCourts(route?.params?.radius ?? MapRadius);
+      };
+      fetchData();
+    }, [])
+  );
 
   useEffect(() => {
     getFavCourt();
