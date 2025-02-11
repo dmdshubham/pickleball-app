@@ -13,15 +13,19 @@ interface ThemeContextType {
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
+  children,
+}) => {
   const [themeMode, setThemeMode] = useState<ThemeMode>(Themes.DARK);
-  const [theme, setTheme] = useState(Appearance.getColorScheme() === 'dark' ? DarkTheme : LightTheme);
+  const [theme, setTheme] = useState(
+    Appearance.getColorScheme() === 'dark' ? DarkTheme : LightTheme,
+  );
 
   useEffect(() => {
     const updateTheme = () => {
       const systemTheme = Appearance.getColorScheme();
       if (themeMode === Themes.SYSTEM) {
-        setTheme(systemTheme ===  Themes.DARK ? DarkTheme : LightTheme);
+        setTheme(systemTheme === Themes.DARK ? DarkTheme : LightTheme);
       } else {
         setTheme(themeMode === Themes.DARK ? DarkTheme : LightTheme);
       }
@@ -36,11 +40,20 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const handleSetThemeMode = (mode: ThemeMode) => {
     setThemeMode(mode);
     const systemTheme = Appearance.getColorScheme();
-    setTheme(mode === Themes.SYSTEM ? (systemTheme === Themes.DARK ? DarkTheme : LightTheme) : mode === Themes.DARK ? DarkTheme : LightTheme);
+    setTheme(
+      mode === Themes.SYSTEM
+        ? systemTheme === Themes.DARK
+          ? DarkTheme
+          : LightTheme
+        : mode === Themes.DARK
+          ? DarkTheme
+          : LightTheme,
+    );
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, themeMode, setThemeMode: handleSetThemeMode }}>
+    <ThemeContext.Provider
+      value={{ theme, themeMode, setThemeMode: handleSetThemeMode }}>
       {children}
     </ThemeContext.Provider>
   );

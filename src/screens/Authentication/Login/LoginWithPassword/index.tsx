@@ -33,13 +33,14 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import PasswordInput from '@components/PasswordInput';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const LoginWithPassword = ({ route }) => {
   const { login, loading, authData } = useAuth();
   const {
     params: { email, password },
   } = route;
-
+  const { theme } = useTheme();
   useAuthNavigation(authData);
 
   const passwordInputRef = useRef(null);
@@ -101,7 +102,9 @@ const LoginWithPassword = ({ route }) => {
           <Button
             onPress={loginWithPassword}
             color={
-              isPasswordValid(passwordVal) ? Color.chineseBlack : Color.white
+              isPasswordValid(passwordVal)
+                ? theme.colors.text
+                : theme.colors.textActive
             }
             title={'Buttons.CONTINUE'}
             role={ButtonRole.primary}
