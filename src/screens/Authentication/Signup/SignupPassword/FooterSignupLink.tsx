@@ -1,11 +1,12 @@
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import React from 'react';
 import { styles } from './styles';
 import TextWrapper from '@components/TextWrapper';
 import { Labels } from '@constants/labels';
 import { Color } from '@constants/common';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface FooterSignupLinkProps {
   openPickleballWebsite: () => void;
@@ -17,6 +18,8 @@ const FooterSignupLink = ({
   openSignUpScreen,
 }: FooterSignupLinkProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   return (
     <TextWrapper style={styles.footer}>
       <Text
@@ -26,12 +29,12 @@ const FooterSignupLink = ({
           {
             text: t('Labels.common.Pickleball_Url'),
             onPress: openPickleballWebsite,
-            style: { color: Color.arcticLime },
+            style: { color: theme.colors.linkColor },
           },
           {
             text: t('Labels.common.Log_In'),
             onPress: openSignUpScreen,
-            style: { color: Color.arcticLime },
+            style: { color: theme.colors.linkColor },
           },
         ]}
       />

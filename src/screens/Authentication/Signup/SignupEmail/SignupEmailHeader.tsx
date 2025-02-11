@@ -1,11 +1,10 @@
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import React from 'react';
 import { View } from 'react-native';
 import TextWrapper from '@components/TextWrapper';
-import { Labels } from '@constants/labels';
-import { Color } from '@constants/common';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface SignupEmailHeaderProps {
   openPickleball: () => void;
@@ -13,6 +12,8 @@ interface SignupEmailHeaderProps {
 const SignupEmailHeader = ({ openPickleball }: SignupEmailHeaderProps) => {
   const pickleballUrl = 'Pickleball.com';
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   return (
     <View>
       <Text
@@ -26,7 +27,7 @@ const SignupEmailHeader = ({ openPickleball }: SignupEmailHeaderProps) => {
             {
               text: pickleballUrl,
               onPress: openPickleball,
-              style: { color: Color.arcticLime },
+              style: { color: theme.colors.linkColor },
             },
           ]}
           style={globalStyles.subHeading}

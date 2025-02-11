@@ -1,6 +1,5 @@
 import { StyleSheet, TextStyle } from 'react-native';
-import { Color, FontSizes, Fonts } from '../../constants/common';
-import { Labels } from '../../constants/labels';
+import { FontSizes, Fonts } from '../../constants/common';
 import { openPickleballWebsite } from '../../utils/authUtils';
 import Text from '../Text';
 import { LOGIN_IN, SIGNUP_EMAIL } from '../../constants/screens';
@@ -9,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface FooterProps {
   content: string;
@@ -21,6 +21,7 @@ export const baseTextStyle: TextStyle = {
 
 const Footer = ({ content }: FooterProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
   const userProps = useUserTrackingProps();
   const openLoginScreen = () => {
     replace(LOGIN_IN);
@@ -45,7 +46,7 @@ const Footer = ({ content }: FooterProps) => {
       return {
         text: t('Labels.common.Log_In'),
         onPress: openLoginScreen,
-        style: { color: Color.arcticLime, ...baseTextStyle },
+        style: { color: theme.colors.linkColor, ...baseTextStyle },
       };
     } else if (
       text?.includes(t('Labels.common.Sign_Up')) ||
@@ -54,7 +55,7 @@ const Footer = ({ content }: FooterProps) => {
       return {
         text: isLoginScreen(text),
         onPress: openSignUpScreen,
-        style: { color: Color.arcticLime, ...baseTextStyle },
+        style: { color: theme.colors.linkColor, ...baseTextStyle },
       };
     }
     return null;
@@ -65,12 +66,12 @@ const Footer = ({ content }: FooterProps) => {
   return (
     <Text
       content={content}
-      style={styles.footerText}
+      style={[styles.footerText, { color: theme.colors.text }]}
       links={[
         {
           text: t('Labels.common.Pickleball_Url'),
           onPress: openPickleballWebsite,
-          style: { color: Color.arcticLime, ...baseTextStyle },
+          style: { color: theme.colors.linkColor, ...baseTextStyle },
         },
         actionLink,
       ].filter(Boolean)}

@@ -10,7 +10,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import SignupEmailHeader from './SignupEmailHeader';
 
 import { useNavigation } from '@react-navigation/native';
-import { ButtonRole } from '../../../../constants/common';
+import { ButtonRole, Color } from '../../../../constants/common';
 import {
   isEmailValid,
   isStringOnly,
@@ -28,6 +28,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { SIGNUP_EMAIL } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type NavigationProp = StackNavigationProp<RootStackParamList>;
 
@@ -72,6 +73,7 @@ const SignupEmail = () => {
       });
     }
   };
+  const { theme } = useTheme();
 
   const openPickleball = () => {
     openPickleballWebsite();
@@ -127,7 +129,9 @@ const SignupEmail = () => {
             role={
               isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default
             }
-            color={''}
+            color={
+              isEmailValid(emailVal) ? theme.colors.textActive : Color.white
+            }
           />
           <TextWrapper style={globalStyles.footer}>
             <Footer
