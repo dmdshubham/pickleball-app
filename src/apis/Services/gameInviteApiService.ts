@@ -42,6 +42,7 @@ export const inviteGroupToPickupGameApi = async (
   const body = {
     game_id: inviteToGameParam.gameId,
     group_id: inviteToGameParam.group_id,
+    game_day_id: inviteToGameParam.gameDayId
   };
   const response = await postData(url, body);
   return response;

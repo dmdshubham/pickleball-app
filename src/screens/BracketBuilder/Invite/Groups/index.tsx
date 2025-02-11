@@ -18,10 +18,11 @@ import { resetPickupGameInviteData } from '@redux/reducers/inviteToGameSlice';
 const InviteGroups = ({
   route,
 }: {
-  route: { params: { userId: number; gameId: string } };
+  route: { params: { userId: number; gameId: string; gameDayId: string } };
 }) => {
   const isFocus = useIsFocused();
-  const { gameId } = route.params;
+  const { gameId, gameDayId } = route.params;
+
   const [selectedGroups, setSelectedGroups] = useState<number[]>([]);
   const dispatch = useDispatch();
   const [groupData, setGroupData] = useState<GroupsState>({ groups: [] });
@@ -45,21 +46,25 @@ const InviteGroups = ({
     }
   };
   const handleSendInvite = () => {
-    pickupGameInviteGroups({ gameId, group_id: selectedGroups });
+    pickupGameInviteGroups({
+      gameId,
+      group_id: selectedGroups,
+      gameDayId: gameDayId,
+    });
   };
 
   const isButtonDisabled = useMemo(() => {
     return selectedGroups.length === Length.length0;
   }, [selectedGroups.length, Length.length0]);
 
-  const invitedGroup = useMemo(() => {
+  const invite = useMemo(() => {
     return userGroupData.filter(item => selectedGroups.includes(item.id));
   }, [userGroupData, selectedGroups]);
 
   useEffect(() => {
     if (pickupGameInviteData === Status.SUCCESS && isFocused) {
       navigate(INVITE_SUCCESS, {
-        inviteMemberList: invitedGroup,
+        inviteMemberList: invite,
       });
     }
     return () => {
@@ -77,7 +82,7 @@ const InviteGroups = ({
       <View style={styles.buttonContainer}>
         <Button
           onPress={handleSendInvite}
-          color={Color.arcticLime}
+          color={Color.chineseBlack}
           role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
           disabled={isButtonDisabled}
           title={'Labels.brackets.sendInvites'}

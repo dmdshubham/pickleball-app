@@ -69,7 +69,7 @@ const InviteFriends = ({
           inviteMemberList: friendListInfo,
         });
       }
-    }, [gameInviteData, friendListInfo])
+    }, [gameInviteData, friendListInfo]),
   );
 
   const handleDelete = (uuid: string | number | undefined) => {
@@ -146,7 +146,6 @@ const InviteFriends = ({
             }
             onPress={() => setScanQRCode(true)}
             style={friendListStyles.scanQRButton}
-            color={Color.arcticLime}
             role={ButtonRole.primary}
             title={'Labels.brackets.scanQr'}
             titleStyle={friendListStyles.buttonTitle}
@@ -163,7 +162,6 @@ const InviteFriends = ({
             }
             onPress={() => setShowQRCode(true)}
             style={friendListStyles.scanQRButton}
-            color={Color.arcticLime}
             role={ButtonRole.primary}
             title={'Labels.brackets.shareQR'}
             titleStyle={friendListStyles.buttonTitle}

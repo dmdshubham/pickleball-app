@@ -1,5 +1,5 @@
 import { getData, putData } from '@apis/Config/commonRequests';
-import { GameRequestEndpointParams } from '../Types';
+import { GameRequestEndpointParams, PickupGameInvitationParams } from '../Types';
 import API_ENDPOINTS, { GAME_ENDPOINT, PICKUP_GAME_ENDPOINT } from '@apis/Config/apiEndpoints';
 
 export const gameRequestApi = async (
@@ -19,17 +19,17 @@ export const gameRequestAcceptApi = async (
 };
 
 export const pickupGameRequestRejectApi = async (
-  gameId: number,
+  params: PickupGameInvitationParams,
 ) => {
-  const url = `${PICKUP_GAME_ENDPOINT}/${gameId}/${API_ENDPOINTS.PICKUP_GAME_REQUEST_REJECT}`;
+  const url = `${PICKUP_GAME_ENDPOINT}/${API_ENDPOINTS.GAME_DAY}/${params.gameId}/${params.gameDayId}/${API_ENDPOINTS.PICKUP_GAME_REQUEST_REJECT}`;
   const response = await putData(url);
   return response;
 };
 
 export const pickupGameRequestAcceptApi = async (
-  gameId: number,
+  params: PickupGameInvitationParams,
 ) => {
-  const url = `${PICKUP_GAME_ENDPOINT}/${gameId}/${API_ENDPOINTS.PICKUP_GAME_REQUEST_ACCEPT}`;
+  const url = `${PICKUP_GAME_ENDPOINT}/${API_ENDPOINTS.GAME_DAY}/${params.gameId}/${params.gameDayId}/${API_ENDPOINTS.PICKUP_GAME_REQUEST_ACCEPT}`;
   const response = await putData(url);
   return response;
 };
@@ -43,9 +43,9 @@ export const gameRequestRejectApi = async (
 };
 
 export const pickupGameInvitationsApi = async (
-  gameId: number,
+  params: PickupGameInvitationParams,
 ) => {
-  const url = `${PICKUP_GAME_ENDPOINT}/${gameId}/${API_ENDPOINTS.GAME_INVITATIONS}`;
+  const url = `${PICKUP_GAME_ENDPOINT}/${API_ENDPOINTS.GAME_DAY}/${params?.gameId}/${params?.gameDayId}/${API_ENDPOINTS.GAME_INVITATIONS}`;
   const response = await getData(url);
   return response;
 };

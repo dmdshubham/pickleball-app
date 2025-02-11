@@ -25,6 +25,9 @@ const AlreadyAcceptedCard = ({ gameData }) => {
         isGameAccepted: true,
         isOrganiser: !!gameData?.is_organizer,
         gameFormatId: gameData.game_format_id,
+        gameDayId: gameData?.past_game_days?.[0]?.uuid
+          ? gameData?.past_game_days?.[0]?.uuid
+          : gameData?.upcoming_game_days?.[0]?.uuid,
       },
     });
   };

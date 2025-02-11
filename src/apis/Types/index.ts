@@ -65,6 +65,7 @@ export interface GameInviteEndpointParams {
   gameId: number;
   friends_ids?: string[];
   group_id?: number[];
+  gameDayId?: string;
 }
 
 export interface RemovePlayerEndpointParams {
@@ -75,4 +76,8 @@ export interface RemovePlayerEndpointParams {
 export interface pickupGameInviteEndpointParams {
   page?: number,
   limit?: number,
+}
+export interface PickupGameInvitationParams {
+  gameId?: string;
+  gameDayId?: string;
 }

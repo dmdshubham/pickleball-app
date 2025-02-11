@@ -245,6 +245,7 @@ export interface GamesCreatedProps {
     profile_picture: string;
   }[];
   showPlayerNameWithIcon?: boolean;
+  gameDayId?:string
 }
 
 export interface PickupCreatedGamesParams {
@@ -252,6 +253,7 @@ export interface PickupCreatedGamesParams {
   isOrganiser?: boolean;
   format?: BracketFormatEnum;
   gameId?: string;
+  gameDayId?:string
 }
 
 export interface PoolHeaderItem {

@@ -22,7 +22,7 @@ import PlayerSearchModal from '../components/PlayerSearchModal';
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
   const route = useRoute();
-  const { initialTab,gameId } = route.params;
+  const { initialTab,gameId,gameDayId } = route.params;
 
   const [isSearchEnable, setIsSearchEnable] = useState(false);
   const [selectedFriends, setSelectedFriends] = useState([]);
@@ -59,6 +59,7 @@ const InviteFriendsGroupContact = () => {
             setIsSearchEnable={setIsSearchEnable}
             initialTab={initialTab}
             gameId={gameId}
+            gameDayId={gameDayId}
             setSelectedFriends={setSelectedFriends}
           />
         </View>

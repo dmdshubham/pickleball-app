@@ -14,6 +14,7 @@ export interface GameData {
     organizer_last_name: string;
     organizer_profile_image?: string;
   };
+  game_day_id?:string
 }
 export interface GameNotAcceptedCardProps {
   gameData: GameData;
