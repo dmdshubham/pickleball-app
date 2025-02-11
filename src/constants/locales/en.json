@@ -106,7 +106,8 @@
     "PHONE_NUMBER": "phone number",
     "SEARCH_COUNTRY_CODE": "Search country code",
     "SEARCH_COUNTRY": "Search country",
-    "RATTING_FROM_PLACEHOLDER": "2.000"
+    "RATTING_FROM_PLACEHOLDER": "2.000",
+    "SELECT_SCORE_FORMAT":"Select score format"
   },
 
   "Labels": {
@@ -330,7 +331,8 @@
       "Date": "Date",
       "SelectDate": "Select Date",
       "errorTimes": "Please enter proper times. End time cannot be earlier than start time.",
-      "invalidTime": "Invalid Time"
+      "invalidTime": "Invalid Time",
+      "numberOfGames": "Number of Games"
     },
     "homeFeed": {
       "Nearby": "Nearby",
@@ -721,11 +723,11 @@
       "ends": "Ends",
       "endRepeat": "End repeat",
       "playoffFormat": "Playoff format",
-      "allowPlayersToEnterScore":"Allow players in the pool/court to enter their own scores",
-      "deleteGameText":"Are you sure you want to delete this game?",
-      "duplicateGameText":"Are you sure you want to duplicate this game?",
-      "endRepeatDate":"End repeat date",
-      "w" :"W",
+      "allowPlayersToEnterScore": "Allow players in the pool/court to enter their own scores",
+      "deleteGameText": "Are you sure you want to delete this game?",
+      "duplicateGameText": "Are you sure you want to duplicate this game?",
+      "endRepeatDate": "End repeat date",
+      "w": "W",
       "l": "L",
       "PE": "PE",
       "PA": "PA",

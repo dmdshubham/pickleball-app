@@ -353,3 +353,8 @@ export enum LeaderBoardTableEnums {
   POINT_DIFF_PERCENT = 'PD%',
   HEAD_TO_HEAD_PERCENT = 'H2H%',
 }
+
+export enum TeamsEnum {
+  TEAM_A = 'teamA',
+  TEAM_B = 'teamB',
+}

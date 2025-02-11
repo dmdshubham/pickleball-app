@@ -1,5 +1,6 @@
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import { getData } from '@apis/Config/commonRequests';
+import { CountInt } from '@constants/common';
 
 export const userProfileService = async (id: string) => {
   const response = await getData(API_ENDPOINTS.GET_USER_PROFILE + id);
@@ -16,14 +17,25 @@ export const getBlockedAccountList = async () => {
   return response;
 };
 
-export const getFollowingList = async (id: string,  searchQuery?: string) => {
-  const queryParam = searchQuery ? `?query=${searchQuery}` : '';
-  const response = await getData(`${API_ENDPOINTS.GET_FOLLOWING_LIST + id}${queryParam}`);
+export const getFollowingList = async (
+  id: string,
+  currentPage: number,
+  searchQuery?: string,
+) => {
+  const queryParam = searchQuery
+    ? `?page=${currentPage}&limit=${CountInt.count10}&query=${searchQuery}`
+    : `?page=${currentPage}&limit=${CountInt.count10}`;
+  const response = await getData(
+    `${API_ENDPOINTS.GET_FOLLOWING_LIST + id}${queryParam}`,
+  );
   return response;
 };
 
-export const getFollowersList = async (id: string) => {
-  const response = await getData(API_ENDPOINTS.GET_FOLLOWER_LIST + id);
+export const getFollowersList = async (id: string, currentPage: number) => {
+  const queryParam = `?page=${currentPage}&limit=${CountInt.count10}`;
+  const response = await getData(
+    `${API_ENDPOINTS.GET_FOLLOWER_LIST + id}${queryParam}`,
+  );
   return response;
 };
 

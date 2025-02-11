@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, FlatList, Pressable, TouchableOpacity } from 'react-native';
+import { View, Pressable, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import moment from 'moment-timezone';
 import { navigate } from '@utils/navUtils';
@@ -16,8 +16,9 @@ import styles from './styles';
 import { Color, DateFormat, HitSlop } from '@constants/common';
 import Text from '@components/Text';
 import { getLevelRange } from '../../../../../models/gameModel';
+import { FlatList } from 'react-native-gesture-handler';
 
-const HorizontalEventCalendar = ({ events }: Props) => {
+const HorizontalEventCalendar = ({ events = [] }: Props) => {
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
   const { t } = useTranslation();
@@ -25,7 +26,7 @@ const HorizontalEventCalendar = ({ events }: Props) => {
   const daysOfWeekData = getDaysOfWeek();
   const todayDate = moment().tz(moment.tz.guess()).format(DateFormat.YYYY_MM_DD);
 
-  const isEventDay = (date: string) => events.some(event => event.date === date);
+  const isEventDay = (date: string) => Array.isArray(events) && events.some(event => event.date === date);
 
   const handleDatePress = (date: string) => {
     if (isEventDay(date)) {
@@ -34,7 +35,7 @@ const HorizontalEventCalendar = ({ events }: Props) => {
     }
   };
 
-  const selectedEvents = events.find(event => event.date === selectedDate);
+  const selectedEvents = Array.isArray(events) ? events.find(event => event.date === selectedDate) : null;
 
   const renderDayItem = ({ item }) => {
     const isToday = item.date === todayDate;
@@ -97,8 +98,8 @@ const HorizontalEventCalendar = ({ events }: Props) => {
         gameLevel={gameLevel}
         participants={gamePlayers}
         style={styles.eventCardStyle}
-        playersTypeId= {item?.players_type_id}
-        gameFormatId= {item?.game_format_id}
+        playersTypeId={item?.players_type_id}
+        gameFormatId={item?.game_format_id}
       />
     );
   };
@@ -149,4 +150,3 @@ const HorizontalEventCalendar = ({ events }: Props) => {
 };
 
 export default HorizontalEventCalendar;
-

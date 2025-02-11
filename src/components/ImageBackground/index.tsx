@@ -20,7 +20,6 @@ const ImageBackground = ({
   startShadow = Opacity.opacity8,
 }: ImageBGProps) => {
   const { theme } = useTheme();
-  console.log('theme========', theme.dark);
 
   return (
     <View style={styles.container}>

@@ -14,7 +14,7 @@ export interface CardData {
 
 export interface CardProps {
   data: CardData;
-  handlePress: (val: string) => void;
+  handlePress: (val: string, id: number) => void;
   style?: ViewStyle;
 }
 
@@ -159,12 +159,14 @@ export interface AddPlayerProps {
   disabled?: boolean;
 }
 
-export interface ScoreInpuTypeProps {
+export interface ScoreInputTypeProps {
   roundType?: 'single' | 'multiple';
   totalRounds?: number;
   value: string;
   onChangeValue: (val: string) => void;
   isError?: boolean;
+  maxScore?: number | string
+  maxLength?: number
 }
 
 export interface AlertModalDataTypes {
@@ -232,7 +234,7 @@ export interface PlayerStatusBadgeProps {
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
   gameId?: string;
-  isOrganiser?:boolean;
+  isOrganiser?: boolean;
   playersPlayingData: {
     first_name: string;
     handle: string;
@@ -278,12 +280,10 @@ export interface SubPlayerItemProps {
 
 export interface PickupGameFormatListProps {
   description: string;
-  display_order?: string;
-  elimination_number?: string;
   id: string | number;
-  include_in_small_group_option?: boolean;
-  is_enabled?: boolean;
   title: string;
+  created_at?: string;
+  updated_at?: string;
 }
 
 interface GameInvitationResponse {
@@ -324,7 +324,15 @@ export interface BracketCourtTypeProps {
   zipcode?: string;
 }
 
-export const statKeys = ["stat1", "stat2", "stat3", "stat4", "stat5", "stat6", "stat7"] as const
+export const statKeys = [
+  'stat1',
+  'stat2',
+  'stat3',
+  'stat4',
+  'stat5',
+  'stat6',
+  'stat7',
+] as const;
 
 export interface PlayerData {
   id: string;
@@ -393,6 +401,7 @@ export interface PickupGamesDataType {
   system_location_id: number;
   use_waiting_list: boolean;
   uuid: string;
+  game_format_id: number;
 }
 
 export interface MyPickupGamesResponseType {

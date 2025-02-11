@@ -36,9 +36,11 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [isLoadMore, setIsLoadMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [filteredData, setFilteredData] = useState([]);
+  const [totalCourts, setTotalCourts] = useState(0);
 
   useEffect(() => {
     if (courtsData?.Data?.length > 0) {
+      setTotalCourts(courtsData.Total ?? 0)
       setFilteredData(prev => {
         const newCourtsData =
           currentPage === 1 ? courtsData?.Data : [...prev, ...courtsData.Data];
@@ -54,7 +56,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
       }
     }
     setIsLoadMore(false);
-  }, [courtsData?.Data, currentPage, dispatch]);
+  }, [courtsData?.Data]);
 
   useEffect(() => {
     if (
@@ -112,19 +114,17 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   };
 
   const handleLoadMore = () => {
-    const pageValue =
-      filteredData && filteredData?.length / Length.length10 + Length.length1;
-    if (Number.isInteger(pageValue)) {
-      if (pageValue > 1) setIsLoadMore(true);
-      setCurrentPage(pageValue);
-      loadMoreData(pageValue);
+    if((totalCourts > filteredData?.length) && (currentPage < totalCourts/Length.length20 )){
+      setIsLoadMore(true)
+      setCurrentPage(currentPage+1)
+      loadMoreData(currentPage+1);
     }
   };
 
   return (
     <View style={styles.mainContainer}>
       {loading && !isLoadMore && (
-        <ActivityIndicatorComponent visible={loading} />
+        <ActivityIndicatorComponent visible={loading} withModal={false} />
       )}
       <View style={styles.locationContainer}>
         {filteredData.length === 0 && !loading ? (

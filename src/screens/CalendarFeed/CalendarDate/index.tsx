@@ -65,8 +65,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
         : ShowGlobalToast('Alert.cannotAccessTheChannel', ToastEnumType.error);
     };
     const startTime = item?.start_date;
-    const endTIme = item?.end_date;
-    let eventTime = `${foramtDateToTime(startTime)}-${foramtDateToTime(endTIme)}`;
+    let eventTime = `${foramtDateToTime(startTime)} | ${item.num_of_games} ${t('Labels.exploreScreen.Games')}`;
     const gameLevel = `${getLevelRange(item.skill_min_level, item.skill_max_level)}`;
     let gamePlayers =
       item?.max_players === Length.length0
@@ -150,7 +149,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
           ) : null}
         </View>
       </TouchableOpacity>
-      {showEvents && (dateEvents?.length > Length.length0 || isToday ) ? (
+      {showEvents && (dateEvents?.length > Length.length0 || isToday) ? (
         <View style={styles.expandedContainer}>
           {dateEvents?.length === Length.length0 ? (
             <Text

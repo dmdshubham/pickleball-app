@@ -1,5 +1,5 @@
-import { TextStyle, ViewStyle } from 'react-native';
-export interface CustomeDropDownProps {
+import { StyleProp, TextStyle, ViewStyle } from 'react-native';
+export interface CustomDropDownProps {
   data: DropDownDataProps[];
   value: string | number;
   setValue: (val: number | string) => void;
@@ -9,10 +9,16 @@ export interface CustomeDropDownProps {
   itemContainer?: ViewStyle;
   selectedTextStyle?: TextStyle;
   onChange?: (val: DropDownDataProps) => void;
+  placeholderStyle?:StyleProp<TextStyle>
 }
 
 export interface DropDownDataProps {
   label: string;
   value: number | string;
-  totalRounds?: string | number;
+  max_score?: string | number;
+  max_games?: number;
+  game_best?: number;
+  is_enabled?: boolean;
+  win_difference?: number,
+
 }

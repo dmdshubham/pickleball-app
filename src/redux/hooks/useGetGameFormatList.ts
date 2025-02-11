@@ -16,10 +16,7 @@ const useGetGameFormatList = () => {
     setLoading(true);
     try {
       const response = await getPickupGameFormat();
-      const sortedData = response?.results?.bracket_formats.sort(
-        (a, b) => Number(a.display_order) - Number(b.display_order),
-      );
-      setPickupGameFormatList(sortedData);
+      setPickupGameFormatList(response);
       return response;
     } catch (err) {
       setError(API_ERROR_RESPONSE.DEFAULT_ERROR_MESSAGE);

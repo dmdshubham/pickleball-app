@@ -29,6 +29,7 @@ interface ListItemProps {
   selectedItem?: number | null;
   setSelectedItem?: (id: number | null) => void;
   isBorderSelection?: boolean;
+  hideDistance?: boolean;
 }
 
 const ListItem = ({
@@ -38,6 +39,7 @@ const ListItem = ({
   selectedItem,
   setSelectedItem,
   isBorderSelection = false,
+  hideDistance = false,
 }: ListItemProps) => {
   const { t } = useTranslation();
   const userProps = useUserTrackingProps();
@@ -47,9 +49,9 @@ const ListItem = ({
   const checkIfFav = (court: Court) => {
     return favCourtIds?.locations
       ? favCourtIds?.locations?.some(
-        (location: { location_id: number }) =>
-          location?.location_id === court?.location_id,
-      )
+          (location: { location_id: number }) =>
+            location?.location_id === court?.location_id,
+        )
       : favCourtIds?.includes(court?.location_id);
   };
 
@@ -67,8 +69,8 @@ const ListItem = ({
     if (isBorderSelection) {
       setSelectedItem
         ? setSelectedItem(
-          selectedItem === item?.location_id ? null : item?.location_id,
-        )
+            selectedItem === item?.location_id ? null : item?.location_id,
+          )
         : handleToggleFavourite(item?.location_id);
     } else {
       if (!isGuestLogin) {
@@ -113,8 +115,8 @@ const ListItem = ({
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />
-            {item?.distance_from_loc
-              ? (() => {
+            {!hideDistance && item?.distance_from_loc ? (
+              (() => {
                 const distance = getConvertedDistance(item.distance_from_loc);
                 return distance !== ZERO_MILES ? (
                   <View style={styles.distanceContainer}>
@@ -132,7 +134,7 @@ const ListItem = ({
                   </View>
                 ) : null;
               })()
-              : null}
+            ) : null}
 
             {item?.court_availability ? (
               <Text

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, FlatList, TouchableOpacity, Linking } from 'react-native';
+import { View, TouchableOpacity, Linking } from 'react-native';
 import { styles } from './styles';
 import { CloseYellow, PickleballYellow } from '@assets/images';
 import Text from '@components/Text';
@@ -17,6 +17,7 @@ import LocationDeniedView from '@components/LocationDeniedView';
 import { isiOS } from '@constants/platform';
 import { openSettings } from 'react-native-permissions';
 import { OPEN_APP_SETTINGS } from '@constants/settingConstants';
+import { FlatList } from 'react-native-gesture-handler';
 
 const GamesNearYou = ({ handleClose, onLocationPress }: closeButtonProps) => {
   const { t } = useTranslation();

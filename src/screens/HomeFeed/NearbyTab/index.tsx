@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
@@ -76,12 +77,15 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const { userData } = useGetUserDetails();
   const { willing_to_travel_miles } = userData || {};
 
+  const startDate = moment().subtract(2, DateFormat.days).utc().format();
+  const endDate = moment().add(4, DateFormat.days).utc().format();
+
   useFocusEffect(
     useCallback(() => {
       if (!isGuestLogin) {
         fetchCalendarMonthEvents(
-          currentDate.format(DateFormat.MM),
-          currentDate.format(DateFormat.YYYY),
+          startDate,
+          endDate,
         );
       }
     }, [currentDate]),

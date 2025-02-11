@@ -219,7 +219,7 @@ const FriendsFeed = () => {
       <CustomMap
         location={location}
         radius={sliderValue}
-        courts={courtsData}
+        courts={courtsData?.Data}
         showBottomSheet={true}
         favCourtIds={[]}
         isFullScreenMap={true}

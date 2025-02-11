@@ -549,8 +549,8 @@ export const editableScoreCardStyles = StyleSheet.create({
     backgroundColor: Color.transparent,
     padding: rw(Spacing.medium1),
     width: null,
-    // height: null,
-    borderRadius: Spacing.xxSmall,
+    borderRadius: BorderRadius.small3,
+    height:Percentages.hundred
   },
   multipleRoundInputStyle: {
     color: Color.white,
@@ -569,7 +569,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
-  mainScoreAbsolouteStyle: {
+  mainScoreAbsoluteStyle: {
     position: Position.absolute,
     flexDirection: FlexDirection.row,
     alignSelf: Alignment.center,
@@ -605,7 +605,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     alignSelf: Alignment.center,
     marginLeft: rw(Spacing.small3),
   },
-  singlePlayermargin: {
+  singlePlayerMargin: {
     marginBottom: Spacing.xxSmall,
   },
   playerProfileAndTexrStyle: {
@@ -621,6 +621,9 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
   multipleScoreInputError: {
     color: Color.errorRed,
+  },
+  multipleScoreInputAchieved:{
+    color: Color.arcticLime
   },
   errorBorder: {
     borderColor: Color.errorRed,

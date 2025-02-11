@@ -1,5 +1,4 @@
 import {
-  FlatList,
   Image,
   TextInput,
   TouchableOpacity,
@@ -38,6 +37,7 @@ import { t } from 'i18next';
 import { Fragment, useEffect, useState } from 'react';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { FlatList } from 'react-native-gesture-handler';
 
 const PlayerSearchModal = ({
   data,
@@ -73,13 +73,14 @@ const PlayerSearchModal = ({
     };
   }, [searchText]);
 
-  useEffect(() => {
-    if (debouncedSearchText) {
-      getUserFollowingList(userData?.uuid, debouncedSearchText);
-    } else {
-      getUserFollowingList(userData?.uuid);
-    }
-  }, [debouncedSearchText]);
+  //TODO: GETTING CRASH IN RECORD A GAME SCREEN BECAUSE OF THIS API CALL SO COMMENTED THIS AS OF NOW JAY AND SHUBHAM WILL CHANGE THE API
+  // useEffect(() => {
+  //   if (debouncedSearchText) {
+  //     getUserFollowingList(userData?.uuid, debouncedSearchText);
+  //   } else {
+  //     getUserFollowingList(userData?.uuid);
+  //   }
+  // }, [debouncedSearchText]);
 
   const onChangeText = (text: string) => {
     const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');

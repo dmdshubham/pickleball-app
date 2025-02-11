@@ -5,18 +5,18 @@ import { styles } from './styles';
 import { showLayoutAnimation } from '@utils/commonUtils';
 
 const ToggleSwitch = ({ onChangeToggle, isToggled }: ToggleSwitchProps) => {
-  const [isEnabled, setIsEnabled] = useState(false);
+  const [isEnabled, setIsEnabled] = useState(isToggled || false);
 
   const toggleSwitch = () => {
     showLayoutAnimation();
-    setIsEnabled(!isEnabled);
-  };
-
-  useEffect(() => {
+    setIsEnabled((prev) => {
+      const newState = !prev;
     if (onChangeToggle) {
-      onChangeToggle(isEnabled);
+      onChangeToggle(newState);
     }
-  }, [isEnabled]);
+      return newState;
+    });
+  };
 
   useEffect(() => {
     if (isToggled) {

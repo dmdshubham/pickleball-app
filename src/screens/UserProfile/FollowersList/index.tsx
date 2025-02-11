@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import globalStyles from '@styles/globalStyles';
@@ -14,16 +14,27 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import EmptyStateComponent from '../component/EmptyStateComponent';
 import { push } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
+import { PointValue } from '@constants/common';
+import PaginationFooter from '@components/PaginationFooter';
 
 const FollowersList = () => {
   const { t } = useTranslation();
   const route = useRoute();
+  const onEndReachedCalledDuringMomentum = useRef(false);
   const { userId } = route?.params;
   const [searchText, setSearchText] = useState('');
   const [followersList, setFollowersList] = useState([]);
 
-  const { followersData, loading, error, getUserFollowersList } =
-    useGetUserFollowingList();
+  const {
+    followersData,
+    loading,
+    error,
+    getUserFollowersList,
+    hasMoreData,
+    loadingMore,
+    loadMoreUser,
+    page,
+  } = useGetUserFollowingList();
   const { followUser, unFollowUser } = useFollowUser();
 
   useEffect(() => {
@@ -67,6 +78,17 @@ const FollowersList = () => {
 
   const handleSearch = () => {};
 
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
+
+  const handleLoadMore = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedCalledDuringMomentum.current = true;
+      loadMoreUser();
+    }
+  };
+
   return (
     <View style={[globalStyles.flex1, styles.container]}>
       <ActivityIndicatorComponent visible={loading} />
@@ -85,13 +107,17 @@ const FollowersList = () => {
         data={followersList}
         extraData={followersList}
         renderItem={renderContactItem}
-        keyExtractor={item => item.uuid}
+        keyExtractor={(item, index) => index.toString()}
+        onMomentumScrollBegin={resetMomentumFlag}
+        onEndReachedThreshold={PointValue.point5}
+        onEndReached={handleLoadMore}
         ItemSeparatorComponent={() => <View style={styles.sepreterView}></View>}
         ListEmptyComponent={() => (
           <View style={styles.alignCenter}>
             {!loading && <EmptyStateComponent text={''} />}
           </View>
         )}
+        ListFooterComponent={() => (loadingMore ? <PaginationFooter /> : null)}
       />
     </View>
   );

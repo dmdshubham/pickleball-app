@@ -9,7 +9,7 @@ import {
 } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import React, { useEffect, useState } from 'react';
-import { FlatList, ScrollView, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import Text from '../../components/Text';
 import {
   Color,
@@ -21,6 +21,7 @@ import {
 import SkillRatingsFilter from './SkillRatingsFilter';
 import { styles } from './styles';
 import { ItemProps, closeButtonProps } from './types';
+import { FlatList, ScrollView } from 'react-native-gesture-handler';
 
 const Filters = ({
   filterData,

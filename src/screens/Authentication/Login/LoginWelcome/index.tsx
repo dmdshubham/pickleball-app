@@ -2,14 +2,9 @@ import React, { useEffect } from 'react';
 import { Platform, View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
-import globalStyles, { commonStyles } from '../../../../styles/globalStyles';
+import { commonStyles } from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
-import {
-  ButtonRole,
-  Color,
-  Opacity,
-  Percentages,
-} from '../../../../constants/common';
+import { ButtonRole, Opacity, Percentages } from '../../../../constants/common';
 import {
   LOGIN_IN,
   SIGNUP_EMAIL,
@@ -20,7 +15,6 @@ import { openPickleballWebsite } from '../../../../utils/authUtils';
 import {
   LoginButtonIcon,
   PickleballGo,
-  PickleballIcon,
   PickleballLogo,
   SPLASH_IMAGE,
 } from '../../../../assets/images';
@@ -48,10 +42,9 @@ const LoginWelcome = () => {
   const { loading } = useSelector(state => state.reducer.emailVerification);
   const userProps = useUserTrackingProps();
   const { theme } = useTheme();
-  console.log('theme', theme.dark);
 
   const styles = createStyles(theme);
-  const globalStyle = commonStyles(theme);
+  const globalStyles = commonStyles(theme);
 
   const requestLocationPermission = async () => {
     const permission = Platform.select({
@@ -110,14 +103,14 @@ const LoginWelcome = () => {
         <ActivityIndicatorComponent visible={loading} />
         <PickleballLogo />
         <Text
-          style={globalStyle.primaryText}
+          style={globalStyles.primaryText}
           content={'Labels.authentication.Welcome_to'}
         />
         <PickleballGo />
         <TextWrapper>
           <Text
             content={'Labels.authentication.Welcome_Note'}
-            style={[globalStyle.subHeading, styles.paddingHorizontal5]}
+            style={[globalStyles.subHeading, styles.paddingHorizontal5]}
           />
         </TextWrapper>
         <View style={styles.btnLogin}>
