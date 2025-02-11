@@ -13,6 +13,7 @@ export interface UserTopTabProps {
   friendListInfo?:[]
   gameId:string
   setSelectedFriends: () => void;
+  gameDayId?:string
 }
 export interface Friend {
   uuid: string;

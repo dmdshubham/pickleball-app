@@ -105,6 +105,7 @@ const InviteTopTab = ({
   friendListInfo,
   gameId,
   setSelectedFriends,
+  gameDayId,
 }: UserTopTabProps) => {
   return (
     <View style={globalStyles.flex1}>
@@ -121,6 +122,7 @@ const InviteTopTab = ({
               setIsSearchEnable={setIsSearchEnable}
               tabName={INVITE_FRIENDS_TAB}
               gameId={gameId}
+              gameDayId={gameDayId}
               setSelectedFriends={setSelectedFriends}
             />
           )}
@@ -129,12 +131,12 @@ const InviteTopTab = ({
         <Tab.Screen
           name={INVITE_GROUP_TAB}
           component={InviteGroups}
-          initialParams={{ userId, gameId }}
+          initialParams={{ userId, gameId, gameDayId }}
         />
         <Tab.Screen
           name={INVITE_CONTACTS_TAB}
           component={InviteContacts}
-          initialParams={{ userId, gameId }}
+          initialParams={{ userId, gameId, gameDayId }}
         />
       </Tab.Navigator>
     </View>
