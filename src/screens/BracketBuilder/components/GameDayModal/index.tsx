@@ -13,6 +13,8 @@ import {
   ArrowCircleRight,
   CheckCircle,
   CrossIcon,
+  InvitedIcon,
+  WaitingIcon,
 } from '@assets/images';
 import Text from '@components/Text';
 import {
@@ -106,13 +108,17 @@ const GameDayModal = ({
         </View>
 
         <View style={gameDayPopupStyles.timeAndIconWrapper}>
-          {item?.user_status === UserStatus.PLAYING ? (
+          {item?.user_status === UserStatus.ACCEPTED ? (
             <CheckCircle
               pathStroke={isToday ? Color.iris : Color.white}
               rectFill={isToday ? Color.white : Color.iris}
               width={IconSize.large2}
               height={IconSize.large2}
             />
+          ) : item?.user_status === UserStatus.WAITING_LISTED ? (
+            <WaitingIcon />
+          ) : item?.user_status === UserStatus.PENDING ? (
+            <InvitedIcon />
           ) : null}
           <Text
             style={gameDayPopupStyles.itemTimeText}

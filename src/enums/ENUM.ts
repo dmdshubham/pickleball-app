@@ -360,8 +360,8 @@ export enum TeamsEnum {
 }
 
 export enum UserStatus {
-  PLAYING = 'Playing',
-  NOT_PLAYING = 'Not playing',
-  WAITING_LIST = 'Waiting list',
-  INVITED = 'Invited',
+  ACCEPTED = 'Accepted',
+  DELETED = 'Deleted',
+  WAITING_LISTED = 'Waitlisted',
+  PENDING = 'Pending',
 }
