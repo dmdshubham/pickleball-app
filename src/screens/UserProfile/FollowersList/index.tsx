@@ -14,7 +14,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import EmptyStateComponent from '../component/EmptyStateComponent';
 import { push } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
-import { PointValue } from '@constants/common';
+import { CountInt, PointValue } from '@constants/common';
 import PaginationFooter from '@components/PaginationFooter';
 
 const FollowersList = () => {
@@ -43,9 +43,15 @@ const FollowersList = () => {
 
   useFocusEffect(
     useCallback(() => {
-      getUserFollowersList(userId);
+      getUserFollowersList(userId, page);
     }, []),
   );
+
+  useEffect(() => {
+    if (page > CountInt.count1) {
+      getUserFollowersList(userId, page);
+    }
+  }, [page]);
 
   const handleFollow = (id: string) => {
     const updateList = (list: any) => {
