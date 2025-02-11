@@ -48,7 +48,6 @@ const LoginWelcome = () => {
   const { loading } = useSelector(state => state.reducer.emailVerification);
   const userProps = useUserTrackingProps();
   const { theme } = useTheme();
-  console.log('theme', theme.dark);
 
   const styles = createStyles(theme);
   const globalStyle = commonStyles(theme);
