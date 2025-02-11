@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList, View, RefreshControl } from 'react-native';
 import moment from 'moment';
-import { DateData } from 'react-native-calendars';
 import Text from '@components/Text';
 import Header from '@components/Header';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
@@ -22,12 +21,14 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { getPickupGameFormat, rf } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { CalendarImg } from '@assets/images';
-import { scheduleGameDayData } from '../../../data/DummyDataList';
-import { CellRendererProps, PickupGamesDataType } from '../types';
+import {
+  CellRendererProps,
+  MyPickupGamesResponseType,
+  PickupGamesDataType,
+} from '../types';
 import { bracketBuilderStyles, gameCardStyles } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
 import GameCard from '../components/MyGameCard';
-import CalendarDateSelectModal from '@components/CalendarModal';
 import GameDayModal from '../components/GameDayModal';
 import { SwitchHeaderButton } from '../components/SwitchHeaderButton';
 import PaginationFooter from '@components/PaginationFooter';
@@ -42,7 +43,13 @@ import { useGameRequest } from '@redux/hooks/useGameRequest';
 import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
-import { Invite } from '@screens/HomeFeed/NewsList/Types/types';
+import { scheduleGameDayData } from '../../../data/DummyDataList';
+
+interface GameDayItemProps {
+  uuid: string;
+  start_time: string;
+  user_status: string;
+}
 
 const MyGames = () => {
   const onEndReachedCalledDuringMomentum = useRef(false);
@@ -50,20 +57,17 @@ const MyGames = () => {
   const [selectedTab, setSelectedTab] = useState<string>(
     BracketBuilderEnum.MY_GAMES,
   );
-  const [showCalendar, setShowCalendar] = useState<boolean>(false);
-  const [selectedDate, setSelectedDate] = useState<DateData>({
-    year: CountInt.count0,
-    month: CountInt.count0,
-    day: CountInt.count0,
-    timestamp: CountInt.count0,
-    dateString: '',
-  });
+  const [showPickADateModal, setShowPickADateModal] = useState<boolean>(false);
   const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
-  const [filterInvitesByDate, setFilterInvitesByDate] = useState<Invite[]>([]);
-  const [filterGamesByDate, setFilterGamesByDate] = useState<
-    PickupGamesDataType[]
-  >([]);
   const [refreshing, setRefreshing] = useState<boolean>(false);
+  const [tabSelected, setTabSelected] = useState<string>('');
+  const [gameDayInfo, setGameDateInfo] = useState<{
+    upcomingGameDay: GameDayItemProps[];
+    pastGameDay: GameDayItemProps[];
+  }>({
+    upcomingGameDay: [],
+    pastGameDay: [],
+  });
 
   const {
     myPickupGames,
@@ -87,21 +91,6 @@ const MyGames = () => {
     requestActionSuccess,
   } = useGameRequest();
 
-  useEffect(() => {
-    if (invitedList?.data) {
-      setFilterInvitesByDate(invitedList?.data);
-    }
-  }, [invitedList?.data]);
-
-  useEffect(() => {
-    if (myPickupGames?.data) {
-      setFilterGamesByDate(myPickupGames?.data);
-    }
-  }, [myPickupGames?.data]);
-
-  const today = new Date();
-  const maxDate = today.setMonth(today.getMonth() + Length.length1);
-  const minDate = today.setMonth(today.getMonth() - Length.length2);
   const isGuestLogin = isGuestUser();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -149,10 +138,15 @@ const MyGames = () => {
     val: string,
     gameId: string,
     gameFormatId: number,
+    data: PickupGamesDataType,
   ) => {
     switch (val) {
       case BracketBuilderEnum.GAME_DAY:
         setShowGameDayModal(true);
+        setGameDateInfo({
+          upcomingGameDay: data?.upcoming_game_days,
+          pastGameDay: data?.past_game_days,
+        });
         break;
       case BracketBuilderEnum.EDIT:
         navigate(BRACKET_PICKUP_PICKLEBALL, {
@@ -235,34 +229,6 @@ const MyGames = () => {
     });
   };
 
-  const _filterInvites = useCallback(
-    (date: string) => {
-      if (invitedList?.data) {
-        let updateData = invitedList?.data.filter(
-          item =>
-            moment(item?.date_time_start).format(DateFormat.MMM_DD_YYYY) ===
-            moment(date).format(DateFormat.MMM_DD_YYYY),
-        );
-        setFilterInvitesByDate(updateData);
-      }
-    },
-    [invitedList?.data],
-  );
-
-  const _filterGames = useCallback(
-    (date: string) => {
-      if (myPickupGames?.data) {
-        let updateData = myPickupGames?.data.filter(
-          item =>
-            moment(item?.date_time_start).format(DateFormat.MMM_DD_YYYY) ===
-            moment(date).format(DateFormat.MMM_DD_YYYY),
-        );
-        setFilterGamesByDate(updateData);
-      }
-    },
-    [myPickupGames?.data],
-  );
-
   const onRefresh = () => {
     setRefreshing(true);
     if (selectedTab === BracketBuilderEnum.MY_GAMES) {
@@ -272,13 +238,6 @@ const MyGames = () => {
         setRefreshing(false),
       );
     }
-    setSelectedDate({
-      year: CountInt.count0,
-      month: CountInt.count0,
-      day: CountInt.count0,
-      timestamp: CountInt.count0,
-      dateString: '',
-    });
   };
 
   return (
@@ -315,7 +274,7 @@ const MyGames = () => {
             />
             <Button
               title={'Buttons.PICK_DATE'}
-              onPress={() => setShowCalendar(true)}
+              onPress={() => setShowPickADateModal(true)}
               color={Color.white}
               sideImageComponent={
                 <CalendarImg
@@ -332,8 +291,8 @@ const MyGames = () => {
         ) : null}
         {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <FlatList
-            data={filterGamesByDate}
-            extraData={filterGamesByDate}
+            data={myPickupGames?.data}
+            extraData={myPickupGames?.data}
             refreshControl={
               <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
             }
@@ -355,7 +314,12 @@ const MyGames = () => {
                 )}
                 location={item.location_description}
                 onPressOptions={val =>
-                  _handleOptionSelect(val, item?.uuid, item?.game_format_id)
+                  _handleOptionSelect(
+                    val,
+                    item?.uuid,
+                    item?.game_format_id,
+                    item,
+                  )
                 }
                 onPressGame={() =>
                   onPressGameCard(
@@ -372,8 +336,8 @@ const MyGames = () => {
           />
         ) : (
           <FlatList
-            data={filterInvitesByDate}
-            extraData={filterInvitesByDate}
+            data={invitedList?.data}
+            extraData={invitedList?.data}
             showsVerticalScrollIndicator={false}
             onEndReached={handleLoadMoreInvited}
             onMomentumScrollBegin={resetMomentumInvited}
@@ -417,31 +381,25 @@ const MyGames = () => {
             }
           />
         )}
-        <CalendarDateSelectModal
-          isVisible={showCalendar}
-          minDate={minDate}
-          maxDate={maxDate}
-          onPressClose={() => setShowCalendar(false)}
-          markedDates={{
-            [selectedDate?.dateString]: {
-              selected: true,
-              disableTouchEvent: true,
-            },
-          }}
-          onDayPress={(day: DateData) => {
-            setSelectedDate(day);
-            setShowCalendar(false);
-            if (selectedTab === BracketBuilderEnum.MY_GAMES) {
-              _filterGames(day.dateString);
-            } else {
-              _filterInvites(day.dateString);
-            }
-          }}
-        />
         <GameDayModal
           onRequestClose={() => setShowGameDayModal(false)}
           isVisible={showGameDayModal}
+          data={
+            tabSelected === BracketBuilderEnum.UPCOMING
+              ? gameDayInfo?.upcomingGameDay
+              : gameDayInfo?.pastGameDay
+          }
+          onChangeTab={val => setTabSelected(val)}
+          isShowTopTabs
+          headerTitle='Labels.brackets.gameDay'
+        />
+        <GameDayModal
+          onRequestClose={() => setShowPickADateModal(false)}
+          isVisible={showPickADateModal}
           data={scheduleGameDayData}
+          onChangeTab={val => setTabSelected(val)}
+          isShowTopTabs={false}
+           headerTitle='Labels.brackets.allGameDays'
         />
       </View>
     </CommonSafeAreaView>

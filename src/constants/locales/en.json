@@ -802,7 +802,8 @@
       "waitlistedText": "No players currently marked as Waitlisted.",
       "invitedText": "No players currently marked as Invited.",
       "at": "at",
-      "allMatchedMarkedAsCompleted": "All unplayed matches will be marked as completed. This will complete the game day."
+      "allMatchedMarkedAsCompleted": "All unplayed matches will be marked as completed. This will complete the game day.",
+      "allGameDays": "All game days"
     },
     "toast": {
       "success": "Success",

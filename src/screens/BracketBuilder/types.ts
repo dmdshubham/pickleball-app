@@ -402,6 +402,16 @@ export interface PickupGamesDataType {
   use_waiting_list: boolean;
   uuid: string;
   game_format_id: number;
+  upcoming_game_days: {
+    uuid: string;
+    start_time: string;
+    user_status: string;
+  }[];
+  past_game_days: {
+    uuid: string;
+    start_time: string;
+    user_status: string;
+  }[];
 }
 
 export interface MyPickupGamesResponseType {
