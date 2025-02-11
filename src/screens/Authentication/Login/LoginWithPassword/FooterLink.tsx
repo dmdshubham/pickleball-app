@@ -1,13 +1,12 @@
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import React from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 import TextWrapper from '@components/TextWrapper';
-import { Labels } from '@constants/labels';
-import { Color } from '@constants/common';
 import { Links } from '@constants/links';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface LoginFooterLinkProps {
   openPickleball: () => void;
@@ -19,6 +18,8 @@ const LoginFooterLink = ({
   openSignUpScreen,
 }: LoginFooterLinkProps) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   return (
     <View>
       <TextWrapper style={styles.spaceStyle} />
@@ -30,12 +31,12 @@ const LoginFooterLink = ({
             {
               text: Links.Pickleball_Url,
               onPress: openPickleball,
-              style: { color: Color.arcticLime },
+              style: { color: theme.colors.linkColor },
             },
             {
               text: t('Labels.authentication.Reset_Password'),
               onPress: openSignUpScreen,
-              style: { color: Color.arcticLime },
+              style: { color: theme.colors.linkColor },
             },
           ]}
         />

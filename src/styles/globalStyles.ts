@@ -22,6 +22,7 @@ import {
   zIndex,
 } from '../constants/common';
 import { isAndroid } from '../constants/platform';
+import { DarkTheme, LightTheme } from './theme/theme';
 
 const globalStyles = StyleSheet.create({
   primaryText: {
@@ -272,3 +273,224 @@ export const toastStyles = StyleSheet.create({
     fontWeight: FontWeight.medium,
   },
 });
+
+export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    primaryText: {
+      color: theme.colors.text,
+      fontSize: FontSizes.fontLarge6,
+      lineHeight: Spacing.xxLarge3,
+      fontFamily: Fonts.workSansMedium,
+    },
+    secondaryText: {
+      fontFamily: Fonts.sfProRegular,
+      fontSize: FontSizes.fontSmall2,
+      color: theme.colors.text,
+      lineHeight: Spacing.medium4,
+    },
+    subHeading: {
+      fontFamily: Fonts.sfProRegular,
+      fontSize: FontSizes.fontMedium1,
+      color: theme.colors.text,
+      lineHeight: Spacing.large3,
+      marginTop: Spacing.small4,
+    },
+    header2: {
+      color: theme.colors.text,
+      fontSize: FontSizes.fontMedium1,
+      lineHeight: Spacing.large3,
+      fontFamily: Fonts.workSansMedium,
+    },
+    header3: {
+      fontSize: FontSizes.fontMedium1,
+      lineHeight: Spacing.large3,
+      fontFamily: Fonts.workSansMedium,
+      marginLeft: Spacing.small2,
+    },
+    normalText: {
+      color: theme.colors.text,
+      fontSize: FontSizes.fontSmall2,
+      lineHeight: Spacing.medium3,
+      fontFamily: Fonts.sfProRegular,
+    },
+    smallText: {
+      color: theme.colors.text,
+      fontSize: FontSizes.fontSmall0,
+      lineHeight: Spacing.medium4,
+      fontFamily: Fonts.sfProRegular,
+    },
+    footer: {
+      marginTop: Spacing.large3,
+      alignItems: Alignment.center,
+    },
+    imgBgContainer: {
+      flexGrow: Spacing.xSmall1,
+      padding: Spacing.large3,
+      justifyContent: Alignment.flex_end,
+    },
+    margin50: {
+      marginTop: isAndroid ? Spacing.large2 : Spacing.xxSmall,
+      marginBottom: Spacing.large3,
+    },
+    marginRight12: {
+      marginRight: Spacing.medium2,
+    },
+    marginBottom16: {
+      marginBottom: Spacing.medium4,
+    },
+    marginBottom11: {
+      marginBottom: 11.5,
+    },
+    marfinLeft8: {
+      marginLeft: Spacing.small4,
+    },
+    centeredView: {
+      flex: Spacing.xSmall1,
+      justifyContent: Alignment.flex_end,
+      alignItems: Alignment.center,
+      backgroundColor: 'rgba(103, 101, 109, 0.7)',
+    },
+    modalView: {
+      width: Percentages.hundred,
+      backgroundColor: Color.black,
+      borderTopStartRadius: Spacing.large3,
+      borderTopEndRadius: Spacing.large3,
+      shadowColor: Color.black,
+      shadowOffset: {
+        width: Dimension.xxxxSmall1,
+        height: Spacing.small1,
+      },
+      shadowOpacity: Opacity.opacity2,
+      shadowRadius: BorderRadius.small2,
+      elevation: Height.height5,
+      paddingBottom: Dimension.medium1,
+      maxHeight: Percentages.percent90,
+    },
+    extraStyle: {
+      marginBottom: Spacing.medium4,
+      width: Percentages.percent80,
+    },
+    points: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    topTabText: {
+      color: theme.colors.text,
+      fontSize: FontSizes.fontLarge2,
+      lineHeight: Spacing.xLarge3,
+      fontFamily: Fonts.workSansMedium,
+    },
+    topDisableTabText: {
+      color: Color.aquaMarine1,
+      fontSize: FontSizes.fontLarge2,
+      lineHeight: Spacing.xLarge3,
+      fontFamily: Fonts.workSansMedium,
+    },
+    marginBottom8: {
+      marginBottom: Spacing.small4,
+    },
+    marginTop16: {
+      marginTop: Spacing.medium4,
+    },
+    marginTop24: {
+      marginTop: Spacing.large3,
+    },
+    width80: {
+      width: Percentages.percent80,
+    },
+    marginTop8: {
+      marginTop: Spacing.small4,
+    },
+    marginTop4: {
+      marginTop: Spacing.small2,
+    },
+    yelloCircle: {
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: Color.arcticLime,
+      width: Dimension.xSmall3,
+      height: Dimension.xSmall3,
+      borderRadius: Dimension.medium1 / 2,
+    },
+    editPencil: {
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      backgroundColor: Color.arcticLime,
+      width: Dimension.xSmall3,
+      height: Dimension.xSmall3,
+      borderRadius: Dimension.xSmall3 / 2,
+    },
+    flex1: {
+      flex: 1,
+    },
+    marginBottom40: {
+      marginBottom: Spacing.xxLarge3,
+    },
+    loadingStyle: {
+      flex: 1,
+      justifyContent: Alignment.center,
+      alignItems: Alignment.center,
+      position: Position.absolute,
+      top: Spacing.xxSmall,
+      bottom: Spacing.xxSmall,
+      left: Spacing.xxSmall,
+      right: Spacing.xxSmall,
+      backgroundColor: 'rgba(0, 0, 0, 0.5)',
+      zIndex: 1000,
+    },
+    dotSeperator: {
+      backgroundColor: Color.arcticLime,
+      height: Dimension.xxxSmall1,
+      width: Dimension.xxxSmall1,
+      borderRadius: Dimension.xxxSmall1,
+      marginHorizontal: Spacing.small3,
+    },
+    whiteDotSeparator: {
+      backgroundColor: Color.white,
+    },
+    safeAreaView: {
+      flex: 1,
+      backgroundColor: Color.black,
+    },
+    marginBottom24: {
+      marginBottom: Spacing.large3,
+    },
+    safeareaViewStyle: {
+      flex: Dimension.xxxxSmall2,
+      backgroundColor: Color.black,
+      paddingTop: Spacing.large3,
+    },
+    indicatorOverlay: {
+      backgroundColor: Color.transparent,
+    },
+    largePadding: {
+      padding: Spacing.large3,
+    },
+    fullHeightModal: {
+      height: Percentages.percent90,
+    },
+    listBottomView: {
+      height: Dimension.xLarge2,
+    },
+    flexGrow: {
+      flexGrow: Spacing.xSmall1,
+    },
+    shadow: {
+      elevation: Elevation.elevation5,
+      shadowColor: Color.dimGray,
+      shadowOffset: {
+        height: Height.height10,
+        width: Width.width1,
+      },
+      shadowOpacity: Opacity.opacity3,
+      shadowRadius: Radius.radius10,
+    },
+    modalStyle: { width: Percentages.hundred, alignSelf: Alignment.center },
+    blurViewStyle: {
+      position: Position.absolute,
+      top: Spacing.xxSmall,
+      left: Spacing.xxSmall,
+      bottom: Spacing.xxSmall,
+      right: Spacing.xxSmall,
+    },
+  });
