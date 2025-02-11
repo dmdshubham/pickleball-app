@@ -291,10 +291,10 @@ export enum DateFormat {
   HH_mm = 'HH:mm',
   ddd_MMM_DD = 'ddd MMM DD',
   hh_mm_a = 'hh:mm a',
-  days= 'days',
+  days = 'days',
   ddd = 'ddd',
-  day= 'day',
-  dddd_DD_MMM = 'dddd, DD MMM'
+  day = 'day',
+  dddd_DD_MMM = 'dddd, DD MMM',
 }
 
 export enum Alignment {
@@ -567,6 +567,7 @@ export enum SliceNames {
   removePlayer = 'removePlayer',
   editPickupGameDetails = 'editPickupGameDetails',
   deletePickupGame = 'deletePickupGame',
+  pickupOptimalGroup = 'pickupOptimalGroup',
 }
 
 export enum GameType {
@@ -888,7 +889,7 @@ export enum Flex {
   flex3 = 3,
 }
 
-export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']
+export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 
 export enum pickupGameViewType {
   upcomingGames = 'upcoming-games',

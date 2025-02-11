@@ -182,7 +182,7 @@ export interface GameEventProps {
   };
   channel_url: string;
   how_many_joined: number;
-  num_of_games:number
+  num_of_games: number;
 }
 export interface CalendarDateEvents {
   date: string;
@@ -545,4 +545,26 @@ export interface DeletePickupGameStateTypes {
   deleteGameResponse: DeletePickupGameSuccessTypes | null;
   loading: boolean;
   error: string | undefined | null;
+}
+
+export interface GetPickupOptimalGroupResponseTypes {
+  optimal_groups: optimalGroupsType[];
+}
+export interface optimalGroupsType {
+  groups_x: number;
+  groups_y: number;
+  group_size_x: number;
+  group_size_y: number;
+  max_courts: number;
+  display_text: string;
+}
+
+export interface optimalModifyGroupsType {
+  groups_x: number;
+  groups_y: number;
+  group_size_x: number;
+  group_size_y: number;
+  max_courts: number;
+  label: string;
+  value: string;
 }

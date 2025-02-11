@@ -1136,9 +1136,15 @@ export const poolsCourtList = [
   { label: 'Any Court Count', value: 1, totalRounds: 3 },
   { label: '2 Court', value: 2, totalRounds: 1 },
 ];
-export const poolsDumyList = [
-  { label: '5 pools of 5', value: 1, totalRounds: 3 },
-  { label: '4 pools of 4', value: 2, totalRounds: 1 },
+
+export const poolsDummyCourtList = [
+  { label: '1 Court', value: 1 },
+  { label: '2 Court', value: 2 },
+  { label: '3 Court', value: 3 },
+  { label: '4 Court', value: 4 },
+  { label: '5 Court', value: 5 },
+  { label: '6 Court', value: 6 },
+  { label: '7 Court', value: 7 },
 ];
 
 export const scheduleGameDayData = [

@@ -58,6 +58,7 @@ import upcomingGameSlice from '@screens/HomeFeed/NewsTab/reducers/upcomingGameSl
 import removeFromGameSlice from './removeFromGameSlice';
 import editPickupGameDetailsSlice from './editPickupGameDetailsSlice';
 import deletePickupGameSlice from './deletePickupGameSlice';
+import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -118,6 +119,7 @@ const appReducer = combineReducers({
   removePlayerFromGame: removeFromGameSlice,
   editPickupGameDetails: editPickupGameDetailsSlice,
   deletePickupGame: deletePickupGameSlice,
+  pickupOptimalGroup: getPickupOptimalGroupSlice,
 });
 
 const rootReducer = (state, action) => {
