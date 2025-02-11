@@ -85,7 +85,7 @@ const SignupPassword = ({ route }) => {
         return false;
       }
     } else {
-      if (password !== confirmPassword || password.length < 8) {
+      if (password !== confirmPassword || password.length < Length.length8) {
         return false;
       } else {
         return true;
