@@ -803,7 +803,8 @@
       "invitedText": "No players currently marked as Invited.",
       "at": "at",
       "allMatchedMarkedAsCompleted": "All unplayed matches will be marked as completed. This will complete the game day.",
-      "allGameDays": "All game days"
+      "allGameDays": "All game days",
+      "noGamesDayToShowYet": "No game days to show yet"
     },
     "toast": {
       "success": "Success",

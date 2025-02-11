@@ -5,6 +5,7 @@ import { ANIMATION_TYPE } from '@constants/enum';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
   bracketBuilderStyles,
+  gameCardStyles,
   gameDayPopupStyles,
 } from '@screens/BracketBuilder/styles';
 import {
@@ -145,6 +146,20 @@ const GameDayModal = ({
     );
   };
 
+  const gameDayEmptyList = () => {
+    return (
+      <View style={gameCardStyles.listEmptyContainer}>
+        <Text
+          style={bracketBuilderStyles.noGamesText}
+          color={Color.lightWhite}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={rf(FontSizes.fontMedium1)}
+          content="Labels.brackets.noGamesDayToShowYet"
+        />
+      </View>
+    );
+  };
+
   return (
     <ModalView
       showBlurBackground
@@ -193,6 +208,7 @@ const GameDayModal = ({
           keyExtractor={(_, index) => index?.toString()}
           renderItem={renderGameDayItem}
           ItemSeparatorComponent={() => <ItemSeparatorComponent />}
+          ListEmptyComponent={gameDayEmptyList}
         />
         </View>
         {/* TODO: COMMENTED AS OF NOW THIS NEED TO BE CHECKED WITH BE FOR THE FUNCTIONALITY OF THIS AND ALSO WITH THE NICK  */}
