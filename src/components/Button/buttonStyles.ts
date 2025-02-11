@@ -206,7 +206,7 @@ const buttonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       ...baseButtonContainer,
       backgroundColor: Color.black,
       borderColor: theme.colors.primary,
-      borderWidth: 1,
+      borderWidth: Spacing.xSmall1,
       color: Color.white,
     },
     defaultContainer: {
