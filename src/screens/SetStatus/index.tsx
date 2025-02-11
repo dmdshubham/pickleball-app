@@ -208,11 +208,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
               fromSetStatus={true}
             />
           </View>
-          {loading ? (
-            <ActivityIndicatorComponent visible={loading} withModal={false} />
-          ) : (
-            renderContent(tabName)
-          )}
+          {renderContent(tabName)}
           {tabName !== Labels.setStatus.Want_To_Play ? (
             <View style={styles.bottomSpace}>
               <OnboardingFooter

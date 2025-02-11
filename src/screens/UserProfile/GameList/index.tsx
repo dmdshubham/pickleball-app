@@ -83,7 +83,8 @@ const GamesListScreen = () => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.buttonContainer}>
+      {/* Commented code as per Nick Suggestion. PG-2183 */}
+      {/* <View style={styles.buttonContainer}>
         <Button
           width={Percentages.percent48}
           title={t('Labels.contacts.resultsRecorded')}
@@ -110,7 +111,7 @@ const GamesListScreen = () => {
           titleStyle={styles.fontSmall14}
           onPress={() => setSelectedOption(GameResult.PENDING)}
         />
-      </View>
+      </View> */}
       <FlatList
         data={gamesResults}
         extraData={gamesResults}
