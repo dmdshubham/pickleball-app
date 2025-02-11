@@ -28,7 +28,6 @@ const ToggleButton = ({
           isListView ? 'ToggleButtons.VIEW_MAP' : 'ToggleButtons.VIEW_LIST'
         }
         onPress={toggleView}
-        color={Color.white}
         role={ButtonRole.primary}
       />
     </View>
