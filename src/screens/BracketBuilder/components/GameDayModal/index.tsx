@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View, ViewStyle } from 'react-native';
 import moment from 'moment';
 import { ANIMATION_TYPE } from '@constants/enum';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
   bracketBuilderStyles,
+  gameCardStyles,
   gameDayPopupStyles,
 } from '@screens/BracketBuilder/styles';
 import {
@@ -26,7 +27,7 @@ import {
 } from '@constants/common';
 import { rf, rw } from '@utils/commonUtils';
 import { SwitchHeaderButton } from '../SwitchHeaderButton';
-import { BracketBuilderEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, UserStatus } from '@enums/ENUM';
 import ModalView from '@components/ModalView';
 import { FlatList } from 'react-native-gesture-handler';
 
@@ -34,18 +35,19 @@ interface GameDayModalProps {
   isVisible: boolean;
   onRequestClose: () => void;
   data?: {
-    date: string;
-    isToday: boolean;
-    time: string;
-    isSelected: boolean;
+    uuid: string;
+    start_time: string;
+    user_status: string;
   }[];
+  onChangeTab: (val: string) => void;
+  isShowTopTabs?: boolean;
+  headerTitle?: string;
 }
 interface GameDayItemProps {
   item: {
-    date: string;
-    isToday: boolean;
-    time: string;
-    isSelected: boolean;
+    uuid: string;
+    start_time: string;
+    user_status: string;
   };
 }
 interface PaginationItemProps {
@@ -56,12 +58,24 @@ const GameDayModal = ({
   isVisible,
   onRequestClose,
   data,
+  onChangeTab,
+  isShowTopTabs,
+  headerTitle,
 }: GameDayModalProps) => {
   const [selectedTab, setSelectedTab] = useState<string>(
     BracketBuilderEnum.UPCOMING,
   );
+
+  useEffect(() => {
+    if (isShowTopTabs && onChangeTab && selectedTab) {
+      onChangeTab(selectedTab);
+    }
+  }, [selectedTab, isShowTopTabs]);
+
   const renderGameDayItem = ({ item }: GameDayItemProps) => {
-    const isToday = item?.date === moment().format(DateFormat.ddd_MMM_DD);
+    const gameDayDate = moment(item?.start_time).format(DateFormat.ddd_MMM_DD);
+    const isToday = gameDayDate === moment().format(DateFormat.ddd_MMM_DD);
+    const gameTime = moment(item?.start_time).format(DateFormat.HH_MM_A);
 
     return (
       <View
@@ -73,7 +87,7 @@ const GameDayModal = ({
           <Text
             style={gameDayPopupStyles.itemDateText}
             fontSize={rf(FontSizes.fontMedium1)}
-            content={item.date}
+            content={gameDayDate}
           />
           {isToday ? (
             <>
@@ -92,7 +106,7 @@ const GameDayModal = ({
         </View>
 
         <View style={gameDayPopupStyles.timeAndIconWrapper}>
-          {item?.isSelected ? (
+          {item?.user_status === UserStatus.PLAYING ? (
             <CheckCircle
               pathStroke={isToday ? Color.iris : Color.white}
               rectFill={isToday ? Color.white : Color.iris}
@@ -103,7 +117,7 @@ const GameDayModal = ({
           <Text
             style={gameDayPopupStyles.itemTimeText}
             fontSize={rf(FontSizes.fontMedium1)}
-            content={item.time}
+            content={gameTime}
           />
         </View>
       </View>
@@ -132,6 +146,20 @@ const GameDayModal = ({
     );
   };
 
+  const gameDayEmptyList = () => {
+    return (
+      <View style={gameCardStyles.listEmptyContainer}>
+        <Text
+          style={bracketBuilderStyles.noGamesText}
+          color={Color.lightWhite}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={rf(FontSizes.fontMedium1)}
+          content="Labels.brackets.noGamesDayToShowYet"
+        />
+      </View>
+    );
+  };
+
   return (
     <ModalView
       showBlurBackground
@@ -144,7 +172,7 @@ const GameDayModal = ({
         <Text
           color={Color.white}
           fontSize={rf(FontSizes.fontLarge2)}
-          content="Labels.brackets.gameDay"
+          content={headerTitle ?? ''}
         />
         <TouchableOpacity
           style={bracketBuilderStyles.popupHeaderCrossIcon}
@@ -158,6 +186,7 @@ const GameDayModal = ({
         </TouchableOpacity>
       </View>
       <View style={gameDayPopupStyles.childContainer}>
+        {isShowTopTabs ? (
         <View style={gameDayPopupStyles.topButtonRowContainer}>
           <SwitchHeaderButton
             selected={selectedTab === BracketBuilderEnum.UPCOMING}
@@ -171,6 +200,7 @@ const GameDayModal = ({
             onPress={() => setSelectedTab(BracketBuilderEnum.PAST)}
           />
         </View>
+        ) : null}
         <View style={gameDayPopupStyles.gameDayListWrapper}>
         <FlatList
           data={data}
@@ -178,44 +208,48 @@ const GameDayModal = ({
           keyExtractor={(_, index) => index?.toString()}
           renderItem={renderGameDayItem}
           ItemSeparatorComponent={() => <ItemSeparatorComponent />}
+          ListEmptyComponent={gameDayEmptyList}
         />
         </View>
-        <View>
-        <FlatList
-          horizontal
-          style={gameDayPopupStyles.horizontalListStyle}
-          ItemSeparatorComponent={() => (
-            <ItemSeparatorComponent
-              style={gameDayPopupStyles.paginationItemSeparatorStyle}
+        {/* TODO: COMMENTED AS OF NOW THIS NEED TO BE CHECKED WITH BE FOR THE FUNCTIONALITY OF THIS AND ALSO WITH THE NICK  */}
+        {/* {isShowTopTabs && data && data?.length > Length.length10 ? (
+          <View>
+            <FlatList
+              horizontal
+              style={gameDayPopupStyles.horizontalListStyle}
+              ItemSeparatorComponent={() => (
+                <ItemSeparatorComponent
+                  style={gameDayPopupStyles.paginationItemSeparatorStyle}
+                />
+              )}
+              data={Array.from({ length: Length.length5 })}
+              keyExtractor={(_, index) => index?.toString()}
+              renderItem={renderPaginationItem}
+              ListHeaderComponent={() => (
+                <TouchableOpacity
+                  style={gameDayPopupStyles.arrowLeftButton}
+                  activeOpacity={Opacity.opacity7}
+                  onPress={() => {}}>
+                  <ArrowCircleLeft
+                    height={rw(IconSize.iconSize36)}
+                    width={rw(IconSize.iconSize36)}
+                  />
+                </TouchableOpacity>
+              )}
+              ListFooterComponent={() => (
+                <TouchableOpacity
+                  style={gameDayPopupStyles.arrowRightButton}
+                  activeOpacity={Opacity.opacity7}
+                  onPress={() => {}}>
+                  <ArrowCircleRight
+                    height={rw(IconSize.iconSize36)}
+                    width={rw(IconSize.iconSize36)}
+                  />
+                </TouchableOpacity>
+              )}
             />
-          )}
-          data={Array.from({ length: Length.length5 })}
-          keyExtractor={(_, index) => index?.toString()}
-          renderItem={renderPaginationItem}
-          ListHeaderComponent={() => (
-            <TouchableOpacity
-              style={gameDayPopupStyles.arrowLeftButton}
-              activeOpacity={Opacity.opacity7}
-              onPress={() => {}}>
-              <ArrowCircleLeft
-                height={rw(IconSize.iconSize36)}
-                width={rw(IconSize.iconSize36)}
-              />
-            </TouchableOpacity>
-          )}
-          ListFooterComponent={() => (
-            <TouchableOpacity
-              style={gameDayPopupStyles.arrowRightButton}
-              activeOpacity={Opacity.opacity7}
-              onPress={() => {}}>
-              <ArrowCircleRight
-                height={rw(IconSize.iconSize36)}
-                width={rw(IconSize.iconSize36)}
-              />
-            </TouchableOpacity>
-          )}
-        />
-        </View>
+          </View>
+        ) : null} */}
       </View>
     </ModalView>
   );

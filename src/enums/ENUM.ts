@@ -358,3 +358,10 @@ export enum TeamsEnum {
   TEAM_A = 'teamA',
   TEAM_B = 'teamB',
 }
+
+export enum UserStatus {
+  PLAYING = 'Playing',
+  NOT_PLAYING = 'Not playing',
+  WAITING_LIST = 'Waiting list',
+  INVITED = 'Invited',
+}
