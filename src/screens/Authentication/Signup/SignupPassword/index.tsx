@@ -14,7 +14,7 @@ import {
 } from '../../../../constants/screens';
 import { Buttons, Labels, Placeholders } from '../../../../constants/labels';
 import { IconsLibrary } from '../../../../components/Icon/iconsLibrary';
-import { ButtonRole, Color } from '../../../../constants/common';
+import { ButtonRole, Color, Length } from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import { useSignupNavigation } from '@redux/hooks/useSignupNavigation';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
@@ -77,6 +77,22 @@ const SignupPassword = ({ route }) => {
     }
   };
 
+  const getColor = () => {
+    if (changePassword) {
+      if (password && confirmPassword) {
+        return true;
+      } else {
+        return false;
+      }
+    } else {
+      if (password !== confirmPassword || password.length < 8) {
+        return false;
+      } else {
+        return true;
+      }
+    }
+  };
+
   return (
     <ImageBackground>
       <ActivityIndicatorComponent visible={loading} />
@@ -129,13 +145,7 @@ const SignupPassword = ({ route }) => {
             onPress={handleContinue}
             title={'Buttons.CONTINUE'}
             role={handleButtonRole()}
-            color={
-              (changePassword && password && confirmPassword) ||
-              password !== confirmPassword ||
-              password.length < 8
-                ? theme.colors.textActive
-                : Color.white
-            }
+            color={getColor() ? theme.colors.textActive : Color.white}
           />
           {!changePassword ? (
             <FooterSignupLink
