@@ -49,7 +49,7 @@ const Text = ({
 
     links.forEach((link, index) => {
       if (link.text) {
-        const linkIndex = contentToProcess?.indexOf(link.text);
+        const linkIndex = contentToProcess?.lastIndexOf(link.text);
         if (linkIndex !== -1) {
           if (linkIndex > 0) {
             contentElements.push(
