@@ -107,7 +107,7 @@
     "SEARCH_COUNTRY_CODE": "Search country code",
     "SEARCH_COUNTRY": "Search country",
     "RATTING_FROM_PLACEHOLDER": "2.000",
-    "SELECT_SCORE_FORMAT":"Select score format"
+    "SELECT_SCORE_FORMAT": "Select score format"
   },
 
   "Labels": {
@@ -358,7 +358,8 @@
       "MinutesRead": "min read",
       "Friends": "friends",
       "Playing": "playing",
-      "PlayingPickleball": "playing pickleball"
+      "PlayingPickleball": "playing pickleball",
+      "at": "at"
     },
     "availability": {
       "Availability_Header": "When do you play?",
