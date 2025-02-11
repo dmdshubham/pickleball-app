@@ -101,11 +101,7 @@ const LoginWithPassword = ({ route }) => {
           />
           <Button
             onPress={loginWithPassword}
-            color={
-              isPasswordValid(passwordVal)
-                ? theme.colors.text
-                : theme.colors.textActive
-            }
+            color={theme.colors.textActive}
             title={'Buttons.CONTINUE'}
             role={ButtonRole.primary}
           />

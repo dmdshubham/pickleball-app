@@ -61,7 +61,6 @@ export const DeleteAccountAlert = ({
               width={Percentages.percent45}
               title={'Buttons.CONTINUE'}
               role={ButtonRole.primary}
-              color={Color.white}
               onPress={onHandleContinue}
             />
           </View>
