@@ -68,16 +68,17 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
         isGameAccepted: false,
         isOrganiser: isUserOrganiser(),
         gameFormatId: gameData.game_format_id,
+        gameDayId: gameData.game_day_id,
       },
     });
   };
 
   const handlePressAccept = useCallback(() => {
-    acceptPickupGameRequest(gameData.uuid);
+    acceptPickupGameRequest(gameData.uuid, gameData.game_day_id);
   }, []);
 
   const handlePressDecline = useCallback(() => {
-    rejectPickupGameRequest(gameData.uuid);
+    rejectPickupGameRequest(gameData.uuid, gameData.game_day_id);
   }, []);
 
   useEffect(() => {

@@ -30,6 +30,7 @@ const PickupCreatedGames = () => {
     isGameAccepted = false,
     isOrganiser = false,
     gameFormatId,
+    gameDayId,
   } = route.params;
 
   const { userData } = useSelector(
@@ -53,6 +54,7 @@ const PickupCreatedGames = () => {
             isGameAccepted={isGameAccepted}
             gameId={gameId}
             isOrganiser={isOrganiser}
+            gameDayId={gameDayId}
           />
         );
       case BracketBuilderEnum.POOLS:

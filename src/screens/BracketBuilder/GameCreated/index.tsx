@@ -45,6 +45,7 @@ const GamesCreated = ({
   isOrganiser,
   playersPlayingData,
   showPlayerNameWithIcon,
+  gameDayId,
 }: GamesCreatedProps) => {
   const { t } = useTranslation();
 
@@ -75,7 +76,7 @@ const GamesCreated = ({
   useFocusEffect(
     useCallback(() => {
       if (gameId) {
-        getPickupGameInvitations(gameId);
+        getPickupGameInvitations(gameId, gameDayId);
       }
     }, [gameId]),
   );
@@ -155,11 +156,11 @@ const GamesCreated = ({
 
   const handlePressAccept = useCallback(() => {
     setIsAcceptPressed(true);
-    acceptPickupGameRequest(gameId);
+    acceptPickupGameRequest(gameId, gameDayId);
   }, []);
   const handlePressDecline = useCallback(() => {
     setIsDeclinePressed(true);
-    rejectPickupGameRequest(gameId);
+    rejectPickupGameRequest(gameId, gameDayId);
   }, []);
 
   const continueJoinGame = () => {
@@ -170,7 +171,7 @@ const GamesCreated = ({
   useEffect(() => {
     if (requestActionSuccess && isAcceptPressed) {
       setShowJoinSuccess(true);
-      getPickupGameInvitations(gameId);
+      getPickupGameInvitations(gameId, gameDayId);
     } else if (requestActionSuccess && isDeclinePressed) {
       navigation.goBack();
     }

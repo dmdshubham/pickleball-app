@@ -245,6 +245,7 @@ export interface GamesCreatedProps {
     profile_picture: string;
   }[];
   showPlayerNameWithIcon?: boolean;
+  gameDayId?:string
 }
 
 export interface PickupCreatedGamesParams {
@@ -252,6 +253,7 @@ export interface PickupCreatedGamesParams {
   isOrganiser?: boolean;
   format?: BracketFormatEnum;
   gameId?: string;
+  gameDayId?:string
 }
 
 export interface PoolHeaderItem {
@@ -402,6 +404,14 @@ export interface PickupGamesDataType {
   use_waiting_list: boolean;
   uuid: string;
   game_format_id: number;
+  upcoming_game_days:Array<MyPickupGameDayType>
+  past_game_days:Array<MyPickupGameDayType>
+}
+
+export interface MyPickupGameDayType {
+  uuid: string
+  start_time: string;
+  user_status: string;
 }
 
 export interface MyPickupGamesResponseType {

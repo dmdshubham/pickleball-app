@@ -76,3 +76,7 @@ export interface pickupGameInviteEndpointParams {
   page?: number,
   limit?: number,
 }
+export interface PickupGameInvitationParams {
+  gameId?: string;
+  gameDayId?: string;
+}

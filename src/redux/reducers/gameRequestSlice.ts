@@ -6,7 +6,7 @@ import {
   pickupGameRequestAcceptApi,
   pickupGameRequestRejectApi,
 } from '@apis/Services/gameRequestApiService';
-import { GameRequestEndpointParams } from '@apis/Types';
+import { GameRequestEndpointParams, PickupGameInvitationParams } from '@apis/Types';
 import { SliceNames, ToastEnumType } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
@@ -57,10 +57,10 @@ export const gameRequestReject = createAsyncThunk(
 
 export const pickupGameInvitations = createAsyncThunk(
   `${SliceNames.gameRequest}/pickupGameInvitationsSlice`,
-  async (gameId: string, { rejectWithValue }) => {
+  async (params: PickupGameInvitationParams, { rejectWithValue }) => {
     try {
-      const response = await pickupGameInvitationsApi(gameId);
-      return { response, gameId };
+      const response = await pickupGameInvitationsApi(params);
+      return { response, params };
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GAME_REQUEST_REJECT);
       return rejectWithValue(error);
@@ -70,10 +70,10 @@ export const pickupGameInvitations = createAsyncThunk(
 
 export const pickupGameRequestAccept = createAsyncThunk(
   `${SliceNames.gameRequest}/pickupGameRequestAcceptSlice`,
-  async (gameId: string, { rejectWithValue }) => {
+  async (params: PickupGameInvitationParams, { rejectWithValue }) => {
     try {
-      const response = await pickupGameRequestAcceptApi(gameId);
-      return { response, gameId };
+      const response = await pickupGameRequestAcceptApi(params);
+      return { response, params };
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GAME_REQUEST_ACCEPT);
       return rejectWithValue(error);
@@ -83,10 +83,10 @@ export const pickupGameRequestAccept = createAsyncThunk(
 
 export const pickupGameRequestReject = createAsyncThunk(
   `${SliceNames.gameRequest}/pickupGameRequestRejectSlice`,
-  async (gameId: string, { rejectWithValue }) => {
+  async (params: PickupGameInvitationParams, { rejectWithValue }) => {
     try {
-      const response = await pickupGameRequestRejectApi(gameId);
-      return { response, gameId };
+      const response = await pickupGameRequestRejectApi(params);
+      return { response, params };
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GAME_REQUEST_REJECT);
       return rejectWithValue(error);

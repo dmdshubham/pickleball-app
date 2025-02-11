@@ -100,6 +100,7 @@ const API_ENDPOINTS = {
   GAME_INVITATIONS: 'invitations',
   PICKUP_UPCOMING_GAME: `${PICKUP_GAME_ENDPOINT}/mypickup-games`,
   PICKUP_GAME_INVITES: `${PICKUP_GAME_ENDPOINT}/user/invited`,
+  GAME_DAY:'game-day'
 };
 
 export default API_ENDPOINTS;

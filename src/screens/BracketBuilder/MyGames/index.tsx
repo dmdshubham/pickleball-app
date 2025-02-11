@@ -196,6 +196,7 @@ const MyGames = () => {
     gameId: string,
     gameFormatId: number,
     isOrganizer: boolean,
+    gameDayId: string,
   ) => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen: PICKUP_CREATED_GAMES,
@@ -204,15 +205,16 @@ const MyGames = () => {
         isGameAccepted: true,
         isOrganiser: isOrganizer,
         gameFormatId: gameFormatId,
+        gameDayId: gameDayId,
       },
     });
   };
 
-  const handlePressAccept = (gameId: string) => {
-    acceptPickupGameRequest(gameId);
+  const handlePressAccept = (gameId: string, gameDayId: string) => {
+    acceptPickupGameRequest(gameId, gameDayId);
   };
-  const handlePressReject = (gameId: string) => {
-    rejectPickupGameRequest(gameId);
+  const handlePressReject = (gameId: string, gameDayId: string) => {
+    rejectPickupGameRequest(gameId, gameDayId);
   };
 
   const isUserOrganizer = (organizerUuid: string) => {
@@ -223,6 +225,7 @@ const MyGames = () => {
     gameId: string,
     gameFormatId: number,
     organizerUuid: string,
+    gameDayId: string,
   ) => {
     navigate(BRACKET_PICKUP_PICKLEBALL, {
       screen: PICKUP_CREATED_GAMES,
@@ -231,6 +234,7 @@ const MyGames = () => {
         isGameAccepted: false,
         isOrganiser: isUserOrganizer(organizerUuid),
         gameFormatId: gameFormatId,
+        gameDayId: gameDayId,
       },
     });
   };
@@ -362,6 +366,9 @@ const MyGames = () => {
                     item?.uuid,
                     item?.game_format_id,
                     item?.is_organizer,
+                    item?.past_game_days?.[0]?.uuid
+                      ? item?.past_game_days?.[0]?.uuid
+                      : item?.upcoming_game_days?.[0]?.uuid,
                   )
                 }
               />
@@ -401,13 +408,18 @@ const MyGames = () => {
                   DateFormat.MMM_DD_h_MM_A,
                 )}
                 location={item.location_description}
-                acceptInvitedGame={() => handlePressAccept(item?.uuid)}
-                declineInvitedGame={() => handlePressReject(item?.uuid)}
+                acceptInvitedGame={() =>
+                  handlePressAccept(item?.uuid, item.game_day_id)
+                }
+                declineInvitedGame={() =>
+                  handlePressReject(item?.uuid, item.game_day_id)
+                }
                 onPressInviteCard={() =>
                   onPressInviteCard(
                     item?.uuid,
                     item?.game_format_id,
                     item?.organizer?.organizer_uuid,
+                    item.game_day_id,
                   )
                 }
               />
