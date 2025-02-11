@@ -358,7 +358,8 @@
       "MinutesRead": "min read",
       "Friends": "friends",
       "Playing": "playing",
-      "PlayingPickleball": "playing pickleball"
+      "PlayingPickleball": "playing pickleball",
+      "at": "at"
     },
     "availability": {
       "Availability_Header": "When do you play?",

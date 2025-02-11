@@ -88,6 +88,12 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
             fontSize={FontSizes.fontLarge2}
           />
           <Text
+            content={'Labels.homeFeed.at'}
+            style={styles.textStyle}
+            fontFamily={Fonts.workSansLight}
+            fontSize={FontSizes.fontMedium3}
+          />
+          <Text
             content={getTimeInAmPmFormat(item?.start_date)}
             style={styles.textStyle}
             fontFamily={Fonts.workSansLight}
