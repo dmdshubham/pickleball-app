@@ -1136,61 +1136,67 @@ export const poolsCourtList = [
   { label: 'Any Court Count', value: 1, totalRounds: 3 },
   { label: '2 Court', value: 2, totalRounds: 1 },
 ];
-export const poolsDumyList = [
-  { label: '5 pools of 5', value: 1, totalRounds: 3 },
-  { label: '4 pools of 4', value: 2, totalRounds: 1 },
+
+export const poolsDummyCourtList = [
+  { label: '1 Court', value: 1 },
+  { label: '2 Court', value: 2 },
+  { label: '3 Court', value: 3 },
+  { label: '4 Court', value: 4 },
+  { label: '5 Court', value: 5 },
+  { label: '6 Court', value: 6 },
+  { label: '7 Court', value: 7 },
 ];
 
 export const scheduleGameDayData = [
   {
     uuid: 'e034ce26-d681-4376-9629-c98b0de32d7a',
     start_time: '2025-02-11 10:15:00.000000',
-    user_status: 'Not playing',
+    user_status: '',
   },
   {
     uuid: 'd42a6ea8-95eb-4d6b-812b-cadb7888f95e',
     start_time: '2025-02-12 14:45:00.000000',
-    user_status: 'Playing',
+    user_status: 'Accepted',
   },
   {
     uuid: 'f836e6c0-3e76-4408-a693-f8fc9b8b7083',
     start_time: '2025-02-13 09:30:00.000000',
-    user_status: 'Not playing',
+    user_status: '',
   },
   {
     uuid: '2c7c68af-7d02-4a25-a672-8f51b685750f',
     start_time: '2025-02-14 16:00:00.000000',
-    user_status: 'Waiting list',
+    user_status: 'Waitlisted',
   },
   {
     uuid: 'aad8cd2c-5ca5-4dd4-ae29-0a60b9df43ad',
     start_time: '2025-02-16 11:45:00.000000',
-    user_status: 'Not playing',
+    user_status: '',
   },
   {
     uuid: 'aee2fc24-3a4b-4261-bd1b-4db8588c1ffb',
     start_time: '2025-02-18 18:15:00.000000',
-    user_status: 'Invited',
+    user_status: 'Pending',
   },
   {
     uuid: '671bb8f5-fc70-4fd1-9cf7-82d6ad2bf1b4',
     start_time: '2025-02-20 08:00:00.000000',
-    user_status: 'Not playing',
+    user_status: '',
   },
   {
     uuid: '14cf23cb-d5c1-481e-92d0-192650bbc1c4',
     start_time: '2025-02-22 20:30:00.000000',
-    user_status: 'Playing',
+    user_status: 'Accepted',
   },
   {
     uuid: 'da55fa12-fb7e-4f69-9281-bf2c3fba274c',
     start_time: '2025-02-24 15:00:00.000000',
-    user_status: 'Not playing',
+    user_status: '',
   },
   {
     uuid: '7f51fa16-053c-4908-b13c-bafc517e0a80',
     start_time: '2025-02-25 09:30:00.000000',
-    user_status: 'Not playing',
+    user_status: '',
   },
 ];
 

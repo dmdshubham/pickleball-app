@@ -107,7 +107,7 @@
     "SEARCH_COUNTRY_CODE": "Search country code",
     "SEARCH_COUNTRY": "Search country",
     "RATTING_FROM_PLACEHOLDER": "2.000",
-    "SELECT_SCORE_FORMAT":"Select score format"
+    "SELECT_SCORE_FORMAT": "Select score format"
   },
 
   "Labels": {
@@ -133,7 +133,7 @@
       "deleteAccountHeading": "Delete Your PickleballGo Account",
       "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com.",
-      "pickleballUrl": "pickleball.com.",
+      "pickleballUrl": "pickleball.com",
       "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players."
     },
     "authentication": {
@@ -358,7 +358,8 @@
       "MinutesRead": "min read",
       "Friends": "friends",
       "Playing": "playing",
-      "PlayingPickleball": "playing pickleball"
+      "PlayingPickleball": "playing pickleball",
+      "at": "at"
     },
     "availability": {
       "Availability_Header": "When do you play?",

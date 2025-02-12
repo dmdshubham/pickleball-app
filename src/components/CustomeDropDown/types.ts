@@ -9,7 +9,7 @@ export interface CustomDropDownProps {
   itemContainer?: ViewStyle;
   selectedTextStyle?: TextStyle;
   onChange?: (val: DropDownDataProps) => void;
-  placeholderStyle?:StyleProp<TextStyle>
+  placeholderStyle?: StyleProp<TextStyle>;
 }
 
 export interface DropDownDataProps {
@@ -19,6 +19,5 @@ export interface DropDownDataProps {
   max_games?: number;
   game_best?: number;
   is_enabled?: boolean;
-  win_difference?: number,
-
+  win_difference?: number;
 }

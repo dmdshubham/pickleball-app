@@ -1,6 +1,12 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { ButtonRole, Color, CountInt, CountString } from '@constants/common';
+import {
+  ButtonRole,
+  Color,
+  CountInt,
+  CountString,
+  FontSizes,
+} from '@constants/common';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
 import {
@@ -19,8 +25,8 @@ import {
   dummyPoolsOrder,
   pollsDummyTeamsData,
   poolsCourtList,
+  poolsDummyCourtList,
   poolsDummyUserData,
-  poolsDumyList,
 } from '../../../data/DummyDataList';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
@@ -33,6 +39,8 @@ import {
 import CourtPlayerListView from '@screens/BracketBuilder/components/CourtPlayerListView';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import CustomeDropDown from '@components/CustomeDropDown';
+import { useGetOptimalGroup } from '@redux/hooks/useGetOptimalGroup';
+import { optimalModifyGroupsType } from '../../../types/common';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -49,9 +57,58 @@ const BracketPools = ({}) => {
   const [totalRounds, setTotalRounds] = useState<number | string | undefined>(
     CountInt.count1,
   );
+  const [optimalGroupPools, setOptimalGroupPools] = useState<
+    optimalModifyGroupsType[]
+  >([]);
+  const [selectedPoolsValue, setSelectedPoolsValue] = useState<string>('');
+  const [selectedCourtPoolsValue, setSelectedCourtPoolsValue] =
+    useState<number>(CountInt.count1);
+  const [poolConfig, setPoolConfig] = useState<string>('');
+  const {
+    loading,
+    error,
+    pickupOptimalGroupData,
+    // resetPickupGameDetail,
+    GetOptimalGroupData,
+  } = useGetOptimalGroup();
 
   const onCheckLockSwitch = (isEnabled: boolean) => {
     setCheckLockSwitch(isEnabled);
+  };
+
+  useEffect(() => {
+    //TODO : game day UUID is static for now
+    GetOptimalGroupData(
+      '31306147-5600-41a6-a40c-19a6eb84018e',
+      selectedCourtPoolsValue,
+    );
+  }, []);
+
+  useEffect(() => {
+    if (pickupOptimalGroupData) {
+      const poolsList = pickupOptimalGroupData?.optimal_groups?.map(group => ({
+        label: group?.display_text,
+        value: group?.display_text,
+        group_size_x: group?.group_size_x,
+        group_size_y: group?.group_size_y,
+        groups_x: group?.groups_x,
+        groups_y: group?.groups_y,
+        max_courts: group?.max_courts,
+      }));
+      setOptimalGroupPools(poolsList);
+    }
+  }, [pickupOptimalGroupData]);
+
+  const handleSelectedPoolValueChange = (selectedValue: string) => {
+    setSelectedPoolsValue(selectedValue);
+    const selectedPool = optimalGroupPools.find(
+      pool => pool.value === selectedValue,
+    );
+
+    if (selectedPool) {
+      const poolConfig = `${selectedPool.groups_x},${selectedPool.groups_y},${selectedPool.group_size_x},${selectedPool.group_size_y}`;
+      setPoolConfig(poolConfig);
+    }
   };
 
   const prepareDataWithHeaders = (): ListItem[] => {
@@ -149,16 +206,14 @@ const BracketPools = ({}) => {
             <View style={globalStyles.flex1}>
               <View style={styles.playerSelectionRowView}>
                 <CustomeDropDown
-                  value={optionValue}
-                  onChange={val => {
-                    setTotalRounds(val?.totalRounds);
-                  }}
-                  setValue={val => setOptionValue(val)}
-                  data={poolsCourtList}
+                  value={selectedCourtPoolsValue}
+                  setValue={val => setSelectedCourtPoolsValue(val)}
+                  data={poolsDummyCourtList}
                   dropDownStyle={styles.bestOfPickerButton}
                   selectedTextStyle={
                     editableScoreCardStyles.selectedRoundOptionText
                   }
+                  placeholderStyle={{ fontSize: FontSizes.fontMedium1 }}
                   containerStyle={editableScoreCardStyles.pickerListContainer}
                   itemContainer={editableScoreCardStyles.listItemContainer}
                 />
@@ -169,16 +224,14 @@ const BracketPools = ({}) => {
               </View>
               <View style={styles.playerSelectionRowView}>
                 <CustomeDropDown
-                  value={optionValue}
-                  onChange={val => {
-                    setTotalRounds(val?.totalRounds);
-                  }}
-                  setValue={val => setOptionValue(val)}
-                  data={poolsDumyList}
+                  value={selectedPoolsValue}
+                  setValue={val => handleSelectedPoolValueChange(val)}
+                  data={optimalGroupPools}
                   dropDownStyle={styles.bestOfPickerButton}
                   selectedTextStyle={
                     editableScoreCardStyles.selectedRoundOptionText
                   }
+                  placeholderStyle={{ fontSize: FontSizes.fontMedium1 }}
                   containerStyle={editableScoreCardStyles.pickerListContainer}
                   itemContainer={editableScoreCardStyles.listItemContainer}
                 />

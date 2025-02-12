@@ -50,3 +50,12 @@ export const deletePickupGameCall = async (id: string) => {
   const response = await deleteData(API_ENDPOINTS.DELETE_PICKUP_GAMES + id);
   return response;
 };
+
+export const getPickupOptimalGroup = async (id: string, maxCourts: string) => {
+  const response = await getData(
+    API_ENDPOINTS.GET_PICKUP_OPTIMAL_GROUP +
+      id +
+      `/optimal-group?max_courts=${maxCourts}&is_scramble=true`,
+  );
+  return response;
+};
