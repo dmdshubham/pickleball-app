@@ -261,6 +261,7 @@ const GroupChannelSettings = () => {
       })
       .finally(() => setLoading(false));
   };
+  const parseData = channel?.data ? JSON.parse(channel.data) : '';
 
   return (
     <CommonSafeAreaView style={styles.safeAreaStyle}>
@@ -276,13 +277,13 @@ const GroupChannelSettings = () => {
         onPressMenuSearchInChannel={() => {}}
       />
 
-      {/* TODO: TANIMA IS WORKING ON THE  GROUP INVITE CODE IN CHAT REPONSE AND GAME INFO RESPONSE ONCE DONE WITH THE CHANGES WILL UN COMMNET THIS */}
-      {/* {channel?.myMemberState === String(ChatEnum.joined) &&
+      {parseData?.joining_code &&
+      channel?.myMemberState === String(ChatEnum.joined) &&
       channel?.customType !== String(ChatEnum.PrivateChat) ? (
         <View style={styles.inviteLinkContainer}>
-          <InviteLink link={GroupInviteLink} />
+          <InviteLink link={GroupInviteLink + parseData?.joining_code} />
         </View>
-      ) : null} */}
+      ) : null}
       {channel?.myMemberState === String(ChatEnum.joined) ? null : (
         <View style={styles.bottomButton}>
           <Button

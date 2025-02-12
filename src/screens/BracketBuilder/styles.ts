@@ -386,6 +386,9 @@ export const gameCardStyles = StyleSheet.create({
   locationTextWidth: {
     width: Percentages.percent95,
   },
+  verticalDotsWrapper:{
+    padding:Spacing.small2
+  }
 });
 
 export const recordYourGameStyles = StyleSheet.create({
@@ -753,22 +756,16 @@ export const gameDayPopupStyles = StyleSheet.create({
     paddingLeft: rw(Spacing.large2),
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
     paddingVertical: rw(Spacing.small4),
   },
   itemSeparator: {
     height: rw(Spacing.medium4),
     width: Percentages.hundred,
   },
-  itemDateText: {
-    fontWeight: FontWeight.medium,
-  },
   timeAndIconWrapper: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
+    flex: Flex.flex1,
   },
   itemTimeText: {
-    fontWeight: FontWeight.medium,
     marginLeft: rw(Spacing.medium2),
   },
   todayGameDayStyle: {
@@ -813,6 +810,13 @@ export const gameDayPopupStyles = StyleSheet.create({
   },
   gameDayListWrapper: {
     flex: Flex.flex1,
+  },
+  iconWrapper: {
+    flex: Flex.flexPoint2,
+    alignItems:Alignment.flex_end
+  },
+  gameTimeTextWrapper: {
+    flex: Flex.flexPoint5,
   },
 });
 
