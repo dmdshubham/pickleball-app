@@ -149,6 +149,7 @@ const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
 export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
 export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
+export const CourtInviteLink = `https://${envDomen}.go.link/joinCourt/joiningcode=`;
 export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
 export const CourtInfo = {
   location_id: 12057,
