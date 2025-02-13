@@ -27,7 +27,7 @@ const useGetUserFollowingList = () => {
       const isFirstPage = currentPage === CountInt.count1;
       const response = await getFollowingList(id, currentPage, searchQuery);
       setFollowingData(prevData =>
-        isFirstPage ? response.data : [...prevData, ...response.data],
+        isFirstPage ? response?.data : [...prevData, ...response?.data],
       );
       setHasMoreData(currentPage < response?.total_pages);
     } catch (err) {
