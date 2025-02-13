@@ -2,15 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { TouchableOpacity, View, ViewStyle } from 'react-native';
 import moment from 'moment';
 import { ANIMATION_TYPE } from '@constants/enum';
-import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
   bracketBuilderStyles,
   gameCardStyles,
   gameDayPopupStyles,
 } from '@screens/BracketBuilder/styles';
 import {
-  ArrowCircleLeft,
-  ArrowCircleRight,
   CheckCircle,
   CrossIcon,
   InvitedIcon,
@@ -19,12 +16,10 @@ import {
 import Text from '@components/Text';
 import {
   Color,
-  CountInt,
   DateFormat,
   Fonts,
   FontSizes,
   IconSize,
-  Length,
   Opacity,
 } from '@constants/common';
 import { rf, rw } from '@utils/commonUtils';
@@ -51,9 +46,6 @@ interface GameDayItemProps {
     start_time: string;
     user_status: string;
   };
-}
-interface PaginationItemProps {
-  index: number;
 }
 
 const GameDayModal = ({
@@ -87,27 +79,21 @@ const GameDayModal = ({
         ]}>
         <View style={gameDayPopupStyles.timeAndIconWrapper}>
           <Text
-            style={gameDayPopupStyles.itemDateText}
-            fontSize={rf(FontSizes.fontMedium1)}
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.workSansMedium}
             content={gameDayDate}
           />
-          {isToday ? (
-            <>
-              <Text
-                style={gameDayPopupStyles.itemDateText}
-                fontSize={rf(FontSizes.fontMedium1)}
-                content={' - '}
-              />
-              <Text
-                style={gameDayPopupStyles.itemDateText}
-                fontSize={rf(FontSizes.fontMedium1)}
-                content={'Labels.brackets.today'}
-              />
-            </>
-          ) : null}
+        </View>
+        <View style={gameDayPopupStyles.gameTimeTextWrapper}>
+          <Text
+            style={gameDayPopupStyles.itemTimeText}
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.workSansMedium}
+            content={gameTime}
+          />
         </View>
 
-        <View style={gameDayPopupStyles.timeAndIconWrapper}>
+        <View style={gameDayPopupStyles.iconWrapper}>
           {item?.user_status === UserStatus.ACCEPTED ? (
             <CheckCircle
               pathStroke={isToday ? Color.iris : Color.white}
@@ -116,15 +102,10 @@ const GameDayModal = ({
               height={IconSize.large2}
             />
           ) : item?.user_status === UserStatus.WAITING_LISTED ? (
-            <WaitingIcon />
+            <WaitingIcon pathFill={isToday ? Color.white : Color.arcticLime} />
           ) : item?.user_status === UserStatus.PENDING ? (
-            <InvitedIcon />
+            <InvitedIcon pathFill={isToday ? Color.white : Color.arcticLime} />
           ) : null}
-          <Text
-            style={gameDayPopupStyles.itemTimeText}
-            fontSize={rf(FontSizes.fontMedium1)}
-            content={gameTime}
-          />
         </View>
       </View>
     );
@@ -133,24 +114,6 @@ const GameDayModal = ({
   const ItemSeparatorComponent = ({ style }: { style?: ViewStyle }) => (
     <View style={[gameDayPopupStyles.itemSeparator, style]} />
   );
-
-  const renderPaginationItem = ({ index }: PaginationItemProps) => {
-    const isSelected = index + CountInt.count1 === CountInt.count3;
-    return (
-      <View
-        style={[
-          gameDayPopupStyles.paginationContainer,
-          isSelected && gameDayPopupStyles.selectedPageNumberStyle,
-        ]}>
-        <Text
-          style={gameDayPopupStyles.pageNumberText}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontSmall4}
-          content={String(index + CountInt.count1)}
-        />
-      </View>
-    );
-  };
 
   const gameDayEmptyList = () => {
     return (
@@ -217,45 +180,6 @@ const GameDayModal = ({
           ListEmptyComponent={gameDayEmptyList}
         />
         </View>
-        {/* TODO: COMMENTED AS OF NOW THIS NEED TO BE CHECKED WITH BE FOR THE FUNCTIONALITY OF THIS AND ALSO WITH THE NICK  */}
-        {/* {isShowTopTabs && data && data?.length > Length.length10 ? (
-          <View>
-            <FlatList
-              horizontal
-              style={gameDayPopupStyles.horizontalListStyle}
-              ItemSeparatorComponent={() => (
-                <ItemSeparatorComponent
-                  style={gameDayPopupStyles.paginationItemSeparatorStyle}
-                />
-              )}
-              data={Array.from({ length: Length.length5 })}
-              keyExtractor={(_, index) => index?.toString()}
-              renderItem={renderPaginationItem}
-              ListHeaderComponent={() => (
-                <TouchableOpacity
-                  style={gameDayPopupStyles.arrowLeftButton}
-                  activeOpacity={Opacity.opacity7}
-                  onPress={() => {}}>
-                  <ArrowCircleLeft
-                    height={rw(IconSize.iconSize36)}
-                    width={rw(IconSize.iconSize36)}
-                  />
-                </TouchableOpacity>
-              )}
-              ListFooterComponent={() => (
-                <TouchableOpacity
-                  style={gameDayPopupStyles.arrowRightButton}
-                  activeOpacity={Opacity.opacity7}
-                  onPress={() => {}}>
-                  <ArrowCircleRight
-                    height={rw(IconSize.iconSize36)}
-                    width={rw(IconSize.iconSize36)}
-                  />
-                </TouchableOpacity>
-              )}
-            />
-          </View>
-        ) : null} */}
       </View>
     </ModalView>
   );
