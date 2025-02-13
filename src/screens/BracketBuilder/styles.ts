@@ -634,6 +634,19 @@ export const editableScoreCardStyles = StyleSheet.create({
   playerNameText: {
     textAlign: Alignment.center,
   },
+  topLeftTextStyle: {
+    alignSelf: Alignment.flex_start,
+  },
+  topRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    marginVertical: Spacing.medium4,
+    zIndex:zIndex.zIndex1000
+  },
+  contentAlignment: {
+    justifyContent: Alignment.flex_end,
+  },
 });
 
 export const playerSearchModalStyles = StyleSheet.create({

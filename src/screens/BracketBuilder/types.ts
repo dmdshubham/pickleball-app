@@ -149,6 +149,10 @@ export interface EditableScoreCardProp {
   onPressDelete?: () => void;
   gameType?: String;
   scoreError?: boolean;
+  matchesScoreCard?: boolean;
+  topLeftText?: string;
+  onClickCancelGame?: () => void;
+  onPressSubPlayer?: () => void;
 }
 
 export interface AddPlayerProps {

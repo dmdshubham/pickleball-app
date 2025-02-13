@@ -1,23 +1,29 @@
 import React, { useEffect, useState } from 'react';
 import { View, Image, TouchableOpacity, FlatList } from 'react-native';
 import {
+  Color,
   CountInt,
+  Fonts,
   FontSizes,
   IconSize,
   Length,
   Opacity,
 } from '@constants/common';
 import Text from '@components/Text';
-import { DeleteTrashIcon, PlusBlack } from '@assets/images';
+import { DeleteTrashIcon, PlusBlack, VerticalDotsIcon } from '@assets/images';
 import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import { rf, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum, TeamsEnum } from '@enums/ENUM';
 import ScoreInput from '../ScoreInput';
 import { AddPlayerProps, EditableScoreCardProp } from '../../types';
-import { playersListData } from '../../../../data/DummyDataList';
+import {
+  playersListData,
+  ScoreCardOptionsData,
+} from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { updateScoreFormatList } from '../../../../models/scoreFormatListModal';
+import AbsoluteOptions from '../AbsoluteOptions';
 
 const AddPlayer = ({
   onPress,
@@ -59,6 +65,10 @@ const EditableScoreCard = ({
   style,
   gameType,
   scoreError,
+  matchesScoreCard = false,
+  topLeftText,
+  onPressSubPlayer,
+  onClickCancelGame,
 }: EditableScoreCardProp) => {
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const [totalRounds, setTotalRounds] = useState<number>(CountInt.count1);
@@ -67,6 +77,7 @@ const EditableScoreCard = ({
   );
   const [maxScore, setMaxScore] = useState<number | string>(CountInt.count11);
   const [maxGames, setMaxGames] = useState<number | string>(CountInt.count1);
+  const [showOptions, setShowOptions] = useState<boolean>(false);
 
   useEffect(() => {
     getScoreFormatsList();
@@ -139,6 +150,22 @@ const EditableScoreCard = ({
     setResult({ teamAWins, teamBWins });
   };
 
+  const _handlePressVerticalDots = () => {
+    setShowOptions(!showOptions);
+  };
+
+  const onClickMenuItem = (id: string | number) => {
+    if (id === CountInt.count1) {
+      onClickCancelGame && onClickCancelGame();
+      setShowOptions(false);
+    } else if (id === CountInt.count2) {
+      onPressSubPlayer && onPressSubPlayer();
+      setShowOptions(false);
+    } else {
+      setShowOptions(false);
+    }
+  };
+
   return (
     <View
       style={[
@@ -169,30 +196,66 @@ const EditableScoreCard = ({
           />
         </View>
       ) : null}
-      <TouchableOpacity
-        style={editableScoreCardStyles.deleteIconButton}
-        onPress={onPressDelete}
-        activeOpacity={Opacity.opacity6}>
-        <DeleteTrashIcon
-          width={rw(IconSize.large2)}
-          height={rw(IconSize.large2)}
+      <View
+        style={[
+          editableScoreCardStyles.topRowContainer,
+          !topLeftText ? editableScoreCardStyles.contentAlignment : {},
+        ]}>
+        {topLeftText && (
+          <Text
+            content={topLeftText}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontSmall4}
+            style={editableScoreCardStyles.topLeftTextStyle}
+            color={Color.white}
+          />
+        )}
+        <TouchableOpacity
+          style={editableScoreCardStyles.deleteIconButton}
+          onPress={() => {
+            if (!matchesScoreCard) {
+              onPressDelete && onPressDelete();
+            } else {
+              _handlePressVerticalDots();
+            }
+          }}
+          activeOpacity={Opacity.opacity6}>
+          {!matchesScoreCard ? (
+            <DeleteTrashIcon
+              width={rw(IconSize.large2)}
+              height={rw(IconSize.large2)}
+            />
+          ) : (
+            <VerticalDotsIcon
+              width={rw(IconSize.large2)}
+              height={rw(IconSize.large2)}
+            />
+          )}
+        </TouchableOpacity>
+        <AbsoluteOptions
+          data={ScoreCardOptionsData}
+          isVisible={showOptions}
+          onClickMenuItem={id => onClickMenuItem(id)}
         />
-      </TouchableOpacity>
-      <CustomeDropDown
-        value={optionValue}
-        onChange={val => {
-          val?.max_games && setTotalRounds(val?.max_games);
-          val?.max_score && setMaxScore(val.max_score);
-          val?.max_games && setMaxGames(val?.max_games);
-        }}
-        setValue={val => setOptionValue(val)}
-        data={scoreFormatList}
-        placeholder=""
-        dropDownStyle={editableScoreCardStyles.bestOfPickerButton}
-        selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
-        containerStyle={editableScoreCardStyles.pickerListContainer}
-        itemContainer={editableScoreCardStyles.listItemContainer}
-      />
+      </View>
+
+      {!matchesScoreCard && (
+        <CustomeDropDown
+          value={optionValue}
+          onChange={val => {
+            val?.max_games && setTotalRounds(val?.max_games);
+            val?.max_score && setMaxScore(val.max_score);
+            val?.max_games && setMaxGames(val?.max_games);
+          }}
+          setValue={val => setOptionValue(val)}
+          data={scoreFormatList}
+          placeholder=""
+          dropDownStyle={editableScoreCardStyles.bestOfPickerButton}
+          selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
+          containerStyle={editableScoreCardStyles.pickerListContainer}
+          itemContainer={editableScoreCardStyles.listItemContainer}
+        />
+      )}
       <View style={editableScoreCardStyles.rowContainer}>
         <View style={editableScoreCardStyles.firstTeamWrapper}>
           <AddPlayer
@@ -262,6 +325,8 @@ const EditableScoreCard = ({
         </View>
         <View style={editableScoreCardStyles.secondTeamWrapper}>
           <AddPlayer
+            playerName=""
+            playerProfileUrl=""
             onPress={addThirdPlayer}
             addPlayerStyle={[
               editableScoreCardStyles.playerMarginStyle,
