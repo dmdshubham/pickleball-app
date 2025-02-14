@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Pressable, SafeAreaView, View } from 'react-native';
+import { Pressable, SafeAreaView, View, Text as RNText } from 'react-native';
 import TabHeader from '../../components/TabHeader';
 import { styles } from './styles';
 import GameFeed from './GameFeed';
@@ -13,18 +13,19 @@ import { useFocusEffect } from '@react-navigation/native';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { EXPLORE_FEED } from '@constants/screens';
-import { LimeGreenCrossIcon, Search } from '@assets/images';
+import { LimeGreenCrossIcon, Location_marker } from '@assets/images';
 import { autosuggestStyle } from '@screens/AddNewCourt/AddCourtAddress/styles';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
-import { Color, IconSize, ToastEnumType } from '@constants/common';
+import { Color, IconSize, Spacing, ToastEnumType } from '@constants/common';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { rw } from '@utils/commonUtils';
 import { ClearButtonMode } from '@enums/ENUM';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import SearchBar from '@screens/ProfileFavCourts/SearchBar';
 
-const ExploreFeed = ({route}) => {
+const ExploreFeed = ({ route }) => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Courts');
   const { updateLocation } = useLocation();
   const userProps = useUserTrackingProps();
@@ -33,12 +34,16 @@ const ExploreFeed = ({route}) => {
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [inputText, setInputText] = useState('');
   const [selectedLocationDetail, setSelectedLocationDetail] = useState(null);
+  const [searchText, setSearchText] = useState<string>('');
+  const [showAddressSearch, setShowAddressSearch] = useState<boolean>(false);
+
   const { t } = useTranslation();
   useFetchLocation({ setLocation });
 
   const handleClear = async () => {
     setInputText('');
     googlePlacesRef.current?.setAddressText('');
+    setShowAddressSearch(false);
     const currentLocation = {
       geometry: {
         location: {
@@ -49,6 +54,7 @@ const ExploreFeed = ({route}) => {
     };
     handleLocationSelect(currentLocation);
   };
+
   useFocusEffect(
     React.useCallback(() => {
       const fetchLocation = async () => {
@@ -59,7 +65,7 @@ const ExploreFeed = ({route}) => {
   );
 
   useEffect(() => {
-    if(route?.params?.isExploreGames){
+    if (route?.params?.isExploreGames) {
       setTab('Labels.exploreScreen.Games');
     }
   }, [route]);
@@ -94,20 +100,21 @@ const ExploreFeed = ({route}) => {
 
   const renderTabContent = () => {
     switch (tabName) {
-      case 'Labels.exploreScreen.Games':
-          return <GameFeed searchedLocation={selectedLocation} />;
-      case 'Labels.exploreScreen.Courts':
-        return (
-          <Courts
-            searchedLocation={selectedLocation}
-            refreshController={refreshController}
-            locationChange={newLocation => locationChange(newLocation)}
-          />
-        );  
-      case 'Labels.exploreScreen.Friends':
-        return <FriendsFeed />;
-      default:
-        break;
+    case 'Labels.exploreScreen.Games':
+      return <GameFeed searchedLocation={selectedLocation} />;
+    case 'Labels.exploreScreen.Courts':
+      return (
+        <Courts
+          searchedLocation={selectedLocation}
+          refreshController={refreshController}
+          locationChange={newLocation => locationChange(newLocation)}
+          searchText={searchText}
+        />
+      );
+    case 'Labels.exploreScreen.Friends':
+      return <FriendsFeed />;
+    default:
+      break;
     }
   };
 
@@ -115,52 +122,75 @@ const ExploreFeed = ({route}) => {
     <View style={styles.headerContainer}>
       {tabName !== 'Labels.exploreScreen.Friends' ? (
         <View style={styles.suggestionsContainer}>
-          <GooglePlacesAutocomplete
-            ref={googlePlacesRef}
-            placeholder={t('Placeholders.SEARCH_ADDRESS')}
-            onPress={(data, details = null) => {
-              if (details) {
-                setSelectedLocationDetail(details);
-                handleLocationSelect(details);
-              }
-            }}
-            onFail={error => {
-              ShowGlobalToast(error, ToastEnumType.error)
-            }}
-            query={{
-              key: `${Config.GOOOGLE_KEY}`,
-              language: 'en',
-            }}
-            fetchDetails={true}
-            disableScroll={true}
-            textInputProps={{
-              placeholderTextColor: Color.dimGray,
-              value: inputText,
-              onChangeText: text => {
-                setInputText(text);
-              },
-              clearButtonMode:ClearButtonMode.never,
-            }}
-            renderRightButton={() =>
-              inputText ? (
-                <Pressable onPress={handleClear}>
-                  <LimeGreenCrossIcon  height={rw(IconSize.xlarge1)}
-                      width={rw(IconSize.xlarge1)} />
-                </Pressable>
-              ) : (
-                <Search  height={rw(IconSize.xlarge1)}
-                width={rw(IconSize.xlarge1)} />
-              )
+          <View style={styles.marginBottom16}>
+            {tabName === 'Labels.exploreScreen.Courts' &&
+            <SearchBar
+              searchText={searchText}
+              handleSearch={val => {
+                setSearchText(val);
+              }}
+              placeHolder={'Labels.exploreScreen.SearchForCourt'}
+              autoFocus={false}
+              isNumberAccept={true}
+            />
             }
-            styles={{
-              textInputContainer: autosuggestStyle.textInputContainer,
-              textInput: autosuggestStyle.textInput,
-              listView: autosuggestStyle.listView,
-              description: autosuggestStyle.description,
-              row: autosuggestStyle.row,
-              poweredContainer: autosuggestStyle.poweredContainer,
-            }}
-          />
+          </View>
+          {showAddressSearch ? (
+            <GooglePlacesAutocomplete
+              ref={googlePlacesRef}
+              placeholder={t('Placeholders.SEARCH_ADDRESS')}
+              onPress={(data, details = null) => {
+                if (details) {
+                  setSelectedLocationDetail(details);
+                  handleLocationSelect(details);
+                }
+              }}
+              onFail={error => {
+                ShowGlobalToast(error, ToastEnumType.error);
+              }}
+              query={{
+                key: `${Config.GOOOGLE_KEY}`,
+                language: 'en',
+              }}
+              fetchDetails={true}
+              disableScroll={true}
+              textInputProps={{
+                placeholderTextColor: Color.dimGray,
+                value: inputText,
+                onChangeText: text => {
+                  setInputText(text);
+                },
+                clearButtonMode: ClearButtonMode.never,
+              }}
+              renderRightButton={() =>
+                <Pressable onPress={handleClear} style={styles.marginRight10}>
+                  <LimeGreenCrossIcon
+                    height={rw(IconSize.large4)}
+                    width={rw(IconSize.large4)}
+                  />
+                </Pressable>
+              }
+              styles={{
+                textInputContainer: autosuggestStyle.textInputContainer,
+                textInput: autosuggestStyle.textInput,
+                listView: autosuggestStyle.listView,
+                description: autosuggestStyle.description,
+                row: autosuggestStyle.row,
+                poweredContainer: autosuggestStyle.poweredContainer,
+              }}
+            />
+          ) : (
+            <Pressable
+              style={styles.currentLocationContainer}
+              onPress={() => setShowAddressSearch(true)}
+            >
+              <Location_marker
+                height={rw(IconSize.large4)}
+                width={rw(IconSize.large4)}
+              />
+              <Text content={'Labels.exploreScreen.NearCurrentLocation'} style={styles.currentLocationText}/>
+            </Pressable>
+          )}
         </View>
       ) : (
         <Text
@@ -175,14 +205,16 @@ const ExploreFeed = ({route}) => {
     <SafeAreaView style={styles.container}>
       <View style={styles.container}>
         {renderHeaderSearch()}
-        <View style={styles.tabContainer}>
+        <View style={[styles.tabContainer, { 
+          marginTop: tabName === 'Labels.exploreScreen.Courts' ? Spacing.xxLarge3 : Spacing.xxSmall
+        }]}>
           <TabHeader
             heading={'Labels.exploreScreen.NearBy'}
             selectedTitle={tabName}
             tabSelectedItem={tabItemPress}
             tabHeaders={[
               'Labels.exploreScreen.Courts',
-              'Labels.exploreScreen.Games',           
+              'Labels.exploreScreen.Games',
               'Labels.exploreScreen.Friends',
             ]}
           />
