@@ -1,12 +1,15 @@
 import Text from '@components/Text';
-import { Labels } from '@constants/labels';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import TextWrapper from '@components/TextWrapper';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const EmailLinkFooter = ({ handleOnPress }: { handleOnPress?: () => void }) => {
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
   return (
     <TextWrapper style={styles.footer}>
       <Text

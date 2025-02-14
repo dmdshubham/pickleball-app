@@ -4,16 +4,12 @@ import RNPickerSelect from 'react-native-picker-select';
 import moment from 'moment';
 import { faChevronDown } from '@fortawesome/pro-regular-svg-icons';
 import Icon from '../../components/Icon';
-import {
-  Color,
-  DateFormat,
-  FontSizes,
-  Fonts,
-  IconSize,
-} from '../../constants/common';
+import { DateFormat, FontSizes, Fonts, IconSize } from '../../constants/common';
 import Text from '../Text';
 import { Labels } from '../../constants/labels';
-import { pickerSelectStyles, styles } from './styles';
+import { createStyles, pickerStyle } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { commonStyles } from '@styles/globalStyles';
 
 interface DatePickerProps {
   onAgeChange: (age: number | null) => void;
@@ -34,6 +30,10 @@ const DatePicker = ({
   const [selectedMonth, setSelectedMonth] = useState<string | number>('11');
   const [selectedYear, setSelectedYear] = useState<string | number>('1992');
   const [age, setAge] = useState<number | null>(null);
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
+  const pickerSelectStyles = pickerStyle(theme);
 
   const days = Array.from({ length: 31 }, (_, i) => ({
     label: `${i + 1}`,
@@ -74,7 +74,7 @@ const DatePicker = ({
       <Icon
         iconName={faChevronDown}
         size={IconSize.medium4}
-        color={Color.white}
+        color={theme.colors.arrowColor}
       />
     </View>
   );

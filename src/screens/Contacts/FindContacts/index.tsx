@@ -8,8 +8,8 @@ import {
 } from 'react-native';
 import { ButtonRole, Color } from '@constants/common';
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
-import { styles } from './styles';
+import { commonStyles } from '@styles/globalStyles';
+import { createStyles } from './styles';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
@@ -19,11 +19,15 @@ import Contacts from 'react-native-contacts';
 import { ContactListType } from './types';
 import useUpdateContacts from '@redux/hooks/useUpdateContacts';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const FindContacts = ({}) => {
   const { t } = useTranslation();
   const [contacts, setContacts] = useState<ContactListType[]>([]);
   const { data, loading, error, sendContactsDetails } = useUpdateContacts();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
 
   useEffect(() => {
     requestPermission();
@@ -125,14 +129,14 @@ const FindContacts = ({}) => {
                 {
                   text: t('Labels.myAccount.privacyPolicy'),
                   onPress: openPrivecyPolicy,
-                  style: { color: Color.arcticLime },
+                  style: { color: theme.colors.linkColor },
                 },
               ]}
             />
           </TextWrapper>
           <Button
             onPress={() => onContinue()}
-            color={Color.chineseBlack}
+            color={theme.colors.textActive}
             title={'Buttons.CONTINUE'}
             role={ButtonRole.primary}
             style={styles.buttonContainer}
