@@ -8,11 +8,13 @@ import {
   IconSize,
   Length,
   Opacity,
+  Percentages,
+  Spacing,
 } from '@constants/common';
 import Text from '@components/Text';
 import { DeleteTrashIcon, PlusBlack, VerticalDotsIcon } from '@assets/images';
 import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
-import { rf, rw } from '@utils/commonUtils';
+import { formatPlayerName, rf, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum, TeamsEnum } from '@enums/ENUM';
 import ScoreInput from '../ScoreInput';
 import { AddPlayerProps, EditableScoreCardProp } from '../../types';
@@ -69,6 +71,10 @@ const EditableScoreCard = ({
   topLeftText,
   onPressSubPlayer,
   onClickCancelGame,
+  firstPlayerInfo,
+  secondPlayerInfo,
+  thirdPLayerInfo,
+  fourthPlayerInfo,
 }: EditableScoreCardProp) => {
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const [totalRounds, setTotalRounds] = useState<number>(CountInt.count1);
@@ -166,6 +172,32 @@ const EditableScoreCard = ({
     }
   };
 
+  const listFooterComponent = () => {
+    if (matchesScoreCard) {
+      return (
+        <CustomeDropDown
+          value={optionValue}
+          onChange={val => {
+            val?.max_games && setTotalRounds(val?.max_games);
+            val?.max_score && setMaxScore(val.max_score);
+            val?.max_games && setMaxGames(val?.max_games);
+            setShowOptions(false);
+          }}
+          setValue={val => setOptionValue(val)}
+          data={scoreFormatList}
+          placeholder=""
+          dropDownStyle={editableScoreCardStyles.absolutePickerDropDown}
+          selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
+          containerStyle={editableScoreCardStyles.absolutePickerListContainer}
+          itemContainer={editableScoreCardStyles.listItemContainer}
+          iconSize={Spacing.large3}
+        />
+      );
+    } else {
+      return null;
+    }
+  };
+
   return (
     <View
       style={[
@@ -233,9 +265,12 @@ const EditableScoreCard = ({
           )}
         </TouchableOpacity>
         <AbsoluteOptions
+          style={{ width: Percentages.percent80 }}
           data={ScoreCardOptionsData}
           isVisible={showOptions}
           onClickMenuItem={id => onClickMenuItem(id)}
+          listFooterComponent={listFooterComponent}
+          showItemSeparator={false}
         />
       </View>
 
@@ -259,8 +294,10 @@ const EditableScoreCard = ({
       <View style={editableScoreCardStyles.rowContainer}>
         <View style={editableScoreCardStyles.firstTeamWrapper}>
           <AddPlayer
-            playerName={'A.\n Waters'} // Todo: this will come from api so as of now keeping this static
-            playerProfileUrl={playersListData[0].image} // Todo: this will come from api so as of now keeping this static
+            playerName={
+              formatPlayerName(firstPlayerInfo?.player ?? '', false) ?? ''
+            } // Todo: this will come from api so as of now keeping this static
+            playerProfileUrl={playersListData[CountInt.count0].image} // Todo: this will come from api so as of now keeping this static
             disabled
             addPlayerStyle={[
               editableScoreCardStyles.playerMarginStyle,
@@ -269,7 +306,13 @@ const EditableScoreCard = ({
             ]}
           />
           {gameType === BracketFormatEnum.DOUBLES && (
-            <AddPlayer onPress={addSecondPlayer} />
+            <AddPlayer
+              playerProfileUrl={playersListData[CountInt.count0].image}
+              playerName={
+                formatPlayerName(secondPlayerInfo?.player ?? '', false) ?? ''
+              }
+              onPress={addSecondPlayer}
+            />
           )}
         </View>
         <View style={editableScoreCardStyles.gameScoreWrapper}>
@@ -325,8 +368,10 @@ const EditableScoreCard = ({
         </View>
         <View style={editableScoreCardStyles.secondTeamWrapper}>
           <AddPlayer
-            playerName=""
-            playerProfileUrl=""
+            playerName={
+              formatPlayerName(thirdPLayerInfo?.player ?? '', false) ?? ''
+            }
+            playerProfileUrl={playersListData[CountInt.count0].image}
             onPress={addThirdPlayer}
             addPlayerStyle={[
               editableScoreCardStyles.playerMarginStyle,
@@ -335,7 +380,13 @@ const EditableScoreCard = ({
             ]}
           />
           {gameType === BracketFormatEnum.DOUBLES && (
-            <AddPlayer onPress={addFourthPlayer} />
+            <AddPlayer
+              playerProfileUrl={playersListData[CountInt.count0].image}
+              playerName={
+                formatPlayerName(fourthPlayerInfo?.player ?? '', false) ?? ''
+              }
+              onPress={addFourthPlayer}
+            />
           )}
         </View>
       </View>

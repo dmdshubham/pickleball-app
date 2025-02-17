@@ -21,7 +21,6 @@ import {
   MatchRoundArray,
   tournamentResults,
 } from '../../../../data/DummyDataList';
-import ScoreCard from '@screens/BracketBuilder/components/ScoreCard';
 import {
   FriendsDataPropType,
   ScoreCardProps,
@@ -65,6 +64,10 @@ const MatchesList = ({}) => {
         gameType={BracketFormatEnum.DOUBLES}
         onClickCancelGame={() => setOpenCancelGameModal(true)}
         onPressSubPlayer={() => setShowSubPlayerModal(true)}
+        firstPlayerInfo={item?.team1[CountInt.count0]}
+        secondPlayerInfo={item?.team1[CountInt.count1]}
+        thirdPLayerInfo={item?.team2[CountInt.count0]}
+        fourthPlayerInfo={item?.team2[CountInt.count1]}
       />
     );
   };
