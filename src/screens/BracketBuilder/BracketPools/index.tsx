@@ -41,6 +41,7 @@ import { BracketBuilderEnum } from '@enums/ENUM';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useGetOptimalGroup } from '@redux/hooks/useGetOptimalGroup';
 import { optimalModifyGroupsType } from '../../../types/common';
+import { useCreatePoolGameDay } from '@redux/hooks/useCreatePoolGameDay';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -71,6 +72,7 @@ const BracketPools = ({}) => {
     // resetPickupGameDetail,
     GetOptimalGroupData,
   } = useGetOptimalGroup();
+  const { poolGameDayData, CreatePoolGameDay } = useCreatePoolGameDay();
 
   const onCheckLockSwitch = (isEnabled: boolean) => {
     setCheckLockSwitch(isEnabled);
@@ -83,6 +85,16 @@ const BracketPools = ({}) => {
       selectedCourtPoolsValue,
     );
   }, []);
+
+  useEffect(() => {
+    if (poolConfig) {
+      const data = {
+        pool_config: poolConfig,
+        game_day_id: '31306147-5600-41a6-a40c-19a6eb84018e',
+      };
+      CreatePoolGameDay(data);
+    }
+  }, [poolConfig]);
 
   useEffect(() => {
     if (pickupOptimalGroupData) {

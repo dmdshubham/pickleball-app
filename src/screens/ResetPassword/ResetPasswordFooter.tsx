@@ -1,10 +1,13 @@
 import Text from '@components/Text';
-import { Buttons } from '@constants/labels';
-import globalStyles from '@styles/globalStyles';
-import { styles } from './styles';
+import { commonStyles } from '@styles/globalStyles';
+import { createStyles } from './styles';
 import { goBack } from '@utils/navUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ResetPasswordFooter = () => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   return (
     <Text
       onPress={goBack}
