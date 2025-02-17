@@ -32,7 +32,6 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     marginTop: Spacing.small4,
-    marginHorizontal: -Spacing.medium2
   },
   currentLocationText: {
     marginLeft: Spacing.small4,
