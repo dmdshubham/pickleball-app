@@ -568,6 +568,7 @@ export enum SliceNames {
   editPickupGameDetails = 'editPickupGameDetails',
   deletePickupGame = 'deletePickupGame',
   pickupOptimalGroup = 'pickupOptimalGroup',
+  createPoolGameDay = 'createPoolGameDay',
 }
 
 export enum GameType {
