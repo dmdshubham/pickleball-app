@@ -315,7 +315,7 @@ const Courts = ({
                   ]}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontMedium1}
-                  style={[globalStyles.header3]}
+                  style={globalStyles.header3}
                 />
               )}
             </View>

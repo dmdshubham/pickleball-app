@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
     color: Color.white,
   },
   marginBottom16: {
-    marginBottom: -16
+    marginBottom: -Spacing.medium4
   },
   marginRight10: {
     marginRight: Spacing.medium1
