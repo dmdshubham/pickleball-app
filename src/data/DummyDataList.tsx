@@ -857,8 +857,8 @@ export const tournamentResults = [
     date: 'Sun, 14 April',
     time: '9:00am',
     location: 'Eureka Valley',
-    team1: [{ player: 'C. Johns' }],
-    team2: [{ player: 'K. West' }],
+    team1: [{ player: 'C. Johns' }, { player: 'R. Jest' }],
+    team2: [{ player: 'K. West' }, { player: 'S. Test' }],
     score: [
       { team1: '11', team2: '9' },
       { team1: '1', team2: '11' },
@@ -879,11 +879,6 @@ export const ScoreCardOptionsData = [
     title: 'Labels.brackets.subPlayer',
     icon: <ReplaceIcon />,
     value: 2,
-  },
-  {
-    title: '2 of 3 all to 11 by 2',
-    icon: <UsersIcon />,
-    value: 3,
   },
 ];
 
