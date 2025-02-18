@@ -1,11 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import TextWrapper from '@components/TextWrapper';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Button from '@components/Button';
 import {
   ButtonRole,
-  Color,
   CountInt,
   Length,
   Percentages,
@@ -19,7 +18,7 @@ import { PERSONAL_INFO, PROFILE_GAME_INFO } from '@constants/screens';
 import AddInfo from './AddInfo';
 import AddProfilePic from './AddProfilePic';
 import AddBirthday from './AddBirthday';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useGetUserDetails } from './hooks/useGetUserDetails';
 import { useUpdateUserDetails } from './hooks/useUpdateUserDetails';
 import { BOTTOM_TAB } from '@constants/screens';
@@ -44,6 +43,7 @@ import {
 } from '../../data/DummyDataList';
 import { useTranslation } from 'react-i18next';
 import * as Localize from 'react-native-localize';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type PersonalInfoRouteProps = RouteProp<RootStackParamList, 'PersonalInfo'>;
 
@@ -62,7 +62,9 @@ const PersonalInfo = () => {
   const { data, updateUserDetailAPI, clearUserStateData } =
     useUpdateUserDetails();
   const { t } = useTranslation();
-
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
   const [modalVisible, setModalVisible] = useState(false);
   const [profilePic, setProfilePic] = useState('');
   const [stepCount, setStepCount] = useState(Steps.Step1);
@@ -412,13 +414,13 @@ const PersonalInfo = () => {
                     : 'Buttons.BACK'
                 }
                 role={ButtonRole.transparentContainerYellow}
-                color={Color.white}
+                color={theme.colors.text}
                 onPress={handleBackPress}
               />
               <TextWrapper style={styles.spacing16} />
               <Button
                 width={Percentages.percent45}
-                color={Color.chineseBlack}
+                color={theme.colors.textActive}
                 title={'Buttons.NEXT'}
                 onPress={handleNext}
                 role={nextButtonRole()}

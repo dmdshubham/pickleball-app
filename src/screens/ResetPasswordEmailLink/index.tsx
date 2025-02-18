@@ -32,7 +32,7 @@ const ResetPasswordEmailLink = ({ route }: ResetPasswordEmailLinkProps) => {
         <TextWrapper style={styles.spaceStyle} />
         <Button
           onPress={() => openInbox()}
-          color={Color.chineseBlack}
+          color={theme.colors.textActive}
           title={'Buttons.OPEN_EMAIL_APP'}
           role={ButtonRole.primary}
         />
