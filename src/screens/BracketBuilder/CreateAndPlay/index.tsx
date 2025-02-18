@@ -157,7 +157,7 @@ const CreateAndPlay = () => {
             value={eventName}
             onChangeText={setEventName}
           />
-          {route?.params?.titleName !== BracketFormatEnum.SCRAMBLE ? (
+          {route?.params?.titleName === BracketFormatEnum.ROUND_ROBIN ? (
             <>
           <Text
             fontSize={FontSizes.fontMedium1}
