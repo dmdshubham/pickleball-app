@@ -44,6 +44,7 @@ import { EditableRowPropTypes } from '../types';
 import { bracketTypeData, gameId } from '../../../data/DummyDataList';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import ToggleOptions from '../components/ToggleOption';
+import { t } from 'i18next';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
@@ -156,20 +157,25 @@ const CreateAndPlay = () => {
             value={eventName}
             onChangeText={setEventName}
           />
+          {route?.params?.titleName !== BracketFormatEnum.SCRAMBLE ? (
+            <>
           <Text
             fontSize={FontSizes.fontMedium1}
             fontFamily={Fonts.workSansMedium}
             content="Labels.brackets.bracketType"
             style={createAndPlayStyles.enterTheDetailsText}
           />
+
           <CustomDropDown
             data={bracketTypeData}
-            placeholder="Select type"
+            placeholder={t('Placeholders.SELECT_TYPE')}
             value={bracketType}
             setValue={setBracketType}
             containerStyle={createAndPlayStyles.pickerDropdownStyle}
             itemContainer={createAndPlayStyles.pickerListContainer}
           />
+            </>
+          ) : null}
           <EditableRowWithIcon
             iconComponent={<ClockWithBackgroundIcon />}
             value={dateAndTime}

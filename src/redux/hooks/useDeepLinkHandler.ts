@@ -1,0 +1,138 @@
+import { useEffect, useState } from 'react';
+import { Linking } from 'react-native';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@redux/store';
+import { navigate } from '@utils/navUtils';
+import { setToken } from '@utils/storageUtils';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { CountInt, ToastEnumType } from '@constants/common';
+import { errorMessage } from '@constants/errorMessage';
+import * as screens from '@constants/screens';
+import { authUser, unAuthUser } from '@redux/reducers/authRoles';
+import { setUserToken } from '@redux/reducers/authStackSlice';
+import { emailVerification } from '@redux/reducers/emailVerificationSlice';
+import { joinGame } from '@redux/reducers/joinGameSlice';
+import { joinGroup } from '@redux/reducers/joinGroupSlice';
+import { DeepLinkType, Status } from '@enums/ENUM';
+import { changeApiGameObj } from '../../models/gameModel';
+import { GameInviteLink, GroupInviteLink } from '../../data/DummyDataList';
+
+export const useDeepLinkHandler = () => {
+  const dispatch = useDispatch<AppDispatch>();
+  const { userDetails, error } = useSelector(
+    (state: RootState) => state.reducer.emailVerification,
+  );
+  const [isDeepLinkTriggered, setIsDeepLinkTriggered] = useState(false);
+  const [secretId, setSecretId] = useState<string | null>(null);
+
+  const extractToken = (url: string): string | null => {
+    try {
+      const queryString = url.split('?')[CountInt.count1];
+      if (!queryString) throw new Error(errorMessage.NO_QUERY_STRING);
+
+      const params = queryString.split('&');
+      for (const param of params) {
+        const [key, value] = param.split('=');
+        if (key === 'secret') return value;
+      }
+      return null;
+    } catch (error) {
+      console.error(error);
+      setIsDeepLinkTriggered(false);
+      return null;
+    }
+  };
+
+  const handleDeepLink = (url: string) => {
+    const queryString = url.split('?')[CountInt.count1];
+    const params = queryString
+      ?.split('&')
+      .reduce<Record<string, string>>((acc, param) => {
+        const [key, value] = param?.split('=');
+        if (key) acc[key] = value;
+        return acc;
+      }, {});
+    if (url.includes(DeepLinkType.validateEmail)) {
+      const token = extractToken(url);
+      token && dispatch(emailVerification(token));
+    } else if (url.startsWith(GameInviteLink)) {
+      const gameJoinCode = url.replace(GameInviteLink, '');
+      dispatch(joinGame(gameJoinCode)).then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          if (
+            response?.payload?.response &&
+            response?.payload?.response?.message
+          ) {
+            navigate(screens.GAME_INFO, {
+              gameDetails: changeApiGameObj(response?.payload?.response?.game),
+            });
+            ShowGlobalToast(
+              response?.payload?.response?.message,
+              ToastEnumType.success,
+            );
+          } else {
+            navigate(screens.GAME_INFO, {
+              gameDetails: changeApiGameObj(response?.payload?.response),
+            });
+            ShowGlobalToast(
+              'Labels.gameScreen.gameJoined',
+              ToastEnumType.success,
+            );
+          }
+        } else if (response?.payload?.status === Status.STATUS409) {
+          ShowGlobalToast('Alert.memberAlreadyExists', ToastEnumType.error);
+        }
+      });
+    } else if (url.startsWith(GroupInviteLink)) {
+      const groupJoinCode = url.replace(GroupInviteLink, '');
+      dispatch(joinGroup(groupJoinCode)).then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          ShowGlobalToast('Alert.groupJoinedMessage', ToastEnumType.success);
+        } else if (response?.payload?.status === Status.STATUS409) {
+          ShowGlobalToast('Alert.memberAlreadyExists', ToastEnumType.error);
+        }
+      });
+    } else if (params?.op === DeepLinkType.forgotPassword) {
+      const secret = params?.secret;
+      if (secret) {
+        setSecretId(secretId);
+        navigate(screens.SIGNUP_PASSWORD, {
+          changePassword: true,
+          secret: secret,
+        });
+      }
+    } else if (url.includes(DeepLinkType.userProfile)) {
+      const idMatch = url.match(/id=([^&]+)/);
+      if (idMatch && idMatch[CountInt.count1])
+        navigate(screens.USER_PROFILE, { userId: idMatch[CountInt.count1] });
+    }
+  };
+
+  useEffect(() => {
+    const handleInitialLink = async () => {
+      try {
+        const initialUrl = await Linking.getInitialURL();
+        if (initialUrl) handleDeepLink(initialUrl);
+      } catch (error) {}
+    };
+    const handleLinkEvent = (event: { url: string }) =>
+      handleDeepLink(event.url);
+    handleInitialLink();
+    const subscription = Linking.addEventListener('url', handleLinkEvent);
+    return () => subscription.remove();
+  }, []);
+
+  useEffect(() => {
+    if (userDetails?.token) {
+      setToken(userDetails?.token);
+      dispatch(setUserToken(userDetails?.token));
+      dispatch(authUser());
+      navigate(screens.LOGIN_SUCCESS);
+    } else if (error && !isDeepLinkTriggered) {
+      dispatch(unAuthUser());
+      navigate(screens.SIGNUP_EMAIL);
+    }
+  }, [userDetails?.token, error, isDeepLinkTriggered]);
+
+  return { secretId };
+};
