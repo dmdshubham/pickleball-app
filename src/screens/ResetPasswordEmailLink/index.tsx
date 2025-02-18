@@ -1,6 +1,6 @@
 import ImageBackground from '@components/ImageBackground';
 import { View } from 'react-native';
-import { createStyles, styles } from './styles';
+import { createStyles } from './styles';
 import TextWrapper from '@components/TextWrapper';
 import { ButtonRole, Color } from '@constants/common';
 import Button from '@components/Button';
@@ -19,8 +19,9 @@ const ResetPasswordEmailLink = ({ route }: ResetPasswordEmailLinkProps) => {
     params: { email, resetPassword },
   } = route;
   emailId = email;
-  const { theme } = useTheme();
-  const styles = createStyles(theme);
+
+  const {theme} = useTheme();
+  const styles = createStyles(theme)
   return (
     <ImageBackground>
       <View style={styles.container}>
