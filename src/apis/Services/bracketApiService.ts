@@ -67,3 +67,8 @@ export const createPoolGameDayCall = async (
   const response = await postData(API_ENDPOINTS.CREATE_POOL_GAME_DAY, param);
   return response;
 };
+
+export const getPoolGameDayCall = async (gameId: string) => {
+  const response = await getData(API_ENDPOINTS.GET_POOL_GAME_DAY + gameId);
+  return response;
+};

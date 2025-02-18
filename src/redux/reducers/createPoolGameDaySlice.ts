@@ -60,5 +60,5 @@ const createPoolGameDaySlice = createSlice({
       });
   },
 });
-export const { resetPickupGameDetailData } = createPoolGameDaySlice.actions;
+export const { resetCreatePoolGameDayData } = createPoolGameDaySlice.actions;
 export default createPoolGameDaySlice.reducer;
