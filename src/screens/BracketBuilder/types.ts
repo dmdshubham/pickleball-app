@@ -159,7 +159,7 @@ export interface EditableScoreCardProp {
   onPressSubPlayer?: () => void;
   firstPlayerInfo?: { player: string };
   secondPlayerInfo?: { player: string };
-  thirdPLayerInfo?: { player: string };
+  thirdPlayerInfo?: { player: string };
   fourthPlayerInfo?: { player: string };
 }
 

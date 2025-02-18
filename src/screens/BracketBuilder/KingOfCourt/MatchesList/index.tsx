@@ -66,7 +66,7 @@ const MatchesList = ({}) => {
         onPressSubPlayer={() => setShowSubPlayerModal(true)}
         firstPlayerInfo={item?.team1[CountInt.count0]}
         secondPlayerInfo={item?.team1[CountInt.count1]}
-        thirdPLayerInfo={item?.team2[CountInt.count0]}
+        thirdPlayerInfo={item?.team2[CountInt.count0]}
         fourthPlayerInfo={item?.team2[CountInt.count1]}
       />
     );

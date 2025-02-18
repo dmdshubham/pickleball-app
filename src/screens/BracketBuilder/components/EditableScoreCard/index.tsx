@@ -73,7 +73,7 @@ const EditableScoreCard = ({
   onClickCancelGame,
   firstPlayerInfo,
   secondPlayerInfo,
-  thirdPLayerInfo,
+  thirdPlayerInfo,
   fourthPlayerInfo,
 }: EditableScoreCardProp) => {
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
@@ -185,7 +185,6 @@ const EditableScoreCard = ({
           }}
           setValue={val => setOptionValue(val)}
           data={scoreFormatList}
-          placeholder=""
           dropDownStyle={editableScoreCardStyles.absolutePickerDropDown}
           selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
           containerStyle={editableScoreCardStyles.absolutePickerListContainer}
@@ -284,7 +283,6 @@ const EditableScoreCard = ({
           }}
           setValue={val => setOptionValue(val)}
           data={scoreFormatList}
-          placeholder=""
           dropDownStyle={editableScoreCardStyles.bestOfPickerButton}
           selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
           containerStyle={editableScoreCardStyles.pickerListContainer}
@@ -369,7 +367,7 @@ const EditableScoreCard = ({
         <View style={editableScoreCardStyles.secondTeamWrapper}>
           <AddPlayer
             playerName={
-              formatPlayerName(thirdPLayerInfo?.player ?? '', false) ?? ''
+              formatPlayerName(thirdPlayerInfo?.player ?? '', false) ?? ''
             }
             playerProfileUrl={playersListData[CountInt.count0].image}
             onPress={addThirdPlayer}
