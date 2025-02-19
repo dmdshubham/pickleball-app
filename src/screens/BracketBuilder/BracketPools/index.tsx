@@ -44,6 +44,7 @@ import { optimalModifyGroupsType } from '../../../types/common';
 import { useCreatePoolGameDay } from '@redux/hooks/useCreatePoolGameDay';
 import { useGetPoolGameDay } from '@redux/hooks/useGetPoolGameDay';
 import { useFocusEffect } from '@react-navigation/native';
+import useOptInGameDay from '@redux/hooks/useOptInGameDay';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -67,13 +68,8 @@ const BracketPools = ({}) => {
   const [selectedCourtPoolsValue, setSelectedCourtPoolsValue] =
     useState<number>(CountInt.count1);
   const [poolConfig, setPoolConfig] = useState<string>('');
-  const {
-    loading,
-    error,
-    pickupOptimalGroupData,
-    // resetPickupGameDetail,
-    GetOptimalGroupData,
-  } = useGetOptimalGroup();
+  const { loading, error, pickupOptimalGroupData, GetOptimalGroupData } =
+    useGetOptimalGroup();
   const { poolGameDayData, CreatePoolGameDay, ResetCreatePoolGameDay } =
     useCreatePoolGameDay();
 
@@ -81,7 +77,11 @@ const BracketPools = ({}) => {
   const { allPoolGameDayData, GetPoolGameDay, resetPoolGameDay } =
     useGetPoolGameDay();
 
+  // Lock Opt in/Out API
+  const { optInGameDay } = useOptInGameDay();
+
   const onCheckLockSwitch = (isEnabled: boolean) => {
+    optInGameDay('31306147-5600-41a6-a40c-19a6eb84018e', isEnabled);
     setCheckLockSwitch(isEnabled);
   };
 
@@ -277,19 +277,23 @@ const BracketPools = ({}) => {
               </View>
 
               {/* TODO: teamData is for team view */}
-              <NestableDraggableFlatList
-                data={dataWithHeaders}
-                keyExtractor={item => item.id}
-                renderItem={renderItem}
-                onDragEnd={handleDragEnd}
-              />
-              <Button
-                onPress={() => {}}
-                color={Color.chineseBlack}
-                title={'Buttons.SAVE_GROUP_SETTING'}
-                role={ButtonRole.primary}
-                style={styles.buttonContainer}
-              />
+              {allPoolGameDayData ? (
+                <>
+                  <NestableDraggableFlatList
+                    data={dataWithHeaders}
+                    keyExtractor={item => item.id}
+                    renderItem={renderItem}
+                    onDragEnd={handleDragEnd}
+                  />
+                  <Button
+                    onPress={() => {}}
+                    color={Color.chineseBlack}
+                    title={'Buttons.SAVE_GROUP_SETTING'}
+                    role={ButtonRole.primary}
+                    style={styles.buttonContainer}
+                  />
+                </>
+              ) : null}
             </View>
           </NestableScrollContainer>
         )}

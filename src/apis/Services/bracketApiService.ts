@@ -4,6 +4,7 @@ import {
   getData,
   patchData,
   postData,
+  putData,
 } from '@apis/Config/commonRequests';
 import { CountInt, pickupGameViewType } from '@constants/common';
 import { CreatePoolGameDayDataTypes } from '@screens/BracketBuilder/BracketPools/types';
@@ -70,5 +71,12 @@ export const createPoolGameDayCall = async (
 
 export const getPoolGameDayCall = async (gameId: string) => {
   const response = await getData(API_ENDPOINTS.GET_POOL_GAME_DAY + gameId);
+  return response;
+};
+
+export const optInGameDayCall = async (gameDayId: string, status: boolean) => {
+  const response = await putData(
+    API_ENDPOINTS.OPT_IN_GAME_DAY + gameDayId + `?status=${status}`,
+  );
   return response;
 };
