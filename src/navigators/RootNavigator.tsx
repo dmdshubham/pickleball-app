@@ -10,16 +10,12 @@ import { useSelector } from 'react-redux';
 import { AuthRoles } from '@enums/ENUM';
 import { getUserRole } from '@utils/authRoles';
 import GuestNavigator from './GuestNavigator';
-import { useEmailVarification } from '@redux/hooks/useEmailVarification';
 import { RootState } from '@redux/store';
 import { sentrySetUser } from '@analytics/sentryAnalytics';
-import { useInviteGameLink } from '@redux/hooks/useInviteGameLInk';
-import { useInviteGroupLink } from '@redux/hooks/useInviteGroupLInk';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import NoInternet from '@screens/NoInternet';
-import { useHandleForgotPasswordLink } from '@screens/ResetPassword/hooks/useHandleForgotPasswordLink';
-import { useHandleUserProfileLink } from '@screens/UserProfile/hooks/useHandleUserProfileLink';
+import { useDeepLinkHandler } from '@redux/hooks/useDeepLinkHandler';
 
 const RootStack = createStackNavigator();
 
@@ -47,12 +43,8 @@ const RootNavigator = () => {
     connectSendbird();
   }, [userData?.uuid, userData?.first_name, userData?.last_name]);
 
-  useEmailVarification();
-  useInviteGameLink();
-  useInviteGroupLink();
   sentrySetUser(userData);
-  useHandleForgotPasswordLink();
-  useHandleUserProfileLink();
+  useDeepLinkHandler(); // NOTE : ADD DEEP LINKS INSIDE THIS HOOK ONLY DO NOT CREATE NEW HOOK AND CALL IT HERE.
 
   const renderScreensBasedOnRole = (role: AuthRoles) => {
     switch (getUserRole(role)) {

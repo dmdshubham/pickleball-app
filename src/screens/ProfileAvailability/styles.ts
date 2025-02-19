@@ -100,7 +100,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       alignItems: Alignment.center,
       paddingVertical: Spacing.small4,
       marginBottom: Spacing.medium4,
-      backgroundColor: theme.colors.defalutButtonBackground,
+      backgroundColor: theme.colors.searchInputBackground,
       borderRadius: Spacing.xLarge2,
     },
     crossIcon: {

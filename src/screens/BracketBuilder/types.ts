@@ -1,5 +1,7 @@
 import { BracketFormatEnum } from '@enums/ENUM';
 import {
+  FlatList,
+  FlatListProps,
   StyleProp,
   TextProps,
   TextStyle,
@@ -39,7 +41,7 @@ export interface GameCardItemProps {
   age: string;
   date: string;
   location: string;
-  onPressOptions: (val: string) => void;
+  onPressOptions: (val: string | number) => void;
   onPressGame: () => void;
 }
 
@@ -68,6 +70,8 @@ export interface AbsoluteOptionsProps {
   }[];
   onClickMenuItem: (id: string | number) => void;
   style?: ViewStyle;
+  listFooterComponent?: FlatListProps<FlatList>['ListFooterComponent'];
+  showItemSeparator?: boolean;
 }
 
 export type CellRendererProps<ItemT> = {
@@ -149,6 +153,14 @@ export interface EditableScoreCardProp {
   onPressDelete?: () => void;
   gameType?: String;
   scoreError?: boolean;
+  matchesScoreCard?: boolean;
+  topLeftText?: string;
+  onClickCancelGame?: () => void;
+  onPressSubPlayer?: () => void;
+  firstPlayerInfo?: { player: string };
+  secondPlayerInfo?: { player: string };
+  thirdPlayerInfo?: { player: string };
+  fourthPlayerInfo?: { player: string };
 }
 
 export interface AddPlayerProps {

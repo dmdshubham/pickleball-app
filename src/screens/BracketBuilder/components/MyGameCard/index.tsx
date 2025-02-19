@@ -50,6 +50,7 @@ const GameCard = ({
           color={Color.white}
         />
         <TouchableOpacity
+          style={gameCardStyles.verticalDotsWrapper}
           onPress={() => setShowOptions(!showOptions)}
           activeOpacity={Opacity.opacity7}>
           <VerticalDotsIcon />

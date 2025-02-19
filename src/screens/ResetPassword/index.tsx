@@ -1,8 +1,7 @@
 import React, { useEffect } from 'react';
-import { Buttons } from '@constants/labels';
 import ImageBackground from '@components/ImageBackground';
 import { View } from 'react-native';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import Button from '@components/Button';
 import { ButtonRole, Color } from '@constants/common';
@@ -17,13 +16,15 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useForgotPassword } from './hooks/useForgotPassword';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { useHandleForgotPasswordLink } from './hooks/useHandleForgotPasswordLink';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ResetPassword = ({ route }) => {
   const {
     params: { email },
   } = route;
   const userProps = useUserTrackingProps();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   const {
     loading,
     forgotPasswordData,
@@ -69,7 +70,7 @@ const ResetPassword = ({ route }) => {
             onPress={() => navigateToResetPasswordEmailLink(false)}
             title={'Buttons.EMAIL_SIGNIN_LINK'}
             role={ButtonRole.primary}
-            color={Color.black}
+            color={theme.colors.textActive}
             style={globalStyles.marginBottom8}
           />
           <NoNeedToResetTxt />
@@ -78,7 +79,7 @@ const ResetPassword = ({ route }) => {
             onPress={handleForPassword}
             title={'Buttons.RESET_PASSWORD'}
             role={ButtonRole.transparentContainerYellow}
-            color={Color.white}
+            color={theme.colors.text}
           />
           <ResetPasswordFooter />
         </KeyboardAvoidView>

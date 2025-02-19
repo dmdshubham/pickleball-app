@@ -59,6 +59,8 @@ import removeFromGameSlice from './removeFromGameSlice';
 import editPickupGameDetailsSlice from './editPickupGameDetailsSlice';
 import deletePickupGameSlice from './deletePickupGameSlice';
 import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
+import createPoolGameDaySlice from './createPoolGameDaySlice';
+import getPoolGameDaySlice from './getPoolGameDaySlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -120,6 +122,8 @@ const appReducer = combineReducers({
   editPickupGameDetails: editPickupGameDetailsSlice,
   deletePickupGame: deletePickupGameSlice,
   pickupOptimalGroup: getPickupOptimalGroupSlice,
+  createPoolGameDay: createPoolGameDaySlice,
+  getPoolGameDay: getPoolGameDaySlice,
 });
 
 const rootReducer = (state, action) => {

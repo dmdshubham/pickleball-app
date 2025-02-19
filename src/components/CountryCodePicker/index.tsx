@@ -10,7 +10,7 @@ import Text from '@components/Text';
 import { Color, Dimension, Fonts, FontSizes, Opacity } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import Input from '@components/TextInput';
-import { codePickerStyles } from './styles';
+import { createStyles } from './styles';
 import {
   CountryCodeListProps,
   CountryCodePickerProps,
@@ -20,6 +20,7 @@ import globalStyles from '@styles/globalStyles';
 import { BehaviourType, KeyboardPersistTapsEnum } from '@enums/ENUM';
 import { CrossIcon } from '@assets/images';
 import { FlatList } from 'react-native-gesture-handler';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const CountryCodePicker = ({
   isVisible,
@@ -31,7 +32,8 @@ const CountryCodePicker = ({
   const [searchText, setSearchText] = useState<string>('');
   const [filteredCountries, setFilteredCountries] =
     useState<CountryCodeListProps[]>(countryData);
-
+  const { theme } = useTheme();
+  const codePickerStyles = createStyles(theme);
   useEffect(() => {
     const filteredData =
       countryData &&
@@ -68,7 +70,8 @@ const CountryCodePicker = ({
                     <Text
                       fontSize={rf(FontSizes.fontLarge2)}
                       fontFamily={Fonts.workSansMedium}
-                      content={`Labels.onboarding.SelectYourCountry`}
+                      content={'Labels.onboarding.SelectYourCountry'}
+                      color={theme.colors.text}
                     />
                     <TouchableOpacity
                       activeOpacity={Opacity.opacity7}
@@ -77,6 +80,7 @@ const CountryCodePicker = ({
                       <CrossIcon
                         height={Dimension.xxSmall4}
                         width={Dimension.xxSmall4}
+                        color={theme.colors.text}
                       />
                     </TouchableOpacity>
                   </View>
@@ -84,7 +88,7 @@ const CountryCodePicker = ({
                     <Text
                       fontSize={rf(FontSizes.fontMedium1)}
                       fontFamily={Fonts.workSansMedium}
-                      color={Color.white}
+                      color={theme.colors.textActive}
                       content={'Labels.onboarding.SearchCountry'}
                     />
                     <View style={codePickerStyles.basedOnLocationWrapper}>
@@ -98,7 +102,9 @@ const CountryCodePicker = ({
                       />
                     </View>
                     <FlatList
-                      keyboardShouldPersistTaps={KeyboardPersistTapsEnum.HANDLED}
+                      keyboardShouldPersistTaps={
+                        KeyboardPersistTapsEnum.HANDLED
+                      }
                       data={filteredCountries}
                       showsVerticalScrollIndicator={false}
                       extraData={filteredCountries}
@@ -114,13 +120,13 @@ const CountryCodePicker = ({
                           <Text
                             fontSize={rf(FontSizes.fontMedium3)}
                             fontFamily={Fonts.workSansMedium}
-                            color={Color.lightSilver}
+                            color={theme.colors.contactListText}
                             content={item?.title}
                           />
                           <Text
                             fontSize={rf(FontSizes.fontMedium3)}
                             fontFamily={Fonts.workSansMedium}
-                            color={Color.lightSilver}
+                            color={theme.colors.contactListText}
                             content={item?.international_country_calling_code}
                           />
                         </TouchableOpacity>
