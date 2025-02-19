@@ -3,7 +3,10 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { getPoolGameDayCall } from '@apis/Services/bracketApiService';
-import { SystemPoolsData } from '@screens/BracketBuilder/BracketPools/types';
+import {
+  GetPoolGameDayTypes,
+  SystemPoolsData,
+} from '@screens/BracketBuilder/BracketPools/types';
 
 export const getPoolGameDay = createAsyncThunk(
   `${SliceNames.getPoolGameDay}/getPoolGameDaySlice`,
@@ -17,12 +20,6 @@ export const getPoolGameDay = createAsyncThunk(
     }
   },
 );
-
-export interface GetPoolGameDayTypes {
-  allPoolGameDayData: SystemPoolsData | null;
-  loading: boolean;
-  error: string | null;
-}
 
 const getPoolGameDayState: GetPoolGameDayTypes = {
   allPoolGameDayData: null,
