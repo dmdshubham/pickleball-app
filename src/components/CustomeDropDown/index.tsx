@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, CheckCircle } from '@assets/images';
 import { Dropdown } from 'react-native-element-dropdown';
 import { styles } from './styles';
 import { CustomDropDownProps, DropDownDataProps } from './types';
+import { IconSize } from '@constants/common';
 
 const CustomeDropDown = ({
   data,
@@ -17,6 +18,7 @@ const CustomeDropDown = ({
   selectedTextStyle,
   onChange,
   placeholderStyle,
+  iconSize = IconSize.medium4,
 }: CustomDropDownProps) => {
   const renderItem = (item: DropDownDataProps) => {
     return (
@@ -43,7 +45,13 @@ const CustomeDropDown = ({
         setValue(item.value);
         onChange && onChange(item);
       }}
-      renderRightIcon={visible => (visible ? <ArrowUp /> : <ArrowDown />)}
+      renderRightIcon={visible =>
+        visible ? (
+          <ArrowUp height={iconSize} width={iconSize} />
+        ) : (
+          <ArrowDown height={iconSize} width={iconSize} />
+        )
+      }
       renderItem={renderItem}
       showsVerticalScrollIndicator={false}
     />

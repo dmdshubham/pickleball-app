@@ -1,9 +1,9 @@
 import React from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
-import globalStyles from '../../../../styles/globalStyles';
+import { commonStyles } from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
-import { ButtonRole, Color } from '../../../../constants/common';
+import { ButtonRole } from '../../../../constants/common';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import TextWrapper from '../../../../components/TextWrapper';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -14,6 +14,7 @@ import EmailLinkFooter from '@screens/ResetPasswordEmailLink/EmailLinkFooter';
 import { useHandleSignup } from '@redux/hooks/useHandleSignup';
 import { openInbox } from 'react-native-email-link';
 import { RootState } from '@redux/store';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface SignupSuccessProps {
   route: {
@@ -32,6 +33,8 @@ const SignupSuccess = ({ route }: SignupSuccessProps) => {
     (state: RootState) => state.reducer.emailVerification,
   );
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
 
   const openSpecificEmailApp = async () => {
     openInbox();
@@ -67,6 +70,7 @@ const SignupSuccess = ({ route }: SignupSuccessProps) => {
           title="Buttons.OPEN_EMAIL_APP"
           onPress={openSpecificEmailApp}
           role={ButtonRole.primary}
+          color={theme.colors.textActive}
         />
         <EmailLinkFooter handleOnPress={handleOnPress} />
       </View>

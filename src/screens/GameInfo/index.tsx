@@ -83,7 +83,7 @@ const GameInfo = ({ route }) => {
   );
   const { removePlayer, removePlayerData } = useRemovePlayer();
   const { accpetGameRequest, rejectGameRequest } = useGameRequest();
-  const [ isFetchDetail, setIsFetchDetail ] = useState<boolean>(false)
+  const [isFetchDetail, setIsFetchDetail] = useState<boolean>(false);
 
   const userDetailToJoin = {
     member_id: userData?.uuid,
@@ -110,21 +110,23 @@ const GameInfo = ({ route }) => {
   }, [joinGameData]);
 
   useEffect(() => {
-    if(gameDetailData){
-    setGoingMemberList(gameDetailData?.players_joined ?? []);
-    setInvitedMemberList(gameDetailData?.players_invited ?? []);
-    setIsOrganiser(gameDetailData?.is_admin ?? false);
-    setCanInviteOther(gameDetailData?.allow_invite_others ?? false);
-    setCanMsgToAdmin(gameDetailData?.allow_private_message_admin ?? false);
-    setGameCardDetail(changeApiGameObj(gameDetailData))
-  }
+    if (gameDetailData) {
+      setGoingMemberList(gameDetailData?.players_joined ?? []);
+      setInvitedMemberList(gameDetailData?.players_invited ?? []);
+      setIsOrganiser(gameDetailData?.is_admin ?? false);
+      setCanInviteOther(gameDetailData?.allow_invite_others ?? false);
+      setCanMsgToAdmin(gameDetailData?.allow_private_message_admin ?? false);
+      setGameCardDetail(changeApiGameObj(gameDetailData));
+    }
   }, [gameDetailData]);
 
-  useEffect(()=>{
-    if(removePlayerData && (removePlayerData.status === Status.SUCCESS)){
-      setGoingMemberList(goingList => goingList.filter((member)=> member.member_id != removePlayerData.userId ));
+  useEffect(() => {
+    if (removePlayerData && removePlayerData.status === Status.SUCCESS) {
+      setGoingMemberList(goingList =>
+        goingList.filter(member => member.member_id != removePlayerData.userId),
+      );
     }
-  }, [removePlayerData])
+  }, [removePlayerData]);
 
   const checkIfUserJoined = (
     userId: string,
@@ -164,7 +166,7 @@ const GameInfo = ({ route }) => {
   };
 
   const removePlayerOrSelf = (uuid: string) => {
-    removePlayer({gameId: gameCardDetail.id, player_id: uuid})    
+    removePlayer({ gameId: gameCardDetail.id, player_id: uuid });
   };
 
   const inviteFriends = () => {
@@ -180,7 +182,8 @@ const GameInfo = ({ route }) => {
     if (isLoggedInUser) {
       playerDetail.userName = t('Labels.setStatus.You');
     }
-    const showRemoveOption = isSelfOrOrganiser(playerDetail.userId) && isJoinedMember  // TODO: - remove invited player API not ready.
+    const showRemoveOption =
+      isSelfOrOrganiser(playerDetail.userId) && isJoinedMember; // TODO: - remove invited player API not ready.
     return (
       <ProfileRatingCard
         userDetails={playerDetail}
@@ -193,7 +196,7 @@ const GameInfo = ({ route }) => {
   const isSelfOrOrganiser = (userId: string) => {
     const isSelf = userId === userData?.uuid;
     const isOrganiser = isUserOrganiser();
-    if(isSelf && isOrganiser){
+    if (isSelf && isOrganiser) {
       return false;
     }
     return isSelf || isOrganiser;
@@ -224,19 +227,25 @@ const GameInfo = ({ route }) => {
 
   // Returns bool if player on not member can send invite
   const canUserInviteOther = () => {
-    if (isUserOrganiser()) { // Game creator
+    if (isUserOrganiser()) {
+      // Game creator
       return true;
     } else {
-      if (isJoined && canInviteOther) { // Player
+      if (isJoined && canInviteOther) {
+        // Player
         return true;
-      } else { // Non-player or permission not allowed to player
+      } else {
+        // Non-player or permission not allowed to player
         return false;
       }
     }
   };
 
   const onEditGame = () => {
-    push(screens.CREATE_NEW_GAME, { isEdit: true, gameDetails:gameDetailData });
+    push(screens.CREATE_NEW_GAME, {
+      isEdit: true,
+      gameDetails: gameDetailData,
+    });
   };
 
   const organiserSettingsView = () => (
@@ -301,7 +310,7 @@ const GameInfo = ({ route }) => {
   };
 
   const undoJoinGame = () => {
-    removePlayerOrSelf(userData?.uuid ?? "")
+    removePlayerOrSelf(userData?.uuid ?? '');
     setIsJoined(false);
     setShowJoinSuccess(false);
   };
@@ -313,14 +322,14 @@ const GameInfo = ({ route }) => {
   const deleteGameRequest = () => {
     rejectGameRequest(gameCardDetail.id);
     setIsFetchDetail(true);
-    setIsJoined(false)
-    setIsGameRequested(false)
+    setIsJoined(false);
+    setIsGameRequested(false);
   };
   const confirmGameRequest = () => {
     accpetGameRequest(gameCardDetail.id);
     setIsFetchDetail(true);
-    setIsJoined(true)
-    setIsGameRequested(false)
+    setIsJoined(true);
+    setIsGameRequested(false);
   };
 
   const viewJoinGameBtn = () => (
@@ -406,7 +415,7 @@ const GameInfo = ({ route }) => {
                 data={goingMemberList}
                 extraData={goingMemberList}
                 scrollEnabled={false}
-                renderItem={(val)=>renderProfiles(val, true)}
+                renderItem={val => renderProfiles(val, true)}
                 contentContainerStyle={styles.playerList}
               />
               <View style={styles.flexRow}>
@@ -420,7 +429,7 @@ const GameInfo = ({ route }) => {
                 data={invitedMemberList}
                 extraData={invitedMemberList}
                 scrollEnabled={false}
-                renderItem={(val)=>renderProfiles(val, false)}
+                renderItem={val => renderProfiles(val, false)}
                 contentContainerStyle={styles.playerList}
               />
               <View style={styles.bottonView} />
@@ -459,8 +468,11 @@ const GameInfo = ({ route }) => {
           <GameInvite
             onCreateGroup={() => setCurrentStep(Steps.Step1)}
             onPressCancle={_handleInviteBackPress}
-            joiningCode={gameDetails.joining_code ?? gameCardDetail.joining_code}
+            joiningCode={
+              gameDetails.joining_code ?? gameCardDetail.joining_code
+            }
             gameId={gameId ?? gameDetails.id}
+            invitedMemberList={invitedMemberList}
           />
         );
     }

@@ -8,6 +8,7 @@ import {
   Color,
   FontSizes,
   Fonts,
+  CountInt,
 } from '@constants/common';
 import Text from '@components/Text';
 import { navigate } from '@utils/navUtils';
@@ -15,10 +16,7 @@ import TabHeader from '@components/TabHeader';
 import FriendsGameInvite from './FriendsGameInvite';
 import GroupGameInvite from './GroupGameInvite';
 import * as screens from '../../constants/screens';
-import {
-  GameInviteLink,
-  GroupInviteLink,
-} from '../../data/DummyDataList';
+import { GameInviteLink, GroupInviteLink } from '../../data/DummyDataList';
 import { GameInviteTypeProps, GroupProps } from './types';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -37,6 +35,7 @@ const GameInvite = ({
   onCreateGroup,
   joiningCode,
   gameId,
+  invitedMemberList,
 }: GameInviteTypeProps) => {
   const [tabName, setTab] = useState('Labels.gameInvite.Friends');
   const [selectedGroups, setSelectedGroups] = useState<number[]>([]);
@@ -61,25 +60,7 @@ const GameInvite = ({
   };
 
   useEffect(() => {
-    if (followingData && followingData?.length) {
-      const friendList = followingData?.map(friendData => {
-        const userDetails = {
-          userId: friendData.uuid,
-          userName: `${friendData.first_name} ${friendData.last_name}`,
-          profileImage: friendData.profile_image,
-        };
-        return {
-          userDetails,
-          isSelected: false,
-          isAlreadySelected: false,
-        };
-      });
-      setFriendsList(friendList);
-    }
-  }, [followingData, loading]);
-
-  useEffect(() => {
-    getUserFollowingList(userData?.uuid ?? '');
+    getUserFollowingList(userData?.uuid ?? '', CountInt.count1);
     getUserGroups();
   }, []);
 
@@ -98,13 +79,9 @@ const GameInvite = ({
   const getInvitedName = () => {
     if (tabName === 'Labels.gameInvite.Friends') {
       let invitedFriendsName: string[] = [];
-      friendsList.map(friend => {
-        if (
-          selectedFriendIds.some(
-            selectedId => selectedId === friend?.userDetails?.userId,
-          )
-        ) {
-          invitedFriendsName.push(friend?.userDetails?.userName);
+      followingData?.map(friend => {
+        if (selectedFriendIds.some(selectedId => selectedId === friend?.uuid)) {
+          invitedFriendsName.push(friend.first_name + ' ' + friend.last_name);
         }
       });
       return invitedFriendsName;
@@ -157,6 +134,8 @@ const GameInvite = ({
             onFriendSelect={onFriendSelect}
             inviteLink={getInviteLink()}
             friendsList={friendsList}
+            selectedFriendIds={selectedFriendIds}
+            invitedMemberList={invitedMemberList}
           />
         );
       case 'Labels.gameInvite.Groups':
@@ -179,7 +158,8 @@ const GameInvite = ({
   };
 
   const inviteFriendsOrGroup = () => {
-    if (isGroupCreate) { // Group invite flow pending
+    if (isGroupCreate) {
+      // Group invite flow pending
       onPressCancle && onPressCancle();
       const invitedMembers = getInvitedName();
       navigate(screens.GROUP_INVITE_SUCCESS, {
@@ -250,14 +230,10 @@ const GameInvite = ({
             ]}
           />
         </View>
-        <ScrollView showsVerticalScrollIndicator={false}>
-          {loading ? (
-            <ActivityIndicatorComponent visible={loading} />
-          ) : (
-            renderTabContent()
-          )}
+        <View style={{ flex: 1 }}>
+          {renderTabContent()}
           <View style={styles.footerView} />
-        </ScrollView>
+        </View>
         {renderButtons()}
       </View>
     </SafeAreaView>

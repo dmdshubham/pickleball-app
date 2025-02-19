@@ -69,3 +69,9 @@ export interface SystemPool {
 export interface SystemPoolsData {
   data: SystemPool[];
 }
+
+export interface GetPoolGameDayTypes {
+  allPoolGameDayData: SystemPoolsData | null;
+  loading: boolean;
+  error: string | null;
+}

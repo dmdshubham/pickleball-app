@@ -2,7 +2,6 @@ import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import { AddInfoProps } from './types';
 import Input from '@components/TextInput';
-import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import {
@@ -14,10 +13,11 @@ import {
   Thickness,
 } from '@constants/common';
 import { rf } from '@utils/commonUtils';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { ChevronDown, ChevronUp } from '@assets/images';
 import { KeyboardType } from '@enums/ENUM';
 import InfoCircle from '@assets/images/info-circle';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const AddInfo = ({
   nameVal,
@@ -30,8 +30,10 @@ const AddInfo = ({
   phoneNumberError,
   onPressCode,
   isShowModal,
-  maxPhoneNumberLength
+  maxPhoneNumberLength,
 }: AddInfoProps) => {
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   return (
     <KeyboardAvoidView>
       <View>
@@ -65,14 +67,14 @@ const AddInfo = ({
               />
               {isShowModal ? (
                 <ChevronUp
-                  pathStroke={Color.white}
+                  pathStroke={theme.colors.arrowColor}
                   strokeWidth={Thickness.small2}
                   height={Dimension.xSmall1}
                   width={Dimension.xSmall1}
                 />
               ) : (
                 <ChevronDown
-                  pathStroke={Color.white}
+                  pathStroke={theme.colors.arrowColor}
                   strokeWidth={Thickness.small2}
                   height={Dimension.xSmall1}
                   width={Dimension.xSmall1}
@@ -92,7 +94,7 @@ const AddInfo = ({
             />
           </View>
         </View>
-        { phoneNumberError && !phoneNumberVal && (
+        {phoneNumberError && !phoneNumberVal && (
           <View style={styles.errorViewStyle}>
             <InfoCircle />
             <Text

@@ -365,3 +365,9 @@ export enum UserStatus {
   WAITING_LISTED = 'Waitlisted',
   PENDING = 'Pending',
 }
+
+export enum DeepLinkType {
+  forgotPassword = 'forgot-password',
+  validateEmail = 'validate-email',
+  userProfile = 'userProfile',
+}
