@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import { View, RefreshControl, Animated, Alert } from 'react-native';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
@@ -11,7 +10,7 @@ import {
   ToastEnumType,
   windowHeight,
 } from '../../constants/common';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useDispatch, useSelector } from 'react-redux';
 import { useFetchLocation } from '@hooks/useFetchLocation';
@@ -48,6 +47,8 @@ import PaginationFooter from '@components/PaginationFooter';
 import { isiOS } from '@constants/platform';
 import { LocationCordinatesTypes, Status } from '@enums/ENUM';
 import { useLocation } from '@hooks/useLocation';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { commonStyles } from '@styles/globalStyles';
 
 const ProfileFavCourts = ({ route }) => {
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -63,7 +64,7 @@ const ProfileFavCourts = ({ route }) => {
     route?.params?.radius || MapRadius,
     LocationCordinatesTypes.latitude,
     LocationCordinatesTypes.longitude,
-    favCourtIds
+    favCourtIds,
   );
   const { userData } = useSelector(
     (state: RootState) => state.reducer?.getUserDetails,
@@ -76,14 +77,16 @@ const ProfileFavCourts = ({ route }) => {
   const [viewHeight, setViewHeight] = useState(windowHeight);
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
   const { lat: currentLat, long: currentLong } = useLocation();
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   useFocusEffect(
     useCallback(() => {
       const fetchData = async () => {
         await fetchCourts(route?.params?.radius ?? MapRadius);
       };
       fetchData();
-    }, [])
+    }, []),
   );
 
   useEffect(() => {

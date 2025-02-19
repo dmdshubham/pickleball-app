@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import { useNavigation } from '@react-navigation/native';
 import { PROFILE_GAME_INFO, PROFILE_SET_LOCATION } from '@constants/screens';
 import Text from '@components/Text';
@@ -20,6 +20,8 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { commonStyles } from '@styles/globalStyles';
 
 const ProfileGameInfo = () => {
   const navigation = useNavigation();
@@ -30,7 +32,9 @@ const ProfileGameInfo = () => {
   const [doublesArray, setDoublesArray] = useState([]);
   const [otherArray, setOtherArray] = useState([]);
   const userProps = useUserTrackingProps();
-
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
   const { getUserGameInfo, getGameInfoData } = useGetGameInfo();
   const handleQuestionPress = (buttonName: string) =>
     setActiveTooltip(prev => (prev === buttonName ? null : buttonName));
@@ -94,10 +98,9 @@ const ProfileGameInfo = () => {
       <View style={styles.container}>
         <ActivityIndicatorComponent visible={loading} />
         <ProgressView step={Steps.Step4} totalSteps={Steps.Step7} />
-        <ScrollView 
+        <ScrollView
           contentContainerStyle={styles.scrollViewContent}
-          showsVerticalScrollIndicator={false}
-        >
+          showsVerticalScrollIndicator={false}>
           <StepHeader
             heading={'Labels.onboarding.Step_Four_Heading'}
             subHeading={'Labels.onboarding.Step_Four_Subheading'}

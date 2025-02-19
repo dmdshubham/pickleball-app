@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, ScrollView } from 'react-native';
 import { ButtonRole, Steps, ToastEnumType } from '@constants/common';
-import globalStyles from '@styles/globalStyles';
+import globalStyles, { commonStyles } from '@styles/globalStyles';
 // TODO: time being disabling, if required in future will enable
 // import Text from '@components/Text';
 // import DropdownList from '../../components/DropdownList';
@@ -24,10 +24,11 @@ import OnboardingFooter from '../../components/Footer/Onboarding';
 import { Labels } from '../../constants/labels';
 import { Days } from '../../data/days';
 import TimeZoneList from '../../data/timezoneList.json';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import { goBack, navigate } from '@utils/navUtils';
 import { useTranslation } from 'react-i18next';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ProfileAvailability = ({
   fromAddAvailability,
@@ -42,7 +43,9 @@ const ProfileAvailability = ({
   const { availableData, getData, loading } = useGetAvailableTime();
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+  const globalStyles = commonStyles(theme);
   const timeZoneList = TimeZoneList;
   useEffect(() => {
     getData();
