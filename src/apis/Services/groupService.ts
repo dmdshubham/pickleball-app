@@ -1,5 +1,6 @@
 import API_ENDPOINTS, { GROUP_ENDPOINT } from '@apis/Config/apiEndpoints';
 import { getData, postData } from '@apis/Config/commonRequests';
+import { LocationsByGroupIdParams } from '@apis/Types';
 
 export const joinGroupApi = async (joiningCode: string) => {
   const url = `${API_ENDPOINTS.JOIN_GROUP}/${joiningCode}`;
@@ -14,5 +15,11 @@ export const discoverGroupList = async () => {
 export const requestJoinGroup = async (groupId: string) => {
   const url = `${GROUP_ENDPOINT}/${groupId}/join`;
   const response = await postData(url, {});
+  return response;
+};
+
+export const getLocationsByGroupId = async (params: LocationsByGroupIdParams) => {
+  const url = `${GROUP_ENDPOINT}/get-location-info/${params?.groupId}?lat=${params?.lat}&long=${params?.long}`;
+  const response = await getData(url);
   return response;
 };

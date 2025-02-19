@@ -20,6 +20,9 @@ const styles = StyleSheet.create({
     paddingBottom: Dimension.xxSmall1,
     paddingHorizontal: Spacing.medium4,
   },
+  paddingH12: {
+    paddingHorizontal: Spacing.medium2
+  }
 });
 
 export default styles;
