@@ -93,6 +93,7 @@ const API_ENDPOINTS = {
   DELETE_PICKUP_GAMES: 'v1/pickup-games/',
   GET_PICKUP_OPTIMAL_GROUP: 'v1/pickup-games/pool/',
   CREATE_POOL_GAME_DAY: 'v1/pickup-games/pool/game-day',
+  GET_POOL_GAME_DAY: 'v1/pickup-games/pool/game-day/',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
