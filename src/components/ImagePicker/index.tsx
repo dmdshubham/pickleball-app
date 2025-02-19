@@ -4,21 +4,21 @@ import ImagePicker, { ImageOrVideo } from 'react-native-image-crop-picker';
 import Text from '../Text';
 import Button from '../Button';
 import { CrossIcon, Camera, Upload } from '../../assets/images';
-import globalStyles from '../../styles/globalStyles';
+import { commonStyles } from '../../styles/globalStyles';
 import {
   ButtonRole,
-  Color,
   Height,
   Percentages,
   Spacing,
 } from '../../constants/common';
 import { Buttons, Labels } from '../../constants/labels';
 import TextWrapper from '../TextWrapper';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { ImagePickerProps } from './Types/Types';
 import { isiOS } from '@constants/platform';
 import { ADD_NEW_COURT } from '@constants/screens';
 import { useSelector } from 'react-redux';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const HeightWidth = {
   profilePic: Spacing.spacing216,
@@ -40,6 +40,9 @@ const ImagePickerModal = ({
   type,
 }: ImagePickerProps) => {
   const { courtPicData } = useSelector(state => state?.reducer?.courtImage);
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
 
   const setImagePath = (image: ImageOrVideo) => {
     image?.path && setProfilePic(image.path);
@@ -105,6 +108,7 @@ const ImagePickerModal = ({
               <Text
                 style={globalStyles.primaryText}
                 content={renderImagePickerLabels(type)}
+                color={theme.colors.text}
               />
             </View>
             <TouchableOpacity onPress={handleClose}>
@@ -114,18 +118,28 @@ const ImagePickerModal = ({
           <View style={styles.btnLogin}>
             <Button
               onPress={handleOpenCamera}
-              sideImageComponent={<Camera style={globalStyles.marginRight12} />}
+              sideImageComponent={
+                <Camera
+                  color={theme.colors.text}
+                  style={globalStyles.marginRight12}
+                />
+              }
               width={Percentages.percent45}
               title={'Buttons.PHOTO'}
               role={ButtonRole.transparentContainerYellow}
-              color={Color.white}
+              color={theme.colors.text}
             />
             <TextWrapper style={styles.spacing16} />
             <Button
               onPress={handleOpenGallery}
-              sideImageComponent={<Upload style={globalStyles.marginRight12} />}
+              sideImageComponent={
+                <Upload
+                  color={theme.colors.textActive}
+                  style={globalStyles.marginRight12}
+                />
+              }
               width={Percentages.percent45}
-              color={Color.chineseBlack}
+              color={theme.colors.textActive}
               title={'Buttons.UPLOAD'}
               role={ButtonRole.primary}
             />

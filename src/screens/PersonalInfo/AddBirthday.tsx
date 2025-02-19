@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import DatePicker from '@components/DatePicker';
 import Text from '@components/Text';
-import { Labels } from '@constants/labels';
 import { AddBirthdayProps } from './types';
 import CheckYello from '@assets/images/checkYellow';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const AddBirthday = ({
   age,
@@ -24,6 +24,10 @@ const AddBirthday = ({
     setAge(calculatedAge);
   };
   const { t } = useTranslation();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
+
   return (
     <View>
       <DatePicker
@@ -39,9 +43,11 @@ const AddBirthday = ({
           onPress={() => setIsChecked(!isChecked)}
           style={[
             styles.check,
-            { borderColor: isChecked ? Color.arcticLime : Color.lightGrey },
+            {
+              borderColor: isChecked ? theme.colors.linkColor : Color.lightGrey,
+            },
           ]}>
-          {isChecked ? <CheckYello /> : null}
+          {isChecked ? <CheckYello color={theme.colors.linkColor} /> : null}
         </TouchableOpacity>
         <Text
           content={'Labels.onboarding.Step_Three_Check'}
@@ -50,7 +56,7 @@ const AddBirthday = ({
       </View>
       <Text
         content={`${t('Labels.onboarding.Step_Three_Note')}`}
-        color={Color.white}
+        color={theme.colors.text}
         fontSize={FontSizes.fontMedium1}
         fontFamily={Fonts.workSansMedium}
         style={styles.howItLooksText}

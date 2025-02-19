@@ -6,9 +6,9 @@ import { sentryEvents } from '@analytics/sentryEvents';
 
 export const emailVerification = createAsyncThunk(
   `${SliceNames.emailVerify}/emailVerification`,
-  async (tokennumber: string, { rejectWithValue }) => {
+  async (tokenNumber: string, { rejectWithValue }) => {
     try {
-      const response = await emailVerificationAPI(tokennumber);
+      const response = await emailVerificationAPI(tokenNumber);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.EMAIL_VERIFICATION);

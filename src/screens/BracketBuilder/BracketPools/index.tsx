@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import {
   ButtonRole,
@@ -42,6 +42,8 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import { useGetOptimalGroup } from '@redux/hooks/useGetOptimalGroup';
 import { optimalModifyGroupsType } from '../../../types/common';
 import { useCreatePoolGameDay } from '@redux/hooks/useCreatePoolGameDay';
+import { useGetPoolGameDay } from '@redux/hooks/useGetPoolGameDay';
+import { useFocusEffect } from '@react-navigation/native';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -72,7 +74,12 @@ const BracketPools = ({}) => {
     // resetPickupGameDetail,
     GetOptimalGroupData,
   } = useGetOptimalGroup();
-  const { poolGameDayData, CreatePoolGameDay } = useCreatePoolGameDay();
+  const { poolGameDayData, CreatePoolGameDay, ResetCreatePoolGameDay } =
+    useCreatePoolGameDay();
+
+  // TODO : allPoolGameDayData is main teams response
+  const { allPoolGameDayData, GetPoolGameDay, resetPoolGameDay } =
+    useGetPoolGameDay();
 
   const onCheckLockSwitch = (isEnabled: boolean) => {
     setCheckLockSwitch(isEnabled);
@@ -85,6 +92,21 @@ const BracketPools = ({}) => {
       selectedCourtPoolsValue,
     );
   }, []);
+
+  useEffect(() => {
+    if (poolGameDayData) {
+      //TODO : game day UUID is static for now
+      GetPoolGameDay('31306147-5600-41a6-a40c-19a6eb84018e');
+    }
+  }, [poolGameDayData]);
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        resetPoolGameDay(), ResetCreatePoolGameDay();
+      };
+    }, []),
+  );
 
   useEffect(() => {
     if (poolConfig) {

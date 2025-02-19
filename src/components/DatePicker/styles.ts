@@ -9,28 +9,31 @@ import {
   FontSizes,
   Spacing,
 } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 
-export const styles = StyleSheet.create({
-  container: {
-    flexDirection: FlexDirection.row,
-    justifyContent: Alignment.space_between,
-    alignItems: Alignment.center,
-    padding: Spacing.medium1,
-    marginTop: Spacing.large3,
-    marginBottom: Spacing.large3,
-  },
-  subContainer: {
-    flexDirection: FlexDirection.column,
-    justifyContent: Alignment.center,
-    alignSelf: Alignment.stretch,
-  },
-  textStyle: {
-    marginBottom: Spacing.small3,
-  },
-  iconContainer: {
-    paddingTop: isAndroid ? Spacing.medium4 : Spacing.small4,
-  },
-});
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    container: {
+      flexDirection: FlexDirection.row,
+      justifyContent: Alignment.space_between,
+      alignItems: Alignment.center,
+      padding: Spacing.medium1,
+      marginTop: Spacing.large3,
+      marginBottom: Spacing.large3,
+    },
+    subContainer: {
+      flexDirection: FlexDirection.column,
+      justifyContent: Alignment.center,
+      alignSelf: Alignment.stretch,
+    },
+    textStyle: {
+      marginBottom: Spacing.small3,
+      color: theme.colors.text,
+    },
+    iconContainer: {
+      paddingTop: isAndroid ? Spacing.medium4 : Spacing.small4,
+    },
+  });
 
 const baseViewStyle: ViewStyle = {
   paddingVertical: Spacing.small4,
@@ -45,14 +48,16 @@ const baseTextStyle: TextStyle = {
   fontFamily: Fonts.workSansMedium,
 };
 
-export const pickerSelectStyles = StyleSheet.create({
-  inputIOS: {
-    ...baseViewStyle,
-    ...baseTextStyle,
-  },
-  inputAndroid: {
-    ...baseViewStyle,
-    ...baseTextStyle,
-  },
-  placeholder: { color: Color.cadetGrey },
-});
+export const pickerStyle = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
+    inputIOS: {
+      ...baseViewStyle,
+      ...baseTextStyle,
+      color: theme.colors.text,
+    },
+    inputAndroid: {
+      ...baseViewStyle,
+      ...baseTextStyle,
+    },
+    placeholder: { color: Color.cadetGrey },
+  });

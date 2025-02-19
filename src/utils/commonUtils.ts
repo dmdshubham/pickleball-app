@@ -775,7 +775,7 @@ export const formatPlayerName = (
     const [firstName, lastName] = playerName?.split(' ');
     return `${firstName?.charAt(0).toUpperCase()}. ${lastName}`;
   } else {
-    return playerName.replace(' ', '\n');
+    return playerName?.replace(' ', '\n');
   }
 };
 

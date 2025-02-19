@@ -21,7 +21,6 @@ import {
   MatchRoundArray,
   tournamentResults,
 } from '../../../../data/DummyDataList';
-import ScoreCard from '@screens/BracketBuilder/components/ScoreCard';
 import {
   FriendsDataPropType,
   ScoreCardProps,
@@ -32,6 +31,8 @@ import SubPlayerModal from '@screens/BracketBuilder/components/SubPlayerModal';
 import PlayerSearchModal from '@screens/BracketBuilder/components/PlayerSearchModal';
 import PlayerStatusBadge from '@screens/BracketBuilder/components/PlayerStatusBadge';
 import { formatNumber, rf } from '@utils/commonUtils';
+import EditableScoreCard from '@screens/BracketBuilder/components/EditableScoreCard';
+import { BracketFormatEnum } from '@enums/ENUM';
 
 const MatchesList = ({}) => {
   const [activeRound, setActiveRound] = useState(CountInt.count2);
@@ -57,10 +58,16 @@ const MatchesList = ({}) => {
 
   const GameCard = ({ item }: { item: ScoreCardProps }) => {
     return (
-      <ScoreCard
+      <EditableScoreCard
+        topLeftText={item?.match}
+        matchesScoreCard
+        gameType={BracketFormatEnum.DOUBLES}
         onClickCancelGame={() => setOpenCancelGameModal(true)}
         onPressSubPlayer={() => setShowSubPlayerModal(true)}
-        item={item}
+        firstPlayerInfo={item?.team1[CountInt.count0]}
+        secondPlayerInfo={item?.team1[CountInt.count1]}
+        thirdPlayerInfo={item?.team2[CountInt.count0]}
+        fourthPlayerInfo={item?.team2[CountInt.count1]}
       />
     );
   };
