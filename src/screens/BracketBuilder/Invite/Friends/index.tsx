@@ -44,6 +44,7 @@ const InviteFriends = ({
   setIsSearchEnable,
   friendListInfo,
   gameId,
+  gameDayId,
   setSelectedFriends,
 }: FriendsGameInviteProps) => {
   const [showQrCode, setShowQRCode] = useState<boolean>(false);
@@ -55,7 +56,11 @@ const InviteFriends = ({
 
   const handleSendInvites = () => {
     const uuids = friendListInfo?.map(item => item.uuid);
-    pickupGameInviteFriends({ gameId, friends_ids: uuids });
+    pickupGameInviteFriends({
+      gameId,
+      friends_ids: uuids,
+      game_day_id: gameDayId,
+    });
   };
 
   const isButtonDisabled = useMemo(() => {
@@ -171,7 +176,6 @@ const InviteFriends = ({
       <Button
         onPress={() => handleSendInvites()}
         style={friendListStyles.sendInviteButton}
-        color={Color.arcticLime}
         role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
         disabled={isButtonDisabled}
         title={t('Labels.brackets.sendInvites')}

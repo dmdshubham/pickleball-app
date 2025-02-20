@@ -49,3 +49,15 @@ export const getSearchUserList = async (
   );
   return response;
 };
+
+export const getPickleBallSearchUserList = async (
+  search?: string,
+  page = 1,
+  limit = 15,
+) => {
+  const response = await getData(
+    `${API_ENDPOINTS.PICKUP_SEARCH_USER}?query=${search}&page=${page}&limit=${limit}`,
+  );
+  return response;
+};
+
