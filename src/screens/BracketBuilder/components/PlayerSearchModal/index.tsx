@@ -1,9 +1,4 @@
-import {
-  Image,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Image, TextInput, TouchableOpacity, View } from 'react-native';
 
 import {
   ArrowLeft,
@@ -11,33 +6,36 @@ import {
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ModalView from '@components/ModalView';
+import PaginationFooter from '@components/PaginationFooter';
 import Text from '@components/Text';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Opacity,
+  PointValue,
   Timeout,
 } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
-import useGetUserFollowingList from '@redux/hooks/useGetUserFollowingList';
+import { useFocusEffect } from '@react-navigation/native';
+import usePickleballSearchUser from '@redux/hooks/usePickleballSearchUser';
 import { playerSearchModalStyles } from '@screens/BracketBuilder/styles';
 import {
   FriendsDataPropType,
   PlayerSearchModalProps,
 } from '@screens/BracketBuilder/types';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import globalStyles from '@styles/globalStyles';
 import { formatNumber, rf } from '@utils/commonUtils';
 import { t } from 'i18next';
-import { Fragment, useEffect, useState } from 'react';
-import PlayerStatusBadge from '../PlayerStatusBadge';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList } from 'react-native-gesture-handler';
+import PlayerStatusBadge from '../PlayerStatusBadge';
 
 const PlayerSearchModal = ({
   data,
@@ -53,15 +51,21 @@ const PlayerSearchModal = ({
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
   const [filteredList, setFilteredList] = useState<FriendsDataPropType[]>([]);
+  const onEndReachedCalledDuringMomentum = useRef(false);
 
-  const { userData } = useGetUserDetails();
-
-  const { followingData, loading, error, getUserFollowingList } =
-    useGetUserFollowingList();
+  const {
+    pickleballUserData,
+    loading,
+    getPickleballUserList,
+    hasMoreData,
+    loadingMore,
+    loadMoreUser,
+    page,
+  } = usePickleballSearchUser();
 
   useEffect(() => {
-    setFilteredList(followingData);
-  }, [followingData]);
+    setFilteredList(pickleballUserData);
+  }, [pickleballUserData, loading]);
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -73,18 +77,33 @@ const PlayerSearchModal = ({
     };
   }, [searchText]);
 
-  //TODO: GETTING CRASH IN RECORD A GAME SCREEN BECAUSE OF THIS API CALL SO COMMENTED THIS AS OF NOW JAY AND SHUBHAM WILL CHANGE THE API
-  // useEffect(() => {
-  //   if (debouncedSearchText) {
-  //     getUserFollowingList(userData?.uuid, debouncedSearchText);
-  //   } else {
-  //     getUserFollowingList(userData?.uuid);
-  //   }
-  // }, [debouncedSearchText]);
-
+  useEffect(() => {
+    loadMoreUser();
+  }, []);
   const onChangeText = (text: string) => {
     const q = text.replace(/[.*+?^!-@~_${}()|[\]\\]/g, '');
     setSearchText(q);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      getPickleballUserList(page, debouncedSearchText);
+    }, [page]),
+  );
+
+  useEffect(() => {
+    getPickleballUserList(CountInt.count1, debouncedSearchText);
+  }, [debouncedSearchText]);
+
+  const resetMomentumFlag = () => {
+    onEndReachedCalledDuringMomentum.current = false;
+  };
+
+  const handleLoadMore = () => {
+    if (hasMoreData && !loadingMore) {
+      onEndReachedCalledDuringMomentum.current = true;
+      loadMoreUser();
+    }
   };
 
   const renderFriends = ({ item }: { item: FriendsDataPropType }) => {
@@ -128,7 +147,9 @@ const PlayerSearchModal = ({
       animationType={ANIMATION_TYPE.FADE}
       visible={isVisible}>
       <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
-        {loading ? <ActivityIndicatorComponent visible={loading} /> : null}
+        {loading ? (
+          <ActivityIndicatorComponent withModal="true" visible={loading} />
+        ) : null}
         {subPlayerDetails && (
           <PlayerStatusBadge
             profileUrl={subPlayerDetails.profile_image}
@@ -186,6 +207,12 @@ const PlayerSearchModal = ({
                   style={playerSearchModalStyles.emptyListText}
                 />
               </View>
+            }
+            onEndReachedThreshold={PointValue.point5}
+            onEndReached={handleLoadMore}
+            onMomentumScrollBegin={resetMomentumFlag}
+            ListFooterComponent={() =>
+              loadingMore ? <PaginationFooter /> : null
             }
           />
           {isMultiSelect && (
