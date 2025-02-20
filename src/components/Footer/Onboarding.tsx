@@ -58,12 +58,11 @@ const OnboardingFooter = ({
       <TextWrapper style={styles.spacing16} />
       <Button
         width={nextButtonWidth ? nextButtonWidth : Percentages.percent45}
-        color={isNextDisable ? '#7F7D84' : theme.colors.textActive}
+        color={theme.colors.textActive}
         disabled={isNextDisable}
         title={nextTitle}
         role={role ? role : ButtonRole.primary}
         onPress={onNextPress}
-        style={{ borderColor: '#F1F1F1', borderWidth: 1 }}
       />
     </View>
   );
