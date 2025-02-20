@@ -42,10 +42,17 @@ const CourtPlayerListView = ({
         ) : (
           <>
             <Image
-              source={CHAT_USER_DEFAULT_PIC}
+              source={
+                item?.profile_image
+                  ? { uri: item?.profile_image }
+                  : CHAT_USER_DEFAULT_PIC
+              }
               style={styles.profileImageView}
             />
-            <Text style={styles.playerNumText} content={item.name} />
+            <Text
+              style={[styles.playerNumText, { width: 185 }]}
+              content={item.firstName + ' ' + item.lastName}
+            />
           </>
         )}
       </View>
