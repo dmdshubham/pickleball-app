@@ -22,7 +22,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { DateFormat, Keys, Length, Timeout } from '@constants/common';
+import { DateFormat, Keys, Length, Steps, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -41,6 +41,7 @@ import { CalendarDateEvents } from '@types/common';
 import HorizontalEventCalendar from './components/HorizontalCalendar';
 import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import { ProfileCard } from '../ProfileCard';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -141,8 +142,8 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         }
         if(currentDate){
           fetchCalendarMonthEvents(
-            currentDate.format(DateFormat.MM),
-            currentDate.format(DateFormat.YYYY),
+            startDate,
+            endDate,
           );
         }
         
@@ -260,6 +261,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
         <>
+          {userData && userData?.profile_step < Steps.Step7
+            ? <ProfileCard />
+            : null}
           {!isGuestLogin ? (
             <HorizontalEventCalendar events={calendarEventsInfo} />
           ) : null}

@@ -3,6 +3,7 @@ import { View, Animated, ViewStyle, LayoutChangeEvent } from 'react-native';
 import { styles } from './styles';
 import { ProgressModes } from '../../enums/ENUM';
 import { Color } from '@constants/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface CustomProgressBar {
   step: number;
@@ -26,7 +27,8 @@ const CustomProgressBar = ({
 }: CustomProgressBar) => {
   const [containerWidth, setContainerWidth] = useState(MAX); // Default width
   const animatedWidth = useRef(new Animated.Value(MIN)).current;
-
+  const { theme } = useTheme();
+  const themeColor = theme.colors.linkColor;
   const progressValue =
     mode === ProgressModes.STEPPER
       ? Math.max(Math.min((step / totalSteps) * MAX, MAX), MIN)
@@ -55,7 +57,7 @@ const CustomProgressBar = ({
               inputRange: [MIN, MAX],
               outputRange: [0, containerWidth],
             }),
-            backgroundColor: color,
+            backgroundColor: themeColor,
             borderTopRightRadius: progressValue >= MAX ? 4 : 8,
             borderBottomRightRadius: progressValue >= MAX ? 4 : 8,
           },

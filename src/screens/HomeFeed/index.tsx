@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   RefreshControl,
   ScrollView,
-  TouchableOpacity,
   View,
 } from 'react-native';
 import TabHeader from '@components/TabHeader';
@@ -14,10 +13,6 @@ import TopBar from '@components/TopBar';
 import {
   HOME_FEED,
   LOGIN_WELCOME,
-  PERSONAL_INFO,
-  PROFILE_AVAILABILITY,
-  PROFILE_GAME_INFO,
-  PROFILE_SET_LOCATION,
   SET_STATUS_NAVIGATOR,
 } from '@constants/screens';
 import { navigate, replace } from '@utils/navUtils';
@@ -25,12 +20,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { RootState } from '@redux/store';
 import { unAuthUser } from '@redux/reducers/authRoles';
-import Card from '@components/Card';
-import Text from '@components/Text';
-import ProgressView from '@components/ProgressView';
-import RightChevron from '@assets/images/rightChevron';
-import { Color, Spacing, Steps } from '@constants/common';
-import { DefaultUserImg } from '@assets/images';
+import { Color } from '@constants/common';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
 import { AuthRoles } from '@enums/ENUM';
@@ -78,7 +68,7 @@ const HomeFeed = () => {
       getUserDetailAPI();
       getStatus();
       getFavCourt(); // get fav courts
-      getData(); // get availibility
+      getData(); // get availability
       getAmenitiesData();
       getNetlinesAndSurfaceData();
     }
@@ -118,38 +108,6 @@ const HomeFeed = () => {
     }
   };
 
-  const handleStepNavigation = () => {
-    const step = userData?.profile_step;
-    switch (true) {
-      case step === 0:
-        navigate(PERSONAL_INFO);
-        break;
-      case step === Steps.Step1:
-        navigate(PERSONAL_INFO, { navigateToStep: Steps.Step2 });
-        break;
-      case step === Steps.Step2:
-        navigate(PERSONAL_INFO, { navigateToStep: Steps.Step3 });
-        break;
-      case step === Steps.Step3:
-        navigate(PROFILE_GAME_INFO);
-        break;
-      case step === Steps.Step4:
-        navigate(PROFILE_SET_LOCATION);
-        break;
-      case step === Steps.Step5:
-        navigate(screen.PROFILE_FAV_COURTS);
-        break;
-      case step === Steps.Step6:
-        navigate(screen.PROFILE_AVAILABILITY);
-        break;
-
-      default:
-    }
-    amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
-      screenName: HOME_FEED,
-    });
-  };
-
   const handleNavigateSignup = () => {
     setShowGuestModal(false);
     replace(LOGIN_WELCOME);
@@ -185,6 +143,7 @@ const HomeFeed = () => {
       });
     }
   };
+
   const _handleCalendarPress = () => {
     if (checkSetStatus()) {
       setShowGuestModal(true);
@@ -195,46 +154,6 @@ const HomeFeed = () => {
         status: status,
       });
     }
-  };
-
-  const completeProfileCard = () => (
-    <Card cardStyle={styles.cardView}>
-      <View style={styles.stepCountView}>
-        <View>
-          <Text content={'Labels.homeFeed.Complete_Your_Profile'} />
-          <View style={styles.innerStepView}>
-            <DefaultUserImg
-              color={Color.white}
-              height={Spacing.medium4}
-              width={Spacing.medium4}
-            />
-            <Text
-              content={`${userData?.profile_step}/${Steps.Step7}`}
-              style={styles.textStep}
-            />
-            <ProgressView
-              step={userData?.profile_step}
-              totalSteps={Steps.Step7}
-              stepCount={true}
-              style={styles.progressView}
-            />
-          </View>
-        </View>
-        <TouchableOpacity
-          onPress={handleStepNavigation}
-          style={styles.rightArrow}>
-          <RightChevron />
-        </TouchableOpacity>
-      </View>
-    </Card>
-  );
-
-  // Stick the tab bar on top, in case for profile incomplete card
-  const getStickyIndex = () => {
-    if (userData && userData?.profile_step < Steps.Step6) {
-      return [1];
-    }
-    return [0];
   };
 
   const shouldContentScroll = () => {
@@ -277,7 +196,7 @@ const HomeFeed = () => {
             <ScrollView
               style={globalStyles.flexGrow}
               showsVerticalScrollIndicator={false}
-              stickyHeaderIndices={getStickyIndex()}
+              stickyHeaderIndices={[0]}
               refreshControl={
                 shouldContentScroll() ? (
                   <RefreshControl
@@ -288,24 +207,18 @@ const HomeFeed = () => {
                   />
                 ) : null
               }>
-              {userData && userData?.profile_step < Steps.Step7
-                ? completeProfileCard()
-                : null}
-              <>
-                <View style={styles.headerStyle}>
-                  <TabHeader
-                    selectedTitle={tabName}
-                    tabSelectedItem={tabItemPress}
-                    tabHeaders={[
-                      'Labels.homeFeed.News',
-                      'Labels.homeFeed.Nearby',
-                      'Labels.homeFeed.Deals',
-                    ]}
-                  />
-                </View>
-                {!shouldContentScroll() ? renderHomeFeedTabs() : null}
-              </>
-              {shouldContentScroll() ? renderHomeFeedTabs() : null}
+              <View style={styles.headerStyle}>
+                <TabHeader
+                  selectedTitle={tabName}
+                  tabSelectedItem={tabItemPress}
+                  tabHeaders={[
+                    'Labels.homeFeed.News',
+                    'Labels.homeFeed.Nearby',
+                    'Labels.homeFeed.Deals',
+                  ]}
+                />
+              </View>
+              {renderHomeFeedTabs()}
             </ScrollView>
           </View>
         );

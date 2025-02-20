@@ -390,6 +390,7 @@ export enum Height {
 export enum Width {
   width1 = 1,
   width2 = 2,
+  width3 = 3,
   width5 = 5,
   width16 = 16,
   width20 = 20,
@@ -568,6 +569,8 @@ export enum SliceNames {
   editPickupGameDetails = 'editPickupGameDetails',
   deletePickupGame = 'deletePickupGame',
   pickupOptimalGroup = 'pickupOptimalGroup',
+  createPoolGameDay = 'createPoolGameDay',
+  getPoolGameDay = 'getPoolGameDay',
 }
 
 export enum GameType {
@@ -763,6 +766,7 @@ export const CountInt = {
   count9: 9,
   count10: 10,
   count11: 11,
+  count28: 28,
   count60: 60,
   count91: 91,
 };

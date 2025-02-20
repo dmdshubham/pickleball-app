@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { AddProfilePicProps } from './types';
 import { ProfileEdit, ProfilePic } from '@assets/images';
 import ImagePickerModal from '@components/ImagePicker';
@@ -8,7 +8,8 @@ import { ResizeMode } from '@constants/common';
 import { useProfilePic } from '@redux/hooks/useProfilePic';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { profilePicUtil } from '@utils/commonUtils';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const AddProfilePic = (props: AddProfilePicProps) => {
   const [imageLoading, setImageLoading] = useState(false);
@@ -33,6 +34,9 @@ const AddProfilePic = (props: AddProfilePicProps) => {
   };
   const handleClose = () => setModalVisible(false);
   const { loading, updateProfilePic } = useProfilePic();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
 
   const hitUpdateProfileImageApi = async path => {
     try {
@@ -81,6 +85,7 @@ const AddProfilePic = (props: AddProfilePicProps) => {
                 ? HeightWidth.smallEditIcon
                 : HeightWidth.defaultEditIcon
             }
+            color={theme.colors.textActive}
           />
         </TouchableOpacity>
       </View>

@@ -9,7 +9,6 @@ import {
 import Text from '@components/Text';
 import {
   ButtonRole,
-  Color,
   CountInt,
   Fonts,
   FontSizes,
@@ -18,14 +17,12 @@ import {
 } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import Button from '@components/Button';
-import {
-  KeyboardType,
-  NativeEventKeyType,
-  TimerValue,
-} from '@enums/ENUM';
-import { styles } from './styles';
+import { KeyboardType, NativeEventKeyType, TimerValue } from '@enums/ENUM';
+import { createStyles } from './styles';
 import { EnterCodeProps } from './types';
 import { useIsFocused } from '@react-navigation/native';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { commonStyles } from '@styles/globalStyles';
 
 const EnterCode = ({
   onPressContinue,
@@ -39,6 +36,9 @@ const EnterCode = ({
   const [timer, setTimer] = useState<number>(TimerValue.SECOND_60);
   const [isRunning, setIsRunning] = useState<boolean>(true);
   const isFocused = useIsFocused();
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
 
   const handleKeyPress = (
     event: NativeSyntheticEvent<TextInputKeyPressEventData>,
@@ -75,7 +75,9 @@ const EnterCode = ({
       setIsRunning(false);
     }
     return () => {
-      if (interval) clearInterval(interval);
+      if (interval) {
+        clearInterval(interval);
+      }
     };
   }, [isRunning, timer]);
 
@@ -103,65 +105,66 @@ const EnterCode = ({
     }
   }, [isFocused]);
   return (
-      <View style={styles.enterCodeContainer}>
-        <View style={styles.topContainer}>
-          <View style={styles.otpContainer}>
-            {otp?.map((digit, index) => (
-              <TextInput
-                key={index}
-                ref={ref => (inputRefs.current[index] = ref)}
-                value={digit}
-                onChangeText={text => handleOtpChange(text, index)}
-                onKeyPress={event => handleKeyPress(event, index)}
-                keyboardType={KeyboardType.NUMBER_PAD}
-                maxLength={1}
-                style={styles.otpInput}
-                autoFocus={index === Length.length0} // Auto-focus on the first input
-              />
-            ))}
-          </View>
-          {timer > Length.length0 ? (
-            <Text
-              content={'Labels.onboarding.codeArriveWithin'}
-              additionalText={String(timer) + ' ' + 'Seconds'}
-              fontFamily={Fonts.sfProRegular}
-              fontSize={rf(FontSizes.fontSmall2)}
-              style={styles.codeArriveText}
+    <View style={styles.enterCodeContainer}>
+      <View style={styles.topContainer}>
+        <View style={styles.otpContainer}>
+          {otp?.map((digit, index) => (
+            <TextInput
+              key={index}
+              ref={ref => (inputRefs.current[index] = ref)}
+              value={digit}
+              onChangeText={text => handleOtpChange(text, index)}
+              onKeyPress={event => handleKeyPress(event, index)}
+              keyboardType={KeyboardType.NUMBER_PAD}
+              maxLength={1}
+              style={styles.otpInput}
+              autoFocus={index === Length.length0} // Auto-focus on the first input
             />
-          ) : null}
-          <View style={styles.bottomTextWrapper}>
-            <Text
-              content={'Labels.onboarding.didNotReceiveCode'}
-              fontFamily={Fonts.sfProRegular}
-              fontSize={rf(FontSizes.fontSmall2)}
-            />
-            <Text
-              onPress={resetTimer}
-              content={'Labels.onboarding.sendAgainCode'}
-              fontFamily={Fonts.sfProRegular}
-              fontSize={rf(FontSizes.fontSmall2)}
-              color={Color.arcticLime}
-            />
-          </View>
+          ))}
         </View>
-        <View style={styles.continueButtonWrapper}>
-          <Button
-            style={styles.continueButton}
-            role={continueBtnRole}
-            color={Color.arcticLime}
-            onPress={onPressContinue}
-            title={'Labels.onboarding.continue'}
+        {timer > Length.length0 ? (
+          <Text
+            content={'Labels.onboarding.codeArriveWithin'}
+            additionalText={String(timer) + ' ' + 'Seconds'}
+            fontFamily={Fonts.sfProRegular}
+            fontSize={rf(FontSizes.fontSmall2)}
+            style={styles.codeArriveText}
+          />
+        ) : null}
+        <View style={styles.bottomTextWrapper}>
+          <Text
+            content={'Labels.onboarding.didNotReceiveCode'}
+            fontFamily={Fonts.sfProRegular}
+            fontSize={rf(FontSizes.fontSmall2)}
+            color={theme.colors.text}
           />
           <Text
-            style={styles.backButtonText}
-            content="Labels.onboarding.back"
-            onPress={onPressback}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={rf(FontSizes.fontSmall4)}
-            color={Color.arcticLime}
+            onPress={resetTimer}
+            content={'Labels.onboarding.sendAgainCode'}
+            fontFamily={Fonts.sfProRegular}
+            fontSize={rf(FontSizes.fontSmall2)}
+            color={theme.colors.linkColor}
           />
         </View>
       </View>
+      <View style={styles.continueButtonWrapper}>
+        <Button
+          style={styles.continueButton}
+          role={continueBtnRole}
+          color={theme.colors.textActive}
+          onPress={onPressContinue}
+          title={'Labels.onboarding.continue'}
+        />
+        <Text
+          style={styles.backButtonText}
+          content="Labels.onboarding.back"
+          onPress={onPressback}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={rf(FontSizes.fontSmall4)}
+          color={theme.colors.linkColor}
+        />
+      </View>
+    </View>
   );
 };
 
