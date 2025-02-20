@@ -94,6 +94,7 @@ const CheckMarkButton = ({
   };
 
   const handleTooltipClose = () => {};
+  let commonArray: string[] = [...doublesArray, ...otherArray];
 
   return (
     <Pressable
@@ -133,7 +134,8 @@ const CheckMarkButton = ({
               ref={questionIconRef}
               style={[
                 styles.queIconContainer,
-                selected && styles.queIconContainerSelected,
+                commonArray?.includes(buttonName) &&
+                  styles.queIconContainerSelected,
               ]}
               onPress={handleQuestionIconPress}
               onLayout={handleQuestionIconLayout}>
