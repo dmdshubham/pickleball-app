@@ -1185,7 +1185,7 @@ export const scheduleGameDayData = [
 ];
 
 // export const gameId = 'd2aad755-39b8-4e99-a0a1-a64079df969b'; // DEV static gameId
-export const gameId = 'a7cb9095-797a-4a0e-bde8-633e4aacac40'; // UAT static gameIDd
+export const gameId = '05f43955-164d-411b-b05b-a7adcf4d0341'; // UAT static gameIDd
 
 export const scrambleEndRepeatDummyData = [
   { label: 'Never', value: 'Never' },
