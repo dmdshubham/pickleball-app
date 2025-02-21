@@ -111,6 +111,7 @@ const ProfileGameInfo = () => {
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.sectionLabel}
+              color={theme.colors.text}
             />
             <View style={styles.row}>
               <CheckMarkButton
@@ -141,6 +142,7 @@ const ProfileGameInfo = () => {
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.sectionLabel}
+              color={theme.colors.text}
             />
             <View style={styles.row}>
               <CheckMarkButton
@@ -205,6 +207,7 @@ const ProfileGameInfo = () => {
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.sectionLabel}
+              color={theme.colors.text}
             />
             <View style={styles.marginTopButtons}>
               <CheckMarkButton
