@@ -9,11 +9,12 @@ import {
   Percentages,
 } from '@constants/common';
 import { Labels } from '@constants/labels';
-import globalStyles from '@styles/globalStyles';
+import globalStyles, { commonStyles } from '@styles/globalStyles';
 import { TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import { ItemProps, RenderAvailabilityItemProps } from './types';
 import { convertTo12HourFormat } from '@utils/commonUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const RenderAvailability = (
   item: ItemProps,
@@ -21,6 +22,9 @@ const RenderAvailability = (
   handleRemove: HandleRemoveProps['handleRemove'],
   index: string,
 ) => {
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
   return (
     <View key={index} style={globalStyles.marginTop16}>
       <Text
@@ -28,6 +32,7 @@ const RenderAvailability = (
         fontFamily={Fonts.workSansMedium}
         fontSize={FontSizes.fontMedium5}
         style={globalStyles.marginBottom8}
+        color={theme.colors.text}
       />
       {item.availableTimes.length > 0
         ? item.availableTimes.map(
@@ -43,7 +48,7 @@ const RenderAvailability = (
                   key={innderIndex}
                   style={styles.crossIcon}
                   onPress={() => handleRemove(time.id)}>
-                  <CrossIcon />
+                  <CrossIcon color={theme.colors.text} />
                 </TouchableOpacity>
               </View>
             ),
@@ -53,7 +58,7 @@ const RenderAvailability = (
         width={Percentages.hundred}
         title={'Labels.availability.Add_Availability'}
         role={ButtonRole.transparentContainerYellow}
-        color={Color.white}
+        color={theme.colors.text}
         sideImageComponent={<PlusYellow />}
         onPress={() => handleAvailability(item?.day)}
       />

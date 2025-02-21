@@ -2,18 +2,13 @@ import React, { useState, useRef } from 'react';
 import { View, TouchableOpacity, Pressable } from 'react-native';
 import { faQuestion } from '@fortawesome/pro-regular-svg-icons';
 import Icon from '../../Icon';
-import {
-  Alignment,
-  Color,
-  FontSizes,
-  Fonts,
-  IconSize,
-} from '../../../constants/common';
+import { Color, FontSizes, Fonts, IconSize } from '../../../constants/common';
 import Text from '../../Text';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import Tooltip from 'react-native-walkthrough-tooltip';
 import { GameInfoType } from '@enums/ENUM';
 import { Labels } from '@constants/labels';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface CheckMarkButtonProps {
   buttonName: string;
@@ -57,7 +52,8 @@ const CheckMarkButton = ({
   const questionIconRef = useRef(null);
 
   const transformValY = 100; // Vertical adjustment
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const handlePress = () => {
     setSelected(!selected);
     if (onSelect) {
@@ -94,7 +90,7 @@ const CheckMarkButton = ({
   };
 
   const handleTooltipClose = () => {};
-
+  let commonArray: string[] = [...doublesArray, ...otherArray];
   return (
     <Pressable
       style={[
@@ -114,6 +110,13 @@ const CheckMarkButton = ({
           content={buttonName}
           fontFamily={Fonts.workSansMedium}
           fontSize={ratingRange ? FontSizes.fontMedium3 : FontSizes.fontLarge2}
+          color={
+            !theme.dark
+              ? commonArray?.includes(buttonName)
+                ? Color.white
+                : Color.black
+              : Color.white
+          }
         />
         {showInfo && (
           <Tooltip
@@ -123,6 +126,7 @@ const CheckMarkButton = ({
                 content={dialogContent}
                 fontFamily={Fonts.sfProMedium}
                 fontSize={FontSizes.fontSmall4}
+                color={theme.colors.text}
               />
             }
             placement={'Labels.onboarding.TOP'}
@@ -133,14 +137,21 @@ const CheckMarkButton = ({
               ref={questionIconRef}
               style={[
                 styles.queIconContainer,
-                selected && styles.queIconContainerSelected,
+                commonArray?.includes(buttonName) &&
+                  styles.queIconContainerSelected,
               ]}
               onPress={handleQuestionIconPress}
               onLayout={handleQuestionIconLayout}>
               <Icon
                 iconName={faQuestion}
                 size={IconSize.medium4}
-                color={Color.black}
+                color={
+                  !theme.dark
+                    ? commonArray?.includes(buttonName)
+                      ? Color.black
+                      : Color.white
+                    : Color.black
+                }
               />
             </TouchableOpacity>
           </Tooltip>
