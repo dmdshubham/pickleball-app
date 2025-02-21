@@ -86,7 +86,6 @@ const CheckMarkButton = ({
   };
 
   const handleTooltipClose = () => {};
-  let commonArray: string[] = [...doublesArray, ...otherArray];
   return (
     <Pressable
       style={[
@@ -106,13 +105,7 @@ const CheckMarkButton = ({
           content={buttonName}
           fontFamily={Fonts.workSansMedium}
           fontSize={ratingRange ? FontSizes.fontMedium3 : FontSizes.fontLarge2}
-          color={
-            !theme.dark
-              ? commonArray?.includes(buttonName)
-                ? Color.white
-                : Color.black
-              : Color.white
-          }
+          color={Color.white}
         />
         {ratingRange ? (
           <Text
