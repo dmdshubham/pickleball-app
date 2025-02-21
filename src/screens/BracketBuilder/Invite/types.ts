@@ -14,6 +14,8 @@ export interface UserTopTabProps {
   gameId:string
   setSelectedFriends: () => void;
   gameDayId?:string
+  onPressDelete : (val: FriendListTypes) => void
+  onScanQRCode?:(val: string) => void;
 }
 export interface Friend {
   uuid: string;
@@ -33,9 +35,10 @@ export interface RenderFriendsProps {
 export interface FriendsGameInviteProps {
   friendListInfo?: FriendListTypes
   setIsSearchEnable: (isEnabled: boolean) => void;
-  setSelectedFriends: () => void;
   gameId?:string;
   gameDayId?:string;
+  onPressDelete : (val: FriendListTypes) => void;
+  onScanQRCode?:(val: string) => void;
 }
 
 export type FriendListTypes =

@@ -456,6 +456,8 @@ export interface ShareQRCodeProps {
   leftIconComponent?: ReactNode;
   titleStyle?: TextStyle;
   onRequestClose?: () => void;
+  showCloseIcon?: boolean;
+  additionalDescription?: string;
 }
 type Member = any;
 type GameFormat = Record<string, any>;
@@ -568,3 +570,18 @@ export interface optimalModifyGroupsType {
   label: string;
   value: string;
 }
+
+export type AddFriendsToInviteProps = {
+  game_uid: string;
+  friends_invited: {
+    uuid: string;
+    email: string;
+    first_name: string;
+    last_name: string;
+    handle: string | null;
+    profile_image: string;
+    phone: string;
+    phone_full: string;
+    is_followed: boolean;
+  }[];
+};

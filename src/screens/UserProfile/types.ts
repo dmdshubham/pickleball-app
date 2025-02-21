@@ -9,6 +9,7 @@ export interface UserDataProps {
   is_followed: boolean;
   city?: string;
   state?: string;
+  uuid?: string;
 }
 
 export interface UserPaddleDataProps {

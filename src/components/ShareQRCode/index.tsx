@@ -5,7 +5,7 @@ import QRCode from 'react-native-qrcode-svg';
 import Text from '@components/Text';
 import ModalView from '@components/ModalView';
 import Button from '@components/Button';
-import { ButtonRole, Dimension, FontSizes, IconSize } from '@constants/common';
+import { ButtonRole, Dimension, Fonts, FontSizes, IconSize } from '@constants/common';
 import { rf, rw } from '@utils/commonUtils';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { ShareQRCodeProps } from '../../types/common';
@@ -22,6 +22,8 @@ export const ShareQRCode = ({
   leftIconComponent,
   titleStyle,
   onRequestClose,
+  showCloseIcon = true,
+  additionalDescription
 }: ShareQRCodeProps) => {
   return (
     <>
@@ -33,6 +35,7 @@ export const ShareQRCode = ({
         onRequestClose={onRequestClose}
         visible={isVisible}>
         <View style={shareQRStyles.qrCodeContainer}>
+          {showCloseIcon ? (
           <TouchableOpacity
             onPress={onRequestClose}
             style={shareQRStyles.closeButton}>
@@ -41,19 +44,25 @@ export const ShareQRCode = ({
               width={rw(IconSize.large3)}
             />
           </TouchableOpacity>
+          ) : null}
           <Text
             style={[shareQRStyles.shareTitleStyle, titleStyle]}
             fontSize={rf(FontSizes.fontLarge6)}
             content={qrTitle}
+            fontFamily={Fonts.workSansMedium}
           />
           {joinToDescription ? (
             <Text
               fontSize={rf(FontSizes.fontMedium1)}
               content={joinToDescription}
+              fontFamily={Fonts.sfProRegular}
+              additionalText={additionalDescription}
             />
           ) : null}
           <View style={shareQRStyles.qrCodeImageContainer}>
-          { qrValue ? <QRCode size={rw(Dimension.dimension194)} value={qrValue} /> :null}
+          {qrValue ? (
+              <QRCode size={rw(Dimension.dimension194)} value={qrValue} />
+            ) : null}
           </View>
           <Button
             sideImageComponent={leftIconComponent}

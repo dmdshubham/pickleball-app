@@ -151,6 +151,7 @@ export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=
 export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
 export const CourtInviteLink = `https://${envDomen}.go.link/joinCourt/joiningcode=`;
 export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
+export const PickupGameLink = `https://${envDomen}.go.link/joinPickupGame/gameId=`
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',

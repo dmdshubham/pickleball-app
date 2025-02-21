@@ -29,7 +29,15 @@ import EditIconYellow from '@assets/images/editIconYellow';
 import CameraIconYellow from '@assets/images/cameraIconYellow';
 import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
-import { ButtonRole, ChatEnum, Color, Percentages, ToastEnumType } from '@constants/common';
+import {
+  ButtonRole,
+  ChatEnum,
+  Color,
+  Opacity,
+  Percentages,
+  Thickness,
+  ToastEnumType,
+} from '@constants/common';
 import ImagePicker from 'react-native-image-crop-picker';
 import Text from '@components/Text';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -57,6 +65,8 @@ import { useSendbirdChatInfo } from '@redux/hooks/useSendbirdChatInfo';
 import { t } from 'i18next';
 import formats from '@constants/formats';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { QrScanIcon } from '@assets/images';
+import { ShareQRCode } from '@components/ShareQRCode';
 
 const GroupChannelSettings = () => {
   const navigation = useNavigation<any>();
@@ -67,6 +77,7 @@ const GroupChannelSettings = () => {
   const [isSheetVisible, setSheetVisible] = useState<boolean>(false);
   const [openNameModal, setOpenNameModal] = useState<boolean>(false);
   const [openImageModal, setOpenImageModal] = useState<boolean>(false);
+  const [showQrModal, setShowQrModal] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [visible, setVisible] = useState(false);
   const forceUpdate = useForceUpdate();
@@ -137,7 +148,7 @@ const GroupChannelSettings = () => {
               channelUrl: params.channelUrl,
             });
           } else {
-            ShowGlobalToast('Alert.JoinChannel', ToastEnumType.error)
+            ShowGlobalToast('Alert.JoinChannel', ToastEnumType.error);
           }
         }}
         onPressLeaveGroup={() => leaveGroup()}
@@ -295,6 +306,22 @@ const GroupChannelSettings = () => {
       channel?.customType !== String(ChatEnum.PrivateChat) ? (
         <View style={styles.inviteLinkContainer}>
           <InviteLink link={chatInviteLink + parseData?.joining_code} />
+          <Button
+            activeOpacity={Opacity.opacity7}
+            sideImageComponent={
+              <QrScanIcon
+                strokeWidth={Thickness.small2}
+                strokeLinecap={ChatEnum.round}
+                strokeLinejoin={ChatEnum.round}
+              />
+            }
+            title={'Labels.chatFeed.scanQrCode'}
+            titleStyle={styles.scanQrButtonTitle}
+            role={ButtonRole.primary}
+            width={Percentages.hundred}
+            style={styles.scanQrButton}
+            onPress={() => setShowQrModal(true)}
+          />
         </View>
       ) : null}
       {channel?.myMemberState === String(ChatEnum.joined) ? null : (
@@ -313,8 +340,7 @@ const GroupChannelSettings = () => {
         visible={isSheetVisible}
         onClose={() => setSheetVisible(false)}
         showBlurBackground
-        closeActionSheet
-      >
+        closeActionSheet>
         <View style={styles.bottomsheetView}>
           <Text
             content={'Labels.chatFeed.EditGroup'}
@@ -357,8 +383,7 @@ const GroupChannelSettings = () => {
         visible={openImageModal}
         onClose={() => setOpenImageModal(false)}
         closeActionSheet
-        showBlurBackground
-      >
+        showBlurBackground>
         <View style={styles.bottomsheetView}>
           <Text
             content={'Labels.chatFeed.ChangeGroupImage'}
@@ -383,6 +408,22 @@ const GroupChannelSettings = () => {
           </View>
         </View>
       </CustomBottomSheet>
+      {parseData?.joining_code && (
+        <ShareQRCode
+          qrValue={chatInviteLink + parseData?.joining_code}
+          joinToDescription={'Labels.chatFeed.chatQrDescription'}
+          additionalDescription={channel?.name}
+          onRequestClose={() => setShowQrModal(false)}
+          buttonTitle="Buttons.DONE"
+          titleStyle={styles.myQrCodeText}
+          qrTitle="Labels.chatFeed.scanQrCode"
+          onPressButton={() => {
+            setShowQrModal(false);
+          }}
+          isVisible={showQrModal}
+          showCloseIcon={false}
+        />
+      )}
     </CommonSafeAreaView>
   );
 };

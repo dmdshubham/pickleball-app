@@ -1,6 +1,6 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { getCourtAPI } from '@apis/Services/courtsApiService';
+import { getCourtAPI, postJoinCourtById } from '@apis/Services/courtsApiService';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
 export const getCourts = createAsyncThunk(
@@ -11,6 +11,19 @@ export const getCourts = createAsyncThunk(
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.SEARCH_COURT_LOCATION);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const joinCourtById = createAsyncThunk(
+  'courts/joinCourtById',
+  async (courtId: string, { rejectWithValue }) => {
+    try {
+      const response = await postJoinCourtById(courtId);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.JOIN_COURT_BY_ID);
       return rejectWithValue(error);
     }
   },

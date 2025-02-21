@@ -79,3 +79,8 @@ export const getCombinedCourts = async (params, page = 1, limit = 25) => {
   );
   return response;
 };
+
+export const postJoinCourtById = async (courtId: string) => {
+  const response = await postData(`${API_ENDPOINTS.JOIN_COURT}/` + courtId, {});
+  return response;
+};

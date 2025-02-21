@@ -201,7 +201,6 @@ export interface PlayerItem {
 }
 
 export interface PlayerSearchModalProps {
-  data: FriendsDataPropType[];
   onPressNext?: () => void;
   onPressUser?: (val: FriendsDataPropType) => void;
   onPressArrowLeft: () => void;
