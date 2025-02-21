@@ -1,26 +1,61 @@
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import React, { useCallback, useEffect, useState } from 'react';
+import { FlatList, View } from 'react-native';
 import Header from '@components/Header';
 import { Labels } from '@constants/labels';
 import styles from './styles';
-import { useCallback, useState } from 'react';
-import { DateFormat } from '@constants/common';
+import { DateFormat, Length } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { goBack } from '@utils/navUtils';
+import { goBack, push } from '@utils/navUtils';
 import CalendarHeading from '@screens/CalendarFeed/CalendarHeading';
 import { CalendarViewTypeProps } from '@screens/CalendarFeed/types';
-import { CalendarGameType } from '@enums/ENUM';
+import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
 import moment, { Moment } from 'moment';
-import { SinglesNewsDummyList } from '../../../data/DummyDataList';
 import GameCard from '@components/GameCard';
 import { GameCardProps } from '@components/GameCard/types';
+import { useMatchesByGroupId } from '@redux/hooks/useMatchesByGroupId';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import {
+  getGameFullFormat,
+  getGameType,
+  getLevelRange,
+} from '../../../models/gameModel';
+import { useRoute } from '@react-navigation/native';
+import TextButtonRow from '@components/TextButtonRow';
+import * as screens from '../../../constants/screens';
 
 const ChatGroupGames = () => {
-  const [listData, setListData] = useState(SinglesNewsDummyList);
+  const [listData, setListData] = useState([]);
+  const { getMatchesByGroupIdData, matches, loading } = useMatchesByGroupId();
+  const route = useRoute();
+  const { parseData } = route.params || {};
+  const grpId = '264'; // TODO: need to remove this
+  //const grpId = parseData?.group_id;
 
   const [viewType, setViewType] = useState<CalendarViewTypeProps>(
     CalendarGameType.MONTH,
   );
   const [currentDate, setCurrentDate] = useState<Moment>(moment());
+
+  useEffect(() => {
+    getMatchesByGroupIdData(grpId);
+  }, [grpId]);
+
+  useEffect(() => {
+    if (matches?.games && matches?.games?.length > 0) {
+      const transformedData = matches.games.map(game => ({
+        type: getGameFullFormat(game?.game_format_id, game?.players_type_id),
+        gameFormat: getGameType(game.game_format_id),
+        levelRange: `${getLevelRange(game?.skill_min_level, game?.skill_max_level)}`,
+        date: moment(game.start_date).format(DateFormat.ddd_d_MMM),
+        time: `${moment(game.start_date).format(DateFormat.HH_MM_A)}`,
+        address: game?.location?.court_name,
+        players: `${game?.how_many_joined}/${game?.max_players} ${BracketBuilderEnum.PLAYERS}`,
+        is_joined: game?.is_joined,
+        id: game?.id,
+      }));
+      setListData(transformedData);
+    }
+  }, [matches]);
 
   const _handleChangeMonth = useCallback((increment: number): void => {
     setCurrentDate((prev: Moment) => {
@@ -54,28 +89,28 @@ const ChatGroupGames = () => {
   const disablePrevious =
     viewType === CalendarGameType.WEEK
       ? currentDate.isSame(
-          moment().startOf(CalendarGameType.YEAR),
-          CalendarGameType.WEEK,
-        )
+        moment().startOf(CalendarGameType.YEAR),
+        CalendarGameType.WEEK,
+      )
       : currentDate.isSame(
-          moment().startOf(CalendarGameType.YEAR),
-          CalendarGameType.MONTH,
-        );
+        moment().startOf(CalendarGameType.YEAR),
+        CalendarGameType.MONTH,
+      );
 
   const disabledNext =
     viewType === CalendarGameType.WEEK
       ? currentDate.isSameOrAfter(
-          moment()
-            .add(1, CalendarGameType.MONTH)
-            .startOf(CalendarGameType.WEEK),
-          CalendarGameType.WEEK,
-        )
+        moment()
+          .add(1, CalendarGameType.MONTH)
+          .startOf(CalendarGameType.WEEK),
+        CalendarGameType.WEEK,
+      )
       : currentDate.isSameOrAfter(
-          moment()
-            .add(1, CalendarGameType.MONTH)
-            .startOf(CalendarGameType.MONTH),
-          CalendarGameType.MONTH,
-        );
+        moment()
+          .add(1, CalendarGameType.MONTH)
+          .startOf(CalendarGameType.MONTH),
+        CalendarGameType.MONTH,
+      );
 
   const _handleArrowButtons = useCallback(
     (val: number) => {
@@ -88,6 +123,8 @@ const ChatGroupGames = () => {
 
   const renderGameCard = ({ item }: GameCardProps) => <GameCard item={item} />;
 
+  const createGame = () => push(screens.CREATE_NEW_GAME, { isEdit: false });  
+  
   return (
     <CommonSafeAreaView>
       <Header
@@ -104,14 +141,26 @@ const ChatGroupGames = () => {
         disabledNext={disabledNext}
       />
 
-      <FlatList
-        data={listData}
-        extraData={listData}
-        keyExtractor={(item, index) => index.toString()}
-        contentContainerStyle={styles.flatlistStyle}
-        style={styles.listMainStyle}
-        renderItem={renderGameCard}
-      />
+      {loading ? (
+        <ActivityIndicatorComponent visible={loading} />
+      ) : listData.length === Length.length0 ? (
+        <View style={styles.noGameView}>
+          <TextButtonRow
+            note={Labels.exploreScreen.NoGame}
+            buttonName={Labels.exploreScreen.CreateGame}
+            onButtonPress={createGame}
+          />
+        </View>
+      ) : (
+        <FlatList
+          data={listData}
+          extraData={listData}
+          keyExtractor={(item, index) => index.toString()}
+          contentContainerStyle={styles.flatlistStyle}
+          style={styles.listMainStyle}
+          renderItem={renderGameCard}
+        />
+      )}
     </CommonSafeAreaView>
   );
 };

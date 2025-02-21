@@ -22,19 +22,19 @@ const GroupSettingsMenu = ({
   const { t } = useTranslation();
   const handlePress = (key: string) => {
     switch (key) {
-      case ChatEnum.members:
-        onPressMember();
-        break;
-      case ChatEnum.games:
-        onPressGame();
-        break;
-      case SliceNames.courts:
-        onPressCourts();
-        break;
-      case ChatEnum.leaveGroup:
-        onPressLeaveGroup();
-        break;
-      default:
+    case ChatEnum.members:
+      onPressMember();
+      break;
+    case ChatEnum.games:
+      onPressGame();
+      break;
+    case SliceNames.courts:
+      onPressCourts();
+      break;
+    case ChatEnum.leaveGroup:
+      onPressLeaveGroup();
+      break;
+    default:
     }
   };
 
@@ -59,7 +59,11 @@ const GroupSettingsMenu = ({
       } else if (channel?.customType === String(ChatEnum.court)) {
         return (
           t(item.label) === Labels.chatFeed.members ||
-          t(item.label) === Labels.chatFeed.leaveGroup
+        t(item.label) === Labels.chatFeed.leaveGroup
+        );
+      } else if (channel?.customType === String(ChatEnum.game)) {
+        return (
+          item.key !== ChatEnum.games && item.key !== SliceNames.courts
         );
       } else if (channel?.myMemberState === String(ChatEnum.joined)) {
         return item;
@@ -70,7 +74,7 @@ const GroupSettingsMenu = ({
     .map(val => {
       if (
         channel?.customType === String(ChatEnum.PrivateChat) &&
-        t(val.label) === Labels.chatFeed.leaveGroup
+      t(val.label) === Labels.chatFeed.leaveGroup
       ) {
         return {
           ...val,

@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import { useNavigation, useRoute } from '@react-navigation/native';
 import {
   createGroupChannelSettingsFragment,
@@ -150,7 +151,7 @@ const GroupChannelSettings = () => {
   });
 
   const onPressGame = () => {
-    navigate(CHAT_GROUP_GAMES);
+    navigate(CHAT_GROUP_GAMES, {parseData: parseData});
     amplitudeTrackEvent(amplitudeEvents.CHAT_GROUP_GAMES, userProps, {
       screenName: GROUP_CHANNEL_SETTINGS,
     });

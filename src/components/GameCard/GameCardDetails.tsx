@@ -12,7 +12,6 @@ import Text from '@components/Text';
 import { Labels } from '@constants/labels';
 import { GameCardProps } from './types';
 import globalStyles from '@styles/globalStyles';
-import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { isGuestUser } from '@utils/authRoles';
 import { useTranslation } from 'react-i18next';
 
@@ -91,7 +90,7 @@ const GameCardDetails = ({
           style={[globalStyles.dotSeperator, globalStyles.whiteDotSeparator]}
         />
         <Text
-          content={getPlayerCount()}
+          content={item?.players? item?.players : getPlayerCount()}
           fontFamily={Fonts.sfProSemibold}
           fontSize={FontSizes.fontSmall2}
           style={styles.addressText}

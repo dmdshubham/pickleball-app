@@ -571,6 +571,7 @@ export enum SliceNames {
   pickupOptimalGroup = 'pickupOptimalGroup',
   createPoolGameDay = 'createPoolGameDay',
   getPoolGameDay = 'getPoolGameDay',
+  getMatchesByGroupId = 'getMatchesByGroupId'
 }
 
 export enum GameType {

@@ -61,6 +61,7 @@ import deletePickupGameSlice from './deletePickupGameSlice';
 import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
 import createPoolGameDaySlice from './createPoolGameDaySlice';
 import getPoolGameDaySlice from './getPoolGameDaySlice';
+import matchesByGroupIdSlice from './groupMatchesSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -124,6 +125,7 @@ const appReducer = combineReducers({
   pickupOptimalGroup: getPickupOptimalGroupSlice,
   createPoolGameDay: createPoolGameDaySlice,
   getPoolGameDay: getPoolGameDaySlice,
+  matchesByGroupId: matchesByGroupIdSlice,
 });
 
 const rootReducer = (state, action) => {

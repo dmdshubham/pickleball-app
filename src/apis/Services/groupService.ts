@@ -16,3 +16,9 @@ export const requestJoinGroup = async (groupId: string) => {
   const response = await postData(url, {});
   return response;
 };
+
+export const getGroupGames = async (params) => {
+  const url = `${API_ENDPOINTS.GAME_MATCHES}/group-games/${params?.groupId}`;
+  const response = await getData(url);
+  return response;
+};
