@@ -22,15 +22,13 @@ import {
   RenderItemParams,
 } from 'react-native-draggable-flatlist';
 import {
-  dummyPoolsOrder,
-  pollsDummyTeamsData,
   poolsCourtList,
   poolsDummyCourtList,
-  poolsDummyUserData,
 } from '../../../data/DummyDataList';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
 import {
+  BracketPoolsParams,
   CourtTeamType,
   PoolHeaderItem,
   PoolPlayerItem,
@@ -43,48 +41,50 @@ import { useGetOptimalGroup } from '@redux/hooks/useGetOptimalGroup';
 import { optimalModifyGroupsType } from '../../../types/common';
 import { useCreatePoolGameDay } from '@redux/hooks/useCreatePoolGameDay';
 import { useGetPoolGameDay } from '@redux/hooks/useGetPoolGameDay';
-import { useFocusEffect } from '@react-navigation/native';
+import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import useOptInGameDay from '@redux/hooks/useOptInGameDay';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
 const BracketPools = ({}) => {
   const { t } = useTranslation();
+
+  const route = useRoute<RouteProp<{ params: BracketPoolsParams }, 'params'>>();
+  const { gameDayId } = route.params;
+
   const [checkLockSwitch, setCheckLockSwitch] = useState(false);
-  const [teamData, setTeamData] =
-    useState<CourtTeamType[]>(pollsDummyTeamsData);
-  const [userData, setUserData] =
-    useState<PoolPlayerType[]>(poolsDummyUserData);
+  const [userData, setUserData] = useState<PoolPlayerType[]>();
+  const [poolsListOrder, setPoolsListOrder] = useState([]);
   const [optionValue, setOptionValue] = useState<string | number>(
     CountInt.count1,
   );
   const [totalRounds, setTotalRounds] = useState<number | string | undefined>(
     CountInt.count1,
   );
-  const [optimalGroupPools, setOptimalGroupPools] = useState<
+  const [poolsSizesList, setPoolsSizesList] = useState<
     optimalModifyGroupsType[]
   >([]);
   const [selectedPoolsValue, setSelectedPoolsValue] = useState<string>('');
   const [selectedCourtPoolsValue, setSelectedCourtPoolsValue] =
     useState<number>(CountInt.count1);
   const [poolConfig, setPoolConfig] = useState<string>('');
+
+  // STEP:1 for store value in dropdown
   const { loading, error, pickupOptimalGroupData, GetOptimalGroupData } =
     useGetOptimalGroup();
+
+  // STEP:2 Lock Opt in/Out API
+  const { optInGameDay } = useOptInGameDay();
+
+  // STEP:3 After select value from dropdown create pool
   const { poolGameDayData, CreatePoolGameDay, ResetCreatePoolGameDay } =
     useCreatePoolGameDay();
 
-  // TODO : allPoolGameDayData is main teams response
+  // STEP:4 After create pool call get pool game data and show in UI
   const { allPoolGameDayData, GetPoolGameDay, resetPoolGameDay } =
     useGetPoolGameDay();
 
-  // Lock Opt in/Out API
-  const { optInGameDay } = useOptInGameDay();
-
-  const onCheckLockSwitch = (isEnabled: boolean) => {
-    optInGameDay('31306147-5600-41a6-a40c-19a6eb84018e', isEnabled);
-    setCheckLockSwitch(isEnabled);
-  };
-
+  // STEP:1
   useEffect(() => {
     //TODO : game day UUID is static for now
     GetOptimalGroupData(
@@ -93,6 +93,26 @@ const BracketPools = ({}) => {
     );
   }, []);
 
+  // STEP:2
+  const onCheckLockSwitch = (isEnabled: boolean) => {
+    //TODO : game day UUID is static for now
+    optInGameDay('31306147-5600-41a6-a40c-19a6eb84018e', isEnabled);
+    setCheckLockSwitch(isEnabled);
+  };
+
+  // STEP:3
+  useEffect(() => {
+    if (poolConfig) {
+      //TODO : game day UUID is static for now
+      const data = {
+        pool_config: poolConfig,
+        game_day_id: '31306147-5600-41a6-a40c-19a6eb84018e',
+      };
+      CreatePoolGameDay(data);
+    }
+  }, [poolConfig]);
+
+  // STEP:4
   useEffect(() => {
     if (poolGameDayData) {
       //TODO : game day UUID is static for now
@@ -108,34 +128,48 @@ const BracketPools = ({}) => {
     }, []),
   );
 
-  useEffect(() => {
-    if (poolConfig) {
-      const data = {
-        pool_config: poolConfig,
-        game_day_id: '31306147-5600-41a6-a40c-19a6eb84018e',
-      };
-      CreatePoolGameDay(data);
-    }
-  }, [poolConfig]);
-
+  // After fetch pool size then modify data and show in dropdown
   useEffect(() => {
     if (pickupOptimalGroupData) {
-      const poolsList = pickupOptimalGroupData?.optimal_groups?.map(group => ({
-        label: group?.display_text,
-        value: group?.display_text,
-        group_size_x: group?.group_size_x,
-        group_size_y: group?.group_size_y,
-        groups_x: group?.groups_x,
-        groups_y: group?.groups_y,
-        max_courts: group?.max_courts,
-      }));
-      setOptimalGroupPools(poolsList);
+      const tempPoolsSizesList = pickupOptimalGroupData?.optimal_groups?.map(
+        group => ({
+          label: group?.display_text,
+          value: group?.display_text,
+          group_size_x: group?.group_size_x,
+          group_size_y: group?.group_size_y,
+          groups_x: group?.groups_x,
+          groups_y: group?.groups_y,
+          max_courts: group?.max_courts,
+        }),
+      );
+      setPoolsSizesList(tempPoolsSizesList);
     }
   }, [pickupOptimalGroupData]);
 
+  // When Pool Data fetch from API. Then need to modify data for show in UI
+  useEffect(() => {
+    if (allPoolGameDayData) {
+      const newPoolsListOrder = allPoolGameDayData?.data.map(
+        pool => pool.title,
+      );
+      setPoolsListOrder(newPoolsListOrder);
+      const apiUserData = allPoolGameDayData?.data.flatMap(pool =>
+        pool?.system_teams?.system_teams?.map(team => ({
+          id: team.player_one_uuid,
+          name: team.player_one_first_name,
+          firstName: team.player_one_first_name,
+          lastName: team.player_one_last_name,
+          profile_image: team.player_one_profile_image,
+          pool: pool.title,
+        })),
+      );
+      setUserData(apiUserData);
+    }
+  }, [allPoolGameDayData]);
+
   const handleSelectedPoolValueChange = (selectedValue: string) => {
     setSelectedPoolsValue(selectedValue);
-    const selectedPool = optimalGroupPools.find(
+    const selectedPool = poolsSizesList.find(
       pool => pool.value === selectedValue,
     );
 
@@ -147,7 +181,7 @@ const BracketPools = ({}) => {
 
   const prepareDataWithHeaders = (): ListItem[] => {
     const result: ListItem[] = [];
-    dummyPoolsOrder.forEach(pool => {
+    poolsListOrder.forEach(pool => {
       result.push({
         id: `${BracketBuilderEnum.HEADER}-${pool}`,
         pool,
@@ -168,6 +202,10 @@ const BracketPools = ({}) => {
   const dataWithHeaders = prepareDataWithHeaders();
 
   const renderItem = ({ item, drag, isActive }: RenderItemParams<ListItem>) => {
+    const playersCount = dataWithHeaders.filter(
+      i => i.type === BracketBuilderEnum.PLAYER && i.pool === item.pool,
+    ).length;
+
     if (item.type === BracketBuilderEnum.HEADER) {
       return (
         <>
@@ -175,7 +213,7 @@ const BracketPools = ({}) => {
             <Text style={styles.courtNameText} content={item.pool} />
             <Text
               style={styles.totalPlayersText}
-              content={`${CountString.count4} ${t('Labels.scramble.playersLable')}`}
+              content={`${playersCount} ${t('Labels.scramble.playersLable')}`}
             />
           </View>
           <CustomeDropDown
@@ -236,7 +274,7 @@ const BracketPools = ({}) => {
             />
           </View>
         ) : (
-          <NestableScrollContainer showsVerticalScrollIndicator={false}>
+          <>
             <View style={globalStyles.flex1}>
               <View style={styles.playerSelectionRowView}>
                 <CustomeDropDown
@@ -260,7 +298,7 @@ const BracketPools = ({}) => {
                 <CustomeDropDown
                   value={selectedPoolsValue}
                   setValue={val => handleSelectedPoolValueChange(val)}
-                  data={optimalGroupPools}
+                  data={poolsSizesList}
                   dropDownStyle={styles.bestOfPickerButton}
                   selectedTextStyle={
                     editableScoreCardStyles.selectedRoundOptionText
@@ -277,25 +315,27 @@ const BracketPools = ({}) => {
               </View>
 
               {/* TODO: teamData is for team view */}
-              {allPoolGameDayData ? (
-                <>
-                  <NestableDraggableFlatList
-                    data={dataWithHeaders}
-                    keyExtractor={item => item.id}
-                    renderItem={renderItem}
-                    onDragEnd={handleDragEnd}
-                  />
-                  <Button
-                    onPress={() => {}}
-                    color={Color.chineseBlack}
-                    title={'Buttons.SAVE_GROUP_SETTING'}
-                    role={ButtonRole.primary}
-                    style={styles.buttonContainer}
-                  />
-                </>
-              ) : null}
+              <NestableScrollContainer showsVerticalScrollIndicator={false}>
+                {allPoolGameDayData ? (
+                  <>
+                    <NestableDraggableFlatList
+                      data={dataWithHeaders}
+                      keyExtractor={item => item.id}
+                      renderItem={renderItem}
+                      onDragEnd={handleDragEnd}
+                    />
+                    <Button
+                      onPress={() => {}}
+                      color={Color.chineseBlack}
+                      title={'Buttons.SAVE_GROUP_SETTING'}
+                      role={ButtonRole.primary}
+                      style={styles.buttonContainer}
+                    />
+                  </>
+                ) : null}
+              </NestableScrollContainer>
             </View>
-          </NestableScrollContainer>
+          </>
         )}
       </View>
     </CommonSafeAreaView>

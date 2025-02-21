@@ -896,18 +896,6 @@ export const pollsDummyUserData = [
 ];
 
 export const dummyCourtOrder = ['Court 1', 'Court 2'];
-export const dummyPoolsOrder = ['Pool 1', 'Pool 2'];
-
-export const poolsDummyUserData = [
-  { id: '1', name: 'Dirk Dudley', pool: 'Pool 1' },
-  { id: '2', name: 'Susan Foster', pool: 'Pool 1' },
-  { id: '3', name: 'Jake Moss', pool: 'Pool 1' },
-  { id: '4', name: 'Jon Johns', pool: 'Pool 1' },
-  { id: '5', name: 'Laura Roberts', pool: 'Pool 2' },
-  { id: '6', name: 'Dwaine Johns', pool: 'Pool 2' },
-  { id: '7', name: 'Jane Doe', pool: 'Pool 2' },
-  { id: '8', name: 'Cara Tyson', pool: 'Pool 2' },
-];
 
 export const pollsDummyTeamsData = [
   {
