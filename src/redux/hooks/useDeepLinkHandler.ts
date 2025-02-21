@@ -16,6 +16,7 @@ import { joinGroup } from '@redux/reducers/joinGroupSlice';
 import { DeepLinkType, Status } from '@enums/ENUM';
 import { changeApiGameObj } from '../../models/gameModel';
 import { GameInviteLink, GroupInviteLink } from '../../data/DummyDataList';
+import { SIGNUP_EMAIL } from '@constants/screens';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -28,12 +29,16 @@ export const useDeepLinkHandler = () => {
   const extractToken = (url: string): string | null => {
     try {
       const queryString = url.split('?')[CountInt.count1];
-      if (!queryString) throw new Error(errorMessage.NO_QUERY_STRING);
+      if (!queryString) {
+        throw new Error(errorMessage.NO_QUERY_STRING);
+      }
 
       const params = queryString.split('&');
       for (const param of params) {
         const [key, value] = param.split('=');
-        if (key === 'secret') return value;
+        if (key === 'secret') {
+          return value;
+        }
       }
       return null;
     } catch (error) {
@@ -49,7 +54,9 @@ export const useDeepLinkHandler = () => {
       ?.split('&')
       .reduce<Record<string, string>>((acc, param) => {
         const [key, value] = param?.split('=');
-        if (key) acc[key] = value;
+        if (key) {
+          acc[key] = value;
+        }
         return acc;
       }, {});
     if (url.includes(DeepLinkType.validateEmail)) {
@@ -103,8 +110,9 @@ export const useDeepLinkHandler = () => {
       }
     } else if (url.includes(DeepLinkType.userProfile)) {
       const idMatch = url.match(/id=([^&]+)/);
-      if (idMatch && idMatch[CountInt.count1])
+      if (idMatch && idMatch[CountInt.count1]) {
         navigate(screens.USER_PROFILE, { userId: idMatch[CountInt.count1] });
+      }
     }
   };
 
@@ -112,7 +120,9 @@ export const useDeepLinkHandler = () => {
     const handleInitialLink = async () => {
       try {
         const initialUrl = await Linking.getInitialURL();
-        if (initialUrl) handleDeepLink(initialUrl);
+        if (initialUrl) {
+          handleDeepLink(initialUrl);
+        }
       } catch (error) {}
     };
     const handleLinkEvent = (event: { url: string }) =>
@@ -123,15 +133,19 @@ export const useDeepLinkHandler = () => {
   }, []);
 
   useEffect(() => {
-    if (userDetails?.token) {
-      setToken(userDetails?.token);
-      dispatch(setUserToken(userDetails?.token));
-      dispatch(authUser());
-      navigate(screens.LOGIN_SUCCESS);
-    } else if (error && !isDeepLinkTriggered) {
-      dispatch(unAuthUser());
-      navigate(screens.SIGNUP_EMAIL);
-    }
+    const navigationSuccessScreen = async () => {
+      if (userDetails?.token) {
+        await setToken(userDetails?.token);
+        dispatch(setUserToken(userDetails?.token));
+        dispatch(authUser());
+        navigate(screens.LOGIN_SUCCESS);
+      } else if (error && !isDeepLinkTriggered) {
+        dispatch(unAuthUser());
+        navigate(SIGNUP_EMAIL);
+      }
+    };
+
+    navigationSuccessScreen();
   }, [userDetails?.token, error, isDeepLinkTriggered]);
 
   return { secretId };
