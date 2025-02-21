@@ -81,3 +81,9 @@ export interface PickupGameInvitationParams {
   gameId?: string;
   gameDayId?: string;
 }
+
+export interface LocationsByGroupIdParams {
+  groupId?: string,
+  lat?: number,
+  long?: number
+}

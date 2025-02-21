@@ -568,3 +568,32 @@ export interface optimalModifyGroupsType {
   label: string;
   value: string;
 }
+
+export interface GroupLocation {
+  badges: string;
+  channel_url: string;
+  city: string;
+  country: string;
+  court_id: string;
+  court_name: string;
+  distance_from_user_loc: number;
+  flags: string[];
+  full_address: string;
+  is_favorite: boolean;
+  latitude: number;
+  location_id: number;
+  longitude: number;
+  number_of_indoor_courts: number;
+  number_of_outdoor_courts: number;
+  open_play_count: number;
+  state: string;
+  street_address: string;
+  timezone: string;
+  total_courts: number;
+  type: string;
+  zipcode: string;
+}
+
+export interface LocationValidation {
+  location: GroupLocation[];
+}

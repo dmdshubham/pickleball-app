@@ -1,14 +1,12 @@
-import { ScrollView, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, FlatList } from 'react-native';
 import Header from '@components/Header';
 import { Labels } from '@constants/labels';
-import { useEffect, useState } from 'react';
-import { MapRadius } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { goBack, navigate } from '@utils/navUtils';
 import styles from './styles';
 import PlusYellowHeader from '@assets/images/plusYellowHeader';
 import CourtsList from '@components/CourtsList';
-import { useFetchCourts } from '@redux/hooks/useFetchCourts';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import {
   ADD_COURT_NAVIGATOR,
@@ -18,18 +16,31 @@ import {
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { useLocationsByGroupId } from '@redux/hooks/useLocationsByGroupId';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useRoute } from '@react-navigation/native';
+import { Length } from '@constants/common';
 
 const ChatGroupCourts = () => {
   const [filteredData, setFilteredData] = useState([]);
   const [favCourtIds, setFavCourtIds] = useState([]);
-  const { courtsData, loading, error } = useFetchCourts(MapRadius);
   const userProps = useUserTrackingProps();
+  const { getLocationByGroupIdData, locations, loading } = useLocationsByGroupId();
+  const route = useRoute();
+  const { parseData } = route.params || {};
+  const grpId = parseData?.group_id;
 
   useEffect(() => {
-    if (courtsData?.Data && courtsData?.Data?.length > 0) {
-      setFilteredData(courtsData?.Data);
+    getLocationByGroupIdData(grpId);
+  }, [grpId]);
+
+  useEffect(() => {
+    if (locations?.locations && locations?.locations?.length > 0) {
+      setFilteredData(locations?.locations);
+    } else {
+      setFilteredData([]);
     }
-  }, [courtsData?.Data]);
+  }, [locations?.locations]);
 
   const handleToggleFavourite = (id: string) => {
     if (favCourtIds.includes(id)) {
@@ -57,17 +68,26 @@ const ChatGroupCourts = () => {
       />
 
       <View style={styles.subContainer}>
-        {filteredData.length === 0 && <NoCourtData />}
-        <View style={styles.listView}>
-          <ScrollView>
-            <CourtsList
-              filteredData={filteredData}
-              handleToggleFavourite={handleToggleFavourite}
-              favCourtIds={favCourtIds}
-              onPressCall={true}
+        {loading ? (
+          <ActivityIndicatorComponent visible={loading} />
+        ) : filteredData.length === Length.length0 ? (
+          <NoCourtData />
+        ) : (
+          <View style={styles.paddingH12}>
+            <FlatList
+              data={filteredData}
+              keyExtractor={(item) => item?.location_id?.toString()}
+              renderItem={({ item }) => (
+                <CourtsList
+                  filteredData={[item]}
+                  handleToggleFavourite={handleToggleFavourite}
+                  favCourtIds={favCourtIds}
+                  onPressCall={true}
+                />
+              )}
             />
-          </ScrollView>
-        </View>
+          </View>
+        )}
       </View>
     </CommonSafeAreaView>
   );
