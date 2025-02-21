@@ -51,7 +51,7 @@ const CourtPlayerListView = ({
             />
             <Text
               style={[styles.playerNumText, { width: 185 }]}
-              content={item.firstName + ' ' + item.lastName}
+              content={item?.firstName + ' ' + item?.lastName}
             />
           </>
         )}
