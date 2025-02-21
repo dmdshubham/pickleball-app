@@ -1,19 +1,9 @@
 import React, { useState, useRef } from 'react';
-import { View, TouchableOpacity, Pressable } from 'react-native';
-import { faQuestion } from '@fortawesome/pro-regular-svg-icons';
-import Icon from '../../Icon';
-import {
-  Alignment,
-  Color,
-  FontSizes,
-  Fonts,
-  IconSize,
-} from '../../../constants/common';
+import { View, Pressable } from 'react-native';
+import { FontSizes, Fonts } from '../../../constants/common';
 import Text from '../../Text';
 import { styles } from './styles';
-import Tooltip from 'react-native-walkthrough-tooltip';
 import { GameInfoType } from '@enums/ENUM';
-import { Labels } from '@constants/labels';
 
 interface CheckMarkButtonProps {
   buttonName: string;
@@ -116,37 +106,6 @@ const CheckMarkButton = ({
           fontFamily={Fonts.workSansMedium}
           fontSize={ratingRange ? FontSizes.fontMedium3 : FontSizes.fontLarge2}
         />
-        {showInfo && (
-          <Tooltip
-            isVisible={activeTooltip}
-            content={
-              <Text
-                content={dialogContent}
-                fontFamily={Fonts.sfProMedium}
-                fontSize={FontSizes.fontSmall4}
-              />
-            }
-            placement={'Labels.onboarding.TOP'}
-            contentStyle={styles.tooltipContent}
-            arrowStyle={styles.tooltipArrow}
-            onClose={handleTooltipClose}>
-            <TouchableOpacity
-              ref={questionIconRef}
-              style={[
-                styles.queIconContainer,
-                commonArray?.includes(buttonName) &&
-                  styles.queIconContainerSelected,
-              ]}
-              onPress={handleQuestionIconPress}
-              onLayout={handleQuestionIconLayout}>
-              <Icon
-                iconName={faQuestion}
-                size={IconSize.medium4}
-                color={Color.black}
-              />
-            </TouchableOpacity>
-          </Tooltip>
-        )}
         {ratingRange ? (
           <Text
             content={ratingRange}
