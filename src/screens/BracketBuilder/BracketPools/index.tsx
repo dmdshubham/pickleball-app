@@ -95,6 +95,7 @@ const BracketPools = ({}) => {
 
   // STEP:2
   const onCheckLockSwitch = (isEnabled: boolean) => {
+    //TODO : game day UUID is static for now
     optInGameDay('31306147-5600-41a6-a40c-19a6eb84018e', isEnabled);
     setCheckLockSwitch(isEnabled);
   };
@@ -102,6 +103,7 @@ const BracketPools = ({}) => {
   // STEP:3
   useEffect(() => {
     if (poolConfig) {
+      //TODO : game day UUID is static for now
       const data = {
         pool_config: poolConfig,
         game_day_id: '31306147-5600-41a6-a40c-19a6eb84018e',
