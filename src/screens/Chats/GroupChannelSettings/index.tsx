@@ -84,6 +84,8 @@ const GroupChannelSettings = () => {
   const userProps = useUserTrackingProps();
   const { fetchDiscoverGroupList } = useSendbirdChatInfo();
 
+  const parseData = channel?.data ? JSON.parse(channel.data) : '';
+
   const isAccessible = () => {
     if (channel?.customType === String(ChatEnum.PrivateChat)) {
       return false;
@@ -168,7 +170,7 @@ const GroupChannelSettings = () => {
   };
 
   const onPressCourts = () => {
-    navigate(CHAT_GROUP_COURTS);
+    navigate(CHAT_GROUP_COURTS, {parseData: parseData});
     amplitudeTrackEvent(amplitudeEvents.CHAT_GROUP_COURTS, userProps, {
       screenName: GROUP_CHANNEL_SETTINGS,
     });
@@ -276,7 +278,6 @@ const GroupChannelSettings = () => {
       })
       .finally(() => setLoading(false));
   };
-  const parseData = channel?.data ? JSON.parse(channel.data) : '';
 
   const chatInviteLink =
     channel?.customType === String(ChatEnum.court)

@@ -1,6 +1,7 @@
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import Input from '@components/TextInput';
 import { Color, Spacing } from '@constants/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable } from 'react-native';
 interface SearchBarProps {
@@ -46,7 +47,7 @@ const SearchBar = ({
     const trimmedText = searchVal.replace(/^\s+|\s+$/g, '');
     handleSearch(trimmedText);
   };
-
+  const { theme } = useTheme();
   return (
     <Input
       ref={searchInputRef}
@@ -59,10 +60,10 @@ const SearchBar = ({
       rightImageComponent={
         searchVal ? (
           <Pressable onPress={clearSearch}>
-            <LimeGreenCrossIcon />
+            <LimeGreenCrossIcon color={theme.colors.linkColor} />
           </Pressable>
         ) : (
-          <Search />
+          <Search color={theme.colors.linkColor} />
         )
       }
     />

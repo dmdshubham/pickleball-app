@@ -1,21 +1,40 @@
 import React, { useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import { Color, DateFormat, Dimension, Fonts, FontSizes, Opacity } from '@constants/common';
+import {
+  Color,
+  DateFormat,
+  Dimension,
+  Fonts,
+  FontSizes,
+  Opacity,
+} from '@constants/common';
 import { ArrowDown } from '@assets/images';
-import { styles } from './styles';
+import { createStyles, styles } from './styles';
 import TimePickerModal from 'react-native-modal-datetime-picker';
 import moment, { Moment } from 'moment';
 import { getTimeDifferenceFromUTC, rf } from '@utils/commonUtils';
 import { SignEnum, Times } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { commonStyles } from '@styles/globalStyles';
 interface TimeComponentProps {
-  selectedTime: string | null; 
-  setSelectedTime: (val: Moment) => void; 
+  selectedTime: string | null;
+  setSelectedTime: (val: Moment) => void;
   label: string;
-} 
-const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentProps) => {
+}
+const TimeComponent = ({
+  selectedTime,
+  setSelectedTime,
+  label,
+}: TimeComponentProps) => {
   const { hours, minutes, sign } = getTimeDifferenceFromUTC();
-  const [isDatePickerVisible, setDatePickerVisibility] = useState<boolean>(false);
+  const [isDatePickerVisible, setDatePickerVisibility] =
+    useState<boolean>(false);
+
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
+
   const showDatePicker = () => {
     setDatePickerVisibility(true);
   };
@@ -51,8 +70,7 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
       <View style={styles.rowCenter}>
         <TouchableOpacity
           activeOpacity={Opacity.opacity7}
-          onPress={showDatePicker}
-        >
+          onPress={showDatePicker}>
           <View style={[styles.dateTextContainer]}>
             <Text
               content={
@@ -62,7 +80,7 @@ const TimeComponent = ({ selectedTime, setSelectedTime, label }: TimeComponentPr
               }
               fontFamily={Fonts.workSansMedium}
               fontSize={rf(FontSizes.fontLarge1)}
-              color={selectedTime ? Color.white : Color.dimGray}
+              color={selectedTime ? theme.colors.text : Color.dimGray}
             />
             <ArrowDown height={Dimension.xSmall1} width={Dimension.xSmall1} />
           </View>

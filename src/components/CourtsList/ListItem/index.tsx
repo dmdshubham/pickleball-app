@@ -8,7 +8,7 @@ import Card from '@components/Card';
 import Text from '@components/Text';
 import { Color, Dimension, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View } from 'react-native';
-import { styles } from '../../../screens/ProfileFavCourts/styles';
+import { createStyles } from '../../../screens/ProfileFavCourts/styles';
 import {
   getConvertedDistance,
   getCourtAvailabilityMessage,
@@ -21,6 +21,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { isGuestUser } from '@utils/authRoles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface ListItemProps {
   item: Court;
@@ -31,7 +32,6 @@ interface ListItemProps {
   isBorderSelection?: boolean;
   hideDistance?: boolean;
 }
-
 const ListItem = ({
   item,
   handleToggleFavourite,
@@ -45,6 +45,9 @@ const ListItem = ({
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
   const ZERO_MILES = '0.00 miles';
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const checkIfFav = (court: Court) => {
     return favCourtIds?.locations
@@ -106,35 +109,39 @@ const ListItem = ({
 
   return (
     <TouchableOpacity onPress={toggleSelectedItem}>
-      <Card cardStyle={shouldApplyFavBorder() ? styles.favItemBorder : null}>
+      <Card
+        cardStyle={[
+          shouldApplyFavBorder() ? styles.favItemBorder : null,
+          { backgroundColor: theme.colors.searchInputBackground },
+        ]}>
         <View style={styles.cardContainer}>
           <View style={styles.cardTextItem}>
             <Text
               content={item?.court_name}
-              color={Color.white}
+              color={theme.colors.text}
               fontSize={FontSizes.fontMedium5}
               fontFamily={Fonts.workSansMedium}
             />
-            {!hideDistance && item?.distance_from_loc ? (
-              (() => {
-                const distance = getConvertedDistance(item.distance_from_loc);
-                return distance !== ZERO_MILES ? (
-                  <View style={styles.distanceContainer}>
-                    <Location_marker
-                      color={Color.aquaMarine1}
-                      width={Dimension.xxSmall3}
-                      height={Dimension.xxSmall3}
-                    />
-                    <Text
-                      content={` ${distance}`}
-                      color={Color.aquaMarine1}
-                      fontSize={FontSizes.fontSmall4}
-                      fontFamily={Fonts.sfProRegular}
-                    />
-                  </View>
-                ) : null;
-              })()
-            ) : null}
+            {!hideDistance && item?.distance_from_loc
+              ? (() => {
+                  const distance = getConvertedDistance(item.distance_from_loc);
+                  return distance !== ZERO_MILES ? (
+                    <View style={styles.distanceContainer}>
+                      <Location_marker
+                        color={Color.aquaMarine1}
+                        width={Dimension.xxSmall3}
+                        height={Dimension.xxSmall3}
+                      />
+                      <Text
+                        content={` ${distance}`}
+                        color={Color.aquaMarine1}
+                        fontSize={FontSizes.fontSmall4}
+                        fontFamily={Fonts.sfProRegular}
+                      />
+                    </View>
+                  ) : null;
+                })()
+              : null}
 
             {item?.court_availability ? (
               <Text
@@ -145,12 +152,12 @@ const ListItem = ({
                     onPress: () => {},
                     style: {
                       color: item?.court_availability
-                        ? Color.arcticLime
-                        : Color.white,
+                        ? theme.colors.linkColor
+                        : theme.colors.text,
                     },
                   },
                 ]}
-                color={Color.white}
+                color={theme.colors.text}
                 fontSize={FontSizes.fontMedium3}
                 fontFamily={Fonts.workSansMedium}
                 style={styles.opensText}
@@ -161,7 +168,7 @@ const ListItem = ({
               <View style={styles.badgeContainer}>
                 <Text
                   content={item?.badges}
-                  color={Color.white}
+                  color={theme.colors.text}
                   fontSize={FontSizes.fontSmall2}
                   fontFamily={Fonts.sfProRegular}
                 />
@@ -172,9 +179,9 @@ const ListItem = ({
             {!isBorderSelection && (
               <TouchableOpacity onPress={handlePress}>
                 {checkIfFav(item) ? (
-                  <FavouriteSelected />
+                  <FavouriteSelected color={theme.colors.text} />
                 ) : (
-                  <FavouriteUnselected />
+                  <FavouriteUnselected color={theme.colors.text} />
                 )}
               </TouchableOpacity>
             )}

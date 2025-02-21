@@ -25,7 +25,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     container: {
       flexGrow: Spacing.xSmall1,
-      backgroundColor: theme.colors.background,
     },
     footer: {
       marginTop: Spacing.large3,

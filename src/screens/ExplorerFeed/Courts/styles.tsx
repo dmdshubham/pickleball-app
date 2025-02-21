@@ -1,9 +1,12 @@
 import { StyleSheet } from 'react-native';
 import {
   Alignment,
+  BorderRadius,
   Color,
   Dimension,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Spacing,
   windowHeight,
 } from '@constants/common';
@@ -56,5 +59,21 @@ export const styles = StyleSheet.create({
   },
   TextRowWrapper:{
     flexDirection:FlexDirection.row
-  }
+  },
+  currentLocationContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    padding: Spacing.small1,
+    backgroundColor: Color.lightGrey,
+    marginVertical: Spacing.small4,
+  },
+  currentLocationText: {
+    marginLeft: Spacing.small4,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+    color: Color.greyDark,
+  },
+  contentContainer: {
+    flex: Dimension.xxxxSmall2,
+  },
 });

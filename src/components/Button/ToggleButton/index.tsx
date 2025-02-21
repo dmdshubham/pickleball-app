@@ -3,6 +3,7 @@ import Button from '../index';
 import { ButtonRole, Color } from '@constants/common';
 import { ToggleButtons } from '@enums/ENUM';
 import { styles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface ToggleButtonProps {
   isListView: boolean;
@@ -15,6 +16,7 @@ const ToggleButton = ({
   toggleView,
   bottomPosition = 120,
 }: ToggleButtonProps) => {
+  const { theme } = useTheme();
   return (
     <View
       style={[
@@ -28,6 +30,7 @@ const ToggleButton = ({
           isListView ? 'ToggleButtons.VIEW_MAP' : 'ToggleButtons.VIEW_LIST'
         }
         onPress={toggleView}
+        color={theme.colors.textActive}
         role={ButtonRole.primary}
       />
     </View>

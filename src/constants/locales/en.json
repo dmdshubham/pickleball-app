@@ -287,7 +287,9 @@
       "AllowAccess": "Allow Access",
       "NoLocationGameText": "Allow access to your location to see all the games near you.",
       "NoLocationCourtText": "Allow access to your location to see all the courts near you.",
-      "NoLocationFriendsText": "Allow access to your location to see all the friends near you."
+      "NoLocationFriendsText": "Allow access to your location to see all the friends near you.",
+      "NearCurrentLocation": "Near Current location",
+      "SearchForCourt": "Search for the court"
     },
     "gameScreen": {
       "Game": "Game",

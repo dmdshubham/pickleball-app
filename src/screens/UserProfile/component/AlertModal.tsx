@@ -50,7 +50,7 @@ const AlertModal = ({
                       alertFor === t('Labels.contacts.block') ||
                       alertFor === t('Labels.contacts.unBlock')
                         ? blockUser()
-                        : unfollowUser
+                        : unfollowUser()
                     }
                     width={Percentages.percent45}
                     color={Color.chineseBlack}
