@@ -38,7 +38,6 @@ import { FlatList } from 'react-native-gesture-handler';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 
 const PlayerSearchModal = ({
-  data,
   onPressNext,
   onPressUser,
   onPressArrowLeft,
@@ -148,7 +147,7 @@ const PlayerSearchModal = ({
       visible={isVisible}>
       <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
         {loading ? (
-          <ActivityIndicatorComponent withModal="true" visible={loading} />
+          <ActivityIndicatorComponent withModal={true} visible={loading} />
         ) : null}
         {subPlayerDetails && (
           <PlayerStatusBadge
@@ -197,6 +196,7 @@ const PlayerSearchModal = ({
             data={filteredList}
             extraData={filteredList}
             keyExtractor={(_, index) => index?.toString()}
+            showsVerticalScrollIndicator={false}
             scrollEnabled={true}
             renderItem={renderFriends}
             contentContainerStyle={{ marginBottom: 10 }}

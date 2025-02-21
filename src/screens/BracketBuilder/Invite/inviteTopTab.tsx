@@ -106,6 +106,8 @@ const InviteTopTab = ({
   gameId,
   setSelectedFriends,
   gameDayId,
+  onPressDelete,
+  onScanQRCode
 }: UserTopTabProps) => {
   return (
     <View style={globalStyles.flex1}>
@@ -124,6 +126,8 @@ const InviteTopTab = ({
               gameId={gameId}
               gameDayId={gameDayId}
               setSelectedFriends={setSelectedFriends}
+              onPressDelete={onPressDelete}
+              onScanQRCode={onScanQRCode}
             />
           )}
           initialParams={{ userId }}

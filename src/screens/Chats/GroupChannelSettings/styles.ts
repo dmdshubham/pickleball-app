@@ -1,4 +1,5 @@
 import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Percentages, Position, Spacing, windowHeight } from "@constants/common";
+import { rw } from "@utils/commonUtils";
 import { StyleSheet } from "react-native";
 
 export const HeightWidth = {
@@ -69,6 +70,18 @@ const styles = StyleSheet.create({
         marginVertical: Spacing.medium4,
         width:Percentages.percent90
       },
+      scanQrButton:{
+        marginTop:Spacing.medium4
+      },
+      scanQrButtonTitle:{
+        marginLeft:Spacing.medium1
+      },
+      scanIconStyle:{
+        alignSelf:Alignment.center
+      },
+      myQrCodeText:{
+         marginRight:rw(Spacing.medium1)
+      }
 });
 
 export default styles;
