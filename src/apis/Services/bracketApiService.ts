@@ -4,8 +4,10 @@ import {
   getData,
   patchData,
   postData,
+  putData,
 } from '@apis/Config/commonRequests';
 import { CountInt, pickupGameViewType } from '@constants/common';
+import { CreatePoolGameDayDataTypes } from '@screens/BracketBuilder/BracketPools/types';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 
 export const createNewPickupGame = async (param: NewPickupGameDetailsTypes) => {
@@ -56,6 +58,25 @@ export const getPickupOptimalGroup = async (id: string, maxCourts: string) => {
     API_ENDPOINTS.GET_PICKUP_OPTIMAL_GROUP +
       id +
       `/optimal-group?max_courts=${maxCourts}&is_scramble=true`,
+  );
+  return response;
+};
+
+export const createPoolGameDayCall = async (
+  param: CreatePoolGameDayDataTypes,
+) => {
+  const response = await postData(API_ENDPOINTS.CREATE_POOL_GAME_DAY, param);
+  return response;
+};
+
+export const getPoolGameDayCall = async (gameId: string) => {
+  const response = await getData(API_ENDPOINTS.GET_POOL_GAME_DAY + gameId);
+  return response;
+};
+
+export const optInGameDayCall = async (gameDayId: string, status: boolean) => {
+  const response = await putData(
+    API_ENDPOINTS.OPT_IN_GAME_DAY + gameDayId + `?status=${status}`,
   );
   return response;
 };

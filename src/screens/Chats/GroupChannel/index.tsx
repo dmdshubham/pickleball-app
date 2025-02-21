@@ -164,6 +164,9 @@ const GroupChannel = () => {
             deleteMessage,
           })
         }
+        flatListProps={{
+          showsVerticalScrollIndicator: false
+        }}
       />
     </View>
   );

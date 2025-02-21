@@ -12,15 +12,16 @@ import Button from '../../../../components/Button';
 import ImageBackground from '../../../../components/ImageBackground';
 import Text from '../../../../components/Text';
 import TextWrapper from '../../../../components/TextWrapper';
-import { ButtonRole, Color } from '../../../../constants/common';
+import { ButtonRole } from '../../../../constants/common';
 import {
   BOTTOM_TAB,
   FIND_CONTACTS,
   LOGIN_SUCCESS,
 } from '../../../../constants/screens';
-import globalStyles from '../../../../styles/globalStyles';
+import { commonStyles } from '../../../../styles/globalStyles';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
-import { styles } from './styles';
+import { createStyles } from './styles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const LoginSuccess = () => {
   const { userData } = useGetUserDetails();
@@ -32,7 +33,9 @@ const LoginSuccess = () => {
     navigateToStep1();
   };
   const { t } = useTranslation();
-
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
   const openPickleball = () => openPickleballWebsite();
   const doThisLater = () => {
     replace(BOTTOM_TAB);
@@ -60,14 +63,17 @@ const LoginSuccess = () => {
             {
               text: t('Labels.common.Pickleball_Url'),
               onPress: openPickleball,
-              style: [globalStyles.subHeading, { color: Color.arcticLime }],
+              style: [
+                globalStyles.subHeading,
+                { color: theme.colors.linkColor },
+              ],
             },
           ]}
         />
         <TextWrapper style={styles.spaceStyle} />
         <Button
           onPress={() => setMyProfile()}
-          color={Color.chineseBlack}
+          color={theme.colors.textActive}
           title={'Buttons.SET_UP_PROFILE'}
           role={ButtonRole.primary}
         />

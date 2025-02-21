@@ -3,6 +3,7 @@ import {
   DefaultTheme as NavigationDefaultTheme,
   DarkTheme as NavigationDarkTheme,
 } from '@react-navigation/native';
+import ColorPalette from './Palette';
 
 // TODO: need to set a color palette here, will do in upcoming PRs
 export const LightTheme = {
@@ -15,6 +16,10 @@ export const LightTheme = {
     linkColor: Color.iris,
     textActive: Color.white,
     defalutButtonBackground: Color.white,
+    findContactBackground: Color.white,
+    contactListText: Color.chineseBlack,
+    searchInputBackground: ColorPalette.primaryL50,
+    arrowColor: Color.dimGray,
   },
 };
 
@@ -22,11 +27,15 @@ export const DarkTheme = {
   ...NavigationDarkTheme,
   colors: {
     ...NavigationDarkTheme.colors,
-    background: Color.black,
+    background: Color.chineseBlack,
     text: Color.white,
     primary: Color.arcticLime,
     linkColor: Color.arcticLime,
     textActive: Color.black,
     defalutButtonBackground: Color.dimGray,
+    findContactBackground: Color.chineseBlack,
+    contactListText: Color.lightSilver,
+    searchInputBackground: Color.greyDark,
+    arrowColor: Color.white,
   },
 };

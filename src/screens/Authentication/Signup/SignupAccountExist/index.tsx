@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { View } from 'react-native';
 import ImageBackground from '../../../../components/ImageBackground';
 import Button from '../../../../components/Button';
-import globalStyles from '../../../../styles/globalStyles';
+import { commonStyles } from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { useRoute } from '@react-navigation/native';
 import { ButtonRole, Color } from '../../../../constants/common';
@@ -29,6 +29,7 @@ import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
 import { navigate, popToTop } from '@utils/navUtils';
 import LoginFooterLink from '@screens/Authentication/Login/LoginWithPassword/FooterLink';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const SignupAccountExist = () => {
   const route = useRoute();
@@ -49,7 +50,8 @@ const SignupAccountExist = () => {
   const openPickleball = () => openPickleballWebsite();
 
   const { t } = useTranslation();
-
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   const openResetPasswordScreen = async () => {
     navigate(RESET_PASSWORD);
     amplitudeTrackEvent(amplitudeEvents.RESET_PASSWORD, userProps, {
@@ -88,7 +90,7 @@ const SignupAccountExist = () => {
                 {
                   text: t('Labels.common.Not_My_Account'),
                   onPress: popToTop,
-                  style: { color: Color.arcticLime },
+                  style: { color: theme.colors.linkColor },
                 },
               ]}
               style={globalStyles.subHeading}

@@ -1,8 +1,10 @@
 import Text from '@components/Text';
-import { Labels } from '@constants/labels';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ResetPasswordHeader = () => {
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   return (
     <Text
       content={'Labels.resetPassword.Reset_Password_Header'}

@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, Position, Dimension, BorderRadius, Height } from '../../constants/common';
+import { Spacing, Color, Position, Dimension, BorderRadius, Height, FontSizes, FlexDirection, Alignment } from '../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -24,5 +24,24 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.medium2,
     zIndex: 1,
     marginHorizontal: Spacing.large3,
+  },
+  searchContainer: {
+    paddingHorizontal: Spacing.large2,
+  },
+  currentLocationContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.small4,
+  },
+  currentLocationText: {
+    marginLeft: Spacing.small4,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+  },
+  marginBottom16: {
+    marginBottom: -Spacing.medium4
+  },
+  marginRight10: {
+    marginRight: Spacing.medium1
   },
 });

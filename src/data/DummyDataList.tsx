@@ -149,6 +149,7 @@ const envDomen = Config.ENV === 'stage' ? 'pickleballstage' : 'pickleball';
 
 export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=`;
 export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
+export const CourtInviteLink = `https://${envDomen}.go.link/joinCourt/joiningcode=`;
 export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
 export const CourtInfo = {
   location_id: 12057,
@@ -856,8 +857,8 @@ export const tournamentResults = [
     date: 'Sun, 14 April',
     time: '9:00am',
     location: 'Eureka Valley',
-    team1: [{ player: 'C. Johns' }],
-    team2: [{ player: 'K. West' }],
+    team1: [{ player: 'C. Johns' }, { player: 'R. Jest' }],
+    team2: [{ player: 'K. West' }, { player: 'S. Test' }],
     score: [
       { team1: '11', team2: '9' },
       { team1: '1', team2: '11' },
@@ -879,11 +880,6 @@ export const ScoreCardOptionsData = [
     icon: <ReplaceIcon />,
     value: 2,
   },
-  {
-    title: '2 of 3 all to 11 by 2',
-    icon: <UsersIcon />,
-    value: 3,
-  },
 ];
 
 export const MatchRoundArray = ['Round 1', 'Round 2', 'Round 3'];
@@ -900,18 +896,6 @@ export const pollsDummyUserData = [
 ];
 
 export const dummyCourtOrder = ['Court 1', 'Court 2'];
-export const dummyPoolsOrder = ['Pool 1', 'Pool 2'];
-
-export const poolsDummyUserData = [
-  { id: '1', name: 'Dirk Dudley', pool: 'Pool 1' },
-  { id: '2', name: 'Susan Foster', pool: 'Pool 1' },
-  { id: '3', name: 'Jake Moss', pool: 'Pool 1' },
-  { id: '4', name: 'Jon Johns', pool: 'Pool 1' },
-  { id: '5', name: 'Laura Roberts', pool: 'Pool 2' },
-  { id: '6', name: 'Dwaine Johns', pool: 'Pool 2' },
-  { id: '7', name: 'Jane Doe', pool: 'Pool 2' },
-  { id: '8', name: 'Cara Tyson', pool: 'Pool 2' },
-];
 
 export const pollsDummyTeamsData = [
   {

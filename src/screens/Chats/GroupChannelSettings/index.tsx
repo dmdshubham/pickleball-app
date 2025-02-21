@@ -40,7 +40,11 @@ import {
   leaveFromGroup,
 } from '@utils/commonUtils';
 import InviteLink from '@components/InviteLink';
-import { GroupInviteLink } from '../../../data/DummyDataList';
+import {
+  GroupInviteLink,
+  GameInviteLink,
+  CourtInviteLink,
+} from '../../../data/DummyDataList';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -209,7 +213,7 @@ const GroupChannelSettings = () => {
     return null;
   }
 
-  const openCamerafun = async () => {
+  const openCameraFun = async () => {
     ImagePicker.openCamera({
       width: HeightWidth.profilePic,
       height: HeightWidth.profilePic,
@@ -229,7 +233,7 @@ const GroupChannelSettings = () => {
     });
   };
 
-  const openPhotosfun = async () => {
+  const openPhotosFun = async () => {
     ImagePicker.openPicker({
       width: HeightWidth.profilePic,
       height: HeightWidth.profilePic,
@@ -261,6 +265,16 @@ const GroupChannelSettings = () => {
       })
       .finally(() => setLoading(false));
   };
+  const parseData = channel?.data ? JSON.parse(channel.data) : '';
+
+  const chatInviteLink =
+    channel?.customType === String(ChatEnum.court)
+      ? CourtInviteLink
+      : channel?.customType === String(ChatEnum.group)
+        ? GroupInviteLink
+        : channel?.customType === String(ChatEnum.game)
+          ? GameInviteLink
+          : '';
 
   return (
     <CommonSafeAreaView style={styles.safeAreaStyle}>
@@ -276,13 +290,13 @@ const GroupChannelSettings = () => {
         onPressMenuSearchInChannel={() => {}}
       />
 
-      {/* TODO: TANIMA IS WORKING ON THE  GROUP INVITE CODE IN CHAT REPONSE AND GAME INFO RESPONSE ONCE DONE WITH THE CHANGES WILL UN COMMNET THIS */}
-      {/* {channel?.myMemberState === String(ChatEnum.joined) &&
+      {parseData?.joining_code &&
+      channel?.myMemberState === String(ChatEnum.joined) &&
       channel?.customType !== String(ChatEnum.PrivateChat) ? (
         <View style={styles.inviteLinkContainer}>
-          <InviteLink link={GroupInviteLink} />
+          <InviteLink link={chatInviteLink + parseData?.joining_code} />
         </View>
-      ) : null} */}
+      ) : null}
       {channel?.myMemberState === String(ChatEnum.joined) ? null : (
         <View style={styles.bottomButton}>
           <Button
@@ -352,7 +366,7 @@ const GroupChannelSettings = () => {
           />
           <View style={styles.btnLogin}>
             <Button
-              onPress={() => openCamerafun()}
+              onPress={() => openCameraFun()}
               width={Percentages.percent45}
               title={'Buttons.PHOTO'}
               role={ButtonRole.transparentContainerYellow}
@@ -360,7 +374,7 @@ const GroupChannelSettings = () => {
             />
             <TextWrapper style={styles.spacing16} />
             <Button
-              onPress={() => openPhotosfun()}
+              onPress={() => openPhotosFun()}
               width={Percentages.percent45}
               color={Color.chineseBlack}
               title={'Buttons.UPLOAD'}

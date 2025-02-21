@@ -34,7 +34,8 @@ export interface FriendsGameInviteProps {
   friendListInfo?: FriendListTypes
   setIsSearchEnable: (isEnabled: boolean) => void;
   setSelectedFriends: () => void;
-  gameId?:string
+  gameId?:string;
+  gameDayId?:string;
 }
 
 export type FriendListTypes =

@@ -194,6 +194,10 @@ export const bracketBuilderStyles = StyleSheet.create({
   headerContainerStyle: {
     paddingHorizontal: rw(Spacing.large3),
   },
+  absoluteIconWrapper:{
+    flex:Flex.flexPoint2,
+    alignItems:Alignment.flex_end
+  }
 });
 
 export const inviteCardStyles = StyleSheet.create({
@@ -386,6 +390,9 @@ export const gameCardStyles = StyleSheet.create({
   locationTextWidth: {
     width: Percentages.percent95,
   },
+  verticalDotsWrapper:{
+    padding:Spacing.small2
+  }
 });
 
 export const recordYourGameStyles = StyleSheet.create({
@@ -631,6 +638,29 @@ export const editableScoreCardStyles = StyleSheet.create({
   playerNameText: {
     textAlign: Alignment.center,
   },
+  topLeftTextStyle: {
+    alignSelf: Alignment.flex_start,
+  },
+  topRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+    marginVertical: Spacing.medium4,
+    zIndex:zIndex.zIndex1000
+  },
+  contentAlignment: {
+    justifyContent: Alignment.flex_end,
+  },
+  absolutePickerDropDown:{
+    paddingHorizontal:rw(Spacing.medium4),
+    borderBottomWidth:Spacing.xxSmall,
+    height:rw(Height.height33)
+  },
+  absolutePickerListContainer:{
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium2,
+    height:rh(Spacing.xxxxLarge3)
+  }
 });
 
 export const playerSearchModalStyles = StyleSheet.create({
@@ -753,22 +783,16 @@ export const gameDayPopupStyles = StyleSheet.create({
     paddingLeft: rw(Spacing.large2),
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
     paddingVertical: rw(Spacing.small4),
   },
   itemSeparator: {
     height: rw(Spacing.medium4),
     width: Percentages.hundred,
   },
-  itemDateText: {
-    fontWeight: FontWeight.medium,
-  },
   timeAndIconWrapper: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
+    flex: Flex.flex1,
   },
   itemTimeText: {
-    fontWeight: FontWeight.medium,
     marginLeft: rw(Spacing.medium2),
   },
   todayGameDayStyle: {
@@ -813,6 +837,13 @@ export const gameDayPopupStyles = StyleSheet.create({
   },
   gameDayListWrapper: {
     flex: Flex.flex1,
+  },
+  iconWrapper: {
+    flex: Flex.flexPoint2,
+    alignItems:Alignment.flex_end
+  },
+  gameTimeTextWrapper: {
+    flex: Flex.flexPoint5,
   },
 });
 

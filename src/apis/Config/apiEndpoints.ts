@@ -92,6 +92,9 @@ const API_ENDPOINTS = {
   GET_MY_PICKUP_GAMES: 'v1/pickup-games/mypickup-games?',
   DELETE_PICKUP_GAMES: 'v1/pickup-games/',
   GET_PICKUP_OPTIMAL_GROUP: 'v1/pickup-games/pool/',
+  CREATE_POOL_GAME_DAY: 'v1/pickup-games/pool/game-day',
+  GET_POOL_GAME_DAY: 'v1/pickup-games/pool/game-day/',
+  OPT_IN_GAME_DAY: 'v1/pickup-games/game-day/opt-in/',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -101,7 +104,8 @@ const API_ENDPOINTS = {
   GAME_INVITATIONS: 'invitations',
   PICKUP_UPCOMING_GAME: `${PICKUP_GAME_ENDPOINT}/mypickup-games`,
   PICKUP_GAME_INVITES: `${PICKUP_GAME_ENDPOINT}/user/invited`,
-  GAME_DAY:'game-day'
+  GAME_DAY:'game-day',
+  PICKUP_SEARCH_USER:`${PICKUP_GAME_ENDPOINT}/search-user`
 };
 
 export default API_ENDPOINTS;

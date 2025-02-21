@@ -226,7 +226,7 @@ const globalStyles = StyleSheet.create({
   },
   shadow: {
     elevation: Elevation.elevation5,
-    shadowColor: Color.dimGray,
+    shadowColor: Color.black,
     shadowOffset: {
       height: Height.height10,
       width: Width.width1,

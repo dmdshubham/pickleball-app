@@ -30,7 +30,9 @@ export const inviteFriendsToPickupGameApi = async (
 ) => {
   const url = `${PICKUP_GAME_ENDPOINT}/${inviteToGameParam.gameId}/${API_ENDPOINTS.GAME_INVITE_FRIENDS}`;
   const body = {
-    friends_ids: inviteToGameParam.friends_ids
+    friends_ids: inviteToGameParam.friends_ids,
+    game_day_id:inviteToGameParam?.game_day_id
+    
   };
   const response = await postData(url, body);
   return response;

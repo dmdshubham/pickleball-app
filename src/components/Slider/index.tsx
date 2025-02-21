@@ -2,8 +2,9 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { View, PanResponder } from 'react-native';
 import debounce from 'lodash.debounce';
 import { Height, Timeout, Width, windowWidth } from '@constants/common';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { SliderValues } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface SliderProps {
   min?: number;
@@ -23,7 +24,8 @@ const Slider = ({
   const [value, setValue] = useState(initialValue);
   const trackWidth = windowWidth - Width.width50;
   const thumbSize = Height.height30;
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const debouncedUpdate = useCallback(
     debounce((newValue: number) => {
       if (onValueChange) {

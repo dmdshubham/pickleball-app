@@ -1,5 +1,7 @@
 import { BracketFormatEnum } from '@enums/ENUM';
 import {
+  FlatList,
+  FlatListProps,
   StyleProp,
   TextProps,
   TextStyle,
@@ -39,7 +41,7 @@ export interface GameCardItemProps {
   age: string;
   date: string;
   location: string;
-  onPressOptions: (val: string) => void;
+  onPressOptions: (val: string | number) => void;
   onPressGame: () => void;
 }
 
@@ -68,6 +70,8 @@ export interface AbsoluteOptionsProps {
   }[];
   onClickMenuItem: (id: string | number) => void;
   style?: ViewStyle;
+  listFooterComponent?: FlatListProps<FlatList>['ListFooterComponent'];
+  showItemSeparator?: boolean;
 }
 
 export type CellRendererProps<ItemT> = {
@@ -120,6 +124,8 @@ export interface PoolPlayerType {
   id: string;
   name: string;
   pool: string;
+  firstName: string;
+  lastName: string;
 }
 
 export interface CourtTeamType {
@@ -149,6 +155,14 @@ export interface EditableScoreCardProp {
   onPressDelete?: () => void;
   gameType?: String;
   scoreError?: boolean;
+  matchesScoreCard?: boolean;
+  topLeftText?: string;
+  onClickCancelGame?: () => void;
+  onPressSubPlayer?: () => void;
+  firstPlayerInfo?: { player: string };
+  secondPlayerInfo?: { player: string };
+  thirdPlayerInfo?: { player: string };
+  fourthPlayerInfo?: { player: string };
 }
 
 export interface AddPlayerProps {
@@ -165,8 +179,8 @@ export interface ScoreInputTypeProps {
   value: string;
   onChangeValue: (val: string) => void;
   isError?: boolean;
-  maxScore?: number | string
-  maxLength?: number
+  maxScore?: number | string;
+  maxLength?: number;
 }
 
 export interface AlertModalDataTypes {
@@ -245,7 +259,7 @@ export interface GamesCreatedProps {
     profile_picture: string;
   }[];
   showPlayerNameWithIcon?: boolean;
-  gameDayId?:string
+  gameDayId?: string;
 }
 
 export interface PickupCreatedGamesParams {
@@ -253,7 +267,7 @@ export interface PickupCreatedGamesParams {
   isOrganiser?: boolean;
   format?: BracketFormatEnum;
   gameId?: string;
-  gameDayId?:string
+  gameDayId?: string;
 }
 
 export interface PoolHeaderItem {
@@ -425,4 +439,8 @@ export interface MyPickupGamesResponseType {
 export interface RenderLeaderBoardItemProps {
   item: PlayerData;
   index: number;
+}
+
+export interface BracketPoolsParams {
+  gameDayId?: string;
 }

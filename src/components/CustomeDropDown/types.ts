@@ -10,6 +10,7 @@ export interface CustomDropDownProps {
   selectedTextStyle?: TextStyle;
   onChange?: (val: DropDownDataProps) => void;
   placeholderStyle?: StyleProp<TextStyle>;
+  iconSize?: number
 }
 
 export interface DropDownDataProps {
