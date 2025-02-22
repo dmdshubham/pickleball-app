@@ -172,6 +172,7 @@ const ProfileSetLocation = () => {
                   content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontMedium1}
+                  color={theme.colors.text}
                 />
               </View>
               <Slider

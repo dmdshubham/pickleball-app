@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { ItemsProps } from '@screens/HomeFeed/NearbyTab/Types/types';
 import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
-import { ChatEnum } from '@constants/common';
+import { Alignment, ChatEnum } from '@constants/common';
 import { GROUP_CHANNEL } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { FlatList } from 'react-native-gesture-handler';
@@ -42,7 +42,7 @@ const PlayingFriendListPopup = ({
   };
   return (
     <ModalView onRequestClose={handleClose}>
-      <View style={globalStyles.centeredView}>
+      <View style={[globalStyles.centeredView, styles.alignStart]}>
         <View style={styles.modalView}>
           <ProfileCircleHeader
             profileImages={profileImages}

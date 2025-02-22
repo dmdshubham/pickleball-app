@@ -214,6 +214,7 @@ const buttonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       backgroundColor: theme.colors.defalutButtonBackground,
       color: theme.colors.text,
       borderColor: theme.colors.border,
+      borderWidth: Spacing.xSmall1,
     },
     transparentContainer: {
       ...baseButtonContainer,
