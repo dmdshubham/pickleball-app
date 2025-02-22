@@ -96,6 +96,7 @@ const globalStyles = StyleSheet.create({
   centeredView: {
     flex: Spacing.xSmall1,
     justifyContent: Alignment.flex_end,
+    paddingTop: Spacing.xxLarge3,
     alignItems: Alignment.center,
     backgroundColor: 'rgba(103, 101, 109, 0.7)',
   },
@@ -457,7 +458,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     safeareaViewStyle: {
       flex: Dimension.xxxxSmall2,
-      backgroundColor: Color.black,
+      backgroundColor: theme.colors.background,
       paddingTop: Spacing.large3,
     },
     indicatorOverlay: {
