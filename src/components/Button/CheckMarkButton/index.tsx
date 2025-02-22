@@ -105,9 +105,7 @@ const CheckMarkButton = ({
           content={buttonName}
           fontFamily={Fonts.workSansMedium}
           fontSize={ratingRange ? FontSizes.fontMedium3 : FontSizes.fontLarge2}
-          color={
-            theme.dark ? Color.white : selected ? Color.white : Color.black
-          }
+          color={theme.dark || selected ? Color.white : Color.black}
         />
         {ratingRange ? (
           <Text
