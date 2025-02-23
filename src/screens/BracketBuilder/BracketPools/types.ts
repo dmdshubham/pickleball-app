@@ -75,3 +75,9 @@ export interface GetPoolGameDayTypes {
   loading: boolean;
   error: string | null;
 }
+export interface OptOutBodyTypes {
+  user_id: string;
+  pool_id: string;
+  team_id: string;
+  game_day_id: string;
+}

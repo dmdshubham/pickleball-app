@@ -20,4 +20,5 @@ export interface CourtPlayerListViewProps {
   item: CourtPlayerItem;
   drag: (event: GestureResponderEvent) => void;
   isActive: boolean;
+  optOutUser: () => void;
 }

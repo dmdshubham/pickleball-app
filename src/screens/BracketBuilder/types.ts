@@ -126,6 +126,8 @@ export interface PoolPlayerType {
   pool: string;
   firstName: string;
   lastName: string;
+  poolId: string;
+  teamId: string;
 }
 
 export interface CourtTeamType {
@@ -280,6 +282,8 @@ export interface PoolPlayerItem {
   name: string;
   pool: string;
   type: 'player';
+  poolId: string;
+  teamId: string;
 }
 export interface SubPlayerModalProps {
   isVisible: boolean;
