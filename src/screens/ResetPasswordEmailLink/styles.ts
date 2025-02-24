@@ -30,7 +30,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     emailExample: {
       fontFamily: Fonts.workSansMedium,
       fontSize: FontSizes.fontMedium3,
-      color: Color.white,
+      color: theme.colors.text,
       lineHeight: Spacing.large3,
     },
   });
