@@ -1,9 +1,11 @@
 import { RightArrow } from '@assets/images';
 import Text from '@components/Text';
 import { TouchableOpacity, View } from 'react-native';
-import { styles } from './styles';
-import globalStyles from '@styles/globalStyles';
+import { createStyles } from './styles';
+import { commonStyles } from '@styles/globalStyles';
 import { Color, Spacing } from '@constants/common';
+import { LightTheme } from '@styles/theme/theme';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface RenderAccountSettingsProps {
   item: itemProps;
@@ -18,6 +20,9 @@ const RenderAccountSettings = ({
   item,
   handleAccountSetting,
 }: RenderAccountSettingsProps) => {
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(LightTheme);
   return (
     <TouchableOpacity
       onPress={() => handleAccountSetting(item.itemName)}

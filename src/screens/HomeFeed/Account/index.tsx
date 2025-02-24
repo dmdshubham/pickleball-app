@@ -17,27 +17,11 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { RootState } from '@redux/store';
 import { useSelector } from 'react-redux';
 import Settings from '@assets/images/settings';
-import { Color, IconSize } from '@constants/common';
+import { IconSize } from '@constants/common';
 import ModalView from '@components/ModalView';
 import { DeleteAccountAlert } from '@components/DeleteAccountAlert';
 import { useState } from 'react';
-
-export const AccountSettingList = [
-  { icon: <Mail />, itemName: 'Labels.myAccount.emailAddress' },
-  { icon: <Phone />, itemName: 'Labels.myAccount.changePhone' },
-  { icon: <LockYellow />, itemName: 'Labels.myAccount.changePassword' },
-  {
-    icon: (
-      <Settings
-        color={Color.arcticLime}
-        width={IconSize.large2}
-        height={IconSize.large2}
-      />
-    ),
-    itemName: 'Labels.myAccount.appSettings',
-  },
-  { icon: <DeleteAccount />, itemName: 'Labels.myAccount.deleteMyAccount' },
-];
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const Account = () => {
   const [deleteAccountAlertVisible, setDeleteAccountAlertVisible] =
@@ -46,6 +30,25 @@ const Account = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
   const { deleteMyAccount, loading } = useDeleteAccount();
+  const { theme } = useTheme();
+
+  const AccountSettingList = [
+    { icon: <Mail color={theme.colors.primary} />, itemName: 'Labels.myAccount.emailAddress' },
+    { icon: <Phone color={theme.colors.primary} />, itemName: 'Labels.myAccount.changePhone' },
+    { icon: <LockYellow color={theme.colors.primary} />, itemName: 'Labels.myAccount.changePassword' },
+    {
+      icon: (
+        <Settings
+          color={theme.colors.primary}
+          width={IconSize.large2}
+          height={IconSize.large2}
+        />
+      ),
+      itemName: 'Labels.myAccount.appSettings',
+    },
+    { icon: <DeleteAccount color={theme.colors.primary} />, itemName: 'Labels.myAccount.deleteMyAccount' },
+  ];
+
 
   const deleteAccountConfirmation = () => {
     setDeleteAccountAlertVisible(false);
@@ -91,9 +94,12 @@ const Account = () => {
       <ActivityIndicatorComponent visible={loading} />
       <FlatList
         data={updatedAccountSettingList}
-        renderItem={({ item }) =>
-          RenderAccountSettings({ item, handleAccountSetting })
-        }
+        renderItem={({ item }) => (
+          <RenderAccountSettings
+            item={item}
+            handleAccountSetting={handleAccountSetting}
+          />
+        )}
       />
       <ModalView visible={deleteAccountAlertVisible}>
         <DeleteAccountAlert

@@ -6,7 +6,6 @@ import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import { ButtonRole } from '@constants/common';
-import { Labels, Placeholders } from '@constants/labels';
 import globalStyles from '@styles/globalStyles';
 import { useState } from 'react';
 import { View } from 'react-native';
@@ -15,6 +14,7 @@ import { goBack } from '@utils/navUtils';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ChangeEmail = () => {
   const [newEmail, setNewEmail] = useState('');
@@ -24,6 +24,7 @@ const ChangeEmail = () => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+  const { theme } = useTheme();
 
   const handleSetNewEmail = (val: string) => {
     setNewEmail(val);
@@ -44,7 +45,7 @@ const ChangeEmail = () => {
             style={[globalStyles.primaryText, globalStyles.marginBottom24]}
           />
           <View style={[styles.subContainer, globalStyles.marginBottom24]}>
-            <Mail />
+            <Mail color={theme.colors.primary}/>
             <Text
               content={userData?.email}
               style={[globalStyles.subHeading, styles.txtStyle]}
