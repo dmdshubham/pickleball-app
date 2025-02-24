@@ -5,7 +5,7 @@ function NoLocationCourt(props) {
   return (
     <Svg
       width="328"
-      height="241"
+      height="220"
       viewBox="0 0 328 241"
       fill="none"
       xmlns="http://www.w3.org/2000/svg">

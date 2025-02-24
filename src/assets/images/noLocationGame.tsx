@@ -5,7 +5,7 @@ function NoLocationGame(props) {
   return (
     <Svg
       width="360"
-      height="241"
+      height="200"
       viewBox="0 0 360 241"
       fill="none"
       xmlns="http://www.w3.org/2000/svg">

@@ -91,16 +91,13 @@ const BracketPools = ({}) => {
   // STEP:1
   useEffect(() => {
     //TODO : game day UUID is static for now
-    GetOptimalGroupData(
-      'f9bf5d17-20eb-4f5c-80bb-0197720b8120',
-      selectedCourtPoolsValue,
-    );
+    GetOptimalGroupData(gameDayId, selectedCourtPoolsValue);
   }, []);
 
   // STEP:2
   const onCheckLockSwitch = (isEnabled: boolean) => {
     //TODO : game day UUID is static for now
-    optInGameDay('f9bf5d17-20eb-4f5c-80bb-0197720b8120', isEnabled);
+    optInGameDay(gameDayId, isEnabled);
     setCheckLockSwitch(isEnabled);
   };
 
@@ -110,7 +107,7 @@ const BracketPools = ({}) => {
       //TODO : game day UUID is static for now
       const data = {
         pool_config: poolConfig,
-        game_day_id: 'f9bf5d17-20eb-4f5c-80bb-0197720b8120',
+        game_day_id: gameDayId,
       };
       CreatePoolGameDay(data);
     }
@@ -120,7 +117,7 @@ const BracketPools = ({}) => {
   useEffect(() => {
     if (poolGameDayData) {
       //TODO : game day UUID is static for now
-      GetPoolGameDay('f9bf5d17-20eb-4f5c-80bb-0197720b8120');
+      GetPoolGameDay(gameDayId);
     }
   }, [poolGameDayData]);
 

@@ -26,7 +26,7 @@ const CalendarEventCard = ({
   onPressEventCard,
   style,
   playersTypeId,
-  gameFormatId
+  gameFormatId,
 }: EventCardProps) => {
   const backgroundColor: any = {
     Practice: styles.practiceBackground,

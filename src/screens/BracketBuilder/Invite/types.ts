@@ -51,7 +51,7 @@ export interface FriendItem {
   profileUrl?: string;
   inviteAccepted?: boolean;
   userId: string | number;
-  profile_image?: string;
+  profile_picture_url?: string;
   first_name?: string;
   last_name?: string;
   phone?: string;
