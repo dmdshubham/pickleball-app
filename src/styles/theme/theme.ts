@@ -20,6 +20,7 @@ export const LightTheme = {
     contactListText: Color.chineseBlack,
     searchInputBackground: ColorPalette.primaryL50,
     arrowColor: Color.dimGray,
+    headerBackground: Color.lightGrayHeader,
   },
 };
 
@@ -37,5 +38,6 @@ export const DarkTheme = {
     contactListText: Color.lightSilver,
     searchInputBackground: Color.greyDark,
     arrowColor: Color.white,
+    headerBackground: Color.greyDark,
   },
 };

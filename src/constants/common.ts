@@ -73,6 +73,7 @@ export enum Color {
   spanishDarkGray = '#475467',
   toastBackground = '#272727',
   errorRed = '#DE5242',
+  lightGrayHeader = '#F1F1F1',
 }
 
 export enum BorderRadius {
