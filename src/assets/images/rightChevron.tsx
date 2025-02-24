@@ -1,7 +1,9 @@
+import { Color } from '@constants/common';
 import * as React from 'react';
 import Svg, { Path } from 'react-native-svg';
 
 function RightChevron(props) {
+  const color = props?.color ?? Color.black;
   return (
     <Svg
       width={20}
@@ -12,7 +14,7 @@ function RightChevron(props) {
       {...props}>
       <Path
         d="M14.636 9.12a1.252 1.252 0 010 1.77l-7.5 7.5a1.252 1.252 0 01-1.77-1.77l6.617-6.617L5.37 3.386a1.252 1.252 0 011.77-1.77l7.5 7.5-.004.004z"
-        fill="#000"
+        fill={color}
       />
     </Svg>
   );
