@@ -2,6 +2,7 @@ import React from 'react';
 import { Text as RNText, TextProps as RNTextProps } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Color } from '../../constants/common';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface TextProps extends RNTextProps {
   content: string;
@@ -24,13 +25,13 @@ const Text = ({
   additionalText = '',
   fontSize,
   fontFamily,
-  color = Color.white,
   links = [],
   style,
   ...props
 }: TextProps) => {
   const { t } = useTranslation();
-
+  const { theme } = useTheme();
+  const {color = theme.colors.text} = props;
   const renderText = () => {
     if (links?.length === 0) {
       // No links, render normal text

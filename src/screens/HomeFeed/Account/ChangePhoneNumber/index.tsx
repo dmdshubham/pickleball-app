@@ -17,7 +17,7 @@ import {
   Steps,
   Thickness,
 } from '@constants/common';
-import globalStyles from '@styles/globalStyles';
+import {commonStyles} from '@styles/globalStyles';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Keyboard,
@@ -50,6 +50,7 @@ import { formattedPhoneNumber } from '@apis/Utils/utils';
 import * as Localize from 'react-native-localize';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../../../types/navigationTypes';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 type ChangePhoneNumberRouteProps = RouteProp<
   RootStackParamList,
@@ -57,6 +58,8 @@ type ChangePhoneNumberRouteProps = RouteProp<
 >;
 
 const ChangePhoneNumber = () => {
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
   const route = useRoute<ChangePhoneNumberRouteProps>();
   const { getUserDetailAPI } = useGetUserDetails();
   const { userData } = useSelector(

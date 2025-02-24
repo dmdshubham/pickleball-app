@@ -67,6 +67,8 @@ const getContainerStyle = (role: ButtonRole): object | undefined => {
 };
 
 const getTextStyle = (role: ButtonRole): object | undefined => {
+  const { theme } = useTheme();
+  const styles = buttonStyles(theme);
   const containerStylesMap = new Map<ButtonRole, object>([
     [ButtonRole.primary, styles.primaryText],
     [ButtonRole.secondary, styles.secondaryText],
@@ -250,11 +252,11 @@ const buttonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     primaryText: {
       ...baseTextStyle,
-      color: theme.colors.text,
+      color: theme.colors.textActive,
     },
     primaryTextSmall: {
       ...smallTextStyle,
-      color: theme.colors.text,
+      color: theme.colors.textActive,
     },
     secondaryText: {
       ...baseTextStyle,

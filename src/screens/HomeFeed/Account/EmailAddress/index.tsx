@@ -6,7 +6,7 @@ import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import { ButtonRole } from '@constants/common';
-import globalStyles from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
@@ -25,6 +25,7 @@ const ChangeEmail = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
   const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
 
   const handleSetNewEmail = (val: string) => {
     setNewEmail(val);
