@@ -218,7 +218,7 @@ export interface FriendsDataPropType {
   first_name: string;
   last_name: string;
   handle: string | null;
-  profile_image: string;
+  profile_picture_url: string;
   phone: string;
   phone_full: string;
   is_followed: boolean;

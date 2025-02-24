@@ -93,14 +93,14 @@ const FriendsFeed = () => {
     setIsListView(prevState => !prevState);
   }, []);
   const getNearByContent = () => {
-    switch (listData.length) {
+    switch (listData?.length) {
       case 0:
         const no = t('Labels.exploreScreen.No');
         return `${no} ${t('Labels.exploreScreen.friends')} `;
       case 1:
         return `1 ${t('Labels.exploreScreen.friend')} `;
       default:
-        return `${listData.length} ${t('Labels.exploreScreen.friends')} `;
+        return `${listData?.length} ${t('Labels.exploreScreen.friends')} `;
     }
   };
 
@@ -256,7 +256,7 @@ const FriendsFeed = () => {
         </>
       )}
 
-      {listData.length > 0 ? (
+      {listData?.length > 0 ? (
         <ToggleButton
           isListView={isListView}
           toggleView={toggleView}
