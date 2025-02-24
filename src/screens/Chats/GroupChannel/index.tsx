@@ -86,7 +86,7 @@ const GroupChannel = () => {
             width={Percentages.percent90}
             onPress={_handleJoinGroup}
             role={ButtonRole.primary}
-            color={Color.arcticLime}
+            color={Color.black}
             style={chatChannelStyles().joinButton}
             showLoadingIndicator
           />
