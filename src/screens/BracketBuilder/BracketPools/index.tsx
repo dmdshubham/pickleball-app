@@ -112,10 +112,7 @@ const BracketPools = ({}) => {
   // STEP:1
   useEffect(() => {
     //TODO : game day UUID is static for now
-    GetOptimalGroupData(
-      '31306147-5600-41a6-a40c-19a6eb84018e',
-      selectedCourtPoolsValue,
-    );
+    GetOptimalGroupData(gameDayId, selectedCourtPoolsValue);
   }, []);
 
   // Get score format list
@@ -139,7 +136,7 @@ const BracketPools = ({}) => {
   // STEP:2
   const onCheckLockSwitch = (isEnabled: boolean) => {
     //TODO : game day UUID is static for now
-    optInGameDay('31306147-5600-41a6-a40c-19a6eb84018e', isEnabled);
+    optInGameDay(gameDayId, isEnabled);
     setCheckLockSwitch(isEnabled);
   };
 
@@ -149,7 +146,7 @@ const BracketPools = ({}) => {
       //TODO : game day UUID is static for now
       const data = {
         pool_config: poolConfig,
-        game_day_id: '31306147-5600-41a6-a40c-19a6eb84018e',
+        game_day_id: gameDayId,
       };
       CreatePoolGameDay(data);
     }
@@ -159,14 +156,14 @@ const BracketPools = ({}) => {
   useEffect(() => {
     if (poolGameDayData) {
       //TODO : game day UUID is static for now
-      GetPoolGameDay('31306147-5600-41a6-a40c-19a6eb84018e');
+      GetPoolGameDay(gameDayId);
     }
   }, [poolGameDayData]);
 
   useEffect(() => {
     if (optOutResponse) {
       //TODO : game day UUID is static for now
-      GetPoolGameDay('31306147-5600-41a6-a40c-19a6eb84018e');
+      GetPoolGameDay(gameDayId);
     }
   }, [optOutResponse]);
 
@@ -324,7 +321,7 @@ const BracketPools = ({}) => {
       user_id: item.id,
       pool_id: item.poolId,
       team_id: item.teamId,
-      game_day_id: '31306147-5600-41a6-a40c-19a6eb84018e',
+      game_day_id: gameDayId,
     };
     optOutPlayer(data);
   };
