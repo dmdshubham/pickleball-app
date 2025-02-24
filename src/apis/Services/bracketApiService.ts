@@ -56,7 +56,7 @@ export const deletePickupGameCall = async (id: string) => {
   return response;
 };
 
-export const getPickupOptimalGroup = async (id: string, maxCourts: string) => {
+export const getPickupOptimalGroup = async (id: string, maxCourts: number) => {
   const response = await getData(
     API_ENDPOINTS.GET_PICKUP_OPTIMAL_GROUP +
       id +

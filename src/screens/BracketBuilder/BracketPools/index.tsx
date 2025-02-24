@@ -6,6 +6,7 @@ import {
   CountInt,
   CountString,
   FontSizes,
+  Length,
 } from '@constants/common';
 import Text from '@components/Text';
 import { useTranslation } from 'react-i18next';
@@ -44,6 +45,10 @@ import { useGetPoolGameDay } from '@redux/hooks/useGetPoolGameDay';
 import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import useOptInGameDay from '@redux/hooks/useOptInGameDay';
 import useOptOutPlayerPool from '@redux/hooks/useOptOutPlayerPool';
+import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
+import { ScoreFormatOption } from '../Scramble/BasicInfo/types';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { OptOutBodyDataType, PoolsListOrderType } from './types';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -55,7 +60,9 @@ const BracketPools = ({}) => {
 
   const [checkLockSwitch, setCheckLockSwitch] = useState(false);
   const [userData, setUserData] = useState<PoolPlayerType[]>();
-  const [poolsListOrder, setPoolsListOrder] = useState([]);
+  const [poolsListOrder, setPoolsListOrder] = useState<PoolsListOrderType[]>(
+    [],
+  );
   const [optionValue, setOptionValue] = useState<string | number>(
     CountInt.count1,
   );
@@ -69,21 +76,35 @@ const BracketPools = ({}) => {
   const [selectedCourtPoolsValue, setSelectedCourtPoolsValue] =
     useState<number>(CountInt.count1);
   const [poolConfig, setPoolConfig] = useState<string>('');
-
+  const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
+  const [selectedScoreFormat, setSelectedScoreFormat] = useState<
+    number | string
+  >('');
   // STEP:1 for store value in dropdown
-  const { loading, error, pickupOptimalGroupData, GetOptimalGroupData } =
+  const { error, pickupOptimalGroupData, GetOptimalGroupData } =
     useGetOptimalGroup();
 
   // STEP:2 Lock Opt in/Out API
   const { optInGameDay } = useOptInGameDay();
 
   // STEP:3 After select value from dropdown create pool
-  const { poolGameDayData, CreatePoolGameDay, ResetCreatePoolGameDay } =
-    useCreatePoolGameDay();
+  const {
+    loading,
+    poolGameDayData,
+    CreatePoolGameDay,
+    ResetCreatePoolGameDay,
+  } = useCreatePoolGameDay();
 
   // STEP:4 After create pool call get pool game data and show in UI
-  const { allPoolGameDayData, GetPoolGameDay, resetPoolGameDay } =
-    useGetPoolGameDay();
+  const {
+    getDataLoading,
+    allPoolGameDayData,
+    GetPoolGameDay,
+    resetPoolGameDay,
+  } = useGetPoolGameDay();
+
+  // STEP:5 After get pool game data show score format
+  const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
 
   // STEP:5 Remove player API
   const { optOutResponse, optOutPlayer } = useOptOutPlayerPool();
@@ -96,6 +117,24 @@ const BracketPools = ({}) => {
       selectedCourtPoolsValue,
     );
   }, []);
+
+  // Get score format list
+  useEffect(() => {
+    getScoreFormatsList();
+  }, []);
+
+  // After get score format list need to show in dropdown
+  useEffect(() => {
+    if (scoreFormat.length > Length.length0) {
+      const transformedScoreFormats = scoreFormat.map(
+        ({ title, score_format_id }) => ({
+          label: title,
+          value: parseInt(score_format_id),
+        }),
+      );
+      setAllScoreFormat(transformedScoreFormats);
+    }
+  }, [scoreFormat]);
 
   // STEP:2
   const onCheckLockSwitch = (isEnabled: boolean) => {
@@ -160,9 +199,11 @@ const BracketPools = ({}) => {
   // When Pool Data fetch from API. Then need to modify data for show in UI
   useEffect(() => {
     if (allPoolGameDayData) {
-      const newPoolsListOrder = allPoolGameDayData?.data.map(
-        pool => pool.title,
-      );
+      const newPoolsListOrder = allPoolGameDayData?.data.map(pool => ({
+        title: pool.title,
+        scoreFormatId: pool.score_format_id,
+      }));
+
       setPoolsListOrder(newPoolsListOrder);
       const apiUserData = allPoolGameDayData?.data.flatMap(pool =>
         pool?.system_teams?.system_teams?.map(team => ({
@@ -194,13 +235,15 @@ const BracketPools = ({}) => {
 
   const prepareDataWithHeaders = (): ListItem[] => {
     const result: ListItem[] = [];
-    poolsListOrder.forEach(pool => {
+    poolsListOrder.forEach(poolObj => {
+      const { title, scoreFormatId } = poolObj;
       result.push({
-        id: `${BracketBuilderEnum.HEADER}-${pool}`,
-        pool,
+        id: `${BracketBuilderEnum.HEADER}-${title}`,
+        pool: title,
         type: BracketBuilderEnum.HEADER,
+        scoreFormatId: scoreFormatId,
       });
-      const playersInCourt = userData.filter(player => player.pool === pool);
+      const playersInCourt = userData?.filter(player => player.pool === title);
       if (playersInCourt.length > 0) {
         result.push(
           ...playersInCourt.map(player => ({
@@ -213,6 +256,22 @@ const BracketPools = ({}) => {
     return result;
   };
   const dataWithHeaders = prepareDataWithHeaders();
+
+  const onChangeScoreFormat = (poolTitle: string, value: string | number) => {
+    setPoolsListOrder(prevPools =>
+      prevPools.map(pool =>
+        pool.title === poolTitle ? { ...pool, scoreFormatId: value } : pool,
+      ),
+    );
+    // TODO : Update userData as well (if necessary)
+    // setUserData(prevUserData =>
+    //   prevUserData.map(user =>
+    //     user.pool === poolTitle
+    //       ? { ...user, scoreFormatId: value }
+    //       : user,
+    //   ),
+    // );
+  };
 
   const renderItem = ({ item, drag, isActive }: RenderItemParams<ListItem>) => {
     const playersCount = dataWithHeaders.filter(
@@ -229,21 +288,24 @@ const BracketPools = ({}) => {
               content={`${playersCount} ${t('Labels.scramble.playersLable')}`}
             />
           </View>
-          <CustomeDropDown
-            value={optionValue}
-            onChange={val => {
-              setTotalRounds(val?.totalRounds);
-            }}
-            setValue={val => setOptionValue(val)}
-            data={poolsCourtList}
-            dropDownStyle={[
-              styles.bestOfPickerButton,
-              styles.poolPlayerSelectionButonView,
-            ]}
-            selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
-            containerStyle={editableScoreCardStyles.pickerListContainer}
-            itemContainer={editableScoreCardStyles.listItemContainer}
-          />
+          {item?.scoreFormatId ? (
+            <CustomeDropDown
+              data={allScoreFormat}
+              value={item?.scoreFormatId}
+              setValue={setSelectedScoreFormat}
+              onChange={val => onChangeScoreFormat(item.pool, val.value)}
+              placeholderStyle={{ fontSize: FontSizes.fontMedium1 }}
+              dropDownStyle={[
+                styles.bestOfPickerButton,
+                styles.poolPlayerSelectionButonView,
+              ]}
+              selectedTextStyle={
+                editableScoreCardStyles.selectedRoundOptionText
+              }
+              containerStyle={editableScoreCardStyles.pickerListContainer}
+              itemContainer={editableScoreCardStyles.listItemContainer}
+            />
+          ) : null}
         </>
       );
     }
@@ -257,7 +319,7 @@ const BracketPools = ({}) => {
     );
   };
 
-  const optOutPress = item => {
+  const optOutPress = (item: OptOutBodyDataType) => {
     const data = {
       user_id: item.id,
       pool_id: item.poolId,
@@ -291,6 +353,7 @@ const BracketPools = ({}) => {
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
+      <ActivityIndicatorComponent visible={loading || getDataLoading} />
       <View style={styles.container}>
         <View style={[styles.toggleContainer, styles.marginTopLarge]}>
           <Text style={styles.normalText} content={'Labels.brackets.lockOtp'} />
