@@ -11,16 +11,16 @@ const CourtPlayerListView = ({
   item,
   drag,
   isActive,
+  optOutUser,
 }: CourtPlayerListViewProps) => {
   return (
-    <TouchableOpacity
+    <View
       style={[
         styles.playerContainer,
         {
           backgroundColor: isActive ? Color.spanishGrayMedium : Color.greyDark,
         },
-      ]}
-      onLongPress={drag}>
+      ]}>
       <View style={styles.playerNameContainer}>
         <TouchableOpacity style={styles.dragIconView} onPressIn={drag}>
           <PlayerDragIcon />
@@ -56,8 +56,10 @@ const CourtPlayerListView = ({
           </>
         )}
       </View>
-      <Text style={styles.optOutText} content={'Labels.brackets.optOut'} />
-    </TouchableOpacity>
+      <TouchableOpacity onPress={() => optOutUser()}>
+        <Text style={styles.optOutText} content={'Labels.brackets.optOut'} />
+      </TouchableOpacity>
+    </View>
   );
 };
 

@@ -43,6 +43,7 @@ import { useCreatePoolGameDay } from '@redux/hooks/useCreatePoolGameDay';
 import { useGetPoolGameDay } from '@redux/hooks/useGetPoolGameDay';
 import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import useOptInGameDay from '@redux/hooks/useOptInGameDay';
+import useOptOutPlayerPool from '@redux/hooks/useOptOutPlayerPool';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -84,6 +85,9 @@ const BracketPools = ({}) => {
   const { allPoolGameDayData, GetPoolGameDay, resetPoolGameDay } =
     useGetPoolGameDay();
 
+  // STEP:5 Remove player API
+  const { optOutResponse, optOutPlayer } = useOptOutPlayerPool();
+
   // STEP:1
   useEffect(() => {
     //TODO : game day UUID is static for now
@@ -119,6 +123,13 @@ const BracketPools = ({}) => {
       GetPoolGameDay('f9bf5d17-20eb-4f5c-80bb-0197720b8120');
     }
   }, [poolGameDayData]);
+
+  useEffect(() => {
+    if (optOutResponse) {
+      //TODO : game day UUID is static for now
+      GetPoolGameDay('31306147-5600-41a6-a40c-19a6eb84018e');
+    }
+  }, [optOutResponse]);
 
   useFocusEffect(
     useCallback(() => {
@@ -161,6 +172,8 @@ const BracketPools = ({}) => {
           lastName: team.player_one_last_name,
           profile_image: team.player_one_profile_image,
           pool: pool.title,
+          poolId: pool.uuid,
+          teamId: team.uuid,
         })),
       );
       setUserData(apiUserData);
@@ -234,7 +247,24 @@ const BracketPools = ({}) => {
         </>
       );
     }
-    return <CourtPlayerListView item={item} drag={drag} isActive={isActive} />;
+    return (
+      <CourtPlayerListView
+        item={item}
+        drag={drag}
+        isActive={isActive}
+        optOutUser={() => optOutPress(item)}
+      />
+    );
+  };
+
+  const optOutPress = item => {
+    const data = {
+      user_id: item.id,
+      pool_id: item.poolId,
+      team_id: item.teamId,
+      game_day_id: '31306147-5600-41a6-a40c-19a6eb84018e',
+    };
+    optOutPlayer(data);
   };
 
   const handleDragEnd = ({ data }: { data: ListItem[] }) => {
