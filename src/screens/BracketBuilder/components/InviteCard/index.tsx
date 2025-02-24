@@ -164,7 +164,6 @@ const BracketsInviteCard = ({
         <Button
           onPress={() => acceptInvitedGame()}
           role={ButtonRole.primary}
-          color={Color.transparent}
           title={'Buttons.ACCEPT'}
           width={Percentages.percent45}
           titleStyle={inviteCardStyles.accecptButtonTitleStyle}

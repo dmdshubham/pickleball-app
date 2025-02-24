@@ -57,7 +57,7 @@ const Slider = ({
 
   const leftPos = () => {
     const left = ((value - min) / (max - min)) * trackWidth - thumbSize / 2;
-    return left + Height.height10;
+    return Math.max(0, Math.min(left, trackWidth - thumbSize + Height.height1));
   };
 
   const filledTrack = () => {
@@ -72,7 +72,11 @@ const Slider = ({
       <View
         style={[
           styles.thumb,
-          { left: leftPos(), width: thumbSize, height: thumbSize },
+          {
+            left: leftPos(),
+            width: thumbSize,
+            height: thumbSize,
+          },
         ]}
         {...panResponder.panHandlers}
       />
