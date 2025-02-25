@@ -7,13 +7,15 @@ import {
   Spacing,
   Thickness,
 } from '@constants/common';
+import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+  StyleSheet.create({
   container: {
     height: Dimension.xLarge1,
     flexDirection: FlexDirection.row,
-    backgroundColor: Color.greyDark,
+    backgroundColor: theme.colors.headerBackground,
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.medium2,
   },

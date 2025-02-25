@@ -96,9 +96,6 @@ const Login = () => {
           />
           <Button
             onPress={handleEmailValidation}
-            color={
-              isEmailValid(emailVal) ? theme.colors.textActive : Color.white
-            }
             title={'Buttons.LOGIN_WITH_PASSWORD'}
             role={
               isEmailValid(emailVal) ? ButtonRole.primary : ButtonRole.default
