@@ -17,7 +17,7 @@ import {
   Steps,
   Thickness,
 } from '@constants/common';
-import {commonStyles} from '@styles/globalStyles';
+import { commonStyles } from '@styles/globalStyles';
 import { useCallback, useEffect, useState } from 'react';
 import {
   Keyboard,
@@ -39,7 +39,11 @@ import {
 } from '../../../../data/DummyDataList';
 import { KeyboardType, Status } from '@enums/ENUM';
 import InfoCircle from '@assets/images/info-circle';
-import { alertBox, formatPhoneNumberWithCountryCode, rf } from '@utils/commonUtils';
+import {
+  alertBox,
+  formatPhoneNumberWithCountryCode,
+  rf,
+} from '@utils/commonUtils';
 import CountryCodePicker from '@components/CountryCodePicker';
 import EnterCode from '@screens/PersonalInfo/EnterCode';
 import { useTranslation } from 'react-i18next';
