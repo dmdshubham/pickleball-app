@@ -439,9 +439,9 @@ const Courts = ({
           />
         ) : null}
       </View>
-      {loading || filteredData === null ? (
+      {loading && filteredData === null ? (
         <ActivityIndicatorComponent
-          visible={loading || filteredData === null}
+          visible={loading && filteredData === null}
           withModal={true}
         />
       ) : null}

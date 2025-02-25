@@ -23,8 +23,8 @@ export const getFollowingList = async (
   searchQuery?: string,
 ) => {
   const queryParam = searchQuery
-    ? `?page=${currentPage}&limit=${CountInt.count10}&query=${searchQuery}`
-    : `?page=${currentPage}&limit=${CountInt.count10}`;
+    ? `?page=${currentPage}&limit=${CountInt.count15}&query=${searchQuery}`
+    : `?page=${currentPage}&limit=${CountInt.count15}`;
   const response = await getData(
     `${API_ENDPOINTS.GET_FOLLOWING_LIST + id}${queryParam}`,
   );
@@ -32,7 +32,7 @@ export const getFollowingList = async (
 };
 
 export const getFollowersList = async (id: string, currentPage: number) => {
-  const queryParam = `?page=${currentPage}&limit=${CountInt.count10}`;
+  const queryParam = `?page=${currentPage}&limit=${CountInt.count15}`;
   const response = await getData(
     `${API_ENDPOINTS.GET_FOLLOWER_LIST + id}${queryParam}`,
   );
@@ -60,4 +60,3 @@ export const getPickleBallSearchUserList = async (
   );
   return response;
 };
-

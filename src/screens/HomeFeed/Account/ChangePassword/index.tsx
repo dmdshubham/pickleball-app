@@ -5,11 +5,11 @@ import { IconsLibrary } from '@components/Icon/iconsLibrary';
 import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 import PasswordInput from '@components/PasswordInput';
 import { ButtonRole } from '@constants/common';
-import { InputFieldError, Labels, Placeholders } from '@constants/labels';
+import { Labels } from '@constants/labels';
 import PasswordStrengthMeter from '@screens/Authentication/Signup/components/PasswordStrengthMeter';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
-import { styles } from '../styles';
+import { createStyles } from '../styles';
 import { goBack } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useChangePassword } from '@redux/hooks/useChangePassword';
@@ -17,6 +17,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { alertBox } from '@utils/commonUtils';
 import { resetData } from '@redux/reducers/changePasswordSlice';
 import { isPasswordValid } from '@utils/authUtils';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const ChangePassword = () => {
   const [password, setPassword] = useState('');
@@ -28,6 +29,8 @@ const ChangePassword = () => {
   const [toggleEyePassword, setToggleEyePassword] = useState(true);
   const [toggleEyeConfirmPass, setToggleEyeConfirmPass] = useState(true);
   const { changePasswordData } = useChangePassword();
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
 
   const userData = useSelector(
     (state: any) => state.reducer.getUserDetails.userData,

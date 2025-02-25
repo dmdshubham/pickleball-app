@@ -9,9 +9,12 @@ import {
   Position,
   Spacing,
 } from '@constants/common';
+import { DarkTheme } from '@react-navigation/native';
+import { LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
 
-export const styles = StyleSheet.create({
+export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
+StyleSheet.create({
   container: {
     marginHorizontal: Spacing.medium4,
     justifyContent: Alignment.space_between,

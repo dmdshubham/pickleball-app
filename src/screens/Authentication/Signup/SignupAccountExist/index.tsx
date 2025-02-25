@@ -53,7 +53,7 @@ const SignupAccountExist = () => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const openResetPasswordScreen = async () => {
-    navigate(RESET_PASSWORD);
+    navigate(RESET_PASSWORD, { email: email });
     amplitudeTrackEvent(amplitudeEvents.RESET_PASSWORD, userProps, {
       screenName: SIGNUP_ACCOUNT_EXIST,
     });

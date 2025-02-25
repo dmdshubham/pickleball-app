@@ -34,6 +34,7 @@ const FollowersList = () => {
     loadingMore,
     loadMoreUser,
     page,
+    setLoading,
   } = useGetUserFollowingList();
   const { followUser, unFollowUser } = useFollowUser();
 
@@ -43,6 +44,7 @@ const FollowersList = () => {
 
   useFocusEffect(
     useCallback(() => {
+      setLoading(true);
       getUserFollowersList(userId, page);
     }, []),
   );

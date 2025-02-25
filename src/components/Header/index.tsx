@@ -9,9 +9,10 @@ import {
 } from 'react-native';
 import Text from '@components/Text';
 import { ArrowLeft } from '@assets/images';
-import globalStyles from '@styles/globalStyles';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { Opacity } from '@constants/common';
+import { commonStyles } from '@styles/globalStyles';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface props {
   title?:string
@@ -40,10 +41,13 @@ const Header = ({
   isLeftImage = false,
   imgUri,
 }: props) => {
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
   return (
     <View style={styles.container}>
       <TouchableOpacity onPress={goBack}>
-        <ArrowLeft style={globalStyles.marginRight12} />
+        <ArrowLeft color={theme.colors.primary} style={globalStyles.marginRight12} />
       </TouchableOpacity>
       {isLeftImage ? <Image style={styles.leftImage} source={imgUri} /> : null}
       <Text

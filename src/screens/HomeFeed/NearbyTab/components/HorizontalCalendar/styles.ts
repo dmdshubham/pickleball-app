@@ -96,5 +96,11 @@ export default StyleSheet.create({
     color: Color.white, 
     fontSize: FontSizes.fontMedium5, 
     fontFamily: Fonts.workSansRegular
+  },
+  centeredView:{
+    flex: Spacing.xSmall1,
+    justifyContent: Alignment.flex_end,
+    paddingTop: Spacing.xxLarge3,
+    alignItems: Alignment.center,
   }
 });

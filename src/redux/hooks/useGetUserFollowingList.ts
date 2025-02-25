@@ -12,7 +12,7 @@ import { useEffect, useState } from 'react';
 const useGetUserFollowingList = () => {
   const [followingData, setFollowingData] = useState<UserDataProps>();
   const [followersData, setFollowersData] = useState<UserDataProps>();
-  const [loading, setLoading] = useState<boolean>(true);
+  const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [hasMoreData, setHasMoreData] = useState<boolean>(false);
   const [loadingMore, setLoadingMore] = useState<boolean>(false);
@@ -79,6 +79,7 @@ const useGetUserFollowingList = () => {
     loadingMore,
     loadMoreUser,
     page,
+    setLoading,
   };
 };
 export default useGetUserFollowingList;

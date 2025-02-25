@@ -60,9 +60,10 @@ const CenterActionButtons = ({
   };
   const findGame = () => {
     hideCenterActionButtons();
-    navigate(screens.GAME_FEED)  // Explore Tab if not yet opened.
-    setTimeout(() => {  // Added for switch to game tab.
-      navigate(screens.EXPLORE_FEED, {isExploreGames : true});
+    navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+    setTimeout(() => {
+      // Added for switch to game tab.
+      navigate(screens.EXPLORE_FEED, { isExploreGames: true });
     }, 0);
   };
   const createGroup = () => {
@@ -80,7 +81,7 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      push(screens.CREATE_NEW_GAME, { isEdit: false });
+      navigate(screens.BRACKET_PICKUP_PICKLEBALL);
     }
   };
   return (
