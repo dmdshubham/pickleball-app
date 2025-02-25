@@ -29,7 +29,7 @@ export const ProfileCard = () => {
   const styles = createStyles(theme);
   const handleStepNavigation = () => {
     const step = userData?.profile_step;
-    switch ('true') {
+    switch (true) {
       case step === 0:
         navigate(PERSONAL_INFO);
         break;
@@ -51,9 +51,7 @@ export const ProfileCard = () => {
       case step === Steps.Step6:
         navigate(screen.PROFILE_AVAILABILITY);
         break;
-
       default:
-        navigate(PROFILE_GAME_INFO);
     }
     amplitudeTrackEvent(amplitudeEvents.SET_UP_PROFILE, userProps, {
       screenName: screen.HOME_FEED,
