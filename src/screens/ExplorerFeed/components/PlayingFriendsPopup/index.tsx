@@ -42,7 +42,7 @@ const PlayingFriendListPopup = ({
   };
   return (
     <ModalView onRequestClose={handleClose}>
-      <View style={[globalStyles.centeredView, styles.alignStart]}>
+      <View style={[globalStyles.centeredView, styles.paddingTop150]}>
         <View style={styles.modalView}>
           <ProfileCircleHeader
             profileImages={profileImages}
