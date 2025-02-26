@@ -81,3 +81,12 @@ export interface OptOutBodyTypes {
   team_id: string;
   game_day_id: string;
 }
+export interface PoolsListOrderType {
+  title: string;
+  scoreFormatId: number | string;
+}
+export interface OptOutBodyDataType {
+  id: string;
+  poolId: string;
+  teamId: string;
+}

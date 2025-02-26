@@ -14,6 +14,10 @@ export interface CourtPlayerItem {
   firstName: string;
   lastName: string;
   profile_image: string;
+  pool: string;
+  poolId: string;
+  teamId: string;
+  type: string;
 }
 
 export interface CourtPlayerListViewProps {
