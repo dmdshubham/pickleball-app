@@ -275,6 +275,7 @@ export interface PoolHeaderItem {
   id: string;
   pool: string;
   type: 'header';
+  scoreFormatId: number | string;
 }
 export interface PoolPlayerItem {
   id: string;
