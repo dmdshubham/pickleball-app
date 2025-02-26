@@ -81,3 +81,9 @@ export interface PickupGameInvitationParams {
   gameId?: string;
   gameDayId?: string;
 }
+
+export interface GamesForGroupParams {
+  groupId: string;
+  fromDate: string;
+  toDate: string;
+}

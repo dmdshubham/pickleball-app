@@ -28,17 +28,25 @@ const ChatGroupGames = () => {
   const { getMatchesByGroupIdData, matches, loading } = useMatchesByGroupId();
   const route = useRoute();
   const { parseData } = route.params || {};
-  const grpId = '264'; // TODO: need to remove this
-  //const grpId = parseData?.group_id;
+  const grpId = parseData?.group_id;
 
   const [viewType, setViewType] = useState<CalendarViewTypeProps>(
     CalendarGameType.MONTH,
   );
   const [currentDate, setCurrentDate] = useState<Moment>(moment());
+  const [fromDate, setFromDate] = useState<Moment>(moment().startOf(CalendarGameType.MONTH));
+  const [toDate, setToDate] = useState<Moment>(moment().endOf(CalendarGameType.MONTH));
+
+  const updateDates = (date: Moment) => {
+    setFromDate(date.clone().startOf(CalendarGameType.MONTH));
+    setToDate(date.clone().endOf(CalendarGameType.MONTH));
+  };
 
   useEffect(() => {
-    getMatchesByGroupIdData(grpId);
-  }, [grpId]);
+    const formattedFromDate = fromDate.format(DateFormat.YYYY_MM_DDTHH_mm_ss_z);
+    const formattedToDate = toDate.format(DateFormat.YYYY_MM_DDTHH_mm_ss_z);
+    getMatchesByGroupIdData(grpId, formattedFromDate, formattedToDate);
+  }, [grpId, fromDate, toDate]);
 
   useEffect(() => {
     if (matches?.games && matches?.games?.length > 0) {
@@ -52,14 +60,18 @@ const ChatGroupGames = () => {
         players: `${game?.how_many_joined}/${game?.max_players} ${BracketBuilderEnum.PLAYERS}`,
         is_joined: game?.is_joined,
         id: game?.id,
+        channel_url: game?.channel_url
       }));
       setListData(transformedData);
+    } else {
+      setListData([]);
     }
   }, [matches]);
 
   const _handleChangeMonth = useCallback((increment: number): void => {
     setCurrentDate((prev: Moment) => {
       const nextMonth = moment(prev).add(increment, CalendarGameType.MONTHS);
+      updateDates(nextMonth);
       return nextMonth;
     });
   }, []);

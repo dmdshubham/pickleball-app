@@ -11,10 +11,12 @@ export const useMatchesByGroupId = () => {
 
   const [error, setError] = useState<Error | null>(null);
 
-  const getMatchesByGroupIdData = useCallback(async (groupId: string) => {
+  const getMatchesByGroupIdData = useCallback(async (groupId: string, fromDate: string, toDate: string) => {
     try {
       const params = {
         groupId,
+        fromDate,
+        toDate
       };
       dispatch(getMatches(params));
     } catch (err) {
