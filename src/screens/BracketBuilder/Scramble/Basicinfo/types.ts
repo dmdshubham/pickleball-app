@@ -47,3 +47,11 @@ export interface ScoreFormatResponseType {
   max_score: number;
   win_difference: number;
 }
+
+export interface PickupGameDayType {
+  UUID: string;
+  PickupGameUUID: string;
+  StartTime: string; 
+  Status: string;
+  player_count: number;
+}

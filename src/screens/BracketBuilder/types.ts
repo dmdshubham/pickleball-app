@@ -261,6 +261,13 @@ export interface GamesCreatedProps {
   }[];
   showPlayerNameWithIcon?: boolean;
   gameDayId?: string;
+  gameDayData: {
+    UUID: string;
+    PickupGameUUID: string;
+    StartTime: string; 
+    Status: string;
+    player_count: number;
+  }
 }
 
 export interface PickupCreatedGamesParams {
