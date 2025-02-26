@@ -150,7 +150,7 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
               style={styles.iconStyle}
             />
             <Text
-              content={`${moment.utc(gameData.date_time_start).local().format(DateFormat.ddd_MMM_DD_h_MM_A)}`}
+              content={`${moment.utc(gameData.game_day_start_time).local().format(DateFormat.ddd_MMM_DD_h_MM_A)}`}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium3}
             />
