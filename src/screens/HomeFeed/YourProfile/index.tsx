@@ -248,7 +248,7 @@ const YourProfile = () => {
         <Button
           title={'Buttons.SAVE'}
           role={ButtonRole.primary}
-          color={Color.white}
+          color={Color.black}
           onPress={handleOnSave}
         />
       </View>

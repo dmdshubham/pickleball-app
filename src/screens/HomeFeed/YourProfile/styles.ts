@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
     backgroundColor: Color.chineseBlack,
   },
-  container: { flex: Spacing.xSmall1, marginHorizontal: Spacing.large3 },
+  container: { flex: Spacing.xSmall1, marginHorizontal: Spacing.medium4 },
   imageView: {
     alignItems: Alignment.flex_start,
   },
@@ -68,9 +68,9 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large3,
   },
   bottomTexts: {
-    flexDirection: FlexDirection.row, 
-    justifyContent: Alignment.space_between, 
-    marginBottom: Spacing.medium4
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    marginBottom: Spacing.medium4,
   },
   paddingBottom150: { paddingBottom: Spacing.xxxLarge4 },
   suggestionsContainer: {

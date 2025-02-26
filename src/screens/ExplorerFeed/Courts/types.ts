@@ -4,6 +4,7 @@ export interface CourtsProps {
   searchedLocation: CourtLocation;
   locationChange?: () => void;
   refreshController?: () => void;
+  searchText?: string;
 }
 
 export interface CourtAvailabilitiesProps {

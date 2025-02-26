@@ -55,7 +55,7 @@ const SelectLanguage = () => {
         <Button
           title={'Buttons.SAVE'}
           role={selectedCode ? ButtonRole.primary : ButtonRole.default}
-          color={Color.white}
+          color={Color.black}
           onPress={handleOnSave}
         />
       </View>

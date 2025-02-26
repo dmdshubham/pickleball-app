@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import {
   View,
   ImageBackground,
@@ -16,7 +15,7 @@ import {
 } from '@assets/images';
 import Text from '@components/Text';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { useEffect, useState, useCallback, useMemo } from 'react';
 import {
   NavigationProp,
@@ -54,6 +53,7 @@ import DefaultCourt1 from '@assets/images/defaultCourt1';
 import DefaultCourt2 from '@assets/images/defaultCourt2';
 import DefaultCourt3 from '@assets/images/defaultCourt3';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -85,7 +85,8 @@ const CourtsInfo = () => {
   const [isFavorite, setIsFavorite] = useState(isFavoriteCourt);
 
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   useEffect(() => {
     if (favCourtData?.data?.locations) {
       const locationIds = favCourtData.data.locations.map(
@@ -180,12 +181,12 @@ const CourtsInfo = () => {
                 onPress: () => {},
                 style: {
                   color: courtAvailabilityMessage
-                    ? Color.arcticLime
-                    : Color.white,
+                    ? theme.colors.linkColor
+                    : theme.colors.text,
                 },
               },
             ]}
-            color={Color.white}
+            color={theme.colors.text}
             fontSize={FontSizes.fontMedium3}
             fontFamily={Fonts.workSansMedium}
           />
@@ -256,7 +257,11 @@ const CourtsInfo = () => {
 
         <View style={styles.courtContainer}>
           <View style={styles.titleContainer}>
-            <Text style={styles.title} content={courtDetails?.court_name} />
+            <Text
+              style={styles.title}
+              content={courtDetails?.court_name}
+              color={theme.colors.text}
+            />
           </View>
           <View style={styles.distanceTimeRow}>
             {courtDetails?.courts_availabilities?.length > 0 && (
@@ -268,12 +273,12 @@ const CourtsInfo = () => {
                     onPress: () => {},
                     style: {
                       color: courtAvailabilityMessage
-                        ? Color.arcticLime
-                        : Color.white,
+                        ? theme.colors.linkColor
+                        : theme.colors.text,
                     },
                   },
                 ]}
-                color={Color.white}
+                color={theme.colors.text}
                 fontSize={FontSizes.fontMedium3}
                 fontFamily={Fonts.workSansMedium}
                 style={styles.openTimeContainer}
@@ -288,7 +293,7 @@ const CourtsInfo = () => {
                 />
                 <Text
                   content={`${getConvertedKmToMiles(distance)}`}
-                  color={Color.white}
+                  color={theme.colors.text}
                   fontSize={FontSizes.fontMedium3}
                   fontFamily={Fonts.workSansMedium}
                 />
@@ -307,10 +312,12 @@ const CourtsInfo = () => {
               <Text
                 content={'Labels.exploreCourtScreen.About_This_Court'}
                 style={styles.aboutCourt}
+                color={theme.colors.text}
               />
               <Text
                 content={'Labels.exploreCourtScreen.Business_Hrs'}
                 style={styles.h3}
+                color={theme.colors.text}
               />
             </>
           )}
@@ -323,6 +330,7 @@ const CourtsInfo = () => {
               <Text
                 content={'Labels.exploreCourtScreen.Contact'}
                 style={styles.contactTitle}
+                color={theme.colors.text}
               />
               <CourtContact courtInfo={courtDetails} />
             </>
@@ -333,6 +341,7 @@ const CourtsInfo = () => {
               <Text
                 content={'Labels.exploreCourtScreen.Getting_There'}
                 style={styles.mapTitle}
+                color={theme.colors.text}
               />
               <View style={styles.map}>
                 <CustomMap
@@ -347,7 +356,11 @@ const CourtsInfo = () => {
               </View>
             </>
           )}
-          <Text content={courtDetails?.full_address} style={styles.h3} />
+          <Text
+            content={courtDetails?.full_address}
+            style={styles.h3}
+            color={theme.colors.text}
+          />
         </View>
       </ScrollView>
       <View style={styles.bottomSpace}>

@@ -2,14 +2,12 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   TouchableOpacity,
   View,
-  SafeAreaView,
   FlatList,
   Image,
   ScrollView,
   Share,
 } from 'react-native';
 import Text from '@components/Text';
-import globalStyles from '@styles/globalStyles';
 import { styles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate, push } from '@utils/navUtils';
@@ -18,8 +16,14 @@ import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
 import ReportUserModal from './component/ReportUserModal';
-import { ProfileActivityData, UserProfileLink } from '../../data/DummyDataList';
-import { UserProfileEnum } from '@enums/ENUM';
+import {
+  GameInviteLink,
+  GroupInviteLink,
+  ProfileActivityData,
+  UserProfileLink,
+  CourtInviteLink,
+} from '../../data/DummyDataList';
+import { DeepLinkType, Status, UserProfileEnum } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
@@ -27,12 +31,15 @@ import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import {
   ChatEnum,
   Color,
+  CountInt,
   FlexDirection,
   Fonts,
   FontSizes,
   IconSize,
   Thickness,
-  User,
+  TimeInSeconds,
+  Timeout,
+  ToastEnumType,
 } from '@constants/common';
 import {
   COURT_INFO,
@@ -63,13 +70,19 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from './hooks/useBlockUser';
 import useUnblockUser from './hooks/useUnblockUser';
 import { useBlockedAccounts } from '@redux/hooks/useBlockAccounts';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import useReportUser from './hooks/useReportUser';
 import { ShareQRCode } from '@components/ShareQRCode';
 import { ScanQRCode } from '@components/ScanQRCode';
 import CommonAlertModal from '@components/CommonAlertModal';
+import { AppDispatch, RootState } from '@redux/store';
+import { joinGame } from '@redux/reducers/joinGameSlice';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { joinGroup } from '@redux/reducers/joinGroupSlice';
+import { joinCourtById } from '@redux/reducers/courtsSlice';
 
 const UserProfile = ({}) => {
+  const dispatch = useDispatch<AppDispatch>();
   const { t } = useTranslation();
   const { sdk, currentUser } = useSendbirdChat();
   const userProps = useUserTrackingProps();
@@ -84,6 +97,7 @@ const UserProfile = ({}) => {
   const [alertFor, setAlertFor] = useState('');
   const { handleBlockUser, blockUserData } = useBlockUser();
   const { handleUnblockUser, unblockUserData } = useUnblockUser();
+  const [showIndicator, setShowIndicator] = useState<boolean>(false);
 
   const {
     userData,
@@ -96,7 +110,7 @@ const UserProfile = ({}) => {
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
   const { getBlockList } = useBlockedAccounts();
-  const { blockUserList } = useSelector(state => state?.reducer?.blockUserList);
+  const { blockUserList } = useSelector((state:RootState) => state?.reducer?.blockUserList);
   const [isBlocked, setIsBlocked] = useState(false);
   const {
     handleReportUser,
@@ -284,13 +298,58 @@ const UserProfile = ({}) => {
   const _handleQrValue = (val?: string) => {
     if (val) {
       setQrScannedValue(val);
-      setShowSuccessModal(true);
+      if (val.includes(DeepLinkType.userProfile)) {
+        const idMatch = val.match(/id=([^&]+)/);
+        if (idMatch && idMatch[CountInt.count1]) {
+          const id = idMatch[CountInt.count1];
+          push(USER_PROFILE, { userId: id });
+        }
+      } else if (val.includes(DeepLinkType.joinGame)) {
+        setShowIndicator(true);
+        const gameJoinCode = val.replace(GameInviteLink, '');
+        dispatch(joinGame(gameJoinCode))
+          .then(response => {
+            if (response?.meta?.requestStatus === Status.FULLFILLED) {
+              ShowGlobalToast(
+                response?.payload?.response?.message,
+                ToastEnumType.success,
+              );
+            }
+          })
+          .finally(() => setShowIndicator(false));
+      } else if (val.includes(DeepLinkType.joinGroup)) {
+        const groupJoinCode = val.replace(GroupInviteLink, '');
+        setShowIndicator(true);
+        dispatch(joinGroup(groupJoinCode))
+          .then(response => {
+            if (response?.meta?.requestStatus === Status.FULLFILLED) {
+              ShowGlobalToast(
+                'Alert.groupJoinedMessage',
+                ToastEnumType.success,
+              );
+            }
+          })
+          .finally(() => setShowIndicator(false));
+      } else if (val.includes(DeepLinkType.joinCourt)) {
+        const courtJoinCode = val.replace(CourtInviteLink, '');
+        setShowIndicator(true);
+        dispatch(joinCourtById(courtJoinCode))
+          .then(response => {
+            if (response?.meta?.requestStatus === Status.FULLFILLED) {
+              ShowGlobalToast(response.payload?.message, ToastEnumType.success);
+            }
+          })
+          .finally(() => setShowIndicator(false));
+      }
     }
   };
 
   return (
     <CommonSafeAreaView style={styles.container}>
-      {!data && <ActivityIndicatorComponent visible={loading} />}
+      {!data ||
+        (showIndicator && (
+          <ActivityIndicatorComponent visible={loading || showIndicator} />
+        ))}
       <Header
         goBack={() => goBack()}
         title={
@@ -499,8 +558,9 @@ const UserProfile = ({}) => {
         isSheetVisible={reportSuccessModal}
         setSheetVisible={setReportSuccessModal}
       />
+      {userData?.uuid && (
       <ShareQRCode
-        qrValue="userqrcode"
+        qrValue={UserProfileLink + userData?.uuid}
         leftIconComponent={
           <QrScanIcon
             strokeWidth={Thickness.small2}
@@ -509,7 +569,7 @@ const UserProfile = ({}) => {
             style={styles.scanIconStyle}
           />
         }
-        onRequestClose={()=> setShowMyQRCode(false)}
+        onRequestClose={() => setShowMyQRCode(false)}
         buttonTitle="Labels.brackets.scanQr"
         titleStyle={styles.myQrCodeText}
         qrTitle="Labels.brackets.myQrCode"
@@ -519,6 +579,7 @@ const UserProfile = ({}) => {
         }}
         isVisible={showMyQRCode}
       />
+      )}
       <ScanQRCode
         scannedValue={_handleQrValue}
         isVisible={showScanQRCode}

@@ -10,6 +10,23 @@ import { GameInviteEndpointParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { Status } from '@enums/ENUM';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { AddFriendsToInviteProps } from '../../types/common';
+
+interface InitialStatePropTypes {
+  gameInviteData: null;
+  pickupGameInviteData: null;
+  loading: boolean;
+  error: null;
+  friendsToInviteInfo: AddFriendsToInviteProps[] | null;
+}
+
+const inviteFriendsInitialState: InitialStatePropTypes = {
+  gameInviteData: null,
+  pickupGameInviteData: null,
+  loading: false,
+  error: null,
+  friendsToInviteInfo: null,
+};
 
 export const inviteFriendsToGame = createAsyncThunk(
   `${SliceNames.gameInvite}/gameFriendInvite`,
@@ -65,18 +82,16 @@ export const invitePickupGroupsToGame = createAsyncThunk(
 
 const inviteToGameSlice = createSlice({
   name: SliceNames.gameInvite,
-  initialState: {
-    gameInviteData: null,
-    pickupGameInviteData: null,
-    loading: false,
-    error: null,
-  },
+  initialState: inviteFriendsInitialState,
   reducers: {
     resetGameInviteData: state => {
       state.gameInviteData = null;
     },
     resetPickupGameInviteData: state => {
-      state.pickupGameInviteData=null;
+      state.pickupGameInviteData = null;
+    },
+    setFriendsToInviteInfo: (state, action) => {
+      state.friendsToInviteInfo = action.payload;
     },
   },
   extraReducers: builder => {
@@ -129,7 +144,7 @@ const inviteToGameSlice = createSlice({
       .addCase(invitePickupGroupsToGame.pending, state => {
         state.loading = true;
         state.error = null;
-        pickupGameInviteData=null;
+        pickupGameInviteData = null;
       })
       .addCase(invitePickupGroupsToGame.fulfilled, (state, action) => {
         state.loading = false;
@@ -143,5 +158,9 @@ const inviteToGameSlice = createSlice({
   },
 });
 
-export const { resetGameInviteData,resetPickupGameInviteData } = inviteToGameSlice.actions;
+export const {
+  resetGameInviteData,
+  resetPickupGameInviteData,
+  setFriendsToInviteInfo,
+} = inviteToGameSlice.actions;
 export default inviteToGameSlice.reducer;

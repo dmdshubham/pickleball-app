@@ -21,7 +21,7 @@ export const useGetPoolGameDay = () => {
   };
 
   return {
-    loading,
+    getDataLoading: loading,
     error,
     allPoolGameDayData,
     GetPoolGameDay,

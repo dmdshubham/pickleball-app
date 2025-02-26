@@ -39,6 +39,7 @@ const API_ENDPOINTS = {
   FORGOT_PASSWORD: 'v1/users/sso/request-forgot-password',
   SSO_FORGOT_PASSWORD: 'v1/users/sso/forgot-password',
   UPCOMING_GAME: `${GAME_ENDPOINT}/upcoming`,
+  JOIN_COURT: `${LOCATION_ENDPOINT}/join-court`,
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -95,6 +96,8 @@ const API_ENDPOINTS = {
   GET_PICKUP_OPTIMAL_GROUP: 'v1/pickup-games/pool/',
   CREATE_POOL_GAME_DAY: 'v1/pickup-games/pool/game-day',
   GET_POOL_GAME_DAY: 'v1/pickup-games/pool/game-day/',
+  OPT_IN_GAME_DAY: 'v1/pickup-games/game-day/opt-in/',
+  OPT_OUT_PLAYER: 'v1/pickup-games/pool/remove-player',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -105,6 +108,7 @@ const API_ENDPOINTS = {
   PICKUP_UPCOMING_GAME: `${PICKUP_GAME_ENDPOINT}/mypickup-games`,
   PICKUP_GAME_INVITES: `${PICKUP_GAME_ENDPOINT}/user/invited`,
   GAME_DAY: 'game-day',
+  PICKUP_SEARCH_USER: `${PICKUP_GAME_ENDPOINT}/search-user`,
 };
 
 export default API_ENDPOINTS;

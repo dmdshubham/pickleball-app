@@ -321,6 +321,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           isOrganiser: true,
           gameFormatId: pickupGameFormatId,
           gameId: response?.data?.results?.pickup_game?.uuid,
+          gameDayId: response?.data?.results?.pickup_game_days[0]?.uuid,
         });
       }
     } else {

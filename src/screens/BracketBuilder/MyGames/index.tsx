@@ -330,9 +330,9 @@ const MyGames = () => {
                     item?.uuid,
                     item?.game_format_id,
                     item?.is_organizer,
-                    item?.past_game_days?.[0]?.uuid
-                      ? item?.past_game_days?.[0]?.uuid
-                      : item?.upcoming_game_days?.[0]?.uuid,
+                    item?.upcoming_game_days?.[0]?.uuid
+                      ? item?.upcoming_game_days?.[0]?.uuid
+                      : item?.past_game_days?.[0]?.uuid,
                   )
                 }
               />
@@ -365,7 +365,7 @@ const MyGames = () => {
                 tournamentName={item?.name}
                 players={item?.players_count}
                 gameFormat={getPickupGameFormat(item?.game_format_id)}
-                date={moment(item.date_time_start).format(
+                date={moment(item.game_day_start_time).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
                 invitedDate={moment(item.invited_on).format(
@@ -403,7 +403,7 @@ const MyGames = () => {
           }
           onChangeTab={val => setTabSelected(val)}
           isShowTopTabs
-          headerTitle='Labels.brackets.gameDay'
+          headerTitle="Labels.brackets.gameDay"
         />
         <GameDayModal
           onRequestClose={() => setShowPickADateModal(false)}
@@ -411,7 +411,7 @@ const MyGames = () => {
           data={scheduleGameDayData}
           onChangeTab={val => setTabSelected(val)}
           isShowTopTabs={false}
-           headerTitle='Labels.brackets.allGameDays'
+          headerTitle="Labels.brackets.allGameDays"
         />
       </View>
     </CommonSafeAreaView>

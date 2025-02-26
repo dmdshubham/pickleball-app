@@ -151,6 +151,7 @@ export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=
 export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
 export const CourtInviteLink = `https://${envDomen}.go.link/joinCourt/joiningcode=`;
 export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
+export const PickupGameLink = `https://${envDomen}.go.link/joinPickupGame/gameId=`
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
@@ -896,18 +897,6 @@ export const pollsDummyUserData = [
 ];
 
 export const dummyCourtOrder = ['Court 1', 'Court 2'];
-export const dummyPoolsOrder = ['Pool 1', 'Pool 2'];
-
-export const poolsDummyUserData = [
-  { id: '1', name: 'Dirk Dudley', pool: 'Pool 1' },
-  { id: '2', name: 'Susan Foster', pool: 'Pool 1' },
-  { id: '3', name: 'Jake Moss', pool: 'Pool 1' },
-  { id: '4', name: 'Jon Johns', pool: 'Pool 1' },
-  { id: '5', name: 'Laura Roberts', pool: 'Pool 2' },
-  { id: '6', name: 'Dwaine Johns', pool: 'Pool 2' },
-  { id: '7', name: 'Jane Doe', pool: 'Pool 2' },
-  { id: '8', name: 'Cara Tyson', pool: 'Pool 2' },
-];
 
 export const pollsDummyTeamsData = [
   {
@@ -1197,7 +1186,7 @@ export const scheduleGameDayData = [
 ];
 
 // export const gameId = 'd2aad755-39b8-4e99-a0a1-a64079df969b'; // DEV static gameId
-export const gameId = 'a7cb9095-797a-4a0e-bde8-633e4aacac40'; // UAT static gameIDd
+export const gameId = '05f43955-164d-411b-b05b-a7adcf4d0341'; // UAT static gameIDd
 
 export const scrambleEndRepeatDummyData = [
   { label: 'Never', value: 'Never' },

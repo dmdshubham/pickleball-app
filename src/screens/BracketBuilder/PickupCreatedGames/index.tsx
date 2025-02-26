@@ -58,7 +58,7 @@ const PickupCreatedGames = () => {
           />
         );
       case BracketBuilderEnum.POOLS:
-        return <BracketPools />;
+        return <BracketPools gameDayId={gameDayId} />;
       case BracketBuilderEnum.COURTS:
         return <BracketCourtList />;
       case BracketBuilderEnum.MATCHES:

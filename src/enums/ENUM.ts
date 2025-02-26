@@ -370,4 +370,8 @@ export enum DeepLinkType {
   forgotPassword = 'forgot-password',
   validateEmail = 'validate-email',
   userProfile = 'userProfile',
+  joinGame = 'joingame',
+  joinGroup = 'joinGroup',
+  joinCourt = 'joinCourt',
+  pickupGame = 'joinPickupGame'
 }

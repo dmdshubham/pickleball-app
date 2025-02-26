@@ -15,6 +15,7 @@ import {
   ButtonRole,
   ChatEnum,
   Color,
+  DateFormat,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -29,7 +30,7 @@ import {
 import { INVITE_SUCCESS } from '@constants/screens';
 import { formatNumber, rf } from '@utils/commonUtils';
 import { navigate } from '@utils/navUtils';
-import { GameInviteLink } from '../../../../data/DummyDataList';
+import { PickupGameLink } from '../../../../data/DummyDataList';
 import { friendListStyles } from './styles';
 import { t } from 'i18next';
 import { ShareQRCode } from '@components/ShareQRCode';
@@ -39,23 +40,42 @@ import { useGameInvite } from '@redux/hooks/useGameInvite';
 import { Status } from '@enums/ENUM';
 import { FriendItem, FriendListTypes, FriendsGameInviteProps } from '../types';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import moment from 'moment';
 
 const InviteFriends = ({
   setIsSearchEnable,
   friendListInfo,
   gameId,
-  setSelectedFriends,
+  gameDayId,
+  onPressDelete,
+  onScanQRCode,
 }: FriendsGameInviteProps) => {
+  const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
   const [showQrCode, setShowQRCode] = useState<boolean>(false);
   const [scanQrCode, setScanQRCode] = useState<boolean>(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [QrValue, setQrValue] = useState<string>('');
 
+  useEffect(() => {
+    if (gameId) {
+      getPickupGameData(gameId);
+    }
+  }, [gameId]);
+
+  const gameStartDate = moment(
+    pickupGameData?.pickup_game.date_time_start,
+  ).format(DateFormat.MMM_DD_YYYY);
+
   const { gameInviteData, loading, pickupGameInviteFriends } = useGameInvite();
 
   const handleSendInvites = () => {
     const uuids = friendListInfo?.map(item => item.uuid);
-    pickupGameInviteFriends({ gameId, friends_ids: uuids });
+    pickupGameInviteFriends({
+      gameId,
+      friends_ids: uuids,
+      game_day_id: gameDayId,
+    });
   };
 
   const isButtonDisabled = useMemo(() => {
@@ -72,22 +92,14 @@ const InviteFriends = ({
     }, [gameInviteData, friendListInfo]),
   );
 
-  const handleDelete = (uuid: string | number | undefined) => {
-    const filteredArray: FriendListTypes[] = friendListInfo.filter(
-      (item: FriendListTypes) => item.uuid !== uuid,
-    );
-    setSelectedFriends(filteredArray);
-    setSelectedFriends(filteredArray);
-  };
-
   const renderSelectedFriends = ({
     item,
   }: {
     item: FriendItem;
     index: number;
   }) => {
-    const profileUrl = item?.profile_image
-      ? { uri: item?.profile_image }
+    const profileUrl = item?.profile_picture_url
+      ? { uri: item?.profile_picture_url }
       : CHAT_USER_DEFAULT_PIC;
     return (
       <>
@@ -105,7 +117,7 @@ const InviteFriends = ({
             />
           </View>
           <TouchableOpacity
-            onPress={() => handleDelete(item?.uuid)}
+            onPress={() => onPressDelete(item)}
             style={friendListStyles.moreOptionsButton}>
             <DeleteTrashIcon height={Height.height20} width={Width.width20} />
           </TouchableOpacity>
@@ -132,7 +144,7 @@ const InviteFriends = ({
         contentContainerStyle={friendListStyles.paddingBottom10}
       />
       <View style={friendListStyles.bottomShareContainer}>
-        <InviteLink link={GameInviteLink} />
+        <InviteLink link={PickupGameLink + gameId} />
         <View style={friendListStyles.qrButtonRowContainer}>
           <Button
             width={Percentages.percent48}
@@ -171,7 +183,6 @@ const InviteFriends = ({
       <Button
         onPress={() => handleSendInvites()}
         style={friendListStyles.sendInviteButton}
-        color={Color.arcticLime}
         role={isButtonDisabled ? ButtonRole.default : ButtonRole.primary}
         disabled={isButtonDisabled}
         title={t('Labels.brackets.sendInvites')}
@@ -180,18 +191,22 @@ const InviteFriends = ({
       <ShareQRCode
         qrTitle="Labels.brackets.shareQRCode"
         joinToDescription="Labels.brackets.shareQRDescription"
-        qrValue={GameInviteLink}
+        additionalDescription={
+          gameStartDate + ' ' + pickupGameData?.pickup_game.name
+        }
+        qrValue={PickupGameLink + gameId}
         onPressButton={() => setShowQRCode(false)}
         isVisible={showQrCode}
         buttonTitle="Buttons.DONE"
+        onRequestClose={() => setShowQRCode(false)}
       />
       <ScanQRCode
         isVisible={scanQrCode}
         onRequestClose={() => setScanQRCode(false)}
         scannedValue={val => {
           if (val) {
-            setShowSuccessModal(true);
             setQrValue(val);
+            onScanQRCode && onScanQRCode(val);
           }
         }}
       />
@@ -202,12 +217,14 @@ const InviteFriends = ({
         showBlurBackground
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
-        content="Labels.brackets.addedUserToGame">
+        content={t('Labels.brackets.addedUserToGame', {
+          userName: 'John Doe',
+        })}>
         <Text
           fontFamily={Fonts.sfProRegular}
           fontSize={rf(FontSizes.fontMedium1)}
           style={friendListStyles.joinedGameNameText}
-          content="Feb 3, 2025 Doubles Pickup Game" // TODO : STATIC AS OF NOW BECAUSE THIS TEXT SHOULD BE DYNAMIC
+          content={gameStartDate + ' ' + pickupGameData?.pickup_game.name}
         />
       </CommonAlertModal>
     </CommonSafeAreaView>

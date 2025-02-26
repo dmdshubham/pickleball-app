@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
-  detailView:{
+  detailView: {
     paddingLeft: Spacing.medium4,
     flex: Dimension.xxxxSmall2,
   },
@@ -117,4 +117,5 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
+  alignStart: { justifyContent: Alignment.flex_start },
 });

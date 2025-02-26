@@ -87,3 +87,8 @@ export interface GamesForGroupParams {
   fromDate: string;
   toDate: string;
 }
+export interface LocationsByGroupIdParams {
+  groupId?: string,
+  lat?: number,
+  long?: number
+}

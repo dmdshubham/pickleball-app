@@ -1,6 +1,6 @@
 import { Animated } from 'react-native';
 import { getFontSize, getHeaderHeight, getTextOpacity } from '../utils';
-import { styles } from '../styles';
+import { createStyles } from '../styles';
 import { Labels, Placeholders } from '@constants/labels';
 import { Color, Fonts, FontSizes } from '@constants/common';
 import SearchBar from '../SearchBar';
@@ -8,18 +8,22 @@ import Text from '@components/Text';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT, APP } from '@constants/screens';
 import { useTranslation } from 'react-i18next';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface AnimatedViewProps {
   searchText: string;
   handleSearch: (text: string) => void;
 }
-
 const AnimatedView = ({
   scrollY,
   searchText,
   handleSearch,
 }: AnimatedViewProps) => {
   const { t } = useTranslation();
+
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
+
   return (
     <Animated.View
       style={[{ height: getHeaderHeight(scrollY) }, styles.animatedView]}>
@@ -52,7 +56,7 @@ const AnimatedView = ({
                 },
               });
             },
-            style: { color: Color.arcticLime },
+            style: { color: theme.colors.linkColor },
           },
         ]}
         fontFamily={Fonts.sfProRegular}

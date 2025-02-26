@@ -21,7 +21,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { openSettings } from 'react-native-permissions';
 import { useDispatch } from 'react-redux';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import {
   OPEN_APP_SETTINGS,
   OPEN_LOCATION_SETTINGS,
@@ -30,13 +30,14 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import MapView from 'react-native-maps';
-import globalStyles from '@styles/globalStyles';
+import globalStyles, { commonStyles } from '@styles/globalStyles';
 import DeviceInfo from 'react-native-device-info';
 import { AppDispatch } from '@redux/store';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { useUpdateUserDetails } from '@screens/PersonalInfo/hooks/useUpdateUserDetails';
-import { debounce } from 'lodash'; 
+import { debounce } from 'lodash';
+import { useTheme } from '@styles/theme/ThemeProvider';
 interface LocationTypeProps {
   latitude: number;
   longitude: number;
@@ -51,7 +52,9 @@ const ProfileSetLocation = () => {
   const { updateUserDetailAPI } = useUpdateUserDetails();
 
   const dispatch = useDispatch<AppDispatch>();
-
+  const { theme } = useTheme();
+  const globalStyles = commonStyles(theme);
+  const styles = createStyles(theme);
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
 
   const hasPermission = useLocationPermission();
@@ -122,7 +125,7 @@ const ProfileSetLocation = () => {
     updateUserDetailAPI(params);
   };
 
-  const handleSliderChange = debounce((value) => {
+  const handleSliderChange = debounce(value => {
     setSliderValue(value);
   }, Timeout.timeoutHalfSec);
 
@@ -163,11 +166,13 @@ const ProfileSetLocation = () => {
                   content={'Labels.onboarding.Step_Six_Set_Radius'}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontMedium1}
+                  color={theme.colors.text}
                 />
                 <Text
                   content={`${Math.round(sliderValue)} ${Labels.onboarding.Miles}`}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontMedium1}
+                  color={theme.colors.text}
                 />
               </View>
               <Slider

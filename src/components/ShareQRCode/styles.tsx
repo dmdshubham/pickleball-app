@@ -21,7 +21,6 @@ export const shareQRStyles = StyleSheet.create({
     width: Percentages.percent95,
   },
   shareTitleStyle: {
-    fontWeight: FontWeight.medium,
     marginBottom: rw(Spacing.small4),
   },
   qrCodeImageContainer: {

@@ -10,7 +10,7 @@ export const pickupOptimalGroup = createAsyncThunk(
   async (
     options: {
       gameId: string;
-      maxCourts: string;
+      maxCourts: number;
     },
     { rejectWithValue },
   ) => {

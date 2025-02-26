@@ -60,6 +60,7 @@ import editPickupGameDetailsSlice from './editPickupGameDetailsSlice';
 import deletePickupGameSlice from './deletePickupGameSlice';
 import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
 import createPoolGameDaySlice from './createPoolGameDaySlice';
+import locationsByGroupIdSlice from './getLocationByGroupIdSlice';
 import getPoolGameDaySlice from './getPoolGameDaySlice';
 import matchesByGroupIdSlice from './groupMatchesSlice';
 
@@ -124,6 +125,7 @@ const appReducer = combineReducers({
   deletePickupGame: deletePickupGameSlice,
   pickupOptimalGroup: getPickupOptimalGroupSlice,
   createPoolGameDay: createPoolGameDaySlice,
+  locationsByGroupId: locationsByGroupIdSlice,
   getPoolGameDay: getPoolGameDaySlice,
   matchesByGroupId: matchesByGroupIdSlice,
 });

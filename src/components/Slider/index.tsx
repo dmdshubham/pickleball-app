@@ -2,8 +2,9 @@ import React, { useEffect, useState, useCallback } from 'react';
 import { View, PanResponder } from 'react-native';
 import debounce from 'lodash.debounce';
 import { Height, Timeout, Width, windowWidth } from '@constants/common';
-import { styles } from './styles';
+import { createStyles } from './styles';
 import { SliderValues } from '@enums/ENUM';
+import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface SliderProps {
   min?: number;
@@ -23,7 +24,8 @@ const Slider = ({
   const [value, setValue] = useState(initialValue);
   const trackWidth = windowWidth - Width.width50;
   const thumbSize = Height.height30;
-
+  const { theme } = useTheme();
+  const styles = createStyles(theme);
   const debouncedUpdate = useCallback(
     debounce((newValue: number) => {
       if (onValueChange) {
@@ -55,7 +57,7 @@ const Slider = ({
 
   const leftPos = () => {
     const left = ((value - min) / (max - min)) * trackWidth - thumbSize / 2;
-    return left + Height.height10;
+    return Math.max(0, Math.min(left, trackWidth - thumbSize + Height.height1));
   };
 
   const filledTrack = () => {
@@ -70,7 +72,11 @@ const Slider = ({
       <View
         style={[
           styles.thumb,
-          { left: leftPos(), width: thumbSize, height: thumbSize },
+          {
+            left: leftPos(),
+            width: thumbSize,
+            height: thumbSize,
+          },
         ]}
         {...panResponder.panHandlers}
       />
