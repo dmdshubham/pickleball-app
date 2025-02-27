@@ -233,8 +233,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (scoreFormat.length > Length.length0) {
       const transformedScoreFormats = scoreFormat.map(
-        ({ title, score_format_id }) => ({
-          label: title,
+        ({ shorthand, score_format_id }) => ({
+          label: shorthand,
           value: score_format_id,
         }),
       );

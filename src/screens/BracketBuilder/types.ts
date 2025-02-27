@@ -254,10 +254,10 @@ export interface GamesCreatedProps {
   gameDayData: {
     UUID: string;
     PickupGameUUID: string;
-    StartTime: string; 
+    StartTime: string;
     Status: string;
     player_count: number;
-  }
+  };
 }
 
 export interface PickupCreatedGamesParams {
@@ -429,5 +429,6 @@ export interface RenderLeaderBoardItemProps {
 }
 
 export interface BracketPoolsParams {
-  gameDayId?: string;
+  gameId: string;
+  gameDayId: string;
 }

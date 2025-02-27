@@ -123,6 +123,7 @@ export interface PoolPlayerItem {
   type: 'player';
   poolId: string;
   teamId: string;
+  number: number;
 }
 
 export interface PoolPlayerType {

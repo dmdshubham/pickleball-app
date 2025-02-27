@@ -10,7 +10,7 @@ import { useState } from 'react';
 
 const useSavePoolSetting = () => {
   const [data, setData] = useState<NewPickupGameDetailsTypes>();
-  const [loading, setLoading] = useState<boolean>(false);
+  const [saveSettingLoading, setLoading] = useState<boolean>(false);
 
   const savePoolSetting = async (data: PoolSettingsData) => {
     setLoading(true);
@@ -25,7 +25,7 @@ const useSavePoolSetting = () => {
     return null;
   };
 
-  return { data, loading, savePoolSetting };
+  return { data, saveSettingLoading, savePoolSetting };
 };
 
 export default useSavePoolSetting;

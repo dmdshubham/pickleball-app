@@ -34,7 +34,8 @@ const PickupCreatedGames = () => {
     gameDayId,
   } = route.params;
 
-  const { getGameDayDetails, data, loading } = usePickupGameDayDetail();
+  const { getGameDayDetails, gameDayData, gameDayLoading } =
+    usePickupGameDayDetail();
 
   const [activeTabId, setActiveTabId] = useState<TabId>(
     BracketBuilderEnum.PLAYERS,
@@ -60,11 +61,11 @@ const PickupCreatedGames = () => {
             playersPlayingData={goingMemberList}
             isGameAccepted={isGameAccepted}
             isOrganiser={isOrganiser}
-            gameDayData={data}
+            gameDayData={gameDayData}
           />
         );
       case BracketBuilderEnum.POOLS:
-        return <BracketPools gameDayId={gameDayId} />;
+        return <BracketPools gameId={gameId} gameDayId={gameDayId} />;
       case BracketBuilderEnum.COURTS:
         return <BracketCourtList />;
       case BracketBuilderEnum.MATCHES:
