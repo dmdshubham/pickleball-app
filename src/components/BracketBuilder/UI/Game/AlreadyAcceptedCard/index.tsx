@@ -25,9 +25,9 @@ const AlreadyAcceptedCard = ({ gameData }) => {
         isGameAccepted: true,
         isOrganiser: !!gameData?.is_organizer,
         gameFormatId: gameData.game_format_id,
-        gameDayId: gameData?.past_game_days?.[0]?.uuid
-          ? gameData?.past_game_days?.[0]?.uuid
-          : gameData?.upcoming_game_days?.[0]?.uuid,
+        gameDayId: gameData?.upcoming_game_days?.[0]?.uuid
+          ? gameData?.upcoming_game_days?.[0]?.uuid
+          : gameData?.past_game_days?.[0]?.uuid,
       },
     });
   };
@@ -37,7 +37,11 @@ const AlreadyAcceptedCard = ({ gameData }) => {
       <View style={styles.topContainer}>
         <View style={globalStyles.points}>
           <Text
-            content={isTodayOrTomorrow(gameData?.date_time_start)}
+            content={isTodayOrTomorrow(
+              gameData?.upcoming_game_days?.[0]?.start_time
+                ? gameData?.upcoming_game_days?.[0]?.start_time
+                : gameData?.past_game_days?.[0]?.start_time,
+            )}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontLarge2}
           />

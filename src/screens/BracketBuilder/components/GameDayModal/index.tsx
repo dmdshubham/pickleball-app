@@ -39,6 +39,7 @@ interface GameDayModalProps {
   onChangeTab: (val: string) => void;
   isShowTopTabs?: boolean;
   headerTitle?: string;
+  onSelectGameDay?: (val: string) => void;
 }
 interface GameDayItemProps {
   item: {
@@ -55,6 +56,7 @@ const GameDayModal = ({
   onChangeTab,
   isShowTopTabs,
   headerTitle,
+  onSelectGameDay,
 }: GameDayModalProps) => {
   const [selectedTab, setSelectedTab] = useState<string>(
     BracketBuilderEnum.UPCOMING,
@@ -72,11 +74,12 @@ const GameDayModal = ({
     const gameTime = moment(item?.start_time).format(DateFormat.HH_MM_A);
 
     return (
-      <View
+      <TouchableOpacity
         style={[
           gameDayPopupStyles.gameDatItemContainer,
           isToday && gameDayPopupStyles.todayGameDayStyle,
-        ]}>
+        ]}
+        onPress={() => onSelectGameDay && onSelectGameDay(item)}>
         <View style={gameDayPopupStyles.timeAndIconWrapper}>
           <Text
             fontSize={FontSizes.fontMedium1}
@@ -107,7 +110,7 @@ const GameDayModal = ({
             <InvitedIcon pathFill={isToday ? Color.white : Color.arcticLime} />
           ) : null}
         </View>
-      </View>
+      </TouchableOpacity>
     );
   };
 
@@ -156,29 +159,29 @@ const GameDayModal = ({
       </View>
       <View style={gameDayPopupStyles.childContainer}>
         {isShowTopTabs ? (
-        <View style={gameDayPopupStyles.topButtonRowContainer}>
-          <SwitchHeaderButton
-            selected={selectedTab === BracketBuilderEnum.UPCOMING}
-            title={'Buttons.UPCOMING'}
-            onPress={() => setSelectedTab(BracketBuilderEnum.UPCOMING)}
-            style={gameDayPopupStyles.upcomingButton}
-          />
-          <SwitchHeaderButton
-            selected={selectedTab === BracketBuilderEnum.PAST}
-            title={'Buttons.PAST'}
-            onPress={() => setSelectedTab(BracketBuilderEnum.PAST)}
-          />
-        </View>
+          <View style={gameDayPopupStyles.topButtonRowContainer}>
+            <SwitchHeaderButton
+              selected={selectedTab === BracketBuilderEnum.UPCOMING}
+              title={'Buttons.UPCOMING'}
+              onPress={() => setSelectedTab(BracketBuilderEnum.UPCOMING)}
+              style={gameDayPopupStyles.upcomingButton}
+            />
+            <SwitchHeaderButton
+              selected={selectedTab === BracketBuilderEnum.PAST}
+              title={'Buttons.PAST'}
+              onPress={() => setSelectedTab(BracketBuilderEnum.PAST)}
+            />
+          </View>
         ) : null}
         <View style={gameDayPopupStyles.gameDayListWrapper}>
-        <FlatList
-          data={data}
-          showsVerticalScrollIndicator={false}
-          keyExtractor={(_, index) => index?.toString()}
-          renderItem={renderGameDayItem}
-          ItemSeparatorComponent={() => <ItemSeparatorComponent />}
-          ListEmptyComponent={gameDayEmptyList}
-        />
+          <FlatList
+            data={data}
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(_, index) => index?.toString()}
+            renderItem={renderGameDayItem}
+            ItemSeparatorComponent={() => <ItemSeparatorComponent />}
+            ListEmptyComponent={gameDayEmptyList}
+          />
         </View>
       </View>
     </ModalView>
