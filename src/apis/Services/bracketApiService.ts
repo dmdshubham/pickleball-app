@@ -1,4 +1,4 @@
-import API_ENDPOINTS from '@apis/Config/apiEndpoints';
+import API_ENDPOINTS, { PICKUP_GAME_ENDPOINT } from '@apis/Config/apiEndpoints';
 import {
   deleteData,
   getData,
@@ -6,10 +6,12 @@ import {
   postData,
   putData,
 } from '@apis/Config/commonRequests';
+import { PickupGameInvitationParams } from '@apis/Types';
 import { CountInt, pickupGameViewType } from '@constants/common';
 import {
   CreatePoolGameDayDataTypes,
   OptOutBodyTypes,
+  PoolSettingsData,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 
@@ -56,7 +58,7 @@ export const deletePickupGameCall = async (id: string) => {
   return response;
 };
 
-export const getPickupOptimalGroup = async (id: string, maxCourts: string) => {
+export const getPickupOptimalGroup = async (id: string, maxCourts: number) => {
   const response = await getData(
     API_ENDPOINTS.GET_PICKUP_OPTIMAL_GROUP +
       id +
@@ -86,5 +88,17 @@ export const optInGameDayCall = async (gameDayId: string, status: boolean) => {
 
 export const optOutPlayerCall = async (params: OptOutBodyTypes) => {
   const response = await postData(API_ENDPOINTS.OPT_OUT_PLAYER, params);
+  return response;
+};
+
+export const savePoolSettingCall = async (data: PoolSettingsData) => {
+  const response = await patchData(API_ENDPOINTS.SAVE_POOL_SETTING, data);
+};
+
+export const pickupGameGameDayDetail = async (
+  params: PickupGameInvitationParams,
+) => {
+  const url = `${PICKUP_GAME_ENDPOINT}/${API_ENDPOINTS.GAME_DAY}/${params?.gameId}/${params?.gameDayId}`;
+  const response = await getData(url);
   return response;
 };

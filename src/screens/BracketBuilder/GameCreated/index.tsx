@@ -40,14 +40,16 @@ import Text from '@components/Text';
 import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
 
 const GamesCreated = ({
-  gameId,
   isGameAccepted,
   isOrganiser,
   playersPlayingData,
   showPlayerNameWithIcon,
-  gameDayId,
+  gameDayData,
 }: GamesCreatedProps) => {
   const { t } = useTranslation();
+
+  const gameId = gameDayData?.PickupGameUUID;
+  const gameDayId = gameDayData?.UUID;
 
   const navigation = useNavigation<NavigationProp<any>>();
   const dispatch = useDispatch();

@@ -28,9 +28,7 @@ export const styles = StyleSheet.create({
   },
   gameTypeView: {
     flexDirection: FlexDirection.row,
-    width: Percentages.percent85,
-    justifyContent:Alignment.center,
-    alignItems:Alignment.center
+    width: Percentages.percent85
   },
   gameType: {
     width: Percentages.percent75,

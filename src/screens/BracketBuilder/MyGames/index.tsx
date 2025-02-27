@@ -365,7 +365,7 @@ const MyGames = () => {
                 tournamentName={item?.name}
                 players={item?.players_count}
                 gameFormat={getPickupGameFormat(item?.game_format_id)}
-                date={moment(item.date_time_start).format(
+                date={moment(item.game_day_start_time).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
                 invitedDate={moment(item.invited_on).format(

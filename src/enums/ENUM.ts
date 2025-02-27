@@ -62,7 +62,7 @@ export enum Times {
   SECOND = 'second',
   HOURS = 'hours',
   MINUTES = 'minutes',
-  UTC = 'UTC'
+  UTC = 'UTC',
 }
 
 export const Affirmatives = Object.freeze({
@@ -341,7 +341,7 @@ export enum CalenderMode {
 
 export enum SignEnum {
   plus = '+',
-  minus = '-'
+  minus = '-',
 }
 
 export enum LeaderBoardTableEnums {
@@ -373,5 +373,12 @@ export enum DeepLinkType {
   joinGame = 'joingame',
   joinGroup = 'joinGroup',
   joinCourt = 'joinCourt',
-  pickupGame = 'joinPickupGame'
+  pickupGame = 'joinPickupGame',
+}
+
+export enum PickupGameStatusType {
+  GameDefault = 'DEFAULT_PICKUP_GAME_DAY_STATUS',
+  OptIn = 'OPTIN_PICKUP_GAME_DAY_STATUS',
+  MatchStarted = 'MATCH_STARTED_PICKUP_GAME_DAY_STATUS',
+  GameComplete = 'GAME_COMPLETE_PICKUP_GAME_DAY_STATUS',
 }

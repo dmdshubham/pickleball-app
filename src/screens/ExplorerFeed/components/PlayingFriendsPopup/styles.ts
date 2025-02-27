@@ -117,5 +117,5 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
-  alignStart: { justifyContent: Alignment.flex_start },
+  paddingTop150: { paddingTop: Spacing.spacing150 },
 });

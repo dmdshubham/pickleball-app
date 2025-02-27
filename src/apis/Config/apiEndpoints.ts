@@ -63,6 +63,7 @@ const API_ENDPOINTS = {
   CREATE_NEW_GROUP: `${GROUP_ENDPOINT}/`,
   JOIN_GROUP: `${GROUP_ENDPOINT}/join`,
   DISCOVER_CHAT: `${GROUP_ENDPOINT}/discover`,
+  GAME_MATCHES: `${GROUP_ENDPOINT}/gamesMatches`,
 
   // Phone Verification :
   COUNTRY_CODES: `${DATA_ENDPOINT}/lookup_countries?current_page=1&is_enabled=true&page_size=300`,
@@ -97,6 +98,7 @@ const API_ENDPOINTS = {
   GET_POOL_GAME_DAY: 'v1/pickup-games/pool/game-day/',
   OPT_IN_GAME_DAY: 'v1/pickup-games/game-day/opt-in/',
   OPT_OUT_PLAYER: 'v1/pickup-games/pool/remove-player',
+  SAVE_POOL_SETTING: 'v1/pickup-games/pool/pool-group-setting',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

@@ -120,16 +120,6 @@ export interface CourtPlayerType {
   court: string;
 }
 
-export interface PoolPlayerType {
-  id: string;
-  name: string;
-  pool: string;
-  firstName: string;
-  lastName: string;
-  poolId: string;
-  teamId: string;
-}
-
 export interface CourtTeamType {
   court: string;
   teams: CourtTeamsType[];
@@ -261,6 +251,13 @@ export interface GamesCreatedProps {
   }[];
   showPlayerNameWithIcon?: boolean;
   gameDayId?: string;
+  gameDayData: {
+    UUID: string;
+    PickupGameUUID: string;
+    StartTime: string;
+    Status: string;
+    player_count: number;
+  };
 }
 
 export interface PickupCreatedGamesParams {
@@ -271,19 +268,6 @@ export interface PickupCreatedGamesParams {
   gameDayId?: string;
 }
 
-export interface PoolHeaderItem {
-  id: string;
-  pool: string;
-  type: 'header';
-}
-export interface PoolPlayerItem {
-  id: string;
-  name: string;
-  pool: string;
-  type: 'player';
-  poolId: string;
-  teamId: string;
-}
 export interface SubPlayerModalProps {
   isVisible: boolean;
   onRequestClose: () => void;
@@ -447,5 +431,6 @@ export interface RenderLeaderBoardItemProps {
 }
 
 export interface BracketPoolsParams {
-  gameDayId?: string;
+  gameId: string;
+  gameDayId: string;
 }
