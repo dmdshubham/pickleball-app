@@ -809,7 +809,9 @@
       "at": "at",
       "allMatchedMarkedAsCompleted": "All unplayed matches will be marked as completed. This will complete the game day.",
       "allGameDays": "All game days",
-      "noGamesDayToShowYet": "No game days to show yet"
+      "noGamesDayToShowYet": "No game days to show yet",
+      "selectPoolSize":"Select pool size",
+      "anyCourtCount":"Any Court Count"
     },
     "toast": {
       "success": "Success",

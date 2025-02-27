@@ -50,4 +50,10 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
   },
+  playerCount: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+    marginLeft: Spacing.small4,
+  },
 });

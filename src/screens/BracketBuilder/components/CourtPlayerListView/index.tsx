@@ -12,6 +12,7 @@ const CourtPlayerListView = ({
   drag,
   isActive,
   optOutUser,
+  hideDragOption,
 }: CourtPlayerListViewProps) => {
   return (
     <View
@@ -22,9 +23,13 @@ const CourtPlayerListView = ({
         },
       ]}>
       <View style={styles.playerNameContainer}>
-        <TouchableOpacity style={styles.dragIconView} onPressIn={drag}>
-          <PlayerDragIcon />
-        </TouchableOpacity>
+        {hideDragOption ? (
+          <View />
+        ) : (
+          <TouchableOpacity style={styles.dragIconView} onPressIn={drag}>
+            <PlayerDragIcon />
+          </TouchableOpacity>
+        )}
         {item?.players ? (
           <View>
             {item?.players?.map(i => {
@@ -41,6 +46,7 @@ const CourtPlayerListView = ({
           </View>
         ) : (
           <>
+            <Text style={styles.playerCount} content={String(item.number)} />
             <Image
               source={
                 item?.profile_image

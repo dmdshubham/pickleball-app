@@ -18,6 +18,7 @@ export interface CourtPlayerItem {
   poolId: string;
   teamId: string;
   type: string;
+  number: number;
 }
 
 export interface CourtPlayerListViewProps {
@@ -25,4 +26,5 @@ export interface CourtPlayerListViewProps {
   drag: (event: GestureResponderEvent) => void;
   isActive: boolean;
   optOutUser: () => void;
+  hideDragOption: boolean;
 }

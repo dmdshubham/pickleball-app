@@ -98,6 +98,7 @@ const API_ENDPOINTS = {
   GET_POOL_GAME_DAY: 'v1/pickup-games/pool/game-day/',
   OPT_IN_GAME_DAY: 'v1/pickup-games/game-day/opt-in/',
   OPT_OUT_PLAYER: 'v1/pickup-games/pool/remove-player',
+  SAVE_POOL_SETTING: 'v1/pickup-games/pool/pool-group-setting',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
