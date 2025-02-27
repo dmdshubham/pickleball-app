@@ -296,6 +296,7 @@ export enum DateFormat {
   ddd = 'ddd',
   day = 'day',
   dddd_DD_MMM = 'dddd, DD MMM',
+  YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]'
 }
 
 export enum Alignment {
@@ -573,6 +574,7 @@ export enum SliceNames {
   createPoolGameDay = 'createPoolGameDay',
   getLocationsByGroupId = 'getLocationsByGroupId',
   getPoolGameDay = 'getPoolGameDay',
+  getMatchesByGroupId = 'getMatchesByGroupId'
 }
 
 export enum GameType {
