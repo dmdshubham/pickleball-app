@@ -313,9 +313,11 @@ const MyGames = () => {
                 players={item?.players_count}
                 age={item?.age_range_from + '-' + item?.age_range_to}
                 roundName={getPickupGameFormat(item?.game_format_id)}
-                date={moment(item.date_time_start).format(
-                  DateFormat.ddd_MMM_DD_h_MM_A,
-                )}
+                date={moment(
+                  item?.upcoming_game_days?.[0]?.start_time
+                    ? item?.upcoming_game_days?.[0]?.start_time
+                    : item?.past_game_days?.[0]?.start_time,
+                ).format(DateFormat.ddd_MMM_DD_h_MM_A)}
                 location={item.location_description}
                 onPressOptions={val =>
                   _handleOptionSelect(

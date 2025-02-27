@@ -42,4 +42,5 @@ export interface HeaderProps {
   onTabPress: (tabId: TabId) => void;
   activeTabId: string;
   containerStyle?: ViewProps['style'];
+  onPressDate: () => void;
 }

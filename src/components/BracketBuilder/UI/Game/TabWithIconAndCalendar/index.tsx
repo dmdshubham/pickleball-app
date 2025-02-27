@@ -2,7 +2,7 @@ import { ArrowRight, CalendarImg } from '@assets/images';
 import Text from '@components/Text';
 import { Color, Height, Width } from '@constants/common';
 import React from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { Pressable, TouchableOpacity, View } from 'react-native';
 import { HeaderProps } from '../type';
 import { styles } from './style';
 
@@ -12,19 +12,19 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   onTabPress,
   activeTabId,
   containerStyle,
+  onPressDate,
 }) => {
   return (
     <View style={containerStyle}>
       {datetime && (
-        <View style={styles.dateContainer}>
+        <TouchableOpacity style={styles.dateContainer} onPress={onPressDate}>
           <CalendarImg
             color={Color.white}
             height={Height.height20}
             width={Width.width20}
           />
           <Text content={datetime} style={styles.dateText} />
-          <ArrowRight />
-        </View>
+        </TouchableOpacity>
       )}
       <View style={styles.tabsContainer}>
         {tabs.map(tab => (
