@@ -2,6 +2,9 @@ export interface LoginEndpointParams {
   email: string;
   password: string;
 }
+export interface LeaderBoardApiParams {
+  poolId: string;
+}
 export interface GameInfoEndpointParams {
   Singles: Array<string>;
   Doubles: Array<string>;
@@ -74,8 +77,8 @@ export interface RemovePlayerEndpointParams {
 }
 
 export interface pickupGameInviteEndpointParams {
-  page?: number,
-  limit?: number,
+  page?: number;
+  limit?: number;
 }
 export interface PickupGameInvitationParams {
   gameId?: string;
@@ -83,7 +86,7 @@ export interface PickupGameInvitationParams {
 }
 
 export interface LocationsByGroupIdParams {
-  groupId?: string,
-  lat?: number,
-  long?: number
+  groupId?: string;
+  lat?: number;
+  long?: number;
 }

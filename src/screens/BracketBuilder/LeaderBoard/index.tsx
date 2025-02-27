@@ -1,30 +1,75 @@
-import React, { useState } from 'react';
-import { View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { FlatList, View } from 'react-native';
 
 import Button from '@components/Button';
 import {
   ButtonRole,
   FlexDirection,
   Opacity,
-  Percentages
+  Percentages,
 } from '@constants/common';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { leaderBoardStyles } from '../styles';
 import LeaderBoardTable from '../components/LeaderBoardTable';
-import { playerData } from '../../../data/DummyDataList';
+import { useGetLeaderBoardData } from './hooks/useGetLeaderBoardData';
+import { styles } from './styles';
 
 const LeaderBoard = () => {
   const [showCompleteGameModal, setShowCompleteGameModal] =
     useState<boolean>(false);
   const [showConfirmationGameModal, setShowConfirmationModal] =
     useState<boolean>(false);
+  const [playerData, setPlayerData] = useState<Array<Object>>([]);
+  const { getLeaderBoard, leaderBoardData } = useGetLeaderBoardData();
+  useEffect(() => {
+    const pooId = 'd6abf38b-210e-481d-bc5f-5771a5bb2f93';
+    getLeaderBoard(pooId);
+  }, []);
+
+  useEffect(() => {
+    const arrengePlayerData = async () => {
+      const transformedData = {
+        stats: leaderBoardData.stats.map(pool => ({
+          title: pool.title,
+          standing: pool.standing.map(player => ({
+            id: player.rank.toString(),
+            playerName1: player.player_one,
+            playerName2: player.player_two,
+            playerProfile1: player.player_one_pic,
+            playerProfile2: player.player_two_pic,
+            stat1: player.W || 0,
+            stat2: player.L || 0,
+            stat3: player.E || 0,
+            stat4: player.A || 0,
+            stat5: player.H || 0,
+            stat6: player.PctP || 0,
+            stat7: player.PctH || 0,
+          })),
+        })),
+      };
+
+      setPlayerData(transformedData);
+    };
+    arrengePlayerData();
+  }, [leaderBoardData]);
   return (
     <View style={leaderBoardStyles.container}>
-      <LeaderBoardTable
-        isDoubleTables={true}
-        poolTitle="Pool 1" // TODO: THIS POOL TITLE WILL BE COMING FROM API SO KEEP THIS AS STATIC AS OF NOW.
-        data={playerData}
+      <FlatList
+        style={styles.leaderBoardContainer}
+        contentContainerStyle={styles.leaderBoardView}
+        data={playerData?.stats}
+        renderItem={({ item, index }) => (
+          <View key={index} style={styles.leaderBoardItem}>
+            <LeaderBoardTable
+              isDoubleTables={true}
+              poolTitle={item.title}
+              data={item.standing}
+            />
+          </View>
+        )}
+        keyExtractor={(item, index) => `${item.title}${index}`}
       />
+
       <Button
         style={leaderBoardStyles.completeButtonStyle}
         activeOpacity={Opacity.opacity7}

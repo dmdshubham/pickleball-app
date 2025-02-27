@@ -383,11 +383,13 @@ export interface CellTextComponentTypes {
 export interface LeaderBoardPlayerTypes {
   style?: ViewProps['style'];
   isDoubles?: boolean;
-  playerName: string;
-  playerProfile: string;
   partnerName?: string;
   partnerProfile?: string;
   serialNumber: string;
+  playerName1: string;
+  playerName2: string;
+  playerProfile1: string;
+  playerProfile2: string;
 }
 export interface PickupGamesDataType {
   age_range_from: number;

@@ -166,6 +166,7 @@ export enum Spacing {
   spacingPoint4 = 0.4,
   spacingPoint8 = 0.8,
   spacing216 = 216,
+  spacing200 = 200,
 }
 
 // Width, Height, Length
@@ -573,6 +574,7 @@ export enum SliceNames {
   createPoolGameDay = 'createPoolGameDay',
   getLocationsByGroupId = 'getLocationsByGroupId',
   getPoolGameDay = 'getPoolGameDay',
+  getLeaderBoard = 'getLeaderBoard',
 }
 
 export enum GameType {

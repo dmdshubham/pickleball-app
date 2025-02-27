@@ -62,6 +62,7 @@ import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
 import createPoolGameDaySlice from './createPoolGameDaySlice';
 import locationsByGroupIdSlice from './getLocationByGroupIdSlice';
 import getPoolGameDaySlice from './getPoolGameDaySlice';
+import getLeaderBoardDataSlice from '../../screens/BracketBuilder/LeaderBoard/reducers/getLeaderBoardSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -126,6 +127,7 @@ const appReducer = combineReducers({
   createPoolGameDay: createPoolGameDaySlice,
   locationsByGroupId: locationsByGroupIdSlice,
   getPoolGameDay: getPoolGameDaySlice,
+  getLeaderBoardDataSlice: getLeaderBoardDataSlice,
 });
 
 const rootReducer = (state, action) => {
