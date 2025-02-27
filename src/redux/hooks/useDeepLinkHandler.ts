@@ -15,8 +15,9 @@ import { joinGame } from '@redux/reducers/joinGameSlice';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
 import { DeepLinkType, Status } from '@enums/ENUM';
 import { changeApiGameObj } from '../../models/gameModel';
-import { GameInviteLink, GroupInviteLink } from '../../data/DummyDataList';
+import { CourtInviteLink, GameInviteLink, GroupInviteLink } from '../../data/DummyDataList';
 import { SIGNUP_EMAIL } from '@constants/screens';
+import { joinCourtById } from '@redux/reducers/courtsSlice';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -113,6 +114,14 @@ export const useDeepLinkHandler = () => {
       if (idMatch && idMatch[CountInt.count1]) {
         navigate(screens.USER_PROFILE, { userId: idMatch[CountInt.count1] });
       }
+    } else if(url.includes(DeepLinkType.joinCourt)) {
+      const courtJoinCode = url.replace(CourtInviteLink, '');
+      dispatch(joinCourtById(courtJoinCode))
+        .then(response => {
+          if (response?.meta?.requestStatus === Status.FULLFILLED) {
+            ShowGlobalToast(response.payload?.message, ToastEnumType.success);
+          }
+        })
     }
   };
 
