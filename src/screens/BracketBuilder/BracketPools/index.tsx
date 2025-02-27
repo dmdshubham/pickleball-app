@@ -22,19 +22,10 @@ import {
   NestableDraggableFlatList,
   RenderItemParams,
 } from 'react-native-draggable-flatlist';
-import {
-  poolsCourtList,
-  poolsDummyCourtList,
-} from '../../../data/DummyDataList';
+import { poolsDummyCourtList } from '../../../data/DummyDataList';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
-import {
-  BracketPoolsParams,
-  CourtTeamType,
-  PoolHeaderItem,
-  PoolPlayerItem,
-  PoolPlayerType,
-} from '@screens/BracketBuilder/types';
+import { BracketPoolsParams } from '@screens/BracketBuilder/types';
 import CourtPlayerListView from '@screens/BracketBuilder/components/CourtPlayerListView';
 import { BracketBuilderEnum } from '@enums/ENUM';
 import CustomeDropDown from '@components/CustomeDropDown';
@@ -48,7 +39,14 @@ import useOptOutPlayerPool from '@redux/hooks/useOptOutPlayerPool';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { ScoreFormatOption } from '../Scramble/BasicInfo/types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { OptOutBodyDataType, PoolsListOrderType } from './types';
+import {
+  OptOutBodyDataType,
+  PoolHeaderItem,
+  PoolPlayerItem,
+  PoolPlayerType,
+  PoolsListOrderType,
+} from './types';
+import useSavePoolSetting from '@redux/hooks/useSavePoolSetting';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
@@ -60,14 +58,9 @@ const BracketPools = ({}) => {
 
   const [checkLockSwitch, setCheckLockSwitch] = useState(false);
   const [userData, setUserData] = useState<PoolPlayerType[]>();
+  const [defaultUserData, setDefaultUserData] = useState<PoolPlayerType[]>();
   const [poolsListOrder, setPoolsListOrder] = useState<PoolsListOrderType[]>(
     [],
-  );
-  const [optionValue, setOptionValue] = useState<string | number>(
-    CountInt.count1,
-  );
-  const [totalRounds, setTotalRounds] = useState<number | string | undefined>(
-    CountInt.count1,
   );
   const [poolsSizesList, setPoolsSizesList] = useState<
     optimalModifyGroupsType[]
@@ -109,10 +102,16 @@ const BracketPools = ({}) => {
   // STEP:5 Remove player API
   const { optOutResponse, optOutPlayer } = useOptOutPlayerPool();
 
+  // STEP:6 Save group pool setting API
+  const { savePoolSetting } = useSavePoolSetting();
+
   // STEP:1
   useEffect(() => {
     //TODO : game day UUID is static for now
-    GetOptimalGroupData(gameDayId, selectedCourtPoolsValue);
+    GetOptimalGroupData(
+      '3e175c2d-de2e-4590-a59d-d610e64e1ffc',
+      selectedCourtPoolsValue,
+    );
   }, []);
 
   // Get score format list
@@ -136,7 +135,7 @@ const BracketPools = ({}) => {
   // STEP:2
   const onCheckLockSwitch = (isEnabled: boolean) => {
     //TODO : game day UUID is static for now
-    optInGameDay(gameDayId, isEnabled);
+    optInGameDay('3e175c2d-de2e-4590-a59d-d610e64e1ffc', isEnabled);
     setCheckLockSwitch(isEnabled);
   };
 
@@ -146,7 +145,7 @@ const BracketPools = ({}) => {
       //TODO : game day UUID is static for now
       const data = {
         pool_config: poolConfig,
-        game_day_id: gameDayId,
+        game_day_id: '3e175c2d-de2e-4590-a59d-d610e64e1ffc',
       };
       CreatePoolGameDay(data);
     }
@@ -156,14 +155,14 @@ const BracketPools = ({}) => {
   useEffect(() => {
     if (poolGameDayData) {
       //TODO : game day UUID is static for now
-      GetPoolGameDay(gameDayId);
+      GetPoolGameDay('3e175c2d-de2e-4590-a59d-d610e64e1ffc');
     }
   }, [poolGameDayData]);
 
   useEffect(() => {
     if (optOutResponse) {
       //TODO : game day UUID is static for now
-      GetPoolGameDay(gameDayId);
+      GetPoolGameDay('3e175c2d-de2e-4590-a59d-d610e64e1ffc');
     }
   }, [optOutResponse]);
 
@@ -197,6 +196,7 @@ const BracketPools = ({}) => {
   useEffect(() => {
     if (allPoolGameDayData) {
       const newPoolsListOrder = allPoolGameDayData?.data.map(pool => ({
+        poolId: pool.uuid,
         title: pool.title,
         scoreFormatId: pool.score_format_id,
       }));
@@ -214,6 +214,7 @@ const BracketPools = ({}) => {
           teamId: team.uuid,
         })),
       );
+      setDefaultUserData(apiUserData);
       setUserData(apiUserData);
     }
   }, [allPoolGameDayData]);
@@ -233,12 +234,13 @@ const BracketPools = ({}) => {
   const prepareDataWithHeaders = (): ListItem[] => {
     const result: ListItem[] = [];
     poolsListOrder.forEach(poolObj => {
-      const { title, scoreFormatId } = poolObj;
+      const { title, scoreFormatId, poolId } = poolObj;
       result.push({
         id: `${BracketBuilderEnum.HEADER}-${title}`,
         pool: title,
         type: BracketBuilderEnum.HEADER,
         scoreFormatId: scoreFormatId,
+        poolId: poolId,
       });
       const playersInCourt = userData?.filter(player => player.pool === title);
       if (playersInCourt.length > 0) {
@@ -321,7 +323,7 @@ const BracketPools = ({}) => {
       user_id: item.id,
       pool_id: item.poolId,
       team_id: item.teamId,
-      game_day_id: gameDayId,
+      game_day_id: '3e175c2d-de2e-4590-a59d-d610e64e1ffc',
     };
     optOutPlayer(data);
   };
@@ -329,13 +331,19 @@ const BracketPools = ({}) => {
   const handleDragEnd = ({ data }: { data: ListItem[] }) => {
     const updatedPlayers: PoolPlayerType[] = [];
     let currentCourt: string | null = null;
+    let currentPoolId: string | null = null;
     let isValidDrag = true;
     data.forEach(item => {
       if (item.type === BracketBuilderEnum.HEADER) {
         currentCourt = item.pool;
+        currentPoolId = item.poolId || null;
       } else if (item.type === BracketBuilderEnum.PLAYER) {
         if (currentCourt) {
-          updatedPlayers.push({ ...item, pool: currentCourt });
+          updatedPlayers.push({
+            ...item,
+            pool: currentCourt,
+            poolId: currentPoolId,
+          });
         } else {
           isValidDrag = false;
         }
@@ -346,6 +354,40 @@ const BracketPools = ({}) => {
     } else {
       setUserData(updatedPlayers);
     }
+  };
+
+  const findPoolSwitches = (
+    oldArray: PoolPlayerType[],
+    newArray: PoolPlayerType[],
+  ) => {
+    return newArray
+      .map(newPlayer => {
+        const oldPlayer = oldArray.find(p => p.id === newPlayer.id);
+        if (oldPlayer && oldPlayer.poolId !== newPlayer.poolId) {
+          return {
+            old_pool_id: oldPlayer.poolId,
+            new_pool_id: newPlayer.poolId,
+            team_id: newPlayer.teamId,
+          };
+        }
+        return null;
+      })
+      .filter(Boolean);
+  };
+
+  const saveSettings = () => {
+    const formattedData = poolsListOrder.map(pool => ({
+      uuid: pool.poolId, // pool id
+      score_format_id: pool.scoreFormatId,
+      pickup_games_game_day_uuid: '3e175c2d-de2e-4590-a59d-d610e64e1ffc',
+    }));
+
+    const data = {
+      score_update_list: formattedData,
+      switch_player_list: findPoolSwitches(defaultUserData, userData),
+    };
+
+    savePoolSetting(data);
   };
 
   return (
@@ -415,7 +457,7 @@ const BracketPools = ({}) => {
                       onDragEnd={handleDragEnd}
                     />
                     <Button
-                      onPress={() => {}}
+                      onPress={() => saveSettings()}
                       color={Color.chineseBlack}
                       title={'Buttons.SAVE_GROUP_SETTING'}
                       role={ButtonRole.primary}

@@ -10,6 +10,7 @@ import { CountInt, pickupGameViewType } from '@constants/common';
 import {
   CreatePoolGameDayDataTypes,
   OptOutBodyTypes,
+  PoolSettingsData,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 
@@ -86,5 +87,10 @@ export const optInGameDayCall = async (gameDayId: string, status: boolean) => {
 
 export const optOutPlayerCall = async (params: OptOutBodyTypes) => {
   const response = await postData(API_ENDPOINTS.OPT_OUT_PLAYER, params);
+  return response;
+};
+
+export const savePoolSettingCall = async (data: PoolSettingsData) => {
+  const response = await patchData(API_ENDPOINTS.SAVE_POOL_SETTING, data);
   return response;
 };

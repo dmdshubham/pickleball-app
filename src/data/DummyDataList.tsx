@@ -636,10 +636,9 @@ export const countryPhoneLengthArr = [
 
 export const roundRobinBracketTypeDummyData = [
   { label: 'Doubles', value: 1 },
+  { label: 'Mixed', value: 999 },
   { label: 'Singles', value: 2 },
-  { label: 'Doubles Blind Draw', value: 3 },
-  { label: 'Skinny Singles', value: 6 },
-  { label: 'Doubles Scramble', value: 7 },
+  { label: 'Skinny', value: 6 },
 ];
 
 export const scrambleGenderDummyData = [
