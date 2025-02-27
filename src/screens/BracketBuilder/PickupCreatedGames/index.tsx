@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIconAndCalendar';
@@ -12,7 +12,7 @@ import {
 } from '../../../data/DummyDataList';
 import { bracketBuilderStyles } from '../styles';
 import { PickupCreatedGamesParams, TabId } from '../types';
-import { RouteProp, useRoute } from '@react-navigation/native';
+import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import GamesCreated from '../GameCreated';
 import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
@@ -21,6 +21,7 @@ import BracketPools from '../BracketPools';
 import ScrambleBasicInfo from '../Scramble/BasicInfo';
 import LeaderBoard from '../LeaderBoard';
 import { CountInt } from '@constants/common';
+import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 
 const PickupCreatedGames = () => {
   const route =
@@ -33,9 +34,7 @@ const PickupCreatedGames = () => {
     gameDayId,
   } = route.params;
 
-  const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
+  const { getGameDayDetails, data, loading } = usePickupGameDayDetail();
 
   const [activeTabId, setActiveTabId] = useState<TabId>(
     BracketBuilderEnum.PLAYERS,
@@ -45,6 +44,14 @@ const PickupCreatedGames = () => {
     setActiveTabId(tabId);
   };
 
+  useFocusEffect(
+    useCallback(() => {
+      if (gameId && gameDayId) {
+        getGameDayDetails(gameId, gameDayId);
+      }
+    }, [gameId, gameDayId]),
+  );
+
   const renderTabContent = () => {
     switch (activeTabId) {
       case BracketBuilderEnum.PLAYERS:
@@ -52,9 +59,8 @@ const PickupCreatedGames = () => {
           <GamesCreated
             playersPlayingData={goingMemberList}
             isGameAccepted={isGameAccepted}
-            gameId={gameId}
             isOrganiser={isOrganiser}
-            gameDayId={gameDayId}
+            gameDayData={data}
           />
         );
       case BracketBuilderEnum.POOLS:
