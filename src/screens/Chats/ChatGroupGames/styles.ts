@@ -18,6 +18,10 @@ const styles = StyleSheet.create({
   flatlistStyle: {
     gap: Spacing.medium4,
   },
+  noGameView: {
+    flex: Dimension.xxxxSmall2,
+    marginTop: Spacing.xLarge2
+  }
 });
 
 export default styles;
