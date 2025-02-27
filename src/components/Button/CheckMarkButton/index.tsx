@@ -1,13 +1,9 @@
 import React, { useState, useRef } from 'react';
-import { View, TouchableOpacity, Pressable } from 'react-native';
-import { faQuestion } from '@fortawesome/pro-regular-svg-icons';
-import Icon from '../../Icon';
-import { Color, FontSizes, Fonts, IconSize } from '../../../constants/common';
+import { View, Pressable } from 'react-native';
+import { Color, FontSizes, Fonts } from '../../../constants/common';
 import Text from '../../Text';
 import { createStyles } from './styles';
-import Tooltip from 'react-native-walkthrough-tooltip';
 import { GameInfoType } from '@enums/ENUM';
-import { Labels } from '@constants/labels';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface CheckMarkButtonProps {
@@ -90,7 +86,6 @@ const CheckMarkButton = ({
   };
 
   const handleTooltipClose = () => {};
-  let commonArray: string[] = [...doublesArray, ...otherArray];
   return (
     <Pressable
       style={[
@@ -110,52 +105,8 @@ const CheckMarkButton = ({
           content={buttonName}
           fontFamily={Fonts.workSansMedium}
           fontSize={ratingRange ? FontSizes.fontMedium3 : FontSizes.fontLarge2}
-          color={
-            !theme.dark
-              ? commonArray?.includes(buttonName)
-                ? Color.white
-                : Color.black
-              : Color.white
-          }
+          color={theme.dark || selected ? Color.white : Color.black}
         />
-        {showInfo && (
-          <Tooltip
-            isVisible={activeTooltip}
-            content={
-              <Text
-                content={dialogContent}
-                fontFamily={Fonts.sfProMedium}
-                fontSize={FontSizes.fontSmall4}
-                color={theme.colors.text}
-              />
-            }
-            placement={'Labels.onboarding.TOP'}
-            contentStyle={styles.tooltipContent}
-            arrowStyle={styles.tooltipArrow}
-            onClose={handleTooltipClose}>
-            <TouchableOpacity
-              ref={questionIconRef}
-              style={[
-                styles.queIconContainer,
-                commonArray?.includes(buttonName) &&
-                  styles.queIconContainerSelected,
-              ]}
-              onPress={handleQuestionIconPress}
-              onLayout={handleQuestionIconLayout}>
-              <Icon
-                iconName={faQuestion}
-                size={IconSize.medium4}
-                color={
-                  !theme.dark
-                    ? commonArray?.includes(buttonName)
-                      ? Color.black
-                      : Color.white
-                    : Color.black
-                }
-              />
-            </TouchableOpacity>
-          </Tooltip>
-        )}
         {ratingRange ? (
           <Text
             content={ratingRange}

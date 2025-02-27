@@ -133,7 +133,7 @@
       "featureNextDescription": "We’re always hustling to make your experience as awesome as it can be!",
       "deleteAccountHeading": "Delete Your PickleballGo Account",
       "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
-      "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com.",
+      "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com",
       "pickleballUrl": "pickleball.com",
       "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players."
     },
@@ -287,7 +287,9 @@
       "AllowAccess": "Allow Access",
       "NoLocationGameText": "Allow access to your location to see all the games near you.",
       "NoLocationCourtText": "Allow access to your location to see all the courts near you.",
-      "NoLocationFriendsText": "Allow access to your location to see all the friends near you."
+      "NoLocationFriendsText": "Allow access to your location to see all the friends near you.",
+      "NearCurrentLocation": "Near Current location",
+      "SearchForCourt": "Search for the court"
     },
     "gameScreen": {
       "Game": "Game",
@@ -603,7 +605,8 @@
       "leaveChat": "Leave Chat",
       "noChannels": "No channels",
       "startChat": "Start new chat",
-      "selectFriend": "Select Friend"
+      "selectFriend": "Select Friend",
+      "chatQrDescription": "Whoever scans this QR code will be invited to"
     },
     "resetPassword": {
       "Reset_Password_Header": "Great. You’ve got a couple of options.",
@@ -785,11 +788,11 @@
       "scanQr": "Scan QR",
       "shareQR": "Share QR",
       "shareQRCode": "Share QR Code",
-      "shareQRDescription": "Whoever scans this QR code will added to Feb 3, 2025 Doubles Pickup Game",
+      "shareQRDescription": "Whoever scans this QR code will added to",
       "myQrCode": "My QR Code",
       "scanPlayerQR": "Scan player’s profile QR code to invite",
       "alignTheCodeToFrame": "Align the code within the frame",
-      "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
+      "addedUserToGame": "You’ve added {{userName}} to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list",
       "completeStartNewRound": "Complete & start a new round",

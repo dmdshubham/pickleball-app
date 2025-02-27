@@ -82,6 +82,7 @@ const CalendarDate = ({ eventCount, date, dateEvents }: CalendarDateProps) => {
             time: eventTime,
             address: item?.location_details?.court_name,
             players: gamePlayers,
+            channel_url:  item?.channel_url
           };
           navigate(GAME_INFO, {
             gameDetails: gameDetails,

@@ -1,4 +1,4 @@
-import API_ENDPOINTS from '@apis/Config/apiEndpoints';
+import API_ENDPOINTS, { PICKUP_GAME_ENDPOINT } from '@apis/Config/apiEndpoints';
 import {
   deleteData,
   getData,
@@ -6,6 +6,7 @@ import {
   postData,
   putData,
 } from '@apis/Config/commonRequests';
+import { PickupGameInvitationParams } from '@apis/Types';
 import { CountInt, pickupGameViewType } from '@constants/common';
 import {
   CreatePoolGameDayDataTypes,
@@ -92,5 +93,12 @@ export const optOutPlayerCall = async (params: OptOutBodyTypes) => {
 
 export const savePoolSettingCall = async (data: PoolSettingsData) => {
   const response = await patchData(API_ENDPOINTS.SAVE_POOL_SETTING, data);
+};
+
+export const pickupGameGameDayDetail = async (
+  params: PickupGameInvitationParams,
+) => {
+  const url = `${PICKUP_GAME_ENDPOINT}/${API_ENDPOINTS.GAME_DAY}/${params?.gameId}/${params?.gameDayId}`;
+  const response = await getData(url);
   return response;
 };

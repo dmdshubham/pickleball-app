@@ -195,7 +195,6 @@ export interface PlayerItem {
 }
 
 export interface PlayerSearchModalProps {
-  data: FriendsDataPropType[];
   onPressNext?: () => void;
   onPressUser?: (val: FriendsDataPropType) => void;
   onPressArrowLeft: () => void;
@@ -211,7 +210,7 @@ export interface FriendsDataPropType {
   first_name: string;
   last_name: string;
   handle: string | null;
-  profile_image: string;
+  profile_picture_url: string;
   phone: string;
   phone_full: string;
   is_followed: boolean;
@@ -252,6 +251,13 @@ export interface GamesCreatedProps {
   }[];
   showPlayerNameWithIcon?: boolean;
   gameDayId?: string;
+  gameDayData: {
+    UUID: string;
+    PickupGameUUID: string;
+    StartTime: string; 
+    Status: string;
+    player_count: number;
+  }
 }
 
 export interface PickupCreatedGamesParams {

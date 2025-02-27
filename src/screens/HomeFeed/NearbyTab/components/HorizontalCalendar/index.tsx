@@ -9,7 +9,6 @@ import { foramtDateToTime } from '@utils/commonUtils';
 import CalendarEventCard from '@components/CalendarEventCard';
 import ModalView from '@components/ModalView';
 import { CloseYellow } from '@assets/images';
-import globalStyles from '@styles/globalStyles';
 import { Props } from './types';
 import { getDaysOfWeek, formatDate } from './utils';
 import styles from './styles';
@@ -70,7 +69,7 @@ const HorizontalEventCalendar = ({ events = [] }: Props) => {
         : ShowGlobalToast('Alert.cannotAccessTheChannel', 'error');
     };
 
-    const eventTime = `${foramtDateToTime(item.start_date)} - ${foramtDateToTime(item.end_date)}`;
+    const eventTime = `${foramtDateToTime(item.start_date)} | ${item.num_of_games} ${t('Labels.exploreScreen.Games')}`;
     const gameLevel = `${getLevelRange(item.skill_min_level, item.skill_max_level)}`;
     const gamePlayers = item.max_players === 0
       ? t('Labels.calendarFeed.noLimit')
@@ -115,8 +114,8 @@ const HorizontalEventCalendar = ({ events = [] }: Props) => {
       />
 
       {isSheetVisible && selectedEvents && (
-        <ModalView onRequestClose={() => setSheetVisible(false)}>
-          <View style={globalStyles.centeredView}>
+        <ModalView showBlurBackground onRequestClose={() => setSheetVisible(false)}>
+          <View style={styles.centeredView}>
             <View style={styles.modalView}>
               <View style={styles.topHeadingView}>
                 <Text content={`${formatDate(selectedEvents.date)}`} style={styles.modalHeadText} />

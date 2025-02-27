@@ -73,6 +73,7 @@ export enum Color {
   spanishDarkGray = '#475467',
   toastBackground = '#272727',
   errorRed = '#DE5242',
+  lightGrayHeader = '#F1F1F1',
 }
 
 export enum BorderRadius {
@@ -570,6 +571,7 @@ export enum SliceNames {
   deletePickupGame = 'deletePickupGame',
   pickupOptimalGroup = 'pickupOptimalGroup',
   createPoolGameDay = 'createPoolGameDay',
+  getLocationsByGroupId = 'getLocationsByGroupId',
   getPoolGameDay = 'getPoolGameDay',
 }
 
@@ -766,6 +768,7 @@ export const CountInt = {
   count9: 9,
   count10: 10,
   count11: 11,
+  count15: 15,
   count28: 28,
   count60: 60,
   count91: 91,
