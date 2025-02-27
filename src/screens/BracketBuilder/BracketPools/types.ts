@@ -84,9 +84,55 @@ export interface OptOutBodyTypes {
 export interface PoolsListOrderType {
   title: string;
   scoreFormatId: number | string;
+  poolId: string;
 }
 export interface OptOutBodyDataType {
   id: string;
+  poolId: string;
+  teamId: string;
+}
+export interface ScoreUpdate {
+  uuid: string;
+  score_format_id: number;
+  pickup_games_game_day_uuid: string;
+}
+
+export interface PoolSwitch {
+  old_pool_id: string;
+  new_pool_id: string;
+  team_id: string;
+}
+
+export interface PoolSettingsData {
+  score_update_list: ScoreUpdate[];
+  switch_player_list: PoolSwitch[];
+}
+
+export interface PoolHeaderItem {
+  id: string;
+  pool: string;
+  type: 'header';
+  scoreFormatId: number | string;
+  poolId: string;
+}
+
+export interface PoolPlayerItem {
+  id: string;
+  name: string;
+  pool: string;
+  type: 'player';
+  poolId: string;
+  teamId: string;
+  number: number;
+}
+
+export interface PoolPlayerType {
+  id: string;
+  name: string;
+  firstName: string;
+  lastName: string;
+  profile_image: string;
+  pool: string;
   poolId: string;
   teamId: string;
 }

@@ -112,4 +112,13 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.medium2,
     marginBottom: Spacing.medium3,
   },
+  borderView: {
+    height: Spacing.xSmall1,
+    backgroundColor: Color.aquaMarine1,
+    marginBottom: Spacing.medium1,
+  },
+  scoreFormatLabel: {
+    alignSelf: Alignment.flex_end,
+    marginBottom: Spacing.large2,
+  },
 });

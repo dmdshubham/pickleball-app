@@ -44,7 +44,8 @@ const PickupCreatedGames = () => {
     gameDayId,
   } = route.params;
 
-  const { getGameDayDetails, data, loading } = usePickupGameDayDetail();
+  const { getGameDayDetails, gameDayData, gameDayLoading } =
+    usePickupGameDayDetail();
   const {
     getPickupGameData,
     pickupGameData,
@@ -92,10 +93,10 @@ const PickupCreatedGames = () => {
   }, [pickupGameData]);
 
   useEffect(() => {
-    if (data) {
-      setSelectedGameDay(data.StartTime);
+    if (gameDayData) {
+      setSelectedGameDay(gameDayData.StartTime);
     }
-  }, [data]);
+  }, [gameDayData]);
 
   useEffect(() => {
     if (gameId && gameDayId) {
@@ -118,11 +119,11 @@ const PickupCreatedGames = () => {
             playersPlayingData={goingMemberList}
             isGameAccepted={isGameAccepted}
             isOrganiser={isOrganiser}
-            gameDayData={data}
+            gameDayData={gameDayData}
           />
         );
       case BracketBuilderEnum.POOLS:
-        return <BracketPools gameDayId={activeGameDayId} />;
+        return <BracketPools gameId={gameId} gameDayId={activeGameDayId} />;
       case BracketBuilderEnum.COURTS:
         return <BracketCourtList />;
       case BracketBuilderEnum.MATCHES:
@@ -152,9 +153,9 @@ const PickupCreatedGames = () => {
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      {loading || gameDetailLoading ? (
+      {gameDayLoading || gameDetailLoading ? (
         <ActivityIndicator
-          visible={loading || gameDetailLoading}
+          visible={gameDayLoading || gameDetailLoading}
           withModal={false}
         />
       ) : (
