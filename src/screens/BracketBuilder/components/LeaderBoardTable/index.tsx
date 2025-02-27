@@ -27,15 +27,16 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
 }) => {
   const maxWidthsRef = useRef<{ [key: string]: number }>({});
   const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
-
   const handleLayout = (columnKey: string, event: any) => {
     const { width } = event.nativeEvent.layout;
+    const newWidth = Math.max(width, Dimension.medium3);
+
     if (
       !maxWidthsRef.current[columnKey] ||
-      width > maxWidthsRef.current[columnKey]
+      newWidth > maxWidthsRef.current[columnKey]
     ) {
-      maxWidthsRef.current[columnKey] = width;
-      setMaxWidths(prev => ({ ...prev, [columnKey]: width }));
+      maxWidthsRef.current[columnKey] = newWidth;
+      setMaxWidths(prev => ({ ...prev, [columnKey]: newWidth }));
     }
   };
 
