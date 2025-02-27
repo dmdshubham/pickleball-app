@@ -15,8 +15,10 @@ export const LeaderBoardPlayer = ({
   style,
   isDoubles = false,
   serialNumber,
-  playerName,
-  playerProfile,
+  playerName1,
+  playerName2,
+  playerProfile1,
+  playerProfile2,
   partnerProfile,
   partnerName,
 }: LeaderBoardPlayerTypes) => {
@@ -37,27 +39,27 @@ export const LeaderBoardPlayer = ({
               leaderBoardStyles.profileStyle,
               isDoubles && leaderBoardStyles.playerDoublesProfileImage,
             ]}
-            source={{ uri: playerProfile }}
+            source={{ uri: playerProfile1 }}
           />
           <Text
             style={leaderBoardStyles.playerNameTextStyle}
-            content={formatPlayerName(playerName, isDoubles)}
+            content={formatPlayerName(playerName1, isDoubles)}
             numberOfLines={isDoubles ? CountInt.count1 : CountInt.count2}
             fontSize={FontSizes.fontSmall2}
             fontFamily={Fonts.sfProRegular}
             color={Color.white}
           />
         </View>
-        {isDoubles && (
+        {isDoubles && playerName2 && (
           <View style={leaderBoardStyles.partnerImageNameContainer}>
             <Image
               resizeMode={ResizeMode.contain}
               style={leaderBoardStyles.partnerProfileImageStyle}
-              source={{ uri: playerProfile }}
+              source={{ uri: playerProfile2 }}
             />
             <Text
               style={leaderBoardStyles.playerNameTextStyle}
-              content={formatPlayerName(playerName, isDoubles)}
+              content={formatPlayerName(playerName2, isDoubles)}
               numberOfLines={CountInt.count1}
               fontSize={FontSizes.fontSmall2}
               fontFamily={Fonts.sfProRegular}

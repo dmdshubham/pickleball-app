@@ -110,6 +110,7 @@ const API_ENDPOINTS = {
   PICKUP_GAME_INVITES: `${PICKUP_GAME_ENDPOINT}/user/invited`,
   GAME_DAY: 'game-day',
   PICKUP_SEARCH_USER: `${PICKUP_GAME_ENDPOINT}/search-user`,
+  GET_LEADER_BOARD_DATA: `${PICKUP_GAME_ENDPOINT}/standings?game_day_id=`,
 };
 
 export default API_ENDPOINTS;

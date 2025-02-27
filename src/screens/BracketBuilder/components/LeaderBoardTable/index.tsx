@@ -27,15 +27,16 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
 }) => {
   const maxWidthsRef = useRef<{ [key: string]: number }>({});
   const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
-
   const handleLayout = (columnKey: string, event: any) => {
     const { width } = event.nativeEvent.layout;
+    const newWidth = Math.max(width, Dimension.medium3);
+
     if (
       !maxWidthsRef.current[columnKey] ||
-      width > maxWidthsRef.current[columnKey]
+      newWidth > maxWidthsRef.current[columnKey]
     ) {
-      maxWidthsRef.current[columnKey] = width;
-      setMaxWidths(prev => ({ ...prev, [columnKey]: width }));
+      maxWidthsRef.current[columnKey] = newWidth;
+      setMaxWidths(prev => ({ ...prev, [columnKey]: newWidth }));
     }
   };
 
@@ -47,7 +48,8 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
           color={Color.white}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
-          title={poolTitle && !isDoubleTables ? poolTitle : ''}
+          // title={poolTitle && !isDoubleTables ? poolTitle : ''} // this line will remove once other data with sync with other APIs
+          title={poolTitle ?? ''}
         />
         {leaderBoardTitles?.map((cellItem, idx) => (
           <CellTextComponent
@@ -81,10 +83,9 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   const renderItem = ({ item, index }: RenderLeaderBoardItemProps) => {
     const updatedTableDataArray = tableDataArray.map((data, idx) => ({
       ...data,
-      value:
-        item?.[`stat${idx + CountInt.count1}`] === CountInt.count0
-          ? SignEnum.minus
-          : item?.[`stat${idx + CountInt.count1}`].toString(),
+      value: item?.[`stat${idx + CountInt.count1}`]
+        ? SignEnum.minus
+        : item?.[`stat${idx + CountInt.count1}`].toString(),
     }));
 
     return (
@@ -95,8 +96,10 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
             leaderBoardStyles.borderStyle,
           ]}
           serialNumber={String(index + CountInt.count1)}
-          playerProfile={item.playerProfile}
-          playerName={item.playerName}
+          playerProfile1={item?.playerProfile1}
+          playerProfile2={item?.playerProfile2}
+          playerName1={item.playerName1}
+          playerName2={item.playerName2}
           isDoubles={isDoubleTables}
         />
         {updatedTableDataArray?.map((statItem, idx) => (

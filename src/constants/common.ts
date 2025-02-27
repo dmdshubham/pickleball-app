@@ -166,6 +166,7 @@ export enum Spacing {
   spacingPoint4 = 0.4,
   spacingPoint8 = 0.8,
   spacing216 = 216,
+  spacing200 = 200,
 }
 
 // Width, Height, Length
@@ -296,7 +297,7 @@ export enum DateFormat {
   ddd = 'ddd',
   day = 'day',
   dddd_DD_MMM = 'dddd, DD MMM',
-  YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]'
+  YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]',
 }
 
 export enum Alignment {
@@ -574,7 +575,8 @@ export enum SliceNames {
   createPoolGameDay = 'createPoolGameDay',
   getLocationsByGroupId = 'getLocationsByGroupId',
   getPoolGameDay = 'getPoolGameDay',
-  getMatchesByGroupId = 'getMatchesByGroupId'
+  getLeaderBoard = 'getLeaderBoard',
+  getMatchesByGroupId = 'getMatchesByGroupId',
 }
 
 export enum GameType {
