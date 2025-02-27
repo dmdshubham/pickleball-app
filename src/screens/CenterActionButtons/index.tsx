@@ -81,7 +81,8 @@ const CenterActionButtons = ({
     if (isGuestLogin) {
       showSignupModal();
     } else {
-      navigate(screens.BRACKET_PICKUP_PICKLEBALL);
+      // Reverted changes, as impact needs to be discussed.
+      push(screens.CREATE_NEW_GAME, { isEdit: false });
     }
   };
   return (
