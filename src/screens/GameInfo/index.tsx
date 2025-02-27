@@ -403,7 +403,7 @@ const GameInfo = ({ route }) => {
               <ActivityIndicatorComponent withModal={false} visible={loading} />
             </View>
           ) : (
-            <ScrollView>
+            <ScrollView showsVerticalScrollIndicator={false} >
               <View style={styles.flexRow}>
                 <WhiteCheck />
                 <Text
