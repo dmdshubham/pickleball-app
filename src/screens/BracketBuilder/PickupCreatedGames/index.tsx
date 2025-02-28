@@ -111,7 +111,7 @@ const PickupCreatedGames = () => {
         ...(pickupGameData.upcoming_game_days || []),
       ];
 
-      const result = allGameDays.find(game => game.uuid === gameDayId) || null;
+      const result = allGameDays.find(game => game?.uuid === gameDayId) || null;
       setActiveGameDayData(result);
       setSelectedGameDay(result?.start_time);
     }
