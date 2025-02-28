@@ -9,8 +9,18 @@ export const useGetOptimalGroup = () => {
     (state: RootState) => state.reducer.pickupOptimalGroup,
   );
 
-  const GetOptimalGroupData = (gameId: string, maxCourts: number) => {
-    dispatch(pickupOptimalGroup({ gameId: gameId, maxCourts: maxCourts }));
+  const GetOptimalGroupData = (
+    gameId: string,
+    maxCourts: number,
+    isScramble: boolean,
+  ) => {
+    dispatch(
+      pickupOptimalGroup({
+        gameId: gameId,
+        maxCourts: maxCourts,
+        isScramble: isScramble,
+      }),
+    );
   };
 
   return {
