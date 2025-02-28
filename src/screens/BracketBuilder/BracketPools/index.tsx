@@ -178,7 +178,7 @@ const BracketPools = ({ gameId, gameDayId }: BracketPoolsParams) => {
   useEffect(() => {
     if (
       optOutResponse ||
-      gameDayData?.Status === PickupGameStatusType.MatchStarted
+      gameDayData?.Status !== PickupGameStatusType.MatchStarted
     ) {
       GetPoolGameDay(gameDayId);
     }
@@ -521,7 +521,7 @@ const BracketPools = ({ gameId, gameDayId }: BracketPoolsParams) => {
               </View>
 
               <NestableScrollContainer showsVerticalScrollIndicator={false}>
-                {allPoolGameDayData ? (
+                {allPoolGameDayData?.data.length > 0 ? (
                   <>
                     <NestableDraggableFlatList
                       data={dataWithHeaders}
