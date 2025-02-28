@@ -80,8 +80,8 @@
     "DUPLICATE": "Duplicate",
     "YES": "Yes",
     "COMPLETE_ALL_MATCHES": "Complete all matches",
-    "BAN": "Ban"
-
+    "BAN": "Ban",
+    "START_MATCHES":"Start matches"
   },
 
   "Placeholders": {
@@ -813,7 +813,14 @@
       "allGameDays": "All game days",
       "noGamesDayToShowYet": "No game days to show yet",
       "selectPoolSize":"Select pool size",
-      "anyCourtCount":"Any Court Count"
+      "anyCourtCount":"Any Court Count",
+      "matchesRemaining": "{{totalMatches}} matches remaining",
+      "pool": "Pool {{number}}",
+      "match": "Match: {{number}}",
+      "unnamed": "Unnamed",
+      "poolMatchDescription":"Pool {{pool}}: {{player}} players, {{matches}} matches remaining",
+      "matchesNotStarted":"Groups have not been created yet.",
+      "groupCreatedClickToStart":"Groups have been created, click to start matches."
     },
     "toast": {
       "success": "Success",

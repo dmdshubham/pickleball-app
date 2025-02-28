@@ -18,17 +18,14 @@ import { t } from 'i18next';
 
 const AlreadyAcceptedCard = ({ gameData }) => {
   const showGameInfo = () => {
-    navigate(screens.BRACKET_PICKUP_PICKLEBALL, {
-      screen: screens.PICKUP_CREATED_GAMES,
-      params: {
-        gameId: gameData?.uuid,
-        isGameAccepted: true,
-        isOrganiser: !!gameData?.is_organizer,
-        gameFormatId: gameData.game_format_id,
-        gameDayId: gameData?.upcoming_game_days?.[0]?.uuid
-          ? gameData?.upcoming_game_days?.[0]?.uuid
-          : gameData?.past_game_days?.[0]?.uuid,
-      },
+    navigate(screens.PICKUP_CREATED_GAMES, {
+      gameId: gameData?.uuid,
+      isGameAccepted: true,
+      isOrganiser: !!gameData?.is_organizer,
+      gameFormatId: gameData.game_format_id,
+      gameDayId: gameData?.upcoming_game_days?.[0]?.uuid
+        ? gameData?.upcoming_game_days?.[0]?.uuid
+        : gameData?.past_game_days?.[0]?.uuid,
     });
   };
 

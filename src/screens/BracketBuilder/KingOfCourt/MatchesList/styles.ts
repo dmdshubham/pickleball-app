@@ -3,12 +3,12 @@ import {
   Alignment,
   BorderWidth,
   Color,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
   Spacing,
 } from '@constants/common';
-import { rh, rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   remainMatch: {
@@ -19,6 +19,7 @@ export const styles = StyleSheet.create({
   container: {
     flex: Spacing.xSmall1,
     marginTop: Spacing.xLarge2,
+    flexGrow:Flex.flex1
   },
   startMatchContainer: {
     flexDirection: FlexDirection.row,
@@ -38,7 +39,7 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.small4,
   },
   list: {
-    paddingVertical: Spacing.medium4,
+    paddingBottom: Spacing.medium4,
   },
   roundsView: {
     marginRight: Spacing.large2,
@@ -66,4 +67,7 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.flex_end,
     marginTop: Spacing.large2,
   },
+  poolDesTextStyle:{
+    marginVertical: Spacing.large3
+  }
 });

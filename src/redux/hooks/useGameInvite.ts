@@ -6,16 +6,23 @@ import {
   inviteGroupsToGame,
   resetGameInviteData,
   inviteFriendsToPickupGame,
-  invitePickupGroupsToGame
+  invitePickupGroupsToGame,
+  setFriendsToInviteInfo,
 } from '@redux/reducers/inviteToGameSlice';
 import { useEffect } from 'react';
+import { Status } from '@enums/ENUM';
+import { CountInt } from '@constants/common';
 
 export const useGameInvite = () => {
   const dispatch = useDispatch<AppDispatch>();
 
-  const { loading, error, gameInviteData,pickupGameInviteData } = useSelector(
-    (state: RootState) => state.reducer.inviteToGame,
-  );
+  const {
+    loading,
+    error,
+    gameInviteData,
+    pickupGameInviteData,
+    friendsToInviteInfo,
+  } = useSelector((state: RootState) => state.reducer.inviteToGame);
 
   useEffect(() => {
     if (gameInviteData) {
@@ -32,12 +39,32 @@ export const useGameInvite = () => {
   };
 
   const pickupGameInviteFriends = (params: GameInviteEndpointParams) => {
-    dispatch(inviteFriendsToPickupGame(params));
+    dispatch(inviteFriendsToPickupGame(params)).then(response => {
+      if (response.meta.requestStatus === Status.FULLFILLED) {
+        const updatedArray = friendsToInviteInfo?.filter(
+          item => item.game_uid !== String(params?.gameId),
+        );
+        if (updatedArray && updatedArray?.length > CountInt.count0) {
+          dispatch(setFriendsToInviteInfo(updatedArray));
+        } else {
+          dispatch(setFriendsToInviteInfo(null));
+        }
+      }
+    });
   };
 
   const pickupGameInviteGroups = (params: GameInviteEndpointParams) => {
     dispatch(invitePickupGroupsToGame(params));
   };
 
-  return { loading, error, gameInviteData, inviteFriends, inviteGroups, pickupGameInviteGroups ,pickupGameInviteFriends,pickupGameInviteData};
+  return {
+    loading,
+    error,
+    gameInviteData,
+    inviteFriends,
+    inviteGroups,
+    pickupGameInviteGroups,
+    pickupGameInviteFriends,
+    pickupGameInviteData,
+  };
 };

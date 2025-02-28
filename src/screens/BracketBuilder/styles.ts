@@ -51,7 +51,7 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   myGameContainer: {
     flex: Spacing.xSmall1,
-    paddingHorizontal: rw(Spacing.large3),
+    paddingHorizontal: rw(Spacing.medium4),
   },
   flex1: {
     flex: Flex.flex1,
@@ -192,12 +192,21 @@ export const bracketBuilderStyles = StyleSheet.create({
     paddingHorizontal: Spacing.xxSmall,
   },
   headerContainerStyle: {
-    paddingHorizontal: rw(Spacing.large3),
+    paddingHorizontal: rw(Spacing.medium4),
   },
-  absoluteIconWrapper:{
-    flex:Flex.flexPoint2,
-    alignItems:Alignment.flex_end
-  }
+  absoluteIconWrapper: {
+    flex: Flex.flexPoint2,
+    alignItems: Alignment.flex_end,
+  },
+  startMatchesButton: {
+    marginTop: Spacing.large3,
+  },
+  groupCreatedMatchesText: {
+    padding: Spacing.medium4,
+    borderRadius: BorderRadius.medium4,
+    backgroundColor: Color.greyDark,
+    marginTop: Spacing.medium4,
+  },
 });
 
 export const inviteCardStyles = StyleSheet.create({
@@ -637,6 +646,7 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
   playerNameText: {
     textAlign: Alignment.center,
+    marginTop: Spacing.small2,
   },
   topLeftTextStyle: {
     alignSelf: Alignment.flex_start,
@@ -886,10 +896,33 @@ export const GameInfoStyles = StyleSheet.create({
     flex: Flex.flex1,
   },
   topTabHeaderStyle: {
+    flex: Flex.flex1,
     paddingHorizontal: rw(Spacing.medium4),
   },
   renderTabsWrapper: {
+    paddingHorizontal: rw(Spacing.medium4),
+  },
+  leaderBoardContainer: {
+    paddingHorizontal: Spacing.xxSmall,
+  },
+  headerContainerStyle: {
+    paddingHorizontal: rw(Spacing.medium4),
+  },
+  closeIcon: {
+    padding: Spacing.small2,
+    marginVertical: Spacing.small4,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  iconWrapper: {
+    flex: Flex.flexPoint1,
+  },
+  headerTextStyle: {
     flex: Flex.flex1,
+    alignItems: Alignment.center,
+  },
+  headerTitleText: {
+    textAlign: Alignment.center,
   },
 });
 
@@ -976,7 +1009,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   completeButtonStyle: {
     position: Position.absolute,
-    bottom: rh(Spacing.xxxxLarge2),
+    bottom: rh(Spacing.spacing70),
     alignSelf: Alignment.center,
   },
 });

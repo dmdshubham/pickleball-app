@@ -2,7 +2,7 @@ import { StyleProp, TextStyle, ViewStyle } from 'react-native';
 export interface CustomDropDownProps {
   data: DropDownDataProps[];
   value: string | number;
-  setValue: (val: number | string) => void;
+  setValue?: (val: number | string) => void;
   dropDownStyle?: any;
   placeholder?: string;
   containerStyle?: ViewStyle;
