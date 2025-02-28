@@ -11,6 +11,7 @@ export const pickupOptimalGroup = createAsyncThunk(
     options: {
       gameId: string;
       maxCourts: number;
+      isScramble: boolean;
     },
     { rejectWithValue },
   ) => {
@@ -18,6 +19,7 @@ export const pickupOptimalGroup = createAsyncThunk(
       const response = await getPickupOptimalGroup(
         options?.gameId,
         options?.maxCourts,
+        options?.isScramble,
       );
       return response;
     } catch (error) {

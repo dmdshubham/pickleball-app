@@ -447,6 +447,7 @@ export interface RenderLeaderBoardItemProps {
 export interface BracketPoolsParams {
   gameId: string;
   gameDayId: string;
+  gameFormatId: string | number;
 }
 export interface BracketLeaderBoardParams {
   gameDayId: string;

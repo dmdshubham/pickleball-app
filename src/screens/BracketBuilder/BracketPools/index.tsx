@@ -51,7 +51,11 @@ import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 
 type ListItem = PoolHeaderItem | PoolPlayerItem;
 
-const BracketPools = ({ gameId, gameDayId }: BracketPoolsParams) => {
+const BracketPools = ({
+  gameId,
+  gameDayId,
+  gameFormatId,
+}: BracketPoolsParams) => {
   const { t } = useTranslation();
 
   const [checkLockSwitch, setCheckLockSwitch] = useState(false);
@@ -129,7 +133,11 @@ const BracketPools = ({ gameId, gameDayId }: BracketPoolsParams) => {
   // STEP: 2
   useEffect(() => {
     if (checkLockSwitch) {
-      GetOptimalGroupData(gameDayId, selectedCourtPoolsValue);
+      GetOptimalGroupData(
+        gameDayId,
+        selectedCourtPoolsValue,
+        gameFormatId == CountInt.count1 ? true : false,
+      );
     }
   }, [checkLockSwitch]);
 
