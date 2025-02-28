@@ -13,4 +13,5 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.small4,
     marginVertical: Spacing.medium4,
   },
+  emptyView: { marginTop: Spacing.large3, marginHorizontal: Spacing.medium4 },
 });

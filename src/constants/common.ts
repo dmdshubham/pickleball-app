@@ -579,7 +579,8 @@ export enum SliceNames {
   getPoolGameDay = 'getPoolGameDay',
   getLeaderBoard = 'getLeaderBoard',
   getMatchesByGroupId = 'getMatchesByGroupId',
-  bracketsSlice = 'bracketsSlice'
+  bracketsSlice = 'bracketsSlice',
+  patchGameComplete = 'patchGameComplete',
 }
 
 export enum GameType {
@@ -725,7 +726,7 @@ export enum ChatEnum {
   none = 'none',
   oparator = 'operator',
   games = 'games',
-  mute = 'mute'
+  mute = 'mute',
 }
 
 export enum LoaderSize {
