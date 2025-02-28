@@ -55,9 +55,6 @@ const GamesCreated = ({
   const gameId = gameDayData?.PickupGameUUID;
   const gameDayId = gameDayData?.UUID;
 
-  console.log('🚀 ~ gameId:', gameId);
-  console.log('🚀 ~ gameDayId:', gameDayId);
-
   const navigation = useNavigation<NavigationProp<any>>();
   const dispatch = useDispatch();
   const [isAcceptPressed, setIsAcceptPressed] = useState<boolean>(false);
