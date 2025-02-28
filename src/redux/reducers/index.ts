@@ -62,6 +62,7 @@ import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
 import createPoolGameDaySlice from './createPoolGameDaySlice';
 import locationsByGroupIdSlice from './getLocationByGroupIdSlice';
 import getPoolGameDaySlice from './getPoolGameDaySlice';
+import getLeaderBoardDataSlice from '../../screens/BracketBuilder/LeaderBoard/reducers/getLeaderBoardSlice';
 import matchesByGroupIdSlice from './groupMatchesSlice';
 
 const appReducer = combineReducers({
@@ -127,6 +128,7 @@ const appReducer = combineReducers({
   createPoolGameDay: createPoolGameDaySlice,
   locationsByGroupId: locationsByGroupIdSlice,
   getPoolGameDay: getPoolGameDaySlice,
+  getLeaderBoardDataSlice: getLeaderBoardDataSlice,
   matchesByGroupId: matchesByGroupIdSlice,
 });
 

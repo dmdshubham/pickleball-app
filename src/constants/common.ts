@@ -166,6 +166,8 @@ export enum Spacing {
   spacingPoint4 = 0.4,
   spacingPoint8 = 0.8,
   spacing216 = 216,
+  spacing200 = 200,
+  spacing70 = 70,
 }
 
 // Width, Height, Length
@@ -226,6 +228,7 @@ export enum IconSize {
   large3 = 22,
   large4 = 24,
   large5 = 26,
+  iconSize30 = 30,
   xlarge1 = 32,
   iconSize36 = 36,
 }
@@ -288,7 +291,7 @@ export enum DateFormat {
   ddd_MMM_DD_h_MM_A = 'ddd MMM DD h:mm A',
   MMM_DD_h_MM_A = 'MMM DD h:mm A',
   MMM_DD_YYYY = 'MMM DD, YYYY',
-  MMM_DD_YYY_h_MM_A = 'DD MMM YYYY, h:mm A',
+  MMM_DD_YYY_h_MM_A = 'MMM DD YYYY, h:mm A',
   HH_mm = 'HH:mm',
   ddd_MMM_DD = 'ddd MMM DD',
   hh_mm_a = 'hh:mm a',
@@ -296,7 +299,7 @@ export enum DateFormat {
   ddd = 'ddd',
   day = 'day',
   dddd_DD_MMM = 'dddd, DD MMM',
-  YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]'
+  YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]',
 }
 
 export enum Alignment {
@@ -574,7 +577,9 @@ export enum SliceNames {
   createPoolGameDay = 'createPoolGameDay',
   getLocationsByGroupId = 'getLocationsByGroupId',
   getPoolGameDay = 'getPoolGameDay',
-  getMatchesByGroupId = 'getMatchesByGroupId'
+  getLeaderBoard = 'getLeaderBoard',
+  getMatchesByGroupId = 'getMatchesByGroupId',
+  bracketsSlice = 'bracketsSlice'
 }
 
 export enum GameType {
@@ -720,6 +725,7 @@ export enum ChatEnum {
   none = 'none',
   oparator = 'operator',
   games = 'games',
+  mute = 'mute'
 }
 
 export enum LoaderSize {
@@ -886,6 +892,7 @@ export const HitSlop = {
 
 export enum Flex {
   flex0 = 0,
+  flexPoint1 = 0.1,
   flexPoint2 = 0.2,
   flexPoint3 = 0.3,
   flexPoint5 = 0.5,

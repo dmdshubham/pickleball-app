@@ -42,7 +42,7 @@ const CustomeDropDown = ({
       placeholder={placeholder}
       value={value}
       onChange={item => {
-        setValue(item.value);
+        setValue && setValue(item.value);
         onChange && onChange(item);
       }}
       renderRightIcon={visible =>

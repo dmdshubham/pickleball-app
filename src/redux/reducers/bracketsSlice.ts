@@ -1,0 +1,88 @@
+import { SliceNames, ToastEnumType } from '@constants/common';
+import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
+import {
+  createMatchesFromPools,
+  getMatchesFromPools,
+  getPoolIdsFromGame,
+  updateScoreForMatches,
+} from '@apis/Services/bracketApiService';
+import { ShowGlobalToast } from '@utils/toastProvider';
+import { UpdateScoreForMatesApiParams } from '@screens/BracketBuilder/BracketPools/types';
+
+export const postCreateMatchFromPools = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/postCreateMatchFromPools`,
+  async (
+    option: { poolIds: string[]; gameDayId: string },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await createMatchesFromPools(
+        option.poolIds,
+        option.gameDayId,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.CREATE_MATCHES_FROM_POOLS);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const patchUpdateScoreForMatches = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/patchUpdateScoreForMatches`,
+  async (params: UpdateScoreForMatesApiParams, { rejectWithValue }) => {
+    try {
+      const response = await updateScoreForMatches(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPDATE_SCORE_FOR_MATCHES);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const fetchMatchesFromPoolId = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/fetchMatchesFromPoolId`,
+  async (poolId: string, { rejectWithValue }) => {
+    try {
+      const response = await getMatchesFromPools(poolId);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_MATCHES_FROM_POOL_ID);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const fetchPoolIdFromGame = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/fetchPoolIdFromGame`,
+  async (gameId: string, { rejectWithValue }) => {
+    try {
+      const response = await getPoolIdsFromGame(gameId);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_POOL_ID_FROM_GAME);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export interface BracketInitialStateProps {
+  loading: boolean;
+  error: string | undefined | null;
+}
+
+const bracketInitialState: BracketInitialStateProps = {
+  loading: false,
+  error: null,
+};
+
+const bracketsSlice = createSlice({
+  name: SliceNames.editPickupGameDetails,
+  initialState: bracketInitialState,
+  reducers: {},
+  extraReducers: builder => {},
+});
+export default bracketsSlice.reducer;

@@ -13,6 +13,7 @@ const ScoreInput = ({
   onChangeValue,
   maxScore,
   maxLength = Length.length2,
+  editable = true
 }: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
 
@@ -71,6 +72,7 @@ const ScoreInput = ({
                 : Color.black
         }
         keyboardType={KeyboardType.NUMBER_PAD}
+        editable={editable}
       />
     </View>
   );

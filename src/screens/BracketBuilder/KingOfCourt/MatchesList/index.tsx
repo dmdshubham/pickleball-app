@@ -1,5 +1,11 @@
-import React, { useState } from 'react';
-import { View, FlatList, TouchableOpacity, ScrollView } from 'react-native';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  View,
+  FlatList,
+  TouchableOpacity,
+  ScrollView,
+  TouchableWithoutFeedback,
+} from 'react-native';
 import {
   ButtonRole,
   Color,
@@ -7,6 +13,7 @@ import {
   FlexDirection,
   FontSizes,
   Fonts,
+  Opacity,
 } from '@constants/common';
 import Text from '@components/Text';
 import {
@@ -16,15 +23,8 @@ import {
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { styles } from './styles';
 import RefreshIcon from '@assets/images/refreshIcon';
-import {
-  friendList,
-  MatchRoundArray,
-  tournamentResults,
-} from '../../../../data/DummyDataList';
-import {
-  FriendsDataPropType,
-  ScoreCardProps,
-} from '@screens/BracketBuilder/types';
+import { friendList } from '../../../../data/DummyDataList';
+import { FriendsDataPropType } from '@screens/BracketBuilder/types';
 import Button from '@components/Button';
 import CommonAlertModal from '@components/CommonAlertModal';
 import SubPlayerModal from '@screens/BracketBuilder/components/SubPlayerModal';
@@ -32,10 +32,59 @@ import PlayerSearchModal from '@screens/BracketBuilder/components/PlayerSearchMo
 import PlayerStatusBadge from '@screens/BracketBuilder/components/PlayerStatusBadge';
 import { formatNumber, rf } from '@utils/commonUtils';
 import EditableScoreCard from '@screens/BracketBuilder/components/EditableScoreCard';
-import { BracketFormatEnum } from '@enums/ENUM';
+import { BracketFormatEnum, PickupGameStatusType, Status } from '@enums/ENUM';
+import { usePickupGames } from '@redux/hooks/usePickupGames';
+import { useTranslation } from 'react-i18next';
+import {
+  GetPickupGameResponseTypes,
+  UpdatedMatchesType,
+} from '../../../../types/common';
+import { updatePoolsMatches } from '../../../../models/bracketMatchesModal';
+import { useFocusEffect } from '@react-navigation/native';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
+import { postCreateMatchFromPools } from '@redux/reducers/bracketsSlice';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { errorMessage } from '@constants/errorMessage';
 
-const MatchesList = ({}) => {
-  const [activeRound, setActiveRound] = useState(CountInt.count2);
+interface MatchesListProps {
+  gameDayId?: string;
+  isOrganizer: boolean;
+  pickupGameInfo?: GetPickupGameResponseTypes | null;
+  gameDayData?: {
+    PickupGameUUID: string;
+    StartTime: string;
+    Status: string;
+    UUID: string;
+    player_count: number;
+  };
+  gameId: string;
+}
+interface SwitchTabPropsTypes {
+  tabItem: {
+    pool_id: string;
+    team_size: number;
+  };
+  idx: number;
+}
+
+const MatchesList = ({
+  gameDayId,
+  isOrganizer,
+  pickupGameInfo,
+  gameId,
+}: MatchesListProps) => {
+  const {
+    loading,
+    matchesPools,
+    poolMatches,
+    fetchPoolIdAndSize,
+    getMatchesFromPool,
+    dispatch,
+  } = usePickupGames();
+
+  const { t } = useTranslation();
+  const [activeRound, setActiveRound] = useState(CountInt.count0);
   const [openCompletedModal, setOpenCompletedModal] = useState<boolean>(false);
   const [openNewRoundModal, setOpenNewRoundModal] = useState<boolean>(false);
   const [openCompleteGameModal, setOpenCompleteGameModal] =
@@ -55,19 +104,78 @@ const MatchesList = ({}) => {
   const [inPlayerDetails, setInPlayerDetails] = useState<
     FriendsDataPropType | undefined
   >(undefined);
+  const [playerCount, setPlayerCount] = useState<number>(CountInt.count0);
+  const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const GameCard = ({ item }: { item: ScoreCardProps }) => {
+  useFocusEffect(
+    useCallback(() => {
+      if (gameId && gameDayId) {
+        getGameDayDetails(gameId, gameDayId);
+      }
+    }, [gameId, gameDayId]),
+  );
+
+  useEffect(() => {
+    if (
+      (gameDayData?.Status === PickupGameStatusType.OptIn ||
+        gameDayData?.Status === PickupGameStatusType.MatchStarted) &&
+      gameDayId
+    ) {
+      fetchPoolIdAndSize(gameDayId);
+    }
+  }, [gameDayId, gameDayData?.Status]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (
+        gameDayData?.Status === PickupGameStatusType.MatchStarted &&
+        matchesPools &&
+        matchesPools?.pools.length > CountInt.count0
+      ) {
+        _handlePoolTabChange({
+          tabItem: matchesPools.pools[CountInt.count0],
+          idx: CountInt.count0,
+        });
+      }
+    }, [matchesPools?.pools, gameDayData?.Status]),
+  );
+  const cardRefs = useRef<{ show: () => void; hide: () => void } | null>(null);
+
+  const handleClickOutside = () => {
+    cardRefs.current?.hide();
+  };
+
+  const GameCard = ({
+    item,
+    index,
+  }: {
+    item: UpdatedMatchesType;
+    index: number;
+  }) => {
+    const gameType =
+      pickupGameInfo?.pickup_game?.format_id === CountInt.count1
+        ? BracketFormatEnum.DOUBLES
+        : BracketFormatEnum.SINGLES;
+
     return (
       <EditableScoreCard
-        topLeftText={item?.match}
+        topLeftText={t('Labels.brackets.match', {
+          number: index + CountInt.count1,
+        })}
+        ref={cardRefs}
         matchesScoreCard
-        gameType={BracketFormatEnum.DOUBLES}
+        gameType={gameType}
         onClickCancelGame={() => setOpenCancelGameModal(true)}
         onPressSubPlayer={() => setShowSubPlayerModal(true)}
-        firstPlayerInfo={item?.team1[CountInt.count0]}
-        secondPlayerInfo={item?.team1[CountInt.count1]}
-        thirdPlayerInfo={item?.team2[CountInt.count0]}
-        fourthPlayerInfo={item?.team2[CountInt.count1]}
+        firstPlayerInfo={item?.player_one_info}
+        secondPlayerInfo={item?.player_two_info}
+        thirdPlayerInfo={item?.player_three_info}
+        fourthPlayerInfo={item?.player_four_info}
+        disabledPlayerButton
+        scoreEditable={false}
+        scoreFormatId={item?.score_format_uuid}
+        roundScores={item?.scores}
       />
     );
   };
@@ -114,12 +222,61 @@ const MatchesList = ({}) => {
     );
   };
 
+  const _handlePoolTabChange = ({ tabItem, idx }: SwitchTabPropsTypes) => {
+    setActiveRound(idx);
+    getMatchesFromPool(tabItem.pool_id);
+    setPlayerCount(tabItem.team_size);
+  };
+
+  let updateMatchesData = poolMatches
+    ? updatePoolsMatches(poolMatches?.results?.system_matches_info)
+    : [];
+
+  const _handleStartMatches = async () => {
+    if (gameDayId && matchesPools) {
+      const poolsIds = matchesPools?.pools.map(val => val.pool_id);
+      setIsLoading(true);
+      try {
+        await dispatch(
+          postCreateMatchFromPools({
+            poolIds: poolsIds,
+            gameDayId: gameDayId,
+          }),
+        )
+          .then(res => {
+            if (res.meta.requestStatus === Status.FULLFILLED) {
+              getGameDayDetails(gameId, gameDayId);
+            }
+          })
+          .finally(() => setIsLoading(false));
+      } catch (error) {
+        sentryCaptureException(error, errorMessage.ERROR_START_MATCHES_FROM_POOLS);
+      } finally {
+        setIsLoading(false);
+      }
+    }
+  };
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      <ScrollView showsVerticalScrollIndicator={false} style={styles.container}>
+      {loading || !poolMatches?.results?.system_matches_info || isLoading && (
+        <ActivityIndicatorComponent
+          visible={loading || !poolMatches?.results?.system_matches_info || isLoading}
+        />
+      )}
+      {gameDayData?.Status === PickupGameStatusType.MatchStarted ? (
+        <>
+    <ScrollView
+    showsVerticalScrollIndicator={false}
+    style={styles.container}>
+    <TouchableWithoutFeedback onPress={handleClickOutside}>
+    <View>
+      {isOrganizer && (
         <View style={styles.startMatchContainer}>
           <Text
-            content={'10 matches remain'} // TODO : wIt will receive from API
+            content={t('Labels.brackets.matchesRemaining', {
+              totalMatches: 11,
+            })}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
             style={styles.remainMatch}
@@ -138,7 +295,9 @@ const MatchesList = ({}) => {
             </View>
           </TouchableOpacity>
         </View>
+      )}
 
+        {/* {isOrganizer && (
         <TouchableOpacity
           onPress={() => setBackToRoundModal(true)}
           style={[styles.startOverContainer, styles.backRoundButton]}>
@@ -149,18 +308,27 @@ const MatchesList = ({}) => {
             style={styles.remainMatch}
           />
         </TouchableOpacity>
+      )} */}
 
+      {matchesPools && (
         <ScrollView
           showsHorizontalScrollIndicator={false}
           horizontal
           style={styles.roundsRow}>
-          {MatchRoundArray.map((round, index) => (
+          {matchesPools?.pools.map((round, index) => (
             <TouchableOpacity
               key={index}
               style={styles.roundsView}
-              onPress={() => setActiveRound(index)}>
+              onPress={() =>
+                _handlePoolTabChange({
+                  tabItem: round,
+                  idx: index,
+                })
+              }>
               <Text
-                content={round}
+                content={t('Labels.brackets.pool', {
+                  number: index + CountInt.count1,
+                })}
                 fontFamily={Fonts.workSansMedium}
                 fontSize={FontSizes.fontMedium1}
                 style={[
@@ -176,25 +344,63 @@ const MatchesList = ({}) => {
             </TouchableOpacity>
           ))}
         </ScrollView>
-
+        )}
+        <Text
+          fontFamily={Fonts.sfProRegular}
+          fontSize={FontSizes.fontSmall2}
+          style={styles.poolDesTextStyle}
+          content={t('Labels.brackets.poolMatchDescription', {
+            pool: activeRound + CountInt.count1,
+            player: playerCount,
+            matches: poolMatches?.remaining_matches,
+          })}
+        />
         <FlatList
-          data={tournamentResults}
-          extraData={tournamentResults}
+          data={updateMatchesData}
+          extraData={updateMatchesData}
           renderItem={GameCard}
           scrollEnabled={false}
-          keyExtractor={item => item.id}
+          keyExtractor={(_, index) => index?.toString()}
           contentContainerStyle={styles.list}
         />
-
         <Button
           onPress={() => setOpenCompletedModal(true)}
+          activeOpacity={Opacity.opacity7}
           color={Color.chineseBlack}
           title={'Buttons.COMPLETE'}
           role={ButtonRole.primary}
           style={bracketBuilderStyles.inviteCardTitleText}
         />
+              </View>
+            </TouchableWithoutFeedback>
       </ScrollView>
-
+        </>
+      ) : (
+        <>
+          <View style={bracketBuilderStyles.groupCreatedMatchesText}>
+            <Text
+              fontFamily={Fonts.sfProRegular}
+              fontSize={FontSizes.fontMedium1}
+              color={Color.lightWhite}
+              content={
+            isOrganizer && gameDayData?.Status === PickupGameStatusType.OptIn
+                  ? 'Labels.brackets.groupCreatedClickToStart'
+                  : 'Labels.brackets.matchesNotStarted'
+              }
+            />
+          </View>
+          { isOrganizer && gameDayData?.Status === PickupGameStatusType.OptIn && (
+            <Button
+              onPress={_handleStartMatches}
+              activeOpacity={Opacity.opacity7}
+              color={Color.chineseBlack}
+              title={'Buttons.START_MATCHES'}
+              role={ButtonRole.primary}
+              style={bracketBuilderStyles.startMatchesButton}
+            />
+          )}
+        </>
+      )}
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={startOverModal}

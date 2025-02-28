@@ -13,6 +13,7 @@ import ProfileRatingCard from '@components/ProfileRatingCard';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Length,
@@ -41,6 +42,7 @@ import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 
+// eslint-disable-next-line complexity
 const GamesCreated = ({
   isGameAccepted,
   isOrganiser,
@@ -200,6 +202,21 @@ const GamesCreated = ({
     setIsInviteAccepted(true);
     setShowJoinSuccess(false);
   };
+  const ListEmptyComponent = () => {
+    return (
+      <View style={{ alignItems: 'center' }}>
+        <EmptyFriendsIcon fillRule="evenodd" style={styles.emptyFriendsIcon} />
+        <View style={bracketBuilderStyles.descriptionText}>
+          <Text
+            content="Labels.common.notInvitedAnyPlayersDes"
+            fontFamily={Fonts.sfProRegular}
+            fontSize={rf(FontSizes.fontMedium1)}
+            color={Color.lightWhite}
+          />
+        </View>
+      </View>
+    );
+  };
 
   const isInvitable = () => {
     if (isOrganiser || isInviteEnable) {
@@ -213,8 +230,23 @@ const GamesCreated = ({
     setIsInviteAccepted(isGameAccepted);
   }, [isGameAccepted]);
 
+  const isShowTabs =
+    updatedGameInvitations &&
+    (updatedGameInvitations?.response.playing.count > CountInt.count1 ||
+      updatedGameInvitations?.response.not_playing.count > CountInt.count1 ||
+      updatedGameInvitations?.response.waitlisted.count > CountInt.count1 ||
+      updatedGameInvitations?.response.invited.count > CountInt.count1);
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
+      {loading ||
+        (isInviteListNotPrepared && (
+          <ActivityIndicatorComponent
+            style={styles.loaderBg}
+            withModal={false}
+            visible={loading || isInviteListNotPrepared}
+          />
+        ))}
       <View style={styles.buttonContainer}>
         <Button
           width={Percentages.hundred}
@@ -228,33 +260,27 @@ const GamesCreated = ({
           rightImageComponent={<PlusBlack />}
         />
       </View>
-      {loading || isInviteListNotPrepared ? (
-        <ActivityIndicatorComponent
-          style={styles.loaderBg}
-          visible={loading || isInviteListNotPrepared}
-          withModal={false}
-        />
-      ) : (
-        <>
-          <Fragment>
-            {updatedGameInvitations?.response && (
-              <ScrollableTabs
-                tabs={updatedGameInvitations?.response}
-                onTabChange={handleScrollableTabPress}
-              />
-            )}
-            <FlatList
-              data={memberList}
-              extraData={memberList}
-              scrollEnabled={true}
-              keyExtractor={item => item?.uuid?.toString()}
-              renderItem={renderProfiles}
-              contentContainerStyle={styles.playerList}
-              ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
-            />
-          </Fragment>
-        </>
-      )}
+      {!isShowTabs ? <ListEmptyComponent /> : null}
+      <Fragment>
+        {isShowTabs && updatedGameInvitations?.response && (
+          <ScrollableTabs
+            tabs={updatedGameInvitations?.response}
+            onTabChange={handleScrollableTabPress}
+          />
+        )}
+        {isShowTabs ? (
+          <FlatList
+            data={memberList}
+            extraData={memberList}
+            scrollEnabled={true}
+            keyExtractor={item => item?.uuid?.toString()}
+            renderItem={renderProfiles}
+            contentContainerStyle={styles.playerList}
+            ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
+            showsVerticalScrollIndicator={false}
+          />
+        ) : null}
+      </Fragment>
       {!isInviteAccepted && (
         <GameNotAcceptedButton
           handlePressAccept={handlePressAccept}

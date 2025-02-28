@@ -151,10 +151,32 @@ export interface EditableScoreCardProp {
   topLeftText?: string;
   onClickCancelGame?: () => void;
   onPressSubPlayer?: () => void;
-  firstPlayerInfo?: { player: string };
-  secondPlayerInfo?: { player: string };
-  thirdPlayerInfo?: { player: string };
-  fourthPlayerInfo?: { player: string };
+  firstPlayerInfo?: MatchPlayerTypeProps;
+  secondPlayerInfo?: MatchPlayerTypeProps;
+  thirdPlayerInfo?: MatchPlayerTypeProps;
+  fourthPlayerInfo?: MatchPlayerTypeProps;
+  disabledPlayerButton?: boolean;
+  scoreEditable?: boolean;
+  scoreFormatId?: string;
+  roundScores: {
+    team_one_game_one_score: number;
+    team_one_game_two_score: number;
+    team_one_game_three_score: number;
+    team_one_game_four_score: number;
+    team_one_game_five_score: number;
+    team_two_game_one_score: number;
+    team_two_game_two_score: number;
+    team_two_game_three_score: number;
+    team_two_game_four_score: number;
+    team_two_game_five_score: number;
+  };
+}
+
+export interface MatchPlayerTypeProps {
+  name: string;
+  profile: string;
+  country: string;
+  uuid: string;
 }
 
 export interface AddPlayerProps {
@@ -173,6 +195,7 @@ export interface ScoreInputTypeProps {
   isError?: boolean;
   maxScore?: number | string;
   maxLength?: number;
+  editable?: boolean;
 }
 
 export interface AlertModalDataTypes {
@@ -240,15 +263,6 @@ export interface GamesCreatedProps {
   isGameAccepted: boolean;
   gameId?: string;
   isOrganiser?: boolean;
-  playersPlayingData: {
-    first_name: string;
-    handle: string;
-    is_admin: boolean;
-    joined_at: string;
-    last_name: string;
-    member_id: string;
-    profile_picture: string;
-  }[];
   showPlayerNameWithIcon?: boolean;
   gameDayId?: string;
   gameDayData: {
@@ -368,11 +382,13 @@ export interface CellTextComponentTypes {
 export interface LeaderBoardPlayerTypes {
   style?: ViewProps['style'];
   isDoubles?: boolean;
-  playerName: string;
-  playerProfile: string;
   partnerName?: string;
   partnerProfile?: string;
   serialNumber: string;
+  playerName1: string;
+  playerName2: string;
+  playerProfile1: string;
+  playerProfile2: string;
 }
 export interface PickupGamesDataType {
   age_range_from: number;
@@ -432,4 +448,8 @@ export interface RenderLeaderBoardItemProps {
 export interface BracketPoolsParams {
   gameId: string;
   gameDayId: string;
+}
+export interface BracketLeaderBoardParams {
+  gameDayId: string;
+  isOrganizer?: boolean;
 }
