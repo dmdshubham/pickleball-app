@@ -171,6 +171,8 @@ const BracketPools = ({
       const data = {
         pool_config: poolConfig,
         game_day_id: gameDayId,
+        pool_max_court: selectedCourtPoolsValue,
+        pool_size: selectedPoolsValue,
       };
       CreatePoolGameDay(data);
     }
@@ -475,7 +477,7 @@ const BracketPools = ({
                 gameDayData?.Status == PickupGameStatusType.GameComplete ? (
                   <Text
                     style={styles.courtNumberText}
-                    content={'Labels.brackets.anyCourtCount'}
+                    content={gameDayData.PoolMaxCourt}
                   />
                 ) : (
                   <CustomeDropDown
@@ -497,13 +499,14 @@ const BracketPools = ({
                 />
               </View>
               <View style={styles.playerSelectionRowView}>
-                {gameDayData?.Status == PickupGameStatusType.MatchStarted ? (
+                {gameDayData?.Status == PickupGameStatusType.MatchStarted ||
+                gameDayData?.Status == PickupGameStatusType.GameComplete ? (
                   <Text
                     style={[
                       styles.courtNumberText,
                       { marginBottom: 16, marginTop: 8 },
                     ]}
-                    content={`1 of 1`} // TODO : Missing key from BE
+                    content={gameDayData.PoolSize}
                   />
                 ) : (
                   <CustomeDropDown

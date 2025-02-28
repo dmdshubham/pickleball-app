@@ -44,6 +44,7 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
+import { useFocusEffect } from '@react-navigation/native';
 
 interface GameDayItemProps {
   uuid: string;
@@ -96,17 +97,12 @@ const MyGames = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  useEffect(() => {
-    fetchMyGames(CountInt.count1);
-    fetchPickupInvitations(CountInt.count1, CountInt.count10);
-  }, [selectedTab]);
-
-  useEffect(() => {
-    if (requestActionSuccess) {
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+  useFocusEffect(
+    useCallback(() => {
       fetchMyGames(CountInt.count1);
-    }
-  }, [requestActionSuccess]);
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+    }, [selectedTab, requestActionSuccess]),
+  );
 
   const gameEmptyList = () => {
     return (

@@ -21,6 +21,10 @@ export const styles = StyleSheet.create({
   safeAreaContainer: {
     backgroundColor: Color.black,
   },
+  safeArea: {
+    backgroundColor: Color.chineseBlack,
+    flex: Spacing.xSmall1,
+  },
   container: {
     flex: Spacing.xSmall1,
     paddingHorizontal: rw(Spacing.large3),
