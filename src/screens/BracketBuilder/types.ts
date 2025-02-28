@@ -453,4 +453,5 @@ export interface BracketPoolsParams {
 export interface BracketLeaderBoardParams {
   gameDayId: string;
   isOrganizer?: boolean;
+  gameId: string;
 }

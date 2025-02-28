@@ -163,6 +163,9 @@ const PickupCreatedGames = () => {
           <LeaderBoard
             gameDayId={gameDayData?.UUID}
             isOrganizer={isOrganiser}
+            gameDayData={gameDayData}
+            getGameDayDetails={getGameDayDetails}
+            gameId={gameId}
           />
         );
       case BracketBuilderEnum.EDIT.toLowerCase():
