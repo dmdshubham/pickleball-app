@@ -579,7 +579,8 @@ export enum SliceNames {
   getPoolGameDay = 'getPoolGameDay',
   getLeaderBoard = 'getLeaderBoard',
   getMatchesByGroupId = 'getMatchesByGroupId',
-  bracketsSlice = 'bracketsSlice'
+  bracketsSlice = 'bracketsSlice',
+  cancelMatch = 'cancelMatch',
 }
 
 export enum GameType {
