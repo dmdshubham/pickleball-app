@@ -173,11 +173,12 @@ const GamesCreated = ({
   const handlePressAccept = useCallback(() => {
     setIsAcceptPressed(true);
     acceptPickupGameRequest(gameId, gameDayId);
-  }, []);
+  }, [gameId, gameDayId]);
+
   const handlePressDecline = useCallback(() => {
     setIsDeclinePressed(true);
     rejectPickupGameRequest(gameId, gameDayId);
-  }, []);
+  }, [gameId, gameDayId]);
 
   const continueJoinGame = () => {
     setIsInviteAccepted(true);
