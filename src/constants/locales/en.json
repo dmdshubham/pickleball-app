@@ -79,7 +79,9 @@
     "SAVE_CHANGES": "Save changes",
     "DUPLICATE": "Duplicate",
     "YES": "Yes",
-    "COMPLETE_ALL_MATCHES": "Complete all matches"
+    "COMPLETE_ALL_MATCHES": "Complete all matches",
+    "BAN": "Ban"
+
   },
 
   "Placeholders": {
@@ -917,6 +919,8 @@
     "ageRangeError": "Please enter a valid age range (e.g. 10 to 90).",
     "ratingRangeError": "Please enter a valid rating range.",
     "banUserError": "Error banning user", 
-    "muteUserError": "Error muting user"
+    "muteUserError": "Error muting user",
+    "banUserHeading": "Ban User",
+    "banUserDesc": "Are you sure you want to ban this user permanently?"
   }
 }

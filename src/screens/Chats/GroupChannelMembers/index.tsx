@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, TouchableOpacity, Image } from 'react-native';
 import {
   useSendbirdChat,
@@ -22,6 +22,7 @@ import { GROUP_CHANNEL_MEMBERS } from '@constants/screens';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { useTranslation } from 'react-i18next';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import { ConfirmationAlert } from '@components/ConfirmationAlert';
 
 const GroupChannelMembers = ({ route: { params } }: any) => {
   const { sdk } = useSendbirdChat();
@@ -30,9 +31,9 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
   const userProps = useUserTrackingProps();
   const { t } = useTranslation();
 
-  //TODO: COMMENTED FOR THE TIME BEING UNTILL WE HAVE THE FUNCTIONALITY READY FOR THIS
+  const [selectedUser, setSelectedUser] = useState<SendbirdUser | null>(null);
+  const [showConfirmation, setShowConfirmation] = useState<boolean>(false);
 
-  // const addNewMember = () => {};
   const navigateToBack = () => goBack();
   const navigateToGroupChannelInvite = () => {};
 
@@ -47,20 +48,35 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
     ),
   });
 
-  const handleUserAction = async (
-    user: SendbirdUser, 
-    action: ChatEnum.ban | ChatEnum.mute
-  ) => {
+  const handleUserAction = (user: SendbirdUser, action: ChatEnum.ban | ChatEnum.mute) => {
+    if (action === ChatEnum.ban) {
+      setSelectedUser(user);
+      setShowConfirmation(true);
+      return;
+    }
+    muteUser(user);
+  };
+
+  const confirmBanUser = async () => {
+    if (!selectedUser) {
+      return;
+    }
+
     try {
-      if (action === ChatEnum.ban) {
-        // TODO: confirmation dialog to show before ban the user
-        await channel?.banUser(user, -1, ChatEnum.ban); // -1 is to ban permanently or we can spcify time
-      } else if (action === ChatEnum.mute) {
-        await channel?.muteUser(user, -1, ChatEnum.mute);
-      }
+      await channel?.banUser(selectedUser, -1, ChatEnum.ban); // -1 is for permanent ban
     } catch (error) {
-      const errorMessage = action === ChatEnum.ban ? 'Alert.banUserError' : 'Alert.muteUserError';
-      ShowGlobalToast(errorMessage, ToastEnumType.error, Timeout.timeout3Sec);
+      ShowGlobalToast(t('Alert.banUserError'), ToastEnumType.error, Timeout.timeout3Sec);
+    } finally {
+      setShowConfirmation(false);
+      setSelectedUser(null);
+    }
+  };
+
+  const muteUser = async (user: SendbirdUser) => {
+    try {
+      await channel?.muteUser(user, -1, ChatEnum.mute);
+    } catch (error) {
+      ShowGlobalToast(t('Alert.muteUserError'), ToastEnumType.error, Timeout.timeout3Sec);
     }
   };
 
@@ -70,7 +86,7 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
         {
           title: Labels.chatFeed.Ban,
           titleColor: Color.red,
-          onPress: () => handleUserAction(user, ChatEnum.ban)
+          onPress: () => handleUserAction(user, ChatEnum.ban),
         },
         { title: Labels.chatFeed.Mute, onPress: () => handleUserAction(user, ChatEnum.mute) },
       ],
@@ -121,8 +137,21 @@ const GroupChannelMembers = ({ route: { params } }: any) => {
         channel={channel}
         onPressHeaderLeft={navigateToBack}
         onPressHeaderRight={navigateToGroupChannelInvite}
-        renderUser={user => renderAllUser(user)}
+        renderUser={(user) => renderAllUser(user)}
       />
+
+      {showConfirmation && (
+        <View style={styles.confirmationOverlay}>
+          <ConfirmationAlert
+            heading={'Alert.banUserHeading'}
+            message={'Alert.banUserDesc'}
+            cancelText={'Buttons.CANCEL'}
+            continueText={'Buttons.BAN'}
+            onHandleCancel={() => setShowConfirmation(false)}
+            onHandleContinue={confirmBanUser}
+          />
+        </View>
+      )}
     </CommonSafeAreaView>
   );
 };
