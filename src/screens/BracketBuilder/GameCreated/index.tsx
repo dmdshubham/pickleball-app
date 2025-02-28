@@ -236,17 +236,14 @@ const GamesCreated = ({
       updatedGameInvitations?.response.not_playing.count > CountInt.count1 ||
       updatedGameInvitations?.response.waitlisted.count > CountInt.count1 ||
       updatedGameInvitations?.response.invited.count > CountInt.count1);
-
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      {loading ||
-        (isInviteListNotPrepared && (
-          <ActivityIndicatorComponent
-            style={styles.loaderBg}
-            withModal={false}
-            visible={loading || isInviteListNotPrepared}
-          />
-        ))}
+      {(loading || isInviteListNotPrepared) && (
+        <ActivityIndicatorComponent
+          style={styles.loaderBg}
+          visible={loading || isInviteListNotPrepared}
+        />
+      )}
       <View style={styles.buttonContainer}>
         <Button
           width={Percentages.hundred}
