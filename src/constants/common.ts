@@ -725,6 +725,7 @@ export enum ChatEnum {
   none = 'none',
   oparator = 'operator',
   games = 'games',
+  mute = 'mute'
 }
 
 export enum LoaderSize {
