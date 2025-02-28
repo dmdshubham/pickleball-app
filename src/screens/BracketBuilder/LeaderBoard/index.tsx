@@ -16,7 +16,7 @@ import { styles } from './styles';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { BracketLeaderBoardParams } from '../types';
 
-const LeaderBoard = ({ gameDayId }: BracketLeaderBoardParams) => {
+const LeaderBoard = ({ gameDayId, isOrganizer }: BracketLeaderBoardParams) => {
   const [showCompleteGameModal, setShowCompleteGameModal] =
     useState<boolean>(false);
   const [showConfirmationGameModal, setShowConfirmationModal] =
@@ -74,14 +74,16 @@ const LeaderBoard = ({ gameDayId }: BracketLeaderBoardParams) => {
         keyExtractor={(item, index) => `${item.title}${index}`}
       />
 
-      <Button
-        style={leaderBoardStyles.completeButtonStyle}
-        activeOpacity={Opacity.opacity7}
-        onPress={() => setShowCompleteGameModal(true)}
-        width={Percentages.percent90}
-        role={ButtonRole.primary}
-        title="Buttons.COMPLETE"
-      />
+      {isOrganizer && (
+        <Button
+          style={leaderBoardStyles.completeButtonStyle}
+          activeOpacity={Opacity.opacity7}
+          onPress={() => setShowCompleteGameModal(true)}
+          width={Percentages.percent90}
+          role={ButtonRole.primary}
+          title="Buttons.COMPLETE"
+        />
+      )}
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={showCompleteGameModal}

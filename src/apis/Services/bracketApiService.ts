@@ -12,6 +12,7 @@ import {
   CreatePoolGameDayDataTypes,
   OptOutBodyTypes,
   PoolSettingsData,
+  UpdateScoreForMatesApiParams,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 
@@ -100,5 +101,36 @@ export const pickupGameGameDayDetail = async (
 ) => {
   const url = `${PICKUP_GAME_ENDPOINT}/${API_ENDPOINTS.GAME_DAY}/${params?.gameId}/${params?.gameDayId}`;
   const response = await getData(url);
+  return response;
+};
+
+export const createMatchesFromPools = async (
+  params: string[],
+  gameDayId: string,
+) => {
+  const response = await postData(
+    API_ENDPOINTS.CREATE_MATCHES_FROM_POOLS + gameDayId,
+    params,
+  );
+  return response;
+};
+
+export const getMatchesFromPools = async (poolId: string) => {
+  const response = await getData(API_ENDPOINTS.GET_MATCHES_FROM_POOLS + poolId);
+  return response;
+};
+
+export const updateScoreForMatches = async (
+  params: UpdateScoreForMatesApiParams,
+) => {
+  const response = await patchData(
+    API_ENDPOINTS.UPDATE_SCORE_FOR_MATCHES,
+    params,
+  );
+  return response;
+};
+
+export const getPoolIdsFromGame = async (gameId: string) => {
+  const response = await getData(API_ENDPOINTS.GET_POOL_ID_FROM_GAME + gameId);
   return response;
 };

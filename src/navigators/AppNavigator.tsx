@@ -54,6 +54,7 @@ import RecordYourGames from '@screens/BracketBuilder/RecordYourGame';
 
 import BracketCourtList from '@screens/BracketBuilder/KingOfCourt/BracketCourtList';
 import BracketGameDetails from '@screens/BracketBuilder/GameDetails';
+import PickupCreatedGames from '@screens/BracketBuilder/PickupCreatedGames';
 
 const AppStack = createStackNavigator();
 
@@ -216,6 +217,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.BRACKET_GAME_DETAILS}
         component={BracketGameDetails}
+      />
+      <AppStack.Screen
+        name={screens.PICKUP_CREATED_GAMES}
+        component={PickupCreatedGames}
       />
     </AppStack.Navigator>
   );

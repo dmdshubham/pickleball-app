@@ -61,15 +61,13 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
   };
 
   const showGameInfo = () => {
-    navigate(BRACKET_PICKUP_PICKLEBALL, {
-      screen: PICKUP_CREATED_GAMES,
-      params: {
-        gameId: gameData.uuid,
-        isGameAccepted: false,
-        isOrganiser: isUserOrganiser(),
-        gameFormatId: gameData.game_format_id,
-        gameDayId: gameData.game_day_id,
-      },
+    navigate(PICKUP_CREATED_GAMES, {
+      gameId: gameData.uuid,
+      isGameAccepted: false,
+      isOrganiser: isUserOrganiser(),
+      gameFormatId: gameData.game_format_id,
+      gameDayId: gameData.game_day_id,
+      gameName: gameData?.name
     });
   };
 

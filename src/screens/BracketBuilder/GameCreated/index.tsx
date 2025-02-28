@@ -13,6 +13,7 @@ import ProfileRatingCard from '@components/ProfileRatingCard';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Length,
@@ -38,11 +39,11 @@ import {
 } from '@react-navigation/native';
 import Text from '@components/Text';
 import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const GamesCreated = ({
   isGameAccepted,
   isOrganiser,
-  playersPlayingData,
   showPlayerNameWithIcon,
   gameDayData,
 }: GamesCreatedProps) => {
@@ -67,7 +68,8 @@ const GamesCreated = ({
     acceptPickupGameRequest,
     rejectPickupGameRequest,
     requestActionSuccess,
-  } = useGameRequest();
+    loading
+  } = useGameRequest();  
 
   const [updatedGameInvitations, setUpdatedGameInvitations] =
     useState<UpdatedGameInvitations | null>(null);
@@ -189,7 +191,7 @@ const GamesCreated = ({
   };
   const ListEmptyComponent = () => {
     return (
-      <View>
+      <View style={{ alignItems: 'center' }}>
         <EmptyFriendsIcon fillRule="evenodd" style={styles.emptyFriendsIcon} />
         <View style={bracketBuilderStyles.descriptionText}>
           <Text
@@ -212,8 +214,17 @@ const GamesCreated = ({
       return true;
     }
   };
+
+  const isShowTabs =
+    updatedGameInvitations &&
+    (updatedGameInvitations?.response.playing.count > CountInt.count1 ||
+      updatedGameInvitations?.response.not_playing.count > CountInt.count1 ||
+      updatedGameInvitations?.response.waitlisted.count > CountInt.count1 ||
+      updatedGameInvitations?.response.invited.count > CountInt.count1);
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
+     {loading && <ActivityIndicatorComponent visible={loading} />}
       <View style={styles.buttonContainer}>
         <Button
           width={Percentages.hundred}
@@ -227,17 +238,15 @@ const GamesCreated = ({
           rightImageComponent={<PlusBlack />}
         />
       </View>
-      {!playersPlayingData || playersPlayingData?.length === Length.length0 ? (
-        <ListEmptyComponent />
-      ) : null}
-      {playersPlayingData?.length > Length.length0 ? (
-        <Fragment>
-          {updatedGameInvitations?.response && (
-            <ScrollableTabs
-              tabs={updatedGameInvitations?.response}
-              onTabChange={handleScrollableTabPress}
-            />
-          )}
+      {!isShowTabs ? <ListEmptyComponent /> : null}
+      <Fragment>
+        {isShowTabs && (
+          <ScrollableTabs
+            tabs={updatedGameInvitations?.response}
+            onTabChange={handleScrollableTabPress}
+          />
+        )}
+        {isShowTabs ? (
           <FlatList
             data={memberList}
             extraData={memberList}
@@ -246,9 +255,10 @@ const GamesCreated = ({
             renderItem={renderProfiles}
             contentContainerStyle={styles.playerList}
             ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
+            showsVerticalScrollIndicator={false}
           />
-        </Fragment>
-      ) : null}
+        ) : null}
+      </Fragment>
       {!isInviteAccepted && (
         <GameNotAcceptedButton
           handlePressAccept={handlePressAccept}
