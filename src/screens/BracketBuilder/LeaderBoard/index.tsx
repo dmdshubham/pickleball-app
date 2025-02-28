@@ -13,20 +13,20 @@ import { leaderBoardStyles } from '../styles';
 import LeaderBoardTable from '../components/LeaderBoardTable';
 import { useGetLeaderBoardData } from './hooks/useGetLeaderBoardData';
 import { styles } from './styles';
-interface LeaderBoardPropTypes {
-  isOrganizer?: boolean;
-}
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { BracketLeaderBoardParams } from '../types';
 
-const LeaderBoard = ({ isOrganizer }: LeaderBoardPropTypes) => {
+const LeaderBoard = ({ gameDayId, isOrganizer }: BracketLeaderBoardParams) => {
   const [showCompleteGameModal, setShowCompleteGameModal] =
     useState<boolean>(false);
   const [showConfirmationGameModal, setShowConfirmationModal] =
     useState<boolean>(false);
   const [playerData, setPlayerData] = useState<Array<Object>>([]);
-  const { getLeaderBoard, leaderBoardData } = useGetLeaderBoardData();
+  const { getLeaderBoard, leaderBoardData, loading } = useGetLeaderBoardData();
   useEffect(() => {
-    const pooId = 'd6abf38b-210e-481d-bc5f-5771a5bb2f93';
-    getLeaderBoard(pooId);
+    if (gameDayId) {
+      getLeaderBoard(gameDayId);
+    }
   }, []);
 
   useEffect(() => {
@@ -57,6 +57,7 @@ const LeaderBoard = ({ isOrganizer }: LeaderBoardPropTypes) => {
   }, [leaderBoardData]);
   return (
     <View style={leaderBoardStyles.container}>
+      <ActivityIndicatorComponent visible={loading} />
       <FlatList
         style={styles.leaderBoardContainer}
         contentContainerStyle={styles.leaderBoardView}
@@ -73,16 +74,16 @@ const LeaderBoard = ({ isOrganizer }: LeaderBoardPropTypes) => {
         keyExtractor={(item, index) => `${item.title}${index}`}
       />
 
-    {isOrganizer && (
-      <Button
-        style={leaderBoardStyles.completeButtonStyle}
-        activeOpacity={Opacity.opacity7}
-        onPress={() => setShowCompleteGameModal(true)}
-        width={Percentages.percent90}
-        role={ButtonRole.primary}
-        title="Buttons.COMPLETE"
-      />
-    )}
+      {isOrganizer && (
+        <Button
+          style={leaderBoardStyles.completeButtonStyle}
+          activeOpacity={Opacity.opacity7}
+          onPress={() => setShowCompleteGameModal(true)}
+          width={Percentages.percent90}
+          role={ButtonRole.primary}
+          title="Buttons.COMPLETE"
+        />
+      )}
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={showCompleteGameModal}

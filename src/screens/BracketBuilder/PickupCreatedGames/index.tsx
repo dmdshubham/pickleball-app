@@ -54,8 +54,7 @@ const PickupCreatedGames = () => {
     gameName,
   } = route.params;
 
-  const { getGameDayDetails, gameDayData } =
-    usePickupGameDayDetail();
+  const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
   const {
     getPickupGameData,
     pickupGameData,
@@ -156,7 +155,12 @@ const PickupCreatedGames = () => {
           />
         );
       case BracketBuilderEnum.STATS:
-        return <LeaderBoard isOrganizer={isOrganiser} />;
+        return (
+          <LeaderBoard
+            gameDayId={gameDayData?.UUID}
+            isOrganizer={isOrganiser}
+          />
+        );
       case BracketBuilderEnum.EDIT.toLowerCase():
         return (
           <ScrambleBasicInfo
