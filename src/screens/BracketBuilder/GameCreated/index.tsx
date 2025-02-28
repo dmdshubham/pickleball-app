@@ -238,12 +238,14 @@ const GamesCreated = ({
       updatedGameInvitations?.response.invited.count > CountInt.count1);
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-      {(loading || isInviteListNotPrepared) && (
+      {/* will work on this loader later */}
+      {/* {(loading || isInviteListNotPrepared) && (
         <ActivityIndicatorComponent
           style={styles.loaderBg}
           visible={loading || isInviteListNotPrepared}
+          withModal={true}
         />
-      )}
+      )} */}
       <View style={styles.buttonContainer}>
         <Button
           width={Percentages.hundred}
