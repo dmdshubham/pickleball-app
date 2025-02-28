@@ -1,5 +1,11 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, ScrollView, TextInput, TouchableOpacity } from 'react-native';
+import {
+  View,
+  ScrollView,
+  TextInput,
+  TouchableOpacity,
+  SafeAreaView,
+} from 'react-native';
 import {
   ButtonRole,
   Color,
@@ -74,6 +80,7 @@ import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails'
 import { useDeletePickupGame } from '@redux/hooks/useDeletePickupGame';
 import { useDispatch } from 'react-redux';
 import { resetDeleteGameAction } from '@redux/reducers/deletePickupGameSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -428,7 +435,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   };
 
   return (
-    <CommonSafeAreaView style={createAndPlayStyles.safeArea}>
+    <SafeAreaView style={styles.safeArea}>
+      <ActivityIndicatorComponent visible={loading} />
       <View style={isEdit ? styles.editContainer : styles.container}>
         <ScrollView showsVerticalScrollIndicator={false}>
           {isEdit ? (
@@ -881,7 +889,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
         </View>
       </CustomBottomSheet>
-    </CommonSafeAreaView>
+    </SafeAreaView>
   );
 };
 
