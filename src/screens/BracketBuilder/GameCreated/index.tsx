@@ -55,6 +55,9 @@ const GamesCreated = ({
   const gameId = gameDayData?.PickupGameUUID;
   const gameDayId = gameDayData?.UUID;
 
+  console.log('🚀 ~ gameId:', gameId);
+  console.log('🚀 ~ gameDayId:', gameDayId);
+
   const navigation = useNavigation<NavigationProp<any>>();
   const dispatch = useDispatch();
   const [isAcceptPressed, setIsAcceptPressed] = useState<boolean>(false);
@@ -173,11 +176,12 @@ const GamesCreated = ({
   const handlePressAccept = useCallback(() => {
     setIsAcceptPressed(true);
     acceptPickupGameRequest(gameId, gameDayId);
-  }, []);
+  }, [gameId, gameDayId]);
+
   const handlePressDecline = useCallback(() => {
     setIsDeclinePressed(true);
     rejectPickupGameRequest(gameId, gameDayId);
-  }, []);
+  }, [gameId, gameDayId]);
 
   const continueJoinGame = () => {
     setIsInviteAccepted(true);
