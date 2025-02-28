@@ -13,8 +13,11 @@ import { leaderBoardStyles } from '../styles';
 import LeaderBoardTable from '../components/LeaderBoardTable';
 import { useGetLeaderBoardData } from './hooks/useGetLeaderBoardData';
 import { styles } from './styles';
+interface LeaderBoardPropTypes {
+  isOrganizer?: boolean;
+}
 
-const LeaderBoard = () => {
+const LeaderBoard = ({ isOrganizer }: LeaderBoardPropTypes) => {
   const [showCompleteGameModal, setShowCompleteGameModal] =
     useState<boolean>(false);
   const [showConfirmationGameModal, setShowConfirmationModal] =
@@ -70,6 +73,7 @@ const LeaderBoard = () => {
         keyExtractor={(item, index) => `${item.title}${index}`}
       />
 
+    {isOrganizer && (
       <Button
         style={leaderBoardStyles.completeButtonStyle}
         activeOpacity={Opacity.opacity7}
@@ -78,6 +82,7 @@ const LeaderBoard = () => {
         role={ButtonRole.primary}
         title="Buttons.COMPLETE"
       />
+    )}
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={showCompleteGameModal}

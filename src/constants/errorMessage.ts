@@ -10,5 +10,6 @@ export const errorMessage = {
   NO_QUERY_STRING: 'No query string found in the URL',
   NO_JOINING_CODE:'Joining code not available.',
   THEME_ERROR: 'useTheme must be used within ThemeProvider',
-  FAILED_TO_RETRIVE_LOCATION: 'Failed to get valid location'
+  FAILED_TO_RETRIVE_LOCATION: 'Failed to get valid location',
+  ERROR_START_MATCHES_FROM_POOLS:"Error start matches from pools"
 };

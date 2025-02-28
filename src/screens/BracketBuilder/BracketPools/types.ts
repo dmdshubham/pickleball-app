@@ -136,3 +136,12 @@ export interface PoolPlayerType {
   poolId: string;
   teamId: string;
 }
+export interface UpdateScoreForMatesApiParams {
+  uuid: string;
+  team_one_game_one_score: number;
+  team_two_game_one_score: number;
+  game_one_status: number;
+  match_status: number;
+  team_winner_uuid: string;
+  team_loser_uuid: string;
+}
