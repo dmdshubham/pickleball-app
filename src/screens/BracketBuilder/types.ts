@@ -258,6 +258,7 @@ export interface GamesCreatedProps {
     Status: string;
     player_count: number;
   };
+  isInviteEnable?:boolean
 }
 
 export interface PickupCreatedGamesParams {
