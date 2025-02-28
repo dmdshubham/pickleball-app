@@ -13,17 +13,20 @@ import { leaderBoardStyles } from '../styles';
 import LeaderBoardTable from '../components/LeaderBoardTable';
 import { useGetLeaderBoardData } from './hooks/useGetLeaderBoardData';
 import { styles } from './styles';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { BracketLeaderBoardParams } from '../types';
 
-const LeaderBoard = () => {
+const LeaderBoard = ({ gameDayId }: BracketLeaderBoardParams) => {
   const [showCompleteGameModal, setShowCompleteGameModal] =
     useState<boolean>(false);
   const [showConfirmationGameModal, setShowConfirmationModal] =
     useState<boolean>(false);
   const [playerData, setPlayerData] = useState<Array<Object>>([]);
-  const { getLeaderBoard, leaderBoardData } = useGetLeaderBoardData();
+  const { getLeaderBoard, leaderBoardData, loading } = useGetLeaderBoardData();
   useEffect(() => {
-    const pooId = 'd6abf38b-210e-481d-bc5f-5771a5bb2f93';
-    getLeaderBoard(pooId);
+    if (gameDayId) {
+      getLeaderBoard(gameDayId);
+    }
   }, []);
 
   useEffect(() => {
@@ -54,6 +57,7 @@ const LeaderBoard = () => {
   }, [leaderBoardData]);
   return (
     <View style={leaderBoardStyles.container}>
+      <ActivityIndicatorComponent visible={loading} />
       <FlatList
         style={styles.leaderBoardContainer}
         contentContainerStyle={styles.leaderBoardView}

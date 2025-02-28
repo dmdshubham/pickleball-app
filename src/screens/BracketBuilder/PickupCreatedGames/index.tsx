@@ -129,7 +129,7 @@ const PickupCreatedGames = () => {
       case BracketBuilderEnum.MATCHES:
         return <MatchesList />;
       case BracketBuilderEnum.STATS:
-        return <LeaderBoard />;
+        return <LeaderBoard gameDayId={gameDayData?.UUID} />;
       case BracketBuilderEnum.EDIT.toLowerCase():
         return (
           <ScrambleBasicInfo

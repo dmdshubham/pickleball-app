@@ -434,3 +434,6 @@ export interface BracketPoolsParams {
   gameId: string;
   gameDayId: string;
 }
+export interface BracketLeaderBoardParams {
+  gameDayId: string;
+}

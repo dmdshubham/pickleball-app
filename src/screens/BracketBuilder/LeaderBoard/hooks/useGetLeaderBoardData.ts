@@ -7,8 +7,8 @@ export const useGetLeaderBoardData = () => {
     state => state?.reducer?.getLeaderBoardDataSlice,
   );
 
-  const getLeaderBoard = (poolId: String) => {
-    dispatch(getLeaderBoardData(poolId));
+  const getLeaderBoard = (gameDayId: String) => {
+    dispatch(getLeaderBoardData(gameDayId));
   };
 
   return {

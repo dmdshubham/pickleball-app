@@ -19,9 +19,9 @@ const initialState: UserGetUserState = {
 
 export const getLeaderBoardData = createAsyncThunk(
   `${SliceNames.getLeaderBoard}/getLeaderBoardData`,
-  async (poolId: string, { rejectWithValue }) => {
+  async (gameDayId: string, { rejectWithValue }) => {
     try {
-      const response = await leaderBoardApi(poolId);
+      const response = await leaderBoardApi(gameDayId);
       return response;
     } catch (error) {
       rejectWithValue(error);
