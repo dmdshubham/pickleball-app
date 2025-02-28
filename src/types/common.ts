@@ -613,3 +613,135 @@ export interface GroupLocation {
 export interface LocationValidation {
   location: GroupLocation[];
 }
+
+export interface MatchesPoolsIdPropsType {
+  pools: {
+    pool_id: string;
+    team_size: number;
+  }[];
+}
+export interface PoolMatchesPropTypes {
+  total_records: number;
+  remaining_matches: number;
+  current_page: number;
+  page_size: number;
+  next_page: string | number;
+  prev_page: string | number;
+  results: {
+    system_matches_info: SystemMatchesInfoProps[];
+  };
+}
+
+export interface SystemMatchesInfoProps {
+  match_uuid: string;
+  server: number;
+  match_status: number;
+  match_completed_type: number;
+  winner: number;
+  current_game: number;
+  team_one_game_one_score: number;
+  team_one_game_two_score: number;
+  team_one_game_three_score: number;
+  team_one_game_four_score: number;
+  team_one_game_five_score: number;
+  team_two_game_one_score: number;
+  team_two_game_two_score: number;
+  team_two_game_three_score: number;
+  team_two_game_four_score: number;
+  team_two_game_five_score: number;
+  bracket_format_title: string;
+  format_title: string;
+  team_one_player_one_uuid: string;
+  team_one_player_two_uuid: string;
+  team_two_player_one_uuid: string;
+  team_two_player_two_uuid: string;
+  game_one_status: number;
+  game_two_status: number;
+  game_three_status: number;
+  game_four_status: number;
+  game_five_status: number;
+  game_one_end_date: null;
+  game_two_end_date: null;
+  game_three_end_date: null;
+  game_four_end_date: null;
+  game_five_end_date: null;
+  score_format_uuid: string;
+  team_one_player_one_country: string;
+  team_one_player_two_country: string;
+  team_two_player_one_country: string;
+  team_two_player_two_country: string;
+  team_one_player_one_first_name: string;
+  team_one_player_two_first_name: string;
+  team_two_player_one_first_name: string;
+  team_two_player_two_first_name: string;
+  team_one_player_one_last_name: string;
+  team_one_player_two_last_name: string;
+  team_two_player_one_last_name: string;
+  team_two_player_two_last_name: string;
+  team_one_player_one_picture: string;
+  team_one_player_two_picture: string;
+  team_two_player_one_picture: string;
+  team_two_player_two_picture: string;
+  team_one_uuid: string;
+  team_two_uuid: string;
+}
+
+export interface UpdatedMatchesType {
+  match_uuid: string;
+  server: string;
+  match_status: string;
+  match_completed_type: string;
+  winner: string;
+  current_game: string;
+  scores: {
+    team_one_game_one_score: number;
+    team_one_game_two_score: number;
+    team_one_game_three_score: number;
+    team_one_game_four_score: number;
+    team_one_game_five_score: number;
+    team_two_game_one_score: number;
+    team_two_game_two_score: number;
+    team_two_game_three_score: number;
+    team_two_game_four_score: number;
+    team_two_game_five_score: number;
+  };
+  bracket_format_title: string;
+  format_title: string;
+  game_one_status: number;
+  game_two_status: number;
+  game_three_status: number;
+  game_four_status: number;
+  game_five_status: number;
+  game_one_end_date: null;
+  game_two_end_date: null;
+  game_three_end_date: null;
+  game_four_end_date: null;
+  game_five_end_date: null;
+  score_format_uuid: string;
+  team_one_uuid: string;
+  team_two_uuid: string;
+  player_one_info: {
+    name: string;
+    profile: string;
+    country: string;
+    uuid: string;
+  };
+  player_two_info: {
+    name: string;
+    profile: string;
+    country: string;
+    uuid: string;
+  };
+  player_three_info: {
+    name: string;
+    profile: string;
+    country: string;
+    uuid: string;
+  };
+  player_four_info: {
+    name: string;
+    profile: string;
+    country: string;
+    uuid: string;
+  };
+}

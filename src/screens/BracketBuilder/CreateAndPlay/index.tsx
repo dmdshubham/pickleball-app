@@ -48,6 +48,39 @@ import { t } from 'i18next';
 
 type CreateAndPlayRouteProps = RouteProp<RootStackParamList, 'CreateAndPlay'>;
 
+const EditableRowWithIcon = ({
+  label,
+  value,
+  iconComponent,
+  onPress,
+}: EditableRowPropTypes) => {
+  return (
+    <>
+      <Text
+        fontSize={FontSizes.fontMedium1}
+        fontFamily={Fonts.workSansMedium}
+        content={label}
+        style={createAndPlayStyles.enterTheDetailsText}
+      />
+      <TouchableOpacity
+        onPress={onPress}
+        style={createAndPlayStyles.addLocationWrapper}>
+        {iconComponent}
+        <View style={createAndPlayStyles.valueTextWrapper}>
+          <Text
+            color={Color.lightGrey}
+            fontSize={FontSizes.fontMedium3}
+            content={value}
+          />
+        </View>
+        <View style={createAndPlayStyles.profileEdit}>
+          <ProfileEdit size={IconSize.large4} />
+        </View>
+      </TouchableOpacity>
+    </>
+  );
+};
+
 const CreateAndPlay = () => {
   const route = useRoute<CreateAndPlayRouteProps>();
   const [eventName, setEventName] = useState<string>(
@@ -70,40 +103,10 @@ const CreateAndPlay = () => {
     .valueOf();
   const minDate = moment().valueOf();
 
-  const EditableRowWithIcon = ({
-    label,
-    value,
-    iconComponent,
-    onPress,
-  }: EditableRowPropTypes) => {
-    return (
-      <>
-        <Text
-          fontSize={FontSizes.fontMedium1}
-          fontFamily={Fonts.workSansMedium}
-          content={label}
-          style={createAndPlayStyles.enterTheDetailsText}
-        />
-        <View style={createAndPlayStyles.addLocationWrapper}>
-          {iconComponent}
-          <View style={createAndPlayStyles.valueTextWrapper}>
-            <Text
-              color={Color.lightGrey}
-              fontSize={FontSizes.fontMedium3}
-              content={value}
-            />
-          </View>
-          <TouchableOpacity
-            onPress={onPress}
-            style={createAndPlayStyles.profileEdit}>
-            <ProfileEdit size={IconSize.large4} />
-          </TouchableOpacity>
-        </View>
-      </>
-    );
-  };
-
-  const isDisabled = !eventName || !bracketType || !location;
+  const isDisabled =
+    !eventName || route?.params?.titleName === BracketFormatEnum.ROUND_ROBIN
+      ? !bracketType
+      : false;
 
   const _handleContinueButton = React.useCallback(() => {
     let playNowParams = {

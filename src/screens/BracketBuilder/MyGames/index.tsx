@@ -191,16 +191,15 @@ const MyGames = () => {
     gameFormatId: number,
     isOrganizer: boolean,
     gameDayId: string,
+    gameName: string,
   ) => {
-    navigate(BRACKET_PICKUP_PICKLEBALL, {
-      screen: PICKUP_CREATED_GAMES,
-      params: {
-        gameId: gameId,
-        isGameAccepted: true,
-        isOrganiser: isOrganizer,
-        gameFormatId: gameFormatId,
-        gameDayId: gameDayId,
-      },
+    navigate(PICKUP_CREATED_GAMES, {
+      gameId: gameId,
+      isGameAccepted: true,
+      isOrganiser: isOrganizer,
+      gameFormatId: gameFormatId,
+      gameDayId: gameDayId,
+      gameName: gameName,
     });
   };
 
@@ -335,6 +334,7 @@ const MyGames = () => {
                     item?.upcoming_game_days?.[0]?.uuid
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
+                    item?.name,
                   )
                 }
               />

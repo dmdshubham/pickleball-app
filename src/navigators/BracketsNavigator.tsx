@@ -19,10 +19,6 @@ const BracketsNavigator = () => {
         name={BRACKET_PICKUP_PICKLEBALL}
         component={BracketBuilder}
       />
-      <Stack.Screen
-        name={PICKUP_CREATED_GAMES}
-        component={PickupCreatedGames}
-      />
       <Stack.Screen name={BRACKET_GAME_CREATED} component={GamesCreated} />
     </Stack.Navigator>
   );
