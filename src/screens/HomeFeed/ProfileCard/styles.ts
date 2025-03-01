@@ -1,5 +1,6 @@
 import {
   Alignment,
+  Color,
   Dimension,
   FlexDirection,
   Percentages,
@@ -14,7 +15,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     cardView: {
       paddingHorizontal: Spacing.medium4,
       marginHorizontal: Spacing.medium1,
-      backgroundColor: theme.colors.searchInputBackground,
     },
     padding24: {
       padding: Spacing.large3,
@@ -25,7 +25,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       bottom: Dimension.xxSmall3,
       width: Percentages.percent88,
       alignSelf: Alignment.center,
-      backgroundColor: theme.colors.background,
+      backgroundColor: Color.black,
     },
     stepCountView: {
       flexDirection: FlexDirection.row,
@@ -40,7 +40,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     textStep: {
       marginLeft: Spacing.small2,
       marginRight: Spacing.medium1,
-      color: theme.colors.linkColor,
+      color: Color.arcticLime,
     },
     progressView: { width: Percentages.percent80 },
     rightArrow: {
@@ -49,6 +49,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       borderRadius: Spacing.large1,
       justifyContent: Alignment.center,
       alignItems: Alignment.center,
-      backgroundColor: theme.colors.linkColor,
+      backgroundColor: Color.arcticLime,
     },
   });

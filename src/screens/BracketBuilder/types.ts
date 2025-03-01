@@ -272,6 +272,7 @@ export interface GamesCreatedProps {
     Status: string;
     player_count: number;
   };
+  isInviteEnable?:boolean
 }
 
 export interface PickupCreatedGamesParams {
@@ -452,4 +453,5 @@ export interface BracketPoolsParams {
 export interface BracketLeaderBoardParams {
   gameDayId: string;
   isOrganizer?: boolean;
+  gameId: string;
 }

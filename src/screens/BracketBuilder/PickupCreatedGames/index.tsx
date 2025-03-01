@@ -16,7 +16,7 @@ import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import GamesCreated from '../GameCreated';
 import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
-import { BracketBuilderEnum } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum, UserStatus } from '@enums/ENUM';
 import BracketPools from '../BracketPools';
 import ScrambleBasicInfo from '../Scramble/BasicInfo';
 import LeaderBoard from '../LeaderBoard';
@@ -83,17 +83,11 @@ const PickupCreatedGames = () => {
     pastGameDay: [],
   });
   const [selectedGameDay, setSelectedGameDay] = useState<string>('');
-  const [activeGameDayId, setActiveGameDayId] = useState<string>('');
+  const [activeGameDayData, setActiveGameDayData] = useState<string>('');
 
   const handleTabPress = (tabId: TabId) => {
     setActiveTabId(tabId);
   };
-
-  useEffect(() => {
-    if (gameDayId) {
-      setActiveGameDayId(gameDayId);
-    }
-  }, [gameDayId]);
 
   useEffect(() => {
     if (gameId) {
@@ -111,23 +105,26 @@ const PickupCreatedGames = () => {
   }, [pickupGameData]);
 
   useEffect(() => {
-    if (gameDayData) {
-      setSelectedGameDay(gameDayData.StartTime);
-    }
-  }, [gameDayData]);
+    if (pickupGameData && gameDayId) {
+      const allGameDays = [
+        ...(pickupGameData.past_game_days || []),
+        ...(pickupGameData.upcoming_game_days || []),
+      ];
 
-  useEffect(() => {
-    if (gameId && gameDayId) {
-      setActiveGameDayId(gameDayId);
-      getGameDayDetails(gameId, gameDayId);
+      const result = allGameDays.find(game => game?.uuid === gameDayId) || null;
+      setActiveGameDayData(result);
+      setSelectedGameDay(result?.start_time);
     }
-  }, [gameDayId]);
+  }, [pickupGameData, gameDayId, gameId]);
 
-  useEffect(() => {
-    if (gameId && activeGameDayId && activeGameDayId !== gameDayId) {
-      getGameDayDetails(gameId, activeGameDayId);
-    }
-  }, [activeGameDayId]);
+  useFocusEffect(
+    useCallback(() => {
+      if (gameId && activeGameDayData?.uuid) {
+        getGameDayDetails(gameId, activeGameDayData?.uuid);
+      }
+      return () => {};
+    }, [gameId, activeGameDayData?.uuid]),
+  );
 
   const renderTabContent = () => {
     switch (activeTabId) {
@@ -135,7 +132,12 @@ const PickupCreatedGames = () => {
         return (
           <GamesCreated
             playersPlayingData={goingMemberList}
-            isGameAccepted={isGameAccepted}
+            isGameAccepted={
+              activeGameDayData?.user_status != UserStatus.PENDING
+            }
+            isInviteEnable={
+              activeGameDayData?.user_status == UserStatus.ACCEPTED
+            }
             isOrganiser={isOrganiser}
             gameDayData={gameDayData}
           />
@@ -145,7 +147,7 @@ const PickupCreatedGames = () => {
           <BracketPools
             gameFormatId={gameFormatId}
             gameId={gameId}
-            gameDayId={activeGameDayId}
+            gameDayId={activeGameDayData?.uuid}
           />
         );
       case BracketBuilderEnum.COURTS:
@@ -165,6 +167,9 @@ const PickupCreatedGames = () => {
           <LeaderBoard
             gameDayId={gameDayData?.UUID}
             isOrganizer={isOrganiser}
+            gameDayData={gameDayData}
+            getGameDayDetails={getGameDayDetails}
+            gameId={gameId}
           />
         );
       case BracketBuilderEnum.EDIT.toLowerCase():
@@ -184,7 +189,8 @@ const PickupCreatedGames = () => {
     setShowGameDayModal(true);
   };
   const onSelectGameDay = item => {
-    setActiveGameDayId(item.uuid);
+    setActiveGameDayData(item);
+    setSelectedGameDay(item?.start_time);
     setShowGameDayModal(false);
   };
 

@@ -40,12 +40,15 @@ import {
 import Text from '@components/Text';
 import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 
+// eslint-disable-next-line complexity
 const GamesCreated = ({
   isGameAccepted,
   isOrganiser,
   showPlayerNameWithIcon,
   gameDayData,
+  isInviteEnable,
 }: GamesCreatedProps) => {
   const { t } = useTranslation();
 
@@ -56,20 +59,24 @@ const GamesCreated = ({
   const dispatch = useDispatch();
   const [isAcceptPressed, setIsAcceptPressed] = useState<boolean>(false);
   const [isDeclinePressed, setIsDeclinePressed] = useState<boolean>(false);
+  const [isInviteListNotPrepared, setIsInviteListNotPrepared] =
+    useState<boolean>(true);
   const [isInviteAccepted, setIsInviteAccepted] =
     useState<boolean>(isGameAccepted);
+
+  const { getPickupGameData } = useGetPickupGameDetails();
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
   const {
+    loading,
     gameInvitations,
     getPickupGameInvitations,
     acceptPickupGameRequest,
     rejectPickupGameRequest,
     requestActionSuccess,
-    loading
-  } = useGameRequest();  
+  } = useGameRequest();
 
   const [updatedGameInvitations, setUpdatedGameInvitations] =
     useState<UpdatedGameInvitations | null>(null);
@@ -79,14 +86,16 @@ const GamesCreated = ({
 
   useFocusEffect(
     useCallback(() => {
-      if (gameId) {
+      setIsInviteListNotPrepared(true);
+      if (gameId && gameDayId) {
         getPickupGameInvitations(gameId, gameDayId);
       }
-    }, [gameId]),
+    }, [gameId, gameDayId]),
   );
 
   useEffect(() => {
     if (gameInvitations?.response) {
+      setIsInviteListNotPrepared(true);
       const updatedResponse = JSON.parse(
         JSON.stringify(gameInvitations.response),
       );
@@ -116,9 +125,11 @@ const GamesCreated = ({
     const tabsArray = Object.values(updatedGameInvitations?.response || {});
     if (tabId >= Length.length0 && tabId < tabsArray.length) {
       setMemberList(tabsArray[tabId].list);
+      setIsInviteListNotPrepared(false);
       return tabsArray[tabId].list;
     } else {
       setMemberList([]);
+      setIsInviteListNotPrepared(false);
       return [];
     }
   };
@@ -162,11 +173,12 @@ const GamesCreated = ({
   const handlePressAccept = useCallback(() => {
     setIsAcceptPressed(true);
     acceptPickupGameRequest(gameId, gameDayId);
-  }, []);
+  }, [gameId, gameDayId]);
+
   const handlePressDecline = useCallback(() => {
     setIsDeclinePressed(true);
     rejectPickupGameRequest(gameId, gameDayId);
-  }, []);
+  }, [gameId, gameDayId]);
 
   const continueJoinGame = () => {
     setIsInviteAccepted(true);
@@ -176,12 +188,14 @@ const GamesCreated = ({
   useEffect(() => {
     if (requestActionSuccess && isAcceptPressed) {
       setShowJoinSuccess(true);
+      getPickupGameData(gameId);
       getPickupGameInvitations(gameId, gameDayId);
     } else if (requestActionSuccess && isDeclinePressed) {
       navigation.goBack();
     }
     return () => {
       dispatch(resetActionStatus());
+      setIsInviteListNotPrepared(true);
     };
   }, [requestActionSuccess, isDeclinePressed, isAcceptPressed]);
 
@@ -206,14 +220,16 @@ const GamesCreated = ({
   };
 
   const isInvitable = () => {
-    if (isOrganiser) {
-      return false;
-    } else if (isInviteAccepted) {
+    if (isOrganiser || isInviteEnable) {
       return false;
     } else {
       return true;
     }
   };
+
+  useEffect(() => {
+    setIsInviteAccepted(isGameAccepted);
+  }, [isGameAccepted]);
 
   const isShowTabs =
     updatedGameInvitations &&
@@ -221,10 +237,16 @@ const GamesCreated = ({
       updatedGameInvitations?.response.not_playing.count > CountInt.count1 ||
       updatedGameInvitations?.response.waitlisted.count > CountInt.count1 ||
       updatedGameInvitations?.response.invited.count > CountInt.count1);
-
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
-     {loading && <ActivityIndicatorComponent visible={loading} />}
+      {/* will work on this loader later */}
+      {/* {(loading || isInviteListNotPrepared) && (
+        <ActivityIndicatorComponent
+          style={styles.loaderBg}
+          visible={loading || isInviteListNotPrepared}
+          withModal={true}
+        />
+      )} */}
       <View style={styles.buttonContainer}>
         <Button
           width={Percentages.hundred}
@@ -240,7 +262,7 @@ const GamesCreated = ({
       </View>
       {!isShowTabs ? <ListEmptyComponent /> : null}
       <Fragment>
-        {isShowTabs && (
+        {isShowTabs && updatedGameInvitations?.response && (
           <ScrollableTabs
             tabs={updatedGameInvitations?.response}
             onTabChange={handleScrollableTabPress}
@@ -251,7 +273,7 @@ const GamesCreated = ({
             data={memberList}
             extraData={memberList}
             scrollEnabled={true}
-            keyExtractor={(_, index) => index?.toString()}
+            keyExtractor={item => item?.uuid?.toString()}
             renderItem={renderProfiles}
             contentContainerStyle={styles.playerList}
             ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
