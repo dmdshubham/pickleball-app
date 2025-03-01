@@ -144,7 +144,11 @@ const PickupCreatedGames = () => {
         );
       case BracketBuilderEnum.POOLS:
         return (
-          <BracketPools gameId={gameId} gameDayId={activeGameDayData?.uuid} />
+          <BracketPools
+            gameFormatId={gameFormatId}
+            gameId={gameId}
+            gameDayId={activeGameDayData?.uuid}
+          />
         );
       case BracketBuilderEnum.COURTS:
         return <BracketCourtList />;
