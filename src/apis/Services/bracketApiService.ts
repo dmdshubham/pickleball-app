@@ -138,3 +138,8 @@ export const getPoolIdsFromGame = async (gameId: string) => {
   const response = await getData(API_ENDPOINTS.GET_POOL_ID_FROM_GAME + gameId);
   return response;
 };
+
+export const startOverMatches = async (params: Array<string>) => {
+  const response = await postData(API_ENDPOINTS.START_OVER_MATCHES, params);
+  return response;
+};

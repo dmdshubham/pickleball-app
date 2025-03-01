@@ -581,6 +581,7 @@ export enum SliceNames {
   getMatchesByGroupId = 'getMatchesByGroupId',
   bracketsSlice = 'bracketsSlice',
   patchGameComplete = 'patchGameComplete',
+  startOverMatches = 'startOverMatches',
 }
 
 export enum GameType {
