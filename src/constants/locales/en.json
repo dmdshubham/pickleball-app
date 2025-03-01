@@ -925,7 +925,7 @@
     "gameRequestRejected": "You have successfully rejected the game request.",
     "startDateValidation": "Please select same start date and end date",
     "ageRangeError": "Please enter a valid age range (e.g. 10 to 90).",
-    "ratingRangeError": "Please enter a valid rating range.",
+    "ratingRangeError": "Please enter a valid rating range  (e.g. 2.000 to 8.000).",
     "banUserError": "Error banning user",
     "muteUserError": "Error muting user",
     "banUserHeading": "Ban User",
