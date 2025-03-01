@@ -1,0 +1,39 @@
+import {
+  Alignment,
+  Color,
+  Flex,
+  FlexDirection,
+  Percentages,
+  Spacing,
+} from '@constants/common';
+import { rw } from '@utils/commonUtils';
+import { StyleSheet } from 'react-native';
+
+export const updateScoreStyles = StyleSheet.create({
+  safeAreaStyles: {
+    backgroundColor: Color.chineseBlack,
+  },
+  container: {
+    flex: Flex.flex1,
+    paddingHorizontal: rw(Spacing.medium4),
+  },
+  buttonRowWrapper: {
+    flex: Flex.flexPoint2,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    width: Percentages.hundred,
+    justifyContent: Alignment.space_between,
+    paddingHorizontal: rw(Spacing.medium4),
+  },
+  scoreListContainerStyle: {
+    flex: Flex.flex1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+  scoreListStyle: {
+    width: Percentages.hundred,
+  },
+  scoreCardStyle: {
+    marginVertical: Spacing.large3,
+  },
+});
