@@ -19,13 +19,15 @@ export const usePickupInvites = () => {
       const params = { page: currentPage, limit: limit };
       const response = await pickupGameInvitesApi(params);
       const isFirstPage = currentPage === CountInt.count1;
-      setInvitedList(prevData => ({
-        ...response,
-        data: isFirstPage
-          ? response.data
-          : [...(prevData?.data || []), ...response.data],
-      }));
-      setInviteHasMoreData(currentPage < response?.total_pages);
+      if (response?.data) {
+        setInvitedList(prevData => ({
+          ...response,
+          data: isFirstPage
+            ? response?.data
+            : [...(prevData?.data || []), ...response?.data],
+        }));
+        setInviteHasMoreData(currentPage < response?.total_pages);
+      }
     } catch (error) {
       sentryCaptureException(error, 'Error fetching pickup invitation data');
       setInviteHasMoreData(false);

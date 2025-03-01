@@ -80,7 +80,8 @@
     "DUPLICATE": "Duplicate",
     "YES": "Yes",
     "COMPLETE_ALL_MATCHES": "Complete all matches",
-    "START_MATCHES":"Start matches"
+    "BAN": "Ban",
+    "START_MATCHES": "Start matches"
   },
 
   "Placeholders": {
@@ -811,15 +812,16 @@
       "allMatchedMarkedAsCompleted": "All unplayed matches will be marked as completed. This will complete the game day.",
       "allGameDays": "All game days",
       "noGamesDayToShowYet": "No game days to show yet",
-      "selectPoolSize":"Select pool size",
-      "anyCourtCount":"Any Court Count",
+      "selectPoolSize": "Select pool size",
+      "anyCourtCount": "Any Court Count",
       "matchesRemaining": "{{totalMatches}} matches remaining",
       "pool": "Pool {{number}}",
       "match": "Match: {{number}}",
       "unnamed": "Unnamed",
-      "poolMatchDescription":"Pool {{pool}}: {{player}} players, {{matches}} matches remaining",
-      "matchesNotStarted":"Groups have not been created yet.",
-      "groupCreatedClickToStart":"Groups have been created, click to start matches."
+      "poolMatchDescription": "Pool {{pool}}: {{player}} players, {{matches}} matches remaining",
+      "matchesNotStarted": "Groups have not been created yet.",
+      "groupCreatedClickToStart": "Groups have been created, click to start matches.",
+      "gameCompleted": "Game Completed"
     },
     "toast": {
       "success": "Success",
@@ -924,7 +926,9 @@
     "startDateValidation": "Please select same start date and end date",
     "ageRangeError": "Please enter a valid age range (e.g. 10 to 90).",
     "ratingRangeError": "Please enter a valid rating range.",
-    "banUserError": "Error banning user", 
-    "muteUserError": "Error muting user"
+    "banUserError": "Error banning user",
+    "muteUserError": "Error muting user",
+    "banUserHeading": "Ban User",
+    "banUserDesc": "Are you sure you want to ban this user permanently?"
   }
 }

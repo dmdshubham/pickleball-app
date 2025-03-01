@@ -4,29 +4,58 @@ import { FlatList, View } from 'react-native';
 import Button from '@components/Button';
 import {
   ButtonRole,
+  Color,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Opacity,
   Percentages,
 } from '@constants/common';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { leaderBoardStyles } from '../styles';
+import {
+  bracketBuilderStyles,
+  gameCardStyles,
+  leaderBoardStyles,
+} from '../styles';
 import LeaderBoardTable from '../components/LeaderBoardTable';
 import { useGetLeaderBoardData } from './hooks/useGetLeaderBoardData';
 import { styles } from './styles';
-interface LeaderBoardPropTypes {
-  isOrganizer?: boolean;
-}
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { BracketLeaderBoardParams } from '../types';
+import { useGameComplete } from './hooks/useGameComplete';
+import { PickupGameStatusType } from '@enums/ENUM';
+import Text from '@components/Text';
+import { alertBox, rf } from '@utils/commonUtils';
+import { useTranslation } from 'react-i18next';
 
-const LeaderBoard = ({ isOrganizer }: LeaderBoardPropTypes) => {
+const LeaderBoard = ({
+  gameDayId,
+  isOrganizer,
+  gameDayData,
+  getGameDayDetails,
+  gameId,
+}: BracketLeaderBoardParams) => {
   const [showCompleteGameModal, setShowCompleteGameModal] =
     useState<boolean>(false);
   const [showConfirmationGameModal, setShowConfirmationModal] =
     useState<boolean>(false);
   const [playerData, setPlayerData] = useState<Array<Object>>([]);
-  const { getLeaderBoard, leaderBoardData } = useGetLeaderBoardData();
+  const [noData, setNoData] = useState<boolean>(false);
+  const { getLeaderBoard, leaderBoardData, loading, clearLeaderBoard } =
+    useGetLeaderBoardData();
+  const { setGameComplete, gameComplete, clearGameComplete } =
+    useGameComplete();
+  const { t } = useTranslation();
   useEffect(() => {
-    const pooId = 'd6abf38b-210e-481d-bc5f-5771a5bb2f93';
-    getLeaderBoard(pooId);
+    if (
+      gameDayId &&
+      gameDayData?.Status === PickupGameStatusType.MatchStarted
+    ) {
+      getLeaderBoard(gameDayId);
+    } else {
+      setNoData(true);
+    }
+    return () => clearLeaderBoard();
   }, []);
 
   useEffect(() => {
@@ -55,34 +84,71 @@ const LeaderBoard = ({ isOrganizer }: LeaderBoardPropTypes) => {
     };
     arrengePlayerData();
   }, [leaderBoardData]);
+
+  useEffect(() => {
+    if (
+      isOrganizer &&
+      gameComplete &&
+      gameComplete?.status === PickupGameStatusType.GameComplete
+    ) {
+      alertBox({
+        title: t('Labels.brackets.gameCompleted'),
+        message: gameComplete?.message,
+        onOkClick: () => getGameDayDetails(gameId, gameDayId),
+      });
+    }
+    return () => clearGameComplete();
+  }, [gameComplete]);
+  const handleComplete = () => {
+    setShowConfirmationModal(false);
+    setGameComplete(gameDayId);
+  };
+
+  const gameEmptyList = () => {
+    return (
+      <View style={[gameCardStyles.listEmptyContainer, styles.emptyView]}>
+        <Text
+          style={bracketBuilderStyles.noGamesText}
+          color={Color.lightWhite}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={rf(FontSizes.fontMedium1)}
+          content="Labels.brackets.noGamesToShowYet"
+        />
+      </View>
+    );
+  };
   return (
     <View style={leaderBoardStyles.container}>
-      <FlatList
-        style={styles.leaderBoardContainer}
-        contentContainerStyle={styles.leaderBoardView}
-        data={playerData?.stats}
-        renderItem={({ item, index }) => (
-          <View key={index} style={styles.leaderBoardItem}>
-            <LeaderBoardTable
-              isDoubleTables={true}
-              poolTitle={item.title}
-              data={item.standing}
-            />
-          </View>
-        )}
-        keyExtractor={(item, index) => `${item.title}${index}`}
-      />
-
-    {isOrganizer && (
-      <Button
-        style={leaderBoardStyles.completeButtonStyle}
-        activeOpacity={Opacity.opacity7}
-        onPress={() => setShowCompleteGameModal(true)}
-        width={Percentages.percent90}
-        role={ButtonRole.primary}
-        title="Buttons.COMPLETE"
-      />
-    )}
+      <ActivityIndicatorComponent visible={loading} />
+      {noData ? (
+        gameEmptyList()
+      ) : (
+        <FlatList
+          style={styles.leaderBoardContainer}
+          contentContainerStyle={styles.leaderBoardView}
+          data={playerData?.stats}
+          renderItem={({ item, index }) => (
+            <View key={index} style={styles.leaderBoardItem}>
+              <LeaderBoardTable
+                isDoubleTables={true}
+                poolTitle={item.title}
+                data={item.standing}
+              />
+            </View>
+          )}
+          keyExtractor={(item, index) => `${item.title}${index}`}
+        />
+      )}
+      {isOrganizer && !noData && (
+        <Button
+          style={leaderBoardStyles.completeButtonStyle}
+          activeOpacity={Opacity.opacity7}
+          onPress={() => setShowCompleteGameModal(true)}
+          width={Percentages.percent90}
+          role={ButtonRole.primary}
+          title="Buttons.COMPLETE"
+        />
+      )}
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={showCompleteGameModal}
@@ -103,8 +169,9 @@ const LeaderBoard = ({ isOrganizer }: LeaderBoardPropTypes) => {
         content={'Labels.brackets.allMatchedMarkedAsCompleted'}
         onPressFilledButton={() => {
           setShowConfirmationModal(false);
+          handleComplete();
         }}
-        onPressTransparentButton={() => setShowConfirmationModal(false)}
+        onPressTransparentButton={handleComplete}
       />
     </View>
   );

@@ -581,6 +581,7 @@ export enum SliceNames {
   getMatchesByGroupId = 'getMatchesByGroupId',
   bracketsSlice = 'bracketsSlice',
   cancelMatch = 'cancelMatch',
+  patchGameComplete = 'patchGameComplete',
 }
 
 export enum GameType {
@@ -726,7 +727,7 @@ export enum ChatEnum {
   none = 'none',
   oparator = 'operator',
   games = 'games',
-  mute = 'mute'
+  mute = 'mute',
 }
 
 export enum LoaderSize {

@@ -44,6 +44,7 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
+import { useFocusEffect } from '@react-navigation/native';
 
 interface GameDayItemProps {
   uuid: string;
@@ -96,17 +97,12 @@ const MyGames = () => {
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  useEffect(() => {
-    fetchMyGames(CountInt.count1);
-    fetchPickupInvitations(CountInt.count1, CountInt.count10);
-  }, [selectedTab]);
-
-  useEffect(() => {
-    if (requestActionSuccess) {
-      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+  useFocusEffect(
+    useCallback(() => {
       fetchMyGames(CountInt.count1);
-    }
-  }, [requestActionSuccess]);
+      fetchPickupInvitations(CountInt.count1, CountInt.count10);
+    }, [selectedTab, requestActionSuccess]),
+  );
 
   const gameEmptyList = () => {
     return (
@@ -219,16 +215,15 @@ const MyGames = () => {
     gameFormatId: number,
     organizerUuid: string,
     gameDayId: string,
+    gameName: string,
   ) => {
-    navigate(BRACKET_PICKUP_PICKLEBALL, {
-      screen: PICKUP_CREATED_GAMES,
-      params: {
-        gameId: gameId,
-        isGameAccepted: false,
-        isOrganiser: isUserOrganizer(organizerUuid),
-        gameFormatId: gameFormatId,
-        gameDayId: gameDayId,
-      },
+    navigate(PICKUP_CREATED_GAMES, {
+      gameName: gameName,
+      gameId: gameId,
+      isGameAccepted: false,
+      isOrganiser: isUserOrganizer(organizerUuid),
+      gameFormatId: gameFormatId,
+      gameDayId: gameDayId,
     });
   };
 
@@ -386,6 +381,7 @@ const MyGames = () => {
                     item?.game_format_id,
                     item?.organizer?.organizer_uuid,
                     item.game_day_id,
+                    item?.name,
                   )
                 }
               />

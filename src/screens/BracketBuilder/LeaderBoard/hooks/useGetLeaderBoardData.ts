@@ -1,5 +1,8 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { getLeaderBoardData } from '../reducers/getLeaderBoardSlice';
+import {
+  clearleaderBoardData,
+  getLeaderBoardData,
+} from '../reducers/getLeaderBoardSlice';
 
 export const useGetLeaderBoardData = () => {
   const dispatch = useDispatch();
@@ -7,8 +10,12 @@ export const useGetLeaderBoardData = () => {
     state => state?.reducer?.getLeaderBoardDataSlice,
   );
 
-  const getLeaderBoard = (poolId: String) => {
-    dispatch(getLeaderBoardData(poolId));
+  const getLeaderBoard = (gameDayId: String) => {
+    dispatch(getLeaderBoardData(gameDayId));
+  };
+
+  const clearLeaderBoard = () => {
+    dispatch(clearleaderBoardData());
   };
 
   return {
@@ -17,5 +24,6 @@ export const useGetLeaderBoardData = () => {
     error,
     getLeaderBoard,
     leaderBoardData,
+    clearLeaderBoard,
   };
 };
