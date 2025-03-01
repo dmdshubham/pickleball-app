@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -46,6 +47,7 @@ import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import { postCreateMatchFromPools } from '@redux/reducers/bracketsSlice';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { errorMessage } from '@constants/errorMessage';
+import { useStartOverMatches } from '@redux/hooks/useStartOverMatches';
 
 interface MatchesListProps {
   gameDayId?: string;
@@ -107,6 +109,7 @@ const MatchesList = ({
   const [playerCount, setPlayerCount] = useState<number>(CountInt.count0);
   const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const { startOver } = useStartOverMatches();
 
   useFocusEffect(
     useCallback(() => {
@@ -404,7 +407,7 @@ const MatchesList = ({
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={startOverModal}
-        onPressFilledButton={() => setStartOverModal(false)}
+        onPressFilledButton={() => setStartOverModal(false)} // call start over api here with pool ids
         onPressTransparentButton={() => setStartOverModal(false)}
         setSheetVisible={setStartOverModal}
         content={'Labels.brackets.deleteAllRoundsDescription'}

@@ -105,6 +105,7 @@ const API_ENDPOINTS = {
   GET_POOL_ID_FROM_GAME: '/v1/pickup-games/matches/pools/',
   CANCEL_MATCH: `${PICKUP_GAME_ENDPOINT}/matches/cancel-match`,
   UN_CANCEL_MATCH: `${PICKUP_GAME_ENDPOINT}/matches/un-cancel-match`,
+  START_OVER_MATCHES: `${PICKUP_GAME_ENDPOINT}/matches/start-over`,
   
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

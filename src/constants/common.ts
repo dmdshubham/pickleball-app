@@ -582,6 +582,7 @@ export enum SliceNames {
   bracketsSlice = 'bracketsSlice',
   cancelMatch = 'cancelMatch',
   patchGameComplete = 'patchGameComplete',
+  startOverMatches = 'startOverMatches',
 }
 
 export enum GameType {
