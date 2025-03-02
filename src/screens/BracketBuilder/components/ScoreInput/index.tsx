@@ -59,7 +59,7 @@ const ScoreInput = ({
         maxLength={maxLength}
         onChangeText={setScoreValue}
         value={scoreValue}
-        placeholder={String(CountInt.count0)}
+        placeholder={''}
         placeholderTextColor={
           isError && roundType == BracketBuilderEnum.MULTIPLE
             ? Color.errorRed

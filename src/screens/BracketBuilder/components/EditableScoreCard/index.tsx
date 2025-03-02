@@ -44,14 +44,12 @@ const AddPlayer = ({
   disabled = false,
 }: AddPlayerProps) => {
   const isPlayerName =
-    playerName?.length > CountInt.count1
+    playerName && playerName?.length > CountInt.count1
       ? playerName
       : 'Labels.brackets.unnamed';
-
-  const playerPicture =
-    playerProfileUrl?.length > CountInt.count1
-      ? { uri: playerProfileUrl }
-      : CHAT_USER_DEFAULT_PIC;
+  const playerPicture = playerProfileUrl?.includes(BracketBuilderEnum.HTTP)
+    ? { uri: playerProfileUrl }
+    : CHAT_USER_DEFAULT_PIC;
 
   return (
     <TouchableOpacity
@@ -59,21 +57,48 @@ const AddPlayer = ({
       style={[editableScoreCardStyles.addPlayerWrapper, addPlayerStyle]}
       activeOpacity={Opacity.opacity6}
       onPress={onPress}>
-      {playerPicture ? (
-        <Image
-          style={editableScoreCardStyles.playerProfileStyle}
-          source={playerPicture}
-        />
+      {!disabled ? (
+        <>
+          {playerProfileUrl ? (
+            <View style={editableScoreCardStyles.playerProfileWrapper}>
+              <Image
+                style={editableScoreCardStyles.playerProfileStyle}
+                source={playerPicture}
+              />
+            </View>
+          ) : (
+            <View style={editableScoreCardStyles.addPlayerButtonBackground}>
+              <PlusBlack
+                width={rw(IconSize.large5)}
+                height={rw(IconSize.large5)}
+              />
+            </View>
+          )}
+          <Text
+            style={editableScoreCardStyles.playerNameText}
+            fontSize={rf(FontSizes.fontSmall2)}
+            content={
+              playerName && playerName?.length > CountInt.count0
+                ? playerName
+                : 'Labels.brackets.addPlayer'
+            }
+          />
+        </>
       ) : (
-        <View style={editableScoreCardStyles.addPlayerButtonBackground}>
-          <PlusBlack width={rw(IconSize.large5)} height={rw(IconSize.large5)} />
-        </View>
+        <>
+          <View style={editableScoreCardStyles.playerProfileWrapper}>
+            <Image
+              style={editableScoreCardStyles.playerProfileStyle}
+              source={playerPicture}
+            />
+          </View>
+          <Text
+            style={editableScoreCardStyles.playerNameText}
+            fontSize={rf(FontSizes.fontSmall2)}
+            content={isPlayerName}
+          />
+        </>
       )}
-      <Text
-        style={editableScoreCardStyles.playerNameText}
-        fontSize={rf(FontSizes.fontSmall2)}
-        content={isPlayerName ?? 'Labels.brackets.addPlayer'}
-      />
     </TouchableOpacity>
   );
 };
@@ -196,8 +221,8 @@ const EditableScoreCard = React.forwardRef(
   const calculateResult = (
     updatedScores: { teamA: number; teamB: number }[],
   ) => {
-    let teamAWins = 0;
-    let teamBWins = 0;
+    let teamAWins = CountInt.count0;
+    let teamBWins =  CountInt.count0;
 
     updatedScores.forEach(score => {
         if (

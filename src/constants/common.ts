@@ -377,6 +377,7 @@ export enum Height {
   height40 = 40,
   height50 = 50,
   height56 = 56,
+  height60 = 60,
   height64 = 64,
   height70 = 70,
   height80 = 80,
@@ -403,6 +404,7 @@ export enum Width {
   width30 = 30,
   width40 = 40,
   width50 = 50,
+  width60 = 60,
   width180 = 180,
 }
 
