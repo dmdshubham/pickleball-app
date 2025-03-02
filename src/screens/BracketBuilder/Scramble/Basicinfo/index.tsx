@@ -154,7 +154,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   }, []);
   useEffect(() => {
     if (deleteGameResponse) {
-      replace(BRACKET_PICKUP_PICKLEBALL);
+      goBack();
     }
   }, [deleteGameResponse]);
 
@@ -257,7 +257,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         pickupGameData?.pickup_game?.allow_players_to_invite_others,
       );
       setCountRating(pickupGameData?.pickup_game?.count_in_dupr_ratings);
-      setPickupGameFormatId(isEdit ? '' : pickupGameFormatId);
+      setPickupGameFormatId(pickupGameData?.pickup_game?.game_format_id);
     }
   }, [pickupGameData]);
 
@@ -348,7 +348,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       count_in_dupr_ratings: countRating,
       specify_how_many_per_group_move_on: specifyGroupMoveValue,
       playoff_format_type: playoffFormatValue,
-      game_format_id: pickupGameFormatId,
+      game_format_id: isEdit ? '' : pickupGameFormatId,
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
@@ -465,7 +465,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const deleteGameCall = () => {
     setOpenDeleteAlert(false);
     deletePickupGameCall(pickupGameData?.pickup_game?.uuid);
-    goBack();
   };
 
   return (
