@@ -257,7 +257,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         pickupGameData?.pickup_game?.allow_players_to_invite_others,
       );
       setCountRating(pickupGameData?.pickup_game?.count_in_dupr_ratings);
-      setPickupGameFormatId('');
+      setPickupGameFormatId(isEdit ? '' : pickupGameFormatId);
     }
   }, [pickupGameData]);
 
@@ -359,6 +359,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           gameFormatId: pickupGameFormatId,
           gameId: response?.data?.results?.pickup_game?.uuid,
           gameDayId: response?.data?.results?.pickup_game_days[0]?.uuid,
+          gameName: response?.data?.results?.pickup_game?.name,
         });
       }
     } else {
