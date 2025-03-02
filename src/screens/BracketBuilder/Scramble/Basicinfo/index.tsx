@@ -606,7 +606,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 keyboardType={InputMode.numeric}
                 defaultValue={ratingFrom}
                 onChangeText={val => handleRatingInput(val, setRatingFrom)}
-                // onChangeText={val => setRatingFrom(val)}
                 onBlur={() => onBlurFunction(ratingFrom, setRatingFrom)}
                 maxLength={Length.length5}
               />
