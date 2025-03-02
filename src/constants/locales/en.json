@@ -849,7 +849,9 @@
       "alignTheCodeToFrame": "Align the code within the frame",
       "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
-      "emptyFriendText": "Search friends with your following list"
+      "emptyFriendText": "Search friends with your following list",
+      "teamMustWinTotalGames":"A team must win exactly {{game_best}} games to complete the match.",
+      "maxAndWinDifferenceValidation":"Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points."
     }
   },
 
@@ -925,7 +927,7 @@
     "gameRequestRejected": "You have successfully rejected the game request.",
     "startDateValidation": "Please select same start date and end date",
     "ageRangeError": "Please enter a valid age range (e.g. 10 to 90).",
-    "ratingRangeError": "Please enter a valid rating range.",
+    "ratingRangeError": "Please enter a valid rating range  (e.g. 2.000 to 8.000).",
     "banUserError": "Error banning user",
     "muteUserError": "Error muting user",
     "banUserHeading": "Ban User",

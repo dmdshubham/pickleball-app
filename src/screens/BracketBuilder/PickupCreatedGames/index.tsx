@@ -2,8 +2,6 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIconAndCalendar';
-import { RootState } from '@redux/store';
-import { useSelector } from 'react-redux';
 import {
   tabsForGameAttendee,
   tabsWithRoundRobin,
@@ -16,7 +14,7 @@ import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import GamesCreated from '../GameCreated';
 import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
-import { BracketBuilderEnum, BracketFormatEnum, UserStatus } from '@enums/ENUM';
+import { BracketBuilderEnum, UserStatus } from '@enums/ENUM';
 import BracketPools from '../BracketPools';
 import ScrambleBasicInfo from '../Scramble/BasicInfo';
 import LeaderBoard from '../LeaderBoard';
@@ -24,7 +22,6 @@ import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import GameDayModal from '../components/GameDayModal';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import moment from 'moment';
-import ActivityIndicator from '@components/ActivityIndicator';
 import {
   CountInt,
   DateFormat,
@@ -40,6 +37,7 @@ interface GameDayItemProps {
   uuid: string;
   start_time: string;
   user_status: string;
+  status: string;
 }
 
 const PickupCreatedGames = () => {
@@ -61,9 +59,6 @@ const PickupCreatedGames = () => {
     loading: gameDetailLoading,
   } = useGetPickupGameDetails();
 
-  const { userData } = useSelector(
-    (state: RootState) => state?.reducer?.getUserDetails,
-  );
   useEffect(() => {
     if (gameId) {
       getPickupGameData(gameId);
@@ -83,17 +78,12 @@ const PickupCreatedGames = () => {
     pastGameDay: [],
   });
   const [selectedGameDay, setSelectedGameDay] = useState<string>('');
-  const [activeGameDayData, setActiveGameDayData] = useState<string>('');
+  const [activeGameDayData, setActiveGameDayData] =
+    useState<GameDayItemProps>();
 
   const handleTabPress = (tabId: TabId) => {
     setActiveTabId(tabId);
   };
-
-  useEffect(() => {
-    if (gameId) {
-      getPickupGameData(gameId);
-    }
-  }, [gameId]);
 
   useEffect(() => {
     if (pickupGameData) {
@@ -148,6 +138,7 @@ const PickupCreatedGames = () => {
             gameFormatId={gameFormatId}
             gameId={gameId}
             gameDayId={activeGameDayData?.uuid}
+            currentGameDayInfo={activeGameDayData}
           />
         );
       case BracketBuilderEnum.COURTS:
@@ -157,8 +148,8 @@ const PickupCreatedGames = () => {
           <MatchesList
             pickupGameInfo={pickupGameData}
             isOrganizer={isOrganiser}
-            gameDayId={gameDayId}
-            gameDayData={gameDayData}
+            gameDayId={activeGameDayData?.uuid}
+            currentGameDayInfo={activeGameDayData}
             gameId={gameId}
           />
         );
@@ -188,7 +179,7 @@ const PickupCreatedGames = () => {
   const onPressDate = () => {
     setShowGameDayModal(true);
   };
-  const onSelectGameDay = item => {
+  const onSelectGameDay = (item: GameDayItemProps) => {
     setActiveGameDayData(item);
     setSelectedGameDay(item?.start_time);
     setShowGameDayModal(false);
@@ -215,7 +206,7 @@ const PickupCreatedGames = () => {
               numberOfLines={CountInt.count2}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium3}
-              content={gameName}
+              content={gameName ?? ''}
               style={GameInfoStyles.headerTitleText}
             />
           </View>

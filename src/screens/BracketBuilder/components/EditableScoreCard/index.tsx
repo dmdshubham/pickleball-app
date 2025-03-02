@@ -100,6 +100,13 @@ const EditableScoreCard = React.forwardRef(
       scoreEditable = true,
       scoreFormatId,
       roundScores,
+      onPressScore,
+      disabledScoreClick,
+      isUpdateScore,
+      scoreListContentContainer,
+      listStyle,
+      onScoreChange,
+      matchResults,
     }: EditableScoreCardProp,
     ref,
   ) => {
@@ -181,6 +188,7 @@ const EditableScoreCard = React.forwardRef(
       }
       updatedScores[index][team] = val;
       calculateResult(updatedScores);
+      onScoreChange && onScoreChange(updatedScores);
       return updatedScores;
     });
   };
@@ -192,7 +200,10 @@ const EditableScoreCard = React.forwardRef(
     let teamBWins = 0;
 
     updatedScores.forEach(score => {
-      if (score.teamA >= Number(maxScore) || score.teamB >= Number(maxScore)) {
+        if (
+          score.teamA >= Number(maxScore) ||
+          score.teamB >= Number(maxScore)
+        ) {
         if (score.teamA > score.teamB && score.teamA >= Number(maxScore)) {
           teamAWins++;
         } else if (
@@ -203,7 +214,7 @@ const EditableScoreCard = React.forwardRef(
         }
       }
     });
-
+    matchResults && matchResults({ teamAWins, teamBWins });
     setResult({ teamAWins, teamBWins });
   };
 
@@ -260,7 +271,6 @@ const EditableScoreCard = React.forwardRef(
         roundScores[`team_two_game_${index + CountInt.count1}_score`] ||
         CountInt.count0,
     }));
-
     return (
       <View
         ref={ref}
@@ -270,8 +280,11 @@ const EditableScoreCard = React.forwardRef(
             editableScoreCardStyles.absoluteStyles,
           style,
         ]}>
-        {totalRounds > Length.length1 ? (
-          <View style={editableScoreCardStyles.mainScoreAbsoluteStyle}>
+        {!isUpdateScore && totalRounds > Length.length1 ? (
+          <TouchableOpacity
+            style={editableScoreCardStyles.mainScoreAbsoluteStyle}
+            activeOpacity={Opacity.opacity9}
+            onPress={onPressScore}>
             <ScoreInput
               roundType={BracketBuilderEnum.SINGLE}
               value={result.teamAWins.toString()}
@@ -293,8 +306,9 @@ const EditableScoreCard = React.forwardRef(
               maxLength={Length.length1}
               editable={false}
             />
-          </View>
+          </TouchableOpacity>
         ) : null}
+      {!isUpdateScore && (
         <TouchableWithoutFeedback>
           <View
             style={[
@@ -342,6 +356,7 @@ const EditableScoreCard = React.forwardRef(
             />
           </View>
         </TouchableWithoutFeedback>
+      )}
 
         {!matchesScoreCard && (
           <CustomeDropDown
@@ -383,10 +398,17 @@ const EditableScoreCard = React.forwardRef(
           </View>
           <View style={editableScoreCardStyles.gameScoreWrapper}>
             <FlatList
-              data={roundsData}
-              renderItem={({ item, index }) => {
-                const hasError = errorIndexes.includes(index);
+              data={roundsData ?? []}
+              style={listStyle}
+              contentContainerStyle={scoreListContentContainer}
+              renderItem={({ item, index }) => {                
+                const hasError = errorIndexes.includes(index);                
                 return (
+                <TouchableOpacity
+                  accessible
+                  disabled={disabledScoreClick}
+                  activeOpacity={Opacity.opacity9}
+                  onPress={onPressScore}>
                   <View
                     style={
                       totalRounds > Length.length1
@@ -405,7 +427,11 @@ const EditableScoreCard = React.forwardRef(
                       value={String(item.teamOneScore)}
                       onChangeValue={val => {
                         handleInputChange(Number(val), index);
-                        handleScoreChange(Number(val), index, TeamsEnum.TEAM_A);
+                        handleScoreChange(
+                          Number(val),
+                          index,
+                          TeamsEnum.TEAM_A,
+                        );
                       }}
                       maxScore={maxScore}
                       editable={scoreEditable}
@@ -424,12 +450,17 @@ const EditableScoreCard = React.forwardRef(
                       value={String(item.teamTwoScore)}
                       onChangeValue={val => {
                         handleInputChange(Number(val), index);
-                        handleScoreChange(Number(val), index, TeamsEnum.TEAM_B);
+                        handleScoreChange(
+                          Number(val),
+                          index,
+                          TeamsEnum.TEAM_B,
+                        );
                       }}
                       maxScore={maxScore}
                       editable={scoreEditable}
                     />
                   </View>
+                </TouchableOpacity>
                 );
               }}
             />

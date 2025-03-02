@@ -158,18 +158,27 @@ export interface EditableScoreCardProp {
   disabledPlayerButton?: boolean;
   scoreEditable?: boolean;
   scoreFormatId?: string;
-  roundScores: {
-    team_one_game_one_score: number;
-    team_one_game_two_score: number;
-    team_one_game_three_score: number;
-    team_one_game_four_score: number;
-    team_one_game_five_score: number;
-    team_two_game_one_score: number;
-    team_two_game_two_score: number;
-    team_two_game_three_score: number;
-    team_two_game_four_score: number;
-    team_two_game_five_score: number;
-  };
+  roundScores?: RoundScoresFormatProps;
+  onPressScore?: () => void;
+  disabledScoreClick?: boolean;
+  isUpdateScore?: boolean;
+  scoreListContentContainer?: FlatListProps<FlatList>['contentContainerStyle'];
+  listStyle?: FlatListProps<FlatList>['style'];
+  onScoreChange?: (val: { teamA: number; teamB: number }[]) => void;
+  matchResults?: (val: { teamAWins: number; teamBWins: number }) => void;
+}
+
+export interface RoundScoresFormatProps {
+  team_one_game_one_score: number;
+  team_one_game_two_score: number;
+  team_one_game_three_score: number;
+  team_one_game_four_score: number;
+  team_one_game_five_score: number;
+  team_two_game_one_score: number;
+  team_two_game_two_score: number;
+  team_two_game_three_score: number;
+  team_two_game_four_score: number;
+  team_two_game_five_score: number;
 }
 
 export interface MatchPlayerTypeProps {
@@ -281,6 +290,8 @@ export interface PickupCreatedGamesParams {
   format?: BracketFormatEnum;
   gameId?: string;
   gameDayId?: string;
+  gameFormatId?: string | number;
+  gameName?: string;
 }
 
 export interface SubPlayerModalProps {
@@ -446,9 +457,15 @@ export interface RenderLeaderBoardItemProps {
 }
 
 export interface BracketPoolsParams {
-  gameId: string;
-  gameDayId: string;
-  gameFormatId: string | number;
+  gameId?: string;
+  gameDayId?: string;
+  gameFormatId?: string | number;
+  currentGameDayInfo?: {
+    uuid: string;
+    start_time: string;
+    user_status: string;
+    status: string;
+  };
 }
 export interface BracketLeaderBoardParams {
   gameDayId: string;

@@ -913,3 +913,11 @@ export enum pickupGameViewType {
   upcomingGames = 'upcoming-games',
   myGames = 'my-games',
 }
+
+export const letterCount = {
+  one: 'one',
+  two: 'two',
+  three: 'three',
+  four: 'four',
+  five: 'five',
+};
