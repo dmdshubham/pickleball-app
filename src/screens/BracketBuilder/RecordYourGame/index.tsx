@@ -141,7 +141,7 @@ const RecordYourGames = () => {
         buttonDirection: FlexDirection.row,
       });
       setNewPlayerDetails(val);
-    }else{
+    } else {
       setNewPlayerDetails(val);
       setShowPlayerList(false);
     }
@@ -255,7 +255,10 @@ const RecordYourGames = () => {
           profileUrl={newPlayerDetails?.profile_image ?? ''}
           disabledTextButton={true}
           subTitle={'US UT, ' + formatNumber(newPlayerDetails?.phone ?? '')}
-          title={newPlayerDetails?.first_name ?? 'Labels.brackets.unnamedSubstitution'}
+          title={
+            newPlayerDetails?.first_name ??
+            'Labels.brackets.unnamedSubstitution'
+          }
           buttonTitle="Labels.brackets.in"
           backgroundColor={Color.dimGray}
           isBlankSubstitution={!newPlayerDetails}
@@ -288,7 +291,6 @@ const RecordYourGames = () => {
       buttonDirection: FlexDirection.row,
     });
     setNewPlayerDetails(undefined);
-
   };
 
   return (
@@ -343,6 +345,8 @@ const RecordYourGames = () => {
                   setShowPlayerList(true);
                   setSubPlayerDetails(friendList[CountInt.count1]);
                 }}
+                roundScores={[]}
+                disabledPlayerButton={false}
               />
             )}
             showsVerticalScrollIndicator={false}

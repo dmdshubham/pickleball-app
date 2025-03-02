@@ -65,6 +65,8 @@ import getPoolGameDaySlice from './getPoolGameDaySlice';
 import getLeaderBoardDataSlice from '../../screens/BracketBuilder/LeaderBoard/reducers/getLeaderBoardSlice';
 import matchesByGroupIdSlice from './groupMatchesSlice';
 import patchGameCompleteSlice from '../../screens/BracketBuilder/LeaderBoard/reducers/gameCompleteSlice';
+import startOverMatchesSlice from '../reducers/startOverMatchesSlice';
+import bracketSlice from './bracketsSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -132,6 +134,8 @@ const appReducer = combineReducers({
   getLeaderBoardDataSlice: getLeaderBoardDataSlice,
   matchesByGroupId: matchesByGroupIdSlice,
   patchGameCompleteSlice: patchGameCompleteSlice,
+  startOverMatches: startOverMatchesSlice,
+  bracketGame: bracketSlice,
 });
 
 const rootReducer = (state, action) => {

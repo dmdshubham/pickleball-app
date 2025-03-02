@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
   startMatchContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
+    justifyContent: Alignment.flex_end,
   },
   startOverContainer: {
     borderWidth: BorderWidth.small1,

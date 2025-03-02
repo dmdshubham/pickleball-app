@@ -52,7 +52,7 @@ const RecordGame = () => {
   const [showLocations, setShowLocations] = useState<boolean>(false);
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false);
   const [selectedDate, setSelectedDate] = useState<DateData>();
-  const [dateAndTime, setDateAndTime] = useState<string>("Labels.brackets.now");
+  const [dateAndTime, setDateAndTime] = useState<string>('Labels.brackets.now');
 
   const EditableRowWithIcon = ({
     label,
@@ -68,21 +68,21 @@ const RecordGame = () => {
           content={label}
           style={createAndPlayStyles.enterTheDetailsText}
         />
-        <View style={createAndPlayStyles.addLocationWrapper}>
-          {iconComponent}
-          <View style={createAndPlayStyles.valueTextWrapper}>
-            <Text
-              color={Color.lightGrey}
-              fontSize={FontSizes.fontMedium3}
-              content={value}
-            />
+        <TouchableOpacity activeOpacity={Opacity.opacity7} onPress={onPress}>
+          <View style={createAndPlayStyles.addLocationWrapper}>
+            {iconComponent}
+            <View style={createAndPlayStyles.valueTextWrapper}>
+              <Text
+                color={Color.lightGrey}
+                fontSize={FontSizes.fontMedium3}
+                content={value}
+              />
+            </View>
+            <View style={createAndPlayStyles.profileEdit}>
+              <ProfileEdit size={IconSize.large4} />
+            </View>
           </View>
-          <TouchableOpacity
-            onPress={onPress}
-            style={createAndPlayStyles.profileEdit}>
-            <ProfileEdit size={IconSize.large4} />
-          </TouchableOpacity>
-        </View>
+        </TouchableOpacity>
       </>
     );
   };
@@ -148,7 +148,11 @@ const RecordGame = () => {
                 width={Spacing.xLarge3}
               />
             }
-            value={location ? location.court_name?.trim() : 'Labels.brackets.addLocation'}
+            value={
+              location
+                ? location.court_name?.trim()
+                : 'Labels.brackets.addLocation'
+            }
             label="Labels.brackets.location"
             onPress={() => setShowLocations(true)}
           />
