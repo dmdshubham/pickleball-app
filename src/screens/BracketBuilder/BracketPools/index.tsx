@@ -247,6 +247,12 @@ const BracketPools = ({
     }
   }, [allPoolGameDayData]);
 
+  useEffect(() => {
+    if (gameDayData?.PoolSize) {
+      setSelectedPoolsValue(gameDayData?.PoolSize);
+    }
+  }, [gameDayData]);
+
   const handleSelectedPoolValueChange = (selectedValue: string) => {
     setSelectedPoolsValue(selectedValue);
     const selectedPool = poolsSizesList.find(
