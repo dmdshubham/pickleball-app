@@ -121,9 +121,8 @@ const PlayerSearchModal = ({
             content={item?.first_name + ' ' + item?.last_name}
             style={playerSearchModalStyles.username}
           />
-          {/* TODO US UT will be the city country from api */}
           <Text
-            content={'US UT, ' + formatNumber(item.phone)}
+            content={item?.country_title + ', ' + item?.state_title}
             style={playerSearchModalStyles.cityDetail}
           />
         </View>
@@ -202,10 +201,11 @@ const PlayerSearchModal = ({
             contentContainerStyle={{ marginBottom: 10 }}
             ListEmptyComponent={
               <View style={playerSearchModalStyles.emptyListContainer}>
-                <Text
+                {/* TODO we will uncomment later after json comment */}
+                {/* <Text
                   content={`${t('Labels.brackets.emptyFriendText')}`}
                   style={playerSearchModalStyles.emptyListText}
-                />
+                /> */}
               </View>
             }
             onEndReachedThreshold={PointValue.point5}
