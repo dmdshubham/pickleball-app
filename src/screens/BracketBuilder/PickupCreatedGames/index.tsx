@@ -222,9 +222,9 @@ const PickupCreatedGames = () => {
           <View style={GameInfoStyles.iconWrapper} />
         </View>
         <TabWithIconAndCalendar
-          datetime={moment(selectedGameDay).format(
-            DateFormat.ddd_MMM_DD_h_MM_A,
-          )}
+          datetime={moment
+            .utc(selectedGameDay)
+            .format(DateFormat.ddd_MMM_DD_h_MM_A)}
           containerStyle={
             activeTabId === BracketBuilderEnum.STATS &&
             bracketBuilderStyles.headerContainerStyle
