@@ -41,7 +41,7 @@ type UpdateMatchScoreRouteProp = RouteProp<
   'UpdateGameScore'
 >;
 
-type ScoreMappingKeys = 'one' | 'two' | 'three';
+type ScoreMappingKeys = 'one' | 'two' | 'three' | 'four' | 'five';
 const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
   const dispatch = useDispatch<AppDispatch>();
   const route = useRoute<UpdateMatchScoreRouteProp>();
@@ -55,7 +55,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     scoreFormat &&
     scoreFormat?.filter(
       val => val.score_format_id === matchInfo.score_format_uuid,
-    );
+    );    
 
   const [loading, setLoading] = useState<boolean>(false);
   const [results, setResults] = useState<{
@@ -142,7 +142,13 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     }
     // Proceed with saving logic here
 
-    const gameKeys = [letterCount.one, letterCount.two, letterCount.three]; // Mapping correct game keys
+    const gameKeys = [
+      letterCount.one,
+      letterCount.two,
+      letterCount.three,
+      letterCount.four,
+      letterCount.five,
+    ]; // Mapping correct game keys
     const scoreUpdateParams: UpdateScoreForMatesApiParams = {
       uuid: matchInfo.match_uuid,
       match_status: MatchStatusEnum.COMPLETED_MATCH_STATUS, // Match completed status
@@ -161,8 +167,6 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     setLoading(true);
     dispatch(patchUpdateScoreForMatches(scoreUpdateParams))
       .then(res => {
-        console.log('res', res.payload);
-
         if (res.meta.requestStatus === Status.FULLFILLED) {
           let successMessage = res?.payload.message as string;
           ShowGlobalToast(successMessage, ToastEnumType.success);

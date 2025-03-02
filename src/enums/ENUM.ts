@@ -292,6 +292,7 @@ export enum BracketBuilderEnum {
   ON_DATE = 'On date',
   NEW_GAME = 'NewGame',
   STATS = 'stats',
+  HTTP = 'http'
 }
 
 export enum BracketFormatEnum {

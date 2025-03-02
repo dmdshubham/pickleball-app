@@ -694,16 +694,16 @@ export interface UpdatedMatchesType {
   winner: string;
   current_game: string;
   scores: {
-    team_one_game_one_score: number;
-    team_one_game_two_score: number;
-    team_one_game_three_score: number;
-    team_one_game_four_score: number;
-    team_one_game_five_score: number;
-    team_two_game_one_score: number;
-    team_two_game_two_score: number;
-    team_two_game_three_score: number;
-    team_two_game_four_score: number;
-    team_two_game_five_score: number;
+    team_one_game_1_score: number;
+    team_one_game_2_score: number;
+    team_one_game_3_score: number;
+    team_one_game_4_score: number;
+    team_one_game_5_score: number;
+    team_two_game_1_score: number;
+    team_two_game_2_score: number;
+    team_two_game_3_score: number;
+    team_two_game_4_score: number;
+    team_two_game_5_score: number;
   };
   bracket_format_title: string;
   format_title: string;
