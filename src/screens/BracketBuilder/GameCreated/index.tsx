@@ -233,10 +233,11 @@ const GamesCreated = ({
 
   const isShowTabs =
     updatedGameInvitations &&
-    (updatedGameInvitations?.response.playing.count > CountInt.count1 ||
-      updatedGameInvitations?.response.not_playing.count > CountInt.count1 ||
-      updatedGameInvitations?.response.waitlisted.count > CountInt.count1 ||
-      updatedGameInvitations?.response.invited.count > CountInt.count1);
+    (updatedGameInvitations?.response.playing.count > CountInt.count0 ||
+      updatedGameInvitations?.response.not_playing.count > CountInt.count0 ||
+      updatedGameInvitations?.response.waitlisted.count > CountInt.count0 ||
+      updatedGameInvitations?.response.invited.count > CountInt.count0);
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       {/* will work on this loader later */}
