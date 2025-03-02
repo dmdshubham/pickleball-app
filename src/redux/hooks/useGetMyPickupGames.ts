@@ -21,8 +21,8 @@ const useGetMyPickupGames = () => {
       setMyPickupGames(prevData => ({
         ...response,
         data: isFirstPage
-          ? response.data
-          : [...(prevData?.data || []), ...response.data],
+          ? response?.data
+          : [...(prevData?.data || []), ...response?.data],
       }));
 
       setHasMoreData(currentPage < response?.total_pages);
