@@ -138,10 +138,17 @@ export interface PoolPlayerType {
 }
 export interface UpdateScoreForMatesApiParams {
   uuid: string;
-  team_one_game_one_score: number;
-  team_two_game_one_score: number;
-  game_one_status: number;
   match_status: number;
+  match_completed_type: number;
   team_winner_uuid: string;
   team_loser_uuid: string;
+  team_one_game_one_score?: number;
+  team_two_game_one_score?: number;
+  game_one_status?: number;
+  team_one_game_two_score?: number;
+  team_two_game_two_score?: number;
+  game_two_status?: number;
+  team_one_game_three_score?: number;
+  team_two_game_three_score?: number;
+  game_three_status?: number;
 }

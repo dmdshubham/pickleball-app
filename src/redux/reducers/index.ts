@@ -66,6 +66,7 @@ import getLeaderBoardDataSlice from '../../screens/BracketBuilder/LeaderBoard/re
 import matchesByGroupIdSlice from './groupMatchesSlice';
 import patchGameCompleteSlice from '../../screens/BracketBuilder/LeaderBoard/reducers/gameCompleteSlice';
 import startOverMatchesSlice from '../reducers/startOverMatchesSlice';
+import bracketSlice from './bracketsSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -134,6 +135,7 @@ const appReducer = combineReducers({
   matchesByGroupId: matchesByGroupIdSlice,
   patchGameCompleteSlice: patchGameCompleteSlice,
   startOverMatches: startOverMatchesSlice,
+  bracketGame: bracketSlice,
 });
 
 const rootReducer = (state, action) => {

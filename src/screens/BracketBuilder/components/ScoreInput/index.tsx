@@ -8,7 +8,6 @@ import { BracketBuilderEnum, KeyboardType } from '@enums/ENUM';
 
 const ScoreInput = ({
   roundType,
-  totalRounds,
   value,
   onChangeValue,
   maxScore,
@@ -18,25 +17,24 @@ const ScoreInput = ({
   const [scoreValue, setScoreValue] = useState<string>('');
 
   useEffect(() => {
-    if (maxScore) {
-      setScoreValue('');
+    setScoreValue(value || ''); // Initialize based on value
+  }, [value]);
+
+  useEffect(() => {
+    // Avoid resetting scoreValue to empty if not necessary
+    if (maxScore !== undefined) {
+      // Prevent unnecessary clearing
     }
   }, [maxScore]);
 
-  useEffect(()=> {
+  useEffect(() => {
     if (scoreValue) {
-      onChangeValue(scoreValue)
+      onChangeValue(scoreValue);
     }
-  },[scoreValue])
-
-  useEffect(()=>{
-    if (value) {
-      setScoreValue(value)
-    }
-  },[value])
+  }, [scoreValue]);
 
   const isError = Number(scoreValue) > Number(maxScore);
-  const scoreAchieved =  Number(scoreValue) === Number(maxScore);
+  const scoreAchieved = Number(scoreValue) === Number(maxScore);
   return (
     <View
       style={[

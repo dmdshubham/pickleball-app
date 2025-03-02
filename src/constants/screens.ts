@@ -114,3 +114,4 @@ export const INVITE_GROUP_TAB = 'Groups';
 export const INVITE_CONTACTS_TAB = 'Contacts';
 export const INVITE_SUCCESS = 'InviteSuccess';
 export const BRACKET_GAME_DETAILS = "BracketGameDetails"
+export const UPDATE_GAME_SCORE = 'UpdateGameScore'
