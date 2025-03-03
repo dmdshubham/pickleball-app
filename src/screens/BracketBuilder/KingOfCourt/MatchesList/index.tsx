@@ -493,7 +493,6 @@ const MatchesList = ({
         onPressTransparentButton={() => {
           setOpenCompletedModal(false);
           handleComplete();
-          //  setOpenCompleteGameModal(true);
         }}
         filledButtonTitle={'Labels.brackets.completeStartNewRound'}
         transparentButtonTitle={'Labels.brackets.completeGameDay'}
