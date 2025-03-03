@@ -26,5 +26,6 @@ export const useGetPickupGameDetails = () => {
     pickupGameData,
     resetPickupGameDetail,
     getPickupGameData,
+    dispatch
   };
 };

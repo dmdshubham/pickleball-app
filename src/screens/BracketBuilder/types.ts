@@ -205,6 +205,7 @@ export interface ScoreInputTypeProps {
   maxScore?: number | string;
   maxLength?: number;
   editable?: boolean;
+  onPressInput?: () => void;
 }
 
 export interface AlertModalDataTypes {
@@ -292,6 +293,8 @@ export interface PickupCreatedGamesParams {
   gameDayId?: string;
   gameFormatId?: string | number;
   gameName?: string;
+  routeFrom?: string;
+  matchesActiveTab?: string | number;
 }
 
 export interface SubPlayerModalProps {

@@ -72,17 +72,24 @@ export const fetchPoolIdFromGame = createAsyncThunk(
 export interface BracketInitialStateProps {
   loading: boolean;
   error: string | undefined | null;
+  activeMatchPoolIndex: number;
 }
 
 const bracketInitialState: BracketInitialStateProps = {
   loading: false,
   error: null,
+  activeMatchPoolIndex: 0,
 };
 
 const bracketsSlice = createSlice({
   name: SliceNames.editPickupGameDetails,
   initialState: bracketInitialState,
-  reducers: {},
+  reducers: {
+    setActiveMatchPoolIndex: (state, action) => {
+      state.activeMatchPoolIndex = action.payload;
+    },
+  },
   extraReducers: builder => {},
 });
+export const { setActiveMatchPoolIndex } = bracketsSlice.actions;
 export default bracketsSlice.reducer;
