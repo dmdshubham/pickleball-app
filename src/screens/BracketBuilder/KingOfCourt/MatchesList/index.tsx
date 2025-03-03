@@ -15,6 +15,7 @@ import {
   FontSizes,
   Fonts,
   Opacity,
+  Percentages,
 } from '@constants/common';
 import Text from '@components/Text';
 import {
@@ -44,12 +45,17 @@ import { updatePoolsMatches } from '../../../../models/bracketMatchesModal';
 import { useFocusEffect } from '@react-navigation/native';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
-import { postCreateMatchFromPools } from '@redux/reducers/bracketsSlice';
+import {
+  postCreateMatchFromPools,
+  setActiveMatchPoolIndex,
+} from '@redux/reducers/bracketsSlice';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { errorMessage } from '@constants/errorMessage';
 import { push } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import { startOverMatchesThunk } from '@redux/reducers/startOverMatchesSlice';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 interface MatchesListProps {
   gameDayId?: string;
@@ -93,6 +99,9 @@ const MatchesList = ({
   } = usePickupGames();
 
   const { t } = useTranslation();
+  const { activeMatchPoolIndex } = useSelector(
+    (state: RootState) => state.reducer.bracketGame,
+  );
   const [activeRound, setActiveRound] = useState(CountInt.count0);
   const [openCompletedModal, setOpenCompletedModal] = useState<boolean>(false);
   const [openNewRoundModal, setOpenNewRoundModal] = useState<boolean>(false);
@@ -118,6 +127,12 @@ const MatchesList = ({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const cardRefs = useRef<{ show: () => void; hide: () => void } | null>(null);
 
+  useEffect(() => {
+    if (activeMatchPoolIndex) {
+      setActiveRound(activeMatchPoolIndex);
+    }
+  }, [activeMatchPoolIndex]);
+
   useFocusEffect(
     useCallback(() => {
       if (gameId && gameDayId) {
@@ -128,24 +143,26 @@ const MatchesList = ({
 
   useEffect(() => {
     if (
-      (currentGameDayInfo?.status === PickupGameStatusType.OptIn ||
-        currentGameDayInfo?.status === PickupGameStatusType.MatchStarted) &&
+      (gameDayData?.Status === PickupGameStatusType.OptIn ||
+        gameDayData?.Status === PickupGameStatusType.MatchStarted ||
+        gameDayData?.Status === PickupGameStatusType.GameComplete) &&
       gameDayId
     ) {
       fetchPoolIdAndSize(gameDayId);
     }
-  }, [gameDayId, currentGameDayInfo?.status]);
+  }, [gameDayId, gameDayData?.Status]);
 
   useFocusEffect(
     useCallback(() => {
       if (
-        gameDayData?.Status === PickupGameStatusType.MatchStarted &&
+        (gameDayData?.Status === PickupGameStatusType.MatchStarted ||
+          currentGameDayInfo?.status === PickupGameStatusType.GameComplete) &&
         matchesPools &&
         matchesPools?.pools.length > CountInt.count0
       ) {
         _handlePoolTabChange({
-          tabItem: matchesPools.pools[CountInt.count0],
-          idx: CountInt.count0,
+          tabItem: matchesPools.pools[activeRound],
+          idx: activeRound,
         });
       }
     }, [matchesPools?.pools, gameDayData?.Status]),
@@ -179,11 +196,15 @@ const MatchesList = ({
         scoreEditable={false}
         scoreFormatId={item?.score_format_uuid}
         roundScores={item?.scores}
-        onPressScore={() =>
+        onPressScore={() => {
           push(screens.UPDATE_GAME_SCORE, {
             matchInfo: item,
             pickupGameDetails: pickupGameInfo,
-          })
+            currentTabIndex: activeRound,
+          });
+        }}
+        disabledScoreClick={
+          currentGameDayInfo?.status === PickupGameStatusType.GameComplete
         }
       />
     );
@@ -235,6 +256,7 @@ const MatchesList = ({
     setActiveRound(idx);
     getMatchesFromPool(tabItem.pool_id);
     setPlayerCount(tabItem.team_size);
+    dispatch(setActiveMatchPoolIndex(idx));
   };
 
   let updateMatchesData = poolMatches
@@ -300,10 +322,12 @@ const MatchesList = ({
             style={styles.container}>
             <TouchableWithoutFeedback onPress={handleClickOutside}>
               <View>
-                {isOrganizer && (
-                  <View style={styles.startMatchContainer}>
-                    {/* Data is not coming from so comments as of now */}
-                    {/* <Text
+                {isOrganizer &&
+                  currentGameDayInfo?.status !==
+                    PickupGameStatusType.GameComplete && (
+                    <View style={styles.startMatchContainer}>
+                      {/* Data is not coming from so comments as of now */}
+                      {/* <Text
                       content={t('Labels.brackets.matchesRemaining', {
                         totalMatches: 11,
                       })}
@@ -311,21 +335,21 @@ const MatchesList = ({
                       fontSize={FontSizes.fontMedium1}
                       style={styles.remainMatch}
                     /> */}
-                    <TouchableOpacity
-                      onPress={() => setStartOverModal(true)}
-                      style={styles.startOverContainer}>
-                      <Text
-                        content={'Labels.brackets.startOver'}
-                        fontFamily={Fonts.workSansMedium}
-                        fontSize={FontSizes.fontMedium1}
-                        style={styles.remainMatch}
-                      />
-                      <View style={styles.refreshIconView}>
-                        <RefreshIcon />
-                      </View>
-                    </TouchableOpacity>
-                  </View>
-                )}
+                      <TouchableOpacity
+                        onPress={() => setStartOverModal(true)}
+                        style={styles.startOverContainer}>
+                        <Text
+                          content={'Labels.brackets.startOver'}
+                          fontFamily={Fonts.workSansMedium}
+                          fontSize={FontSizes.fontMedium1}
+                          style={styles.remainMatch}
+                        />
+                        <View style={styles.refreshIconView}>
+                          <RefreshIcon />
+                        </View>
+                      </TouchableOpacity>
+                    </View>
+                  )}
 
                 {/* {isOrganizer && (
                   <TouchableOpacity
@@ -393,16 +417,6 @@ const MatchesList = ({
                   keyExtractor={(_, index) => index?.toString()}
                   contentContainerStyle={styles.list}
                 />
-                {gameDayData?.Status === PickupGameStatusType.MatchStarted && (
-                  <Button
-                    onPress={() => setOpenCompletedModal(true)}
-                    activeOpacity={Opacity.opacity7}
-                    color={Color.chineseBlack}
-                    title={'Buttons.COMPLETE'}
-                    role={ButtonRole.primary}
-                    style={bracketBuilderStyles.inviteCardTitleText}
-                  />
-                )}
               </View>
             </TouchableWithoutFeedback>
           </ScrollView>
@@ -434,6 +448,17 @@ const MatchesList = ({
               />
             )}
         </>
+      )}
+      {gameDayData?.Status === PickupGameStatusType.MatchStarted && (
+        <Button
+          onPress={() => setOpenCompletedModal(true)}
+          activeOpacity={Opacity.opacity7}
+          color={Color.chineseBlack}
+          title={'Buttons.COMPLETE'}
+          role={ButtonRole.primary}
+          style={bracketBuilderStyles.inviteCardTitleText}
+          width={Percentages.percent90}
+        />
       )}
       <CommonAlertModal
         showBlurBackground

@@ -3,10 +3,13 @@ import {
   Alignment,
   BorderWidth,
   Color,
+  CountInt,
   Flex,
   FlexDirection,
   Fonts,
   FontSizes,
+  Percentages,
+  Position,
   Spacing,
 } from '@constants/common';
 
@@ -67,7 +70,16 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.flex_end,
     marginTop: Spacing.large2,
   },
-  poolDesTextStyle:{
-    marginVertical: Spacing.large3
-  }
+  poolDesTextStyle: {
+    marginVertical: Spacing.large3,
+  },
+  absoluteLoaderView: {
+    position: Position.absolute,
+    height: Percentages.hundred,
+    width: Percentages.hundred,
+    zIndex: CountInt.count1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+    backgroundColor:'red',
+  },
 });
