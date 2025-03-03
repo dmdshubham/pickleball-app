@@ -292,7 +292,12 @@ const MyGames = () => {
             data={myPickupGames?.data}
             extraData={myPickupGames?.data}
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              <RefreshControl 
+                refreshing={refreshing} 
+                onRefresh={onRefresh}
+                tintColor={Color.white}
+                colors={[Color.white]}
+              />
             }
             showsVerticalScrollIndicator={false}
             onEndReachedThreshold={PointValue.point5}
@@ -347,7 +352,12 @@ const MyGames = () => {
             onMomentumScrollBegin={resetMomentumInvited}
             ListEmptyComponent={gameEmptyList}
             refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+              <RefreshControl 
+                refreshing={refreshing} 
+                onRefresh={onRefresh}
+                tintColor={Color.white}
+                colors={[Color.white]}
+              />
             }
             renderItem={({ item }) => (
               <BracketsInviteCard
