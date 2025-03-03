@@ -360,6 +360,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           gameId: response?.data?.results?.pickup_game?.uuid,
           gameDayId: response?.data?.results?.pickup_game_days[0]?.uuid,
           gameName: response?.data?.results?.pickup_game?.name,
+          routeFrom: BracketFormatEnum.BASIC_INFO
         });
       }
     } else {

@@ -49,7 +49,8 @@ const LeaderBoard = ({
   useEffect(() => {
     if (
       gameDayId &&
-      gameDayData?.Status === PickupGameStatusType.MatchStarted
+      (gameDayData?.Status === PickupGameStatusType.MatchStarted ||
+        gameDayData?.Status === PickupGameStatusType.GameComplete)
     ) {
       getLeaderBoard(gameDayId);
     } else {
@@ -59,7 +60,7 @@ const LeaderBoard = ({
   }, []);
 
   useEffect(() => {
-    const arrengePlayerData = async () => {
+    const arrangePlayerData = async () => {
       const transformedData = {
         stats: leaderBoardData.stats.map(pool => ({
           title: pool.title,
@@ -82,7 +83,7 @@ const LeaderBoard = ({
 
       setPlayerData(transformedData);
     };
-    arrengePlayerData();
+    arrangePlayerData();
   }, [leaderBoardData]);
 
   useEffect(() => {
@@ -139,16 +140,17 @@ const LeaderBoard = ({
           keyExtractor={(item, index) => `${item.title}${index}`}
         />
       )}
-      {isOrganizer && !noData && (
-        <Button
-          style={leaderBoardStyles.completeButtonStyle}
-          activeOpacity={Opacity.opacity7}
-          onPress={() => setShowCompleteGameModal(true)}
-          width={Percentages.percent90}
-          role={ButtonRole.primary}
-          title="Buttons.COMPLETE"
-        />
-      )}
+      {isOrganizer &&
+        gameDayData?.Status === PickupGameStatusType.MatchStarted && (
+          <Button
+            style={leaderBoardStyles.completeButtonStyle}
+            activeOpacity={Opacity.opacity7}
+            onPress={() => setShowCompleteGameModal(true)}
+            width={Percentages.percent90}
+            role={ButtonRole.primary}
+            title="Buttons.COMPLETE"
+          />
+        )}
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={showCompleteGameModal}
