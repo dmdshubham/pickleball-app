@@ -37,6 +37,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
   BRACKET_PICKUP_PICKLEBALL,
   PICKUP_CREATED_GAMES,
+  SCRAMBLE_BASIC_INFO,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
@@ -45,6 +46,8 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
 import { useFocusEffect } from '@react-navigation/native';
+import CommonAlertModal from '@components/CommonAlertModal';
+import { useDeletePickupGame } from '@redux/hooks/useDeletePickupGame';
 
 interface GameDayItemProps {
   uuid: string;
@@ -62,6 +65,8 @@ const MyGames = () => {
   const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [tabSelected, setTabSelected] = useState<string>('');
+  const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
+  const [deleteGameId, setDeleteGameId] = useState<string>('');
   const [gameDayInfo, setGameDateInfo] = useState<{
     upcomingGameDay: GameDayItemProps[];
     pastGameDay: GameDayItemProps[];
@@ -89,21 +94,30 @@ const MyGames = () => {
     fetchPickupInvitations,
   } = usePickupInvites();
   const {
+    acceptLoading,
     acceptPickupGameRequest,
     rejectPickupGameRequest,
     requestActionSuccess,
   } = useGameRequest();
+  const { deleteGameResponse, resetDeleteGame, deletePickupGameCall } =
+    useDeletePickupGame();
 
   const isGuestLogin = isGuestUser();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
+  useEffect(() => {
+    if (deleteGameResponse) {
+      resetDeleteGame();
+    }
+  }, [deleteGameResponse]);
+
   useFocusEffect(
     useCallback(() => {
       fetchMyGames(CountInt.count1);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    }, [selectedTab, requestActionSuccess]),
+    }, [selectedTab, requestActionSuccess, deleteGameResponse]),
   );
 
   const gameEmptyList = () => {
@@ -148,19 +162,21 @@ const MyGames = () => {
         });
         break;
       case BracketBuilderEnum.EDIT:
-        navigate(BRACKET_PICKUP_PICKLEBALL, {
-          screen: PICKUP_CREATED_GAMES,
-          params: {
-            gameId: gameId,
-            isGameAccepted: true,
-            isOrganiser: true,
-            format: gameFormatId,
-          },
+        navigate(PICKUP_CREATED_GAMES, {
+          gameId: gameId,
+          isGameAccepted: true,
+          isOrganiser: data?.is_organizer,
+          gameFormatId: gameFormatId,
+          gameDayId: data?.upcoming_game_days[0]?.uuid,
+          gameName: data?.name,
+          previousActiveTabId: BracketBuilderEnum.EDIT.toLowerCase(),
         });
         break;
       case BracketBuilderEnum.DUPLICATE:
         break;
       case BracketBuilderEnum.DELETE:
+        setOpenDeleteAlert(true);
+        setDeleteGameId(gameId);
         break;
     }
   };
@@ -241,6 +257,12 @@ const MyGames = () => {
     }
   };
 
+  const deleteGameCall = () => {
+    setOpenDeleteAlert(false);
+    deletePickupGameCall(deleteGameId);
+    setDeleteGameId('');
+  };
+
   const onSelectGameDay = (item: GameDayItemProps) => {
     setShowGameDayModal(false);
     navigate(PICKUP_CREATED_GAMES, {
@@ -260,7 +282,7 @@ const MyGames = () => {
         goBack={goBack}
         title={BracketBuilderEnum.MY_GAMES}
       />
-      <ActivityIndicatorComponent visible={loading} />
+      <ActivityIndicatorComponent visible={loading || acceptLoading} />
       <View style={bracketBuilderStyles.myGameContainer}>
         <View style={bracketBuilderStyles.switchHeaderTab}>
           <SwitchHeaderButton
@@ -307,8 +329,8 @@ const MyGames = () => {
             data={myPickupGames?.data}
             extraData={myPickupGames?.data}
             refreshControl={
-              <RefreshControl 
-                refreshing={refreshing} 
+              <RefreshControl
+                refreshing={refreshing}
                 onRefresh={onRefresh}
                 tintColor={Color.white}
                 colors={[Color.white]}
@@ -323,9 +345,14 @@ const MyGames = () => {
             renderItem={({ item }) => (
               <GameCard
                 gameTitle={item?.name}
+                isOrganizer={item?.is_organizer}
                 gameLevel={'10'} //TODO : This is static for now. WIll do it once get from API
                 players={item?.players_count}
-                age={item?.age_range_from + '-' + item?.age_range_to}
+                age={
+                  item?.age_range_from == -1
+                    ? 'any'
+                    : item?.age_range_from + ' - ' + item?.age_range_to
+                }
                 roundName={getPickupGameFormat(item?.game_format_id)}
                 date={moment(
                   item?.upcoming_game_days?.[0]?.start_time
@@ -367,8 +394,8 @@ const MyGames = () => {
             onMomentumScrollBegin={resetMomentumInvited}
             ListEmptyComponent={gameEmptyList}
             refreshControl={
-              <RefreshControl 
-                refreshing={refreshing} 
+              <RefreshControl
+                refreshing={refreshing}
                 onRefresh={onRefresh}
                 tintColor={Color.white}
                 colors={[Color.white]}
@@ -382,7 +409,11 @@ const MyGames = () => {
                   ' ' +
                   item?.organizer?.organizer_last_name
                 }
-                age={item?.age_range_from + ' - ' + item?.age_range_to}
+                age={
+                  item?.age_range_from == -1
+                    ? 'any'
+                    : item?.age_range_from + ' - ' + item?.age_range_to
+                }
                 gameLevel={'10'} // TODO : not getting
                 tournamentName={item?.name}
                 players={item?.players_count}
@@ -436,6 +467,16 @@ const MyGames = () => {
           onChangeTab={val => setTabSelected(val)}
           isShowTopTabs={false}
           headerTitle="Labels.brackets.allGameDays"
+        />
+
+        <CommonAlertModal
+          isSheetVisible={openDeleteAlert}
+          setSheetVisible={setOpenDeleteAlert}
+          content={'Labels.scramble.deleteGameText'}
+          onPressFilledButton={() => deleteGameCall()}
+          onPressTransparentButton={() => setOpenDeleteAlert(false)}
+          filledButtonTitle={'Buttons.YES'}
+          showBlurBackground={true}
         />
       </View>
     </CommonSafeAreaView>

@@ -21,7 +21,10 @@ import {
 } from '@assets/images';
 import { GameCardItemProps } from '../../types';
 import { gameCardStyles } from '../../styles';
-import { GameCardOptionsData } from '../../../../data/DummyDataList';
+import {
+  GameCardOptionsData,
+  GameCardOrganizerOptionsData,
+} from '../../../../data/DummyDataList';
 import AbsoluteOptions from '../AbsoluteOptions';
 
 const GameCard = ({
@@ -34,6 +37,7 @@ const GameCard = ({
   location,
   onPressOptions,
   onPressGame,
+  isOrganizer,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
@@ -61,7 +65,9 @@ const GameCard = ({
               setShowOptions(false);
               onPressOptions(item);
             }}
-            data={GameCardOptionsData}
+            data={
+              isOrganizer ? GameCardOrganizerOptionsData : GameCardOptionsData
+            }
             isVisible={showOptions}
           />
         ) : null}
@@ -86,20 +92,22 @@ const GameCard = ({
           content={date}
         />
       </View>
-      <View style={gameCardStyles.locationRowWrapper}>
-        <Location_marker
-          height={IconSize.large4}
-          width={IconSize.large4}
-          style={gameCardStyles.locationIconStyle}
-        />
-        <Text
-          fontSize={rf(FontSizes.fontMedium3)}
-          fontFamily={Fonts.workSansRegular}
-          color={Color.white}
-          content={location}
-          style={gameCardStyles.locationTextWidth}
-        />
-      </View>
+      {location && (
+        <View style={gameCardStyles.locationRowWrapper}>
+          <Location_marker
+            height={IconSize.large4}
+            width={IconSize.large4}
+            style={gameCardStyles.locationIconStyle}
+          />
+          <Text
+            fontSize={rf(FontSizes.fontMedium3)}
+            fontFamily={Fonts.workSansRegular}
+            color={Color.white}
+            content={location}
+            style={gameCardStyles.locationTextWidth}
+          />
+        </View>
+      )}
       <View style={gameCardStyles.ageAndLevelTextWrapper}>
         <Text
           fontSize={rf(FontSizes.fontMedium3)}

@@ -100,20 +100,22 @@ const BracketsInviteCard = ({
           content={date}
         />
       </View>
-      <View style={gameCardStyles.locationRowWrapper}>
-        <Location_marker
-          height={IconSize.large4}
-          width={IconSize.large4}
-          style={gameCardStyles.locationIconStyle}
-        />
-        <Text
-          fontSize={rf(FontSizes.fontMedium3)}
-          fontFamily={Fonts.workSansRegular}
-          color={Color.white}
-          content={location}
-          style={gameCardStyles.locationTextWidth}
-        />
-      </View>
+      {location && (
+        <View style={gameCardStyles.locationRowWrapper}>
+          <Location_marker
+            height={IconSize.large4}
+            width={IconSize.large4}
+            style={gameCardStyles.locationIconStyle}
+          />
+          <Text
+            fontSize={rf(FontSizes.fontMedium3)}
+            fontFamily={Fonts.workSansRegular}
+            color={Color.white}
+            content={location}
+            style={gameCardStyles.locationTextWidth}
+          />
+        </View>
+      )}
       <View style={gameCardStyles.ageAndLevelTextWrapper}>
         <Text
           fontSize={rf(FontSizes.fontMedium3)}
