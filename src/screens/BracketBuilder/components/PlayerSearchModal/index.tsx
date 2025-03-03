@@ -20,6 +20,7 @@ import {
   Dimension,
   Fonts,
   FontSizes,
+  Length,
   Opacity,
   PointValue,
   Timeout,
@@ -164,6 +165,7 @@ const PlayerSearchModal = ({
       animationType={ANIMATION_TYPE.FADE}
       visible={isVisible}>
       <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
+        {/* Todo we will fix this later */}
         {/* {loading ? (
           <ActivityIndicatorComponent withModal={true} visible={loading} />
         ) : null} */}
@@ -191,7 +193,7 @@ const PlayerSearchModal = ({
               autoFocus={true}
             />
           </View>
-          {searchText.length > 0 && (
+          {searchText?.length > Length.length0 && (
             <TouchableOpacity onPress={() => setSearchText('')}>
               <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
             </TouchableOpacity>
