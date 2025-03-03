@@ -42,6 +42,8 @@ import { FriendItem, FriendListTypes, FriendsGameInviteProps } from '../types';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import moment from 'moment';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const InviteFriends = ({
   setIsSearchEnable,
@@ -56,6 +58,9 @@ const InviteFriends = ({
   const [scanQrCode, setScanQRCode] = useState<boolean>(false);
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [QrValue, setQrValue] = useState<string>('');
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   useEffect(() => {
     if (gameId) {
@@ -143,7 +148,7 @@ const InviteFriends = ({
         contentContainerStyle={friendListStyles.paddingBottom10}
       />
       <View style={friendListStyles.bottomShareContainer}>
-        <InviteLink link={PickupGameLink + gameId} />
+        <InviteLink link={`${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userData?.uuid}`} />
         <View style={friendListStyles.qrButtonRowContainer}>
           <Button
             width={Percentages.percent48}

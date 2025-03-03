@@ -114,14 +114,19 @@ export const useDeepLinkHandler = () => {
       if (idMatch && idMatch[CountInt.count1]) {
         navigate(screens.USER_PROFILE, { userId: idMatch[CountInt.count1] });
       }
-    } else if(url.includes(DeepLinkType.joinCourt)) {
+    } else if (url.includes(DeepLinkType.joinCourt)) {
       const courtJoinCode = url.replace(CourtInviteLink, '');
-      dispatch(joinCourtById(courtJoinCode))
-        .then(response => {
-          if (response?.meta?.requestStatus === Status.FULLFILLED) {
-            ShowGlobalToast(response.payload?.message, ToastEnumType.success);
-          }
-        })
+      dispatch(joinCourtById(courtJoinCode)).then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          ShowGlobalToast(response.payload?.message, ToastEnumType.success);
+        }
+      });
+    } else if (url.includes(DeepLinkType.pickupGame)) {
+      const gameIdMatch = url.match(/gameId=([^&]+)/);
+      if (gameIdMatch && gameIdMatch[CountInt.count1]) {
+        const gameId = gameIdMatch[CountInt.count1];
+        navigate(screens.PICKUP_CREATED_GAMES, { gameId });
+      }
     }
   };
 
