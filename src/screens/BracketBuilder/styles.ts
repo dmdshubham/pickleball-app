@@ -94,7 +94,9 @@ export const bracketBuilderStyles = StyleSheet.create({
     marginTop: rw(Spacing.small2),
   },
   inviteCardTitleText: {
-    marginBottom: Spacing.large1,
+    position:Position.absolute,
+    bottom:Spacing.small2,
+    alignSelf:Alignment.center
   },
   noGamesText: {
     fontWeight: FontWeight.medium,
@@ -206,6 +208,9 @@ export const bracketBuilderStyles = StyleSheet.create({
     borderRadius: BorderRadius.medium4,
     backgroundColor: Color.greyDark,
     marginTop: Spacing.medium4,
+  },
+  topHeaderWidth: {
+    marginHorizontal: rw(Spacing.medium4),
   },
 });
 

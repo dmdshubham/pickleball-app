@@ -2,7 +2,7 @@ import { PlusBlack } from '@assets/images';
 import GameNotAcceptedButton from '@components/BracketBuilder/UI/Game/GameNotAcceptButton';
 import { Fragment, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, View } from 'react-native';
+import { FlatList, RefreshControl, View } from 'react-native';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { EmptyFriendsIcon } from '@assets/images';
@@ -18,6 +18,7 @@ import {
   FontSizes,
   Length,
   Percentages,
+  Timeout,
 } from '@constants/common';
 import { Buttons } from '@constants/labels';
 import { BRACKET_INVITE_PLAYERS, INVITE_FRIENDS_TAB } from '@constants/screens';
@@ -63,6 +64,7 @@ const GamesCreated = ({
     useState<boolean>(true);
   const [isInviteAccepted, setIsInviteAccepted] =
     useState<boolean>(isGameAccepted);
+  const [refreshing, setRefreshing] = useState<boolean>(false);
 
   const { getPickupGameData } = useGetPickupGameDetails();
 
@@ -231,6 +233,16 @@ const GamesCreated = ({
     setIsInviteAccepted(isGameAccepted);
   }, [isGameAccepted]);
 
+  const onRefresh = () => {
+    setRefreshing(true);
+    if (gameId && gameDayId) {
+      getPickupGameInvitations(gameId, gameDayId);
+      setTimeout(() => {
+        setRefreshing(false)
+      }, Timeout.Timeout700);
+    }
+  };
+
   const isShowTabs =
     updatedGameInvitations &&
     (updatedGameInvitations?.response.playing.count > CountInt.count0 ||
@@ -279,6 +291,14 @@ const GamesCreated = ({
             contentContainerStyle={styles.playerList}
             ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
             showsVerticalScrollIndicator={false}
+            refreshControl={
+              <RefreshControl 
+                refreshing={refreshing} 
+                onRefresh={onRefresh}
+                tintColor={Color.white}
+                colors={[Color.white]}
+              />
+            }
           />
         ) : null}
       </Fragment>
