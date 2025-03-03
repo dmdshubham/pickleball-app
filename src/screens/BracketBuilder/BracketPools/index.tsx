@@ -85,7 +85,7 @@ const BracketPools = ({
     useGetOptimalGroup();
 
   // STEP:2 Lock Opt in/Out API
-  const { optInGameDay } = useOptInGameDay();
+  const { optInGameDayResponse, optInGameDay } = useOptInGameDay();
 
   // STEP:3 After select value from dropdown create pool
   const {
@@ -118,7 +118,7 @@ const BracketPools = ({
       if (gameId && gameDayId) {
         getGameDayDetails(gameId, gameDayId);
       }
-    }, [gameId, gameDayId]),
+    }, [gameId, gameDayId, optInGameDayResponse]),
   );
 
   useEffect(() => {
@@ -251,7 +251,7 @@ const BracketPools = ({
     if (gameDayData?.PoolSize) {
       setSelectedPoolsValue(gameDayData?.PoolSize);
     }
-  }, [gameDayData]);
+  }, [gameDayData?.PoolSize]);
 
   const handleSelectedPoolValueChange = (selectedValue: string) => {
     setSelectedPoolsValue(selectedValue);
@@ -369,6 +369,9 @@ const BracketPools = ({
         optOutUser={() => optOutPress(item)}
         hideDragOption={
           gameDayData?.Status == PickupGameStatusType.MatchStarted ||
+          gameDayData?.Status == PickupGameStatusType.GameComplete
+        }
+        hideOptOutOption={
           gameDayData?.Status == PickupGameStatusType.GameComplete
         }
       />

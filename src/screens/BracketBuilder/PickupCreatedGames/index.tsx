@@ -50,6 +50,7 @@ const PickupCreatedGames = () => {
     gameFormatId,
     gameDayId,
     gameName,
+    previousActiveTabId,
   } = route.params;
 
   const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
@@ -66,7 +67,7 @@ const PickupCreatedGames = () => {
   }, [gameId]);
 
   const [activeTabId, setActiveTabId] = useState<TabId>(
-    BracketBuilderEnum.PLAYERS,
+    previousActiveTabId ? previousActiveTabId : BracketBuilderEnum.PLAYERS,
   );
   const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
   const [tabSelected, setTabSelected] = useState<string>('');

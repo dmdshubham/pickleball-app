@@ -763,7 +763,7 @@ export const schedulePickupGames = [
   // },
 ];
 
-export const GameCardOptionsData = [
+export const GameCardOrganizerOptionsData = [
   {
     title: 'Labels.brackets.gameDay',
     icon: <UsersIcon />,
@@ -783,6 +783,19 @@ export const GameCardOptionsData = [
     title: 'Labels.brackets.delete',
     icon: <DeleteTrashIcon />,
     value: 'Delete',
+  },
+];
+
+export const GameCardOptionsData = [
+  {
+    title: 'Labels.brackets.gameDay',
+    icon: <UsersIcon />,
+    value: 'Game Day',
+  },
+  {
+    title: 'Labels.brackets.duplicate',
+    icon: <DuplicateIcon />,
+    value: 'Duplicate',
   },
 ];
 

@@ -24,8 +24,8 @@ export const useGameRequest = () => {
   const getGameRequests = (params: GameRequestEndpointParams) => {
     dispatch(gameRequest(params));
   };
-  const getPickupGameInvitations = (gameId: string, gameDayId:string) => {
-    dispatch(pickupGameInvitations({gameId,gameDayId}));
+  const getPickupGameInvitations = (gameId: string, gameDayId: string) => {
+    dispatch(pickupGameInvitations({ gameId, gameDayId }));
   };
 
   const accpetGameRequest = (gameId: number) => {
@@ -36,16 +36,16 @@ export const useGameRequest = () => {
     dispatch(gameRequestReject(gameId));
   };
 
-  const acceptPickupGameRequest = (gameId: string, gameDayId:string) => {
-    dispatch(pickupGameRequestAccept({gameId,gameDayId}));
+  const acceptPickupGameRequest = (gameId: string, gameDayId: string) => {
+    dispatch(pickupGameRequestAccept({ gameId, gameDayId }));
   };
 
-  const rejectPickupGameRequest = (gameId: string, gameDayId:string) => {
-    dispatch(pickupGameRequestReject({gameId,gameDayId}));
+  const rejectPickupGameRequest = (gameId: string, gameDayId: string) => {
+    dispatch(pickupGameRequestReject({ gameId, gameDayId }));
   };
 
   return {
-    loading,
+    acceptLoading: loading,
     error,
     gameRequestData,
     gameInvitations,

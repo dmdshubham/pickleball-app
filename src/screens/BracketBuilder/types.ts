@@ -43,6 +43,7 @@ export interface GameCardItemProps {
   location: string;
   onPressOptions: (val: string | number) => void;
   onPressGame: () => void;
+  isOrganizer: boolean;
 }
 
 export interface InviteGameCardProps {
@@ -281,7 +282,7 @@ export interface GamesCreatedProps {
     Status: string;
     player_count: number;
   };
-  isInviteEnable?:boolean
+  isInviteEnable?: boolean;
 }
 
 export interface PickupCreatedGamesParams {

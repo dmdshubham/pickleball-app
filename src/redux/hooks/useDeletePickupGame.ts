@@ -1,6 +1,9 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
-import { deletePickupGame } from '@redux/reducers/deletePickupGameSlice';
+import {
+  deletePickupGame,
+  resetDeleteGameAction,
+} from '@redux/reducers/deletePickupGameSlice';
 
 export const useDeletePickupGame = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -13,10 +16,15 @@ export const useDeletePickupGame = () => {
     dispatch(deletePickupGame({ gameId: gameId }));
   };
 
+  const resetDeleteGame = () => {
+    dispatch(resetDeleteGameAction());
+  };
+
   return {
     loading,
     error,
     deleteGameResponse,
     deletePickupGameCall,
+    resetDeleteGame,
   };
 };
