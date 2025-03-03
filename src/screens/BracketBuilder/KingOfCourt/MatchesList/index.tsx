@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
@@ -32,7 +31,7 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import SubPlayerModal from '@screens/BracketBuilder/components/SubPlayerModal';
 import PlayerSearchModal from '@screens/BracketBuilder/components/PlayerSearchModal';
 import PlayerStatusBadge from '@screens/BracketBuilder/components/PlayerStatusBadge';
-import { formatNumber, rf } from '@utils/commonUtils';
+import { alertBox, formatNumber, rf } from '@utils/commonUtils';
 import EditableScoreCard from '@screens/BracketBuilder/components/EditableScoreCard';
 import { BracketFormatEnum, PickupGameStatusType, Status } from '@enums/ENUM';
 import { usePickupGames } from '@redux/hooks/usePickupGames';
@@ -54,6 +53,7 @@ import { errorMessage } from '@constants/errorMessage';
 import { push } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import { startOverMatchesThunk } from '@redux/reducers/startOverMatchesSlice';
+import { useGameComplete } from '@screens/BracketBuilder/LeaderBoard/hooks/useGameComplete';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 
@@ -127,6 +127,23 @@ const MatchesList = ({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const cardRefs = useRef<{ show: () => void; hide: () => void } | null>(null);
 
+  const { setGameComplete, gameComplete, clearGameComplete } =
+    useGameComplete();
+
+  useEffect(() => {
+    if (
+      isOrganizer &&
+      gameComplete &&
+      gameComplete?.status === PickupGameStatusType.GameComplete
+    ) {
+      alertBox({
+        title: t('Labels.brackets.gameCompleted'),
+        message: gameComplete?.message,
+        onOkClick: () => getGameDayDetails(gameId, gameDayId),
+      });
+    }
+    return () => clearGameComplete();
+  }, [gameComplete]);
   useEffect(() => {
     if (activeMatchPoolIndex) {
       setActiveRound(activeMatchPoolIndex);
@@ -250,6 +267,11 @@ const MatchesList = ({
         />
       </View>
     );
+  };
+
+  const handleComplete = () => {
+    setOpenCompleteGameModal(false);
+    setGameComplete(gameDayId);
   };
 
   const _handlePoolTabChange = ({ tabItem, idx }: SwitchTabPropsTypes) => {
@@ -493,7 +515,8 @@ const MatchesList = ({
           setOpenCompletedModal(false), setOpenNewRoundModal(true);
         }}
         onPressTransparentButton={() => {
-          setOpenCompletedModal(false), setOpenCompleteGameModal(true);
+          setOpenCompletedModal(false);
+          handleComplete();
         }}
         filledButtonTitle={'Labels.brackets.completeStartNewRound'}
         transparentButtonTitle={'Labels.brackets.completeGameDay'}
