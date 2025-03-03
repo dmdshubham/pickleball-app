@@ -80,6 +80,10 @@ export const styles = StyleSheet.create({
     zIndex: CountInt.count1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    backgroundColor:'red',
+  },
+  completeButtonStyle: {
+    position: Position.absolute,
+    bottom: Spacing.small2,
+    alignSelf: Alignment.center,
   },
 });

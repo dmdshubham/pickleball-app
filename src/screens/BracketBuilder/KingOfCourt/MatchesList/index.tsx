@@ -478,7 +478,7 @@ const MatchesList = ({
           color={Color.chineseBlack}
           title={'Buttons.COMPLETE'}
           role={ButtonRole.primary}
-          style={bracketBuilderStyles.inviteCardTitleText}
+          style={styles.completeButtonStyle}
           width={Percentages.percent90}
         />
       )}
