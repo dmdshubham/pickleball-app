@@ -74,6 +74,8 @@ const MyGames = () => {
     upcomingGameDay: [],
     pastGameDay: [],
   });
+  const [selectedGameData, setSelectedGameData] =
+    useState<PickupGamesDataType>();
 
   const {
     myPickupGames,
@@ -153,6 +155,7 @@ const MyGames = () => {
     switch (val) {
       case BracketBuilderEnum.GAME_DAY:
         setShowGameDayModal(true);
+        setSelectedGameData(data);
         setGameDateInfo({
           upcomingGameDay: data?.upcoming_game_days,
           pastGameDay: data?.past_game_days,
@@ -260,6 +263,18 @@ const MyGames = () => {
     setDeleteGameId('');
   };
 
+  const onSelectGameDay = (item: GameDayItemProps) => {
+    setShowGameDayModal(false);
+    navigate(PICKUP_CREATED_GAMES, {
+      gameName: selectedGameData?.name,
+      gameId: selectedGameData?.uuid,
+      isGameAccepted: true,
+      isOrganiser: selectedGameData?.is_organizer,
+      gameFormatId: selectedGameData?.game_format_id,
+      gameDayId: item.uuid,
+    });
+  };
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <Header
@@ -314,8 +329,8 @@ const MyGames = () => {
             data={myPickupGames?.data}
             extraData={myPickupGames?.data}
             refreshControl={
-              <RefreshControl 
-                refreshing={refreshing} 
+              <RefreshControl
+                refreshing={refreshing}
                 onRefresh={onRefresh}
                 tintColor={Color.white}
                 colors={[Color.white]}
@@ -379,8 +394,8 @@ const MyGames = () => {
             onMomentumScrollBegin={resetMomentumInvited}
             ListEmptyComponent={gameEmptyList}
             refreshControl={
-              <RefreshControl 
-                refreshing={refreshing} 
+              <RefreshControl
+                refreshing={refreshing}
                 onRefresh={onRefresh}
                 tintColor={Color.white}
                 colors={[Color.white]}
@@ -443,6 +458,7 @@ const MyGames = () => {
           onChangeTab={val => setTabSelected(val)}
           isShowTopTabs
           headerTitle="Labels.brackets.gameDay"
+          onSelectGameDay={onSelectGameDay}
         />
         <GameDayModal
           onRequestClose={() => setShowPickADateModal(false)}
