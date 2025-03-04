@@ -207,6 +207,9 @@ export const bracketBuilderStyles = StyleSheet.create({
     backgroundColor: Color.greyDark,
     marginTop: Spacing.medium4,
   },
+  topHeaderWidth: {
+    marginHorizontal: rw(Spacing.medium4),
+  },
 });
 
 export const inviteCardStyles = StyleSheet.create({
@@ -520,16 +523,13 @@ export const editableScoreCardStyles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   playerProfileStyle: {
-    height: rw(Dimension.xSmall3),
-    width: rw(Dimension.xSmall3),
-    borderRadius: rw(Dimension.xSmall3) / Radius.radius2,
-    borderWidth: BorderWidth.extraSmall1,
-    borderColor: Color.white,
+    height: Percentages.hundred,
+    width: Percentages.hundred,
   },
   addPlayerButtonBackground: {
-    height: rw(Dimension.medium3),
-    width: rw(Dimension.medium3),
-    borderRadius: rw(Dimension.medium3) / Radius.radius2,
+    height: Dimension.medium3,
+    width: Dimension.medium3,
+    borderRadius: Dimension.medium3 / Radius.radius2,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     backgroundColor: Color.arcticLime,
@@ -543,7 +543,6 @@ export const editableScoreCardStyles = StyleSheet.create({
   },
   singleRoundInputWrapper: {
     borderRadius: BorderRadius.medium1,
-    padding: rw(Spacing.medium1),
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
     backgroundColor: Color.arcticLime,
@@ -551,8 +550,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     height: rw(Dimension.xLarge2),
   },
   singleRoundInputStyle: {
-    fontFamily: Fonts.sfProSemibold,
-    fontWeight: FontWeight.semiBold,
+    fontFamily: Fonts.workSansSemiBold,
     fontSize: FontSizes.fontLarge2,
     color: Color.black,
     paddingVertical: Spacing.xxSmall,
@@ -564,12 +562,14 @@ export const editableScoreCardStyles = StyleSheet.create({
   multipleRoundInputWrapper: {
     backgroundColor: Color.transparent,
     padding: rw(Spacing.medium1),
-    width: null,
     borderRadius: BorderRadius.small3,
     height:Percentages.hundred
   },
   multipleRoundInputStyle: {
     color: Color.white,
+    height: Height.height40,
+    textAlign: Alignment.center,
+    width: Width.width60,
   },
   multipleScoreBoxStyle: {
     borderColor: Color.white,
@@ -669,8 +669,16 @@ export const editableScoreCardStyles = StyleSheet.create({
   absolutePickerListContainer:{
     backgroundColor: Color.greyDark,
     borderRadius: BorderRadius.medium2,
-    height:rh(Spacing.xxxxLarge3)
-  }
+    height: rh(Spacing.xxxxLarge3),
+  },
+  playerProfileWrapper: {
+    height: rw(Dimension.xSmall3),
+    width: rw(Dimension.xSmall3),
+    borderRadius: rw(Dimension.xSmall3) / Radius.radius2,
+    borderWidth: BorderWidth.extraSmall1,
+    borderColor: Color.white,
+    overflow: Overflow.HIDDEN,
+  },
 });
 
 export const playerSearchModalStyles = StyleSheet.create({
@@ -695,7 +703,7 @@ export const playerSearchModalStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   inputContainer: {
-    width: Percentages.percent90,
+    width: Percentages.percent85,
     justifyContent: Alignment.center,
     height: Height.height30,
   },

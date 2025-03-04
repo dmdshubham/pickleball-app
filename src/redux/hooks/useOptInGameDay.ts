@@ -5,7 +5,7 @@ import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/Basi
 import { useState } from 'react';
 
 const useOptInGameDay = () => {
-  const [data, setData] = useState<NewPickupGameDetailsTypes>();
+  const [optInGameDayResponse, setData] = useState<NewPickupGameDetailsTypes>();
   const [loading, setLoading] = useState<boolean>(false);
 
   const optInGameDay = async (gameDayId: string, status: boolean) => {
@@ -21,7 +21,7 @@ const useOptInGameDay = () => {
     return null;
   };
 
-  return { data, loading, optInGameDay };
+  return { optInGameDayResponse, loading, optInGameDay };
 };
 
 export default useOptInGameDay;

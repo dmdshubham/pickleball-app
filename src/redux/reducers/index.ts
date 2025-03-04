@@ -67,6 +67,7 @@ import matchesByGroupIdSlice from './groupMatchesSlice';
 import patchGameCompleteSlice from '../../screens/BracketBuilder/LeaderBoard/reducers/gameCompleteSlice';
 import cancelMatchSlice from './cancelMatchSlice';
 import startOverMatchesSlice from '../reducers/startOverMatchesSlice';
+import bracketSlice from './bracketsSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -136,6 +137,7 @@ const appReducer = combineReducers({
   patchGameCompleteSlice: patchGameCompleteSlice,
   cancelMatchSlice: cancelMatchSlice,
   startOverMatches: startOverMatchesSlice,
+  bracketGame: bracketSlice,
 });
 
 const rootReducer = (state, action) => {

@@ -1,4 +1,8 @@
-import { FriendListTypes } from './common';
+import {
+  FriendListTypes,
+  GetPickupGameResponseTypes,
+  UpdatedMatchesType,
+} from './common';
 export type RootStackParamList = {
   SignupAccountExist: { email: string };
   SignupPassword: undefined;
@@ -19,9 +23,14 @@ export type RootStackParamList = {
   RecordYourGame:{
     recordGameType:string
   };
-  BracketGameDetails:{
-    gameInfo: undefined
-  }
+  BracketGameDetails: {
+    gameInfo: undefined;
+  };
+  UpdateGameScore: {
+    matchInfo: UpdatedMatchesType;
+    pickupGameDetails?: GetPickupGameResponseTypes | null;
+    currentTabIndex?: number
+  };
 };
 
 export interface NavigationProps {

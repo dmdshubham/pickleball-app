@@ -39,7 +39,12 @@ interface GameDayModalProps {
   onChangeTab: (val: string) => void;
   isShowTopTabs?: boolean;
   headerTitle?: string;
-  onSelectGameDay?: (val: string) => void;
+  onSelectGameDay?: (val: {
+    uuid: string;
+    start_time: string;
+    user_status: string;
+    status: string;
+  }) => void;
 }
 interface GameDayItemProps {
   item: {

@@ -44,14 +44,12 @@ const AddPlayer = ({
   disabled = false,
 }: AddPlayerProps) => {
   const isPlayerName =
-    playerName?.length > CountInt.count1
+    playerName && playerName?.length > CountInt.count1
       ? playerName
       : 'Labels.brackets.unnamed';
-
-  const playerPicture =
-    playerProfileUrl?.length > CountInt.count1
-      ? { uri: playerProfileUrl }
-      : CHAT_USER_DEFAULT_PIC;
+  const playerPicture = playerProfileUrl?.includes(BracketBuilderEnum.HTTP)
+    ? { uri: playerProfileUrl }
+    : CHAT_USER_DEFAULT_PIC;
 
   return (
     <TouchableOpacity
@@ -59,21 +57,48 @@ const AddPlayer = ({
       style={[editableScoreCardStyles.addPlayerWrapper, addPlayerStyle]}
       activeOpacity={Opacity.opacity6}
       onPress={onPress}>
-      {playerPicture ? (
-        <Image
-          style={editableScoreCardStyles.playerProfileStyle}
-          source={playerPicture}
-        />
+      {!disabled ? (
+        <>
+          {playerProfileUrl ? (
+            <View style={editableScoreCardStyles.playerProfileWrapper}>
+              <Image
+                style={editableScoreCardStyles.playerProfileStyle}
+                source={playerPicture}
+              />
+            </View>
+          ) : (
+            <View style={editableScoreCardStyles.addPlayerButtonBackground}>
+              <PlusBlack
+                width={rw(IconSize.large5)}
+                height={rw(IconSize.large5)}
+              />
+            </View>
+          )}
+          <Text
+            style={editableScoreCardStyles.playerNameText}
+            fontSize={rf(FontSizes.fontSmall2)}
+            content={
+              playerName && playerName?.length > CountInt.count0
+                ? playerName
+                : 'Labels.brackets.addPlayer'
+            }
+          />
+        </>
       ) : (
-        <View style={editableScoreCardStyles.addPlayerButtonBackground}>
-          <PlusBlack width={rw(IconSize.large5)} height={rw(IconSize.large5)} />
-        </View>
+        <>
+          <View style={editableScoreCardStyles.playerProfileWrapper}>
+            <Image
+              style={editableScoreCardStyles.playerProfileStyle}
+              source={playerPicture}
+            />
+          </View>
+          <Text
+            style={editableScoreCardStyles.playerNameText}
+            fontSize={rf(FontSizes.fontSmall2)}
+            content={isPlayerName}
+          />
+        </>
       )}
-      <Text
-        style={editableScoreCardStyles.playerNameText}
-        fontSize={rf(FontSizes.fontSmall2)}
-        content={isPlayerName ?? 'Labels.brackets.addPlayer'}
-      />
     </TouchableOpacity>
   );
 };
@@ -100,6 +125,13 @@ const EditableScoreCard = React.forwardRef(
       scoreEditable = true,
       scoreFormatId,
       roundScores,
+      onPressScore,
+      disabledScoreClick = false,
+      isUpdateScore,
+      scoreListContentContainer,
+      listStyle,
+      onScoreChange,
+      matchResults,
     }: EditableScoreCardProp,
     ref,
   ) => {
@@ -142,110 +174,114 @@ const EditableScoreCard = React.forwardRef(
       getScoreFormatsList();
     }, []);
 
-  const [errorIndexes, setErrorIndexes] = useState<number[]>([]);
+    const [errorIndexes, setErrorIndexes] = useState<number[]>([]);
 
-  const handleInputChange = (val: number, index: number) => {
-    setErrorIndexes(prevState => {
-      if (val > Number(maxScore)) {
-        if (!prevState.includes(index)) {
-          return [...prevState, index];
+    const handleInputChange = (val: number, index: number) => {
+      setErrorIndexes(prevState => {
+        if (val > Number(maxScore)) {
+          if (!prevState.includes(index)) {
+            return [...prevState, index];
+          }
+        } else {
+          return prevState.filter(i => i !== index);
         }
-      } else {
-        return prevState.filter(i => i !== index);
-      }
-      return prevState;
+        return prevState;
+      });
+    };
+
+    const [scores, setScores] = useState<{ teamA: number; teamB: number }[]>(
+      Array.from({ length: totalRounds }, () => ({ teamA: 0, teamB: 0 })),
+    );
+
+    const [result, setResult] = useState<{
+      teamAWins: number;
+      teamBWins: number;
+    }>({
+      teamAWins: 0,
+      teamBWins: 0,
     });
-  };
 
-  const [scores, setScores] = useState<{ teamA: number; teamB: number }[]>(
-    Array.from({ length: totalRounds }, () => ({ teamA: 0, teamB: 0 })),
-  );
+    const handleScoreChange = (
+      val: number,
+      index: number,
+      team: TeamsEnum.TEAM_A | TeamsEnum.TEAM_B,
+    ) => {
+      setScores(prevScores => {
+        const updatedScores = [...prevScores];
+        if (!updatedScores[index]) {
+          updatedScores[index] = { teamA: 0, teamB: 0 };
+        }
+        updatedScores[index][team] = val;
+        calculateResult(updatedScores);
+        onScoreChange && onScoreChange(updatedScores);
+        return updatedScores;
+      });
+    };
 
-  const [result, setResult] = useState<{
-    teamAWins: number;
-    teamBWins: number;
-  }>({
-    teamAWins: 0,
-    teamBWins: 0,
-  });
+    const calculateResult = (
+      updatedScores: { teamA: number; teamB: number }[],
+    ) => {
+      let teamAWins = CountInt.count0;
+      let teamBWins = CountInt.count0;
 
-  const handleScoreChange = (
-    val: number,
-    index: number,
-    team: TeamsEnum.TEAM_A | TeamsEnum.TEAM_B,
-  ) => {
-    setScores(prevScores => {
-      const updatedScores = [...prevScores];
-      if (!updatedScores[index]) {
-        updatedScores[index] = { teamA: 0, teamB: 0 };
-      }
-      updatedScores[index][team] = val;
-      calculateResult(updatedScores);
-      return updatedScores;
-    });
-  };
-
-  const calculateResult = (
-    updatedScores: { teamA: number; teamB: number }[],
-  ) => {
-    let teamAWins = 0;
-    let teamBWins = 0;
-
-    updatedScores.forEach(score => {
-      if (score.teamA >= Number(maxScore) || score.teamB >= Number(maxScore)) {
-        if (score.teamA > score.teamB && score.teamA >= Number(maxScore)) {
-          teamAWins++;
-        } else if (
-          score.teamB > score.teamA &&
+      updatedScores.forEach(score => {
+        if (
+          score.teamA >= Number(maxScore) ||
           score.teamB >= Number(maxScore)
         ) {
-          teamBWins++;
+          if (score.teamA > score.teamB && score.teamA >= Number(maxScore)) {
+            teamAWins++;
+          } else if (
+            score.teamB > score.teamA &&
+            score.teamB >= Number(maxScore)
+          ) {
+            teamBWins++;
+          }
         }
+      });
+      matchResults && matchResults({ teamAWins, teamBWins });
+      setResult({ teamAWins, teamBWins });
+    };
+
+    const _handlePressVerticalDots = () => {
+      setShowOptions(!showOptions);
+    };
+
+    const onClickMenuItem = (id: string | number) => {
+      if (id === CountInt.count1) {
+        onClickCancelGame && onClickCancelGame();
+        setShowOptions(false);
+      } else if (id === CountInt.count2) {
+        onPressSubPlayer && onPressSubPlayer();
+        setShowOptions(false);
+      } else {
+        setShowOptions(false);
       }
-    });
+    };
 
-    setResult({ teamAWins, teamBWins });
-  };
-
-  const _handlePressVerticalDots = () => {
-    setShowOptions(!showOptions);
-  };
-
-  const onClickMenuItem = (id: string | number) => {
-    if (id === CountInt.count1) {
-      onClickCancelGame && onClickCancelGame();
-      setShowOptions(false);
-    } else if (id === CountInt.count2) {
-      onPressSubPlayer && onPressSubPlayer();
-      setShowOptions(false);
-    } else {
-      setShowOptions(false);
-    }
-  };
-
-  const listFooterComponent = () => {
-    if (matchesScoreCard) {
-      return (
-        <CustomeDropDown
-          value={optionValue}
-          onChange={val => {
-            val?.max_games && setTotalRounds(val?.max_games);
-            val?.max_score && setMaxScore(val.max_score);
-            setShowOptions(false);
-          }}
-          setValue={val => setOptionValue(val)}
-          data={scoreFormatList}
-          dropDownStyle={editableScoreCardStyles.absolutePickerDropDown}
-          selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
-          containerStyle={editableScoreCardStyles.absolutePickerListContainer}
-          itemContainer={editableScoreCardStyles.listItemContainer}
-          iconSize={Spacing.large3}
-        />
-      );
-    } else {
-      return null;
-    }
-  };
+    const listFooterComponent = () => {
+      if (matchesScoreCard) {
+        return (
+          <CustomeDropDown
+            value={optionValue}
+            onChange={val => {
+              val?.max_games && setTotalRounds(val?.max_games);
+              val?.max_score && setMaxScore(val.max_score);
+              setShowOptions(false);
+            }}
+            setValue={val => setOptionValue(val)}
+            data={scoreFormatList}
+            dropDownStyle={editableScoreCardStyles.absolutePickerDropDown}
+            selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
+            containerStyle={editableScoreCardStyles.absolutePickerListContainer}
+            itemContainer={editableScoreCardStyles.listItemContainer}
+            iconSize={Spacing.large3}
+          />
+        );
+      } else {
+        return null;
+      }
+    };
 
     React.useImperativeHandle(ref, () => ({
       show: () => setShowOptions(true),
@@ -260,7 +296,6 @@ const EditableScoreCard = React.forwardRef(
         roundScores[`team_two_game_${index + CountInt.count1}_score`] ||
         CountInt.count0,
     }));
-
     return (
       <View
         ref={ref}
@@ -270,7 +305,7 @@ const EditableScoreCard = React.forwardRef(
             editableScoreCardStyles.absoluteStyles,
           style,
         ]}>
-        {totalRounds > Length.length1 ? (
+        {!isUpdateScore && totalRounds > Length.length1 ? (
           <View style={editableScoreCardStyles.mainScoreAbsoluteStyle}>
             <ScoreInput
               roundType={BracketBuilderEnum.SINGLE}
@@ -295,53 +330,55 @@ const EditableScoreCard = React.forwardRef(
             />
           </View>
         ) : null}
-        <TouchableWithoutFeedback>
-          <View
-            style={[
-              editableScoreCardStyles.topRowContainer,
-              !topLeftText ? editableScoreCardStyles.contentAlignment : {},
-            ]}>
-            {topLeftText && (
-              <Text
-                content={topLeftText}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontSmall4}
-                style={editableScoreCardStyles.topLeftTextStyle}
-                color={Color.white}
-              />
-            )}
-            <TouchableOpacity
-              style={editableScoreCardStyles.deleteIconButton}
-              onPress={() => {
-                if (!matchesScoreCard) {
-                  onPressDelete && onPressDelete();
-                } else {
-                  _handlePressVerticalDots();
-                }
-              }}
-              activeOpacity={Opacity.opacity6}>
-              {!matchesScoreCard ? (
-                <DeleteTrashIcon
-                  width={rw(IconSize.large2)}
-                  height={rw(IconSize.large2)}
-                />
-              ) : (
-                <VerticalDotsIcon
-                  width={rw(IconSize.large2)}
-                  height={rw(IconSize.large2)}
+        {!isUpdateScore && (
+          <TouchableWithoutFeedback>
+            <View
+              style={[
+                editableScoreCardStyles.topRowContainer,
+                !topLeftText ? editableScoreCardStyles.contentAlignment : {},
+              ]}>
+              {topLeftText && (
+                <Text
+                  content={topLeftText}
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontSmall4}
+                  style={editableScoreCardStyles.topLeftTextStyle}
+                  color={Color.white}
                 />
               )}
-            </TouchableOpacity>
-            <AbsoluteOptions
-              style={{ width: Percentages.percent80 }}
-              data={ScoreCardOptionsData}
-              isVisible={showOptions}
-              onClickMenuItem={id => onClickMenuItem(id)}
-              listFooterComponent={listFooterComponent}
-              showItemSeparator={false}
-            />
-          </View>
-        </TouchableWithoutFeedback>
+              <TouchableOpacity
+                style={editableScoreCardStyles.deleteIconButton}
+                onPress={() => {
+                  if (!matchesScoreCard) {
+                    onPressDelete && onPressDelete();
+                  } else {
+                    _handlePressVerticalDots();
+                  }
+                }}
+                activeOpacity={Opacity.opacity6}>
+                {!matchesScoreCard ? (
+                  <DeleteTrashIcon
+                    width={rw(IconSize.large2)}
+                    height={rw(IconSize.large2)}
+                  />
+                ) : (
+                  <VerticalDotsIcon
+                    width={rw(IconSize.large2)}
+                    height={rw(IconSize.large2)}
+                  />
+                )}
+              </TouchableOpacity>
+              <AbsoluteOptions
+                style={{ width: Percentages.percent80 }}
+                data={ScoreCardOptionsData}
+                isVisible={showOptions}
+                onClickMenuItem={id => onClickMenuItem(id)}
+                listFooterComponent={listFooterComponent}
+                showItemSeparator={false}
+              />
+            </View>
+          </TouchableWithoutFeedback>
+        )}
 
         {!matchesScoreCard && (
           <CustomeDropDown
@@ -383,7 +420,9 @@ const EditableScoreCard = React.forwardRef(
           </View>
           <View style={editableScoreCardStyles.gameScoreWrapper}>
             <FlatList
-              data={roundsData}
+              data={roundsData ?? []}
+              style={listStyle}
+              contentContainerStyle={scoreListContentContainer}
               renderItem={({ item, index }) => {
                 const hasError = errorIndexes.includes(index);
                 return (
@@ -409,6 +448,13 @@ const EditableScoreCard = React.forwardRef(
                       }}
                       maxScore={maxScore}
                       editable={scoreEditable}
+                      onPressInput={() => {
+                        if (disabledScoreClick) {
+                          return;
+                        } else {
+                          onPressScore && onPressScore();
+                        }
+                      }}
                     />
                     <Text
                       fontSize={rf(FontSizes.fontSmall2)}
@@ -428,6 +474,13 @@ const EditableScoreCard = React.forwardRef(
                       }}
                       maxScore={maxScore}
                       editable={scoreEditable}
+                      onPressInput={() => {
+                        if (disabledScoreClick) {
+                          return;
+                        } else {
+                          onPressScore && onPressScore();
+                        }
+                      }}
                     />
                   </View>
                 );

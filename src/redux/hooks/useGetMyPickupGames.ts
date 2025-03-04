@@ -14,6 +14,7 @@ const useGetMyPickupGames = () => {
   const [hasMoreData, setHasMoreData] = useState<boolean>(false);
 
   const fetchMyGames = async (currentPage: number) => {
+    setPage(currentPage);
     try {
       const response = await getMyPickupGameCall(currentPage);
       const isFirstPage = currentPage === CountInt.count1;
@@ -21,8 +22,8 @@ const useGetMyPickupGames = () => {
       setMyPickupGames(prevData => ({
         ...response,
         data: isFirstPage
-          ? response.data
-          : [...(prevData?.data || []), ...response.data],
+          ? response?.data
+          : [...(prevData?.data || []), ...response?.data],
       }));
 
       setHasMoreData(currentPage < response?.total_pages);

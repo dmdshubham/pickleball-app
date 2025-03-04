@@ -27,6 +27,8 @@ export const usePickupInvites = () => {
             : [...(prevData?.data || []), ...response?.data],
         }));
         setInviteHasMoreData(currentPage < response?.total_pages);
+      } else {
+        setInvitedList(null);
       }
     } catch (error) {
       sentryCaptureException(error, 'Error fetching pickup invitation data');

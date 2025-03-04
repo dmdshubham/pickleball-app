@@ -110,9 +110,8 @@ const InviteFriends = ({
               content={item?.first_name + ' ' + item?.last_name}
               style={friendListStyles.username}
             />
-            {/* TODO US UT will be the city country from api */}
             <Text
-              content={'US UT, ' + formatNumber(item?.phone)}
+              content={item?.country_title + ', ' + item?.state_title}
               style={friendListStyles.cityDetail}
             />
           </View>

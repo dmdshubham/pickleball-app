@@ -27,4 +27,5 @@ export interface CourtPlayerListViewProps {
   isActive: boolean;
   optOutUser: () => void;
   hideDragOption: boolean;
+  hideOptOutOption: boolean;
 }

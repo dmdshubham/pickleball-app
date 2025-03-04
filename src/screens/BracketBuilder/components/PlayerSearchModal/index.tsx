@@ -3,6 +3,7 @@ import { Image, TextInput, TouchableOpacity, View } from 'react-native';
 import {
   ArrowLeft,
   CHAT_USER_DEFAULT_PIC,
+  CrossIcon,
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
@@ -16,8 +17,10 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  Dimension,
   Fonts,
   FontSizes,
+  Length,
   Opacity,
   PointValue,
   Timeout,
@@ -60,21 +63,33 @@ const PlayerSearchModal = ({
     loadingMore,
     loadMoreUser,
     page,
+    setPage,
   } = usePickleballSearchUser();
 
   useEffect(() => {
     setFilteredList(pickleballUserData);
   }, [pickleballUserData, loading]);
 
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      setDebouncedSearchText(searchText);
-    }, Timeout.timeout200);
+  const debounceTimeout = useRef<NodeJS.Timeout | null>(null);
 
-    return () => {
-      clearTimeout(handler);
-    };
+  const updateDebouncedText = useCallback(() => {
+    setDebouncedSearchText(searchText);
   }, [searchText]);
+
+  useEffect(() => {
+    if (debounceTimeout.current) {
+      clearTimeout(debounceTimeout.current);
+    }
+    debounceTimeout.current = setTimeout(
+      updateDebouncedText,
+      Timeout.timeoutHalfSec,
+    );
+    return () => {
+      if (debounceTimeout.current) {
+        clearTimeout(debounceTimeout.current);
+      }
+    };
+  }, [searchText, updateDebouncedText]);
 
   useEffect(() => {
     loadMoreUser();
@@ -91,6 +106,7 @@ const PlayerSearchModal = ({
   );
 
   useEffect(() => {
+    setPage(CountInt.count1);
     getPickleballUserList(CountInt.count1, debouncedSearchText);
   }, [debouncedSearchText]);
 
@@ -121,9 +137,8 @@ const PlayerSearchModal = ({
             content={item?.first_name + ' ' + item?.last_name}
             style={playerSearchModalStyles.username}
           />
-          {/* TODO US UT will be the city country from api */}
           <Text
-            content={'US UT, ' + formatNumber(item.phone)}
+            content={item?.country_title + ', ' + item?.state_title}
             style={playerSearchModalStyles.cityDetail}
           />
         </View>
@@ -140,15 +155,20 @@ const PlayerSearchModal = ({
     );
   };
 
+  const handleBack = () => {
+    onPressArrowLeft();
+    setSearchText('');
+  };
   return (
     <ModalView
       transparent={false}
       animationType={ANIMATION_TYPE.FADE}
       visible={isVisible}>
       <CommonSafeAreaView style={playerSearchModalStyles.safeAreaStyles}>
-        {loading ? (
+        {/* Todo we will fix this later */}
+        {/* {loading ? (
           <ActivityIndicatorComponent withModal={true} visible={loading} />
-        ) : null}
+        ) : null} */}
         {subPlayerDetails && (
           <PlayerStatusBadge
             profileUrl={subPlayerDetails.profile_image}
@@ -160,7 +180,7 @@ const PlayerSearchModal = ({
           />
         )}
         <View style={playerSearchModalStyles.searchContainer}>
-          <TouchableOpacity onPress={onPressArrowLeft}>
+          <TouchableOpacity onPress={handleBack}>
             <ArrowLeft style={globalStyles.marginRight12} />
           </TouchableOpacity>
           <View style={playerSearchModalStyles.inputContainer}>
@@ -173,6 +193,11 @@ const PlayerSearchModal = ({
               autoFocus={true}
             />
           </View>
+          {searchText?.length > Length.length0 && (
+            <TouchableOpacity onPress={() => setSearchText('')}>
+              <CrossIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
+            </TouchableOpacity>
+          )}
         </View>
         <View style={playerSearchModalStyles.friendsContainer}>
           {subPlayerDetails ? (
@@ -202,10 +227,11 @@ const PlayerSearchModal = ({
             contentContainerStyle={{ marginBottom: 10 }}
             ListEmptyComponent={
               <View style={playerSearchModalStyles.emptyListContainer}>
-                <Text
+                {/* TODO we will uncomment later after json comment */}
+                {/* <Text
                   content={`${t('Labels.brackets.emptyFriendText')}`}
                   style={playerSearchModalStyles.emptyListText}
-                />
+                /> */}
               </View>
             }
             onEndReachedThreshold={PointValue.point5}
@@ -220,6 +246,7 @@ const PlayerSearchModal = ({
               onPress={() => {
                 if (onPressNext) {
                   onPressNext();
+                  setSearchText('');
                 }
               }}
               role={ButtonRole.secondary}

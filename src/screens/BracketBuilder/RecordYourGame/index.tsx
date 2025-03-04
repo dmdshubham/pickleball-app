@@ -141,7 +141,7 @@ const RecordYourGames = () => {
         buttonDirection: FlexDirection.row,
       });
       setNewPlayerDetails(val);
-    }else{
+    } else {
       setNewPlayerDetails(val);
       setShowPlayerList(false);
     }
@@ -255,7 +255,10 @@ const RecordYourGames = () => {
           profileUrl={newPlayerDetails?.profile_image ?? ''}
           disabledTextButton={true}
           subTitle={'US UT, ' + formatNumber(newPlayerDetails?.phone ?? '')}
-          title={newPlayerDetails?.first_name ?? 'Labels.brackets.unnamedSubstitution'}
+          title={
+            newPlayerDetails?.first_name ??
+            'Labels.brackets.unnamedSubstitution'
+          }
           buttonTitle="Labels.brackets.in"
           backgroundColor={Color.dimGray}
           isBlankSubstitution={!newPlayerDetails}
@@ -288,7 +291,6 @@ const RecordYourGames = () => {
       buttonDirection: FlexDirection.row,
     });
     setNewPlayerDetails(undefined);
-
   };
 
   return (
@@ -326,11 +328,21 @@ const RecordYourGames = () => {
           <FlatList
             data={Array.from({ length: Length.length2 })}
             contentContainerStyle={recordYourGameStyles.scoreCardListContainer}
-            renderItem={() => (
+            renderItem={({ index }) => (
               <EditableScoreCard
+                topLeftText={`Record game ${index + 1}`}
                 scoreError={false}
                 gameType={route.params.recordGameType}
                 onPressDelete={_handleDeleteMatchCard}
+                firstPlayerInfo={{
+                  name:
+                    friendList[CountInt.count1].first_name +
+                    ' ' +
+                    friendList[CountInt.count1].last_name,
+                  profile: friendList[CountInt.count1].profile_image,
+                  country: 'India',
+                  uuid: 'uniqueuid3u213u402u34uh123w',
+                }}
                 addSecondPlayer={() => {
                   setShowPlayerList(true);
                   setSubPlayerDetails(undefined);
@@ -343,6 +355,20 @@ const RecordYourGames = () => {
                   setShowPlayerList(true);
                   setSubPlayerDetails(friendList[CountInt.count1]);
                 }}
+                roundScores={{
+                  team_one_game_1_score: 20,
+                  team_one_game_2_score: 0,
+                  team_one_game_3_score: 0,
+                  team_one_game_4_score: 0,
+                  team_one_game_5_score: 0,
+                  team_two_game_1_score: 8,
+                  team_two_game_2_score: 0,
+                  team_two_game_3_score: 0,
+                  team_two_game_4_score: 0,
+                  team_two_game_5_score: 0,
+                }}
+                disabledPlayerButton={false}
+                scoreEditable={false}
               />
             )}
             showsVerticalScrollIndicator={false}

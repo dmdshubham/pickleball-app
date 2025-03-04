@@ -292,6 +292,7 @@ export enum BracketBuilderEnum {
   ON_DATE = 'On date',
   NEW_GAME = 'NewGame',
   STATS = 'stats',
+  HTTP = 'http'
 }
 
 export enum BracketFormatEnum {
@@ -311,6 +312,7 @@ export enum BracketFormatEnum {
   CONTINUE = 'Continue',
   DRAG_PLAYER_COMPONENT = 'drag player component',
   SUBSTITUTE_PLAYER_COMPONENT = 'Substitue player component',
+  BASIC_INFO = 'BasicInfo'
 }
 
 export enum BlurTypeEnum {
@@ -381,4 +383,21 @@ export enum PickupGameStatusType {
   OptIn = 'OPTIN_PICKUP_GAME_DAY_STATUS',
   MatchStarted = 'MATCH_STARTED_PICKUP_GAME_DAY_STATUS',
   GameComplete = 'GAME_COMPLETE_PICKUP_GAME_DAY_STATUS',
+}
+
+export enum MatchCompletedEnum {
+  UNDEFINED_MATCH_COMPLETION_TYPE = 0,
+  MATCH_NOT_COMPLETED_TYPE = 1,
+  FORFEIT_MATCH_COMPLETED_TYPE = 2,
+  RETIREMENT_MATCH_COMPLETED_TYPE = 3,
+  WITHDRAWAL_MATCH_COMPLETED_TYPE = 4,
+  PLAYED_MATCH_COMPLETED_TYPE = 5,
+  CANCELED_MATCH_COMPLETED_TYPE = 6,
+}
+export enum MatchStatusEnum {
+  UNDEFINED_MATCH_STATUS = 0,
+  SCHEDULED_MATCH_STATUS = 1,
+  IN_PROGRESS_MATCH_STATUS = 2,
+  DELAYED_MATCH_STATUS = 3,
+  COMPLETED_MATCH_STATUS = 4,
 }

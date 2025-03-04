@@ -8,35 +8,34 @@ import { BracketBuilderEnum, KeyboardType } from '@enums/ENUM';
 
 const ScoreInput = ({
   roundType,
-  totalRounds,
   value,
   onChangeValue,
   maxScore,
   maxLength = Length.length2,
-  editable = true
+  editable = true,
+  onPressInput,
 }: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
 
   useEffect(() => {
-    if (maxScore) {
-      setScoreValue('');
+    setScoreValue(value || ''); // Initialize based on value
+  }, [value]);
+
+  useEffect(() => {
+    // Avoid resetting scoreValue to empty if not necessary
+    if (maxScore !== undefined) {
+      // Prevent unnecessary clearing
     }
   }, [maxScore]);
 
-  useEffect(()=> {
+  useEffect(() => {
     if (scoreValue) {
-      onChangeValue(scoreValue)
+      onChangeValue(scoreValue);
     }
-  },[scoreValue])
-
-  useEffect(()=>{
-    if (value) {
-      setScoreValue(value)
-    }
-  },[value])
+  }, [scoreValue]);
 
   const isError = Number(scoreValue) > Number(maxScore);
-  const scoreAchieved =  Number(scoreValue) === Number(maxScore);
+  const scoreAchieved = Number(scoreValue) === Number(maxScore);
   return (
     <View
       style={[
@@ -61,7 +60,7 @@ const ScoreInput = ({
         maxLength={maxLength}
         onChangeText={setScoreValue}
         value={scoreValue}
-        placeholder={String(CountInt.count0)}
+        placeholder={''}
         placeholderTextColor={
           isError && roundType == BracketBuilderEnum.MULTIPLE
             ? Color.errorRed
@@ -73,6 +72,7 @@ const ScoreInput = ({
         }
         keyboardType={KeyboardType.NUMBER_PAD}
         editable={editable}
+        onPress={onPressInput}
       />
     </View>
   );

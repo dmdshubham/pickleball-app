@@ -43,6 +43,7 @@ export interface GameCardItemProps {
   location: string;
   onPressOptions: (val: string | number) => void;
   onPressGame: () => void;
+  isOrganizer: boolean;
 }
 
 export interface InviteGameCardProps {
@@ -158,18 +159,27 @@ export interface EditableScoreCardProp {
   disabledPlayerButton?: boolean;
   scoreEditable?: boolean;
   scoreFormatId?: string;
-  roundScores: {
-    team_one_game_one_score: number;
-    team_one_game_two_score: number;
-    team_one_game_three_score: number;
-    team_one_game_four_score: number;
-    team_one_game_five_score: number;
-    team_two_game_one_score: number;
-    team_two_game_two_score: number;
-    team_two_game_three_score: number;
-    team_two_game_four_score: number;
-    team_two_game_five_score: number;
-  };
+  roundScores?: RoundScoresFormatProps;
+  onPressScore?: () => void;
+  disabledScoreClick?: boolean;
+  isUpdateScore?: boolean;
+  scoreListContentContainer?: FlatListProps<FlatList>['contentContainerStyle'];
+  listStyle?: FlatListProps<FlatList>['style'];
+  onScoreChange?: (val: { teamA: number; teamB: number }[]) => void;
+  matchResults?: (val: { teamAWins: number; teamBWins: number }) => void;
+}
+
+export interface RoundScoresFormatProps {
+  team_one_game_1_score: number;
+  team_one_game_2_score: number;
+  team_one_game_3_score: number;
+  team_one_game_4_score: number;
+  team_one_game_5_score: number;
+  team_two_game_1_score: number;
+  team_two_game_2_score: number;
+  team_two_game_3_score: number;
+  team_two_game_4_score: number;
+  team_two_game_5_score: number;
 }
 
 export interface MatchPlayerTypeProps {
@@ -196,6 +206,7 @@ export interface ScoreInputTypeProps {
   maxScore?: number | string;
   maxLength?: number;
   editable?: boolean;
+  onPressInput?: () => void;
 }
 
 export interface AlertModalDataTypes {
@@ -272,7 +283,7 @@ export interface GamesCreatedProps {
     Status: string;
     player_count: number;
   };
-  isInviteEnable?:boolean
+  isInviteEnable?: boolean;
 }
 
 export interface PickupCreatedGamesParams {
@@ -281,6 +292,11 @@ export interface PickupCreatedGamesParams {
   format?: BracketFormatEnum;
   gameId?: string;
   gameDayId?: string;
+  gameFormatId?: string | number;
+  gameName?: string;
+  routeFrom?: string;
+  previousActiveTabId?: string;
+  matchesActiveTab?: string | number;
 }
 
 export interface SubPlayerModalProps {
@@ -446,9 +462,15 @@ export interface RenderLeaderBoardItemProps {
 }
 
 export interface BracketPoolsParams {
-  gameId: string;
-  gameDayId: string;
-  gameFormatId: string | number;
+  gameId?: string;
+  gameDayId?: string;
+  gameFormatId?: string | number;
+  currentGameDayInfo?: {
+    uuid: string;
+    start_time: string;
+    user_status: string;
+    status: string;
+  };
 }
 export interface BracketLeaderBoardParams {
   gameDayId: string;

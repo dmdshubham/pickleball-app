@@ -151,7 +151,7 @@ export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=
 export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
 export const CourtInviteLink = `https://${envDomen}.go.link/joinCourt/joiningcode=`;
 export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
-export const PickupGameLink = `https://${envDomen}.go.link/joinPickupGame/gameId=`
+export const PickupGameLink = `https://${envDomen}.go.link/joinPickupGame/gameId=`;
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
@@ -656,7 +656,7 @@ export const scrambleRepeatDummyData = [
 ];
 
 export const maxPlayerData = Array.from({ length: Length.length31 }, (_, i) => {
-  const maxPlayer = i + CountInt.count2;
+  const maxPlayer = i + CountInt.count4;
   return { label: `${maxPlayer}`, value: maxPlayer };
 });
 export const scrambleStopAutomationPriorData = [
@@ -763,7 +763,7 @@ export const schedulePickupGames = [
   // },
 ];
 
-export const GameCardOptionsData = [
+export const GameCardOrganizerOptionsData = [
   {
     title: 'Labels.brackets.gameDay',
     icon: <UsersIcon />,
@@ -783,6 +783,19 @@ export const GameCardOptionsData = [
     title: 'Labels.brackets.delete',
     icon: <DeleteTrashIcon />,
     value: 'Delete',
+  },
+];
+
+export const GameCardOptionsData = [
+  {
+    title: 'Labels.brackets.gameDay',
+    icon: <UsersIcon />,
+    value: 'Game Day',
+  },
+  {
+    title: 'Labels.brackets.duplicate',
+    icon: <DuplicateIcon />,
+    value: 'Duplicate',
   },
 ];
 

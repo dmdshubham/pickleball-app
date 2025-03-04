@@ -54,6 +54,7 @@ const usePickleballSearchUser = () => {
     loadingMore,
     loadMoreUser,
     page,
+    setPage
   };
 };
 export default usePickleballSearchUser;
