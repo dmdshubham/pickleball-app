@@ -126,8 +126,6 @@ const MatchesList = ({
   const [playerCount, setPlayerCount] = useState<number>(CountInt.count0);
   const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const [updateMatchPools, setUpdateMatchPools] = useState<boolean>(false);
-
   const cardRefs = useRef<{ show: () => void; hide: () => void } | null>(null);
 
   const { setGameComplete, gameComplete, clearGameComplete } =
@@ -184,7 +182,7 @@ const MatchesList = ({
           idx: activeRound,
         });
       }
-    }, [matchesPools?.pools, gameDayData?.Status, updateMatchPools]),
+    }, [matchesPools?.pools, gameDayData?.Status]),
   );
 
   const handleClickOutside = () => {
@@ -197,8 +195,11 @@ const MatchesList = ({
       score_format_uuid: scoreId,
     };
     dispatch(updateMatchesScoreFormat(params)).then(response => {
-      if (response.meta.requestStatus === Status.FULLFILLED) {
-        setUpdateMatchPools(!updateMatchPools);
+      if (response.meta.requestStatus === Status.FULLFILLED && matchesPools) {
+        _handlePoolTabChange({
+          tabItem: matchesPools.pools[activeRound],
+          idx: activeRound,
+        });
       }
     });
   };
