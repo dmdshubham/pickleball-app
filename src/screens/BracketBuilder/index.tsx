@@ -40,7 +40,7 @@ const BracketBuilder = () => {
 
   const handlePress = (item: PickupCardItemProps) => {
     switch (item?.title) {
-      case BracketBuilderEnum.MY_GAMES:
+      case BracketBuilderEnum.MY_PICKUP_GAMES:
         navigate(screens.MY_GAMES);
         break;
       case BracketBuilderEnum.RECORD_A_GAME:
