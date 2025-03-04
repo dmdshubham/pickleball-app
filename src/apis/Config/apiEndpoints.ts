@@ -104,6 +104,8 @@ const API_ENDPOINTS = {
   GET_MATCHES_FROM_POOLS: '/v1/pickup-games/matches/get-matches?pool_id=',
   GET_POOL_ID_FROM_GAME: '/v1/pickup-games/matches/pools/',
   START_OVER_MATCHES: `${PICKUP_GAME_ENDPOINT}/matches/start-over`,
+  JOIN_GAME_VIA_LINK: `${PICKUP_GAME_ENDPOINT}/join?`,
+
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
   GAME_INVITE_FRIENDS: 'invite-friends', // v1/games/<GAME_ID>/invite-friends

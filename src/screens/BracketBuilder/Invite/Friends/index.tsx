@@ -44,6 +44,7 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import moment from 'moment';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import useJoinGameViaLink from '@redux/hooks/useJoinGameViaLink';
 
 const InviteFriends = ({
   setIsSearchEnable,
@@ -61,6 +62,14 @@ const InviteFriends = ({
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+  const { joinGame } = useJoinGameViaLink();
+  const deepLink = 'joingame';
+
+  useEffect(() => {
+    if (deepLink === 'joingame') {
+      joinGame(gameId, gameDayId, userData?.uuid);
+    }
+  }, [deepLink]);
 
   useEffect(() => {
     if (gameId) {

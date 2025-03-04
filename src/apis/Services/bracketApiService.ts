@@ -143,3 +143,10 @@ export const startOverMatches = async (params: Array<string>) => {
   const response = await postData(API_ENDPOINTS.START_OVER_MATCHES, params);
   return response;
 };
+
+export const joinGameViaLink = async (gameId: string, gameDayId: string, invitedBy: string) => {
+  const response = await putData(
+    API_ENDPOINTS.JOIN_GAME_VIA_LINK + `game_id=${gameId}` + `&game_day_id=${gameDayId}`+`&invited_by=${invitedBy}`,
+  );
+  return response;
+};
