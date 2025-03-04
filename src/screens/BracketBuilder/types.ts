@@ -166,6 +166,7 @@ export interface EditableScoreCardProp {
   listStyle?: FlatListProps<FlatList>['style'];
   onScoreChange?: (val: { teamA: number; teamB: number }[]) => void;
   matchResults?: (val: { teamAWins: number; teamBWins: number }) => void;
+  handleOnChangeScore: (val: string) => void;
 }
 
 export interface RoundScoresFormatProps {
@@ -282,7 +283,7 @@ export interface GamesCreatedProps {
     Status: string;
     player_count: number;
   };
-  isInviteEnable?:boolean
+  isInviteEnable?: boolean;
 }
 
 export interface PickupCreatedGamesParams {

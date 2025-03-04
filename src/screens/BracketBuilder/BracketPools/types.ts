@@ -152,3 +152,8 @@ export interface UpdateScoreForMatesApiParams {
   team_two_game_three_score?: number;
   game_three_status?: number;
 }
+
+export interface UpdateScoreFormatParams {
+  uuid: string;
+  score_format_uuid: string;
+}
