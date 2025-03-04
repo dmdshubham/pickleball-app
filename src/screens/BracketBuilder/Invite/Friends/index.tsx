@@ -63,13 +63,6 @@ const InviteFriends = ({
     (state: RootState) => state?.reducer?.getUserDetails,
   );
   const { joinGame } = useJoinGameViaLink();
-  const deepLink = 'joingame';
-
-  useEffect(() => {
-    if (deepLink === 'joingame') {
-      joinGame(gameId, gameDayId, userData?.uuid);
-    }
-  }, [deepLink]);
 
   useEffect(() => {
     if (gameId) {
