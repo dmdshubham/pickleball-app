@@ -1,5 +1,5 @@
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes } from '@constants/common';
+import { Color, Fonts, FontSizes, Height } from '@constants/common';
 import { rf } from '@utils/commonUtils';
 import React from 'react';
 import { TouchableOpacity, View } from 'react-native';
@@ -11,7 +11,7 @@ const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
   const { CardIcon } = data;
   return (
     <TouchableOpacity onPress={handlePress} style={[styles.cardContainer, style]}>
-      <CardIcon color={Color.arcticLime} />
+      <CardIcon color={Color.arcticLime} height={Height.height33} />
       <View style={styles.viewContainer}>
         <Text
           content={data.title}

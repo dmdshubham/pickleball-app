@@ -116,6 +116,8 @@ import { EmptyFriendsIcon } from './emptyFriendsIcon';
 import { ReplaceIcon } from './Replace';
 import { InvitedIcon } from './invitedIcon';
 import { WaitingIcon } from './waitingIcon';
+import PickupPickleball from './pickupPickleball';
+
 export {
   ProfileEdit,
   Camera,
@@ -234,7 +236,8 @@ export {
   EmptyFriendsIcon,
   ReplaceIcon,
   InvitedIcon,
-  WaitingIcon
+  WaitingIcon,
+  PickupPickleball,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
