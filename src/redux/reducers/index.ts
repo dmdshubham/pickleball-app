@@ -65,6 +65,7 @@ import getPoolGameDaySlice from './getPoolGameDaySlice';
 import getLeaderBoardDataSlice from '../../screens/BracketBuilder/LeaderBoard/reducers/getLeaderBoardSlice';
 import matchesByGroupIdSlice from './groupMatchesSlice';
 import patchGameCompleteSlice from '../../screens/BracketBuilder/LeaderBoard/reducers/gameCompleteSlice';
+import cancelMatchSlice from './cancelMatchSlice';
 import startOverMatchesSlice from '../reducers/startOverMatchesSlice';
 import bracketSlice from './bracketsSlice';
 
@@ -134,6 +135,7 @@ const appReducer = combineReducers({
   getLeaderBoardDataSlice: getLeaderBoardDataSlice,
   matchesByGroupId: matchesByGroupIdSlice,
   patchGameCompleteSlice: patchGameCompleteSlice,
+  cancelMatchSlice: cancelMatchSlice,
   startOverMatches: startOverMatchesSlice,
   bracketGame: bracketSlice,
 });
