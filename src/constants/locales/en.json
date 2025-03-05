@@ -821,7 +821,8 @@
       "poolMatchDescription": "Pool {{pool}}: {{player}} players, {{matches}} matches remaining",
       "matchesNotStarted": "Groups have not been created yet.",
       "groupCreatedClickToStart": "Groups have been created, click to start matches.",
-      "gameCompleted": "Game Completed"
+      "gameCompleted": "Game Completed",
+      "any": "any"
     },
     "toast": {
       "success": "Success",
@@ -850,8 +851,8 @@
       "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list",
-      "teamMustWinTotalGames":"A team must win exactly {{game_best}} games to complete the match.",
-      "maxAndWinDifferenceValidation":"Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points."
+      "teamMustWinTotalGames": "A team must win exactly {{game_best}} games to complete the match.",
+      "maxAndWinDifferenceValidation": "Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points."
     }
   },
 

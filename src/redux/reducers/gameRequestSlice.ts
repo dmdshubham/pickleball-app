@@ -121,6 +121,9 @@ const gameRequestSlice = createSlice({
     resetActionStatus: state => {
       state.requestActionSuccess = false;
     },
+    resetGameInvitationsData:state=>{
+      state.gameInvitations=null;
+    }
   },
   extraReducers: builder => {
     builder
@@ -225,5 +228,5 @@ const gameRequestSlice = createSlice({
       });
   },
 });
-export const { resetActionStatus } = gameRequestSlice.actions;
+export const { resetActionStatus,resetGameInvitationsData } = gameRequestSlice.actions;
 export default gameRequestSlice.reducer;
