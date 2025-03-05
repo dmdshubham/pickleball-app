@@ -146,7 +146,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
   const { editGameResponse, editPickupGame } = useEditPickupGameDetails();
-  const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
+  const { deleteGameResponse, resetDeleteGame, deletePickupGameCall } =
+    useDeletePickupGame();
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -154,6 +155,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   }, []);
   useEffect(() => {
     if (deleteGameResponse) {
+      resetDeleteGame();
       goBack();
     }
   }, [deleteGameResponse]);
@@ -162,16 +164,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useCallback(() => {
       if (isEdit) {
         getPickupGameData(gameId);
+      } else {
+        resetAllTheState();
       }
       return () => {
         resetPickupGameDetail();
-        dispatch(resetDeleteGameAction());
+        resetDeleteGame();
       };
     }, []),
   );
 
   useEffect(() => {
-    if (pickupGameData?.pickup_game) {
+    if (pickupGameData?.pickup_game && isEdit) {
       setEventName(pickupGameData?.pickup_game?.name);
       setBracketType(pickupGameData?.pickup_game?.format_id);
       setGender(pickupGameData?.pickup_game?.gender);
@@ -360,11 +364,47 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           gameId: response?.data?.results?.pickup_game?.uuid,
           gameDayId: response?.data?.results?.pickup_game_days[0]?.uuid,
           gameName: response?.data?.results?.pickup_game?.name,
+          routeFrom: BracketFormatEnum.BASIC_INFO
         });
       }
     } else {
       editPickupGame(data, gameId);
     }
+  };
+
+  const resetAllTheState = async () => {
+    setEventName('');
+    setBracketType(
+      gameFormatId == CountInt.count1 ? CountInt.count7 : CountInt.count0,
+    );
+    setMaxPlayer('');
+    setGender('');
+    setIsWaitingList(false);
+    setIsPlayOff(false);
+    setIsPrivet(false);
+    setCountRating(false);
+    setFromValue('');
+    setToValue('');
+    setRepeatValue('');
+    setRepeatEndValue('');
+    setSelectedEndRepeatDate('');
+    setSelectedEndRepeatTime('');
+    setRatingFrom('');
+    setRatingTo('');
+    setSelectedStartDate('');
+    setSelectedEndDate('');
+    setAutomationValue('');
+    setSpecifyGroupMoveValue(CountInt.count0);
+    setPlayoffFormatValue(CountInt.count10);
+    setSelectedStartTime('');
+    setSelectedEndTime('');
+    setAllowInvite(false);
+    setAllowToEditScore(false);
+    setShowLocations(false);
+    setLocation({});
+    setAllScoreFormat([]);
+    setSelectedScoreFormat('');
+    setPickupGameFormatId(gameFormatId);
   };
 
   const formatTime = (date: string, time: string) => {

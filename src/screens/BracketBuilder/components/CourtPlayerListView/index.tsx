@@ -13,6 +13,7 @@ const CourtPlayerListView = ({
   isActive,
   optOutUser,
   hideDragOption,
+  hideOptOutOption,
 }: CourtPlayerListViewProps) => {
   return (
     <View
@@ -62,9 +63,11 @@ const CourtPlayerListView = ({
           </>
         )}
       </View>
-      <TouchableOpacity onPress={() => optOutUser()}>
-        <Text style={styles.optOutText} content={'Labels.brackets.optOut'} />
-      </TouchableOpacity>
+      {!hideOptOutOption ? (
+        <TouchableOpacity onPress={() => optOutUser()}>
+          <Text style={styles.optOutText} content={'Labels.brackets.optOut'} />
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 };

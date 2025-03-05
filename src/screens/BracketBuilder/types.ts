@@ -43,6 +43,7 @@ export interface GameCardItemProps {
   location: string;
   onPressOptions: (val: string | number) => void;
   onPressGame: () => void;
+  isOrganizer: boolean;
 }
 
 export interface InviteGameCardProps {
@@ -205,6 +206,7 @@ export interface ScoreInputTypeProps {
   maxScore?: number | string;
   maxLength?: number;
   editable?: boolean;
+  onPressInput?: () => void;
 }
 
 export interface AlertModalDataTypes {
@@ -281,7 +283,7 @@ export interface GamesCreatedProps {
     Status: string;
     player_count: number;
   };
-  isInviteEnable?:boolean
+  isInviteEnable?: boolean;
 }
 
 export interface PickupCreatedGamesParams {
@@ -292,6 +294,9 @@ export interface PickupCreatedGamesParams {
   gameDayId?: string;
   gameFormatId?: string | number;
   gameName?: string;
+  routeFrom?: string;
+  previousActiveTabId?: string;
+  matchesActiveTab?: string | number;
 }
 
 export interface SubPlayerModalProps {

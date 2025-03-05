@@ -582,6 +582,7 @@ export enum SliceNames {
   getLeaderBoard = 'getLeaderBoard',
   getMatchesByGroupId = 'getMatchesByGroupId',
   bracketsSlice = 'bracketsSlice',
+  cancelMatch = 'cancelMatch',
   patchGameComplete = 'patchGameComplete',
   startOverMatches = 'startOverMatches',
 }

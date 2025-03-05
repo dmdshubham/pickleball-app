@@ -312,6 +312,7 @@ export enum BracketFormatEnum {
   CONTINUE = 'Continue',
   DRAG_PLAYER_COMPONENT = 'drag player component',
   SUBSTITUTE_PLAYER_COMPONENT = 'Substitue player component',
+  BASIC_INFO = 'BasicInfo'
 }
 
 export enum BlurTypeEnum {

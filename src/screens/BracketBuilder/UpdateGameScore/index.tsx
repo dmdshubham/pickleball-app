@@ -23,7 +23,7 @@ import {
 } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
-import { patchUpdateScoreForMatches } from '@redux/reducers/bracketsSlice';
+import { patchUpdateScoreForMatches, setActiveMatchPoolIndex } from '@redux/reducers/bracketsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { errorMessage } from '@constants/errorMessage';
@@ -45,7 +45,7 @@ type ScoreMappingKeys = 'one' | 'two' | 'three' | 'four' | 'five';
 const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
   const dispatch = useDispatch<AppDispatch>();
   const route = useRoute<UpdateMatchScoreRouteProp>();
-  const { matchInfo, pickupGameDetails } = route.params;
+  const { matchInfo, pickupGameDetails, currentTabIndex } = route.params;  
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const { t } = useTranslation();
   useEffect(() => {
@@ -170,6 +170,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
         if (res.meta.requestStatus === Status.FULLFILLED) {
           let successMessage = res?.payload.message as string;
           ShowGlobalToast(successMessage, ToastEnumType.success);
+          dispatch(setActiveMatchPoolIndex(currentTabIndex))
           goBack();
         }
       })

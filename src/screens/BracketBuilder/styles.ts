@@ -207,6 +207,9 @@ export const bracketBuilderStyles = StyleSheet.create({
     backgroundColor: Color.greyDark,
     marginTop: Spacing.medium4,
   },
+  topHeaderWidth: {
+    marginHorizontal: rw(Spacing.medium4),
+  },
 });
 
 export const inviteCardStyles = StyleSheet.create({
@@ -700,7 +703,7 @@ export const playerSearchModalStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   inputContainer: {
-    width: Percentages.percent90,
+    width: Percentages.percent85,
     justifyContent: Alignment.center,
     height: Height.height30,
   },

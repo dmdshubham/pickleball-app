@@ -14,7 +14,7 @@ import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import GamesCreated from '../GameCreated';
 import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
-import { BracketBuilderEnum, UserStatus } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum, UserStatus } from '@enums/ENUM';
 import BracketPools from '../BracketPools';
 import ScrambleBasicInfo from '../Scramble/BasicInfo';
 import LeaderBoard from '../LeaderBoard';
@@ -31,7 +31,8 @@ import {
 } from '@constants/common';
 import { CloseYellow } from '@assets/images';
 import Text from '@components/Text';
-import { goBack } from '@utils/navUtils';
+import { goBack, pop } from '@utils/navUtils';
+import { setActiveMatchPoolIndex } from '@redux/reducers/bracketsSlice';
 
 interface GameDayItemProps {
   uuid: string;
@@ -50,6 +51,8 @@ const PickupCreatedGames = () => {
     gameFormatId,
     gameDayId,
     gameName,
+    previousActiveTabId,
+    routeFrom,
   } = route.params;
 
   const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
@@ -57,6 +60,7 @@ const PickupCreatedGames = () => {
     getPickupGameData,
     pickupGameData,
     loading: gameDetailLoading,
+    dispatch,
   } = useGetPickupGameDetails();
 
   useEffect(() => {
@@ -66,7 +70,7 @@ const PickupCreatedGames = () => {
   }, [gameId]);
 
   const [activeTabId, setActiveTabId] = useState<TabId>(
-    BracketBuilderEnum.PLAYERS,
+    previousActiveTabId ? previousActiveTabId : BracketBuilderEnum.PLAYERS,
   );
   const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
   const [tabSelected, setTabSelected] = useState<string>('');
@@ -83,6 +87,7 @@ const PickupCreatedGames = () => {
 
   const handleTabPress = (tabId: TabId) => {
     setActiveTabId(tabId);
+    dispatch(setActiveMatchPoolIndex(CountInt.count0));
   };
 
   useEffect(() => {
@@ -183,6 +188,7 @@ const PickupCreatedGames = () => {
     setActiveGameDayData(item);
     setSelectedGameDay(item?.start_time);
     setShowGameDayModal(false);
+    dispatch(setActiveMatchPoolIndex(CountInt.count0));
   };
 
   return (
@@ -193,8 +199,21 @@ const PickupCreatedGames = () => {
           activeTabId === BracketBuilderEnum.STATS &&
             bracketBuilderStyles.leaderBoardContainer,
         ]}>
-        <View style={GameInfoStyles.closeIcon}>
-          <TouchableOpacity onPress={goBack} style={GameInfoStyles.iconWrapper}>
+        <View
+          style={[
+            GameInfoStyles.closeIcon,
+            activeTabId === BracketBuilderEnum.STATS &&
+              bracketBuilderStyles.topHeaderWidth,
+          ]}>
+          <TouchableOpacity
+            onPress={() => {
+              if (routeFrom === BracketFormatEnum.BASIC_INFO) {
+                pop(CountInt.count2);
+              } else {
+                goBack();
+              }
+            }}
+            style={GameInfoStyles.iconWrapper}>
             <CloseYellow
               strokeWidth={CountInt.count2}
               height={IconSize.large5}
@@ -206,16 +225,16 @@ const PickupCreatedGames = () => {
               numberOfLines={CountInt.count2}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium3}
-              content={gameName ?? ''}
+              content={pickupGameData?.pickup_game?.name ?? ''}
               style={GameInfoStyles.headerTitleText}
             />
           </View>
           <View style={GameInfoStyles.iconWrapper} />
         </View>
         <TabWithIconAndCalendar
-          datetime={moment
-            .utc(selectedGameDay)
-            .format(DateFormat.ddd_MMM_DD_h_MM_A)}
+          datetime={moment(selectedGameDay).format(
+            DateFormat.ddd_MMM_DD_h_MM_A,
+          )}
           containerStyle={
             activeTabId === BracketBuilderEnum.STATS &&
             bracketBuilderStyles.headerContainerStyle
