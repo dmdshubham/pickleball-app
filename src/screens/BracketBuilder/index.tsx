@@ -8,7 +8,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
 import { Color, Fonts, FontSizes, IconSize, Opacity } from '@constants/common';
-import { rw } from '@utils/commonUtils';
+import { getGreeting, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
 import {
@@ -19,16 +19,22 @@ import {
 import { bracketBuilderStyles } from './styles';
 import { navigate } from '@utils/navUtils';
 import { PickupCardItemProps, PickupGameFormatListProps } from './types';
-import { CrossIcon } from '@assets/images';
+import { CrossIcon, PickupPickleball } from '@assets/images';
 import globalStyles from '@styles/globalStyles';
 import { ANIMATION_TYPE } from '@constants/enum';
 import useGetGameFormatList from '@redux/hooks/useGetGameFormatList';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
   const [optionType, setOptionType] = useState<string>('');
   const { t } = useTranslation();
   const listformatData = useRef<PickupGameFormatListProps[]>();
+
+  const { userData } = useSelector(
+    (state: RootState) => state?.reducer?.getUserDetails,
+  );
 
   //TODO : Game format list is now dynamic from this API
   const { pickupGameFormatList, loading, error, getPickupGameFormatList } =
@@ -40,7 +46,7 @@ const BracketBuilder = () => {
 
   const handlePress = (item: PickupCardItemProps) => {
     switch (item?.title) {
-      case BracketBuilderEnum.MY_GAMES:
+      case BracketBuilderEnum.MY_PICKUP_GAMES:
         navigate(screens.MY_GAMES);
         break;
       case BracketBuilderEnum.RECORD_A_GAME:
@@ -148,13 +154,25 @@ const BracketBuilder = () => {
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <View style={bracketBuilderStyles.wrapper}>
-        <Text
-          content={t('Labels.brackets.pickupPickleball')}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontLarge6}
-          color={Color.white}
-          style={bracketBuilderStyles.featureText}
-        />
+        <View>
+          <View style={bracketBuilderStyles.greetingContainer}>
+            <Text 
+              content={getGreeting()}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontLarge6}
+              color={Color.white}
+            />
+             <Text 
+              content={`${userData?.first_name}!`}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontLarge6}
+              color={Color.white}
+            />
+          </View>
+          <View style={bracketBuilderStyles.imageContainer}>
+            <PickupPickleball />
+          </View>
+        </View>
 
         <FlatList
           showsVerticalScrollIndicator={false}

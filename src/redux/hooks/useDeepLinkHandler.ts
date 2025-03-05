@@ -18,6 +18,9 @@ import { changeApiGameObj } from '../../models/gameModel';
 import { CourtInviteLink, GameInviteLink, GroupInviteLink } from '../../data/DummyDataList';
 import { SIGNUP_EMAIL } from '@constants/screens';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
+import useJoinGameViaLink from './useJoinGameViaLink';
+import { sentryCaptureException } from '@analytics/sentryAnalytics';
+import { sentryEvents } from '@analytics/sentryEvents';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -26,6 +29,7 @@ export const useDeepLinkHandler = () => {
   );
   const [isDeepLinkTriggered, setIsDeepLinkTriggered] = useState(false);
   const [secretId, setSecretId] = useState<string | null>(null);
+  const { joinGame } = useJoinGameViaLink();
 
   const extractToken = (url: string): string | null => {
     try {
@@ -49,7 +53,7 @@ export const useDeepLinkHandler = () => {
     }
   };
 
-  const handleDeepLink = (url: string) => {
+  const handleDeepLink = async (url: string) => {
     const queryString = url.split('?')[CountInt.count1];
     const params = queryString
       ?.split('&')
@@ -114,14 +118,30 @@ export const useDeepLinkHandler = () => {
       if (idMatch && idMatch[CountInt.count1]) {
         navigate(screens.USER_PROFILE, { userId: idMatch[CountInt.count1] });
       }
-    } else if(url.includes(DeepLinkType.joinCourt)) {
+    } else if (url.includes(DeepLinkType.joinCourt)) {
       const courtJoinCode = url.replace(CourtInviteLink, '');
-      dispatch(joinCourtById(courtJoinCode))
-        .then(response => {
-          if (response?.meta?.requestStatus === Status.FULLFILLED) {
-            ShowGlobalToast(response.payload?.message, ToastEnumType.success);
-          }
-        })
+      dispatch(joinCourtById(courtJoinCode)).then(response => {
+        if (response?.meta?.requestStatus === Status.FULLFILLED) {
+          ShowGlobalToast(response.payload?.message, ToastEnumType.success);
+        }
+      });
+    } else if (url.includes(DeepLinkType.pickupGame)) {
+      const gameIdMatch = url.match(/gameId=([^&]+)/);
+      const gameDayIdMatch = url.match(/gameDayId=([^&]+)/);
+      const invitedByMatch = url.match(/invited_by=([^&]+)/);
+    
+      const gameId = gameIdMatch?.[CountInt.count1];
+      const gameDayId = gameDayIdMatch?.[CountInt.count1];
+      const invitedBy = invitedByMatch?.[CountInt.count1];
+    
+      if (gameId) {
+        try {
+          await joinGame(gameId, gameDayId, invitedBy);
+          navigate(screens.PICKUP_CREATED_GAMES, { gameId });
+        } catch (error) {
+          sentryCaptureException(error, sentryEvents.JOIN_GAME_VIA_LINK);
+        }
+      }
     }
   };
 

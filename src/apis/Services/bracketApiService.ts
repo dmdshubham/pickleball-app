@@ -151,3 +151,10 @@ export const updateMatchesScoreFormatApi = async (
   const response = await patchData(API_ENDPOINTS.UPDATE_SCORE_FORMAT, params);
   return response;
 };
+
+export const joinGameViaLink = async (gameId: string, gameDayId: string, invitedBy: string) => {
+  const response = await putData(
+    API_ENDPOINTS.JOIN_GAME_VIA_LINK + `game_id=${gameId}` + `&game_day_id=${gameDayId}`+`&invited_by=${invitedBy}`,
+  );
+  return response;
+};

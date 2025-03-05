@@ -12,6 +12,7 @@ import {
 export interface CardData {
   title: string;
   description: string;
+  CardIcon: React.ElementType;
 }
 
 export interface CardProps {
@@ -43,6 +44,7 @@ export interface GameCardItemProps {
   location: string;
   onPressOptions: (val: string | number) => void;
   onPressGame: () => void;
+  isOrganizer: boolean;
 }
 
 export interface InviteGameCardProps {
@@ -295,6 +297,7 @@ export interface PickupCreatedGamesParams {
   gameFormatId?: string | number;
   gameName?: string;
   routeFrom?: string;
+  previousActiveTabId?: string;
   matchesActiveTab?: string | number;
 }
 

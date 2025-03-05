@@ -37,9 +37,9 @@ const GameCardHeader = ({
   const getGameIcon = (gameType: string) => {
     switch (gameType) {
       case GameType.SINGLES:
-        return <SinglesBat />;
+        return <SinglesBat color={Color.white} />;
       case GameType.DOUBLES:
-        return <DoublesBat />;
+        return <DoublesBat color={Color.white} />;
       case GameType.PRACTICE:
         return <PracticeNet />;
       case GameType.DRILLS:
@@ -47,7 +47,7 @@ const GameCardHeader = ({
           <DrillsIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
         );
       default:
-        return <SinglesBat />;
+        return <SinglesBat color={Color.white}/>;
     }
   };
 

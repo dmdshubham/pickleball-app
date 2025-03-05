@@ -38,6 +38,14 @@ export const bracketBuilderStyles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     lineHeight: Height.height40,
   },
+  greetingContainer: {
+    position: Position.absolute,
+    bottom: Spacing.medium4, 
+    zIndex: zIndex.zIndex1, 
+  },
+  imageContainer: {
+    alignSelf: Alignment.flex_end
+  },
   descriptionText: {
     padding: Spacing.medium4,
     backgroundColor: Color.greyDark,
@@ -94,9 +102,7 @@ export const bracketBuilderStyles = StyleSheet.create({
     marginTop: rw(Spacing.small2),
   },
   inviteCardTitleText: {
-    position:Position.absolute,
-    bottom:Spacing.small2,
-    alignSelf:Alignment.center
+    marginBottom: Spacing.large1,
   },
   noGamesText: {
     fontWeight: FontWeight.medium,
@@ -705,7 +711,7 @@ export const playerSearchModalStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   inputContainer: {
-    width: Percentages.percent90,
+    width: Percentages.percent85,
     justifyContent: Alignment.center,
     height: Height.height30,
   },
