@@ -106,6 +106,7 @@ const API_ENDPOINTS = {
   CANCEL_MATCH: `${PICKUP_GAME_ENDPOINT}/matches/cancel-match`,
   UN_CANCEL_MATCH: `${PICKUP_GAME_ENDPOINT}/matches/un-cancel-match`,
   START_OVER_MATCHES: `${PICKUP_GAME_ENDPOINT}/matches/start-over`,
+  UPDATE_SCORE_FORMAT: `${PICKUP_GAME_ENDPOINT}/matches/update-score-format`,
   JOIN_GAME_VIA_LINK: `${PICKUP_GAME_ENDPOINT}/join?`,
 
   // invite

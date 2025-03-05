@@ -47,6 +47,7 @@ import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import {
   postCreateMatchFromPools,
   setActiveMatchPoolIndex,
+  updateMatchesScoreFormat,
 } from '@redux/reducers/bracketsSlice';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { errorMessage } from '@constants/errorMessage';
@@ -129,7 +130,6 @@ const MatchesList = ({
 
   const { setGameComplete, gameComplete, clearGameComplete } =
     useGameComplete();
-
   useEffect(() => {
     if (
       isOrganizer &&
@@ -189,6 +189,21 @@ const MatchesList = ({
     cardRefs.current?.hide();
   };
 
+  const handleChangeScore = (scoreId: string, uuid: string) => {
+    const params = {
+      uuid: uuid,
+      score_format_uuid: scoreId,
+    };
+    dispatch(updateMatchesScoreFormat(params)).then(response => {
+      if (response.meta.requestStatus === Status.FULLFILLED && matchesPools) {
+        _handlePoolTabChange({
+          tabItem: matchesPools.pools[activeRound],
+          idx: activeRound,
+        });
+      }
+    });
+  };
+
   const renderItem = ({ item, index }: GameCardItemProps) => {
     const gameType =
       pickupGameInfo?.pickup_game?.format_id === CountInt.count1
@@ -223,6 +238,7 @@ const MatchesList = ({
         disabledScoreClick={
           currentGameDayInfo?.status === PickupGameStatusType.GameComplete
         }
+        handleOnChangeScore={val => handleChangeScore(val, item.match_uuid)}
       />
     );
   };

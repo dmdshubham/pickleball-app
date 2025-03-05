@@ -132,6 +132,7 @@ const EditableScoreCard = React.forwardRef(
       listStyle,
       onScoreChange,
       matchResults,
+      handleOnChangeScore,
     }: EditableScoreCardProp,
     ref,
   ) => {
@@ -268,6 +269,7 @@ const EditableScoreCard = React.forwardRef(
               val?.max_games && setTotalRounds(val?.max_games);
               val?.max_score && setMaxScore(val.max_score);
               setShowOptions(false);
+              handleOnChangeScore(val?.value);
             }}
             setValue={val => setOptionValue(val)}
             data={scoreFormatList}
