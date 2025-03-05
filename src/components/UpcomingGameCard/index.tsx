@@ -9,6 +9,7 @@ import {
   SinglesBat,
 } from '@assets/images';
 import {
+  Color,
   Dimension,
   Fonts,
   FontSizes,
@@ -41,11 +42,11 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
     switch (gameType) {
       case GameType.SINGLES:
         return (
-          <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+          <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} color={Color.white} />
         );
       case GameType.DOUBLES:
         return (
-          <DoublesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+          <DoublesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} color={Color.white}  />
         );
       case GameType.PRACTICE:
         return (
@@ -57,7 +58,7 @@ const UpcomingGameCard = ({ item }: GameCardProps) => {
         );
       default:
         return (
-          <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} />
+          <SinglesBat height={Dimension.xxSmall3} width={Dimension.xxSmall3} color={Color.white} />
         );
     }
   };

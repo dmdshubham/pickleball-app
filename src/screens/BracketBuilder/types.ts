@@ -12,6 +12,7 @@ import {
 export interface CardData {
   title: string;
   description: string;
+  CardIcon: React.ElementType;
 }
 
 export interface CardProps {
@@ -167,6 +168,7 @@ export interface EditableScoreCardProp {
   listStyle?: FlatListProps<FlatList>['style'];
   onScoreChange?: (val: { teamA: number; teamB: number }[]) => void;
   matchResults?: (val: { teamAWins: number; teamBWins: number }) => void;
+  handleOnChangeScore: (val: string) => void;
 }
 
 export interface RoundScoresFormatProps {

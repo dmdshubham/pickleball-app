@@ -110,6 +110,9 @@ export const Labels = {
     oldPassword: 'Old Password',
     currentPassword: 'Current Password',
     confirmPassword: 'Confirm Password',
+    goodMorning: 'Good morning',
+    goodAfternoon: 'Good afternoon',
+    goodEvening: 'Good evening',
   },
   authentication: {
     Get_Started: 'Let’s get started',

@@ -2,9 +2,9 @@ import {
   Alignment,
   BorderRadius,
   Color,
+  Flex,
   FlexDirection,
   FontWeight,
-  Percentages,
   Spacing
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
@@ -16,7 +16,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.large2,
     paddingVertical: Spacing.medium4,
     flexDirection:FlexDirection.row,
-    alignItems: Alignment.center,
   },
   title:{
     fontWeight:FontWeight.medium,
@@ -24,13 +23,14 @@ export const styles = StyleSheet.create({
     letterSpacing:Spacing.xSmall1
   },
   description:{
-    lineHeight:Spacing.medium4
+    lineHeight:Spacing.medium4,
+    fontWeight:FontWeight.normal,
   },
   iconContainer:{
-    width:Percentages.percent18,
-    alignItems: Alignment.flex_end,
+    alignSelf: Alignment.center,
   },
   viewContainer:{
-    width:Percentages.percent82,
+    flex: Flex.flex1,
+    paddingHorizontal: Spacing.small4,
   },
 });

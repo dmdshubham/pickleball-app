@@ -9,6 +9,12 @@ import {
   UsersIcon,
   CrossIcon,
   ReplaceIcon,
+  BracketBuilderIcon,
+  MapBottomImg,
+  Trophy,
+  CalendarImg,
+  SinglesBat,
+  DoublesBat,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -35,6 +41,7 @@ import User from '@assets/images/user';
 import PoolsIcon from '@assets/images/poolsIcon';
 import MatchIcon from '@assets/images/matcheIcon';
 import StatsIcon from '@assets/images/statsIcon';
+import { BracketBuilderEnum } from '@enums/ENUM';
 
 export const FilterDummyList = [
   { title: 'All', isSelected: false },
@@ -151,7 +158,7 @@ export const GameInviteLink = `https://${envDomen}.go.link/joingame/joiningcode=
 export const GroupInviteLink = `https://${envDomen}.go.link/joinGroup/joiningcode=`;
 export const CourtInviteLink = `https://${envDomen}.go.link/joinCourt/joiningcode=`;
 export const UserProfileLink = `https://${envDomen}.go.link/userProfile/id=`;
-export const PickupGameLink = `https://${envDomen}.go.link/joinPickupGame/gameId=`;
+export const PickupGameLink = `https://${envDomen}.go.link?adj_t=1mty2kjf&adj_label=joinPickupGame/gameId=`;
 export const CourtInfo = {
   location_id: 12057,
   court_name: 'Walter Reed Park',
@@ -675,28 +682,47 @@ export const friendsDummyData = [
 export const pickupPickleball = [
   {
     id: 1,
-    title: 'My Games',
+    title: BracketBuilderEnum.MY_PICKUP_GAMES,
     description:
-      'View all unfinished games you’ve created, been invited to and are scheduled to play in.',
+      "Your organized games, invites,\nand games you're scheduled to play",
+    CardIcon: BracketBuilderIcon,
+  },
+  {
+    id: 5,
+    title: BracketBuilderEnum.SEARCH_PUBLIC_GAME,
+    description:
+      "Find games you can join and\nmeet new people",
+    CardIcon: MapBottomImg,
   },
   {
     id: 2,
-    title: 'Record a game',
+    title: BracketBuilderEnum.RECORD_A_GAME,
     description:
-      "You don't want to create a series of organized play although you want to enter results from games you play.",
+      "Enter games you've already played without a schedule or invites",
+    CardIcon: Trophy,
   },
   {
     id: 3,
-    title: 'Create and Play now',
+    title: BracketBuilderEnum.CREATE_AND_PLAY,
     description:
-      'You and others are ready to play now. Pick your bracket type, enter the players and play.',
+      'Ready to play now. Pick the\nbracket type, players, and play',
+    CardIcon: CalendarImg,
   },
   {
     id: 4,
-    title: 'Schedule a Pickup Game',
+    title: BracketBuilderEnum.SCHEDULE_PICKUP_GAME,
     description:
-      'Create a public or private pickup game for the future with players and groups.',
+      'Plan single or recuring games.\nPrivate or open it up to the\npublic and meet new people',
+    CardIcon: SinglesBat,
   },
+  {
+    id: 6,
+    title: BracketBuilderEnum.SCHEDULE_TRAINING_SESSION,
+    description:
+      'Plan a private or public training session',
+    CardIcon: DoublesBat,
+  },
+  
 ];
 export const recordGameFormats = [
   {
