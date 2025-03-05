@@ -51,6 +51,13 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
           // title={poolTitle && !isDoubleTables ? poolTitle : ''} // this line will remove once other data with sync with other APIs
           title={poolTitle ?? ''}
         />
+      </View>
+    );
+  };
+
+  const listHeaderComponent1 = () => {
+    return (
+      <View style={leaderBoardStyles.headerRow}>
         {leaderBoardTitles?.map((cellItem, idx) => (
           <CellTextComponent
             key={idx}
@@ -102,6 +109,78 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
           playerName2={item.playerName2}
           isDoubles={isDoubleTables}
         />
+        {/* <ScrollView
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={leaderBoardStyles.horizontalContainerStyle}
+          horizontal>
+          {updatedTableDataArray?.map((statItem, idx) => (
+            <CellTextComponent
+              onLayout={event => {
+                if (statItem.id === CountInt.count6) {
+                  handleLayout(LeaderBoardTableEnums.POINT_DIFF_PERCENT, event);
+                } else if (statItem.id === CountInt.count7) {
+                  handleLayout(
+                    LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT,
+                    event,
+                  );
+                }
+              }}
+              key={statItem.value + idx}
+              title={statItem.value}
+              style={
+                statItem.id === CountInt.count6 ||
+                statItem.id === CountInt.count7
+                  ? [
+                      leaderBoardStyles.cellPercentWrapper,
+                      leaderBoardStyles.borderStyle,
+                      {
+                        minWidth:
+                          statItem.id === CountInt.count6
+                            ? maxWidths[
+                                LeaderBoardTableEnums.POINT_DIFF_PERCENT
+                              ]
+                            : statItem.id === CountInt.count7
+                              ? maxWidths[
+                                  LeaderBoardTableEnums.HEAD_TO_HEAD_PERCENT
+                                ]
+                              : Dimension.medium3,
+                      },
+                    ]
+                  : [
+                      leaderBoardStyles.cellWrapper,
+                      leaderBoardStyles.borderStyle,
+                    ]
+              }
+              titleStyle={leaderBoardStyles.cellText}
+            />
+          ))}
+        </ScrollView> */}
+      </View>
+    );
+  };
+  const renderItem1 = ({ item, index }: RenderLeaderBoardItemProps) => {
+    const updatedTableDataArray = tableDataArray.map((data, idx) => ({
+      ...data,
+      value: item?.[`stat${idx + CountInt.count1}`]
+        ? SignEnum.minus
+        : item?.[`stat${idx + CountInt.count1}`].toString(),
+    }));
+
+    return (
+      <View style={leaderBoardStyles.row}>
+        {/* <LeaderBoardPlayer
+          style={[
+            leaderBoardStyles.playerNameWrapper,
+            leaderBoardStyles.borderStyle,
+          ]}
+          serialNumber={String(index + CountInt.count1)}
+          playerProfile1={item?.playerProfile1}
+          playerProfile2={item?.playerProfile2}
+          playerName1={item.playerName1}
+          playerName2={item.playerName2}
+          isDoubles={isDoubleTables}
+        /> */}
+
         {updatedTableDataArray?.map((statItem, idx) => (
           <CellTextComponent
             onLayout={event => {
@@ -129,7 +208,11 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
                             : Dimension.medium3,
                     },
                   ]
-                : [leaderBoardStyles.cellWrapper, leaderBoardStyles.borderStyle]
+                : [
+                    leaderBoardStyles.cellWrapper,
+                    leaderBoardStyles.borderStyle,
+                    { height: 60 },
+                  ]
             }
             titleStyle={leaderBoardStyles.cellText}
           />
@@ -140,10 +223,8 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
 
   return (
     <View style={leaderBoardStyles.container}>
-      <ScrollView
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={leaderBoardStyles.horizontalContainerStyle}
-        horizontal>
+      <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
+        {/* <View style={{ width: '49%' }}> */}
         <FlatList
           data={data}
           showsVerticalScrollIndicator={false}
@@ -151,7 +232,22 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
           keyExtractor={(_, index) => index.toString()}
           renderItem={renderItem}
         />
-      </ScrollView>
+        {/* </View> */}
+        <View>
+          <ScrollView
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ marginTop: 38 }}
+            horizontal>
+            <FlatList
+              data={data}
+              showsVerticalScrollIndicator={false}
+              ListHeaderComponent={listHeaderComponent1}
+              keyExtractor={(_, index) => index.toString()}
+              renderItem={renderItem1}
+            />
+          </ScrollView>
+        </View>
+      </View>
     </View>
   );
 };
