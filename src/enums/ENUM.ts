@@ -268,10 +268,13 @@ export enum GameResult {
 }
 
 export enum BracketBuilderEnum {
-  MY_GAMES = 'My Games',
+  MY_GAMES = 'My Games', 
+  MY_PICKUP_GAMES = 'My Pickup Games', 
   CREATE_AND_PLAY = 'Create and Play now',
-  RECORD_A_GAME = 'Record a game',
+  RECORD_A_GAME = 'Record a Game Results',
   SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
+  SEARCH_PUBLIC_GAME = 'Search for Public Games',
+  SCHEDULE_TRAINING_SESSION = 'Schedule a Training Session',
   INVITES = 'Invites',
   SCORE_11 = '11',
   MULTIPLE = 'multiple',

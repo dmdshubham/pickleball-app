@@ -38,6 +38,14 @@ export const bracketBuilderStyles = StyleSheet.create({
     fontWeight: FontWeight.medium,
     lineHeight: Height.height40,
   },
+  greetingContainer: {
+    position: Position.absolute,
+    bottom: Spacing.medium4, 
+    zIndex: zIndex.zIndex1, 
+  },
+  imageContainer: {
+    alignSelf: Alignment.flex_end
+  },
   descriptionText: {
     padding: Spacing.medium4,
     backgroundColor: Color.greyDark,

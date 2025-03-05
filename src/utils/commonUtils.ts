@@ -789,3 +789,11 @@ export const getPickupGameFormat = (formatId: number) => {
       return BracketFormatEnum.SCRAMBLE;
   }
 };
+
+export const getGreeting = () => {
+  const hour = new Date().getHours();
+  if (hour < 12) return Labels.common.goodMorning;
+  if (hour < 18) return Labels.common.goodAfternoon;
+  return Labels.common.goodEvening;
+};
+

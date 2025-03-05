@@ -12,6 +12,7 @@ import {
 export interface CardData {
   title: string;
   description: string;
+  CardIcon: React.ElementType;
 }
 
 export interface CardProps {
