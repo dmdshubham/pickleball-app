@@ -90,7 +90,9 @@ const DateTimeComponent = ({
           <View style={styles.dateTextContainer}>
             <Text
               content={
-                selectedDate ? selectedDate : 'Labels.gameScreen.SelectDate'
+                selectedDate
+                  ? moment(selectedDate).format(DateFormat.MMM_DD_YYYY)
+                  : 'Labels.gameScreen.SelectDate'
               }
               fontFamily={Fonts.workSansMedium}
               fontSize={rf(FontSizes.fontMedium5)}
@@ -134,7 +136,7 @@ const DateTimeComponent = ({
           isVisible={isDatePickerVisible}
           mode="time"
           onConfirm={handleConfirm}
-          onCancel={hideDatePicker}          
+          onCancel={hideDatePicker}
         />
       )}
 

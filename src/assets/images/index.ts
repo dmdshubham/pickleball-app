@@ -124,6 +124,7 @@ import DuprRatingIcon from './duprRatingIcon';
 import TeamIcon from './teamIcon';
 import SingleElimination from './singleElimination';
 import DoubleElimination from './doubleElimination';
+import { UndoYellowIcon } from './undoYellowIcon';
 export {
   ProfileEdit,
   Camera,
@@ -251,6 +252,7 @@ export {
   KingOfCourtIcon,
   RoundRobinIcon,
   ScrambleIcon,
+  UndoYellowIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

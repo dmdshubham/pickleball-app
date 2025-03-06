@@ -6,13 +6,17 @@ import {
   postData,
   putData,
 } from '@apis/Config/commonRequests';
-import { PickupGameInvitationParams } from '@apis/Types';
+import {
+  PickupGameInvitationParams,
+  SubstituteMatchPlayerParams,
+} from '@apis/Types';
 import { CountInt, pickupGameViewType } from '@constants/common';
 import {
   CreatePoolGameDayDataTypes,
   OptOutBodyTypes,
   PoolSettingsData,
   UpdateScoreForMatesApiParams,
+  UpdateScoreFormatParams,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 
@@ -144,9 +148,45 @@ export const startOverMatches = async (params: Array<string>) => {
   return response;
 };
 
-export const joinGameViaLink = async (gameId: string, gameDayId: string, invitedBy: string) => {
+export const updateMatchesScoreFormatApi = async (
+  params: UpdateScoreFormatParams,
+) => {
+  const response = await patchData(API_ENDPOINTS.UPDATE_SCORE_FORMAT, params);
+  return response;
+};
+
+export const joinGameViaLink = async (
+  gameId: string,
+  gameDayId: string,
+  invitedBy: string,
+) => {
   const response = await putData(
-    API_ENDPOINTS.JOIN_GAME_VIA_LINK + `game_id=${gameId}` + `&game_day_id=${gameDayId}`+`&invited_by=${invitedBy}`,
+    API_ENDPOINTS.JOIN_GAME_VIA_LINK +
+      `game_id=${gameId}` +
+      `&game_day_id=${gameDayId}` +
+      `&invited_by=${invitedBy}`,
   );
+  return response;
+};
+export const substituteMatchPlayer = async (
+  apiParams: SubstituteMatchPlayerParams,
+) => {
+  const response = await patchData(API_ENDPOINTS.SUBSTITUTE_PLAYER, apiParams);
+  return response;
+};
+
+export const cancelMatchAPI = async (uuid: string) => {
+  const body = {
+    uuid: uuid,
+  };
+  const response = await patchData(`${API_ENDPOINTS.CANCEL_MATCH}`, body);
+
+  return response;
+};
+export const uncancelMatchAPI = async (uuid: string) => {
+  const body = {
+    uuid: uuid,
+  };
+  const response = await patchData(`${API_ENDPOINTS.UN_CANCEL_MATCH}`, body);
   return response;
 };

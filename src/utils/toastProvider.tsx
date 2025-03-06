@@ -105,34 +105,7 @@ export const ToastProvider: React.FC<ToastProviderProps> = ({ children }) => {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      {currentToast && (
-        <Animated.View
-          style={[
-            toastStyles.toastContainer,
-            {
-              transform: [{ translateY: slideAnim }],
-            },
-          ]}>
-          <View style={toastStyles.toastTitleWrapper}>
-            {getToastIcon(currentToast.type || ToastEnumType.info)}
-            <View style={toastStyles.toastTypeText}>
-              <Text
-                content={getToastTitle(currentToast.type || ToastEnumType.info)}
-                fontSize={rf(FontSizes.fontMedium1)}
-                color={Color.white}
-                style={toastStyles.toastTitle}
-              />
-              <Text
-                content={currentToast.message}
-                fontFamily={Fonts.sfProRegular}
-                fontSize={rf(FontSizes.fontSmall4)}
-                color={Color.lightWhite}
-                style={toastStyles.toastMessage}
-              />
-            </View>
-          </View>
-        </Animated.View>
-      )}
+      {currentToast && <Toast message={currentToast} onHide={hideToast} />}
     </ToastContext.Provider>
   );
 };
@@ -155,14 +128,78 @@ export const ShowGlobalToast = (
   }
 };
 
-const getToastIcon = (type: ToastType): ReactNode => {
+export const Toast: React.FC<{ message: ToastMessage | null; onHide: () => void }> = ({
+  message,
+  onHide,
+}) => {
+  const slideAnim = useRef(new Animated.Value(-Dimension.dimension110)).current;
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (message) {
+      setVisible(true);
+      Animated.timing(slideAnim, {
+        toValue: rh(Spacing.small1),
+        duration: Timeout.timeout150,
+        useNativeDriver: true,
+        easing: Easing.ease,
+      }).start();
+
+      setTimeout(() => {
+        hideToast();
+      }, message.duration || Timeout.timeout2Sec);
+    }
+  }, [message]);
+
+  const hideToast = () => {
+    Animated.timing(slideAnim, {
+      toValue: -rh(Dimension.medium4),
+      duration: Timeout.timeout150,
+      useNativeDriver: true,
+      easing: Easing.ease,
+    }).start(() => {
+      setVisible(false);
+      onHide();
+    });
+  };
+
+  if (!visible || !message) return null;
+
+  return (
+    <Animated.View
+      style={[
+        toastStyles.toastContainer,
+        {
+          transform: [{ translateY: slideAnim }],
+        },
+      ]}>
+      <View style={toastStyles.toastTitleWrapper}>
+        {getToastIcon(message.type || ToastEnumType.info)}
+        <View style={toastStyles.toastTypeText}>
+          <Text
+            content={getToastTitle(message.type || ToastEnumType.info)}
+            fontSize={rf(FontSizes.fontMedium1)}
+            color={Color.white}
+            style={toastStyles.toastTitle}
+          />
+          <Text
+            content={message.message}
+            fontSize={rf(FontSizes.fontSmall4)}
+            color={Color.lightWhite}
+            style={toastStyles.toastMessage}
+          />
+        </View>
+      </View>
+    </Animated.View>
+  );
+};
+
+const getToastIcon = (type: ToastType) => {
   switch (type) {
     case ToastEnumType.success:
       return <ToastSuccessIcon stroke={Color.green} />;
     case ToastEnumType.error:
-      return (
-        <ToastErrorIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />
-      );
+      return <ToastErrorIcon height={Dimension.xSmall1} width={Dimension.xSmall1} />;
     case ToastEnumType.info:
       return <ToastInfoIcon strokeWidth={Width.width2} />;
     case ToastEnumType.warning:

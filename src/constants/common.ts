@@ -770,6 +770,7 @@ export const TimeInSeconds = {
 };
 
 export const CountInt = {
+  countMinus1:-1,
   count0: 0,
   count1: 1,
   count2: 2,
@@ -782,6 +783,7 @@ export const CountInt = {
   count10: 10,
   count11: 11,
   count15: 15,
+  count25: 25,
   count28: 28,
   count60: 60,
   count91: 91,

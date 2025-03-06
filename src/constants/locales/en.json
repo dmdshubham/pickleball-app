@@ -79,7 +79,7 @@
     "SAVE_CHANGES": "Save changes",
     "DUPLICATE": "Duplicate",
     "YES": "Yes",
-    "COMPLETE_ALL_MATCHES": "Complete all matches",
+    "COMPLETE_ALL_MATCHES": "Complete all Matches",
     "BAN": "Ban",
     "START_MATCHES": "Start matches"
   },
@@ -821,7 +821,11 @@
       "poolMatchDescription": "Pool {{pool}}: {{player}} players, {{matches}} matches remaining",
       "matchesNotStarted": "Groups have not been created yet.",
       "groupCreatedClickToStart": "Groups have been created, click to start matches.",
-      "gameCompleted": "Game Completed"
+      "gameCompleted": "Game Completed",
+      "uncancelGame": "Uncancel game",
+      "uncancelGameDes":"Are you sure you want to uncancel this game?",
+      "letterC":"C",
+      "any": "any"
     },
     "toast": {
       "success": "Success",
@@ -850,8 +854,8 @@
       "addedUserToGame": "You’ve added John Doe to the Pickup Game!",
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list",
-      "teamMustWinTotalGames":"A team must win exactly {{game_best}} games to complete the match.",
-      "maxAndWinDifferenceValidation":"Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points."
+      "teamMustWinTotalGames": "A team must win exactly {{game_best}} games to complete the match.",
+      "maxAndWinDifferenceValidation": "Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points."
     }
   },
 
@@ -931,6 +935,7 @@
     "banUserError": "Error banning user",
     "muteUserError": "Error muting user",
     "banUserHeading": "Ban User",
-    "banUserDesc": "Are you sure you want to ban this user permanently?"
+    "banUserDesc": "Are you sure you want to ban this user permanently?",
+    "samePlayerAlert":"The selected 'In' and 'Out' players cannot be the same. Please choose different players."
   }
 }

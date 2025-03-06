@@ -5,7 +5,8 @@ import { AppDispatch } from '@redux/store';
 import {
   fetchPoolIdFromGame,
   fetchMatchesFromPoolId,
-  postCreateMatchFromPools,
+  CancelMatch,
+  UnCancelMatch,
 } from '@redux/reducers/bracketsSlice';
 import {
   MatchesPoolsIdPropsType,
@@ -16,6 +17,7 @@ import { Status } from '@enums/ENUM';
 export const usePickupGames = () => {
   const dispatch = useDispatch<AppDispatch>();
   const [loading, setLoading] = useState<boolean>(false);
+  const [poolMatchLoading, setPoolMatchLoading] = useState<boolean>(false);
   const [matchesPools, setMatchesPools] = useState<MatchesPoolsIdPropsType>();
   const [poolMatches, setPoolMatches] = useState<PoolMatchesPropTypes>();
 
@@ -37,7 +39,7 @@ export const usePickupGames = () => {
     }
   };
   const getMatchesFromPool = async (pool_id: string) => {
-    setLoading(true);
+    setPoolMatchLoading(true);
     try {
       await dispatch(fetchMatchesFromPoolId(pool_id))
         .then(res => {
@@ -46,11 +48,11 @@ export const usePickupGames = () => {
           }
         })
         .catch()
-        .finally(() => setLoading(false));
+        .finally(() => setPoolMatchLoading(false));
     } catch (error) {
       sentryCaptureException(error, 'Error fetching matches list data');
     } finally {
-      setLoading(false);
+      setPoolMatchLoading(false);
     }
   };
 
@@ -60,6 +62,9 @@ export const usePickupGames = () => {
     poolMatches,
     fetchPoolIdAndSize,
     getMatchesFromPool,
-    dispatch
+    dispatch,
+    CancelMatch,
+    UnCancelMatch,
+    poolMatchLoading,
   };
 };

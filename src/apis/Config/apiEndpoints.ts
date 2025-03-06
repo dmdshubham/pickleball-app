@@ -99,15 +99,16 @@ const API_ENDPOINTS = {
   OPT_IN_GAME_DAY: 'v1/pickup-games/game-day/opt-in/',
   OPT_OUT_PLAYER: 'v1/pickup-games/pool/remove-player',
   SAVE_POOL_SETTING: 'v1/pickup-games/pool/pool-group-setting',
-  CREATE_MATCHES_FROM_POOLS: 'v1/pickup-games/matches/',
-  UPDATE_SCORE_FOR_MATCHES: '/v1/pickup-games/matches/update-match',
-  GET_MATCHES_FROM_POOLS: '/v1/pickup-games/matches/get-matches?pool_id=',
-  GET_POOL_ID_FROM_GAME: '/v1/pickup-games/matches/pools/',
   CANCEL_MATCH: `${PICKUP_GAME_ENDPOINT}/matches/cancel-match`,
   UN_CANCEL_MATCH: `${PICKUP_GAME_ENDPOINT}/matches/un-cancel-match`,
   START_OVER_MATCHES: `${PICKUP_GAME_ENDPOINT}/matches/start-over`,
+  UPDATE_SCORE_FORMAT: `${PICKUP_GAME_ENDPOINT}/matches/update-score-format`,
   JOIN_GAME_VIA_LINK: `${PICKUP_GAME_ENDPOINT}/join?`,
-
+  CREATE_MATCHES_FROM_POOLS: `${PICKUP_GAME_ENDPOINT}/matches/`,
+  UPDATE_SCORE_FOR_MATCHES: `${PICKUP_GAME_ENDPOINT}/matches/update-match`,
+  GET_MATCHES_FROM_POOLS: `${PICKUP_GAME_ENDPOINT}/matches/get-matches?pool_id=`,
+  GET_POOL_ID_FROM_GAME: `${PICKUP_GAME_ENDPOINT}/matches/pools/`,
+  SUBSTITUTE_PLAYER: `${PICKUP_GAME_ENDPOINT}/matches/substitute-player`,
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
   GAME_INVITE_FRIENDS: 'invite-friends', // v1/games/<GAME_ID>/invite-friends

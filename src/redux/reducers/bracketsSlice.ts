@@ -6,10 +6,17 @@ import {
   createMatchesFromPools,
   getMatchesFromPools,
   getPoolIdsFromGame,
+  updateMatchesScoreFormatApi,
   updateScoreForMatches,
+  substituteMatchPlayer,
+  cancelMatchAPI,
+  uncancelMatchAPI,
 } from '@apis/Services/bracketApiService';
-import { ShowGlobalToast } from '@utils/toastProvider';
-import { UpdateScoreForMatesApiParams } from '@screens/BracketBuilder/BracketPools/types';
+import {
+  UpdateScoreForMatesApiParams,
+  UpdateScoreFormatParams,
+} from '@screens/BracketBuilder/BracketPools/types';
+import { SubstituteMatchPlayerParams } from '@apis/Types';
 
 export const postCreateMatchFromPools = createAsyncThunk(
   `${SliceNames.bracketsSlice}/postCreateMatchFromPools`,
@@ -64,6 +71,58 @@ export const fetchPoolIdFromGame = createAsyncThunk(
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_POOL_ID_FROM_GAME);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const updateMatchesScoreFormat = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/updateMatchesScoreFormat`,
+  async (params: UpdateScoreFormatParams, { rejectWithValue }) => {
+    try {
+      const response = await updateMatchesScoreFormatApi(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPDATE_SCORE_FOR_MATCHES);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const patchSubstitutePlayer = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/patchSubstitutePlayer`,
+  async (playerParams: SubstituteMatchPlayerParams, { rejectWithValue }) => {
+    try {
+      const response = await substituteMatchPlayer(playerParams);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.SUBSTITUTE_PLAYER);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const CancelMatch = createAsyncThunk(
+  `${SliceNames.cancelMatch}/CancelMatch`,
+  async (uuid: string, { rejectWithValue }) => {
+    try {
+      const response = await cancelMatchAPI(uuid);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.CANCEL_MATCH);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const UnCancelMatch = createAsyncThunk(
+  `${SliceNames.cancelMatch}/UnCancelMatch`,
+  async (uuid: string, { rejectWithValue }) => {
+    try {
+      const response = await uncancelMatchAPI(uuid);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UN_CANCEL_MATCH);
       return rejectWithValue(error);
     }
   },

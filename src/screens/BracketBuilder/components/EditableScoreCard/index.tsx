@@ -29,7 +29,10 @@ import { formatPlayerName, rf, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum, TeamsEnum } from '@enums/ENUM';
 import ScoreInput from '../ScoreInput';
 import { AddPlayerProps, EditableScoreCardProp } from '../../types';
-import { ScoreCardOptionsData } from '../../../../data/DummyDataList';
+import {
+  ScoreCardCancelOptionData,
+  ScoreCardOptionsData,
+} from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { updateScoreFormatList } from '../../../../models/scoreFormatListModal';
@@ -132,6 +135,11 @@ const EditableScoreCard = React.forwardRef(
       listStyle,
       onScoreChange,
       matchResults,
+      handleOnChangeScore,
+      isGameComplete,
+      isOrganizer,
+      isGameCancelled,
+      onPressUnCancel,
     }: EditableScoreCardProp,
     ref,
   ) => {
@@ -142,7 +150,7 @@ const EditableScoreCard = React.forwardRef(
     const [optionValue, setOptionValue] = useState<string | number>(
       String(CountInt.count9),
     );
-    const [maxScore, setMaxScore] = useState<number | string>(CountInt.count11);
+    const [maxScore, setMaxScore] = useState<number | string>(CountInt.count25);
     const [showOptions, setShowOptions] = useState<boolean>(false);
     const [scoreFormatInfo, setScoreFormatInfo] = useState<DropDownDataProps>();
 
@@ -254,6 +262,9 @@ const EditableScoreCard = React.forwardRef(
       } else if (id === CountInt.count2) {
         onPressSubPlayer && onPressSubPlayer();
         setShowOptions(false);
+      } else if (id === CountInt.count3) {
+        onPressUnCancel && onPressUnCancel();
+        setShowOptions(false);
       } else {
         setShowOptions(false);
       }
@@ -265,9 +276,8 @@ const EditableScoreCard = React.forwardRef(
           <CustomeDropDown
             value={optionValue}
             onChange={val => {
-              val?.max_games && setTotalRounds(val?.max_games);
-              val?.max_score && setMaxScore(val.max_score);
               setShowOptions(false);
+              handleOnChangeScore && handleOnChangeScore(val?.value);
             }}
             setValue={val => setOptionValue(val)}
             data={scoreFormatList}
@@ -305,7 +315,7 @@ const EditableScoreCard = React.forwardRef(
             editableScoreCardStyles.absoluteStyles,
           style,
         ]}>
-        {!isUpdateScore && totalRounds > Length.length1 ? (
+        {!isGameComplete && !isUpdateScore && totalRounds > Length.length1 ? (
           <View style={editableScoreCardStyles.mainScoreAbsoluteStyle}>
             <ScoreInput
               roundType={BracketBuilderEnum.SINGLE}
@@ -346,40 +356,47 @@ const EditableScoreCard = React.forwardRef(
                   color={Color.white}
                 />
               )}
-              <TouchableOpacity
-                style={editableScoreCardStyles.deleteIconButton}
-                onPress={() => {
-                  if (!matchesScoreCard) {
-                    onPressDelete && onPressDelete();
-                  } else {
-                    _handlePressVerticalDots();
-                  }
-                }}
-                activeOpacity={Opacity.opacity6}>
-                {!matchesScoreCard ? (
-                  <DeleteTrashIcon
-                    width={rw(IconSize.large2)}
-                    height={rw(IconSize.large2)}
-                  />
-                ) : (
-                  <VerticalDotsIcon
-                    width={rw(IconSize.large2)}
-                    height={rw(IconSize.large2)}
-                  />
-                )}
-              </TouchableOpacity>
+              {isOrganizer && (
+                <TouchableOpacity
+                  style={editableScoreCardStyles.deleteIconButton}
+                  onPress={() => {
+                    if (!matchesScoreCard) {
+                      onPressDelete && onPressDelete();
+                    } else {
+                      _handlePressVerticalDots();
+                    }
+                  }}
+                  activeOpacity={Opacity.opacity6}>
+                  {!matchesScoreCard ? (
+                    <DeleteTrashIcon
+                      width={rw(IconSize.large2)}
+                      height={rw(IconSize.large2)}
+                    />
+                  ) : (
+                    <VerticalDotsIcon
+                      width={rw(IconSize.large2)}
+                      height={rw(IconSize.large2)}
+                    />
+                  )}
+                </TouchableOpacity>
+              )}
               <AbsoluteOptions
                 style={{ width: Percentages.percent80 }}
-                data={ScoreCardOptionsData}
+                data={
+                  isGameCancelled
+                    ? ScoreCardCancelOptionData
+                    : ScoreCardOptionsData
+                }
                 isVisible={showOptions}
                 onClickMenuItem={id => onClickMenuItem(id)}
-                listFooterComponent={listFooterComponent}
+                listFooterComponent={
+                  isGameCancelled ? null : listFooterComponent
+                }
                 showItemSeparator={false}
               />
             </View>
           </TouchableWithoutFeedback>
         )}
-
         {!matchesScoreCard && (
           <CustomeDropDown
             value={optionValue}
@@ -423,18 +440,21 @@ const EditableScoreCard = React.forwardRef(
               data={roundsData ?? []}
               style={listStyle}
               contentContainerStyle={scoreListContentContainer}
+              scrollEnabled={false}
               renderItem={({ item, index }) => {
                 const hasError = errorIndexes.includes(index);
                 return (
                   <View
-                    style={
+                    style={[
                       totalRounds > Length.length1
                         ? [
                             editableScoreCardStyles.multipleScoreBoxStyle,
                             hasError && editableScoreCardStyles.errorBorder,
+                            isGameCancelled &&
+                              editableScoreCardStyles.gameCancelledStyle,
                           ]
-                        : editableScoreCardStyles.singleScoreStyle
-                    }>
+                        : editableScoreCardStyles.singleScoreStyle,
+                    ]}>
                     <ScoreInput
                       roundType={
                         totalRounds > Length.length1
@@ -446,7 +466,7 @@ const EditableScoreCard = React.forwardRef(
                         handleInputChange(Number(val), index);
                         handleScoreChange(Number(val), index, TeamsEnum.TEAM_A);
                       }}
-                      maxScore={maxScore}
+                      maxScore={maxScore ? maxScore : 0}
                       editable={scoreEditable}
                       onPressInput={() => {
                         if (disabledScoreClick) {
@@ -455,6 +475,12 @@ const EditableScoreCard = React.forwardRef(
                           onPressScore && onPressScore();
                         }
                       }}
+                      isGameComplete={isGameComplete}
+                      isGameCancelled={
+                        (isGameComplete &&
+                          item.teamOneScore === CountInt.count0) ||
+                        isGameCancelled
+                      }
                     />
                     <Text
                       fontSize={rf(FontSizes.fontSmall2)}
@@ -472,7 +498,7 @@ const EditableScoreCard = React.forwardRef(
                         handleInputChange(Number(val), index);
                         handleScoreChange(Number(val), index, TeamsEnum.TEAM_B);
                       }}
-                      maxScore={maxScore}
+                      maxScore={maxScore ? maxScore : 0}
                       editable={scoreEditable}
                       onPressInput={() => {
                         if (disabledScoreClick) {
@@ -481,6 +507,12 @@ const EditableScoreCard = React.forwardRef(
                           onPressScore && onPressScore();
                         }
                       }}
+                      isGameComplete={isGameComplete}
+                      isGameCancelled={
+                        (isGameComplete &&
+                          item.teamTwoScore === CountInt.count0) ||
+                        isGameCancelled
+                      }
                     />
                   </View>
                 );

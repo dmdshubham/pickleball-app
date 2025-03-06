@@ -1,5 +1,9 @@
 import { BracketFormatEnum } from '@enums/ENUM';
 import {
+  GetPickupGameResponseTypes,
+  UpdatedMatchesType,
+} from '../../types/common';
+import {
   FlatList,
   FlatListProps,
   StyleProp,
@@ -168,6 +172,11 @@ export interface EditableScoreCardProp {
   listStyle?: FlatListProps<FlatList>['style'];
   onScoreChange?: (val: { teamA: number; teamB: number }[]) => void;
   matchResults?: (val: { teamAWins: number; teamBWins: number }) => void;
+  handleOnChangeScore?: (val: string | number) => void;
+  isGameComplete?: boolean;
+  isOrganizer?: boolean;
+  isGameCancelled?: boolean;
+  onPressUnCancel?: () => void;
 }
 
 export interface RoundScoresFormatProps {
@@ -188,6 +197,7 @@ export interface MatchPlayerTypeProps {
   profile: string;
   country: string;
   uuid: string;
+  match_uuid?: string | number;
 }
 
 export interface AddPlayerProps {
@@ -208,6 +218,8 @@ export interface ScoreInputTypeProps {
   maxLength?: number;
   editable?: boolean;
   onPressInput?: () => void;
+  isGameComplete?: boolean;
+  isGameCancelled?: boolean;
 }
 
 export interface AlertModalDataTypes {
@@ -236,7 +248,7 @@ export interface PlayerSearchModalProps {
   isVisible: boolean;
   selectedUser?: FriendsDataPropType[];
   isMultiSelect?: boolean;
-  subPlayerDetails?: FriendsDataPropType;
+  subPlayerDetails?: MatchPlayerTypeProps;
   onPressBlankSubstitution?: () => void;
 }
 export interface FriendsDataPropType {
@@ -303,13 +315,16 @@ export interface PickupCreatedGamesParams {
 export interface SubPlayerModalProps {
   isVisible: boolean;
   onRequestClose: () => void;
-  data?: FriendsDataPropType[];
-  onPressItem: (val: FriendsDataPropType) => void;
-  selectedPlayer?: FriendsDataPropType;
+  data?: {
+    match_uuid: string;
+    playersList: MatchPlayerTypeProps[];
+  };
+  onPressItem: (val: MatchPlayerTypeProps) => void;
+  selectedPlayer?: MatchPlayerTypeProps;
 }
 
 export interface SubPlayerItemProps {
-  item: FriendsDataPropType;
+  item: MatchPlayerTypeProps;
   index: number;
 }
 
@@ -477,4 +492,28 @@ export interface BracketLeaderBoardParams {
   gameDayId: string;
   isOrganizer?: boolean;
   gameId: string;
+}
+export interface MatchesListProps {
+  gameDayId?: string;
+  isOrganizer: boolean;
+  pickupGameInfo?: GetPickupGameResponseTypes | null;
+  currentGameDayInfo?: {
+    uuid: string;
+    start_time: string;
+    user_status: string;
+    status: string;
+  };
+  gameId?: string;
+}
+export interface SwitchTabPropsTypes {
+  tabItem: {
+    pool_id: string;
+    team_size: number;
+  };
+  idx: number;
+}
+
+export interface GameCardItemProps {
+  item: UpdatedMatchesType;
+  index: number;
 }
