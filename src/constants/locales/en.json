@@ -855,7 +855,8 @@
       "youHaveJoinedTheGame": "You’ve joined the Pickup Game!",
       "emptyFriendText": "Search friends with your following list",
       "teamMustWinTotalGames": "A team must win exactly {{game_best}} games to complete the match.",
-      "maxAndWinDifferenceValidation": "Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points."
+      "maxAndWinDifferenceValidation": "Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points.",
+      "pickupGameJoinedStatus": "You have successfully joined pickup game."
     }
   },
 

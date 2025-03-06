@@ -1,11 +1,13 @@
 import React, { useRef, useState } from 'react';
 import { View, FlatList, ScrollView } from 'react-native';
 import {
+  BorderWidth,
   Color,
   CountInt,
   Dimension,
   Fonts,
   FontSizes,
+  Spacing,
 } from '@constants/common';
 import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
 import { LeaderBoardTableEnums, SignEnum } from '@enums/ENUM';
@@ -51,6 +53,13 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
           // title={poolTitle && !isDoubleTables ? poolTitle : ''} // this line will remove once other data with sync with other APIs
           title={poolTitle ?? ''}
         />
+      </View>
+    );
+  };
+
+  const listHeaderComponent1 = () => {
+    return (
+      <View style={leaderBoardStyles.headerRow}>
         {leaderBoardTitles?.map((cellItem, idx) => (
           <CellTextComponent
             key={idx}
@@ -81,6 +90,25 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   };
 
   const renderItem = ({ item, index }: RenderLeaderBoardItemProps) => {
+    return (
+      <View style={leaderBoardStyles.row}>
+        <LeaderBoardPlayer
+          style={[
+            leaderBoardStyles.playerNameWrapper,
+            leaderBoardStyles.borderStyle,
+            { borderLeftWidth: Spacing.xxSmall },
+          ]}
+          serialNumber={String(index + CountInt.count1)}
+          playerProfile1={item?.playerProfile1}
+          playerProfile2={item?.playerProfile2}
+          playerName1={item.playerName1}
+          playerName2={item.playerName2}
+          isDoubles={isDoubleTables}
+        />
+      </View>
+    );
+  };
+  const renderItem1 = ({ item, index }: RenderLeaderBoardItemProps) => {
     const updatedTableDataArray = tableDataArray.map((data, idx) => ({
       ...data,
       value: item?.[`stat${idx + CountInt.count1}`]
@@ -90,18 +118,6 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
 
     return (
       <View style={leaderBoardStyles.row}>
-        <LeaderBoardPlayer
-          style={[
-            leaderBoardStyles.playerNameWrapper,
-            leaderBoardStyles.borderStyle,
-          ]}
-          serialNumber={String(index + CountInt.count1)}
-          playerProfile1={item?.playerProfile1}
-          playerProfile2={item?.playerProfile2}
-          playerName1={item.playerName1}
-          playerName2={item.playerName2}
-          isDoubles={isDoubleTables}
-        />
         {updatedTableDataArray?.map((statItem, idx) => (
           <CellTextComponent
             onLayout={event => {
@@ -118,6 +134,9 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
                 ? [
                     leaderBoardStyles.cellPercentWrapper,
                     leaderBoardStyles.borderStyle,
+                    statItem.id === CountInt.count7 && {
+                      borderRightWidth: BorderWidth.small1,
+                    },
                     {
                       minWidth:
                         statItem.id === CountInt.count6
@@ -128,8 +147,18 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
                               ]
                             : Dimension.medium3,
                     },
+                    ,
                   ]
-                : [leaderBoardStyles.cellWrapper, leaderBoardStyles.borderStyle]
+                : [
+                    leaderBoardStyles.cellWrapper,
+                    leaderBoardStyles.borderStyle,
+                    {
+                      height:
+                        isDoubleTables && item.playerName2
+                          ? Spacing.spacing88
+                          : Spacing.xxxxLarge2,
+                    },
+                  ]
             }
             titleStyle={leaderBoardStyles.cellText}
           />
@@ -140,10 +169,7 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
 
   return (
     <View style={leaderBoardStyles.container}>
-      <ScrollView
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={leaderBoardStyles.horizontalContainerStyle}
-        horizontal>
+      <View style={{ flexDirection: 'row', justifyContent: 'flex-start' }}>
         <FlatList
           data={data}
           showsVerticalScrollIndicator={false}
@@ -151,7 +177,21 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
           keyExtractor={(_, index) => index.toString()}
           renderItem={renderItem}
         />
-      </ScrollView>
+        <View>
+          <ScrollView
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{ marginTop: 38 }}
+            horizontal>
+            <FlatList
+              data={data}
+              showsVerticalScrollIndicator={false}
+              ListHeaderComponent={listHeaderComponent1}
+              keyExtractor={(_, index) => index.toString()}
+              renderItem={renderItem1}
+            />
+          </ScrollView>
+        </View>
+      </View>
     </View>
   );
 };

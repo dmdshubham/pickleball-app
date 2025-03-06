@@ -11,6 +11,7 @@ import {
   substituteMatchPlayer,
   cancelMatchAPI,
   uncancelMatchAPI,
+  joinGameViaLink,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
@@ -103,7 +104,7 @@ export const patchSubstitutePlayer = createAsyncThunk(
 );
 
 export const CancelMatch = createAsyncThunk(
-  `${SliceNames.cancelMatch}/CancelMatch`,
+  `${SliceNames.bracketsSlice}/CancelMatch`,
   async (uuid: string, { rejectWithValue }) => {
     try {
       const response = await cancelMatchAPI(uuid);
@@ -116,13 +117,37 @@ export const CancelMatch = createAsyncThunk(
 );
 
 export const UnCancelMatch = createAsyncThunk(
-  `${SliceNames.cancelMatch}/UnCancelMatch`,
+  `${SliceNames.bracketsSlice}/UnCancelMatch`,
   async (uuid: string, { rejectWithValue }) => {
     try {
       const response = await uncancelMatchAPI(uuid);
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.UN_CANCEL_MATCH);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const joinPickupGame = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/joinPickupGame`,
+  async (
+    options: {
+      gameId: string;
+      gameDayId: string;
+      invitedBy: string;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await joinGameViaLink(
+        options.gameId,
+        options.gameDayId,
+        options.invitedBy,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.JOIN_GAME_VIA_LINK);
       return rejectWithValue(error);
     }
   },

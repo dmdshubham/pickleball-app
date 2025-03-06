@@ -5,7 +5,7 @@ import { AppDispatch, RootState } from '@redux/store';
 import { navigate } from '@utils/navUtils';
 import { setToken } from '@utils/storageUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
-import { CountInt, ToastEnumType } from '@constants/common';
+import { CountInt, Timeout, ToastEnumType } from '@constants/common';
 import { errorMessage } from '@constants/errorMessage';
 import * as screens from '@constants/screens';
 import { authUser, unAuthUser } from '@redux/reducers/authRoles';
@@ -15,12 +15,14 @@ import { joinGame } from '@redux/reducers/joinGameSlice';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
 import { DeepLinkType, Status } from '@enums/ENUM';
 import { changeApiGameObj } from '../../models/gameModel';
-import { CourtInviteLink, GameInviteLink, GroupInviteLink } from '../../data/DummyDataList';
+import {
+  CourtInviteLink,
+  GameInviteLink,
+  GroupInviteLink,
+} from '../../data/DummyDataList';
 import { SIGNUP_EMAIL } from '@constants/screens';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
 import useJoinGameViaLink from './useJoinGameViaLink';
-import { sentryCaptureException } from '@analytics/sentryAnalytics';
-import { sentryEvents } from '@analytics/sentryEvents';
 
 export const useDeepLinkHandler = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -29,7 +31,7 @@ export const useDeepLinkHandler = () => {
   );
   const [isDeepLinkTriggered, setIsDeepLinkTriggered] = useState(false);
   const [secretId, setSecretId] = useState<string | null>(null);
-  const { joinGame } = useJoinGameViaLink();
+  const { joinPickupGame } = useJoinGameViaLink();
 
   const extractToken = (url: string): string | null => {
     try {
@@ -133,14 +135,28 @@ export const useDeepLinkHandler = () => {
       const gameId = gameIdMatch?.[CountInt.count1];
       const gameDayId = gameDayIdMatch?.[CountInt.count1];
       const invitedBy = invitedByMatch?.[CountInt.count1];
-    
-      if (gameId) {
-        try {
-          await joinGame(gameId, gameDayId, invitedBy);
-          navigate(screens.PICKUP_CREATED_GAMES, { gameId });
-        } catch (error) {
-          sentryCaptureException(error, sentryEvents.JOIN_GAME_VIA_LINK);
-        }
+      if (gameId && gameDayId && invitedBy) {
+        dispatch(
+          joinPickupGame({
+            gameId: gameId,
+            gameDayId: gameDayId,
+            invitedBy: invitedBy,
+          }),
+        ).then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            ShowGlobalToast(
+              'Labels.toast.pickupGameJoinedStatus',
+              ToastEnumType.success,
+              Timeout.timeout2Sec,
+            );
+            navigate(screens.PICKUP_CREATED_GAMES, {
+              gameId: gameId,
+              isGameAccepted: true,
+              isOrganiser: false,
+              gameDayId: gameDayId,
+            });
+          }
+        });
       }
     }
   };

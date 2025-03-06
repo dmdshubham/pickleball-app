@@ -168,6 +168,7 @@ export enum Spacing {
   spacing216 = 216,
   spacing200 = 200,
   spacing70 = 70,
+  spacing88 = 88,
 }
 
 // Width, Height, Length
