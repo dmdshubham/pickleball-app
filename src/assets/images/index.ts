@@ -117,7 +117,13 @@ import { ReplaceIcon } from './Replace';
 import { InvitedIcon } from './invitedIcon';
 import { WaitingIcon } from './waitingIcon';
 import PickupPickleball from './pickupPickleball';
-
+import ScrambleIcon from './scrambleIcon';
+import RoundRobinIcon from './roundRobinIcon';
+import KingOfCourtIcon from './kingOfCourtIcon';
+import DuprRatingIcon from './duprRatingIcon';
+import TeamIcon from './teamIcon';
+import SingleElimination from './singleElimination';
+import DoubleElimination from './doubleElimination';
 export {
   ProfileEdit,
   Camera,
@@ -238,6 +244,13 @@ export {
   InvitedIcon,
   WaitingIcon,
   PickupPickleball,
+  DoubleElimination,
+  SingleElimination,
+  TeamIcon,
+  DuprRatingIcon,
+  KingOfCourtIcon,
+  RoundRobinIcon,
+  ScrambleIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
