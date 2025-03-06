@@ -11,7 +11,13 @@ const Card: React.FC<CardProps> = ({ data, handlePress, style }) => {
   const { CardIcon } = data;
   return (
     <TouchableOpacity onPress={handlePress} style={[styles.cardContainer, style]}>
-      <CardIcon color={Color.arcticLime} height={Height.height33} />
+      {CardIcon ? 
+        <CardIcon 
+          color={Color.arcticLime} 
+          height={Height.height30} 
+          width={Height.height30} 
+        /> : null
+      }
       <View style={styles.viewContainer}>
         <Text
           content={data.title}

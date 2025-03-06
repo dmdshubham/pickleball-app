@@ -15,6 +15,13 @@ import {
   CalendarImg,
   SinglesBat,
   DoublesBat,
+  ScrambleIcon,
+  RoundRobinIcon,
+  KingOfCourtIcon,
+  DuprRatingIcon,
+  TeamIcon,
+  SingleElimination,
+  DoubleElimination,
   UndoYellowIcon,
 } from '@assets/images';
 import {
@@ -752,42 +759,49 @@ export const schedulePickupGames = [
     title: 'Scramble',
     description:
       'Involves players rotating partners in each round with individual scores accumulating across rounds.',
-  },
+    CardIcon: ScrambleIcon,
+    },
   {
     id: 2,
     title: 'Round robin',
     description:
       'Has players or teams competing against each other, with points scored per win.',
+    CardIcon: RoundRobinIcon,
   },
   {
     id: 3,
     title: 'King of the court',
     description:
       'Teams or players move up or down a court based on their match win or loss.',
+    CardIcon: KingOfCourtIcon,
   },
   {
     id: 4,
     title: 'DUPR Rating Session',
     description: 'Every match counts towards your DUPR rating.',
+    CardIcon: DuprRatingIcon,
   },
-  // {
-  //   id: 5,
-  //   title: 'Team',
-  //   description:
-  //     'Each team has 4 players. Teams compete against each other to gain match points to form an overall team score.',
-  // },
-  // {
-  //   id: 6,
-  //   title: 'Single elimination',
-  //   description:
-  //     'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
-  // },
-  // {
-  //   id: 7,
-  //   title: 'Double elimination',
-  //   description:
-  //     'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
-  // },
+  {
+    id: 5,
+    title: 'Team',
+    description:
+      'Each team has 4 players. Teams compete against each other to gain match points to form an overall team score.',
+    CardIcon: TeamIcon,
+  },
+  {
+    id: 6,
+    title: 'Single elimination',
+    description:
+      'Eliminates players or teams after a single loss, advancing winners until one champion remains.',
+    CardIcon: SingleElimination,
+  },
+  {
+    id: 7,
+    title: 'Double elimination',
+    description:
+      'Participants must lose twice to be eliminated, progressing through a winners bracket and a losers bracket.',
+    CardIcon: DoubleElimination,
+  },
 ];
 
 export const GameCardOrganizerOptionsData = [

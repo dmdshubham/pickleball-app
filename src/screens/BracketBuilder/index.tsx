@@ -130,7 +130,7 @@ const BracketBuilder = () => {
     });
     setIsPopupVisible(false);
   };
-  const __handleSchedulePickupOptions = (val: string, id: number) => {
+  const __handleSchedulePickupOptions = (val: string, id: number | string) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
         navigate(screens.SCRAMBLE_BASIC_INFO, {
@@ -199,17 +199,17 @@ const BracketBuilder = () => {
               data={listformatData.current}
               renderItem={({ item }) => (
                 <View style={bracketBuilderStyles.renderItemStyle}>
-                  <ScheduleGameCard
+                  <Card
                     data={item}
-                    handlePress={(val: string, id: number) => {
+                    handlePress={() => {
                       if (optionType === BracketBuilderEnum.CREATE_AND_PLAY) {
-                        _handleCreateAndPlay(val);
+                        _handleCreateAndPlay(item.title);
                       } else if (
                         optionType === BracketBuilderEnum.RECORD_A_GAME
                       ) {
-                        _handleRecordGameOptions(val);
+                        _handleRecordGameOptions(item.title);
                       } else {
-                        __handleSchedulePickupOptions(val, id);
+                        __handleSchedulePickupOptions(item.title, item.id);
                       }
                     }}
                   />
