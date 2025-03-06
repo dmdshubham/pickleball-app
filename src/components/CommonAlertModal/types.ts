@@ -1,4 +1,5 @@
-import { ReactNode } from "react";
+import { ToastMessage } from '../../types/common';
+import { ReactNode } from 'react';
 
 export interface CommonAlertModalProps {
   isSheetVisible: boolean;
@@ -10,7 +11,10 @@ export interface CommonAlertModalProps {
   onPressTransparentButton?: () => void;
   filledButtonTitle?: string;
   transparentButtonTitle?: string;
-  hideTextContent?:boolean;
+  hideTextContent?: boolean;
   children?: ReactNode;
-  hideTransparentButton?: boolean
+  hideTransparentButton?: boolean;
+  onToastHide?: () => void;
+  isShowToast?: boolean;
+  toastMessage?: ToastMessage;
 }

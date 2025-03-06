@@ -15,6 +15,7 @@ import {
   CalendarImg,
   SinglesBat,
   DoublesBat,
+  UndoYellowIcon,
 } from '@assets/images';
 import {
   ChatEnum,
@@ -918,6 +919,13 @@ export const ScoreCardOptionsData = [
     title: 'Labels.brackets.subPlayer',
     icon: <ReplaceIcon />,
     value: 2,
+  },
+];
+export const ScoreCardCancelOptionData = [
+  {
+    title: 'Labels.brackets.uncancelGame',
+    icon: <UndoYellowIcon />,
+    value: 3,
   },
 ];
 

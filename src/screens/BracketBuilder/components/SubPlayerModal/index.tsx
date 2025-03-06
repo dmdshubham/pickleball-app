@@ -8,15 +8,26 @@ import {
 } from '@screens/BracketBuilder/styles';
 import { CrossIcon } from '@assets/images';
 import Text from '@components/Text';
-import { Color, FontSizes, IconSize, Opacity } from '@constants/common';
+import {
+  Color,
+  CountInt,
+  FontSizes,
+  IconSize,
+  Opacity,
+} from '@constants/common';
 import { rf, rw } from '@utils/commonUtils';
 import ModalView from '@components/ModalView';
 import PlayerStatusBadge from '../PlayerStatusBadge';
 import {
-  SubPlayerItemProps,
+  MatchPlayerTypeProps,
   SubPlayerModalProps,
 } from '@screens/BracketBuilder/types';
 import { FlatList } from 'react-native-gesture-handler';
+
+interface RenderItemProps {
+  item: MatchPlayerTypeProps;
+  index: number;
+}
 
 const SubPlayerModal = ({
   isVisible,
@@ -25,17 +36,18 @@ const SubPlayerModal = ({
   selectedPlayer,
   onPressItem,
 }: SubPlayerModalProps) => {
-  const renderGameDayItem = ({ item, index }: SubPlayerItemProps) => {
+  const renderGameDayItem = ({ item, index }: RenderItemProps) => {
     const isSelected = item?.uuid === selectedPlayer?.uuid;
+    let user_name = item?.name.split(' ');
     return (
       <PlayerStatusBadge
         key={index}
         disabledTextButton
         buttonTitle={'Labels.brackets.sub'}
         onPressPlayer={() => onPressItem(item)}
-        profileUrl={item?.profile_image}
-        title={item?.first_name}
-        subTitle={item?.last_name}
+        profileUrl={item?.profile}
+        title={user_name[CountInt.count0]}
+        subTitle={user_name[CountInt.count1]}
         backgroundColor={isSelected ? Color.iris : Color.transparent}
         style={[
           subPlayerModalStyles.subPlayerStyle,
@@ -77,7 +89,7 @@ const SubPlayerModal = ({
       </View>
       <View style={subPlayerModalStyles.childContainer}>
         <FlatList
-          data={data}
+          data={data?.playersList}
           scrollEnabled={false}
           keyExtractor={(_, index) => index?.toString()}
           renderItem={renderGameDayItem}

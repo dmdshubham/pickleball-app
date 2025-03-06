@@ -7,7 +7,6 @@ import {
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Button from '@components/Button';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ModalView from '@components/ModalView';
@@ -34,7 +33,7 @@ import {
   PlayerSearchModalProps,
 } from '@screens/BracketBuilder/types';
 import globalStyles from '@styles/globalStyles';
-import { formatNumber, rf } from '@utils/commonUtils';
+import { rf } from '@utils/commonUtils';
 import { t } from 'i18next';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { FlatList } from 'react-native-gesture-handler';
@@ -159,6 +158,8 @@ const PlayerSearchModal = ({
     onPressArrowLeft();
     setSearchText('');
   };
+
+  let subPlayerName = subPlayerDetails?.name?.split(' ') ?? '';
   return (
     <ModalView
       transparent={false}
@@ -171,10 +172,10 @@ const PlayerSearchModal = ({
         ) : null} */}
         {subPlayerDetails && (
           <PlayerStatusBadge
-            profileUrl={subPlayerDetails.profile_image}
+            profileUrl={subPlayerDetails.profile}
             disabledTextButton={false}
-            subTitle={subPlayerDetails.last_name}
-            title={subPlayerDetails?.first_name}
+            subTitle={subPlayerName[CountInt.count1]}
+            title={subPlayerName[CountInt.count0]}
             onPress={onPressArrowLeft}
             buttonTitle="Buttons.CANCEL"
           />

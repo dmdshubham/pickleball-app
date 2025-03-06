@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 
 import Button from '@components/Button';
 import {
   ButtonRole,
   Color,
+  CountInt,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -27,12 +28,12 @@ import { PickupGameStatusType } from '@enums/ENUM';
 import Text from '@components/Text';
 import { alertBox, rf } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
+import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
+import { useFocusEffect } from '@react-navigation/native';
 
 const LeaderBoard = ({
   gameDayId,
   isOrganizer,
-  gameDayData,
-  getGameDayDetails,
   gameId,
 }: BracketLeaderBoardParams) => {
   const [showCompleteGameModal, setShowCompleteGameModal] =
@@ -40,11 +41,20 @@ const LeaderBoard = ({
   const [showConfirmationGameModal, setShowConfirmationModal] =
     useState<boolean>(false);
   const [playerData, setPlayerData] = useState<Array<Object>>([]);
-  const [noData, setNoData] = useState<boolean>(false);
   const { getLeaderBoard, leaderBoardData, loading, clearLeaderBoard } =
     useGetLeaderBoardData();
   const { setGameComplete, gameComplete, clearGameComplete } =
     useGameComplete();
+  const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
+
+  useFocusEffect(
+    useCallback(() => {
+      if (gameId && gameDayId) {
+        getGameDayDetails(gameId, gameDayId);
+      }
+    }, [gameId, gameDayId]),
+  );
+
   const { t } = useTranslation();
   useEffect(() => {
     if (
@@ -53,11 +63,9 @@ const LeaderBoard = ({
         gameDayData?.Status === PickupGameStatusType.GameComplete)
     ) {
       getLeaderBoard(gameDayId);
-    } else {
-      setNoData(true);
     }
     return () => clearLeaderBoard();
-  }, []);
+  }, [gameDayData?.Status, gameDayId]);
 
   useEffect(() => {
     const arrangePlayerData = async () => {
@@ -121,7 +129,7 @@ const LeaderBoard = ({
   return (
     <View style={leaderBoardStyles.container}>
       <ActivityIndicatorComponent visible={loading} />
-      {noData ? (
+      {!playerData && playerData?.stats?.length == CountInt.count0 ? (
         gameEmptyList()
       ) : (
         <FlatList
@@ -148,7 +156,7 @@ const LeaderBoard = ({
             onPress={() => setShowCompleteGameModal(true)}
             width={Percentages.percent90}
             role={ButtonRole.primary}
-            title="Buttons.COMPLETE"
+            title="Buttons.COMPLETE_ALL_MATCHES"
           />
         )}
       <CommonAlertModal

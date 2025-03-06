@@ -5,6 +5,7 @@ import { Color, CountInt, Length } from '@constants/common';
 import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import { ScoreInputTypeProps } from '@screens/BracketBuilder/types';
 import { BracketBuilderEnum, KeyboardType } from '@enums/ENUM';
+import { t } from 'i18next';
 
 const ScoreInput = ({
   roundType,
@@ -14,6 +15,8 @@ const ScoreInput = ({
   maxLength = Length.length2,
   editable = true,
   onPressInput,
+  isGameComplete,
+  isGameCancelled,
 }: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
 
@@ -43,6 +46,7 @@ const ScoreInput = ({
         isError && editableScoreCardStyles.inCorrectScore,
         roundType === BracketBuilderEnum.MULTIPLE &&
           editableScoreCardStyles.multipleRoundInputWrapper,
+        isGameCancelled && editableScoreCardStyles.gameCancelledStyle,
       ]}>
       <TextInput
         style={[
@@ -53,13 +57,13 @@ const ScoreInput = ({
           roundType === BracketBuilderEnum.MULTIPLE &&
             isError &&
             editableScoreCardStyles.multipleScoreInputError,
-            roundType === BracketBuilderEnum.MULTIPLE &&
+          roundType === BracketBuilderEnum.MULTIPLE &&
             scoreAchieved &&
             editableScoreCardStyles.multipleScoreInputAchieved,
         ]}
         maxLength={maxLength}
         onChangeText={setScoreValue}
-        value={scoreValue}
+        value={isGameCancelled ? t('Labels.brackets.letterC') : scoreValue}
         placeholder={''}
         placeholderTextColor={
           isError && roundType == BracketBuilderEnum.MULTIPLE

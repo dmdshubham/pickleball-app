@@ -117,7 +117,7 @@ import { ReplaceIcon } from './Replace';
 import { InvitedIcon } from './invitedIcon';
 import { WaitingIcon } from './waitingIcon';
 import PickupPickleball from './pickupPickleball';
-
+import { UndoYellowIcon } from './undoYellowIcon';
 export {
   ProfileEdit,
   Camera,
@@ -238,6 +238,7 @@ export {
   InvitedIcon,
   WaitingIcon,
   PickupPickleball,
+  UndoYellowIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');
