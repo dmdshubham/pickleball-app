@@ -626,12 +626,6 @@ const UserProfile = ({}) => {
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
         content="Labels.brackets.youHaveJoinedTheGame">
-        <Text
-          fontFamily={Fonts.sfProRegular}
-          fontSize={rf(FontSizes.fontMedium1)}
-          style={styles.joinedGameNameText}
-          content="Feb 3, 2025 Doubles Pickup Game" // TODO : STATIC AS OF NOW BECAUSE THIS TEXT SHOULD BE DYNAMIC
-        />
       </CommonAlertModal>
     </CommonSafeAreaView>
   );
