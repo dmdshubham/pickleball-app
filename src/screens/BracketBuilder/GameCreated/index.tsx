@@ -36,10 +36,14 @@ import { rf } from '@utils/commonUtils';
 import {
   NavigationProp,
   useFocusEffect,
+  useIsFocused,
   useNavigation,
 } from '@react-navigation/native';
 import Text from '@components/Text';
-import { resetActionStatus } from '@redux/reducers/gameRequestSlice';
+import {
+  resetActionStatus,
+  resetGameInvitationsData,
+} from '@redux/reducers/gameRequestSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 
@@ -80,15 +84,25 @@ const GamesCreated = ({
     requestActionSuccess,
   } = useGameRequest();
 
+  const isFocused = useIsFocused();
   const [updatedGameInvitations, setUpdatedGameInvitations] =
     useState<UpdatedGameInvitations | null>(null);
 
   const [activeTab, setActiveTab] = useState<number>(0);
   const [memberList, setMemberList] = useState<Members[] | null>(null);
 
+  useEffect(() => {
+    if (isFocused) {
+      setIsInviteListNotPrepared(true);
+    }
+    return () => {
+      dispatch(resetGameInvitationsData());
+      setUpdatedGameInvitations(null);
+    };
+  }, [isFocused]);
+
   useFocusEffect(
     useCallback(() => {
-      setIsInviteListNotPrepared(true);
       if (gameId && gameDayId) {
         getPickupGameInvitations(gameId, gameDayId);
       }
@@ -97,7 +111,6 @@ const GamesCreated = ({
 
   useEffect(() => {
     if (gameInvitations?.response) {
-      setIsInviteListNotPrepared(true);
       const updatedResponse = JSON.parse(
         JSON.stringify(gameInvitations.response),
       );
@@ -197,7 +210,6 @@ const GamesCreated = ({
     }
     return () => {
       dispatch(resetActionStatus());
-      setIsInviteListNotPrepared(true);
     };
   }, [requestActionSuccess, isDeclinePressed, isAcceptPressed]);
 
@@ -238,7 +250,7 @@ const GamesCreated = ({
     if (gameId && gameDayId) {
       getPickupGameInvitations(gameId, gameDayId);
       setTimeout(() => {
-        setRefreshing(false)
+        setRefreshing(false);
       }, Timeout.Timeout700);
     }
   };
@@ -273,35 +285,45 @@ const GamesCreated = ({
           rightImageComponent={<PlusBlack />}
         />
       </View>
-      {!isShowTabs ? <ListEmptyComponent /> : null}
-      <Fragment>
-        {isShowTabs && updatedGameInvitations?.response && (
-          <ScrollableTabs
-            tabs={updatedGameInvitations?.response}
-            onTabChange={handleScrollableTabPress}
-          />
-        )}
-        {isShowTabs ? (
-          <FlatList
-            data={memberList}
-            extraData={memberList}
-            scrollEnabled={true}
-            keyExtractor={item => item?.uuid?.toString()}
-            renderItem={renderProfiles}
-            contentContainerStyle={styles.playerList}
-            ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
-            showsVerticalScrollIndicator={false}
-            refreshControl={
-              <RefreshControl 
-                refreshing={refreshing} 
-                onRefresh={onRefresh}
-                tintColor={Color.white}
-                colors={[Color.white]}
+      {isInviteListNotPrepared ? (
+        <ActivityIndicatorComponent
+          style={styles.loaderBg}
+          visible={isInviteListNotPrepared}
+          withModal={false}
+        />
+      ) : (
+        <>
+          {!isShowTabs ? <ListEmptyComponent /> : null}
+          <Fragment>
+            {isShowTabs && updatedGameInvitations?.response && (
+              <ScrollableTabs
+                tabs={updatedGameInvitations?.response}
+                onTabChange={handleScrollableTabPress}
               />
-            }
-          />
-        ) : null}
-      </Fragment>
+            )}
+            {isShowTabs ? (
+              <FlatList
+                data={memberList}
+                extraData={memberList}
+                scrollEnabled={true}
+                keyExtractor={item => item?.uuid?.toString()}
+                renderItem={renderProfiles}
+                contentContainerStyle={styles.playerList}
+                ListEmptyComponent={<GameListEmptyView tab={activeTab} />}
+                showsVerticalScrollIndicator={false}
+                refreshControl={
+                  <RefreshControl
+                    refreshing={refreshing}
+                    onRefresh={onRefresh}
+                    tintColor={Color.white}
+                    colors={[Color.white]}
+                  />
+                }
+              />
+            ) : null}
+          </Fragment>
+        </>
+      )}
       {!isInviteAccepted && (
         <GameNotAcceptedButton
           handlePressAccept={handlePressAccept}
