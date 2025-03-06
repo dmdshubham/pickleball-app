@@ -104,6 +104,7 @@ const GamesCreated = ({
   useFocusEffect(
     useCallback(() => {
       if (gameId && gameDayId) {
+        setIsInviteListNotPrepared(true);
         getPickupGameInvitations(gameId, gameDayId);
       }
     }, [gameId, gameDayId]),

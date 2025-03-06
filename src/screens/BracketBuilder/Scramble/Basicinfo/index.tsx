@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
@@ -162,13 +163,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   useFocusEffect(
     useCallback(() => {
-      if (isEdit) {
-        getPickupGameData(gameId);
-      } else {
+      if (!isEdit) {
         resetAllTheState();
       }
       return () => {
-        resetPickupGameDetail();
         resetDeleteGame();
       };
     }, []),
@@ -364,7 +362,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           gameId: response?.data?.results?.pickup_game?.uuid,
           gameDayId: response?.data?.results?.pickup_game_days[0]?.uuid,
           gameName: response?.data?.results?.pickup_game?.name,
-          routeFrom: BracketFormatEnum.BASIC_INFO
+          routeFrom: BracketFormatEnum.BASIC_INFO,
         });
       }
     } else {
