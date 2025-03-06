@@ -6,7 +6,10 @@ import {
   postData,
   putData,
 } from '@apis/Config/commonRequests';
-import { PickupGameInvitationParams } from '@apis/Types';
+import {
+  PickupGameInvitationParams,
+  SubstituteMatchPlayerParams,
+} from '@apis/Types';
 import { CountInt, pickupGameViewType } from '@constants/common';
 import {
   CreatePoolGameDayDataTypes,
@@ -152,9 +155,38 @@ export const updateMatchesScoreFormatApi = async (
   return response;
 };
 
-export const joinGameViaLink = async (gameId: string, gameDayId: string, invitedBy: string) => {
+export const joinGameViaLink = async (
+  gameId: string,
+  gameDayId: string,
+  invitedBy: string,
+) => {
   const response = await putData(
-    API_ENDPOINTS.JOIN_GAME_VIA_LINK + `game_id=${gameId}` + `&game_day_id=${gameDayId}`+`&invited_by=${invitedBy}`,
+    API_ENDPOINTS.JOIN_GAME_VIA_LINK +
+      `game_id=${gameId}` +
+      `&game_day_id=${gameDayId}` +
+      `&invited_by=${invitedBy}`,
   );
+  return response;
+};
+export const substituteMatchPlayer = async (
+  apiParams: SubstituteMatchPlayerParams,
+) => {
+  const response = await patchData(API_ENDPOINTS.SUBSTITUTE_PLAYER, apiParams);
+  return response;
+};
+
+export const cancelMatchAPI = async (uuid: string) => {
+  const body = {
+    uuid: uuid,
+  };
+  const response = await patchData(`${API_ENDPOINTS.CANCEL_MATCH}`, body);
+
+  return response;
+};
+export const uncancelMatchAPI = async (uuid: string) => {
+  const body = {
+    uuid: uuid,
+  };
+  const response = await patchData(`${API_ENDPOINTS.UN_CANCEL_MATCH}`, body);
   return response;
 };

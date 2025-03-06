@@ -687,6 +687,9 @@ export const editableScoreCardStyles = StyleSheet.create({
     borderColor: Color.white,
     overflow: Overflow.HIDDEN,
   },
+  gameCancelledStyle: {
+    backgroundColor: Color.aquaMarine1,
+  },
 });
 
 export const playerSearchModalStyles = StyleSheet.create({

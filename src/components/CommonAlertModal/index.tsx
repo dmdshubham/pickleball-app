@@ -15,6 +15,7 @@ import { CommonAlertModalProps } from './types';
 import { BlurView } from '@react-native-community/blur';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { BlurTypeEnum } from '@enums/ENUM';
+import { Toast } from '@utils/toastProvider';
 
 const CommonAlertModal = ({
   isSheetVisible,
@@ -29,6 +30,9 @@ const CommonAlertModal = ({
   hideTextContent,
   children,
   hideTransparentButton,
+  onToastHide,
+  toastMessage,
+  isShowToast,
 }: CommonAlertModalProps) => {
   return (
     <Modal
@@ -38,7 +42,10 @@ const CommonAlertModal = ({
       onRequestClose={() => setSheetVisible(false)}>
       <TouchableWithoutFeedback onPress={() => setSheetVisible(false)}>
         <View style={styles.overlay}>
-          <TouchableWithoutFeedback>
+          {isShowToast && onToastHide && toastMessage && (
+            <Toast onHide={onToastHide} message={toastMessage} />
+          )}
+          <TouchableWithoutFeedback onPress={() => setSheetVisible(false)}>
             <View style={styles.blurContainer}>
               {showBlurBackground ? (
                 <BlurView
