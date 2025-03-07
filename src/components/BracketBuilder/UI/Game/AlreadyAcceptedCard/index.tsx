@@ -11,6 +11,7 @@ import { ProfileImages } from '../../../../../data/DummyDataList';
 import { styles } from './style';
 import {
   getPickupGameFormat,
+  getTimeFormat,
   getTimeInAmPmFormat,
   isTodayOrTomorrow,
 } from '@utils/commonUtils';
@@ -46,7 +47,7 @@ const AlreadyAcceptedCard = ({ gameData }) => {
             content={
               t('Labels.brackets.at') +
               ' ' +
-              getTimeInAmPmFormat(gameData?.date_time_start)
+              getTimeFormat(gameData?.date_time_start)
             }
             style={styles.textStyle}
             fontFamily={Fonts.workSansLight}
