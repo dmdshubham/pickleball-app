@@ -575,7 +575,6 @@ export enum SliceNames {
   upcomingGame = 'upcomingGame',
   removePlayer = 'removePlayer',
   editPickupGameDetails = 'editPickupGameDetails',
-  deletePickupGame = 'deletePickupGame',
   pickupOptimalGroup = 'pickupOptimalGroup',
   createPoolGameDay = 'createPoolGameDay',
   getLocationsByGroupId = 'getLocationsByGroupId',
@@ -788,6 +787,7 @@ export const CountInt = {
   count28: 28,
   count60: 60,
   count91: 91,
+  count999: 999,
 };
 
 export const CountString = {

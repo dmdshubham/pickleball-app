@@ -24,7 +24,7 @@ import {
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, navigate, replace } from '@utils/navUtils';
+import { goBack, navigate, pop, replace } from '@utils/navUtils';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
@@ -78,10 +78,10 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { DATE_FORMATS } from '@constants/formats';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails';
-import { useDeletePickupGame } from '@redux/hooks/useDeletePickupGame';
 import { useDispatch } from 'react-redux';
-import { resetDeleteGameAction } from '@redux/reducers/deletePickupGameSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
+import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -147,17 +147,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
   const { editGameResponse, editPickupGame } = useEditPickupGameDetails();
-  const { deleteGameResponse, resetDeleteGame, deletePickupGameCall } =
-    useDeletePickupGame();
+  const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
+  const {
+    duplicateGameResponse,
+    duplicateGameLoading,
+    duplicatePickupGameCall,
+  } = useDuplicatePickupGame();
+
   const dispatch = useDispatch();
 
   useEffect(() => {
     getScoreFormatsList();
   }, []);
+
   useEffect(() => {
     if (deleteGameResponse) {
-      resetDeleteGame();
-      goBack();
+      pop(2);
     }
   }, [deleteGameResponse]);
 
@@ -167,7 +172,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         resetAllTheState();
       }
       return () => {
-        resetDeleteGame();
+        // TODO : Will remove this commented line later once change EDIT API
+        // resetPickupGameDetail();
       };
     }, []),
   );
@@ -216,14 +222,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           .format(DATE_FORMATS.hmma),
       );
       setSelectedEndDate(
-        moment(pickupGameData?.pickup_game?.date_time_end)
-          .local()
-          .format(DATE_FORMATS.YYYYMMDD),
+        pickupGameData?.pickup_game?.date_time_end
+          ? moment(pickupGameData?.pickup_game?.date_time_end)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
+          : '',
       );
       setSelectedEndTime(
-        moment(pickupGameData?.pickup_game?.date_time_end)
-          .local()
-          .format(DATE_FORMATS.hmma),
+        pickupGameData?.pickup_game?.date_time_end
+          ? moment(pickupGameData?.pickup_game?.date_time_end)
+              .local()
+              .format(DATE_FORMATS.hmma)
+          : '',
       );
       setRepeatValue(pickupGameData?.pickup_game?.repeated);
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
@@ -272,6 +282,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         }),
       );
       setAllScoreFormat(transformedScoreFormats);
+
+      const defaultFormat = scoreFormat.find(
+        item => item.shorthand === BracketBuilderEnum.DEFAULT_SCORE,
+      );
+
+      if (defaultFormat) {
+        setSelectedScoreFormat(defaultFormat.score_format_id);
+      }
     }
   }, [scoreFormat]);
 
@@ -285,8 +303,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       selectedScoreFormat &&
       selectedStartDate &&
       selectedStartTime &&
-      selectedEndDate &&
-      selectedEndTime &&
       repeatValue &&
       repeatEndValue &&
       repeatEndValue &&
@@ -465,6 +481,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     }
   };
 
+  const duplicatePickupGame = () => {
+    duplicatePickupGameCall(gameId);
+    setOpenDuplicateAlert(false);
+  };
+
   const EditableRowWithIcon = ({
     label,
     value,
@@ -509,7 +530,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     <SafeAreaView style={styles.safeArea}>
       <ActivityIndicatorComponent visible={loading} />
       <View style={isEdit ? styles.editContainer : styles.container}>
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView
+          style={styles.marginBottomMedium3}
+          showsVerticalScrollIndicator={false}>
           {isEdit ? (
             <View style={styles.notAcceptBtnContainer}>
               {pickupGameData?.is_Delete_enabled ? (
@@ -684,7 +707,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
 
           <Text
-            content={'Labels.scramble.maxPlayers'}
+            content={
+              bracketType == CountInt.count1 || bracketType == CountInt.count999
+                ? 'Labels.scramble.maxTeams'
+                : 'Labels.scramble.maxPlayers'
+            }
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
@@ -810,7 +837,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             </>
           )}
 
-          <View style={[styles.toggleContainer, styles.marginTopLarge]}>
+          {/* TODO: Remove this for phase 1 as per discuss with JSON */}
+          {/* <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
               style={styles.normalText}
               content={'Labels.scramble.playoff'}
@@ -819,7 +847,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               isToggled={isPlayOff}
               onChangeToggle={onPlayoffToggle}
             />
-          </View>
+          </View> */}
 
           {isPlayOff && (
             <>
@@ -926,7 +954,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         isSheetVisible={openDuplicateAlert}
         setSheetVisible={setOpenDuplicateAlert}
         content={'Labels.scramble.duplicateGameText'}
-        onPressFilledButton={() => setOpenDuplicateAlert(false)}
+        onPressFilledButton={() => duplicatePickupGame()}
         onPressTransparentButton={() => setOpenDuplicateAlert(false)}
         filledButtonTitle={'Buttons.YES'}
         showBlurBackground={true}

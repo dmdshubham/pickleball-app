@@ -268,8 +268,8 @@ export enum GameResult {
 }
 
 export enum BracketBuilderEnum {
-  MY_GAMES = 'My Games', 
-  MY_PICKUP_GAMES = 'My Pickup Games', 
+  MY_GAMES = 'My Games',
+  MY_PICKUP_GAMES = 'My Pickup Games',
   CREATE_AND_PLAY = 'Create and Play now',
   RECORD_A_GAME = 'Record a Game Results',
   SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
@@ -295,7 +295,8 @@ export enum BracketBuilderEnum {
   ON_DATE = 'On date',
   NEW_GAME = 'NewGame',
   STATS = 'stats',
-  HTTP = 'http'
+  HTTP = 'http',
+  DEFAULT_SCORE = '1 to 15 by 2',
 }
 
 export enum BracketFormatEnum {
@@ -315,7 +316,7 @@ export enum BracketFormatEnum {
   CONTINUE = 'Continue',
   DRAG_PLAYER_COMPONENT = 'drag player component',
   SUBSTITUTE_PLAYER_COMPONENT = 'Substitue player component',
-  BASIC_INFO = 'BasicInfo'
+  BASIC_INFO = 'BasicInfo',
 }
 
 export enum BlurTypeEnum {

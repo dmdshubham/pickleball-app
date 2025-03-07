@@ -69,7 +69,7 @@ const BracketPools = ({
   >([]);
   const [selectedPoolsValue, setSelectedPoolsValue] = useState<string>('');
   const [selectedCourtPoolsValue, setSelectedCourtPoolsValue] =
-    useState<number>(CountInt.count1);
+    useState<number>(CountInt.countMinus1);
   const [poolConfig, setPoolConfig] = useState<string>('');
   const [allScoreFormat, setAllScoreFormat] = useState<ScoreFormatOption[]>([]);
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<

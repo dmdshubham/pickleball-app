@@ -126,7 +126,6 @@ const appReducer = combineReducers({
   upcomingGameSlice: upcomingGameSlice,
   removePlayerFromGame: removeFromGameSlice,
   editPickupGameDetails: editPickupGameDetailsSlice,
-  deletePickupGame: deletePickupGameSlice,
   pickupOptimalGroup: getPickupOptimalGroupSlice,
   createPoolGameDay: createPoolGameDaySlice,
   locationsByGroupId: locationsByGroupIdSlice,

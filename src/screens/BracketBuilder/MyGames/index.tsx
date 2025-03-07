@@ -47,8 +47,9 @@ import { RootState } from '@redux/store';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
 import { useFocusEffect } from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { useDeletePickupGame } from '@redux/hooks/useDeletePickupGame';
+import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { t } from 'i18next';
+import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 
 interface GameDayItemProps {
   uuid: string;
@@ -100,25 +101,25 @@ const MyGames = () => {
     rejectPickupGameRequest,
     requestActionSuccess,
   } = useGameRequest();
-  const { deleteGameResponse, resetDeleteGame, deletePickupGameCall } =
-    useDeletePickupGame();
+  const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
+  const { duplicateGameResponse, duplicatePickupGameCall } =
+    useDuplicatePickupGame();
 
   const isGuestLogin = isGuestUser();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
 
-  useEffect(() => {
-    if (deleteGameResponse) {
-      resetDeleteGame();
-    }
-  }, [deleteGameResponse]);
-
   useFocusEffect(
     useCallback(() => {
       fetchMyGames(CountInt.count1);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    }, [selectedTab, requestActionSuccess, deleteGameResponse]),
+    }, [
+      selectedTab,
+      requestActionSuccess,
+      deleteGameResponse,
+      duplicateGameResponse,
+    ]),
   );
 
   const gameEmptyList = () => {
@@ -174,6 +175,7 @@ const MyGames = () => {
         });
         break;
       case BracketBuilderEnum.DUPLICATE:
+        duplicatePickupGameCall(gameId);
         break;
       case BracketBuilderEnum.DELETE:
         setOpenDeleteAlert(true);

@@ -58,7 +58,7 @@ export const getMyPickupGameCall = async (page: number) => {
   return response;
 };
 
-export const deletePickupGameCall = async (id: string) => {
+export const deletePickupGame = async (id: string) => {
   const response = await deleteData(API_ENDPOINTS.DELETE_PICKUP_GAMES + id);
   return response;
 };
@@ -188,5 +188,10 @@ export const uncancelMatchAPI = async (uuid: string) => {
     uuid: uuid,
   };
   const response = await patchData(`${API_ENDPOINTS.UN_CANCEL_MATCH}`, body);
+  return response;
+};
+
+export const duplicatePickupGame = async (id: string) => {
+  const response = await postData(API_ENDPOINTS.DUPLICATE_PICKUP_GAMES + id);
   return response;
 };
