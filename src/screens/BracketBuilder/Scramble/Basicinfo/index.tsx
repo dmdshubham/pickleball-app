@@ -213,14 +213,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           .format(DATE_FORMATS.hmma),
       );
       setSelectedEndDate(
-        moment(pickupGameData?.pickup_game?.date_time_end)
-          .local()
-          .format(DATE_FORMATS.YYYYMMDD),
+        pickupGameData?.pickup_game?.date_time_end
+          ? moment(pickupGameData?.pickup_game?.date_time_end)
+              .local()
+              .format(DATE_FORMATS.YYYYMMDD)
+          : '',
       );
       setSelectedEndTime(
-        moment(pickupGameData?.pickup_game?.date_time_end)
-          .local()
-          .format(DATE_FORMATS.hmma),
+        pickupGameData?.pickup_game?.date_time_end
+          ? moment(pickupGameData?.pickup_game?.date_time_end)
+              .local()
+              .format(DATE_FORMATS.hmma)
+          : '',
       );
       setRepeatValue(pickupGameData?.pickup_game?.repeated);
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
@@ -290,8 +294,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       selectedScoreFormat &&
       selectedStartDate &&
       selectedStartTime &&
-      selectedEndDate &&
-      selectedEndTime &&
       repeatValue &&
       repeatEndValue &&
       repeatEndValue &&
