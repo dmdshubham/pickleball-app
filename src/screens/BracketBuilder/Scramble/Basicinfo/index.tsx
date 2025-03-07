@@ -81,6 +81,7 @@ import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails'
 import { useDispatch } from 'react-redux';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
+import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 
 const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
@@ -147,11 +148,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useGetPickupGameDetails();
   const { editGameResponse, editPickupGame } = useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
+  const {
+    duplicateGameResponse,
+    duplicateGameLoading,
+    duplicatePickupGameCall,
+  } = useDuplicatePickupGame();
+
   const dispatch = useDispatch();
 
   useEffect(() => {
     getScoreFormatsList();
   }, []);
+
   useEffect(() => {
     if (deleteGameResponse) {
       pop(2);
@@ -164,7 +172,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         resetAllTheState();
       }
       return () => {
-        resetPickupGameDetail();
+        // TODO : Will remove this commented line later once change EDIT API
+        // resetPickupGameDetail();
       };
     }, []),
   );
@@ -470,6 +479,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       const finalValue = `${integerPart}.${paddedDecimal}`;
       setValue(finalValue);
     }
+  };
+
+  const duplicatePickupGame = () => {
+    duplicatePickupGameCall(gameId);
+    setOpenDuplicateAlert(false);
   };
 
   const EditableRowWithIcon = ({
@@ -940,7 +954,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         isSheetVisible={openDuplicateAlert}
         setSheetVisible={setOpenDuplicateAlert}
         content={'Labels.scramble.duplicateGameText'}
-        onPressFilledButton={() => setOpenDuplicateAlert(false)}
+        onPressFilledButton={() => duplicatePickupGame()}
         onPressTransparentButton={() => setOpenDuplicateAlert(false)}
         filledButtonTitle={'Buttons.YES'}
         showBlurBackground={true}

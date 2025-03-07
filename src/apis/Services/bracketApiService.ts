@@ -190,3 +190,8 @@ export const uncancelMatchAPI = async (uuid: string) => {
   const response = await patchData(`${API_ENDPOINTS.UN_CANCEL_MATCH}`, body);
   return response;
 };
+
+export const duplicatePickupGame = async (id: string) => {
+  const response = await postData(API_ENDPOINTS.DUPLICATE_PICKUP_GAMES + id);
+  return response;
+};

@@ -698,8 +698,7 @@ export const pickupPickleball = [
   {
     id: 5,
     title: BracketBuilderEnum.SEARCH_PUBLIC_GAME,
-    description:
-      "Find games you can join and\nmeet new people",
+    description: 'Find games you can join and\nmeet new people',
     CardIcon: MapBottomImg,
   },
   {
@@ -712,8 +711,7 @@ export const pickupPickleball = [
   {
     id: 3,
     title: BracketBuilderEnum.CREATE_AND_PLAY,
-    description:
-      'Ready to play now. Pick the\nbracket type, players, and play',
+    description: 'Ready to play now. Pick the\nbracket type, players, and play',
     CardIcon: CalendarImg,
   },
   {
@@ -726,11 +724,9 @@ export const pickupPickleball = [
   {
     id: 6,
     title: BracketBuilderEnum.SCHEDULE_TRAINING_SESSION,
-    description:
-      'Plan a private or public training session',
+    description: 'Plan a private or public training session',
     CardIcon: DoublesBat,
   },
-  
 ];
 export const recordGameFormats = [
   {
@@ -760,7 +756,7 @@ export const schedulePickupGames = [
     description:
       'Involves players rotating partners in each round with individual scores accumulating across rounds.',
     CardIcon: ScrambleIcon,
-    },
+  },
   {
     id: 2,
     title: 'Round robin',
@@ -1183,6 +1179,7 @@ export const poolsCourtList = [
 ];
 
 export const poolsDummyCourtList = [
+  { label: 'Any', value: -1 },
   { label: '1 Court', value: 1 },
   { label: '2 Court', value: 2 },
   { label: '3 Court', value: 3 },

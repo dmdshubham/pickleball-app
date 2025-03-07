@@ -49,6 +49,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { t } from 'i18next';
+import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 
 interface GameDayItemProps {
   uuid: string;
@@ -101,6 +102,8 @@ const MyGames = () => {
     requestActionSuccess,
   } = useGameRequest();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
+  const { duplicateGameResponse, duplicatePickupGameCall } =
+    useDuplicatePickupGame();
 
   const isGuestLogin = isGuestUser();
   const { userData } = useSelector(
@@ -111,7 +114,12 @@ const MyGames = () => {
     useCallback(() => {
       fetchMyGames(CountInt.count1);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    }, [selectedTab, requestActionSuccess, deleteGameResponse]),
+    }, [
+      selectedTab,
+      requestActionSuccess,
+      deleteGameResponse,
+      duplicateGameResponse,
+    ]),
   );
 
   const gameEmptyList = () => {
@@ -167,6 +175,7 @@ const MyGames = () => {
         });
         break;
       case BracketBuilderEnum.DUPLICATE:
+        duplicatePickupGameCall(gameId);
         break;
       case BracketBuilderEnum.DELETE:
         setOpenDeleteAlert(true);
