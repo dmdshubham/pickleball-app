@@ -47,7 +47,7 @@ import { RootState } from '@redux/store';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
 import { useFocusEffect } from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { useDeletePickupGame } from '@redux/hooks/useDeletePickupGame';
+import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 
 interface GameDayItemProps {
   uuid: string;
@@ -99,19 +99,12 @@ const MyGames = () => {
     rejectPickupGameRequest,
     requestActionSuccess,
   } = useGameRequest();
-  const { deleteGameResponse, resetDeleteGame, deletePickupGameCall } =
-    useDeletePickupGame();
+  const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
 
   const isGuestLogin = isGuestUser();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-
-  useEffect(() => {
-    if (deleteGameResponse) {
-      resetDeleteGame();
-    }
-  }, [deleteGameResponse]);
 
   useFocusEffect(
     useCallback(() => {

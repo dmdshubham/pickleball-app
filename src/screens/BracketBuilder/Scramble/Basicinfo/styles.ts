@@ -136,4 +136,7 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     marginVertical: Spacing.medium4,
   },
+  marginBottomMedium3: {
+    marginBottom: Spacing.medium3,
+  },
 });

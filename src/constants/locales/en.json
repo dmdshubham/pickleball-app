@@ -694,7 +694,7 @@
     },
     "scramble": {
       "scrambleTitle": "Scramble",
-      "scrambleInfoDesc": "Enter the details to set up your new pickleball tournament!",
+      "scrambleInfoDesc": "Enter the details to set up your new pickup game!",
       "eventName": "Event Name",
       "enterEventName": "enter event name",
       "ageRange": "Age range",
@@ -710,6 +710,7 @@
       "scoreFormat": "Score format",
       "scoreFormatPlaceholder": "1 to 11 by 2",
       "maxPlayers": "Max players",
+      "maxTeams": "Max Teams",
       "unlimited": "unlimited",
       "dateTime": "Date & time",
       "repeat": "Repeat",

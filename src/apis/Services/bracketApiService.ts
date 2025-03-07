@@ -55,7 +55,7 @@ export const getMyPickupGameCall = async (page: number) => {
   return response;
 };
 
-export const deletePickupGameCall = async (id: string) => {
+export const deletePickupGame = async (id: string) => {
   const response = await deleteData(API_ENDPOINTS.DELETE_PICKUP_GAMES + id);
   return response;
 };
@@ -152,9 +152,16 @@ export const updateMatchesScoreFormatApi = async (
   return response;
 };
 
-export const joinGameViaLink = async (gameId: string, gameDayId: string, invitedBy: string) => {
+export const joinGameViaLink = async (
+  gameId: string,
+  gameDayId: string,
+  invitedBy: string,
+) => {
   const response = await putData(
-    API_ENDPOINTS.JOIN_GAME_VIA_LINK + `game_id=${gameId}` + `&game_day_id=${gameDayId}`+`&invited_by=${invitedBy}`,
+    API_ENDPOINTS.JOIN_GAME_VIA_LINK +
+      `game_id=${gameId}` +
+      `&game_day_id=${gameDayId}` +
+      `&invited_by=${invitedBy}`,
   );
   return response;
 };
