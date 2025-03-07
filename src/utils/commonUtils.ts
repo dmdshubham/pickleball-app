@@ -755,6 +755,9 @@ export const isTodayOrTomorrow = (dateString: string) => {
 export const getTimeInAmPmFormat = (dateString: string) => {
   return moment.utc(dateString).format('h:mm A');
 };
+export const getTimeFormat = (dateString: string) => {
+  return moment(dateString).format('h:mm A');
+};
 
 export const getTimeDifferenceFromUTC = () => {
   const localTime = moment();
