@@ -48,6 +48,7 @@ import { scheduleGameDayData } from '../../../data/DummyDataList';
 import { useFocusEffect } from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
+import { t } from 'i18next';
 
 interface GameDayItemProps {
   uuid: string;
@@ -339,11 +340,16 @@ const MyGames = () => {
               <GameCard
                 gameTitle={item?.name}
                 isOrganizer={item?.is_organizer}
-                gameLevel={'10'} //TODO : This is static for now. WIll do it once get from API
+                gameLevel={
+                  item?.rating_range_from === CountInt.countMinus1 ||
+                  item?.rating_range_to === CountInt.countMinus1
+                    ? t('Labels.brackets.any')
+                    : item?.rating_range_from + ' - ' + item?.rating_range_to
+                }
                 players={item?.players_count}
                 age={
-                  item?.age_range_from == -1
-                    ? 'any'
+                  item?.age_range_from === CountInt.countMinus1
+                    ? t('Labels.brackets.any')
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
                 roundName={getPickupGameFormat(item?.game_format_id)}

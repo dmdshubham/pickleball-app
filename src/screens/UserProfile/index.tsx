@@ -48,6 +48,7 @@ import {
   USER_PROFILE,
   USER_PROFILE_FOLLOWER_LIST,
   YOUR_PROFILE,
+  PICKUP_CREATED_GAMES,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -80,6 +81,7 @@ import { joinGame } from '@redux/reducers/joinGameSlice';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
+import { joinPickupGame } from '@redux/reducers/bracketsSlice';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -340,6 +342,37 @@ const UserProfile = ({}) => {
             }
           })
           .finally(() => setShowIndicator(false));
+      } else if (val.includes(DeepLinkType.pickupGame)) {
+        const gameIdMatch = val.match(/gameId=([^&]+)/);
+        const gameDayIdMatch = val.match(/gameDayId=([^&]+)/);
+        const invitedByMatch = val.match(/invited_by=([^&]+)/);
+
+        const gameId = gameIdMatch?.[CountInt.count1];
+        const gameDayId = gameDayIdMatch?.[CountInt.count1];
+        const invitedBy = invitedByMatch?.[CountInt.count1];
+        if (gameId && gameDayId && invitedBy) {
+          dispatch(
+            joinPickupGame({
+              gameId: gameId,
+              gameDayId: gameDayId,
+              invitedBy: invitedBy,
+            }),
+          ).then(res => {
+            if (res.meta.requestStatus === Status.FULLFILLED) {
+              ShowGlobalToast(
+                'Labels.toast.pickupGameJoinedStatus',
+                ToastEnumType.success,
+                Timeout.timeout2Sec,
+              );
+              navigate(PICKUP_CREATED_GAMES, {
+                gameId: gameId,
+                isGameAccepted: true,
+                isOrganiser: false,
+                gameDayId: gameDayId,
+              });
+            }
+          });
+        }
       }
     }
   };
@@ -593,12 +626,6 @@ const UserProfile = ({}) => {
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
         content="Labels.brackets.youHaveJoinedTheGame">
-        <Text
-          fontFamily={Fonts.sfProRegular}
-          fontSize={rf(FontSizes.fontMedium1)}
-          style={styles.joinedGameNameText}
-          content="Feb 3, 2025 Doubles Pickup Game" // TODO : STATIC AS OF NOW BECAUSE THIS TEXT SHOULD BE DYNAMIC
-        />
       </CommonAlertModal>
     </CommonSafeAreaView>
   );

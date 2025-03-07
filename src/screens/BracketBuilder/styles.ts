@@ -40,11 +40,11 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   greetingContainer: {
     position: Position.absolute,
-    bottom: Spacing.medium4, 
-    zIndex: zIndex.zIndex1, 
+    bottom: Spacing.medium4,
+    zIndex: zIndex.zIndex1,
   },
   imageContainer: {
-    alignSelf: Alignment.flex_end
+    alignSelf: Alignment.flex_end,
   },
   descriptionText: {
     padding: Spacing.medium4,
@@ -344,7 +344,7 @@ export const createAndPlayStyles = StyleSheet.create({
   },
   toggleWrapper: {
     flex: Flex.flexPoint2,
-    alignItems:Alignment.flex_end
+    alignItems: Alignment.flex_end,
   },
 });
 
@@ -410,9 +410,9 @@ export const gameCardStyles = StyleSheet.create({
   locationTextWidth: {
     width: Percentages.percent95,
   },
-  verticalDotsWrapper:{
-    padding:Spacing.small2
-  }
+  verticalDotsWrapper: {
+    padding: Spacing.small2,
+  },
 });
 
 export const recordYourGameStyles = StyleSheet.create({
@@ -480,9 +480,9 @@ export const recordYourGameStyles = StyleSheet.create({
     bottom: rh(Spacing.small2),
     alignSelf: Alignment.center,
   },
-  scoreCardListContainer:{
-    paddingBottom:rh(Spacing.medium4)
-  }
+  scoreCardListContainer: {
+    paddingBottom: rh(Spacing.medium4),
+  },
 });
 
 export const editableScoreCardStyles = StyleSheet.create({
@@ -571,7 +571,7 @@ export const editableScoreCardStyles = StyleSheet.create({
     backgroundColor: Color.transparent,
     padding: rw(Spacing.medium1),
     borderRadius: BorderRadius.small3,
-    height:Percentages.hundred
+    height: Percentages.hundred,
   },
   multipleRoundInputStyle: {
     color: Color.white,
@@ -646,8 +646,8 @@ export const editableScoreCardStyles = StyleSheet.create({
   multipleScoreInputError: {
     color: Color.errorRed,
   },
-  multipleScoreInputAchieved:{
-    color: Color.arcticLime
+  multipleScoreInputAchieved: {
+    color: Color.arcticLime,
   },
   errorBorder: {
     borderColor: Color.errorRed,
@@ -664,17 +664,17 @@ export const editableScoreCardStyles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
     marginVertical: Spacing.medium4,
-    zIndex:zIndex.zIndex1000
+    zIndex: zIndex.zIndex1000,
   },
   contentAlignment: {
     justifyContent: Alignment.flex_end,
   },
-  absolutePickerDropDown:{
-    paddingHorizontal:rw(Spacing.medium4),
-    borderBottomWidth:Spacing.xxSmall,
-    height:rw(Height.height33)
+  absolutePickerDropDown: {
+    paddingHorizontal: rw(Spacing.medium4),
+    borderBottomWidth: Spacing.xxSmall,
+    height: rw(Height.height33),
   },
-  absolutePickerListContainer:{
+  absolutePickerListContainer: {
     backgroundColor: Color.greyDark,
     borderRadius: BorderRadius.medium2,
     height: rh(Spacing.xxxxLarge3),
@@ -686,6 +686,9 @@ export const editableScoreCardStyles = StyleSheet.create({
     borderWidth: BorderWidth.extraSmall1,
     borderColor: Color.white,
     overflow: Overflow.HIDDEN,
+  },
+  gameCancelledStyle: {
+    backgroundColor: Color.aquaMarine1,
   },
 });
 
@@ -866,7 +869,7 @@ export const gameDayPopupStyles = StyleSheet.create({
   },
   iconWrapper: {
     flex: Flex.flexPoint2,
-    alignItems:Alignment.flex_end
+    alignItems: Alignment.flex_end,
   },
   gameTimeTextWrapper: {
     flex: Flex.flexPoint5,
@@ -965,7 +968,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   borderStyle: {
     borderBottomWidth: BorderWidth.small1,
-    borderRightWidth: BorderWidth.small1,
+    borderLeftWidth: BorderWidth.small1,
     borderColor: Color.aquaMarine1,
   },
   playerNameWrapper: {

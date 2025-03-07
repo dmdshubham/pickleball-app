@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { joinGameViaLink } from '@apis/Services/bracketApiService';
+import { joinPickupGame } from '@redux/reducers/bracketsSlice';
 
 const useJoinGameViaLink = () => {
   const [data, setData] = useState(null);
@@ -20,7 +21,7 @@ const useJoinGameViaLink = () => {
     return null;
   };
 
-  return { data, loading, joinGame };
+  return { data, loading, joinGame, joinPickupGame };
 };
 
 export default useJoinGameViaLink;

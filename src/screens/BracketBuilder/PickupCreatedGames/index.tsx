@@ -33,6 +33,7 @@ import { CloseYellow } from '@assets/images';
 import Text from '@components/Text';
 import { goBack, pop } from '@utils/navUtils';
 import { setActiveMatchPoolIndex } from '@redux/reducers/bracketsSlice';
+import { resetGameInvitationsData } from '@redux/reducers/gameRequestSlice';
 
 interface GameDayItemProps {
   uuid: string;
@@ -185,6 +186,7 @@ const PickupCreatedGames = () => {
     setShowGameDayModal(true);
   };
   const onSelectGameDay = (item: GameDayItemProps) => {
+    dispatch(resetGameInvitationsData());
     setActiveGameDayData(item);
     setSelectedGameDay(item?.start_time);
     setShowGameDayModal(false);

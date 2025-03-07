@@ -200,7 +200,7 @@ const InviteFriends = ({
         additionalDescription={
           gameStartDate + ' ' + pickupGameData?.pickup_game.name
         }
-        qrValue={PickupGameLink + gameId}
+        qrValue={`${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userData?.uuid}`}
         onPressButton={() => setShowQRCode(false)}
         isVisible={showQrCode}
         buttonTitle="Buttons.DONE"

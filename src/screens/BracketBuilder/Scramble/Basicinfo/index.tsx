@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   View,
@@ -159,9 +160,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
   useFocusEffect(
     useCallback(() => {
-      if (isEdit) {
-        getPickupGameData(gameId);
-      } else {
+      if (!isEdit) {
         resetAllTheState();
       }
       return () => {

@@ -26,9 +26,9 @@ export const updateScoreStyles = StyleSheet.create({
     paddingHorizontal: rw(Spacing.medium4),
   },
   scoreListContainerStyle: {
-    flex: Flex.flex1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
+    paddingVertical: Spacing.small4,
   },
   scoreListStyle: {
     width: Percentages.hundred,

@@ -95,3 +95,9 @@ export interface LocationsByGroupIdParams {
   lat?: number;
   long?: number;
 }
+export interface SubstituteMatchPlayerParams {
+  match_uuid?: string | number;
+  uuid_in?: string;
+  uuid_out?: string;
+  pool_id?:string
+}

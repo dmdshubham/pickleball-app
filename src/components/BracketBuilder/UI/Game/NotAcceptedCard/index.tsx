@@ -9,6 +9,7 @@ import Text from '@components/Text';
 import {
   Alignment,
   Color,
+  CountInt,
   DateFormat,
   Dimension,
   Fonts,
@@ -67,7 +68,7 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
       isOrganiser: isUserOrganiser(),
       gameFormatId: gameData.game_format_id,
       gameDayId: gameData.game_day_id,
-      gameName: gameData?.name
+      gameName: gameData?.name,
     });
   };
 
@@ -170,7 +171,11 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
             </View>
           )}
           <Text
-            content={`Age: ${gameData.age_range_from}-${gameData.age_range_to}`}
+            content={`Age: ${
+              gameData?.age_range_from === CountInt.countMinus1
+                ? t('Labels.brackets.any')
+                : gameData?.age_range_from + ' - ' + gameData?.age_range_to
+            }`}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium3}
           />

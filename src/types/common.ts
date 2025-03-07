@@ -612,6 +612,7 @@ export interface MatchesPoolsIdPropsType {
   pools: {
     pool_id: string;
     team_size: number;
+    title:string
   }[];
 }
 export interface PoolMatchesPropTypes {

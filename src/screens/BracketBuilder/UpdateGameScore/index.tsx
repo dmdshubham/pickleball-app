@@ -70,6 +70,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     useState<{ teamA: number; teamB: number }[]>();
 
   const gameType =
+    pickupGameDetails?.pickup_game?.format_id === CountInt.count7 ||
     pickupGameDetails?.pickup_game?.format_id === CountInt.count1
       ? BracketFormatEnum.DOUBLES
       : BracketFormatEnum.SINGLES;

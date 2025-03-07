@@ -8,12 +8,16 @@ import {
   getPoolIdsFromGame,
   updateMatchesScoreFormatApi,
   updateScoreForMatches,
+  substituteMatchPlayer,
+  cancelMatchAPI,
+  uncancelMatchAPI,
+  joinGameViaLink,
 } from '@apis/Services/bracketApiService';
-import { ShowGlobalToast } from '@utils/toastProvider';
 import {
   UpdateScoreForMatesApiParams,
   UpdateScoreFormatParams,
 } from '@screens/BracketBuilder/BracketPools/types';
+import { SubstituteMatchPlayerParams } from '@apis/Types';
 
 export const postCreateMatchFromPools = createAsyncThunk(
   `${SliceNames.bracketsSlice}/postCreateMatchFromPools`,
@@ -81,6 +85,69 @@ export const updateMatchesScoreFormat = createAsyncThunk(
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.UPDATE_SCORE_FOR_MATCHES);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const patchSubstitutePlayer = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/patchSubstitutePlayer`,
+  async (playerParams: SubstituteMatchPlayerParams, { rejectWithValue }) => {
+    try {
+      const response = await substituteMatchPlayer(playerParams);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.SUBSTITUTE_PLAYER);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const CancelMatch = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/CancelMatch`,
+  async (uuid: string, { rejectWithValue }) => {
+    try {
+      const response = await cancelMatchAPI(uuid);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.CANCEL_MATCH);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const UnCancelMatch = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/UnCancelMatch`,
+  async (uuid: string, { rejectWithValue }) => {
+    try {
+      const response = await uncancelMatchAPI(uuid);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UN_CANCEL_MATCH);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const joinPickupGame = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/joinPickupGame`,
+  async (
+    options: {
+      gameId: string;
+      gameDayId: string;
+      invitedBy: string;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await joinGameViaLink(
+        options.gameId,
+        options.gameDayId,
+        options.invitedBy,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.JOIN_GAME_VIA_LINK);
       return rejectWithValue(error);
     }
   },
