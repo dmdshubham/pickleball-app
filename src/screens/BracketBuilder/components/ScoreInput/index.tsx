@@ -14,6 +14,7 @@ const ScoreInput = ({
   maxScore,
   maxLength = Length.length2,
   editable = true,
+  onPressInput,
   isGameCancelled,
 }: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');
@@ -74,6 +75,7 @@ const ScoreInput = ({
         }
         keyboardType={KeyboardType.NUMBER_PAD}
         editable={editable}
+        onPress={onPressInput}
       />
     </View>
   );
