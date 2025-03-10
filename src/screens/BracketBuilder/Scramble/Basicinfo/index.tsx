@@ -477,41 +477,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setOpenDuplicateAlert(false);
   };
 
-  const EditableRowWithIcon = ({
-    label,
-    value,
-    iconComponent,
-    onPress,
-  }: EditableRowPropTypes) => {
-    return (
-      <>
-        <Text
-          fontSize={FontSizes.fontMedium1}
-          fontFamily={Fonts.workSansMedium}
-          content={label}
-          style={createAndPlayStyles.enterTheDetailsText}
-        />
-        <TouchableOpacity
-          onPress={onPress}
-          style={createAndPlayStyles.addLocationWrapper}>
-          {iconComponent}
-          <View style={createAndPlayStyles.valueTextWrapper}>
-            <Text
-              color={Color.lightGrey}
-              fontSize={FontSizes.fontMedium3}
-              content={value}
-            />
-          </View>
-          <TouchableOpacity
-            onPress={onPress}
-            style={createAndPlayStyles.profileEdit}>
-            <ProfileEdit size={IconSize.large4} />
-          </TouchableOpacity>
-        </TouchableOpacity>
-      </>
-    );
-  };
-
   const deleteGameCall = () => {
     setOpenDeleteAlert(false);
     deletePickupGameCall(pickupGameData?.pickup_game?.uuid);
@@ -765,22 +730,37 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             </>
           ) : null}
 
-          <EditableRowWithIcon
-            iconComponent={
-              <LocBlack
-                fill={Color.lightGrey}
-                height={Spacing.xLarge3}
-                width={Spacing.xLarge3}
-              />
-            }
-            value={
-              location?.court_name
-                ? location.court_name?.trim()
-                : t('Labels.scramble.addLocation')
-            }
-            label="Labels.brackets.location"
-            onPress={() => setShowLocations(true)}
+          <Text
+            fontSize={FontSizes.fontMedium1}
+            fontFamily={Fonts.workSansMedium}
+            content={'Labels.brackets.location'}
+            style={createAndPlayStyles.enterTheDetailsText}
           />
+          <TouchableOpacity
+            onPress={() => setShowLocations(true)}
+            style={createAndPlayStyles.addLocationWrapper}>
+            <LocBlack
+              fill={Color.lightGrey}
+              height={Spacing.xLarge3}
+              width={Spacing.xLarge3}
+            />
+            <View style={createAndPlayStyles.valueTextWrapper}>
+              <Text
+                color={Color.lightGrey}
+                fontSize={FontSizes.fontMedium3}
+                content={
+                  location?.court_name
+                    ? location.court_name?.trim()
+                    : t('Labels.scramble.addLocation')
+                }
+              />
+            </View>
+            <TouchableOpacity
+              onPress={() => setShowLocations(true)}
+              style={createAndPlayStyles.profileEdit}>
+              <ProfileEdit size={IconSize.large4} />
+            </TouchableOpacity>
+          </TouchableOpacity>
 
           <View style={[styles.toggleContainer, styles.marginTopLarge]}>
             <Text
