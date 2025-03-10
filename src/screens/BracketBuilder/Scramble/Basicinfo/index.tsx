@@ -119,7 +119,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [ratingFrom, setRatingFrom] = useState('');
   const [ratingTo, setRatingTo] = useState('');
   const [selectedStartDate, setSelectedStartDate] = useState<string>('');
-  const [selectedEndDate, setSelectedEndDate] = useState<string>('');
   const [automationValue, setAutomationValue] = useState<string | number>('');
   const [specifyGroupMoveValue, setSpecifyGroupMoveValue] = useState<
     string | number
@@ -128,7 +127,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     CountInt.count10,
   );
   const [selectedStartTime, setSelectedStartTime] = useState<string>('');
-  const [selectedEndTime, setSelectedEndTime] = useState<string>('');
   const [allowInvite, setAllowInvite] = useState<boolean>(false);
   const [allowToEditScore, setAllowToEditScore] = useState<boolean>(false);
   const [showLocations, setShowLocations] = useState<boolean>(false);
@@ -146,7 +144,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
-  const { editGameResponse, editPickupGame } = useEditPickupGameDetails();
+  const { editGameResponse, resetEditGameDetail, editPickupGame } =
+    useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const {
     duplicateGameResponse,
@@ -161,10 +160,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   }, []);
 
   useEffect(() => {
-    if (deleteGameResponse) {
-      pop(2);
+    if (deleteGameResponse || editGameResponse) {
+      resetEditGameDetail();
+      goBack();
     }
-  }, [deleteGameResponse]);
+  }, [deleteGameResponse, editGameResponse]);
 
   useFocusEffect(
     useCallback(() => {
@@ -220,20 +220,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         moment(pickupGameData?.pickup_game?.date_time_start)
           .local()
           .format(DATE_FORMATS.hmma),
-      );
-      setSelectedEndDate(
-        pickupGameData?.pickup_game?.date_time_end
-          ? moment(pickupGameData?.pickup_game?.date_time_end)
-              .local()
-              .format(DATE_FORMATS.YYYYMMDD)
-          : '',
-      );
-      setSelectedEndTime(
-        pickupGameData?.pickup_game?.date_time_end
-          ? moment(pickupGameData?.pickup_game?.date_time_end)
-              .local()
-              .format(DATE_FORMATS.hmma)
-          : '',
       );
       setRepeatValue(pickupGameData?.pickup_game?.repeated);
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
@@ -293,6 +279,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     }
   }, [scoreFormat]);
 
+  useEffect(() => {
+    if (repeatValue == BracketBuilderEnum.REPEAT_NEVER) {
+      setRepeatEndValue(BracketBuilderEnum.REPEAT_NEVER);
+    } else {
+      setRepeatEndValue('');
+    }
+  }, [repeatValue]);
+
   const checkNextButton = () =>
     hasAllRequiredFields() ? ButtonRole.primary : ButtonRole.default;
 
@@ -347,7 +341,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       score_format_id: parseInt(selectedScoreFormat),
       max_players: maxPlayer != '' ? maxPlayer : -1,
       date_time_start: formatTime(selectedStartDate, selectedStartTime),
-      date_time_end: formatTime(selectedEndDate, selectedEndTime),
       repeated: repeatValue,
       end_repeated: repeatEndValue,
       end_repeated_time: formatTime(
@@ -406,12 +399,10 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     setRatingFrom('');
     setRatingTo('');
     setSelectedStartDate('');
-    setSelectedEndDate('');
     setAutomationValue('');
     setSpecifyGroupMoveValue(CountInt.count0);
     setPlayoffFormatValue(CountInt.count10);
     setSelectedStartTime('');
-    setSelectedEndTime('');
     setAllowInvite(false);
     setAllowToEditScore(false);
     setShowLocations(false);
@@ -727,30 +718,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             style={[styles.label, styles.marginBottomSmall3]}
           />
 
-          <Text
-            content={'Labels.scramble.starts'}
-            style={[styles.label, styles.marginBottomSmall3]}
-          />
-
           <DateTimeComponent
             selectedDate={selectedStartDate}
             setSelectedDate={setSelectedStartDate}
             setSelectedTime={setSelectedStartTime}
             selectedTime={selectedStartTime}
-          />
-
-          <Text
-            content={'Labels.scramble.ends'}
-            style={[styles.label, styles.marginBottomSmall3]}
-          />
-
-          <DateTimeComponent
-            minimumDate={selectedStartDate}
-            minimumTime={selectedStartTime}
-            selectedDate={selectedEndDate}
-            setSelectedDate={setSelectedEndDate}
-            setSelectedTime={setSelectedEndTime}
-            selectedTime={selectedEndTime}
           />
 
           <Text

@@ -290,7 +290,7 @@ export enum DateFormat {
   MMM = 'MMM',
   YYYY_MM = 'YYYY-MM',
   ddd_MMM_DD_h_MM_A = 'ddd MMM DD h:mm A',
-  MMM_DD_h_MM_A = 'MMM DD h:mm A',
+  MMM_DD_h_MM_A = 'MMM DD, h:mm A',
   MMM_DD_YYYY = 'MMM DD, YYYY',
   MMM_DD_YYY_h_MM_A = 'MMM DD YYYY, h:mm A',
   HH_mm = 'HH:mm',
@@ -770,7 +770,7 @@ export const TimeInSeconds = {
 };
 
 export const CountInt = {
-  countMinus1:-1,
+  countMinus1: -1,
   count0: 0,
   count1: 1,
   count2: 2,
