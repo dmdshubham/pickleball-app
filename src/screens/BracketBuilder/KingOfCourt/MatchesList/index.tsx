@@ -269,12 +269,12 @@ const MatchesList = ({
         : BracketFormatEnum.SINGLES;
 
     const isGameCancelled =
-      Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS;
+    Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS &&
     Number(item?.match_completed_type) ===
       MatchCompletedEnum.CANCELED_MATCH_COMPLETED_TYPE;
 
     const isGameCompleted =
-      Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS;
+    Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS &&
     Number(item?.match_completed_type) ===
       MatchCompletedEnum.PLAYED_MATCH_COMPLETED_TYPE;
 
@@ -318,7 +318,7 @@ const MatchesList = ({
             currentTabIndex: activeRound,
           });
         }}
-        disabledScoreClick={isGameCompleted || isGameCancelled}
+        disabledScoreClick={isGameCancelled}
         handleOnChangeScore={val => handleChangeScore(val, item.match_uuid)}
         isOrganizer={isOrganizer}
         isGameComplete={isGameCompleted}
