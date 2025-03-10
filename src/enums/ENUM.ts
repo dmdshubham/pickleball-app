@@ -297,6 +297,7 @@ export enum BracketBuilderEnum {
   STATS = 'stats',
   HTTP = 'http',
   DEFAULT_SCORE = '1 to 15 by 2',
+  REPEAT_NEVER = 'Never',
 }
 
 export enum BracketFormatEnum {
@@ -387,6 +388,7 @@ export enum PickupGameStatusType {
   OptIn = 'OPTIN_PICKUP_GAME_DAY_STATUS',
   MatchStarted = 'MATCH_STARTED_PICKUP_GAME_DAY_STATUS',
   GameComplete = 'GAME_COMPLETE_PICKUP_GAME_DAY_STATUS',
+  PoolsCreated = 'POOL_CREATED_PICKUP_GAME_DAY_STATUS'
 }
 
 export enum MatchCompletedEnum {

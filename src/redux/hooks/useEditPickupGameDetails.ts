@@ -1,6 +1,9 @@
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
-import { editPickupGameDetails } from '@redux/reducers/editPickupGameDetailsSlice';
+import {
+  editPickupGameDetails,
+  resetEditGameDetailData,
+} from '@redux/reducers/editPickupGameDetailsSlice';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
 
 export const useEditPickupGameDetails = () => {
@@ -22,10 +25,15 @@ export const useEditPickupGameDetails = () => {
     );
   };
 
+  const resetEditGameDetail = () => {
+    dispatch(resetEditGameDetailData());
+  };
+
   return {
     loading,
     error,
     editGameResponse,
+    resetEditGameDetail,
     editPickupGame,
   };
 };
