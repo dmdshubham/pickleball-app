@@ -387,6 +387,7 @@ export enum PickupGameStatusType {
   OptIn = 'OPTIN_PICKUP_GAME_DAY_STATUS',
   MatchStarted = 'MATCH_STARTED_PICKUP_GAME_DAY_STATUS',
   GameComplete = 'GAME_COMPLETE_PICKUP_GAME_DAY_STATUS',
+  PoolsCreated = 'POOL_CREATED_PICKUP_GAME_DAY_STATUS'
 }
 
 export enum MatchCompletedEnum {

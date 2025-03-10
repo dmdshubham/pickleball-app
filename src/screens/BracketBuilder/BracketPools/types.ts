@@ -155,5 +155,5 @@ export interface UpdateScoreForMatesApiParams {
 
 export interface UpdateScoreFormatParams {
   uuid: string;
-  score_format_uuid: string;
+  score_format_id: string;
 }
