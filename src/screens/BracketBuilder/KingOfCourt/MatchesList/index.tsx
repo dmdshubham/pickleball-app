@@ -182,7 +182,7 @@ const MatchesList = ({
           idx: activeRound,
         });
       }
-    }, [matchesPools?.pools, gameDayData?.Status]),
+    }, [matchesPools?.pools, gameDayData?.Status, activeRound]),
   );
 
   const handleClickOutside = () => {
