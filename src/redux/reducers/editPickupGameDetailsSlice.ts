@@ -48,6 +48,9 @@ const editPickupGameDetailsSlice = createSlice({
     setPickupGameDetailData: (state, action) => {
       state.editGameResponse = action.payload;
     },
+    resetEditGameDetailData: state => {
+      state.editGameResponse = null;
+    },
   },
   extraReducers: builder => {
     builder
@@ -68,4 +71,5 @@ const editPickupGameDetailsSlice = createSlice({
       });
   },
 });
+export const { resetEditGameDetailData } = editPickupGameDetailsSlice.actions;
 export default editPickupGameDetailsSlice.reducer;
