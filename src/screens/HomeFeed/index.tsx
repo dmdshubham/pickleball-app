@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  RefreshControl,
-  ScrollView,
-  View,
-} from 'react-native';
+import { RefreshControl, ScrollView, View } from 'react-native';
 import TabHeader from '@components/TabHeader';
 import NearbyTab from './NearbyTab';
 import { styles } from './styles';
@@ -82,9 +78,11 @@ const HomeFeed = () => {
 
   useEffect(() => {
     if (status == Labels.setStatus.playing) {
-      setUserStatus(Labels.setStatus.playing);
+      setUserStatus('Labels.setStatus.OnTheCourts');
+    } else if (status == Labels.setStatus.Want_To_Play) {
+      setUserStatus('Labels.setStatus.LookingToPlay');
     } else {
-      setUserStatus(status);
+      setUserStatus('Labels.setStatus.Resting');
     }
   }, [status]);
 
@@ -182,11 +180,7 @@ const HomeFeed = () => {
         return (
           <View>
             <TopBar
-              title={
-                getUserRole(role) === AuthRoles.LOGGEDIN_USER
-                  ? userData?.first_name
-                  : 'Labels.homeFeed.Guest_User'
-              }
+              title={userStatus}
               statusPress={onPressStatus}
               bellIconPress={_handleCalendarPress}
               availabilityText={userStatus}

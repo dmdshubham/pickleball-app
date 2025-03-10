@@ -23,7 +23,10 @@ import {
 } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import { goBack } from '@utils/navUtils';
-import { patchUpdateScoreForMatches, setActiveMatchPoolIndex } from '@redux/reducers/bracketsSlice';
+import {
+  patchUpdateScoreForMatches,
+  setActiveMatchPoolIndex,
+} from '@redux/reducers/bracketsSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { errorMessage } from '@constants/errorMessage';
@@ -45,7 +48,7 @@ type ScoreMappingKeys = 'one' | 'two' | 'three' | 'four' | 'five';
 const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
   const dispatch = useDispatch<AppDispatch>();
   const route = useRoute<UpdateMatchScoreRouteProp>();
-  const { matchInfo, pickupGameDetails, currentTabIndex } = route.params;  
+  const { matchInfo, pickupGameDetails, currentTabIndex } = route.params;
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const { t } = useTranslation();
   useEffect(() => {
@@ -55,7 +58,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     scoreFormat &&
     scoreFormat?.filter(
       val => val.score_format_id === matchInfo.score_format_uuid,
-    );    
+    );
 
   const [loading, setLoading] = useState<boolean>(false);
   const [results, setResults] = useState<{
@@ -171,7 +174,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
         if (res.meta.requestStatus === Status.FULLFILLED) {
           let successMessage = res?.payload.message as string;
           ShowGlobalToast(successMessage, ToastEnumType.success);
-          dispatch(setActiveMatchPoolIndex(currentTabIndex))
+          dispatch(setActiveMatchPoolIndex(currentTabIndex));
           goBack();
         }
       })
@@ -184,9 +187,11 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
         <View style={globalStyles.flex1}>
           <View style={updateScoreStyles.container}>
             <EditableScoreCard
-              scoreListContentContainer={
-                updateScoreStyles.scoreListContainerStyle
-              }
+              scoreListContentContainer={[
+                updateScoreStyles.scoreListContainerStyle,
+                filterScoreFormat?.[CountInt.count0]?.max_games ===
+                  CountInt.count1 && globalStyles.flex1,
+              ]}
               listStyle={updateScoreStyles.scoreListStyle}
               matchesScoreCard
               gameType={gameType}

@@ -15,7 +15,6 @@ const ScoreInput = ({
   maxLength = Length.length2,
   editable = true,
   onPressInput,
-  isGameComplete,
   isGameCancelled,
 }: ScoreInputTypeProps) => {
   const [scoreValue, setScoreValue] = useState<string>('');

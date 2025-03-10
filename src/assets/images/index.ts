@@ -125,6 +125,8 @@ import TeamIcon from './teamIcon';
 import SingleElimination from './singleElimination';
 import DoubleElimination from './doubleElimination';
 import { UndoYellowIcon } from './undoYellowIcon';
+import MessageIcon from './messageIcon';
+import BlackBatIcon from './blackBatIcon';
 export {
   ProfileEdit,
   Camera,
@@ -252,7 +254,9 @@ export {
   KingOfCourtIcon,
   RoundRobinIcon,
   ScrambleIcon,
-  UndoYellowIcon
+  UndoYellowIcon,
+  MessageIcon,
+  BlackBatIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
