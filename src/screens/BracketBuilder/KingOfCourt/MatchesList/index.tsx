@@ -160,7 +160,7 @@ const MatchesList = ({
 
   useEffect(() => {
     if (
-      (gameDayData?.Status === PickupGameStatusType.OptIn ||
+      (gameDayData?.Status === PickupGameStatusType.PoolsCreated ||
         gameDayData?.Status === PickupGameStatusType.MatchStarted ||
         gameDayData?.Status === PickupGameStatusType.GameComplete) &&
       gameDayId
@@ -192,7 +192,7 @@ const MatchesList = ({
   const handleChangeScore = (scoreId: string, uuid: string) => {
     const params = {
       uuid: uuid,
-      score_format_uuid: scoreId,
+      score_format_id: scoreId,
     };
     dispatch(updateMatchesScoreFormat(params)).then(response => {
       if (response.meta.requestStatus === Status.FULLFILLED) {
@@ -592,14 +592,14 @@ const MatchesList = ({
                   color={Color.lightWhite}
                   content={
                     isOrganizer &&
-                    gameDayData?.Status === PickupGameStatusType.OptIn
+                    gameDayData?.Status === PickupGameStatusType.PoolsCreated
                       ? 'Labels.brackets.groupCreatedClickToStart'
                       : 'Labels.brackets.matchesNotStarted'
                   }
                 />
               </View>
               {isOrganizer &&
-                gameDayData?.Status === PickupGameStatusType.OptIn && (
+                gameDayData?.Status === PickupGameStatusType.PoolsCreated && (
                   <Button
                     onPress={_handleStartMatches}
                     activeOpacity={Opacity.opacity7}

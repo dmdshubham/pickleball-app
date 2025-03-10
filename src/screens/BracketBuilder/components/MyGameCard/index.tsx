@@ -53,6 +53,7 @@ const GameCard = ({
           content={gameTitle}
           color={Color.white}
           style={gameCardStyles.nameWidth}
+          numberOfLines={CountInt.count2}
         />
         <TouchableOpacity
           style={gameCardStyles.verticalDotsWrapper}
