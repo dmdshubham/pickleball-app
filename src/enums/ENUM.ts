@@ -297,6 +297,7 @@ export enum BracketBuilderEnum {
   STATS = 'stats',
   HTTP = 'http',
   DEFAULT_SCORE = '1 to 15 by 2',
+  REPEAT_NEVER = 'Never',
 }
 
 export enum BracketFormatEnum {
