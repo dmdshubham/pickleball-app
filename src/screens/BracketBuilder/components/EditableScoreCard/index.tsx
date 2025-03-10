@@ -38,6 +38,7 @@ import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import { updateScoreFormatList } from '../../../../models/scoreFormatListModal';
 import AbsoluteOptions from '../AbsoluteOptions';
 import { DropDownDataProps } from '@components/CustomeDropDown/types';
+import { isAndroid, isiOS } from '@constants/platform';
 
 const AddPlayer = ({
   onPress,
@@ -279,7 +280,6 @@ const EditableScoreCard = React.forwardRef(
               setShowOptions(false);
               handleOnChangeScore && handleOnChangeScore(val?.value);
             }}
-            setValue={val => setOptionValue(val)}
             data={scoreFormatList}
             dropDownStyle={editableScoreCardStyles.absolutePickerDropDown}
             selectedTextStyle={editableScoreCardStyles.selectedRoundOptionText}
@@ -455,65 +455,84 @@ const EditableScoreCard = React.forwardRef(
                           ]
                         : editableScoreCardStyles.singleScoreStyle,
                     ]}>
-                    <ScoreInput
-                      roundType={
-                        totalRounds > Length.length1
-                          ? BracketBuilderEnum.MULTIPLE
-                          : BracketBuilderEnum.SINGLE
-                      }
-                      value={String(item.teamOneScore)}
-                      onChangeValue={val => {
-                        handleInputChange(Number(val), index);
-                        handleScoreChange(Number(val), index, TeamsEnum.TEAM_A);
-                      }}
-                      maxScore={maxScore ? maxScore : 0}
-                      editable={scoreEditable}
-                      onPressInput={() => {
-                        if (disabledScoreClick) {
-                          return;
-                        } else {
-                          onPressScore && onPressScore();
+                    <TouchableOpacity
+                      activeOpacity={Opacity.opacity8}
+                      disabled={disabledScoreClick}
+                      onPress={() => {
+                        isAndroid && onPressScore && onPressScore();
+                      }}>
+                      <ScoreInput
+                       onPressInput={() => {
+                        if (disabledScoreClick) return;
+                        else {
+                          isiOS && onPressScore && onPressScore();
                         }
                       }}
-                      isGameComplete={isGameComplete}
-                      isGameCancelled={
-                        (isGameComplete &&
-                          item.teamOneScore === CountInt.count0) ||
-                        isGameCancelled
-                      }
-                    />
+                        roundType={
+                          totalRounds > Length.length1
+                            ? BracketBuilderEnum.MULTIPLE
+                            : BracketBuilderEnum.SINGLE
+                        }
+                        value={String(item.teamOneScore)}
+                        onChangeValue={val => {
+                          handleInputChange(Number(val), index);
+                          handleScoreChange(
+                            Number(val),
+                            index,
+                            TeamsEnum.TEAM_A,
+                          );
+                        }}
+                        maxScore={maxScore ? maxScore : 0}
+                        editable={scoreEditable}
+                        isGameCancelled={
+                          (isGameComplete &&
+                            item.teamOneScore === CountInt.count0) ||
+                          isGameCancelled
+                        }
+                      />
+                    </TouchableOpacity>
+
                     <Text
                       fontSize={rf(FontSizes.fontSmall2)}
                       style={editableScoreCardStyles.dashTextStyle}
                       content="-"
                     />
-                    <ScoreInput
-                      roundType={
-                        totalRounds > Length.length1
-                          ? BracketBuilderEnum.MULTIPLE
-                          : BracketBuilderEnum.SINGLE
-                      }
-                      value={String(item.teamTwoScore)}
-                      onChangeValue={val => {
-                        handleInputChange(Number(val), index);
-                        handleScoreChange(Number(val), index, TeamsEnum.TEAM_B);
-                      }}
-                      maxScore={maxScore ? maxScore : 0}
-                      editable={scoreEditable}
-                      onPressInput={() => {
-                        if (disabledScoreClick) {
-                          return;
-                        } else {
-                          onPressScore && onPressScore();
+                    <TouchableOpacity
+                      activeOpacity={Opacity.opacity8}
+                      disabled={disabledScoreClick}
+                      onPress={() => {
+                        isAndroid && onPressScore && onPressScore();
+                      }}>
+                      <ScoreInput
+                        onPressInput={() => {
+                          if (disabledScoreClick) return;
+                          else {
+                            isiOS && onPressScore && onPressScore();
+                          }
+                        }}
+                        roundType={
+                          totalRounds > Length.length1
+                            ? BracketBuilderEnum.MULTIPLE
+                            : BracketBuilderEnum.SINGLE
                         }
-                      }}
-                      isGameComplete={isGameComplete}
-                      isGameCancelled={
-                        (isGameComplete &&
-                          item.teamTwoScore === CountInt.count0) ||
-                        isGameCancelled
-                      }
-                    />
+                        value={String(item.teamTwoScore)}
+                        onChangeValue={val => {
+                          handleInputChange(Number(val), index);
+                          handleScoreChange(
+                            Number(val),
+                            index,
+                            TeamsEnum.TEAM_B,
+                          );
+                        }}
+                        maxScore={maxScore ? maxScore : 0}
+                        editable={scoreEditable}
+                        isGameCancelled={
+                          (isGameComplete &&
+                            item.teamTwoScore === CountInt.count0) ||
+                          isGameCancelled
+                        }
+                      />
+                    </TouchableOpacity>
                   </View>
                 );
               }}

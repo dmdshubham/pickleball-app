@@ -218,7 +218,6 @@ export interface ScoreInputTypeProps {
   maxLength?: number;
   editable?: boolean;
   onPressInput?: () => void;
-  isGameComplete?: boolean;
   isGameCancelled?: boolean;
 }
 
