@@ -20,7 +20,7 @@ const API_ENDPOINTS = {
   POST_RATINGS: 'v1/users/ratings',
   AVAILABILITY: 'v1/users/availability',
   HOME_FEED_NEWS: `${FEEDS_ENDPOINT}/data/PBGO_Feeds`,
-  HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/data/PBGO_deals`,
+  HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/data/pbgo_deals`,
   CHANGE_PASSWORD: 'v1/users/change-password',
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
   GET_ADVERTISE: `${FEEDS_ENDPOINT}/ad/adserve/`,

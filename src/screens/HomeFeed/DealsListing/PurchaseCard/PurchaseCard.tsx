@@ -21,27 +21,30 @@ const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
         content={item.title}
         fontFamily={Fonts.sfProMedium}
         fontSize={FontSizes.fontSmall4}
+        numberOfLines={2}
       />
-      <View style={styles.discountView}>
+      {/* Removing code as per discussion with Jason. */}
+      {/* <View style={styles.discountView}>
         <Text
           content={item.offerTag ?? ""}
           fontFamily={Fonts.sfProRegular}
           fontSize={FontSizes.fontSmall2}
           style={styles.discountText}
         />
-      </View>
+      </View> */}
       <Text
         content={item.description ?? ""}
         style={styles.purchaseItemName}
         fontFamily={Fonts.sfProRegular}
         fontSize={FontSizes.fontSmall2}
+        numberOfLines={3}
       />
-      <Text
+      {/* <Text
         content={item.purchaseAmount ?? ""}
         fontFamily={Fonts.workSansRegular}
         fontSize={FontSizes.fontSmall2}
         style={styles.purchaseItemName}
-      />
+      /> */}
     </View>
   </TouchableOpacity>
 );

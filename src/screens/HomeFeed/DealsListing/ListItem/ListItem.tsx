@@ -5,6 +5,7 @@ import { Fonts, FontSizes, Spacing, windowWidth } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import ImageSlider from '@components/ImageSlider';
 
+//TODO: This file is not in use, will delete in future
 const ListItem = ({ item, onCardPress }: ListItemProps) => {
   const horizontalMargin = Spacing.medium3
 
