@@ -125,6 +125,7 @@ import TeamIcon from './teamIcon';
 import SingleElimination from './singleElimination';
 import DoubleElimination from './doubleElimination';
 import { UndoYellowIcon } from './undoYellowIcon';
+import plusLogo from './plusLogo';
 import PickleballCentral from './pickleballCentral';
 import MessageIcon from './messageIcon';
 import BlackBatIcon from './blackBatIcon';
@@ -256,6 +257,7 @@ export {
   RoundRobinIcon,
   ScrambleIcon,
   UndoYellowIcon,
+  plusLogo,
   PickleballCentral,
   MessageIcon,
   BlackBatIcon,
@@ -272,4 +274,3 @@ export const AVAILABILITY_IMAGE = require('./availability.png');
 export const INVITE_SUCCESS = require('./inviteSuccess.png');
 export const TRANSPARENT_BG = require('./transparent.png');
 export const CLUB_IMAGE = require('./clubsnew.png');
-

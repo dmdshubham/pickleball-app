@@ -365,7 +365,8 @@
       "Friends": "friends",
       "Playing": "playing",
       "PlayingPickleball": "playing pickleball",
-      "at": "at"
+      "at": "at",
+      "UnlockExclusiveFeatures": "Unlock exclusive features"
     },
     "availability": {
       "Availability_Header": "When do you play?",
