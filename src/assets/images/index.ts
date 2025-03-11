@@ -271,3 +271,5 @@ export const LOST_GAME = require('./lostGame.png');
 export const AVAILABILITY_IMAGE = require('./availability.png');
 export const INVITE_SUCCESS = require('./inviteSuccess.png');
 export const TRANSPARENT_BG = require('./transparent.png');
+export const CLUB_IMAGE = require('./clubsnew.png');
+
