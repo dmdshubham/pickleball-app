@@ -829,11 +829,6 @@ export const GameCardOptionsData = [
     icon: <UsersIcon />,
     value: 'Game Day',
   },
-  {
-    title: 'Labels.brackets.duplicate',
-    icon: <DuplicateIcon />,
-    value: 'Duplicate',
-  },
 ];
 
 export const bracketTypeData = [
