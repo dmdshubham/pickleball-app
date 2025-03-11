@@ -42,6 +42,8 @@ import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { ProfileCard } from '../ProfileCard';
 import AdvertiseView from '../AdvertiseView';
+import CardGrid from '../PaddleCards';
+import GameCarousel from '../CreateGameCorousal/GameCarousel';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -259,6 +261,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           {!isGuestLogin ? (
             <HorizontalEventCalendar events={calendarEventsInfo} />
           ) : null}
+          <CardGrid />
           <NearbyGridView />
           <AdvertiseView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
@@ -293,6 +296,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
               headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
             />
           ) : null}
+          <GameCarousel />
           {showGuestModal ? (
             <SignUpModal handleClose={() => setShowGuestModal(false)} />
           ) : null}

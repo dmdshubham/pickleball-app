@@ -74,6 +74,7 @@ export enum Color {
   toastBackground = '#272727',
   errorRed = '#DE5242',
   lightGrayHeader = '#F1F1F1',
+  softViolet = '#CBBDF2',
 }
 
 export enum BorderRadius {
@@ -170,6 +171,9 @@ export enum Spacing {
   spacing70 = 70,
   spacing88 = 88,
   spacing15 = 15,
+  spacing7 = 7,
+  spacing3 = 3,
+  spacing22 = 22,
 }
 
 // Width, Height, Length
@@ -233,6 +237,7 @@ export enum IconSize {
   iconSize30 = 30,
   xlarge1 = 32,
   iconSize36 = 36,
+  iconSize40 = 40,
 }
 
 export enum FlexDirection {
@@ -392,6 +397,7 @@ export enum Height {
   height220 = 220,
   height250 = 250,
   height300 = 300,
+  height314 = 314,
   height400 = 400,
 }
 

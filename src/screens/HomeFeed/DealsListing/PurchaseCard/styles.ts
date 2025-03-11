@@ -3,54 +3,49 @@ import {
   Color,
   Spacing,
   BorderRadius,
-  FlexDirection,
   windowWidth,
   Alignment,
+  Height,
+  ResizeMode,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   purchaseCardMainView: {
     borderRadius: BorderRadius.medium4,
-    marginHorizontal: Spacing.medium3,
-    backgroundColor: Color.greyDark,
-    flexDirection: FlexDirection.row,
+    marginHorizontal: Spacing.large3,
+    backgroundColor: Color.chineseBlack,
   },
   purchaseCardImgView: {
     backgroundColor: Color.white,
-    width: windowWidth * 0.3,
-    borderTopLeftRadius: BorderRadius.small4,
-    borderBottomLeftRadius: BorderRadius.small4,
-    justifyContent: Alignment.center
-  },
-  dealImg: {
-    width: windowWidth * 0.3,
-    height: windowWidth * 0.3,
-    resizeMode: 'cover',
-    
-  },
-  purchaseCardTextView: {
-    backgroundColor: Color.greyDark,
-    flex: Spacing.xSmall1,
-    borderTopRightRadius: BorderRadius.small4,
-    borderBottomRightRadius: BorderRadius.small4,
-    padding: Spacing.large1,
-  },
-  discountView: {
-    backgroundColor: Color.pink,
-    borderRadius: BorderRadius.large2,
-    paddingHorizontal: Spacing.medium3,
-    paddingVertical: Spacing.small2,
-    alignSelf: Alignment.flex_start,
+    width: windowWidth - Spacing.xxxLarge3,
+    borderTopLeftRadius: BorderRadius.medium4,
+    borderTopRightRadius: BorderRadius.medium4,
     alignItems: Alignment.center,
   },
-  discountText: {
-    color: Color.black,
+  dealImg: {
+    width: windowWidth - Spacing.xxxLarge3,
+    height: Height.height314 ,
+    resizeMode: ResizeMode.contain,
   },
-  purchaseAmount: {
-    color: Color.arcticLime,
-    marginTop: Spacing.medium1,
+  purchaseCardTextView: {
+    backgroundColor: Color.chineseBlack,
+    flex: Spacing.xSmall1,
+    borderBottomLeftRadius: BorderRadius.medium4,
+    borderBottomRightRadius: BorderRadius.medium4,
+    padding: Spacing.medium2,
+  },
+  discountView: {
+    backgroundColor: Color.iris,
+    borderRadius: BorderRadius.large2,
+    paddingHorizontal: Spacing.medium2,
+    paddingVertical: Spacing.small2,
+    alignSelf: Alignment.flex_start,
+    marginTop: Spacing.medium2,
+  },
+  discountText: {
+    color: Color.white,
   },
   purchaseItemName: {
-    marginTop: Spacing.medium1,
+    marginTop: Spacing.medium2,
   },
 });

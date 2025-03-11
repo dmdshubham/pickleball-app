@@ -7,6 +7,7 @@ interface ItemProps {
 
 export interface PurchaseCardPros {
   item: {
+    title: string,
     offerTag: string,
     PurchaseCardDiscount?: string,
     description: string,
