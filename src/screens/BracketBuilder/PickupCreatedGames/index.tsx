@@ -47,7 +47,6 @@ const PickupCreatedGames = () => {
     useRoute<RouteProp<{ params: PickupCreatedGamesParams }, 'params'>>();
   const {
     gameId,
-    isGameAccepted = false,
     isOrganiser = false,
     gameFormatId,
     gameDayId,
@@ -132,7 +131,8 @@ const PickupCreatedGames = () => {
               activeGameDayData?.user_status != UserStatus.PENDING
             }
             isInviteEnable={
-              activeGameDayData?.user_status == UserStatus.ACCEPTED
+              activeGameDayData?.user_status == UserStatus.ACCEPTED &&
+              pickupGameData?.pickup_game?.allow_players_to_invite_others
             }
             isOrganiser={isOrganiser}
             gameDayData={gameDayData}

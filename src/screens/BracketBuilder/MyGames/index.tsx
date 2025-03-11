@@ -166,7 +166,7 @@ const MyGames = () => {
       case BracketBuilderEnum.EDIT:
         navigate(PICKUP_CREATED_GAMES, {
           gameId: gameId,
-          isGameAccepted: true,
+
           isOrganiser: data?.is_organizer,
           gameFormatId: gameFormatId,
           gameDayId: data?.upcoming_game_days[0]?.uuid,
@@ -208,15 +208,11 @@ const MyGames = () => {
     gameId: string,
     gameFormatId: number,
     isOrganizer: boolean,
-    isGameAccepted: boolean,
     gameDayId: string,
     gameName: string,
   ) => {
-    console.log('🚀 ~ MyGames ~ isGameAccepted:', isGameAccepted);
-
     navigate(PICKUP_CREATED_GAMES, {
       gameId: gameId,
-      isGameAccepted: isGameAccepted,
       isOrganiser: isOrganizer,
       gameFormatId: gameFormatId,
       gameDayId: gameDayId,
@@ -245,7 +241,6 @@ const MyGames = () => {
     navigate(PICKUP_CREATED_GAMES, {
       gameName: gameName,
       gameId: gameId,
-      isGameAccepted: false,
       isOrganiser: isUserOrganizer(organizerUuid),
       gameFormatId: gameFormatId,
       gameDayId: gameDayId,
@@ -274,7 +269,6 @@ const MyGames = () => {
     navigate(PICKUP_CREATED_GAMES, {
       gameName: selectedGameData?.name,
       gameId: selectedGameData?.uuid,
-      isGameAccepted: true,
       isOrganiser: selectedGameData?.is_organizer,
       gameFormatId: selectedGameData?.game_format_id,
       gameDayId: item.uuid,
@@ -384,7 +378,6 @@ const MyGames = () => {
                     item?.uuid,
                     item?.game_format_id,
                     item?.is_organizer,
-                    item?.allow_players_to_invite_others,
                     item?.upcoming_game_days?.[0]?.uuid
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
