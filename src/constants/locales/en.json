@@ -826,7 +826,9 @@
       "uncancelGame": "Uncancel game",
       "uncancelGameDes":"Are you sure you want to uncancel this game?",
       "letterC":"C",
-      "any": "any"
+      "any": "any",
+      "anyCourt":"Any Court",
+      "court":" Court"
     },
     "toast": {
       "success": "Success",
