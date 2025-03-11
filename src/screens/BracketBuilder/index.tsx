@@ -136,6 +136,7 @@ const BracketBuilder = () => {
         navigate(screens.SCRAMBLE_BASIC_INFO, {
           isEdit: false,
           gameFormatId: id,
+          routeFrom: screens.BRACKET_BUILDER,
         });
         setIsPopupVisible(false);
         break;
@@ -143,6 +144,7 @@ const BracketBuilder = () => {
         navigate(screens.SCRAMBLE_BASIC_INFO, {
           isEdit: false,
           gameFormatId: id,
+          routeFrom: screens.BRACKET_BUILDER,
         });
         setIsPopupVisible(false);
         break;
@@ -156,13 +158,13 @@ const BracketBuilder = () => {
       <View style={bracketBuilderStyles.wrapper}>
         <View>
           <View style={bracketBuilderStyles.greetingContainer}>
-            <Text 
+            <Text
               content={getGreeting()}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontLarge6}
               color={Color.white}
             />
-             <Text 
+            <Text
               content={`${userData?.first_name}!`}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontLarge6}

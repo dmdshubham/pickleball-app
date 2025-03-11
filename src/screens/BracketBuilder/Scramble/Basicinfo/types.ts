@@ -2,6 +2,7 @@ export interface ScrambleBasicInfoProps {
   isEdit: boolean;
   gameId: string;
   gameFormatId: number;
+  routeFrom: string;
 }
 
 export interface NewPickupGameDetailsTypes {
@@ -51,7 +52,7 @@ export interface ScoreFormatResponseType {
 export interface PickupGameDayType {
   UUID: string;
   PickupGameUUID: string;
-  StartTime: string; 
+  StartTime: string;
   Status: string;
   player_count: number;
 }
