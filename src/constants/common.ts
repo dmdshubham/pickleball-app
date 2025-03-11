@@ -293,7 +293,7 @@ export enum DateFormat {
   MMM = 'MMM',
   YYYY_MM = 'YYYY-MM',
   ddd_MMM_DD_h_MM_A = 'ddd MMM DD h:mm A',
-  MMM_DD_h_MM_A = 'MMM DD h:mm A',
+  MMM_DD_h_MM_A = 'MMM DD, h:mm A',
   MMM_DD_YYYY = 'MMM DD, YYYY',
   MMM_DD_YYY_h_MM_A = 'MMM DD YYYY, h:mm A',
   HH_mm = 'HH:mm',
@@ -394,6 +394,7 @@ export enum Height {
   height220 = 220,
   height250 = 250,
   height300 = 300,
+  height314 = 314,
   height400 = 400,
 }
 

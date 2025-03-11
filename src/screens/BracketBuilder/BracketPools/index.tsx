@@ -372,7 +372,8 @@ const BracketPools = ({
           gameDayData?.Status == PickupGameStatusType.GameComplete
         }
         hideOptOutOption={
-          gameDayData?.Status == PickupGameStatusType.GameComplete
+          gameDayData?.Status == PickupGameStatusType.GameComplete ||
+          gameDayData?.Status == PickupGameStatusType.MatchStarted
         }
       />
     );
