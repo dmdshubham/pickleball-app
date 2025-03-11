@@ -208,12 +208,15 @@ const MyGames = () => {
     gameId: string,
     gameFormatId: number,
     isOrganizer: boolean,
+    isGameAccepted: boolean,
     gameDayId: string,
     gameName: string,
   ) => {
+    console.log('🚀 ~ MyGames ~ isGameAccepted:', isGameAccepted);
+
     navigate(PICKUP_CREATED_GAMES, {
       gameId: gameId,
-      isGameAccepted: true,
+      isGameAccepted: isGameAccepted,
       isOrganiser: isOrganizer,
       gameFormatId: gameFormatId,
       gameDayId: gameDayId,
@@ -381,6 +384,7 @@ const MyGames = () => {
                     item?.uuid,
                     item?.game_format_id,
                     item?.is_organizer,
+                    item?.allow_players_to_invite_others,
                     item?.upcoming_game_days?.[0]?.uuid
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
