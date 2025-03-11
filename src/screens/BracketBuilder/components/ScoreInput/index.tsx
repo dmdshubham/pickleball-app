@@ -31,9 +31,7 @@ const ScoreInput = ({
   }, [maxScore]);
 
   useEffect(() => {
-    if (scoreValue) {
       onChangeValue(scoreValue);
-    }
   }, [scoreValue]);
 
   const isError = Number(scoreValue) > Number(maxScore);

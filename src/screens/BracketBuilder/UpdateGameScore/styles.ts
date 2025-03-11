@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderRadius,
   Color,
   Flex,
   FlexDirection,
@@ -35,5 +36,20 @@ export const updateScoreStyles = StyleSheet.create({
   },
   scoreCardStyle: {
     marginVertical: Spacing.large3,
+  },
+  completeEntireMatchWrapper: {
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium4,
+    paddingHorizontal: Spacing.medium2,
+    paddingVertical: Spacing.medium4,
+    alignItems: Alignment.center,
+  },
+  completeEntireMatchButtonWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    width: Percentages.hundred,
+    justifyContent: Alignment.space_between,
+    paddingHorizontal: rw(Spacing.medium4),
+    marginTop: Spacing.medium4,
   },
 });

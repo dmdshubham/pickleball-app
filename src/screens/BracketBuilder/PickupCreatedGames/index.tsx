@@ -157,6 +157,7 @@ const PickupCreatedGames = () => {
             gameDayId={activeGameDayData?.uuid}
             currentGameDayInfo={activeGameDayData}
             gameId={gameId}
+            setActiveTabId={setActiveTabId}
           />
         );
       case BracketBuilderEnum.STATS:
