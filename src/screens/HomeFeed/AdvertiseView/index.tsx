@@ -2,7 +2,7 @@ import { PickleballGo } from '@assets/images';
 import PlusLogo from '@assets/images/plusLogo';
 import Card from '@components/Card';
 import Text from '@components/Text';
-import { Color, Percentages } from '@constants/common';
+import { Color, CountInt, Percentages } from '@constants/common';
 import { View } from 'react-native';
 import { styles } from './styles';
 import ColorPalette from '@styles/theme/Palette';
@@ -23,9 +23,9 @@ const AdvertiseView = () => {
       Color.white,
     ];
     const dayIndex = new Date().getDay() % colors.length;
-    if (dayIndex === 2 || dayIndex === 3) {
+    if (dayIndex === CountInt.count2 || dayIndex === CountInt.count3) {
       setFontColor(Color.chineseBlack);
-    } else if (dayIndex === 4) {
+    } else if (dayIndex === CountInt.count4) {
       setFontColor(Color.iris);
     }
     setBackgroundColor(colors[dayIndex]);
