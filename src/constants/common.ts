@@ -170,6 +170,9 @@ export enum Spacing {
   spacing200 = 200,
   spacing70 = 70,
   spacing88 = 88,
+  spacing7 = 7,
+  spacing3 = 3,
+  spacing22 = 22,
 }
 
 // Width, Height, Length
@@ -292,7 +295,7 @@ export enum DateFormat {
   MMM = 'MMM',
   YYYY_MM = 'YYYY-MM',
   ddd_MMM_DD_h_MM_A = 'ddd MMM DD h:mm A',
-  MMM_DD_h_MM_A = 'MMM DD h:mm A',
+  MMM_DD_h_MM_A = 'MMM DD, h:mm A',
   MMM_DD_YYYY = 'MMM DD, YYYY',
   MMM_DD_YYY_h_MM_A = 'MMM DD YYYY, h:mm A',
   HH_mm = 'HH:mm',
@@ -393,6 +396,7 @@ export enum Height {
   height220 = 220,
   height250 = 250,
   height300 = 300,
+  height314 = 314,
   height400 = 400,
 }
 
@@ -772,7 +776,7 @@ export const TimeInSeconds = {
 };
 
 export const CountInt = {
-  countMinus1:-1,
+  countMinus1: -1,
   count0: 0,
   count1: 1,
   count2: 2,

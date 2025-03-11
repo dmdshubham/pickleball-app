@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
-import { FlatList } from 'react-native';
+import { FlatList, View } from 'react-native';
 import { styles } from './styles';
 import ListItem from './ListItem/ListItem';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
 import { navigate } from '@utils/navUtils';
 import { WEBVIEW } from '@constants/screens';
+import { PickleballCentral } from '@assets/images';
+import Text from '@components/Text';
+import { Fonts, FontSizes } from '@constants/common';
 
 const DealsListing = ({ deals }) => {
   const [listData, setListData] = useState(deals);
@@ -45,6 +48,7 @@ const DealsListing = ({ deals }) => {
       return (
         <PurchaseCard
           item={{
+            title: item.title,
             offerTag: item.title,
             description: item.description,
             purchaseAmount: item.originalPrice,
@@ -56,6 +60,18 @@ const DealsListing = ({ deals }) => {
     }
   };
 
+  const dealHeader = () => (
+    <View style={styles.header}>
+      <PickleballCentral />
+      <Text 
+        content={'Labels.homeFeed.DealsHeader'}
+        fontSize={FontSizes.fontMedium1}
+        fontFamily={Fonts.sfProRegular}
+        style={styles.headerTitle}
+      />
+    </View>
+  )
+
   return (
     <FlatList
       data={listData}
@@ -63,6 +79,7 @@ const DealsListing = ({ deals }) => {
       contentContainerStyle={styles.flatlistStyle}
       scrollEnabled={false}
       renderItem={renderListItem}
+      ListHeaderComponent={dealHeader}
       keyExtractor={(item, index) => index.toString()}
     />
   );

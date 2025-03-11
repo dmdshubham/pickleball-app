@@ -160,7 +160,7 @@ const MatchesList = ({
 
   useEffect(() => {
     if (
-      (gameDayData?.Status === PickupGameStatusType.OptIn ||
+      (gameDayData?.Status === PickupGameStatusType.PoolsCreated ||
         gameDayData?.Status === PickupGameStatusType.MatchStarted ||
         gameDayData?.Status === PickupGameStatusType.GameComplete) &&
       gameDayId
@@ -182,7 +182,7 @@ const MatchesList = ({
           idx: activeRound,
         });
       }
-    }, [matchesPools?.pools, gameDayData?.Status]),
+    }, [matchesPools?.pools, gameDayData?.Status, activeRound]),
   );
 
   const handleClickOutside = () => {
@@ -192,7 +192,7 @@ const MatchesList = ({
   const handleChangeScore = (scoreId: string, uuid: string) => {
     const params = {
       uuid: uuid,
-      score_format_uuid: scoreId,
+      score_format_id: scoreId,
     };
     dispatch(updateMatchesScoreFormat(params)).then(response => {
       if (response.meta.requestStatus === Status.FULLFILLED) {
@@ -269,12 +269,12 @@ const MatchesList = ({
         : BracketFormatEnum.SINGLES;
 
     const isGameCancelled =
-      Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS;
+    Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS &&
     Number(item?.match_completed_type) ===
       MatchCompletedEnum.CANCELED_MATCH_COMPLETED_TYPE;
 
     const isGameCompleted =
-      Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS;
+    Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS &&
     Number(item?.match_completed_type) ===
       MatchCompletedEnum.PLAYED_MATCH_COMPLETED_TYPE;
 
@@ -318,7 +318,7 @@ const MatchesList = ({
             currentTabIndex: activeRound,
           });
         }}
-        disabledScoreClick={isGameCompleted || isGameCancelled}
+        disabledScoreClick={isGameCancelled}
         handleOnChangeScore={val => handleChangeScore(val, item.match_uuid)}
         isOrganizer={isOrganizer}
         isGameComplete={isGameCompleted}
@@ -592,14 +592,14 @@ const MatchesList = ({
                   color={Color.lightWhite}
                   content={
                     isOrganizer &&
-                    gameDayData?.Status === PickupGameStatusType.OptIn
+                    gameDayData?.Status === PickupGameStatusType.PoolsCreated
                       ? 'Labels.brackets.groupCreatedClickToStart'
                       : 'Labels.brackets.matchesNotStarted'
                   }
                 />
               </View>
               {isOrganizer &&
-                gameDayData?.Status === PickupGameStatusType.OptIn && (
+                gameDayData?.Status === PickupGameStatusType.PoolsCreated && (
                   <Button
                     onPress={_handleStartMatches}
                     activeOpacity={Opacity.opacity7}

@@ -125,6 +125,9 @@ import TeamIcon from './teamIcon';
 import SingleElimination from './singleElimination';
 import DoubleElimination from './doubleElimination';
 import { UndoYellowIcon } from './undoYellowIcon';
+import PickleballCentral from './pickleballCentral';
+import MessageIcon from './messageIcon';
+import BlackBatIcon from './blackBatIcon';
 export {
   ProfileEdit,
   Camera,
@@ -253,6 +256,9 @@ export {
   RoundRobinIcon,
   ScrambleIcon,
   UndoYellowIcon,
+  PickleballCentral,
+  MessageIcon,
+  BlackBatIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

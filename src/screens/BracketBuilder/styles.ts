@@ -413,6 +413,9 @@ export const gameCardStyles = StyleSheet.create({
   verticalDotsWrapper: {
     padding: Spacing.small2,
   },
+  nameWidth: {
+    width: Percentages.percent90,
+  },
 });
 
 export const recordYourGameStyles = StyleSheet.create({

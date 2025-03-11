@@ -17,6 +17,11 @@ const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
       />
     </View>
     <View style={styles.purchaseCardTextView}>
+      <Text
+        content={item.title}
+        fontFamily={Fonts.sfProMedium}
+        fontSize={FontSizes.fontSmall4}
+      />
       <View style={styles.discountView}>
         <Text
           content={item.offerTag ?? ""}
@@ -34,8 +39,8 @@ const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
       <Text
         content={item.purchaseAmount ?? ""}
         fontFamily={Fonts.workSansRegular}
-        fontSize={FontSizes.fontMedium3}
-        style={styles.purchaseAmount}
+        fontSize={FontSizes.fontSmall2}
+        style={styles.purchaseItemName}
       />
     </View>
   </TouchableOpacity>
