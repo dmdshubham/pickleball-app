@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.small4,
   },
   description: {
-    fontSize: 12,
+    fontSize: FontSizes.fontSmall2,
     color: Color.white,
     fontFamily: Fonts.workSansRegular,
   },
