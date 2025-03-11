@@ -1,0 +1,43 @@
+import { Alignment, BorderRadius, Color, Fonts, FontSizes, Spacing } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  container: {
+    paddingVertical: Spacing.medium4,
+    paddingHorizontal: Spacing.small4,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+  },
+  card: {
+    width: 104,
+    height: 126,
+    margin: Spacing.small4,
+    borderRadius: BorderRadius.medium4,
+    overflow: Overflow.HIDDEN,
+    justifyContent: Alignment.flex_end,
+  },
+  textContainer: {
+    padding: Spacing.small4,
+    borderBottomLeftRadius: BorderRadius.medium4,
+    borderBottomRightRadius: BorderRadius.medium4,
+  },
+  count: {
+    color: Color.white,
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontLarge2,
+  },
+  heading: {
+    color: Color.white,
+    fontFamily: Fonts.workSansBold,
+    fontSize: FontSizes.fontMedium1,
+  },
+  subheading: {
+    color: Color.white,
+    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.workSansSemiBold,
+  },
+  bgImage: { 
+    borderRadius:  BorderRadius.medium4 
+  }
+});

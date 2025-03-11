@@ -1398,3 +1398,12 @@ export const maxGameNumber = Array.from({ length: Length.length15 }, (_, i) => {
   const maxPlayer = i + CountInt.count1;
   return { label: `${maxPlayer}`, value: maxPlayer };
 });
+
+export const paddlesCountData = [
+  { id: '1', count: '13', heading: 'Games', subheading: 'near me' },
+  { id: '2', count: '23', heading: 'Courts', subheading: 'near me' },
+  { id: '3', count: '32', heading: 'Looking', subheading: 'to play' },
+  { id: '4', count: '445', heading: 'Game', subheading: 'invites' },
+  { id: '5', count: '', heading: 'Events', subheading: 'near me' },
+  { id: '6', count: '64', heading: 'Clubs', subheading: 'near me' },
+];
