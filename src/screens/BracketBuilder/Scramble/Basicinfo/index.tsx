@@ -87,6 +87,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   isEdit: propIsEdit,
   gameId: propGameId,
   gameFormatId: propGameFormatId,
+  routeFrom: propRouteFrom,
 }) => {
   const { t } = useTranslation();
   const route = useRoute();
@@ -94,10 +95,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     isEdit: routeIsEdit,
     gameId: routeGameId,
     gameFormatId: routeGameFormatId,
+    routeFrom: routeRouteFrom,
   } = route.params || {};
   const isEdit = propIsEdit ? propIsEdit : routeIsEdit;
   const gameId = propGameId ? propGameId : routeGameId;
   const gameFormatId = propGameFormatId ? propGameFormatId : routeGameFormatId;
+  const routeFromName = propRouteFrom ? propRouteFrom : routeRouteFrom;
   const [eventName, setEventName] = useState('');
   const [bracketType, setBracketType] = useState<string | number>(
     gameFormatId == CountInt.count1 ? CountInt.count7 : CountInt.count0,
@@ -162,7 +165,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (deleteGameResponse || editGameResponse) {
       resetEditGameDetail();
-      goBack();
+      if (routeFromName) {
+        pop(2);
+      } else {
+        goBack();
+      }
     }
   }, [deleteGameResponse, editGameResponse]);
 
@@ -282,6 +289,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   useEffect(() => {
     if (repeatValue == BracketBuilderEnum.REPEAT_NEVER) {
       setRepeatEndValue(BracketBuilderEnum.REPEAT_NEVER);
+    } else if (isEdit) {
+      setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
     } else {
       setRepeatEndValue('');
     }
@@ -702,17 +711,21 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             placeholder={t('Labels.scramble.never')}
           />
 
-          <Text
-            content={'Labels.scramble.endRepeat'}
-            style={[styles.label, styles.marginBottomSmall3]}
-          />
+          {repeatValue === BracketBuilderEnum.REPEAT_NEVER ? null : (
+            <>
+              <Text
+                content={'Labels.scramble.endRepeat'}
+                style={[styles.label, styles.marginBottomSmall3]}
+              />
 
-          <CustomeDropDown
-            data={scrambleEndRepeatDummyData}
-            value={repeatEndValue}
-            setValue={val => setRepeatEndValue(val)}
-            placeholder={t('Labels.scramble.never')}
-          />
+              <CustomeDropDown
+                data={scrambleEndRepeatDummyData}
+                value={repeatEndValue}
+                setValue={val => setRepeatEndValue(val)}
+                placeholder={t('Labels.scramble.never')}
+              />
+            </>
+          )}
 
           {repeatEndValue === BracketBuilderEnum.ON_DATE ? (
             <>

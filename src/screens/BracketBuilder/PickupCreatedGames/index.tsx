@@ -176,6 +176,7 @@ const PickupCreatedGames = () => {
             gameFormatId={gameFormatId}
             isEdit={true}
             gameId={gameId}
+            routeFrom={routeFrom}
           />
         );
       default:

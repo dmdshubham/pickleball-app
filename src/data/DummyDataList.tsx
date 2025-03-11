@@ -665,7 +665,7 @@ export const scrambleGenderDummyData = [
 
 export const scrambleRepeatDummyData = [
   { label: 'Everyday', value: 'Everyday' },
-  { label: 'Every Week', value: 'Every Week' },
+  { label: 'Every Week', value: 'Every week' },
   { label: 'Every 2 weeks', value: 'Every 2 weeks' },
   { label: 'Never', value: 'Never' },
 ];
@@ -828,11 +828,6 @@ export const GameCardOptionsData = [
     title: 'Labels.brackets.gameDay',
     icon: <UsersIcon />,
     value: 'Game Day',
-  },
-  {
-    title: 'Labels.brackets.duplicate',
-    icon: <DuplicateIcon />,
-    value: 'Duplicate',
   },
 ];
 
