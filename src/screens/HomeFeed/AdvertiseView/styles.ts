@@ -1,0 +1,33 @@
+import { StyleSheet } from 'react-native';
+import {
+  Alignment,
+  Color,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Percentages,
+  Position,
+  Spacing,
+} from '@constants/common';
+
+export const styles = StyleSheet.create({
+  container: {
+    marginHorizontal: Spacing.medium2,
+    backgroundColor: Color.chineseBlack,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.small4,
+  },
+  plusLogo: {
+    position: Position.absolute,
+    left: Percentages.percent38,
+    top: Spacing.small3,
+    width: Percentages.percent35,
+  },
+  text: {
+    marginLeft: Percentages.percent10,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontSmall2,
+    lineHeight: Spacing.large3,
+  },
+});

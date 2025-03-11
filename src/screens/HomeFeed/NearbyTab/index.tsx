@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
@@ -42,6 +41,7 @@ import HorizontalEventCalendar from './components/HorizontalCalendar';
 import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { ProfileCard } from '../ProfileCard';
+import AdvertiseView from '../AdvertiseView';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -84,10 +84,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   useFocusEffect(
     useCallback(() => {
       if (!isGuestLogin) {
-        fetchCalendarMonthEvents(
-          startDate,
-          endDate,
-        );
+        fetchCalendarMonthEvents(startDate, endDate);
       }
     }, [currentDate]),
   );
@@ -127,7 +124,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       if (!isGuestLogin) {
         getFriendsLookingToPlay(initialPageCount);
         getGameRequests({ page: initialPageCount });
-        if(location){
+        if (location) {
           handleFriendsPlaying({
             latitude: location.latitude,
             longitude: location.longitude,
@@ -140,14 +137,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
             extraParam,
           );
         }
-        if(currentDate){
-          fetchCalendarMonthEvents(
-            startDate,
-            endDate,
-          );
+        if (currentDate) {
+          fetchCalendarMonthEvents(startDate, endDate);
         }
-        
-       
       }
     }
   }, [isRefreshing]);
@@ -261,13 +253,14 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
         <>
-          {userData && userData?.profile_step < Steps.Step7
-            ? <ProfileCard />
-            : null}
+          {userData && userData?.profile_step < Steps.Step7 ? (
+            <ProfileCard />
+          ) : null}
           {!isGuestLogin ? (
             <HorizontalEventCalendar events={calendarEventsInfo} />
           ) : null}
           <NearbyGridView />
+          <AdvertiseView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>
               <ProfileCircleHeader

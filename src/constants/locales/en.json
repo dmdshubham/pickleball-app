@@ -364,7 +364,8 @@
       "Friends": "friends",
       "Playing": "playing",
       "PlayingPickleball": "playing pickleball",
-      "at": "at"
+      "at": "at",
+      "UnlockExclusiveFeatures": "Unlock exclusive features"
     },
     "availability": {
       "Availability_Header": "When do you play?",
@@ -824,8 +825,8 @@
       "groupCreatedClickToStart": "Groups have been created, click to start matches.",
       "gameCompleted": "Game Completed",
       "uncancelGame": "Uncancel game",
-      "uncancelGameDes":"Are you sure you want to uncancel this game?",
-      "letterC":"C",
+      "uncancelGameDes": "Are you sure you want to uncancel this game?",
+      "letterC": "C",
       "any": "any"
     },
     "toast": {
@@ -938,6 +939,6 @@
     "muteUserError": "Error muting user",
     "banUserHeading": "Ban User",
     "banUserDesc": "Are you sure you want to ban this user permanently?",
-    "samePlayerAlert":"The selected 'In' and 'Out' players cannot be the same. Please choose different players."
+    "samePlayerAlert": "The selected 'In' and 'Out' players cannot be the same. Please choose different players."
   }
 }

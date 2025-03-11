@@ -5,8 +5,8 @@ import Svg, { G, Path } from 'react-native-svg';
 const PickleballLogo = props => {
   return (
     <Svg
-      width="272"
-      height="47"
+      width={props?.width ?? '272'}
+      height={props?.height ?? '47'}
       viewBox="0 0 3856 764"
       fill="none"
       xmlns="http://www.w3.org/2000/svg">
