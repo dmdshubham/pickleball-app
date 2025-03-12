@@ -12,6 +12,7 @@ import { FlatList, Image, TouchableOpacity, View } from 'react-native';
 import { friendList } from '../../../../data/DummyDataList';
 import { Friend, RenderFriendsProps } from '../types';
 import { styles } from './styls';
+import ComingUp from '@components/ComingUp';
 
 const InviteContacts: React.FC = () => {
   const [selectedFriends, setSelectedFriends] = useState<Friend[]>([]);
@@ -59,7 +60,8 @@ const InviteContacts: React.FC = () => {
 
   return (
     <View style={styles.friendsContainer}>
-      <FlatList
+      <ComingUp />
+      {/* <FlatList
         data={friendList}
         extraData={selectedFriends}
         keyExtractor={item => item.uuid}
@@ -72,7 +74,7 @@ const InviteContacts: React.FC = () => {
         color={Color.arcticLime}
         role={ButtonRole.primary}
         title={t('Labels.brackets.sendInvites')}
-      />
+      /> */}
     </View>
   );
 };
