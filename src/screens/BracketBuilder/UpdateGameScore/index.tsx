@@ -207,7 +207,8 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
             <EditableScoreCard
               scoreListContentContainer={[
                 updateScoreStyles.scoreListContainerStyle,
-                globalStyles.flex1,
+                filterScoreFormat?.[CountInt.count0]?.max_games ===
+                  CountInt.count1 && globalStyles.flex1,
               ]}
               listStyle={updateScoreStyles.scoreListStyle}
               matchesScoreCard
