@@ -309,11 +309,22 @@ const MatchesList = ({
         scoreFormatId={item?.score_format_uuid}
         roundScores={item?.scores}
         onPressScore={() => {
-          push(screens.UPDATE_GAME_SCORE, {
-            matchInfo: item,
-            pickupGameDetails: pickupGameInfo,
-            currentTabIndex: activeRound,
-          });
+          if (
+            !isOrganizer &&
+            pickupGameInfo?.pickup_game.allow_players_to_enter_score
+          ) {
+            push(screens.UPDATE_GAME_SCORE, {
+              matchInfo: item,
+              pickupGameDetails: pickupGameInfo,
+              currentTabIndex: activeRound,
+            });
+          } else if (isOrganizer) {
+            push(screens.UPDATE_GAME_SCORE, {
+              matchInfo: item,
+              pickupGameDetails: pickupGameInfo,
+              currentTabIndex: activeRound,
+            });
+          }
         }}
         disabledScoreClick={isGameCancelled}
         handleOnChangeScore={val => handleChangeScore(val, item.match_uuid)}

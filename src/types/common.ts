@@ -518,6 +518,7 @@ export interface GetPickupGameTypes {
   uuid: string;
   stop_automation_prior_to_start: string;
   game_format_id: number;
+  allow_players_to_enter_score:boolean
 }
 
 export interface PickupGameDaysTypes {
