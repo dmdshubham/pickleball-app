@@ -81,7 +81,9 @@
     "YES": "Yes",
     "COMPLETE_ALL_MATCHES": "Complete all Matches",
     "BAN": "Ban",
-    "START_MATCHES": "Start matches"
+    "START_MATCHES": "Start matches",
+    "NO": "No",
+    "CONTINUE_ANYWAY":"Continue anyway"
   },
 
   "Placeholders": {
@@ -826,7 +828,11 @@
       "uncancelGame": "Uncancel game",
       "uncancelGameDes": "Are you sure you want to uncancel this game?",
       "letterC": "C",
-      "any": "any"
+      "any": "any",
+      "completeEntireMatch":"Complete entire match",
+      "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
+      "anyCourt":"Any Court",
+      "court":" Court"
     },
     "toast": {
       "success": "Success",
