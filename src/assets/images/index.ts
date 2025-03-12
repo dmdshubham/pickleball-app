@@ -129,6 +129,7 @@ import plusLogo from './plusLogo';
 import PickleballCentral from './pickleballCentral';
 import MessageIcon from './messageIcon';
 import BlackBatIcon from './blackBatIcon';
+import ClockTime from './ClockTime';
 export {
   ProfileEdit,
   Camera,
@@ -261,6 +262,7 @@ export {
   PickleballCentral,
   MessageIcon,
   BlackBatIcon,
+  ClockTime,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

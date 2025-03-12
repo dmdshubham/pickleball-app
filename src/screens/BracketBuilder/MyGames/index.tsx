@@ -166,7 +166,7 @@ const MyGames = () => {
       case BracketBuilderEnum.EDIT:
         navigate(PICKUP_CREATED_GAMES, {
           gameId: gameId,
-          isGameAccepted: true,
+
           isOrganiser: data?.is_organizer,
           gameFormatId: gameFormatId,
           gameDayId: data?.upcoming_game_days[0]?.uuid,
@@ -213,7 +213,6 @@ const MyGames = () => {
   ) => {
     navigate(PICKUP_CREATED_GAMES, {
       gameId: gameId,
-      isGameAccepted: true,
       isOrganiser: isOrganizer,
       gameFormatId: gameFormatId,
       gameDayId: gameDayId,
@@ -242,7 +241,6 @@ const MyGames = () => {
     navigate(PICKUP_CREATED_GAMES, {
       gameName: gameName,
       gameId: gameId,
-      isGameAccepted: false,
       isOrganiser: isUserOrganizer(organizerUuid),
       gameFormatId: gameFormatId,
       gameDayId: gameDayId,
@@ -271,7 +269,6 @@ const MyGames = () => {
     navigate(PICKUP_CREATED_GAMES, {
       gameName: selectedGameData?.name,
       gameId: selectedGameData?.uuid,
-      isGameAccepted: true,
       isOrganiser: selectedGameData?.is_organizer,
       gameFormatId: selectedGameData?.game_format_id,
       gameDayId: item.uuid,

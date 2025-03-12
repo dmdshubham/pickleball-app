@@ -3,6 +3,7 @@ interface ItemProps {
   date: string;
   time: string; // minutes of read
   image?: string;
+  desc?: string;
 }
 export interface ListItemProps {
   item: ItemProps;

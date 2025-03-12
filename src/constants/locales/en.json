@@ -81,7 +81,9 @@
     "YES": "Yes",
     "COMPLETE_ALL_MATCHES": "Complete all Matches",
     "BAN": "Ban",
-    "START_MATCHES": "Start matches"
+    "START_MATCHES": "Start matches",
+    "NO": "No",
+    "CONTINUE_ANYWAY":"Continue anyway"
   },
 
   "Placeholders": {
@@ -832,7 +834,11 @@
       "uncancelGame": "Uncancel game",
       "uncancelGameDes": "Are you sure you want to uncancel this game?",
       "letterC": "C",
-      "any": "any"
+      "any": "any",
+      "completeEntireMatch":"Complete entire match",
+      "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
+      "anyCourt":"Any Court",
+      "court":" Court"
     },
     "toast": {
       "success": "Success",
@@ -944,6 +950,7 @@
     "muteUserError": "Error muting user",
     "banUserHeading": "Ban User",
     "banUserDesc": "Are you sure you want to ban this user permanently?",
-    "samePlayerAlert": "The selected 'In' and 'Out' players cannot be the same. Please choose different players."
+    "samePlayerAlert": "The selected 'In' and 'Out' players cannot be the same. Please choose different players.",
+    "joinFriendWithQr": "Your Friend is joined game successfully!"
   }
 }
