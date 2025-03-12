@@ -6,8 +6,14 @@ import {
 } from '@assets/images';
 import Card from '@components/Card';
 import Text from '@components/Text';
-import { Color, Dimension, Fonts, FontSizes } from '@constants/common';
-import { TouchableOpacity, View } from 'react-native';
+import {
+  Color,
+  Dimension,
+  Fonts,
+  FontSizes,
+  windowWidth,
+} from '@constants/common';
+import { Image, TouchableOpacity, View } from 'react-native';
 import { createStyles } from '../../../screens/ProfileFavCourts/styles';
 import {
   getConvertedDistance,
@@ -22,6 +28,10 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { isGuestUser } from '@utils/authRoles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import CourtIcon from '@assets/images/court/court';
+import Netline from '@assets/images/court/netline';
+import Group from '@assets/images/court/group';
+import Member from '@assets/images/court/member';
 
 interface ListItemProps {
   item: Court;
@@ -111,18 +121,20 @@ const ListItem = ({
     <TouchableOpacity onPress={toggleSelectedItem}>
       <Card
         cardStyle={[
-          shouldApplyFavBorder() ? styles.favItemBorder : null,
-          { backgroundColor: theme.colors.searchInputBackground },
+          { backgroundColor: theme.colors.findContactBackground, padding: 0 },
         ]}>
         <View style={styles.cardContainer}>
-          <View style={styles.cardTextItem}>
-            <Text
-              content={item?.court_name}
-              color={theme.colors.text}
-              fontSize={FontSizes.fontMedium5}
-              fontFamily={Fonts.workSansMedium}
-            />
-            {!hideDistance && item?.distance_from_loc
+          <View style={{ flexDirection: 'row' }}>
+            <View style={styles.cardTextItem}>
+              <Text
+                content={item?.court_name}
+                color={theme.colors.text}
+                fontSize={FontSizes.fontSmall4}
+                fontFamily={Fonts.workSansMedium}
+                style={{ lineHeight: 20 }}
+                numberOfLines={1}
+              />
+              {/* {!hideDistance && item?.distance_from_loc
               ? (() => {
                   const distance = getConvertedDistance(item.distance_from_loc);
                   return distance !== ZERO_MILES ? (
@@ -141,9 +153,9 @@ const ListItem = ({
                     </View>
                   ) : null;
                 })()
-              : null}
+              : null} */}
 
-            {item?.court_availability ? (
+              {/* {item?.court_availability ? (
               <Text
                 content={`${item?.court_availability}`}
                 links={[
@@ -162,29 +174,83 @@ const ListItem = ({
                 fontFamily={Fonts.workSansMedium}
                 style={styles.opensText}
               />
-            ) : null}
+            ) : null} */}
 
-            {item?.badges ? (
-              <View style={styles.badgeContainer}>
-                <Text
-                  content={item?.badges}
+              {/* {item?.badges ? (
+                <View style={styles.badgeContainer}>
+                  <Text
+                    content={item?.badges}
+                    color={theme.colors.text}
+                    fontSize={FontSizes.fontSmall2}
+                    fontFamily={Fonts.sfProRegular}
+                  />
+                </View>
+              ) : null} */}
+            </View>
+            {checkIfFav(item) && (
+              <View style={styles.iconContainer}>
+                <FavouriteSelected
+                  width={24}
+                  height={24}
                   color={theme.colors.text}
-                  fontSize={FontSizes.fontSmall2}
-                  fontFamily={Fonts.sfProRegular}
                 />
               </View>
-            ) : null}
-          </View>
-          <View style={styles.iconContainer}>
-            {!isBorderSelection && (
-              <TouchableOpacity onPress={handlePress}>
-                {checkIfFav(item) ? (
-                  <FavouriteSelected color={theme.colors.text} />
-                ) : (
-                  <FavouriteUnselected color={theme.colors.text} />
-                )}
-              </TouchableOpacity>
             )}
+          </View>
+
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}>
+            <View>
+              <Image
+                source={require('../../../../src/assets/images/court-img.png')}
+                style={styles.courtImage}
+              />
+            </View>
+            <View style={{ gap: 6 }}>
+              <View style={styles.courtItemContainer}>
+                <Group />
+                <Text
+                  content={'10 Friends playing'}
+                  style={styles.playingText}
+                />
+              </View>
+              <View style={styles.courtItemContainer}>
+                <CourtIcon />
+                <Text
+                  content={`${item?.total_courts} Courts`}
+                  style={styles.text}
+                />
+              </View>
+              {item?.surface_and_features && (
+                <View style={styles.courtItemContainer}>
+                  <Netline />
+                  <Text
+                    content={item?.surface_and_features}
+                    style={styles.text}
+                  />
+                </View>
+              )}
+              {item?.badges && (
+                <View style={styles.courtItemContainer}>
+                  <Member />
+                  <Text content={item?.badges} style={styles.text} />
+                </View>
+              )}
+            </View>
+          </View>
+        </View>
+        <View style={styles.cardBottom}>
+          <View style={styles.footerView}>
+            <Location_marker width={20} height={20} color={Color.aquaMarine1} />
+            <Text
+              content={[item?.city, item?.state, item?.country]
+                .filter(Boolean)
+                .join(', ')}
+              style={styles.text}
+            />
           </View>
         </View>
       </Card>
