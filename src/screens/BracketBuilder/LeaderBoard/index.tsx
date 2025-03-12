@@ -133,6 +133,7 @@ const LeaderBoard = ({
         gameEmptyList()
       ) : (
         <FlatList
+          showsVerticalScrollIndicator={false}
           style={styles.leaderBoardContainer}
           contentContainerStyle={styles.leaderBoardView}
           data={playerData?.stats}
