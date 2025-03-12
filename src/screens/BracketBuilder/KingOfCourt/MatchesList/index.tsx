@@ -70,7 +70,7 @@ import { useGameComplete } from '@screens/BracketBuilder/LeaderBoard/hooks/useGa
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { ShowGlobalToast, Toast } from '@utils/toastProvider';
-
+ 
 const MatchesList = ({
   gameDayId,
   isOrganizer,
@@ -124,12 +124,16 @@ const MatchesList = ({
     match_uuid: string;
     playersList: MatchPlayerTypeProps[];
   }>();
-  const { setGameComplete, gameComplete, clearGameComplete } =
-    useGameComplete();
+  const {
+    setGameComplete,
+    gameComplete,
+    clearGameComplete,
+    loading: gameCompleteLoading,
+  } = useGameComplete();
   const matchIdRef = useRef<string>('');
   const [cancelMatchLoading, setCancelMatchLoading] = useState<boolean>(false);
   const [showErrorToast, setShowErrorToast] = useState<boolean>(false);
-
+ 
   useEffect(() => {
     if (
       isOrganizer &&
@@ -144,7 +148,7 @@ const MatchesList = ({
     }
     return () => clearGameComplete();
   }, [gameComplete]);
-
+ 
   useFocusEffect(
     useCallback(() => {
       if (gameId && gameDayId) {
@@ -159,7 +163,7 @@ const MatchesList = ({
       }
     }, [gameId, gameDayId, activeMatchPoolIndex]),
   );
-
+ 
   useEffect(() => {
     if (
       (gameDayData?.Status === PickupGameStatusType.PoolsCreated ||
@@ -170,7 +174,7 @@ const MatchesList = ({
       fetchPoolIdAndSize(gameDayId);
     }
   }, [gameDayId, gameDayData?.Status]);
-
+ 
   useFocusEffect(
     useCallback(() => {
       if (
@@ -186,11 +190,11 @@ const MatchesList = ({
       }
     }, [matchesPools?.pools, gameDayData?.Status, activeRound]),
   );
-
+ 
   const handleClickOutside = () => {
     cardRefs.current?.hide();
   };
-
+ 
   const handleChangeScore = (scoreId: string, uuid: string) => {
     const params = {
       uuid: uuid,
@@ -212,7 +216,7 @@ const MatchesList = ({
       }
     });
   };
-
+ 
   const _handleCancelGame = () => {
     setOpenCancelGameModal(false);
     if (matchIdRef.current) {
@@ -237,7 +241,7 @@ const MatchesList = ({
         .finally(() => setCancelMatchLoading(false));
     }
   };
-
+ 
   const _handleUnCancelGame = () => {
     setShowUnCancelGameModal(false);
     if (matchIdRef.current) {
@@ -262,19 +266,19 @@ const MatchesList = ({
         .finally(() => setCancelMatchLoading(false));
     }
   };
-
+ 
   const renderItem = ({ item, index }: GameCardItemProps) => {
     const gameType =
       pickupGameInfo?.pickup_game?.format_id === CountInt.count7 ||
       pickupGameInfo?.pickup_game?.format_id === CountInt.count1
         ? BracketFormatEnum.DOUBLES
         : BracketFormatEnum.SINGLES;
-
+ 
     const isGameCancelled =
-    Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS &&
-    Number(item?.match_completed_type) ===
-      MatchCompletedEnum.CANCELED_MATCH_COMPLETED_TYPE;
-
+      Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS &&
+      Number(item?.match_completed_type) ===
+        MatchCompletedEnum.CANCELED_MATCH_COMPLETED_TYPE;
+ 
     const allPlayerOfMatch = [
       item.player_one_info,
       item?.player_two_info,
@@ -340,19 +344,19 @@ const MatchesList = ({
       />
     );
   };
-
+ 
   const _handleSelectPlayer = (val: FriendsDataPropType) => {
     setInPlayerDetails(val);
     setShowSearchPlayerModal(false);
     setShowSubstituteAlert(true);
   };
-
+ 
   const _handleBlankSubstitution = () => {
     setInPlayerDetails(undefined);
     setShowSearchPlayerModal(false);
     setShowSubstituteAlert(true);
   };
-
+ 
   const SubstitutePlayerComponent = () => {
     let player_name = outPlayerDetails?.name.split(' ') ?? '';
     return (
@@ -383,23 +387,22 @@ const MatchesList = ({
       </View>
     );
   };
-
+ 
   const handleComplete = () => {
-    setOpenCompleteGameModal(false);
-    setGameComplete(gameDayId);
+    setOpenCompleteGameModal(true);
   };
-
+ 
   const _handlePoolTabChange = ({ tabItem, idx }: SwitchTabPropsTypes) => {
     setActiveRound(idx);
     getMatchesFromPool(tabItem.pool_id);
     setPlayerCount(tabItem.team_size);
     dispatch(setActiveMatchPoolIndex(idx));
   };
-
+ 
   let updateMatchesData = poolMatches
     ? updatePoolsMatches(poolMatches?.results?.system_matches_info)
     : [];
-
+ 
   const _handleStartMatches = async () => {
     if (gameDayId && matchesPools) {
       const poolsIds = matchesPools?.pools.map(val => val.pool_id);
@@ -481,11 +484,13 @@ const MatchesList = ({
       setShowErrorToast(true);
     }
   };
-
+ 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       {loading || isLoading ? (
-        <ActivityIndicatorComponent visible={loading || isLoading} />
+        <ActivityIndicatorComponent
+          visible={loading || isLoading || gameCompleteLoading}
+        />
       ) : (
         <>
           <ActivityIndicatorComponent
@@ -527,7 +532,7 @@ const MatchesList = ({
                           </TouchableOpacity>
                         </View>
                       )}
-
+ 
                     {/* {isOrganizer && (
                       <TouchableOpacity
                         onPress={() => setBackToRoundModal(true)}
@@ -540,7 +545,7 @@ const MatchesList = ({
                         />
                       </TouchableOpacity>
                     )} */}
-
+ 
                     {matchesPools && (
                       <ScrollView
                         showsHorizontalScrollIndicator={false}
@@ -701,7 +706,10 @@ const MatchesList = ({
         isSheetVisible={openCompleteGameModal}
         setSheetVisible={setOpenCompleteGameModal}
         content={'Labels.brackets.completeGameDayAlertMessage'}
-        onPressFilledButton={() => setOpenCompleteGameModal(false)}
+        onPressFilledButton={() => {
+          setGameComplete(gameDayId);
+          setOpenCompleteGameModal(false);
+        }}
         onPressTransparentButton={() => setOpenCompleteGameModal(false)}
       />
       <SubPlayerModal
@@ -759,5 +767,5 @@ const MatchesList = ({
     </CommonSafeAreaView>
   );
 };
-
+ 
 export default MatchesList;
