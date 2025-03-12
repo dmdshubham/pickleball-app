@@ -58,7 +58,6 @@ const BracketPools = ({
 }: BracketPoolsParams) => {
   const { t } = useTranslation();
 
-  const [checkLockSwitch, setCheckLockSwitch] = useState(false);
   const [userData, setUserData] = useState<PoolPlayerType[]>();
   const [defaultUserData, setDefaultUserData] = useState<PoolPlayerType[]>();
   const [poolsListOrder, setPoolsListOrder] = useState<PoolsListOrderType[]>(
@@ -85,7 +84,12 @@ const BracketPools = ({
     useGetOptimalGroup();
 
   // STEP:2 Lock Opt in/Out API
-  const { optInGameDayResponse, optInGameDay } = useOptInGameDay();
+  const {
+    optInGameDayResponse,
+    optInGameDay,
+    setCheckLockSwitch,
+    checkLockSwitch,
+  } = useOptInGameDay();
 
   // STEP:3 After select value from dropdown create pool
   const {
@@ -162,7 +166,6 @@ const BracketPools = ({
   // STEP:2
   const onCheckLockSwitch = (isEnabled: boolean) => {
     optInGameDay(gameDayId, isEnabled);
-    setCheckLockSwitch(isEnabled);
   };
 
   // STEP:3
