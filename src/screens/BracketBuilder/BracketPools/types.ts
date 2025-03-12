@@ -140,8 +140,8 @@ export interface UpdateScoreForMatesApiParams {
   uuid: string;
   match_status: number;
   match_completed_type: number;
-  team_winner_uuid: string;
-  team_loser_uuid: string;
+  team_winner_uuid?: string;
+  team_loser_uuid?: string;
   team_one_game_one_score?: number;
   team_two_game_one_score?: number;
   game_one_status?: number;

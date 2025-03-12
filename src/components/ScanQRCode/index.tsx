@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { TouchableOpacity, View } from 'react-native';
 import {
   Camera,
@@ -15,7 +15,9 @@ import {
   CountInt,
   FontSizes,
   IconSize,
+  Length,
   Thickness,
+  Timeout,
 } from '@constants/common';
 import { CrossIcon, QrScanIcon } from '@assets/images';
 import { ANIMATION_TYPE } from '@constants/enum';
@@ -28,14 +30,15 @@ interface ScanQRCodeProps {
   scannedValue?: (val: string | undefined) => void;
 }
 
-export const ScanQRCode = ({
+const ScanQRCodeComponent = ({
   isVisible,
   onRequestClose,
   scannedValue,
 }: ScanQRCodeProps) => {
   const { hasPermission, requestPermission } = useCameraPermission();
   const [hasScanned, setHasScanned] = useState<boolean>(false);
-  const [isPermissionRequested, setIsPermissionRequested] = useState<boolean>(false);
+  const [isPermissionRequested, setIsPermissionRequested] =
+    useState<boolean>(false);
 
   const device = useCameraDevice(CameraTypeEnum.back);
 
@@ -45,14 +48,24 @@ export const ScanQRCode = ({
     }
   }, [isVisible, hasPermission, isPermissionRequested]);
 
+  useEffect(() => {
+    if (!isVisible && hasScanned) {
+      const timer = setTimeout(() => {
+        setHasScanned(false);
+      }, Timeout.timeoutHalfSec);
+      return () => clearTimeout(timer);
+    }
+  }, [isVisible, hasScanned]);
+
   const codeScanner = useCodeScanner({
     codeTypes: ['qr', 'ean-13'],
     onCodeScanned: codes => {
-      if (!hasScanned) {
+      if (!hasScanned && codes.length > Length.length0) {
         setHasScanned(true);
-        scannedValue && scannedValue(codes[CountInt.count0]?.value);
+        if (scannedValue) {
+          scannedValue(codes[CountInt.count0]?.value);
+        }
         onRequestClose();
-        setHasScanned(false);
       }
     },
   });
@@ -88,7 +101,7 @@ export const ScanQRCode = ({
                   style={scanQRStyles.scanCameraStyle}
                   codeScanner={codeScanner}
                   device={device}
-                  isActive={true}
+                  isActive={isVisible && !hasScanned}
                 />
               </View>
               <View style={scanQRStyles.overlayContainer}>
@@ -117,3 +130,6 @@ export const ScanQRCode = ({
     </CustomBottomSheet>
   );
 };
+
+ScanQRCodeComponent.displayName = 'ScanQRCode';
+export const ScanQRCode = ScanQRCodeComponent;

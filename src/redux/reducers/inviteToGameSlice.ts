@@ -5,12 +5,14 @@ import {
   inviteFriendsToPickupGameApi,
   inviteGroupToGameApi,
   inviteGroupToPickupGameApi,
+  invitePickupFriendWithQRApi,
 } from '@apis/Services/gameInviteApiService';
 import { GameInviteEndpointParams } from '@apis/Types';
-import { SliceNames } from '@constants/common';
+import { SliceNames, Timeout, ToastEnumType } from '@constants/common';
 import { Status } from '@enums/ENUM';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { AddFriendsToInviteProps } from '../../types/common';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 interface InitialStatePropTypes {
   gameInviteData: null;
@@ -18,6 +20,7 @@ interface InitialStatePropTypes {
   loading: boolean;
   error: null;
   friendsToInviteInfo: AddFriendsToInviteProps[] | null;
+  joinGameStatus:null
 }
 
 const inviteFriendsInitialState: InitialStatePropTypes = {
@@ -26,6 +29,7 @@ const inviteFriendsInitialState: InitialStatePropTypes = {
   loading: false,
   error: null,
   friendsToInviteInfo: null,
+  joinGameStatus:null
 };
 
 export const inviteFriendsToGame = createAsyncThunk(
@@ -79,6 +83,18 @@ export const invitePickupGroupsToGame = createAsyncThunk(
     }
   },
 );
+export const invitePickupFriendWithQR = createAsyncThunk(
+  `${SliceNames.gameInvite}/pickupGameFriendInviteWithQR`,
+  async (params: GameInviteEndpointParams, { rejectWithValue }) => {
+    try {
+      const response = await invitePickupFriendWithQRApi(params);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.INVITE_GROUP_GAME);
+      return rejectWithValue(error);
+    }
+  },
+);
 
 const inviteToGameSlice = createSlice({
   name: SliceNames.gameInvite,
@@ -92,6 +108,9 @@ const inviteToGameSlice = createSlice({
     },
     setFriendsToInviteInfo: (state, action) => {
       state.friendsToInviteInfo = action.payload;
+    },
+    resetJoinGameStatus: state => {
+      state.joinGameStatus = null;
     },
   },
   extraReducers: builder => {
@@ -144,7 +163,7 @@ const inviteToGameSlice = createSlice({
       .addCase(invitePickupGroupsToGame.pending, state => {
         state.loading = true;
         state.error = null;
-        pickupGameInviteData = null;
+        state.pickupGameInviteData = null;
       })
       .addCase(invitePickupGroupsToGame.fulfilled, (state, action) => {
         state.loading = false;
@@ -155,6 +174,28 @@ const inviteToGameSlice = createSlice({
         state.error = action.error.message;
         state.pickupGameInviteData = null;
       });
+    builder
+      .addCase(invitePickupFriendWithQR.pending, state => {
+        state.loading = true;
+        state.error = null;
+        state.joinGameStatus = null;
+      })
+      .addCase(invitePickupFriendWithQR.fulfilled, (state, action) => {
+        state.loading = false;
+        state.joinGameStatus = Status.SUCCESS;
+        ShowGlobalToast('Alert.joinFriendWithQr', ToastEnumType.success,Timeout.timeout2Sec,
+        );
+      })
+      .addCase(invitePickupFriendWithQR.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+        state.joinGameStatus = Status.REJECTED;
+        ShowGlobalToast(
+          action?.payload?.response?.error,
+          ToastEnumType.error,
+          Timeout.timeout2Sec,
+        );
+      });
   },
 });
 
@@ -162,5 +203,6 @@ export const {
   resetGameInviteData,
   resetPickupGameInviteData,
   setFriendsToInviteInfo,
+  resetJoinGameStatus
 } = inviteToGameSlice.actions;
 export default inviteToGameSlice.reducer;

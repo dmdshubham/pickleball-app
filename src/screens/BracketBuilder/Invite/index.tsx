@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   KeyboardAvoidingView,
   SafeAreaView,
@@ -9,11 +9,11 @@ import { useTranslation } from 'react-i18next';
 
 import Header from '@components/Header';
 import { Color } from '@constants/common';
-import { useRoute } from '@react-navigation/native';
+import { useFocusEffect, useRoute } from '@react-navigation/native';
 import globalStyles from '@styles/globalStyles';
-import { goBack } from '@utils/navUtils';
+import { goBack, navigate } from '@utils/navUtils';
 import { isiOS } from '@constants/platform';
-import { BehaviourType } from '@enums/ENUM';
+import { BehaviourType, Status } from '@enums/ENUM';
 import InviteTopTab from './inviteTopTab';
 import { styles } from './style';
 import PlayerSearchModal from '../components/PlayerSearchModal';
@@ -25,6 +25,7 @@ import { UserProfileLink } from '../../../data/DummyDataList';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import { updateScannedUserData } from '../../../models/playerModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
 
 const InviteFriendsGroupContact = () => {
   const { t } = useTranslation();
@@ -33,13 +34,18 @@ const InviteFriendsGroupContact = () => {
   const { friendsToInviteInfo } = useSelector(
     (state: RootState) => state.reducer.inviteToGame,
   );
-  
+
   const { getUserProfileDetails } = useGetUserProfile();
 
   const { initialTab, gameId, gameDayId } = route.params;
 
   const [isSearchEnable, setIsSearchEnable] = useState(false);
-  const [loading, setLoading] = useState(false);
+
+  const {
+    joinGameStatus,
+    loading: inviteLoading,
+    pickupGameInviteFriendWithQRScan,
+  } = useGameInvite();
 
   const selectedPlayerToInvite =
     friendsToInviteInfo &&
@@ -111,20 +117,26 @@ const InviteFriendsGroupContact = () => {
     }
   };
 
-  const _handleQRCodeScan = (val: string, game_id: string) => {
+  useFocusEffect(
+    useCallback(() => {
+      if (joinGameStatus === Status.SUCCESS) {
+        goBack();
+      }
+    }, [joinGameStatus]),
+  );
+
+  const _handleQRCodeScan = useCallback((val: string) => {
     const linkId = val?.replace(UserProfileLink, '');
-    setLoading(true);
-    getUserProfileDetails(linkId)
-      .then(response => {
-        let updatedData = updateScannedUserData(response);
-        handleAddFriendsToGame(game_id, updatedData);
-      })
-      .finally(() => setLoading(false));
-  };
+    pickupGameInviteFriendWithQRScan({
+      gameId,
+      friends_id: linkId,
+      gameDayId: gameDayId,
+    });
+  }, []);
 
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
-      <ActivityIndicatorComponent visible={loading} />
+      {inviteLoading && <ActivityIndicatorComponent visible={inviteLoading} />}
       <KeyboardAvoidingView
         style={globalStyles.flex1}
         behavior={isiOS ? BehaviourType.PADDING : BehaviourType.HEIGHT}>
@@ -143,7 +155,7 @@ const InviteFriendsGroupContact = () => {
             gameId={gameId}
             gameDayId={gameDayId}
             onPressDelete={val => handleAddFriendsToGame(gameId, val)}
-            onScanQRCode={val => _handleQRCodeScan(val, gameId)}
+            onScanQRCode={_handleQRCodeScan}
           />
         </View>
         <PlayerSearchModal

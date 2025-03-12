@@ -487,7 +487,11 @@ const BracketPools = ({
                 gameDayData?.Status == PickupGameStatusType.GameComplete ? (
                   <Text
                     style={styles.courtNumberText}
-                    content={gameDayData.PoolMaxCourt}
+                    content={
+                      gameDayData.PoolMaxCourt == CountInt.countMinus1
+                        ? t('Labels.brackets.anyCourt')
+                        : gameDayData.PoolMaxCourt + t('Labels.brackets.court')
+                    }
                   />
                 ) : (
                   <CustomeDropDown
@@ -550,7 +554,9 @@ const BracketPools = ({
                       renderItem={renderItem}
                       onDragEnd={handleDragEnd}
                     />
-                    {gameDayData?.Status == PickupGameStatusType.OptIn ? (
+                    {gameDayData?.Status === PickupGameStatusType.OptIn ||
+                    gameDayData?.Status ===
+                      PickupGameStatusType.PoolsCreated ? (
                       <Button
                         onPress={() => saveSettings()}
                         color={Color.chineseBlack}

@@ -374,7 +374,6 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       const response = await sendNewPickupGameDetails(data);
       if (response) {
         navigate(PICKUP_CREATED_GAMES, {
-          isGameAccepted: true,
           isOrganiser: true,
           gameFormatId: pickupGameFormatId,
           gameId: response?.data?.results?.pickup_game?.uuid,

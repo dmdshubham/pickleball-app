@@ -64,7 +64,6 @@ const GameNotAcceptedCard: React.FC<GameNotAcceptedCardProps> = ({
   const showGameInfo = () => {
     navigate(PICKUP_CREATED_GAMES, {
       gameId: gameData.uuid,
-      isGameAccepted: false,
       isOrganiser: isUserOrganiser(),
       gameFormatId: gameData.game_format_id,
       gameDayId: gameData.game_day_id,
