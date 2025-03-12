@@ -175,7 +175,7 @@ const MatchesList = ({
     useCallback(() => {
       if (
         (gameDayData?.Status === PickupGameStatusType.MatchStarted ||
-          currentGameDayInfo?.status === PickupGameStatusType.GameComplete) &&
+          gameDayData?.Status === PickupGameStatusType.GameComplete) &&
         matchesPools &&
         matchesPools?.pools.length > CountInt.count0
       ) {
