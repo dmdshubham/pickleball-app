@@ -828,7 +828,8 @@
       "letterC":"C",
       "any": "any",
       "anyCourt":"Any Court",
-      "court":" Court"
+      "court":" Court",
+      "comingSoon":"Coming Soon...!"
     },
     "toast": {
       "success": "Success",
