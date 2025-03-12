@@ -14,7 +14,7 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { HOME_FEED } from '@constants/screens';
+import { GAME_LIST, HOME_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import LocationModal from '@components/LocationModal';
@@ -44,6 +44,7 @@ import { ProfileCard } from '../ProfileCard';
 import AdvertiseView from '../AdvertiseView';
 import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
+import { navigate } from '@utils/navUtils';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -249,6 +250,11 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       ? t('Labels.homeFeed.Friends')
       : t('Labels.exploreScreen.friend');
   };
+  const handleOnPress = item => {
+    if (item?.heading === 'Games') {
+      navigate(GAME_LIST);
+    }
+  };
   return (
     <View style={styles.container}>
       {loading ? (
@@ -261,7 +267,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           {!isGuestLogin ? (
             <HorizontalEventCalendar events={calendarEventsInfo} />
           ) : null}
-          <CardGrid />
+          <CardGrid handleOnPress={handleOnPress} />
           <NearbyGridView />
           <AdvertiseView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
