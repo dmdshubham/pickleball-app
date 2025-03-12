@@ -188,13 +188,10 @@ const EditableScoreCard = React.forwardRef(
     const handleInputChange = (val: number, index: number) => {
       setErrorIndexes(prevState => {
         if (val > Number(maxScore)) {
-          if (!prevState.includes(index)) {
-            return [...prevState, index];
-          }
+          return prevState.includes(index) ? prevState : [...prevState, index];
         } else {
-          return prevState.filter(i => i !== index);
+          return prevState.filter(i => i !== index); // Remove from errorIndexes if valid
         }
-        return prevState;
       });
     };
 
@@ -315,7 +312,7 @@ const EditableScoreCard = React.forwardRef(
             editableScoreCardStyles.absoluteStyles,
           style,
         ]}>
-        {!isGameComplete && !isUpdateScore && totalRounds > Length.length1 ? (
+        {!isUpdateScore && totalRounds > Length.length1 ? (
           <View style={editableScoreCardStyles.mainScoreAbsoluteStyle}>
             <ScoreInput
               roundType={BracketBuilderEnum.SINGLE}
@@ -442,7 +439,15 @@ const EditableScoreCard = React.forwardRef(
               contentContainerStyle={scoreListContentContainer}
               scrollEnabled={false}
               renderItem={({ item, index }) => {
-                const hasError = errorIndexes.includes(index);
+                // Check if the score is greater than maxScore (even without editing)
+                const isScoreExceeded =
+                  !scoreEditable &&
+                  (item.teamOneScore > Number(maxScore) ||
+                    item.teamTwoScore > Number(maxScore));
+                // Check if the input field was edited and had an error
+                const hasError =
+                  errorIndexes.includes(index) || isScoreExceeded;
+
                 return (
                   <View
                     style={[
@@ -462,12 +467,12 @@ const EditableScoreCard = React.forwardRef(
                         isAndroid && onPressScore && onPressScore();
                       }}>
                       <ScoreInput
-                       onPressInput={() => {
-                        if (disabledScoreClick) return;
-                        else {
-                          isiOS && onPressScore && onPressScore();
-                        }
-                      }}
+                        onPressInput={() => {
+                          if (disabledScoreClick) return;
+                          else {
+                            isiOS && onPressScore && onPressScore();
+                          }
+                        }}
                         roundType={
                           totalRounds > Length.length1
                             ? BracketBuilderEnum.MULTIPLE
@@ -482,7 +487,7 @@ const EditableScoreCard = React.forwardRef(
                             TeamsEnum.TEAM_A,
                           );
                         }}
-                        maxScore={maxScore ? maxScore : 0}
+                        maxScore={maxScore ? maxScore : CountInt.count0}
                         editable={scoreEditable}
                         isGameCancelled={
                           (isGameComplete &&
@@ -524,7 +529,7 @@ const EditableScoreCard = React.forwardRef(
                             TeamsEnum.TEAM_B,
                           );
                         }}
-                        maxScore={maxScore ? maxScore : 0}
+                        maxScore={maxScore ? maxScore : CountInt.count0}
                         editable={scoreEditable}
                         isGameCancelled={
                           (isGameComplete &&

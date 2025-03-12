@@ -42,6 +42,7 @@ import PlayerStatusBadge from '@screens/BracketBuilder/components/PlayerStatusBa
 import { alertBox, formatNumber, rf } from '@utils/commonUtils';
 import EditableScoreCard from '@screens/BracketBuilder/components/EditableScoreCard';
 import {
+  BracketBuilderEnum,
   BracketFormatEnum,
   MatchCompletedEnum,
   MatchStatusEnum,
@@ -76,6 +77,7 @@ const MatchesList = ({
   pickupGameInfo,
   gameId,
   currentGameDayInfo,
+  setActiveTabId,
 }: MatchesListProps) => {
   const {
     loading,
@@ -273,11 +275,6 @@ const MatchesList = ({
     Number(item?.match_completed_type) ===
       MatchCompletedEnum.CANCELED_MATCH_COMPLETED_TYPE;
 
-    const isGameCompleted =
-    Number(item?.match_status) === MatchStatusEnum.COMPLETED_MATCH_STATUS &&
-    Number(item?.match_completed_type) ===
-      MatchCompletedEnum.PLAYED_MATCH_COMPLETED_TYPE;
-
     const allPlayerOfMatch = [
       item.player_one_info,
       item?.player_two_info,
@@ -321,7 +318,9 @@ const MatchesList = ({
         disabledScoreClick={isGameCancelled}
         handleOnChangeScore={val => handleChangeScore(val, item.match_uuid)}
         isOrganizer={isOrganizer}
-        isGameComplete={isGameCompleted}
+        isGameComplete={
+          gameComplete?.status === PickupGameStatusType.GameComplete
+        }
         isGameCancelled={isGameCancelled}
         onPressUnCancel={() => {
           setShowUnCancelGameModal(true);
@@ -422,13 +421,16 @@ const MatchesList = ({
       setIsLoading(true);
       setStartOverModal(false);
       const poolsIds = matchesPools?.pools.map(val => val.pool_id);
-      dispatch(startOverMatchesThunk(poolsIds))
+      dispatch(
+        startOverMatchesThunk({
+          gameDayId: gameDayId,
+          params: poolsIds,
+        }),
+      )
         .then(res => {
           if (res.meta.requestStatus === Status.FULLFILLED) {
-            _handlePoolTabChange({
-              tabItem: matchesPools.pools[CountInt.count0],
-              idx: CountInt.count0,
-            });
+            getGameDayDetails(gameId, gameDayId);
+            setActiveTabId(BracketBuilderEnum.POOLS);
           }
         })
         .finally(() => setIsLoading(false));
