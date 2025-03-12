@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { GameInviteEndpointParams } from '@apis/Types';
+import { GameInviteEndpointParams, GameInviteQREndpointParams } from '@apis/Types';
 import { AppDispatch, RootState } from '@redux/store';
 import {
   inviteFriendsToGame,
@@ -8,6 +8,7 @@ import {
   inviteFriendsToPickupGame,
   invitePickupGroupsToGame,
   setFriendsToInviteInfo,
+  invitePickupFriendWithQR,
 } from '@redux/reducers/inviteToGameSlice';
 import { useEffect } from 'react';
 import { Status } from '@enums/ENUM';
@@ -22,6 +23,7 @@ export const useGameInvite = () => {
     gameInviteData,
     pickupGameInviteData,
     friendsToInviteInfo,
+    joinGameStatus
   } = useSelector((state: RootState) => state.reducer.inviteToGame);
 
   useEffect(() => {
@@ -57,6 +59,10 @@ export const useGameInvite = () => {
     dispatch(invitePickupGroupsToGame(params));
   };
 
+  const pickupGameInviteFriendWithQRScan = (params: GameInviteQREndpointParams) => {
+    dispatch(invitePickupFriendWithQR(params));
+  };
+
   return {
     loading,
     error,
@@ -66,5 +72,7 @@ export const useGameInvite = () => {
     pickupGameInviteGroups,
     pickupGameInviteFriends,
     pickupGameInviteData,
+    pickupGameInviteFriendWithQRScan,
+    joinGameStatus
   };
 };

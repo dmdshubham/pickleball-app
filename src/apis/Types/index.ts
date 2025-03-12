@@ -101,3 +101,9 @@ export interface SubstituteMatchPlayerParams {
   uuid_out?: string;
   pool_id?:string
 }
+
+export interface GameInviteQREndpointParams {
+  gameId: number;
+  friends_id?: string;
+  gameDayId?: string;
+}

@@ -46,6 +46,7 @@ import {
 } from '@redux/reducers/gameRequestSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
+import { resetJoinGameStatus } from '@redux/reducers/inviteToGameSlice';
 
 // eslint-disable-next-line complexity
 const GamesCreated = ({
@@ -97,6 +98,7 @@ const GamesCreated = ({
     }
     return () => {
       dispatch(resetGameInvitationsData());
+      dispatch(resetJoinGameStatus());
       setUpdatedGameInvitations(null);
     };
   }, [isFocused]);
