@@ -7,7 +7,14 @@ import ScheduleGameCard from '@components/BracketBuilder/UI/SchedulePickupGame/c
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import Text from '@components/Text';
-import { Color, Fonts, FontSizes, IconSize, Opacity } from '@constants/common';
+import {
+  Color,
+  Fonts,
+  FontSizes,
+  IconSize,
+  Opacity,
+  ToastEnumType,
+} from '@constants/common';
 import { getGreeting, rw } from '@utils/commonUtils';
 import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
@@ -26,6 +33,7 @@ import { ANIMATION_TYPE } from '@constants/enum';
 import useGetGameFormatList from '@redux/hooks/useGetGameFormatList';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
+import { ShowGlobalToast } from '@utils/toastProvider';
 
 const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
@@ -69,7 +77,8 @@ const BracketBuilder = () => {
       case BracketBuilderEnum.CREATE_AND_PLAY:
         listformatData.current = schedulePickupGames;
         setOptionType(BracketBuilderEnum.CREATE_AND_PLAY);
-        setIsPopupVisible(true);
+        setIsPopupVisible(false);
+        ShowGlobalToast('Labels.brackets.comingSoon', ToastEnumType.info);
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         //TODO : This is required for now until API not giving us proper response.

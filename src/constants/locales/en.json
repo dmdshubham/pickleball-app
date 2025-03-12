@@ -838,7 +838,8 @@
       "completeEntireMatch":"Complete entire match",
       "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
       "anyCourt":"Any Court",
-      "court":" Court"
+      "court":" Court",
+      "comingSoon":"Coming Soon...!"
     },
     "toast": {
       "success": "Success",
