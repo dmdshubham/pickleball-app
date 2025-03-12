@@ -15,6 +15,7 @@ import {
   pickupPickleball,
   schedulePickupGames,
   recordGameFormats,
+  iconMapForPickupGame,
 } from '../../data/DummyDataList';
 import { bracketBuilderStyles } from './styles';
 import { navigate } from '@utils/navUtils';
@@ -29,6 +30,7 @@ import { RootState } from '@redux/store';
 const BracketBuilder = () => {
   const [isPopupVisible, setIsPopupVisible] = useState<boolean>(false);
   const [optionType, setOptionType] = useState<string>('');
+  const [pickupGameFormat, setPickupGameFormat] = useState([]);
   const { t } = useTranslation();
   const listformatData = useRef<PickupGameFormatListProps[]>();
 
@@ -43,6 +45,16 @@ const BracketBuilder = () => {
   useEffect(() => {
     getPickupGameFormatList();
   }, []);
+
+  useEffect(() => {
+    if (pickupGameFormatList) {
+      const pickupGameFormatListWithIcons = pickupGameFormatList.map(game => ({
+        ...game,
+        CardIcon: iconMapForPickupGame[game.title] || null,
+      }));
+      setPickupGameFormat(pickupGameFormatListWithIcons);
+    }
+  }, [pickupGameFormatList]);
 
   const handlePress = (item: PickupCardItemProps) => {
     switch (item?.title) {
@@ -61,7 +73,7 @@ const BracketBuilder = () => {
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         //TODO : This is required for now until API not giving us proper response.
-        listformatData.current = pickupGameFormatList;
+        listformatData.current = pickupGameFormat;
         // listformatData.current = schedulePickupGames;
         setOptionType(BracketBuilderEnum.SCHEDULE_PICKUP_GAME);
         setIsPopupVisible(true);
