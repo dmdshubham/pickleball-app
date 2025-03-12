@@ -160,7 +160,7 @@ const NewsList = ({ newsData }) => {
     );
   };
 
-  const renderNewsCardUi = item => {
+  const renderNewsCardUi = ({item}) => {
     if (item.contentType.includes(HOMEFEED_NEWS.PHOTO)) {
       return (
         <ListItem
@@ -169,8 +169,8 @@ const NewsList = ({ newsData }) => {
             desc: item.title,
             image: item.inAppImage,
             date: item.date_created,
-            time: item.minutesOfRead ?? '0',
           }}
+          isLargeView={true}
           onNewsPress={() => openNewsDetails(item)}
         />
       );
@@ -186,7 +186,18 @@ const NewsList = ({ newsData }) => {
     }
     // HOMEFEED_NEWS.TEXT
     else {
-      return <NewsTextView item={item} />;
+      return (
+        <ListItem
+          item={{
+            title: item.title,
+            desc: item.title,
+            image: item.inAppImage,
+            date: item.date_created,
+          }}
+          isLargeView={false}
+          onNewsPress={() => openNewsDetails(item)}
+        />
+      )
     }
   };
 
@@ -246,7 +257,7 @@ const NewsList = ({ newsData }) => {
       extraData={listData}
       scrollEnabled={false}
       keyExtractor={(item, index) => index.toString()}
-      renderItem={renderNewsContent}
+      renderItem={renderNewsCardUi}
       contentContainerStyle={styles.listContainer}
       ListFooterComponent={<View style={styles.bottomHight} />}
     />

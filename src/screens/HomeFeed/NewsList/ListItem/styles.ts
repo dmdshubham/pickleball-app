@@ -9,13 +9,19 @@ import {
   Fonts,
   FontSizes,
   Height,
+  windowWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   listMainView: {
     borderRadius: BorderRadius.medium4,
     flexDirection: FlexDirection.row,
-    marginHorizontal: Spacing.medium3,
+    marginHorizontal: Spacing.large3,
+    backgroundColor: Color.greyDark
+  },
+  largMainView: {
+    borderRadius: BorderRadius.medium4,
+    marginHorizontal: Spacing.large3,
     backgroundColor: Color.greyDark
   },
   listImgView: {
@@ -24,6 +30,13 @@ export const styles = StyleSheet.create({
     height: Height.height100,
     borderTopLeftRadius: BorderRadius.medium4,
     borderBottomLeftRadius: BorderRadius.medium4,
+  },
+  largeImgView: {
+    backgroundColor: Color.greyDark,
+    width: windowWidth - Spacing.xxxLarge3,
+    height: Height.height150,
+    borderTopLeftRadius: BorderRadius.medium4,
+    borderTopRightRadius: BorderRadius.medium4,
   },
   listTextView: {
     backgroundColor: Color.chineseBlack,
@@ -36,7 +49,8 @@ export const styles = StyleSheet.create({
   newsTitle: {
     fontFamily: Fonts.workSansMedium, 
     fontSize: FontSizes.fontSmall4, 
-    color: Color.white
+    color: Color.white,
+    marginBottom: Spacing.small2
   },
   newsDesc: {
     fontFamily: Fonts.workSansRegular, 
