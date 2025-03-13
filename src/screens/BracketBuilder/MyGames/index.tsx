@@ -45,7 +45,7 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { t } from 'i18next';
@@ -107,6 +107,7 @@ const MyGames = () => {
   const { duplicateGameResponse, duplicatePickupGameCall } =
     useDuplicatePickupGame();
 
+  const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -290,7 +291,9 @@ const MyGames = () => {
         goBack={goBack}
         title={BracketBuilderEnum.MY_GAMES}
       />
-      <ActivityIndicatorComponent visible={loading || acceptLoading} />
+      {isFocused && (
+        <ActivityIndicatorComponent visible={loading || acceptLoading} />
+      )}
       <View style={bracketBuilderStyles.myGameContainer}>
         <View style={bracketBuilderStyles.switchHeaderTab}>
           <SwitchHeaderButton
