@@ -1,0 +1,33 @@
+import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, IconSize, Percentages, Spacing, Width } from '@constants/common';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  container: { 
+    flexDirection: FlexDirection.row, 
+    alignItems: Alignment.center
+  },
+  iconContainer: {
+    width: IconSize.iconSize40,
+    height: IconSize.iconSize40,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+  content: { flex: Dimension.xxxxSmall2 },
+  name: { 
+    fontFamily: Fonts.workSansSemiBold, 
+    fontSize: FontSizes.fontMedium1, 
+    marginBottom: Spacing.small2, 
+    color: Color.white
+  },
+  info: { 
+    fontSize: FontSizes.fontSmall2, 
+    color: Color.white,
+    fontFamily: Fonts.sfProLight
+  },
+  verticalLine: {
+    width: Width.width1,
+    height: Percentages.hundred,
+    backgroundColor: Color.greyDark,
+    marginHorizontal: Spacing.large2,
+  },
+});

@@ -82,6 +82,7 @@
     "COMPLETE_ALL_MATCHES": "Complete all Matches",
     "BAN": "Ban",
     "START_MATCHES": "Start matches",
+    "CREATE_A_GAME" : "Create a game",
     "NO": "No",
     "CONTINUE_ANYWAY": "Continue anyway"
   },
@@ -139,7 +140,9 @@
       "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com",
       "pickleballUrl": "pickleball.com",
-      "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players."
+      "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players.",
+      "grabPaddle":"Better grab a paddle and fix that!",
+      "youAreFree": "Looks like you're free..."
     },
     "authentication": {
       "Get_Started": "Let’s get started",

@@ -1,0 +1,32 @@
+import Button from '@components/Button';
+import Text from '@components/Text';
+import { ButtonRole } from '@constants/common';
+import React from 'react';
+import { View } from 'react-native';
+import { styles } from './styles';
+import { useTranslation } from 'react-i18next';
+
+const FreeGameView = () => {
+  const { t } = useTranslation();
+  
+  const freeText = 'Labels.common.youAreFree';
+  return (
+    <View style={styles.container}>
+      <Text content={t(freeText)} style={styles.text} />
+      <View style={styles.row}>
+        <View style={styles.textContainer}>
+          <Text content={t('Labels.common.grabPaddle')} style={styles.subText} />
+          <Text content='🏓🔥' style={styles.emoji} />
+        </View>
+        <Button
+          title={'Buttons.CREATE_A_GAME'}
+          onPress={() => {}}
+          role={ButtonRole.primary}
+          style={styles.button}
+        />
+      </View>
+    </View>
+  );
+};
+
+export default FreeGameView;

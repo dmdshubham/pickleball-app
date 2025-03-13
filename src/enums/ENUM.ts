@@ -409,3 +409,12 @@ export enum MatchStatusEnum {
   DELAYED_MATCH_STATUS = 3,
   COMPLETED_MATCH_STATUS = 4,
 }
+
+export enum PaddleCards {
+  GAMES = 'Games',
+  COURTS = 'Courts',
+  LOOKING = 'Looking',
+  GAME = 'Game',
+  EVENTS = 'Events',
+  CLUBS = 'Clubs',
+}

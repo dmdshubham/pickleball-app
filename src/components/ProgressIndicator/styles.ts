@@ -5,7 +5,7 @@ export const styles = StyleSheet.create({
   container: {
     flexDirection: FlexDirection.row,
     marginBottom: Spacing.medium1,
-    marginLeft: Spacing.large3,
+    marginLeft: Spacing.medium4,
   },
   line: {
     width: Dimension.xxSmall3,
