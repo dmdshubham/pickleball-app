@@ -253,7 +253,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       : t('Labels.exploreScreen.friend');
   };
   const handleOnPress = item => {
-    console.log('🚀 ~ NearbyTab ~ item:', item);
     if (item?.heading === 'Games') {
       navigate(GAME_LIST);
     } else if (item?.heading === 'Courts') {
