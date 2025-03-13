@@ -73,6 +73,7 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange, changeLocation 
       <View style={styles.locView}>
         <LocMarkerWhite />
         <TextInput
+          allowFontScaling={false}
           ref={textInputRef}
           value={locationName}
           onChangeText={handleTextChange}
@@ -173,6 +174,7 @@ const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange, changeLocation 
         </View>
         <Text content={'Labels.addCourt.Court_Name'} style={styles.courtName} />
         <TextInput
+          allowFontScaling={false}
           style={styles.courtNameInput}
           placeholder={t('Labels.addCourt.Court_Ex')}
           placeholderTextColor={Color.dimGray}

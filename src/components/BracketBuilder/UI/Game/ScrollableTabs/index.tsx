@@ -5,12 +5,12 @@ import {
   Dimensions,
   LayoutChangeEvent,
   ScrollView,
-  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
 import { ScrollableTabsProps, TabMeasurement } from '../type';
 import { styles } from './style';
+import Text from '@components/Text';
 
 const { width } = Dimensions.get('window');
 
@@ -89,6 +89,7 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
               },
             ]}>
             <Text
+              content={tab.label}
               style={[
                 styles.tabText,
                 tabTextStyle,
@@ -96,17 +97,14 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
                   ...styles.activeTabText,
                   ...activeTabTextStyle,
                 },
-              ]}>
-              {tab.label}
-            </Text>
+              ]}/>
             <View style={styles.countContainer}>
               <Text
+                content={String(tab.count)}
                 style={[
                   styles.countText,
                   selectedIndex === index && styles.activeCountText,
-                ]}>
-                {tab.count}
-              </Text>
+                ]}/>
             </View>
           </TouchableOpacity>
         ))}

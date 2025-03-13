@@ -37,6 +37,7 @@ const Text = ({
       // No links, render normal text
       return (
         <RNText
+          allowFontScaling={false}
           style={[{ fontSize, color, fontFamily }, style]}
           ellipsizeMode="tail"
           {...props}>
@@ -55,6 +56,7 @@ const Text = ({
           if (linkIndex > 0) {
             contentElements.push(
               <RNText
+               allowFontScaling={false}
                 key={`text-before-${index}`}
                 style={[{ fontSize, color, fontFamily }, style]}>
                 {contentToProcess?.substring(0, linkIndex)}
@@ -63,6 +65,7 @@ const Text = ({
           }
           contentElements.push(
             <RNText
+              allowFontScaling={false}
               key={`link-${index}`}
               style={[{ fontSize, fontFamily }, link.style]}
               onPress={link.onPress}>
@@ -79,6 +82,7 @@ const Text = ({
     if (contentToProcess?.length > 0) {
       contentElements.push(
         <RNText
+          allowFontScaling={false}
           key="text-after-last-link"
           style={[{ fontSize, color, fontFamily }, style]}>
           {t(contentToProcess)}
@@ -90,7 +94,7 @@ const Text = ({
   };
 
   return (
-    <RNText style={style} {...props}>
+    <RNText allowFontScaling={false} style={style} {...props}>
       {renderText()}
     </RNText>
   );

@@ -186,6 +186,7 @@ const PlayerSearchModal = ({
           </TouchableOpacity>
           <View style={playerSearchModalStyles.inputContainer}>
             <TextInput
+              allowFontScaling={false}
               onChangeText={onChangeText}
               value={searchText}
               placeholder={`${t('Labels.brackets.searchName')}`}

@@ -2,11 +2,8 @@ import React, { ReactNode } from 'react';
 import {
   ActivityIndicator,
   Image,
-  Pressable,
   PressableProps,
-  Text,
   TextProps,
-  TouchableHighlightProps,
   TouchableOpacity,
   TouchableOpacityProps,
 } from 'react-native';
@@ -27,6 +24,7 @@ import { IconsLibrary } from '../Icon/iconsLibrary';
 import Icon from '../Icon';
 import globalStyles from '../../styles/globalStyles';
 import { useTranslation } from 'react-i18next';
+import Text from '@components/Text';
 
 interface ButtonProps {
   bordered?: boolean;
@@ -105,9 +103,10 @@ const Button: React.FC<ButtonProps> = ({
         <ActivityIndicator color={Color.black} />
       ) : (
         <Text
-          style={[{ color: color }, role && getTextStyle(role), titleStyle]}>
-          {t(title)}
-        </Text>
+          content={t(title)}
+          allowFontScaling={false}
+          style={[{ color: color }, role && getTextStyle(role), titleStyle]}
+        />
       )}
       {rightImageComponent ? rightImageComponent : null}
     </TouchableOpacity>
