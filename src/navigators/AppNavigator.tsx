@@ -56,6 +56,7 @@ import BracketCourtList from '@screens/BracketBuilder/KingOfCourt/BracketCourtLi
 import BracketGameDetails from '@screens/BracketBuilder/GameDetails';
 import PickupCreatedGames from '@screens/BracketBuilder/PickupCreatedGames';
 import UpdateGameScore from '@screens/BracketBuilder/UpdateGameScore';
+import EventsTourney from '@screens/EventsTourney';
 
 const AppStack = createStackNavigator();
 
@@ -226,6 +227,10 @@ const AppNavigator = () => {
       <AppStack.Screen
         name={screens.UPDATE_GAME_SCORE}
         component={UpdateGameScore}
+      />
+      <AppStack.Screen
+        name={screens.EVENTS_TOURNEY}
+        component={EventsTourney}
       />
     </AppStack.Navigator>
   );
