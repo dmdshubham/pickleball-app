@@ -116,3 +116,4 @@ export const INVITE_SUCCESS = 'InviteSuccess';
 export const BRACKET_GAME_DETAILS = 'BracketGameDetails';
 export const UPDATE_GAME_SCORE = 'UpdateGameScore';
 export const GAME_LIST = 'GameList';
+export const EVENTS_TOURNEY = 'EventsTourney';
