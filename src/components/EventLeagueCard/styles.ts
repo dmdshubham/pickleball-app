@@ -8,9 +8,11 @@ import {
   Height,
   Length,
   Percentages,
+  ResizeMode,
   Spacing,
   windowWidth,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 import { DimensionValue, StyleSheet } from 'react-native';
 
 export default StyleSheet.create({
@@ -18,7 +20,7 @@ export default StyleSheet.create({
     width: windowWidth / Length.length2 - Spacing.large3,
     backgroundColor: Color.chineseBlack2,
     borderRadius: Spacing.large3,
-    overflow: 'hidden',
+    overflow: Overflow.HIDDEN,
     marginVertical: Spacing.small4,
     alignSelf: Alignment.center,
   },
@@ -30,13 +32,13 @@ export default StyleSheet.create({
   imageView: {
     width: Percentages.hundred as DimensionValue,
     height: Height.height120,
-    resizeMode: 'contain',
+    resizeMode: ResizeMode.contain,
     backgroundColor: Color.white,
     paddingVertical: Spacing.small5,
   },
   logo: {
     flex: Flex.flex1,
-    resizeMode: 'contain',
+    resizeMode: ResizeMode.contain,
   },
   name: {
     fontFamily: Fonts.workSansSemiBold,

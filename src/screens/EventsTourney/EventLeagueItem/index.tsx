@@ -4,9 +4,9 @@ import { FlatList } from 'react-native';
 import { DUMMY_EVENT_LEAGUE_DATA } from '../../../data/DummyDataList';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import EventLeagueCard from '@components/EventLeagueCard';
-import { DropdownItemProps } from '@components/CustomDropdown';
 import NoEventsCard from '../EmptyList';
 import { Labels } from '@constants/labels';
+import { DropdownItemProps } from '@components/CustomDropdown/Types';
 
 export const EventLeagueList = ({
   selectedItem,

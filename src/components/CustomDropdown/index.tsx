@@ -17,18 +17,7 @@ import TennisBallIcon from '@assets/images/tennisBallIcon';
 import Text from '@components/Text';
 import { ANIMATION_TYPE } from '@constants/enum';
 import ModalView from '@components/ModalView';
-
-export interface DropdownItemProps {
-  id: string;
-  label: string;
-  subtitle: string;
-}
-
-export interface DropdownProps {
-  items: DropdownItemProps[];
-  selectedItem?: DropdownItemProps;
-  onSelectItem?: (event: DropdownItemProps) => void;
-}
+import { DropdownItemProps, DropdownProps } from './Types';
 
 const CustomDropdown: React.FC<DropdownProps> = ({
   items,

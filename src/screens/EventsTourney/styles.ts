@@ -1,5 +1,11 @@
 import { StyleSheet } from 'react-native';
-import { Color, Flex, Spacing, windowWidth } from '@constants/common';
+import {
+  Color,
+  Flex,
+  ResizeMode,
+  Spacing,
+  windowWidth,
+} from '@constants/common';
 
 export const EventTourneyStyles = StyleSheet.create({
   container: {
@@ -16,6 +22,6 @@ export const EventTourneyStyles = StyleSheet.create({
     paddingVertical: Spacing.xxSmall,
   },
   itemBannerStyle: {
-    resizeMode: 'cover',
+    resizeMode: ResizeMode.cover,
   },
 });
