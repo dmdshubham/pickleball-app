@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import { View, Text, Dimensions } from 'react-native';
-import Animated, { useSharedValue, useAnimatedScrollHandler } from 'react-native-reanimated';
+import Animated, {
+  useSharedValue,
+  useAnimatedScrollHandler,
+} from 'react-native-reanimated';
 import { styles } from './styles';
 import GameCard from '../GameCard';
 import ProgressIndicator from '@components/ProgressIndicator';
@@ -18,7 +21,7 @@ const GameCarousel = () => {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const handleScroll = useAnimatedScrollHandler({
-    onScroll: (event) => {
+    onScroll: event => {
       scrollX.value = event.contentOffset.x;
     },
   });
@@ -28,12 +31,15 @@ const GameCarousel = () => {
       <Text style={styles.title}>Create a Game Now</Text>
 
       {/* Progress Indicator */}
-      <ProgressIndicator itemCount={schedulePickupGames.length} activeIndex={activeIndex} />
+      <ProgressIndicator
+        itemCount={schedulePickupGames.length}
+        activeIndex={activeIndex}
+      />
 
       {/* Carousel */}
       <Animated.FlatList
         data={schedulePickupGames}
-        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={item => item.id.toString()}
         horizontal
         showsHorizontalScrollIndicator={false}
         pagingEnabled
@@ -47,12 +53,15 @@ const GameCarousel = () => {
         }}
         contentInset={{ right: CARD_MARGIN }}
         onScroll={handleScroll}
-        onMomentumScrollEnd={(event) => {
-          const newIndex = Math.round(event.nativeEvent.contentOffset.x / SNAP_INTERVAL);
+        onMomentumScrollEnd={event => {
+          const newIndex = Math.round(
+            event.nativeEvent.contentOffset.x / SNAP_INTERVAL,
+          );
           setActiveIndex(newIndex);
         }}
         renderItem={({ item }) => (
-          <View style={[styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}> 
+          <View
+            style={[styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}>
             <GameCard
               icon={item.CardIcon}
               name={item.title}
