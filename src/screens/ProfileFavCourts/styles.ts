@@ -155,4 +155,11 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center,
     },
+    flexFull:{
+      flexDirection: FlexDirection.row,
+    },
+    overrideCardStyle:{
+      backgroundColor: theme.colors.findContactBackground,
+      padding: Spacing.xxSmall,
+    }
   });
