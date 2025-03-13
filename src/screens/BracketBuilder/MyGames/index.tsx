@@ -69,6 +69,8 @@ const MyGames = () => {
   const [tabSelected, setTabSelected] = useState<string>('');
   const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
   const [deleteGameId, setDeleteGameId] = useState<string>('');
+  const [duplicateGameId, setDuplicateGameId] = useState<string>('');
+  const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
   const [gameDayInfo, setGameDateInfo] = useState<{
     upcomingGameDay: GameDayItemProps[];
     pastGameDay: GameDayItemProps[];
@@ -175,7 +177,8 @@ const MyGames = () => {
         });
         break;
       case BracketBuilderEnum.DUPLICATE:
-        duplicatePickupGameCall(gameId);
+        setOpenDuplicateAlert(true);
+        setDuplicateGameId(gameId);
         break;
       case BracketBuilderEnum.DELETE:
         setOpenDeleteAlert(true);
@@ -262,6 +265,11 @@ const MyGames = () => {
     setOpenDeleteAlert(false);
     deletePickupGameCall(deleteGameId);
     setDeleteGameId('');
+  };
+  const duplicateGameCall = () => {
+    setOpenDuplicateAlert(false);
+    duplicatePickupGameCall(duplicateGameId);
+    setDuplicateGameId('');
   };
 
   const onSelectGameDay = (item: GameDayItemProps) => {
@@ -480,6 +488,16 @@ const MyGames = () => {
           content={'Labels.scramble.deleteGameText'}
           onPressFilledButton={() => deleteGameCall()}
           onPressTransparentButton={() => setOpenDeleteAlert(false)}
+          filledButtonTitle={'Buttons.YES'}
+          showBlurBackground={true}
+        />
+
+        <CommonAlertModal
+          isSheetVisible={openDuplicateAlert}
+          setSheetVisible={setOpenDuplicateAlert}
+          content={'Labels.scramble.duplicateGameText'}
+          onPressFilledButton={() => duplicateGameCall()}
+          onPressTransparentButton={() => setOpenDuplicateAlert(false)}
           filledButtonTitle={'Buttons.YES'}
           showBlurBackground={true}
         />

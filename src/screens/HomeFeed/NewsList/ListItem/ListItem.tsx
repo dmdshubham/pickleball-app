@@ -2,22 +2,22 @@ import React from 'react';
 import { View, Image, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { Fonts, FontSizes, ResizeMode } from '@constants/common';
+import { CountInt, Fonts, FontSizes, ResizeMode } from '@constants/common';
 import { ListItemProps } from '../Types/types';
 import globalStyles from '@styles/globalStyles';
 import { Labels } from '@constants/labels';
-import { formatDate, getAssetsFullUrl } from '@utils/commonUtils';
+import { timeAgo, getAssetsFullUrl } from '@utils/commonUtils';
 import { ClockTime } from '@assets/images';
 
-const ListItem = ({ item, onNewsPress }: ListItemProps) => {
+const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
   return (
     <TouchableOpacity 
       onPress={onNewsPress} 
-      style={styles.listMainView}
+      style={isLargeView ? styles.largMainView : styles.listMainView}
     >
-      <View style={styles.listImgView}>
+      <View style={isLargeView ? styles.largeImgView : styles.listImgView}>
         <Image
-          style={styles.listImgView}
+          style={isLargeView ? styles.largeImgView : styles.listImgView}
           source={{ uri: getAssetsFullUrl(item.image) }}
           resizeMode={ResizeMode.cover}
         />
@@ -25,7 +25,7 @@ const ListItem = ({ item, onNewsPress }: ListItemProps) => {
       <View style={styles.listTextView}>
         <Text
           content={item.title} 
-          numberOfLines={1}
+          numberOfLines={isLargeView ? CountInt.count3 : CountInt.count1}
           style={styles.newsTitle}
         />
         <Text
@@ -36,7 +36,7 @@ const ListItem = ({ item, onNewsPress }: ListItemProps) => {
         <View style={styles.dateTimeContainer}>
           <ClockTime />
           <Text
-            content={formatDate(item.date)}
+            content={timeAgo(item.date)}
             fontFamily={Fonts.sfProRegular}
             fontSize={FontSizes.fontSmall2}
             style={styles.dateTime}

@@ -887,6 +887,13 @@ export const schedulePickupGames = [
   },
 ];
 
+export const iconMapForPickupGame: Record<string, React.FC> = {
+  Scramble: ScrambleIcon,
+  'Round robin': RoundRobinIcon,
+  'King of the court': KingOfCourtIcon,
+  'DUPR Rating Session': DuprRatingIcon,
+};
+
 export const GameCardOrganizerOptionsData = [
   {
     title: 'Labels.brackets.gameDay',

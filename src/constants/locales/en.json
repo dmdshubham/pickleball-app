@@ -830,8 +830,8 @@
       "match": "Match: {{number}}",
       "unnamed": "Unnamed",
       "poolMatchDescription": "Pool {{pool}}: {{player}} players, {{matches}} matches remaining",
-      "matchesNotStarted": "Groups have not been created yet.",
-      "groupCreatedClickToStart": "Groups have been created, click to start matches.",
+      "matchesNotStarted": "Pools have not been created yet.",
+      "groupCreatedClickToStart": "Pools have been created, click to start matches.",
       "gameCompleted": "Game Completed",
       "uncancelGame": "Uncancel game",
       "uncancelGameDes": "Are you sure you want to uncancel this game?",
@@ -839,8 +839,9 @@
       "any": "any",
       "completeEntireMatch": "Complete entire match",
       "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
-      "anyCourt": "Any Court",
-      "court": " Court"
+      "anyCourt":"Any Court",
+      "court":" Court",
+      "comingSoon":"Coming Soon...!"
     },
     "toast": {
       "success": "Success",

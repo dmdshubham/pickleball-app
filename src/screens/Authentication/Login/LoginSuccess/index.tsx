@@ -6,7 +6,7 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { navigate, replace } from '@utils/navUtils';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text as RNText, View } from 'react-native';
+import { View } from 'react-native';
 import { useDispatch } from 'react-redux';
 import Button from '../../../../components/Button';
 import ImageBackground from '../../../../components/ImageBackground';
@@ -51,10 +51,13 @@ const LoginSuccess = () => {
   return (
     <ImageBackground>
       <View style={styles.container}>
-        <RNText style={globalStyles.primaryText}>
-          {t('Labels.authentication.Welcome_User') +
-            ` ${userData ? userData?.first_name : ''}!`}
-        </RNText>
+        <Text
+          content={
+            t('Labels.authentication.Welcome_User') +
+            ` ${userData ? userData?.first_name : ''}!`
+          }
+          style={globalStyles.primaryText}
+        />
         <TextWrapper style={styles.contentSpace} />
         <Text
           style={globalStyles.subHeading}

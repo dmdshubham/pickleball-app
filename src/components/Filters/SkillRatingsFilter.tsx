@@ -123,6 +123,7 @@ const SkillRatingsFilter = ({
       {showCustomInput && (
         <View style={styles.inputContainer}>
           <TextInput
+            allowFontScaling={false}
             value={startRange}
             style={styles.textInput}
             onChangeText={onChangeMinSkill}
@@ -134,6 +135,7 @@ const SkillRatingsFilter = ({
           />
           <Text content="-" fontSize={FontSizes.fontLarge6} />
           <TextInput
+            allowFontScaling={false}
             value={endRange}
             onChangeText={onChangeMaxSkill}
             style={styles.textInput}

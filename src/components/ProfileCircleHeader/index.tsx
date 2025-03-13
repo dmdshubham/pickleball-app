@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, TouchableOpacity, Text } from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import { ProfileCircleHeaderProps } from './type';
 import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { CloseYellow, RightArrow } from '@assets/images';
 import { FontSizes, HitSlop } from '@constants/common';
+import Text from '@components/Text';
 
 const ProfileCircleHeader = ({
   profileImages,
@@ -25,19 +26,19 @@ const ProfileCircleHeader = ({
       <OverlappingProfileCircles images={profileImages} />
       <View style={styles.titleContainerStyle}>
         <Text
+          content={`${countToShow ? countToShow : profileImages?.length} ${title} `}
           style={[
             styles.titleStyle,
             isPopupHeader ? { fontSize: FontSizes.fontMedium5 } : null,
           ]}>
-          {`${countToShow ? countToShow : profileImages?.length} ${title} `}
           <Text
+            content={subTitle}
             style={[
               styles.titleStyle,
               styles.subTitleStyle,
               isPopupHeader ? { fontSize: FontSizes.fontMedium5 } : null,
-            ]}>
-            {subTitle}
-          </Text>
+            ]}
+          />
         </Text>
       </View>
       {isPopupHeader ? (

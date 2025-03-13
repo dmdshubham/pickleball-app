@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Text } from 'react-native';
 import { Color } from '../../../../constants/common';
 import CustomProgressBar from '../../../../components/CustomProgressBar';
 import { calculatePasswordStrength } from '../../../../utils/commonUtils';
 import { styles } from './styles';
 import { PasswordStrength, ProgressModes } from '../../../../enums/ENUM';
+import Text from '@components/Text';
 
 interface PasswordStrengthMeterProps {
   password: string;
@@ -54,7 +54,7 @@ const PasswordStrengthMeter = ({ password }: PasswordStrengthMeterProps) => {
             mode={ProgressModes.PROGRESSBAR}
             step={0}
           />
-          <Text style={[styles.strengthText, { color }]}>{label}</Text>
+          <Text content={label} style={[styles.strengthText, { color }]} />
         </>
       ) : null}
     </>

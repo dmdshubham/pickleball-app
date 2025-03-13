@@ -296,6 +296,20 @@ export const formatDate = (
   return dateString;
 };
 
+export const timeAgo = (dateString: string) => {
+  const givenDate = new Date(dateString);
+  const now = new Date();
+  const diffMs = now - givenDate; // Difference in milliseconds
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)); // Convert to days
+  if(diffDays > 1){
+    return `${diffDays}d ago`
+  }
+  else{
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60)); // Convert to hours
+    return `${diffHours}h ago`
+  }
+}
+
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
   if (assetId) {
