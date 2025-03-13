@@ -10,12 +10,17 @@ import {
   ButtonRole,
   Color,
   CountInt,
+  FlexDirection,
+  Fonts,
+  FontSizes,
   letterCount,
   Opacity,
   Percentages,
+  Timeout,
   ToastEnumType,
 } from '@constants/common';
 import {
+  BracketBuilderEnum,
   BracketFormatEnum,
   MatchCompletedEnum,
   MatchStatusEnum,
@@ -35,6 +40,8 @@ import { UpdateScoreForMatesApiParams } from '../BracketPools/types';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import EditableScoreCard from '../components/EditableScoreCard';
 import { updateScoreStyles } from './styles';
+import Text from '@components/Text';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 interface UpdateMatchScoreTypeProp {
   poolId: string;
@@ -71,6 +78,10 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
 
   const [matchScores, setMatchScores] =
     useState<{ teamA: number; teamB: number }[]>();
+  const [selectedOption, setSelectedOption] = useState<string>(
+    BracketBuilderEnum.YES,
+  );
+  const [showWarning, setShowWarning] = useState<boolean>(false);
 
   const gameType =
     pickupGameDetails?.pickup_game?.format_id === CountInt.count7 ||
@@ -92,6 +103,60 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
         ? matchInfo.team_two_uuid
         : matchInfo.team_one_uuid;
 
+  const _handleUpdateScore = (completeFullMatch?: string) => {
+    if (matchScores) {
+      const scoreUpdateParams: UpdateScoreForMatesApiParams = {
+        uuid: matchInfo.match_uuid,
+        match_status:
+          completeFullMatch === BracketBuilderEnum.YES
+            ? MatchStatusEnum.COMPLETED_MATCH_STATUS
+            : MatchStatusEnum.IN_PROGRESS_MATCH_STATUS, // Match completed status
+        match_completed_type:
+          completeFullMatch === BracketBuilderEnum.YES
+            ? MatchCompletedEnum.PLAYED_MATCH_COMPLETED_TYPE
+            : MatchCompletedEnum.MATCH_NOT_COMPLETED_TYPE, // Match complete type;
+      };
+      const gameKeys = [
+        letterCount.one,
+        letterCount.two,
+        letterCount.three,
+        letterCount.four,
+        letterCount.five,
+      ];
+
+      matchScores.forEach((score, index) => {
+        if (index < gameKeys.length) {
+          const gameKey = gameKeys[index] as ScoreMappingKeys;
+          scoreUpdateParams[`team_one_game_${gameKey}_score`] = score.teamA;
+          scoreUpdateParams[`team_two_game_${gameKey}_score`] = score.teamB;
+          // ✅ Add game status only if any team has a score > 0
+          if (score.teamA > CountInt.count0 || score.teamB > CountInt.count0) {
+            scoreUpdateParams[`game_${gameKey}_status`] = CountInt.count5;
+          }
+        }
+      });
+      const allRoundsHaveScores = matchScores.every(
+        ({ teamA, teamB }) =>
+          teamA > CountInt.count0 || teamB > CountInt.count0,
+      );
+
+      if (allRoundsHaveScores) {
+        scoreUpdateParams.team_winner_uuid = winnerTeamId;
+        scoreUpdateParams.team_loser_uuid = loserTeamId;
+      }
+      setLoading(true);
+      dispatch(patchUpdateScoreForMatches(scoreUpdateParams))
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            let successMessage = res?.payload.message as string;
+            ShowGlobalToast(successMessage, ToastEnumType.success);
+            dispatch(setActiveMatchPoolIndex(currentTabIndex));
+            goBack();
+          }
+        })
+        .finally(() => setLoading(false));
+    }
+  };
   const _handleSaveButton = () => {
     if (!matchScores || matchScores.length === CountInt.count0) {
       ShowGlobalToast(
@@ -100,85 +165,38 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       );
       return;
     }
-    // Check if any score entry contains 0
-    const isAnyScoreMissing = matchScores.some(
-      score =>
-        score.teamA === CountInt.count0 || score.teamB === CountInt.count0,
-    );
-    if (isAnyScoreMissing) {
-      ShowGlobalToast(
-        errorMessage.PLEASE_ENTER_ALL_THE_GAME_SCORES,
-        ToastEnumType.warning,
-      );
-      return;
-    }
-    // Extract score validation rules
     const scoreConfig = filterScoreFormat?.[CountInt.count0];
     const { max_score, win_difference, game_best } = scoreConfig;
-    // Validate scores against max_score and win_difference
-    const isInvalidScore = matchScores.some(({ teamA, teamB }) => {
-      const isScoreExceeded = teamA > max_score || teamB > max_score; // Check if any score exceeds max_score
-      const hasValidWinDiff = Math.abs(teamA - teamB) >= win_difference; // Winner must have win_difference margin
-      const hasMaxScoreReached = teamA === max_score || teamB === max_score; // At least one team must reach max_score
-      return isScoreExceeded || !hasValidWinDiff || !hasMaxScoreReached; // Return true if any condition is invalid
+
+    const isScoreExceeded = matchScores.some(
+      ({ teamA, teamB }) => teamA > max_score || teamB > max_score,
+    );
+    if (isScoreExceeded) {
+      setShowWarning(true);
+      return;
+    }
+    const hasInvalidWinDiff = matchScores.some(({ teamA, teamB }) => {
+      const bothTeamsScored =
+        teamA > CountInt.count0 && teamB > CountInt.count0;
+      return bothTeamsScored && Math.abs(teamA - teamB) < win_difference;
     });
-    if (isInvalidScore) {
-      ShowGlobalToast(
-        t('Labels.toast.maxAndWinDifferenceValidation', {
-          max_score: max_score,
-          win_difference: win_difference,
-        }),
-        ToastEnumType.warning,
-      );
+    if (hasInvalidWinDiff) {
+      setShowWarning(true);
       return;
     }
-    const hasValidGameWins =
-      results.teamAWins === game_best || results.teamBWins === game_best;
 
-    if (!hasValidGameWins) {
-      ShowGlobalToast(
-        t('Labels.toast.teamMustWinTotalGames', {
-          game_best: game_best,
-        }),
-        ToastEnumType.warning,
-      );
-      return;
-    }
-    // Proceed with saving logic here
-
-    const gameKeys = [
-      letterCount.one,
-      letterCount.two,
-      letterCount.three,
-      letterCount.four,
-      letterCount.five,
-    ]; // Mapping correct game keys
-    const scoreUpdateParams: UpdateScoreForMatesApiParams = {
-      uuid: matchInfo.match_uuid,
-      match_status: MatchStatusEnum.COMPLETED_MATCH_STATUS, // Match completed status
-      match_completed_type: MatchCompletedEnum.PLAYED_MATCH_COMPLETED_TYPE, // Match complete type
-      team_winner_uuid: winnerTeamId,
-      team_loser_uuid: loserTeamId,
-    };
-    matchScores.forEach((score, index) => {
-      if (index < gameKeys.length) {
-        const gameKey = gameKeys[index] as ScoreMappingKeys;
-        scoreUpdateParams[`team_one_game_${gameKey}_score`] = score.teamA;
-        scoreUpdateParams[`team_two_game_${gameKey}_score`] = score.teamB;
-        scoreUpdateParams[`game_${gameKey}_status`] = CountInt.count5;
+    const allRoundsHaveScores = matchScores.every(
+      ({ teamA, teamB }) => teamA > CountInt.count0 || teamB > CountInt.count0,
+    );
+    if (allRoundsHaveScores) {
+      const hasValidGameWins =
+        results.teamAWins === game_best || results.teamBWins === game_best;
+      if (!hasValidGameWins) {
+        setShowWarning(true);
+        return;
       }
-    });
-    setLoading(true);
-    dispatch(patchUpdateScoreForMatches(scoreUpdateParams))
-      .then(res => {
-        if (res.meta.requestStatus === Status.FULLFILLED) {
-          let successMessage = res?.payload.message as string;
-          ShowGlobalToast(successMessage, ToastEnumType.success);
-          dispatch(setActiveMatchPoolIndex(currentTabIndex));
-          goBack();
-        }
-      })
-      .finally(() => setLoading(false));
+    }
+    _handleUpdateScore(selectedOption);
   };
   return (
     <CommonSafeAreaView style={updateScoreStyles.safeAreaStyles}>
@@ -189,8 +207,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
             <EditableScoreCard
               scoreListContentContainer={[
                 updateScoreStyles.scoreListContainerStyle,
-                filterScoreFormat?.[CountInt.count0]?.max_games ===
-                  CountInt.count1 && globalStyles.flex1,
+                globalStyles.flex1,
               ]}
               listStyle={updateScoreStyles.scoreListStyle}
               matchesScoreCard
@@ -209,6 +226,49 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
               onScoreChange={score => setMatchScores(score)}
               matchResults={result => setResults(result)}
             />
+            {filterScoreFormat &&
+              filterScoreFormat?.[CountInt.count0]?.max_games >
+                CountInt.count1 && (
+                <View style={updateScoreStyles.completeEntireMatchWrapper}>
+                  <Text
+                    content="Labels.brackets.completeEntireMatch"
+                    fontFamily={Fonts.workSansMedium}
+                    fontSize={FontSizes.fontMedium1}
+                    color={Color.white}
+                  />
+                  <View
+                    style={updateScoreStyles.completeEntireMatchButtonWrapper}>
+                    <Button
+                      onPress={() => {
+                        setSelectedOption(BracketBuilderEnum.YES);
+                      }}
+                      activeOpacity={Opacity.opacity7}
+                      width={Percentages.percent48}
+                      role={
+                        selectedOption === BracketBuilderEnum.YES
+                          ? ButtonRole.primarySelected
+                          : ButtonRole.transparentContainerActiveGreen
+                      }
+                      color={Color.white}
+                      title="Buttons.YES"
+                    />
+                    <Button
+                      onPress={() => {
+                        setSelectedOption(BracketBuilderEnum.NO);
+                      }}
+                      activeOpacity={Opacity.opacity7}
+                      role={
+                        selectedOption === BracketBuilderEnum.NO
+                          ? ButtonRole.primarySelected
+                          : ButtonRole.transparentContainerActiveGreen
+                      }
+                      width={Percentages.percent48}
+                      color={Color.white}
+                      title="Buttons.NO"
+                    />
+                  </View>
+                </View>
+              )}
           </View>
           <View style={updateScoreStyles.buttonRowWrapper}>
             <Button
@@ -228,6 +288,21 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
               title="Buttons.SAVE"
             />
           </View>
+          <CommonAlertModal
+            showBlurBackground
+            isSheetVisible={showWarning}
+            setSheetVisible={setShowWarning}
+            content={'Labels.brackets.scoreFormatDoNotMatch'}
+            onPressFilledButton={() => {
+              setShowWarning(false);
+              setTimeout(() => {
+                _handleUpdateScore(selectedOption);
+              }, Timeout.timeout1Sec);
+            }}
+            onPressTransparentButton={() => setShowWarning(false)}
+            filledButtonTitle="Buttons.CONTINUE_ANYWAY"
+            buttonDirection={FlexDirection.column}
+          />
         </View>
       </TouchableWithoutFeedback>
     </CommonSafeAreaView>

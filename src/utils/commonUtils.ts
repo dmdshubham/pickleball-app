@@ -58,6 +58,7 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast } from './toastProvider';
+import { DropdownItemProps } from '@components/CustomDropdown/Types';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -77,6 +78,20 @@ export const dayAbbreviations = {
   saturday: 'Sat',
   sunday: 'Sun',
 };
+
+export const eventsDropdownOptions: DropdownItemProps[] = [
+  {
+    id: '1',
+    label: 'Tournaments near me',
+    subtitle: 'Within 200 miles radius',
+  },
+  { id: '2', label: 'Leagues near me', subtitle: 'Within 200 miles radius' },
+  {
+    id: '3',
+    label: 'Team Leagues near me',
+    subtitle: 'Within 200 miles radius',
+  },
+];
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -799,4 +814,3 @@ export const getGreeting = () => {
   if (hour < 18) return Labels.common.goodAfternoon;
   return Labels.common.goodEvening;
 };
-

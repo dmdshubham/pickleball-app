@@ -166,6 +166,7 @@ const NewsList = ({ newsData }) => {
         <ListItem
           item={{
             title: item.title,
+            desc: item.title,
             image: item.inAppImage,
             date: item.date_created,
             time: item.minutesOfRead ?? '0',

@@ -5,10 +5,10 @@ import {
   FontWeight,
   BorderRadius,
   FlexDirection,
-  windowWidth,
   Alignment,
   Fonts,
   FontSizes,
+  Height,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -20,28 +20,35 @@ export const styles = StyleSheet.create({
   },
   listImgView: {
     backgroundColor: Color.greyDark,
-    width: windowWidth * 0.35,
-    height: windowWidth * 0.35,
+    width: Height.height100,
+    height: Height.height100,
     borderTopLeftRadius: BorderRadius.medium4,
     borderBottomLeftRadius: BorderRadius.medium4,
   },
   listTextView: {
-    backgroundColor: Color.greyDark,
+    backgroundColor: Color.chineseBlack,
     flex: Spacing.xSmall1,
     borderTopRightRadius: BorderRadius.medium4,
     borderBottomRightRadius: BorderRadius.medium4,
     padding: Spacing.large1,
     fontWeight: FontWeight.medium,
-    justifyContent: Alignment.center
   },
   newsTitle: {
     fontFamily: Fonts.workSansMedium, 
-    fontSize: FontSizes.fontMedium3, 
+    fontSize: FontSizes.fontSmall4, 
+    color: Color.white
+  },
+  newsDesc: {
+    fontFamily: Fonts.workSansRegular, 
+    fontSize: FontSizes.fontSmall2, 
     color: Color.white
   },
   dateTimeContainer: {
       flexDirection: FlexDirection.row,
       alignItems: Alignment.center, 
       marginTop: Spacing.medium1,
+  },
+  dateTime: {
+    marginLeft: Spacing.small2
   },
 });

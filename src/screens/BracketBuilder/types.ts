@@ -503,6 +503,7 @@ export interface MatchesListProps {
     status: string;
   };
   gameId?: string;
+  setActiveTabId: React.Dispatch<React.SetStateAction<TabId>>;
 }
 export interface SwitchTabPropsTypes {
   tabItem: {

@@ -298,6 +298,8 @@ export enum BracketBuilderEnum {
   HTTP = 'http',
   DEFAULT_SCORE = '1 to 15 by 2',
   REPEAT_NEVER = 'Never',
+  YES = "Yes",
+  NO = 'No'
 }
 
 export enum BracketFormatEnum {

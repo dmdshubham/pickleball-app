@@ -8,7 +8,7 @@ import {
   FontSizes,
   Percentages,
   Spacing,
-  windowHeight,
+  windowWidth,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { StyleSheet } from 'react-native';
@@ -60,7 +60,9 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Dimension.xxxxLarge2,
     },
     cardTextItem: {
-      width: Percentages.percent80,
+      width: Percentages.percent90,
+      height:Spacing.large3,
+      paddingLeft:Spacing.small4
     },
     opensText: {
       marginTop: Spacing.small4,
@@ -93,7 +95,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       height: Percentages.hundred,
     },
     iconContainer: {
-      width: Percentages.percent20,
+      width: Percentages.percent10,
       alignItems: Alignment.flex_end,
     },
     badgeContainer: {
@@ -111,9 +113,53 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.small4,
     },
     cardContainer: {
-      flexDirection: FlexDirection.row,
+      padding:Spacing.small4,
+      flexDirection: FlexDirection.column,
     },
     courtListContainer: {
       flex: Dimension.xxxxSmall2,
     },
+    courtImage:{
+      width: windowWidth * 0.32, 
+      aspectRatio: 1.47,
+      borderRadius: Spacing.small4,
+      marginVertical: Spacing.small4,
+    },
+    courtItemContainer: {
+      paddingHorizontal: Spacing.medium2,
+      flexDirection: FlexDirection.row,
+      alignItems:Alignment.center 
+    },
+   
+    cardBottom: {
+      backgroundColor: Color.greyDark,
+      width: Percentages.hundred,
+      paddingHorizontal: Spacing.medium4,
+      flexDirection: FlexDirection.row,
+      paddingVertical: Spacing.small4,
+      borderBottomLeftRadius: Spacing.medium4,
+      borderBottomRightRadius: Spacing.medium4,
+      justifyContent: Alignment.space_between,
+    },
+    text: {
+      color: Color.aquaMarine1,
+      fontSize: FontSizes.fontSmall2,
+      marginLeft: Spacing.small5,
+    },
+    playingText: {
+      color: Color.arcticLime,
+      fontSize: FontSizes.fontSmall2,
+      marginLeft: Spacing.small5,
+    },
+    footerView: {
+      flexDirection: FlexDirection.row,
+      alignItems: Alignment.center,
+    },
+    flexFull:{
+      flexDirection: FlexDirection.row,
+    },
+    overrideCardStyle:{
+      backgroundColor: theme.colors.findContactBackground,
+      padding: Spacing.xxSmall,
+    }
   });

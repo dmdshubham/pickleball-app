@@ -311,7 +311,7 @@ export const Labels = {
     descriptionText: 'E.g. I’ve reserved court 2 under the name Pete Pete.',
     tomorrow: 'Tomorrow',
     gameTime: 'at 7:00am',
-    numberOfGames:'Number of Games',
+    numberOfGames: 'Number of Games',
   },
   homeFeed: {
     Nearby: 'Nearby',
@@ -688,6 +688,15 @@ export const Labels = {
     allowPlayersToEnterScore:
       'Allow players in the pool/court to enter their own scores',
   },
+  eventsList: {
+    noTourneyNearMe: 'No Tournaments Near Me',
+    findEventMsg: 'Find events in other locations! 🔍',
+    searchTourney: 'Search Tournaments',
+    noLeaguesNearMe: 'No Leagues Near Me',
+    searchLeagues: 'Search Leagues',
+    noTeamLeaguesNearMe: 'No Team Leagues Near Me',
+    searchTeamLeagues: 'Search Team Leagues',
+  },
   brackets: {
     pickupPickleball: 'Pickup Pickleball',
     invitesYouToPlay: 'Invites you to play',
@@ -700,11 +709,12 @@ export const Labels = {
     optOut: 'Opt Out',
     sendInvites: 'Send Invites',
     searchName: 'Search Name',
-    playingText:'No players currently marked as playing. Click "Invite players" above to add players.',
-    notPlayingText:'No players currently marked as Not Playing.',
-    waitlistedText:'No players currently marked as Waitlisted.',
-    invitedText:'No players currently marked as Invited.',
-    invited:'Invited:',
+    playingText:
+      'No players currently marked as playing. Click "Invite players" above to add players.',
+    notPlayingText: 'No players currently marked as Not Playing.',
+    waitlistedText: 'No players currently marked as Waitlisted.',
+    invitedText: 'No players currently marked as Invited.',
+    invited: 'Invited:',
   },
 };
 

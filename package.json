@@ -8,6 +8,7 @@
     "lint": "eslint src/ App.tsx",
     "start": "react-native start",
     "test": "jest",
+    "clean": "watchman watch-del-all && rm -rf node_modules/ && yarn install && cd ios && pod install && cd ..",
     "prettier": "prettier --ignore-path '.gitignore' \"**/*.+(js|jsx|css|less|scss|ts|tsx)\"",
     "format": "pnpm prettier --fix && pnpm lint --fix",
     "reactotron": "adb reverse tcp:9090 tcp:9090 && /opt/Reactotron/reactotron-app",

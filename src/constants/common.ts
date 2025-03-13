@@ -74,7 +74,7 @@ export enum Color {
   toastBackground = '#272727',
   errorRed = '#DE5242',
   lightGrayHeader = '#F1F1F1',
-  softViolet = '#CBBDF2'
+  softViolet = '#CBBDF2',
 }
 
 export enum BorderRadius {
@@ -170,6 +170,7 @@ export enum Spacing {
   spacing200 = 200,
   spacing70 = 70,
   spacing88 = 88,
+  spacing15 = 15,
   spacing7 = 7,
   spacing3 = 3,
   spacing22 = 22,
@@ -236,7 +237,7 @@ export enum IconSize {
   iconSize30 = 30,
   xlarge1 = 32,
   iconSize36 = 36,
-  iconSize40 = 40
+  iconSize40 = 40,
 }
 
 export enum FlexDirection {
@@ -378,6 +379,7 @@ export enum Height {
   height16 = 16,
   height20 = 20,
   height24 = 24,
+  height26 = 26,
   height30 = 30,
   height33 = 33,
   height40 = 40,
@@ -461,6 +463,10 @@ export enum Percentages {
   percent110 = '110%',
   percent18 = '18%',
   percent92 = '92%',
+  percent43 = '43%',
+  percent35 = '35%',
+  percent27 = '27%',
+  percent38 = '38%',
 }
 
 export enum Keys {

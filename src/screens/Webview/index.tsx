@@ -1,14 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SafeAreaView } from 'react-native';
 import { WebView } from 'react-native-webview';
 import { styles } from './styles';
 import Header from '@components/Header';
 import { goBack } from '@utils/navUtils';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { Color } from '@constants/common';
+import { Color, Timeout } from '@constants/common';
 
 const WebViewScreen = ({ route }) => {
   const [loading, setLoading] = useState(true);
+  useEffect(()=>{
+    if(loading){
+      setTimeout(() => {
+        setLoading(false)
+      }, Timeout.timeout2Sec);
+    }
+  },[])
   return (
     <SafeAreaView style={styles.container}>
       <Header title={route?.params?.title} goBack={() => goBack()} />

@@ -61,7 +61,7 @@ const TopBar = ({
         </TouchableOpacity>
         {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
           <TouchableOpacity
-            onPress={_handleSuperwall}
+            onPress={() => {}}
             style={[
               styles.leftIconImg,
               { backgroundColor: Color.americanOrange },
@@ -69,14 +69,12 @@ const TopBar = ({
             <BlackBatIcon />
           </TouchableOpacity>
         ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-          <TouchableOpacity
-            onPress={_handleSuperwall}
-            style={styles.leftIconImg}>
+          <TouchableOpacity onPress={() => {}} style={styles.leftIconImg}>
             <UserXIcon />
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
-            onPress={_handleSuperwall}
+            onPress={() => {}}
             style={[
               styles.leftIconImg,
 

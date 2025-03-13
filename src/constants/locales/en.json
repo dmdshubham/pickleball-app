@@ -82,7 +82,9 @@
     "COMPLETE_ALL_MATCHES": "Complete all Matches",
     "BAN": "Ban",
     "START_MATCHES": "Start matches",
-    "CREATE_A_GAME" : "Create a game"
+    "CREATE_A_GAME" : "Create a game",
+    "NO": "No",
+    "CONTINUE_ANYWAY": "Continue anyway"
   },
 
   "Placeholders": {
@@ -347,6 +349,7 @@
       "News": "News",
       "Deals": "Deals",
       "DealsHeader": "Exclusive pickleball deals broad to you by Pickleball Central",
+      "NoDeals": "Looks like there is no special offer at the moment.",
       "Games_near_you": "Games nearby",
       "Tournaments_near_you": "Tournaments nearby",
       "Friends_looking": "Looking to play a game",
@@ -368,7 +371,10 @@
       "Friends": "friends",
       "Playing": "playing",
       "PlayingPickleball": "playing pickleball",
-      "at": "at"
+      "at": "at",
+      "UnlockExclusiveFeatures": "Unlock exclusive features",
+      "AddGame": "Add game",
+      "MySchedule": "My Schedule"
     },
     "availability": {
       "Availability_Header": "When do you play?",
@@ -833,7 +839,11 @@
       "uncancelGame": "Uncancel game",
       "uncancelGameDes": "Are you sure you want to uncancel this game?",
       "letterC": "C",
-      "any": "any"
+      "any": "any",
+      "completeEntireMatch": "Complete entire match",
+      "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
+      "anyCourt": "Any Court",
+      "court": " Court"
     },
     "toast": {
       "success": "Success",
@@ -945,6 +955,7 @@
     "muteUserError": "Error muting user",
     "banUserHeading": "Ban User",
     "banUserDesc": "Are you sure you want to ban this user permanently?",
-    "samePlayerAlert": "The selected 'In' and 'Out' players cannot be the same. Please choose different players."
+    "samePlayerAlert": "The selected 'In' and 'Out' players cannot be the same. Please choose different players.",
+    "joinFriendWithQr": "Your Friend is joined game successfully!"
   }
 }

@@ -15,7 +15,7 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { HOME_FEED } from '@constants/screens';
+import { GAME_LIST, HOME_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import LocationModal from '@components/LocationModal';
@@ -40,10 +40,15 @@ import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
 import { CalendarDateEvents } from '@types/common';
 import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
-import CardGrid from '../PaddleCards';
-import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import GameList from '../UpcomingGames';
 import HorizontalRule from '@components/HorizontalRule';
+import { ProfileCard } from '../ProfileCard';
+import HorizontalEventCalendar from './components/HorizontalCalendar';
+import AdvertiseView from '../AdvertiseView';
+import CardGrid from '../PaddleCards';
+import GameCarousel from '../CreateGameCorousal/GameCarousel';
+import { navigate } from '@utils/navUtils';
+import * as screens from '@constants/screens';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -86,10 +91,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   useFocusEffect(
     useCallback(() => {
       if (!isGuestLogin) {
-        fetchCalendarMonthEvents(
-          startDate,
-          endDate,
-        );
+        fetchCalendarMonthEvents(startDate, endDate);
       }
     }, [currentDate]),
   );
@@ -129,7 +131,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       if (!isGuestLogin) {
         getFriendsLookingToPlay(initialPageCount);
         getGameRequests({ page: initialPageCount });
-        if(location){
+        if (location) {
           handleFriendsPlaying({
             latitude: location.latitude,
             longitude: location.longitude,
@@ -142,14 +144,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
             extraParam,
           );
         }
-        if(currentDate){
-          fetchCalendarMonthEvents(
-            startDate,
-            endDate,
-          );
+        if (currentDate) {
+          fetchCalendarMonthEvents(startDate, endDate);
         }
-        
-       
       }
     }
   }, [isRefreshing]);
@@ -257,6 +254,16 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       ? t('Labels.homeFeed.Friends')
       : t('Labels.exploreScreen.friend');
   };
+  const handleOnPress = item => {
+    if (item?.heading === 'Games') {
+      navigate(GAME_LIST);
+    } else if (item?.heading === 'Courts') {
+      navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED);
+      }, 0);
+    }
+  };
   return (
     <View style={styles.container}>
       {loading ? (
@@ -265,7 +272,8 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         <>
           <GameList />
           <HorizontalRule style={styles.horizontalRule}/>
-          <CardGrid /> 
+          <CardGrid handleOnPress={handleOnPress} />
+          <AdvertiseView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>
               <ProfileCircleHeader

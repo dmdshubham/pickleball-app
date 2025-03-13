@@ -20,7 +20,7 @@ const API_ENDPOINTS = {
   POST_RATINGS: 'v1/users/ratings',
   AVAILABILITY: 'v1/users/availability',
   HOME_FEED_NEWS: `${FEEDS_ENDPOINT}/data/PBGO_Feeds`,
-  HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/data/PBGO_deals`,
+  HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/data/pbgo_deals`,
   CHANGE_PASSWORD: 'v1/users/change-password',
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
   GET_ADVERTISE: `${FEEDS_ENDPOINT}/ad/adserve/`,
@@ -110,6 +110,7 @@ const API_ENDPOINTS = {
   GET_POOL_ID_FROM_GAME: `${PICKUP_GAME_ENDPOINT}/matches/pools/`,
   SUBSTITUTE_PLAYER: `${PICKUP_GAME_ENDPOINT}/matches/substitute-player`,
   DUPLICATE_PICKUP_GAMES: 'v1/pickup-games/duplicate/',
+  JOIN_PICKUP_GAMES_QR: 'v1/pickup-games/join-friend',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

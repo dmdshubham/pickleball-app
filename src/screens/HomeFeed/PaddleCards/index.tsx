@@ -7,7 +7,13 @@ import {
   EVENT_IMAGE 
 } from '@assets/images';
 import React from 'react';
-import { View, Text, ImageBackground, FlatList } from 'react-native';
+import {
+  View,
+  Text,
+  ImageBackground,
+  FlatList,
+  TouchableOpacity,
+} from 'react-native';
 import { styles } from './styles';
 import { paddlesCountData } from '../../../data/DummyDataList';
 import { PaddleCards } from '@enums/ENUM';
@@ -29,22 +35,21 @@ export const getImageForHeading = (heading: string) => {
   }
 };
 
-const CardItem = ({ item }) => {
-  return (
-    <ImageBackground
-      source={getImageForHeading(item?.heading)}
-      style={styles.card}
-      imageStyle={styles.bgImage}>
-      <View style={styles.textContainer}>
-        <Text style={styles.count}>{item?.count}</Text>
-        <Text style={styles.heading}>{item?.heading}</Text>
-        <Text style={styles.subheading}>{item?.subheading}</Text>
-      </View>
-    </ImageBackground>
+const CardGrid = ({ handleOnPress }) => {
+  const CardItem = ({ item }) => (
+    <TouchableOpacity onPress={() => handleOnPress(item)}>
+      <ImageBackground
+        source={getImageForHeading(item?.heading)}
+        style={styles.card}
+        imageStyle={styles.bgImage}>
+        <View style={styles.textContainer}>
+          <Text style={styles.count}>{item?.count}</Text>
+          <Text style={styles.heading}>{item?.heading}</Text>
+          <Text style={styles.subheading}>{item?.subheading}</Text>
+        </View>
+      </ImageBackground>
+    </TouchableOpacity>
   );
-};
-
-const CardGrid = () => {
   return (
     <FlatList
       data={paddlesCountData}

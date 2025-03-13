@@ -112,7 +112,9 @@ const UserProfile = ({}) => {
   const { followUser, unFollowUser } = useFollowUser();
   const [data, setData] = useState(userData);
   const { getBlockList } = useBlockedAccounts();
-  const { blockUserList } = useSelector((state:RootState) => state?.reducer?.blockUserList);
+  const { blockUserList } = useSelector(
+    (state: RootState) => state?.reducer?.blockUserList,
+  );
   const [isBlocked, setIsBlocked] = useState(false);
   const {
     handleReportUser,
@@ -366,7 +368,6 @@ const UserProfile = ({}) => {
               );
               navigate(PICKUP_CREATED_GAMES, {
                 gameId: gameId,
-                isGameAccepted: true,
                 isOrganiser: false,
                 gameDayId: gameDayId,
               });
@@ -592,26 +593,26 @@ const UserProfile = ({}) => {
         setSheetVisible={setReportSuccessModal}
       />
       {userData?.uuid && (
-      <ShareQRCode
-        qrValue={UserProfileLink + userData?.uuid}
-        leftIconComponent={
-          <QrScanIcon
-            strokeWidth={Thickness.small2}
-            strokeLinecap={ChatEnum.round}
-            strokeLinejoin={ChatEnum.round}
-            style={styles.scanIconStyle}
-          />
-        }
-        onRequestClose={() => setShowMyQRCode(false)}
-        buttonTitle="Labels.brackets.scanQr"
-        titleStyle={styles.myQrCodeText}
-        qrTitle="Labels.brackets.myQrCode"
-        onPressButton={() => {
-          setShowMyQRCode(false);
-          setShowScanQRCode(true);
-        }}
-        isVisible={showMyQRCode}
-      />
+        <ShareQRCode
+          qrValue={UserProfileLink + userData?.uuid}
+          leftIconComponent={
+            <QrScanIcon
+              strokeWidth={Thickness.small2}
+              strokeLinecap={ChatEnum.round}
+              strokeLinejoin={ChatEnum.round}
+              style={styles.scanIconStyle}
+            />
+          }
+          onRequestClose={() => setShowMyQRCode(false)}
+          buttonTitle="Labels.brackets.scanQr"
+          titleStyle={styles.myQrCodeText}
+          qrTitle="Labels.brackets.myQrCode"
+          onPressButton={() => {
+            setShowMyQRCode(false);
+            setShowScanQRCode(true);
+          }}
+          isVisible={showMyQRCode}
+        />
       )}
       <ScanQRCode
         scannedValue={_handleQrValue}
@@ -625,8 +626,7 @@ const UserProfile = ({}) => {
         showBlurBackground
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
-        content="Labels.brackets.youHaveJoinedTheGame">
-      </CommonAlertModal>
+        content="Labels.brackets.youHaveJoinedTheGame"></CommonAlertModal>
     </CommonSafeAreaView>
   );
 };

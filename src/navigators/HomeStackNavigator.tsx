@@ -22,6 +22,7 @@ import CalenderFeed from '@screens/CalendarFeed';
 import UserProfile from '@screens/UserProfile';
 import ChangePhoneNumber from '@screens/HomeFeed/Account/ChangePhoneNumber';
 import AppSettings from '@screens/HomeFeed/Account/AppSettings';
+import GameList from '@screens/HomeFeed/GameList';
 
 const AppStack = createStackNavigator();
 
@@ -51,10 +52,7 @@ const HomeStackNavigator = () => {
         name={screens.CHANGE_PASSWORD}
         component={ChangePassword}
       />
-      <AppStack.Screen
-        name={screens.APP_SETTINGS}
-        component={AppSettings}
-      />
+      <AppStack.Screen name={screens.APP_SETTINGS} component={AppSettings} />
       <AppStack.Screen name={screens.HELP_SUPPORT} component={Help} />
       <AppStack.Screen name={screens.SUBSCRIPTION} component={Subscription} />
       <AppStack.Screen
@@ -76,6 +74,7 @@ const HomeStackNavigator = () => {
       <AppStack.Screen name={screens.FINAL_RATINGS} component={FinalRatings} />
       <AppStack.Screen name={screens.CALENDAR_FEED} component={CalenderFeed} />
       <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
+      <AppStack.Screen name={screens.GAME_LIST} component={GameList} />
     </AppStack.Navigator>
   );
 };

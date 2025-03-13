@@ -6,9 +6,15 @@ import { startOverMatches } from '@apis/Services/bracketApiService';
 
 export const startOverMatchesThunk = createAsyncThunk(
   `${SliceNames.startOverMatches}/startOverMatchesThunk`,
-  async (params: string[], { rejectWithValue }) => {
+  async (
+    options: { gameDayId: string; params: string[] },
+    { rejectWithValue },
+  ) => {
     try {
-      const response = await startOverMatches(params);
+      const response = await startOverMatches(
+        options.gameDayId,
+        options.params,
+      );
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.START_OVER_MATCHES);

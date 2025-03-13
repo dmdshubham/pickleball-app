@@ -1,27 +1,29 @@
-import React, { useMemo } from 'react';
-import {
-  FavouriteUnselected,
-  FavouriteSelected,
-  Location_marker,
-} from '@assets/images';
+/* eslint-disable indent */
+import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
+import { FavouriteSelected, Location_marker } from '@assets/images';
+import CourtIcon from '@assets/images/court/court';
+import Group from '@assets/images/court/group';
+import Member from '@assets/images/court/member';
+import Netline from '@assets/images/court/netline';
 import Card from '@components/Card';
 import Text from '@components/Text';
-import { Color, Dimension, Fonts, FontSizes } from '@constants/common';
-import { TouchableOpacity, View } from 'react-native';
-import { createStyles } from '../../../screens/ProfileFavCourts/styles';
 import {
-  getConvertedDistance,
-  getCourtAvailabilityMessage,
-} from '@utils/commonUtils';
-import { Court } from '../../../types/common';
-import { useTranslation } from 'react-i18next';
+  Color,
+  Fonts,
+  FontSizes,
+  Height,
+  Length,
+  Spacing,
+} from '@constants/common';
 import { COURT_INFO } from '@constants/screens';
-import { navigate } from '@utils/navUtils';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { isGuestUser } from '@utils/authRoles';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { isGuestUser } from '@utils/authRoles';
+import { navigate } from '@utils/navUtils';
+import React from 'react';
+import { Image, TouchableOpacity, View } from 'react-native';
+import { createStyles } from '../../../screens/ProfileFavCourts/styles';
+import { Court } from '../../../types/common';
 
 interface ListItemProps {
   item: Court;
@@ -39,12 +41,9 @@ const ListItem = ({
   selectedItem,
   setSelectedItem,
   isBorderSelection = false,
-  hideDistance = false,
 }: ListItemProps) => {
-  const { t } = useTranslation();
   const userProps = useUserTrackingProps();
   const isGuestLogin = isGuestUser();
-  const ZERO_MILES = '0.00 miles';
 
   const { theme } = useTheme();
   const styles = createStyles(theme);
@@ -56,16 +55,6 @@ const ListItem = ({
             location?.location_id === court?.location_id,
         )
       : favCourtIds?.includes(court?.location_id);
-  };
-
-  const handlePress = () => {
-    if (!isGuestLogin) {
-      handleToggleFavourite(item?.location_id);
-    }
-    if (isGuestLogin) {
-      handleToggleFavourite(item?.location_id);
-    }
-    amplitudeTrackEvent(amplitudeEvents.FAV_CLICKED, userProps);
   };
 
   const toggleSelectedItem = () => {
@@ -89,102 +78,85 @@ const ListItem = ({
     }
   };
 
-  const shouldApplyFavBorder = () => {
-    if (Array.isArray(favCourtIds)) {
-      if (
-        selectedItem === item?.location_id ||
-        favCourtIds?.includes(item?.location_id)
-      ) {
-        return true;
-      } else {
-        return false;
-      }
-    }
-  };
-
-  const courtAvailabilityMessage = useMemo(
-    () => item && getCourtAvailabilityMessage(item),
-    [item],
-  );
-
   return (
     <TouchableOpacity onPress={toggleSelectedItem}>
-      <Card
-        cardStyle={[
-          shouldApplyFavBorder() ? styles.favItemBorder : null,
-          { backgroundColor: theme.colors.searchInputBackground },
-        ]}>
+      <Card cardStyle={styles.overrideCardStyle}>
         <View style={styles.cardContainer}>
-          <View style={styles.cardTextItem}>
-            <Text
-              content={item?.court_name}
-              color={theme.colors.text}
-              fontSize={FontSizes.fontMedium5}
-              fontFamily={Fonts.workSansMedium}
-            />
-            {!hideDistance && item?.distance_from_loc
-              ? (() => {
-                  const distance = getConvertedDistance(item.distance_from_loc);
-                  return distance !== ZERO_MILES ? (
-                    <View style={styles.distanceContainer}>
-                      <Location_marker
-                        color={Color.aquaMarine1}
-                        width={Dimension.xxSmall3}
-                        height={Dimension.xxSmall3}
-                      />
-                      <Text
-                        content={` ${distance}`}
-                        color={Color.aquaMarine1}
-                        fontSize={FontSizes.fontSmall4}
-                        fontFamily={Fonts.sfProRegular}
-                      />
-                    </View>
-                  ) : null;
-                })()
-              : null}
-
-            {item?.court_availability ? (
+          <View style={styles.flexFull}>
+            <View style={styles.cardTextItem}>
               <Text
-                content={`${item?.court_availability}`}
-                links={[
-                  {
-                    text: t('Labels.common.Open'),
-                    onPress: () => {},
-                    style: {
-                      color: item?.court_availability
-                        ? theme.colors.linkColor
-                        : theme.colors.text,
-                    },
-                  },
-                ]}
+                content={item?.court_name}
                 color={theme.colors.text}
-                fontSize={FontSizes.fontMedium3}
+                fontSize={FontSizes.fontSmall4}
                 fontFamily={Fonts.workSansMedium}
-                style={styles.opensText}
+                style={{ lineHeight: Spacing.large2 }}
+                numberOfLines={Length.length1}
               />
-            ) : null}
-
-            {item?.badges ? (
-              <View style={styles.badgeContainer}>
-                <Text
-                  content={item?.badges}
+            </View>
+            {checkIfFav(item) && (
+              <View style={styles.iconContainer}>
+                <FavouriteSelected
+                  width={Height.height24}
+                  height={Height.height24}
                   color={theme.colors.text}
-                  fontSize={FontSizes.fontSmall2}
-                  fontFamily={Fonts.sfProRegular}
                 />
               </View>
-            ) : null}
-          </View>
-          <View style={styles.iconContainer}>
-            {!isBorderSelection && (
-              <TouchableOpacity onPress={handlePress}>
-                {checkIfFav(item) ? (
-                  <FavouriteSelected color={theme.colors.text} />
-                ) : (
-                  <FavouriteUnselected color={theme.colors.text} />
-                )}
-              </TouchableOpacity>
             )}
+          </View>
+
+          <View style={styles.footerView}>
+            <View>
+              <Image
+                source={require('../../../../src/assets/images/court-img.png')}
+                style={styles.courtImage}
+              />
+            </View>
+            <View style={{ gap: Spacing.small3 }}>
+              <View style={styles.courtItemContainer}>
+                <Group />
+                <Text
+                  content={'10 Friends playing'} // TODO we will update this with api data
+                  style={styles.playingText}
+                />
+              </View>
+              <View style={styles.courtItemContainer}>
+                <CourtIcon />
+                <Text
+                  content={`${item?.total_courts} Courts`}
+                  style={styles.text}
+                />
+              </View>
+              {item?.surface_and_features && (
+                <View style={styles.courtItemContainer}>
+                  <Netline />
+                  <Text
+                    content={item?.surface_and_features}
+                    style={styles.text}
+                  />
+                </View>
+              )}
+              {item?.badges && (
+                <View style={styles.courtItemContainer}>
+                  <Member />
+                  <Text content={item?.badges} style={styles.text} />
+                </View>
+              )}
+            </View>
+          </View>
+        </View>
+        <View style={styles.cardBottom}>
+          <View style={styles.footerView}>
+            <Location_marker
+              width={Height.height20}
+              height={Height.height20}
+              color={Color.aquaMarine1}
+            />
+            <Text
+              content={[item?.city, item?.state, item?.country]
+                .filter(Boolean)
+                .join(', ')}
+              style={styles.text}
+            />
           </View>
         </View>
       </Card>
