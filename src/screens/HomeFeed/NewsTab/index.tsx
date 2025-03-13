@@ -51,7 +51,7 @@ const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           style={globalStyles.indicatorOverlay}
         />
       ) : (
-        <NewsList newsData={newsData?.location?.data ?? []} />
+        <NewsList newsData={newsData?.results ?? []} />
       )}
     </ScrollView>
   );
