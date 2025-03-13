@@ -227,14 +227,14 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
-    case nameVal === '':
-      setNameError('InputFieldError.EMPTY_NAME');
-      break;
-    case surNameVal === '':
-      setSurnameError('InputFieldError.EMPTY_SURNAME');
-      break;
-    default:
-      updateUserDetails();
+  case nameVal === '':
+    setNameError('InputFieldError.EMPTY_NAME');
+    break;
+  case surNameVal === '':
+    setSurnameError('InputFieldError.EMPTY_SURNAME');
+    break;
+  default:
+    updateUserDetails();
   }
 };
 
@@ -259,16 +259,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-    case GameType.SINGLES:
-      return Color.skyBlue;
-    case GameType.DOUBLES:
-      return Color.iris;
-    case GameType.PRACTICE:
-      return Color.pink;
-    case GameType.DRILLS:
-      return Color.americanOrange;
-    default:
-      return Color.skyBlue;
+  case GameType.SINGLES:
+    return Color.skyBlue;
+  case GameType.DOUBLES:
+    return Color.iris;
+  case GameType.PRACTICE:
+    return Color.pink;
+  case GameType.DRILLS:
+    return Color.americanOrange;
+  default:
+    return Color.skyBlue;
   }
 };
 
@@ -784,12 +784,12 @@ export const formatPlayerName = (
 
 export const getPickupGameFormat = (formatId: number) => {
   switch (formatId) {
-    case 1:
-      return BracketFormatEnum.SCRAMBLE;
-    case 2:
-      return BracketFormatEnum.ROUND_ROBIN;
-    default:
-      return BracketFormatEnum.SCRAMBLE;
+  case 1:
+    return BracketFormatEnum.SCRAMBLE;
+  case 2:
+    return BracketFormatEnum.ROUND_ROBIN;
+  default:
+    return BracketFormatEnum.SCRAMBLE;
   }
 };
 

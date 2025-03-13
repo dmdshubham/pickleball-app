@@ -1,0 +1,40 @@
+import { Alignment, Color, Dimension, FlexDirection, Fonts, FontSizes, Height, Spacing } from '@constants/common';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  container: {
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.small4,
+  },
+  text: {
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansSemiBold,
+    lineHeight: Height.height24,
+    color: Color.white,
+  },
+  row: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    flexWrap: FlexDirection.wrap,
+    justifyContent: Alignment.center,
+  },
+  textContainer: {
+    flex: Dimension.xxxxSmall2,
+    alignItems: Alignment.flex_start,
+  },
+  emoji: {
+    fontSize: FontSizes.fontMedium5,
+    marginTop: Spacing.small2,
+  },
+  subText: {
+    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: Height.height16,
+    flexShrink: Dimension.xxxxSmall2,
+    color: Color.white,
+  },
+  button: {
+    padding: Spacing.medium2,
+    marginLeft: Spacing.medium2,
+  },
+});
