@@ -1,4 +1,11 @@
-import { CLUB_IMAGE } from '@assets/images';
+import { 
+  CLUB_IMAGE, 
+  GAME_IMAGE, 
+  COURT_IMAGE, 
+  LOOKING_IMAGE, 
+  INVITE_IMAGE, 
+  EVENT_IMAGE 
+} from '@assets/images';
 import React from 'react';
 import {
   View,
@@ -9,12 +16,30 @@ import {
 } from 'react-native';
 import { styles } from './styles';
 import { paddlesCountData } from '../../../data/DummyDataList';
+import { PaddleCards } from '@enums/ENUM';
+
+export const getImageForHeading = (heading: string) => {
+  switch (heading) {
+  case PaddleCards.GAMES:
+    return GAME_IMAGE;
+  case PaddleCards.COURTS:
+    return COURT_IMAGE;
+  case PaddleCards.LOOKING:
+    return LOOKING_IMAGE;
+  case PaddleCards.GAME:
+    return INVITE_IMAGE;
+  case PaddleCards.EVENTS:
+    return EVENT_IMAGE;
+  case PaddleCards.CLUBS:
+    return CLUB_IMAGE;
+  }
+};
 
 const CardGrid = ({ handleOnPress }) => {
   const CardItem = ({ item }) => (
     <TouchableOpacity onPress={() => handleOnPress(item)}>
       <ImageBackground
-        source={CLUB_IMAGE}
+        source={getImageForHeading(item?.heading)}
         style={styles.card}
         imageStyle={styles.bgImage}>
         <View style={styles.textContainer}>

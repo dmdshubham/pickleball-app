@@ -38,10 +38,12 @@ import useFriendsPlaying from './hooks/useFriendsPlaying';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
 import { CalendarDateEvents } from '@types/common';
-import HorizontalEventCalendar from './components/HorizontalCalendar';
 import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import GameList from '../UpcomingGames';
+import HorizontalRule from '@components/HorizontalRule';
 import { ProfileCard } from '../ProfileCard';
+import HorizontalEventCalendar from './components/HorizontalCalendar';
 import AdvertiseView from '../AdvertiseView';
 import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
@@ -268,14 +270,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
         <>
-          {userData && userData?.profile_step < Steps.Step7 ? (
-            <ProfileCard />
-          ) : null}
-          {!isGuestLogin ? (
-            <HorizontalEventCalendar events={calendarEventsInfo} />
-          ) : null}
+          <GameList />
+          <HorizontalRule style={styles.horizontalRule}/>
           <CardGrid handleOnPress={handleOnPress} />
-          <NearbyGridView />
           <AdvertiseView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>
@@ -296,10 +293,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
               />
             </View>
           ) : null}
-          {/** time being removing this as per nick suggestion */}
-          {/* <NearbyHorizontalList
-            showSignupModal={() => setShowGuestModal(true)}
-          /> */}
           {isVisibleFriendsPlayingList ? (
             <PlayingFriendListPopup
               profileImages={profileImages}
