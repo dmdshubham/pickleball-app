@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
@@ -45,6 +46,7 @@ import AdvertiseView from '../AdvertiseView';
 import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
+import * as screens from '@constants/screens';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -251,8 +253,14 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       : t('Labels.exploreScreen.friend');
   };
   const handleOnPress = item => {
+    console.log('🚀 ~ NearbyTab ~ item:', item);
     if (item?.heading === 'Games') {
       navigate(GAME_LIST);
+    } else if (item?.heading === 'Courts') {
+      navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED);
+      }, 0);
     }
   };
   return (
