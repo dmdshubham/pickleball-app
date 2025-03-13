@@ -26,7 +26,7 @@ import {
   ADD_COURT_NAVIGATOR,
   ADD_NEW_COURT,
   APP,
-  CREATE_NEW_GAME,
+  BRACKET_PICKUP_PICKLEBALL,
   NEW_GAME_SUCCESS,
 } from '@constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -226,7 +226,7 @@ const NewGameCourt = () => {
             role={checkNextButton()}
             onBackPress={() => {
               fromForm
-                ? navigate(CREATE_NEW_GAME, { isBackPress: true })
+                ? navigate(BRACKET_PICKUP_PICKLEBALL)
                 : goBack();
             }}
             onNextPress={() => nextPress()}
