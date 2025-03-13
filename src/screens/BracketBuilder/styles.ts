@@ -971,7 +971,7 @@ export const leaderBoardStyles = StyleSheet.create({
   },
   borderStyle: {
     borderBottomWidth: BorderWidth.small1,
-    borderLeftWidth: BorderWidth.small1,
+    borderRightWidth: BorderWidth.small1,
     borderColor: Color.aquaMarine1,
   },
   playerNameWrapper: {

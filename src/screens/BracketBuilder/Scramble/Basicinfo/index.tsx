@@ -263,6 +263,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       );
       setCountRating(pickupGameData?.pickup_game?.count_in_dupr_ratings);
       setPickupGameFormatId(pickupGameData?.pickup_game?.game_format_id);
+      setAllowToEditScore(
+        pickupGameData?.pickup_game?.allow_players_to_enter_score,
+      );
     }
   }, [pickupGameData]);
 
@@ -369,6 +372,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       specify_how_many_per_group_move_on: specifyGroupMoveValue,
       playoff_format_type: playoffFormatValue,
       game_format_id: isEdit ? '' : pickupGameFormatId,
+      allow_players_to_enter_score: allowToEditScore,
     };
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);

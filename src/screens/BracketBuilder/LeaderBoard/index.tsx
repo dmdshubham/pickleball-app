@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
-
+ 
 import Button from '@components/Button';
 import {
   ButtonRole,
@@ -30,7 +30,7 @@ import { alertBox, rf } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
 import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import { useFocusEffect } from '@react-navigation/native';
-
+ 
 const LeaderBoard = ({
   gameDayId,
   isOrganizer,
@@ -43,10 +43,14 @@ const LeaderBoard = ({
   const [playerData, setPlayerData] = useState<Array<Object>>([]);
   const { getLeaderBoard, leaderBoardData, loading, clearLeaderBoard } =
     useGetLeaderBoardData();
-  const { setGameComplete, gameComplete, clearGameComplete } =
-    useGameComplete();
+  const {
+    setGameComplete,
+    gameComplete,
+    clearGameComplete,
+    loading: gameCompleteLoading,
+  } = useGameComplete();
   const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
-
+ 
   useFocusEffect(
     useCallback(() => {
       if (gameId && gameDayId) {
@@ -54,7 +58,7 @@ const LeaderBoard = ({
       }
     }, [gameId, gameDayId]),
   );
-
+ 
   const { t } = useTranslation();
   useEffect(() => {
     if (
@@ -66,7 +70,7 @@ const LeaderBoard = ({
     }
     return () => clearLeaderBoard();
   }, [gameDayData?.Status, gameDayId]);
-
+ 
   useEffect(() => {
     const arrangePlayerData = async () => {
       const transformedData = {
@@ -88,12 +92,12 @@ const LeaderBoard = ({
           })),
         })),
       };
-
+ 
       setPlayerData(transformedData);
     };
     arrangePlayerData();
   }, [leaderBoardData]);
-
+ 
   useEffect(() => {
     if (
       isOrganizer &&
@@ -112,7 +116,7 @@ const LeaderBoard = ({
     setShowConfirmationModal(false);
     setGameComplete(gameDayId);
   };
-
+ 
   const gameEmptyList = () => {
     return (
       <View style={[gameCardStyles.listEmptyContainer, styles.emptyView]}>
@@ -128,11 +132,12 @@ const LeaderBoard = ({
   };
   return (
     <View style={leaderBoardStyles.container}>
-      <ActivityIndicatorComponent visible={loading} />
+      <ActivityIndicatorComponent visible={loading || gameCompleteLoading} />
       {!playerData && playerData?.stats?.length == CountInt.count0 ? (
         gameEmptyList()
       ) : (
         <FlatList
+          showsVerticalScrollIndicator={false}
           style={styles.leaderBoardContainer}
           contentContainerStyle={styles.leaderBoardView}
           data={playerData?.stats}
@@ -186,5 +191,6 @@ const LeaderBoard = ({
     </View>
   );
 };
-
+ 
 export default LeaderBoard;
+ 

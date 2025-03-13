@@ -110,6 +110,7 @@ const EnterCode = ({
         <View style={styles.otpContainer}>
           {otp?.map((digit, index) => (
             <TextInput
+              allowFontScaling={false}
               key={index}
               ref={ref => (inputRefs.current[index] = ref)}
               value={digit}
