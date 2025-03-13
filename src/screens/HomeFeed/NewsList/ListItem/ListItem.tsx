@@ -22,7 +22,10 @@ const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
           resizeMode={ResizeMode.cover}
         />
       </View>
-      <View style={styles.listTextView}>
+      <View style={[
+        styles.listTextView, 
+        isLargeView ? styles.largeTextView : styles.smallTextView
+      ]}>
         <Text
           content={item.title} 
           numberOfLines={isLargeView ? CountInt.count3 : CountInt.count1}

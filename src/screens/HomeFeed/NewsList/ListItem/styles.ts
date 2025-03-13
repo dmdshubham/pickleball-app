@@ -41,10 +41,17 @@ export const styles = StyleSheet.create({
   listTextView: {
     backgroundColor: Color.chineseBlack,
     flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.medium2,
+    paddingVertical: Spacing.medium1,
+    fontWeight: FontWeight.medium,
+  },
+  largeTextView: {
+    borderBottomLeftRadius: BorderRadius.medium4,
+    borderBottomRightRadius: BorderRadius.medium4,
+  },
+  smallTextView: {
     borderTopRightRadius: BorderRadius.medium4,
     borderBottomRightRadius: BorderRadius.medium4,
-    padding: Spacing.large1,
-    fontWeight: FontWeight.medium,
   },
   newsTitle: {
     fontFamily: Fonts.workSansMedium, 
