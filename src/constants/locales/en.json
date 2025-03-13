@@ -743,7 +743,8 @@
       "PA": "PA",
       "H2H": "H2H",
       "PD%": "PD%",
-      "H2H%": "H2H%"
+      "H2H%": "H2H%",
+      "select": "select"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
