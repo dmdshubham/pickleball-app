@@ -2,7 +2,6 @@ import React, { ReactNode, forwardRef } from 'react';
 import {
   View,
   TextInput,
-  Text,
   StyleSheet,
   TextInputProps,
   TouchableOpacity,
@@ -28,6 +27,7 @@ import { useTranslation } from 'react-i18next';
 import { truncateText } from '@utils/commonUtils';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import Text from '@components/Text';
 
 interface InputProps extends TextInputProps {
   value: string;
@@ -80,18 +80,19 @@ const Input = forwardRef<TextInput, InputProps>(
           belowLink ? styles.withLinkContainer : styles.container,
           parentStyle,
         ]}>
-        {label && <Text style={styles.label}>{t(label)}</Text>}
+        {label && <Text content={t(label)} style={styles.label}></Text>}
         {subLabel && (
           <Text
+            content={t(subLabel)}
             style={[
               globalStyles.secondaryText,
               { marginBottom: Spacing.small3 },
-            ]}>
-            {t(subLabel)}
-          </Text>
+            ]}
+          />
         )}
         <View style={[styles.subContainer, containerStyle]}>
           <TextInput
+            allowFontScaling={false}
             ref={ref}
             style={[styles.input, inputStyle]}
             onChangeText={onChangeText}
@@ -122,7 +123,7 @@ const Input = forwardRef<TextInput, InputProps>(
         {error && (
           <View style={styles.errorViewStyle}>
             <InfoCircle />
-            <Text style={styles.errorText}>{t(error)}</Text>
+            <Text content={t(error)} style={styles.errorText} />
           </View>
         )}
       </View>

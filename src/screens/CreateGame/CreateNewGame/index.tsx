@@ -458,6 +458,7 @@ const CreateNewGame = ({ route }) => {
                 </TouchableOpacity>
 
                 <TextInput
+                  allowFontScaling={false}
                   style={styles.maxPlayerInput}
                   placeholder={t('Placeholders.PLACEHOLDER_ZERO')}
                   placeholderTextColor={Color.dimGray}
