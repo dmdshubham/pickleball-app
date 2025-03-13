@@ -40,6 +40,7 @@ const EditGroupNameModal = ({
                 />
                 <View style={styles.spaceBetweenView}>
                   <TextInput
+                    allowFontScaling={false}
                     defaultValue={channelName}
                     placeholder={t('Labels.chatFeed.EnterName')}
                     placeholderTextColor={Color.white}
