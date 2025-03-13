@@ -22,7 +22,7 @@ import { styles } from './styles';
 import {
   BOTTOM_TAB,
   CREATE_GROUP,
-  CREATE_NEW_GAME,
+  BRACKET_PICKUP_PICKLEBALL,
   FINAL_SUCCESS,
 } from '@constants/screens';
 import { navigate, reset } from '@utils/navUtils';
@@ -38,7 +38,7 @@ const FinalSuccess = () => {
   };
 
   const handleNewGame = () => {
-    navigate(CREATE_NEW_GAME);
+    navigate(BRACKET_PICKUP_PICKLEBALL);
   };
 
   const handleExploreApp = () => {

@@ -28,7 +28,7 @@ import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import { CREATE_NEW_GAME, EXPLORE_FEED } from '@constants/screens';
+import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -127,7 +127,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
     if (isGuestLogin) {
       setShowGuestModal(true);
     } else {
-      navigate(CREATE_NEW_GAME, { isEdit: false });
+      navigate(BRACKET_PICKUP_PICKLEBALL);;  
     }
     amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
       screenName: EXPLORE_FEED,

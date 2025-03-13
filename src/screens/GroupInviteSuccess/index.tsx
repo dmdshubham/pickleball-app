@@ -48,7 +48,7 @@ const GroupInviteSuccess = () => {
   };
 
   const handleNewGame = () => {
-    navigate(screens.CREATE_NEW_GAME, { isEdit: false });
+    navigate(screens.BRACKET_PICKUP_PICKLEBALL);;  
     amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
       screenName: screens.GROUP_INVITE_SUCCESS,
     });
