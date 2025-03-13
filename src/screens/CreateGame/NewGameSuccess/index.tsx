@@ -23,7 +23,7 @@ import SendButton from '@assets/images/sendButton';
 import InviteLink from '@components/InviteLink';
 import { GameInviteLink } from '../../../data/DummyDataList';
 import { navigate, reset } from '@utils/navUtils';
-import { CREATE_NEW_GAME, GAME_INFO } from '@constants/screens';
+import { BRACKET_PICKUP_PICKLEBALL, GAME_INFO } from '@constants/screens';
 import { useRoute } from '@react-navigation/native';
 import { foramtDateToTime, formatDate } from '@utils/commonUtils';
 import { useTranslation } from 'react-i18next';
@@ -54,7 +54,7 @@ const NewGameSuccess = () => {
   const loc_name = response?.location_details?.court_name;
   const gameDetails = `${loc_name} . ${gameType} . ${CountInt.count1}/${playersCount}`;
   const handleNewGame = () => {
-    navigate(CREATE_NEW_GAME, { isEdit: false });
+    navigate(BRACKET_PICKUP_PICKLEBALL);
   };
 
   const handleNewGroup = () => {

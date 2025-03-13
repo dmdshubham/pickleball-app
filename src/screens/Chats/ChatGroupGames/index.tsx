@@ -135,7 +135,7 @@ const ChatGroupGames = () => {
 
   const renderGameCard = ({ item }: GameCardProps) => <GameCard item={item} />;
 
-  const createGame = () => push(screens.CREATE_NEW_GAME, { isEdit: false });  
+  const createGame = () => push(screens.BRACKET_PICKUP_PICKLEBALL);;  
   
   return (
     <CommonSafeAreaView>
