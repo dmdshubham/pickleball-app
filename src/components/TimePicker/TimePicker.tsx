@@ -1,18 +1,12 @@
 import React, { useCallback, useState } from 'react';
 /* eslint-disable radix */
-import {
-  StyleProp,
-  StyleSheet,
-  Text,
-  TextStyle,
-  View,
-  ViewStyle,
-} from 'react-native';
+import { StyleProp, TextStyle, View, ViewStyle } from 'react-native';
 import Wheel, { WheelStyleProps } from './Wheel';
 import { styles } from './styles';
 import { TimeType, Times } from '@enums/ENUM';
 import { createNumberList } from '@utils/commonUtils';
 import { Dimension } from '@constants/common';
+import Text from '@components/Text';
 
 const MILLISECONDS_PER_MINUTE = 60 * 1000;
 const MILLISECONDS_PER_HOUR = MILLISECONDS_PER_MINUTE * 60;
@@ -46,11 +40,11 @@ export default function TimePicker({
   timeFormat = DEFAULT_TYPE_TYPES,
 }: Props): React.ReactElement {
   const [current, setCurrent] = useState(
-    (value ?? Date.now()) % MILLISECONDS_PER_DAY
+    (value ?? Date.now()) % MILLISECONDS_PER_DAY,
   );
   const [hour, setHour] = useState(Math.floor(current / MILLISECONDS_PER_HOUR));
   const [minute, setMinute] = useState(
-    Math.floor(current / MILLISECONDS_PER_MINUTE) % 60
+    Math.floor(current / MILLISECONDS_PER_MINUTE) % 60,
   );
   const [second, setSecond] = useState(Math.floor(current / 1000) % 60);
 
@@ -60,18 +54,18 @@ export default function TimePicker({
       let newMinute = minute;
       let newSecond = second;
       switch (type) {
-      case Times.HOUR:
-        setHour(newValue);
-        newHour = newValue;
-        break;
-      case Times.MINUTE:
-        setMinute(newValue);
-        newMinute = newValue;
-        break;
-      case Times.SECOND:
-        setSecond(newValue);
-        newSecond = newValue;
-        break;
+        case Times.HOUR:
+          setHour(newValue);
+          newHour = newValue;
+          break;
+        case Times.MINUTE:
+          setMinute(newValue);
+          newMinute = newValue;
+          break;
+        case Times.SECOND:
+          setSecond(newValue);
+          newSecond = newValue;
+          break;
       }
       const newCurrent =
         newHour * MILLISECONDS_PER_HOUR +
@@ -80,76 +74,77 @@ export default function TimePicker({
       setCurrent(newCurrent);
       onChange && onChange(newCurrent);
     },
-    [hour, minute, onChange, second]
+    [hour, minute, onChange, second],
   );
-  const renderTimeView = (timeType) => {
+  const renderTimeView = timeType => {
     switch (timeType) {
-    case TimeType.ampm:
-      return (
-        <Wheel
-          key={TimeType.ampm}
-          value={hour >= 12 ? Times.PM : Times.AM}
-          values={[Times.AM, Times.PM]}
-          setValue={(newValue) => {
-            changeTimeValue(
-              Times.HOUR,
-              (hour % 12) + (newValue === Times.PM ? 12 : 0)
-            );
-          }}
-          onScroll={onScroll}
-          textStyle={textStyle}
-          {...wheelProps}
-          wheelHeight={Dimension.dimension125}
-        />
-      );
+      case TimeType.ampm:
+        return (
+          <Wheel
+            key={TimeType.ampm}
+            value={hour >= 12 ? Times.PM : Times.AM}
+            values={[Times.AM, Times.PM]}
+            setValue={newValue => {
+              changeTimeValue(
+                Times.HOUR,
+                (hour % 12) + (newValue === Times.PM ? 12 : 0),
+              );
+            }}
+            onScroll={onScroll}
+            textStyle={textStyle}
+            {...wheelProps}
+            wheelHeight={Dimension.dimension125}
+          />
+        );
 
-    case TimeType.hours24:
-    case TimeType.hours12:
-      const use24HourSystem = timeType === TimeType.hours24;
-      let displayHour = use24HourSystem ? hour : hour % 12;
-      if (!use24HourSystem && displayHour === 0) {displayHour = 12;}
-      const displayHourValue =
-              displayHour < 10 ? `0${displayHour}` : `${displayHour}`;
-      return (
-        <Wheel
-          key={Times.HOUR}
-          value={displayHourValue}
-          values={use24HourSystem ? TWENTY_FOUR_LIST : TWELVE_LIST}
-          setValue={(newValue) => {
-            changeTimeValue(
-              Times.HOUR,
-              (parseInt(newValue) % 12) + (hour >= 12 ? 12 : 0)
-            );
-          }}
-          onScroll={onScroll}
-          textStyle={textStyle}
-          {...wheelProps}
-          wheelHeight={Dimension.dimension125}
-        />
-      );
-    case TimeType.min:
-      return (
-        <Wheel
-          key={'min'}
-          value={minute < 10 ? `0${minute}` : `${minute}`}
-          values={SIXTY_LIST}
-          setValue={(newValue) =>
-            changeTimeValue(Times.MINUTE, parseInt(newValue))
-          }
-          onScroll={onScroll}
-          textStyle={textStyle}
-          {...wheelProps}
-          wheelHeight={Dimension.dimension125}
-        />
-      );
-    default:
-      return <Text style={textStyle}>{timeType}</Text>;
+      case TimeType.hours24:
+      case TimeType.hours12:
+        const use24HourSystem = timeType === TimeType.hours24;
+        let displayHour = use24HourSystem ? hour : hour % 12;
+        if (!use24HourSystem && displayHour === 0) {
+          displayHour = 12;
+        }
+        const displayHourValue =
+          displayHour < 10 ? `0${displayHour}` : `${displayHour}`;
+        return (
+          <Wheel
+            key={Times.HOUR}
+            value={displayHourValue}
+            values={use24HourSystem ? TWENTY_FOUR_LIST : TWELVE_LIST}
+            setValue={newValue => {
+              changeTimeValue(
+                Times.HOUR,
+                (parseInt(newValue) % 12) + (hour >= 12 ? 12 : 0),
+              );
+            }}
+            onScroll={onScroll}
+            textStyle={textStyle}
+            {...wheelProps}
+            wheelHeight={Dimension.dimension125}
+          />
+        );
+      case TimeType.min:
+        return (
+          <Wheel
+            key={'min'}
+            value={minute < 10 ? `0${minute}` : `${minute}`}
+            values={SIXTY_LIST}
+            setValue={newValue =>
+              changeTimeValue(Times.MINUTE, parseInt(newValue))
+            }
+            onScroll={onScroll}
+            textStyle={textStyle}
+            {...wheelProps}
+            wheelHeight={Dimension.dimension125}
+          />
+        );
+      default:
+        return <Text content={timeType} style={textStyle} />;
     }
   };
   return (
     <View style={[styles.container, containerStyle]}>
-
-      {timeFormat.map((timeType) => renderTimeView(timeType))}
+      {timeFormat.map(timeType => renderTimeView(timeType))}
     </View>
   );
 }

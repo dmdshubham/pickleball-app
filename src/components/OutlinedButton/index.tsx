@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { TouchableOpacity, Text, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { CheckMarkLime } from '@assets/images';
 import { styles } from './styles';
 import { Color } from '@constants/common';
+import Text from '@components/Text';
 
 interface OutlinedButtonProps {
   item: any;
@@ -10,7 +11,11 @@ interface OutlinedButtonProps {
   onSelectionChange: (id: string, isSelected: boolean) => void;
 }
 
-const OutlinedButton = ({ item, title, onSelectionChange }: OutlinedButtonProps) => {
+const OutlinedButton = ({
+  item,
+  title,
+  onSelectionChange,
+}: OutlinedButtonProps) => {
   const [isSelected, setIsSelected] = useState(false);
 
   const handlePress = () => {
@@ -25,22 +30,20 @@ const OutlinedButton = ({ item, title, onSelectionChange }: OutlinedButtonProps)
         styles.button,
         isSelected ? styles.selectedButton : styles.unselectedButton,
       ]}
-      onPress={handlePress}
-    >
+      onPress={handlePress}>
       <Text
+        content={title.length === 0 ? item.court_type : item?.name}
+        allowFontScaling={false}
         style={[
           styles.label,
           isSelected ? styles.selectedText : styles.unselectedText,
         ]}
-      >
-        {title.length === 0 ? item.court_type : item?.name}
-      </Text>
+      />
       <View
         style={[
           styles.circle,
           isSelected ? styles.selectedCircle : styles.unselectedCircle,
-        ]}
-      >
+        ]}>
         {isSelected && <CheckMarkLime strokColor={Color.arcticLime} />}
       </View>
     </TouchableOpacity>

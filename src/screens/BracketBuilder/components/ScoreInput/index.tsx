@@ -46,6 +46,7 @@ const ScoreInput = ({
         isGameCancelled && editableScoreCardStyles.gameCancelledStyle,
       ]}>
       <TextInput
+        allowFontScaling={false}
         style={[
           editableScoreCardStyles.singleRoundInputStyle,
           isError && editableScoreCardStyles.inCorrectInputScore,
