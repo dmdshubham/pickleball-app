@@ -31,10 +31,11 @@ import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
+import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const { getGameCourtList, loading } = useExploreGame(); // For near by Games
+  const { loading } = useExploreGame(); // For near by Games
   const [location, setLocation] = useState();
   const isFocused = useIsFocused();
 
@@ -45,6 +46,13 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   useFetchLocation({ setLocation });
 
+  useFetchLocation({ setLocation });
+
+  const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
+
+  useEffect(() => {
+      fetchHomeFeedStats();
+  }, []);
 
   const hasPermission = useLocationPermission();
 
@@ -151,8 +159,8 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       ) : (
         <>
           <GameList />
-          <HorizontalRule style={styles.horizontalRule} />
-          <CardGrid handleOnPress={handleOnPress} />
+          <HorizontalRule style={styles.horizontalRule}/>
+          <CardGrid handleOnPress={handleOnPress} statsData={statsData}/>
           <AdvertiseView />
           <GameCarousel />
           {showGuestModal ? (

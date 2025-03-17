@@ -40,6 +40,7 @@ const API_ENDPOINTS = {
   SSO_FORGOT_PASSWORD: 'v1/users/sso/forgot-password',
   UPCOMING_GAME: `${GAME_ENDPOINT}/upcoming`,
   JOIN_COURT: `${LOCATION_ENDPOINT}/join-court`,
+  HOME_FEED_STATS: 'v1/users/homefeed/stats',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
