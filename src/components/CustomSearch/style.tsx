@@ -1,0 +1,107 @@
+import {
+  Alignment,
+  BorderRadius,
+  BorderWidth,
+  Color,
+  Dimension,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  Height,
+  Percentages,
+  Position,
+  Spacing,
+} from '@constants/common';
+import { rw } from '@utils/commonUtils';
+import { StyleSheet } from 'react-native';
+
+export const styles = StyleSheet.create({
+  textInputContainer: {
+    borderWidth: 1,
+    borderColor: Color.shadowGray,
+    borderRadius: 12,
+
+    paddingLeft: Spacing.medium1,
+    backgroundColor: Color.transparent,
+    height: Dimension.medium3,
+    // flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  textInput: {
+    flex: Dimension.xxxxSmall2,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+    paddingLeft: Spacing.xxSmall,
+    marginBottom: Spacing.xxSmall,
+    backgroundColor: Color.transparent,
+    color: Color.white,
+  },
+  listView: {
+    backgroundColor: Color.greyDark,
+    borderRadius: BorderRadius.medium1,
+    marginTop: Spacing.medium1,
+    paddingHorizontal: Spacing.medium1,
+  },
+  description: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.sfProRegular,
+  },
+  row: {
+    backgroundColor: Color.greyDark,
+    borderBottomWidth: BorderWidth.small1,
+    borderBottomColor: Color.greyDark,
+  },
+  poweredContainer: {
+    display: 'none',
+  },
+  marginBottom16: {
+    marginBottom: -Spacing.medium4,
+  },
+  marginRight10: {
+    marginRight: Spacing.medium1,
+  },
+  dropdownModalContainer: {
+    height: Percentages.hundred,
+    backgroundColor: Color.jetBlack,
+  },
+  itemContainer: {
+    backgroundColor: Color.chineseBlack,
+    height: 'auto',
+    paddingVertical: Spacing.large2,
+    paddingHorizontal: Spacing.medium4,
+  },
+  headerStyle: {
+    height: 'auto',
+    padding: Spacing.medium4,
+  },
+  toggleBtnContainer: {
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    borderRadius: Spacing.medium2,
+    height: Spacing.xxxLarge3,
+    width: Spacing.xxxLarge3,
+    margin: 'auto',
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
+  },
+  headerContainer: {
+    paddingHorizontal: Spacing.medium4,
+    zIndex: 1,
+    gap: Spacing.small4,
+    flexDirection: FlexDirection.row,
+  },
+  tabContainer: {
+    paddingHorizontal: Spacing.large3,
+  },
+  suggestionsContainer: {
+    position: Position.absolute,
+    left: Dimension.xxxxSmall1,
+    right: Dimension.xxxxSmall1,
+    borderRadius: BorderRadius.medium2,
+    zIndex: 1,
+  },
+  searchContainer: {
+    paddingHorizontal: Spacing.large2,
+  },
+});

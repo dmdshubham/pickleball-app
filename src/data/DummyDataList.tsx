@@ -1498,8 +1498,44 @@ export const paddlesCountData = [
 ];
 
 export const gameData = [
-  { name: 'KOTC saturdays game', date: '11 Mar', time: '8:00 AM', location: 'Some Desc', city: 'City', country: 'Country', state: 'State', gameType: 'Scramble' },
-  { name: 'Round robin on sunday', date: '15 Mar', time: '10:00 AM', location: 'Another Place', city: 'Another City', country: 'Another Country', state: 'Another State', gameType: 'Round robin' },
-  { name: 'Scamble on friday', date: '15 Mar', time: '10:00 AM', location: 'Another Place', city: 'Another City', country: 'Another Country', state: 'Another State', gameType: 'King of the court' },
-  { name: 'Kotc112 schedule thursday', date: '15 Mar', time: '10:00 AM', location: 'Another Place', city: 'Another City', country: 'Another Country', state: 'Another State', gameType: 'Round robin' },
+  {
+    name: 'KOTC saturdays game',
+    date: '11 Mar',
+    time: '8:00 AM',
+    location: 'Some Desc',
+    city: 'City',
+    country: 'Country',
+    state: 'State',
+    gameType: 'Scramble',
+  },
+  {
+    name: 'Round robin on sunday',
+    date: '15 Mar',
+    time: '10:00 AM',
+    location: 'Another Place',
+    city: 'Another City',
+    country: 'Another Country',
+    state: 'Another State',
+    gameType: 'Round robin',
+  },
+  {
+    name: 'Scamble on friday',
+    date: '15 Mar',
+    time: '10:00 AM',
+    location: 'Another Place',
+    city: 'Another City',
+    country: 'Another Country',
+    state: 'Another State',
+    gameType: 'King of the court',
+  },
+  {
+    name: 'Kotc112 schedule thursday',
+    date: '15 Mar',
+    time: '10:00 AM',
+    location: 'Another Place',
+    city: 'Another City',
+    country: 'Another Country',
+    state: 'Another State',
+    gameType: 'Round robin',
+  },
 ];

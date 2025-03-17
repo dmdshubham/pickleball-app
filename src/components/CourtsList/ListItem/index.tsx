@@ -87,9 +87,9 @@ const ListItem = ({
               <Text
                 content={item?.court_name}
                 color={theme.colors.text}
-                fontSize={FontSizes.fontSmall4}
-                fontFamily={Fonts.workSansMedium}
-                style={{ lineHeight: Spacing.large2 }}
+                fontSize={FontSizes.fontMedium3}
+                fontFamily={Fonts.workSansSemiBold}
+                style={styles.courtTitle}
                 numberOfLines={Length.length1}
               />
             </View>

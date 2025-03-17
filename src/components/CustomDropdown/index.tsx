@@ -23,6 +23,9 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   items,
   selectedItem,
   onSelectItem = () => {},
+  modalContainerStyle,
+  headerStyle,
+  itemContainer,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [selectedOption, setSelectedOption] = useState(
@@ -61,7 +64,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
     <>
       <TouchableOpacity
         ref={buttonRef}
-        style={styles.header}
+        style={{ ...styles.header, ...headerStyle }}
         onPress={toggleExpand}>
         <Text content={selectedOption.label} style={styles.headerText} />
         {expanded ? <ArrowUpIcon /> : <ArrowDownIcon />}
@@ -81,6 +84,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                     left: dropdownPosition.left,
                     width: dropdownPosition.width,
                   },
+                  modalContainerStyle,
                 ]}>
                 <FlatList
                   data={items}
@@ -88,14 +92,19 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                   renderItem={({ item }) => (
                     <TouchableOpacity
                       onPress={() => selectItem(item)}
-                      style={styles.card}>
+                      style={{
+                        ...styles.card,
+                        ...itemContainer,
+                      }}>
                       <TennisBallIcon />
                       <View style={styles.contentView}>
                         <Text content={item.label} style={styles.cardTitle} />
-                        <Text
-                          content={item.subtitle}
-                          style={styles.cardSubtitle}
-                        />
+                        {item?.subtitle && (
+                          <Text
+                            content={item.subtitle}
+                            style={styles.cardSubtitle}
+                          />
+                        )}
                       </View>
                     </TouchableOpacity>
                   )}

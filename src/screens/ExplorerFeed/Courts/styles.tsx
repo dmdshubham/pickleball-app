@@ -16,7 +16,6 @@ export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.black,
     flexGrow: 1,
-    paddingTop: Spacing.large3,
   },
   flexGrow: {
     flexGrow: 1,
@@ -57,8 +56,12 @@ export const styles = StyleSheet.create({
   fullFlex: {
     flex: Dimension.xxxxSmall2,
   },
-  TextRowWrapper:{
-    flexDirection:FlexDirection.row
+  TextRowWrapper: {
+    paddingTop: Spacing.medium1,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.large3,
+    justifyContent: Alignment.space_between,
   },
   currentLocationContainer: {
     flexDirection: FlexDirection.row,
