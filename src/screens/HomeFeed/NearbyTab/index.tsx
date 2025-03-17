@@ -15,7 +15,7 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { GAME_LIST, HOME_FEED } from '@constants/screens';
+import { EVENTS_TOURNEY, GAME_LIST, HOME_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import LocationModal from '@components/LocationModal';
@@ -262,6 +262,8 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       setTimeout(() => {
         navigate(screens.EXPLORE_FEED);
       }, 0);
+    } else if (item?.heading === 'Events') {
+      navigate(EVENTS_TOURNEY);
     }
   };
   return (
@@ -271,7 +273,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       ) : (
         <>
           <GameList />
-          <HorizontalRule style={styles.horizontalRule}/>
+          <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} />
           <AdvertiseView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
