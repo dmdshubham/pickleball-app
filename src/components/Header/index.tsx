@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
   TouchableOpacityProps,
   View,
+  ViewProps,
 } from 'react-native';
 import Text from '@components/Text';
 import { ArrowLeft } from '@assets/images';
@@ -26,6 +27,7 @@ interface props {
   rightElement?: ReactNode;
   isLeftImage?: boolean;
   imgUri?: ImageProps['source'];
+  containerStyle?:ViewProps['style']
 }
 
 const Header = ({
@@ -40,12 +42,13 @@ const Header = ({
   rightElement,
   isLeftImage = false,
   imgUri,
+  containerStyle
 }: props) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, containerStyle]}>
       <TouchableOpacity onPress={goBack}>
         <ArrowLeft color={theme.colors.primary} style={globalStyles.marginRight12} />
       </TouchableOpacity>
