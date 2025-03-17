@@ -36,6 +36,7 @@ import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
   BRACKET_PICKUP_PICKLEBALL,
+  MY_GAMES,
   PICKUP_CREATED_GAMES,
   SCRAMBLE_BASIC_INFO,
 } from '@constants/screens';
@@ -167,14 +168,11 @@ const MyGames = () => {
         });
         break;
       case BracketBuilderEnum.EDIT:
-        navigate(PICKUP_CREATED_GAMES, {
-          gameId: gameId,
-
-          isOrganiser: data?.is_organizer,
+        navigate(SCRAMBLE_BASIC_INFO, {
           gameFormatId: gameFormatId,
-          gameDayId: data?.upcoming_game_days[0]?.uuid,
-          gameName: data?.name,
-          previousActiveTabId: BracketBuilderEnum.EDIT.toLowerCase(),
+          isEdit: true,
+          gameId: gameId,
+          routeFrom: MY_GAMES,
         });
         break;
       case BracketBuilderEnum.DUPLICATE:

@@ -142,7 +142,9 @@
       "pickleballUrl": "pickleball.com",
       "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players.",
       "grabPaddle":"Better grab a paddle and fix that!",
-      "youAreFree": "Looks like you're free..."
+      "youAreFree": "Looks like you're free...",
+      "comingSoon": "Coming Soon",
+      "comingSoonDesc" : "Exciting updates are on the way! Stay tuned for something new."
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -350,6 +352,7 @@
       "Deals": "Deals",
       "DealsHeader": "Exclusive pickleball deals broad to you by Pickleball Central",
       "NoDeals": "Looks like there is no special offer at the moment.",
+      "NoNews": "Looks like there is no news at the moment.",
       "Games_near_you": "Games nearby",
       "Tournaments_near_you": "Tournaments nearby",
       "Friends_looking": "Looking to play a game",
@@ -754,7 +757,8 @@
       "PA": "PA",
       "H2H": "H2H",
       "PD%": "PD%",
-      "H2H%": "H2H%"
+      "H2H%": "H2H%",
+      "select": "select"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
