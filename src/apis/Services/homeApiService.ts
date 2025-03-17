@@ -62,3 +62,8 @@ export const getPickupUpcomingGameApi = async (params: pickupUpcomingGameParams)
     return response;
   } catch (errror) {}
 };
+
+export const homeFeedStatsApi = async () => {
+  const response = await getData(API_ENDPOINTS.HOME_FEED_STATS);
+  return response;
+};

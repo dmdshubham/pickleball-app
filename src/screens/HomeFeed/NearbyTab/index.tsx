@@ -35,20 +35,17 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
 import useFriendsPlaying from './hooks/useFriendsPlaying';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
-import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
-import { CalendarDateEvents } from '@types/common';
+import { useIsFocused } from '@react-navigation/native';
 import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import GameList from '../UpcomingGames';
 import HorizontalRule from '@components/HorizontalRule';
-import { ProfileCard } from '../ProfileCard';
-import HorizontalEventCalendar from './components/HorizontalCalendar';
 import AdvertiseView from '../AdvertiseView';
 import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
+import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -72,11 +69,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const { getFriendsLookingToPlay } = useFriendsPlay();
   const { getGameRequests } = useGameRequest();
   const { handleFriendsPlaying, friendsPlayingList } = useFriendsPlaying();
-  const [calendarEventsInfo, setCalendarEventsInfo] = useState<
-    CalendarDateEvents[]
-  >([]);
-  const { CalenderEventGameInfo, fetchCalendarMonthEvents } =
-    useCalendarGameInfo();
   const [currentDate, setCurrentDate] = useState<Moment>(moment());
   const { sdk, currentUser } = useSendbirdChat();
 
@@ -88,13 +80,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const startDate = moment().subtract(2, DateFormat.days).utc().format();
   const endDate = moment().add(4, DateFormat.days).utc().format();
 
-  useFocusEffect(
-    useCallback(() => {
-      if (!isGuestLogin) {
-        fetchCalendarMonthEvents(startDate, endDate);
-      }
-    }, [currentDate]),
-  );
+  const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
 
   useEffect(() => {
     if (location) {
@@ -123,6 +109,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     if (!isGuestLogin) {
       getFriendsLookingToPlay(initialPageCount);
       getGameRequests({ page: initialPageCount });
+      fetchHomeFeedStats();
     }
   }, []);
 
@@ -144,16 +131,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
             extraParam,
           );
         }
-        if (currentDate) {
-          fetchCalendarMonthEvents(startDate, endDate);
-        }
       }
     }
   }, [isRefreshing]);
-
-  useEffect(() => {
-    setCalendarEventsInfo(CalenderEventGameInfo);
-  }, [CalenderEventGameInfo]);
 
   const hasPermission = useLocationPermission();
 
@@ -272,7 +252,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         <>
           <GameList />
           <HorizontalRule style={styles.horizontalRule}/>
-          <CardGrid handleOnPress={handleOnPress} />
+          <CardGrid handleOnPress={handleOnPress} statsData={statsData}/>
           <AdvertiseView />
           {!isGuestLogin && profileImages?.length > Length.length0 ? (
             <View style={styles.friendsPlaying}>
