@@ -82,7 +82,7 @@
     "COMPLETE_ALL_MATCHES": "Complete all Matches",
     "BAN": "Ban",
     "START_MATCHES": "Start matches",
-    "CREATE_A_GAME" : "Create a game",
+    "CREATE_A_GAME": "Create a game",
     "NO": "No",
     "CONTINUE_ANYWAY": "Continue anyway"
   },
@@ -141,8 +141,10 @@
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com",
       "pickleballUrl": "pickleball.com",
       "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players.",
-      "grabPaddle":"Better grab a paddle and fix that!",
-      "youAreFree": "Looks like you're free..."
+      "grabPaddle": "Better grab a paddle and fix that!",
+      "youAreFree": "Looks like you're free...",
+      "comingSoon": "Coming Soon",
+      "comingSoonDesc": "Exciting updates are on the way! Stay tuned for something new."
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -350,6 +352,7 @@
       "Deals": "Deals",
       "DealsHeader": "Exclusive pickleball deals broad to you by Pickleball Central",
       "NoDeals": "Looks like there is no special offer at the moment.",
+      "NoNews": "Looks like there is no news at the moment.",
       "Games_near_you": "Games nearby",
       "Tournaments_near_you": "Tournaments nearby",
       "Friends_looking": "Looking to play a game",
@@ -374,7 +377,8 @@
       "at": "at",
       "UnlockExclusiveFeatures": "Unlock exclusive features",
       "AddGame": "Add game",
-      "MySchedule": "My Schedule"
+      "MySchedule": "My Schedule",
+      "locations": "locations"
     },
     "availability": {
       "Availability_Header": "When do you play?",
@@ -754,7 +758,8 @@
       "PA": "PA",
       "H2H": "H2H",
       "PD%": "PD%",
-      "H2H%": "H2H%"
+      "H2H%": "H2H%",
+      "select": "select"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -842,9 +847,9 @@
       "any": "any",
       "completeEntireMatch": "Complete entire match",
       "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
-      "anyCourt":"Any Court",
-      "court":" Court",
-      "comingSoon":"Coming Soon...!"
+      "anyCourt": "Any Court",
+      "court": " Court",
+      "comingSoon": "Coming Soon...!"
     },
     "toast": {
       "success": "Success",

@@ -34,12 +34,12 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontSmall4,
     lineHeight: Spacing.large2,
+    width: Percentages.percent90,
   },
   cardContainer: {
     marginHorizontal: Spacing.medium4,
     backgroundColor: Color.chineseBlack,
     paddingHorizontal: Spacing.xxSmall,
-
     paddingBottom: Spacing.xxSmall,
   },
   viewContainer: {
@@ -87,4 +87,12 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
+  footerContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    width: Percentages.percent90,
+    marginHorizontal: Spacing.medium4,
+    marginVertical: Spacing.medium4,
+  },
+  emptyView: { alignSelf: Alignment.center, width: Percentages.percent90 },
 });

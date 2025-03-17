@@ -1,11 +1,19 @@
 import React, { useRef, useState } from 'react';
-import { View, FlatList, ScrollView } from 'react-native';
 import {
+  View,
+  FlatList,
+  ScrollView,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+} from 'react-native';
+import {
+  BorderWidth,
   Color,
   CountInt,
   Dimension,
   Fonts,
   FontSizes,
+  Spacing,
 } from '@constants/common';
 import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
 import { LeaderBoardTableEnums, SignEnum } from '@enums/ENUM';
@@ -27,6 +35,8 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
 }) => {
   const maxWidthsRef = useRef<{ [key: string]: number }>({});
   const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
+  const [hideProfile, setHideProfile] = useState<boolean>(false);
+  const scrollViewRef = useRef<ScrollView>(null);
   const handleLayout = (columnKey: string, event: any) => {
     const { width } = event.nativeEvent.layout;
     const newWidth = Math.max(width, Dimension.medium3);
@@ -39,18 +49,27 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
       setMaxWidths(prev => ({ ...prev, [columnKey]: newWidth }));
     }
   };
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const offsetX = event.nativeEvent.contentOffset.x;
+    setHideProfile(offsetX > CountInt.count10); // Hide profile when scrolled left
+  };
 
-  const listHeaderComponent = () => {
+  const userNameListHeaderComponent = () => {
     return (
-      <View style={leaderBoardStyles.headerRow}>
+      <View>
         <CellTextComponent
-          style={leaderBoardStyles.playerNameWrapper}
+          style={leaderBoardStyles.tableNameColumn}
           color={Color.white}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontMedium1}
-          // title={poolTitle && !isDoubleTables ? poolTitle : ''} // this line will remove once other data with sync with other APIs
           title={poolTitle ?? ''}
         />
+      </View>
+    );
+  };
+  const pointsListHeaderComponent = () => {
+    return (
+      <View style={leaderBoardStyles.headerRow}>
         {leaderBoardTitles?.map((cellItem, idx) => (
           <CellTextComponent
             key={idx}
@@ -80,20 +99,22 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
     );
   };
 
-  const renderItem = ({ item, index }: RenderLeaderBoardItemProps) => {
-    const updatedTableDataArray = tableDataArray.map((data, idx) => ({
-      ...data,
-      value: item?.[`stat${idx + CountInt.count1}`]
-        ? SignEnum.minus
-        : item?.[`stat${idx + CountInt.count1}`].toString(),
-    }));
- 
+  const renderPlayerNameItem = ({
+    item,
+    index,
+  }: RenderLeaderBoardItemProps) => {
     return (
       <View style={leaderBoardStyles.row}>
         <LeaderBoardPlayer
           style={[
             leaderBoardStyles.playerNameWrapper,
             leaderBoardStyles.borderStyle,
+            isDoubleTables && item.playerName2
+              ? leaderBoardStyles.doublesHeight
+              : {},
+            {
+              borderLeftWidth: Spacing.xxSmall,
+            },
           ]}
           serialNumber={String(index + CountInt.count1)}
           playerProfile1={item?.playerProfile1}
@@ -101,7 +122,25 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
           playerName1={item.playerName1}
           playerName2={item.playerName2}
           isDoubles={isDoubleTables}
+          // hideProfile={hideProfile} //  TODO: COMMENTED AS OF NOW BECAUSE DUE TO STATIC WIDTH HIDING PROFILE WON'T AFFECT THE TABLE SIZES. NEED JASON REVIEW ON THAT.
         />
+      </View>
+    );
+  };
+
+  const renderPlayerPointsItem = ({
+    item,
+    index,
+  }: RenderLeaderBoardItemProps) => {
+    const updatedTableDataArray = tableDataArray.map((data, idx) => ({
+      ...data,
+      value: item?.[`stat${idx + CountInt.count1}`]
+        ? SignEnum.minus
+        : item?.[`stat${idx + CountInt.count1}`].toString(),
+    }));
+
+    return (
+      <View style={leaderBoardStyles.row}>
         {updatedTableDataArray?.map((statItem, idx) => (
           <CellTextComponent
             onLayout={event => {
@@ -118,6 +157,9 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
                 ? [
                     leaderBoardStyles.cellPercentWrapper,
                     leaderBoardStyles.borderStyle,
+                    statItem.id === CountInt.count7 && {
+                      borderRightWidth: BorderWidth.small1,
+                    },
                     {
                       minWidth:
                         statItem.id === CountInt.count6
@@ -129,7 +171,16 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
                             : Dimension.medium3,
                     },
                   ]
-                : [leaderBoardStyles.cellWrapper, leaderBoardStyles.borderStyle]
+                : [
+                    leaderBoardStyles.cellWrapper,
+                    leaderBoardStyles.borderStyle,
+                    {
+                      height:
+                        isDoubleTables && item.playerName2
+                          ? Spacing.spacing88
+                          : Spacing.xxxxLarge2,
+                    },
+                  ]
             }
             titleStyle={leaderBoardStyles.cellText}
           />
@@ -140,18 +191,31 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
 
   return (
     <View style={leaderBoardStyles.container}>
-      <ScrollView
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={leaderBoardStyles.horizontalContainerStyle}
-        horizontal>
+      <View style={leaderBoardStyles.tableRowContainer}>
         <FlatList
           data={data}
           showsVerticalScrollIndicator={false}
-          ListHeaderComponent={listHeaderComponent}
           keyExtractor={(_, index) => index.toString()}
-          renderItem={renderItem}
+          ListHeaderComponent={userNameListHeaderComponent}
+          renderItem={renderPlayerNameItem}
         />
-      </ScrollView>
+        <ScrollView
+          bounces={false}
+          ref={scrollViewRef}
+          scrollEventThrottle={16}
+          onScroll={handleScroll}
+          showsHorizontalScrollIndicator={false}
+          style={leaderBoardStyles.pointsListStyle}
+          horizontal>
+          <FlatList
+            data={data}
+            ListHeaderComponent={pointsListHeaderComponent}
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(_, index) => index.toString()}
+            renderItem={renderPlayerPointsItem}
+          />
+        </ScrollView>
+      </View>
     </View>
   );
 };

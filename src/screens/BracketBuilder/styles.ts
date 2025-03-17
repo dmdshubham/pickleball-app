@@ -26,7 +26,7 @@ import { StyleSheet } from 'react-native';
 
 export const bracketBuilderStyles = StyleSheet.create({
   safeArea: {
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: Color.black,
     paddingTop: Spacing.xxSmall,
   },
   wrapper: {
@@ -153,7 +153,6 @@ export const bracketBuilderStyles = StyleSheet.create({
   popupHeaderCrossIcon: {
     padding: Spacing.small2,
   },
-  renderItemStyle: { paddingHorizontal: rw(Spacing.large2) },
   topButtonRowContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
@@ -217,6 +216,10 @@ export const bracketBuilderStyles = StyleSheet.create({
   },
   topHeaderWidth: {
     marginHorizontal: rw(Spacing.medium4),
+  },
+  cardContainerStyle: {
+    paddingTop: Spacing.medium1,
+    paddingVertical: Spacing.large2,
   },
 });
 
@@ -975,8 +978,8 @@ export const leaderBoardStyles = StyleSheet.create({
     borderColor: Color.aquaMarine1,
   },
   playerNameWrapper: {
-    width: rw(Dimension.dimension164),
-    paddingVertical: Spacing.medium4,
+    width: Dimension.dimension164,
+    height: Spacing.xxxxLarge2,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
@@ -989,9 +992,9 @@ export const leaderBoardStyles = StyleSheet.create({
     marginRight: Spacing.medium2,
   },
   profileStyle: {
-    height: rw(Dimension.xSmall3),
-    width: rw(Dimension.xSmall3),
-    borderRadius: rw(Dimension.xSmall3) / CountInt.count2,
+    height: Dimension.xSmall3,
+    width: Dimension.xSmall3,
+    borderRadius: Dimension.xSmall3 / CountInt.count2,
     borderWidth: BorderWidth.small1,
     borderColor: Color.white,
     marginRight: Spacing.small4,
@@ -1005,9 +1008,9 @@ export const leaderBoardStyles = StyleSheet.create({
     paddingHorizontal: Spacing.small3,
   },
   playerDoublesProfileImage: {
-    height: rw(Dimension.xSmall1),
-    width: rw(Dimension.xSmall1),
-    borderRadius: rw(Dimension.xSmall1) / CountInt.count2,
+    height: Dimension.xSmall1,
+    width: Dimension.xSmall1,
+    borderRadius: Dimension.xSmall1 / CountInt.count2,
   },
   partnerProfileImageStyle: {
     height: rw(Dimension.xSmall1),
@@ -1033,5 +1036,21 @@ export const leaderBoardStyles = StyleSheet.create({
     position: Position.absolute,
     bottom: rh(Spacing.spacing70),
     alignSelf: Alignment.center,
+  },
+  pointsListStyle: {
+    flexGrow: Flex.flex1,
+  },
+  tableRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.flex_end,
+  },
+  tableNameColumn: {
+    width: Dimension.dimension164,
+    paddingVertical: Spacing.small5,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  doublesHeight: {
+    height: Spacing.spacing88,
   },
 });

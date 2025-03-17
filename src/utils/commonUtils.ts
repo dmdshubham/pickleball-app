@@ -36,6 +36,7 @@ import {
   KM_TO_MILES,
   METERS_TO_KILOMETERS,
   CountInt,
+  CountString,
 } from '@constants/common';
 import {
   AlertBoxProps,
@@ -81,13 +82,17 @@ export const dayAbbreviations = {
 
 export const eventsDropdownOptions: DropdownItemProps[] = [
   {
-    id: '1',
+    id: CountString.count1,
     label: 'Tournaments near me',
     subtitle: 'Within 200 miles radius',
   },
-  { id: '2', label: 'Leagues near me', subtitle: 'Within 200 miles radius' },
   {
-    id: '3',
+    id: CountString.count2,
+    label: 'Leagues near me',
+    subtitle: 'Within 200 miles radius',
+  },
+  {
+    id: CountString.count3,
     label: 'Team Leagues near me',
     subtitle: 'Within 200 miles radius',
   },
@@ -285,6 +290,14 @@ export const getGameBgColor = (gameType: string) => {
   default:
     return Color.skyBlue;
   }
+};
+
+export const getUserStatusColor = (availabilityText: string | undefined) => {
+  if (availabilityText === 'Labels.setStatus.LookingToPlay') {
+    return Color.americanOrange;
+  } else if (availabilityText === 'Labels.setStatus.OnTheCourts') {
+    return Color.arcticLime;
+  } else return Color.statusRed;
 };
 
 // Format the date object to specific format
