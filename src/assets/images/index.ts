@@ -130,6 +130,7 @@ import PickleballCentral from './pickleballCentral';
 import MessageIcon from './messageIcon';
 import BlackBatIcon from './blackBatIcon';
 import ClockTime from './ClockTime';
+import ComingSoon from './comingSoon';
 export {
   ProfileEdit,
   Camera,
@@ -263,6 +264,7 @@ export {
   MessageIcon,
   BlackBatIcon,
   ClockTime,
+  ComingSoon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
