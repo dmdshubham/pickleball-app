@@ -36,6 +36,7 @@ import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import {
   BRACKET_PICKUP_PICKLEBALL,
+  MY_GAMES,
   PICKUP_CREATED_GAMES,
   SCRAMBLE_BASIC_INFO,
 } from '@constants/screens';
@@ -45,7 +46,7 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
-import { useFocusEffect } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { t } from 'i18next';
@@ -107,6 +108,7 @@ const MyGames = () => {
   const { duplicateGameResponse, duplicatePickupGameCall } =
     useDuplicatePickupGame();
 
+  const isFocused = useIsFocused();
   const isGuestLogin = isGuestUser();
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -166,14 +168,11 @@ const MyGames = () => {
         });
         break;
       case BracketBuilderEnum.EDIT:
-        navigate(PICKUP_CREATED_GAMES, {
-          gameId: gameId,
-
-          isOrganiser: data?.is_organizer,
+        navigate(SCRAMBLE_BASIC_INFO, {
           gameFormatId: gameFormatId,
-          gameDayId: data?.upcoming_game_days[0]?.uuid,
-          gameName: data?.name,
-          previousActiveTabId: BracketBuilderEnum.EDIT.toLowerCase(),
+          isEdit: true,
+          gameId: gameId,
+          routeFrom: MY_GAMES,
         });
         break;
       case BracketBuilderEnum.DUPLICATE:
@@ -290,7 +289,9 @@ const MyGames = () => {
         goBack={goBack}
         title={BracketBuilderEnum.MY_GAMES}
       />
-      <ActivityIndicatorComponent visible={loading || acceptLoading} />
+      {isFocused && (
+        <ActivityIndicatorComponent visible={loading || acceptLoading} />
+      )}
       <View style={bracketBuilderStyles.myGameContainer}>
         <View style={bracketBuilderStyles.switchHeaderTab}>
           <SwitchHeaderButton

@@ -307,7 +307,6 @@ export interface PickupCreatedGamesParams {
   gameFormatId?: string | number;
   gameName?: string;
   routeFrom?: string;
-  previousActiveTabId?: string;
   matchesActiveTab?: string | number;
 }
 

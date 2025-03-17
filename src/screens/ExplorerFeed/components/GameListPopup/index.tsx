@@ -40,7 +40,7 @@ const GameListPopup = ({
     if (isGuestLogin) {
       showSignupModal;
     } else {
-      push(screens.CREATE_NEW_GAME, { isEdit: false });
+      push(screens.BRACKET_PICKUP_PICKLEBALL);;  
     }
   };
 
