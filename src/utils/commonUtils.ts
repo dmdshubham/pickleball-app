@@ -292,6 +292,14 @@ export const getGameBgColor = (gameType: string) => {
   }
 };
 
+export const getUserStatusColor = (availabilityText: string | undefined) => {
+  if (availabilityText === 'Labels.setStatus.LookingToPlay') {
+    return Color.americanOrange;
+  } else if (availabilityText === 'Labels.setStatus.OnTheCourts') {
+    return Color.arcticLime;
+  } else return Color.statusRed;
+};
+
 // Format the date object to specific format
 export const formatDate = (
   dateObj: string | number,

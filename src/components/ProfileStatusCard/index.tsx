@@ -7,7 +7,7 @@ import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import UserXIcon from '@assets/images/userX';
 import { FriendListProps } from './types';
-import { Labels } from '@constants/labels';
+import { getUserStatusColor } from '@utils/commonUtils';
 
 const ProfileStatusCard = ({ item }: FriendListProps) => {
   const { t } = useTranslation();
@@ -49,20 +49,12 @@ const ProfileStatusCard = ({ item }: FriendListProps) => {
     );
   };
 
-  const getStatusColor = () => {
-    const availabilityText = item.status;
-    if (availabilityText === 'Labels.setStatus.LookingToPlay') {
-      return Color.americanOrange;
-    } else if (availabilityText === 'Labels.setStatus.OnTheCourts') {
-      return Color.arcticLime;
-    } else return Color.statusRed;
-  };
 
   return (
     <TouchableOpacity onPress={() => {}} style={styles.mainView}>
       <Card>
         <View style={styles.cardContainer}>
-          <View style={[styles.circle, { borderColor: getStatusColor() }]}>
+          <View style={[styles.circle, { borderColor: getUserStatusColor(item.status) }]}>
             <Image
               source={{
                 uri: item.profile_image,
