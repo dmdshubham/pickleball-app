@@ -153,7 +153,6 @@ export const bracketBuilderStyles = StyleSheet.create({
   popupHeaderCrossIcon: {
     padding: Spacing.small2,
   },
-  renderItemStyle: { paddingHorizontal: rw(Spacing.large2) },
   topButtonRowContainer: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,

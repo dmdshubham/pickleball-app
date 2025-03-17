@@ -57,6 +57,7 @@ import BracketGameDetails from '@screens/BracketBuilder/GameDetails';
 import PickupCreatedGames from '@screens/BracketBuilder/PickupCreatedGames';
 import UpdateGameScore from '@screens/BracketBuilder/UpdateGameScore';
 import EventsTourney from '@screens/EventsTourney';
+import SelectFormat from '@screens/BracketBuilder/SelectFormat';
 
 const AppStack = createStackNavigator();
 
@@ -232,6 +233,7 @@ const AppNavigator = () => {
         name={screens.EVENTS_TOURNEY}
         component={EventsTourney}
       />
+      <AppStack.Screen name={screens.SELECT_FORMAT} component={SelectFormat} />
     </AppStack.Navigator>
   );
 };

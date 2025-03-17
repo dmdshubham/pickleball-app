@@ -33,6 +33,7 @@ const CommonAlertModal = ({
   onToastHide,
   toastMessage,
   isShowToast,
+  contentStyle
 }: CommonAlertModalProps) => {
   return (
     <Modal
@@ -58,7 +59,7 @@ const CommonAlertModal = ({
               <View style={styles.bottomSheet}>
                 <View>
                   {!hideTextContent ? (
-                    <Text content={content} style={styles.alertText} />
+                    <Text content={content} style={[styles.alertText, contentStyle]} />
                   ) : null}
                   {children}
                   <View
