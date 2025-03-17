@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
 import { DefaultUserImg, MessageIcon, BlackBatIcon } from '@assets/images';
@@ -17,6 +17,9 @@ import { SuperwallTypes } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import ColorPalette from '@styles/theme/Palette';
+import { navigate } from '@utils/navUtils';
+import { MESSAGE_FEED } from '@constants/screens';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 interface props {
   title: string | undefined;
@@ -42,6 +45,8 @@ const TopBar = ({
   const _handleSuperwall = useCallback(() => {
     Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
   }, []);
+
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); // State to manage modal visibility
 
   return (
     <View>
@@ -133,11 +138,26 @@ const TopBar = ({
             />
           </View>
         </View>
-        <MessageIcon color={Color.white} />
+        <TouchableOpacity
+          onPress={() => {
+            navigate(MESSAGE_FEED);
+          }}>
+          <MessageIcon color={Color.white} />
+        </TouchableOpacity>
         <View style={styles.marginLeft16} />
-        <YellowBellIcon color={Color.white} />
+        <TouchableOpacity
+          onPress={() => {
+            setIsComingSoonVisible(true);
+          }}>
+          <YellowBellIcon color={Color.white} />
+        </TouchableOpacity>
       </View>
       <View style={styles.horizontalLine} />
+      {/* Coming Soon Modal */}
+      <ComingSoonModal
+        visible={isComingSoonVisible}
+        onRequestClose={() => setIsComingSoonVisible(false)}
+      />
     </View>
   );
 };

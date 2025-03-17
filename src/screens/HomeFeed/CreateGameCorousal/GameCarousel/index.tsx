@@ -1,13 +1,18 @@
 import React, { useState } from 'react';
-import { View, Text, Dimensions } from 'react-native';
+import { View, Text, Dimensions, TouchableOpacity } from 'react-native';
 import Animated, {
   useSharedValue,
   useAnimatedScrollHandler,
 } from 'react-native-reanimated';
+import { useNavigation } from '@react-navigation/native';
 import { styles } from './styles';
 import GameCard from '../GameCard';
 import ProgressIndicator from '@components/ProgressIndicator';
 import { schedulePickupGames } from '../../../../data/DummyDataList';
+import {
+  BRACKET_PICKUP_PICKLEBALL,
+} from '@constants/screens';
+import { navigate } from '@utils/navUtils';
 
 const { width } = Dimensions.get('window');
 
@@ -25,6 +30,10 @@ const GameCarousel = () => {
       scrollX.value = event.contentOffset.x;
     },
   });
+
+  const handleGamePress = (title: string) => {
+    navigate(BRACKET_PICKUP_PICKLEBALL);  
+  };
 
   return (
     <View style={styles.container}>
@@ -62,11 +71,13 @@ const GameCarousel = () => {
         renderItem={({ item }) => (
           <View
             style={[styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}>
-            <GameCard
-              icon={item.CardIcon}
-              name={item.title}
-              description={item.description}
-            />
+            <TouchableOpacity onPress={() => handleGamePress(item.title)}>
+              <GameCard
+                icon={item.CardIcon}
+                name={item.title}
+                description={item.description}
+              />
+            </TouchableOpacity>
           </View>
         )}
       />
