@@ -29,7 +29,11 @@ export type RootStackParamList = {
   UpdateGameScore: {
     matchInfo: UpdatedMatchesType;
     pickupGameDetails?: GetPickupGameResponseTypes | null;
-    currentTabIndex?: number
+    currentTabIndex?: number;
+  };
+  SelectFormat: {
+    pickupGameOption: string;
+    listFormatData: any
   };
 };
 

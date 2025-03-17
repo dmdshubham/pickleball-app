@@ -50,6 +50,93 @@ import PoolsIcon from '@assets/images/poolsIcon';
 import MatchIcon from '@assets/images/matcheIcon';
 import StatsIcon from '@assets/images/statsIcon';
 import { BracketBuilderEnum } from '@enums/ENUM';
+import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
+import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
+
+export const DUMMY_EVENT_LOGO =
+  'https://s3-alpha-sig.figma.com/img/ea67/3cac/645a9f48d585221c3285807619575342?Expires=1742774400&Key-Pair-Id=APKAQ4GOSFWCW27IBOMQ&Signature=rL3485b5O8uunjbzOsh3HtdSh0B5O4JSwO0qhmuMWGWKy0oIYzF5gcQy~ZagQlYJPdVe77pKS4ZgqGd8KOhnrFEgx1EGYR~m2dsvjiKjm1g2VRgCimRkOnAF4j6qr4Z-6fN917ZFfrIggnDrhkCBKwmAF9DPgmvF1jl6-JIDVHfP2ipRWWr4AYTopRBtgseA2xOG-fG3wk4H1t1gwWIv3SlYnSYoWAEqiQqFQjvKtiXtDPGr8~Kx5K7OyK1EXlTQshDn0Dwe2wskrb~CNGrxEL9vwR5dangpWyAmuki0Zkmjl0f7NmIiCSL9QqJeBW8pGuze3IAvPVF2MZA6qTpB6A__';
+
+export const DUMMY_EVENT_TOURNEY_DATA: EventTourneyItemProps[] = [
+  {
+    id: '1',
+    logo: DUMMY_EVENT_LOGO,
+    startDate: 'Apr 12, 2025',
+    endDate: 'Apr 13, 2025',
+    title:
+      'The Sports Haus Series (February-November) or some other really long',
+    location: 'SE Albuquerque, NM, USA',
+  },
+  {
+    id: '2',
+    logo: DUMMY_EVENT_LOGO,
+    startDate: 'Apr 12, 2025',
+    endDate: 'Apr 13, 2025',
+    title:
+      'The Sports Haus Series (February-November) or some other really long',
+    location: 'SE Albuquerque, NM, USA',
+  },
+  {
+    id: '3',
+    logo: DUMMY_EVENT_LOGO,
+    startDate: 'Apr 12, 2025',
+    endDate: 'Apr 13, 2025',
+    title:
+      'The Sports Haus Series (February-November) or some other really long',
+    location: 'SE Albuquerque, NM, USA',
+  },
+  {
+    id: '4',
+    logo: DUMMY_EVENT_LOGO,
+    startDate: 'Apr 12, 2025',
+    endDate: 'Apr 13, 2025',
+    title:
+      'The Sports Haus Series (February-November) or some other really long',
+    location: 'SE Albuquerque, NM, USA',
+  },
+];
+
+export const DUMMY_EVENT_LEAGUE_DATA: EventLeagueItemProps[] = [
+  {
+    id: '1',
+    logo: DUMMY_EVENT_LOGO,
+    startDate: 'Apr 12, 2025',
+    endDate: 'Apr 13, 2025',
+    title:
+      'The Sports Haus Series (February-November) or some other really long',
+    address1: '24 Hour Pickle - Sugar Land',
+    address2: 'Sugar Land, TX, USA',
+  },
+  {
+    id: '2',
+    logo: DUMMY_EVENT_LOGO,
+    startDate: 'Apr 12, 2025',
+    endDate: 'Apr 13, 2025',
+    title:
+      'The Sports Haus Series (February-November) or some other really long',
+    address1: '24 Hour Pickle - Sugar Land',
+    address2: 'Sugar Land, TX, USA',
+  },
+  {
+    id: '3',
+    logo: DUMMY_EVENT_LOGO,
+    startDate: 'Apr 12, 2025',
+    endDate: 'Apr 13, 2025',
+    title:
+      'The Sports Haus Series (February-November) or some other really long',
+    address1: '24 Hour Pickle - Sugar Land',
+    address2: 'Sugar Land, TX, USA',
+  },
+  {
+    id: '4',
+    logo: DUMMY_EVENT_LOGO,
+    startDate: 'Apr 12, 2025',
+    endDate: 'Apr 13, 2025',
+    title:
+      'The Sports Haus Series (February-November) or some other really long',
+    address1: '24 Hour Pickle - Sugar Land',
+    address2: 'Sugar Land, TX, USA',
+  },
+];
 
 export const FilterDummyList = [
   { title: 'All', isSelected: false },
@@ -388,9 +475,27 @@ export const GameDirectoryData = {
 export const FriendsListData = [
   {
     name: 'Anne Heslop',
-    profileUrl: '',
-    inviteAccepted: true,
+    profile_image: DummyUserImage,
     userId: 'user_1234560',
+    status: 'Labels.setStatus.OnTheCourts',
+    locations: ['45234 Caning Burge Mathews Way St Petersburg, NY, USA 14224'],
+    address: 'Austin, Texas, USA'
+  },
+  {
+    name: 'Cara Tyson',
+    profile_image: DummyUserImage,
+    userId: 'user_1234561',
+    status: 'Labels.setStatus.LookingToPlay',
+    locations: ['x','y','z'],
+    address: 'Austin, Texas, USA'
+  },
+  {
+    name: 'Abhishek Agrawal',
+    profile_image: DummyUserImage,
+    userId: 'user_1234561',
+    status: 'Labels.setStatus.Resting',
+    locations: ['Jaipur'],
+    address: 'Banasthali'
   },
 ];
 export const ContactsData = [
@@ -1408,4 +1513,11 @@ export const paddlesCountData = [
   { id: '4', count: '445', heading: 'Game', subheading: 'invites' },
   { id: '5', count: '', heading: 'Events', subheading: 'near me' },
   { id: '6', count: '64', heading: 'Clubs', subheading: 'near me' },
+];
+
+export const gameData = [
+  { name: 'KOTC saturdays game', date: '11 Mar', time: '8:00 AM', location: 'Some Desc', city: 'City', country: 'Country', state: 'State', gameType: 'Scramble' },
+  { name: 'Round robin on sunday', date: '15 Mar', time: '10:00 AM', location: 'Another Place', city: 'Another City', country: 'Another Country', state: 'Another State', gameType: 'Round robin' },
+  { name: 'Scamble on friday', date: '15 Mar', time: '10:00 AM', location: 'Another Place', city: 'Another City', country: 'Another Country', state: 'Another State', gameType: 'King of the court' },
+  { name: 'Kotc112 schedule thursday', date: '15 Mar', time: '10:00 AM', location: 'Another Place', city: 'Another City', country: 'Another Country', state: 'Another State', gameType: 'Round robin' },
 ];

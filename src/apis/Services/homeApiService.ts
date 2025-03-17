@@ -2,9 +2,10 @@ import { getData } from '@apis/Config/commonRequests';
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
 import { pickupUpcomingGameParams, UpcomingGameParams } from '@screens/HomeFeed/NewsTab/hooks/useUpcomingGame';
 
-export const homeFeedNewsApi = async () => {
+export const homeFeedNewsApi = async (pageNum : number) => {
   try {
-    const response = await getData(API_ENDPOINTS.HOME_FEED_NEWS);
+    const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?page=${pageNum}&limit=10`;
+    const response = await getData(url);
     return response;
   } catch (errror) {}
 };

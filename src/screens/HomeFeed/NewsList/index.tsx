@@ -123,8 +123,7 @@ const NewsList = ({ newsData }) => {
   };
 
   const openNewsDetails = item => {
-    const links = item?.externalLinks?.blocks ?? [];
-    const link = links[0]?.data?.text;
+    const link = item.detailsUrl;
     if (!link || !isValidUrl(link)) {
       alertBox({
         title: Labels.onboarding.Open_Email_Error,
@@ -160,34 +159,33 @@ const NewsList = ({ newsData }) => {
     );
   };
 
-  const renderNewsCardUi = item => {
-    if (item.contentType.includes(HOMEFEED_NEWS.PHOTO)) {
+  const isLargeView = (index) => {
+    // Logic need to be discussed;
+    return index % 2 === 0
+  }
+
+  const renderNewsCardUi = ({item, index}) => {
       return (
-        <ListItem
+        <>
+         <ListItem
           item={{
             title: item.title,
-            desc: item.title,
-            image: item.inAppImage,
-            date: item.date_created,
-            time: item.minutesOfRead ?? '0',
+            desc: item.description,
+            image: item.imageUrl,
+            date: item.publishDateDisplayed,
           }}
+          isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
         />
-      );
-    } else if (item.contentType.includes(HOMEFEED_NEWS.VIDEO)) {
-      return (
-        <NewsVideoView
+        {advertiseData && advertiseData?.length && (index+1) % 2 === 0 ? renderAdView(index) : null}
+        {/* <NewsVideoView
           item={{
             title: item.title,
             videoUrl: item.inAppVideo,
           }}
-        />
+        /> */}
+        </>
       );
-    }
-    // HOMEFEED_NEWS.TEXT
-    else {
-      return <NewsTextView item={item} />;
-    }
   };
 
   const showPaddleCard = (index: number) => {
@@ -246,7 +244,7 @@ const NewsList = ({ newsData }) => {
       extraData={listData}
       scrollEnabled={false}
       keyExtractor={(item, index) => index.toString()}
-      renderItem={renderNewsContent}
+      renderItem={renderNewsCardUi}
       contentContainerStyle={styles.listContainer}
       ListFooterComponent={<View style={styles.bottomHight} />}
     />

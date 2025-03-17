@@ -31,9 +31,10 @@ import {
 } from '@constants/common';
 import { CloseYellow } from '@assets/images';
 import Text from '@components/Text';
-import { goBack, pop } from '@utils/navUtils';
+import { goBack, navigate, pop } from '@utils/navUtils';
 import { setActiveMatchPoolIndex } from '@redux/reducers/bracketsSlice';
 import { resetGameInvitationsData } from '@redux/reducers/gameRequestSlice';
+import { SCRAMBLE_BASIC_INFO } from '@constants/screens';
 
 interface GameDayItemProps {
   uuid: string;
@@ -51,7 +52,6 @@ const PickupCreatedGames = () => {
     gameFormatId,
     gameDayId,
     gameName,
-    previousActiveTabId,
     routeFrom,
   } = route.params;
 
@@ -70,7 +70,7 @@ const PickupCreatedGames = () => {
   }, [gameId]);
 
   const [activeTabId, setActiveTabId] = useState<TabId>(
-    previousActiveTabId ? previousActiveTabId : BracketBuilderEnum.PLAYERS,
+    BracketBuilderEnum.PLAYERS,
   );
   const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
   const [tabSelected, setTabSelected] = useState<string>('');
@@ -171,14 +171,14 @@ const PickupCreatedGames = () => {
           />
         );
       case BracketBuilderEnum.EDIT.toLowerCase():
-        return (
-          <ScrambleBasicInfo
-            gameFormatId={gameFormatId}
-            isEdit={true}
-            gameId={gameId}
-            routeFrom={routeFrom}
-          />
-        );
+        navigate(SCRAMBLE_BASIC_INFO, {
+          gameFormatId: gameFormatId,
+          isEdit: true,
+          gameId: gameId,
+          routeFrom: routeFrom,
+        });
+        setActiveTabId(BracketBuilderEnum.PLAYERS);
+        break;
       default:
         return null;
     }

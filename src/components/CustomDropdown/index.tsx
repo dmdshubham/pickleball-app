@@ -1,0 +1,112 @@
+import ArrowDownIcon from '@assets/images/arrowDownIcon';
+import ArrowUpIcon from '@assets/images/arrowUpIcon';
+import React, { useState, useRef } from 'react';
+import {
+  View,
+  TouchableOpacity,
+  FlatList,
+  TouchableWithoutFeedback,
+} from 'react-native';
+import Animated, {
+  useSharedValue,
+  withTiming,
+  Easing,
+} from 'react-native-reanimated';
+import styles from './styles';
+import TennisBallIcon from '@assets/images/tennisBallIcon';
+import Text from '@components/Text';
+import { ANIMATION_TYPE } from '@constants/enum';
+import ModalView from '@components/ModalView';
+import { DropdownItemProps, DropdownProps } from './Types';
+
+const CustomDropdown: React.FC<DropdownProps> = ({
+  items,
+  selectedItem,
+  onSelectItem = () => {},
+}) => {
+  const [expanded, setExpanded] = useState(false);
+  const [selectedOption, setSelectedOption] = useState(
+    selectedItem ? selectedItem : items[0],
+  ); // Default to first item if selectedItem not comes
+  const [dropdownPosition, setDropdownPosition] = useState({
+    top: 0,
+    left: 0,
+    width: 0,
+  });
+  const height = useSharedValue(0);
+  const buttonRef = useRef<TouchableOpacity | null>(null);
+
+  const toggleExpand = () => {
+    if (!expanded) {
+      buttonRef.current?.measure((fx, fy, width, height, px, py) => {
+        setDropdownPosition({ top: py + height, left: px, width });
+      });
+    }
+    setExpanded(!expanded);
+    height.value = withTiming(expanded ? 0 : items.length * 80, {
+      duration: 300,
+      easing: Easing.inOut(Easing.ease),
+    });
+  };
+
+  const selectItem = (item: DropdownItemProps) => {
+    if (onSelectItem) {
+      onSelectItem(item);
+    }
+    setSelectedOption(item);
+    setExpanded(false);
+  };
+
+  return (
+    <>
+      <TouchableOpacity
+        ref={buttonRef}
+        style={styles.header}
+        onPress={toggleExpand}>
+        <Text content={selectedOption.label} style={styles.headerText} />
+        {expanded ? <ArrowUpIcon /> : <ArrowDownIcon />}
+      </TouchableOpacity>
+      {expanded && (
+        <ModalView
+          transparent
+          animationType={ANIMATION_TYPE.FADE}
+          visible={expanded}>
+          <TouchableWithoutFeedback onPress={() => setExpanded(false)}>
+            <View style={styles.overlay}>
+              <Animated.View
+                style={[
+                  styles.dropdownContainer,
+                  {
+                    top: dropdownPosition.top,
+                    left: dropdownPosition.left,
+                    width: dropdownPosition.width,
+                  },
+                ]}>
+                <FlatList
+                  data={items}
+                  keyExtractor={item => item.id}
+                  renderItem={({ item }) => (
+                    <TouchableOpacity
+                      onPress={() => selectItem(item)}
+                      style={styles.card}>
+                      <TennisBallIcon />
+                      <View style={styles.contentView}>
+                        <Text content={item.label} style={styles.cardTitle} />
+                        <Text
+                          content={item.subtitle}
+                          style={styles.cardSubtitle}
+                        />
+                      </View>
+                    </TouchableOpacity>
+                  )}
+                />
+              </Animated.View>
+            </View>
+          </TouchableWithoutFeedback>
+        </ModalView>
+      )}
+    </>
+  );
+};
+
+export default CustomDropdown;

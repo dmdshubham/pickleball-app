@@ -75,6 +75,7 @@ export enum Color {
   errorRed = '#DE5242',
   lightGrayHeader = '#F1F1F1',
   softViolet = '#CBBDF2',
+  statusRed = '#B42318',
 }
 
 export enum BorderRadius {
@@ -379,6 +380,7 @@ export enum Height {
   height16 = 16,
   height20 = 20,
   height24 = 24,
+  height26 = 26,
   height30 = 30,
   height33 = 33,
   height40 = 40,

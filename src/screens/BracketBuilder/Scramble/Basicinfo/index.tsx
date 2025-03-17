@@ -42,6 +42,7 @@ import { useTranslation } from 'react-i18next';
 import {
   ADD_PLAYEERS,
   BRACKET_PICKUP_PICKLEBALL,
+  MY_GAMES,
   PICKUP_CREATED_GAMES,
 } from '@constants/screens';
 import { DateData } from 'react-native-calendars';
@@ -159,16 +160,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const dispatch = useDispatch();
 
   useEffect(() => {
+    if (isEdit) {
+      getPickupGameData(gameId);
+    }
+  }, []);
+
+  useEffect(() => {
     getScoreFormatsList();
   }, []);
 
   useEffect(() => {
     if (deleteGameResponse || editGameResponse) {
       resetEditGameDetail();
-      if (routeFromName) {
-        pop(2);
-      } else {
+      if (routeFromName === MY_GAMES) {
         goBack();
+      } else {
+        pop(2);
       }
     }
   }, [deleteGameResponse, editGameResponse]);
@@ -497,7 +504,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   return (
     <SafeAreaView style={styles.safeArea}>
       <ActivityIndicatorComponent visible={loading} />
-      <View style={isEdit ? styles.editContainer : styles.container}>
+      <View style={styles.container}>
         <ScrollView
           style={styles.marginBottomMedium3}
           showsVerticalScrollIndicator={false}>
@@ -560,7 +567,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 data={roundRobinBracketTypeDummyData}
                 value={bracketType}
                 setValue={setBracketType}
-                placeholder={t('Labels.scramble.any')}
+                placeholder={t('Labels.scramble.select')}
                 dropDownStyle={styles.marginBottomlarge1}
               />
             </>
@@ -572,7 +579,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             data={scrambleGenderDummyData}
             value={gender}
             setValue={setGender}
-            placeholder={t('Labels.scramble.any')}
+            placeholder={t('Labels.scramble.select')}
           />
 
           <Text
@@ -630,7 +637,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               />
               <TextInput
                 style={styles.maxPlayerInput}
-                placeholder={t('Placeholders.RATTING_FROM_PLACEHOLDER')}
+                placeholder={t('Labels.scramble.any')}
                 placeholderTextColor={Color.dimGray}
                 keyboardType={InputMode.numeric}
                 defaultValue={ratingFrom}
@@ -650,7 +657,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               />
               <TextInput
                 style={[styles.maxPlayerInput, { marginLeft: Spacing.large2 }]}
-                placeholder={t('Placeholders.RATTING_FROM_PLACEHOLDER')}
+                placeholder={t('Labels.scramble.any')}
                 placeholderTextColor={Color.dimGray}
                 keyboardType={InputMode.numeric}
                 defaultValue={ratingTo}
@@ -687,7 +694,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             data={maxPlayerData}
             value={maxPlayer}
             setValue={val => setMaxPlayer(val)}
-            placeholder={t('Labels.scramble.any')}
+            placeholder={t('Labels.scramble.unlimited')}
           />
 
           <Text
@@ -711,7 +718,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             data={scrambleRepeatDummyData}
             value={repeatValue}
             setValue={val => setRepeatValue(val)}
-            placeholder={t('Labels.scramble.never')}
+            placeholder={t('Labels.scramble.select')}
           />
 
           {repeatValue === BracketBuilderEnum.REPEAT_NEVER ? null : (
@@ -725,7 +732,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 data={scrambleEndRepeatDummyData}
                 value={repeatEndValue}
                 setValue={val => setRepeatEndValue(val)}
-                placeholder={t('Labels.scramble.never')}
+                placeholder={t('Labels.scramble.select')}
               />
             </>
           )}
@@ -884,29 +891,22 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             />
           </View>
         </ScrollView>
-        {isEdit ? (
-          <Button
-            onPress={() => onClickNext(BracketBuilderEnum.EDIT)}
-            color={Color.chineseBlack}
-            title={'Buttons.SAVE_CHANGES'}
+        <View style={styles.footerBg}>
+          <OnboardingFooter
+            isNextDisable={!hasAllRequiredFields()}
+            style={styles.footerStyle}
+            coverFullWidth={true}
+            backTitle={'Buttons.CANCEL'}
+            nextTitle={isEdit ? 'Buttons.SAVE' : 'Buttons.CONTINUE'}
             role={checkNextButton()}
-            style={bracketBuilderStyles.inviteCardTitleText}
-            activeOpacity={Opacity.opacity5}
+            onBackPress={() => goBack()}
+            onNextPress={() =>
+              onClickNext(
+                isEdit ? BracketBuilderEnum.EDIT : BracketBuilderEnum.NEW_GAME,
+              )
+            }
           />
-        ) : (
-          <View style={styles.footerBg}>
-            <OnboardingFooter
-              isNextDisable={!hasAllRequiredFields()}
-              style={styles.footerStyle}
-              coverFullWidth={true}
-              backTitle={'Buttons.CANCEL'}
-              nextTitle={'Buttons.CONTINUE'}
-              role={checkNextButton()}
-              onBackPress={() => goBack()}
-              onNextPress={() => onClickNext(BracketBuilderEnum.NEW_GAME)}
-            />
-          </View>
-        )}
+        </View>
       </View>
 
       <CommonAlertModal
