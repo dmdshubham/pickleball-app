@@ -19,6 +19,7 @@ import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { styles } from './style';
 import ListViewIcon from '@assets/images/listView';
+import { LocationFilterProps } from './types';
 
 const CustomSearch = ({
   handleLocationSelect,
@@ -26,7 +27,7 @@ const CustomSearch = ({
   isFilterOpen,
   toggleListOrMapView,
   isListOrMapView,
-}) => {
+}: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
   const [location, setLocation] = useState(null);
