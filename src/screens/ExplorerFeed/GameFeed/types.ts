@@ -1,5 +1,6 @@
 import { CourtLocation } from "../Courts/types";
 
 export interface GamesProps {
-  searchedLocation: CourtLocation
+  searchedLocation: CourtLocation,
+  isFilterOpen?:boolean
 };

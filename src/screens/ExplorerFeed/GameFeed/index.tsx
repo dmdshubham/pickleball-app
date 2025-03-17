@@ -1,3 +1,4 @@
+/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
@@ -47,8 +48,10 @@ import { sentryEvents } from '@analytics/sentryEvents';
 import NoLocationGame from '@assets/images/noLocationGame';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { SliderValues } from '@enums/ENUM';
+import CustomSearch from '@components/CustomSearch';
+import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 
-const GameFeed = ({ searchedLocation }: GamesProps) => {
+const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState();
@@ -68,6 +71,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
     max: '',
   });
   useFetchLocation({ setLocation });
+  const { searchedLocation, handleLocationSelect } = useHandleLocationSelect();
   const userProps = useUserTrackingProps();
   const { friendsLookingToPlayData, getFriendsLookingToPlay } =
     useFriendsPlay();
@@ -127,7 +131,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
     if (isGuestLogin) {
       setShowGuestModal(true);
     } else {
-      navigate(BRACKET_PICKUP_PICKLEBALL);;  
+      navigate(BRACKET_PICKUP_PICKLEBALL);
     }
     amplitudeTrackEvent(amplitudeEvents.CREATE_GAME, userProps, {
       screenName: EXPLORE_FEED,
@@ -305,6 +309,7 @@ const GameFeed = ({ searchedLocation }: GamesProps) => {
 
   return (
     <View style={styles.container}>
+      <CustomSearch handleLocationSelect={handleLocationSelect} />
       {loading ? (
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       ) : (

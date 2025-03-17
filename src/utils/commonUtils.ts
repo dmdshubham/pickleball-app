@@ -841,3 +841,24 @@ export const getGreeting = () => {
   if (hour < 18) return Labels.common.goodAfternoon;
   return Labels.common.goodEvening;
 };
+
+export const exploreCourtDropdownOptions: DropdownItemProps[] = [
+  {
+    id: '1',
+    label: 'Games',
+    subtitle: '',
+  },
+  { id: '2', 
+    label: 'Clubs & Courts', 
+    subtitle: '' },
+  {
+    id: '3',
+    label: 'Looking to play',
+    subtitle: '',
+  },
+  {
+    id: '4',
+    label: 'Friends',
+    subtitle: '',
+  },
+];
