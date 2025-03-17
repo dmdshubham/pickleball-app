@@ -11,7 +11,7 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   cardContainer: {
-    backgroundColor: Color.greyDark,
+    backgroundColor: Color.chineseBlack,
     borderRadius: BorderRadius.medium4,
     paddingHorizontal: Spacing.large2,
     paddingVertical: Spacing.medium4,

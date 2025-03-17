@@ -334,7 +334,7 @@ const MatchesList = ({
         handleOnChangeScore={val => handleChangeScore(val, item.match_uuid)}
         isOrganizer={isOrganizer}
         isGameComplete={
-          gameComplete?.status === PickupGameStatusType.GameComplete
+          gameDayData?.Status === PickupGameStatusType.GameComplete
         }
         isGameCancelled={isGameCancelled}
         onPressUnCancel={() => {
@@ -629,7 +629,8 @@ const MatchesList = ({
                 )}
             </>
           )}
-          {gameDayData?.Status === PickupGameStatusType.MatchStarted && (
+          {isOrganizer &&
+            gameDayData?.Status === PickupGameStatusType.MatchStarted && (
             <Button
               onPress={() => setOpenCompletedModal(true)}
               activeOpacity={Opacity.opacity7}
