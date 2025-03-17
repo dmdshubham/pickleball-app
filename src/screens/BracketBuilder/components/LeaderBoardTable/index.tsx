@@ -189,7 +189,6 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
       </View>
     );
   };
-  console.log('data', data);
 
   return (
     <View style={leaderBoardStyles.container}>
