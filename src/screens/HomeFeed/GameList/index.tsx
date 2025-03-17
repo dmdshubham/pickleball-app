@@ -1,28 +1,28 @@
 import React, { useCallback, useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, TouchableOpacity, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 // import { FriendsListPopupProps } from './types';
-import { useTranslation } from 'react-i18next';
-import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
-import { goBack, navigate } from '@utils/navUtils';
-import { GAME_INFO, GROUP_CHANNEL } from '@constants/screens';
-import { changeApiGameObj } from '../../../models/gameModel';
-import { SendbirdGroupChannelCreateParams } from '@sendbird/uikit-utils';
-import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import { goBack } from '@utils/navUtils';
 import {
-  Alignment,
-  ChatEnum,
   Color,
   CountInt,
   DateFormat,
+  Fonts,
+  FontSizes,
+  Spacing,
 } from '@constants/common';
-import { useDispatch } from 'react-redux';
-import { AppDispatch } from '@redux/store';
 import PaginationFooter from '@components/PaginationFooter';
 
 import Header from '@components/Header';
 import Text from '@components/Text';
-import { ArrowRight, Location_marker, Pink_heart } from '@assets/images';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Location_marker,
+  Pink_heart,
+  RightAngleIcon,
+  RightArrow,
+} from '@assets/images';
 import { styles } from './styles';
 import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { useFocusEffect } from '@react-navigation/native';
@@ -34,11 +34,22 @@ import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import moment from 'moment';
 import WhiteHeart from '@assets/images/whiteHeart';
+import CircleBackButton from '@components/CircleBackButton';
+import RightChevron from '@assets/images/rightChevron';
+import LeftArrow from '@assets/images/leftArrow';
+import NewCalendar from '@assets/images/newCalendar';
+import CalendarDateComponent from '@components/CalendarDate';
+import {
+  bracketBuilderStyles,
+  gameCardStyles,
+} from '@screens/BracketBuilder/styles';
+import { rf } from '@utils/commonUtils';
 
 const GameList = () => {
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
 
-  const { myPickupGames, loading, fetchMyGames } = useGetMyPickupGames();
+  const { myPickupGames, loading, fetchMyGames, loadMoreUser } =
+    useGetMyPickupGames();
 
   useFocusEffect(
     useCallback(() => {
@@ -56,6 +67,7 @@ const GameList = () => {
                 ? item?.upcoming_game_days?.[0]?.start_time
                 : item?.past_game_days?.[0]?.start_time,
             ).format(DateFormat.ddd_MMM_DD_h_MM_A)} //this text will replace with actuall data
+            numberOfLines={Spacing.small1}
             style={styles.subHeadingText}
           />
           <View style={styles.favView}>
@@ -101,6 +113,19 @@ const GameList = () => {
       </Card>
     );
   };
+  const gameEmptyList = () => {
+    return (
+      <View style={gameCardStyles.listEmptyContainer}>
+        <Text
+          style={bracketBuilderStyles.noGamesText}
+          color={Color.lightWhite}
+          fontFamily={Fonts.workSansMedium}
+          fontSize={rf(FontSizes.fontMedium1)}
+          content="Labels.brackets.noGamesToShowYet"
+        />
+      </View>
+    );
+  };
 
   return (
     <View style={[globalStyles.centeredView, styles.container]}>
@@ -126,7 +151,19 @@ const GameList = () => {
         ListFooterComponent={() => (isLoadMore ? <PaginationFooter /> : null)}
         renderItem={({ item }) => renderGame(item)}
         keyExtractor={({ index }) => index + ''}
+        ListEmptyComponent={gameEmptyList}
+        showsVerticalScrollIndicator={false}
       />
+
+      <View style={styles.footerContainer}>
+        <TouchableOpacity onPress={loadMoreUser}>
+          <CircleBackButton icon={<LeftArrow />} />
+        </TouchableOpacity>
+        <CalendarDateComponent date={moment().format('ddd MMM DD')} />
+        <TouchableOpacity onPress={loadMoreUser}>
+          <CircleBackButton icon={<ArrowRight />} />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };
