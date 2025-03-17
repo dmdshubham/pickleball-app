@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, Position, Dimension, BorderRadius, Height, FontSizes, FlexDirection, Alignment } from '../../constants/common';
+import { Spacing, Color, Position, Dimension, BorderRadius, Height, FontSizes, FlexDirection, Alignment, Percentages, BorderWidth } from '../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -7,11 +7,11 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
   },
   headerContainer: {
-    paddingHorizontal: Spacing.large3,
-    paddingTop: Spacing.large3,
-    paddingBottom: Spacing.small4,
-    height: Height.height70,
+    paddingHorizontal: Spacing.medium4,
+ 
     zIndex: 1,
+    gap:Spacing.small4,
+    flexDirection: FlexDirection.row,
   },
   tabContainer: {
     paddingHorizontal: Spacing.large3,
@@ -20,10 +20,8 @@ export const styles = StyleSheet.create({
     position: Position.absolute,
     left: Dimension.xxxxSmall1,
     right: Dimension.xxxxSmall1,
-    top: Dimension.xxSmall1,
     borderRadius: BorderRadius.medium2,
     zIndex: 1,
-    marginHorizontal: Spacing.large3,
   },
   searchContainer: {
     paddingHorizontal: Spacing.large2,
@@ -44,4 +42,27 @@ export const styles = StyleSheet.create({
   marginRight10: {
     marginRight: Spacing.medium1
   },
+  dropdownModalContainer:{
+    height: Percentages.hundred,
+    backgroundColor: Color.jetBlack,
+  },
+  itemContainer:{
+    backgroundColor: Color.chineseBlack,
+    height: 'auto',
+    paddingVertical: Spacing.large2,
+    paddingHorizontal: Spacing.medium4,
+  },
+  headerStyle:{
+    height: 'auto', padding: Spacing.medium4,
+  },
+  toggleBtnContainer:{
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.arcticLime,
+    borderRadius: Spacing.medium2,
+    height: Spacing.xxxLarge3,
+    width: Spacing.xxxLarge3,
+    margin: 'auto',
+    justifyContent: Alignment.center ,
+    alignItems: Alignment.center,
+  }
 });

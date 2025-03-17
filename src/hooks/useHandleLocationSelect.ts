@@ -1,8 +1,15 @@
 import { useState } from 'react';
 import { LocationDeltas } from '@enums/ENUM';
+export interface CourtLocation  {
+  latitude?: number;
+  longitude?: number;
+  latitudeDelta?: number;
+  longitudeDelta?: number;
+}
+
 
 export const useHandleLocationSelect = () => {
-  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [selectedLocation, setSelectedLocation] = useState<CourtLocation>(null);
 
   const handleLocationSelect = (details) => {
     if (details) {

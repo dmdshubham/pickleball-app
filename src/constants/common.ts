@@ -75,6 +75,8 @@ export enum Color {
   errorRed = '#DE5242',
   lightGrayHeader = '#F1F1F1',
   softViolet = '#CBBDF2',
+  jetBlack="#060606",
+  shadowGray='#615F66',
   statusRed = '#B42318',
 }
 
