@@ -24,6 +24,7 @@ import { rw } from '@utils/commonUtils';
 import { ClearButtonMode } from '@enums/ENUM';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import SearchBar from '@screens/ProfileFavCourts/SearchBar';
+import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
 
 const ExploreFeed = ({ route }) => {
   const [tabName, setTab] = useState('Labels.exploreScreen.Courts');
@@ -112,7 +113,7 @@ const ExploreFeed = ({ route }) => {
           />
         );
       case 'Labels.exploreScreen.Friends':
-        return <FriendsFeed />;
+        return <LookingToPlay />;
       default:
         break;
     }
