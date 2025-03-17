@@ -40,7 +40,6 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium4,
     backgroundColor: Color.chineseBlack,
     paddingHorizontal: Spacing.xxSmall,
-
     paddingBottom: Spacing.xxSmall,
   },
   viewContainer: {
@@ -95,4 +94,5 @@ export const styles = StyleSheet.create({
     marginHorizontal: Spacing.medium4,
     marginVertical: Spacing.medium4,
   },
+  emptyView: { alignSelf: Alignment.center, width: Percentages.percent90 },
 });

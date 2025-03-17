@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
-// import { FriendsListPopupProps } from './types';
 import { goBack } from '@utils/navUtils';
 import {
   Color,
@@ -10,19 +9,12 @@ import {
   Fonts,
   FontSizes,
   Spacing,
+  windowWidth,
 } from '@constants/common';
-import PaginationFooter from '@components/PaginationFooter';
 
 import Header from '@components/Header';
 import Text from '@components/Text';
-import {
-  ArrowLeft,
-  ArrowRight,
-  Location_marker,
-  Pink_heart,
-  RightAngleIcon,
-  RightArrow,
-} from '@assets/images';
+import { ArrowRight, Location_marker } from '@assets/images';
 import { styles } from './styles';
 import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { useFocusEffect } from '@react-navigation/native';
@@ -35,9 +27,7 @@ import AgeRate from '@assets/images/ageRate';
 import moment from 'moment';
 import WhiteHeart from '@assets/images/whiteHeart';
 import CircleBackButton from '@components/CircleBackButton';
-import RightChevron from '@assets/images/rightChevron';
 import LeftArrow from '@assets/images/leftArrow';
-import NewCalendar from '@assets/images/newCalendar';
 import CalendarDateComponent from '@components/CalendarDate';
 import {
   bracketBuilderStyles,
@@ -46,12 +36,10 @@ import {
 import { rf } from '@utils/commonUtils';
 
 const GameList = () => {
-  const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
   const [count, setCount] = useState(0);
-  const [date, setDate] = useState(moment().format('ddd MMM DD'));
+  const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
 
-  const { myPickupGames, loading, fetchMyGames, loadMoreUser } =
-    useGetMyPickupGames();
+  const { myPickupGames, loading, fetchMyGames } = useGetMyPickupGames();
 
   useFocusEffect(
     useCallback(() => {
@@ -59,7 +47,7 @@ const GameList = () => {
     }, []),
   );
   useEffect(() => {
-    setDate(moment().add(count, 'days').format('ddd MMM DD'));
+    setDate(moment().add(count, 'days').format(DateFormat.ddd_MMM_DD));
   }, [count]);
   const changeDate = days => {
     setCount(days);
@@ -123,7 +111,7 @@ const GameList = () => {
   };
   const gameEmptyList = () => {
     return (
-      <View style={gameCardStyles.listEmptyContainer}>
+      <View style={[gameCardStyles.listEmptyContainer, styles.emptyView]}>
         <Text
           style={bracketBuilderStyles.noGamesText}
           color={Color.lightWhite}
@@ -153,13 +141,16 @@ const GameList = () => {
           style={[styles.headingText, { color: Color.arcticLime }]}
         />
       </View>
+
       <FlatList
-        style={globalStyles.marginTop16}
+        contentContainerStyle={[
+          globalStyles.marginTop16,
+          { width: windowWidth },
+        ]}
         data={myPickupGames?.data ?? []}
-        ListFooterComponent={() => (isLoadMore ? <PaginationFooter /> : null)}
         renderItem={({ item }) => renderGame(item)}
         keyExtractor={({ index }) => index + ''}
-        ListEmptyComponent={gameEmptyList}
+        ListEmptyComponent={!loading ? gameEmptyList() : null}
         showsVerticalScrollIndicator={false}
       />
 
