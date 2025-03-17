@@ -598,6 +598,7 @@ export enum SliceNames {
   cancelMatch = 'cancelMatch',
   patchGameComplete = 'patchGameComplete',
   startOverMatches = 'startOverMatches',
+  homeFeedStats = 'homeFeedStats'
 }
 
 export enum GameType {
