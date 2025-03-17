@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 // import { FriendsListPopupProps } from './types';
@@ -47,6 +47,8 @@ import { rf } from '@utils/commonUtils';
 
 const GameList = () => {
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
+  const [count, setCount] = useState(0);
+  const [date, setDate] = useState(moment().format('ddd MMM DD'));
 
   const { myPickupGames, loading, fetchMyGames, loadMoreUser } =
     useGetMyPickupGames();
@@ -56,6 +58,12 @@ const GameList = () => {
       fetchMyGames(CountInt.count1);
     }, []),
   );
+  useEffect(() => {
+    setDate(moment().add(count, 'days').format('ddd MMM DD'));
+  }, [count]);
+  const changeDate = days => {
+    setCount(days);
+  };
 
   const renderGame = item => {
     return (
@@ -156,11 +164,11 @@ const GameList = () => {
       />
 
       <View style={styles.footerContainer}>
-        <TouchableOpacity onPress={loadMoreUser}>
+        <TouchableOpacity onPress={() => changeDate(count - 1)}>
           <CircleBackButton icon={<LeftArrow />} />
         </TouchableOpacity>
-        <CalendarDateComponent date={moment().format('ddd MMM DD')} />
-        <TouchableOpacity onPress={loadMoreUser}>
+        <CalendarDateComponent date={date} />
+        <TouchableOpacity onPress={() => changeDate(count + 1)}>
           <CircleBackButton icon={<ArrowRight />} />
         </TouchableOpacity>
       </View>
