@@ -17,9 +17,9 @@ import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   textInputContainer: {
-    borderWidth: 1,
+    borderWidth: Height.height1,
     borderColor: Color.shadowGray,
-    borderRadius: 12,
+    borderRadius: Spacing.medium2,
 
     paddingLeft: Spacing.medium1,
     backgroundColor: Color.transparent,
@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
   },
   headerContainer: {
     paddingHorizontal: Spacing.medium4,
-    zIndex: 1,
+    zIndex: Height.height1,
     gap: Spacing.small4,
     flexDirection: FlexDirection.row,
   },
@@ -99,9 +99,13 @@ export const styles = StyleSheet.create({
     left: Dimension.xxxxSmall1,
     right: Dimension.xxxxSmall1,
     borderRadius: BorderRadius.medium2,
-    zIndex: 1,
+    zIndex: Height.height1,
   },
   searchContainer: {
     paddingHorizontal: Spacing.large2,
+  },
+  viewIconContainer: {
+    width: Percentages.percent15,
+    margin: 'auto',
   },
 });

@@ -296,10 +296,15 @@ const Courts = ({
 
   return (
     <View style={styles.container}>
-      <CustomSearch handleLocationSelect={handleLocationSelect} />
+      <CustomSearch
+        handleLocationSelect={handleLocationSelect}
+        toggleFilter={setIsVisibleGamesNear}
+        isFilterOpen={isVisibleGamesNear}
+        toggleListOrMapView={setIsListView}
+        isListOrMapView={isListView}
+      />
       <View style={styles.contentContainer}>
         {!loading && isListView ? (
-          // <View style={styles.hrFlex}>
           <View style={styles.TextRowWrapper}>
             <Text
               content={`${totalCourts} ${t(
@@ -325,8 +330,7 @@ const Courts = ({
               />
             )}
           </View>
-        ) : // </View>
-        null}
+        ) : null}
         <View style={styles.subContainer}>
           {(!loading && filteredData?.length === Length.length0) ||
           filteredData === null ? (

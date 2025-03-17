@@ -63,13 +63,10 @@ export const autosuggestStyle = StyleSheet.create({
   textInputContainer: {
     borderWidth:Height.height1,
     borderColor: Color.shadowGray,
-    borderRadius:12,
-  
-
+    borderRadius:Spacing.medium2,
     paddingLeft:Spacing.medium1,
     backgroundColor: Color.transparent,
     height: Dimension.medium3,
-    // flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
   textInput: {

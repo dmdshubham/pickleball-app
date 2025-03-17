@@ -1,7 +1,13 @@
 import { LimeGreenCrossIcon, MapBottomImg } from '@assets/images';
 import LimeCurrentLocation from '@assets/images/limeCurrentLocation';
 import LimeFilter from '@assets/images/limeFilter';
-import { Color, IconSize, Percentages, ToastEnumType } from '@constants/common';
+import {
+  Color,
+  Height,
+  IconSize,
+  Percentages,
+  ToastEnumType,
+} from '@constants/common';
 import { ClearButtonMode } from '@enums/ENUM';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { rw } from '@utils/commonUtils';
@@ -12,16 +18,22 @@ import { Pressable, View } from 'react-native';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { styles } from './style';
+import ListViewIcon from '@assets/images/listView';
 
-const CustomSearch = ({ handleLocationSelect }) => {
+const CustomSearch = ({
+  handleLocationSelect,
+  toggleFilter,
+  isFilterOpen,
+  toggleListOrMapView,
+  isListOrMapView,
+}) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
-  const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
   const [location, setLocation] = useState(null);
   useFetchLocation({ setLocation });
 
   const handleFilter = () => {
-    setIsFilterOpen(!isFilterOpen);
+    toggleFilter(!isFilterOpen);
   };
 
   const handleClear = async () => {
@@ -108,9 +120,21 @@ const CustomSearch = ({ handleLocationSelect }) => {
             {googlePlacesAutocomplete}
           </View>
         </View>
-        <View style={{ width: Percentages.percent15, margin: 'auto' }}>
+        <View style={styles.viewIconContainer}>
           <View style={styles.toggleBtnContainer}>
-            <MapBottomImg color="#FFF" width={24} height={24} />
+            {isListOrMapView ? (
+              <ListViewIcon
+                color={Color.white}
+                width={Height.height24}
+                height={Height.height24}
+              />
+            ) : (
+              <MapBottomImg
+                color={Color.white}
+                width={Height.height24}
+                height={Height.height24}
+              />
+            )}
           </View>
         </View>
       </View>
