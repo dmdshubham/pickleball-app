@@ -21,6 +21,7 @@ export const LeaderBoardPlayer = ({
   playerProfile2,
   partnerProfile,
   partnerName,
+  hideProfile,
 }: LeaderBoardPlayerTypes) => {
   return (
     <View style={style}>

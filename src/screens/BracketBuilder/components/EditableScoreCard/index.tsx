@@ -353,7 +353,7 @@ const EditableScoreCard = React.forwardRef(
                   color={Color.white}
                 />
               )}
-              {isOrganizer && (
+              { !isGameComplete && isOrganizer && (
                 <TouchableOpacity
                   style={editableScoreCardStyles.deleteIconButton}
                   onPress={() => {

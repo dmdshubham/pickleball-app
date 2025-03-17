@@ -419,6 +419,7 @@ export interface LeaderBoardPlayerTypes {
   playerName2: string;
   playerProfile1: string;
   playerProfile2: string;
+  hideProfile?: boolean
 }
 export interface PickupGamesDataType {
   age_range_from: number;
