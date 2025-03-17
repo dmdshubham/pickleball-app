@@ -196,8 +196,8 @@ const BracketBuilder = () => {
             <PickupPickleball />
           </View>
         </View>
-
         <FlatList
+          contentContainerStyle={bracketBuilderStyles.cardContainerStyle}
           showsVerticalScrollIndicator={false}
           data={pickupPickleball}
           renderItem={({ item }) => (
