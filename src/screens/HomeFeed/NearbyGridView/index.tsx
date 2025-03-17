@@ -72,9 +72,13 @@ const NearbyGridView = () => {
           icon={<Games_nearby />}
           onGridPress={() => {
             setIsVisibleGamesNear(true);
-            amplitudeTrackEvent(`${t('Labels.homeFeed.Games_near_you')} clicked`, userProps, {
-              screenName: HOME_FEED
-            });
+            amplitudeTrackEvent(
+              `${t('Labels.homeFeed.Games_near_you')} clicked`,
+              userProps,
+              {
+                screenName: HOME_FEED,
+              },
+            );
           }}
         />
 
@@ -84,11 +88,14 @@ const NearbyGridView = () => {
           icon={getTournamentIcon()}
           onGridPress={() => {
             setIsVisibleTournamentsNear(true);
-            amplitudeTrackEvent(`${t('Labels.homeFeed.Tournaments_near_you')} clicked`, userProps, {
-              screenName: HOME_FEED
-            });
-          }
-          }
+            amplitudeTrackEvent(
+              `${t('Labels.homeFeed.Tournaments_near_you')} clicked`,
+              userProps,
+              {
+                screenName: HOME_FEED,
+              },
+            );
+          }}
         />
       </View>
       <View style={styles.squareOuterView}>
@@ -98,9 +105,13 @@ const NearbyGridView = () => {
           icon={<Friends_looking />}
           onGridPress={() => {
             onFriendsPlayingClick();
-            amplitudeTrackEvent(`${t('Labels.homeFeed.Friends_looking')} clicked`, userProps, {
-              screenName: HOME_FEED
-            });
+            amplitudeTrackEvent(
+              `${t('Labels.homeFeed.Friends_looking')} clicked`,
+              userProps,
+              {
+                screenName: HOME_FEED,
+              },
+            );
           }}
         />
         <NearByGridComponent
@@ -109,9 +120,13 @@ const NearbyGridView = () => {
           icon={<Game_requests />}
           onGridPress={() => {
             onGameRequestClick();
-            amplitudeTrackEvent(`${t('Labels.homeFeed.Game_requests')} clicked`, userProps, {
-              screenName: HOME_FEED
-            });
+            amplitudeTrackEvent(
+              `${t('Labels.homeFeed.Game_requests')} clicked`,
+              userProps,
+              {
+                screenName: HOME_FEED,
+              },
+            );
           }}
         />
       </View>
@@ -126,7 +141,7 @@ const NearbyGridView = () => {
         />
       ) : null}
       {isVisibleTournamentsNear ? (
-        <TournamentsNearYou 
+        <TournamentsNearYou
           handleCloseTournaments={handleCloseTournaments}
           showSignupModal={() => setShowGuestModal(true)}
         />

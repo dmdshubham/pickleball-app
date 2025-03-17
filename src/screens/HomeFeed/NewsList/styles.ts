@@ -10,6 +10,7 @@ import {
 export const styles = StyleSheet.create({
   listContainer: {
     marginTop: Spacing.medium1,
+    gap: Spacing.medium4
   },
   adImg: {
     alignSelf: Alignment.center,

@@ -24,7 +24,11 @@ const client: AxiosInstance = axios.create({
 
 client.interceptors.request.use(
   async config => {
-    if (config.url && config.url?.includes(FEEDS_ENDPOINT)) {
+    // Added condition for pbgo_deals as we got the new API for Deals, once we got all APIs, will remove feed URL
+    if (config.url && config.url?.includes(FEEDS_ENDPOINT) && 
+    !config.url?.includes('pbgo_deals') &&
+    !config.url?.includes('pbgo_news')
+    ) {
       // for home feeds API, we are using different base url
       config.baseURL = Config.FEEDS_BASE_URL;
     }

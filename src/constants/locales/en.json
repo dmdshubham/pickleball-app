@@ -82,8 +82,9 @@
     "COMPLETE_ALL_MATCHES": "Complete all Matches",
     "BAN": "Ban",
     "START_MATCHES": "Start matches",
+    "CREATE_A_GAME" : "Create a game",
     "NO": "No",
-    "CONTINUE_ANYWAY":"Continue anyway"
+    "CONTINUE_ANYWAY": "Continue anyway"
   },
 
   "Placeholders": {
@@ -139,7 +140,11 @@
       "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com",
       "pickleballUrl": "pickleball.com",
-      "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players."
+      "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players.",
+      "grabPaddle":"Better grab a paddle and fix that!",
+      "youAreFree": "Looks like you're free...",
+      "comingSoon": "Coming Soon",
+      "comingSoonDesc" : "Exciting updates are on the way! Stay tuned for something new."
     },
     "authentication": {
       "Get_Started": "Let’s get started",
@@ -345,6 +350,9 @@
       "Nearby": "Nearby",
       "News": "News",
       "Deals": "Deals",
+      "DealsHeader": "Exclusive pickleball deals broad to you by Pickleball Central",
+      "NoDeals": "Looks like there is no special offer at the moment.",
+      "NoNews": "Looks like there is no news at the moment.",
       "Games_near_you": "Games nearby",
       "Tournaments_near_you": "Tournaments nearby",
       "Friends_looking": "Looking to play a game",
@@ -366,7 +374,10 @@
       "Friends": "friends",
       "Playing": "playing",
       "PlayingPickleball": "playing pickleball",
-      "at": "at"
+      "at": "at",
+      "UnlockExclusiveFeatures": "Unlock exclusive features",
+      "AddGame": "Add game",
+      "MySchedule": "My Schedule"
     },
     "availability": {
       "Availability_Header": "When do you play?",
@@ -434,7 +445,10 @@
       "No_Fav_Courts": "No favourite courts",
       "No_Availibilities": "No availabilities",
       "Add_Availibilities_Note": "Please click + icon to add availabilities.",
-      "Anytime": "Anytime"
+      "Anytime": "Anytime",
+      "OnTheCourts": "On the Courts",
+      "LookingToPlay": "Looking to play",
+      "Resting": "Resting"
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",
@@ -830,7 +844,7 @@
       "uncancelGameDes": "Are you sure you want to uncancel this game?",
       "letterC": "C",
       "any": "any",
-      "completeEntireMatch":"Complete entire match",
+      "completeEntireMatch": "Complete entire match",
       "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
       "anyCourt":"Any Court",
       "court":" Court",

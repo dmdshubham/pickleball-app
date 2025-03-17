@@ -1,0 +1,88 @@
+import React, { useState } from 'react';
+import { View, Text, Dimensions, TouchableOpacity } from 'react-native';
+import Animated, {
+  useSharedValue,
+  useAnimatedScrollHandler,
+} from 'react-native-reanimated';
+import { useNavigation } from '@react-navigation/native';
+import { styles } from './styles';
+import GameCard from '../GameCard';
+import ProgressIndicator from '@components/ProgressIndicator';
+import { schedulePickupGames } from '../../../../data/DummyDataList';
+import {
+  BRACKET_PICKUP_PICKLEBALL,
+} from '@constants/screens';
+import { navigate } from '@utils/navUtils';
+
+const { width } = Dimensions.get('window');
+
+export const CARD_WIDTH = 272;
+export const CARD_HEIGHT = 176;
+export const CARD_MARGIN = 10;
+const SNAP_INTERVAL = CARD_WIDTH + CARD_MARGIN * 2;
+
+const GameCarousel = () => {
+  const scrollX = useSharedValue(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleScroll = useAnimatedScrollHandler({
+    onScroll: event => {
+      scrollX.value = event.contentOffset.x;
+    },
+  });
+
+  const handleGamePress = (title: string) => {
+    navigate(BRACKET_PICKUP_PICKLEBALL);  
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Create a Game Now</Text>
+
+      {/* Progress Indicator */}
+      <ProgressIndicator
+        itemCount={schedulePickupGames.length}
+        activeIndex={activeIndex}
+      />
+
+      {/* Carousel */}
+      <Animated.FlatList
+        data={schedulePickupGames}
+        keyExtractor={item => item.id.toString()}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        pagingEnabled
+        bounces={false}
+        snapToInterval={SNAP_INTERVAL}
+        snapToAlignment="start"
+        decelerationRate="fast"
+        contentContainerStyle={{
+          paddingHorizontal: CARD_MARGIN,
+          paddingRight: width - CARD_WIDTH - CARD_MARGIN,
+        }}
+        contentInset={{ right: CARD_MARGIN }}
+        onScroll={handleScroll}
+        onMomentumScrollEnd={event => {
+          const newIndex = Math.round(
+            event.nativeEvent.contentOffset.x / SNAP_INTERVAL,
+          );
+          setActiveIndex(newIndex);
+        }}
+        renderItem={({ item }) => (
+          <View
+            style={[styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}>
+            <TouchableOpacity onPress={() => handleGamePress(item.title)}>
+              <GameCard
+                icon={item.CardIcon}
+                name={item.title}
+                description={item.description}
+              />
+            </TouchableOpacity>
+          </View>
+        )}
+      />
+    </View>
+  );
+};
+
+export default GameCarousel;

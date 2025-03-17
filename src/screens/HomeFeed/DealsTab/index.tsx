@@ -1,11 +1,12 @@
 import React, { useEffect } from 'react';
-import { ScrollView, View } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import DealsListing from '../DealsListing';
 import FilterTags from '../FilterTags';
 import { useHomeFeedDeals } from '@redux/hooks/useHomeFeedDeals';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import globalStyles from '@styles/globalStyles';
+import NoDataComponent from '@components/NoDataComponent';
 
 const DealsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
   const { dealsData, loading, fetchHomeFeedDeals } = useHomeFeedDeals();
@@ -29,7 +30,11 @@ const DealsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
         <>
           {/* <FilterTags /> */}
           {/* TODO: Filter will be implemented later on.  */}
-          <DealsListing deals={dealsData?.location?.data ?? []} />
+          {
+            dealsData?.length ? 
+            <DealsListing deals={dealsData ?? []} />:
+            <NoDataComponent noDataText={'Labels.homeFeed.NoDeals'} />
+          }
         </>
       )}
       <View style={styles.bottomHight} />

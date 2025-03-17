@@ -36,6 +36,7 @@ import {
   KM_TO_MILES,
   METERS_TO_KILOMETERS,
   CountInt,
+  CountString,
 } from '@constants/common';
 import {
   AlertBoxProps,
@@ -58,6 +59,7 @@ import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast } from './toastProvider';
+import { DropdownItemProps } from '@components/CustomDropdown/Types';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -77,6 +79,24 @@ export const dayAbbreviations = {
   saturday: 'Sat',
   sunday: 'Sun',
 };
+
+export const eventsDropdownOptions: DropdownItemProps[] = [
+  {
+    id: CountString.count1,
+    label: 'Tournaments near me',
+    subtitle: 'Within 200 miles radius',
+  },
+  {
+    id: CountString.count2,
+    label: 'Leagues near me',
+    subtitle: 'Within 200 miles radius',
+  },
+  {
+    id: CountString.count3,
+    label: 'Team Leagues near me',
+    subtitle: 'Within 200 miles radius',
+  },
+];
 
 export const calculatePasswordStrength = (password: string) => {
   let strength = 0;
@@ -227,14 +247,14 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
-    case nameVal === '':
-      setNameError('InputFieldError.EMPTY_NAME');
-      break;
-    case surNameVal === '':
-      setSurnameError('InputFieldError.EMPTY_SURNAME');
-      break;
-    default:
-      updateUserDetails();
+  case nameVal === '':
+    setNameError('InputFieldError.EMPTY_NAME');
+    break;
+  case surNameVal === '':
+    setSurnameError('InputFieldError.EMPTY_SURNAME');
+    break;
+  default:
+    updateUserDetails();
   }
 };
 
@@ -259,16 +279,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-    case GameType.SINGLES:
-      return Color.skyBlue;
-    case GameType.DOUBLES:
-      return Color.iris;
-    case GameType.PRACTICE:
-      return Color.pink;
-    case GameType.DRILLS:
-      return Color.americanOrange;
-    default:
-      return Color.skyBlue;
+  case GameType.SINGLES:
+    return Color.skyBlue;
+  case GameType.DOUBLES:
+    return Color.iris;
+  case GameType.PRACTICE:
+    return Color.pink;
+  case GameType.DRILLS:
+    return Color.americanOrange;
+  default:
+    return Color.skyBlue;
   }
 };
 
@@ -280,6 +300,20 @@ export const formatDate = (
   const dateString = moment.utc(dateObj).format(dateFormat);
   return dateString;
 };
+
+export const timeAgo = (dateString: string) => {
+  const givenDate = new Date(dateString);
+  const now = new Date();
+  const diffMs = now - givenDate; // Difference in milliseconds
+  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)); // Convert to days
+  if(diffDays > 1){
+    return `${diffDays}d ago`
+  }
+  else{
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60)); // Convert to hours
+    return `${diffHours}h ago`
+  }
+}
 
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
@@ -784,12 +818,12 @@ export const formatPlayerName = (
 
 export const getPickupGameFormat = (formatId: number) => {
   switch (formatId) {
-    case 1:
-      return BracketFormatEnum.SCRAMBLE;
-    case 2:
-      return BracketFormatEnum.ROUND_ROBIN;
-    default:
-      return BracketFormatEnum.SCRAMBLE;
+  case 1:
+    return BracketFormatEnum.SCRAMBLE;
+  case 2:
+    return BracketFormatEnum.ROUND_ROBIN;
+  default:
+    return BracketFormatEnum.SCRAMBLE;
   }
 };
 
@@ -799,4 +833,3 @@ export const getGreeting = () => {
   if (hour < 18) return Labels.common.goodAfternoon;
   return Labels.common.goodEvening;
 };
-

@@ -10,6 +10,7 @@ import { CountInt, pickupGameViewType } from '@constants/common';
 import useUpcomingGame from './hooks/useUpcomingGame';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { useGetPaddles } from '@redux/hooks/useGetPaddles';
+import NoDataComponent from '@components/NoDataComponent';
 
 const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
@@ -51,7 +52,13 @@ const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           style={globalStyles.indicatorOverlay}
         />
       ) : (
-        <NewsList newsData={newsData?.location?.data ?? []} />
+        <>
+        {
+            newsData?.results?.length ? 
+            <NewsList newsData={newsData?.results ?? []} /> :
+            <NoDataComponent noDataText={'Labels.homeFeed.NoNews'} />
+        }
+        </>
       )}
     </ScrollView>
   );

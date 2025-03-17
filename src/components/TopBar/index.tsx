@@ -1,22 +1,25 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import Text from '@components/Text';
-import {
-  BellIcon,
-  CrossBlackBg,
-  RightAngleIcon,
-  DefaultUserImg,
-  Search,
-  CalendarCircleIcon,
-  PlayingStatus,
-} from '@assets/images';
+import { DefaultUserImg, MessageIcon, BlackBatIcon } from '@assets/images';
 import { styles } from './styles';
-import { Color, Fonts, FontSizes, ResizeMode } from '@constants/common';
-import { Labels } from '@constants/labels';
+import {
+  Color,
+  Fonts,
+  FontSizes,
+  ResizeMode,
+  Spacing,
+} from '@constants/common';
 import { isGuestUser } from '@utils/authRoles';
 import UserXIcon from '@assets/images/userX';
 import Superwall from '@superwall/react-native-superwall';
 import { SuperwallTypes } from '@enums/ENUM';
+import globalStyles from '@styles/globalStyles';
+import YellowBellIcon from '@assets/images/yellow_bellIcon';
+import ColorPalette from '@styles/theme/Palette';
+import { navigate } from '@utils/navUtils';
+import { MESSAGE_FEED } from '@constants/screens';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 interface props {
   title: string | undefined;
@@ -43,45 +46,11 @@ const TopBar = ({
     Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
   }, []);
 
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); // State to manage modal visibility
+
   return (
     <View>
       <View style={styles.container}>
-        <TouchableOpacity onPress={_handleSuperwall} style={styles.leftIconImg}>
-          <UserXIcon />
-        </TouchableOpacity>
-        <View style={styles.centerView}>
-          <Text
-            fontFamily={Fonts.workSansRegular}
-            fontSize={FontSizes.fontMedium1}
-            content={title ?? ''}
-          />
-          {!isGuestLogin ? (
-            <>
-              <TouchableOpacity
-                onPress={statusPress}
-                disabled={disabled}
-                style={styles.availabilityView}>
-                {availabilityText === Labels.setStatus.Want_To_Play ? (
-                  <Search color={Color.black} />
-                ) : availabilityText === Labels.setStatus.playing ? (
-                  <PlayingStatus />
-                ) : (
-                  <CrossBlackBg />
-                )}
-                <Text
-                  content={availabilityText}
-                  fontFamily={Fonts.sfProRegular}
-                  fontSize={FontSizes.fontSmall2}
-                  style={styles.availabilityTxt}
-                />
-                <RightAngleIcon />
-              </TouchableOpacity>
-            </>
-          ) : null}
-        </View>
-        <TouchableOpacity style={styles.bellIconView} onPress={bellIconPress}>
-          <CalendarCircleIcon />
-        </TouchableOpacity>
         <TouchableOpacity
           onPress={() => navigateToMyAccount()}
           style={styles.userImgView}>
@@ -92,11 +61,103 @@ const TopBar = ({
               style={styles.userImageUrl}
             />
           ) : (
-            <DefaultUserImg />
+            <DefaultUserImg height={Spacing.large1} width={Spacing.large1} />
           )}
+        </TouchableOpacity>
+        {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
+          <TouchableOpacity
+            onPress={() => {}}
+            style={[
+              styles.leftIconImg,
+              { backgroundColor: Color.americanOrange },
+            ]}>
+            <BlackBatIcon />
+          </TouchableOpacity>
+        ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
+          <TouchableOpacity onPress={() => {}} style={styles.leftIconImg}>
+            <UserXIcon />
+          </TouchableOpacity>
+        ) : (
+          <TouchableOpacity
+            onPress={() => {}}
+            style={[
+              styles.leftIconImg,
+
+              {
+                backgroundColor: ColorPalette.error400,
+              },
+            ]}>
+            <Text content="||" style={styles.restingTxt} />
+          </TouchableOpacity>
+        )}
+        <View style={styles.centerView}>
+          <Text
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontSmall2}
+            content={title ?? ''}
+            color={Color.white}
+          />
+          <View style={styles.directionRow}>
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall2}
+              content={'D: '}
+              color={Color.tabUnselected}
+            />
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall2}
+              content={'4.193'}
+              color={Color.tabUnselected}
+            />
+            <View style={globalStyles.marfinLeft8} />
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall2}
+              content={'S: '}
+              color={Color.tabUnselected}
+            />
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall2}
+              content={'3.123'}
+              color={Color.tabUnselected}
+            />
+            <View style={globalStyles.marfinLeft8} />
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall2}
+              content={'SS: '}
+              color={Color.tabUnselected}
+            />
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall2}
+              content={'0.563'}
+              color={Color.tabUnselected}
+            />
+          </View>
+        </View>
+        <TouchableOpacity
+          onPress={() => {
+            navigate(MESSAGE_FEED);
+          }}>
+          <MessageIcon color={Color.white} />
+        </TouchableOpacity>
+        <View style={styles.marginLeft16} />
+        <TouchableOpacity
+          onPress={() => {
+            setIsComingSoonVisible(true);
+          }}>
+          <YellowBellIcon color={Color.white} />
         </TouchableOpacity>
       </View>
       <View style={styles.horizontalLine} />
+      {/* Coming Soon Modal */}
+      <ComingSoonModal
+        visible={isComingSoonVisible}
+        onRequestClose={() => setIsComingSoonVisible(false)}
+      />
     </View>
   );
 };

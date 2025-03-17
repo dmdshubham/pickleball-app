@@ -7,6 +7,8 @@ import {
   Dimension,
   BorderWidth,
   windowWidth,
+  Position,
+  FontWeight,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
@@ -22,12 +24,15 @@ export const styles = StyleSheet.create({
     color: Color.black,
   },
   leftIconImg: {
-    height: Spacing.xxLarge1,
-    width: Spacing.xxLarge1,
+    height: Spacing.large2,
+    width: Spacing.large2,
     backgroundColor: Color.arcticLime,
     borderRadius: BorderRadius.large1,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
+    position: Position.absolute,
+    left: Spacing.xxLarge3,
+    top: Spacing.spacing7,
   },
   centerView: {
     marginLeft: Spacing.large2,
@@ -55,12 +60,12 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   userImgView: {
-    height: Spacing.xxLarge1,
-    width: Spacing.xxLarge1,
+    height: Spacing.large3,
+    width: Spacing.large3,
     backgroundColor: Color.lightGrey,
     borderRadius: BorderRadius.large1,
     borderWidth: BorderWidth.small1,
-    borderColor: Color.white,
+    borderColor: Color.arcticLime,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
@@ -69,8 +74,19 @@ export const styles = StyleSheet.create({
     height: Dimension.xxxxSmall2,
   },
   userImageUrl: {
-    height: Spacing.xLarge4,
-    width: Spacing.xLarge4,
+    height: Spacing.spacing22,
+    width: Spacing.spacing22,
     borderRadius: Spacing.xLarge4 / 2,
+  },
+  marginLeft16: { marginLeft: Spacing.medium4 },
+  restingTxt: {
+    height: Spacing.medium2,
+    marginBottom: Spacing.spacing3,
+    fontWeight: FontWeight.bold,
+    color: Color.white,
+  },
+  directionRow: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
   },
 });

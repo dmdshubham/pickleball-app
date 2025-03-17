@@ -15,7 +15,7 @@ import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { HOME_FEED } from '@constants/screens';
+import { EVENTS_TOURNEY, GAME_LIST, HOME_FEED } from '@constants/screens';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import LocationModal from '@components/LocationModal';
@@ -38,10 +38,17 @@ import useFriendsPlaying from './hooks/useFriendsPlaying';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
 import { CalendarDateEvents } from '@types/common';
-import HorizontalEventCalendar from './components/HorizontalCalendar';
 import moment, { Moment } from 'moment';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import GameList from '../UpcomingGames';
+import HorizontalRule from '@components/HorizontalRule';
 import { ProfileCard } from '../ProfileCard';
+import HorizontalEventCalendar from './components/HorizontalCalendar';
+import AdvertiseView from '../AdvertiseView';
+import CardGrid from '../PaddleCards';
+import GameCarousel from '../CreateGameCorousal/GameCarousel';
+import { navigate } from '@utils/navUtils';
+import * as screens from '@constants/screens';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -84,10 +91,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   useFocusEffect(
     useCallback(() => {
       if (!isGuestLogin) {
-        fetchCalendarMonthEvents(
-          startDate,
-          endDate,
-        );
+        fetchCalendarMonthEvents(startDate, endDate);
       }
     }, [currentDate]),
   );
@@ -127,7 +131,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       if (!isGuestLogin) {
         getFriendsLookingToPlay(initialPageCount);
         getGameRequests({ page: initialPageCount });
-        if(location){
+        if (location) {
           handleFriendsPlaying({
             latitude: location.latitude,
             longitude: location.longitude,
@@ -140,14 +144,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
             extraParam,
           );
         }
-        if(currentDate){
-          fetchCalendarMonthEvents(
-            startDate,
-            endDate,
-          );
+        if (currentDate) {
+          fetchCalendarMonthEvents(startDate, endDate);
         }
-        
-       
       }
     }
   }, [isRefreshing]);
@@ -255,51 +254,29 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       ? t('Labels.homeFeed.Friends')
       : t('Labels.exploreScreen.friend');
   };
+  const handleOnPress = item => {
+    if (item?.heading === 'Games') {
+      navigate(GAME_LIST);
+    } else if (item?.heading === 'Courts') {
+      navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED);
+      }, 0);
+    } else if (item?.heading === 'Events') {
+      navigate(EVENTS_TOURNEY);
+    }
+  };
   return (
     <View style={styles.container}>
       {loading ? (
         <ActivityIndicatorComponent visible={loading && isFocused} />
       ) : (
         <>
-          {userData && userData?.profile_step < Steps.Step7
-            ? <ProfileCard />
-            : null}
-          {!isGuestLogin ? (
-            <HorizontalEventCalendar events={calendarEventsInfo} />
-          ) : null}
-          <NearbyGridView />
-          {!isGuestLogin && profileImages?.length > Length.length0 ? (
-            <View style={styles.friendsPlaying}>
-              <ProfileCircleHeader
-                profileImages={profileImages}
-                title={getTitle()}
-                subTitle={t('Labels.homeFeed.Playing')}
-                onPressHeader={() => {
-                  amplitudeTrackEvent(
-                    `${t('Labels.homeFeed.Friends')} ${t('Labels.homeFeed.Playing')} clicked`,
-                    userProps,
-                    {
-                      screenName: HOME_FEED,
-                    },
-                  );
-                  setIsVisibleFriendsPlayingList(true);
-                }}
-              />
-            </View>
-          ) : null}
-          {/** time being removing this as per nick suggestion */}
-          {/* <NearbyHorizontalList
-            showSignupModal={() => setShowGuestModal(true)}
-          /> */}
-          {isVisibleFriendsPlayingList ? (
-            <PlayingFriendListPopup
-              profileImages={profileImages}
-              friendsPlayingList={friendsPlayingList?.data}
-              handleClose={() => setIsVisibleFriendsPlayingList(false)}
-              headerTitle={getTitle()}
-              headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
-            />
-          ) : null}
+          <GameList />
+          <HorizontalRule style={styles.horizontalRule} />
+          <CardGrid handleOnPress={handleOnPress} />
+          <AdvertiseView />
+          <GameCarousel />
           {showGuestModal ? (
             <SignUpModal handleClose={() => setShowGuestModal(false)} />
           ) : null}
