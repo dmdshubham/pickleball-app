@@ -4,6 +4,8 @@ import {
   Color,
   Flex,
   FlexDirection,
+  Fonts,
+  FontSizes,
   Percentages,
   Spacing,
 } from '@constants/common';
@@ -51,5 +53,10 @@ export const updateScoreStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     paddingHorizontal: rw(Spacing.medium4),
     marginTop: Spacing.medium4,
+  },
+  alertContentStyle: {
+    fontFamily: Fonts.sfProSemibold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
   },
 });

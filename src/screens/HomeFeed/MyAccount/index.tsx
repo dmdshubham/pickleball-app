@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { FlatList, SafeAreaView, TouchableOpacity, View } from 'react-native';
 import Superwall from '@superwall/react-native-superwall';
 import { CrossIcon, DuprButton, Logout, PassportIcon } from '@assets/images';
@@ -11,7 +11,6 @@ import Frame from '@assets/images/frame';
 import PrivacyPolicy from '@assets/images/privacyPolicy';
 import TermAndCondition from '@assets/images/termAndCondition';
 import HelpAndSupport from '@assets/images/helpAndSupport';
-import { alertBox } from '@utils/commonUtils';
 import { goBack, logoutUser, navigate } from '@utils/navUtils';
 import { Links } from '@constants/links';
 import { styles } from './styles';
@@ -28,6 +27,7 @@ import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import DeviceInfo from 'react-native-device-info';
 import Config from 'react-native-config';
 import { isiOS } from '@constants/platform';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 const MyAccount = () => {
   const { t } = useTranslation();
@@ -38,13 +38,15 @@ const MyAccount = () => {
    */
   const appVersion = DeviceInfo.getVersion();
   const buildNumber = DeviceInfo.getBuildNumber();
-
+  const [logoutModalVisible, setLogoutModalVisible] = useState<boolean>(false);
   const envLabel = Config.ENV ?? '';
   const capitalizedEnvLabel =
     envLabel.charAt(0).toUpperCase() + envLabel.slice(1);
 
   // Need to disbale this for prod versions
-  const finalVersion = isiOS ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})` : `PickleballGo V${appVersion} (${buildNumber})`;
+  const finalVersion = isiOS
+    ? `PickleballGo ${capitalizedEnvLabel} V${appVersion} (${buildNumber})`
+    : `PickleballGo V${appVersion} (${buildNumber})`;
 
   const menuList = [
     { image: <User />, label: 'Labels.myAccount.yourProfile' },
@@ -116,20 +118,16 @@ const MyAccount = () => {
             });
         break;
       case 'Labels.myAccount.logout':
-        logOutConfirmation();
+        setLogoutModalVisible(true);
         break;
       default:
         break;
     }
   };
 
-  const logOutConfirmation = () => {
-    alertBox({
-      title: t('Labels.myAccount.logout'),
-      message: t('Labels.myAccount.logoutMessage'),
-      cancel: true,
-      onOkClick: () => logoutUser(),
-    });
+  const handleLogOut = () => {
+    setLogoutModalVisible(false);
+    logoutUser();
   };
 
   useEffect(() => {
@@ -157,6 +155,14 @@ const MyAccount = () => {
               <Text content={finalVersion} style={styles.versionText} />
             </View>
           }
+        />
+
+        <CommonAlertModal
+          showBlurBackground
+          isSheetVisible={logoutModalVisible}
+          content={'Labels.myAccount.logoutMessage'}
+          onPressFilledButton={handleLogOut}
+          onPressTransparentButton={() => setLogoutModalVisible(false)}
         />
       </View>
     </SafeAreaView>

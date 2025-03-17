@@ -13,6 +13,7 @@ import Courts from './Courts';
 import FriendsFeed from './FriendsFeed';
 import GameFeed from './GameFeed';
 import { styles } from './styles';
+import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
 
 const ExploreFeed = ({ route }) => {
   const [tabName, setTab] = useState('Labels.exploreScreen.CourtAndClub');
@@ -81,7 +82,7 @@ const ExploreFeed = ({ route }) => {
       case Labels.exploreScreen.Friends:
         return <FriendsFeed />;
       case Labels.exploreScreen.LookingToPlay:
-        return <ComingUp />;
+        return <LookingToPlay />;
       default:
         break;
     }

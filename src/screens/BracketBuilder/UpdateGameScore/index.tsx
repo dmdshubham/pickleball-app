@@ -294,6 +294,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
             isSheetVisible={showWarning}
             setSheetVisible={setShowWarning}
             content={'Labels.brackets.scoreFormatDoNotMatch'}
+            contentStyle={updateScoreStyles.alertContentStyle}
             onPressFilledButton={() => {
               setShowWarning(false);
               setTimeout(() => {

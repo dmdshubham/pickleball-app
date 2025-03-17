@@ -378,7 +378,8 @@
       "at": "at",
       "UnlockExclusiveFeatures": "Unlock exclusive features",
       "AddGame": "Add game",
-      "MySchedule": "My Schedule"
+      "MySchedule": "My Schedule",
+      "locations": "locations"
     },
     "availability": {
       "Availability_Header": "When do you play?",

@@ -16,7 +16,7 @@ const Card = ({ children, cardStyle }: CardProps) => {
   
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: Color.greyDark,
+    backgroundColor: Color.chineseBlack,
     padding: Spacing.medium4,
     borderRadius: BorderRadius.medium4,
     marginBottom: Spacing.medium4,

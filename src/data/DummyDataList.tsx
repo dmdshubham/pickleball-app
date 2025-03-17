@@ -475,9 +475,27 @@ export const GameDirectoryData = {
 export const FriendsListData = [
   {
     name: 'Anne Heslop',
-    profileUrl: '',
-    inviteAccepted: true,
+    profile_image: DummyUserImage,
     userId: 'user_1234560',
+    status: 'Labels.setStatus.OnTheCourts',
+    locations: ['45234 Caning Burge Mathews Way St Petersburg, NY, USA 14224'],
+    address: 'Austin, Texas, USA'
+  },
+  {
+    name: 'Cara Tyson',
+    profile_image: DummyUserImage,
+    userId: 'user_1234561',
+    status: 'Labels.setStatus.LookingToPlay',
+    locations: ['x','y','z'],
+    address: 'Austin, Texas, USA'
+  },
+  {
+    name: 'Abhishek Agrawal',
+    profile_image: DummyUserImage,
+    userId: 'user_1234561',
+    status: 'Labels.setStatus.Resting',
+    locations: ['Jaipur'],
+    address: 'Banasthali'
   },
 ];
 export const ContactsData = [
