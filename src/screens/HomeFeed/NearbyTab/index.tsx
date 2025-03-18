@@ -148,7 +148,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           navigate(screens.EXPLORE_FEED, {
             tabName: Labels.exploreScreen.Games,
           });
-        }, 0);
+        }, Timeout.timeout0);
 
         break;
 
@@ -158,7 +158,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           navigate(screens.EXPLORE_FEED, {
             tabName: Labels.exploreScreen.CourtAndClub,
           });
-        }, 0);
+        }, Timeout.timeout0);
 
         break;
       }
@@ -171,7 +171,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           navigate(screens.EXPLORE_FEED, {
             tabName: Labels.exploreScreen.LookingToPlay,
           });
-        }, 0);
+        }, Timeout.timeout0);
         break;
       default:
         break;

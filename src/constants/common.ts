@@ -821,6 +821,7 @@ export const OpenEmailLink = {
   outlookUrl: 'https://outlook.live.com/',
 };
 export const Timeout = {
+  timeout0: 0,
   timeout50: 50,
   timeout100: 100,
   timeout200: 200,
