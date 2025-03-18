@@ -310,6 +310,8 @@ export enum DateFormat {
   day = 'day',
   dddd_DD_MMM = 'dddd, DD MMM',
   YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]',
+  D_MMMMM = 'D MMMM',
+  H_MM_A_Z= 'h:mm A z'
 }
 
 export enum Alignment {

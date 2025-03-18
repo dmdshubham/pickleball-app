@@ -12,7 +12,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys, Timeout } from '@constants/common';
+import { CountInt, DateFormat, Keys, Length, pickupGameViewType, Steps, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -30,6 +30,7 @@ import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
+import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
 
@@ -49,9 +50,17 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   useFetchLocation({ setLocation });
 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
+  const { getPickupUpcomingGameData } = useUpcomingGame();
+
+  const pickupParams = {
+    page: CountInt.count1,
+    limit: CountInt.count10,
+    view: pickupGameViewType.upcomingGames,
+  };
 
   useEffect(() => {
     fetchHomeFeedStats();
+    getPickupUpcomingGameData(pickupParams);
   }, []);
 
   const hasPermission = useLocationPermission();
@@ -177,6 +186,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         break;
     }
   };
+
   return (
     <View style={styles.container}>
       {loading ? (
@@ -207,4 +217,5 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     </View>
   );
 };
+
 export default NearbyTab;

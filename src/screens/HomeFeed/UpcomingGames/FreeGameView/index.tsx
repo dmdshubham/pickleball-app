@@ -5,6 +5,8 @@ import React from 'react';
 import { View } from 'react-native';
 import { styles } from './styles';
 import { useTranslation } from 'react-i18next';
+import { navigate } from '@utils/navUtils';
+import { BRACKET_PICKUP_PICKLEBALL } from '@constants/screens';
 
 const FreeGameView = () => {
   const { t } = useTranslation();
@@ -20,7 +22,9 @@ const FreeGameView = () => {
         </View>
         <Button
           title={'Buttons.CREATE_A_GAME'}
-          onPress={() => {}}
+          onPress={() => {
+            navigate(BRACKET_PICKUP_PICKLEBALL); 
+          }}
           role={ButtonRole.primary}
           style={styles.button}
         />

@@ -842,6 +842,13 @@ export const getGreeting = () => {
   return Labels.common.goodEvening;
 };
 
+export const formatDateTimeWithPipe = (dateTime: string) => {
+  const localTime = moment(dateTime).local();
+  const formattedDate = localTime.format(DateFormat.D_MMMMM);
+  const formattedTime = localTime.format(DateFormat.H_MM_A_Z);
+  return `${formattedDate} | ${formattedTime}`;
+};
+
 export const exploreCourtDropdownOptions: DropdownItemProps[] = [
   {
     id: '1',
