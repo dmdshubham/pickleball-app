@@ -1,6 +1,6 @@
 import ArrowDownIcon from '@assets/images/arrowDownIcon';
 import ArrowUpIcon from '@assets/images/arrowUpIcon';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -38,6 +38,12 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   });
   const height = useSharedValue(0);
   const buttonRef = useRef<TouchableOpacity | null>(null);
+
+  useEffect(() => {
+    selectedItem
+      ? setSelectedOption(selectedItem)
+      : setSelectedOption(items[0]);
+  }, [selectedItem]);
 
   const toggleExpand = () => {
     if (!expanded) {
