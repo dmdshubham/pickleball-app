@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
@@ -8,7 +7,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
-import { EVENTS_TOURNEY, GAME_LIST, } from '@constants/screens';
+import { EVENTS_TOURNEY, GAME_LIST } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, PaddleCards } from '@enums/ENUM';
@@ -51,7 +50,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
 
   useEffect(() => {
-      fetchHomeFeedStats();
+    fetchHomeFeedStats();
   }, []);
 
   const hasPermission = useLocationPermission();
@@ -143,8 +142,12 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const handleOnPress = item => {
     switch (item?.heading) {
       case PaddleCards.GAMES:
-        navigate(GAME_LIST);
+        navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, { isGamesList: true });
+        }, 0);
         break;
+
       case PaddleCards.COURTS: {
         navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
         setTimeout(() => {
@@ -169,8 +172,8 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       ) : (
         <>
           <GameList />
-          <HorizontalRule style={styles.horizontalRule}/>
-          <CardGrid handleOnPress={handleOnPress} statsData={statsData}/>
+          <HorizontalRule style={styles.horizontalRule} />
+          <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           <AdvertiseView />
           <GameCarousel />
           {showGuestModal ? (

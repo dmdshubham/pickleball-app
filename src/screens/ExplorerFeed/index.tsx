@@ -11,9 +11,10 @@ import React, { useEffect, useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import Courts from './Courts';
 import FriendsFeed from './FriendsFeed';
-import GameFeed from './GameFeed';
 import { styles } from './styles';
 import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
+import GameList from '@screens/HomeFeed/GameList';
+import { t } from 'i18next';
 
 const ExploreFeed = ({ route }) => {
   const [tabName, setTab] = useState('Labels.exploreScreen.CourtAndClub');
@@ -42,6 +43,8 @@ const ExploreFeed = ({ route }) => {
   useEffect(() => {
     if (route?.params?.isExploreGames) {
       setTab('Labels.exploreScreen.Games');
+    } else if (route?.params?.isGamesList) {
+      setSelectedOption(exploreCourtDropdownOptions[0]);
     }
   }, [route]);
 
@@ -69,7 +72,7 @@ const ExploreFeed = ({ route }) => {
   const renderTabContent = () => {
     switch (selectedOption.label) {
       case Labels.exploreScreen.Games:
-        return <GameFeed searchedLocation={selectedLocation} />;
+        return <GameList />;
       case Labels.exploreScreen.CourtAndClub:
         return (
           <Courts
