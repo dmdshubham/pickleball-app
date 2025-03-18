@@ -33,6 +33,7 @@ import * as screens from '@constants/screens';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -51,6 +52,8 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData } = useUpcomingGame();
+
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
 
   const pickupParams = {
     page: CountInt.count1,
@@ -171,6 +174,9 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
         break;
       }
+      case PaddleCards.GAME:
+        setIsComingSoonVisible(true); //TODO: remove this once screen integrated
+        break;
       case PaddleCards.EVENTS:
         navigate(EVENTS_TOURNEY);
         break;
@@ -214,6 +220,11 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       {showPermissionGranted && (
         <LocationGrantedPopup handleContinue={closeGrantedPopUp} />
       )}
+      {/* Coming Soon Modal */}
+      <ComingSoonModal
+        visible={isComingSoonVisible}
+        onRequestClose={() => setIsComingSoonVisible(false)}
+      />
     </View>
   );
 };
