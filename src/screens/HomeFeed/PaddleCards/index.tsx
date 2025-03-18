@@ -76,7 +76,8 @@ const CardGrid: React.FC<CardGridProps> = ({ handleOnPress, statsData }) => {
       renderItem={({ item }) => <CardItem item={item} handleOnPress={handleOnPress} />}
       keyExtractor={(item) => item.id}
       numColumns={3}
-      contentContainerStyle={styles.container}
+      contentContainerStyle={styles.contentContainer}
+      columnWrapperStyle={styles.columnWrapper}
     />
   );
 };
