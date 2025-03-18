@@ -98,12 +98,14 @@ const TopBar = ({
           </TouchableOpacity>
         )}
         <View style={styles.centerView}>
-          <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontSmall2}
-            content={title ?? ''}
-            color={Color.white}
-          />
+          <TouchableOpacity onPress={statusPress}>
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall2}
+              content={title ?? ''}
+              color={Color.white}
+            />
+          </TouchableOpacity>
           <View style={styles.directionRow}>
             <Text
               fontFamily={Fonts.workSansMedium}

@@ -47,7 +47,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
 
   useEffect(() => {
     getStatus();
-    getAd();
+    // getAd();  // Ad API failing
   }, []);
 
   useEffect(() => {
