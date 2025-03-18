@@ -14,15 +14,15 @@ export const styles = StyleSheet.create({
   },
   content: { flex: Dimension.xxxxSmall2 },
   name: { 
-    fontFamily: Fonts.workSansSemiBold, 
-    fontSize: FontSizes.fontMedium1, 
+    fontFamily: Fonts.workSansMedium, 
+    fontSize: FontSizes.fontSmall4, 
     marginBottom: Spacing.small2, 
     color: Color.white
   },
   info: { 
     fontSize: FontSizes.fontSmall2, 
     color: Color.white,
-    fontFamily: Fonts.sfProLight
+    fontFamily: Fonts.sfProLight,
   },
   verticalLine: {
     width: Width.width1,

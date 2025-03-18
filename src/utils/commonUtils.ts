@@ -841,3 +841,10 @@ export const getGreeting = () => {
   if (hour < 18) return Labels.common.goodAfternoon;
   return Labels.common.goodEvening;
 };
+
+export const formatDateTimeWithPipe = (dateTime: string) => {
+  const localTime = moment(dateTime).local();
+  const formattedDate = localTime.format(DateFormat.D_MMMMM);
+  const formattedTime = localTime.format(DateFormat.H_MM_A_Z);
+  return `${formattedDate} | ${formattedTime}`;
+};

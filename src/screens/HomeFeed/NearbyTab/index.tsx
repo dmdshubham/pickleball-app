@@ -22,7 +22,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, SliderValues } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { DateFormat, Keys, Length, Steps, Timeout } from '@constants/common';
+import { CountInt, DateFormat, Keys, Length, pickupGameViewType, Steps, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -49,6 +49,7 @@ import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
+import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
@@ -88,10 +89,18 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const startDate = moment().subtract(2, DateFormat.days).utc().format();
   const endDate = moment().add(4, DateFormat.days).utc().format();
 
+  const { getPickupUpcomingGameData, upcomingGameData } = useUpcomingGame();
+
   useFocusEffect(
     useCallback(() => {
       if (!isGuestLogin) {
         fetchCalendarMonthEvents(startDate, endDate);
+        const pickupParams = {
+          page: CountInt.count1,
+          limit: CountInt.count10,
+          view: pickupGameViewType.upcomingGames,
+        };
+        getPickupUpcomingGameData(pickupParams);
       }
     }, [currentDate]),
   );
@@ -266,6 +275,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       navigate(EVENTS_TOURNEY);
     }
   };
+
   return (
     <View style={styles.container}>
       {loading ? (
@@ -296,4 +306,5 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     </View>
   );
 };
+
 export default NearbyTab;

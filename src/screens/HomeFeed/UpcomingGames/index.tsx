@@ -5,11 +5,15 @@ import FreeGameView from './FreeGameView';
 import GameItem from './GameItem/GameItem';
 import globalStyles from '@styles/globalStyles';
 import { CountInt, windowWidth } from '@constants/common';
-import { gameData } from '../../../data/DummyDataList';
+import { useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
 
 const itemWidth = windowWidth * 0.7;
 
 const GameList: React.FC = () => {
+  const { pickupUpcomingGameData } = useSelector(
+    (state: RootState) => state?.reducer?.upcomingGameSlice,
+  );
   const [activeIndex, setActiveIndex] = useState(0);
 
   const handleMomentumScrollEnd = (e: any) => {
@@ -17,15 +21,15 @@ const GameList: React.FC = () => {
     setActiveIndex(index);
   };
 
-  if (gameData?.length === CountInt.count0) {
+  if (pickupUpcomingGameData?.data?.length === CountInt.count0) {
     return <FreeGameView />;
   }
 
   return (
     <View style={globalStyles.flex1}>
-      <ProgressIndicator itemCount={gameData?.length} activeIndex={activeIndex} />
+      <ProgressIndicator itemCount={pickupUpcomingGameData?.data?.length} activeIndex={activeIndex} />
       <FlatList
-        data={gameData}
+        data={pickupUpcomingGameData?.data}
         horizontal
         pagingEnabled
         onMomentumScrollEnd={handleMomentumScrollEnd}
@@ -33,7 +37,7 @@ const GameList: React.FC = () => {
         snapToAlignment="start"
         showsHorizontalScrollIndicator={false}
         renderItem={({ item, index }) => (
-          <GameItem {...item} isLastItem={index === gameData.length - CountInt.count1} />
+          <GameItem {...item} isLastItem={index === pickupUpcomingGameData?.data?.length - CountInt.count1} />
         )}
         keyExtractor={(item, index) => index.toString()}
         getItemLayout={(data, index) => (
