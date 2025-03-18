@@ -1,4 +1,3 @@
-
 export interface TabBarProps {
   route: any;
   index: number;
@@ -10,12 +9,13 @@ export interface UserTopTabProps {
   initialTab: string;
   userId: string;
   setIsSearchEnable: () => void;
-  friendListInfo?:[]
-  gameId:string
+  friendListInfo?: [];
+  gameId: string;
   setSelectedFriends: () => void;
-  gameDayId?:string
-  onPressDelete : (val: FriendListTypes) => void
-  onScanQRCode?:(val: string) => void;
+  gameDayId?: string;
+  onPressDelete: (val: FriendListTypes) => void;
+  onScanQRCode?: (val: string) => void;
+  setSearchSelectedFriends?: () => void;
 }
 export interface Friend {
   uuid: string;
@@ -33,20 +33,19 @@ export interface RenderFriendsProps {
 }
 
 export interface FriendsGameInviteProps {
-  friendListInfo?: FriendListTypes
+  friendListInfo?: FriendListTypes;
   setIsSearchEnable: (isEnabled: boolean) => void;
-  gameId?:string;
-  gameDayId?:string;
-  onPressDelete : (val: FriendListTypes) => void;
-  onScanQRCode?:(val: string) => void;
+  gameId?: string;
+  gameDayId?: string;
+  onScanQRCode?: (val: string) => void;
+  setSelectedFriends: () => void;
+  setSearchSelectedFriends: () => void;
 }
 
-export type FriendListTypes =
-  | FriendItem[] 
-  | FriendItem;  
+export type FriendListTypes = FriendItem[] | FriendItem;
 
 export interface FriendItem {
-  uuid?: string | number  ;
+  uuid?: string | number;
   name: string;
   profileUrl?: string;
   inviteAccepted?: boolean;
