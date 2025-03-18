@@ -720,7 +720,7 @@ export const playerSearchModalStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   inputContainer: {
-    width: Percentages.percent85,
+    width: Percentages.percent80,
     justifyContent: Alignment.center,
     height: Height.height30,
   },

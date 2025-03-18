@@ -117,6 +117,16 @@ const InviteTopTab = ({
         screenOptions={{ tabBarScrollEnabled: true }}
         tabBar={props => <MyTabBar {...props} />}>
         <Tab.Screen
+          name={INVITE_GROUP_TAB}
+          component={InviteGroups}
+          initialParams={{ userId, gameId, gameDayId }}
+        />
+        <Tab.Screen
+          name={INVITE_CONTACTS_TAB}
+          component={InviteContacts}
+          initialParams={{ userId, gameId, gameDayId }}
+        />
+        <Tab.Screen
           name={INVITE_FRIENDS_TAB}
           children={() => (
             <InviteFriends
@@ -131,16 +141,6 @@ const InviteTopTab = ({
             />
           )}
           initialParams={{ userId }}
-        />
-        <Tab.Screen
-          name={INVITE_GROUP_TAB}
-          component={InviteGroups}
-          initialParams={{ userId, gameId, gameDayId }}
-        />
-        <Tab.Screen
-          name={INVITE_CONTACTS_TAB}
-          component={InviteContacts}
-          initialParams={{ userId, gameId, gameDayId }}
         />
       </Tab.Navigator>
     </View>
