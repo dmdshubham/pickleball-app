@@ -11,6 +11,7 @@ import useUpcomingGame from './hooks/useUpcomingGame';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { useGetPaddles } from '@redux/hooks/useGetPaddles';
 import NoDataComponent from '@components/NoDataComponent';
+import { NoNewsIcon } from '@assets/images';
 
 const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const { newsData, loading, fetchHomeFeedNews } = useHomeFeedNews();
@@ -54,9 +55,9 @@ const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       ) : (
         <>
         {
-            newsData?.results?.length ? 
+            !newsData?.results?.length ? 
             <NewsList newsData={newsData?.results ?? []} /> :
-            <NoDataComponent noDataText={'Labels.homeFeed.NoNews'} />
+            <NoDataComponent noDataIcon={<NoNewsIcon />} noDataText={'Labels.homeFeed.NoNews'} />
         }
         </>
       )}
