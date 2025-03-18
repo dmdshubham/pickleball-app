@@ -6,6 +6,8 @@ export const USER_ENDPOINT = 'v1/users';
 export const DATA_ENDPOINT = '/v2/data';
 export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
 
+import { EventsTourneyEndpointParams } from '@apis/Types';
+
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
   EMAIL_LOOK_UP: 'v1/users/sso/user-email-lookup/',
@@ -127,5 +129,12 @@ const API_ENDPOINTS = {
   GET_LEADER_BOARD_DATA: `${PICKUP_GAME_ENDPOINT}/standings?game_day_id=`,
   GAME_COMPLETE: `${PICKUP_GAME_ENDPOINT}/matches/pickup_game_days/<game_day_id>/complete`,
 };
+
+export const getEventsTourneyEndpoint = ({
+  module,
+  lat,
+  long,
+}: EventsTourneyEndpointParams) =>
+  `${DATA_ENDPOINT}/recommended_modules?module_for=${module}&latitude=${lat}&longitude=${long}`;
 
 export default API_ENDPOINTS;
