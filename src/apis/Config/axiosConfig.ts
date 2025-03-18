@@ -8,6 +8,7 @@ import {
   DATA_ENDPOINT,
   FEEDS_ENDPOINT,
   LOCATION_ENDPOINT,
+  USER_FEEDS_ENDPOINT,
 } from './apiEndpoints';
 import { Buttons } from '@constants/labels';
 
@@ -25,7 +26,7 @@ const client: AxiosInstance = axios.create({
 client.interceptors.request.use(
   async config => {
     // Added condition for pbgo_deals as we got the new API for Deals, once we got all APIs, will remove feed URL
-    if (config.url && config.url?.includes(FEEDS_ENDPOINT) && 
+    if (config.url && config.url?.includes(USER_FEEDS_ENDPOINT) && 
     !config.url?.includes('pbgo_deals') &&
     !config.url?.includes('pbgo_news')
     ) {
