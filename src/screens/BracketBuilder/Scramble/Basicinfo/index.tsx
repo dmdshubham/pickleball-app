@@ -163,7 +163,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (isEdit) {
       getPickupGameData(gameId);
     }
-  }, []);
+  }, [isEdit]);
 
   useEffect(() => {
     getScoreFormatsList();

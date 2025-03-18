@@ -106,6 +106,7 @@ const GamesCreated = ({
   useFocusEffect(
     useCallback(() => {
       if (gameId && gameDayId) {
+        setActiveTab(CountInt.count0);
         setIsInviteListNotPrepared(true);
         getPickupGameInvitations(gameId, gameDayId);
       }
@@ -115,7 +116,7 @@ const GamesCreated = ({
   useEffect(() => {
     if (gameInvitations?.response) {
       const updatedResponse = JSON.parse(
-        JSON.stringify(gameInvitations.response),
+        JSON.stringify(gameInvitations?.response?.player_status),
       );
       scrollableTabs.forEach(item => {
         const key = item.label.toLowerCase().replace(' ', '_');
@@ -260,10 +261,10 @@ const GamesCreated = ({
 
   const isShowTabs =
     updatedGameInvitations &&
-    (updatedGameInvitations?.response.playing.count > CountInt.count0 ||
-      updatedGameInvitations?.response.not_playing.count > CountInt.count0 ||
-      updatedGameInvitations?.response.waitlisted.count > CountInt.count0 ||
-      updatedGameInvitations?.response.invited.count > CountInt.count0);
+    (updatedGameInvitations?.response?.playing?.count > CountInt.count0 ||
+      updatedGameInvitations?.response?.not_playing?.count > CountInt.count0 ||
+      updatedGameInvitations?.response?.waitlist?.count > CountInt.count0 ||
+      updatedGameInvitations?.response?.no_reply?.count > CountInt.count0);
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>

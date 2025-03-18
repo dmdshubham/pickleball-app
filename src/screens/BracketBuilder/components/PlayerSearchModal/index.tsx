@@ -137,18 +137,20 @@ const PlayerSearchModal = ({
             style={playerSearchModalStyles.username}
           />
           <Text
-            content={item?.country_title + ', ' + item?.state_title}
+            content={
+              item?.country_abbreviation_2_digit + ', ' + item?.state_title
+            }
             style={playerSearchModalStyles.cityDetail}
           />
         </View>
         {isMultiSelect && (
-          <Fragment>
+          <View style={playerSearchModalStyles.marginRightMedium1}>
             {selectedUser?.some(friend => friend?.uuid === item?.uuid) ? (
               <RadioSelected />
             ) : (
               <RadioUnseleted />
             )}
-          </Fragment>
+          </View>
         )}
       </TouchableOpacity>
     );
@@ -251,8 +253,13 @@ const PlayerSearchModal = ({
                   setSearchText('');
                 }
               }}
-              role={ButtonRole.secondary}
+              role={
+                !selectedUser?.length > CountInt.count0
+                  ? ButtonRole.default
+                  : ButtonRole.secondary
+              }
               title={'Buttons.NEXT'}
+              disabled={!selectedUser?.length > CountInt.count0}
             />
           )}
         </View>

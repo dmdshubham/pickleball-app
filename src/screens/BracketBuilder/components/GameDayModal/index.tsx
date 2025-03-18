@@ -92,7 +92,7 @@ const GameDayModal = ({
             content={gameDayDate}
           />
         </View>
-        <View style={gameDayPopupStyles.gameTimeTextWrapper}>
+        <View>
           <Text
             style={gameDayPopupStyles.itemTimeText}
             fontSize={FontSizes.fontMedium1}
