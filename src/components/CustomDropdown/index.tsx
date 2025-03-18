@@ -66,6 +66,12 @@ const CustomDropdown: React.FC<DropdownProps> = ({
     setExpanded(false);
   };
 
+  useEffect(() => {
+    if (selectedItem?.label) {
+      setSelectedOption(selectedItem);
+    }
+  }, [selectedItem]);
+
   return (
     <>
       <TouchableOpacity

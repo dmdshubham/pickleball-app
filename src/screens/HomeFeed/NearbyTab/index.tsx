@@ -31,6 +31,7 @@ import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
+import { Labels } from '@constants/labels';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -142,24 +143,35 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const handleOnPress = item => {
     switch (item?.heading) {
       case PaddleCards.GAMES:
-        navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+        navigate(screens.GAME_FEED);
         setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, { isGamesList: true });
-        }, 0);
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.Games,
+          });
+        }, Timeout.timeout0);
+
         break;
 
       case PaddleCards.COURTS: {
-        navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+        navigate(screens.GAME_FEED);
         setTimeout(() => {
-          navigate(screens.EXPLORE_FEED);
-        }, 0);
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
+
         break;
       }
       case PaddleCards.EVENTS:
         navigate(EVENTS_TOURNEY);
         break;
       case PaddleCards.LOOKING:
-        navigate(screens.EXPLORE_FEED);
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.LookingToPlay,
+          });
+        }, Timeout.timeout0);
         break;
       default:
         break;
