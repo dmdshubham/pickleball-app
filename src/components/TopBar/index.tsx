@@ -20,6 +20,7 @@ import ColorPalette from '@styles/theme/Palette';
 import { navigate } from '@utils/navUtils';
 import { MESSAGE_FEED } from '@constants/screens';
 import ComingSoonModal from '@components/ComingSoonModal';
+import { getUserStatusColor } from '@utils/commonUtils';
 
 interface props {
   title: string | undefined;
@@ -52,8 +53,8 @@ const TopBar = ({
     <View>
       <View style={styles.container}>
         <TouchableOpacity
-          onPress={() => navigateToMyAccount()}
-          style={styles.userImgView}>
+          onPress={navigateToMyAccount}
+          style={[styles.userImgView, {borderColor: getUserStatusColor(availabilityText)}]}>
           {imageUrl ? (
             <Image
               source={{ uri: imageUrl }}
@@ -66,7 +67,7 @@ const TopBar = ({
         </TouchableOpacity>
         {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
           <TouchableOpacity
-            onPress={() => {}}
+            onPress={navigateToMyAccount}
             style={[
               styles.leftIconImg,
               { backgroundColor: Color.americanOrange },
@@ -74,12 +75,12 @@ const TopBar = ({
             <BlackBatIcon />
           </TouchableOpacity>
         ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-          <TouchableOpacity onPress={() => {}} style={styles.leftIconImg}>
+          <TouchableOpacity onPress={navigateToMyAccount} style={styles.leftIconImg}>
             <UserXIcon />
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
-            onPress={() => {}}
+            onPress={navigateToMyAccount}
             style={[
               styles.leftIconImg,
 
