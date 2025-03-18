@@ -162,21 +162,21 @@ const CreateAndPlay = () => {
           />
           {route?.params?.titleName === BracketFormatEnum.ROUND_ROBIN ? (
             <>
-          <Text
-            fontSize={FontSizes.fontMedium1}
-            fontFamily={Fonts.workSansMedium}
-            content="Labels.brackets.bracketType"
-            style={createAndPlayStyles.enterTheDetailsText}
-          />
+              <Text
+                fontSize={FontSizes.fontMedium1}
+                fontFamily={Fonts.workSansMedium}
+                content="Labels.brackets.bracketType"
+                style={createAndPlayStyles.enterTheDetailsText}
+              />
 
-          <CustomDropDown
-            data={bracketTypeData}
-            placeholder={t('Placeholders.SELECT_TYPE')}
-            value={bracketType}
-            setValue={setBracketType}
-            containerStyle={createAndPlayStyles.pickerDropdownStyle}
-            itemContainer={createAndPlayStyles.pickerListContainer}
-          />
+              <CustomDropDown
+                data={bracketTypeData}
+                placeholder={t('Placeholders.SELECT_TYPE')}
+                value={bracketType}
+                setValue={setBracketType}
+                containerStyle={createAndPlayStyles.pickerDropdownStyle}
+                itemContainer={createAndPlayStyles.pickerListContainer}
+              />
             </>
           ) : null}
           <EditableRowWithIcon

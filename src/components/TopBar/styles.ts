@@ -65,7 +65,6 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.lightGrey,
     borderRadius: BorderRadius.large1,
     borderWidth: BorderWidth.small1,
-    borderColor: Color.arcticLime,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },

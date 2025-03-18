@@ -15,46 +15,66 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { styles } from './styles';
-import { paddlesCountData } from '../../../data/DummyDataList';
 import { PaddleCards } from '@enums/ENUM';
+import { paddlesCountData } from '../../../data/DummyDataList';
+import { CardGridProps, CardItemProps, PaddleItem, StatsData } from './types';
 
-export const getImageForHeading = (heading: string) => {
+const imageMap: Record<string, any> = {
+  [PaddleCards.GAMES]: GAME_IMAGE,
+  [PaddleCards.COURTS]: COURT_IMAGE,
+  [PaddleCards.LOOKING]: LOOKING_IMAGE,
+  [PaddleCards.GAME]: INVITE_IMAGE,
+  [PaddleCards.EVENTS]: EVENT_IMAGE,
+  [PaddleCards.CLUBS]: CLUB_IMAGE,
+};
+
+const getImageForHeading = (heading: string): any => imageMap[heading] || CLUB_IMAGE;
+
+const getCountForHeading = (heading: string, stats?: StatsData): number | string => {
+  if (!stats) {return '';}
   switch (heading) {
   case PaddleCards.GAMES:
-    return GAME_IMAGE;
+    return stats.games_count;
   case PaddleCards.COURTS:
-    return COURT_IMAGE;
+    return stats.courts_count;
   case PaddleCards.LOOKING:
-    return LOOKING_IMAGE;
+    return stats.looking_to_play_count;
   case PaddleCards.GAME:
-    return INVITE_IMAGE;
-  case PaddleCards.EVENTS:
-    return EVENT_IMAGE;
+    return stats.game_invites_count;
   case PaddleCards.CLUBS:
-    return CLUB_IMAGE;
+    return stats.clubs_count;
+  default:
+    return '';
   }
 };
 
-const CardGrid = ({ handleOnPress }) => {
-  const CardItem = ({ item }) => (
-    <TouchableOpacity onPress={() => handleOnPress(item)}>
-      <ImageBackground
-        source={getImageForHeading(item?.heading)}
-        style={styles.card}
-        imageStyle={styles.bgImage}>
-        <View style={styles.textContainer}>
-          <Text style={styles.count}>{item?.count}</Text>
-          <Text style={styles.heading}>{item?.heading}</Text>
-          <Text style={styles.subheading}>{item?.subheading}</Text>
-        </View>
-      </ImageBackground>
-    </TouchableOpacity>
-  );
+const CardItem: React.FC<CardItemProps> = ({ item, handleOnPress }) => (
+  <TouchableOpacity onPress={() => handleOnPress(item)}>
+    <ImageBackground
+      source={getImageForHeading(item.heading)}
+      style={styles.card}
+      imageStyle={styles.bgImage}
+    >
+      <View style={styles.textContainer}>
+        <Text style={styles.count}>{item.count}</Text>
+        <Text style={styles.heading}>{item.heading}</Text>
+        <Text style={styles.subheading}>{item.subheading}</Text>
+      </View>
+    </ImageBackground>
+  </TouchableOpacity>
+);
+
+const CardGrid: React.FC<CardGridProps> = ({ handleOnPress, statsData }) => {
+  const updatedPaddlesCountData: PaddleItem[] = paddlesCountData.map(item => ({
+    ...item,
+    count: getCountForHeading(item.heading, statsData),
+  }));
+
   return (
     <FlatList
-      data={paddlesCountData}
-      renderItem={({ item }) => <CardItem item={item} />}
-      keyExtractor={item => item.id}
+      data={updatedPaddlesCountData}
+      renderItem={({ item }) => <CardItem item={item} handleOnPress={handleOnPress} />}
+      keyExtractor={(item) => item.id}
       numColumns={3}
       contentContainerStyle={styles.container}
     />

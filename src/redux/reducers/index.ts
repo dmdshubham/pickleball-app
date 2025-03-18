@@ -57,7 +57,6 @@ import friendsPlayingListSlice from '@screens/HomeFeed/NearbyTab/reducers/friend
 import upcomingGameSlice from '@screens/HomeFeed/NewsTab/reducers/upcomingGameSlice';
 import removeFromGameSlice from './removeFromGameSlice';
 import editPickupGameDetailsSlice from './editPickupGameDetailsSlice';
-import deletePickupGameSlice from './deletePickupGameSlice';
 import getPickupOptimalGroupSlice from './getPickupOptimalGroupSlice';
 import createPoolGameDaySlice from './createPoolGameDaySlice';
 import locationsByGroupIdSlice from './getLocationByGroupIdSlice';
@@ -67,6 +66,7 @@ import matchesByGroupIdSlice from './groupMatchesSlice';
 import patchGameCompleteSlice from '../../screens/BracketBuilder/LeaderBoard/reducers/gameCompleteSlice';
 import startOverMatchesSlice from '../reducers/startOverMatchesSlice';
 import bracketSlice from './bracketsSlice';
+import homeFeedStats from './homeFeedStats';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -135,6 +135,7 @@ const appReducer = combineReducers({
   patchGameCompleteSlice: patchGameCompleteSlice,
   startOverMatches: startOverMatchesSlice,
   bracketGame: bracketSlice,
+  statsData: homeFeedStats
 });
 
 const rootReducer = (state, action) => {

@@ -260,6 +260,8 @@ export interface FriendsDataPropType {
   phone: string;
   phone_full: string;
   is_followed: boolean;
+  country_abbreviation_2_digit: string;
+  state_title: string;
 }
 
 export interface swapPlayersData {

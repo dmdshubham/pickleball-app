@@ -134,9 +134,10 @@ const LeaderBoardTable: React.FC<LeaderBoardTableProps> = ({
   }: RenderLeaderBoardItemProps) => {
     const updatedTableDataArray = tableDataArray.map((data, idx) => ({
       ...data,
-      value: item?.[`stat${idx + CountInt.count1}`]
-        ? SignEnum.minus
-        : item?.[`stat${idx + CountInt.count1}`].toString(),
+      value:
+        item?.[`stat${idx + CountInt.count1}`].length < 1
+          ? SignEnum.minus
+          : item?.[`stat${idx + CountInt.count1}`].toString(),
     }));
 
     return (

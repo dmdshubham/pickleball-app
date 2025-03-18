@@ -43,4 +43,5 @@ export interface HeaderProps {
   activeTabId: string;
   containerStyle?: ViewProps['style'];
   onPressDate: () => void;
+  disabled: boolean;
 }

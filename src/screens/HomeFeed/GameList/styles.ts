@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
     alignItems: Alignment.flex_start,
     flex: Flex.flex1,
+    paddingTop: Spacing.xxSmall,
   },
   header: {
     width: Percentages.percent92,
@@ -31,15 +32,15 @@ export const styles = StyleSheet.create({
     color: Color.white,
   },
   subHeadingText: {
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontSmall4,
-    lineHeight: Spacing.large2,
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+    width: Percentages.percent90,
   },
   cardContainer: {
     marginHorizontal: Spacing.medium4,
     backgroundColor: Color.chineseBlack,
     paddingHorizontal: Spacing.xxSmall,
-
     paddingBottom: Spacing.xxSmall,
   },
   viewContainer: {
@@ -51,8 +52,9 @@ export const styles = StyleSheet.create({
     paddingHorizontal: Spacing.medium4,
   },
   text: {
+    fontFamily: Fonts.sfProRegular,
     color: Color.aquaMarine1,
-    fontSize: FontSizes.fontSmall2,
+    fontSize: FontSizes.fontSmall4,
     marginLeft: Spacing.small5,
   },
   textView: {
@@ -87,4 +89,12 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
+  footerContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    width: Percentages.percent90,
+    marginHorizontal: Spacing.medium4,
+    marginVertical: Spacing.medium4,
+  },
+  emptyView: { alignSelf: Alignment.center, width: Percentages.percent90 },
 });

@@ -788,6 +788,9 @@ export const playerSearchModalStyles = StyleSheet.create({
     paddingRight: rw(Spacing.medium4),
     paddingVertical: rw(Spacing.small4),
   },
+  marginRightMedium1: {
+    marginRight: Spacing.small5,
+  },
 });
 
 export const gameDayPopupStyles = StyleSheet.create({
@@ -876,9 +879,6 @@ export const gameDayPopupStyles = StyleSheet.create({
   iconWrapper: {
     flex: Flex.flexPoint2,
     alignItems: Alignment.flex_end,
-  },
-  gameTimeTextWrapper: {
-    flex: Flex.flexPoint5,
   },
 });
 

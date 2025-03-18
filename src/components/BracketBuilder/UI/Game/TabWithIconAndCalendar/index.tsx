@@ -13,11 +13,15 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   activeTabId,
   containerStyle,
   onPressDate,
+  disabled,
 }) => {
   return (
     <View style={containerStyle}>
       {datetime && (
-        <TouchableOpacity style={styles.dateContainer} onPress={onPressDate}>
+        <TouchableOpacity
+          disabled={disabled}
+          style={styles.dateContainer}
+          onPress={onPressDate}>
           <CalendarImg
             color={Color.white}
             height={Height.height20}

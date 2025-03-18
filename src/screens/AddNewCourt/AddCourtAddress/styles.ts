@@ -8,6 +8,7 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
   Position,
   Spacing,
 } from '@constants/common';
@@ -60,18 +61,20 @@ export const styles = StyleSheet.create({
 
 export const autosuggestStyle = StyleSheet.create({
   textInputContainer: {
-    borderBottomWidth: BorderWidth.small1,
-    borderBottomColor: Color.greyDark,
+    borderWidth:Height.height1,
+    borderColor: Color.shadowGray,
+    borderRadius:Spacing.medium2,
+    paddingLeft:Spacing.medium1,
     backgroundColor: Color.transparent,
     height: Dimension.medium3,
-    flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
   textInput: {
     flex: Dimension.xxxxSmall2,
-    fontSize: FontSizes.fontLarge2,
+    fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSansMedium,
     paddingLeft: Spacing.xxSmall,
+    marginBottom:Spacing.xxSmall,
     backgroundColor: Color.transparent,
     color: Color.white,
   },

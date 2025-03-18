@@ -97,14 +97,16 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
                   ...styles.activeTabText,
                   ...activeTabTextStyle,
                 },
-              ]}/>
+              ]}
+            />
             <View style={styles.countContainer}>
               <Text
                 content={String(tab.count)}
                 style={[
                   styles.countText,
                   selectedIndex === index && styles.activeCountText,
-                ]}/>
+                ]}
+              />
             </View>
           </TouchableOpacity>
         ))}

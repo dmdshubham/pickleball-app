@@ -3,7 +3,7 @@ import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Card from '@components/Card';
 import { ArrowRight, BlackBatIcon, FavouriteSelected } from '@assets/images';
-import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
+import { Color, CountInt, Fonts, FontSizes, Height } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import UserXIcon from '@assets/images/userX';
 import { FriendListProps } from './types';
@@ -80,7 +80,7 @@ const ProfileStatusCard = ({ item }: FriendListProps) => {
                   style={styles.marginTop2}
                 />
               </View>
-              <FavouriteSelected />
+              <FavouriteSelected height={Height.height24} width={Height.height24} />
             </View>
             <View style={styles.bottomContainer}>
               <Text

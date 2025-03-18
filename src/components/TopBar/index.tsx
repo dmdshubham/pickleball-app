@@ -20,6 +20,8 @@ import ColorPalette from '@styles/theme/Palette';
 import { navigate } from '@utils/navUtils';
 import { MESSAGE_FEED } from '@constants/screens';
 import ComingSoonModal from '@components/ComingSoonModal';
+import { getUserStatusColor } from '@utils/commonUtils';
+import { useSelector } from 'react-redux';
 
 interface props {
   title: string | undefined;
@@ -48,12 +50,17 @@ const TopBar = ({
 
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); // State to manage modal visibility
 
+  const { userRatings } = useSelector(state => state?.reducer?.getUserRatingsApi);
+  const doubles = !userRatings?.doubles ? 'NR' : String(userRatings?.doubles);
+  const singles = !userRatings?.singles ? 'NR': String(userRatings?.singles);
+  const skinnySingles = !userRatings?.skinnySingles ? 'NR': String(userRatings?.skinnySingles);
+
   return (
     <View>
       <View style={styles.container}>
         <TouchableOpacity
-          onPress={() => navigateToMyAccount()}
-          style={styles.userImgView}>
+          onPress={navigateToMyAccount}
+          style={[styles.userImgView, {borderColor: getUserStatusColor(availabilityText)}]}>
           {imageUrl ? (
             <Image
               source={{ uri: imageUrl }}
@@ -66,7 +73,7 @@ const TopBar = ({
         </TouchableOpacity>
         {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
           <TouchableOpacity
-            onPress={() => {}}
+            onPress={navigateToMyAccount}
             style={[
               styles.leftIconImg,
               { backgroundColor: Color.americanOrange },
@@ -74,12 +81,12 @@ const TopBar = ({
             <BlackBatIcon />
           </TouchableOpacity>
         ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-          <TouchableOpacity onPress={() => {}} style={styles.leftIconImg}>
+          <TouchableOpacity onPress={navigateToMyAccount} style={styles.leftIconImg}>
             <UserXIcon />
           </TouchableOpacity>
         ) : (
           <TouchableOpacity
-            onPress={() => {}}
+            onPress={navigateToMyAccount}
             style={[
               styles.leftIconImg,
 
@@ -107,7 +114,7 @@ const TopBar = ({
             <Text
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall2}
-              content={'4.193'}
+              content={doubles}
               color={Color.tabUnselected}
             />
             <View style={globalStyles.marfinLeft8} />
@@ -120,7 +127,7 @@ const TopBar = ({
             <Text
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall2}
-              content={'3.123'}
+              content={singles}
               color={Color.tabUnselected}
             />
             <View style={globalStyles.marfinLeft8} />
@@ -133,7 +140,7 @@ const TopBar = ({
             <Text
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall2}
-              content={'0.563'}
+              content={skinnySingles}
               color={Color.tabUnselected}
             />
           </View>

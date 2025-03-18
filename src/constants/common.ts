@@ -75,6 +75,8 @@ export enum Color {
   errorRed = '#DE5242',
   lightGrayHeader = '#F1F1F1',
   softViolet = '#CBBDF2',
+  jetBlack="#060606",
+  shadowGray='#615F66',
   statusRed = '#B42318',
 }
 
@@ -600,6 +602,7 @@ export enum SliceNames {
   cancelMatch = 'cancelMatch',
   patchGameComplete = 'patchGameComplete',
   startOverMatches = 'startOverMatches',
+  homeFeedStats = 'homeFeedStats'
 }
 
 export enum GameType {
@@ -820,6 +823,8 @@ export const OpenEmailLink = {
   outlookUrl: 'https://outlook.live.com/',
 };
 export const Timeout = {
+  timeout0: 0,
+  timeout50: 50,
   timeout100: 100,
   timeout200: 200,
   timeout150: 150,

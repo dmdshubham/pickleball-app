@@ -51,8 +51,9 @@ const InviteFriends = ({
   friendListInfo,
   gameId,
   gameDayId,
-  onPressDelete,
   onScanQRCode,
+  setSelectedFriends,
+  setSearchSelectedFriends,
 }: FriendsGameInviteProps) => {
   const { getPickupGameData, pickupGameData } = useGetPickupGameDetails();
   const [showQrCode, setShowQRCode] = useState<boolean>(false);
@@ -85,6 +86,12 @@ const InviteFriends = ({
     });
   };
 
+  useFocusEffect(
+    useCallback(() => {
+      setSelectedFriends([]);
+    }, []),
+  );
+
   const isButtonDisabled = useMemo(() => {
     return friendListInfo.length === Length.length0;
   }, [friendListInfo.length, Length.length0]);
@@ -98,6 +105,14 @@ const InviteFriends = ({
       }
     }, [gameInviteData, friendListInfo]),
   );
+
+  const handleDelete = (uuid: string | number | undefined) => {
+    const filteredArray: FriendListTypes[] = friendListInfo.filter(
+      (item: FriendListTypes) => item.uuid !== uuid,
+    );
+    setSelectedFriends(filteredArray);
+    setSearchSelectedFriends(filteredArray);
+  };
 
   const renderSelectedFriends = ({
     item,
@@ -123,7 +138,7 @@ const InviteFriends = ({
             />
           </View>
           <TouchableOpacity
-            onPress={() => onPressDelete(item)}
+            onPress={() => handleDelete(item?.uuid)}
             style={friendListStyles.moreOptionsButton}>
             <DeleteTrashIcon height={Height.height20} width={Width.width20} />
           </TouchableOpacity>
@@ -150,7 +165,9 @@ const InviteFriends = ({
         contentContainerStyle={friendListStyles.paddingBottom10}
       />
       <View style={friendListStyles.bottomShareContainer}>
-        <InviteLink link={`${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userData?.uuid}`} />
+        <InviteLink
+          link={`${PickupGameLink}${gameId}&gameDayId=${gameDayId}&invited_by=${userData?.uuid}`}
+        />
         <View style={friendListStyles.qrButtonRowContainer}>
           <Button
             width={Percentages.percent48}

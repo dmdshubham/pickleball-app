@@ -56,17 +56,10 @@ const HomeFeed = () => {
   const isGuestLogin = isGuestUser();
   const userProps = useUserTrackingProps();
 
-  const { getAmenitiesData } = useAmenities();
-  const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
-
   useEffect(() => {
     if (!isGuestLogin) {
-      getUserDetailAPI();
       getStatus();
-      getFavCourt(); // get fav courts
       getData(); // get availability
-      getAmenitiesData();
-      getNetlinesAndSurfaceData();
     }
   }, []);
 
