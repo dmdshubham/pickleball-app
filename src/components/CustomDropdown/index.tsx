@@ -39,6 +39,12 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   const height = useSharedValue(0);
   const buttonRef = useRef<TouchableOpacity | null>(null);
 
+  useEffect(() => {
+    selectedItem
+      ? setSelectedOption(selectedItem)
+      : setSelectedOption(items[0]);
+  }, [selectedItem]);
+
   const toggleExpand = () => {
     if (!expanded) {
       buttonRef.current?.measure((fx, fy, width, height, px, py) => {

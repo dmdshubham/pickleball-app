@@ -7,6 +7,7 @@ import { useHomeFeedDeals } from '@redux/hooks/useHomeFeedDeals';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import globalStyles from '@styles/globalStyles';
 import NoDataComponent from '@components/NoDataComponent';
+import { NoDealsIcon } from '@assets/images';
 
 const DealsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
   const { dealsData, loading, fetchHomeFeedDeals } = useHomeFeedDeals();
@@ -33,7 +34,7 @@ const DealsTab = ({isRefreshing}: {isRefreshing: boolean}) => {
           {
             dealsData?.length ? 
             <DealsListing deals={dealsData ?? []} />:
-            <NoDataComponent noDataText={'Labels.homeFeed.NoDeals'} />
+            <NoDataComponent noDataIcon={<NoDealsIcon />} noDataText={'Labels.homeFeed.NoDeals'} />
           }
         </>
       )}

@@ -40,7 +40,8 @@ const InviteFriendsGroupContact = () => {
   const { initialTab, gameId, gameDayId } = route.params;
 
   const [isSearchEnable, setIsSearchEnable] = useState(false);
-
+  const [searchSelectedFriends, setSearchSelectedFriends] = useState([]);
+  const [selectedFriends, setSelectedFriends] = useState([]);
   const {
     joinGameStatus,
     loading: inviteLoading,
@@ -53,68 +54,17 @@ const InviteFriendsGroupContact = () => {
 
   let friendsInvitedList = selectedPlayerToInvite || [];
 
-  const handleAddFriendsToGame = (
-    game_Id: string,
-    newFriends: AddFriendsToInviteProps['friends_invited'],
-  ) => {
-    const friendList = friendsToInviteInfo || [];
-    const friendsToAdd = Array.isArray(newFriends) ? newFriends : [newFriends];
-    const existingGameIndex = friendList.findIndex(
-      item => item?.game_uid === game_Id,
-    );
-    if (existingGameIndex !== -1) {
-      const updatedState = friendList.map((friendEntry, index) => {
-        if (index === existingGameIndex) {
-          const currentFriendsInvited = friendEntry.friends_invited || [];
-          const newFriendsInvited = [...currentFriendsInvited];
-          friendsToAdd.forEach(newFriend => {
-            const isFriendAlreadyInvited = newFriendsInvited.some(
-              existingFriend => existingFriend.uuid === newFriend.uuid,
-            );
-            if (isFriendAlreadyInvited) {
-              const filteredFriends = newFriendsInvited.filter(
-                existingFriend => existingFriend.uuid !== newFriend.uuid,
-              );
-              newFriendsInvited.length = 0;
-              newFriendsInvited.push(...filteredFriends);
-            } else {
-              newFriendsInvited.push(newFriend);
-            }
-          });
-          return {
-            ...friendEntry,
-            friends_invited: newFriendsInvited.length
-              ? newFriendsInvited
-              : null,
-          };
-        }
-        return friendEntry;
-      });
-
-      const hasFriendsInvited = updatedState.some(
-        item => item.game_uid === game_Id && item.friends_invited?.length > 0,
+  const handleSelectItem = item => {
+    setSearchSelectedFriends(prevSelected => {
+      const isAlreadySelected = prevSelected.find(
+        selectedFriend => selectedFriend.uuid === item.uuid,
       );
-
-      if (hasFriendsInvited) {
-        dispatch(setFriendsToInviteInfo(updatedState));
-      } else {
-        const filteredUpdatedState = updatedState.filter(
-          item => item.friends_invited?.length > 0,
-        );
-        dispatch(
-          setFriendsToInviteInfo(
-            filteredUpdatedState.length ? filteredUpdatedState : null,
-          ),
-        );
-      }
-    } else {
-      const updatedFriendList = [
-        ...friendList,
-        { game_uid: game_Id, friends_invited: [...friendsToAdd] },
-      ];
-
-      dispatch(setFriendsToInviteInfo(updatedFriendList));
-    }
+      return isAlreadySelected
+        ? prevSelected.filter(
+            selectedFriend => selectedFriend.uuid !== item.uuid,
+          )
+        : [...prevSelected, item];
+    });
   };
 
   useFocusEffect(
@@ -134,6 +84,11 @@ const InviteFriendsGroupContact = () => {
     });
   }, []);
 
+  const onNextSearch = () => {
+    setIsSearchEnable(false);
+    setSelectedFriends(searchSelectedFriends);
+  };
+
   return (
     <SafeAreaView style={styles.safeAreaContianer}>
       {inviteLoading && <ActivityIndicatorComponent visible={inviteLoading} />}
@@ -149,23 +104,22 @@ const InviteFriendsGroupContact = () => {
             disabledHeaderRight={false}
           />
           <InviteTopTab
-            friendListInfo={friendsInvitedList[0]?.friends_invited || []}
+            friendListInfo={selectedFriends}
             setIsSearchEnable={setIsSearchEnable}
             initialTab={initialTab}
             gameId={gameId}
             gameDayId={gameDayId}
-            onPressDelete={val => handleAddFriendsToGame(gameId, val)}
             onScanQRCode={_handleQRCodeScan}
+            setSelectedFriends={setSelectedFriends}
+            setSearchSelectedFriends={setSearchSelectedFriends}
           />
         </View>
         <PlayerSearchModal
-          onPressUser={val => {
-            handleAddFriendsToGame(gameId, val);
-          }}
-          onPressNext={() => setIsSearchEnable(false)}
+          onPressUser={val => handleSelectItem(val)}
+          onPressNext={() => onNextSearch()}
           isVisible={isSearchEnable}
           onPressArrowLeft={() => setIsSearchEnable(false)}
-          selectedUser={friendsInvitedList[0]?.friends_invited || []}
+          selectedUser={searchSelectedFriends}
         />
       </KeyboardAvoidingView>
     </SafeAreaView>

@@ -34,10 +34,16 @@ import {
   gameCardStyles,
 } from '@screens/BracketBuilder/styles';
 import { rf } from '@utils/commonUtils';
+import CustomSearch from '@components/CustomSearch';
+import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 
 const GameList = () => {
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
+
+  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
+  const [isListView, setIsListView] = useState<boolean>(false);
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
 
   const { myPickupGames, loading, fetchMyGames } = useGetMyPickupGames();
 
@@ -99,7 +105,11 @@ const GameList = () => {
         </View>
         <View style={styles.cardBottom}>
           <View style={styles.footerView}>
-            <Location_marker color={Color.aquaMarine1} />
+            <Location_marker
+              color={Color.aquaMarine1}
+              height={Spacing.large2}
+              width={Spacing.large2}
+            />
             <Text content={item.location_description} style={styles.text} />
           </View>
           <View>
@@ -126,8 +136,14 @@ const GameList = () => {
   return (
     <View style={[globalStyles.centeredView, styles.container]}>
       {/* // GameList text will be removed once other header PR will be merged */}
-      <Header title="GameList" goBack={goBack} />
       <ActivityIndicatorComponent visible={loading} />
+      <CustomSearch
+        handleLocationSelect={handleLocationSelect}
+        toggleFilter={setIsVisibleGamesNear}
+        isFilterOpen={isVisibleGamesNear}
+        toggleListOrMapView={setIsListView}
+        isListOrMapView={isListView}
+      />
       <View style={styles.header}>
         <View style={styles.headerView}>
           <Text
@@ -145,6 +161,7 @@ const GameList = () => {
       <FlatList
         contentContainerStyle={[
           globalStyles.marginTop16,
+
           { width: windowWidth },
         ]}
         data={myPickupGames?.data ?? []}

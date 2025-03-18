@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
@@ -152,6 +151,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         }, 0);
 
         break;
+
       case PaddleCards.COURTS: {
         navigate(screens.GAME_FEED);
         setTimeout(() => {

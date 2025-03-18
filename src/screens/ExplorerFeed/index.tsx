@@ -16,9 +16,9 @@ import React, { useEffect, useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import Courts from './Courts';
 import FriendsFeed from './FriendsFeed';
-import GameFeed from './GameFeed';
 import { styles } from './styles';
 import { Timeout } from '@constants/common';
+import GameList from '@screens/HomeFeed/GameList';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -100,7 +100,7 @@ const ExploreFeed = ({ route }) => {
   const renderTabContent = () => {
     switch (selectedOption?.label) {
       case Labels.exploreScreen.Games:
-        return <GameFeed searchedLocation={selectedLocation} />;
+        return <GameList />;
       case Labels.exploreScreen.CourtAndClub:
         return (
           <Courts
