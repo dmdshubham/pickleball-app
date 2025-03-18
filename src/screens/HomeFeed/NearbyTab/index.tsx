@@ -11,7 +11,7 @@ import SignUpModal from '@components/SignUpModal';
 import { EVENTS_TOURNEY, GAME_LIST, } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
-import { Affirmatives } from '@enums/ENUM';
+import { Affirmatives, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
 import { Keys, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
@@ -141,15 +141,25 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   };
 
   const handleOnPress = item => {
-    if (item?.heading === 'Games') {
-      navigate(GAME_LIST);
-    } else if (item?.heading === 'Courts') {
-      navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
-      setTimeout(() => {
+    switch (item?.heading) {
+      case PaddleCards.GAMES:
+        navigate(GAME_LIST);
+        break;
+      case PaddleCards.COURTS: {
+        navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED);
+        }, 0);
+        break;
+      }
+      case PaddleCards.EVENTS:
+        navigate(EVENTS_TOURNEY);
+        break;
+      case PaddleCards.LOOKING:
         navigate(screens.EXPLORE_FEED);
-      }, 0);
-    } else if (item?.heading === 'Events') {
-      navigate(EVENTS_TOURNEY);
+        break;
+      default:
+        break;
     }
   };
   return (

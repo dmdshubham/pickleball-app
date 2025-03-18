@@ -117,4 +117,5 @@ export const BRACKET_GAME_DETAILS = 'BracketGameDetails';
 export const UPDATE_GAME_SCORE = 'UpdateGameScore';
 export const GAME_LIST = 'GameList';
 export const EVENTS_TOURNEY = 'EventsTourney';
-export const SELECT_FORMAT = 'SelectFormat'
+export const SELECT_FORMAT = 'SelectFormat';
+export const LOOKING_TO_PLAY = 'LookingToPlay';
