@@ -299,7 +299,8 @@
       "NoLocationCourtText": "Allow access to your location to see all the courts near you.",
       "NoLocationFriendsText": "Allow access to your location to see all the friends near you.",
       "NearCurrentLocation": "Near Current location",
-      "SearchForCourt": "Search for the court"
+      "SearchForCourt": "Search for the court",
+      "ShowOnlyFavorites": "Show only favorites"
     },
     "gameScreen": {
       "Game": "Game",

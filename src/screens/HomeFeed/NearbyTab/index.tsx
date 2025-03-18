@@ -12,7 +12,7 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { Keys, Timeout } from '@constants/common';
+import { CountInt, DateFormat, Keys, Length, pickupGameViewType, Steps, Timeout } from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -30,7 +30,9 @@ import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
+import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
+import { Labels } from '@constants/labels';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -48,9 +50,17 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   useFetchLocation({ setLocation });
 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
+  const { getPickupUpcomingGameData } = useUpcomingGame();
+
+  const pickupParams = {
+    page: CountInt.count1,
+    limit: CountInt.count10,
+    view: pickupGameViewType.upcomingGames,
+  };
 
   useEffect(() => {
     fetchHomeFeedStats();
+    getPickupUpcomingGameData(pickupParams);
   }, []);
 
   const hasPermission = useLocationPermission();
@@ -142,29 +152,41 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const handleOnPress = item => {
     switch (item?.heading) {
       case PaddleCards.GAMES:
-        navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+        navigate(screens.GAME_FEED);
         setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, { isGamesList: true });
-        }, 0);
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.Games,
+          });
+        }, Timeout.timeout0);
+
         break;
 
       case PaddleCards.COURTS: {
-        navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+        navigate(screens.GAME_FEED);
         setTimeout(() => {
-          navigate(screens.EXPLORE_FEED);
-        }, 0);
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
+
         break;
       }
       case PaddleCards.EVENTS:
         navigate(EVENTS_TOURNEY);
         break;
       case PaddleCards.LOOKING:
-        navigate(screens.EXPLORE_FEED);
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.LookingToPlay,
+          });
+        }, Timeout.timeout0);
         break;
       default:
         break;
     }
   };
+
   return (
     <View style={styles.container}>
       {loading ? (
@@ -195,4 +217,5 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     </View>
   );
 };
+
 export default NearbyTab;
