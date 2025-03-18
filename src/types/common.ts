@@ -57,6 +57,9 @@ export interface Court {
   type: string;
   joiningCode: string;
   channel_url: string;
+  state_abbreviation:string;
+  country_abbreviation:string
+
 }
 
 export interface Location {

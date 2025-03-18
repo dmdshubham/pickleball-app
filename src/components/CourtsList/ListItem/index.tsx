@@ -104,16 +104,14 @@ const ListItem = ({
             )}
           </View>
           <View style={styles.footerView}>
-            <View>
-              <Image
-                source={
-                  item?.photo_link
-                    ? { uri: item?.photo_link }
-                    : require('../../../../src/assets/images/court-img.png')
-                }
-                style={styles.courtImage}
-              />
-            </View>
+            <Image
+              source={
+                item?.photo_link
+                  ? { uri: item?.photo_link }
+                  : require('../../../../src/assets/images/court-img.png')
+              }
+              style={styles.courtImage}
+            />
             <View style={{ gap: Spacing.small3 }}>
               <View style={styles.courtItemContainer}>
                 <Group />
@@ -155,7 +153,11 @@ const ListItem = ({
               color={Color.aquaMarine1}
             />
             <Text
-              content={[item?.city, item?.state, item?.country]
+              content={[
+                item?.city,
+                item?.state_abbreviation,
+                item?.country_abbreviation,
+              ]
                 .filter(Boolean)
                 .join(', ')}
               style={styles.text}
