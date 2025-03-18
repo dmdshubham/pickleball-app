@@ -55,7 +55,7 @@ const NewsTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       ) : (
         <>
         {
-            !newsData?.results?.length ? 
+            newsData?.results?.length ? 
             <NewsList newsData={newsData?.results ?? []} /> :
             <NoDataComponent noDataIcon={<NoNewsIcon />} noDataText={'Labels.homeFeed.NoNews'} />
         }
