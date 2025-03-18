@@ -651,8 +651,8 @@ export const countryPhoneLengthArr = [
 ];
 
 export const roundRobinBracketTypeDummyData = [
-  { label: 'Doubles', value: 1 },
-  { label: 'Mixed', value: 999 },
+  // { label: 'Doubles', value: 1 }, //TODO : Remove for now as per discussion with json
+  // { label: 'Mixed', value: 999 }, //TODO : Remove for now as per discussion with json
   { label: 'Singles', value: 2 },
   { label: 'Skinny', value: 6 },
 ];
@@ -1019,8 +1019,8 @@ export const tabsWithKingOfCourt = [
 export const scrollableTabs = [
   { label: 'Playing' },
   { label: 'Not Playing' },
-  { label: 'Waitlisted' },
-  { label: 'Invited' },
+  { label: 'Waitlist' },
+  { label: 'No Reply' },
 ];
 
 export const tabsForGameAttendee = [

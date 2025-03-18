@@ -1,14 +1,21 @@
 import { getData, postData, putData } from '@apis/Config/commonRequests';
-import { GameInviteEndpointParams, GameInviteQREndpointParams, pickupGameInviteEndpointParams } from '../Types';
-import API_ENDPOINTS, { GAME_ENDPOINT, PICKUP_GAME_ENDPOINT } from '@apis/Config/apiEndpoints';
+import {
+  GameInviteEndpointParams,
+  GameInviteQREndpointParams,
+  pickupGameInviteEndpointParams,
+} from '../Types';
+import API_ENDPOINTS, {
+  GAME_ENDPOINT,
+  PICKUP_GAME_ENDPOINT,
+} from '@apis/Config/apiEndpoints';
 
 export const inviteFriendsToGameApi = async (
   inviteToGameParam: GameInviteEndpointParams,
 ) => {
   const url = `${GAME_ENDPOINT}/${inviteToGameParam.gameId}/${API_ENDPOINTS.GAME_INVITE_FRIENDS}`;
   const body = {
-    friends_ids: inviteToGameParam.friends_ids
-  }
+    friends_ids: inviteToGameParam.friends_ids,
+  };
   const response = await postData(url, body);
   return response;
 };
@@ -28,11 +35,9 @@ export const inviteGroupToGameApi = async (
 export const inviteFriendsToPickupGameApi = async (
   inviteToGameParam: GameInviteEndpointParams,
 ) => {
-  const url = `${PICKUP_GAME_ENDPOINT}/${inviteToGameParam.gameId}/${API_ENDPOINTS.GAME_INVITE_FRIENDS}`;
+  const url = `${PICKUP_GAME_ENDPOINT}/invitation/game/${inviteToGameParam.gameId}/${API_ENDPOINTS.GAME_INVITE_PLAYERS}`;
   const body = {
     friends_ids: inviteToGameParam.friends_ids,
-    game_day_id:inviteToGameParam?.game_day_id
-    
   };
   const response = await postData(url, body);
   return response;
@@ -44,7 +49,7 @@ export const inviteGroupToPickupGameApi = async (
   const body = {
     game_id: inviteToGameParam.gameId,
     group_id: inviteToGameParam.group_id,
-    game_day_id: inviteToGameParam.gameDayId
+    game_day_id: inviteToGameParam.gameDayId,
   };
   const response = await postData(url, body);
   return response;
@@ -69,9 +74,8 @@ export const invitePickupFriendWithQRApi = async (
   const url = `${API_ENDPOINTS.JOIN_PICKUP_GAMES_QR}`;
   const body = {
     friend_id: inviteToGameParam.friends_id,
-    game_day_id:inviteToGameParam?.gameDayId,
-    game_id:inviteToGameParam?.gameId
-    
+    game_day_id: inviteToGameParam?.gameDayId,
+    game_id: inviteToGameParam?.gameId,
   };
   const response = await putData(url, body);
   return response;
