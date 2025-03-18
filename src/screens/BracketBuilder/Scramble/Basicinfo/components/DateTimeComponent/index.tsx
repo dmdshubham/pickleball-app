@@ -92,10 +92,10 @@ const DateTimeComponent = ({
               content={
                 selectedDate
                   ? moment(selectedDate).format(DateFormat.MMM_DD_YYYY)
-                  : 'Labels.gameScreen.SelectDate'
+                  : 'Labels.gameScreen.Date'
               }
               fontFamily={Fonts.workSansMedium}
-              fontSize={rf(FontSizes.fontMedium5)}
+              fontSize={rf(FontSizes.fontMedium3)}
               color={selectedDate ? Color.white : Color.dimGray}
             />
             <ArrowDown />
@@ -106,11 +106,9 @@ const DateTimeComponent = ({
           onPress={() => showDatePicker()}>
           <View style={[styles.dateTextContainer, styles.marginLeftLarge2]}>
             <Text
-              content={
-                selectedTime ? selectedTime : 'Labels.scramble.selectTime'
-              }
+              content={selectedTime ? selectedTime : 'Labels.gameScreen.time'}
               fontFamily={Fonts.workSansMedium}
-              fontSize={rf(FontSizes.fontMedium5)}
+              fontSize={rf(FontSizes.fontMedium3)}
               color={selectedTime ? Color.white : Color.dimGray}
             />
             <ArrowDown />
