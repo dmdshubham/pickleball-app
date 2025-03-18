@@ -271,7 +271,8 @@ export const Labels = {
     NoLocationFriendsText:
       'Allow access to your location to see all the friends near you.',
     CourtAndClub:'Clubs & Courts',
-    LookingToPlay:'Looking to play'
+    LookingToPlay:'Looking to play',
+    ShowOnlyFavorites:'Show only favorites'
   },
   gameScreen: {
     Game: 'Game',

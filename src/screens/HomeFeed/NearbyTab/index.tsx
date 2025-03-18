@@ -8,7 +8,7 @@ import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
-import { EVENTS_TOURNEY, GAME_LIST, } from '@constants/screens';
+import { EVENTS_TOURNEY, GAME_LIST } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, PaddleCards } from '@enums/ENUM';
@@ -32,6 +32,7 @@ import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
+import { Labels } from '@constants/labels';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -51,7 +52,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
 
   useEffect(() => {
-      fetchHomeFeedStats();
+    fetchHomeFeedStats();
   }, []);
 
   const hasPermission = useLocationPermission();
@@ -143,20 +144,34 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const handleOnPress = item => {
     switch (item?.heading) {
       case PaddleCards.GAMES:
-        navigate(GAME_LIST);
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.Games,
+          });
+        }, 0);
+
         break;
       case PaddleCards.COURTS: {
-        navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
+        navigate(screens.GAME_FEED);
         setTimeout(() => {
-          navigate(screens.EXPLORE_FEED);
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
         }, 0);
+
         break;
       }
       case PaddleCards.EVENTS:
         navigate(EVENTS_TOURNEY);
         break;
       case PaddleCards.LOOKING:
-        navigate(screens.EXPLORE_FEED);
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.LookingToPlay,
+          });
+        }, 0);
         break;
       default:
         break;
@@ -169,8 +184,8 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       ) : (
         <>
           <GameList />
-          <HorizontalRule style={styles.horizontalRule}/>
-          <CardGrid handleOnPress={handleOnPress} statsData={statsData}/>
+          <HorizontalRule style={styles.horizontalRule} />
+          <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           <AdvertiseView />
           <GameCarousel />
           {showGuestModal ? (

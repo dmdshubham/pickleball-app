@@ -13,8 +13,8 @@ import { useFetchLocation } from '@hooks/useFetchLocation';
 import { rw } from '@utils/commonUtils';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { t } from 'i18next';
-import { useRef, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { useCallback, useRef, useState } from 'react';
+import { Pressable, TouchableOpacity, View } from 'react-native';
 import Config from 'react-native-config';
 import { GooglePlacesAutocomplete } from 'react-native-google-places-autocomplete';
 import { styles } from './style';
@@ -26,7 +26,7 @@ const CustomSearch = ({
   toggleFilter,
   isFilterOpen,
   toggleListOrMapView,
-  isListOrMapView,
+  isListView,
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
@@ -36,6 +36,10 @@ const CustomSearch = ({
   const handleFilter = () => {
     toggleFilter(!isFilterOpen);
   };
+
+  const toggleView = useCallback(() => {
+    toggleListOrMapView(isListView => !isListView);
+  }, []);
 
   const handleClear = async () => {
     setInputText('');
@@ -122,21 +126,23 @@ const CustomSearch = ({
           </View>
         </View>
         <View style={styles.viewIconContainer}>
-          <View style={styles.toggleBtnContainer}>
-            {isListOrMapView ? (
-              <ListViewIcon
-                color={Color.white}
-                width={Height.height24}
-                height={Height.height24}
-              />
-            ) : (
+          <TouchableOpacity
+            onPress={toggleView}
+            style={styles.toggleBtnContainer}>
+            {isListView ? (
               <MapBottomImg
                 color={Color.white}
                 width={Height.height24}
                 height={Height.height24}
               />
+            ) : (
+              <ListViewIcon
+                color={Color.white}
+                width={Height.height24}
+                height={Height.height24}
+              />
             )}
-          </View>
+          </TouchableOpacity>
         </View>
       </View>
     );
