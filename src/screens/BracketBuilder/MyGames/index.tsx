@@ -160,12 +160,25 @@ const MyGames = () => {
   ) => {
     switch (val) {
       case BracketBuilderEnum.GAME_DAY:
-        setShowGameDayModal(true);
-        setSelectedGameData(data);
-        setGameDateInfo({
-          upcomingGameDay: data?.upcoming_game_days,
-          pastGameDay: data?.past_game_days,
-        });
+        if (data.end_repeated === BracketBuilderEnum.REPEAT_NEVER) {
+          onPressGameCard(
+            data?.uuid,
+            data?.game_format_id,
+            data?.is_organizer,
+            data?.upcoming_game_days?.[0]?.uuid
+              ? data?.upcoming_game_days?.[0]?.uuid
+              : data?.past_game_days?.[0]?.uuid,
+            data?.name,
+          );
+        } else {
+          setShowGameDayModal(true);
+          setSelectedGameData(data);
+          setGameDateInfo({
+            upcomingGameDay: data?.upcoming_game_days,
+            pastGameDay: data?.past_game_days,
+          });
+        }
+
         break;
       case BracketBuilderEnum.EDIT:
         navigate(SCRAMBLE_BASIC_INFO, {
