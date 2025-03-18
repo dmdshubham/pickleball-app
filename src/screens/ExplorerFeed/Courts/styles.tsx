@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   hrFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    paddingHorizontal: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
     justifyContent: Alignment.space_between,
   },
   subContainer: {
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   },
   listView: {
     height: windowHeight,
-    paddingHorizontal: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
     paddingBottom: Dimension.xxSmall1,
     flex: Dimension.xxxxSmall2,
   },
