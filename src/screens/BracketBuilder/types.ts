@@ -249,6 +249,8 @@ export interface PlayerSearchModalProps {
   isMultiSelect?: boolean;
   subPlayerDetails?: MatchPlayerTypeProps;
   onPressBlankSubstitution?: () => void;
+  setSearchSelectedFriends?: () => void;
+  selectedFriends?: [];
 }
 export interface FriendsDataPropType {
   uuid: string;
@@ -421,7 +423,7 @@ export interface LeaderBoardPlayerTypes {
   playerName2: string;
   playerProfile1: string;
   playerProfile2: string;
-  hideProfile?: boolean
+  hideProfile?: boolean;
 }
 export interface PickupGamesDataType {
   age_range_from: number;
