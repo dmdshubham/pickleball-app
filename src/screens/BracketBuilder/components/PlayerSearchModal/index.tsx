@@ -48,6 +48,8 @@ const PlayerSearchModal = ({
   isMultiSelect = true,
   subPlayerDetails,
   onPressBlankSubstitution,
+  setSearchSelectedFriends,
+  selectedFriends,
 }: PlayerSearchModalProps) => {
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
@@ -158,6 +160,7 @@ const PlayerSearchModal = ({
 
   const handleBack = () => {
     onPressArrowLeft();
+    setSearchSelectedFriends(selectedFriends);
     setSearchText('');
   };
 
