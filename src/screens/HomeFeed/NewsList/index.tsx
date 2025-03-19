@@ -173,11 +173,12 @@ const NewsList = ({ newsData }) => {
             desc: item.description,
             image: item.imageUrl,
             date: item.publishDateDisplayed,
+            author: item.authorFullName
           }}
           isLargeView={isLargeView(index)}
           onNewsPress={() => openNewsDetails(item)}
         />
-        {advertiseData && advertiseData?.length && (index+1) % 2 === 0 ? renderAdView(index) : null}
+        {/* {advertiseData && advertiseData?.length && (index+1) % 2 === 0 ? renderAdView(index) : null} */}
         {/* <NewsVideoView
           item={{
             title: item.title,
