@@ -50,6 +50,7 @@ import {
   Color,
   CountInt,
   FontSizes,
+  FontWeight,
   Fonts,
   Length,
   MapRadius,
@@ -66,12 +67,14 @@ import { isiOS } from '@constants/platform';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import CourtFilters from '@components/Filters/CourtFilters';
 import { Court, Location } from '../../../types/common';
+import CustomSearch from '@components/CustomSearch';
+import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
+import RNCheckBox from '@components/Checkbox';
 
 const Courts = ({
-  searchedLocation,
   refreshController,
   locationChange,
-  searchText
+  searchText,
 }: CourtsProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const isGuestLogin = isGuestUser();
@@ -104,21 +107,26 @@ const Courts = ({
   const [totalCourts, setTotalCourts] = useState<number>(0);
   const [hideDistance, setHideDistance] = useState<boolean>(false);
 
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const [isFavoriteChecked, setIsFavoriteChecked] = useState(false);
+
   const { courtsData, loading, refetch } = useFetchCourts(
     radius,
-    searchedLocation?.latitude,
-    searchedLocation?.longitude,
-    favCourtIds
+    selectedLocation?.latitude,
+    selectedLocation?.longitude,
+    favCourtIds,
   );
 
   useEffect(() => {
-    if (searchedLocation?.latitude === location?.latitude && 
-      searchedLocation?.longitude === location?.longitude) {
+    if (
+      selectedLocation?.latitude === location?.latitude &&
+      selectedLocation?.longitude === location?.longitude
+    ) {
       setHideDistance(false);
     } else {
       setHideDistance(true);
     }
-  }, [searchedLocation, location]);
+  }, [selectedLocation, location]);
 
   useEffect(() => {
     locationChange(location);
@@ -141,14 +149,20 @@ const Courts = ({
 
   useEffect(() => {
     if (courtsData?.Total && courtsData?.Data?.length > Length.length0) {
-      setFilteredData(courtsData?.Data);
+      if (isFavoriteChecked) {
+        setFilteredData(
+          courtsData?.Data?.filter(item => item?.is_favorite === true) || [],
+        );
+      } else {
+        setFilteredData(courtsData?.Data);
+      }
       dispatch(setCourts(courtsData?.Data));
       setTotalCourts(courtsData?.Total);
     } else {
       setFilteredData([]);
       setTotalCourts(0);
     }
-  }, [courtsData?.Total, courtsData?.Data, dispatch]);
+  }, [courtsData?.Total, courtsData?.Data, dispatch, isFavoriteChecked]);
 
   const handleToggleFavorite = id => {
     if (isGuestLogin) {
@@ -198,8 +212,8 @@ const Courts = ({
 
   useEffect(() => {
     if (searchText && courtsData?.Data) {
-      const filteredResults = courtsData.Data.filter((court) =>
-        court?.court_name?.toLowerCase().includes(searchText.toLowerCase())
+      const filteredResults = courtsData.Data.filter(court =>
+        court?.court_name?.toLowerCase().includes(searchText.toLowerCase()),
       );
       setFilteredData(filteredResults);
     } else {
@@ -231,22 +245,22 @@ const Courts = ({
 
   const handleCloseFilter = async () => {
     setIsVisibleGamesNear(false);
-    if (searchedLocation) {
+    if (selectedLocation) {
       const addr = await getGeocodeFromLatLng(
-        searchedLocation?.latitude,
-        searchedLocation?.longitude,
+        selectedLocation?.latitude,
+        selectedLocation?.longitude,
       );
       const params = {
         county: addr?.city,
-        lat: searchedLocation?.latitude,
-        long: searchedLocation?.longitude,
+        lat: selectedLocation?.latitude,
+        long: selectedLocation?.longitude,
         filter_by: SearchLocationFilter.CITY,
         amenities: selectedAmenities,
         surface_features: selectedSurfaceFeatures,
         netlines: selectedNetlines,
         page: CountInt.count1,
         radius: sliderValue,
-        fav: favCourtIds
+        fav: favCourtIds,
       };
       const data = await getCourtAPI(params);
       setFilteredData(data?.Data || []);
@@ -262,11 +276,11 @@ const Courts = ({
         filteredData && filteredData?.length / Length.length20 + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
-          lat: searchedLocation?.latitude,
-          long: searchedLocation?.longitude,
+          lat: selectedLocation?.latitude,
+          long: selectedLocation?.longitude,
           page: pageValue,
           radius: sliderValue,
-          fav: favCourtIds
+          fav: favCourtIds,
         };
         setIsLoadMore(true);
         dispatch(getCourts(courtParams))
@@ -287,47 +301,51 @@ const Courts = ({
     setViewHeight(height);
   };
 
-  const mapLocation = searchedLocation ? searchedLocation : location;
+  const mapLocation = selectedLocation ? selectedLocation : location;
 
+  const handleCheckBox = (title, state) => {
+    setIsFavoriteChecked(state);
+  };
   return (
     <View style={styles.container}>
+      <CustomSearch
+        handleLocationSelect={handleLocationSelect}
+        toggleFilter={setIsVisibleGamesNear}
+        isFilterOpen={isVisibleGamesNear}
+        toggleListOrMapView={setIsListView}
+        isListView={isListView}
+      />
+      {loading && (
+        <ActivityIndicatorComponent visible={loading} withModal={true} />
+      )}
       <View style={styles.contentContainer}>
         {!loading && isListView ? (
-          <View style={styles.hrFlex}>
-            <View style={styles.TextRowWrapper}>
+          <View style={styles.TextRowWrapper}>
+            <View style={styles.checkItemContainer}>
+              <RNCheckBox callBack={handleCheckBox} />
               <Text
-                content={`${totalCourts} ${t(
-                  'Labels.exploreScreen.CourtsNearBy',
-                )}`}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontLarge2}
+                content={t('Labels.exploreScreen.ShowOnlyFavorites')}
                 style={[globalStyles.header2]}
               />
-              {filteredData && filteredData.length > Length.length0 && (
-                <Text
-                  content={t('Labels.exploreScreen.AddCourt')}
-                  links={[
-                    {
-                      text: t('Labels.exploreScreen.AddCourt'),
-                      onPress: addCourtPress,
-                      style: { color: Color.arcticLime },
-                    },
-                  ]}
-                  fontFamily={Fonts.workSansMedium}
-                  fontSize={FontSizes.fontMedium1}
-                  style={globalStyles.header3}
-                />
-              )}
             </View>
-            <TouchableOpacity
-              onPress={() => {
-                setIsVisibleGamesNear(true);
-                amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
-                  screenName: EXPLORE_FEED,
-                });
-              }}>
-              <FilterImg />
-            </TouchableOpacity>
+
+            {filteredData && filteredData.length > Length.length0 && (
+              <Text
+                content={t('Labels.exploreScreen.AddCourt')}
+                links={[
+                  {
+                    text: t('Labels.exploreScreen.AddCourt'),
+                    onPress: addCourtPress,
+                    style: {
+                      color: Color.arcticLime,
+                    },
+                  },
+                ]}
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontMedium1}
+                style={globalStyles.header3}
+              />
+            )}
           </View>
         ) : null}
         <View style={styles.subContainer}>
@@ -411,13 +429,6 @@ const Courts = ({
               title={t('Labels.exploreScreen.NoLocationCourtText')}
             />
           </View>
-        )}
-        {filteredData && filteredData.length > Length.length0 && (
-          <ToggleButton
-            isListView={isListView}
-            toggleView={toggleView}
-            bottomPosition={Spacing.large2}
-          />
         )}
         {isVisibleGamesNear ? (
           <CourtFilters

@@ -56,17 +56,10 @@ const HomeFeed = () => {
   const isGuestLogin = isGuestUser();
   const userProps = useUserTrackingProps();
 
-  const { getAmenitiesData } = useAmenities();
-  const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
-
   useEffect(() => {
     if (!isGuestLogin) {
-      getUserDetailAPI();
       getStatus();
-      getFavCourt(); // get fav courts
       getData(); // get availability
-      getAmenitiesData();
-      getNetlinesAndSurfaceData();
     }
   }, []);
 
@@ -99,7 +92,10 @@ const HomeFeed = () => {
     if (checkSetStatus()) {
       setShowGuestModal(true);
     } else {
-      navigate(screen.USER_PROFILE, { userId: userData?.uuid });
+      navigate(screen.USER_PROFILE, {
+        userId: userData?.uuid,
+        userStatus,
+      });
       amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
         screenName: HOME_FEED,
       });

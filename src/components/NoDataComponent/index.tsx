@@ -3,10 +3,11 @@ import { styles } from './styles';
 import { View } from 'react-native';
 import NotPlaying from '@assets/images/notPlaying';
 import Text from '@components/Text';
+import { ReactNode } from 'react';
 
-const NoDataComponent = ({ noDataText }: { noDataText: string }) => (
+const NoDataComponent = ({ noDataText, noDataIcon }: { noDataText: string, noDataIcon?: ReactNode }) => (
   <View style={styles.noData}>
-    <NotPlaying />
+    {noDataIcon ? noDataIcon : <NotPlaying />}
     <Text
       content={noDataText}
       fontFamily={Fonts.workSansRegular}

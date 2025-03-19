@@ -6,8 +6,10 @@ import {
   Dimension,
   FlexDirection,
   FontSizes,
+  FontWeight,
   Percentages,
   Spacing,
+  windowHeight,
   windowWidth,
 } from '@constants/common';
 import { DarkTheme, LightTheme } from '@styles/theme/theme';
@@ -62,7 +64,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     cardTextItem: {
       width: Percentages.percent90,
       height:Spacing.large3,
-      paddingLeft:Spacing.small4
     },
     opensText: {
       marginTop: Spacing.small4,
@@ -113,17 +114,18 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.small4,
     },
     cardContainer: {
-      padding:Spacing.small4,
+      paddingHorizontal:Spacing.medium2,
+      paddingTop:Spacing.medium2,
       flexDirection: FlexDirection.column,
     },
     courtListContainer: {
       flex: Dimension.xxxxSmall2,
     },
     courtImage:{
-      width: windowWidth * 0.32, 
-      aspectRatio: 1.47,
+      width: windowWidth * 0.34, 
+      height: windowHeight * 0.13,
       borderRadius: Spacing.small4,
-      marginVertical: Spacing.small4,
+      marginVertical: Spacing.medium3,
     },
     courtItemContainer: {
       paddingHorizontal: Spacing.medium2,
@@ -143,12 +145,12 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     text: {
       color: Color.aquaMarine1,
-      fontSize: FontSizes.fontSmall2,
+      fontSize: FontSizes.fontSmall4,
       marginLeft: Spacing.small5,
     },
     playingText: {
       color: Color.arcticLime,
-      fontSize: FontSizes.fontSmall2,
+      fontSize: FontSizes.fontSmall4,
       marginLeft: Spacing.small5,
     },
     footerView: {
@@ -161,5 +163,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     overrideCardStyle:{
       backgroundColor: theme.colors.findContactBackground,
       padding: Spacing.xxSmall,
+    },
+    courtTitle:{
+      lineHeight: Spacing.large3, fontWeight: FontWeight.semiBold
     }
   });

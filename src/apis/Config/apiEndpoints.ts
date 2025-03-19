@@ -5,6 +5,9 @@ export const GROUP_ENDPOINT = 'v1/groups';
 export const USER_ENDPOINT = 'v1/users';
 export const DATA_ENDPOINT = '/v2/data';
 export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
+export const USER_FEEDS_ENDPOINT = 'v1/users/feeds';
+
+import { EventsTourneyEndpointParams } from '@apis/Types';
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
@@ -19,8 +22,8 @@ const API_ENDPOINTS = {
   GOOGLE_API: 'https://maps.googleapis.com/maps/api/geocode/json?latlng',
   POST_RATINGS: 'v1/users/ratings',
   AVAILABILITY: 'v1/users/availability',
-  HOME_FEED_NEWS: `${FEEDS_ENDPOINT}/data/pbgo_news`,
-  HOME_FEED_DEALS: `${FEEDS_ENDPOINT}/data/pbgo_deals`,
+  HOME_FEED_NEWS: `${USER_FEEDS_ENDPOINT}/data/pbgo_news`,
+  HOME_FEED_DEALS: `${USER_FEEDS_ENDPOINT}/data/pbgo_deals`,
   CHANGE_PASSWORD: 'v1/users/change-password',
   EMAIL_VERIFICATION: 'v1/users/sso/validate-email/',
   GET_ADVERTISE: `${FEEDS_ENDPOINT}/ad/adserve/`,
@@ -40,6 +43,7 @@ const API_ENDPOINTS = {
   SSO_FORGOT_PASSWORD: 'v1/users/sso/forgot-password',
   UPCOMING_GAME: `${GAME_ENDPOINT}/upcoming`,
   JOIN_COURT: `${LOCATION_ENDPOINT}/join-court`,
+  HOME_FEED_STATS: 'v1/users/homefeed/stats',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -117,6 +121,7 @@ const API_ENDPOINTS = {
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
   GAME_INVITE_FRIENDS: 'invite-friends', // v1/games/<GAME_ID>/invite-friends
+  GAME_INVITE_PLAYERS: 'invite-players', // v1/games/<GAME_ID>/invite-friends
   GAME_INVITE_GROUPS: `${GAME_ENDPOINT}/invite-groups`,
   PICKUP_GAME_INVITE_GROUPS: `${PICKUP_GAME_ENDPOINT}/invite-groups`,
   GAME_INVITATIONS: 'invitations',
@@ -127,5 +132,12 @@ const API_ENDPOINTS = {
   GET_LEADER_BOARD_DATA: `${PICKUP_GAME_ENDPOINT}/standings?game_day_id=`,
   GAME_COMPLETE: `${PICKUP_GAME_ENDPOINT}/matches/pickup_game_days/<game_day_id>/complete`,
 };
+
+export const getEventsTourneyEndpoint = ({
+  module,
+  lat,
+  long,
+}: EventsTourneyEndpointParams) =>
+  `${DATA_ENDPOINT}/recommended_modules?module_for=${module}&latitude=${lat}&longitude=${long}`;
 
 export default API_ENDPOINTS;

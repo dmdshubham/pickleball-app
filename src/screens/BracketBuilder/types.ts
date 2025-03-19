@@ -249,6 +249,8 @@ export interface PlayerSearchModalProps {
   isMultiSelect?: boolean;
   subPlayerDetails?: MatchPlayerTypeProps;
   onPressBlankSubstitution?: () => void;
+  setSearchSelectedFriends?: () => void;
+  selectedFriends?: [];
 }
 export interface FriendsDataPropType {
   uuid: string;
@@ -260,6 +262,8 @@ export interface FriendsDataPropType {
   phone: string;
   phone_full: string;
   is_followed: boolean;
+  country_abbreviation_2_digit: string;
+  state_title: string;
 }
 
 export interface swapPlayersData {

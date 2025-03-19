@@ -1,18 +1,31 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { EventTourneyStyles } from '../styles';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import EventTourneyCard from '@components/EventTourneyCard';
 import { FlatList } from 'react-native';
-import { DUMMY_EVENT_TOURNEY_DATA } from '../../../data/DummyDataList';
 import NoEventsCard from '../EmptyList';
+import useGetEventsTourney from '@redux/hooks/useGetEventsTourney';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 
 export const EventTourneyList = () => {
+  const { tourneyList, loading, getEventsTourneyList, setEventsTourney } =
+    useGetEventsTourney();
+
+  useEffect(() => {
+    getEventsTourneyList();
+    return () => {
+      setEventsTourney([]);
+    };
+  }, []);
+
   return (
     <FlatList
       style={EventTourneyStyles.container}
-      data={DUMMY_EVENT_TOURNEY_DATA}
+      data={tourneyList}
       renderItem={EventTourneyItem}
-      ListEmptyComponent={<NoEventsCard />}
+      ListEmptyComponent={
+        loading ? <ActivityIndicatorComponent visible /> : <NoEventsCard />
+      }
       scrollEnabled={false}
     />
   );

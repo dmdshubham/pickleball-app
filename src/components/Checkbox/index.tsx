@@ -47,12 +47,11 @@ const styles = StyleSheet.create({
   checkboxContainer: {
     flexDirection: FlexDirection.row,
     alignContent: Alignment.center,
-    marginBottom: Dimension.xxSmall3,
   },
   checkbox: {
     alignSelf: Alignment.center,
-    width: Dimension.xSmall1,
-    height: Dimension.xSmall1,
+    width: Dimension.xxSmall3,
+    height: Dimension.xxSmall3,
   },
   label: {
     marginLeft: Dimension.xxxSmall2,

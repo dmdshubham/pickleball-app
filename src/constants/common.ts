@@ -75,6 +75,8 @@ export enum Color {
   errorRed = '#DE5242',
   lightGrayHeader = '#F1F1F1',
   softViolet = '#CBBDF2',
+  jetBlack = '#060606',
+  shadowGray = '#615F66',
   statusRed = '#B42318',
 }
 
@@ -310,6 +312,8 @@ export enum DateFormat {
   dddd_DD_MMM = 'dddd, DD MMM',
   YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]',
   dddd_MMM_DD = 'dddd MMM DD',
+  D_MMMMM = 'D MMMM',
+  H_MM_A_Z= 'h:mm A z'
 }
 
 export enum Alignment {
@@ -600,6 +604,8 @@ export enum SliceNames {
   cancelMatch = 'cancelMatch',
   patchGameComplete = 'patchGameComplete',
   startOverMatches = 'startOverMatches',
+  homeFeedStats = 'homeFeedStats',
+  eventsTourney = 'eventsTourney',
 }
 
 export enum GameType {
@@ -820,6 +826,8 @@ export const OpenEmailLink = {
   outlookUrl: 'https://outlook.live.com/',
 };
 export const Timeout = {
+  timeout0: 0,
+  timeout50: 50,
   timeout100: 100,
   timeout200: 200,
   timeout150: 150,

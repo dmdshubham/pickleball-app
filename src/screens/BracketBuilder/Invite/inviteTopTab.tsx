@@ -106,8 +106,8 @@ const InviteTopTab = ({
   gameId,
   setSelectedFriends,
   gameDayId,
-  onPressDelete,
-  onScanQRCode
+  onScanQRCode,
+  setSearchSelectedFriends,
 }: UserTopTabProps) => {
   return (
     <View style={globalStyles.flex1}>
@@ -116,6 +116,16 @@ const InviteTopTab = ({
         initialRouteName={initialTab}
         screenOptions={{ tabBarScrollEnabled: true }}
         tabBar={props => <MyTabBar {...props} />}>
+        <Tab.Screen
+          name={INVITE_GROUP_TAB}
+          component={InviteGroups}
+          initialParams={{ userId, gameId, gameDayId }}
+        />
+        <Tab.Screen
+          name={INVITE_CONTACTS_TAB}
+          component={InviteContacts}
+          initialParams={{ userId, gameId, gameDayId }}
+        />
         <Tab.Screen
           name={INVITE_FRIENDS_TAB}
           children={() => (
@@ -126,21 +136,11 @@ const InviteTopTab = ({
               gameId={gameId}
               gameDayId={gameDayId}
               setSelectedFriends={setSelectedFriends}
-              onPressDelete={onPressDelete}
               onScanQRCode={onScanQRCode}
+              setSearchSelectedFriends={setSearchSelectedFriends}
             />
           )}
           initialParams={{ userId }}
-        />
-        <Tab.Screen
-          name={INVITE_GROUP_TAB}
-          component={InviteGroups}
-          initialParams={{ userId, gameId, gameDayId }}
-        />
-        <Tab.Screen
-          name={INVITE_CONTACTS_TAB}
-          component={InviteContacts}
-          initialParams={{ userId, gameId, gameDayId }}
         />
       </Tab.Navigator>
     </View>

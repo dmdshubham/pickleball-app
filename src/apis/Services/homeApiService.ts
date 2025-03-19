@@ -1,8 +1,15 @@
 import { getData } from '@apis/Config/commonRequests';
-import API_ENDPOINTS from '@apis/Config/apiEndpoints';
-import { pickupUpcomingGameParams, UpcomingGameParams } from '@screens/HomeFeed/NewsTab/hooks/useUpcomingGame';
+import API_ENDPOINTS, {
+  getEventsTourneyEndpoint,
+} from '@apis/Config/apiEndpoints';
+import {
+  pickupUpcomingGameParams,
+  UpcomingGameParams,
+} from '@screens/HomeFeed/NewsTab/hooks/useUpcomingGame';
+import { EventsTourneyEndpointParams } from '@apis/Types';
+import { PBGO_TOKEN_VALUE } from '@constants/common';
 
-export const homeFeedNewsApi = async (pageNum : number) => {
+export const homeFeedNewsApi = async (pageNum: number) => {
   try {
     const url = `${API_ENDPOINTS.HOME_FEED_NEWS}?page=${pageNum}&limit=10`;
     const response = await getData(url);
@@ -47,6 +54,15 @@ export const getNearByTournamentApi = async (
   } catch (errror) {}
 };
 
+export const getEventsTourneyApi = async (
+  params: EventsTourneyEndpointParams,
+) => {
+  const response = await getData(getEventsTourneyEndpoint(params), {
+    'PB-API-TOKEN': PBGO_TOKEN_VALUE,
+  });
+  return response;
+};
+
 export const getUpcomingGameApi = async (params: UpcomingGameParams) => {
   try {
     const url = `${API_ENDPOINTS.UPCOMING_GAME}?page=${params?.page}&limit=${params?.limit}`;
@@ -55,10 +71,17 @@ export const getUpcomingGameApi = async (params: UpcomingGameParams) => {
   } catch (errror) {}
 };
 
-export const getPickupUpcomingGameApi = async (params: pickupUpcomingGameParams) => {
+export const getPickupUpcomingGameApi = async (
+  params: pickupUpcomingGameParams,
+) => {
   try {
     const url = `${API_ENDPOINTS.PICKUP_UPCOMING_GAME}?page=${params?.page}&limit=${params?.limit}&view=${params?.view}`;
     const response = await getData(url);
     return response;
   } catch (errror) {}
+};
+
+export const homeFeedStatsApi = async () => {
+  const response = await getData(API_ENDPOINTS.HOME_FEED_STATS);
+  return response;
 };

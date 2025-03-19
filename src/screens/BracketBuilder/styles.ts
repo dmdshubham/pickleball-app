@@ -720,7 +720,7 @@ export const playerSearchModalStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
   },
   inputContainer: {
-    width: Percentages.percent85,
+    width: Percentages.percent80,
     justifyContent: Alignment.center,
     height: Height.height30,
   },
@@ -787,6 +787,9 @@ export const playerSearchModalStyles = StyleSheet.create({
     paddingLeft: rw(Spacing.medium2),
     paddingRight: rw(Spacing.medium4),
     paddingVertical: rw(Spacing.small4),
+  },
+  marginRightMedium1: {
+    marginRight: Spacing.small5,
   },
 });
 
@@ -876,9 +879,6 @@ export const gameDayPopupStyles = StyleSheet.create({
   iconWrapper: {
     flex: Flex.flexPoint2,
     alignItems: Alignment.flex_end,
-  },
-  gameTimeTextWrapper: {
-    flex: Flex.flexPoint5,
   },
 });
 

@@ -81,7 +81,6 @@ const PickupCreatedGames = () => {
     upcomingGameDay: [],
     pastGameDay: [],
   });
-  const [selectedGameDay, setSelectedGameDay] = useState<string>('');
   const [activeGameDayData, setActiveGameDayData] =
     useState<GameDayItemProps>();
 
@@ -107,8 +106,7 @@ const PickupCreatedGames = () => {
       ];
 
       const result = allGameDays.find(game => game?.uuid === gameDayId) || null;
-      setActiveGameDayData(result);
-      setSelectedGameDay(result?.start_time);
+      setActiveGameDayData(activeGameDayData ? activeGameDayData : result);
     }
   }, [pickupGameData, gameDayId, gameId]);
 
@@ -190,7 +188,6 @@ const PickupCreatedGames = () => {
   const onSelectGameDay = (item: GameDayItemProps) => {
     dispatch(resetGameInvitationsData());
     setActiveGameDayData(item);
-    setSelectedGameDay(item?.start_time);
     setShowGameDayModal(false);
     dispatch(setActiveMatchPoolIndex(CountInt.count0));
   };
@@ -236,7 +233,7 @@ const PickupCreatedGames = () => {
           <View style={GameInfoStyles.iconWrapper} />
         </View>
         <TabWithIconAndCalendar
-          datetime={moment(selectedGameDay).format(
+          datetime={moment(activeGameDayData?.start_time).format(
             DateFormat.ddd_MMM_DD_h_MM_A,
           )}
           containerStyle={
@@ -254,6 +251,10 @@ const PickupCreatedGames = () => {
           }
           onTabPress={handleTabPress}
           activeTabId={activeTabId}
+          disabled={
+            pickupGameData?.pickup_game?.repeated ===
+            BracketBuilderEnum.REPEAT_NEVER
+          }
         />
         {renderTabContent()}
       </View>

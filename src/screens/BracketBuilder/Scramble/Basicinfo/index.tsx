@@ -163,7 +163,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (isEdit) {
       getPickupGameData(gameId);
     }
-  }, []);
+  }, [isEdit]);
 
   useEffect(() => {
     getScoreFormatsList();
@@ -721,7 +721,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             placeholder={t('Labels.scramble.select')}
           />
 
-          {repeatValue === BracketBuilderEnum.REPEAT_NEVER ? null : (
+          {repeatValue === BracketBuilderEnum.REPEAT_NEVER ||
+          repeatValue === '' ? null : (
             <>
               <Text
                 content={'Labels.scramble.endRepeat'}

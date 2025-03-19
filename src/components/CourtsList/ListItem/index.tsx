@@ -87,9 +87,9 @@ const ListItem = ({
               <Text
                 content={item?.court_name}
                 color={theme.colors.text}
-                fontSize={FontSizes.fontSmall4}
-                fontFamily={Fonts.workSansMedium}
-                style={{ lineHeight: Spacing.large2 }}
+                fontSize={FontSizes.fontMedium3}
+                fontFamily={Fonts.workSansSemiBold}
+                style={styles.courtTitle}
                 numberOfLines={Length.length1}
               />
             </View>
@@ -103,19 +103,20 @@ const ListItem = ({
               </View>
             )}
           </View>
-
           <View style={styles.footerView}>
-            <View>
-              <Image
-                source={require('../../../../src/assets/images/court-img.png')}
-                style={styles.courtImage}
-              />
-            </View>
+            <Image
+              source={
+                item?.photo_link
+                  ? { uri: item?.photo_link }
+                  : require('../../../../src/assets/images/court-img.png')
+              }
+              style={styles.courtImage}
+            />
             <View style={{ gap: Spacing.small3 }}>
               <View style={styles.courtItemContainer}>
                 <Group />
                 <Text
-                  content={'10 Friends playing'} // TODO we will update this with api data
+                  content={`${item?.count_friends_playing} Friends playing`}
                   style={styles.playingText}
                 />
               </View>
@@ -152,7 +153,11 @@ const ListItem = ({
               color={Color.aquaMarine1}
             />
             <Text
-              content={[item?.city, item?.state, item?.country]
+              content={[
+                item?.city,
+                item?.state_abbreviation,
+                item?.country_abbreviation,
+              ]
                 .filter(Boolean)
                 .join(', ')}
               style={styles.text}

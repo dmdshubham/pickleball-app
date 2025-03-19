@@ -4,6 +4,7 @@ import {
   Color,
   Dimension,
   FlexDirection,
+  Opacity,
   Percentages,
   Position,
   Spacing,
@@ -17,8 +18,9 @@ export const styles = StyleSheet.create({
   headerStyle: {
     paddingHorizontal: Spacing.medium4,
     alignItems: Alignment.center,
-    backgroundColor: Color.black,
-    paddingVertical: Spacing.large2,
+    backgroundColor:  Color.chineseBlack,
+    paddingTop: Spacing.large2,
+    opacity: Opacity.opacity9,
   },
   stepCountView: {
     flexDirection: FlexDirection.row,

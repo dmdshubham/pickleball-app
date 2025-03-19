@@ -1,28 +1,26 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Linking, View } from 'react-native';
 import { styles } from './styles';
-import NearbyGridView from '../NearbyGridView';
-import ProfileCircleHeader from '@components/ProfileCircleHeader';
-import PlayingFriendListPopup from '@screens/ExplorerFeed/components/PlayingFriendsPopup';
-import { isGuestUser } from '@utils/authRoles';
-import { useGetTournaments } from '@redux/hooks/useGetTournaments';
 import { useFetchLocation } from '@hooks/useFetchLocation';
-import { useTranslation } from 'react-i18next';
 import { useExploreGame } from '@redux/hooks/useExploreGame';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useLocationPermission from '@hooks/useLocationPermission';
 import { getCurrentPosition } from '@utils/commonUtils';
 import SignUpModal from '@components/SignUpModal';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { EVENTS_TOURNEY, GAME_LIST, HOME_FEED } from '@constants/screens';
-import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
+import { EVENTS_TOURNEY, GAME_LIST } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
-import { Affirmatives, SliderValues } from '@enums/ENUM';
+import { Affirmatives, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { DateFormat, Keys, Length, Steps, Timeout } from '@constants/common';
+import {
+  CountInt,
+  DateFormat,
+  Keys,
+  Length,
+  pickupGameViewType,
+  Steps,
+  Timeout,
+} from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -32,128 +30,49 @@ import { openSettings } from 'react-native-permissions';
 import DeviceInfo from 'react-native-device-info';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
-import { useGameRequest } from '@redux/hooks/useGameRequest';
-import useFriendsPlaying from './hooks/useFriendsPlaying';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
-import { useCalendarGameInfo } from '@redux/hooks/useCalendarGameInfo';
-import { CalendarDateEvents } from '@types/common';
-import moment, { Moment } from 'moment';
-import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import { useIsFocused } from '@react-navigation/native';
 import GameList from '../UpcomingGames';
 import HorizontalRule from '@components/HorizontalRule';
-import { ProfileCard } from '../ProfileCard';
-import HorizontalEventCalendar from './components/HorizontalCalendar';
 import AdvertiseView from '../AdvertiseView';
 import CardGrid from '../PaddleCards';
 import GameCarousel from '../CreateGameCorousal/GameCarousel';
 import { navigate } from '@utils/navUtils';
 import * as screens from '@constants/screens';
+import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
+import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
+import { Labels } from '@constants/labels';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
-  const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
-    useState(false);
-  const isGuestLogin = isGuestUser();
-  const { getTournaments } = useGetTournaments();
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const { getGameCourtList, loading } = useExploreGame(); // For near by Games
-  const [profileImages, setProfileImages] = useState<string[]>([]);
+  const { loading } = useExploreGame(); // For near by Games
   const [location, setLocation] = useState();
-  const userProps = useUserTrackingProps();
-  const { t } = useTranslation();
   const isFocused = useIsFocused();
-  const initialPageCount = 1;
 
   const [askLocationPermission, setAskLocationPermission] = useState(false);
   const [showPermissionGranted, setShowPermissionGranted] = useState(false);
   const [isLocationAccessPopupOpened, setIsLocationAccessPopupOpened] =
     useState(false);
 
-  const { getFriendsLookingToPlay } = useFriendsPlay();
-  const { getGameRequests } = useGameRequest();
-  const { handleFriendsPlaying, friendsPlayingList } = useFriendsPlaying();
-  const [calendarEventsInfo, setCalendarEventsInfo] = useState<
-    CalendarDateEvents[]
-  >([]);
-  const { CalenderEventGameInfo, fetchCalendarMonthEvents } =
-    useCalendarGameInfo();
-  const [currentDate, setCurrentDate] = useState<Moment>(moment());
-  const { sdk, currentUser } = useSendbirdChat();
+  useFetchLocation({ setLocation });
 
   useFetchLocation({ setLocation });
 
-  const { userData } = useGetUserDetails();
-  const { willing_to_travel_miles } = userData || {};
+  const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
+  const { getPickupUpcomingGameData } = useUpcomingGame();
 
-  const startDate = moment().subtract(2, DateFormat.days).utc().format();
-  const endDate = moment().add(4, DateFormat.days).utc().format();
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
 
-  useFocusEffect(
-    useCallback(() => {
-      if (!isGuestLogin) {
-        fetchCalendarMonthEvents(startDate, endDate);
-      }
-    }, [currentDate]),
-  );
+  const pickupParams = {
+    page: CountInt.count1,
+    limit: CountInt.count10,
+    view: pickupGameViewType.upcomingGames,
+  };
 
   useEffect(() => {
-    if (location) {
-      getTournaments(
-        location.latitude,
-        location.longitude,
-        willing_to_travel_miles ?? SliderValues.MIN,
-      );
-      const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`;
-      getGameCourtList(
-        // TODO: Will shift this API call to popup, only count API will be hit at this page.
-        location.latitude,
-        location.longitude,
-        extraParam,
-      );
-      if (!isGuestLogin) {
-        handleFriendsPlaying({
-          latitude: location.latitude,
-          longitude: location.longitude,
-        });
-      }
-    }
-  }, [location]);
-
-  useEffect(() => {
-    if (!isGuestLogin) {
-      getFriendsLookingToPlay(initialPageCount);
-      getGameRequests({ page: initialPageCount });
-    }
+    fetchHomeFeedStats();
+    getPickupUpcomingGameData(pickupParams);
   }, []);
-
-  useEffect(() => {
-    if (isRefreshing) {
-      if (!isGuestLogin) {
-        getFriendsLookingToPlay(initialPageCount);
-        getGameRequests({ page: initialPageCount });
-        if (location) {
-          handleFriendsPlaying({
-            latitude: location.latitude,
-            longitude: location.longitude,
-          });
-          const extraParam = `radius=${willing_to_travel_miles ?? SliderValues.MIN}`;
-          getGameCourtList(
-            // TODO: Will shift this API call to popup, only count API will be hit at this page.
-            location.latitude,
-            location.longitude,
-            extraParam,
-          );
-        }
-        if (currentDate) {
-          fetchCalendarMonthEvents(startDate, endDate);
-        }
-      }
-    }
-  }, [isRefreshing]);
-
-  useEffect(() => {
-    setCalendarEventsInfo(CalenderEventGameInfo);
-  }, [CalenderEventGameInfo]);
 
   const hasPermission = useLocationPermission();
 
@@ -168,15 +87,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     () => Boolean(hasPermission) === hasPermission,
     [hasPermission],
   );
-  useEffect(() => {
-    let profileImages: string[] = [];
-    if (friendsPlayingList && friendsPlayingList.data.length) {
-      profileImages =
-        friendsPlayingList &&
-        friendsPlayingList.data.map(item => item.profile_image);
-    }
-    setProfileImages(profileImages);
-  }, [friendsPlayingList]);
+
   useEffect(() => {
     if (hasPermission) {
       fetchLocation();
@@ -249,23 +160,57 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     }
   };
 
-  const getTitle = () => {
-    return profileImages?.length > Length.length1
-      ? t('Labels.homeFeed.Friends')
-      : t('Labels.exploreScreen.friend');
-  };
   const handleOnPress = item => {
-    if (item?.heading === 'Games') {
-      navigate(GAME_LIST);
-    } else if (item?.heading === 'Courts') {
-      navigate(screens.GAME_FEED); // Explore Tab if not yet opened.
-      setTimeout(() => {
-        navigate(screens.EXPLORE_FEED);
-      }, 0);
-    } else if (item?.heading === 'Events') {
-      navigate(EVENTS_TOURNEY);
+    switch (item?.heading) {
+      case PaddleCards.GAMES:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.Games,
+          });
+        }, Timeout.timeout0);
+
+        break;
+
+      case PaddleCards.COURTS: {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
+
+        break;
+      }
+      case PaddleCards.GAME:
+        setIsComingSoonVisible(true); //TODO: remove this once screen integrated
+        break;
+      case PaddleCards.EVENTS:
+        navigate(EVENTS_TOURNEY);
+        break;
+      case PaddleCards.LOOKING:
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.LookingToPlay,
+          });
+        }, Timeout.timeout0);
+        break;
+      case PaddleCards.CLUBS: {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
+
+        break;
+      }
+      default:
+        break;
     }
   };
+
   return (
     <View style={styles.container}>
       {loading ? (
@@ -274,7 +219,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
         <>
           <GameList />
           <HorizontalRule style={styles.horizontalRule} />
-          <CardGrid handleOnPress={handleOnPress} />
+          <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           <AdvertiseView />
           <GameCarousel />
           {showGuestModal ? (
@@ -293,7 +238,13 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
       {showPermissionGranted && (
         <LocationGrantedPopup handleContinue={closeGrantedPopUp} />
       )}
+      {/* Coming Soon Modal */}
+      <ComingSoonModal
+        visible={isComingSoonVisible}
+        onRequestClose={() => setIsComingSoonVisible(false)}
+      />
     </View>
   );
 };
+
 export default NearbyTab;

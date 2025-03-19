@@ -1,8 +1,15 @@
+import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
 import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
+
+export interface TourneyState {
+  tourneyList: EventTourneyItemProps[];
+  loading: boolean;
+  error: object | null;
+}
 
 interface CourtAvailability {
   ID: number;
@@ -57,6 +64,9 @@ export interface Court {
   type: string;
   joiningCode: string;
   channel_url: string;
+  state_abbreviation:string;
+  country_abbreviation:string
+
 }
 
 export interface Location {

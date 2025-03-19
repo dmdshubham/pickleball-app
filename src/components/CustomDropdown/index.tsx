@@ -1,6 +1,6 @@
 import ArrowDownIcon from '@assets/images/arrowDownIcon';
 import ArrowUpIcon from '@assets/images/arrowUpIcon';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -23,6 +23,9 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   items,
   selectedItem,
   onSelectItem = () => {},
+  modalContainerStyle,
+  headerStyle,
+  itemContainer,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const [selectedOption, setSelectedOption] = useState(
@@ -35,6 +38,12 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   });
   const height = useSharedValue(0);
   const buttonRef = useRef<TouchableOpacity | null>(null);
+
+  useEffect(() => {
+    selectedItem
+      ? setSelectedOption(selectedItem)
+      : setSelectedOption(items[0]);
+  }, [selectedItem]);
 
   const toggleExpand = () => {
     if (!expanded) {
@@ -57,14 +66,28 @@ const CustomDropdown: React.FC<DropdownProps> = ({
     setExpanded(false);
   };
 
+  useEffect(() => {
+    if (selectedItem?.label) {
+      setSelectedOption(selectedItem);
+    }
+  }, [selectedItem]);
+
   return (
     <>
       <TouchableOpacity
         ref={buttonRef}
-        style={styles.header}
+        style={{ ...styles.header, ...headerStyle }}
         onPress={toggleExpand}>
-        <Text content={selectedOption.label} style={styles.headerText} />
-        {expanded ? <ArrowUpIcon /> : <ArrowDownIcon />}
+        <View style={styles.headerContent}>
+          <Text content={selectedOption.label} style={styles.headerText} />
+          {expanded ? <ArrowUpIcon /> : <ArrowDownIcon />}
+        </View>
+        {selectedOption.subtitle ? (
+          <Text
+            content={selectedOption.subtitle}
+            style={styles.headerSubtitle}
+          />
+        ) : null}
       </TouchableOpacity>
       {expanded && (
         <ModalView
@@ -81,6 +104,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                     left: dropdownPosition.left,
                     width: dropdownPosition.width,
                   },
+                  modalContainerStyle,
                 ]}>
                 <FlatList
                   data={items}
@@ -88,14 +112,19 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                   renderItem={({ item }) => (
                     <TouchableOpacity
                       onPress={() => selectItem(item)}
-                      style={styles.card}>
+                      style={{
+                        ...styles.card,
+                        ...itemContainer,
+                      }}>
                       <TennisBallIcon />
                       <View style={styles.contentView}>
                         <Text content={item.label} style={styles.cardTitle} />
-                        <Text
-                          content={item.subtitle}
-                          style={styles.cardSubtitle}
-                        />
+                        {item?.subtitle && (
+                          <Text
+                            content={item.subtitle}
+                            style={styles.cardSubtitle}
+                          />
+                        )}
                       </View>
                     </TouchableOpacity>
                   )}
