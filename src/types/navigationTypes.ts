@@ -20,11 +20,14 @@ export type RootStackParamList = {
   RecordGame: {
     titleName: string;
   };
-  RecordYourGame:{
-    recordGameType:string
+  RecordYourGame: {
+    recordGameType: string;
   };
-  BracketGameDetails: {
-    gameInfo: undefined;
+  GameDetails: {
+    gameId: string;
+    isOrganizer: boolean;
+    gameDayId: string;
+    routeFrom:string
   };
   UpdateGameScore: {
     matchInfo: UpdatedMatchesType;
@@ -33,7 +36,7 @@ export type RootStackParamList = {
   };
   SelectFormat: {
     pickupGameOption: string;
-    listFormatData: any
+    listFormatData: any;
   };
 };
 

@@ -419,7 +419,7 @@ export interface LeaderBoardPlayerTypes {
   playerName2: string;
   playerProfile1: string;
   playerProfile2: string;
-  hideProfile?: boolean
+  hideProfile?: boolean;
 }
 export interface PickupGamesDataType {
   age_range_from: number;
@@ -516,4 +516,25 @@ export interface SwitchTabPropsTypes {
 export interface GameCardItemProps {
   item: UpdatedMatchesType;
   index: number;
+}
+
+export interface InvitationComponentTypeProps {
+  onPressAccept: () => void;
+  onPressDecline: () => void;
+}
+
+export interface UserStatusComponentTypeProps {
+  onPressUpdate: () => void;
+}
+
+export interface GameDayTypeProps {
+  UUID: string;
+  PickupGameUUID: string;
+  StartTime: string;
+  Status: string;
+  PoolMaxCourt: number;
+  PoolSize: string;
+  player_count: number;
+  user_status: string;
+  is_waiting: boolean;
 }

@@ -12,6 +12,9 @@ import {
   cancelMatchAPI,
   uncancelMatchAPI,
   joinGameViaLink,
+  updateGameDayStatus,
+  pickupGameGameDayDetail,
+  updateGameRequest,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
@@ -148,6 +151,71 @@ export const joinPickupGame = createAsyncThunk(
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.JOIN_GAME_VIA_LINK);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const putUpdateGameDayStatus = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/putUpdateGameDayStatus`,
+  async (
+    options: {
+      game_day_id: string;
+      status: string;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await updateGameDayStatus(
+        options.game_day_id,
+        options.status,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPDATE_GAME_DAY_STATUS);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const getSingleGameDayDetails = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/getSingleGameDayDetails`,
+  async (
+    options: {
+      gameDayId: string;
+      gameId: string;
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await pickupGameGameDayDetail(options);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.SINGLE_GAME_DAY_DETAIL);
+      return rejectWithValue(error);
+    }
+  },
+);
+
+export const postUpdateGameStatus = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/postUpdateGameStatus`,
+  async (
+    options: {
+      game_id: string;
+      status: string;
+      friends_ids: string[];
+    },
+    { rejectWithValue },
+  ) => {
+    try {
+      const response = await updateGameRequest(
+        options.game_id,
+        options.status,
+        options?.friends_ids,
+      );
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.UPDATE_GAME_DAY_STATUS);
       return rejectWithValue(error);
     }
   },

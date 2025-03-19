@@ -84,7 +84,11 @@
     "START_MATCHES": "Start matches",
     "CREATE_A_GAME": "Create a game",
     "NO": "No",
-    "CONTINUE_ANYWAY": "Continue anyway"
+    "CONTINUE_ANYWAY": "Continue anyway",
+    "GO_TO_GAME_DAY": "Go to game day",
+    "PLAYING": "Playing",
+    "NOT_PLAYING": "Not playing",
+    "WAITING_LIST": "Waiting list"
   },
 
   "Placeholders": {
@@ -849,7 +853,10 @@
       "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
       "anyCourt": "Any Court",
       "court": " Court",
-      "comingSoon": "Coming Soon...!"
+      "comingSoon": "Coming Soon...!",
+      "youHaveBeenInvited": "You have been invited",
+      "updateStatus": "Update Status",
+      "currentStatus": "Current status:"
     },
     "toast": {
       "success": "Success",
@@ -962,6 +969,8 @@
     "banUserHeading": "Ban User",
     "banUserDesc": "Are you sure you want to ban this user permanently?",
     "samePlayerAlert": "The selected 'In' and 'Out' players cannot be the same. Please choose different players.",
-    "joinFriendWithQr": "Your Friend is joined game successfully!"
+    "joinFriendWithQr": "Your Friend is joined game successfully!",
+    "areYouSureWantToDeclineInvitation": "Are you sure you want to decline this invitation?",
+    "decliningTheInvitation": "Declining the invitation"
   }
 }

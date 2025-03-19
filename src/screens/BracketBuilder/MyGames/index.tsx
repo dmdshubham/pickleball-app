@@ -39,6 +39,7 @@ import {
   MY_GAMES,
   PICKUP_CREATED_GAMES,
   SCRAMBLE_BASIC_INFO,
+  GAME_DETAILS,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
@@ -208,17 +209,13 @@ const MyGames = () => {
 
   const onPressGameCard = (
     gameId: string,
-    gameFormatId: number,
     isOrganizer: boolean,
     gameDayId: string,
-    gameName: string,
   ) => {
-    navigate(PICKUP_CREATED_GAMES, {
+    navigate(GAME_DETAILS, {
       gameId: gameId,
-      isOrganiser: isOrganizer,
-      gameFormatId: gameFormatId,
+      isOrganizer: isOrganizer,
       gameDayId: gameDayId,
-      gameName: gameName,
     });
   };
 
@@ -235,17 +232,14 @@ const MyGames = () => {
 
   const onPressInviteCard = (
     gameId: string,
-    gameFormatId: number,
     organizerUuid: string,
     gameDayId: string,
-    gameName: string,
   ) => {
-    navigate(PICKUP_CREATED_GAMES, {
-      gameName: gameName,
+    navigate(GAME_DETAILS, {
       gameId: gameId,
-      isOrganiser: isUserOrganizer(organizerUuid),
-      gameFormatId: gameFormatId,
+      isOrganizer: isUserOrganizer(organizerUuid),
       gameDayId: gameDayId,
+      routeFrom: BracketBuilderEnum.InviteCard,
     });
   };
 
@@ -385,12 +379,10 @@ const MyGames = () => {
                 onPressGame={() =>
                   onPressGameCard(
                     item?.uuid,
-                    item?.game_format_id,
                     item?.is_organizer,
                     item?.upcoming_game_days?.[0]?.uuid
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
-                    item?.name,
                   )
                 }
               />
@@ -448,10 +440,8 @@ const MyGames = () => {
                 onPressInviteCard={() =>
                   onPressInviteCard(
                     item?.uuid,
-                    item?.game_format_id,
                     item?.organizer?.organizer_uuid,
-                    item.game_day_id,
-                    item?.name,
+                    item?.game_day_id,
                   )
                 }
               />

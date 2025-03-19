@@ -8,7 +8,7 @@ import {
   tabsWithKingOfCourt,
   goingMemberList,
 } from '../../../data/DummyDataList';
-import { bracketBuilderStyles, GameInfoStyles } from '../styles';
+import { bracketBuilderStyles } from '../styles';
 import { PickupCreatedGamesParams, TabId } from '../types';
 import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import GamesCreated from '../GameCreated';
@@ -35,6 +35,7 @@ import { goBack, navigate, pop } from '@utils/navUtils';
 import { setActiveMatchPoolIndex } from '@redux/reducers/bracketsSlice';
 import { resetGameInvitationsData } from '@redux/reducers/gameRequestSlice';
 import { SCRAMBLE_BASIC_INFO } from '@constants/screens';
+import { GameInfoStyles } from '../GameDetails/styles';
 
 interface GameDayItemProps {
   uuid: string;
@@ -51,7 +52,6 @@ const PickupCreatedGames = () => {
     isOrganiser = false,
     gameFormatId,
     gameDayId,
-    gameName,
     routeFrom,
   } = route.params;
 

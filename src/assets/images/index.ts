@@ -131,6 +131,7 @@ import MessageIcon from './messageIcon';
 import BlackBatIcon from './blackBatIcon';
 import ClockTime from './ClockTime';
 import ComingSoon from './comingSoon';
+import { PencilCircleIcon } from './pencilCircle';
 export {
   ProfileEdit,
   Camera,
@@ -265,6 +266,7 @@ export {
   BlackBatIcon,
   ClockTime,
   ComingSoon,
+  PencilCircleIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

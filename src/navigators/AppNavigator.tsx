@@ -53,7 +53,7 @@ import RecordGame from '@screens/BracketBuilder/RecordGame';
 import RecordYourGames from '@screens/BracketBuilder/RecordYourGame';
 
 import BracketCourtList from '@screens/BracketBuilder/KingOfCourt/BracketCourtList';
-import BracketGameDetails from '@screens/BracketBuilder/GameDetails';
+import GameDetails from '@screens/BracketBuilder/GameDetails';
 import PickupCreatedGames from '@screens/BracketBuilder/PickupCreatedGames';
 import UpdateGameScore from '@screens/BracketBuilder/UpdateGameScore';
 import EventsTourney from '@screens/EventsTourney';
@@ -217,10 +217,7 @@ const AppNavigator = () => {
         name={screens.BRACKET_COURT_LIST}
         component={BracketCourtList}
       />
-      <AppStack.Screen
-        name={screens.BRACKET_GAME_DETAILS}
-        component={BracketGameDetails}
-      />
+      <AppStack.Screen name={screens.GAME_DETAILS} component={GameDetails} />
       <AppStack.Screen
         name={screens.PICKUP_CREATED_GAMES}
         component={PickupCreatedGames}

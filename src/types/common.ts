@@ -518,7 +518,7 @@ export interface GetPickupGameTypes {
   uuid: string;
   stop_automation_prior_to_start: string;
   game_format_id: number;
-  allow_players_to_enter_score:boolean
+  allow_players_to_enter_score: boolean;
 }
 
 export interface PickupGameDaysTypes {
@@ -533,6 +533,27 @@ export interface GetPickupGameResponseTypes {
   pickup_game: GetPickupGameTypes;
   pickup_game_days: PickupGameDaysTypes[] | null;
   is_Delete_enabled: boolean;
+  organizer: {
+    organizer_uuid: string;
+    organizer_game_id: string;
+    organizer_email: string;
+    organizer_first_name: string;
+    organizer_last_name: string;
+    organizer_handle: null | string;
+    organizer_profile_image: string;
+  };
+  upcoming_game_days: {
+    uuid: string;
+    start_time: string;
+    status: string;
+    user_status: string;
+  }[];
+  past_game_days: {
+    uuid: string;
+    start_time: string;
+    status: string;
+    user_status: string;
+  }[];
 }
 
 export interface EditPickupGameSuccessTypes {
@@ -613,7 +634,7 @@ export interface MatchesPoolsIdPropsType {
   pools: {
     pool_id: string;
     team_size: number;
-    title:string
+    title: string;
   }[];
 }
 export interface PoolMatchesPropTypes {

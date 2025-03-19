@@ -246,6 +246,7 @@ export enum FlexDirection {
   row = 'row',
   wrap = 'wrap',
   columnReverse = 'column-reverse',
+  rowReverse= 'row-reverse'
 }
 
 export enum FontWeight {
@@ -308,6 +309,7 @@ export enum DateFormat {
   day = 'day',
   dddd_DD_MMM = 'dddd, DD MMM',
   YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]',
+  dddd_MMM_DD = 'dddd MMM DD',
 }
 
 export enum Alignment {

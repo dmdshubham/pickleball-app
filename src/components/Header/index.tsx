@@ -60,7 +60,7 @@ const Header = ({
       <TouchableOpacity
         disabled={disabledHeaderRight}
         onPress={onPressRightText}
-        style={disabledHeaderRight ? styles.disabledRight : null}
+        style={disabledHeaderRight ? styles.disabledRight : {}}
         activeOpacity={activeOpacity}>
         {rightElement ? (
           rightElement
