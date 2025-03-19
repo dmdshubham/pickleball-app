@@ -12,7 +12,15 @@ import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
 import { Affirmatives, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
-import { CountInt, DateFormat, Keys, Length, pickupGameViewType, Steps, Timeout } from '@constants/common';
+import {
+  CountInt,
+  DateFormat,
+  Keys,
+  Length,
+  pickupGameViewType,
+  Steps,
+  Timeout,
+} from '@constants/common';
 import { isiOS } from '@constants/platform';
 import {
   OPEN_APP_SETTINGS,
@@ -188,6 +196,16 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           });
         }, Timeout.timeout0);
         break;
+      case PaddleCards.CLUBS: {
+        navigate(screens.GAME_FEED);
+        setTimeout(() => {
+          navigate(screens.EXPLORE_FEED, {
+            tabName: Labels.exploreScreen.CourtAndClub,
+          });
+        }, Timeout.timeout0);
+
+        break;
+      }
       default:
         break;
     }
