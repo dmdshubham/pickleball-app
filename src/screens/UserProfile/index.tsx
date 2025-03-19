@@ -34,6 +34,8 @@ import {
   CountInt,
   FlexDirection,
   IconSize,
+  Length,
+  Spacing,
   Thickness,
   Timeout,
   ToastEnumType,
@@ -434,12 +436,11 @@ const UserProfile = ({}) => {
               ]}
             />
           </View>
-          <TouchableOpacity 
+          <TouchableOpacity
             style={styles.addressContainer}
-            onPress={()=>{
+            onPress={() => {
               navigate(SET_STATUS_NAVIGATOR);
-            }}
-          >
+            }}>
             <Text
               content={userStatus}
               style={styles.userStatus}
@@ -462,7 +463,6 @@ const UserProfile = ({}) => {
             ) : null}
             <Text content={CountInt.count28} style={styles.userLocation} />
           </View>
-
 
           {isLoggedinUser ? (
             <View style={styles.actionButtons}>
@@ -650,7 +650,8 @@ const UserProfile = ({}) => {
         showBlurBackground
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
-        content="Labels.brackets.youHaveJoinedTheGame"></CommonAlertModal>
+        content="Labels.brackets.youHaveJoinedTheGame"
+      />
     </CommonSafeAreaView>
   );
 };

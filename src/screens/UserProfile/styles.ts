@@ -133,13 +133,13 @@ export const styles = StyleSheet.create({
     gap: Spacing.large3,
     paddingHorizontal: Spacing.large3,
   },
-  myQrCodeText:{
-    alignSelf:Alignment.center
+  myQrCodeText: {
+    alignSelf: Alignment.center,
   },
-  scanIconStyle:{
-    marginRight:rw(Spacing.medium1)
+  scanIconStyle: {
+    marginRight: rw(Spacing.medium1),
   },
-  joinedGameNameText:{
+  joinedGameNameText: {
     marginVertical: rw(Spacing.medium4),
-  }
+  },
 });
