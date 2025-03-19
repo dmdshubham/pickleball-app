@@ -9,16 +9,18 @@ import {
   windowWidth,
   Position,
   FontWeight,
+  Opacity,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
     flexDirection: FlexDirection.row,
-    backgroundColor: Color.black,
+    backgroundColor: Color.chineseBlack,
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.large3,
     paddingVertical: Spacing.medium1,
+    opacity: Opacity.opacity9,
   },
   availabilityTxt: {
     color: Color.black,

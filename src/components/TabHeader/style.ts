@@ -11,7 +11,7 @@ import {
 
 export const styles = StyleSheet.create({
   titleViewStyle: {
-    backgroundColor: Color.aquaMarine1,
+    backgroundColor: Color.arcticLime,
     marginTop: Spacing.medium1,
     justifyContent: Alignment.center,
     alignItems: Alignment.center
