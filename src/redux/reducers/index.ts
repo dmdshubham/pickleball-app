@@ -33,6 +33,7 @@ import courtImage from './courtImageSlice';
 import userStatus from './statusSlice';
 import getPaddles from './paddleSlice';
 import tournamentSlice from './tournamentSlice';
+import eventsTourneySlice from './eventsTourneySlice';
 import recentCourts from './recentCourtsSlice';
 import createNewGroupSlice from './createGroupSlice';
 import exploreGameSlice from './exploreGameSlice';
@@ -102,6 +103,7 @@ const appReducer = combineReducers({
   userStatus: userStatus,
   getPaddles: getPaddles,
   tournaments: tournamentSlice,
+  eventsTourney: eventsTourneySlice,
   recentCourts: recentCourts,
   createNewGroup: createNewGroupSlice,
   nearByGame: exploreGameSlice,

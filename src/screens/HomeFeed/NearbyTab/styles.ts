@@ -5,6 +5,7 @@ import { verticalScale } from '@utils/commonUtils';
 export const styles = StyleSheet.create({
   container: {
     flex: Spacing.xSmall1,
+    marginTop: Spacing.medium4
   },
   friendsPlaying: {
     marginVertical: Spacing.small4,

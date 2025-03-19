@@ -120,6 +120,8 @@ const InviteFriendsGroupContact = () => {
           isVisible={isSearchEnable}
           onPressArrowLeft={() => setIsSearchEnable(false)}
           selectedUser={searchSelectedFriends}
+          setSearchSelectedFriends={setSearchSelectedFriends}
+          selectedFriends={selectedFriends}
         />
       </KeyboardAvoidingView>
     </SafeAreaView>

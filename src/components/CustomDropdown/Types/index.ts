@@ -1,7 +1,7 @@
 export interface DropdownItemProps {
-  id: string;
-  label: string;
-  subtitle: string;
+  id?: string;
+  label?: string;
+  subtitle?: string;
 }
 
 export interface DropdownProps {

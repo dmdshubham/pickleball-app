@@ -17,7 +17,6 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
   },
   listView: {
-    paddingHorizontal: Spacing.large3,
   },
   hrFlex: {
     flexDirection: FlexDirection.row,

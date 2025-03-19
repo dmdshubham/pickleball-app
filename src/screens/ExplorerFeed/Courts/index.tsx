@@ -50,6 +50,7 @@ import {
   Color,
   CountInt,
   FontSizes,
+  FontWeight,
   Fonts,
   Length,
   MapRadius,
@@ -68,6 +69,7 @@ import CourtFilters from '@components/Filters/CourtFilters';
 import { Court, Location } from '../../../types/common';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
+import RNCheckBox from '@components/Checkbox';
 
 const Courts = ({
   refreshController,
@@ -106,6 +108,7 @@ const Courts = ({
   const [hideDistance, setHideDistance] = useState<boolean>(false);
 
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const [isFavoriteChecked, setIsFavoriteChecked] = useState(false);
 
   const { courtsData, loading, refetch } = useFetchCourts(
     radius,
@@ -146,14 +149,20 @@ const Courts = ({
 
   useEffect(() => {
     if (courtsData?.Total && courtsData?.Data?.length > Length.length0) {
-      setFilteredData(courtsData?.Data);
+      if (isFavoriteChecked) {
+        setFilteredData(
+          courtsData?.Data?.filter(item => item?.is_favorite === true) || [],
+        );
+      } else {
+        setFilteredData(courtsData?.Data);
+      }
       dispatch(setCourts(courtsData?.Data));
       setTotalCourts(courtsData?.Total);
     } else {
       setFilteredData([]);
       setTotalCourts(0);
     }
-  }, [courtsData?.Total, courtsData?.Data, dispatch]);
+  }, [courtsData?.Total, courtsData?.Data, dispatch, isFavoriteChecked]);
 
   const handleToggleFavorite = id => {
     if (isGuestLogin) {
@@ -294,6 +303,9 @@ const Courts = ({
 
   const mapLocation = selectedLocation ? selectedLocation : location;
 
+  const handleCheckBox = (title, state) => {
+    setIsFavoriteChecked(state);
+  };
   return (
     <View style={styles.container}>
       <CustomSearch
@@ -301,19 +313,22 @@ const Courts = ({
         toggleFilter={setIsVisibleGamesNear}
         isFilterOpen={isVisibleGamesNear}
         toggleListOrMapView={setIsListView}
-        isListOrMapView={isListView}
+        isListView={isListView}
       />
+      {loading && (
+        <ActivityIndicatorComponent visible={loading} withModal={true} />
+      )}
       <View style={styles.contentContainer}>
         {!loading && isListView ? (
           <View style={styles.TextRowWrapper}>
-            <Text
-              content={`${totalCourts} ${t(
-                'Labels.exploreScreen.CourtsNearBy',
-              )}`}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge2}
-              style={[globalStyles.header2]}
-            />
+            <View style={styles.checkItemContainer}>
+              <RNCheckBox callBack={handleCheckBox} />
+              <Text
+                content={t('Labels.exploreScreen.ShowOnlyFavorites')}
+                style={[globalStyles.header2]}
+              />
+            </View>
+
             {filteredData && filteredData.length > Length.length0 && (
               <Text
                 content={t('Labels.exploreScreen.AddCourt')}
@@ -321,7 +336,9 @@ const Courts = ({
                   {
                     text: t('Labels.exploreScreen.AddCourt'),
                     onPress: addCourtPress,
-                    style: { color: Color.arcticLime },
+                    style: {
+                      color: Color.arcticLime,
+                    },
                   },
                 ]}
                 fontFamily={Fonts.workSansMedium}
@@ -412,13 +429,6 @@ const Courts = ({
               title={t('Labels.exploreScreen.NoLocationCourtText')}
             />
           </View>
-        )}
-        {filteredData && filteredData.length > Length.length0 && (
-          <ToggleButton
-            isListView={isListView}
-            toggleView={toggleView}
-            bottomPosition={Spacing.large2}
-          />
         )}
         {isVisibleGamesNear ? (
           <CourtFilters

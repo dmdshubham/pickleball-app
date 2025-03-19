@@ -1,8 +1,15 @@
+import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
 import { ModalProps, TextStyle, ViewProps, ViewStyle } from 'react-native';
 import { CalendarProps } from 'react-native-calendars';
 import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
+
+export interface TourneyState {
+  tourneyList: EventTourneyItemProps[];
+  loading: boolean;
+  error: object | null;
+}
 
 interface CourtAvailability {
   ID: number;
@@ -57,6 +64,9 @@ export interface Court {
   type: string;
   joiningCode: string;
   channel_url: string;
+  state_abbreviation:string;
+  country_abbreviation:string
+
 }
 
 export interface Location {
@@ -518,7 +528,7 @@ export interface GetPickupGameTypes {
   uuid: string;
   stop_automation_prior_to_start: string;
   game_format_id: number;
-  allow_players_to_enter_score:boolean
+  allow_players_to_enter_score: boolean;
 }
 
 export interface PickupGameDaysTypes {
@@ -613,7 +623,7 @@ export interface MatchesPoolsIdPropsType {
   pools: {
     pool_id: string;
     team_size: number;
-    title:string
+    title: string;
   }[];
 }
 export interface PoolMatchesPropTypes {

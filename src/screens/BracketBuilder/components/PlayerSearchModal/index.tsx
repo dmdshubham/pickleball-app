@@ -48,6 +48,8 @@ const PlayerSearchModal = ({
   isMultiSelect = true,
   subPlayerDetails,
   onPressBlankSubstitution,
+  setSearchSelectedFriends,
+  selectedFriends,
 }: PlayerSearchModalProps) => {
   const [searchText, setSearchText] = useState<string>('');
   const [debouncedSearchText, setDebouncedSearchText] = useState<string>('');
@@ -158,6 +160,7 @@ const PlayerSearchModal = ({
 
   const handleBack = () => {
     onPressArrowLeft();
+    setSearchSelectedFriends(selectedFriends);
     setSearchText('');
   };
 
@@ -226,6 +229,7 @@ const PlayerSearchModal = ({
             extraData={filteredList}
             keyExtractor={(_, index) => index?.toString()}
             showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
             scrollEnabled={true}
             renderItem={renderFriends}
             contentContainerStyle={{ marginBottom: 10 }}
@@ -256,7 +260,7 @@ const PlayerSearchModal = ({
               role={
                 !selectedUser?.length > CountInt.count0
                   ? ButtonRole.default
-                  : ButtonRole.secondary
+                  : ButtonRole.primary
               }
               title={'Buttons.NEXT'}
               disabled={!selectedUser?.length > CountInt.count0}
