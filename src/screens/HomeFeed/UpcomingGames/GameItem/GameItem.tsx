@@ -66,7 +66,7 @@ const GameItem: React.FC<GameItemProps> = ({
       )}
     </View>
 
-    {!isLastItem && <View style={styles.verticalLine} />}
+    <View style={styles.verticalLine} />
   </View>
 );
 

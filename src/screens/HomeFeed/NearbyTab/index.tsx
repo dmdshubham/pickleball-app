@@ -10,7 +10,7 @@ import SignUpModal from '@components/SignUpModal';
 import { EVENTS_TOURNEY, GAME_LIST } from '@constants/screens';
 import LocationModal from '@components/LocationModal';
 import LocationGrantedPopup from '@components/LocationGrantedPopup';
-import { Affirmatives, PaddleCards } from '@enums/ENUM';
+import { Affirmatives, BracketBuilderEnum, PaddleCards } from '@enums/ENUM';
 import { requestPermission, storeData } from '@utils/authUtils';
 import {
   CountInt,
@@ -30,7 +30,7 @@ import { openSettings } from 'react-native-permissions';
 import DeviceInfo from 'react-native-device-info';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { useIsFocused } from '@react-navigation/native';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 import GameList from '../UpcomingGames';
 import HorizontalRule from '@components/HorizontalRule';
 import AdvertiseView from '../AdvertiseView';
@@ -69,9 +69,14 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     view: pickupGameViewType.upcomingGames,
   };
 
+  useFocusEffect(
+    useCallback(() => {
+      getPickupUpcomingGameData(pickupParams);
+    }, [])
+  );
+
   useEffect(() => {
     fetchHomeFeedStats();
-    getPickupUpcomingGameData(pickupParams);
   }, []);
 
   const hasPermission = useLocationPermission();
@@ -162,52 +167,52 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   const handleOnPress = item => {
     switch (item?.heading) {
-      case PaddleCards.GAMES:
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
-            tabName: Labels.exploreScreen.Games,
-          });
-        }, Timeout.timeout0);
+    case PaddleCards.GAMES:
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.Games,
+        });
+      }, Timeout.timeout0);
 
-        break;
+      break;
 
-      case PaddleCards.COURTS: {
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
-            tabName: Labels.exploreScreen.CourtAndClub,
-          });
-        }, Timeout.timeout0);
+    case PaddleCards.COURTS: {
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.CourtAndClub,
+        });
+      }, Timeout.timeout0);
 
-        break;
-      }
-      case PaddleCards.GAME:
-        setIsComingSoonVisible(true); //TODO: remove this once screen integrated
-        break;
-      case PaddleCards.EVENTS:
-        navigate(EVENTS_TOURNEY);
-        break;
-      case PaddleCards.LOOKING:
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
-            tabName: Labels.exploreScreen.LookingToPlay,
-          });
-        }, Timeout.timeout0);
-        break;
-      case PaddleCards.CLUBS: {
-        navigate(screens.GAME_FEED);
-        setTimeout(() => {
-          navigate(screens.EXPLORE_FEED, {
-            tabName: Labels.exploreScreen.CourtAndClub,
-          });
-        }, Timeout.timeout0);
+      break;
+    }
+    case PaddleCards.GAME:
+      navigate(screens.MY_GAMES, {showTab: BracketBuilderEnum.INVITES});
+      break;
+    case PaddleCards.EVENTS:
+      navigate(EVENTS_TOURNEY);
+      break;
+    case PaddleCards.LOOKING:
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.LookingToPlay,
+        });
+      }, Timeout.timeout0);
+      break;
+    case PaddleCards.CLUBS: {
+      navigate(screens.GAME_FEED);
+      setTimeout(() => {
+        navigate(screens.EXPLORE_FEED, {
+          tabName: Labels.exploreScreen.CourtAndClub,
+        });
+      }, Timeout.timeout0);
 
-        break;
-      }
-      default:
-        break;
+      break;
+    }
+    default:
+      break;
     }
   };
 
