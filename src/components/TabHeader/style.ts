@@ -7,6 +7,8 @@ import {
   Fonts,
   BorderRadius,
   Alignment,
+  FontWeight,
+  FlexDirection,
 } from '../../constants/common';
 
 export const styles = StyleSheet.create({
@@ -14,7 +16,7 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.aquaMarine1,
     marginTop: Spacing.medium1,
     justifyContent: Alignment.center,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
   mainTopBarItemStyle: {
     marginTop: Spacing.large3,
@@ -56,6 +58,17 @@ export const styles = StyleSheet.create({
   },
   justifyCenter: { justifyContent: Alignment.center },
   newCourtButtonText: {
-    fontSize: FontSizes.fontLarge2
-  }
+    fontSize: FontSizes.fontLarge2,
+  },
+  restingTxt: {
+    height: Spacing.medium2,
+    marginBottom: Spacing.spacing3,
+    fontWeight: FontWeight.bold,
+    color: Color.white,
+  },
+  marginRight5: { marginRight: Spacing.small5 },
+  alignment: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.center,
+  },
 });

@@ -36,6 +36,8 @@ import {
   Fonts,
   FontSizes,
   IconSize,
+  Length,
+  Spacing,
   Thickness,
   TimeInSeconds,
   Timeout,
@@ -49,12 +51,13 @@ import {
   USER_PROFILE_FOLLOWER_LIST,
   YOUR_PROFILE,
   PICKUP_CREATED_GAMES,
+  SET_STATUS_NAVIGATOR,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Settings from '@assets/images/settings';
-import { checkIsLoginUser, rf } from '@utils/commonUtils';
+import { checkIsLoginUser, getUserStatusColor, rf } from '@utils/commonUtils';
 import {
   SendbirdGroupChannel,
   SendbirdGroupChannelCreateParams,
@@ -82,6 +85,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
 import { joinPickupGame } from '@redux/reducers/bracketsSlice';
+import RightChevron from '@assets/images/rightChevron';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -89,7 +93,7 @@ const UserProfile = ({}) => {
   const { sdk, currentUser } = useSendbirdChat();
   const userProps = useUserTrackingProps();
   const route = useRoute();
-  const { userId } = route?.params;
+  const { userId, userStatus } = route?.params;
   const isLoggedinUser = checkIsLoginUser(userId);
   const [selectedTab, setSelectedTab] = useState(UserProfileEnum.ACTIVITIES);
   const [isSheetVisible, setSheetVisible] = useState(false);
@@ -415,7 +419,10 @@ const UserProfile = ({}) => {
                   ? { uri: data?.profile_image }
                   : CHAT_USER_DEFAULT_PIC
               }
-              style={styles.profileImageView}
+              style={[
+                styles.profileImageView,
+                { borderColor: getUserStatusColor(userStatus) },
+              ]}
             />
             <View style={styles.detailContainer}>
               <Text
@@ -434,7 +441,24 @@ const UserProfile = ({}) => {
               ) : null}
             </View>
           </View>
-
+          <TouchableOpacity
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginTop: 5,
+            }}
+            onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
+            <Text
+              content={userStatus}
+              color={getUserStatusColor(userStatus)}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall4}
+            />
+            <RightChevron
+              color={getUserStatusColor(userStatus)}
+              size={Spacing.large1}
+            />
+          </TouchableOpacity>
           <FollowCountsView
             onClickDetail={val => onClickDetail(val)}
             data={data}
@@ -626,7 +650,8 @@ const UserProfile = ({}) => {
         showBlurBackground
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
-        content="Labels.brackets.youHaveJoinedTheGame"></CommonAlertModal>
+        content="Labels.brackets.youHaveJoinedTheGame"
+      />
     </CommonSafeAreaView>
   );
 };

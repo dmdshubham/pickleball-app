@@ -92,7 +92,10 @@ const HomeFeed = () => {
     if (checkSetStatus()) {
       setShowGuestModal(true);
     } else {
-      navigate(screen.USER_PROFILE, { userId: userData?.uuid });
+      navigate(screen.USER_PROFILE, {
+        userId: userData?.uuid,
+        userStatus,
+      });
       amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
         screenName: HOME_FEED,
       });

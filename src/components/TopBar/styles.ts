@@ -88,4 +88,8 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
+  extraStyle: {
+    position: Position.absolute,
+    left: Spacing.xxLarge3,
+  },
 });
