@@ -54,7 +54,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Settings from '@assets/images/settings';
-import { checkIsLoginUser, getUserStatusColor, rf } from '@utils/commonUtils';
+import { checkIsLoginUser, getUserStatusColor } from '@utils/commonUtils';
 import {
   SendbirdGroupChannel,
   SendbirdGroupChannelCreateParams,

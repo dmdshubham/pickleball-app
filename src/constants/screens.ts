@@ -6,6 +6,7 @@ export const LOGIN_IN = 'Login';
 export const LOGIN_WITH_PASSWORD = 'LoginWithPassword';
 export const LOGIN_SUCCESS = 'LoginSuccess';
 export const LOGIN_WELCOME = 'LoginWelcome';
+export const LOGIN_SSO = 'LoginSSO';
 export const PERSONAL_INFO = 'PersonalInfo';
 export const PROFILE_GAME_INFO = 'ProfileGameInfo';
 export const PROFILE_SET_LOCATION = 'ProfileSetLocation';

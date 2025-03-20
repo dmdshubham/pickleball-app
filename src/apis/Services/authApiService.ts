@@ -15,6 +15,13 @@ export const loginAPI = async (credentials: LoginEndpointParams) => {
   return response;
 };
 
+export const loginAuthAPI = async (pbUserToken: string) => {
+  const response = await getData(API_ENDPOINTS.AUTH, {
+    'PB-USER-TOKEN': pbUserToken,
+  });
+  return response;
+};
+
 export const logoutAPI = async () => {
   const response = await postData(API_ENDPOINTS.LOGOUT, null);
   return response;
