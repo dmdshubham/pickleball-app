@@ -82,4 +82,7 @@ export const styles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
+  marginLeft8: {
+    marginLeft: Spacing.small4,
+  },
 });

@@ -323,10 +323,10 @@ const Courts = ({
         {!loading && isListView ? (
           <View style={styles.TextRowWrapper}>
             <View style={styles.checkItemContainer}>
-              <RNCheckBox callBack={handleCheckBox} />
+              <RNCheckBox callBack={handleCheckBox} value={isFavoriteChecked} />
               <Text
                 content={t('Labels.exploreScreen.ShowOnlyFavorites')}
-                style={[globalStyles.header2]}
+                style={[globalStyles.header2, styles.marginLeft8]}
               />
             </View>
             <Text
