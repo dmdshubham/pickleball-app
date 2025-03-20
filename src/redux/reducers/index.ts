@@ -68,6 +68,7 @@ import patchGameCompleteSlice from '../../screens/BracketBuilder/LeaderBoard/red
 import startOverMatchesSlice from '../reducers/startOverMatchesSlice';
 import bracketSlice from './bracketsSlice';
 import homeFeedStats from './homeFeedStats';
+import nearByGameSlice from './nearByGameSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -137,7 +138,8 @@ const appReducer = combineReducers({
   patchGameCompleteSlice: patchGameCompleteSlice,
   startOverMatches: startOverMatchesSlice,
   bracketGame: bracketSlice,
-  statsData: homeFeedStats
+  statsData: homeFeedStats,
+  nearByGameSlice: nearByGameSlice,
 });
 
 const rootReducer = (state, action) => {

@@ -19,6 +19,7 @@ import FriendsFeed from './FriendsFeed';
 import { styles } from './styles';
 import { Timeout } from '@constants/common';
 import GameList from '@screens/HomeFeed/GameList';
+import GameFeed from './GameFeed';
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();
@@ -51,7 +52,9 @@ const ExploreFeed = ({ route }) => {
   );
 
   useEffect(() => {
-    if (!isFocused) return;
+    if (!isFocused) {
+      return;
+    }
 
     const tabName = route?.params?.tabName;
     const tabMapping = {
@@ -100,7 +103,14 @@ const ExploreFeed = ({ route }) => {
   const renderTabContent = () => {
     switch (selectedOption?.label) {
       case Labels.exploreScreen.Games:
-        return <GameList />;
+        return (
+          <GameFeed
+            searchedLocation={selectedLocation}
+            refreshController={refreshController}
+            locationChange={newLocation => locationChange(newLocation)}
+            searchText={searchText}
+          />
+        );
       case Labels.exploreScreen.CourtAndClub:
         return (
           <Courts
