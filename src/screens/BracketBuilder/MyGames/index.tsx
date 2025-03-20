@@ -3,7 +3,11 @@ import { FlatList, View, RefreshControl } from 'react-native';
 import moment from 'moment';
 import Text from '@components/Text';
 import Header from '@components/Header';
-import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  GameRequestStatus,
+  Status,
+} from '@enums/ENUM';
 import { goBack, navigate } from '@utils/navUtils';
 import {
   ButtonRole,
@@ -42,16 +46,21 @@ import {
   GAME_DETAILS,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
-import { useGameRequest } from '@redux/hooks/useGameRequest';
 import { isGuestUser } from '@utils/authRoles';
-import { useSelector } from 'react-redux';
-import { RootState } from '@redux/store';
+import { useDispatch, useSelector } from 'react-redux';
+import { AppDispatch, RootState } from '@redux/store';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
-import { RouteProp, useFocusEffect, useIsFocused, useRoute } from '@react-navigation/native';
+import {
+  RouteProp,
+  useFocusEffect,
+  useIsFocused,
+  useRoute,
+} from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { t } from 'i18next';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
+import { postUpdateGameStatus } from '@redux/reducers/bracketsSlice';
 
 interface GameDayItemProps {
   uuid: string;
@@ -66,6 +75,7 @@ interface MyGamesRouteParams {
 }
 
 const MyGames = () => {
+  const dispatch = useDispatch<AppDispatch>();
   const onEndReachedCalledDuringMomentum = useRef(false);
   const onEndReachedInvitedList = useRef(false);
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -79,6 +89,7 @@ const MyGames = () => {
   const [deleteGameId, setDeleteGameId] = useState<string>('');
   const [duplicateGameId, setDuplicateGameId] = useState<string>('');
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
   const [gameDayInfo, setGameDateInfo] = useState<{
     upcomingGameDay: GameDayItemProps[];
     pastGameDay: GameDayItemProps[];
@@ -105,12 +116,6 @@ const MyGames = () => {
     inviteHasMoreData,
     fetchPickupInvitations,
   } = usePickupInvites();
-  const {
-    acceptLoading,
-    acceptPickupGameRequest,
-    rejectPickupGameRequest,
-    requestActionSuccess,
-  } = useGameRequest();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const { duplicateGameResponse, duplicatePickupGameCall } =
     useDuplicatePickupGame();
@@ -120,18 +125,14 @@ const MyGames = () => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
-  const route = useRoute<RouteProp<{ MyGames: MyGamesRouteParams }, 'MyGames'>>();
+  const route =
+    useRoute<RouteProp<{ MyGames: MyGamesRouteParams }, 'MyGames'>>();
 
   useFocusEffect(
     useCallback(() => {
       fetchMyGames(CountInt.count1);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    }, [
-      selectedTab,
-      requestActionSuccess,
-      deleteGameResponse,
-      duplicateGameResponse,
-    ]),
+    }, [selectedTab, deleteGameResponse, duplicateGameResponse]),
   );
 
   useEffect(() => {
@@ -167,7 +168,7 @@ const MyGames = () => {
     );
   };
   const _handleOptionSelect = (
-    val: string,
+    val: string | number,
     gameId: string,
     gameFormatId: number,
     data: PickupGamesDataType,
@@ -245,12 +246,27 @@ const MyGames = () => {
     });
   };
 
-  const handlePressAccept = (gameId: string, gameDayId: string) => {
-    acceptPickupGameRequest(gameId, gameDayId);
-  };
-  const handlePressReject = (gameId: string, gameDayId: string) => {
-    rejectPickupGameRequest(gameId, gameDayId);
-  };
+  const _handleUpdateRequestStatus = useCallback(
+    (status: string, gameId: string) => {
+      if (userData?.uuid) {
+        setIsLoading(true);
+        dispatch(
+          postUpdateGameStatus({
+            game_id: gameId,
+            status: status,
+            player_id: userData?.uuid,
+          }),
+        )
+          .then(res => {
+            if (res.meta.requestStatus === Status.FULLFILLED) {
+              fetchPickupInvitations(CountInt.count1, CountInt.count10);
+            }
+          })
+          .finally(() => setIsLoading(false));
+      }
+    },
+    [dispatch, userData?.uuid],
+  );
 
   const isUserOrganizer = (organizerUuid: string) => {
     return !isGuestLogin && userData?.uuid === organizerUuid;
@@ -310,7 +326,7 @@ const MyGames = () => {
         title={BracketBuilderEnum.MY_GAMES}
       />
       {isFocused && (
-        <ActivityIndicatorComponent visible={loading || acceptLoading} />
+        <ActivityIndicatorComponent visible={loading || isLoading} />
       )}
       <View style={bracketBuilderStyles.myGameContainer}>
         <View style={bracketBuilderStyles.switchHeaderTab}>
@@ -446,7 +462,7 @@ const MyGames = () => {
                     ? 'any'
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
-                gameLevel={'10'} // TODO : not getting
+                gameLevel={'any'} // TODO : not getting
                 tournamentName={item?.name}
                 players={item?.players_count}
                 gameFormat={getPickupGameFormat(item?.game_format_id)}
@@ -458,10 +474,16 @@ const MyGames = () => {
                 )}
                 location={item.location_description}
                 acceptInvitedGame={() =>
-                  handlePressAccept(item?.uuid, item.game_day_id)
+                  _handleUpdateRequestStatus(
+                    GameRequestStatus.accepted,
+                    item?.uuid,
+                  )
                 }
                 declineInvitedGame={() =>
-                  handlePressReject(item?.uuid, item.game_day_id)
+                  _handleUpdateRequestStatus(
+                    GameRequestStatus.deleted,
+                    item?.uuid,
+                  )
                 }
                 onPressInviteCard={() =>
                   onPressInviteCard(
