@@ -1,34 +1,56 @@
-import * as React from "react"
-import Svg, { G, Circle, Path } from "react-native-svg"
+import * as React from 'react';
+import Svg, { Circle, Path } from 'react-native-svg';
 
 function DoubleElimination(props) {
   return (
     <Svg
-      width={32}
-      height={32}
-      viewBox="0 0 32 32"
+      width="25"
+      height="21"
+      viewBox="0 0 25 21"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
     >
-      <G fill="#D9F518">
-        <Circle cx={3.6} cy={3.6} r={3.6} transform="matrix(-1 0 0 1 14.4 8)" />
-        <Path
-          d="M8.4 17.6h4.8a2 2 0 012 2V23a1 1 0 01-1 1H6.4v-4.4a2 2 0 012-2z"
-          stroke="#D9F518"
-          strokeWidth={2}
-          strokeMiterlimit={10}
-          strokeLinecap="round"
-        />
-      </G>
-      <G stroke="#D9F518" strokeWidth={2} strokeLinecap="round">
-        <Path d="M24.8 8.8l-5.6 5.6M24.8 14.4l-5.6-5.6" />
-      </G>
-      <G stroke="#D9F518" strokeWidth={2} strokeLinecap="round">
-        <Path d="M24.8 18.4L19.2 24M24.8 24l-5.6-5.6" />
-      </G>
+      <Circle
+        cx="4.5"
+        cy="4.5"
+        r="4.5"
+        transform="matrix(-1 0 0 1 11 0)"
+        fill="#D9F518"
+      />
+      <Path
+        d="M3 12L10 12C11.1046 12 12 12.8954 12 14L12 19C12 19.5523 11.5523 20 11 20L1 20L1 14C0.999999 12.8954 1.89543 12 3 12Z"
+        stroke="#D9F518"
+        stroke-width="2"
+        stroke-miterlimit="10"
+        stroke-linecap="round"
+      />
+      <Path
+        d="M24 1L17.0004 7.99963"
+        stroke="#D9F518"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <Path
+        d="M24 7.99963L17 1"
+        stroke="#D9F518"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <Path
+        d="M24 13L17.0004 19.9996"
+        stroke="#D9F518"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <Path
+        d="M24 19.9996L17 13"
+        stroke="#D9F518"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
     </Svg>
-  )
+  );
 }
 
-export default DoubleElimination
+export default DoubleElimination;

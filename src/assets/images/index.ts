@@ -133,6 +133,13 @@ import ClockTime from './ClockTime';
 import ComingSoon from './comingSoon';
 import NoDealsIcon from './noDealsIcon';
 import NoNewsIcon from './noNewsIcon';
+import TabFirstIcon from './tabIconFirst';
+import TabSecondIcon from './tabIconSec';
+import TabThirdIconGreen from './tabIconThirdGreen';
+import TabFourthIcon from './tabIconFourth';
+import TabFifthIcon from './tabFifthIcon';
+import TabThirdIconWhite from './tabIconThirdWhite';
+
 export {
   ProfileEdit,
   Camera,
@@ -268,7 +275,13 @@ export {
   ClockTime,
   ComingSoon,
   NoDealsIcon,
-  NoNewsIcon
+  NoNewsIcon,
+  TabFirstIcon,
+  TabSecondIcon,
+  TabThirdIconGreen,
+  TabFourthIcon,
+  TabFifthIcon,
+  TabThirdIconWhite,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
