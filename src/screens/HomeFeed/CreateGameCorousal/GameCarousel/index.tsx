@@ -16,8 +16,8 @@ import { navigate } from '@utils/navUtils';
 
 const { width } = Dimensions.get('window');
 
-export const CARD_WIDTH = 272;
-export const CARD_HEIGHT = 176;
+export const CARD_WIDTH = 350;
+export const CARD_HEIGHT = 210;
 export const CARD_MARGIN = 10;
 const SNAP_INTERVAL = CARD_WIDTH + CARD_MARGIN * 2;
 

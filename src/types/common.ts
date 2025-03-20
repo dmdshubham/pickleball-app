@@ -64,9 +64,8 @@ export interface Court {
   type: string;
   joiningCode: string;
   channel_url: string;
-  state_abbreviation:string;
-  country_abbreviation:string
-
+  state_abbreviation: string;
+  country_abbreviation: string;
 }
 
 export interface Location {
@@ -771,4 +770,38 @@ export interface UpdatedMatchesType {
     country: string;
     uuid: string;
   };
+}
+
+export interface JWTIdTokenPayload {
+  at_hash: string;
+  aud: string[];
+  auth_time: number;
+  email: string;
+  exp: number;
+  iat: number;
+  iss: string;
+  jti: string;
+  rat: number;
+  sid: string;
+  sub: string;
+}
+
+export interface JWTAccessTokenPayload {
+  aud: string[];
+  client_id: string;
+  exp: number;
+  ext: {
+    pb_user_token: string;
+  };
+  iat: number;
+  iss: string;
+  jti: string;
+  nbf: number;
+  scp: string[];
+  sub: string;
+}
+
+export interface JWTPayload {
+  idToken: JWTIdTokenPayload;
+  accessToken: JWTAccessTokenPayload;
 }

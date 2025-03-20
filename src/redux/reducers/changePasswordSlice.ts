@@ -1,7 +1,7 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { changePasswordAPI } from '@apis/Services/authApiService';
-import { ChangePasswordParams, LoginEndpointParams } from '@apis/Types';
+import { ChangePasswordParams } from '@apis/Types';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 

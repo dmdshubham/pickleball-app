@@ -362,6 +362,7 @@ export enum Position {
 export enum ResizeMode {
   cover = 'cover',
   contain = 'contain',
+  stretch = 'stretch',
 }
 export enum Fonts {
   sfProLight = 'SF-Pro-Display-Light', // 300
@@ -403,6 +404,7 @@ export enum Height {
   height120 = 120,
   height150 = 150,
   height170 = 170,
+  height192 = 192,
   height200 = 200,
   height220 = 220,
   height250 = 250,

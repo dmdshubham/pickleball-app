@@ -144,6 +144,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [pickupGameFormatId, setPickupGameFormatId] =
     useState<number>(gameFormatId);
 
+  // Previous sate
+  const [selectedPreviousStartDate, setSelectedPreviousStartDate] =
+    useState<string>('');
+  const [selectedPreviousStartTime, setSelectedPreviousStartTime] =
+    useState<string>('');
+  const [repeatPreviousValue, setRepeatPreviousValue] = useState<
+    string | number
+  >('');
+  const [repeatPreviousEndValue, setRepeatPreviousEndValue] = useState<
+    string | number
+  >('');
+  const [selectedPreviousEndRepeatDate, setSelectedPreviousEndRepeatDate] =
+    useState<string>('');
+
   const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
@@ -230,14 +244,31 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           .local()
           .format(DATE_FORMATS.YYYYMMDD),
       );
+      setSelectedPreviousStartDate(
+        moment(pickupGameData?.pickup_game?.date_time_start)
+          .local()
+          .format(DATE_FORMATS.YYYYMMDD),
+      );
       setSelectedStartTime(
         moment(pickupGameData?.pickup_game?.date_time_start)
           .local()
           .format(DATE_FORMATS.hmma),
       );
+      setSelectedPreviousStartTime(
+        moment(pickupGameData?.pickup_game?.date_time_start)
+          .local()
+          .format(DATE_FORMATS.hmma),
+      );
       setRepeatValue(pickupGameData?.pickup_game?.repeated);
+      setRepeatPreviousValue(pickupGameData?.pickup_game?.repeated);
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
+      setRepeatPreviousEndValue(pickupGameData?.pickup_game?.end_repeated);
       setSelectedEndRepeatDate(
+        moment(pickupGameData?.pickup_game?.end_repeated_time)
+          .local()
+          .format(DATE_FORMATS.YYYYMMDD),
+      );
+      setSelectedPreviousEndRepeatDate(
         moment(pickupGameData?.pickup_game?.end_repeated_time)
           .local()
           .format(DATE_FORMATS.YYYYMMDD),
@@ -348,6 +379,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     ) {
       return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
     }
+
+    let isChangeDateTime = false;
+    if (
+      selectedPreviousStartDate !== selectedStartDate ||
+      selectedPreviousStartTime !== selectedStartTime ||
+      repeatPreviousValue !== repeatValue ||
+      repeatPreviousEndValue !== repeatEndValue
+    ) {
+      isChangeDateTime = true;
+    }
+
     const data = {
       bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
       format_id: bracketType,
@@ -394,7 +436,34 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         });
       }
     } else {
-      editPickupGame(data, gameId);
+      const notChangedDateData = {
+        bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
+        format_id: bracketType,
+        name: eventName,
+        gender: gender,
+        age_range_from: fromValue != '' ? parseInt(fromValue) : -1,
+        age_range_to: toValue != '' ? parseInt(toValue) : -1,
+        rating_range_from: ratingFrom != '' ? parseFloat(ratingFrom) : -1,
+        rating_range_to: ratingTo != '' ? parseFloat(ratingTo) : -1,
+        score_format_id: parseInt(selectedScoreFormat),
+        max_players: maxPlayer != '' ? maxPlayer : -1,
+        location_description: location?.court_name
+          ? location?.court_name?.trim()
+          : '',
+        system_location_id: location?.location_id ? location?.location_id : -1,
+        use_waiting_list: isWaitingList,
+        stop_automation_prior_to_start: automationValue,
+        playoff_format: isPlayOff,
+        set_private: isPrivet,
+        allow_players_to_invite_others: allowInvite,
+        count_in_dupr_ratings: countRating,
+        specify_how_many_per_group_move_on: specifyGroupMoveValue,
+        playoff_format_type: playoffFormatValue,
+        game_format_id: isEdit ? '' : pickupGameFormatId,
+        allow_players_to_enter_score: allowToEditScore,
+      };
+
+      editPickupGame(isChangeDateTime ? data : notChangedDateData, gameId);
     }
   };
 

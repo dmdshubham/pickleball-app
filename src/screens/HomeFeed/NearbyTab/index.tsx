@@ -42,6 +42,7 @@ import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
 import ComingSoonModal from '@components/ComingSoonModal';
+import HomeAdBanner from '../HomeAdBanner';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -226,6 +227,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
           <AdvertiseView />
+          <HomeAdBanner />
           <GameCarousel />
           {showGuestModal ? (
             <SignUpModal handleClose={() => setShowGuestModal(false)} />

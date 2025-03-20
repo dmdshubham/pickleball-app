@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     color: Color.white,
   },
   button: {
-    padding: Spacing.medium2,
+    paddingHorizontal: Spacing.medium2,
     marginLeft: Spacing.medium2,
   },
 });

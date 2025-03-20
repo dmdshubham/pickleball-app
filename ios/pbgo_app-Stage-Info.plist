@@ -74,6 +74,23 @@
 			</dict>
 		</dict>
 	</dict>
+	<key>UIAppFonts</key>
+		<array>
+			<string>cd.ttf</string>
+			<string>SF-Pro-Display-Light.ttf</string>
+			<string>SF-Pro-Display-Regular.ttf</string>
+			<string>SF-Pro-Display-Bold.ttf</string>
+			<string>SF-Pro-Display-Semibold.ttf</string>
+			<string>SF-Pro-Display-Medium.ttf</string>
+			<string>SF-Pro-Display-Black.ttf</string>
+			<string>WorkSans-Regular.ttf</string>
+			<string>WorkSans-Medium.ttf</string>
+			<string>WorkSans-Light.ttf</string>
+			<string>WorkSans-SemiBold.ttf</string>
+			<string>WorkSans-Bold.ttf</string>
+			<string>WorkSans-Black.ttf</string>
+			<string>WorkSans-ExtraBold.ttf</string>
+		</array>
 	<key>NSCameraUsageDescription</key>
 	<string>$(PRODUCT_NAME) would like to use your camera</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
