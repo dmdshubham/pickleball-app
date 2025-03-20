@@ -1,19 +1,22 @@
-/* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, Linking, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import globalStyles from '@styles/globalStyles';
 import Text from '../../../components/Text';
 import {
+  Color,
+  CountInt,
+  DateFormat,
   FontSizes,
   Fonts,
   MapRadius,
   SkillLevelRange,
   Spacing,
+  windowWidth,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
-import { FilterImg } from '@assets/images';
+import { ArrowRight, FilterImg, Location_marker } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
 import FriendListPopup from '../components/FriendsListPopup';
@@ -50,6 +53,18 @@ import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails
 import { SliderValues } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
+import LeftArrow from '@assets/images/leftArrow';
+import CircleBackButton from '@components/CircleBackButton';
+import CalendarDateComponent from '@components/CalendarDate';
+import moment from 'moment';
+import WhiteHeart from '@assets/images/whiteHeart';
+import RatingRange from '@assets/images/ratingRange';
+import AgeRate from '@assets/images/ageRate';
+import Players from '@assets/images/players';
+import ClubIcon from '@assets/images/clubIcon';
+import Card from '@components/Card';
+import { useFocusEffect } from '@react-navigation/native';
+import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -70,6 +85,26 @@ const GameFeed = () => {
     min: '',
     max: '',
   });
+
+  const [count, setCount] = useState(0);
+  const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
+
+  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
+
+  const { myPickupGames, fetchMyGames } = useGetMyPickupGames();
+
+  useFocusEffect(
+    useCallback(() => {
+      fetchMyGames(CountInt.count1);
+    }, []),
+  );
+  useEffect(() => {
+    setDate(moment().add(count, 'days').format(DateFormat.ddd_MMM_DD));
+  }, [count]);
+  const changeDate = days => {
+    setCount(days);
+  };
+
   useFetchLocation({ setLocation });
   const { searchedLocation, handleLocationSelect } = useHandleLocationSelect();
   const userProps = useUserTrackingProps();
@@ -98,7 +133,9 @@ const GameFeed = () => {
   }, []);
 
   useEffect(() => {
-    if (searchedLocation) setLocation(searchedLocation);
+    if (searchedLocation) {
+      setLocation(searchedLocation);
+    }
   }, [searchedLocation]);
 
   useEffect(() => {
@@ -209,7 +246,9 @@ const GameFeed = () => {
         friendsData => friendsData.friends[0].profile_image,
       );
     }
-    if (!profilePics.length) return null;
+    if (!profilePics.length) {
+      return null;
+    }
     return (
       <ProfileCircleHeader
         profileImages={profilePics}
@@ -260,11 +299,110 @@ const GameFeed = () => {
       />
     );
   };
+  const renderGame = item => {
+    return (
+      <Card cardStyle={styles.cardContainer}>
+        <View style={styles.viewContainer}>
+          <Text
+            content={moment(
+              item?.upcoming_game_days?.[0]?.start_time
+                ? item?.upcoming_game_days?.[0]?.start_time
+                : item?.past_game_days?.[0]?.start_time,
+            ).format(DateFormat.ddd_MMM_DD_h_MM_A)} //this text will replace with actuall data
+            numberOfLines={Spacing.small1}
+            style={styles.subHeadingText}
+          />
+          <View style={styles.favView}>
+            <WhiteHeart />
+          </View>
+        </View>
+        <View style={styles.textView}>
+          <RatingRange />
+          <Text
+            content={
+              item?.rating_range_from === CountInt.countMinus1 ||
+              item?.rating_range_to === CountInt.countMinus1
+                ? 'Labels.brackets.any'
+                : item?.rating_range_from + ' - ' + item?.rating_range_to
+            }
+            style={styles.text}
+          />
+        </View>
+        <View style={styles.textView}>
+          <AgeRate />
+          <Text
+            content={
+              item?.age_range_from === CountInt.countMinus1
+                ? 'Labels.brackets.any'
+                : item?.age_range_from + ' - ' + item?.age_range_to
+            }
+            style={styles.text}
+          />
+        </View>
+        <View style={styles.textView}>
+          <Players />
+          <Text content={item?.players_count} style={styles.text} />
+        </View>
+        <View style={styles.cardBottom}>
+          <View style={styles.footerView}>
+            <Location_marker
+              color={Color.aquaMarine1}
+              height={Spacing.large2}
+              width={Spacing.large2}
+            />
+            <Text content={item.location_description} style={styles.text} />
+          </View>
+          <View>
+            <ClubIcon />
+          </View>
+        </View>
+      </Card>
+    );
+  };
 
   const listViewContent = () => (
     <View style={styles.listView}>
-      <View style={styles.hrFlex}>
+      {/* <View style={styles.hrFlex}> */}
+      <View style={styles.header}>
+        <View style={styles.headerView}>
+          <Text
+            content="Labels.homeFeed.MySchedule"
+            style={styles.headingText}
+          />
+          <ArrowRight />
+        </View>
         <Text
+          content={'Labels.homeFeed.AddGame'}
+          style={[styles.headingText, { color: Color.arcticLime }]}
+        />
+      </View>
+
+      <FlatList
+        contentContainerStyle={[
+          globalStyles.marginTop16,
+
+          { width: windowWidth },
+        ]}
+        data={myPickupGames?.data ?? []}
+        renderItem={({ item }) => renderGame(item)}
+        keyExtractor={({ index }) => index + ''}
+        showsVerticalScrollIndicator={false}
+        ListHeaderComponent={locationListHeader}
+        ListFooterComponent={listFooterComponent}
+        ListEmptyComponent={noGameNearby}
+      />
+
+      <View style={styles.footerContainer}>
+        <TouchableOpacity onPress={() => changeDate(count - 1)}>
+          <CircleBackButton icon={<LeftArrow />} />
+        </TouchableOpacity>
+        <CalendarDateComponent date={date} />
+        <TouchableOpacity onPress={() => changeDate(count + 1)}>
+          <CircleBackButton icon={<ArrowRight />} />
+        </TouchableOpacity>
+      </View>
+      {/* </View> */}
+      {/* <Text
           content={getNearByContent()}
           fontFamily={Fonts.workSansMedium}
           fontSize={FontSizes.fontLarge2}
@@ -278,20 +416,19 @@ const GameFeed = () => {
             });
           }}>
           <FilterImg />
-        </TouchableOpacity>
-      </View>
-      <FlatList
-        data={nearByGameData?.locations ?? []}
-        extraData={nearByGameData?.locations ?? []}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={renderLocationCard}
-        ListHeaderComponent={locationListHeader}
-        ListFooterComponent={listFooterComponent}
-        ListEmptyComponent={noGameNearby}
-        contentContainerStyle={styles.flatlistStyle}
-        showsVerticalScrollIndicator={false}
-      />
+        </TouchableOpacity> */}
     </View>
+    // <FlatList
+    //   data={nearByGameData?.locations ?? []}
+    //   extraData={nearByGameData?.locations ?? []}
+    //   keyExtractor={(item, index) => index.toString()}
+    //   renderItem={renderLocationCard}
+    //   ListHeaderComponent={locationListHeader}
+    //   ListFooterComponent={listFooterComponent}
+    //   ListEmptyComponent={noGameNearby}
+    //   contentContainerStyle={styles.flatlistStyle}
+    //   showsVerticalScrollIndicator={false}
+    // />
   );
 
   const mapViewContent = () => {
@@ -344,9 +481,9 @@ const GameFeed = () => {
           gameList={gamesForLoc}
         />
       ) : null}
-      {isVisibleFriendsPopup ? (
+      {/* {isVisibleFriendsPopup ? (
         <FriendListPopup handleClose={() => setIsVisibleFriendsPopup(false)} />
-      ) : null}
+      ) : null} */}
       {isVisibleGamesFilter ? (
         <Filters
           filterData={GameFilterData}

@@ -30,7 +30,7 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontLarge6,
     lineHeight: Spacing.xxLarge3,
     fontFamily: Fonts.workSansMedium,
-    fontWeight:FontWeight.medium
+    fontWeight: FontWeight.medium,
   },
   secondaryText: {
     fontFamily: Fonts.sfProRegular,
@@ -50,14 +50,14 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
-    fontWeight:FontWeight.medium
+    fontWeight: FontWeight.medium,
   },
   header3: {
     fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
     marginLeft: Spacing.small2,
-    fontWeight:FontWeight.medium
+    fontWeight: FontWeight.medium,
   },
   normalText: {
     color: Color.white,
@@ -132,14 +132,14 @@ const globalStyles = StyleSheet.create({
     fontSize: FontSizes.fontLarge2,
     lineHeight: Spacing.xLarge3,
     fontFamily: Fonts.workSansMedium,
-    fontWeight:FontWeight.medium
+    fontWeight: FontWeight.medium,
   },
   topDisableTabText: {
     color: Color.aquaMarine1,
     fontSize: FontSizes.fontLarge2,
     lineHeight: Spacing.xLarge3,
     fontFamily: Fonts.workSansMedium,
-    fontWeight:FontWeight.medium
+    fontWeight: FontWeight.medium,
   },
   marginBottom8: {
     marginBottom: Spacing.small4,
@@ -287,7 +287,7 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontLarge6,
       lineHeight: Spacing.xxLarge3,
       fontFamily: Fonts.workSansMedium,
-      fontWeight:FontWeight.medium
+      fontWeight: FontWeight.medium,
     },
     secondaryText: {
       fontFamily: Fonts.sfProRegular,
@@ -307,13 +307,13 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontMedium1,
       lineHeight: Spacing.large3,
       fontFamily: Fonts.workSansMedium,
-      fontWeight:FontWeight.medium
+      fontWeight: FontWeight.medium,
     },
     header3: {
       fontSize: FontSizes.fontMedium1,
       lineHeight: Spacing.large3,
       fontFamily: Fonts.workSansMedium,
-      fontWeight:FontWeight.medium,
+      fontWeight: FontWeight.medium,
       marginLeft: Spacing.small2,
     },
     normalText: {
@@ -388,14 +388,14 @@ export const commonStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       fontSize: FontSizes.fontLarge2,
       lineHeight: Spacing.xLarge3,
       fontFamily: Fonts.workSansMedium,
-      fontWeight:FontWeight.medium
+      fontWeight: FontWeight.medium,
     },
     topDisableTabText: {
       color: Color.aquaMarine1,
       fontSize: FontSizes.fontLarge2,
       lineHeight: Spacing.xLarge3,
       fontFamily: Fonts.workSansMedium,
-      fontWeight:FontWeight.medium
+      fontWeight: FontWeight.medium,
     },
     marginBottom8: {
       marginBottom: Spacing.small4,
