@@ -9,17 +9,17 @@ import CustomSearch from '@components/CustomSearch';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
-  const [isListView, setIsListView] = useState<boolean>(false);
+  const [isListView, setIsListView] = useState<boolean>(true);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
 
   return (
     <>
-     <CustomSearch
+      <CustomSearch
         handleLocationSelect={handleLocationSelect}
         toggleFilter={setIsVisibleGamesNear}
         isFilterOpen={isVisibleGamesNear}
-        toggleListOrMapView={setIsListView}
-        isListOrMapView={isListView}
+        toggleListOrMapView={() => {}}
+        isListView={isListView}
       />
       <FlatList
         style={globalStyles.marginTop16}

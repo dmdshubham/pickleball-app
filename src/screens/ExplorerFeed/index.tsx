@@ -66,7 +66,7 @@ const ExploreFeed = ({ route }) => {
     };
 
     setTimeout(() => {
-      setSelectedOption(tabMapping[tabName] || exploreCourtDropdownOptions[0]);
+      setSelectedOption(tabMapping[tabName] || exploreCourtDropdownOptions[1]);
     }, Timeout.timeout50);
   }, [route?.params?.tabName, isFocused]);
 
@@ -131,7 +131,6 @@ const ExploreFeed = ({ route }) => {
             items={exploreCourtDropdownOptions}
             selectedItem={selectedOption}
             onSelectItem={setSelectedOption}
-            modalContainerStyle={styles.dropdownModalContainer}
             itemContainer={styles.itemContainer}
             headerStyle={styles.headerStyle}
           />
