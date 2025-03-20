@@ -4,19 +4,29 @@ import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
 import { PurchaseCardPros } from '../Types/types';
 import { getAssetsFullUrl } from '@utils/commonUtils';
+import ImageSlider from '@components/ImageSlider';
 
 const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
-  <TouchableOpacity
-    onPress={onCardPress}
+  <TouchableOpacity 
+    onPress={onCardPress} 
     style={styles.purchaseCardMainView}
+    disabled={item?.image?.length > 1 ? true : false}
   >
-    <View style={styles.purchaseCardImgView} >
-      <Image
-        style={styles.dealImg}
-        source={{ uri: getAssetsFullUrl(item.image) }}
-      />
-    </View>
-    <View style={styles.purchaseCardTextView}>
+    {item?.image?.length > 1 ? (
+      <View style={styles.purchaseCardImgView}>
+        <ImageSlider images={item.image} />
+      </View>
+    ) : (
+      <View style={styles.purchaseCardImgView}>
+        <Image
+          style={styles.dealImg}
+          source={{ uri: getAssetsFullUrl(item.image[0]) }}
+        />
+      </View>
+    )}
+    <TouchableOpacity 
+      onPress={onCardPress} 
+      style={styles.purchaseCardTextView}>
       <Text
         content={item.title}
         fontFamily={Fonts.sfProMedium}
@@ -45,7 +55,7 @@ const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
         fontSize={FontSizes.fontSmall2}
         style={styles.purchaseItemName}
       /> */}
-    </View>
+    </TouchableOpacity>
   </TouchableOpacity>
 );
 

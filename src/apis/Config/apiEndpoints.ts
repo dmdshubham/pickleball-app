@@ -11,6 +11,7 @@ import { EventsTourneyEndpointParams } from '@apis/Types';
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
+  AUTH: 'v1/users/sso/auth',
   EMAIL_LOOK_UP: 'v1/users/sso/user-email-lookup/',
   LOGOUT: 'v1/users/sso/logout',
   SIGNUP: 'v1/users/sso/register',
@@ -115,6 +116,8 @@ const API_ENDPOINTS = {
   SUBSTITUTE_PLAYER: `${PICKUP_GAME_ENDPOINT}/matches/substitute-player`,
   DUPLICATE_PICKUP_GAMES: 'v1/pickup-games/duplicate/',
   JOIN_PICKUP_GAMES_QR: 'v1/pickup-games/join-friend',
+  UPDATE_GAME_DAY_STATUS:'/v1/pickup-games/invitation/game_day/',
+  UPDATE_GAME_REQUEST:'/v1/pickup-games/invitation/game/',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

@@ -8,18 +8,18 @@ import {
   Height,
   ResizeMode,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 
 export const styles = StyleSheet.create({
   purchaseCardMainView: {
     borderRadius: BorderRadius.medium4,
     marginHorizontal: Spacing.large3,
     backgroundColor: Color.chineseBlack,
+    overflow: Overflow.HIDDEN,
   },
   purchaseCardImgView: {
     backgroundColor: Color.white,
     width: windowWidth - Spacing.xxxLarge3,
-    borderTopLeftRadius: BorderRadius.medium4,
-    borderTopRightRadius: BorderRadius.medium4,
     alignItems: Alignment.center,
   },
   dealImg: {

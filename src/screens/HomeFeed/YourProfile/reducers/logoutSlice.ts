@@ -1,4 +1,3 @@
-import { logoutAPI } from '@apis/Services/authApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { removeToken } from '@utils/storageUtils';

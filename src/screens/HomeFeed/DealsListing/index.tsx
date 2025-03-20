@@ -1,25 +1,30 @@
 import React, { useState } from 'react';
-import { FlatList, View } from 'react-native';
+import { FlatList, Linking, View } from 'react-native';
 import { styles } from './styles';
 import PurchaseCard from './PurchaseCard/PurchaseCard';
-import { navigate } from '@utils/navUtils';
-import { WEBVIEW } from '@constants/screens';
 import { PickleballCentral } from '@assets/images';
 import Text from '@components/Text';
 import { Fonts, FontSizes } from '@constants/common';
+import { alertBox, getImagesArrayFromStr, isValidUrl } from '@utils/commonUtils';
+import { Labels } from '@constants/labels';
 
 const DealsListing = ({ deals }) => {
   const [listData, setListData] = useState(deals);
 
   const openOfferDetails = (item) => {
     const link = item['Product URL'];
-    if(!link) return 
-    navigate(WEBVIEW, {
-      url: link
-    })
+    if (!link || !isValidUrl(link)) {
+      alertBox({
+        title: Labels.onboarding.Open_Email_Error,
+        message: Labels.homeFeed.newsError,
+      });
+      return;
+    }
+    Linking.openURL(link)
   }
 
   const renderListItem = ({ item }) => {
+      const imagesArray = getImagesArrayFromStr(item['Image URLs']);
       return (
         <PurchaseCard
           item={{
@@ -27,7 +32,7 @@ const DealsListing = ({ deals }) => {
             offerTag: item.title,
             description: item['Meta Description'],
             purchaseAmount: item.originalPrice,
-            image: item['Image URLs'],
+            image: imagesArray,
           }}
           onCardPress={()=>openOfferDetails(item)}
         />

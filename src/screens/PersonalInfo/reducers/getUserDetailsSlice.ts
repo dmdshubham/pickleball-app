@@ -1,6 +1,6 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { getUserDetailsAPI, loginAPI } from '@apis/Services/authApiService';
+import { getUserDetailsAPI } from '@apis/Services/authApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { UserDataTypeProps } from '../../../types/common';
@@ -54,5 +54,5 @@ const getUserDetailsSlice = createSlice({
       });
   },
 });
-export const {clearUserState} = getUserDetailsSlice.actions;
+export const { clearUserState } = getUserDetailsSlice.actions;
 export default getUserDetailsSlice.reducer;
