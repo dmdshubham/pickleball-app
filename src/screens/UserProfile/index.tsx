@@ -401,13 +401,7 @@ const UserProfile = ({}) => {
         ))}
       <Header
         goBack={() => goBack()}
-        title={
-          isLoggedinUser
-            ? t('Labels.contacts.myProfile')
-            : data?.first_name
-              ? data?.first_name + ' ' + data?.last_name
-              : null
-        }
+        title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
         rightElement={
           isLoggedinUser ? (
