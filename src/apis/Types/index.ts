@@ -113,3 +113,8 @@ export interface EventsTourneyEndpointParams {
   lat?: number;
   long?: number;
 }
+export interface NearByGameParams {
+  page: Number;
+  limit: Number;
+  date: string;
+}

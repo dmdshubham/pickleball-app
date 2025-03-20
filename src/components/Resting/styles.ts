@@ -22,5 +22,6 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.spacing3,
     fontWeight: FontWeight.heavy,
     color: Color.white,
+    textAlign: Alignment.center,
   },
 });

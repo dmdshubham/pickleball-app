@@ -38,9 +38,7 @@ export const styles = StyleSheet.create({
     width: Percentages.percent90,
   },
   cardContainer: {
-    marginHorizontal: Spacing.medium4,
     backgroundColor: Color.chineseBlack,
-    paddingHorizontal: Spacing.xxSmall,
     paddingBottom: Spacing.xxSmall,
   },
   viewContainer: {

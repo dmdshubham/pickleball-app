@@ -12,6 +12,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   contentContainer: {
     paddingBottom: Spacing.medium4,
+    paddingHorizontal: Spacing.large2,
     alignItems: Alignment.center,
   },
   columnWrapper: {

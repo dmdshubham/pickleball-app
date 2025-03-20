@@ -13,11 +13,13 @@ import {
   ImageBackground,
   FlatList,
   TouchableOpacity,
+  Dimensions,
 } from 'react-native';
 import { styles } from './styles';
 import { PaddleCards } from '@enums/ENUM';
 import { paddlesCountData } from '../../../data/DummyDataList';
 import { CardGridProps, CardItemProps, PaddleItem, StatsData } from './types';
+import { windowWidth } from '@constants/common';
 
 const imageMap: Record<string, any> = {
   [PaddleCards.GAMES]: GAME_IMAGE,
