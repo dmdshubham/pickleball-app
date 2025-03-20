@@ -78,6 +78,7 @@ export enum Color {
   jetBlack = '#060606',
   shadowGray = '#615F66',
   statusRed = '#B42318',
+  textLight = '#D5D7DA',
 }
 
 export enum BorderRadius {
@@ -248,6 +249,7 @@ export enum FlexDirection {
   row = 'row',
   wrap = 'wrap',
   columnReverse = 'column-reverse',
+  rowReverse = 'row-reverse',
 }
 
 export enum FontWeight {
@@ -310,9 +312,11 @@ export enum DateFormat {
   day = 'day',
   dddd_DD_MMM = 'dddd, DD MMM',
   YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]',
+  dddd_MMM_DD = 'dddd MMM DD',
   D_MMMMM = 'D MMMM',
   H_MM_A_Z = 'h:mm A z',
   ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mmA z',
+  dddd_D = 'dddd D',
 }
 
 export enum Alignment {
@@ -359,6 +363,7 @@ export enum Position {
 export enum ResizeMode {
   cover = 'cover',
   contain = 'contain',
+  stretch = 'stretch',
 }
 export enum Fonts {
   sfProLight = 'SF-Pro-Display-Light', // 300
@@ -374,6 +379,12 @@ export enum Fonts {
   workSansBold = 'WorkSans-Bold', // 700
   workSansExtraBold = 'WorkSans-ExtraBold', // 800
   workSansBlack = 'WorkSans-Black', // 900
+  interRegular = 'WorkSans-Regular', // 400
+  interMedium = 'WorkSans-Medium', // 500
+  interLight = 'WorkSans-Light', // 300
+  interSemiBold = 'WorkSans-SemiBold', // 600
+  interBold = 'WorkSans-Bold', // 700
+  interExtraBold = 'WorkSans-ExtraBold', // 800
 }
 
 export enum Height {
@@ -400,6 +411,7 @@ export enum Height {
   height120 = 120,
   height150 = 150,
   height170 = 170,
+  height192 = 192,
   height200 = 200,
   height220 = 220,
   height250 = 250,

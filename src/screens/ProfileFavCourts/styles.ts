@@ -147,6 +147,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       color: Color.aquaMarine1,
       fontSize: FontSizes.fontSmall4,
       marginLeft: Spacing.small5,
+      marginRight:Spacing.medium4
     },
     playingText: {
       color: Color.arcticLime,

@@ -1,7 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { ChangePasswordParams, LoginEndpointParams } from '@apis/Types';
+import { ChangePasswordParams } from '@apis/Types';
 import { changePassword } from '@redux/reducers/changePasswordSlice';
-import { useEffect } from 'react';
 
 export const useChangePassword = () => {
   const dispatch = useDispatch();

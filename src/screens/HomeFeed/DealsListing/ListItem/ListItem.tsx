@@ -18,7 +18,7 @@ const ListItem = ({ item, onCardPress }: ListItemProps) => {
       marginHorizontal: Spacing.medium3,
     }]}
   >
-    <ImageSlider images={item.images} imageWidth={getImageWidth()} />
+    <ImageSlider images={item.images} />
     <TouchableOpacity
       style={styles.listTextView}
       onPress={onCardPress}

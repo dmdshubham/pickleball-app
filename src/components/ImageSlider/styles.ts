@@ -1,10 +1,11 @@
-import { Alignment, BorderRadius, Color, Position, Spacing, Height } from "@constants/common";
+import { Alignment, BorderRadius, Color, Position, Spacing, Height, windowWidth, ResizeMode } from "@constants/common";
 import { StyleSheet } from "react-native";
 
 export const styles = StyleSheet.create({
     image: {
-      height: Height.height150,
-      resizeMode: 'cover',
+      width: windowWidth - Spacing.xxxLarge3,
+      height: Height.height314 ,
+      resizeMode: ResizeMode.cover,
     },
     yellowBoxView: {
         width: Spacing.xxLarge3,

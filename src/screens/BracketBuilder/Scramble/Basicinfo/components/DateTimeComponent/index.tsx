@@ -10,6 +10,7 @@ import {
   Fonts,
   FontSizes,
   Opacity,
+  Percentages,
 } from '@constants/common';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { CalendarGameType, CalenderMode } from '@enums/ENUM';
@@ -85,6 +86,7 @@ const DateTimeComponent = ({
     <View style={styles.monthSubContainer}>
       <View style={styles.rowCenter}>
         <TouchableOpacity
+          style={{ width: Percentages.percent48 }}
           activeOpacity={Opacity.opacity7}
           onPress={() => setShowCalendar(true)}>
           <View style={styles.dateTextContainer}>
@@ -94,21 +96,22 @@ const DateTimeComponent = ({
                   ? moment(selectedDate).format(DateFormat.MMM_DD_YYYY)
                   : 'Labels.gameScreen.Date'
               }
-              fontFamily={Fonts.workSansMedium}
-              fontSize={rf(FontSizes.fontMedium3)}
+              fontFamily={Fonts.interRegular}
+              fontSize={rf(FontSizes.fontMedium1)}
               color={selectedDate ? Color.white : Color.dimGray}
             />
             <ArrowDown />
           </View>
         </TouchableOpacity>
         <TouchableOpacity
+          style={{ width: Percentages.percent48 }}
           activeOpacity={Opacity.opacity7}
           onPress={() => showDatePicker()}>
-          <View style={[styles.dateTextContainer, styles.marginLeftLarge2]}>
+          <View style={[styles.dateTextContainer]}>
             <Text
               content={selectedTime ? selectedTime : 'Labels.gameScreen.time'}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={rf(FontSizes.fontMedium3)}
+              fontFamily={Fonts.interRegular}
+              fontSize={rf(FontSizes.fontMedium1)}
               color={selectedTime ? Color.white : Color.dimGray}
             />
             <ArrowDown />

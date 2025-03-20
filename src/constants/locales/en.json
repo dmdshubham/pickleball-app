@@ -84,7 +84,11 @@
     "START_MATCHES": "Start matches",
     "CREATE_A_GAME": "Create a game",
     "NO": "No",
-    "CONTINUE_ANYWAY": "Continue anyway"
+    "CONTINUE_ANYWAY": "Continue anyway",
+    "GO_TO_GAME_DAY": "Go to game day",
+    "PLAYING": "Playing",
+    "NOT_PLAYING": "Not playing",
+    "WAITING_LIST": "Waiting list"
   },
 
   "Placeholders": {
@@ -280,7 +284,7 @@
       "NoGame": "No games have been created near you.",
       "CreateGame": "Create Game",
       "NoCourts": "We don’t have any courts listed in your area.",
-      "AddCourt": "Add a court",
+      "AddCourt": "Add new",
       "NoFriends": "No friends have created any games near you.",
       "NoFriendsAdded": "You haven’t added any friends.",
       "People": "people",
@@ -300,7 +304,8 @@
       "NoLocationFriendsText": "Allow access to your location to see all the friends near you.",
       "NearCurrentLocation": "Near Current location",
       "SearchForCourt": "Search for the court",
-      "ShowOnlyFavorites": "Show only favorites"
+      "ShowOnlyFavorites": "Show only favorites",
+      "EmptyCourt": "No Clubs or Courts available right now"
     },
     "gameScreen": {
       "Game": "Game",
@@ -356,6 +361,7 @@
       "DealsHeader": "Exclusive pickleball deals broad to you by Pickleball Central",
       "NoDeals": "Oops! New offers coming soon.\nTry back later.",
       "NoNews": "Huh.. Looks like there is no news at the moment. Try back later.",
+      "LessThanHour": "Less than an hour ago",
       "Games_near_you": "Games nearby",
       "Tournaments_near_you": "Tournaments nearby",
       "Friends_looking": "Looking to play a game",
@@ -716,7 +722,7 @@
       "scrambleTitle": "Scramble",
       "scrambleInfoDesc": "Enter the details to set up your new pickup game!",
       "eventName": "Event Name *",
-      "enterEventName": "enter event name",
+      "enterEventName": "Enter event name",
       "ageRange": "Age range",
       "waitingList": "Use waiting list",
       "playoff": "Playoff",
@@ -733,6 +739,7 @@
       "maxTeams": "Max Teams",
       "unlimited": "unlimited",
       "dateTime": "Date & time *",
+      "repeatGame": "Repeat Game",
       "repeat": "Repeat *",
       "never": "never",
       "searchPlayers": "Search Players",
@@ -746,7 +753,7 @@
       "allowInvitePlayers": "Allow players to invite others",
       "addLocation": "Add location",
       "roundRobin": "Round Robin",
-      "bracketType": "Bracket type",
+      "bracketType": "Bracket type *",
       "starts": "Starts",
       "ends": "Ends",
       "endRepeat": "End repeat *",
@@ -762,7 +769,7 @@
       "H2H": "H2H",
       "PD%": "PD%",
       "H2H%": "H2H%",
-      "select": "select"
+      "select": "Select"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",
@@ -852,7 +859,15 @@
       "scoreFormatDoNotMatch": "Scores entered do not match the scoring format.",
       "anyCourt": "Any Court",
       "court": " Court",
-      "comingSoon": "Coming Soon...!"
+      "comingSoon": "Coming Soon...!",
+      "youHaveBeenInvited": "You have been invited",
+      "updateStatus": "Update Status",
+      "currentStatus": "Current status:",
+      "inviteAccepted": "Invite accepted",
+      "thankyouForAccepting": "Thank you for accepting the invite.",
+      "nextGameDay": "Next game day:",
+      "pleaseSetYourStatus": "Please set you status.",
+      "currentGameDayIsFull": "Looks like the current game day is full."
     },
     "toast": {
       "success": "Success",
@@ -965,6 +980,8 @@
     "banUserHeading": "Ban User",
     "banUserDesc": "Are you sure you want to ban this user permanently?",
     "samePlayerAlert": "The selected 'In' and 'Out' players cannot be the same. Please choose different players.",
-    "joinFriendWithQr": "Your Friend is joined game successfully!"
+    "joinFriendWithQr": "Your Friend is joined game successfully!",
+    "areYouSureWantToDeclineInvitation": "Are you sure you want to decline this invitation?",
+    "decliningTheInvitation": "Declining the invitation"
   }
 }

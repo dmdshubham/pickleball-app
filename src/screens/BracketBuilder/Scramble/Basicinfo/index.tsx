@@ -104,7 +104,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const routeFromName = propRouteFrom ? propRouteFrom : routeRouteFrom;
   const [eventName, setEventName] = useState('');
   const [bracketType, setBracketType] = useState<string | number>(
-    gameFormatId == CountInt.count1 ? CountInt.count7 : CountInt.count0,
+    gameFormatId == CountInt.count1 ? CountInt.count7 : '',
   );
   const [maxPlayer, setMaxPlayer] = useState<string | number>('');
   const [gender, setGender] = useState<string | number>('');
@@ -143,6 +143,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
   const [pickupGameFormatId, setPickupGameFormatId] =
     useState<number>(gameFormatId);
+
+  // Previous sate
+  const [selectedPreviousStartDate, setSelectedPreviousStartDate] =
+    useState<string>('');
+  const [selectedPreviousStartTime, setSelectedPreviousStartTime] =
+    useState<string>('');
+  const [repeatPreviousValue, setRepeatPreviousValue] = useState<
+    string | number
+  >('');
+  const [repeatPreviousEndValue, setRepeatPreviousEndValue] = useState<
+    string | number
+  >('');
+  const [selectedPreviousEndRepeatDate, setSelectedPreviousEndRepeatDate] =
+    useState<string>('');
 
   const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
@@ -230,14 +244,31 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           .local()
           .format(DATE_FORMATS.YYYYMMDD),
       );
+      setSelectedPreviousStartDate(
+        moment(pickupGameData?.pickup_game?.date_time_start)
+          .local()
+          .format(DATE_FORMATS.YYYYMMDD),
+      );
       setSelectedStartTime(
         moment(pickupGameData?.pickup_game?.date_time_start)
           .local()
           .format(DATE_FORMATS.hmma),
       );
+      setSelectedPreviousStartTime(
+        moment(pickupGameData?.pickup_game?.date_time_start)
+          .local()
+          .format(DATE_FORMATS.hmma),
+      );
       setRepeatValue(pickupGameData?.pickup_game?.repeated);
+      setRepeatPreviousValue(pickupGameData?.pickup_game?.repeated);
       setRepeatEndValue(pickupGameData?.pickup_game?.end_repeated);
+      setRepeatPreviousEndValue(pickupGameData?.pickup_game?.end_repeated);
       setSelectedEndRepeatDate(
+        moment(pickupGameData?.pickup_game?.end_repeated_time)
+          .local()
+          .format(DATE_FORMATS.YYYYMMDD),
+      );
+      setSelectedPreviousEndRepeatDate(
         moment(pickupGameData?.pickup_game?.end_repeated_time)
           .local()
           .format(DATE_FORMATS.YYYYMMDD),
@@ -312,6 +343,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const hasAllRequiredFields = () => {
     return (
       eventName &&
+      bracketType &&
       gender &&
       selectedScoreFormat &&
       selectedStartDate &&
@@ -348,6 +380,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     ) {
       return ShowGlobalToast('Alert.ratingRangeError', ToastEnumType.error);
     }
+
+    let isChangeDateTime = false;
+    if (
+      selectedPreviousStartDate !== selectedStartDate ||
+      selectedPreviousStartTime !== selectedStartTime ||
+      repeatPreviousValue !== repeatValue ||
+      repeatPreviousEndValue !== repeatEndValue ||
+      selectedPreviousEndRepeatDate !== selectedEndRepeatDate
+    ) {
+      isChangeDateTime = true;
+    }
+
     const data = {
       bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
       format_id: bracketType,
@@ -394,7 +438,34 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
         });
       }
     } else {
-      editPickupGame(data, gameId);
+      const notChangedDateData = {
+        bracket_format_id: CountInt.count4, // TODO : It is static "4" for Scramble and Round robin
+        format_id: bracketType,
+        name: eventName,
+        gender: gender,
+        age_range_from: fromValue != '' ? parseInt(fromValue) : -1,
+        age_range_to: toValue != '' ? parseInt(toValue) : -1,
+        rating_range_from: ratingFrom != '' ? parseFloat(ratingFrom) : -1,
+        rating_range_to: ratingTo != '' ? parseFloat(ratingTo) : -1,
+        score_format_id: parseInt(selectedScoreFormat),
+        max_players: maxPlayer != '' ? maxPlayer : -1,
+        location_description: location?.court_name
+          ? location?.court_name?.trim()
+          : '',
+        system_location_id: location?.location_id ? location?.location_id : -1,
+        use_waiting_list: isWaitingList,
+        stop_automation_prior_to_start: automationValue,
+        playoff_format: isPlayOff,
+        set_private: isPrivet,
+        allow_players_to_invite_others: allowInvite,
+        count_in_dupr_ratings: countRating,
+        specify_how_many_per_group_move_on: specifyGroupMoveValue,
+        playoff_format_type: playoffFormatValue,
+        game_format_id: isEdit ? '' : pickupGameFormatId,
+        allow_players_to_enter_score: allowToEditScore,
+      };
+
+      editPickupGame(isChangeDateTime ? data : notChangedDateData, gameId);
     }
   };
 
@@ -537,13 +608,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 ? 'Labels.scramble.scrambleTitle'
                 : 'Labels.scramble.roundRobin'
             }
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontLarge4}
+            fontFamily={Fonts.workSansSemiBold}
+            fontSize={FontSizes.fontLarge2}
             style={styles.setLoc}
           />
           <Text
             content={'Labels.scramble.scrambleInfoDesc'}
-            fontFamily={Fonts.workSansMedium}
+            fontFamily={Fonts.interRegular}
             fontSize={FontSizes.fontMedium1}
             style={styles.setDesc}
           />
@@ -555,6 +626,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
               placeholder={'Labels.scramble.enterEventName'}
               label={'Labels.scramble.eventName'}
               containerStyle={styles.innerInputStyle}
+              inputStyle={styles.inputStyle}
             />
           </View>
           {pickupGameFormatId == CountInt.count2 ? (
@@ -568,7 +640,12 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 value={bracketType}
                 setValue={setBracketType}
                 placeholder={t('Labels.scramble.select')}
-                dropDownStyle={styles.marginBottomlarge1}
+                dropDownStyle={[
+                  styles.dropDownStyle,
+                  { marginBottom: Spacing.large1 },
+                ]}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.placeholderStyle}
               />
             </>
           ) : null}
@@ -580,18 +657,21 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             value={gender}
             setValue={setGender}
             placeholder={t('Labels.scramble.select')}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
           />
 
           <Text
             content={'Labels.scramble.ageRange'}
-            style={[styles.label, styles.marginBottomSmall3]}
+            style={[styles.mainLabel, styles.marginBottomSmall3]}
           />
 
           <View style={styles.rowFlex}>
-            <View>
+            <View style={{ width: Percentages.percent48 }}>
               <Text
                 content={'Labels.scramble.from'}
-                style={[styles.label, styles.marginBottomSmall3]}
+                style={[styles.label, styles.marginVerticalMedium1]}
               />
               <TextInput
                 style={styles.maxPlayerInput}
@@ -603,17 +683,13 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 maxLength={Length.length2}
               />
             </View>
-            <View>
+            <View style={{ width: Percentages.percent48 }}>
               <Text
                 content={'Labels.scramble.to'}
-                style={[
-                  styles.label,
-                  styles.marginBottomSmall3,
-                  { marginLeft: Spacing.large2 },
-                ]}
+                style={[styles.label, styles.marginVerticalMedium1]}
               />
               <TextInput
-                style={[styles.maxPlayerInput, { marginLeft: Spacing.large2 }]}
+                style={[styles.maxPlayerInput, { marginRight: Spacing.small5 }]}
                 placeholder={t('Labels.scramble.any')}
                 placeholderTextColor={Color.dimGray}
                 keyboardType={InputMode.numeric}
@@ -626,14 +702,14 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
           <Text
             content={'Labels.scramble.ratingRange'}
-            style={[styles.label, styles.marginBottomSmall3]}
+            style={[styles.mainLabel, styles.marginBottomSmall3]}
           />
 
           <View style={styles.rowFlex}>
-            <View>
+            <View style={{ width: Percentages.percent48 }}>
               <Text
                 content={'Labels.scramble.from'}
-                style={[styles.label, styles.marginBottomSmall3]}
+                style={[styles.label, styles.marginVerticalMedium1]}
               />
               <TextInput
                 style={styles.maxPlayerInput}
@@ -646,23 +722,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 maxLength={Length.length5}
               />
             </View>
-            <View>
+            <View style={{ width: Percentages.percent48 }}>
               <Text
                 content={'Labels.scramble.to'}
-                style={[
-                  styles.label,
-                  styles.marginBottomSmall3,
-                  { marginLeft: Spacing.large2 },
-                ]}
+                style={[styles.label, styles.marginVerticalMedium1]}
               />
               <TextInput
-                style={[styles.maxPlayerInput, { marginLeft: Spacing.large2 }]}
+                style={[styles.maxPlayerInput, { marginRight: Spacing.small5 }]}
                 placeholder={t('Labels.scramble.any')}
                 placeholderTextColor={Color.dimGray}
                 keyboardType={InputMode.numeric}
                 defaultValue={ratingTo}
                 onChangeText={val => handleRatingInput(val, setRatingTo)}
-                // onChangeText={val => setRatingTo(val)}
                 onBlur={() => onBlurFunction(ratingTo, setRatingTo)}
                 maxLength={Length.length5}
               />
@@ -679,6 +750,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             value={selectedScoreFormat}
             setValue={setSelectedScoreFormat}
             placeholder={t('Labels.scramble.scoreFormatPlaceholder')}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
           />
 
           <Text
@@ -695,6 +769,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             value={maxPlayer}
             setValue={val => setMaxPlayer(val)}
             placeholder={t('Labels.scramble.unlimited')}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
           />
 
           <Text
@@ -710,8 +787,17 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           />
 
           <Text
+            content={'Labels.scramble.repeatGame'}
+            style={[styles.label, styles.marginVerticalMedium1]}
+          />
+
+          <Text
             content={'Labels.scramble.repeat'}
-            style={[styles.label, styles.marginBottomSmall3]}
+            style={[
+              styles.label,
+              styles.marginVerticalMedium1,
+              styles.marginLeftLarge2,
+            ]}
           />
 
           <CustomeDropDown
@@ -719,6 +805,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             value={repeatValue}
             setValue={val => setRepeatValue(val)}
             placeholder={t('Labels.scramble.select')}
+            dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
           />
 
           {repeatValue === BracketBuilderEnum.REPEAT_NEVER ||
@@ -726,7 +815,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             <>
               <Text
                 content={'Labels.scramble.endRepeat'}
-                style={[styles.label, styles.marginBottomSmall3]}
+                style={[
+                  styles.label,
+                  styles.marginBottomSmall3,
+                  styles.marginLeftLarge2,
+                ]}
               />
 
               <CustomeDropDown
@@ -734,6 +827,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
                 value={repeatEndValue}
                 setValue={val => setRepeatEndValue(val)}
                 placeholder={t('Labels.scramble.select')}
+                dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.placeholderStyle}
               />
             </>
           )}
@@ -742,15 +838,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             <>
               <Text
                 content={'Labels.scramble.endRepeatDate'}
-                style={[styles.label, styles.marginBottomSmall3]}
+                style={[
+                  styles.label,
+                  styles.marginBottomSmall3,
+                  styles.marginLeftLarge2,
+                ]}
               />
-
-              <DateTimeComponent
-                selectedDate={selectedEndRepeatDate}
-                setSelectedDate={setSelectedEndRepeatDate}
-                setSelectedTime={setSelectedEndRepeatTime}
-                selectedTime={selectedEndRepeatTime}
-              />
+              <View style={styles.marginLeftLarge2}>
+                <DateTimeComponent
+                  selectedDate={selectedEndRepeatDate}
+                  setSelectedDate={setSelectedEndRepeatDate}
+                  setSelectedTime={setSelectedEndRepeatTime}
+                  selectedTime={selectedEndRepeatTime}
+                />
+              </View>
             </>
           ) : null}
 
@@ -802,13 +903,20 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             <>
               <Text
                 content={'Labels.scramble.stopAutomationPrior'}
-                style={[styles.label, styles.marginBottomSmall3]}
+                style={[
+                  styles.label,
+                  styles.marginBottomSmall3,
+                  styles.marginLeftLarge2,
+                ]}
               />
               <CustomeDropDown
                 data={scrambleStopAutomationPriorData}
                 value={automationValue}
                 setValue={val => setAutomationValue(val)}
                 placeholder={t('Labels.scramble.any')}
+                dropDownStyle={[styles.dropDownStyle, styles.marginLeftLarge2]}
+                placeholderStyle={styles.placeholderStyle}
+                selectedTextStyle={styles.placeholderStyle}
               />
             </>
           )}

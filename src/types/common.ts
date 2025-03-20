@@ -64,9 +64,8 @@ export interface Court {
   type: string;
   joiningCode: string;
   channel_url: string;
-  state_abbreviation:string;
-  country_abbreviation:string
-
+  state_abbreviation: string;
+  country_abbreviation: string;
 }
 
 export interface Location {
@@ -543,6 +542,27 @@ export interface GetPickupGameResponseTypes {
   pickup_game: GetPickupGameTypes;
   pickup_game_days: PickupGameDaysTypes[] | null;
   is_Delete_enabled: boolean;
+  organizer: {
+    organizer_uuid: string;
+    organizer_game_id: string;
+    organizer_email: string;
+    organizer_first_name: string;
+    organizer_last_name: string;
+    organizer_handle: null | string;
+    organizer_profile_image: string;
+  };
+  upcoming_game_days: {
+    uuid: string;
+    start_time: string;
+    status: string;
+    user_status: string;
+  }[];
+  past_game_days: {
+    uuid: string;
+    start_time: string;
+    status: string;
+    user_status: string;
+  }[];
 }
 
 export interface EditPickupGameSuccessTypes {
@@ -750,4 +770,38 @@ export interface UpdatedMatchesType {
     country: string;
     uuid: string;
   };
+}
+
+export interface JWTIdTokenPayload {
+  at_hash: string;
+  aud: string[];
+  auth_time: number;
+  email: string;
+  exp: number;
+  iat: number;
+  iss: string;
+  jti: string;
+  rat: number;
+  sid: string;
+  sub: string;
+}
+
+export interface JWTAccessTokenPayload {
+  aud: string[];
+  client_id: string;
+  exp: number;
+  ext: {
+    pb_user_token: string;
+  };
+  iat: number;
+  iss: string;
+  jti: string;
+  nbf: number;
+  scp: string[];
+  sub: string;
+}
+
+export interface JWTPayload {
+  idToken: JWTIdTokenPayload;
+  accessToken: JWTAccessTokenPayload;
 }

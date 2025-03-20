@@ -252,7 +252,7 @@ export const Labels = {
     NoGame: 'No games have been created near you.',
     CreateGame: 'Create Game',
     NoCourts: 'We don’t have any courts listed in your area.',
-    AddCourt: 'Add a court',
+    AddCourt: 'Add new',
     NoFriends: 'No friends have created any games near you.',
     NoFriendsAdded: 'You haven’t added any friends.',
     People: 'people',
@@ -272,7 +272,8 @@ export const Labels = {
       'Allow access to your location to see all the friends near you.',
     CourtAndClub:'Clubs & Courts',
     LookingToPlay:'Looking to play',
-    ShowOnlyFavorites:'Show only favorites'
+    ShowOnlyFavorites:'Show only favorites',
+    EmptyCourt: 'No Clubs or Courts available right now'
   },
   gameScreen: {
     Game: 'Game',

@@ -42,6 +42,9 @@ export interface Invite {
   players_count: number;
   invited_on: string;
   organizer: GamesOrganizerDataType;
+  game_day_id: string;
+  game_day_start_time:string;
+  game_format_id: number
 }
 
 export interface GamesOrganizerDataType {

@@ -1,6 +1,5 @@
-import { Alignment, Color, Fonts, FontSizes, Spacing } from '@constants/common';
+import { Alignment, Color, Dimension, Fonts, FontSizes, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
-import { CARD_HEIGHT, CARD_WIDTH } from '.';
 
 export const styles = StyleSheet.create({
   container: {
@@ -16,7 +15,6 @@ export const styles = StyleSheet.create({
   cardContainer: {
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    width: CARD_WIDTH,
-    height: CARD_HEIGHT,
+    flex:Dimension.xxxxSmall2,
   },
 });

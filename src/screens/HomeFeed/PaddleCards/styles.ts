@@ -49,4 +49,5 @@ export const styles = StyleSheet.create({
   bgImage: {
     borderRadius: BorderRadius.medium4,
   },
+  margin: { paddingHorizontal: Spacing.small1 },
 });
