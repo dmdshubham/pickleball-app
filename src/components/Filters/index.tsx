@@ -83,7 +83,7 @@ const Filters = ({
                 },
                 styles.optionWrapper,
               ]}>
-              <Text content={item.title} style={styles.optionText} />
+              <Text content={item?.title} style={styles.optionText} />
             </TouchableOpacity>
           ))}
       </View>

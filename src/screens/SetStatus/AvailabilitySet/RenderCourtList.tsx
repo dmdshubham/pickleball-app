@@ -13,7 +13,7 @@ export const RenderCourtList = (item: {
 }) => {
   return (
     <View style={styles.courtListView}>
-      {item.isFav ? (
+      {item?.isFav ? (
         <Pink_heart />
       ) : (
         <View style={styles.courtFavHeading}>

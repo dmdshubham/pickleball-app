@@ -311,7 +311,8 @@ export enum DateFormat {
   dddd_DD_MMM = 'dddd, DD MMM',
   YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]',
   D_MMMMM = 'D MMMM',
-  H_MM_A_Z= 'h:mm A z'
+  H_MM_A_Z = 'h:mm A z',
+  ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mmA z',
 }
 
 export enum Alignment {
@@ -604,6 +605,7 @@ export enum SliceNames {
   startOverMatches = 'startOverMatches',
   homeFeedStats = 'homeFeedStats',
   eventsTourney = 'eventsTourney',
+  nearByGame = 'nearbyGame',
 }
 
 export enum GameType {

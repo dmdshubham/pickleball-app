@@ -8,6 +8,7 @@ import {
   Percentages,
   Fonts,
   FontSizes,
+  Position,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -56,6 +57,10 @@ export const styles = StyleSheet.create({
     width: Percentages.percent90,
     marginHorizontal: Spacing.medium4,
     marginVertical: Spacing.medium4,
+    position: Position.absolute,
+    bottom: Spacing.large2,
+    paddingTop: 20,
+    backgroundColor: Color.black,
   },
   subHeadingText: {
     fontFamily: Fonts.workSansSemiBold,
@@ -64,7 +69,6 @@ export const styles = StyleSheet.create({
     width: Percentages.percent90,
   },
   cardContainer: {
-    marginHorizontal: Spacing.medium4,
     backgroundColor: Color.chineseBlack,
     paddingHorizontal: Spacing.xxSmall,
     paddingBottom: Spacing.xxSmall,
@@ -112,4 +116,9 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   emptyView: { alignSelf: Alignment.center, width: Percentages.percent90 },
+  lastRow: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    width: Percentages.percent90,
+  },
 });

@@ -24,13 +24,13 @@ const ListItem = ({
 }: LocationListItemProps) => {
   const isGuestLogin = isGuestUser();
   const getGameCountContent = () => {
-    return `${item.gamesCount} ${Labels.gameScreen.Game}${item.gamesCount != '1' ? 's' : ''}`;
+    return `${item?.gamesCount} ${Labels.gameScreen.Game}${item?.gamesCount != '1' ? 's' : ''}`;
   };
 
   const getLocationIcon = () => {
     if (isGuestLogin) {
       return <LocationWhite />;
-    } else if (item.isFavorite) {
+    } else if (item?.isFavorite) {
       return <FavouriteSelected />;
     } else {
       return <LocBlack />;
@@ -47,7 +47,7 @@ const ListItem = ({
       {leftIcon ? leftIcon : getLocationIcon()}
       <View style={styles.headingTitleView}>
         <Text
-          content={item.title}
+          content={item?.title}
           fontFamily={Fonts.workSansSemiBold}
           fontSize={FontSizes.fontMedium5}
         />
@@ -57,11 +57,11 @@ const ListItem = ({
             fontFamily={Fonts.sfProSemibold}
             fontSize={FontSizes.fontSmall2}
           />
-          {item.openPlayCount != '0' && (
+          {item?.openPlayCount != '0' && (
             <View style={styles.flexDirRow}>
               <View style={globalStyles.dotSeperator} />
               <Text
-                content={`${item.openPlayCount} ${Labels.gameScreen.openPlay}`}
+                content={`${item?.openPlayCount} ${Labels.gameScreen.openPlay}`}
                 fontFamily={Fonts.sfProSemibold}
                 fontSize={FontSizes.fontSmall2}
               />

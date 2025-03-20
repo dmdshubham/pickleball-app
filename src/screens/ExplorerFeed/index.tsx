@@ -103,7 +103,14 @@ const ExploreFeed = ({ route }) => {
   const renderTabContent = () => {
     switch (selectedOption?.label) {
       case Labels.exploreScreen.Games:
-        return <GameFeed searchedLocation={selectedLocation} />;
+        return (
+          <GameFeed
+            searchedLocation={selectedLocation}
+            refreshController={refreshController}
+            locationChange={newLocation => locationChange(newLocation)}
+            searchText={searchText}
+          />
+        );
       case Labels.exploreScreen.CourtAndClub:
         return (
           <Courts

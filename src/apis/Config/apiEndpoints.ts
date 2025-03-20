@@ -44,6 +44,7 @@ const API_ENDPOINTS = {
   UPCOMING_GAME: `${GAME_ENDPOINT}/upcoming`,
   JOIN_COURT: `${LOCATION_ENDPOINT}/join-court`,
   HOME_FEED_STATS: 'v1/users/homefeed/stats',
+  NEAR_BY_GAME: 'v1/pickup-games/nearby',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,

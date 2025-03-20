@@ -7,19 +7,16 @@ import {
   Color,
   CountInt,
   DateFormat,
-  FontSizes,
-  Fonts,
   MapRadius,
+  Percentages,
   SkillLevelRange,
   Spacing,
-  windowWidth,
 } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
-import { ArrowRight, FilterImg, Location_marker } from '@assets/images';
+import { ArrowRight, Location_marker } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
-import FriendListPopup from '../components/FriendsListPopup';
 import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
@@ -36,7 +33,6 @@ import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { GamesProps } from './types';
 import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import LocationDeniedView from '@components/LocationDeniedView';
 import DeviceInfo from 'react-native-device-info';
@@ -56,7 +52,7 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import LeftArrow from '@assets/images/leftArrow';
 import CircleBackButton from '@components/CircleBackButton';
 import CalendarDateComponent from '@components/CalendarDate';
-import moment from 'moment';
+import moment from 'moment-timezone';
 import WhiteHeart from '@assets/images/whiteHeart';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
@@ -64,7 +60,7 @@ import Players from '@assets/images/players';
 import ClubIcon from '@assets/images/clubIcon';
 import Card from '@components/Card';
 import { useFocusEffect } from '@react-navigation/native';
-import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
+import { useNearByGame } from '@hooks/useNearByGame';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -89,13 +85,16 @@ const GameFeed = () => {
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
 
-  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
-
-  const { myPickupGames, fetchMyGames } = useGetMyPickupGames();
+  const { data, getNearByGame } = useNearByGame();
 
   useFocusEffect(
     useCallback(() => {
-      fetchMyGames(CountInt.count1);
+      const params = {
+        page: CountInt.count1,
+        limit: CountInt.count10,
+        date: moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      };
+      getNearByGame(params);
     }, []),
   );
   useEffect(() => {
@@ -308,7 +307,9 @@ const GameFeed = () => {
               item?.upcoming_game_days?.[0]?.start_time
                 ? item?.upcoming_game_days?.[0]?.start_time
                 : item?.past_game_days?.[0]?.start_time,
-            ).format(DateFormat.ddd_MMM_DD_h_MM_A)} //this text will replace with actuall data
+            )
+              .tz(moment.tz.guess())
+              .format(DateFormat.ddd_MM_D_h_mmA_z)}
             numberOfLines={Spacing.small1}
             style={styles.subHeadingText}
           />
@@ -339,30 +340,34 @@ const GameFeed = () => {
             style={styles.text}
           />
         </View>
-        <View style={styles.textView}>
-          <Players />
-          <Text content={item?.players_count} style={styles.text} />
-        </View>
-        <View style={styles.cardBottom}>
-          <View style={styles.footerView}>
-            <Location_marker
-              color={Color.aquaMarine1}
-              height={Spacing.large2}
-              width={Spacing.large2}
-            />
-            <Text content={item.location_description} style={styles.text} />
+        <View style={styles.lastRow}>
+          <View style={styles.textView}>
+            <Players />
+            <Text content={item?.players_count} style={styles.text} />
           </View>
-          <View>
-            <ClubIcon />
-          </View>
+          <ClubIcon />
         </View>
+
+        {item.location_description ? (
+          <View style={styles.cardBottom}>
+            <View style={styles.footerView}>
+              <Location_marker
+                color={Color.aquaMarine1}
+                height={Spacing.large2}
+                width={Spacing.large2}
+              />
+              <Text content={item.location_description} style={styles.text} />
+            </View>
+          </View>
+        ) : (
+          <View style={globalStyles.marginBottom11} />
+        )}
       </Card>
     );
   };
 
   const listViewContent = () => (
     <View style={styles.listView}>
-      {/* <View style={styles.hrFlex}> */}
       <View style={styles.header}>
         <View style={styles.headerView}>
           <Text
@@ -380,10 +385,9 @@ const GameFeed = () => {
       <FlatList
         contentContainerStyle={[
           globalStyles.marginTop16,
-
-          { width: windowWidth },
+          { height: Percentages.percent70 },
         ]}
-        data={myPickupGames?.data ?? []}
+        data={data?.data ?? []}
         renderItem={({ item }) => renderGame(item)}
         keyExtractor={({ index }) => index + ''}
         showsVerticalScrollIndicator={false}
@@ -391,44 +395,7 @@ const GameFeed = () => {
         ListFooterComponent={listFooterComponent}
         ListEmptyComponent={noGameNearby}
       />
-
-      <View style={styles.footerContainer}>
-        <TouchableOpacity onPress={() => changeDate(count - 1)}>
-          <CircleBackButton icon={<LeftArrow />} />
-        </TouchableOpacity>
-        <CalendarDateComponent date={date} />
-        <TouchableOpacity onPress={() => changeDate(count + 1)}>
-          <CircleBackButton icon={<ArrowRight />} />
-        </TouchableOpacity>
-      </View>
-      {/* </View> */}
-      {/* <Text
-          content={getNearByContent()}
-          fontFamily={Fonts.workSansMedium}
-          fontSize={FontSizes.fontLarge2}
-          style={globalStyles.header2}
-        />
-        <TouchableOpacity
-          onPress={() => {
-            setIsVisibleGamesFilter(true);
-            amplitudeTrackEvent(amplitudeEvents.FILTER, userProps, {
-              screenName: EXPLORE_FEED,
-            });
-          }}>
-          <FilterImg />
-        </TouchableOpacity> */}
     </View>
-    // <FlatList
-    //   data={nearByGameData?.locations ?? []}
-    //   extraData={nearByGameData?.locations ?? []}
-    //   keyExtractor={(item, index) => index.toString()}
-    //   renderItem={renderLocationCard}
-    //   ListHeaderComponent={locationListHeader}
-    //   ListFooterComponent={listFooterComponent}
-    //   ListEmptyComponent={noGameNearby}
-    //   contentContainerStyle={styles.flatlistStyle}
-    //   showsVerticalScrollIndicator={false}
-    // />
   );
 
   const mapViewContent = () => {
@@ -446,7 +413,13 @@ const GameFeed = () => {
 
   return (
     <View style={styles.container}>
-      <CustomSearch handleLocationSelect={handleLocationSelect} />
+      <CustomSearch
+        handleLocationSelect={handleLocationSelect}
+        toggleFilter={setIsVisibleGamesFilter}
+        isFilterOpen={isVisibleGamesFilter}
+        toggleListOrMapView={setIsListView}
+        isListView={isListView}
+      />
       {loading ? (
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       ) : (
@@ -475,15 +448,13 @@ const GameFeed = () => {
       )}
       {isVisibleGamesPopup ? (
         <GameListPopup
+          filterData={GameFilterData}
           selectedLocation={selectedLocation}
           handleClose={() => setIsVisibleGamesPopup(false)}
           showSignupModal={() => setShowGuestModal(true)}
           gameList={gamesForLoc}
         />
       ) : null}
-      {/* {isVisibleFriendsPopup ? (
-        <FriendListPopup handleClose={() => setIsVisibleFriendsPopup(false)} />
-      ) : null} */}
       {isVisibleGamesFilter ? (
         <Filters
           filterData={GameFilterData}
@@ -499,6 +470,17 @@ const GameFeed = () => {
       ) : null}
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
+      ) : null}
+      {data?.data.length > 0 ? (
+        <View style={styles.footerContainer}>
+          <TouchableOpacity onPress={() => changeDate(count - 1)}>
+            <CircleBackButton icon={<LeftArrow />} />
+          </TouchableOpacity>
+          <CalendarDateComponent date={date} />
+          <TouchableOpacity onPress={() => changeDate(count + 1)}>
+            <CircleBackButton icon={<ArrowRight />} />
+          </TouchableOpacity>
+        </View>
       ) : null}
     </View>
   );
