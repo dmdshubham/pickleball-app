@@ -11,6 +11,7 @@ import { EventsTourneyEndpointParams } from '@apis/Types';
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
+  AUTH: 'v1/users/sso/auth',
   EMAIL_LOOK_UP: 'v1/users/sso/user-email-lookup/',
   LOGOUT: 'v1/users/sso/logout',
   SIGNUP: 'v1/users/sso/register',

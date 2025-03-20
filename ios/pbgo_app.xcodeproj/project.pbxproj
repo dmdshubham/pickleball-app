@@ -7,9 +7,23 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0C80B921A6F3F58F76C31292 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		0C80B921A6F3F58F76C31292 /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		17190EC62D8AD84200506791 /* SF-Pro-Display-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84A43F1B70E24F179FE691FE /* SF-Pro-Display-Black.ttf */; };
+		17190EC72D8AD84200506791 /* SF-Pro-Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 90737C605DF34DD88EDA4FD6 /* SF-Pro-Display-Bold.ttf */; };
+		17190EC82D8AD84200506791 /* SF-Pro-Display-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FEB583649F74A9292B65DF3 /* SF-Pro-Display-Light.ttf */; };
+		17190EC92D8AD84200506791 /* SF-Pro-Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DAB4B13B5B5D41F189E7CBF4 /* SF-Pro-Display-Medium.ttf */; };
+		17190ECA2D8AD84200506791 /* SF-Pro-Display-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 323D5FD1C9244ECBB0D97512 /* SF-Pro-Display-Regular.ttf */; };
+		17190ECB2D8AD84200506791 /* SF-Pro-Display-Semibold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 542AE252EB304ED4BCE23FE5 /* SF-Pro-Display-Semibold.ttf */; };
+		17190ECC2D8AD84200506791 /* SF-Pro.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5CFFDFD58F7D460081400DCB /* SF-Pro.ttf */; };
+		17190ECD2D8AD84200506791 /* WorkSans-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 24DCA03ADC94465BBA92C20F /* WorkSans-Black.ttf */; };
+		17190ECE2D8AD84200506791 /* WorkSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 71884C36C9FD498C8BF89DF4 /* WorkSans-Bold.ttf */; };
+		17190ECF2D8AD84200506791 /* WorkSans-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0DF62AE003244A0CA1B3F13B /* WorkSans-ExtraBold.ttf */; };
+		17190ED02D8AD84200506791 /* WorkSans-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 025FA63F291F4FC587AFA501 /* WorkSans-Light.ttf */; };
+		17190ED12D8AD84200506791 /* WorkSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 47E7306ED4EE40419B2C87E0 /* WorkSans-Medium.ttf */; };
+		17190ED22D8AD84200506791 /* WorkSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F70771CD04034125A9F31CAC /* WorkSans-Regular.ttf */; };
+		17190ED32D8AD84200506791 /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C1AA9D971F174C4FA3C85710 /* WorkSans-SemiBold.ttf */; };
 		179384D62C63AD9C005D33B6 /* SF-Pro-Display-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 84A43F1B70E24F179FE691FE /* SF-Pro-Display-Black.ttf */; };
 		179384D72C63AD9C005D33B6 /* SF-Pro-Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 90737C605DF34DD88EDA4FD6 /* SF-Pro-Display-Bold.ttf */; };
 		179384D82C63AD9C005D33B6 /* SF-Pro-Display-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FEB583649F74A9292B65DF3 /* SF-Pro-Display-Light.ttf */; };
@@ -36,7 +50,7 @@
 		1DAA16B32C51BDBD0094A635 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		1DAA16B42C51BDBD0094A635 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */; };
 		1DAA16C22C51BF260094A635 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
-		1DAA16C42C51BF260094A635 /* (null) in Frameworks */ = {isa = PBXBuildFile; };
+		1DAA16C42C51BF260094A635 /* BuildFile in Frameworks */ = {isa = PBXBuildFile; };
 		1DAA16C62C51BF260094A635 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		1DAA16C72C51BF260094A635 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		1DAA16C82C51BF260094A635 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 18FE06F8641E8D80DE72B81D /* PrivacyInfo.xcprivacy */; };
@@ -118,7 +132,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				0C80B921A6F3F58F76C31292 /* (null) in Frameworks */,
+				0C80B921A6F3F58F76C31292 /* BuildFile in Frameworks */,
 				51B51F8025F8BA7344E8365D /* libPods-pbgo_app.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -135,7 +149,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1DAA16C42C51BF260094A635 /* (null) in Frameworks */,
+				1DAA16C42C51BF260094A635 /* BuildFile in Frameworks */,
 				D65D0442177741A42AB34011 /* libPods-pbgo_app-pbgo_app-Stage.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -427,6 +441,20 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				17190EC62D8AD84200506791 /* SF-Pro-Display-Black.ttf in Resources */,
+				17190EC72D8AD84200506791 /* SF-Pro-Display-Bold.ttf in Resources */,
+				17190EC82D8AD84200506791 /* SF-Pro-Display-Light.ttf in Resources */,
+				17190EC92D8AD84200506791 /* SF-Pro-Display-Medium.ttf in Resources */,
+				17190ECA2D8AD84200506791 /* SF-Pro-Display-Regular.ttf in Resources */,
+				17190ECB2D8AD84200506791 /* SF-Pro-Display-Semibold.ttf in Resources */,
+				17190ECC2D8AD84200506791 /* SF-Pro.ttf in Resources */,
+				17190ECD2D8AD84200506791 /* WorkSans-Black.ttf in Resources */,
+				17190ECE2D8AD84200506791 /* WorkSans-Bold.ttf in Resources */,
+				17190ECF2D8AD84200506791 /* WorkSans-ExtraBold.ttf in Resources */,
+				17190ED02D8AD84200506791 /* WorkSans-Light.ttf in Resources */,
+				17190ED12D8AD84200506791 /* WorkSans-Medium.ttf in Resources */,
+				17190ED22D8AD84200506791 /* WorkSans-Regular.ttf in Resources */,
+				17190ED32D8AD84200506791 /* WorkSans-SemiBold.ttf in Resources */,
 				1D0D1C792C6A93E800BA15CE /* GoogleService-Info-Stage.plist in Resources */,
 				1DAA16C62C51BF260094A635 /* LaunchScreen.storyboard in Resources */,
 				1DAA16C72C51BF260094A635 /* Images.xcassets in Resources */,
@@ -1072,7 +1100,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -1144,7 +1175,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = "$(inherited)";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

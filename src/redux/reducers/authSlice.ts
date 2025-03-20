@@ -2,6 +2,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import {
   loginAPI,
+  loginAuthAPI,
   countryCodeList,
   sendVerificationCode,
   confirmVerificationCode,
@@ -13,7 +14,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 interface AuthSliceInterface {
   loading: boolean;
   authData: null;
-  error: string | undefined |null;
+  error: string | undefined | null;
   CountryCodeList: {
     abbreviation: string;
     id: string;
@@ -39,8 +40,12 @@ const AuthSliceInitialState: AuthSliceInterface = {
 // Async thunk for handling user login
 export const loginUser = createAsyncThunk(
   `${SliceNames.auth}/loginUser`,
-  async (params: LoginEndpointParams, { rejectWithValue }) => {
+  async (params: LoginEndpointParams | string, { rejectWithValue }) => {
     try {
+      if (typeof params === 'string') {
+        const response = await loginAuthAPI(params);
+        return response;
+      }
       const response = await loginAPI(params);
       return response; // Adjust according to your API response structure
     } catch (error) {
@@ -139,13 +144,13 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.error.message;
       });
-      builder
+    builder
       .addCase(getCoutryCodeList.pending, state => {
         state.loading = true;
       })
       .addCase(getCoutryCodeList.fulfilled, (state, action) => {
         state.loading = false;
-        state.CountryCodeList = action.payload?.results?.countries
+        state.CountryCodeList = action.payload?.results?.countries;
       })
       .addCase(getCoutryCodeList.rejected, (state, action) => {
         state.loading = false;
