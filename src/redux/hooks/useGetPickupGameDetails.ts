@@ -3,6 +3,7 @@ import { AppDispatch, RootState } from '@redux/store';
 import {
   pickupGameDetails,
   resetPickupGameDetailData,
+  setPickupGameDetailData
 } from '@redux/reducers/getPickupGameDetailsSlice';
 
 export const useGetPickupGameDetails = () => {
@@ -26,6 +27,8 @@ export const useGetPickupGameDetails = () => {
     pickupGameData,
     resetPickupGameDetail,
     getPickupGameData,
-    dispatch
+    dispatch,
+    pickupGameDetails,
+    setPickupGameDetailData
   };
 };

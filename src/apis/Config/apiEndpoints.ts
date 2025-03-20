@@ -116,6 +116,8 @@ const API_ENDPOINTS = {
   SUBSTITUTE_PLAYER: `${PICKUP_GAME_ENDPOINT}/matches/substitute-player`,
   DUPLICATE_PICKUP_GAMES: 'v1/pickup-games/duplicate/',
   JOIN_PICKUP_GAMES_QR: 'v1/pickup-games/join-friend',
+  UPDATE_GAME_DAY_STATUS:'/v1/pickup-games/invitation/game_day/',
+  UPDATE_GAME_REQUEST:'/v1/pickup-games/invitation/game/',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

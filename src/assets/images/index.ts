@@ -131,6 +131,7 @@ import MessageIcon from './messageIcon';
 import BlackBatIcon from './blackBatIcon';
 import ClockTime from './ClockTime';
 import ComingSoon from './comingSoon';
+import { PencilCircleIcon } from './pencilCircle';
 import NoDealsIcon from './noDealsIcon';
 import NoNewsIcon from './noNewsIcon';
 import TabFirstIcon from './tabIconFirst';
@@ -274,6 +275,7 @@ export {
   BlackBatIcon,
   ClockTime,
   ComingSoon,
+  PencilCircleIcon,
   NoDealsIcon,
   NoNewsIcon,
   TabFirstIcon,

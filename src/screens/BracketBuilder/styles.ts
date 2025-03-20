@@ -915,42 +915,6 @@ export const subPlayerModalStyles = StyleSheet.create({
   },
 });
 
-export const GameInfoStyles = StyleSheet.create({
-  commonSafeArea: {
-    backgroundColor: Color.chineseBlack,
-    flex: Flex.flex1,
-  },
-  topTabHeaderStyle: {
-    flex: Flex.flex1,
-    paddingHorizontal: rw(Spacing.medium4),
-  },
-  renderTabsWrapper: {
-    paddingHorizontal: rw(Spacing.medium4),
-  },
-  leaderBoardContainer: {
-    paddingHorizontal: Spacing.xxSmall,
-  },
-  headerContainerStyle: {
-    paddingHorizontal: rw(Spacing.medium4),
-  },
-  closeIcon: {
-    padding: Spacing.small2,
-    marginVertical: Spacing.small4,
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-  },
-  iconWrapper: {
-    flex: Flex.flexPoint1,
-  },
-  headerTextStyle: {
-    flex: Flex.flex1,
-    alignItems: Alignment.center,
-  },
-  headerTitleText: {
-    textAlign: Alignment.center,
-  },
-});
-
 export const leaderBoardStyles = StyleSheet.create({
   container: {
     height: Percentages.hundred,

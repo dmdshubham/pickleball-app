@@ -521,3 +521,24 @@ export interface GameCardItemProps {
   item: UpdatedMatchesType;
   index: number;
 }
+
+export interface InvitationComponentTypeProps {
+  onPressAccept: () => void;
+  onPressDecline: () => void;
+}
+
+export interface UserStatusComponentTypeProps {
+  onPressUpdate: () => void;
+}
+
+export interface GameDayTypeProps {
+  UUID: string;
+  PickupGameUUID: string;
+  StartTime: string;
+  Status: string;
+  PoolMaxCourt: number;
+  PoolSize: string;
+  player_count: number;
+  user_status: string;
+  is_waiting: boolean;
+}

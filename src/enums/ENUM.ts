@@ -298,8 +298,13 @@ export enum BracketBuilderEnum {
   HTTP = 'http',
   DEFAULT_SCORE = '1 to 15 by 2',
   REPEAT_NEVER = 'Never',
-  YES = "Yes",
-  NO = 'No'
+  YES = 'Yes',
+  NO = 'No',
+  InviteCard = 'Invite Card',
+  PLAYING = 'Playing',
+  NOT_PLAYING = 'NotPlaying',
+  WAITING = 'Waitlisted',
+  PENDING = 'Pending',
 }
 
 export enum BracketFormatEnum {
@@ -390,7 +395,7 @@ export enum PickupGameStatusType {
   OptIn = 'OPTIN_PICKUP_GAME_DAY_STATUS',
   MatchStarted = 'MATCH_STARTED_PICKUP_GAME_DAY_STATUS',
   GameComplete = 'GAME_COMPLETE_PICKUP_GAME_DAY_STATUS',
-  PoolsCreated = 'POOL_CREATED_PICKUP_GAME_DAY_STATUS'
+  PoolsCreated = 'POOL_CREATED_PICKUP_GAME_DAY_STATUS',
 }
 
 export enum MatchCompletedEnum {
@@ -417,4 +422,20 @@ export enum PaddleCards {
   GAME = 'Game',
   EVENTS = 'Events',
   CLUBS = 'Clubs',
+}
+
+export enum DirectionEnum {
+  PREV = 'prev',
+  NEXT = 'next',
+}
+
+export enum updateStatusApiEnum {
+  playing = 'playing',
+  not_paying = 'notplaying',
+  waitlisted = 'waitlisted',
+}
+
+export enum GameRequestStatus {
+  accepted = 'accepted',
+  deleted = 'deleted'
 }

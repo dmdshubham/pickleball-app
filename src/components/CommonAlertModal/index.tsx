@@ -33,7 +33,9 @@ const CommonAlertModal = ({
   onToastHide,
   toastMessage,
   isShowToast,
-  contentStyle
+  contentStyle,
+  modalContainerStyle,
+  buttonContainerStyle,
 }: CommonAlertModalProps) => {
   return (
     <Modal
@@ -56,10 +58,13 @@ const CommonAlertModal = ({
                   reducedTransparencyFallbackColor={Color.white}
                 />
               ) : null}
-              <View style={styles.bottomSheet}>
+              <View style={[styles.bottomSheet, modalContainerStyle]}>
                 <View>
                   {!hideTextContent ? (
-                    <Text content={content} style={[styles.alertText, contentStyle]} />
+                    <Text
+                      content={content}
+                      style={[styles.alertText, contentStyle]}
+                    />
                   ) : null}
                   {children}
                   <View
@@ -68,28 +73,29 @@ const CommonAlertModal = ({
                       buttonDirection === FlexDirection.column
                         ? styles.buttonColumnContainer
                         : null,
+                      buttonContainerStyle,
                     ]}>
                     {!hideTransparentButton ? (
-                    <Button
-                      activeOpacity={Opacity.opacity7}
-                      onPress={() => {
+                      <Button
+                        activeOpacity={Opacity.opacity7}
+                        onPress={() => {
                           if (onPressTransparentButton) {
                             onPressTransparentButton();
                           }
                         }}
-                      width={
-                        buttonDirection === FlexDirection.column
-                          ? Percentages.hundred
-                          : Percentages.percent45
-                      }
-                      title={
-                        transparentButtonTitle
-                          ? transparentButtonTitle
-                          : 'Buttons.CANCEL'
-                      }
-                      role={ButtonRole.transparentContainerYellow}
-                      color={Color.white}
-                    />
+                        width={
+                          buttonDirection === FlexDirection.column
+                            ? Percentages.hundred
+                            : Percentages.percent45
+                        }
+                        title={
+                          transparentButtonTitle
+                            ? transparentButtonTitle
+                            : 'Buttons.CANCEL'
+                        }
+                        role={ButtonRole.transparentContainerYellow}
+                        color={Color.white}
+                      />
                     ) : null}
                     <Button
                       activeOpacity={Opacity.opacity7}
