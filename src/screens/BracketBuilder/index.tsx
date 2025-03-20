@@ -95,15 +95,15 @@ const BracketBuilder = () => {
         <View>
           <View style={bracketBuilderStyles.greetingContainer}>
             <Text
-              content={getGreeting()}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge6}
+              content={`${getGreeting()},`}
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontLarge2}
               color={Color.white}
             />
             <Text
               content={`${userData?.first_name}!`}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontLarge6}
+              fontFamily={Fonts.workSansSemiBold}
+              fontSize={FontSizes.fontLarge2}
               color={Color.white}
             />
           </View>
