@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
     marginVertical: Spacing.medium4,
     position: Position.absolute,
     bottom: Spacing.large2,
-    paddingTop: 20,
+    paddingTop: Spacing.large2,
     backgroundColor: Color.black,
   },
   subHeadingText: {

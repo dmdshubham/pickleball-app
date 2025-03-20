@@ -72,7 +72,7 @@ const GameFeed = () => {
   const [isVisibleGamesFilter, setIsVisibleGamesFilter] = useState(false);
   const [courtsData, setCourtData] = useState([]);
   const [showGuestModal, setShowGuestModal] = useState(false);
-  const { getGameCourtList, nearByGameData, loading } = useExploreGame();
+  const { getGameCourtList, nearByGameData } = useExploreGame();
   const isGuestLogin = isGuestUser();
   const [ratingRangeData, setRatingRangeData] = useState(
     JSON.parse(JSON.stringify(SkillLevelRange)),
@@ -85,18 +85,16 @@ const GameFeed = () => {
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
 
-  const { data, getNearByGame } = useNearByGame();
+  const { data, getNearByGame, loading } = useNearByGame();
 
-  useFocusEffect(
-    useCallback(() => {
-      const params = {
-        page: CountInt.count1,
-        limit: CountInt.count10,
-        date: moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
-      };
-      getNearByGame(params);
-    }, []),
-  );
+  useEffect(() => {
+    const params = {
+      page: CountInt.count1,
+      limit: CountInt.count10,
+      date: moment(date).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+    };
+    getNearByGame(params);
+  }, [date]);
   useEffect(() => {
     setDate(moment().add(count, 'days').format(DateFormat.ddd_MMM_DD));
   }, [count]);
@@ -303,11 +301,7 @@ const GameFeed = () => {
       <Card cardStyle={styles.cardContainer}>
         <View style={styles.viewContainer}>
           <Text
-            content={moment(
-              item?.upcoming_game_days?.[0]?.start_time
-                ? item?.upcoming_game_days?.[0]?.start_time
-                : item?.past_game_days?.[0]?.start_time,
-            )
+            content={moment(item?.next_game_day)
               .tz(moment.tz.guess())
               .format(DateFormat.ddd_MM_D_h_mmA_z)}
             numberOfLines={Spacing.small1}
