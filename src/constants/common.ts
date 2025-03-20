@@ -311,7 +311,7 @@ export enum DateFormat {
   dddd_DD_MMM = 'dddd, DD MMM',
   YYYY_MM_DDTHH_mm_ss_z = 'YYYY-MM-DDTHH:mm:ss[Z]',
   D_MMMMM = 'D MMMM',
-  H_MM_A_Z= 'h:mm A z'
+  H_MM_A_Z = 'h:mm A z',
 }
 
 export enum Alignment {
@@ -373,6 +373,12 @@ export enum Fonts {
   workSansBold = 'WorkSans-Bold', // 700
   workSansExtraBold = 'WorkSans-ExtraBold', // 800
   workSansBlack = 'WorkSans-Black', // 900
+  interRegular = 'WorkSans-Regular', // 400
+  interMedium = 'WorkSans-Medium', // 500
+  interLight = 'WorkSans-Light', // 300
+  interSemiBold = 'WorkSans-SemiBold', // 600
+  interBold = 'WorkSans-Bold', // 700
+  interExtraBold = 'WorkSans-ExtraBold', // 800
 }
 
 export enum Height {
