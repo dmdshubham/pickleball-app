@@ -66,14 +66,28 @@ const CustomDropdown: React.FC<DropdownProps> = ({
     setExpanded(false);
   };
 
+  useEffect(() => {
+    if (selectedItem?.label) {
+      setSelectedOption(selectedItem);
+    }
+  }, [selectedItem]);
+
   return (
     <>
       <TouchableOpacity
         ref={buttonRef}
         style={{ ...styles.header, ...headerStyle }}
         onPress={toggleExpand}>
-        <Text content={selectedOption.label} style={styles.headerText} />
-        {expanded ? <ArrowUpIcon /> : <ArrowDownIcon />}
+        <View style={styles.headerContent}>
+          <Text content={selectedOption.label} style={styles.headerText} />
+          {expanded ? <ArrowUpIcon /> : <ArrowDownIcon />}
+        </View>
+        {selectedOption.subtitle ? (
+          <Text
+            content={selectedOption.subtitle}
+            style={styles.headerSubtitle}
+          />
+        ) : null}
       </TouchableOpacity>
       {expanded && (
         <ModalView

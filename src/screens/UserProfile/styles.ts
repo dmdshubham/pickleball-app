@@ -26,32 +26,35 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.large2,
   },
   semiContainer: {
-    paddingHorizontal: Spacing.large2,
+    paddingHorizontal: Spacing.large3,
   },
   userprofileView: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    marginTop: Spacing.large3,
+    marginTop: Spacing.small2,
   },
   profileImageView: {
     height: Spacing.xxxxLarge3,
     width: Spacing.xxxxLarge3,
     borderRadius: BorderRadius.large50,
     borderWidth: BorderWidth.extraSmall1,
-    borderColor: Color.white,
   },
-  detailContainer: {
-    marginLeft: Spacing.large2,
+  userStatus: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontSmall4,
   },
   userNameFont: {
-    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.workSansSemiBold,
     fontSize: FontSizes.fontMedium3,
-    color: Color.white,
+    marginTop: Spacing.small2,
+  },
+  addressContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.small2,
   },
   userLocation: {
     fontFamily: Fonts.sfProRegular,
-    fontSize: FontSizes.fontSmall2,
-    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.lightGrey,
     marginTop: Spacing.small2,
   },
   actionButtons: {
@@ -130,13 +133,13 @@ export const styles = StyleSheet.create({
     gap: Spacing.large3,
     paddingHorizontal: Spacing.large3,
   },
-  myQrCodeText:{
-    alignSelf:Alignment.center
+  myQrCodeText: {
+    alignSelf: Alignment.center,
   },
-  scanIconStyle:{
-    marginRight:rw(Spacing.medium1)
+  scanIconStyle: {
+    marginRight: rw(Spacing.medium1),
   },
-  joinedGameNameText:{
+  joinedGameNameText: {
     marginVertical: rw(Spacing.medium4),
-  }
+  },
 });

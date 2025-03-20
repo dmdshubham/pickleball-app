@@ -3,11 +3,12 @@ import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
-  container: {
+  contentContainer: {
     paddingBottom: Spacing.medium4,
-    paddingHorizontal: Spacing.small4,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.center,
+    paddingHorizontal: Spacing.large3
+  },
+  columnWrapper: {
+    justifyContent: Alignment.space_between
   },
   card: {
     width: 104,

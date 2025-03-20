@@ -99,11 +99,17 @@ export interface SubstituteMatchPlayerParams {
   match_uuid?: string | number;
   uuid_in?: string;
   uuid_out?: string;
-  pool_id?:string
+  pool_id?: string;
 }
 
 export interface GameInviteQREndpointParams {
   gameId: number;
   friends_id?: string;
   gameDayId?: string;
+}
+
+export interface EventsTourneyEndpointParams {
+  module: number;
+  lat?: number;
+  long?: number;
 }

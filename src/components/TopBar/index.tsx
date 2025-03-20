@@ -11,17 +11,18 @@ import {
   Spacing,
 } from '@constants/common';
 import { isGuestUser } from '@utils/authRoles';
-import UserXIcon from '@assets/images/userX';
 import Superwall from '@superwall/react-native-superwall';
 import { SuperwallTypes } from '@enums/ENUM';
 import globalStyles from '@styles/globalStyles';
 import YellowBellIcon from '@assets/images/yellow_bellIcon';
-import ColorPalette from '@styles/theme/Palette';
 import { navigate } from '@utils/navUtils';
 import { MESSAGE_FEED } from '@constants/screens';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { getUserStatusColor } from '@utils/commonUtils';
 import { useSelector } from 'react-redux';
+import Resting from '@components/Resting';
+import LookingToPlay from '@components/LookingToPlay';
+import OnTheCourt from '@components/OnTheCourt';
 
 interface props {
   title: string | undefined;
@@ -50,17 +51,24 @@ const TopBar = ({
 
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); // State to manage modal visibility
 
-  const { userRatings } = useSelector(state => state?.reducer?.getUserRatingsApi);
+  const { userRatings } = useSelector(
+    state => state?.reducer?.getUserRatingsApi,
+  );
   const doubles = !userRatings?.doubles ? 'NR' : String(userRatings?.doubles);
-  const singles = !userRatings?.singles ? 'NR': String(userRatings?.singles);
-  const skinnySingles = !userRatings?.skinnySingles ? 'NR': String(userRatings?.skinnySingles);
+  const singles = !userRatings?.singles ? 'NR' : String(userRatings?.singles);
+  const skinnySingles = !userRatings?.skinnySingles
+    ? 'NR'
+    : String(userRatings?.skinnySingles);
 
   return (
     <View>
       <View style={styles.container}>
         <TouchableOpacity
           onPress={navigateToMyAccount}
-          style={[styles.userImgView, {borderColor: getUserStatusColor(availabilityText)}]}>
+          style={[
+            styles.userImgView,
+            { borderColor: getUserStatusColor(availabilityText) },
+          ]}>
           {imageUrl ? (
             <Image
               source={{ uri: imageUrl }}
@@ -72,38 +80,30 @@ const TopBar = ({
           )}
         </TouchableOpacity>
         {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
-          <TouchableOpacity
+          <LookingToPlay
+            extraStyle={styles.extraStyle}
             onPress={navigateToMyAccount}
-            style={[
-              styles.leftIconImg,
-              { backgroundColor: Color.americanOrange },
-            ]}>
-            <BlackBatIcon />
-          </TouchableOpacity>
+          />
         ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-          <TouchableOpacity onPress={navigateToMyAccount} style={styles.leftIconImg}>
-            <UserXIcon />
-          </TouchableOpacity>
-        ) : (
-          <TouchableOpacity
+          <OnTheCourt
+            extraStyle={styles.extraStyle}
             onPress={navigateToMyAccount}
-            style={[
-              styles.leftIconImg,
-
-              {
-                backgroundColor: ColorPalette.error400,
-              },
-            ]}>
-            <Text content="||" style={styles.restingTxt} />
-          </TouchableOpacity>
+          />
+        ) : (
+          <Resting
+            extraStyle={styles.extraStyle}
+            onPress={navigateToMyAccount}
+          />
         )}
         <View style={styles.centerView}>
-          <Text
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontSmall2}
-            content={title ?? ''}
-            color={Color.white}
-          />
+          <TouchableOpacity onPress={statusPress}>
+            <Text
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontSmall2}
+              content={title ?? ''}
+              color={Color.white}
+            />
+          </TouchableOpacity>
           <View style={styles.directionRow}>
             <Text
               fontFamily={Fonts.workSansMedium}

@@ -131,6 +131,8 @@ import MessageIcon from './messageIcon';
 import BlackBatIcon from './blackBatIcon';
 import ClockTime from './ClockTime';
 import ComingSoon from './comingSoon';
+import NoDealsIcon from './noDealsIcon';
+import NoNewsIcon from './noNewsIcon';
 export {
   ProfileEdit,
   Camera,
@@ -265,6 +267,8 @@ export {
   BlackBatIcon,
   ClockTime,
   ComingSoon,
+  NoDealsIcon,
+  NoNewsIcon
 };
 
 export const BG_IMAGE = require('./bgimg.png');

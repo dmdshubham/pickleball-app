@@ -33,11 +33,10 @@ import {
   Color,
   CountInt,
   FlexDirection,
-  Fonts,
-  FontSizes,
   IconSize,
+  Length,
+  Spacing,
   Thickness,
-  TimeInSeconds,
   Timeout,
   ToastEnumType,
 } from '@constants/common';
@@ -49,12 +48,13 @@ import {
   USER_PROFILE_FOLLOWER_LIST,
   YOUR_PROFILE,
   PICKUP_CREATED_GAMES,
+  SET_STATUS_NAVIGATOR,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Settings from '@assets/images/settings';
-import { checkIsLoginUser, rf } from '@utils/commonUtils';
+import { checkIsLoginUser, getUserStatusColor, rf } from '@utils/commonUtils';
 import {
   SendbirdGroupChannel,
   SendbirdGroupChannelCreateParams,
@@ -63,7 +63,6 @@ import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import EmptyStateComponent from './component/EmptyStateComponent';
 import useFollowUser from '@redux/hooks/useFollowUser';
-import FollowCountsView from './component/FollowCountsView';
 import UserPaddleList from './component/UserPaddleList';
 import { UserPaddleDataProps } from './types';
 import { BLOCKED_LIST } from '../../constants/screens';
@@ -82,6 +81,8 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
 import { joinPickupGame } from '@redux/reducers/bracketsSlice';
+import { Labels } from '@constants/labels';
+import RightChevron from '@assets/images/rightChevron';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -115,6 +116,9 @@ const UserProfile = ({}) => {
   const { blockUserList } = useSelector(
     (state: RootState) => state?.reducer?.blockUserList,
   );
+  const status = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || '',
+  );
   const [isBlocked, setIsBlocked] = useState(false);
   const {
     handleReportUser,
@@ -126,6 +130,17 @@ const UserProfile = ({}) => {
   const [showScanQRCode, setShowScanQRCode] = useState<boolean>(false);
   const [QrScannedValue, setQrScannedValue] = useState<string>('');
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [userStatus, setUserStatus] = useState<string>('');
+
+  useEffect(() => {
+    if (status == Labels.setStatus.playing) {
+      setUserStatus('Labels.setStatus.OnTheCourts');
+    } else if (status == Labels.setStatus.Want_To_Play) {
+      setUserStatus('Labels.setStatus.LookingToPlay');
+    } else {
+      setUserStatus('Labels.setStatus.Resting');
+    }
+  }, [status]);
 
   useEffect(() => {
     getBlockList();
@@ -415,30 +430,39 @@ const UserProfile = ({}) => {
                   ? { uri: data?.profile_image }
                   : CHAT_USER_DEFAULT_PIC
               }
-              style={styles.profileImageView}
+              style={[
+                styles.profileImageView,
+                { borderColor: getUserStatusColor(userStatus) },
+              ]}
             />
-            <View style={styles.detailContainer}>
-              <Text
-                content={
-                  data?.first_name
-                    ? data?.first_name + ' ' + data?.last_name
-                    : null
-                }
-                style={styles.userNameFont}
-              />
-              {data?.city ? (
-                <Text
-                  content={`${data?.city}, ${data?.state}`}
-                  style={styles.userLocation}
-                />
-              ) : null}
-            </View>
           </View>
-
-          <FollowCountsView
-            onClickDetail={val => onClickDetail(val)}
-            data={data}
+          <TouchableOpacity
+            style={styles.addressContainer}
+            onPress={() => {
+              navigate(SET_STATUS_NAVIGATOR);
+            }}>
+            <Text
+              content={userStatus}
+              style={styles.userStatus}
+              color={getUserStatusColor(userStatus)}
+            />
+            <RightChevron color={getUserStatusColor(userStatus)} />
+          </TouchableOpacity>
+          <Text
+            content={
+              data?.first_name ? data?.first_name + ' ' + data?.last_name : null
+            }
+            style={styles.userNameFont}
           />
+          <View style={styles.addressContainer}>
+            {data?.city ? (
+              <Text
+                content={`${data?.city}, ${data?.state} | `}
+                style={styles.userLocation}
+              />
+            ) : null}
+            <Text content={CountInt.count28} style={styles.userLocation} />
+          </View>
 
           {isLoggedinUser ? (
             <View style={styles.actionButtons}>
@@ -626,7 +650,8 @@ const UserProfile = ({}) => {
         showBlurBackground
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
-        content="Labels.brackets.youHaveJoinedTheGame"></CommonAlertModal>
+        content="Labels.brackets.youHaveJoinedTheGame"
+      />
     </CommonSafeAreaView>
   );
 };

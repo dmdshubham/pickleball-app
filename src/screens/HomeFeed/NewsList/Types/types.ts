@@ -3,6 +3,7 @@ interface ItemProps {
   date: string;
   image?: string;
   desc?: string;
+  author?: string;
 }
 export interface ListItemProps {
   item: ItemProps;

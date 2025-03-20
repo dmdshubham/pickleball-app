@@ -12,7 +12,7 @@ import { Color, Length, Spacing } from '../../../constants/common';
 import TextButtonRow from '@components/TextButtonRow';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
-import { GamesNearList } from '../../../data/DummyDataList';
+import { FriendsListData, GamesNearList } from '../../../data/DummyDataList';
 import { FavouriteSelected } from '@assets/images';
 import ProfileCircleHeader from '@components/ProfileCircleHeader';
 import GameListPopup from '../components/GameListPopup';
@@ -47,12 +47,14 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import useFriendsPlaying from '@screens/HomeFeed/NearbyTab/hooks/useFriendsPlaying';
 import { useSendbirdChat } from '@sendbird/uikit-react-native';
+import ProfileStatusCard from '@components/ProfileStatusCard';
+import CustomSearch from '@components/CustomSearch';
+import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
   const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState(GamesNearList[0]);
   const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
     useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -64,7 +66,8 @@ const FriendsFeed = () => {
   const isGuestLogin = isGuestUser();
   const userProps = useUserTrackingProps();
   const { friendsLookingToPlayData } = useFriendsPlay();
-
+  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
+  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const { t } = useTranslation();
 
   const inviteFriend = () => {
@@ -168,28 +171,18 @@ const FriendsFeed = () => {
 
   const listViewContent = () => (
     <View style={styles.listView}>
-      <View style={styles.hrFlex}>
-        <OverlappingProfileCircles images={[]} />
-        <TouchableOpacity
-          style={styles.marginLeft}
-          onPress={() => setIsVisibleFriendsPlayingList(true)}>
-          <RNText style={[globalStyles.header2, { color: Color.arcticLime }]}>
-            {getNearByContent()}
-            <RNText style={globalStyles.header2}>
-              {t('Labels.exploreScreen.Playing')}
-            </RNText>
-          </RNText>
-        </TouchableOpacity>
-      </View>
+     <CustomSearch
+        handleLocationSelect={handleLocationSelect}
+        toggleFilter={setIsVisibleGamesNear}
+        isFilterOpen={isVisibleGamesNear}
+        toggleListOrMapView={setIsListView}
+        isListOrMapView={isListView}
+      />
       <FlatList
-        data={GamesNearList}
-        extraData={GamesNearList}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={renderLocationCard}
-        ListHeaderComponent={locationListHeader}
-        ListEmptyComponent={noFriendAdded}
-        contentContainerStyle={styles.flatlistStyle}
-        showsVerticalScrollIndicator={false}
+        style={globalStyles.marginTop16}
+        data={FriendsListData ?? []}
+        renderItem={({ item }) => <ProfileStatusCard item={item} />}
+        keyExtractor={({ index }) => index + ''}
       />
     </View>
   );

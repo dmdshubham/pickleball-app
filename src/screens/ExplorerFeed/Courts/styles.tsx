@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   hrFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    paddingHorizontal: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
     justifyContent: Alignment.space_between,
   },
   subContainer: {
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   },
   listView: {
     height: windowHeight,
-    paddingHorizontal: Spacing.large3,
+    paddingHorizontal: Spacing.medium4,
     paddingBottom: Dimension.xxSmall1,
     flex: Dimension.xxxxSmall2,
   },
@@ -57,11 +57,10 @@ export const styles = StyleSheet.create({
     flex: Dimension.xxxxSmall2,
   },
   TextRowWrapper: {
-    paddingTop: Spacing.medium1,
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    paddingHorizontal: Spacing.large3,
+    paddingHorizontal: Spacing.large1,
     justifyContent: Alignment.space_between,
+    marginTop: Spacing.large3,
   },
   currentLocationContainer: {
     flexDirection: FlexDirection.row,
@@ -78,5 +77,9 @@ export const styles = StyleSheet.create({
   },
   contentContainer: {
     flex: Dimension.xxxxSmall2,
+  },
+  checkItemContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
   },
 });

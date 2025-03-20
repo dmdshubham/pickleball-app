@@ -64,7 +64,6 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     cardTextItem: {
       width: Percentages.percent90,
       height:Spacing.large3,
-      paddingLeft:Spacing.small4
     },
     opensText: {
       marginTop: Spacing.small4,
@@ -115,7 +114,8 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       marginTop: Spacing.small4,
     },
     cardContainer: {
-      padding:Spacing.small4,
+      paddingHorizontal:Spacing.medium2,
+      paddingTop:Spacing.medium2,
       flexDirection: FlexDirection.column,
     },
     courtListContainer: {
@@ -125,7 +125,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
       width: windowWidth * 0.34, 
       height: windowHeight * 0.13,
       borderRadius: Spacing.small4,
-      marginVertical: Spacing.small4,
+      marginVertical: Spacing.medium3,
     },
     courtItemContainer: {
       paddingHorizontal: Spacing.medium2,

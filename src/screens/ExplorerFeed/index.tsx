@@ -1,55 +1,77 @@
-import ComingUp from '@components/ComingUp';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import CustomDropdown from '@components/CustomDropdown';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import { Labels } from '@constants/labels';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { useLocation } from '@hooks/useLocation';
-import { useFocusEffect } from '@react-navigation/native';
+import {
+  useFocusEffect,
+  useIsFocused,
+  useNavigation,
+} from '@react-navigation/native';
+import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
 import { exploreCourtDropdownOptions } from '@utils/commonUtils';
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import Courts from './Courts';
 import FriendsFeed from './FriendsFeed';
 import { styles } from './styles';
-import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
+import { Timeout } from '@constants/common';
 import GameList from '@screens/HomeFeed/GameList';
-import { t } from 'i18next';
 
 const ExploreFeed = ({ route }) => {
-  const [tabName, setTab] = useState('Labels.exploreScreen.CourtAndClub');
   const { updateLocation } = useLocation();
   const [location, setLocation] = useState(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [inputText, setInputText] = useState('');
   const [selectedLocationDetail, setSelectedLocationDetail] = useState(null);
   const [searchText, setSearchText] = useState<string>('');
-
-  const [selectedOption, setSelectedOption] = useState<DropdownItemProps>(
-    exploreCourtDropdownOptions[0],
-  );
-
+  const [isSelectedOptionNotReady, setIsSelectedOptionSet] =
+    useState<boolean>(true);
+  const [selectedOption, setSelectedOption] = useState<DropdownItemProps>();
+  const isFocused = useIsFocused();
   useFetchLocation({ setLocation });
+
+  const navigation = useNavigation();
 
   useFocusEffect(
     React.useCallback(() => {
+      setIsSelectedOptionSet(true);
       const fetchLocation = async () => {
         await updateLocation();
       };
       fetchLocation();
+      return () => {
+        setSelectedOption(null);
+        setIsSelectedOptionSet(true);
+        navigation.setParams({ tabName: undefined });
+      };
     }, []),
   );
 
   useEffect(() => {
-    if (route?.params?.isExploreGames) {
-      setTab('Labels.exploreScreen.Games');
-    } else if (route?.params?.isGamesList) {
-      setSelectedOption(exploreCourtDropdownOptions[0]);
-    }
-  }, [route]);
+    if (!isFocused) return;
+
+    const tabName = route?.params?.tabName;
+    const tabMapping = {
+      [Labels.exploreScreen.Games]: { label: Labels.exploreScreen.Games },
+      [Labels.exploreScreen.CourtAndClub]: {
+        label: Labels.exploreScreen.CourtAndClub,
+      },
+      [Labels.exploreScreen.Friends]: { label: Labels.exploreScreen.Friends },
+      [Labels.exploreScreen.LookingToPlay]: {
+        label: Labels.exploreScreen.LookingToPlay,
+      },
+    };
+
+    setTimeout(() => {
+      setSelectedOption(tabMapping[tabName] || exploreCourtDropdownOptions[0]);
+    }, Timeout.timeout50);
+  }, [route?.params?.tabName, isFocused]);
 
   const refreshController = newLocation => {
-    if (inputText != '') {
+    if (inputText !== '') {
       handleLocationSelect(selectedLocationDetail);
     } else {
       const currentLocation = {
@@ -69,8 +91,14 @@ const ExploreFeed = ({ route }) => {
     refreshController(newLocation);
   };
 
+  useEffect(() => {
+    if (selectedOption?.label && isFocused) {
+      setIsSelectedOptionSet(false);
+    }
+  }, [selectedOption?.label, isFocused]);
+
   const renderTabContent = () => {
-    switch (selectedOption.label) {
+    switch (selectedOption?.label) {
       case Labels.exploreScreen.Games:
         return <GameList />;
       case Labels.exploreScreen.CourtAndClub:
@@ -92,17 +120,24 @@ const ExploreFeed = ({ route }) => {
   };
   return (
     <SafeAreaView style={styles.container}>
-      <View style={styles.container}>
-        <CustomDropdown
-          items={exploreCourtDropdownOptions}
-          selectedItem={selectedOption}
-          onSelectItem={setSelectedOption}
-          modalContainerStyle={styles.dropdownModalContainer}
-          itemContainer={styles.itemContainer}
-          headerStyle={styles.headerStyle}
+      {isSelectedOptionNotReady ? (
+        <ActivityIndicatorComponent
+          visible={isSelectedOptionNotReady}
+          withModal={false}
         />
-        {renderTabContent()}
-      </View>
+      ) : (
+        <View style={styles.container}>
+          <CustomDropdown
+            items={exploreCourtDropdownOptions}
+            selectedItem={selectedOption}
+            onSelectItem={setSelectedOption}
+            modalContainerStyle={styles.dropdownModalContainer}
+            itemContainer={styles.itemContainer}
+            headerStyle={styles.headerStyle}
+          />
+          {renderTabContent()}
+        </View>
+      )}
     </SafeAreaView>
   );
 };

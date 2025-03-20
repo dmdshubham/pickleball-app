@@ -299,7 +299,8 @@
       "NoLocationCourtText": "Allow access to your location to see all the courts near you.",
       "NoLocationFriendsText": "Allow access to your location to see all the friends near you.",
       "NearCurrentLocation": "Near Current location",
-      "SearchForCourt": "Search for the court"
+      "SearchForCourt": "Search for the court",
+      "ShowOnlyFavorites": "Show only favorites"
     },
     "gameScreen": {
       "Game": "Game",
@@ -353,8 +354,8 @@
       "News": "News",
       "Deals": "Deals",
       "DealsHeader": "Exclusive pickleball deals broad to you by Pickleball Central",
-      "NoDeals": "Looks like there is no special offer at the moment.",
-      "NoNews": "Looks like there is no news at the moment.",
+      "NoDeals": "Oops! New offers coming soon.\nTry back later.",
+      "NoNews": "Huh.. Looks like there is no news at the moment. Try back later.",
       "Games_near_you": "Games nearby",
       "Tournaments_near_you": "Tournaments nearby",
       "Friends_looking": "Looking to play a game",
