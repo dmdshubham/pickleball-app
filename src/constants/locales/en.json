@@ -722,7 +722,7 @@
       "scrambleTitle": "Scramble",
       "scrambleInfoDesc": "Enter the details to set up your new pickup game!",
       "eventName": "Event Name *",
-      "enterEventName": "enter event name",
+      "enterEventName": "Enter event name",
       "ageRange": "Age range",
       "waitingList": "Use waiting list",
       "playoff": "Playoff",
@@ -739,6 +739,7 @@
       "maxTeams": "Max Teams",
       "unlimited": "unlimited",
       "dateTime": "Date & time *",
+      "repeatGame": "Repeat Game",
       "repeat": "Repeat *",
       "never": "never",
       "searchPlayers": "Search Players",
@@ -752,7 +753,7 @@
       "allowInvitePlayers": "Allow players to invite others",
       "addLocation": "Add location",
       "roundRobin": "Round Robin",
-      "bracketType": "Bracket type",
+      "bracketType": "Bracket type *",
       "starts": "Starts",
       "ends": "Ends",
       "endRepeat": "End repeat *",
@@ -768,7 +769,7 @@
       "H2H": "H2H",
       "PD%": "PD%",
       "H2H%": "H2H%",
-      "select": "select"
+      "select": "Select"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",

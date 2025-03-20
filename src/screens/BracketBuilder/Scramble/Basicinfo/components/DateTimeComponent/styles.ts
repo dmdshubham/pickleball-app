@@ -37,12 +37,13 @@ export const styles = StyleSheet.create({
   dateTextContainer: {
     paddingVertical: Spacing.medium1,
     marginBottom: Spacing.medium1,
-    borderBottomWidth: BorderWidth.borderWidth2,
-    borderColor: Color.borderColor,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
-    width: Spacing.spacing150,
+    borderRadius: BorderRadius.medium2,
+    paddingHorizontal: Spacing.medium1,
   },
   calendarStyle: {
     borderRadius: BorderRadius.small4,
@@ -58,6 +59,7 @@ export const styles = StyleSheet.create({
   rowCenter: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
   },
   marginLeftLarge2: {
     marginLeft: Spacing.large2,

@@ -1,5 +1,6 @@
 import {
   Alignment,
+  BorderRadius,
   Color,
   FlexDirection,
   Fonts,
@@ -19,14 +20,15 @@ export const styles = StyleSheet.create({
   },
   dropDownContainerStyle: {
     padding: Spacing.medium1,
-    backgroundColor: Color.black,
+    backgroundColor: Color.greyDark,
     borderColor: Color.dimGray,
+    borderRadius: BorderRadius.medium2,
   },
   items: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
-    backgroundColor: Color.black,
+    backgroundColor: Color.greyDark,
   },
   listTextStyle: {
     fontSize: FontSizes.fontMedium1,
