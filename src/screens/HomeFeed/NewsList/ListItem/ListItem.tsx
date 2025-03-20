@@ -46,7 +46,7 @@ const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
           />
           <View style={globalStyles.dotSeperator} />
           <Text
-            content={`${Labels.common.Pickleball_Url}`}
+            content={item.author ?? ""}
             fontFamily={Fonts.sfProRegular}
             fontSize={FontSizes.fontSmall2}
             numberOfLines={1}

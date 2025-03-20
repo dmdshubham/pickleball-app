@@ -46,7 +46,7 @@ import { isGuestUser } from '@utils/authRoles';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { scheduleGameDayData } from '../../../data/DummyDataList';
-import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import { RouteProp, useFocusEffect, useIsFocused, useRoute } from '@react-navigation/native';
 import CommonAlertModal from '@components/CommonAlertModal';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { t } from 'i18next';
@@ -56,6 +56,12 @@ interface GameDayItemProps {
   uuid: string;
   start_time: string;
   user_status: string;
+}
+
+interface MyGamesRouteParams {
+  params?: {
+    showTab?: BracketBuilderEnum;
+  };
 }
 
 const MyGames = () => {
@@ -113,6 +119,7 @@ const MyGames = () => {
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
   );
+  const route = useRoute<RouteProp<{ MyGames: MyGamesRouteParams }, 'MyGames'>>();
 
   useFocusEffect(
     useCallback(() => {
@@ -125,6 +132,12 @@ const MyGames = () => {
       duplicateGameResponse,
     ]),
   );
+
+  useEffect(() => {
+    if (route.params?.showTab) {
+      setSelectedTab(route.params.showTab as BracketBuilderEnum);
+    }
+  }, [route.params?.showTab]);
 
   const gameEmptyList = () => {
     return (
