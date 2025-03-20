@@ -32,3 +32,33 @@ export const removeToken = async (): Promise<void> => {
     throw new Error(errorMessage.FAILED_TO_REMOVE_TOKEN);
   }
 };
+
+// Define a constant for the key used in AsyncStorage
+const ACCESS_TOKEN_KEY = 'accessToken';
+
+export const setAccessToken = async (token: string): Promise<void> => {
+  try {
+    await AsyncStorage.setItem(ACCESS_TOKEN_KEY, token);
+  } catch (error) {
+    sentryCaptureException(error, sentryEvents.SAVE_ACCESS_TOKEN_ON_LOGIN);
+    throw new Error(errorMessage.FAILED_TO_SAVE_TOKEN);
+  }
+};
+
+export const getAccessToken = async (): Promise<string | null> => {
+  try {
+    return await AsyncStorage.getItem(ACCESS_TOKEN_KEY);
+  } catch (error) {
+    sentryCaptureException(error, sentryEvents.RETRIVE_ACCESS_TOKEN);
+    throw new Error(errorMessage.FAILED_TO_RETRIVE_TOKEN);
+  }
+};
+
+export const removeAccessToken = async (): Promise<void> => {
+  try {
+    await AsyncStorage.removeItem(ACCESS_TOKEN_KEY);
+  } catch (error) {
+    sentryCaptureException(error, sentryEvents.REWOKE_ACCESS_TOKEN_ON_LOGOUT);
+    throw new Error(errorMessage.FAILED_TO_REMOVE_TOKEN);
+  }
+};

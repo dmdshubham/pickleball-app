@@ -43,6 +43,9 @@ import {
   CalendarDateEvents,
   Court,
   GeoAddressComponentType,
+  JWTAccessTokenPayload,
+  JWTIdTokenPayload,
+  JWTPayload,
 } from '../types/common';
 import { Days } from '../data/days';
 import { DummyUserImage } from '../data/DummyDataList';
@@ -247,14 +250,14 @@ export const checkValidField = ({
   updateUserDetails,
 }: ValidationProps) => {
   switch (true) {
-  case nameVal === '':
-    setNameError('InputFieldError.EMPTY_NAME');
-    break;
-  case surNameVal === '':
-    setSurnameError('InputFieldError.EMPTY_SURNAME');
-    break;
-  default:
-    updateUserDetails();
+    case nameVal === '':
+      setNameError('InputFieldError.EMPTY_NAME');
+      break;
+    case surNameVal === '':
+      setSurnameError('InputFieldError.EMPTY_SURNAME');
+      break;
+    default:
+      updateUserDetails();
   }
 };
 
@@ -279,16 +282,16 @@ export const alertBox = ({
 // returns the background color for game card header with respect to gameType
 export const getGameBgColor = (gameType: string) => {
   switch (gameType) {
-  case GameType.SINGLES:
-    return Color.skyBlue;
-  case GameType.DOUBLES:
-    return Color.iris;
-  case GameType.PRACTICE:
-    return Color.pink;
-  case GameType.DRILLS:
-    return Color.americanOrange;
-  default:
-    return Color.skyBlue;
+    case GameType.SINGLES:
+      return Color.skyBlue;
+    case GameType.DOUBLES:
+      return Color.iris;
+    case GameType.PRACTICE:
+      return Color.pink;
+    case GameType.DRILLS:
+      return Color.americanOrange;
+    default:
+      return Color.skyBlue;
   }
 };
 
@@ -314,14 +317,13 @@ export const timeAgo = (dateString: string) => {
   const now = new Date();
   const diffMs = now - givenDate; // Difference in milliseconds
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)); // Convert to days
-  if(diffDays > 1){
-    return `${diffDays}d ago`
-  }
-  else{
+  if (diffDays > 1) {
+    return `${diffDays}d ago`;
+  } else {
     const diffHours = Math.floor(diffMs / (1000 * 60 * 60)); // Convert to hours
-    return `${diffHours}h ago`
+    return `${diffHours}h ago`;
   }
-}
+};
 
 // Returns full url of Assets, assetId can be a CMS ID
 export const getAssetsFullUrl = (assetId?: string) => {
@@ -826,12 +828,12 @@ export const formatPlayerName = (
 
 export const getPickupGameFormat = (formatId: number) => {
   switch (formatId) {
-  case 1:
-    return BracketFormatEnum.SCRAMBLE;
-  case 2:
-    return BracketFormatEnum.ROUND_ROBIN;
-  default:
-    return BracketFormatEnum.SCRAMBLE;
+    case 1:
+      return BracketFormatEnum.SCRAMBLE;
+    case 2:
+      return BracketFormatEnum.ROUND_ROBIN;
+    default:
+      return BracketFormatEnum.SCRAMBLE;
   }
 };
 
@@ -855,9 +857,7 @@ export const exploreCourtDropdownOptions: DropdownItemProps[] = [
     label: 'Games',
     subtitle: '',
   },
-  { id: '2', 
-    label: 'Clubs & Courts', 
-    subtitle: '' },
+  { id: '2', label: 'Clubs & Courts', subtitle: '' },
   {
     id: '3',
     label: 'Looking to play',
@@ -869,3 +869,27 @@ export const exploreCourtDropdownOptions: DropdownItemProps[] = [
     subtitle: '',
   },
 ];
+
+export function decodeJWTPayload(
+  idToken: string,
+  accessToken: string,
+): JWTPayload | null {
+  function extractData(token: string) {
+    const parts = token.split('.');
+    if (parts.length !== 3) {
+      throw new Error('Invalid JWT token format');
+    }
+    return atob(parts[1].replace(/-/g, '+').replace(/_/g, '/'));
+  }
+  try {
+    return {
+      idToken: JSON.parse(extractData(idToken)) as JWTIdTokenPayload,
+      accessToken: JSON.parse(
+        extractData(accessToken),
+      ) as JWTAccessTokenPayload,
+    };
+  } catch (error) {
+    console.error('Failed to decode JWT payload:', error);
+    return null;
+  }
+}

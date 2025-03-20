@@ -5,11 +5,7 @@ import Button from '../../../../components/Button';
 import { commonStyles } from '../../../../styles/globalStyles';
 import Text from '../../../../components/Text';
 import { ButtonRole, Opacity, Percentages } from '../../../../constants/common';
-import {
-  LOGIN_IN,
-  SIGNUP_EMAIL,
-  LOGIN_WELCOME,
-} from '../../../../constants/screens';
+import { LOGIN_WELCOME } from '../../../../constants/screens';
 import TextWrapper from '../../../../components/TextWrapper';
 import { openPickleballWebsite } from '../../../../utils/authUtils';
 import {
@@ -19,10 +15,8 @@ import {
   SPLASH_IMAGE,
 } from '../../../../assets/images';
 import { createStyles } from './styles';
-import { navigate } from '@utils/navUtils';
 import { useDispatch, useSelector } from 'react-redux';
 import { guestUser } from '@redux/reducers/authRoles';
-import { clearSignupState } from '@redux/reducers/signupSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useTranslation } from 'react-i18next';
 import {
@@ -35,6 +29,8 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { useAuthNavigation } from '@redux/hooks/useAuthNavigation';
+import { useAuth } from '@redux/hooks/useAuth';
 
 const LoginWelcome = () => {
   const dispatch = useDispatch();
@@ -42,6 +38,10 @@ const LoginWelcome = () => {
   const { loading } = useSelector(state => state.reducer.emailVerification);
   const userProps = useUserTrackingProps();
   const { theme } = useTheme();
+
+  const { ssoLogin, ssoLoading, loading: loginLoading, authData } = useAuth();
+
+  useAuthNavigation(authData);
 
   const styles = createStyles(theme);
   const globalStyles = commonStyles(theme);
@@ -72,14 +72,13 @@ const LoginWelcome = () => {
   }, []);
 
   const signUp = () => {
-    dispatch(clearSignupState());
-    navigate(SIGNUP_EMAIL);
+    ssoLogin();
     amplitudeTrackEvent(amplitudeEvents.SIGNUP_CLICK, userProps, {
       screenName: LOGIN_WELCOME,
     });
   };
   const login = () => {
-    navigate(LOGIN_IN);
+    ssoLogin();
     amplitudeTrackEvent(amplitudeEvents.LOGIN_CLICK, userProps, {
       screenName: LOGIN_WELCOME,
     });
@@ -100,7 +99,9 @@ const LoginWelcome = () => {
   return (
     <ImageBackground image={SPLASH_IMAGE} startShadow={Opacity.opacity5}>
       <View style={[styles.container]}>
-        <ActivityIndicatorComponent visible={loading} />
+        <ActivityIndicatorComponent
+          visible={loading || loginLoading || ssoLoading}
+        />
         <PickleballLogo />
         <Text
           style={globalStyles.primaryText}
