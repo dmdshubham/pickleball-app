@@ -131,8 +131,16 @@ import MessageIcon from './messageIcon';
 import BlackBatIcon from './blackBatIcon';
 import ClockTime from './ClockTime';
 import ComingSoon from './comingSoon';
+import { PencilCircleIcon } from './pencilCircle';
 import NoDealsIcon from './noDealsIcon';
 import NoNewsIcon from './noNewsIcon';
+import TabFirstIcon from './tabIconFirst';
+import TabSecondIcon from './tabIconSec';
+import TabThirdIconGreen from './tabIconThirdGreen';
+import TabFourthIcon from './tabIconFourth';
+import TabFifthIcon from './tabFifthIcon';
+import TabThirdIconWhite from './tabIconThirdWhite';
+
 export {
   ProfileEdit,
   Camera,
@@ -267,8 +275,15 @@ export {
   BlackBatIcon,
   ClockTime,
   ComingSoon,
+  PencilCircleIcon,
   NoDealsIcon,
-  NoNewsIcon
+  NoNewsIcon,
+  TabFirstIcon,
+  TabSecondIcon,
+  TabThirdIconGreen,
+  TabFourthIcon,
+  TabFifthIcon,
+  TabThirdIconWhite,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
@@ -287,3 +302,4 @@ export const COURT_IMAGE = require('./courts.png');
 export const LOOKING_IMAGE = require('./lookingplay.png');
 export const INVITE_IMAGE = require('./invites.png');
 export const EVENT_IMAGE = require('./events.png');
+export const Home_Ad = require('./homeAd.png');

@@ -59,5 +59,5 @@ const pickupGameDetailsSlice = createSlice({
       });
   },
 });
-export const { resetPickupGameDetailData } = pickupGameDetailsSlice.actions;
+export const { resetPickupGameDetailData, setPickupGameDetailData } = pickupGameDetailsSlice.actions;
 export default pickupGameDetailsSlice.reducer;

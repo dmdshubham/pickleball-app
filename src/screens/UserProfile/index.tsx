@@ -54,7 +54,7 @@ import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Settings from '@assets/images/settings';
-import { checkIsLoginUser, getUserStatusColor, rf } from '@utils/commonUtils';
+import { checkIsLoginUser, getUserStatusColor } from '@utils/commonUtils';
 import {
   SendbirdGroupChannel,
   SendbirdGroupChannelCreateParams,
@@ -401,13 +401,7 @@ const UserProfile = ({}) => {
         ))}
       <Header
         goBack={() => goBack()}
-        title={
-          isLoggedinUser
-            ? t('Labels.contacts.myProfile')
-            : data?.first_name
-              ? data?.first_name + ' ' + data?.last_name
-              : null
-        }
+        title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
         rightElement={
           isLoggedinUser ? (

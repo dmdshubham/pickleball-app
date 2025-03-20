@@ -16,7 +16,7 @@ import { commonStyles } from '@styles/globalStyles';
 import { useTheme } from '@styles/theme/ThemeProvider';
 
 interface props {
-  title?:string
+  title?: string;
   rightText?: string;
   goBack: () => void;
   titleStyle?: TextStyle;
@@ -27,7 +27,8 @@ interface props {
   rightElement?: ReactNode;
   isLeftImage?: boolean;
   imgUri?: ImageProps['source'];
-  containerStyle?:ViewProps['style']
+  containerStyle?: ViewProps['style'];
+  isShowLeftArrow?: boolean;
 }
 
 const Header = ({
@@ -42,16 +43,22 @@ const Header = ({
   rightElement,
   isLeftImage = false,
   imgUri,
-  containerStyle
+  containerStyle,
+  isShowLeftArrow = true,
 }: props) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
   const styles = createStyles(theme);
   return (
     <View style={[styles.container, containerStyle]}>
-      <TouchableOpacity onPress={goBack}>
-        <ArrowLeft color={theme.colors.primary} style={globalStyles.marginRight12} />
-      </TouchableOpacity>
+      {isShowLeftArrow && (
+        <TouchableOpacity onPress={goBack}>
+          <ArrowLeft
+            color={theme.colors.primary}
+            style={globalStyles.marginRight12}
+          />
+        </TouchableOpacity>
+      )}
       {isLeftImage ? <Image style={styles.leftImage} source={imgUri} /> : null}
       <Text
         content={title ?? ''}
@@ -60,7 +67,7 @@ const Header = ({
       <TouchableOpacity
         disabled={disabledHeaderRight}
         onPress={onPressRightText}
-        style={disabledHeaderRight ? styles.disabledRight : null}
+        style={disabledHeaderRight ? styles.disabledRight : {}}
         activeOpacity={activeOpacity}>
         {rightElement ? (
           rightElement

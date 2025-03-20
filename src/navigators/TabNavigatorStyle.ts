@@ -10,8 +10,8 @@ export const styles = StyleSheet.create({
   },
   mainTabbarStyle: {
     backgroundColor: Color.tabBackground,
-    paddingBottom: isiOS ? Spacing.xLarge4 : Spacing.medium4,
-    height: isiOS ? Height.height80 : Height.height64
+    height: isiOS ? Height.height80 : Height.height64,
+    paddingTop: Spacing.large2
   },
   roundedViewStyle: {
     height: Spacing.small4,
@@ -24,7 +24,6 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     height: Spacing.xLarge1,
     width: Spacing.xLarge1,
-    marginTop: Spacing.xLarge4,
     color: Color.tabUnselected,
   },
   centerTab: {
@@ -43,6 +42,9 @@ export const styles = StyleSheet.create({
     height: Spacing.xxxLarge5,
     borderRadius: Spacing.xLarge1,
     backgroundColor: Color.arcticLime,
+    marginBottom: Spacing.xxxLarge4,
+    alignItems: Alignment.center,
+    justifyContent:Alignment.center,
   },
   focusedTab: {
     color: Color.white,

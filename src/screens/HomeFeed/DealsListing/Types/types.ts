@@ -12,7 +12,7 @@ export interface PurchaseCardPros {
     PurchaseCardDiscount?: string,
     description: string,
     purchaseAmount?: string,
-    image: string
+    image: string[];
   },
   onCardPress: () => void
 }

@@ -1,10 +1,10 @@
-import { 
-  CLUB_IMAGE, 
-  GAME_IMAGE, 
-  COURT_IMAGE, 
-  LOOKING_IMAGE, 
-  INVITE_IMAGE, 
-  EVENT_IMAGE 
+import {
+  CLUB_IMAGE,
+  GAME_IMAGE,
+  COURT_IMAGE,
+  LOOKING_IMAGE,
+  INVITE_IMAGE,
+  EVENT_IMAGE,
 } from '@assets/images';
 import React from 'react';
 import {
@@ -28,33 +28,38 @@ const imageMap: Record<string, any> = {
   [PaddleCards.CLUBS]: CLUB_IMAGE,
 };
 
-const getImageForHeading = (heading: string): any => imageMap[heading] || CLUB_IMAGE;
+const getImageForHeading = (heading: string): any =>
+  imageMap[heading] || CLUB_IMAGE;
 
-const getCountForHeading = (heading: string, stats?: StatsData): number | string => {
-  if (!stats) {return '';}
-  switch (heading) {
-  case PaddleCards.GAMES:
-    return stats.games_count;
-  case PaddleCards.COURTS:
-    return stats.courts_count;
-  case PaddleCards.LOOKING:
-    return stats.looking_to_play_count;
-  case PaddleCards.GAME:
-    return stats.game_invites_count;
-  case PaddleCards.CLUBS:
-    return stats.clubs_count;
-  default:
+const getCountForHeading = (
+  heading: string,
+  stats?: StatsData,
+): number | string => {
+  if (!stats) {
     return '';
+  }
+  switch (heading) {
+    case PaddleCards.GAMES:
+      return stats.games_count;
+    case PaddleCards.COURTS:
+      return stats.courts_count;
+    case PaddleCards.LOOKING:
+      return stats.looking_to_play_count;
+    case PaddleCards.GAME:
+      return stats.game_invites_count;
+    case PaddleCards.CLUBS:
+      return stats.clubs_count;
+    default:
+      return '';
   }
 };
 
 const CardItem: React.FC<CardItemProps> = ({ item, handleOnPress }) => (
-  <TouchableOpacity onPress={() => handleOnPress(item)}>
+  <TouchableOpacity style={styles.margin} onPress={() => handleOnPress(item)}>
     <ImageBackground
       source={getImageForHeading(item.heading)}
       style={styles.card}
-      imageStyle={styles.bgImage}
-    >
+      imageStyle={styles.bgImage}>
       <View style={styles.textContainer}>
         <Text style={styles.count}>{item.count}</Text>
         <Text style={styles.heading}>{item.heading}</Text>
@@ -73,8 +78,10 @@ const CardGrid: React.FC<CardGridProps> = ({ handleOnPress, statsData }) => {
   return (
     <FlatList
       data={updatedPaddlesCountData}
-      renderItem={({ item }) => <CardItem item={item} handleOnPress={handleOnPress} />}
-      keyExtractor={(item) => item.id}
+      renderItem={({ item }) => (
+        <CardItem item={item} handleOnPress={handleOnPress} />
+      )}
+      keyExtractor={item => item.id}
       numColumns={3}
       contentContainerStyle={styles.contentContainer}
       columnWrapperStyle={styles.columnWrapper}
