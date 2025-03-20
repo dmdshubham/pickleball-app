@@ -205,9 +205,14 @@ export const duplicatePickupGame = async (id: string) => {
 export const updateGameDayStatus = async (
   game_day_id: string,
   status: string,
+  player_id: string,
 ) => {
+  let data = {
+    player_id: player_id,
+  };
   const response = await putData(
-    `${API_ENDPOINTS.UPDATE_GAME_DAY_STATUS}/${game_day_id}/status/${status}`,
+    `${API_ENDPOINTS.UPDATE_GAME_DAY_STATUS}${game_day_id}/status/${status}`,
+    data,
   );
   return response;
 };
@@ -215,9 +220,11 @@ export const updateGameDayStatus = async (
 export const updateGameRequest = async (
   game_id: string,
   status: string,
-  friends_ids: string[],
+  player_id: string,
 ) => {
-  let data = friends_ids?.length > 0 ? friends_ids : {};
+  let data = {
+    player_id: player_id,
+  };
   const response = await postData(
     `${API_ENDPOINTS.UPDATE_GAME_REQUEST}${game_id}/status/${status}`,
     data,

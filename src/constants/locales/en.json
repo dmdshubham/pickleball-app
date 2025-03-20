@@ -859,7 +859,12 @@
       "comingSoon": "Coming Soon...!",
       "youHaveBeenInvited": "You have been invited",
       "updateStatus": "Update Status",
-      "currentStatus": "Current status:"
+      "currentStatus": "Current status:",
+      "inviteAccepted": "Invite accepted",
+      "thankyouForAccepting": "Thank you for accepting the invite.",
+      "nextGameDay": "Next game day:",
+      "pleaseSetYourStatus": "Please set you status.",
+      "currentGameDayIsFull": "Looks like the current game day is full."
     },
     "toast": {
       "success": "Success",

@@ -175,7 +175,30 @@ export const GameInfoStyles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     marginBottom: Spacing.large3,
   },
-  statusUpdateOption: {
+  nextGameDayText: {
     marginTop: Spacing.large3,
   },
+  rowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  statusButtonRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.large3,
+    justifyContent: Alignment.space_between,
+  },
+  inviteAcceptButtonContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.xxxLarge5,
+    justifyContent: Alignment.space_between,
+    marginBottom: Spacing.large3,
+  },
+  currentGameDayFullText: {
+    marginTop: Spacing.medium4,
+  },
+  statusUpdateOption:{
+    marginTop:Spacing.large3
+  }
 });

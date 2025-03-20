@@ -162,6 +162,7 @@ export const putUpdateGameDayStatus = createAsyncThunk(
     options: {
       game_day_id: string;
       status: string;
+      player_id: string;
     },
     { rejectWithValue },
   ) => {
@@ -169,6 +170,7 @@ export const putUpdateGameDayStatus = createAsyncThunk(
       const response = await updateGameDayStatus(
         options.game_day_id,
         options.status,
+        options.player_id,
       );
       return response;
     } catch (error) {
@@ -203,7 +205,7 @@ export const postUpdateGameStatus = createAsyncThunk(
     options: {
       game_id: string;
       status: string;
-      friends_ids: string[];
+      player_id: string;
     },
     { rejectWithValue },
   ) => {
@@ -211,7 +213,7 @@ export const postUpdateGameStatus = createAsyncThunk(
       const response = await updateGameRequest(
         options.game_id,
         options.status,
-        options?.friends_ids,
+        options?.player_id,
       );
       return response;
     } catch (error) {

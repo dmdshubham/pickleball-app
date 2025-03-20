@@ -27,7 +27,7 @@ export type RootStackParamList = {
     gameId: string;
     isOrganizer: boolean;
     gameDayId: string;
-    routeFrom:string
+    routeFrom: string;
   };
   UpdateGameScore: {
     matchInfo: UpdatedMatchesType;
@@ -37,6 +37,18 @@ export type RootStackParamList = {
   SelectFormat: {
     pickupGameOption: string;
     listFormatData: any;
+  };
+  GameDayDetails: {
+    gameDaysList: {
+      uuid: string;
+      start_time: string;
+      status: string;
+      user_status: string;
+    }[];
+    gameName: string;
+    gameId: string;
+    isOrganizer: string;
+    gameFormatId: string;
   };
 };
 
