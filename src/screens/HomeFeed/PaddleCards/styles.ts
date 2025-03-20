@@ -1,14 +1,21 @@
-import { Alignment, BorderRadius, Color, Fonts, FontSizes, Spacing } from '@constants/common';
+import {
+  Alignment,
+  BorderRadius,
+  Color,
+  Fonts,
+  FontSizes,
+  Spacing,
+} from '@constants/common';
 import { Overflow } from '@enums/ENUM';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   contentContainer: {
     paddingBottom: Spacing.medium4,
-    paddingHorizontal: Spacing.large3
+    alignItems: Alignment.center,
   },
   columnWrapper: {
-    justifyContent: Alignment.space_between
+    justifyContent: Alignment.space_between,
   },
   card: {
     width: 104,
@@ -38,7 +45,8 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontSmall2,
     fontFamily: Fonts.workSansSemiBold,
   },
-  bgImage: { 
-    borderRadius:  BorderRadius.medium4 
-  }
+  bgImage: {
+    borderRadius: BorderRadius.medium4,
+  },
+  margin: { paddingHorizontal: Spacing.small1 },
 });
