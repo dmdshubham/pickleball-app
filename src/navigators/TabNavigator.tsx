@@ -29,11 +29,11 @@ import { Color, Height } from '../constants/common';
 import { styles } from './TabNavigatorStyle';
 import ExploreFeedNavigator from './ExploreFeedNavigator';
 import {
-  MapBottomImg,
-  HomeBottomImg,
-  MessageImg,
-  PlusBottom,
-  BracketBuilderIcon,
+  TabFirstIcon,
+  TabSecondIcon,
+  TabFourthIcon,
+  TabFifthIcon,
+  TabThirdIconWhite,
 } from '../assets/images';
 import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
@@ -105,7 +105,7 @@ const TabNavigator = () => {
     <View style={styles.dotViewStyle}>
       <TabIcon
         color={focused ? Color.white : Color.tabUnselected}
-        style={[styles.bottomTabIcon, focused && styles.focusedTab]}
+        //style={[styles.bottomTabIcon, focused && styles.focusedTab]}
       />
       <View
         style={[styles.roundedViewStyle, focused && styles.roundedViewFocused]}
@@ -147,7 +147,7 @@ const TabNavigator = () => {
           component={HomeStackNavigator}
           options={{
             tabBarIcon: ({ focused }) => (
-              <TabBarIcon focused={focused} TabIcon={HomeBottomImg} />
+              <TabBarIcon focused={focused} TabIcon={TabFirstIcon} />
             ),
             tabBarLabel: '',
           }}
@@ -157,7 +157,7 @@ const TabNavigator = () => {
           component={ExploreFeedNavigator}
           options={{
             tabBarIcon: ({ focused }) => (
-              <TabBarIcon focused={focused} TabIcon={MapBottomImg} />
+              <TabBarIcon focused={focused} TabIcon={TabSecondIcon} />
             ),
             tabBarLabel: '',
             tabBarLabelStyle: {
@@ -170,7 +170,7 @@ const TabNavigator = () => {
           component={CenterActionButtons}
           options={{
             tabBarIcon: ({ focused }) => (
-              <CenterFeedIcon focused={focused} TabIcon={PlusBottom} />
+              <CenterFeedIcon focused={focused} TabIcon={TabThirdIconWhite} />
             ),
             tabBarLabel: '',
           }}
@@ -188,7 +188,7 @@ const TabNavigator = () => {
           options={{
             tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (
-              <TabBarIcon focused={focused} TabIcon={MessageImg} />
+              <TabBarIcon focused={focused} TabIcon={TabFourthIcon} />
             ),
             tabBarLabel: '',
           }}
@@ -200,7 +200,7 @@ const TabNavigator = () => {
           options={{
             tabBarButton: _handleTabBarButton,
             tabBarIcon: ({ focused }) => (
-              <TabBarIcon focused={focused} TabIcon={BracketBuilderIcon} />
+              <TabBarIcon focused={focused} TabIcon={TabFifthIcon} />
             ),
             tabBarLabel: '',
             unmountOnBlur: true,
