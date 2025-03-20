@@ -31,11 +31,13 @@ const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
           numberOfLines={isLargeView ? CountInt.count3 : CountInt.count1}
           style={styles.newsTitle}
         />
-        <Text
-          content={item.desc ?? ""} 
-          style={styles.newsDesc}
-          numberOfLines={2}
-        />
+        {item.desc ? (
+          <Text
+            content={item.desc ?? ''}
+            style={styles.newsDesc}
+            numberOfLines={2}
+          />
+        ) : null}
         <View style={styles.dateTimeContainer}>
           <ClockTime />
           <Text
@@ -46,7 +48,7 @@ const ListItem = ({ item, onNewsPress, isLargeView }: ListItemProps) => {
           />
           <View style={globalStyles.dotSeperator} />
           <Text
-            content={item.author ?? ""}
+            content={item.author ?? ''}
             fontFamily={Fonts.sfProRegular}
             fontSize={FontSizes.fontSmall2}
             numberOfLines={1}
