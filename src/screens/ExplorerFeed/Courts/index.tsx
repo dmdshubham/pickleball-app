@@ -70,6 +70,7 @@ import { Court, Location } from '../../../types/common';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import RNCheckBox from '@components/Checkbox';
+import EmptyCourt from '@components/EmptyCourt';
 
 const Courts = ({
   refreshController,
@@ -322,30 +323,27 @@ const Courts = ({
         {!loading && isListView ? (
           <View style={styles.TextRowWrapper}>
             <View style={styles.checkItemContainer}>
-              <RNCheckBox callBack={handleCheckBox} />
+              <RNCheckBox callBack={handleCheckBox} value={isFavoriteChecked} />
               <Text
                 content={t('Labels.exploreScreen.ShowOnlyFavorites')}
-                style={[globalStyles.header2]}
+                style={[globalStyles.header2, styles.marginLeft8]}
               />
             </View>
-
-            {filteredData && filteredData.length > Length.length0 && (
-              <Text
-                content={t('Labels.exploreScreen.AddCourt')}
-                links={[
-                  {
-                    text: t('Labels.exploreScreen.AddCourt'),
-                    onPress: addCourtPress,
-                    style: {
-                      color: Color.arcticLime,
-                    },
+            <Text
+              content={t('Labels.exploreScreen.AddCourt')}
+              links={[
+                {
+                  text: t('Labels.exploreScreen.AddCourt'),
+                  onPress: addCourtPress,
+                  style: {
+                    color: Color.arcticLime,
                   },
-                ]}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontMedium1}
-                style={globalStyles.header3}
-              />
-            )}
+                },
+              ]}
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              style={globalStyles.header3}
+            />
           </View>
         ) : null}
         <View style={styles.subContainer}>
@@ -362,7 +360,7 @@ const Courts = ({
               }>
               {isListView ? (
                 <View style={styles.noCourtsView}>
-                  <NoCourtData addCourtPress={addCourtPress} />
+                  <EmptyCourt title={t('Labels.exploreScreen.EmptyCourt')} />
                 </View>
               ) : (
                 <View style={styles.mapView}>

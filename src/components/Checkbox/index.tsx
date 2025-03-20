@@ -17,13 +17,14 @@ export interface CheckBoxProp {
   size?: FontSizes;
   intialState: boolean;
   testID?: string;
+  value: boolean;
   callBack: (title: string, state: boolean) => void;
 }
 
 const RNCheckBox = (checkBox: CheckBoxProp) => (
   <View style={styles.checkboxContainer}>
     <CheckBox
-      value={checkBox.intialState}
+      value={checkBox?.value}
       boxType="square"
       onValueChange={(selected: boolean) => {
         checkBox.callBack(checkBox.title, selected);

@@ -23,7 +23,6 @@ const CustomDropdown: React.FC<DropdownProps> = ({
   items,
   selectedItem,
   onSelectItem = () => {},
-  modalContainerStyle,
   headerStyle,
   itemContainer,
 }) => {
@@ -104,7 +103,6 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                     left: dropdownPosition.left,
                     width: dropdownPosition.width,
                   },
-                  modalContainerStyle,
                 ]}>
                 <FlatList
                   data={items}

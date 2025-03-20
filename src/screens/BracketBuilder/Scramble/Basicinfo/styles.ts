@@ -9,6 +9,7 @@ import {
   FlexDirection,
   windowWidth,
   BorderWidth,
+  BorderRadius,
 } from '@constants/common';
 import { rh, rw } from '@utils/commonUtils';
 
@@ -64,11 +65,20 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.medium1,
   },
   innerInputStyle: {
-    marginTop: Spacing.medium1,
+    marginTop: Spacing.small3,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+    height: Spacing.xxxLarge3,
+  },
+  inputStyle: {
+    borderBottomWidth: BorderWidth.extraSmall,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
   },
   inputContainerStyle: {
     marginTop: Spacing.medium3,
-    marginBottom: Spacing.medium1,
   },
   footerStyle: {
     backgroundColor: Color.transparent,
@@ -80,10 +90,16 @@ export const styles = StyleSheet.create({
     marginVertical: Spacing.large4,
   },
   label: {
-    marginBottom: Spacing.small3,
+    marginBottom: Spacing.medium1,
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSansMedium,
+  },
+  mainLabel: {
+    marginBottom: Spacing.medium1,
+    color: Color.white,
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansSemiBold,
   },
   toggleContainer: {
     flexDirection: FlexDirection.row,
@@ -104,22 +120,28 @@ export const styles = StyleSheet.create({
   marginBottomSmall3: {
     marginVertical: Spacing.large1,
   },
+  marginVerticalMedium1: {
+    marginVertical: Spacing.medium1,
+  },
   marginBottomlarge1: {
     marginBottom: Spacing.large1,
   },
   rowFlex: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
   },
   maxPlayerInput: {
-    borderBottomWidth: BorderWidth.small1,
-    borderBottomColor: Color.gray,
-    width: Spacing.spacing100,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
     color: Color.white,
-    fontSize: FontSizes.fontLarge2,
+    fontSize: FontSizes.fontMedium1,
     paddingBottom: Spacing.small3,
-    fontFamily: Fonts.sfProMedium,
-    marginTop: Spacing.medium1,
+    fontFamily: Fonts.interRegular,
+    borderRadius: BorderRadius.medium2,
+    paddingHorizontal: Spacing.medium1,
+    height: Spacing.xxxLarge3,
+    flex: Spacing.xSmall1,
   },
   marginTopLarge: {
     marginTop: Spacing.xLarge2,
@@ -138,5 +160,21 @@ export const styles = StyleSheet.create({
   },
   marginBottomMedium3: {
     marginBottom: Spacing.medium3,
+  },
+  dropDownStyle: {
+    height: Spacing.xxxLarge4,
+    borderBottomColor: Color.dimGray,
+    borderBottomWidth: BorderWidth.small1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+  },
+  placeholderStyle: {
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
+  },
+  marginLeftLarge2: {
+    marginLeft: Spacing.large2,
   },
 });

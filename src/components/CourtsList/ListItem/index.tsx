@@ -9,6 +9,7 @@ import Card from '@components/Card';
 import Text from '@components/Text';
 import {
   Color,
+  CountInt,
   Fonts,
   FontSizes,
   Height,
@@ -116,7 +117,7 @@ const ListItem = ({
               <View style={styles.courtItemContainer}>
                 <Group />
                 <Text
-                  content={`${item?.count_friends_playing} Friends playing`}
+                  content={`${item?.count_friends_playing || CountInt.count0} Friends playing`}
                   style={styles.playingText}
                 />
               </View>
@@ -145,25 +146,30 @@ const ListItem = ({
             </View>
           </View>
         </View>
-        <View style={styles.cardBottom}>
-          <View style={styles.footerView}>
-            <Location_marker
-              width={Height.height20}
-              height={Height.height20}
-              color={Color.aquaMarine1}
-            />
-            <Text
-              content={[
-                item?.city,
-                item?.state_abbreviation,
-                item?.country_abbreviation,
-              ]
-                .filter(Boolean)
-                .join(', ')}
-              style={styles.text}
-            />
+        {(item?.city ||
+          item?.state_abbreviation ||
+          item?.country_abbreviation) && (
+          <View style={styles.cardBottom}>
+            <View style={styles.footerView}>
+              <Location_marker
+                width={Height.height20}
+                height={Height.height20}
+                color={Color.aquaMarine1}
+              />
+              <Text
+                content={[
+                  item?.city,
+                  item?.state_abbreviation,
+                  item?.country_abbreviation,
+                ]
+                  .filter(Boolean)
+                  .join(', ')}
+                style={styles.text}
+                numberOfLines={CountInt.count1}
+              />
+            </View>
           </View>
-        </View>
+        )}
       </Card>
     </TouchableOpacity>
   );

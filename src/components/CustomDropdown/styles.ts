@@ -8,6 +8,7 @@ import {
   FontSizes,
   FontWeight,
   Height,
+  Percentages,
   Position,
   Spacing,
 } from '@constants/common';
@@ -37,8 +38,8 @@ export default StyleSheet.create({
   dropdownContainer: {
     position: Position.absolute,
     backgroundColor: Color.jetBlack,
-    // height:"100%",
     paddingBottom: Spacing.medium4,
+    height: Percentages.hundred,
   },
   card: {
     backgroundColor: Color.chineseBlack,
@@ -52,7 +53,7 @@ export default StyleSheet.create({
   },
   contentView: { marginLeft: Spacing.medium1 },
   cardTitle: {
-    fontFamily: Fonts.workSansSemiBold,
+    fontFamily: Fonts.workSansMedium,
     color: Color.white,
     fontSize: FontSizes.fontMedium3,
     lineHeight: Height.height24,
