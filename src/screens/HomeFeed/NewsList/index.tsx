@@ -1,6 +1,6 @@
 /* eslint-disable complexity */
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, FlatList } from 'react-native';
+import { View, FlatList, Linking } from 'react-native';
 import { styles } from './styles';
 import ListItem from './ListItem/ListItem';
 import NewsVideoView from '../NewsVideoView';
@@ -131,10 +131,7 @@ const NewsList = ({ newsData }) => {
       });
       return;
     }
-    navigate(WEBVIEW, {
-      url: link,
-      title: Labels.homeFeed.News,
-    });
+    Linking.openURL(link)
     amplitudeTrackEvent(`${item} clicked`, userProps, {
       screenName: HOME_FEED,
     });

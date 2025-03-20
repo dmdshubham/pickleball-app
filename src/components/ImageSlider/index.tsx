@@ -2,16 +2,16 @@ import React, { useState, useRef } from 'react';
 import { View, FlatList, Image } from 'react-native';
 import { styles } from './styles';
 import { ImageSliderProps } from './types';
-import { Fonts, FontSizes, windowWidth } from '@constants/common';
+import { Fonts, FontSizes, Spacing, windowWidth } from '@constants/common';
 import Text from '@components/Text';
 import { getAssetsFullUrl } from '@utils/commonUtils';
 
-const ImageSlider: React.FC<ImageSliderProps> = ({ images, imageWidth }) => {
+const ImageSlider: React.FC<ImageSliderProps> = ({ images }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
 
   const onScroll = (event: any) => {
-    const index = Math.round(event.nativeEvent.contentOffset.x / windowWidth);
+    const index = Math.round(event.nativeEvent.contentOffset.x / (windowWidth - Spacing.xxxLarge3));
     setCurrentIndex(index);
   };
 
@@ -27,7 +27,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images, imageWidth }) => {
         renderItem={({ item }) => (
           <Image 
             source={{ uri: getAssetsFullUrl(item) }} 
-            style={[styles.image, {width: imageWidth}]} 
+            style={styles.image} 
           />
         )}
         onScroll={onScroll}
@@ -37,7 +37,7 @@ const ImageSlider: React.FC<ImageSliderProps> = ({ images, imageWidth }) => {
           content={`${currentIndex + 1} / ${images.length}`}
           fontFamily={Fonts.sfProRegular}
           fontSize={FontSizes.fontSmall2}
-        style={styles.discountText}
+          style={styles.discountText}
         />
       </View>
     </>

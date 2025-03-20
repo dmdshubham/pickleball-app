@@ -315,11 +315,14 @@ export const timeAgo = (dateString: string) => {
   const diffMs = now - givenDate; // Difference in milliseconds
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)); // Convert to days
   if(diffDays > 1){
-    return `${diffDays}d ago`
+    return `${diffDays} days ago`
   }
   else{
     const diffHours = Math.floor(diffMs / (1000 * 60 * 60)); // Convert to hours
-    return `${diffHours}h ago`
+    if(diffHours < 1){
+      return 'Labels.homeFeed.LessThanHour'
+    }
+    return `${diffHours}hours ago`
   }
 }
 
@@ -338,6 +341,13 @@ export const getAssetsFullUrl = (assetId?: string) => {
   }
   return DummyUserImage;
 };
+
+export const getImagesArrayFromStr = (images: string) => {
+  if(images){
+    return images.split('|')
+  }
+  return []
+}
 
 export const getMonthDays = (date: Moment): Moment[] => {
   const startOfMonth = moment(date).startOf(CalendarGameType.MONTH);
