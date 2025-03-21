@@ -17,6 +17,7 @@ interface GameItemProps {
   gameType: string;
   isLastItem?: boolean;
   format_id: number;
+  location_details?: object
 }
 
 const itemWidth = windowWidth * 0.7;
@@ -45,12 +46,9 @@ export const getGameIcon = (gameType: string) => {
 const GameItem: React.FC<GameItemProps> = ({
   name,
   date_time_start,
-  city,
-  country,
-  state,
-  isLastItem,
   format_id,
   location_description,
+  location_details,
 }) => (
   <View style={[styles.container, { width: itemWidth }]}>
     <View style={styles.iconContainer}>{getGameIcon(getPickupGameFormat(format_id))}</View>
@@ -59,11 +57,7 @@ const GameItem: React.FC<GameItemProps> = ({
       <Text style={styles.name}>{name}</Text>
       <Text style={styles.info}>{formatDateTimeWithPipe(date_time_start)}</Text>
       <Text style={styles.info}>{location_description}</Text>
-      {(city || country || state) && (
-        <Text style={styles.info}>
-          {[city, country, state].filter(Boolean).join(', ')}
-        </Text>
-      )}
+      <Text style={styles.info}>{`${location_details?.city}, ${location_details?.state_abbreviation}, ${location_details?.country_abbreviation}`}</Text>
     </View>
 
     <View style={styles.verticalLine} />
