@@ -176,11 +176,13 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
           <>
             {loading ? null : <SetStatusToggle />}
             <View style={globalStyles.marginTop24} />
-            <SearchBar
-              searchText={searchText}
-              handleSearch={handleSearch}
-              placeHolder={'Placeholders.SEARCH_COURT'}
-            />
+            {loading ? null : (
+              <SearchBar
+                searchText={searchText}
+                handleSearch={handleSearch}
+                placeHolder={'Placeholders.SEARCH_COURT'}
+              />
+            )}
             <FlatList
               data={filteredData}
               keyExtractor={(item, index) => `${item.location_id}_${index}`}
