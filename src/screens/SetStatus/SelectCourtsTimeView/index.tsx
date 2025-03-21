@@ -311,8 +311,6 @@ const SelectCourtsTimeView = ({
             fontSize={FontSizes.fontMedium1}
             style={styles.courtName}
           />
-          {/* <TouchableOpacity
-            onPress={() => handleTimeSelection({ id: ANYTIME_ID })}> */}
           <View style={globalStyles.marginTop4}>
             {isSelected ? (
               <RadioSelected
@@ -323,8 +321,6 @@ const SelectCourtsTimeView = ({
               <RadioUnseleted fillColor={Color.lightGrey} />
             )}
           </View>
-          {/* </TouchableOpacity> */}
-          {/* {isSelected ? <RadioSelected /> : <RadioUnseleted />} */}
         </View>
       </TouchableOpacity>
     );
