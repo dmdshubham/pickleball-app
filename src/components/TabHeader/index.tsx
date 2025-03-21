@@ -1,4 +1,6 @@
+/* eslint-disable complexity */
 import Text from '../Text';
+import React, { useRef } from 'react';
 import { View, FlatList, TouchableOpacity } from 'react-native';
 import globalStyles from '../../styles/globalStyles';
 import { styles } from './style';
@@ -21,11 +23,14 @@ const TabHeader = ({
   fromSetStatus,
   style,
 }: TabHeaderPorps) => {
-  const renderTabItems = (item: string) => {
+  const flatListRef = useRef<FlatList>(null);
+ 
+  const renderTabItems = (item: string, index: number) => {
     const tabItemPress = (item: string) => {
       if (tabSelectedItem) {
         tabSelectedItem(item);
       }
+      flatListRef.current?.scrollToIndex({ animated: true, index });
     };
   
     const getIcon = (item: string) => {
@@ -99,12 +104,14 @@ const TabHeader = ({
 
   return (
     <FlatList
+      ref={flatListRef}
       data={tabHeaders}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
       horizontal={!isDualButtonLayout}
       numColumns={isDualButtonLayout ? 2 : 0}
       renderItem={({ item, index }) => renderTabItems(item, index)}
+      keyExtractor={(item, index) => index.toString()}
     />
   );
 };
