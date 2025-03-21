@@ -7,6 +7,7 @@ import {
   Color,
   CountInt,
   DateFormat,
+  Fonts,
   MapRadius,
   Percentages,
   SkillLevelRange,
@@ -331,7 +332,7 @@ const GameFeed = () => {
                 ? 'Labels.brackets.any'
                 : item?.age_range_from + ' - ' + item?.age_range_to
             }
-            style={styles.text}
+            style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
           />
         </View>
         <View style={styles.lastRow}>
@@ -339,7 +340,7 @@ const GameFeed = () => {
             <Players />
             <Text
               content={`${item?.players_count} ${t('Labels.brackets.players')}`}
-              style={styles.text}
+              style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
             />
           </View>
           <ClubIcon />
