@@ -10,7 +10,6 @@ import {
   HOME_FEED,
   GAME_FEED,
   CENTER_FEED,
-  MESSAGE_FEED,
   BRACKET_PICKUP_PICKLEBALL,
   LOGIN_WELCOME,
 } from '@constants/screens';
@@ -49,7 +48,8 @@ const TabNavigator = () => {
   const [showBottonSheet, setShowBottomSheet] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [rotation, setRotation] = useState(new Animated.Value(0));
-  const [showComingSoonModal, setShowComingSoonModal] = useState<boolean>(false);
+  const [showComingSoonModal, setShowComingSoonModal] =
+    useState<boolean>(false);
 
   const [isKeyboardVisible, setKeyboardVisible] = useState(false);
 
@@ -183,7 +183,7 @@ const TabNavigator = () => {
           name={'Hidden'} //TODO: once screen availble need to replace it
           component={() => null}
           options={{
-            tabBarButton: (props) => (
+            tabBarButton: props => (
               <TouchableOpacity
                 {...props}
                 onPress={() => setShowComingSoonModal(true)}
