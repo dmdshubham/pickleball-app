@@ -318,7 +318,7 @@ const GameFeed = () => {
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
               item?.rating_range_to === CountInt.countMinus1
-                ? 'Labels.brackets.any'
+                ? 'Labels.setStatus.any'
                 : item?.rating_range_from + ' - ' + item?.rating_range_to
             }
             style={styles.text}
@@ -329,7 +329,7 @@ const GameFeed = () => {
           <Text
             content={
               item?.age_range_from === CountInt.countMinus1
-                ? 'Labels.brackets.any'
+                ? 'Labels.setStatus.any'
                 : item?.age_range_from + ' - ' + item?.age_range_to
             }
             style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
