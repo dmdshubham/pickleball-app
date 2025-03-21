@@ -938,6 +938,7 @@ export enum Flex {
   flexPoint1 = 0.1,
   flexPoint2 = 0.2,
   flexPoint3 = 0.3,
+  flexPoint4 = 0.5,
   flexPoint5 = 0.5,
   flexPoint6 = 0.6,
   flexPoint7 = 0.7,

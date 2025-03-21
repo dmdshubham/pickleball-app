@@ -140,6 +140,9 @@ import TabThirdIconGreen from './tabIconThirdGreen';
 import TabFourthIcon from './tabIconFourth';
 import TabFifthIcon from './tabFifthIcon';
 import TabThirdIconWhite from './tabIconThirdWhite';
+import { GameDayWaitingIcon } from './gameDayWaitingIcon';
+import { GameDayPlayingIcon } from './playingIcon';
+import { GameNotPlayingIcon } from './gameNotPlaying';
 import PickleballCom from './pickleballCom';
 
 export {
@@ -285,6 +288,9 @@ export {
   TabFourthIcon,
   TabFifthIcon,
   TabThirdIconWhite,
+  GameDayPlayingIcon,
+  GameDayWaitingIcon,
+  GameNotPlayingIcon,
   PickleballCom,
 };
 

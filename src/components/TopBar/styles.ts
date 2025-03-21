@@ -71,7 +71,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   horizontalLine: {
-    backgroundColor: Color.lightGrey,
+    backgroundColor: Color.greyDark,
     height: Dimension.xxxxSmall2,
   },
   userImageUrl: {
