@@ -139,9 +139,9 @@ export const styles = StyleSheet.create({
     paddingBottom: Spacing.small3,
     fontFamily: Fonts.interRegular,
     borderRadius: BorderRadius.medium2,
-    paddingHorizontal: Spacing.medium1,
     height: Spacing.xxxLarge3,
     flex: Spacing.xSmall1,
+    paddingHorizontal: Spacing.large2,
   },
   marginTopLarge: {
     marginTop: Spacing.xLarge2,

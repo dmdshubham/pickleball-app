@@ -318,6 +318,9 @@ export const timeAgo = (dateString: string) => {
   const diffMs = now - givenDate; // Difference in milliseconds
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)); // Convert to days
   if(diffDays > 1){
+    if(diffDays > 30){
+      return `${Math.floor(diffDays/30)} months ago`
+    }
     return `${diffDays} days ago`
   }
   else{
@@ -325,7 +328,7 @@ export const timeAgo = (dateString: string) => {
     if(diffHours < 1){
       return 'Labels.homeFeed.LessThanHour'
     }
-    return `${diffHours}hours ago`
+    return `${diffHours} hours ago`
   }
 };
 

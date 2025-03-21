@@ -7,7 +7,7 @@ const OnTheCourt = ({
   extraStyle,
 }: {
   onPress?: () => void;
-  extraStyle: object;
+  extraStyle?: object;
 }) => {
   return (
     <TouchableOpacity
