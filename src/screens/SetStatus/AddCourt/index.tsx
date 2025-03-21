@@ -30,9 +30,11 @@ const AddCourt = ({
   const isGuestLogin = isGuestUser();
   const [selectedCourts, setSelectedCourts] = useState([]);
   const { t } = useTranslation();
-  const { preferred_locations } = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status,
-  );
+  const preferred_locations =
+    useSelector(
+      (state: RootState) =>
+        state?.reducer?.userStatus?.status?.preferred_locations,
+    ) ?? '';
 
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
