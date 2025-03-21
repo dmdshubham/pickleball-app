@@ -140,6 +140,7 @@ import TabThirdIconGreen from './tabIconThirdGreen';
 import TabFourthIcon from './tabIconFourth';
 import TabFifthIcon from './tabFifthIcon';
 import TabThirdIconWhite from './tabIconThirdWhite';
+import PickleballCom from './pickleballCom';
 
 export {
   ProfileEdit,
@@ -284,6 +285,7 @@ export {
   TabFourthIcon,
   TabFifthIcon,
   TabThirdIconWhite,
+  PickleballCom,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
