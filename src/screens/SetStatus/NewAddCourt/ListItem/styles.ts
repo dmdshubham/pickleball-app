@@ -33,4 +33,5 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     flex: Spacing.xSmall1,
   },
+  width100: { width: Percentages.hundred },
 });

@@ -87,7 +87,6 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
     const isSelected = selectedCourt?.location_id === item?.location_id;
 
     const isFavorite = item?.flags?.includes('favorite');
-    console.log('item', item);
 
     return (
       <TouchableOpacity onPress={() => handleCourtSelection(item)}>

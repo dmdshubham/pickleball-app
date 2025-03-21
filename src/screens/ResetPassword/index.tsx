@@ -35,7 +35,6 @@ const ResetPassword = ({ route }) => {
     callClearForgotPasswordData();
   }, []);
   useEffect(() => {
-    console.log('forgotPasswordData', forgotPasswordData);
     if (forgotPasswordData?.message) {
       callClearForgotPasswordData();
       navigateToResetPasswordEmailLink(true);

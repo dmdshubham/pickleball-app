@@ -16,13 +16,7 @@ const ListItem = ({
   handleSelectCourt,
   selectedCourts,
 }: ListItemProps) => {
-  const getAddress = fullAddress => {
-    return fullAddress
-      ? fullAddress.split(',')[2] + ' ' + fullAddress.split(',')[3]
-      : null;
-  };
   const isFavorite = item?.flags?.includes('favorite');
-  console.log('item', item);
 
   return (
     <TouchableOpacity onPress={() => handleSelectCourt(item)}>
@@ -30,7 +24,7 @@ const ListItem = ({
         <View style={styles.listItemView}>
           <View style={styles.listFirstItemView}>
             {isFavorite ? <FavouriteSelected /> : <LocBlack />}
-            <View style={{ width: '100%' }}>
+            <View style={styles.width100}>
               <Text
                 content={item?.court_name?.trim()}
                 fontFamily={Fonts.workSansMedium}
