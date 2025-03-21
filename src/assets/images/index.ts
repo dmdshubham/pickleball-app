@@ -140,6 +140,9 @@ import TabThirdIconGreen from './tabIconThirdGreen';
 import TabFourthIcon from './tabIconFourth';
 import TabFifthIcon from './tabFifthIcon';
 import TabThirdIconWhite from './tabIconThirdWhite';
+import { GameDayWaitingIcon } from './gameDayWaitingIcon';
+import { GameDayPlayingIcon } from './playingIcon';
+import { GameNotPlayingIcon } from './gameNotPlaying';
 
 export {
   ProfileEdit,
@@ -284,6 +287,9 @@ export {
   TabFourthIcon,
   TabFifthIcon,
   TabThirdIconWhite,
+  GameDayPlayingIcon,
+  GameDayWaitingIcon,
+  GameNotPlayingIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
