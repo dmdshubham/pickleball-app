@@ -30,7 +30,11 @@ import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED } from '@constants/screens';
+import {
+  BRACKET_PICKUP_PICKLEBALL,
+  EXPLORE_FEED,
+  MY_GAMES,
+} from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -374,10 +378,12 @@ const GameFeed = () => {
           />
           <ArrowRight />
         </View>
-        <Text
-          content={'Labels.homeFeed.AddGame'}
-          style={[styles.headingText, { color: Color.arcticLime }]}
-        />
+        <TouchableOpacity onPress={() => navigate(MY_GAMES)}>
+          <Text
+            content={'Labels.homeFeed.AddGame'}
+            style={[styles.headingText, { color: Color.arcticLime }]}
+          />
+        </TouchableOpacity>
       </View>
 
       <FlatList
