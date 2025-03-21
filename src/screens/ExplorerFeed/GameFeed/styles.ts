@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.black,
     flex: Dimension.xxxxSmall2,
+    paddingTop: Spacing.small2,
   },
   listView: {
     paddingHorizontal: Spacing.large3,

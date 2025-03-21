@@ -424,6 +424,13 @@ export enum PaddleCards {
   CLUBS = 'Clubs',
 }
 
+export enum EllipsizeMode {
+  HEAD = 'head',
+  MIDDLE = 'middle',
+  TAIL = 'tail',
+  CLIP = 'clip',
+}
+
 export enum DirectionEnum {
   PREV = 'prev',
   NEXT = 'next',

@@ -1,7 +1,12 @@
 import { SectionList, TouchableOpacity, View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import { CrossIcon } from '@assets/images';
+import {
+  CrossIcon,
+  GameDayPlayingIcon,
+  GameDayWaitingIcon,
+  GameNotPlayingIcon,
+} from '@assets/images';
 import { goBack, navigate } from '@utils/navUtils';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { RootStackParamList } from '../../../types/navigationTypes';
@@ -19,7 +24,7 @@ import {
   Timeout,
 } from '@constants/common';
 import { useEffect, useRef } from 'react';
-import { CalendarGameType } from '@enums/ENUM';
+import { BracketBuilderEnum, CalendarGameType } from '@enums/ENUM';
 import * as screens from '@constants/screens';
 
 type GameDayDetailsRouteProps = RouteProp<RootStackParamList, 'GameDayDetails'>;
@@ -88,12 +93,25 @@ const GameDayDetails = () => {
   );
 
   const _HandleGameDayPress = (gameDayId: string) => {
-    navigate(screens.PICKUP_CREATED_GAMES, {
+    navigate(screens.GAME_DETAILS, {
       gameId: gameId,
       isOrganiser: isOrganizer,
       gameFormatId: gameFormatId,
       gameDayId: gameDayId,
     });
+  };
+
+  const getStatusIcon = (status: string) => {
+    switch (status) {
+      case BracketBuilderEnum.PLAYING:
+        return <GameDayPlayingIcon />;
+      case BracketBuilderEnum.NOT_PLAYING:
+        return <GameNotPlayingIcon />;
+      case BracketBuilderEnum.WAITING:
+        return <GameDayWaitingIcon />;
+      default:
+        break;
+    }
   };
 
   return (
@@ -151,7 +169,9 @@ const GameDayDetails = () => {
                     lineHeight={Spacing.large3}
                     fontFamily={Fonts.sfProRegular}
                     color={Color.white}
+                    style={gameDayInfoStyles.gameDayTimeTextStyle}
                   />
+                  {getStatusIcon(item?.user_status)}
                 </View>
               </TouchableOpacity>
             );

@@ -40,11 +40,15 @@ export const gameDayInfoStyles = StyleSheet.create({
     flex: Flex.flex1,
   },
   gameDayDateTextIconWrapper: {
-    flex: Flex.flexPoint3,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
   },
   itemSeparator: {
     height: Spacing.xSmall1,
     width: Percentages.hundred,
     backgroundColor: Color.aquaMarine1,
+  },
+  gameDayTimeTextStyle: {
+    marginRight: Spacing.medium1,
   },
 });
