@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { EventTourneyStyles } from '../styles';
 import { FlatList, View } from 'react-native';
-import { DUMMY_EVENT_LEAGUE_DATA } from '../../../data/DummyDataList';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import EventLeagueCard from '@components/EventLeagueCard';
 import NoEventsCard from '../EmptyList';

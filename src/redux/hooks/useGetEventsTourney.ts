@@ -20,7 +20,7 @@ const useGetEventsTourney = () => {
   };
 
   const getEventsLeaguesList = async () => {
-    await dispatch(getEventsTourney('leagues'));
+    await dispatch(getEventsTourney('team_leagues'));
   };
 
   const getEventsTeamLeaguesList = async () => {
