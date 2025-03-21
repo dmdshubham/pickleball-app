@@ -58,7 +58,7 @@ const SearchBar = ({
       onChangeText={onChangeText}
       onSubmitEditing={onSearchComplete}
       placeholderTextColor={Color.dimGray}
-      inputStyle={styles.inputTxt}
+      inputStyle={[styles.inputTxt, { color: Color.white }]}
       rightImageComponent={
         searchVal ? (
           <Pressable onPress={clearSearch}>
@@ -68,7 +68,7 @@ const SearchBar = ({
           <Search color={theme.colors.linkColor} />
         )
       }
-      style={styles.borderWidth0}
+      style={[styles.borderWidth0, { color: Color.white }]}
       containerStyle={styles.containerStyle}
     />
   );
