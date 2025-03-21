@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -180,8 +180,8 @@ const TabNavigator = () => {
           })}
         />
         <Tab.Screen
-          name={MESSAGE_FEED}
-          component={ChatFeed}
+          name={'Hidden'} //TODO: once screen availble need to replace it
+          component={() => null}
           options={{
             tabBarButton: (props) => (
               <TouchableOpacity

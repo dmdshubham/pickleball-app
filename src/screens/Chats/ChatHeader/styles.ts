@@ -10,7 +10,6 @@ import { StyleSheet } from 'react-native';
 export const chatHeaderStyle = StyleSheet.create({
   container: {
     flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
     marginBottom: Dimension.xxxSmall2,
   },
@@ -27,4 +26,10 @@ export const chatHeaderStyle = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
+  header:{
+    flexDirection:FlexDirection.row, 
+    justifyContent:Alignment.space_around, 
+    alignItems:Alignment.center
+  },
+  marginLeft12: {marginLeft: Spacing.medium2}
 });
