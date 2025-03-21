@@ -102,6 +102,7 @@ const TopBar = ({
               fontSize={FontSizes.fontSmall2}
               content={title ?? ''}
               color={Color.white}
+              lineHeight={Spacing.medium4}
             />
           </TouchableOpacity>
           <View style={styles.directionRow}>
