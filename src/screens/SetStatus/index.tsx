@@ -36,8 +36,8 @@ const SetStatus = ({ route }: SetStatusProps) => {
   const [selectedTimes, setSelectedTimes] = useState([]);
   const [selectedPlayingCourt, setSelectedPlayingCourt] = useState('');
   const [saveDisabled, setSaveDisabled] = useState(false);
-  const { status } = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status,
+  const status = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status ?? '',
   );
   const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
   const userProps = useUserTrackingProps();
