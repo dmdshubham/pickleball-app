@@ -1,5 +1,12 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, Dimension, Position, Percentages } from '@constants/common';
+import {
+  Spacing,
+  Color,
+  Dimension,
+  Position,
+  Percentages,
+  Height,
+} from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -12,7 +19,7 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.large2,
   },
   bottom80: {
-    paddingBottom: Spacing.xxxxLarge3
+    paddingBottom: Spacing.xxxxLarge3,
   },
   bottomSpace: {
     height: Dimension.xxxLarge1,
@@ -20,5 +27,11 @@ export const styles = StyleSheet.create({
     position: Position.absolute,
     bottom: Dimension.xxxxSmall1,
     width: Percentages.percent110,
+  },
+  viewContainer: {
+    marginTop: Spacing.large3,
+    width: Percentages.hundred,
+    height: Height.height1,
+    backgroundColor: Color.aquaMarine1,
   },
 });

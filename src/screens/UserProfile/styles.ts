@@ -4,13 +4,11 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
-  Dimension,
   FlexDirection,
   Fonts,
   FontSizes,
-  PaddleSize,
+  Position,
   Spacing,
-  windowHeight,
 } from '@constants/common';
 import { rw } from '@utils/commonUtils';
 
@@ -30,12 +28,18 @@ export const styles = StyleSheet.create({
   },
   userprofileView: {
     marginTop: Spacing.small2,
+    width: Spacing.xxxxLarge2,
   },
   profileImageView: {
-    height: Spacing.xxxxLarge3,
-    width: Spacing.xxxxLarge3,
+    height: Spacing.xxxxLarge2,
+    width: Spacing.xxxxLarge2,
     borderRadius: BorderRadius.large50,
     borderWidth: BorderWidth.extraSmall1,
+  },
+  statusIcon: {
+    position: Position.absolute,
+    bottom: Spacing.small3,
+    right: -Spacing.small3,
   },
   userStatus: {
     fontFamily: Fonts.workSansMedium,

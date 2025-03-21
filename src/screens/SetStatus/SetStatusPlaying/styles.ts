@@ -7,6 +7,7 @@ import {
   BorderRadius,
   Alignment,
   Percentages,
+  BorderWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -36,32 +37,55 @@ export const styles = StyleSheet.create({
     flex: Spacing.xSmall1,
     marginHorizontal: Spacing.medium2,
   },
-  flatlistStyle:{
+  flatlistStyle: {
     gap: Spacing.small2,
-    paddingBottom: Spacing.spacing150
+    paddingBottom: Spacing.spacing150,
   },
   courtName: {
     width: Percentages.percent80,
     marginLeft: Spacing.medium4,
   },
-  courtListViewItem:{
+  courtListViewItem: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_around,
     paddingVertical: Spacing.small3,
     paddingRight: Spacing.medium1,
     alignItems: Alignment.center,
   },
-  courtNameContainer:{
+  courtNameContainer: {
     flexDirection: FlexDirection.row,
-    justifyContent:Alignment.center,
+    justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    marginLeft: -Spacing.small4
+    marginLeft: -Spacing.small4,
   },
   locationContainer: {
     flexGrow: Dimension.xxxxSmall2,
     marginTop: Spacing.medium4,
   },
   mainContainer: {
-    flex: Dimension.xxxxSmall2
-  }
+    flex: Dimension.xxxxSmall2,
+  },
+  listItemView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+  },
+  checkButton: {
+    height: Dimension.xxSmall3,
+    width: Dimension.xxSmall3,
+    borderColor: Color.lightGrey,
+    borderRadius: BorderRadius.medium1,
+    borderWidth: BorderWidth.small1,
+  },
+  listFirstItemView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    flex: Spacing.xSmall1,
+  },
+  textStyle: {
+    marginLeft: Spacing.medium4,
+    width: Percentages.percent80,
+    marginTop: Spacing.small5,
+  },
+  width100: { width: Percentages.hundred },
 });

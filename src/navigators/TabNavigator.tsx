@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useState } from 'react';
 import {
   Animated,
   Easing,
@@ -10,10 +10,8 @@ import {
   HOME_FEED,
   GAME_FEED,
   CENTER_FEED,
-  MESSAGE_FEED,
-  BRACKET_BUILDER,
-  LOGIN_WELCOME,
   BRACKET_PICKUP_PICKLEBALL,
+  LOGIN_WELCOME,
 } from '@constants/screens';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import CenterActionButtons from '@screens/CenterActionButtons';
@@ -39,6 +37,7 @@ import HomeStackNavigator from './HomeStackNavigator';
 import { isiOS } from '@constants/platform';
 import { KeyboardShowEnum } from '@enums/ENUM';
 import BracketsNavigator from './BracketsNavigator';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 const Tab = createBottomTabNavigator();
 const TabNavigator = () => {
@@ -49,6 +48,8 @@ const TabNavigator = () => {
   const [showBottonSheet, setShowBottomSheet] = useState<boolean>(false);
   const [showSignUpModal, setShowSignUpModal] = useState<boolean>(false);
   const [rotation, setRotation] = useState(new Animated.Value(0));
+  const [showComingSoonModal, setShowComingSoonModal] =
+    useState<boolean>(false);
 
   const [isKeyboardVisible, setKeyboardVisible] = useState(false);
 
@@ -102,25 +103,21 @@ const TabNavigator = () => {
   );
 
   const TabBarIcon = ({ focused, TabIcon }: BottomTabBarIconProps) => (
-    <View style={styles.dotViewStyle}>
+    <View style={styles.tabIconContainer}>
       <TabIcon
-        color={focused ? Color.white : Color.tabUnselected}
-        //style={[styles.bottomTabIcon, focused && styles.focusedTab]}
-      />
-      <View
-        style={[styles.roundedViewStyle, focused && styles.roundedViewFocused]}
+        color={focused ? Color.arcticLime : Color.white}
+        style={styles.bottomTabIcon}
       />
     </View>
   );
+
   const CenterFeedIcon = ({ focused, TabIcon }: BottomTabBarIconProps) => (
     <View
       style={[styles.centerTabStyle, isKeyboardVisible && styles.displayNone]}>
       <View style={styles.dotViewStyle}>
         <TabIcon
-          style={[
-            { color: focused ? Color.white : Color.tabUnselected },
-            styles.centerTab,
-          ]}
+          color={focused ? Color.white : Color.tabUnselected}
+          style={styles.centerTab}
         />
       </View>
     </View>
@@ -183,10 +180,15 @@ const TabNavigator = () => {
           })}
         />
         <Tab.Screen
-          name={MESSAGE_FEED}
-          component={ChatFeed}
+          name={'Hidden'} //TODO: once screen availble need to replace it
+          component={() => null}
           options={{
-            tabBarButton: _handleTabBarButton,
+            tabBarButton: props => (
+              <TouchableOpacity
+                {...props}
+                onPress={() => setShowComingSoonModal(true)}
+              />
+            ),
             tabBarIcon: ({ focused }) => (
               <TabBarIcon focused={focused} TabIcon={TabFourthIcon} />
             ),
@@ -221,7 +223,6 @@ const TabNavigator = () => {
         closeActionSheet
         onClose={hideCenterActionButtons}>
         <View style={{ bottom: Height.height100 }}>
-          {/* TODO: Need to set spacing and placing of action buttons */}
           <CenterActionButtons
             hideCenterActionButtons={hideCenterActionButtons}
             showSignupModal={() => setShowSignUpModal(true)}
@@ -234,6 +235,10 @@ const TabNavigator = () => {
           handleSignUp={_handleSignUp}
         />
       ) : null}
+      <ComingSoonModal
+        visible={showComingSoonModal}
+        onRequestClose={() => setShowComingSoonModal(false)}
+      />
     </>
   );
 };

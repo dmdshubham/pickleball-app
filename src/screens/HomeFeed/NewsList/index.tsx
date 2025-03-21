@@ -32,11 +32,13 @@ import { useDispatch } from 'react-redux';
 import { getToken } from '@utils/storageUtils';
 import AlreadyAcceptedCard from '@components/BracketBuilder/UI/Game/AlreadyAcceptedCard';
 import GameNotAcceptedCard from '@components/BracketBuilder/UI/Game/NotAcceptedCard';
-import { CountInt, Length, pickupGameViewType } from '@constants/common';
+import { CountInt, Fonts, FontSizes, Length, pickupGameViewType } from '@constants/common';
 import useUpcomingGame from '../NewsTab/hooks/useUpcomingGame';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { PickupInvitesResponse } from './Types/types';
 import { useFocusEffect, useIsFocused } from '@react-navigation/native';
+import Text from '@components/Text';
+import { PickleballCom } from '@assets/images';
 
 const NewsList = ({ newsData }) => {
   const [listData, setListData] = useState(newsData);
@@ -236,6 +238,21 @@ const NewsList = ({ newsData }) => {
       </>
     );
   };
+
+  const newsHeader = () => {
+    if(!listData.length) return null;
+    return (
+    <View style={styles.header}>
+       <Text
+        content={'Labels.homeFeed.DealsHeader'}
+        fontSize={FontSizes.fontSmall2}
+        fontFamily={Fonts.sfProRegular}
+        style={styles.headerTitle}
+      />
+      <PickleballCom />
+    </View>
+  )
+}
   return (
     <FlatList
       data={listData}
@@ -244,6 +261,7 @@ const NewsList = ({ newsData }) => {
       keyExtractor={(item, index) => index.toString()}
       renderItem={renderNewsCardUi}
       contentContainerStyle={styles.listContainer}
+      ListHeaderComponent={newsHeader}
       ListFooterComponent={<View style={styles.bottomHight} />}
     />
   );

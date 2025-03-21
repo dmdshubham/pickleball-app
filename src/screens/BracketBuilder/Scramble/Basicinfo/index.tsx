@@ -54,6 +54,7 @@ import {
 import {
   CrossIcon,
   DeleteTrashIcon,
+  FavouriteSelected,
   LocBlack,
   ProfileEdit,
 } from '@assets/images';
@@ -864,11 +865,18 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
           <TouchableOpacity
             onPress={() => setShowLocations(true)}
             style={createAndPlayStyles.addLocationWrapper}>
-            <LocBlack
-              fill={Color.lightGrey}
-              height={Spacing.xLarge3}
-              width={Spacing.xLarge3}
-            />
+            {location?.court_name ? (
+              <FavouriteSelected
+                height={Spacing.xLarge3}
+                width={Spacing.xLarge3}
+              />
+            ) : (
+              <LocBlack
+                fill={Color.lightGrey}
+                height={Spacing.xLarge3}
+                width={Spacing.xLarge3}
+              />
+            )}
             <View style={createAndPlayStyles.valueTextWrapper}>
               <Text
                 color={Color.lightGrey}

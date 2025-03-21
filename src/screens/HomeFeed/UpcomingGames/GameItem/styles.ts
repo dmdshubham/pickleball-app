@@ -28,6 +28,6 @@ export const styles = StyleSheet.create({
     width: Width.width1,
     height: Percentages.hundred,
     backgroundColor: Color.greyDark,
-    marginHorizontal: Spacing.large2,
+    marginLeft: Spacing.xLarge2,
   },
 });

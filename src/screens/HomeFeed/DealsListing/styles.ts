@@ -9,8 +9,10 @@ export const styles = StyleSheet.create({
   },
   header: {
     marginHorizontal: Spacing.large3,
+    marginBottom: Spacing.small4,
   },
   headerTitle: {
-    marginTop: Spacing.medium2
+    marginTop: Spacing.medium2,
+    marginBottom: Spacing.small3,
   },
 });

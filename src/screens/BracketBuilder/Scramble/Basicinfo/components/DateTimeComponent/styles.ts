@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
     borderRadius: BorderRadius.medium2,
-    paddingHorizontal: Spacing.medium1,
+    paddingHorizontal: Spacing.large2,
   },
   calendarStyle: {
     borderRadius: BorderRadius.small4,

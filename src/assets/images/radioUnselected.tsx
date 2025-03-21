@@ -1,7 +1,9 @@
-import * as React from "react"
-import Svg, { Rect } from "react-native-svg"
+import * as React from 'react';
+import Svg, { Rect } from 'react-native-svg';
 
 function RadioUnseleted(props) {
+  const fillColor = props?.fillColor ?? '#fff';
+
   return (
     <Svg
       width={20}
@@ -9,11 +11,17 @@ function RadioUnseleted(props) {
       viewBox="0 0 20 20"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      {...props}
-    >
-      <Rect x={0.5} y={0.5} width={19} height={19} rx={9.5} stroke="#fff" />
+      {...props}>
+      <Rect
+        x={0.5}
+        y={0.5}
+        width={19}
+        height={19}
+        rx={9.5}
+        stroke={fillColor}
+      />
     </Svg>
-  )
+  );
 }
 
-export default RadioUnseleted
+export default RadioUnseleted;

@@ -109,9 +109,11 @@ export interface GameInviteQREndpointParams {
 }
 
 export interface EventsTourneyEndpointParams {
-  module: number;
+  module: 'team_leagues' | 'tournaments' | 'leagues';
   lat?: number;
   long?: number;
+  page?: number;
+  limit?: number;
 }
 export interface NearByGameParams {
   page: Number;
