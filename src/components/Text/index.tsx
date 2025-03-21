@@ -12,6 +12,7 @@ interface TextProps extends RNTextProps {
   color?: string;
   fontFamily?: string;
   additionalText?: string;
+  lineHeight?: number;
 }
 
 interface LinkText {
@@ -27,18 +28,19 @@ const Text = ({
   fontFamily,
   links = [],
   style,
+  lineHeight,
   ...props
 }: TextProps) => {
   const { t } = useTranslation();
   const { theme } = useTheme();
-  const {color = theme.colors.text} = props;
+  const { color = theme.colors.text } = props;
   const renderText = () => {
     if (links?.length === 0) {
       // No links, render normal text
       return (
         <RNText
           allowFontScaling={false}
-          style={[{ fontSize, color, fontFamily }, style]}
+          style={[{ fontSize, color, fontFamily, lineHeight }, style]}
           ellipsizeMode="tail"
           {...props}>
           {`${t(content)}${additionalText ? ' ' + additionalText : ''}`}
@@ -56,9 +58,9 @@ const Text = ({
           if (linkIndex > 0) {
             contentElements.push(
               <RNText
-               allowFontScaling={false}
+                allowFontScaling={false}
                 key={`text-before-${index}`}
-                style={[{ fontSize, color, fontFamily }, style]}>
+                style={[{ fontSize, color, fontFamily, lineHeight }, style]}>
                 {contentToProcess?.substring(0, linkIndex)}
               </RNText>,
             );
@@ -67,7 +69,7 @@ const Text = ({
             <RNText
               allowFontScaling={false}
               key={`link-${index}`}
-              style={[{ fontSize, fontFamily }, link.style]}
+              style={[{ fontSize, fontFamily, lineHeight }, link.style]}
               onPress={link.onPress}>
               {t(link.text)}
             </RNText>,
@@ -84,7 +86,7 @@ const Text = ({
         <RNText
           allowFontScaling={false}
           key="text-after-last-link"
-          style={[{ fontSize, color, fontFamily }, style]}>
+          style={[{ fontSize, color, fontFamily, lineHeight }, style]}>
           {t(contentToProcess)}
         </RNText>,
       );

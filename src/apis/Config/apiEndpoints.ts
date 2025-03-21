@@ -45,6 +45,7 @@ const API_ENDPOINTS = {
   UPCOMING_GAME: `${GAME_ENDPOINT}/upcoming`,
   JOIN_COURT: `${LOCATION_ENDPOINT}/join-court`,
   HOME_FEED_STATS: 'v1/users/homefeed/stats',
+  NEAR_BY_GAME: 'v1/pickup-games/nearby',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -116,6 +117,8 @@ const API_ENDPOINTS = {
   SUBSTITUTE_PLAYER: `${PICKUP_GAME_ENDPOINT}/matches/substitute-player`,
   DUPLICATE_PICKUP_GAMES: 'v1/pickup-games/duplicate/',
   JOIN_PICKUP_GAMES_QR: 'v1/pickup-games/join-friend',
+  UPDATE_GAME_DAY_STATUS:'/v1/pickup-games/invitation/game_day/',
+  UPDATE_GAME_REQUEST:'/v1/pickup-games/invitation/game/',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

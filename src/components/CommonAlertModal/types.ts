@@ -1,4 +1,4 @@
-import { TextProps } from 'react-native';
+import { TextProps, ViewProps } from 'react-native';
 import { ToastMessage } from '../../types/common';
 import { ReactNode } from 'react';
 
@@ -18,5 +18,7 @@ export interface CommonAlertModalProps {
   onToastHide?: () => void;
   isShowToast?: boolean;
   toastMessage?: ToastMessage;
-  contentStyle?: TextProps['style']
+  contentStyle?: TextProps['style'];
+  modalContainerStyle?: ViewProps['style'];
+  buttonContainerStyle?: ViewProps['style'];
 }

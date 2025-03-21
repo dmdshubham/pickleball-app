@@ -136,14 +136,6 @@ const GameList = () => {
   return (
     <View style={[globalStyles.centeredView, styles.container]}>
       {/* // GameList text will be removed once other header PR will be merged */}
-      <ActivityIndicatorComponent visible={loading} />
-      <CustomSearch
-        handleLocationSelect={handleLocationSelect}
-        toggleFilter={setIsVisibleGamesNear}
-        isFilterOpen={isVisibleGamesNear}
-        toggleListOrMapView={setIsListView}
-        isListOrMapView={isListView}
-      />
       <View style={styles.header}>
         <View style={styles.headerView}>
           <Text

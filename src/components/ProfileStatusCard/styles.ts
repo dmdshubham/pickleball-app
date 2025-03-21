@@ -59,12 +59,13 @@ import {
   },
   topContainer: {
     flexDirection: FlexDirection.row,
-    paddingHorizontal: Spacing.medium2,
-    flex: Flex.flex1
+    paddingLeft: Spacing.medium2,
+    flex: Flex.flex1,
+    alignItems: Alignment.center,
   },
   bottomContainer: {
-    paddingHorizontal: Spacing.medium2,
-    flex: Flex.flex1
+    paddingLeft: Spacing.medium2,
+    flex: Flex.flex1,
   },
   nameContainer: {
     flex: Flex.flex1

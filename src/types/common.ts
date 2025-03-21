@@ -542,6 +542,27 @@ export interface GetPickupGameResponseTypes {
   pickup_game: GetPickupGameTypes;
   pickup_game_days: PickupGameDaysTypes[] | null;
   is_Delete_enabled: boolean;
+  organizer: {
+    organizer_uuid: string;
+    organizer_game_id: string;
+    organizer_email: string;
+    organizer_first_name: string;
+    organizer_last_name: string;
+    organizer_handle: null | string;
+    organizer_profile_image: string;
+  };
+  upcoming_game_days: {
+    uuid: string;
+    start_time: string;
+    status: string;
+    user_status: string;
+  }[];
+  past_game_days: {
+    uuid: string;
+    start_time: string;
+    status: string;
+    user_status: string;
+  }[];
 }
 
 export interface EditPickupGameSuccessTypes {

@@ -1,0 +1,204 @@
+import {
+  Alignment,
+  BorderRadius,
+  BorderWidth,
+  Color,
+  Dimension,
+  Flex,
+  FlexDirection,
+  Fonts,
+  FontSizes,
+  FontWeight,
+  Height,
+  Percentages,
+  Spacing,
+} from '@constants/common';
+import { Overflow } from '@enums/ENUM';
+import { rw } from '@utils/commonUtils';
+import { StyleSheet } from 'react-native';
+
+export const GameInfoStyles = StyleSheet.create({
+  commonSafeArea: {
+    backgroundColor: Color.chineseBlack,
+    flex: Flex.flex1,
+  },
+  headerContainerStyle: {
+    backgroundColor: Color.chineseBlack,
+  },
+  renderTabsWrapper: {
+    paddingHorizontal: rw(Spacing.medium4),
+  },
+  leaderBoardContainer: {
+    paddingHorizontal: Spacing.xxSmall,
+  },
+  closeIcon: {
+    padding: Spacing.small2,
+    marginVertical: Spacing.small4,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  iconWrapper: {
+    flex: Flex.flexPoint1,
+  },
+  headerTextStyle: {
+    flex: Flex.flex1,
+    alignItems: Alignment.center,
+  },
+  headerTitleText: {
+    textAlign: Alignment.center,
+  },
+  parentContainer: {
+    flex: Flex.flex1,
+    backgroundColor: Color.black,
+  },
+  backTitleStyle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+  },
+  userAndGameNameContainer: {
+    backgroundColor: Color.chineseBlack,
+    borderRadius: BorderRadius.medium4,
+    padding: Spacing.medium2,
+    marginHorizontal: Spacing.large3,
+    marginTop: Spacing.large3,
+  },
+  inviterUserWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginBottom: Spacing.medium2,
+  },
+  inviterUserImage: {
+    height: Dimension.xSmall3,
+    width: Dimension.xSmall3,
+    borderRadius: Dimension.xSmall3 / Spacing.small1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
+    marginRight: rw(Spacing.medium2),
+  },
+  inviterNameText: {
+    marginBottom: Spacing.small2,
+  },
+  goToGameDayButton: {
+    marginTop: Spacing.large3,
+    alignSelf: Alignment.center,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
+  },
+  gameDayDateWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.large3,
+    justifyContent: Alignment.center,
+  },
+  gameDayDateButton: {
+    marginHorizontal: Spacing.medium1,
+  },
+  separatorLine: {
+    height: Height.height1,
+    width: Percentages.percent90,
+    alignSelf: Alignment.center,
+    backgroundColor: Color.tabUnselected,
+    marginVertical: Spacing.large3,
+  },
+  buttonRowWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.medium2,
+    justifyContent: Alignment.space_between,
+  },
+  inviteContainer: {
+    marginHorizontal: Spacing.medium4,
+  },
+  inviteButtonTextStyle: {
+    marginLeft: Spacing.small3,
+  },
+  contentTextStyle: {
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansSemiBold,
+  },
+  alertBoxContainer: {
+    width: Percentages.percent85,
+  },
+  alertModalButtonWrapper: {
+    flexDirection: FlexDirection.rowReverse,
+  },
+  userStatusRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingHorizontal: Spacing.medium4,
+  },
+  userProfilePicture: {
+    height: Dimension.xSmall3,
+    width: Dimension.xSmall3,
+    borderRadius: Dimension.xSmall3 / Spacing.small1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.white,
+    overflow: Overflow.HIDDEN,
+    marginRight: Spacing.medium2,
+  },
+  profileImageStyle: {
+    height: Percentages.hundred,
+    width: Percentages.hundred,
+  },
+  updateButton: {},
+  useNameWrapper: {
+    flex: Flex.flex1,
+  },
+  userNameTextStyle: {
+    lineHeight: Spacing.large3,
+  },
+  userStatusTextStyle: {
+    lineHeight: Spacing.large2,
+  },
+  gameDayTextTitleStyle: {
+    marginLeft: Spacing.small3,
+  },
+  updateSheetContainer: {
+    paddingHorizontal: Spacing.xxSmall,
+  },
+  updateSheetHeader: {
+    paddingHorizontal: Spacing.medium4,
+    paddingVertical: Spacing.medium2,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    backgroundColor: Color.chineseBlack,
+    marginBottom: Spacing.large3,
+  },
+  sheetContentWrapper: {
+    paddingHorizontal: Spacing.large3,
+    paddingBottom: Spacing.large3,
+  },
+  sheetButtonRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.xxxxLarge3,
+    justifyContent: Alignment.space_between,
+    marginBottom: Spacing.large3,
+  },
+  nextGameDayText: {
+    marginTop: Spacing.large3,
+  },
+  rowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  statusButtonRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.large3,
+    justifyContent: Alignment.space_between,
+  },
+  inviteAcceptButtonContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.xxxLarge5,
+    justifyContent: Alignment.space_between,
+    marginBottom: Spacing.large3,
+  },
+  currentGameDayFullText: {
+    marginTop: Spacing.medium4,
+  },
+  statusUpdateOption:{
+    marginTop:Spacing.large3
+  }
+});
