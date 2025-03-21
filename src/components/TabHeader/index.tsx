@@ -69,11 +69,15 @@ const TabHeader = ({
           fromSetStatus ? styles.justifyCenter : null,
         ]}>
         {item === 'Labels.homeFeed.Nearby' ? (
-          selectedTitle === 'Labels.homeFeed.Nearby' ? (
-            <EnablePickleball width={Spacing.xxxxLarge3} />
-          ) : (
-            <DisablePickleball width={Spacing.xxxxLarge3} />
-          )
+          <View style={styles.paddleContainer}>
+            {
+              selectedTitle === 'Labels.homeFeed.Nearby' ? (
+                <EnablePickleball width={Spacing.xxxxLarge3} />
+              ) : (
+                <DisablePickleball width={Spacing.xxxxLarge3} />
+              )
+            }
+          </View>
         ) : (
           <View style={styles.alignment}>
             <View style={styles.marginRight5}>{getIcon(item)}</View>
