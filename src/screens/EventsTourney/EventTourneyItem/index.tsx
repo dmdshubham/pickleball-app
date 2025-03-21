@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { EventTourneyStyles } from '../styles';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import EventTourneyCard from '@components/EventTourneyCard';
-import { FlatList } from 'react-native';
+import { FlatList, View } from 'react-native';
 import NoEventsCard from '../EmptyList';
 import useGetEventsTourney from '@redux/hooks/useGetEventsTourney';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
@@ -24,7 +24,17 @@ export const EventTourneyList = () => {
       data={tourneyList}
       renderItem={EventTourneyItem}
       ListEmptyComponent={
-        loading ? <ActivityIndicatorComponent visible /> : <NoEventsCard />
+        loading ? (
+          <View
+            style={[
+              EventTourneyStyles.container,
+              EventTourneyStyles.loaderContainer,
+            ]}>
+            <ActivityIndicatorComponent visible withModal={false} />
+          </View>
+        ) : (
+          <NoEventsCard />
+        )
       }
       scrollEnabled={false}
     />

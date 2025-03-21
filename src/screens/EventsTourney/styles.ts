@@ -1,9 +1,11 @@
 import { StyleSheet } from 'react-native';
 import {
+  Alignment,
   Color,
   Flex,
   ResizeMode,
   Spacing,
+  windowHeight,
   windowWidth,
 } from '@constants/common';
 
@@ -23,5 +25,11 @@ export const EventTourneyStyles = StyleSheet.create({
   },
   itemBannerStyle: {
     resizeMode: ResizeMode.cover,
+  },
+  loaderContainer: {
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    backgroundColor: Color.transparentLightBlack,
+    height: windowHeight - Spacing.spacing200,
   },
 });

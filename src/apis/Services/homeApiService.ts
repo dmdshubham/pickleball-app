@@ -7,7 +7,6 @@ import {
   UpcomingGameParams,
 } from '@screens/HomeFeed/NewsTab/hooks/useUpcomingGame';
 import { EventsTourneyEndpointParams } from '@apis/Types';
-import { PBGO_TOKEN_VALUE } from '@constants/common';
 
 export const homeFeedNewsApi = async (pageNum: number) => {
   try {
@@ -57,9 +56,7 @@ export const getNearByTournamentApi = async (
 export const getEventsTourneyApi = async (
   params: EventsTourneyEndpointParams,
 ) => {
-  const response = await getData(getEventsTourneyEndpoint(params), {
-    'PB-API-TOKEN': PBGO_TOKEN_VALUE,
-  });
+  const response = await getData(getEventsTourneyEndpoint(params));
   return response;
 };
 

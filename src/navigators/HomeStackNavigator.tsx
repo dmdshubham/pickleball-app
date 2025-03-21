@@ -24,6 +24,7 @@ import ChangePhoneNumber from '@screens/HomeFeed/Account/ChangePhoneNumber';
 import AppSettings from '@screens/HomeFeed/Account/AppSettings';
 import GameList from '@screens/HomeFeed/GameList';
 import ChatFeed from '@screens/Chats';
+import EventsTourney from '@screens/EventsTourney';
 
 const AppStack = createStackNavigator();
 
@@ -77,6 +78,10 @@ const HomeStackNavigator = () => {
       <AppStack.Screen name={screens.USER_PROFILE} component={UserProfile} />
       <AppStack.Screen name={screens.GAME_LIST} component={GameList} />
       <AppStack.Screen name={screens.MESSAGE_FEED} component={ChatFeed} />
+      <AppStack.Screen
+        name={screens.EVENTS_TOURNEY}
+        component={EventsTourney}
+      />
     </AppStack.Navigator>
   );
 };
