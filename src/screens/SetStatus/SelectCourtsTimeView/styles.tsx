@@ -20,40 +20,43 @@ export const styles = StyleSheet.create({
     marginTop: Dimension.xxSmall3,
     marginBottom: Spacing.large2,
   },
-  selectCourtsView:{
+  selectCourtsView: {
     flexDirection: FlexDirection.row,
     paddingBottom: Spacing.medium1,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
   },
-  plusIconView:{
+  plusIconView: {
     height: Dimension.xSmall3,
     width: Dimension.xSmall3,
     backgroundColor: Color.arcticLime,
     borderRadius: BorderRadius.medium4,
     justifyContent: Alignment.center,
-    alignItems: Alignment.center
+    alignItems: Alignment.center,
   },
-  horizontalLine:{
+  horizontalLine: {
     height: Dimension.xxxxSmall2,
     backgroundColor: Color.lightGrey,
-    marginBottom: Spacing.medium4
+    marginBottom: Spacing.medium4,
   },
-  toggleView:{
+  toggleView: {
     height: Dimension.xxSmall3,
     width: Dimension.xSmall4,
     borderRadius: BorderRadius.medium2,
     justifyContent: Alignment.center,
-    paddingHorizontal: Spacing.small1
+    paddingHorizontal: Spacing.small1,
   },
-  courtListViewItem:{
+  courtListViewItem: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     padding: Spacing.small3,
     paddingLeft: Spacing.medium4,
     paddingRight: Spacing.medium1,
+    backgroundColor: Color.chineseBlack,
+    marginTop: 8,
+    borderRadius: 12,
   },
-  courtListFirstItem:{
+  courtListFirstItem: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
     padding: Spacing.small4,
@@ -63,29 +66,30 @@ export const styles = StyleSheet.create({
     paddingRight: Spacing.medium1,
     alignItems: Alignment.center,
   },
-  checkButton:{
+  checkButton: {
     height: Dimension.xxSmall3,
     width: Dimension.xxSmall3,
     borderColor: Color.lightGrey,
     borderRadius: BorderRadius.medium1,
-    borderWidth: BorderWidth.small1
+    borderWidth: BorderWidth.small1,
   },
-  flatlistStyle:{
+  flatlistStyle: {
     gap: Spacing.small4,
   },
-  listFirstItemView:{
-    flexDirection: FlexDirection.row, 
-    alignItems: Alignment.center
+  listFirstItemView: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
   },
   viewText: {
-    marginLeft: Spacing.small4, 
+    marginLeft: Spacing.small4,
     lineHeight: Spacing.xLarge2,
   },
   courtName: {
-    width: Percentages.percent90
+    width: Percentages.percent90,
+    paddingVertical: 5,
   },
-  noCourts:{ 
-    marginTop: Spacing.large1 
+  noCourts: {
+    marginTop: Spacing.large1,
   },
   noTimes: {
     alignItems: Alignment.center,
@@ -97,8 +101,8 @@ export const styles = StyleSheet.create({
     textAlign: Alignment.center,
   },
   viewTextDisabled: {
-    color: Color.dimGray, 
-    marginLeft: Spacing.small4, 
+    color: Color.dimGray,
+    marginLeft: Spacing.small4,
     lineHeight: Spacing.xLarge2,
   },
 });

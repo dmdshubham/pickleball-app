@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import Text from '@components/Text';
-import { ButtonRole, Fonts, FontSizes } from '@constants/common';
+import { ButtonRole, Fonts, FontSizes, Spacing } from '@constants/common';
 import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
@@ -167,7 +167,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
 
   const getNextTitle = () => {
     if (tabName === 'Labels.setStatus.OnTheCourts') {
-      return Buttons.CHECKIN;
+      return Buttons.SAVE;
     } else if (
       tabName === 'Labels.setStatus.LookingToPlay' &&
       currentStep === CourtAndTimeListType.COURTS
@@ -200,6 +200,11 @@ const SetStatus = ({ route }: SetStatusProps) => {
                 'Labels.setStatus.OnTheCourts',
               ]}
               fromSetStatus={true}
+              containerStyle={{ height: Spacing.xxLarge3 }}
+              style={{
+                fontFamily: Fonts.workSansMedium,
+                fontSize: FontSizes.fontSmall4,
+              }}
             />
           </View>
           {renderContent(tabName)}

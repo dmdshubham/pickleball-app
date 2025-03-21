@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import Text from '@components/Text';
 import { Alignment, Color, Fonts, FontSizes } from '@constants/common';
 import { TouchableOpacity, View, FlatList } from 'react-native';
@@ -51,7 +50,9 @@ const SelectCourtsTimeView = ({
   }, [addedCourts]);
 
   useEffect(() => {
-    status?.play_anytime ? setIsAnytimeSelected(true) : setIsAnytimeSelected(false);
+    status?.play_anytime
+      ? setIsAnytimeSelected(true)
+      : setIsAnytimeSelected(false);
   }, [status]);
 
   useEffect(() => {
@@ -154,10 +155,10 @@ const SelectCourtsTimeView = ({
       const updatedCourts = allSelected
         ? []
         : listData?.map(court => ({
-          court_id: court.court_id,
-          court_name: court.court_name,
-          location_id: court?.location_id,
-        }));
+            court_id: court.court_id,
+            court_name: court.court_name,
+            location_id: court?.location_id,
+          }));
       setSelectedCourts(updatedCourts);
       onSelectCourts(updatedCourts);
     } else {
@@ -165,11 +166,11 @@ const SelectCourtsTimeView = ({
       const updatedTimes = allSelected
         ? []
         : listData?.map(time => ({
-          id: time?.id,
-          dow: time?.dow,
-          time_from: time?.time_from,
-          time_to: time?.time_to,
-        }));
+            id: time?.id,
+            dow: time?.dow,
+            time_from: time?.time_from,
+            time_to: time?.time_to,
+          }));
       setSelectedTimes(updatedTimes);
       onTimeSelect(updatedTimes);
     }
@@ -181,16 +182,19 @@ const SelectCourtsTimeView = ({
         <View style={styles.selectCourtsView}>
           <Text
             content={heading}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium5}
+            fontFamily={Fonts.workSansSemiBold}
+            fontSize={FontSizes.fontMedium3}
+            color={Color.white}
           />
-          <TouchableOpacity
-            style={styles.plusIconView}
-            onPress={plusButtonClick}>
-            <PlusBlack />
+          <TouchableOpacity onPress={plusButtonClick}>
+            <Text
+              content="Edit Availability"
+              fontFamily={Fonts.workSansMedium}
+              fontSize={FontSizes.fontMedium1}
+              color={Color.arcticLime}
+            />
           </TouchableOpacity>
         </View>
-        <View style={styles.horizontalLine} />
       </View>
     );
   };
@@ -220,62 +224,24 @@ const SelectCourtsTimeView = ({
         : listData;
     return (
       <View>
-        <View style={styles.courtListFirstItem}>
-          <View style={styles.listFirstItemView}>
-            <Text
-              content={
-                type === CourtAndTimeListType.COURTS
-                  ? Labels.setStatus.All_Fav_Courts
-                  : Labels.setStatus.All_Available_Times
-              }
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
-            />
-            <TouchableOpacity
-              onPress={() => {
-                viewButtonClick();            
-              }}
-            >
-              <Text
-                content={Labels.homeFeed.View}
-                fontFamily={Fonts.workSansMedium}
-                fontSize={FontSizes.fontSmall4}
-                style={styles.viewText}
-                color={Color.arcticLime}
-              />
-            </TouchableOpacity>
-          </View>
-          <TouchableOpacity onPress={handleSelectAll}>
-            {(() => {
-              switch (type) {
-              case CourtAndTimeListType.COURTS:
-                return listData?.length > 0 && selectedCourts?.length === listData?.length ? (
-                  <RadioSelected />
-                ) : (
-                  <RadioUnseleted />
-                );
-              case CourtAndTimeListType.TIMES:
-                return listData?.length > 0 && selectedTimes?.length === listData?.length ? (
-                  <RadioSelected />
-                ) : (
-                  <RadioUnseleted />
-                );
-              default:
-                return <RadioUnseleted />;
-              }
-            })()}
-          </TouchableOpacity>
-        </View>
         {type === CourtAndTimeListType.TIMES && (
           <View style={styles.courtListViewItem}>
             <Text
-              content={'Labels.setStatus.Anytime'}
+              content={'Labels.setStatus.ICanPlayAnytime'}
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.courtName}
             />
-            <TouchableOpacity onPress={() => handleTimeSelection({ id: ANYTIME_ID })}>
-              {isAnytimeSelected ? <RadioSelected /> : <RadioUnseleted />}
+            <TouchableOpacity
+              onPress={() => handleTimeSelection({ id: ANYTIME_ID })}>
+              {isAnytimeSelected ? (
+                <RadioSelected
+                  strokColor={Color.black}
+                  fillColor={Color.arcticLime}
+                />
+              ) : (
+                <RadioUnseleted fillColor={Color.lightGrey} />
+              )}
             </TouchableOpacity>
           </View>
         )}
@@ -286,7 +252,7 @@ const SelectCourtsTimeView = ({
         ) : type === CourtAndTimeListType.TIMES && listData.length === 0 ? (
           <View style={styles.noTimes}>
             <Text
-              content='Labels.setStatus.Add_Availibilities_Note'
+              content="Labels.setStatus.Add_Availibilities_Note"
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.noteText}
@@ -323,8 +289,8 @@ const SelectCourtsTimeView = ({
       type === CourtAndTimeListType.COURTS
         ? selectedCourts?.some(court => court.court_id === item.court_id)
         : selectedTimes?.some(
-          time => time.id === item.id && time.dow === item.dow,
-        );
+            time => time.id === item.id && time.dow === item.dow,
+          );
     return (
       <TouchableOpacity
         onPress={() =>

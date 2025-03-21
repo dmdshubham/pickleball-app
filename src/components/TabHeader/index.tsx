@@ -22,6 +22,7 @@ const TabHeader = ({
   isDualButtonLayout,
   fromSetStatus,
   style,
+  containerStyle,
 }: TabHeaderPorps) => {
   const flatListRef = useRef<FlatList>(null);
  
@@ -54,6 +55,7 @@ const TabHeader = ({
             : null,
           isDualButtonLayout ? styles.tabView : null,
           fromSetStatus ? styles.justifyCenter : null,
+          containerStyle,
         ]}>
         {item === 'Labels.homeFeed.Nearby' ? (
           <View style={styles.paddleContainer}>
