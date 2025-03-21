@@ -458,7 +458,9 @@
       "Anytime": "Anytime",
       "OnTheCourts": "On the Courts",
       "LookingToPlay": "Looking to play",
-      "Resting": "Resting"
+      "Resting": "Resting",
+      "any": "Any",
+      "ICanPlayAnytime": "I can play anytime"
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",

@@ -20,6 +20,7 @@ const TabHeader = ({
   isDualButtonLayout,
   fromSetStatus,
   style,
+  containerStyle,
 }: TabHeaderPorps) => {
   const renderTabItems = (item: string) => {
     const tabItemPress = (item: string) => {
@@ -67,6 +68,7 @@ const TabHeader = ({
             : null,
           isDualButtonLayout ? styles.tabView : null,
           fromSetStatus ? styles.justifyCenter : null,
+          containerStyle,
         ]}>
         {item === 'Labels.homeFeed.Nearby' ? (
           selectedTitle === 'Labels.homeFeed.Nearby' ? (

@@ -8,6 +8,7 @@ import { View } from 'react-native';
 import { styles } from './styles';
 import { NotAvailableViewProps } from './types';
 import Text from '@components/Text';
+import HomeAdBanner from '@screens/HomeFeed/HomeAdBanner';
 
 const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
   return (
@@ -28,7 +29,10 @@ const NotAvailableView = ({ adData }: NotAvailableViewProps) => {
             width={Height.height300}
           />
         ) : (
-          <NotPlaying />
+          <>
+            <NotPlaying />
+            <HomeAdBanner />
+          </>
         )}
       </View>
     </View>
