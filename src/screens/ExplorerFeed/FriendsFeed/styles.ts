@@ -12,7 +12,6 @@ import {
 
 export const styles = StyleSheet.create({
   container: {
-    paddingTop: Spacing.large3,
     backgroundColor: Color.black,
     flex: Dimension.xxxxSmall2,
   },
