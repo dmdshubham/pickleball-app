@@ -8,7 +8,7 @@ import {
   invitePickupFriendWithQRApi,
 } from '@apis/Services/gameInviteApiService';
 import { GameInviteEndpointParams } from '@apis/Types';
-import { SliceNames, Timeout, ToastEnumType } from '@constants/common';
+import { CountInt, SliceNames, Timeout, ToastEnumType } from '@constants/common';
 import { Status } from '@enums/ENUM';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { AddFriendsToInviteProps } from '../../types/common';
@@ -20,7 +20,8 @@ interface InitialStatePropTypes {
   loading: boolean;
   error: null;
   friendsToInviteInfo: AddFriendsToInviteProps[] | null;
-  joinGameStatus:null
+  joinGameStatus:null;
+  activePlayerTypeIndex:number
 }
 
 const inviteFriendsInitialState: InitialStatePropTypes = {
@@ -29,7 +30,8 @@ const inviteFriendsInitialState: InitialStatePropTypes = {
   loading: false,
   error: null,
   friendsToInviteInfo: null,
-  joinGameStatus:null
+  joinGameStatus:null,
+  activePlayerTypeIndex:CountInt.count0
 };
 
 export const inviteFriendsToGame = createAsyncThunk(
@@ -111,6 +113,9 @@ const inviteToGameSlice = createSlice({
     },
     resetJoinGameStatus: state => {
       state.joinGameStatus = null;
+    },
+    setActivePlayerTypeIndex: (state, action) => {
+      state.activePlayerTypeIndex = action.payload;
     },
   },
   extraReducers: builder => {
@@ -203,6 +208,7 @@ export const {
   resetGameInviteData,
   resetPickupGameInviteData,
   setFriendsToInviteInfo,
-  resetJoinGameStatus
+  resetJoinGameStatus,
+  setActivePlayerTypeIndex
 } = inviteToGameSlice.actions;
 export default inviteToGameSlice.reducer;

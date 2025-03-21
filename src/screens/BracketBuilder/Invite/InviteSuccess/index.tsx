@@ -14,6 +14,7 @@ import Text from '../../../../components/Text';
 import {
   ButtonRole,
   Color,
+  CountInt,
   Opacity,
   Percentages,
 } from '../../../../constants/common';
@@ -21,13 +22,16 @@ import * as screens from '../../../../constants/screens';
 import globalStyles from '../../../../styles/globalStyles';
 import { invitedList, RouteParams } from '../types';
 import { styles } from './styles';
+import { useDispatch } from 'react-redux';
+import { setActivePlayerTypeIndex } from '@redux/reducers/inviteToGameSlice';
 
 const InviteSuccess = () => {
   const route = useRoute();
   const userProps = useUserTrackingProps();
+  const dispatch = useDispatch();
   const { inviteMemberList = [] } = route?.params as RouteParams;
-
   const handleViewGame = () => {
+    dispatch(setActivePlayerTypeIndex(CountInt.count3));
     pop(2);
     amplitudeTrackEvent(amplitudeEvents.VIEW_GAME, userProps, {
       screenName: screens.GAME_INVITE_SUCCESS,

@@ -40,6 +40,10 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
   };
 
   useEffect(() => {
+    setSelectedIndex(activeTab);
+  }, [activeTab]);
+
+  useEffect(() => {
     if (measurementsArray[selectedIndex]) {
       Animated.spring(indicatorPosition, {
         toValue: measurementsArray[selectedIndex].x,
@@ -47,6 +51,16 @@ const ScrollableTabs: React.FC<ScrollableTabsProps> = ({
         tension: 50,
         friction: 8,
       }).start();
+    }
+
+    if (scrollViewRef.current && measurementsArray[activeTab]) {
+      const tabPosition = measurementsArray[activeTab].x;
+      const tabWidth = measurementsArray[activeTab].width;
+
+      scrollViewRef.current.scrollTo({
+        x: tabPosition - (width - tabWidth) / 2,
+        animated: true,
+      });
     }
   }, [selectedIndex, measurementsArray]);
 

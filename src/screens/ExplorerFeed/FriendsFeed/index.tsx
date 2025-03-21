@@ -171,12 +171,12 @@ const FriendsFeed = () => {
 
   const listViewContent = () => (
     <View style={styles.listView}>
-     <CustomSearch
+      <CustomSearch
         handleLocationSelect={handleLocationSelect}
         toggleFilter={setIsVisibleGamesNear}
         isFilterOpen={isVisibleGamesNear}
         toggleListOrMapView={setIsListView}
-        isListOrMapView={isListView}
+        isListView={isListView}
       />
       <FlatList
         style={globalStyles.marginTop16}
