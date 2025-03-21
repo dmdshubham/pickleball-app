@@ -67,7 +67,7 @@ const AddCourt = ({
 
   useEffect(() => {
     const preSelectedCourts = listData?.filter(court =>
-      preferred_locations?.some(
+      (preferred_locations || []).some(
         preferred => preferred.location_id === court.location_id,
       ),
     );
