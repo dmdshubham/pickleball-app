@@ -143,6 +143,7 @@ import TabThirdIconWhite from './tabIconThirdWhite';
 import { GameDayWaitingIcon } from './gameDayWaitingIcon';
 import { GameDayPlayingIcon } from './playingIcon';
 import { GameNotPlayingIcon } from './gameNotPlaying';
+import PickleballCom from './pickleballCom';
 
 export {
   ProfileEdit,
@@ -290,6 +291,7 @@ export {
   GameDayPlayingIcon,
   GameDayWaitingIcon,
   GameNotPlayingIcon,
+  PickleballCom,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

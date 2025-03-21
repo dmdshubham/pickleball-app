@@ -43,13 +43,13 @@ const DealsListing = ({ deals }) => {
     if(!listData.length) return null;
     return (
     <View style={styles.header}>
-      <PickleballCentral />
       <Text 
         content={'Labels.homeFeed.DealsHeader'}
-        fontSize={FontSizes.fontMedium1}
+        fontSize={FontSizes.fontSmall2}
         fontFamily={Fonts.sfProRegular}
         style={styles.headerTitle}
       />
+      <PickleballCentral />
     </View>
   )
 }

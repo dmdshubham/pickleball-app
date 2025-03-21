@@ -358,7 +358,7 @@
       "Nearby": "Nearby",
       "News": "News",
       "Deals": "Deals",
-      "DealsHeader": "Exclusive pickleball deals broad to you by Pickleball Central",
+      "DealsHeader": "Brought to you by:",
       "NoDeals": "Oops! New offers coming soon.\nTry back later.",
       "NoNews": "Huh.. Looks like there is no news at the moment. Try back later.",
       "LessThanHour": "Less than an hour ago",
@@ -458,7 +458,8 @@
       "Anytime": "Anytime",
       "OnTheCourts": "On the Courts",
       "LookingToPlay": "Looking to play",
-      "Resting": "Resting"
+      "Resting": "Resting",
+      "any": "Any"
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",

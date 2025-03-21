@@ -3,8 +3,8 @@ import { View, Text } from 'react-native';
 import moment from 'moment-timezone';
 import { DoubleElimination, DuprRatingIcon, KingOfCourtIcon, RoundRobinIcon, ScrambleIcon, SingleElimination, TeamIcon } from '@assets/images';
 import { styles } from './styles';
-import { BracketFormatEnum } from '@enums/ENUM';
-import { windowWidth } from '@constants/common';
+import { BracketFormatEnum, EllipsizeMode } from '@enums/ENUM';
+import { CountInt, windowWidth } from '@constants/common';
 import { formatDateTimeWithPipe, getPickupGameFormat } from '@utils/commonUtils';
 
 interface GameItemProps {
@@ -56,9 +56,9 @@ const GameItem: React.FC<GameItemProps> = ({
     <View style={styles.iconContainer}>{getGameIcon(getPickupGameFormat(format_id))}</View>
 
     <View style={styles.content}>
-      <Text style={styles.name}>{name}</Text>
+      <Text style={styles.name} numberOfLines={CountInt.count1} ellipsizeMode={EllipsizeMode.TAIL}>{name}</Text>
       <Text style={styles.info}>{formatDateTimeWithPipe(date_time_start)}</Text>
-      <Text style={styles.info}>{location_description}</Text>
+      <Text style={styles.info} numberOfLines={CountInt.count1} ellipsizeMode={EllipsizeMode.TAIL}>{location_description}</Text>
       {(city || country || state) && (
         <Text style={styles.info}>
           {[city, country, state].filter(Boolean).join(', ')}
