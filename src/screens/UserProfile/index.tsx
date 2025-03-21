@@ -83,6 +83,9 @@ import { joinCourtById } from '@redux/reducers/courtsSlice';
 import { joinPickupGame } from '@redux/reducers/bracketsSlice';
 import { Labels } from '@constants/labels';
 import RightChevron from '@assets/images/rightChevron';
+import Resting from '@components/Resting';
+import LookingToPlay from '@components/LookingToPlay';
+import OnTheCourt from '@components/OnTheCourt';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -393,6 +396,16 @@ const UserProfile = ({}) => {
     }
   };
 
+  const getIcon = (item: string) => {
+    if (item === 'Labels.setStatus.Resting') {
+      return <Resting />;
+    } else if (item === 'Labels.setStatus.LookingToPlay') {
+      return <LookingToPlay />;
+    } else if (item === 'Labels.setStatus.OnTheCourts') {
+      return <OnTheCourt />;
+    }
+  };
+
   return (
     <CommonSafeAreaView style={styles.container}>
       {!data ||
@@ -429,6 +442,9 @@ const UserProfile = ({}) => {
                 { borderColor: getUserStatusColor(userStatus) },
               ]}
             />
+            <View style={styles.statusIcon}>
+              {getIcon(userStatus)}
+            </View>
           </View>
           <TouchableOpacity
             style={styles.addressContainer}
