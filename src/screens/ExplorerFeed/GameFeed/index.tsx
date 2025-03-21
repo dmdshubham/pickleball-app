@@ -337,7 +337,10 @@ const GameFeed = () => {
         <View style={styles.lastRow}>
           <View style={styles.textView}>
             <Players />
-            <Text content={item?.players_count} style={styles.text} />
+            <Text
+              content={`${item?.players_count} ${t('Labels.brackets.players')}`}
+              style={styles.text}
+            />
           </View>
           <ClubIcon />
         </View>
@@ -418,6 +421,7 @@ const GameFeed = () => {
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       ) : (
         <>
+          <View style={globalStyles.marginTop24} />
           {isListView ? listViewContent() : mapViewContent()}
           {nearByGameData?.total_game_count > 0 ? (
             <ToggleButton
@@ -430,7 +434,6 @@ const GameFeed = () => {
       )}
       {!location?.latitude && !isLocationFetching && (
         <>
-          <NoLocationGame />
           <View style={styles.accessLocationContainer}>
             <LocationDeniedView
               handleGoToSetting={handleGoToSetting}
