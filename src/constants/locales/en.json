@@ -460,7 +460,9 @@
       "LookingToPlay": "Looking to play",
       "Resting": "Resting",
       "any": "Any",
-      "ICanPlayAnytime": "I can play anytime"
+      "ICanPlayAnytime": "I can play anytime",
+      "AnyoneCanSeeThis": "Anyone can see this",
+      "OnlyMyFriendsCanSeeThis": "Only my friends can see this"
     },
     "savedGames": {
       "winnerNote": "Congrats, you won your game!",

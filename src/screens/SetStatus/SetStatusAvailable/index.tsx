@@ -86,14 +86,7 @@ const SetStatusAvailable = ({
               onTimeSelect={handleSaveTimes}
               selectedTimes={selectedTimes}
             />
-            <View
-              style={{
-                marginTop: 24,
-                width: '100%',
-                height: 1,
-                backgroundColor: Color.aquaMarine1,
-              }}
-            />
+            <View style={styles.viewContainer} />
             {/* )} */}
             {currentStep === CourtAndTimeListType.COURTS && (
               <AddCourt onSaveCourts={handleSaveCourts} />

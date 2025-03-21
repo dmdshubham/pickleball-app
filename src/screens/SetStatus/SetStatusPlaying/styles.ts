@@ -87,4 +87,5 @@ export const styles = StyleSheet.create({
     width: Percentages.percent80,
     marginTop: Spacing.small5,
   },
+  width100: { width: Percentages.hundred },
 });

@@ -95,7 +95,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
           <View style={styles.listItemView}>
             <View style={styles.listFirstItemView}>
               {isFavorite ? <FavouriteSelected /> : <LocBlack />}
-              <View style={{ width: '100%' }}>
+              <View style={styles.width100}>
                 <Text
                   content={item?.court_name?.trim()}
                   fontFamily={Fonts.workSansMedium}

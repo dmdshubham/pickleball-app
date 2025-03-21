@@ -4,7 +4,7 @@ import { Color, Fonts, Spacing } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable } from 'react-native';
-import { styles } from './styles';
+import { createStyle } from './styles';
 interface SearchBarProps {
   searchText: string;
   handleSearch: (text: string) => void;
@@ -22,7 +22,6 @@ const SearchBar = ({
 }: SearchBarProps) => {
   const searchInputRef = useRef(null);
   const [searchVal, setSearchVal] = useState(searchText);
-
   useEffect(() => {
     if (searchInputRef.current && autoFocus) {
       searchInputRef.current.focus();
@@ -49,6 +48,8 @@ const SearchBar = ({
     handleSearch(trimmedText);
   };
   const { theme } = useTheme();
+  const styles = createStyle(theme);
+
   return (
     <Input
       ref={searchInputRef}
@@ -67,7 +68,7 @@ const SearchBar = ({
           <Search color={theme.colors.linkColor} />
         )
       }
-      style={{ borderWidth: 0 }}
+      style={styles.borderWidth0}
       containerStyle={styles.containerStyle}
     />
   );

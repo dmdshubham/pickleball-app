@@ -9,7 +9,7 @@ const SetStatusToggle = () => {
     <>
       <View style={styles.container}>
         <Text
-          content="Anyone can see this"
+          content={'Labels.setStatus.AnyoneCanSeeThis'}
           style={{
             fontFamily: Fonts.sfProRegular,
             fontSize: FontSizes.fontMedium1,
@@ -20,7 +20,7 @@ const SetStatusToggle = () => {
       </View>
       <View style={[styles.container, { marginTop: Spacing.medium2 }]}>
         <Text
-          content="Only my friends can see this"
+          content={'Labels.setStatus.OnlyMyFriendsCanSeeThis'}
           style={{
             fontFamily: Fonts.sfProRegular,
             fontSize: FontSizes.fontMedium1,
