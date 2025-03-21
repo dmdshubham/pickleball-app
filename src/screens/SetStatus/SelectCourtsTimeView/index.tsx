@@ -22,6 +22,7 @@ import NoCourtData from '@screens/ProfileFavCourts/NoCourtData/index.tsx';
 import { navigate } from '@utils/navUtils.ts';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens.ts';
 import ActivityIndicatorComponent from '@components/ActivityIndicator/index.tsx';
+import globalStyles from '@styles/globalStyles.ts';
 
 const SelectCourtsTimeView = ({
   listData = [],
@@ -233,6 +234,7 @@ const SelectCourtsTimeView = ({
               style={styles.courtName}
             />
             <TouchableOpacity
+              style={globalStyles.marginTop4}
               onPress={() => handleTimeSelection({ id: ANYTIME_ID })}>
               {isAnytimeSelected ? (
                 <RadioSelected
@@ -309,7 +311,20 @@ const SelectCourtsTimeView = ({
             fontSize={FontSizes.fontMedium1}
             style={styles.courtName}
           />
-          {isSelected ? <RadioSelected /> : <RadioUnseleted />}
+          {/* <TouchableOpacity
+            onPress={() => handleTimeSelection({ id: ANYTIME_ID })}> */}
+          <View style={globalStyles.marginTop4}>
+            {isSelected ? (
+              <RadioSelected
+                strokColor={Color.black}
+                fillColor={Color.arcticLime}
+              />
+            ) : (
+              <RadioUnseleted fillColor={Color.lightGrey} />
+            )}
+          </View>
+          {/* </TouchableOpacity> */}
+          {/* {isSelected ? <RadioSelected /> : <RadioUnseleted />} */}
         </View>
       </TouchableOpacity>
     );
