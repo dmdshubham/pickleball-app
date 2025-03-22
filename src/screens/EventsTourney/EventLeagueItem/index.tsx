@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { EventTourneyStyles } from '../styles';
-import { FlatList, View } from 'react-native';
+import { FlatList, Linking, View } from 'react-native';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import EventLeagueCard from '@components/EventLeagueCard';
 import NoEventsCard from '../EmptyList';
@@ -9,6 +9,7 @@ import { DropdownItemProps } from '@components/CustomDropdown/Types';
 import useGetEventsTourney from '@redux/hooks/useGetEventsTourney';
 import { CountString } from '@constants/common';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Links } from '@constants/links';
 
 export const EventLeagueList = ({
   selectedItem,
@@ -34,6 +35,15 @@ export const EventLeagueList = ({
       setEventsLeagues([]);
     };
   }, []);
+
+  const searchLeagues = () => {
+    Linking.openURL(Links.SEARCH_LEAGUE_URL);
+  }
+
+  const searchTeamLeagues = () => {
+    Linking.openURL(Links.SEARCH_TEAM_LEAGUE_URL);
+  }
+
   return (
     <FlatList
       style={EventTourneyStyles.container}
@@ -52,11 +62,13 @@ export const EventLeagueList = ({
           <NoEventsCard
             title={Labels.eventsList.noLeaguesNearMe}
             buttonText={Labels.eventsList.searchLeagues}
+            onPress={searchLeagues}
           />
         ) : (
           <NoEventsCard
             title={Labels.eventsList.noTeamLeaguesNearMe}
             buttonText={Labels.eventsList.searchTeamLeagues}
+            onPress={searchTeamLeagues}
           />
         )
       }

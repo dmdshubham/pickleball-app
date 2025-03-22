@@ -2,10 +2,11 @@ import React, { useEffect } from 'react';
 import { EventTourneyStyles } from '../styles';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import EventTourneyCard from '@components/EventTourneyCard';
-import { FlatList, View } from 'react-native';
+import { FlatList, Linking, View } from 'react-native';
 import NoEventsCard from '../EmptyList';
 import useGetEventsTourney from '@redux/hooks/useGetEventsTourney';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Links } from '@constants/links';
 
 export const EventTourneyList = () => {
   const { tourneyList, loading, getEventsTourneyList, setEventsTourney } =
@@ -17,6 +18,10 @@ export const EventTourneyList = () => {
       setEventsTourney([]);
     };
   }, []);
+
+  const searchTournament = () => {
+    Linking.openURL(Links.SEARCH_TOURNAMENT_URL);
+  }
 
   return (
     <FlatList
@@ -33,7 +38,9 @@ export const EventTourneyList = () => {
             <ActivityIndicatorComponent visible withModal={false} />
           </View>
         ) : (
-          <NoEventsCard />
+          <NoEventsCard 
+            onPress={searchTournament}
+          />
         )
       }
       scrollEnabled={false}
