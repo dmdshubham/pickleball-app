@@ -22,7 +22,6 @@ export const styles = StyleSheet.create({
   },
   comingSoonText: {
     alignSelf: Alignment.flex_start,
-    paddingHorizontal: Spacing.medium1,
     paddingVertical: Spacing.small5,
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansSemiBold,

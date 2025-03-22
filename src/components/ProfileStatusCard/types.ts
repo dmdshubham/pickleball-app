@@ -11,4 +11,5 @@ export interface UserDetailsProps {
 }
 export interface FriendListProps {
   item: UserDetailsProps;
+  onCardPress?: () => void;
 }
