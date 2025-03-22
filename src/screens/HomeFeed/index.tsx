@@ -19,7 +19,7 @@ import { unAuthUser } from '@redux/reducers/authRoles';
 import { Color } from '@constants/common';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import { AuthRoles } from '@enums/ENUM';
+import { AuthRoles, UserStatus } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
@@ -70,9 +70,9 @@ const HomeFeed = () => {
   }, [isFocused]);
 
   useEffect(() => {
-    if (status == 3) {
+    if (status == UserStatus.ON_THE_COURT) {
       setUserStatus('Labels.setStatus.OnTheCourts');
-    } else if (status == 2) {
+    } else if (status == UserStatus.WANT_TO_PLAY) {
       setUserStatus('Labels.setStatus.LookingToPlay');
     } else {
       setUserStatus('Labels.setStatus.Resting');

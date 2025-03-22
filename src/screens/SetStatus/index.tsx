@@ -23,7 +23,7 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { CourtAndTimeListType } from '@enums/ENUM';
+import { CourtAndTimeListType, UserStatus } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { SetStatusProps } from './SetStatusPlaying/types';
 
@@ -52,10 +52,10 @@ const SetStatus = ({ route }: SetStatusProps) => {
       setTab(Labels.setStatus.playingAt);
     } else {
       switch (status) {
-        case '1':
+        case UserStatus.WANT_TO_PLAY:
           setTab('Labels.setStatus.LookingToPlay');
           break;
-        case '3':
+        case UserStatus.ON_THE_COURT:
           setTab('Labels.setStatus.OnTheCourts');
           break;
         default:
@@ -111,7 +111,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
         );
         const preferredTimeId = selectedTimes?.map(time => time?.id);
         const statusPayload = {
-          status: 2,
+          status: UserStatus.WANT_TO_PLAY,
           preferred_time_id: preferredTimeId,
           preferred_locations_id: preferredLocationsId,
         };
@@ -120,14 +120,14 @@ const SetStatus = ({ route }: SetStatusProps) => {
       case 'Labels.setStatus.OnTheCourts':
         commonActions(
           {
-            status: 3,
+            status: UserStatus.ON_THE_COURT,
             playing_location_id: selectedPlayingCourt?.location_id,
           },
           HOME_FEED,
         );
         break;
       case 'Labels.setStatus.Resting':
-        commonActions({ status: 1 }, HOME_FEED);
+        commonActions({ status: UserStatus.RESTING }, HOME_FEED);
         break;
       default:
         break;

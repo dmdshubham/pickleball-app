@@ -444,5 +444,11 @@ export enum updateStatusApiEnum {
 
 export enum GameRequestStatus {
   accepted = 'accepted',
-  deleted = 'deleted'
+  deleted = 'deleted',
+}
+
+export enum UserStatus {
+  ON_THE_COURT = 3,
+  WANT_TO_PLAY = 2,
+  RESTING = 1,
 }
