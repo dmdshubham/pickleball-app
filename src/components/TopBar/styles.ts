@@ -93,5 +93,6 @@ export const styles = StyleSheet.create({
   extraStyle: {
     position: Position.absolute,
     left: Spacing.xxLarge3,
+    top: Spacing.small1,
   },
 });

@@ -1,6 +1,6 @@
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import Input from '@components/TextInput';
-import { Color, Fonts, Spacing } from '@constants/common';
+import { Color, Fonts, Percentages, Spacing } from '@constants/common';
 import { useTheme } from '@styles/theme/ThemeProvider';
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable } from 'react-native';
@@ -65,11 +65,22 @@ const SearchBar = ({
             <LimeGreenCrossIcon color={theme.colors.linkColor} />
           </Pressable>
         ) : (
-          <Search color={theme.colors.linkColor} />
+          <Pressable onPress={() => searchInputRef?.current?.focus()}>
+            <Search color={theme.colors.linkColor} />
+          </Pressable>
         )
       }
-      style={[styles.borderWidth0, { color: Color.white }]}
+      style={[
+        styles.borderWidth0,
+        { color: Color.white, width: Percentages.hundred },
+      ]}
       containerStyle={styles.containerStyle}
+      hitSlop={{
+        right: Spacing.large2,
+        top: Spacing.large2,
+        left: Spacing.large2,
+        bottom: Spacing.large2,
+      }}
     />
   );
 };

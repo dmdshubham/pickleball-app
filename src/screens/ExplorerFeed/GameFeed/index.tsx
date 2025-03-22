@@ -60,6 +60,7 @@ import Players from '@assets/images/players';
 import ClubIcon from '@assets/images/clubIcon';
 import Card from '@components/Card';
 import { useNearByGame } from '@hooks/useNearByGame';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -87,8 +88,8 @@ const GameFeed = () => {
     moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
   );
 
-  const { data, getNearByGame, loading } = useNearByGame();
-
+  const { data, getNearByGame, loading, clearData } = useNearByGame();
+  const isFocus = useIsFocused();
   useEffect(() => {
     const params = {
       page: CountInt.count1,
@@ -97,6 +98,14 @@ const GameFeed = () => {
     };
     getNearByGame(params);
   }, [date]);
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        clearData();
+      };
+    }, []),
+  );
   useEffect(() => {
     setDateForm(moment().add(count, 'days'));
     setDate(moment().add(count, 'days').format(DateFormat.ddd_MMM_DD));
