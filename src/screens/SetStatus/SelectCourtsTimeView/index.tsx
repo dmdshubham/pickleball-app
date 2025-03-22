@@ -252,14 +252,7 @@ const SelectCourtsTimeView = ({
             <NoCourtData addCourtPress={addCourtPress} />
           </View>
         ) : type === CourtAndTimeListType.TIMES && listData.length === 0 ? (
-          <View style={styles.noTimes}>
-            <Text
-              content="Labels.setStatus.Add_Availibilities_Note"
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
-              style={styles.noteText}
-            />
-          </View>
+          <View />
         ) : (
           <FlatList
             data={
