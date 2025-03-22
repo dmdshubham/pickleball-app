@@ -30,11 +30,7 @@ import { changeApiLocationObj } from '../../../models/recentCourtsModel';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { navigate } from '@utils/navUtils';
 import { isGuestUser } from '@utils/authRoles';
-import {
-  BRACKET_PICKUP_PICKLEBALL,
-  EXPLORE_FEED,
-  MY_GAMES,
-} from '@constants/screens';
+import { BRACKET_PICKUP_PICKLEBALL, EXPLORE_FEED } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -49,7 +45,6 @@ import {
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import NoLocationGame from '@assets/images/noLocationGame';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { SliderValues } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
@@ -64,7 +59,6 @@ import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
 import ClubIcon from '@assets/images/clubIcon';
 import Card from '@components/Card';
-import { useFocusEffect } from '@react-navigation/native';
 import { useNearByGame } from '@hooks/useNearByGame';
 
 const GameFeed = () => {
@@ -378,7 +372,7 @@ const GameFeed = () => {
           />
           <ArrowRight />
         </View>
-        <TouchableOpacity onPress={() => navigate(MY_GAMES)}>
+        <TouchableOpacity onPress={() => navigate(BRACKET_PICKUP_PICKLEBALL)}>
           <Text
             content={'Labels.homeFeed.AddGame'}
             style={[styles.headingText, { color: Color.arcticLime }]}
