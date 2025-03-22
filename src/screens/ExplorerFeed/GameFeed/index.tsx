@@ -83,6 +83,9 @@ const GameFeed = () => {
 
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
+  const [dateForm, setDateForm] = useState(
+    moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+  );
 
   const { data, getNearByGame, loading } = useNearByGame();
 
@@ -90,11 +93,12 @@ const GameFeed = () => {
     const params = {
       page: CountInt.count1,
       limit: CountInt.count10,
-      date: moment(date).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
     };
     getNearByGame(params);
   }, [date]);
   useEffect(() => {
+    setDateForm(moment().add(count, 'days'));
     setDate(moment().add(count, 'days').format(DateFormat.ddd_MMM_DD));
   }, [count]);
   const changeDate = days => {
@@ -381,10 +385,8 @@ const GameFeed = () => {
       </View>
 
       <FlatList
-        contentContainerStyle={[
-          globalStyles.marginTop16,
-          { height: Percentages.percent70 },
-        ]}
+        contentContainerStyle={globalStyles.marginTop16}
+        style={styles.marginBottom200}
         data={data?.data ?? []}
         renderItem={({ item }) => renderGame(item)}
         keyExtractor={({ index }) => index + ''}
@@ -469,17 +471,15 @@ const GameFeed = () => {
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
-      {data?.data.length > 0 ? (
-        <View style={styles.footerContainer}>
-          <TouchableOpacity onPress={() => changeDate(count - 1)}>
-            <CircleBackButton icon={<LeftArrow />} />
-          </TouchableOpacity>
-          <CalendarDateComponent date={date} />
-          <TouchableOpacity onPress={() => changeDate(count + 1)}>
-            <CircleBackButton icon={<ArrowRight />} />
-          </TouchableOpacity>
-        </View>
-      ) : null}
+      <View style={styles.footerContainer}>
+        <TouchableOpacity onPress={() => changeDate(count - 1)}>
+          <CircleBackButton icon={<LeftArrow />} />
+        </TouchableOpacity>
+        <CalendarDateComponent date={date} />
+        <TouchableOpacity onPress={() => changeDate(count + 1)}>
+          <CircleBackButton icon={<ArrowRight />} />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };

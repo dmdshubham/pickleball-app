@@ -23,7 +23,7 @@ import {
   UserProfileLink,
   CourtInviteLink,
 } from '../../data/DummyDataList';
-import { DeepLinkType, Status, UserProfileEnum } from '@enums/ENUM';
+import { DeepLinkType, Status, UserProfileEnum, UserStatus } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
@@ -136,9 +136,9 @@ const UserProfile = ({}) => {
   const [userStatus, setUserStatus] = useState<string>('');
 
   useEffect(() => {
-    if (status == Labels.setStatus.playing) {
+    if (status == UserStatus.ON_THE_COURT) {
       setUserStatus('Labels.setStatus.OnTheCourts');
-    } else if (status == Labels.setStatus.Want_To_Play) {
+    } else if (status == UserStatus.WANT_TO_PLAY) {
       setUserStatus('Labels.setStatus.LookingToPlay');
     } else {
       setUserStatus('Labels.setStatus.Resting');
@@ -442,9 +442,7 @@ const UserProfile = ({}) => {
                 { borderColor: getUserStatusColor(userStatus) },
               ]}
             />
-            <View style={styles.statusIcon}>
-              {getIcon(userStatus)}
-            </View>
+            <View style={styles.statusIcon}>{getIcon(userStatus)}</View>
           </View>
           <TouchableOpacity
             style={styles.addressContainer}

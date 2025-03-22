@@ -121,4 +121,5 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     width: Percentages.percent90,
   },
+  marginBottom200: { marginBottom: Spacing.spacing200 },
 });

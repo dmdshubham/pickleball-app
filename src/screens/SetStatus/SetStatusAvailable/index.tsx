@@ -47,11 +47,7 @@ const SetStatusAvailable = ({
   };
 
   const onNextPress = () => {
-    if (currentStep === CourtAndTimeListType.COURTS) {
-      setCurrentStep(CourtAndTimeListType.TIMES);
-    } else {
-      onSave(selectedCourts, selectedTimes);
-    }
+    onSave(selectedCourts, selectedTimes);
   };
 
   const onBackPress = () => {
@@ -97,11 +93,7 @@ const SetStatusAvailable = ({
       <View style={styles.bottomSpace}>
         <OnboardingFooter
           isNextDisable={saveDisabled}
-          nextTitle={
-            currentStep === CourtAndTimeListType.COURTS
-              ? Buttons.NEXT
-              : Buttons.SAVE
-          }
+          nextTitle={Buttons.SAVE}
           backTitle={
             currentStep === CourtAndTimeListType.COURTS
               ? Buttons.CANCEL
