@@ -278,8 +278,8 @@ const Courts = ({
         filteredData && filteredData?.length / Length.length20 + Length.length1;
       if (Number.isInteger(pageValue)) {
         const courtParams = {
-          lat: selectedLocation?.latitude,
-          long: selectedLocation?.longitude,
+          lat: selectedLocation?.latitude || location?.latitude,
+          long: selectedLocation?.longitude || location?.longitude,
           page: pageValue,
           radius: sliderValue,
           fav: favCourtIds,
