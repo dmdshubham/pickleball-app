@@ -2,7 +2,7 @@
   "clientId": "1f94b9bc-6b0d-4b4e-a875-beb49a190002",
   "clientSecret": "NJbWdabC.7NRIddeeYSmDdAMZu",
   "issuer": "https://oidc.pickleballdev.net",
-  "authorization_endpoint": "https://oidc.pickleballdev.net/oauth2/auth",
+  "authorization_endpoint": "https://oidc.pickleballdev.net/oauth2/auth?continue=pickleballgo://auth",
   "token_endpoint": "https://oidc.pickleballdev.net/oauth2/token",
   "jwks_uri": "https://oidc.pickleballdev.net/.well-known/jwks.json",
   "subject_types_supported": ["public"],
