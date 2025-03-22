@@ -35,10 +35,9 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.xxLarge3,
   },
   header: {
-    width: Percentages.percent92,
+    width: Percentages.hundred,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginHorizontal: Spacing.medium4,
     marginVertical: Spacing.medium2,
     justifyContent: Alignment.space_between,
   },

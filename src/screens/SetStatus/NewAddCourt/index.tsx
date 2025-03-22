@@ -37,10 +37,11 @@ const AddCourt = ({
   const isGuestLogin = isGuestUser();
   const [selectedCourts, setSelectedCourts] = useState([]);
   const { t } = useTranslation();
-  const { preferred_locations } = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status,
-  );
-
+  const preferred_locations =
+    useSelector(
+      (state: RootState) =>
+        state?.reducer?.userStatus?.status?.preferred_locations,
+    ) ?? '';
   const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
     useFetchCombinedCourts();
   const listData = courtsData?.locations;
@@ -66,7 +67,7 @@ const AddCourt = ({
 
   useEffect(() => {
     const preSelectedCourts = listData?.filter(court =>
-      preferred_locations?.some(
+      (preferred_locations || []).some(
         preferred => preferred.location_id === court.location_id,
       ),
     );
