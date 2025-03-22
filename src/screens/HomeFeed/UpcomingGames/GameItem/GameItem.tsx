@@ -16,7 +16,11 @@ interface GameItemProps {
   gameType: string;
   isLastItem?: boolean;
   format_id: number;
-  location_details?: object
+  location_details?: {
+    city?: string;
+    state_abbreviation?: string;
+    country_abbreviation?: string;
+  };
 }
 
 const itemWidth = windowWidth * 0.7;
@@ -48,19 +52,28 @@ const GameItem: React.FC<GameItemProps> = ({
   format_id,
   location_description,
   location_details,
-}) => (
-  <View style={[styles.container, { width: itemWidth }]}>
-    <View style={styles.iconContainer}>{getGameIcon(getPickupGameFormat(format_id))}</View>
+}) => {
+  const city = location_details?.city || '';
+  const state_abbreviation = location_details?.state_abbreviation || '';
+  const country_abbreviation = location_details?.country_abbreviation || '';
 
-    <View style={styles.content}>
-      <Text style={styles.name} numberOfLines={CountInt.count1} ellipsizeMode={EllipsizeMode.TAIL}>{name}</Text>
-      <Text style={styles.info}>{formatDateTimeWithPipe(date_time_start)}</Text>
-      <Text style={styles.info} numberOfLines={CountInt.count1} ellipsizeMode={EllipsizeMode.TAIL}>{location_description}</Text>
-      <Text style={styles.info}>{`${location_details?.city}, ${location_details?.state_abbreviation}, ${location_details?.country_abbreviation}`}</Text>
+  const locationString = [city, state_abbreviation, country_abbreviation]
+    .filter(Boolean)
+    .join(', ');
+
+  return (
+    <View style={[styles.container, { width: itemWidth }]}>
+      <View style={styles.iconContainer}>{getGameIcon(getPickupGameFormat(format_id))}</View>
+  
+      <View style={styles.content}>
+        <Text style={styles.name} numberOfLines={CountInt.count1} ellipsizeMode={EllipsizeMode.TAIL}>{name}</Text>
+        <Text style={styles.info}>{formatDateTimeWithPipe(date_time_start)}</Text>
+        {location_description && <Text style={styles.info} numberOfLines={CountInt.count1} ellipsizeMode={EllipsizeMode.TAIL}>{location_description}</Text>}
+        {locationString && <Text style={styles.info}>{locationString}</Text>}
+      </View>
+      <View style={styles.verticalLine} />
     </View>
-
-    <View style={styles.verticalLine} />
-  </View>
-);
+  );
+};
 
 export default GameItem;
