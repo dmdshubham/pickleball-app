@@ -1,6 +1,8 @@
+import React, { useEffect, useState } from 'react';
+import { TouchableOpacity, View, FlatList } from 'react-native';
+import { useSelector } from 'react-redux';
 import Text from '@components/Text';
 import { Alignment, Color, Fonts, FontSizes } from '@constants/common';
-import { TouchableOpacity, View, FlatList } from 'react-native';
 import { Labels } from '@constants/labels';
 import { styles } from './styles';
 import {
@@ -9,20 +11,18 @@ import {
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
-import { ListItemProps, SelectCourtsTimeProps } from './Types/types.ts';
+import { ListItemProps, SelectCourtsTimeProps } from './Types/types';
 import {
   convertTo12HourFormat,
   getShortDay,
   sortItems,
-} from '@utils/commonUtils.ts';
-import { CourtAndTimeListType } from '@enums/ENUM.ts';
-import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
-import NoCourtData from '@screens/ProfileFavCourts/NoCourtData/index.tsx';
-import { navigate } from '@utils/navUtils.ts';
-import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens.ts';
-import ActivityIndicatorComponent from '@components/ActivityIndicator/index.tsx';
-import globalStyles from '@styles/globalStyles.ts';
+} from '@utils/commonUtils';
+import { CourtAndTimeListType } from '@enums/ENUM';
+import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
+import { navigate } from '@utils/navUtils';
+import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import globalStyles from '@styles/globalStyles';
 
 const SelectCourtsTimeView = ({
   listData = [],
@@ -61,7 +61,7 @@ const SelectCourtsTimeView = ({
       if (status?.preferred_locations && listData?.length > 0) {
         const courtsFromStore = listData
           .filter(court =>
-            status.preferred_locations?.some(
+            (status?.preferred_locations || []).some(
               preferredCourt => preferredCourt?.court_id === court?.court_id,
             ),
           )
@@ -76,7 +76,7 @@ const SelectCourtsTimeView = ({
       if (status?.preferred_time && listData?.length > 0) {
         const timesFromStore = listData
           .filter(time =>
-            status.preferred_time?.some(
+            (status.preferred_time || []).some(
               t =>
                 t.dow === time.dow &&
                 t.time_from === time.time_from &&
