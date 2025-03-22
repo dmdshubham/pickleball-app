@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
     width: Percentages.hundred,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginVertical: Spacing.medium2,
+    marginBottom: Spacing.medium2,
     justifyContent: Alignment.space_between,
   },
   headingText: {
