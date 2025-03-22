@@ -1,20 +1,12 @@
 import UserXIcon from '@assets/images/userX';
-import { TouchableOpacity } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 
-const OnTheCourt = ({
-  onPress,
-  extraStyle,
-}: {
-  onPress?: () => void;
-  extraStyle?: object;
-}) => {
+const OnTheCourt = ({ extraStyle }: { extraStyle?: object }) => {
   return (
-    <TouchableOpacity
-      onPress={onPress}
-      style={[styles.leftIconImg, extraStyle]}>
+    <View style={[styles.leftIconImg, extraStyle]}>
       <UserXIcon />
-    </TouchableOpacity>
+    </View>
   );
 };
 

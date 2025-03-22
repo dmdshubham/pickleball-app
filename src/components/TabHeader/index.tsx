@@ -1,4 +1,3 @@
-/* eslint-disable complexity */
 import Text from '../Text';
 import React, { useRef } from 'react';
 import { View, FlatList, TouchableOpacity } from 'react-native';
@@ -25,7 +24,7 @@ const TabHeader = ({
   containerStyle,
 }: TabHeaderPorps) => {
   const flatListRef = useRef<FlatList>(null);
- 
+
   const renderTabItems = (item: string, index: number) => {
     const tabItemPress = (item: string) => {
       if (tabSelectedItem) {
@@ -33,7 +32,7 @@ const TabHeader = ({
       }
       flatListRef.current?.scrollToIndex({ animated: true, index });
     };
-  
+
     const getIcon = (item: string) => {
       if (item === 'Labels.setStatus.Resting') {
         return <Resting />;
@@ -50,8 +49,14 @@ const TabHeader = ({
           styles.topTabItemStyle,
           screenName === SET_STATUS || screenName === ADD_NEW_COURT
             ? selectedTitle === item
-              ? [styles.selectedPurpleBg, {backgroundColor: getUserStatusColor(item)}]
-              : [styles.selectedBlackBg, { borderColor: getUserStatusColor(item) }]
+              ? [
+                  styles.selectedPurpleBg,
+                  { backgroundColor: getUserStatusColor(item) },
+                ]
+              : [
+                  styles.selectedBlackBg,
+                  { borderColor: getUserStatusColor(item) },
+                ]
             : null,
           isDualButtonLayout ? styles.tabView : null,
           fromSetStatus ? styles.justifyCenter : null,
@@ -59,13 +64,11 @@ const TabHeader = ({
         ]}>
         {item === 'Labels.homeFeed.Nearby' ? (
           <View style={styles.paddleContainer}>
-            {
-              selectedTitle === 'Labels.homeFeed.Nearby' ? (
-                <EnablePickleball width={Spacing.xxxxLarge3} />
-              ) : (
-                <DisablePickleball width={Spacing.xxxxLarge3} />
-              )
-            }
+            {selectedTitle === 'Labels.homeFeed.Nearby' ? (
+              <EnablePickleball width={Spacing.xxxxLarge3} />
+            ) : (
+              <DisablePickleball width={Spacing.xxxxLarge3} />
+            )}
           </View>
         ) : (
           <View style={styles.alignment}>

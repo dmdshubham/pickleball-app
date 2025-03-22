@@ -80,20 +80,23 @@ const TopBar = ({
           )}
         </TouchableOpacity>
         {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
-          <LookingToPlay
-            extraStyle={styles.extraStyle}
-            onPress={navigateToMyAccount}
-          />
+          <TouchableOpacity
+            style={styles.extraStyle}
+            onPress={navigateToMyAccount}>
+            <LookingToPlay />
+          </TouchableOpacity>
         ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-          <OnTheCourt
-            extraStyle={styles.extraStyle}
-            onPress={navigateToMyAccount}
-          />
+          <TouchableOpacity
+            style={styles.extraStyle}
+            onPress={navigateToMyAccount}>
+            <OnTheCourt />
+          </TouchableOpacity>
         ) : (
-          <Resting
-            extraStyle={styles.extraStyle}
-            onPress={navigateToMyAccount}
-          />
+          <TouchableOpacity
+            style={styles.extraStyle}
+            onPress={navigateToMyAccount}>
+            <Resting />
+          </TouchableOpacity>
         )}
         <View style={styles.centerView}>
           <TouchableOpacity onPress={statusPress}>

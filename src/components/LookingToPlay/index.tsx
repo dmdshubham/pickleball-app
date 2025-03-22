@@ -1,25 +1,18 @@
 import BlackBatIcon from '@assets/images/blackBatIcon';
 import { Color } from '@constants/common';
-import { TouchableOpacity } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 
-const LookingToPlay = ({
-  onPress,
-  extraStyle,
-}: {
-  onPress?: () => void;
-  extraStyle?: object;
-}) => {
+const LookingToPlay = ({ extraStyle }: { extraStyle?: object }) => {
   return (
-    <TouchableOpacity
-      onPress={onPress}
+    <View
       style={[
         styles.leftIconImg,
         { backgroundColor: Color.americanOrange },
         extraStyle,
       ]}>
       <BlackBatIcon />
-    </TouchableOpacity>
+    </View>
   );
 };
 

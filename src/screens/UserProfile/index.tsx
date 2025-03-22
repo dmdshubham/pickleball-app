@@ -442,13 +442,15 @@ const UserProfile = ({}) => {
                 { borderColor: getUserStatusColor(userStatus) },
               ]}
             />
-            <View style={styles.statusIcon}>{getIcon(userStatus)}</View>
+            <TouchableOpacity
+              onPress={() => navigate(SET_STATUS_NAVIGATOR)}
+              style={styles.statusIcon}>
+              {getIcon(userStatus)}
+            </TouchableOpacity>
           </View>
           <TouchableOpacity
             style={styles.addressContainer}
-            onPress={() => {
-              navigate(SET_STATUS_NAVIGATOR);
-            }}>
+            onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
             <Text
               content={userStatus}
               style={styles.userStatus}

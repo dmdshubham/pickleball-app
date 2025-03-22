@@ -87,7 +87,7 @@ const GameFeed = () => {
     moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
   );
 
-  const { data, getNearByGame, loading } = useNearByGame();
+  const { data, getNearByGame, loading, clearData } = useNearByGame();
 
   useEffect(() => {
     const params = {
@@ -96,6 +96,8 @@ const GameFeed = () => {
       date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
     };
     getNearByGame(params);
+
+    () => clearData();
   }, [date]);
   useEffect(() => {
     setDateForm(moment().add(count, 'days'));
