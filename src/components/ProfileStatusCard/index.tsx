@@ -9,7 +9,7 @@ import UserXIcon from '@assets/images/userX';
 import { FriendListProps } from './types';
 import { getUserStatusColor } from '@utils/commonUtils';
 
-const ProfileStatusCard = ({ item }: FriendListProps) => {
+const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
   const { t } = useTranslation();
   const doubleRating = '4.323';  // Will change with API data
   const singleRating = '2.453';
@@ -51,7 +51,7 @@ const ProfileStatusCard = ({ item }: FriendListProps) => {
 
 
   return (
-    <TouchableOpacity onPress={() => {}} style={styles.mainView}>
+    <TouchableOpacity onPress={onCardPress} style={styles.mainView}>
       <Card>
         <View style={styles.cardContainer}>
           <View style={[styles.circle, { borderColor: getUserStatusColor(item.status) }]}>
