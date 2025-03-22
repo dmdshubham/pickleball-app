@@ -52,10 +52,10 @@ const SetStatus = ({ route }: SetStatusProps) => {
       setTab(Labels.setStatus.playingAt);
     } else {
       switch (status) {
-        case Labels.setStatus.Want_To_Play:
+        case '1':
           setTab('Labels.setStatus.LookingToPlay');
           break;
-        case Labels.setStatus.playing:
+        case '3':
           setTab('Labels.setStatus.OnTheCourts');
           break;
         default:
@@ -111,7 +111,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
         );
         const preferredTimeId = selectedTimes?.map(time => time?.id);
         const statusPayload = {
-          status: 'Labels.setStatus.LookingToPlay',
+          status: 2,
           preferred_time_id: preferredTimeId,
           preferred_locations_id: preferredLocationsId,
         };
@@ -120,14 +120,14 @@ const SetStatus = ({ route }: SetStatusProps) => {
       case 'Labels.setStatus.OnTheCourts':
         commonActions(
           {
-            status: 'Labels.setStatus.OnTheCourts',
+            status: 3,
             playing_location_id: selectedPlayingCourt?.location_id,
           },
           HOME_FEED,
         );
         break;
       case 'Labels.setStatus.Resting':
-        commonActions({ status: 'Labels.setStatus.Resting' }, HOME_FEED);
+        commonActions({ status: 1 }, HOME_FEED);
         break;
       default:
         break;

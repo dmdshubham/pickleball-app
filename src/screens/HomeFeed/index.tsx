@@ -70,9 +70,9 @@ const HomeFeed = () => {
   }, [isFocused]);
 
   useEffect(() => {
-    if (status == Labels.setStatus.playing) {
+    if (status == 3) {
       setUserStatus('Labels.setStatus.OnTheCourts');
-    } else if (status == Labels.setStatus.Want_To_Play) {
+    } else if (status == 2) {
       setUserStatus('Labels.setStatus.LookingToPlay');
     } else {
       setUserStatus('Labels.setStatus.Resting');
