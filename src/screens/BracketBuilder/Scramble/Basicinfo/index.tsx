@@ -24,8 +24,7 @@ import {
 import Text from '@components/Text';
 import Input from '@components/TextInput';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import { goBack, navigate, pop, replace } from '@utils/navUtils';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
+import { goBack, navigate, pop } from '@utils/navUtils';
 import ToggleSwitch from '@components/ToggleSwitch';
 import {
   maxPlayerData,
@@ -39,13 +38,7 @@ import {
 } from '../../../../data/DummyDataList';
 import CustomeDropDown from '@components/CustomeDropDown';
 import { useTranslation } from 'react-i18next';
-import {
-  ADD_PLAYEERS,
-  BRACKET_PICKUP_PICKLEBALL,
-  MY_GAMES,
-  PICKUP_CREATED_GAMES,
-} from '@constants/screens';
-import { DateData } from 'react-native-calendars';
+import { GAME_DETAILS, MY_GAMES } from '@constants/screens';
 import CustomBottomSheet from '@components/CustomBottomSheet';
 import {
   bracketBuilderStyles,
@@ -59,16 +52,13 @@ import {
   ProfileEdit,
 } from '@assets/images';
 import AddCourt from '@screens/SetStatus/AddCourt';
-import {
-  BracketCourtTypeProps,
-  EditableRowPropTypes,
-} from '@screens/BracketBuilder/types';
+import { BracketCourtTypeProps } from '@screens/BracketBuilder/types';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
-import { BracketBuilderEnum, BracketFormatEnum, Status } from '@enums/ENUM';
+import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import useCreateNewPickupGame from '@redux/hooks/useCreateNewPickupGame';
 import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 import moment from 'moment';
-import { formatDate, regex } from '@utils/commonUtils';
+import { regex } from '@utils/commonUtils';
 import Button from '@components/Button';
 import { Buttons } from '@constants/labels';
 import { DuplicateIcon } from '@assets/images/duplicateIcon';
@@ -80,7 +70,6 @@ import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import { DATE_FORMATS } from '@constants/formats';
 import { ShowGlobalToast } from '@utils/toastProvider';
 import { useEditPickupGameDetails } from '@redux/hooks/useEditPickupGameDetails';
-import { useDispatch } from 'react-redux';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
@@ -159,7 +148,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const [selectedPreviousEndRepeatDate, setSelectedPreviousEndRepeatDate] =
     useState<string>('');
 
-  const { sendNewPickupGameDetails, data, loading } = useCreateNewPickupGame();
+  const { sendNewPickupGameDetails, loading } = useCreateNewPickupGame();
   const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const { error, pickupGameData, getPickupGameData, resetPickupGameDetail } =
     useGetPickupGameDetails();
@@ -167,12 +156,8 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
   const {
-    duplicateGameResponse,
-    duplicateGameLoading,
     duplicatePickupGameCall,
   } = useDuplicatePickupGame();
-
-  const dispatch = useDispatch();
 
   useEffect(() => {
     if (isEdit) {
@@ -429,12 +414,11 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
     if (apiType === BracketBuilderEnum.NEW_GAME) {
       const response = await sendNewPickupGameDetails(data);
       if (response) {
-        navigate(PICKUP_CREATED_GAMES, {
-          isOrganiser: true,
+        navigate(GAME_DETAILS, {
+          isOrganizer: true,
           gameFormatId: pickupGameFormatId,
           gameId: response?.data?.results?.pickup_game?.uuid,
           gameDayId: response?.data?.results?.pickup_game_days[0]?.uuid,
-          gameName: response?.data?.results?.pickup_game?.name,
           routeFrom: BracketFormatEnum.BASIC_INFO,
         });
       }

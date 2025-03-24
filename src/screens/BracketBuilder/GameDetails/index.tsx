@@ -6,7 +6,7 @@ import { get } from 'lodash';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import { goBack, navigate, push } from '@utils/navUtils';
+import { goBack, navigate, pop, push } from '@utils/navUtils';
 import {
   ArrowCircleLeft,
   ArrowCircleRight,
@@ -35,6 +35,7 @@ import * as screens from '@constants/screens';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import {
   BracketBuilderEnum,
+  BracketFormatEnum,
   DirectionEnum,
   GameRequestStatus,
   PickupGameStatusType,
@@ -383,7 +384,13 @@ const GameDetails = () => {
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
       <Header
-        goBack={goBack}
+        goBack={() => {
+          if (routeFrom === BracketFormatEnum.BASIC_INFO) {
+            pop(CountInt.count2);
+          } else {
+            goBack();
+          }
+        }}
         containerStyle={GameInfoStyles.headerContainerStyle}
         titleStyle={GameInfoStyles.backTitleStyle}
         title="Buttons.BACK"
