@@ -95,7 +95,7 @@ const GameDayDetails = () => {
   const _HandleGameDayPress = (gameDayId: string) => {
     navigate(screens.GAME_DETAILS, {
       gameId: gameId,
-      isOrganiser: isOrganizer,
+      isOrganizer: isOrganizer,
       gameFormatId: gameFormatId,
       gameDayId: gameDayId,
     });

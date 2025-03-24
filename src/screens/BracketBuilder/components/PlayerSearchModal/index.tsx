@@ -1,4 +1,10 @@
-import { Image, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Image,
+  Keyboard,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 import {
   ArrowLeft,
@@ -130,7 +136,10 @@ const PlayerSearchModal = ({
       : CHAT_USER_DEFAULT_PIC;
     return (
       <TouchableOpacity
-        onPress={() => onPressUser && onPressUser(item)}
+        onPress={() => {
+          onPressUser && onPressUser(item);
+          Keyboard.dismiss();
+        }}
         style={playerSearchModalStyles.userItemContainer}>
         <Image source={profileUrl} style={playerSearchModalStyles.avatar} />
         <View style={playerSearchModalStyles.userInfoContainer}>
