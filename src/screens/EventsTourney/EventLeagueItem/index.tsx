@@ -38,11 +38,11 @@ export const EventLeagueList = ({
 
   const searchLeagues = () => {
     Linking.openURL(Links.SEARCH_LEAGUE_URL);
-  }
+  };
 
   const searchTeamLeagues = () => {
     Linking.openURL(Links.SEARCH_TEAM_LEAGUE_URL);
-  }
+  };
 
   return (
     <FlatList
@@ -84,12 +84,16 @@ const EventLeagueItem = ({
   item: EventLeagueItemProps;
   index: number;
 }) => {
+  const searchLeagueItem = () => {
+    Linking.openURL(item?.url ?? '');
+  };
   return (
     <EventLeagueCard
       key={index}
       customStyle={EventTourneyStyles.listItemStyle}
       logoStyle={EventTourneyStyles.itemBannerStyle}
       imageViewStyle={EventTourneyStyles.imageViewStyle}
+      onPress={searchLeagueItem}
       {...item}
     />
   );

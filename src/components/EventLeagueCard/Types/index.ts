@@ -3,6 +3,7 @@ import { ImageStyle, ViewStyle } from 'react-native';
 export interface EventLeagueItemProps {
   id?: number | string;
   logo?: string;
+  url?: string;
   startDate?: string;
   endDate?: string;
   title?: string;

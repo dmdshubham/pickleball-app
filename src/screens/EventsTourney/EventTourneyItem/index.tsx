@@ -21,7 +21,7 @@ export const EventTourneyList = () => {
 
   const searchTournament = () => {
     Linking.openURL(Links.SEARCH_TOURNAMENT_URL);
-  }
+  };
 
   return (
     <FlatList
@@ -38,9 +38,7 @@ export const EventTourneyList = () => {
             <ActivityIndicatorComponent visible withModal={false} />
           </View>
         ) : (
-          <NoEventsCard 
-            onPress={searchTournament}
-          />
+          <NoEventsCard onPress={searchTournament} />
         )
       }
       scrollEnabled={false}
@@ -55,12 +53,16 @@ const EventTourneyItem = ({
   item: EventTourneyItemProps;
   index: number;
 }) => {
+  const searchTourneyItem = () => {
+    Linking.openURL(item?.url ?? '');
+  };
   return (
     <EventTourneyCard
       key={index}
       customStyle={EventTourneyStyles.listItemStyle}
       logoStyle={EventTourneyStyles.itemBannerStyle}
       imageViewStyle={EventTourneyStyles.imageViewStyle}
+      onPress={searchTourneyItem}
       {...item}
     />
   );
