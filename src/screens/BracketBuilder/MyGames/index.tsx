@@ -3,23 +3,21 @@ import { FlatList, View, RefreshControl } from 'react-native';
 import moment from 'moment';
 import Text from '@components/Text';
 import Header from '@components/Header';
-import {
-  BracketBuilderEnum,
-  GameRequestStatus,
-  Status,
-} from '@enums/ENUM';
+import { BracketBuilderEnum, GameRequestStatus, Status } from '@enums/ENUM';
 import { goBack, navigate } from '@utils/navUtils';
 import {
   ButtonRole,
   Color,
   CountInt,
   DateFormat,
+  FlexDirection,
   Fonts,
   FontSizes,
   IconSize,
   Length,
   Percentages,
   PointValue,
+  Timeout,
 } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { getPickupGameFormat, rf } from '@utils/commonUtils';
@@ -49,7 +47,6 @@ import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { isGuestUser } from '@utils/authRoles';
 import { useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState } from '@redux/store';
-import { scheduleGameDayData } from '../../../data/DummyDataList';
 import {
   RouteProp,
   useFocusEffect,
@@ -61,6 +58,7 @@ import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { t } from 'i18next';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
 import { postUpdateGameStatus } from '@redux/reducers/bracketsSlice';
+import { GameInfoStyles } from '../GameDetails/styles';
 
 interface GameDayItemProps {
   uuid: string;
@@ -81,7 +79,6 @@ const MyGames = () => {
   const [selectedTab, setSelectedTab] = useState<string>(
     BracketBuilderEnum.MY_GAMES,
   );
-  const [showPickADateModal, setShowPickADateModal] = useState<boolean>(false);
   const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [tabSelected, setTabSelected] = useState<string>('');
@@ -90,6 +87,9 @@ const MyGames = () => {
   const [duplicateGameId, setDuplicateGameId] = useState<string>('');
   const [openDuplicateAlert, setOpenDuplicateAlert] = useState<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [showDeclineModal, setShowDeclineModal] = useState<boolean>(false);
+  const [declineInvitedGameId, setDeclineInvitedGameId] = useState<string>('');
+
   const [gameDayInfo, setGameDateInfo] = useState<{
     upcomingGameDay: GameDayItemProps[];
     pastGameDay: GameDayItemProps[];
@@ -343,32 +343,7 @@ const MyGames = () => {
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
-        {(myPickupGames && myPickupGames?.data?.length > Length.length0) ||
-        (invitedList && invitedList?.data?.length > Length.length0) ? (
-          <View style={bracketBuilderStyles.topButtonRowContainer}>
-            <Button
-              onPress={() => {}}
-              title="Buttons.ALL_GAMES"
-              role={ButtonRole.primarySelected}
-              width={Percentages.percent48}
-            />
-            <Button
-              title={'Buttons.PICK_DATE'}
-              onPress={() => setShowPickADateModal(true)}
-              color={Color.white}
-              sideImageComponent={
-                <CalendarImg
-                  width={IconSize.large2}
-                  height={IconSize.large2}
-                  color={Color.white}
-                />
-              }
-              role={ButtonRole.transparentContainerYellow}
-              width={Percentages.percent48}
-              titleStyle={bracketBuilderStyles.pickDateButtonTextStyle}
-            />
-          </View>
-        ) : null}
+
         {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <FlatList
             data={myPickupGames?.data}
@@ -457,12 +432,17 @@ const MyGames = () => {
                   ' ' +
                   item?.organizer?.organizer_last_name
                 }
+                ratingRange={
+                  item?.rating_range_from === CountInt.countMinus1 ||
+                  item?.rating_range_to === CountInt.countMinus1
+                    ? t('Labels.brackets.any')
+                    : item?.rating_range_from + ' - ' + item?.rating_range_to
+                }
                 age={
-                  item?.age_range_from == -1
-                    ? 'any'
+                  item?.age_range_from == CountInt.countMinus1
+                    ? t('Labels.brackets.any')
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
-                gameLevel={'any'} // TODO : not getting
                 tournamentName={item?.name}
                 players={item?.players_count}
                 gameFormat={getPickupGameFormat(item?.game_format_id)}
@@ -479,12 +459,10 @@ const MyGames = () => {
                     item?.uuid,
                   )
                 }
-                declineInvitedGame={() =>
-                  _handleUpdateRequestStatus(
-                    GameRequestStatus.deleted,
-                    item?.uuid,
-                  )
-                }
+                declineInvitedGame={() => {
+                  setDeclineInvitedGameId(item?.uuid),
+                    setShowDeclineModal(true);
+                }}
                 onPressInviteCard={() =>
                   onPressInviteCard(
                     item?.uuid,
@@ -512,14 +490,6 @@ const MyGames = () => {
           headerTitle="Labels.brackets.gameDay"
           onSelectGameDay={onSelectGameDay}
         />
-        <GameDayModal
-          onRequestClose={() => setShowPickADateModal(false)}
-          isVisible={showPickADateModal}
-          data={scheduleGameDayData}
-          onChangeTab={val => setTabSelected(val)}
-          isShowTopTabs={false}
-          headerTitle="Labels.brackets.allGameDays"
-        />
 
         <CommonAlertModal
           isSheetVisible={openDeleteAlert}
@@ -540,6 +510,34 @@ const MyGames = () => {
           filledButtonTitle={'Buttons.YES'}
           showBlurBackground={true}
         />
+
+        <CommonAlertModal
+          showBlurBackground
+          isSheetVisible={showDeclineModal}
+          setSheetVisible={setShowDeclineModal}
+          onPressFilledButton={() => setShowDeclineModal(false)}
+          onPressTransparentButton={() => {
+            setShowDeclineModal(false);
+            setTimeout(() => {
+              _handleUpdateRequestStatus(
+                GameRequestStatus.deleted,
+                declineInvitedGameId,
+              );
+            }, Timeout.timeout200);
+          }}
+          filledButtonTitle={'Buttons.CANCEL'}
+          transparentButtonTitle="Buttons.YES"
+          buttonDirection={FlexDirection.row}
+          content="Alert.decliningTheInvitation"
+          contentStyle={GameInfoStyles.contentTextStyle}
+          modalContainerStyle={GameInfoStyles.alertBoxContainer}
+          buttonContainerStyle={GameInfoStyles.alertModalButtonWrapper}>
+          <Text
+            fontSize={FontSizes.fontSmall4}
+            fontFamily={Fonts.workSansMedium}
+            content="Alert.areYouSureWantToDeclineInvitation"
+          />
+        </CommonAlertModal>
       </View>
     </CommonSafeAreaView>
   );
