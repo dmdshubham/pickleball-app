@@ -2,48 +2,28 @@ import Text from '@components/Text';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Card from '@components/Card';
-import { ArrowRight, BlackBatIcon, FavouriteSelected } from '@assets/images';
+import { ArrowRight, FavouriteSelected } from '@assets/images';
 import { Color, CountInt, Fonts, FontSizes, Height } from '@constants/common';
 import { useTranslation } from 'react-i18next';
-import UserXIcon from '@assets/images/userX';
 import { FriendListProps } from './types';
 import { getUserStatusColor } from '@utils/commonUtils';
+import LookingToPlay from '@components/LookingToPlay';
+import OnTheCourt from '@components/OnTheCourt';
+import Resting from '@components/Resting';
 
 const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
   const { t } = useTranslation();
-  const doubleRating = '4.323';  // Will change with API data
-  const singleRating = '2.453';
-  const skinnySingleRating = '0.123';
 
   const getUserStatus = () => {
     const availabilityText = item.status;
-
     return (
       <>
         {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
-          <TouchableOpacity
-            onPress={() => {}}
-            style={[
-              styles.statusContainer,
-              { backgroundColor: Color.americanOrange },
-            ]}>
-            <BlackBatIcon />
-          </TouchableOpacity>
+          <LookingToPlay />
         ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-          <TouchableOpacity onPress={() => {}} style={styles.statusContainer}>
-            <UserXIcon />
-          </TouchableOpacity>
+          <OnTheCourt />
         ) : (
-          <TouchableOpacity
-            onPress={() => {}}
-            style={[
-              styles.statusContainer,
-              {
-                backgroundColor: Color.statusRed,
-              },
-            ]}>
-            <Text content="||" style={styles.restingTxt} />
-          </TouchableOpacity>
+          <Resting />
         )}
       </>
     );
@@ -84,7 +64,7 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
             </View>
             <View style={styles.bottomContainer}>
               <Text
-                content={`D: ${doubleRating}  S: ${singleRating}  SS: ${skinnySingleRating}`}
+                content={`D: ${item.dupr_doubles}  S: ${item.dupr_singles}  SS: ${item.dupr_skinny_singles}`}
                 fontFamily={Fonts.workSansRegular}
                 fontSize={FontSizes.fontSmall4}
                 color={Color.aquaMarine1}
