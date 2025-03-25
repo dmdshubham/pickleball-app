@@ -101,14 +101,12 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const renderCourtTimeListItem = ({ item, index }) => {
     const isSelected = selectedCourt?.location_id === item?.location_id;
 
-    const isFavorite = item?.flags?.includes('favorite');
-
     return (
       <TouchableOpacity onPress={() => handleCourtSelection(item)}>
         <Card>
           <View style={styles.listItemView}>
             <View style={styles.listFirstItemView}>
-              {isFavorite ? <FavouriteSelected /> : <LocBlack />}
+              {item.is_favorite ? <FavouriteSelected /> : <LocBlack />}
               <View style={styles.width100}>
                 <Text
                   content={item?.court_name?.trim()}
