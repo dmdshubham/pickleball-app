@@ -35,6 +35,7 @@ import Card from '@components/Card';
 import SetStatusToggle from '@components/SetStatusToggle';
 import globalStyles from '@styles/globalStyles';
 import SearchBar from '@components/NewSearchBar';
+import { t } from 'i18next';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);
@@ -46,14 +47,15 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const { courtsData, loading, loadMoreData } = useFetchCourts(MapRadius);
   const [isLoadMore, setIsLoadMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [filteredData, setFilteredData] = useState([]);
+  const [courtData, setcourtData] = useState([]);
   const [totalCourts, setTotalCourts] = useState(0);
   const [searchText, setSearchText] = useState('');
+  const [filteredData, setfilteredData] = useState([]);
 
   useEffect(() => {
     if (courtsData?.Data?.length > 0) {
       setTotalCourts(courtsData.Total ?? 0);
-      setFilteredData(prev => {
+      setcourtData(prev => {
         const newCourtsData =
           currentPage === 1 ? courtsData?.Data : [...prev, ...courtsData.Data];
         const uniqueData = Array.from(
@@ -81,6 +83,19 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
       }
     }
   }, [status?.playing_location_id, courtsData?.Data]);
+
+  useEffect(() => {
+    if (searchText.trim() === '') {
+      setfilteredData(courtData);
+    } else {
+      const filtered = courtData?.filter(court => {
+        return court?.court_name
+          .toLowerCase()
+          .includes(searchText.toLowerCase());
+      });
+      setfilteredData(filtered);
+    }
+  }, [searchText, courtData]);
   const handleSearch = value => setSearchText(value);
 
   const renderCourtTimeListItem = ({ item, index }) => {
@@ -110,7 +125,12 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
                   color={Color.aquaMarine1}
                 />
                 <Text
-                  content={'5 friends playing'}
+                  content={
+                    item?.count_friends_playing > 0
+                      ? `${item?.count_friends_playing} ${t('Labels.exploreScreen.FriendsPlaying')}`
+                      : item?.count_friends_playing +
+                        ` ${t('Labels.exploreScreen.friend')} ${t('Labels.exploreScreen.Playing')}`
+                  }
                   fontFamily={Fonts.sfProRegular}
                   fontSize={FontSizes.fontSmall4}
                   style={styles.textStyle}
@@ -154,7 +174,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
 
   const handleLoadMore = () => {
     if (
-      totalCourts > filteredData?.length &&
+      totalCourts > courtData?.length &&
       currentPage < totalCourts / Length.length20
     ) {
       setIsLoadMore(true);
@@ -169,7 +189,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       )}
       <View style={styles.locationContainer}>
-        {filteredData.length === 0 && !loading ? (
+        {courtData.length === 0 && !loading ? (
           <NoCourtData addCourtPress={addCourtPress} />
         ) : (
           <>
@@ -183,7 +203,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
               />
             )}
             <FlatList
-              data={filteredData}
+              data={searchText ? filteredData : courtData}
               keyExtractor={(item, index) => `${item.location_id}_${index}`}
               renderItem={renderCourtTimeListItem}
               contentContainerStyle={styles.flatlistStyle}
