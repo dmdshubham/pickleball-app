@@ -189,19 +189,19 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       )}
       <View style={styles.locationContainer}>
-        {courtData.length === 0 && !loading ? (
+        {(courtData.length == 0 || filteredData.length == 0) && !loading ? (
           <NoCourtData addCourtPress={addCourtPress} />
         ) : (
           <>
-            {loading ? null : <SetStatusToggle />}
+            {filteredData.length > 0 ? <SetStatusToggle /> : null}
             <View style={globalStyles.marginTop24} />
-            {loading ? null : (
+            {filteredData.length > 0 ? (
               <SearchBar
                 searchText={searchText}
                 handleSearch={handleSearch}
                 placeHolder={'Placeholders.SEARCH_COURT'}
               />
-            )}
+            ) : null}
             <FlatList
               data={searchText ? filteredData : courtData}
               keyExtractor={(item, index) => `${item.location_id}_${index}`}
