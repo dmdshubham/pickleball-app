@@ -2,7 +2,11 @@ import Text from '@components/Text';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Card from '@components/Card';
-import { ArrowRight, FavouriteSelected } from '@assets/images';
+import {
+  ArrowRight,
+  CHAT_USER_DEFAULT_PIC,
+  FavouriteSelected,
+} from '@assets/images';
 import { Color, CountInt, Fonts, FontSizes, Height } from '@constants/common';
 import { useTranslation } from 'react-i18next';
 import { FriendListProps } from './types';
@@ -29,16 +33,23 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
     );
   };
 
-
   return (
     <TouchableOpacity onPress={onCardPress} style={styles.mainView}>
       <Card>
         <View style={styles.cardContainer}>
-          <View style={[styles.circle, { borderColor: getUserStatusColor(item.status) }]}>
+          <View
+            style={[
+              styles.circle,
+              { borderColor: getUserStatusColor(item.status) },
+            ]}>
             <Image
-              source={{
-                uri: item.profile_image,
-              }}
+              source={
+                item?.profile_image
+                  ? {
+                      uri: item.profile_image,
+                    }
+                  : CHAT_USER_DEFAULT_PIC
+              }
               style={styles.image}
             />
             <View style={styles.ratingContainer}>{getUserStatus()}</View>
@@ -60,7 +71,10 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
                   style={styles.marginTop2}
                 />
               </View>
-              <FavouriteSelected height={Height.height24} width={Height.height24} />
+              <FavouriteSelected
+                height={Height.height24}
+                width={Height.height24}
+              />
             </View>
             <View style={styles.bottomContainer}>
               <Text
