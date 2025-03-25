@@ -72,24 +72,31 @@ export const bracketBuilderStyles = StyleSheet.create({
     alignItems: Alignment.center,
     paddingVertical: Spacing.small3,
     justifyContent: Alignment.space_around,
-    marginBottom: rw(Spacing.large2),
+    marginBottom: rw(Spacing.medium1),
   },
   switchButtonTitle: {
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontLarge2,
+    fontSize: FontSizes.fontMedium1,
   },
   switchButtonStyle: {
     paddingVertical: Spacing.small4,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
+  tabSize: {
+    width: Percentages.percent50,
+    alignItems: Alignment.center,
+    borderBottomWidth: BorderWidth.small1,
+    borderColor: Color.aquaMarine1,
+    paddingBottom: Spacing.small4,
+  },
   selectedTab: {
-    borderBottomColor: Color.aquaMarine1,
+    borderBottomColor: Color.white,
     borderBottomWidth: BorderWidth.extraSmall3,
   },
   countText: {
-    fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontSmall2,
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
   },
   countBackground: {
     borderRadius: rw(Spacing.large2) / Spacing.small1,
@@ -99,7 +106,6 @@ export const bracketBuilderStyles = StyleSheet.create({
     marginLeft: rw(Spacing.medium1),
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
-    marginTop: rw(Spacing.small2),
   },
   inviteCardTitleText: {
     marginBottom: Spacing.large1,
@@ -227,7 +233,6 @@ export const inviteCardStyles = StyleSheet.create({
   inviterUserWrapper: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginBottom: rh(Spacing.small4),
   },
   inviterUserImage: {
     height: rw(Dimension.xSmall3),
@@ -246,7 +251,7 @@ export const inviteCardStyles = StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     justifyContent: Alignment.space_between,
-    marginTop: rh(Spacing.medium1),
+    marginTop: rh(Spacing.small3),
   },
   buttonDecline: {
     backgroundColor: Color.transparent,
@@ -260,6 +265,15 @@ export const inviteCardStyles = StyleSheet.create({
   },
   accecptButtonTitleStyle: {
     marginLeft: rw(Spacing.small3),
+  },
+  cardBottom: {
+    backgroundColor: Color.borderColor,
+    paddingHorizontal: Spacing.medium4,
+    flexDirection: FlexDirection.row,
+    paddingVertical: Spacing.small4,
+    borderBottomLeftRadius: Spacing.medium4,
+    borderBottomRightRadius: Spacing.medium4,
+    alignItems: Alignment.center,
   },
 });
 
@@ -352,6 +366,13 @@ export const createAndPlayStyles = StyleSheet.create({
 });
 
 export const gameCardStyles = StyleSheet.create({
+  gameCardContainer: {
+    backgroundColor: Color.chineseBlack,
+    marginBottom: rh(Spacing.small4),
+    borderRadius: BorderRadius.medium4,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.borderColor,
+  },
   gameCard: {
     backgroundColor: Color.greyDark,
     borderRadius: BorderRadius.medium4,
@@ -359,6 +380,13 @@ export const gameCardStyles = StyleSheet.create({
     paddingLeft: rw(Spacing.large2),
     paddingRight: rw(Spacing.medium2),
     marginBottom: rh(Spacing.small4),
+  },
+  inviteGameCard: {
+    backgroundColor: Color.chineseBlack,
+    borderRadius: BorderRadius.medium4,
+    paddingVertical: Spacing.medium4,
+    paddingLeft: rw(Spacing.large2),
+    paddingRight: rw(Spacing.medium2),
   },
   gameTitleRowContainer: {
     flexDirection: FlexDirection.row,

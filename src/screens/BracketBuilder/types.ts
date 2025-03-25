@@ -53,7 +53,6 @@ export interface GameCardItemProps {
 
 export interface InviteGameCardProps {
   tournamentName: string;
-  gameLevel: string;
   age: string;
   players: number | string;
   gameFormat: string;
@@ -65,6 +64,7 @@ export interface InviteGameCardProps {
   acceptInvitedGame: () => void;
   declineInvitedGame: () => void;
   onPressInviteCard: () => void;
+  ratingRange: string;
 }
 
 export interface AbsoluteOptionsProps {
