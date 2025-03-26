@@ -16,7 +16,6 @@ export const styles = StyleSheet.create({
     borderRadius: BorderRadius.large1,
     alignItems: Alignment.center,
     justifyContent: Alignment.center,
-    top: Spacing.spacing7,
   },
   restingTxt: {
     height: Spacing.medium2,
