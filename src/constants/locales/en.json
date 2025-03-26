@@ -88,7 +88,8 @@
     "GO_TO_GAME_DAY": "Go to game day",
     "PLAYING": "Playing",
     "NOT_PLAYING": "Not playing",
-    "WAITING_LIST": "Waiting list"
+    "WAITING_LIST": "Waiting list",
+    "ACTIVE":"Active"
   },
 
   "Placeholders": {

@@ -104,7 +104,7 @@ const BracketsInviteCard = ({
           />
         </View>
         {ratingRange && (
-          <View style={gameCardStyles.locationRowWrapper}>
+          <View style={gameCardStyles.ageAndLevelTextWrapper}>
             <RatingRange />
             <Text
               fontSize={rf(FontSizes.fontSmall4)}

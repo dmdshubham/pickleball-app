@@ -79,6 +79,9 @@ const MyGames = () => {
   const [selectedTab, setSelectedTab] = useState<string>(
     BracketBuilderEnum.MY_GAMES,
   );
+  const [selectedGameTab, setSelectedGameTab] = useState<string>(
+    BracketBuilderEnum.ACTIVE,
+  );
   const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [tabSelected, setTabSelected] = useState<string>('');
@@ -343,7 +346,43 @@ const MyGames = () => {
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
-
+        {myPickupGames &&
+        myPickupGames?.data?.length > Length.length0 &&
+        selectedTab === BracketBuilderEnum.MY_GAMES ? (
+          <View style={bracketBuilderStyles.topButtonRowContainer}>
+            <Button
+              onPress={() => setSelectedGameTab(BracketBuilderEnum.ACTIVE)}
+              title="Buttons.ACTIVE"
+              role={
+                selectedGameTab == BracketBuilderEnum.ACTIVE
+                  ? ButtonRole.primary
+                  : ButtonRole.transparentContainerYellow
+              }
+              color={
+                selectedGameTab == BracketBuilderEnum.ACTIVE
+                  ? Color.black
+                  : Color.white
+              }
+              width={Percentages.percent48}
+            />
+            <Button
+              title={'Buttons.PAST'}
+              onPress={() => setSelectedGameTab(BracketBuilderEnum.PAST)}
+              color={
+                selectedGameTab == BracketBuilderEnum.PAST
+                  ? Color.black
+                  : Color.white
+              }
+              role={
+                selectedGameTab == BracketBuilderEnum.PAST
+                  ? ButtonRole.primary
+                  : ButtonRole.transparentContainerYellow
+              }
+              width={Percentages.percent48}
+              titleStyle={bracketBuilderStyles.pickDateButtonTextStyle}
+            />
+          </View>
+        ) : null}
         {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <FlatList
             data={myPickupGames?.data}
@@ -383,7 +422,7 @@ const MyGames = () => {
                   item?.upcoming_game_days?.[0]?.start_time
                     ? item?.upcoming_game_days?.[0]?.start_time
                     : item?.past_game_days?.[0]?.start_time,
-                ).format(DateFormat.ddd_MMM_DD_h_MM_A)}
+                ).format(DateFormat.mmA_z_ddd_MM_D_h)}
                 location={item.location_description}
                 onPressOptions={val =>
                   _handleOptionSelect(

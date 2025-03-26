@@ -305,6 +305,7 @@ export enum BracketBuilderEnum {
   NOT_PLAYING = 'NotPlaying',
   WAITING = 'Waitlisted',
   PENDING = 'Pending',
+  ACTIVE = 'Active',
 }
 
 export enum BracketFormatEnum {
@@ -437,5 +438,5 @@ export enum updateStatusApiEnum {
 
 export enum GameRequestStatus {
   accepted = 'accepted',
-  deleted = 'deleted'
+  deleted = 'deleted',
 }
