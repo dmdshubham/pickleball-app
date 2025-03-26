@@ -16,9 +16,7 @@ import { CARD_WIDTH } from '../CreateGameCorousal/GameCarousel';
 const SNAP_INTERVAL = CARD_WIDTH; // Ensuring exact snap without gaps
 
 const GameList: React.FC = () => {
-  const { pickupUpcomingGameData } = useSelector(
-    (state: RootState) => state?.reducer?.upcomingGameSlice,
-  );
+  const pickupUpcomingGameData = [];
   const scrollX = useSharedValue(0);
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -28,7 +26,7 @@ const GameList: React.FC = () => {
     },
   });
 
-  if (pickupUpcomingGameData?.data?.length === CountInt.count0) {
+  if (pickupUpcomingGameData?.length === CountInt.count0) {
     return <FreeGameView />;
   }
 
@@ -39,7 +37,7 @@ const GameList: React.FC = () => {
         activeIndex={activeIndex}
       />
       <Animated.FlatList
-        data={pickupUpcomingGameData?.data}
+        data={[]}
         horizontal
         showsHorizontalScrollIndicator={false}
         pagingEnabled

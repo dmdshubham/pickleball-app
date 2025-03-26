@@ -7,8 +7,11 @@ import { AdjustOaid } from 'react-native-adjust-oaid';
 import Config from 'react-native-config';
 import Gleap from 'react-native-gleapsdk';
 import * as amplitude from '@amplitude/analytics-react-native';
+import Purchases from 'react-native-purchases';
 
 export const initializeSDKs = () => {
+
+  Purchases.configure({apiKey: 'appl_dyUddsoVBCnnGVsTKdhXvCwUoYL'});
 
   /** Adjust.com SDK initialisation */
   const env =
