@@ -64,7 +64,6 @@ import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
-  const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
   const [selectedLocation, setSelectedLocation] = useState();
   const [gamesForLoc, setGamesForLoc] = useState([]);
   const [isListView, setIsListView] = useState(true);
@@ -248,26 +247,6 @@ const GameFeed = () => {
     }
   };
 
-  const locationListHeader = () => {
-    let profilePics = [];
-    if (friendsLookingToPlayData?.data?.length) {
-      profilePics = friendsLookingToPlayData.data.map(
-        friendsData => friendsData.friends[0].profile_image,
-      );
-    }
-    if (!profilePics.length) {
-      return null;
-    }
-    return (
-      <ProfileCircleHeader
-        profileImages={profilePics}
-        title={t('Labels.exploreScreen.People')}
-        subTitle={t('Labels.exploreScreen.WantToPlay')}
-        onPressHeader={() => setIsVisibleFriendsPopup(true)}
-      />
-    );
-  };
-
   const listFooterComponent = () => {
     return <View style={globalStyles.listBottomView} />;
   };
@@ -400,7 +379,6 @@ const GameFeed = () => {
         renderItem={({ item }) => renderGame(item)}
         keyExtractor={({ index }) => index + ''}
         showsVerticalScrollIndicator={false}
-        ListHeaderComponent={locationListHeader}
         ListFooterComponent={listFooterComponent}
         ListEmptyComponent={noGameNearby}
       />

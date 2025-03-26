@@ -36,6 +36,7 @@ import SetStatusToggle from '@components/SetStatusToggle';
 import globalStyles from '@styles/globalStyles';
 import SearchBar from '@components/NewSearchBar';
 import { t } from 'i18next';
+import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);
@@ -44,33 +45,15 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   );
   const dispatch = useDispatch();
   const isGuestLogin = isGuestUser();
-  const { courtsData, loading, loadMoreData } = useFetchCourts(MapRadius);
   const [isLoadMore, setIsLoadMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [courtData, setcourtData] = useState([]);
   const [totalCourts, setTotalCourts] = useState(0);
   const [searchText, setSearchText] = useState('');
   const [filteredData, setfilteredData] = useState([]);
-
-  useEffect(() => {
-    if (courtsData?.Data?.length > 0) {
-      setTotalCourts(courtsData.Total ?? 0);
-      setcourtData(prev => {
-        const newCourtsData =
-          currentPage === 1 ? courtsData?.Data : [...prev, ...courtsData.Data];
-        const uniqueData = Array.from(
-          new Map(
-            newCourtsData.map(item => [item?.location_id, item]),
-          ).values(),
-        );
-        return uniqueData;
-      });
-      if (currentPage === 1) {
-        dispatch(setCourts(courtsData?.Data));
-      }
-    }
-    setIsLoadMore(false);
-  }, [courtsData?.Data]);
+  const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
+    useFetchCombinedCourts();
+  const listData = courtsData?.locations;
 
   useEffect(() => {
     if (status?.playing_location_id) {
@@ -86,27 +69,28 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
 
   useEffect(() => {
     if (searchText.trim() === '') {
-      setfilteredData(courtData);
+      setfilteredData(listData);
     } else {
-      const filtered = courtData?.filter(court => {
+      const filtered = listData?.filter(court => {
         return court?.court_name
           .toLowerCase()
           .includes(searchText.toLowerCase());
       });
       setfilteredData(filtered);
     }
-  }, [searchText, courtData]);
+  }, [searchText, listData]);
   const handleSearch = value => setSearchText(value);
 
   const renderCourtTimeListItem = ({ item, index }) => {
     const isSelected = selectedCourt?.location_id === item?.location_id;
+    const isFavorite = item?.flags?.includes('favorite');
 
     return (
       <TouchableOpacity onPress={() => handleCourtSelection(item)}>
         <Card>
           <View style={styles.listItemView}>
             <View style={styles.listFirstItemView}>
-              {item.is_favorite ? <FavouriteSelected /> : <LocBlack />}
+              {isFavorite ? <FavouriteSelected /> : <LocBlack />}
               <View style={styles.width100}>
                 <Text
                   content={item?.court_name?.trim()}
@@ -172,7 +156,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
 
   const handleLoadMore = () => {
     if (
-      totalCourts > courtData?.length &&
+      totalCourts > listData?.length &&
       currentPage < totalCourts / Length.length20
     ) {
       setIsLoadMore(true);
@@ -187,7 +171,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       )}
       <View style={styles.locationContainer}>
-        {(courtData.length == 0 || filteredData.length == 0) && !loading ? (
+        {(listData.length == 0 || filteredData.length == 0) && !loading ? (
           <NoCourtData addCourtPress={addCourtPress} />
         ) : (
           <>
@@ -201,7 +185,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
               />
             ) : null}
             <FlatList
-              data={searchText ? filteredData : courtData}
+              data={searchText ? filteredData : listData}
               keyExtractor={(item, index) => `${item.location_id}_${index}`}
               renderItem={renderCourtTimeListItem}
               contentContainerStyle={styles.flatlistStyle}

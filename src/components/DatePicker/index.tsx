@@ -84,22 +84,6 @@ const DatePicker = ({
       <View style={styles.container}>
         <View style={styles.subContainer}>
           <Text
-            content={'Labels.onboarding.Day'}
-            fontFamily={Fonts.workSansMedium}
-            fontSize={FontSizes.fontMedium1}
-            style={styles.textStyle}
-          />
-          <RNPickerSelect
-            onValueChange={value => setSelectedDay(value)}
-            items={days}
-            style={pickerSelectStyles}
-            Icon={renderIcon}
-            useNativeAndroidPickerStyle={false}
-            value={selectedDay}
-          />
-        </View>
-        <View style={styles.subContainer}>
-          <Text
             content={'Labels.onboarding.Month'}
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontMedium1}
@@ -112,6 +96,22 @@ const DatePicker = ({
             Icon={renderIcon}
             useNativeAndroidPickerStyle={false}
             value={selectedMonth}
+          />
+        </View>
+        <View style={styles.subContainer}>
+          <Text
+            content={'Labels.onboarding.Day'}
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            style={styles.textStyle}
+          />
+          <RNPickerSelect
+            onValueChange={value => setSelectedDay(value)}
+            items={days}
+            style={pickerSelectStyles}
+            Icon={renderIcon}
+            useNativeAndroidPickerStyle={false}
+            value={selectedDay}
           />
         </View>
         <View style={styles.subContainer}>
