@@ -907,3 +907,7 @@ export function decodeJWTPayload(
     return null;
   }
 }
+
+export const fixUserDuprRating = (rating: number) => {
+  return !rating ? 'NR' : String(rating)
+}

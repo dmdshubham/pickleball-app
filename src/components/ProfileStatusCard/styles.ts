@@ -45,8 +45,8 @@ import {
   },
   ratingContainer: {
     position: Position.absolute,
-    bottom: CountInt.count0,
-    right: -CountInt.count10,
+    bottom: CountInt.count5,
+    right: -CountInt.count5,
   },
   image: {
     width: Percentages.hundred,

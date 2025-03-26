@@ -18,7 +18,7 @@ import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import { navigate } from '@utils/navUtils';
 import { MESSAGE_FEED } from '@constants/screens';
 import ComingSoonModal from '@components/ComingSoonModal';
-import { getUserStatusColor } from '@utils/commonUtils';
+import { fixUserDuprRating, getUserStatusColor } from '@utils/commonUtils';
 import { useSelector } from 'react-redux';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
@@ -54,11 +54,9 @@ const TopBar = ({
   const { userRatings } = useSelector(
     state => state?.reducer?.getUserRatingsApi,
   );
-  const doubles = !userRatings?.doubles ? 'NR' : String(userRatings?.doubles);
-  const singles = !userRatings?.singles ? 'NR' : String(userRatings?.singles);
-  const skinnySingles = !userRatings?.skinnySingles
-    ? 'NR'
-    : String(userRatings?.skinnySingles);
+  const doubles = fixUserDuprRating(userRatings?.doubles);
+  const singles = fixUserDuprRating(userRatings?.singles);
+  const skinnySingles = fixUserDuprRating(userRatings?.skinnySingles);
 
   return (
     <View>
