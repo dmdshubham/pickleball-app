@@ -31,9 +31,9 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.small2,
   },
   subText: {
-    fontSize: FontSizes.fontSmall4,
+    fontSize: FontSizes.fontMedium1,
     fontFamily: Fonts.workSansMedium,
-    lineHeight: Height.height20,
+    lineHeight: Height.height24,
     flexShrink: Dimension.xxxxSmall2,
     color: Color.white,
   },
