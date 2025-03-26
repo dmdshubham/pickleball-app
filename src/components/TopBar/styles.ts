@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
     top: Spacing.spacing7,
   },
   centerView: {
-    marginLeft: Spacing.large2,
+    marginLeft: Spacing.small4,
     flex: Dimension.xxxxSmall2,
   },
   availabilityView: {
@@ -62,11 +62,11 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   userImgView: {
-    height: Spacing.large3,
-    width: Spacing.large3,
+    height: Spacing.xLarge3,
+    width: Spacing.xLarge3,
     backgroundColor: Color.lightGrey,
     borderRadius: BorderRadius.large1,
-    borderWidth: BorderWidth.small1,
+    borderWidth: BorderWidth.borderWidth2,
     justifyContent: Alignment.center,
     alignItems: Alignment.center,
   },
@@ -75,24 +75,16 @@ export const styles = StyleSheet.create({
     height: Dimension.xxxxSmall2,
   },
   userImageUrl: {
-    height: Spacing.spacing22,
-    width: Spacing.spacing22,
-    borderRadius: Spacing.xLarge4 / 2,
+    height: Spacing.xLarge1,
+    width: Spacing.xLarge1,
+    borderRadius: Spacing.large3 / 2,
   },
   marginLeft16: { marginLeft: Spacing.medium4 },
-  restingTxt: {
-    height: Spacing.medium2,
-    marginBottom: Spacing.spacing3,
-    fontWeight: FontWeight.bold,
-    color: Color.white,
-  },
   directionRow: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
   extraStyle: {
-    position: Position.absolute,
-    left: Spacing.xxLarge3,
-    top: Spacing.small1,
+    marginRight: Spacing.small4
   },
 });
