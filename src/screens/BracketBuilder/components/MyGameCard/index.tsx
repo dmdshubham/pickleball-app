@@ -27,7 +27,7 @@ import ClubIcon from '@assets/images/clubIcon';
 
 const GameCard = ({
   gameTitle,
-  roundName,
+  formatIcon,
   age = '',
   players = CountInt.count0,
   gameLevel = '',
@@ -113,7 +113,7 @@ const GameCard = ({
               style={{ marginLeft: Spacing.medium1 }}
             />
           </View>
-          <ClubIcon />
+          {formatIcon}
         </View>
       </View>
       {location && (

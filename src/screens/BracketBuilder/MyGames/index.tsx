@@ -20,9 +20,9 @@ import {
   Timeout,
 } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { getPickupGameFormat, rf } from '@utils/commonUtils';
+import { rf } from '@utils/commonUtils';
 import Button from '@components/Button';
-import { CalendarImg } from '@assets/images';
+import { CalendarImg, RoundRobinIcon, ScrambleIcon } from '@assets/images';
 import {
   CellRendererProps,
   MyPickupGamesResponseType,
@@ -321,6 +321,17 @@ const MyGames = () => {
     });
   };
 
+  const checkIcon = formatId => {
+    switch (formatId) {
+      case CountInt.count1:
+        return <ScrambleIcon />;
+      case CountInt.count2:
+        return <RoundRobinIcon />;
+      default:
+        return <ScrambleIcon />;
+    }
+  };
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <Header
@@ -417,7 +428,7 @@ const MyGames = () => {
                     ? t('Labels.brackets.any')
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
-                roundName={getPickupGameFormat(item?.game_format_id)}
+                formatIcon={checkIcon(item?.game_format_id)}
                 date={moment(
                   item?.upcoming_game_days?.[0]?.start_time
                     ? item?.upcoming_game_days?.[0]?.start_time
@@ -484,7 +495,7 @@ const MyGames = () => {
                 }
                 tournamentName={item?.name}
                 players={item?.players_count}
-                gameFormat={getPickupGameFormat(item?.game_format_id)}
+                formatIcon={checkIcon(item?.game_format_id)}
                 date={moment(item.game_day_start_time).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}

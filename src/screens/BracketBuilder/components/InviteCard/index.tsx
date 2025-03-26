@@ -36,7 +36,7 @@ import AgeRate from '@assets/images/ageRate';
 
 const BracketsInviteCard = ({
   tournamentName,
-  gameFormat,
+  formatIcon,
   age = '',
   players = CountInt.count0,
   inviterName = '',
@@ -61,7 +61,7 @@ const BracketsInviteCard = ({
             content={tournamentName}
             color={Color.white}
           />
-          <ClubIcon />
+          {formatIcon}
         </View>
         <View style={inviteCardStyles.inviterUserWrapper}>
           <Image
@@ -87,12 +87,6 @@ const BracketsInviteCard = ({
             />
           </View>
         </View>
-        {/* <Text
-          fontSize={rf(FontSizes.fontMedium3)}
-          fontFamily={Fonts.workSansRegular}
-          content={gameFormat}
-          color={Color.white}
-        /> */}
         <View style={gameCardStyles.dateTextRowWrapper}>
           <GrayCalendarIcon />
           <Text
