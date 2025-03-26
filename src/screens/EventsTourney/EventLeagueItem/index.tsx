@@ -1,33 +1,74 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { EventTourneyStyles } from '../styles';
-import { FlatList } from 'react-native';
-import { DUMMY_EVENT_LEAGUE_DATA } from '../../../data/DummyDataList';
+import { FlatList, Linking, View } from 'react-native';
 import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import EventLeagueCard from '@components/EventLeagueCard';
 import NoEventsCard from '../EmptyList';
 import { Labels } from '@constants/labels';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
+import useGetEventsTourney from '@redux/hooks/useGetEventsTourney';
+import { CountString } from '@constants/common';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Links } from '@constants/links';
 
 export const EventLeagueList = ({
   selectedItem,
 }: {
   selectedItem: DropdownItemProps;
 }) => {
+  const {
+    leaguesList,
+    loading,
+    getEventsTeamLeaguesList,
+    getEventsLeaguesList,
+    setEventsLeagues,
+  } = useGetEventsTourney();
+
+  useEffect(() => {
+    if (selectedItem?.id === CountString.count2) {
+      getEventsLeaguesList();
+    } else {
+      getEventsTeamLeaguesList();
+    }
+
+    return () => {
+      setEventsLeagues([]);
+    };
+  }, []);
+
+  const searchLeagues = () => {
+    Linking.openURL(Links.SEARCH_LEAGUE_URL);
+  };
+
+  const searchTeamLeagues = () => {
+    Linking.openURL(Links.SEARCH_TEAM_LEAGUE_URL);
+  };
+
   return (
     <FlatList
       style={EventTourneyStyles.container}
-      data={DUMMY_EVENT_LEAGUE_DATA}
+      data={leaguesList}
       renderItem={EventLeagueItem}
       ListEmptyComponent={
-        selectedItem?.id === '2' ? (
+        loading ? (
+          <View
+            style={[
+              EventTourneyStyles.container,
+              EventTourneyStyles.loaderContainer,
+            ]}>
+            <ActivityIndicatorComponent visible withModal={false} />
+          </View>
+        ) : selectedItem?.id === CountString.count2 ? (
           <NoEventsCard
             title={Labels.eventsList.noLeaguesNearMe}
             buttonText={Labels.eventsList.searchLeagues}
+            onPress={searchLeagues}
           />
         ) : (
           <NoEventsCard
             title={Labels.eventsList.noTeamLeaguesNearMe}
             buttonText={Labels.eventsList.searchTeamLeagues}
+            onPress={searchTeamLeagues}
           />
         )
       }
@@ -43,12 +84,16 @@ const EventLeagueItem = ({
   item: EventLeagueItemProps;
   index: number;
 }) => {
+  const searchLeagueItem = () => {
+    Linking.openURL(item?.url ?? '');
+  };
   return (
     <EventLeagueCard
       key={index}
       customStyle={EventTourneyStyles.listItemStyle}
       logoStyle={EventTourneyStyles.itemBannerStyle}
       imageViewStyle={EventTourneyStyles.imageViewStyle}
+      onPress={searchLeagueItem}
       {...item}
     />
   );

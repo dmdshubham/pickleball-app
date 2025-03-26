@@ -38,7 +38,5 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.radius20,
     padding: Spacing.medium4,
   },
-  loaderBg:{
-    backgroundColor: Color.chineseBlack,
-  }
+  
 });

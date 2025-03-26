@@ -6,26 +6,39 @@ import { FriendsListData } from '../../../data/DummyDataList';
 import ProfileStatusCard from '@components/ProfileStatusCard';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import CustomSearch from '@components/CustomSearch';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
   const [isListView, setIsListView] = useState<boolean>(true);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
 
+  const openUserDetails = () => {
+    setIsComingSoonVisible(true)
+  }
   return (
     <>
       <CustomSearch
         handleLocationSelect={handleLocationSelect}
-        toggleFilter={setIsVisibleGamesNear}
+        toggleFilter={() => {setIsComingSoonVisible(true)}}
         isFilterOpen={isVisibleGamesNear}
-        toggleListOrMapView={() => {}}
+        toggleListOrMapView={() => {setIsComingSoonVisible(true)}}
         isListView={isListView}
       />
       <FlatList
         style={globalStyles.marginTop16}
         data={FriendsListData ?? []}
-        renderItem={({ item }) => <ProfileStatusCard item={item} />}
+        renderItem={({ item }) => 
+          <ProfileStatusCard 
+            item={item}
+            onCardPress={openUserDetails}
+          />}
         keyExtractor={({ index }) => index + ''}
+      />
+       <ComingSoonModal
+        visible={isComingSoonVisible}
+        onRequestClose={() => setIsComingSoonVisible(false)}
       />
     </>
   );

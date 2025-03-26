@@ -1,4 +1,5 @@
 import Text from '../Text';
+import React, { useRef } from 'react';
 import { View, FlatList, TouchableOpacity } from 'react-native';
 import globalStyles from '../../styles/globalStyles';
 import { styles } from './style';
@@ -7,10 +8,10 @@ import DisablePickleball from '@assets/images/disablePickleball';
 import EnablePickleball from '@assets/images/enablePickleball';
 import { Color, Spacing } from '@constants/common';
 import { TabHeaderPorps } from './types';
-import ColorPalette from '@styles/theme/Palette';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
+import { getUserStatusColor } from '@utils/commonUtils';
 
 const TabHeader = ({
   selectedTitle,
@@ -20,33 +21,19 @@ const TabHeader = ({
   isDualButtonLayout,
   fromSetStatus,
   style,
+  containerStyle,
 }: TabHeaderPorps) => {
-  const renderTabItems = (item: string) => {
+  const flatListRef = useRef<FlatList>(null);
+
+  const renderTabItems = (item: string, index: number) => {
     const tabItemPress = (item: string) => {
       if (tabSelectedItem) {
         tabSelectedItem(item);
       }
+      flatListRef.current?.scrollToIndex({ animated: true, index });
     };
 
-    const getSelectedItemColor = item => {
-      if (item === 'Labels.setStatus.Resting') {
-        return [{ backgroundColor: ColorPalette.error400 }];
-      } else if (item === 'Labels.setStatus.LookingToPlay') {
-        return [{ backgroundColor: Color.americanOrange }];
-      } else if (item === 'Labels.setStatus.OnTheCourts') {
-        return { backgroundColor: Color.arcticLime };
-      }
-    };
-    const getStyle = item => {
-      if (item === 'Labels.setStatus.Resting') {
-        return [styles.selectedBlackBg, { borderColor: ColorPalette.error400 }];
-      } else if (item === 'Labels.setStatus.LookingToPlay') {
-        return [styles.selectedBlackBg, { borderColor: Color.americanOrange }];
-      } else if (item === 'Labels.setStatus.OnTheCourts') {
-        return [styles.selectedBlackBg, { borderColor: Color.arcticLime }];
-      }
-    };
-    const getIcon = item => {
+    const getIcon = (item: string) => {
       if (item === 'Labels.setStatus.Resting') {
         return <Resting />;
       } else if (item === 'Labels.setStatus.LookingToPlay') {
@@ -62,18 +49,27 @@ const TabHeader = ({
           styles.topTabItemStyle,
           screenName === SET_STATUS || screenName === ADD_NEW_COURT
             ? selectedTitle === item
-              ? [styles.selectedPurpleBg, getSelectedItemColor(item)]
-              : getStyle(item)
+              ? [
+                  styles.selectedPurpleBg,
+                  { backgroundColor: getUserStatusColor(item) },
+                ]
+              : [
+                  styles.selectedBlackBg,
+                  { borderColor: getUserStatusColor(item) },
+                ]
             : null,
           isDualButtonLayout ? styles.tabView : null,
           fromSetStatus ? styles.justifyCenter : null,
+          containerStyle,
         ]}>
         {item === 'Labels.homeFeed.Nearby' ? (
-          selectedTitle === 'Labels.homeFeed.Nearby' ? (
-            <EnablePickleball width={Spacing.xxxxLarge3} />
-          ) : (
-            <DisablePickleball width={Spacing.xxxxLarge3} />
-          )
+          <View style={styles.paddleContainer}>
+            {selectedTitle === 'Labels.homeFeed.Nearby' ? (
+              <EnablePickleball width={Spacing.xxxxLarge3} />
+            ) : (
+              <DisablePickleball width={Spacing.xxxxLarge3} />
+            )}
+          </View>
         ) : (
           <View style={styles.alignment}>
             <View style={styles.marginRight5}>{getIcon(item)}</View>
@@ -113,12 +109,14 @@ const TabHeader = ({
 
   return (
     <FlatList
+      ref={flatListRef}
       data={tabHeaders}
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
       horizontal={!isDualButtonLayout}
       numColumns={isDualButtonLayout ? 2 : 0}
       renderItem={({ item, index }) => renderTabItems(item, index)}
+      keyExtractor={(item, index) => index.toString()}
     />
   );
 };

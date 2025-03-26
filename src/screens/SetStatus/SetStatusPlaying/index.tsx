@@ -1,17 +1,24 @@
 import Text from '@components/Text';
 import {
+  Color,
   Fonts,
   FontSizes,
   Length,
   MapRadius,
   PointValue,
+  Spacing,
   Timeout,
 } from '@constants/common';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import { useDispatch, useSelector } from 'react-redux';
 import { useEffect, useState } from 'react';
-import { LocBlack, RadioSelected, RadioUnseleted } from '@assets/images';
+import {
+  FavouriteSelected,
+  LocBlack,
+  RadioSelected,
+  RadioUnseleted,
+} from '@assets/images';
 import { SetStatusPlayingProps } from './types';
 import { RootState } from '@redux/store';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
@@ -24,6 +31,11 @@ import { setCourts } from '@redux/reducers/courtsSlice';
 import PaginationFooter from '@components/PaginationFooter';
 import { isiOS } from '@constants/platform';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import Card from '@components/Card';
+import SetStatusToggle from '@components/SetStatusToggle';
+import globalStyles from '@styles/globalStyles';
+import SearchBar from '@components/NewSearchBar';
+import { t } from 'i18next';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);
@@ -35,13 +47,15 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const { courtsData, loading, loadMoreData } = useFetchCourts(MapRadius);
   const [isLoadMore, setIsLoadMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [filteredData, setFilteredData] = useState([]);
+  const [courtData, setcourtData] = useState([]);
   const [totalCourts, setTotalCourts] = useState(0);
+  const [searchText, setSearchText] = useState('');
+  const [filteredData, setfilteredData] = useState([]);
 
   useEffect(() => {
     if (courtsData?.Data?.length > 0) {
-      setTotalCourts(courtsData.Total ?? 0)
-      setFilteredData(prev => {
+      setTotalCourts(courtsData.Total ?? 0);
+      setcourtData(prev => {
         const newCourtsData =
           currentPage === 1 ? courtsData?.Data : [...prev, ...courtsData.Data];
         const uniqueData = Array.from(
@@ -59,10 +73,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   }, [courtsData?.Data]);
 
   useEffect(() => {
-    if (
-      status?.playing_location_id
-    ) {
-
+    if (status?.playing_location_id) {
       const courtFromStore = courtsData?.Data?.find(
         court => status.playing_location_id === court.location_id,
       );
@@ -73,22 +84,68 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
     }
   }, [status?.playing_location_id, courtsData?.Data]);
 
+  useEffect(() => {
+    if (searchText.trim() === '') {
+      setfilteredData(courtData);
+    } else {
+      const filtered = courtData?.filter(court => {
+        return court?.court_name
+          .toLowerCase()
+          .includes(searchText.toLowerCase());
+      });
+      setfilteredData(filtered);
+    }
+  }, [searchText, courtData]);
+  const handleSearch = value => setSearchText(value);
+
   const renderCourtTimeListItem = ({ item, index }) => {
     const isSelected = selectedCourt?.location_id === item?.location_id;
+
     return (
       <TouchableOpacity onPress={() => handleCourtSelection(item)}>
-        <View key={index} style={styles.courtListViewItem}>
-          <View style={styles.courtNameContainer}>
-            <LocBlack />
-            <Text
-              content={item?.court_name}
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontMedium1}
-              style={styles.courtName}
-            />
+        <Card>
+          <View style={styles.listItemView}>
+            <View style={styles.listFirstItemView}>
+              {item.is_favorite ? <FavouriteSelected /> : <LocBlack />}
+              <View style={styles.width100}>
+                <Text
+                  content={item?.court_name?.trim()}
+                  fontFamily={Fonts.workSansMedium}
+                  fontSize={FontSizes.fontSmall4}
+                  lineHeight={Spacing.large2}
+                  style={styles.textStyle}
+                />
+                <Text
+                  content={item?.full_address}
+                  fontFamily={Fonts.sfProRegular}
+                  fontSize={FontSizes.fontSmall4}
+                  style={styles.textStyle}
+                  color={Color.aquaMarine1}
+                />
+                <Text
+                  content={
+                    item?.count_friends_playing > 0
+                      ? `${item?.count_friends_playing} ${t('Labels.exploreScreen.FriendsPlaying')}`
+                      : item?.count_friends_playing +
+                        ` ${t('Labels.exploreScreen.friend')} ${t('Labels.exploreScreen.Playing')}`
+                  }
+                  fontFamily={Fonts.sfProRegular}
+                  fontSize={FontSizes.fontSmall4}
+                  style={styles.textStyle}
+                  color={Color.white}
+                />
+              </View>
+            </View>
+            {isSelected ? (
+              <RadioSelected
+                strokColor={Color.black}
+                fillColor={Color.arcticLime}
+              />
+            ) : (
+              <RadioUnseleted fillColor={Color.lightGrey} />
+            )}
           </View>
-          {isSelected ? <RadioSelected /> : <RadioUnseleted />}
-        </View>
+        </Card>
       </TouchableOpacity>
     );
   };
@@ -114,10 +171,13 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   };
 
   const handleLoadMore = () => {
-    if((totalCourts > filteredData?.length) && (currentPage < totalCourts/Length.length20 )){
-      setIsLoadMore(true)
-      setCurrentPage(currentPage+1)
-      loadMoreData(currentPage+1);
+    if (
+      totalCourts > courtData?.length &&
+      currentPage < totalCourts / Length.length20
+    ) {
+      setIsLoadMore(true);
+      setCurrentPage(currentPage + 1);
+      loadMoreData(currentPage + 1);
     }
   };
 
@@ -127,23 +187,34 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       )}
       <View style={styles.locationContainer}>
-        {filteredData.length === 0 && !loading ? (
+        {(courtData.length == 0 || filteredData.length == 0) && !loading ? (
           <NoCourtData addCourtPress={addCourtPress} />
         ) : (
-          <FlatList
-            data={filteredData}
-            keyExtractor={(item, index) => `${item.location_id}_${index}`}
-            renderItem={renderCourtTimeListItem}
-            contentContainerStyle={styles.flatlistStyle}
-            onEndReached={handleLoadMore}
-            onEndReachedThreshold={PointValue.point5}
-            showsVerticalScrollIndicator={false}
-            scrollEnabled
-            scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
-            ListFooterComponent={() =>
-              isLoadMore ? <PaginationFooter /> : null
-            }
-          />
+          <>
+            {filteredData.length > 0 ? <SetStatusToggle /> : null}
+            <View style={globalStyles.marginTop24} />
+            {filteredData.length > 0 ? (
+              <SearchBar
+                searchText={searchText}
+                handleSearch={handleSearch}
+                placeHolder={'Placeholders.SEARCH_COURT'}
+              />
+            ) : null}
+            <FlatList
+              data={searchText ? filteredData : courtData}
+              keyExtractor={(item, index) => `${item.location_id}_${index}`}
+              renderItem={renderCourtTimeListItem}
+              contentContainerStyle={styles.flatlistStyle}
+              onEndReached={handleLoadMore}
+              onEndReachedThreshold={PointValue.point5}
+              showsVerticalScrollIndicator={false}
+              scrollEnabled
+              scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
+              ListFooterComponent={() =>
+                isLoadMore ? <PaginationFooter /> : null
+              }
+            />
+          </>
         )}
       </View>
     </View>

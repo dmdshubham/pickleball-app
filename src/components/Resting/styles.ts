@@ -5,6 +5,7 @@ import {
   BorderRadius,
   FontWeight,
 } from '@constants/common';
+import { isiOS } from '@constants/platform';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -19,7 +20,7 @@ export const styles = StyleSheet.create({
   },
   restingTxt: {
     height: Spacing.medium2,
-    marginBottom: Spacing.spacing3,
+    marginBottom: isiOS ? Spacing.spacing3 : Spacing.small5,
     fontWeight: FontWeight.heavy,
     color: Color.white,
     textAlign: Alignment.center,

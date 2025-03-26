@@ -23,7 +23,7 @@ import {
   UserProfileLink,
   CourtInviteLink,
 } from '../../data/DummyDataList';
-import { DeepLinkType, Status, UserProfileEnum } from '@enums/ENUM';
+import { DeepLinkType, Status, UserProfileEnum, UserStatus } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
@@ -83,6 +83,9 @@ import { joinCourtById } from '@redux/reducers/courtsSlice';
 import { joinPickupGame } from '@redux/reducers/bracketsSlice';
 import { Labels } from '@constants/labels';
 import RightChevron from '@assets/images/rightChevron';
+import Resting from '@components/Resting';
+import LookingToPlay from '@components/LookingToPlay';
+import OnTheCourt from '@components/OnTheCourt';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -133,9 +136,9 @@ const UserProfile = ({}) => {
   const [userStatus, setUserStatus] = useState<string>('');
 
   useEffect(() => {
-    if (status == Labels.setStatus.playing) {
+    if (status == UserStatus.ON_THE_COURT) {
       setUserStatus('Labels.setStatus.OnTheCourts');
-    } else if (status == Labels.setStatus.Want_To_Play) {
+    } else if (status == UserStatus.WANT_TO_PLAY) {
       setUserStatus('Labels.setStatus.LookingToPlay');
     } else {
       setUserStatus('Labels.setStatus.Resting');
@@ -393,6 +396,16 @@ const UserProfile = ({}) => {
     }
   };
 
+  const getIcon = (item: string) => {
+    if (item === 'Labels.setStatus.Resting') {
+      return <Resting />;
+    } else if (item === 'Labels.setStatus.LookingToPlay') {
+      return <LookingToPlay />;
+    } else if (item === 'Labels.setStatus.OnTheCourts') {
+      return <OnTheCourt />;
+    }
+  };
+
   return (
     <CommonSafeAreaView style={styles.container}>
       {!data ||
@@ -429,12 +442,15 @@ const UserProfile = ({}) => {
                 { borderColor: getUserStatusColor(userStatus) },
               ]}
             />
+            <TouchableOpacity
+              onPress={() => navigate(SET_STATUS_NAVIGATOR)}
+              style={styles.statusIcon}>
+              {getIcon(userStatus)}
+            </TouchableOpacity>
           </View>
           <TouchableOpacity
             style={styles.addressContainer}
-            onPress={() => {
-              navigate(SET_STATUS_NAVIGATOR);
-            }}>
+            onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
             <Text
               content={userStatus}
               style={styles.userStatus}

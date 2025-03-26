@@ -8,6 +8,7 @@ export const PICKUP_GAME_ENDPOINT = 'v1/pickup-games';
 export const USER_FEEDS_ENDPOINT = 'v1/users/feeds';
 
 import { EventsTourneyEndpointParams } from '@apis/Types';
+import { CountInt } from '@constants/common';
 
 const API_ENDPOINTS = {
   LOGIN: 'v1/users/sso/login',
@@ -117,8 +118,8 @@ const API_ENDPOINTS = {
   SUBSTITUTE_PLAYER: `${PICKUP_GAME_ENDPOINT}/matches/substitute-player`,
   DUPLICATE_PICKUP_GAMES: 'v1/pickup-games/duplicate/',
   JOIN_PICKUP_GAMES_QR: 'v1/pickup-games/join-friend',
-  UPDATE_GAME_DAY_STATUS:'/v1/pickup-games/invitation/game_day/',
-  UPDATE_GAME_REQUEST:'/v1/pickup-games/invitation/game/',
+  UPDATE_GAME_DAY_STATUS: '/v1/pickup-games/invitation/game_day/',
+  UPDATE_GAME_REQUEST: '/v1/pickup-games/invitation/game/',
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,
@@ -139,7 +140,9 @@ export const getEventsTourneyEndpoint = ({
   module,
   lat,
   long,
+  page = CountInt.count1,
+  limit = CountInt.count10,
 }: EventsTourneyEndpointParams) =>
-  `${DATA_ENDPOINT}/recommended_modules?module_for=${module}&latitude=${lat}&longitude=${long}`;
+  `v1/users/feeds/data/pbgo_events?event_type=${module}&latitude=${lat}&longitude=${long}&page=${page}&limit=${limit}`;
 
 export default API_ENDPOINTS;

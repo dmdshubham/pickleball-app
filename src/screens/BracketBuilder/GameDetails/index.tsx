@@ -6,7 +6,7 @@ import { get } from 'lodash';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import Header from '@components/Header';
-import { goBack, navigate } from '@utils/navUtils';
+import { goBack, navigate, pop, push } from '@utils/navUtils';
 import {
   ArrowCircleLeft,
   ArrowCircleRight,
@@ -35,6 +35,7 @@ import * as screens from '@constants/screens';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
 import {
   BracketBuilderEnum,
+  BracketFormatEnum,
   DirectionEnum,
   GameRequestStatus,
   PickupGameStatusType,
@@ -62,6 +63,7 @@ import {
   getSingleGameDayDetails,
   postUpdateGameStatus,
 } from '@redux/reducers/bracketsSlice';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 type GameDetailsRouteProps = RouteProp<RootStackParamList, 'GameDetails'>;
 
@@ -86,6 +88,8 @@ const GameDetails = () => {
   const [updateStatus, setUpdateStatus] = useState<string>('');
   const [statusSelected, setStatusSelected] = useState<boolean>(false);
   const [showInviteAcceptedSheet, setShowInviteAcceptedSheet] =
+    useState<boolean>(false);
+  const [showComingSoonModal, setShowComingSoonModal] =
     useState<boolean>(false);
 
   useEffect(() => {
@@ -223,7 +227,7 @@ const GameDetails = () => {
   };
 
   const _handleGoToGameDay = useCallback(() => {
-    navigate(screens.PICKUP_CREATED_GAMES, {
+    push(screens.PICKUP_CREATED_GAMES, {
       gameId: pickupGameInfo?.uuid,
       isOrganiser: isOrganizer,
       gameFormatId: pickupGameInfo?.game_format_id,
@@ -380,7 +384,13 @@ const GameDetails = () => {
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
       <Header
-        goBack={goBack}
+        goBack={() => {
+          if (routeFrom === BracketFormatEnum.BASIC_INFO) {
+            pop(CountInt.count2);
+          } else {
+            goBack();
+          }
+        }}
         containerStyle={GameInfoStyles.headerContainerStyle}
         titleStyle={GameInfoStyles.backTitleStyle}
         title="Buttons.BACK"
@@ -524,7 +534,10 @@ const GameDetails = () => {
                     />
                   ) : (
                     <UserStatusComponent
-                      onPressUpdate={() => setShowUpdateStatusSheet(true)}
+                      onPressUpdate={() => {
+                        // setShowUpdateStatusSheet(true);
+                        setShowComingSoonModal(true);
+                      }}
                     />
                   )}
                   {separatorLine()}
@@ -770,6 +783,10 @@ const GameDetails = () => {
           content="Alert.areYouSureWantToDeclineInvitation"
         />
       </CommonAlertModal>
+      <ComingSoonModal
+        onRequestClose={() => setShowComingSoonModal(false)}
+        visible={showComingSoonModal}
+      />
     </CommonSafeAreaView>
   );
 };

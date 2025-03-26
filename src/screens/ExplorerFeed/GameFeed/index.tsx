@@ -7,6 +7,7 @@ import {
   Color,
   CountInt,
   DateFormat,
+  Fonts,
   MapRadius,
   Percentages,
   SkillLevelRange,
@@ -44,7 +45,6 @@ import {
 import { openSettings } from 'react-native-permissions';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import NoLocationGame from '@assets/images/noLocationGame';
 import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import { SliderValues } from '@enums/ENUM';
 import CustomSearch from '@components/CustomSearch';
@@ -59,8 +59,8 @@ import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
 import ClubIcon from '@assets/images/clubIcon';
 import Card from '@components/Card';
-import { useFocusEffect } from '@react-navigation/native';
 import { useNearByGame } from '@hooks/useNearByGame';
+import { useFocusEffect, useIsFocused } from '@react-navigation/native';
 
 const GameFeed = () => {
   const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
@@ -84,18 +84,30 @@ const GameFeed = () => {
 
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
+  const [dateForm, setDateForm] = useState(
+    moment().utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+  );
 
-  const { data, getNearByGame, loading } = useNearByGame();
-
+  const { data, getNearByGame, loading, clearData } = useNearByGame();
+  const isFocus = useIsFocused();
   useEffect(() => {
     const params = {
       page: CountInt.count1,
       limit: CountInt.count10,
-      date: moment(date).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
+      date: moment(dateForm).utc().format(DateFormat.YYYY_MM_DDTHH_mm_ss_z),
     };
     getNearByGame(params);
   }, [date]);
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        clearData();
+      };
+    }, []),
+  );
   useEffect(() => {
+    setDateForm(moment().add(count, 'days'));
     setDate(moment().add(count, 'days').format(DateFormat.ddd_MMM_DD));
   }, [count]);
   const changeDate = days => {
@@ -317,7 +329,7 @@ const GameFeed = () => {
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
               item?.rating_range_to === CountInt.countMinus1
-                ? 'Labels.brackets.any'
+                ? 'Labels.setStatus.any'
                 : item?.rating_range_from + ' - ' + item?.rating_range_to
             }
             style={styles.text}
@@ -328,16 +340,19 @@ const GameFeed = () => {
           <Text
             content={
               item?.age_range_from === CountInt.countMinus1
-                ? 'Labels.brackets.any'
+                ? 'Labels.setStatus.any'
                 : item?.age_range_from + ' - ' + item?.age_range_to
             }
-            style={styles.text}
+            style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
           />
         </View>
         <View style={styles.lastRow}>
           <View style={styles.textView}>
             <Players />
-            <Text content={item?.players_count} style={styles.text} />
+            <Text
+              content={`${item?.players_count} ${t('Labels.brackets.players')}`}
+              style={[styles.text, { fontFamily: Fonts.workSansMedium }]}
+            />
           </View>
           <ClubIcon />
         </View>
@@ -370,17 +385,17 @@ const GameFeed = () => {
           />
           <ArrowRight />
         </View>
-        <Text
-          content={'Labels.homeFeed.AddGame'}
-          style={[styles.headingText, { color: Color.arcticLime }]}
-        />
+        <TouchableOpacity onPress={() => navigate(BRACKET_PICKUP_PICKLEBALL)}>
+          <Text
+            content={'Labels.homeFeed.AddGame'}
+            style={[styles.headingText, { color: Color.arcticLime }]}
+          />
+        </TouchableOpacity>
       </View>
 
       <FlatList
-        contentContainerStyle={[
-          globalStyles.marginTop16,
-          { height: Percentages.percent70 },
-        ]}
+        contentContainerStyle={globalStyles.marginTop16}
+        style={styles.marginBottom200}
         data={data?.data ?? []}
         renderItem={({ item }) => renderGame(item)}
         keyExtractor={({ index }) => index + ''}
@@ -418,6 +433,7 @@ const GameFeed = () => {
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       ) : (
         <>
+          <View style={globalStyles.marginTop24} />
           {isListView ? listViewContent() : mapViewContent()}
           {nearByGameData?.total_game_count > 0 ? (
             <ToggleButton
@@ -430,7 +446,6 @@ const GameFeed = () => {
       )}
       {!location?.latitude && !isLocationFetching && (
         <>
-          <NoLocationGame />
           <View style={styles.accessLocationContainer}>
             <LocationDeniedView
               handleGoToSetting={handleGoToSetting}
@@ -465,17 +480,15 @@ const GameFeed = () => {
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
-      {data?.data.length > 0 ? (
-        <View style={styles.footerContainer}>
-          <TouchableOpacity onPress={() => changeDate(count - 1)}>
-            <CircleBackButton icon={<LeftArrow />} />
-          </TouchableOpacity>
-          <CalendarDateComponent date={date} />
-          <TouchableOpacity onPress={() => changeDate(count + 1)}>
-            <CircleBackButton icon={<ArrowRight />} />
-          </TouchableOpacity>
-        </View>
-      ) : null}
+      <View style={styles.footerContainer}>
+        <TouchableOpacity onPress={() => changeDate(count - 1)}>
+          <CircleBackButton icon={<LeftArrow />} />
+        </TouchableOpacity>
+        <CalendarDateComponent date={date} />
+        <TouchableOpacity onPress={() => changeDate(count + 1)}>
+          <CircleBackButton icon={<ArrowRight />} />
+        </TouchableOpacity>
+      </View>
     </View>
   );
 };

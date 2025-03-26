@@ -21,21 +21,22 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.large2,
   },
   comingSoonText: {
-    alignSelf: Alignment.flex_start,
-    paddingHorizontal: Spacing.medium1,
-    paddingVertical: Spacing.small5,
     fontSize: FontSizes.fontMedium3,
     fontFamily: Fonts.workSansSemiBold,
     marginBottom: Spacing.medium1,
     color: Color.white,
+    textAlign: Alignment.left,
+    alignSelf: Alignment.flex_start,
   },
   descriptionText: {
     fontSize: FontSizes.fontMedium1,
     marginBottom: Spacing.large2,
     color: Color.white,
     fontFamily: Fonts.sfProRegular,
+    textAlign: Alignment.left,
+    alignSelf: Alignment.flex_start,
   },
   closeButton: {
-    width: Percentages.hundred
+    width: Percentages.hundred,
   },
 });

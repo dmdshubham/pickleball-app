@@ -1,15 +1,23 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
 import Text from '@components/Text';
-import { ButtonRole, Fonts, FontSizes } from '@constants/common';
+import { ButtonRole, Color, Fonts, FontSizes } from '@constants/common';
 import { Buttons, Labels } from '@constants/labels';
 import { styles } from './styles';
 import SelectTimeView from '../SelectTimeView';
-import { SetStatusCallbackProps, TimeSlot, Court } from '../SelectCourtsTimeView/Types/types';
-import AddCourt from '../AddCourt';
+import {
+  SetStatusCallbackProps,
+  TimeSlot,
+  Court,
+} from '../SelectCourtsTimeView/Types/types';
 import OnboardingFooter from '@components/Footer/Onboarding';
 import { goBack } from '@utils/navUtils';
 import { CourtAndTimeListType } from '@enums/ENUM';
+import AddCourt from '../NewAddCourt';
+import ToggleButton from '@components/Button/ToggleButton';
+import ToggleSwitch from '@components/ToggleSwitch';
+import SetStatusToggle from '@components/SetStatusToggle';
+import globalStyles from '@styles/globalStyles';
 
 const SetStatusAvailable = ({
   onSelectCourts,
@@ -25,7 +33,7 @@ const SetStatusAvailable = ({
   useEffect(() => {
     if (currentStep === CourtAndTimeListType.COURTS) {
       setSaveDisabled(selectedCourts.length === 0);
-    } 
+    }
   }, [currentStep, selectedCourts, selectedTimes]);
 
   const handleSaveCourts = (courts: Court[]) => {
@@ -39,11 +47,7 @@ const SetStatusAvailable = ({
   };
 
   const onNextPress = () => {
-    if (currentStep === CourtAndTimeListType.COURTS) {
-      setCurrentStep(CourtAndTimeListType.TIMES);
-    } else {
-      onSave(selectedCourts, selectedTimes);
-    }
+    onSave(selectedCourts, selectedTimes);
   };
 
   const onBackPress = () => {
@@ -56,6 +60,8 @@ const SetStatusAvailable = ({
 
   return (
     <>
+      <View style={globalStyles.marginTop16} />
+      <SetStatusToggle />
       <FlatList
         data={flatListData}
         style={styles.container}
@@ -69,15 +75,17 @@ const SetStatusAvailable = ({
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontMedium1}
               style={styles.setLoc}
+              color={Color.lightGrey}
             />
+            {/* {currentStep === CourtAndTimeListType.TIMES && ( */}
+            <SelectTimeView
+              onTimeSelect={handleSaveTimes}
+              selectedTimes={selectedTimes}
+            />
+            <View style={styles.viewContainer} />
+            {/* )} */}
             {currentStep === CourtAndTimeListType.COURTS && (
               <AddCourt onSaveCourts={handleSaveCourts} />
-            )}
-            {currentStep === CourtAndTimeListType.TIMES && (
-              <SelectTimeView
-                onTimeSelect={handleSaveTimes}
-                selectedTimes={selectedTimes}
-              />
             )}
           </>
         )}
@@ -85,8 +93,12 @@ const SetStatusAvailable = ({
       <View style={styles.bottomSpace}>
         <OnboardingFooter
           isNextDisable={saveDisabled}
-          nextTitle={currentStep === CourtAndTimeListType.COURTS ? Buttons.NEXT : Buttons.SAVE}
-          backTitle={currentStep === CourtAndTimeListType.COURTS ? Buttons.CANCEL : Buttons.BACK}
+          nextTitle={Buttons.SAVE}
+          backTitle={
+            currentStep === CourtAndTimeListType.COURTS
+              ? Buttons.CANCEL
+              : Buttons.BACK
+          }
           onBackPress={() => onBackPress()}
           onNextPress={() => onNextPress()}
           role={saveDisabled ? ButtonRole.default : ButtonRole.primary}

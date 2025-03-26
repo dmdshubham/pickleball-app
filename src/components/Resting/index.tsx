@@ -1,18 +1,11 @@
-import { TouchableOpacity } from 'react-native';
+import { View } from 'react-native';
 import { styles } from './styles';
 import ColorPalette from '@styles/theme/Palette';
 import Text from '@components/Text';
 
-const Resting = ({
-  onPress,
-  extraStyle,
-}: {
-  onPress?: () => void;
-  extraStyle: object;
-}) => {
+const Resting = ({ extraStyle }: { extraStyle?: object }) => {
   return (
-    <TouchableOpacity
-      onPress={onPress}
+    <View
       style={[
         styles.leftIconImg,
 
@@ -22,7 +15,7 @@ const Resting = ({
         extraStyle,
       ]}>
       <Text content="||" style={styles.restingTxt} />
-    </TouchableOpacity>
+    </View>
   );
 };
 

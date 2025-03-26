@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import Text from '@components/Text';
-import { ButtonRole, Fonts, FontSizes } from '@constants/common';
-import { TouchableOpacity, View } from 'react-native';
+import { ButtonRole, Fonts, FontSizes, Spacing } from '@constants/common';
+import { View } from 'react-native';
 import { Buttons, Labels } from '@constants/labels';
 import TabHeader from '@components/TabHeader';
 import { styles } from './styles';
@@ -18,15 +18,12 @@ import { goBack, navigate } from '@utils/navUtils';
 import { useGetAdvertise } from '@redux/hooks/useGetAdvertise';
 import NotAvailableView from './NotAvailableView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useSelector } from 'react-redux';
-import { useRecentCourts } from '@redux/hooks/useRecentCourts';
-import { CrossIcon } from '@assets/images';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { CourtAndTimeListType } from '@enums/ENUM';
+import { CourtAndTimeListType, UserStatus } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { SetStatusProps } from './SetStatusPlaying/types';
 
@@ -39,8 +36,8 @@ const SetStatus = ({ route }: SetStatusProps) => {
   const [selectedTimes, setSelectedTimes] = useState([]);
   const [selectedPlayingCourt, setSelectedPlayingCourt] = useState('');
   const [saveDisabled, setSaveDisabled] = useState(false);
-  const { status } = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status,
+  const status = useSelector(
+    (state: RootState) => state?.reducer?.userStatus?.status?.status ?? '',
   );
   const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
   const userProps = useUserTrackingProps();
@@ -55,10 +52,10 @@ const SetStatus = ({ route }: SetStatusProps) => {
       setTab(Labels.setStatus.playingAt);
     } else {
       switch (status) {
-        case Labels.setStatus.Want_To_Play:
+        case UserStatus.WANT_TO_PLAY:
           setTab('Labels.setStatus.LookingToPlay');
           break;
-        case Labels.setStatus.playing:
+        case UserStatus.ON_THE_COURT:
           setTab('Labels.setStatus.OnTheCourts');
           break;
         default:
@@ -114,7 +111,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
         );
         const preferredTimeId = selectedTimes?.map(time => time?.id);
         const statusPayload = {
-          status: 'Labels.setStatus.LookingToPlay',
+          status: UserStatus.WANT_TO_PLAY,
           preferred_time_id: preferredTimeId,
           preferred_locations_id: preferredLocationsId,
         };
@@ -123,14 +120,14 @@ const SetStatus = ({ route }: SetStatusProps) => {
       case 'Labels.setStatus.OnTheCourts':
         commonActions(
           {
-            status: 'Labels.setStatus.OnTheCourts',
+            status: UserStatus.ON_THE_COURT,
             playing_location_id: selectedPlayingCourt?.location_id,
           },
           HOME_FEED,
         );
         break;
       case 'Labels.setStatus.Resting':
-        commonActions({ status: 'Labels.setStatus.Resting' }, HOME_FEED);
+        commonActions({ status: UserStatus.RESTING }, HOME_FEED);
         break;
       default:
         break;
@@ -170,7 +167,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
 
   const getNextTitle = () => {
     if (tabName === 'Labels.setStatus.OnTheCourts') {
-      return Buttons.CHECKIN;
+      return Buttons.SAVE;
     } else if (
       tabName === 'Labels.setStatus.LookingToPlay' &&
       currentStep === CourtAndTimeListType.COURTS
@@ -203,6 +200,11 @@ const SetStatus = ({ route }: SetStatusProps) => {
                 'Labels.setStatus.OnTheCourts',
               ]}
               fromSetStatus={true}
+              containerStyle={{ height: Spacing.xxLarge3 }}
+              style={{
+                fontFamily: Fonts.workSansMedium,
+                fontSize: FontSizes.fontSmall4,
+              }}
             />
           </View>
           {renderContent(tabName)}
@@ -212,7 +214,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
                 backTitle={Buttons.CANCEL}
                 nextTitle={getNextTitle()}
                 onBackPress={() => goBack()}
-                onNextPress={() => handleSave()}
+                onNextPress={() => (saveDisabled ? null : handleSave())}
                 role={saveDisabled ? ButtonRole.default : ButtonRole.primary}
               />
             </View>

@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.black,
     flex: Dimension.xxxxSmall2,
+    paddingTop: Spacing.small2,
   },
   listView: {
     paddingHorizontal: Spacing.large3,
@@ -34,11 +35,10 @@ export const styles = StyleSheet.create({
     marginBottom: Spacing.xxLarge3,
   },
   header: {
-    width: Percentages.percent92,
+    width: Percentages.hundred,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginHorizontal: Spacing.medium4,
-    marginVertical: Spacing.medium2,
+    marginBottom: Spacing.medium2,
     justifyContent: Alignment.space_between,
   },
   headingText: {
@@ -121,4 +121,5 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     width: Percentages.percent90,
   },
+  marginBottom200: { marginBottom: Spacing.spacing200 },
 });

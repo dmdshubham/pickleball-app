@@ -1,4 +1,10 @@
-import { Image, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  Image,
+  Keyboard,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 
 import {
   ArrowLeft,
@@ -130,7 +136,11 @@ const PlayerSearchModal = ({
       : CHAT_USER_DEFAULT_PIC;
     return (
       <TouchableOpacity
-        onPress={() => onPressUser && onPressUser(item)}
+        onPress={() => {
+          onPressUser && onPressUser(item);
+          Keyboard.dismiss();
+          setSearchText('');
+        }}
         style={playerSearchModalStyles.userItemContainer}>
         <Image source={profileUrl} style={playerSearchModalStyles.avatar} />
         <View style={playerSearchModalStyles.userInfoContainer}>
@@ -160,7 +170,7 @@ const PlayerSearchModal = ({
 
   const handleBack = () => {
     onPressArrowLeft();
-    setSearchSelectedFriends(selectedFriends);
+    setSearchSelectedFriends && setSearchSelectedFriends(selectedFriends);
     setSearchText('');
   };
 
@@ -181,7 +191,10 @@ const PlayerSearchModal = ({
             disabledTextButton={false}
             subTitle={subPlayerName[CountInt.count1]}
             title={subPlayerName[CountInt.count0]}
-            onPress={onPressArrowLeft}
+            onPress={() => {
+              onPressArrowLeft();
+              setSearchText('');
+            }}
             buttonTitle="Buttons.CANCEL"
           />
         )}
@@ -210,7 +223,10 @@ const PlayerSearchModal = ({
           {subPlayerDetails ? (
             <TouchableOpacity
               activeOpacity={Opacity.opacity7}
-              onPress={onPressBlankSubstitution}
+              onPress={() => {
+                onPressBlankSubstitution && onPressBlankSubstitution();
+                setSearchText('');
+              }}
               style={playerSearchModalStyles.blackSubstitutionStyle}>
               <Text
                 fontFamily={Fonts.sfProRegular}

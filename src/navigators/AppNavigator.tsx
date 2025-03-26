@@ -56,7 +56,6 @@ import BracketCourtList from '@screens/BracketBuilder/KingOfCourt/BracketCourtLi
 import GameDetails from '@screens/BracketBuilder/GameDetails';
 import PickupCreatedGames from '@screens/BracketBuilder/PickupCreatedGames';
 import UpdateGameScore from '@screens/BracketBuilder/UpdateGameScore';
-import EventsTourney from '@screens/EventsTourney';
 import SelectFormat from '@screens/BracketBuilder/SelectFormat';
 import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
 import GameDayDetails from '@screens/BracketBuilder/GameDayDetails';
@@ -229,15 +228,14 @@ const AppNavigator = () => {
         component={UpdateGameScore}
       />
       <AppStack.Screen
-        name={screens.EVENTS_TOURNEY}
-        component={EventsTourney}
-      />
-       <AppStack.Screen
         name={screens.LOOKING_TO_PLAY}
         component={LookingToPlay}
       />
       <AppStack.Screen name={screens.SELECT_FORMAT} component={SelectFormat} />
-      <AppStack.Screen name={screens.GAME_DAY_DETAILS} component={GameDayDetails} />
+      <AppStack.Screen
+        name={screens.GAME_DAY_DETAILS}
+        component={GameDayDetails}
+      />
     </AppStack.Navigator>
   );
 };

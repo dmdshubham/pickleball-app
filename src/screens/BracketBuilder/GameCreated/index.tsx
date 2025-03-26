@@ -46,7 +46,11 @@ import {
 } from '@redux/reducers/gameRequestSlice';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { useGetPickupGameDetails } from '@redux/hooks/useGetPickupGameDetails';
-import { resetJoinGameStatus } from '@redux/reducers/inviteToGameSlice';
+import {
+  resetJoinGameStatus,
+  setActivePlayerTypeIndex,
+} from '@redux/reducers/inviteToGameSlice';
+import { useGameInvite } from '@redux/hooks/useGameInvite';
 
 // eslint-disable-next-line complexity
 const GamesCreated = ({
@@ -72,6 +76,13 @@ const GamesCreated = ({
   const [refreshing, setRefreshing] = useState<boolean>(false);
 
   const { getPickupGameData } = useGetPickupGameDetails();
+
+  const { activePlayerTypeIndex } = useSelector(
+    (state: RootState) => state.reducer.inviteToGame,
+  );
+  useEffect(() => {
+    setActiveTab(activePlayerTypeIndex);
+  }, [activePlayerTypeIndex]);
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -106,10 +117,12 @@ const GamesCreated = ({
   useFocusEffect(
     useCallback(() => {
       if (gameId && gameDayId) {
-        setActiveTab(CountInt.count0);
         setIsInviteListNotPrepared(true);
         getPickupGameInvitations(gameId, gameDayId);
       }
+      return () => {
+        dispatch(setActivePlayerTypeIndex(CountInt.count0));
+      };
     }, [gameId, gameDayId]),
   );
 
@@ -291,7 +304,6 @@ const GamesCreated = ({
       </View>
       {isInviteListNotPrepared ? (
         <ActivityIndicatorComponent
-          style={styles.loaderBg}
           visible={isInviteListNotPrepared}
           withModal={false}
         />
@@ -303,6 +315,7 @@ const GamesCreated = ({
               <ScrollableTabs
                 tabs={updatedGameInvitations?.response}
                 onTabChange={handleScrollableTabPress}
+                activeTab={activeTab}
               />
             )}
             {isShowTabs ? (

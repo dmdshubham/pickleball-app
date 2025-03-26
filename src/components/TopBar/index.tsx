@@ -79,22 +79,17 @@ const TopBar = ({
             <DefaultUserImg height={Spacing.large1} width={Spacing.large1} />
           )}
         </TouchableOpacity>
-        {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
-          <LookingToPlay
-            extraStyle={styles.extraStyle}
-            onPress={navigateToMyAccount}
-          />
-        ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-          <OnTheCourt
-            extraStyle={styles.extraStyle}
-            onPress={navigateToMyAccount}
-          />
-        ) : (
-          <Resting
-            extraStyle={styles.extraStyle}
-            onPress={navigateToMyAccount}
-          />
-        )}
+        <TouchableOpacity
+          style={styles.extraStyle}
+          onPress={navigateToMyAccount}>
+          {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
+            <LookingToPlay />
+          ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
+            <OnTheCourt />
+          ) : (
+            <Resting />
+          )}
+        </TouchableOpacity>
         <View style={styles.centerView}>
           <TouchableOpacity onPress={statusPress}>
             <Text
@@ -102,6 +97,7 @@ const TopBar = ({
               fontSize={FontSizes.fontSmall2}
               content={title ?? ''}
               color={Color.white}
+              lineHeight={Spacing.medium4}
             />
           </TouchableOpacity>
           <View style={styles.directionRow}>

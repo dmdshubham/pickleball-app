@@ -3,13 +3,19 @@ import { SliceNames } from '@constants/common';
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { eventTourneyDataFactory } from '../../models/tournamentModel';
+import {
+  eventTourneyDataFactory,
+  eventLeaguesDataFactory,
+} from '../../models/tournamentModel';
 import { getCurrentPosition } from '@utils/commonUtils';
 import { TourneyState } from '@types/common';
 
 export const getEventsTourney = createAsyncThunk(
   `${SliceNames.eventsTourney}/getEventsTourney`,
-  async (module: number, { rejectWithValue }) => {
+  async (
+    module: 'team_leagues' | 'tournaments' | 'leagues',
+    { rejectWithValue },
+  ) => {
     try {
       const location = await getCurrentPosition();
       const response = await getEventsTourneyApi({
@@ -27,6 +33,7 @@ export const getEventsTourney = createAsyncThunk(
 
 const initialState: TourneyState = {
   tourneyList: [],
+  leaguesList: [],
   loading: false,
   error: null,
 };
@@ -38,6 +45,9 @@ const eventsTourneySlice = createSlice({
     setTourneyList: (state, action) => {
       state.tourneyList = action.payload;
     },
+    setLeaguesList: (state, action) => {
+      state.leaguesList = action.payload;
+    },
   },
   extraReducers: builder => {
     builder
@@ -47,9 +57,18 @@ const eventsTourneySlice = createSlice({
       })
       .addCase(getEventsTourney.fulfilled, (state, action) => {
         state.loading = false;
-        state.tourneyList = eventTourneyDataFactory(
-          action?.payload?.results?.module_data ?? [],
-        );
+        if (
+          action?.payload?.results?.module_for ===
+          'TOURNAMENT_SYSTEM_MODULE_TYPE'
+        ) {
+          state.tourneyList = eventTourneyDataFactory(
+            action?.payload?.results?.module_data ?? [],
+          );
+        } else {
+          state.leaguesList = eventLeaguesDataFactory(
+            action?.payload?.results?.module_data ?? [],
+          );
+        }
       })
       .addCase(getEventsTourney.rejected, (state, action) => {
         state.loading = false;
@@ -58,5 +77,5 @@ const eventsTourneySlice = createSlice({
   },
 });
 
-export const { setTourneyList } = eventsTourneySlice.actions;
+export const { setTourneyList, setLeaguesList } = eventsTourneySlice.actions;
 export default eventsTourneySlice.reducer;

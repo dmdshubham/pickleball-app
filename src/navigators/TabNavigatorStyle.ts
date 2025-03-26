@@ -4,24 +4,18 @@ import { isiOS } from '@constants/platform';
 
 export const styles = StyleSheet.create({
   container: {
-    padding: Spacing.large3,
     backgroundColor: Color.black,
     flexGrow: 1,
   },
   mainTabbarStyle: {
     backgroundColor: Color.tabBackground,
     height: isiOS ? Height.height80 : Height.height64,
-    paddingTop: Spacing.large2
   },
-  roundedViewStyle: {
-    height: Spacing.small4,
-    width: Spacing.small4,
-    borderRadius: Spacing.small2,
-    marginTop: Spacing.medium1,
-    backgroundColor: Color.transparent,
+  tabIconContainer: {
+    flex:1,
+    paddingTop: isiOS ? Spacing.large2 : Spacing.medium1
   },
   bottomTabIcon: {
-    alignSelf: Alignment.center,
     height: Spacing.xLarge1,
     width: Spacing.xLarge1,
     color: Color.tabUnselected,
@@ -42,15 +36,14 @@ export const styles = StyleSheet.create({
     height: Spacing.xxxLarge5,
     borderRadius: Spacing.xLarge1,
     backgroundColor: Color.arcticLime,
-    marginBottom: Spacing.xxxLarge4,
+    marginBottom: Spacing.xxLarge3,
     alignItems: Alignment.center,
     justifyContent:Alignment.center,
   },
   focusedTab: {
     color: Color.white,
-  },
-  roundedViewFocused: {
-    backgroundColor: Color.arcticLime,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
   },
   displayNone: {
     display: InputMode.none,

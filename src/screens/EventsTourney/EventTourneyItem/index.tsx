@@ -2,10 +2,11 @@ import React, { useEffect } from 'react';
 import { EventTourneyStyles } from '../styles';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import EventTourneyCard from '@components/EventTourneyCard';
-import { FlatList } from 'react-native';
+import { FlatList, Linking, View } from 'react-native';
 import NoEventsCard from '../EmptyList';
 import useGetEventsTourney from '@redux/hooks/useGetEventsTourney';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { Links } from '@constants/links';
 
 export const EventTourneyList = () => {
   const { tourneyList, loading, getEventsTourneyList, setEventsTourney } =
@@ -18,13 +19,27 @@ export const EventTourneyList = () => {
     };
   }, []);
 
+  const searchTournament = () => {
+    Linking.openURL(Links.SEARCH_TOURNAMENT_URL);
+  };
+
   return (
     <FlatList
       style={EventTourneyStyles.container}
       data={tourneyList}
       renderItem={EventTourneyItem}
       ListEmptyComponent={
-        loading ? <ActivityIndicatorComponent visible /> : <NoEventsCard />
+        loading ? (
+          <View
+            style={[
+              EventTourneyStyles.container,
+              EventTourneyStyles.loaderContainer,
+            ]}>
+            <ActivityIndicatorComponent visible withModal={false} />
+          </View>
+        ) : (
+          <NoEventsCard onPress={searchTournament} />
+        )
       }
       scrollEnabled={false}
     />
@@ -38,12 +53,16 @@ const EventTourneyItem = ({
   item: EventTourneyItemProps;
   index: number;
 }) => {
+  const searchTourneyItem = () => {
+    Linking.openURL(item?.url ?? '');
+  };
   return (
     <EventTourneyCard
       key={index}
       customStyle={EventTourneyStyles.listItemStyle}
       logoStyle={EventTourneyStyles.itemBannerStyle}
       imageViewStyle={EventTourneyStyles.imageViewStyle}
+      onPress={searchTourneyItem}
       {...item}
     />
   );

@@ -1,5 +1,8 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { nearByGame } from '@redux/reducers/nearByGameSlice';
+import {
+  clearNearByGameState,
+  nearByGame,
+} from '@redux/reducers/nearByGameSlice';
 import { NearByGameParams } from '@apis/Types';
 
 export const useNearByGame = () => {
@@ -11,6 +14,9 @@ export const useNearByGame = () => {
   const getNearByGame = (params: NearByGameParams) => {
     dispatch(nearByGame(params));
   };
+  const clearData = () => {
+    dispatch(clearNearByGameState());
+  };
 
-  return { getNearByGame, data, loading, error };
+  return { getNearByGame, data, loading, error, clearData };
 };

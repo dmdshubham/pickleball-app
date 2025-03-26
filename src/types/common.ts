@@ -1,3 +1,4 @@
+import { EventLeagueItemProps } from '@components/EventLeagueCard/Types';
 import { EventTourneyItemProps } from '@components/EventTourneyCard/Types';
 import { NavigatorScreenParams } from '@react-navigation/native';
 import { ReactNode, RefObject } from 'react';
@@ -7,6 +8,7 @@ import MapView, { LongPressEvent, MapViewProps } from 'react-native-maps';
 
 export interface TourneyState {
   tourneyList: EventTourneyItemProps[];
+  leaguesList: EventLeagueItemProps[];
   loading: boolean;
   error: object | null;
 }

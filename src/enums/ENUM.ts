@@ -425,6 +425,13 @@ export enum PaddleCards {
   CLUBS = 'Clubs',
 }
 
+export enum EllipsizeMode {
+  HEAD = 'head',
+  MIDDLE = 'middle',
+  TAIL = 'tail',
+  CLIP = 'clip',
+}
+
 export enum DirectionEnum {
   PREV = 'prev',
   NEXT = 'next',
@@ -439,4 +446,10 @@ export enum updateStatusApiEnum {
 export enum GameRequestStatus {
   accepted = 'accepted',
   deleted = 'deleted',
+}
+
+export enum UserStatus {
+  ON_THE_COURT = 3,
+  WANT_TO_PLAY = 2,
+  RESTING = 1,
 }
