@@ -305,7 +305,10 @@
       "NearCurrentLocation": "Near Current location",
       "SearchForCourt": "Search for the court",
       "ShowOnlyFavorites": "Show only favorites",
-      "EmptyCourt": "No Clubs or Courts available right now"
+      "EmptyCourt": "No Clubs or Courts available right now",
+      "Website": "Website",
+      "VenueName": "Venue Name",
+      "VanuePlaceholder": "E.g. Camilla’s Home Court"
     },
     "gameScreen": {
       "Game": "Game",
@@ -565,7 +568,7 @@
       "Add_New_Court": "Add a new court",
       "Fill_Court_Details": "Fill in the court details.",
       "Court_Name": "Court Name",
-      "Number": "Number of courts",
+      "Number": "Number",
       "About_This_Court": "About This Court",
       "Amenities": "Amenities",
       "Court_Ex": "E.g. New York Picklers",
@@ -574,7 +577,21 @@
       "Public": "Public",
       "Private": "Private",
       "Update_Court": "Update court image",
-      "Add_Court": "Add court image"
+      "Add_Court": "Add court image",
+      "numberPlaceholder": "Unknown",
+      "numberSubTitle": "Max of 100. Leave blank if unknown.",
+      "City": "City",
+      "CityPlaceholder": "Enter City",
+      "State": "State",
+      "StatePlaceholder": "Enter State",
+      "Country": "Country",
+      "CountryPlaceholder": "Enter Country",
+      "Zip": "Zip",
+      "ZipPlaceholder": "Enter zipcode",
+      "Address": "Address",
+      "AddressPlaceholder": "Enter Address",
+      "NumberOfIndoreCourt": "Number of Indoor Courts",
+      "NumberOfOutdoorCourt": "Number of Outdoor Courts"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",

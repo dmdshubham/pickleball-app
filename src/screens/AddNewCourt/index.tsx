@@ -16,12 +16,48 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 import { CourtDetails } from './AddCourtDetails/Types';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { ButtonRole } from '@constants/common';
+import { ButtonRole, FontWeight, Spacing } from '@constants/common';
 import { replace } from '@utils/navUtils';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import { MapLocationEventProps } from '../../types/common';
+import { FontSizes } from '../../constants/common';
+
+const initialCourtDetails: CourtDetails = {
+  locationName: '',
+  availabilities: [
+    { day: '', start_time: '', end_time: '', description: '', play_type: '' },
+  ],
+  amenity_ids: [],
+  netline_ids: [],
+  surface_feature_ids: [],
+  number_of_outdoor_courts: 0,
+  number_of_indoor_courts: 0,
+  total_courts: 0,
+  longitude: 0,
+  latitude: 0,
+  description: '',
+  location_owner: '',
+  type: '',
+  website: '',
+  phone: '',
+  country: '',
+  zipcode: '',
+  state: '',
+  city: '',
+  street_address: '',
+  full_address: '',
+  court_name: '',
+  photos_videos: [
+    {
+      photo_link: '',
+      video_link: '',
+      isPhotoUploaded: false,
+      isVideoUploaded: false,
+    },
+  ],
+};
 
 // eslint-disable-next-line complexity
 const AddNewCourt: React.FC = () => {
@@ -30,6 +66,7 @@ const AddNewCourt: React.FC = () => {
   const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
     null,
   );
+
   const { getAmenitiesData } = useAmenities();
   const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
   const { loading, sendCourtDetails, data } = useAddCourtDetails();
@@ -40,42 +77,10 @@ const AddNewCourt: React.FC = () => {
   const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
   const [isLocationValid, setIsLocationValid] = useState<boolean>(false);
   const userProps = useUserTrackingProps();
-  const [mapLocation, setMapLocation] = useState<any | null>(null); 
+  const [mapLocation, setMapLocation] = useState<any | null>(null);
 
-  const [courtDetails, setCourtDetails] = useState<CourtDetails>({
-    locationName: '',
-    availabilities: [
-      { day: '', start_time: '', end_time: '', description: '', play_type: '' },
-    ],
-    amenity_ids: [],
-    netline_ids: [],
-    surface_feature_ids: [],
-    number_of_outdoor_courts: 0,
-    number_of_indoor_courts: 0,
-    total_courts: 0,
-    longitude: 0,
-    latitude: 0,
-    description: '',
-    location_owner: '',
-    type: '',
-    website: '',
-    phone: '',
-    country: '',
-    zipcode: '00000', // time being passing a dummy value for it
-    state: '',
-    city: '',
-    street_address: '',
-    full_address: '',
-    court_name: '',
-    photos_videos: [
-      {
-        photo_link: '',
-        video_link: '',
-        isPhotoUploaded: false,
-        isVideoUploaded: false,
-      },
-    ],
-  });
+  const [courtDetails, setCourtDetails] =
+    useState<CourtDetails>(initialCourtDetails);
   const [locationId, setLocationId] = useState(0);
 
   useEffect(() => {
@@ -122,7 +127,8 @@ const AddNewCourt: React.FC = () => {
   }, [courtDetails, navigation, sendCourtDetails, showMap]);
 
   const handleBackPress = useCallback(() => {
-    navigation.goBack();
+    setShowMap(true);
+    setCourtDetails(initialCourtDetails);
   }, [navigation]);
 
   useEffect(() => {
@@ -191,6 +197,11 @@ const AddNewCourt: React.FC = () => {
     [handleCourtDetailsChange],
   );
 
+  const handlePlusRedirect = () => {
+    if (showMap) {
+      setShowMap(false);
+    }
+  };
   return (
     <CommonSafeAreaView>
       {loading ? (
@@ -205,19 +216,26 @@ const AddNewCourt: React.FC = () => {
                   ? 'Labels.addCourt.Default_View_Subheading'
                   : 'Labels.addCourt.Fill_Court_Details'
               }
-              styles={globalStyles.width80}
+              styles={{
+                ...globalStyles.width80,
+                fontSize: FontSizes.fontLarge2,
+                fontWeight: FontWeight.semiBold,
+              }}
+              subHeadingStyle={{ marginTop: Spacing.small2 }}
             />
           </View>
           {showMap ? (
-            <AddCourtAddress 
+            <AddCourtAddress
               onSelectLocation={handleAutoSuggestLocation}
               onMapLongPress={handleMapLocation}
+              handlePlusRedirect={handlePlusRedirect}
             />
           ) : (
             <AddCourtDetails
               autoSuggestLocation={autoSuggestLocation || mapLocation}
               onDetailsChange={handleCourtDetailsChange}
-              changeLocation={()=>setShowMap(true)}
+              changeLocation={() => setShowMap(true)}
+              courtDetails={courtDetails}
             />
           )}
           <OnboardingFooter

@@ -9,7 +9,11 @@ import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 import { LimeGreenCrossIcon, Search } from '@assets/images';
 import { Color, Length, MapRadius, ToastEnumType } from '@constants/common';
 import { useTranslation } from 'react-i18next';
-import { cleanAddress, getCurrentPosition, getGeocodeFromLatLng } from '@utils/commonUtils';
+import {
+  cleanAddress,
+  getCurrentPosition,
+  getGeocodeFromLatLng,
+} from '@utils/commonUtils';
 import LocationDeniedView from '@components/LocationDeniedView';
 import DeviceInfo from 'react-native-device-info';
 import { isiOS } from '@constants/platform';
@@ -28,7 +32,11 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 const NEW_LOCATION_LAT_DELTA = 0.0052;
 const NEW_LOCATION_LONG_DELTA = 0.0071;
 
-const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
+const AddCourtAddress = ({
+  onSelectLocation,
+  onMapLongPress,
+  handlePlusRedirect,
+}) => {
   const customMapViewRef = useRef(null);
   const googlePlacesRef = useRef(null);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
@@ -60,7 +68,9 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
     ) {
       setMarkerPosition(newMarkerPosition);
       const addressDetails = await getGeocodeFromLatLng(latitude, longitude);
-      googlePlacesRef.current?.setAddressText(cleanAddress(addressDetails?.address));
+      googlePlacesRef.current?.setAddressText(
+        cleanAddress(addressDetails?.address),
+      );
       const locationData = {
         addressDetails: addressDetails,
         geometry: {
@@ -100,7 +110,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
       const updatedPosition = {
         ...position,
         latitudeDelta: NEW_LOCATION_LAT_DELTA,
-        longitudeDelta: NEW_LOCATION_LONG_DELTA
+        longitudeDelta: NEW_LOCATION_LONG_DELTA,
       };
       setLocation(updatedPosition);
     } catch (error) {
@@ -150,7 +160,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
             });
           }}
           onFail={error => {
-            ShowGlobalToast(error, ToastEnumType.error)
+            ShowGlobalToast(error, ToastEnumType.error);
           }}
           query={{
             key: `${Config.GOOOGLE_KEY}`,
@@ -199,6 +209,7 @@ const AddCourtAddress = ({ onSelectLocation, onMapLongPress }) => {
             marker={getEffectiveMarkerPosition()}
             showBottomSheet={true}
             handleLongPress={handleLongPress}
+            handlePlusRedirect={handlePlusRedirect}
           />
         ) : (
           <LocationDeniedView
