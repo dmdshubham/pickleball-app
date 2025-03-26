@@ -89,7 +89,7 @@ const TopBar = ({
           )}
         </TouchableOpacity>
         <View style={styles.centerView}>
-          <TouchableOpacity onPress={statusPress}>
+          <TouchableOpacity onPress={navigateToMyAccount}>
             <Text
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall2}
@@ -97,47 +97,47 @@ const TopBar = ({
               color={Color.white}
               lineHeight={Spacing.medium4}
             />
+            <View style={styles.directionRow}>
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall2}
+                content={'D: '}
+                color={Color.tabUnselected}
+              />
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall2}
+                content={doubles}
+                color={Color.tabUnselected}
+              />
+              <View style={globalStyles.marfinLeft8} />
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall2}
+                content={'S: '}
+                color={Color.tabUnselected}
+              />
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall2}
+                content={singles}
+                color={Color.tabUnselected}
+              />
+              <View style={globalStyles.marfinLeft8} />
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall2}
+                content={'SS: '}
+                color={Color.tabUnselected}
+              />
+              <Text
+                fontFamily={Fonts.workSansMedium}
+                fontSize={FontSizes.fontSmall2}
+                content={skinnySingles}
+                color={Color.tabUnselected}
+              />
+            </View>
           </TouchableOpacity>
-          <View style={styles.directionRow}>
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={'D: '}
-              color={Color.tabUnselected}
-            />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={doubles}
-              color={Color.tabUnselected}
-            />
-            <View style={globalStyles.marfinLeft8} />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={'S: '}
-              color={Color.tabUnselected}
-            />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={singles}
-              color={Color.tabUnselected}
-            />
-            <View style={globalStyles.marfinLeft8} />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={'SS: '}
-              color={Color.tabUnselected}
-            />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={skinnySingles}
-              color={Color.tabUnselected}
-            />
-          </View>
         </View>
         <TouchableOpacity
           onPress={() => {

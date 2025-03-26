@@ -305,7 +305,8 @@
       "NearCurrentLocation": "Near Current location",
       "SearchForCourt": "Search for the court",
       "ShowOnlyFavorites": "Show only favorites",
-      "EmptyCourt": "No Clubs or Courts available right now"
+      "EmptyCourt": "No Clubs or Courts available right now",
+      "ClubAndCourts": "Clubs & Courts"
     },
     "gameScreen": {
       "Game": "Game",

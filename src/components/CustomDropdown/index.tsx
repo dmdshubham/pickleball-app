@@ -114,7 +114,7 @@ const CustomDropdown: React.FC<DropdownProps> = ({
                         ...styles.card,
                         ...itemContainer,
                       }}>
-                      <TennisBallIcon />
+                      {item?.icon}
                       <View style={styles.contentView}>
                         <Text content={item.label} style={styles.cardTitle} />
                         {item?.subtitle && (
