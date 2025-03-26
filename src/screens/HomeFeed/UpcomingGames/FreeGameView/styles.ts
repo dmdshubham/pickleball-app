@@ -21,13 +21,14 @@ export const styles = StyleSheet.create({
   textContainer: {
     flex: Dimension.xxxxSmall2,
     alignItems: Alignment.flex_start,
+    flexDirection: FlexDirection.row
   },
   emoji: {
     fontSize: FontSizes.fontMedium5,
     marginTop: Spacing.small2,
   },
   subText: {
-    fontSize: FontSizes.fontSmall2,
+    fontSize: FontSizes.fontSmall4,
     fontFamily: Fonts.workSansMedium,
     lineHeight: Height.height16,
     flexShrink: Dimension.xxxxSmall2,
