@@ -23,29 +23,22 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.flex_start,
   },
   inlineContainer: {
-    flexDirection: 'row',
-    alignItems: 'center', // Ensures vertical alignment
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center
   },
   emoji: {
     fontSize: FontSizes.fontMedium5,
     marginTop: Spacing.small2,
   },
   subText: {
-    fontSize: 14,
+    fontSize: FontSizes.fontSmall4,
     fontFamily: Fonts.workSansMedium,
-    lineHeight: 22,
+    lineHeight: Height.height20,
     flexShrink: Dimension.xxxxSmall2,
     color: Color.white,
   },
   button: {
     paddingHorizontal: Spacing.medium2,
     marginLeft: Spacing.medium2,
-  },
-  iconContainer: {
-    marginTop: 14,
-    marginLeft: 36,
-    alignItems: 'center',
-    flexDirection: 'row',
-    backgroundColor:'red'
   },
 });
