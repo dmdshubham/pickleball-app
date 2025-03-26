@@ -119,6 +119,12 @@
 			<string>WorkSans-Bold.ttf</string>
 			<string>WorkSans-Black.ttf</string>
 			<string>WorkSans-ExtraBold.ttf</string>
+			<string>Inter-Regular.ttf</string>
+			<string>Inter-Medium.ttf</string>
+			<string>Inter-Light.ttf</string>
+			<string>Inter-SemiBold.ttf</string>
+			<string>Inter-Bold.ttf</string>
+			<string>Inter-ExtraBold.ttf</string>
 		</array>
 		<key>UIBackgroundModes</key>
 		<array>

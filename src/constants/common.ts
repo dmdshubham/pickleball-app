@@ -379,12 +379,12 @@ export enum Fonts {
   workSansBold = 'WorkSans-Bold', // 700
   workSansExtraBold = 'WorkSans-ExtraBold', // 800
   workSansBlack = 'WorkSans-Black', // 900
-  interRegular = 'WorkSans-Regular', // 400
-  interMedium = 'WorkSans-Medium', // 500
-  interLight = 'WorkSans-Light', // 300
-  interSemiBold = 'WorkSans-SemiBold', // 600
-  interBold = 'WorkSans-Bold', // 700
-  interExtraBold = 'WorkSans-ExtraBold', // 800
+  interRegular = 'Inter-Regular', // 400
+  interMedium = 'Inter-Medium', // 500
+  interLight = 'Inter-Light', // 300
+  interSemiBold = 'Inter-SemiBold', // 600
+  interBold = 'Inter-Bold', // 700
+  interExtraBold = 'Inter-ExtraBold', // 800
 }
 
 export enum Height {

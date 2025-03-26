@@ -155,9 +155,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { editGameResponse, resetEditGameDetail, editPickupGame } =
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
-  const {
-    duplicatePickupGameCall,
-  } = useDuplicatePickupGame();
+  const { duplicatePickupGameCall } = useDuplicatePickupGame();
 
   useEffect(() => {
     if (isEdit) {
