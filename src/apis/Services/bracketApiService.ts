@@ -11,6 +11,7 @@ import {
   SubstituteMatchPlayerParams,
 } from '@apis/Types';
 import { CountInt, pickupGameViewType } from '@constants/common';
+import { BracketBuilderEnum } from '@enums/ENUM';
 import {
   CreatePoolGameDayDataTypes,
   OptOutBodyTypes,
@@ -50,10 +51,17 @@ export const editPickupGameDetailsCall = async (
   return response;
 };
 
-export const getMyPickupGameCall = async (page: number) => {
+export const getMyPickupGameCall = async (
+  page: number,
+  gameListType: string,
+) => {
   const response = await getData(
     API_ENDPOINTS.GET_MY_PICKUP_GAMES +
-      `page=${page}&limit=${CountInt.count10}&view=${pickupGameViewType.myGames}`,
+      `page=${page}&limit=${CountInt.count10}&view=${
+        gameListType === BracketBuilderEnum.ACTIVE
+          ? pickupGameViewType.myGames
+          : pickupGameViewType.myGamesPast
+      }`,
   );
   return response;
 };
