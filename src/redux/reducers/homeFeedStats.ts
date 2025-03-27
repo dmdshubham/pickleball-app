@@ -6,15 +6,15 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
 export const homeFeedStats = createAsyncThunk(
   `${SliceNames.homeFeedStats}/fetchStats`,
-  async (_, { rejectWithValue }) => {
+  async ({ lat, long }, { rejectWithValue }) => {
     try {
-      const response = await homeFeedStatsApi();
+      const response = await homeFeedStatsApi({ lat, long });
       return response;
     } catch (error) {
       sentryCaptureException(error, sentryEvents.GET_HOME_FEED_STATS);
       return rejectWithValue(error);
     }
-  },
+  }
 );
 
 const statsSlice = createSlice({

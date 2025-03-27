@@ -8,6 +8,8 @@ import {
   FlexDirection,
   FontSizes,
   Fonts,
+  Length,
+  Spacing,
 } from '../../constants/common';
 import Text from '../Text';
 
@@ -34,13 +36,15 @@ const RNCheckBox = (checkBox: CheckBoxProp) => (
       onCheckColor={Color.arcticLime}
       onTintColor={Color.arcticLime}
     />
-    <View style={styles.label}>
-      <Text
-        content={checkBox.title}
-        fontFamily={Fonts.sfProRegular}
-        fontSize={FontSizes.fontSmall2}
-      />
-    </View>
+    {checkBox?.title && (
+      <View style={styles.label}>
+        <Text
+          content={checkBox?.title}
+          fontFamily={Fonts.sfProRegular}
+          fontSize={FontSizes.fontSmall2}
+        />
+      </View>
+    )}
   </View>
 );
 
@@ -53,6 +57,7 @@ const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     width: Dimension.xxSmall3,
     height: Dimension.xxSmall3,
+    marginRight: Length.length0,
   },
   label: {
     marginLeft: Dimension.xxxSmall2,

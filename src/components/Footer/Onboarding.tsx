@@ -72,7 +72,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
   StyleSheet.create({
     btnLogin: {
       position: Position.absolute,
-      bottom: Spacing.large4,
+      bottom: Spacing.medium3,
       flexDirection: FlexDirection.row,
       justifyContent: 'space-between',
       alignSelf: Alignment.center,

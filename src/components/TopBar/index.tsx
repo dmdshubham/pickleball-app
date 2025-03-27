@@ -18,7 +18,7 @@ import YellowBellIcon from '@assets/images/yellow_bellIcon';
 import { navigate } from '@utils/navUtils';
 import { MESSAGE_FEED } from '@constants/screens';
 import ComingSoonModal from '@components/ComingSoonModal';
-import { getUserStatusColor } from '@utils/commonUtils';
+import { fixUserDuprRating, getUserStatusColor } from '@utils/commonUtils';
 import { useSelector } from 'react-redux';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
@@ -54,11 +54,9 @@ const TopBar = ({
   const { userRatings } = useSelector(
     state => state?.reducer?.getUserRatingsApi,
   );
-  const doubles = !userRatings?.doubles ? 'NR' : String(userRatings?.doubles);
-  const singles = !userRatings?.singles ? 'NR' : String(userRatings?.singles);
-  const skinnySingles = !userRatings?.skinnySingles
-    ? 'NR'
-    : String(userRatings?.skinnySingles);
+  const doubles = fixUserDuprRating(userRatings?.doubles);
+  const singles = fixUserDuprRating(userRatings?.singles);
+  const skinnySingles = fixUserDuprRating(userRatings?.skinnySingles);
 
   return (
     <View>
@@ -76,71 +74,36 @@ const TopBar = ({
               style={styles.userImageUrl}
             />
           ) : (
-            <DefaultUserImg height={Spacing.large1} width={Spacing.large1} />
+            <DefaultUserImg height={Spacing.large3} width={Spacing.large3} />
           )}
         </TouchableOpacity>
-        <TouchableOpacity
-          style={styles.extraStyle}
-          onPress={navigateToMyAccount}>
-          {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
-            <LookingToPlay />
-          ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
-            <OnTheCourt />
-          ) : (
-            <Resting />
-          )}
-        </TouchableOpacity>
-        <View style={styles.centerView}>
-          <TouchableOpacity onPress={statusPress}>
+        <TouchableOpacity onPress={navigateToMyAccount} style={styles.centerView} >
+          <View  style={styles.directionRow}>
+            <View
+              style={styles.extraStyle}>
+              {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
+                <LookingToPlay />
+              ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
+                <OnTheCourt />
+              ) : (
+                <Resting />
+              )}
+            </View>
             <Text
               fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
+              fontSize={FontSizes.fontSmall4}
               content={title ?? ''}
               color={Color.white}
               lineHeight={Spacing.medium4}
             />
-          </TouchableOpacity>
-          <View style={styles.directionRow}>
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={'D: '}
-              color={Color.tabUnselected}
-            />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={doubles}
-              color={Color.tabUnselected}
-            />
-            <View style={globalStyles.marfinLeft8} />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={'S: '}
-              color={Color.tabUnselected}
-            />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={singles}
-              color={Color.tabUnselected}
-            />
-            <View style={globalStyles.marfinLeft8} />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={'SS: '}
-              color={Color.tabUnselected}
-            />
-            <Text
-              fontFamily={Fonts.workSansMedium}
-              fontSize={FontSizes.fontSmall2}
-              content={skinnySingles}
-              color={Color.tabUnselected}
-            />
           </View>
-        </View>
+          <Text
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontSmall4}
+            content={`D: ${doubles}  S: ${singles}  SS: ${skinnySingles}`}
+            color={Color.tabUnselected}
+          />
+        </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
             navigate(MESSAGE_FEED);

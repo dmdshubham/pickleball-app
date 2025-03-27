@@ -1,18 +1,17 @@
 import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
-import { Fonts, FontSizes } from '@constants/common';
+import { Color, CountInt, Fonts, FontSizes } from '@constants/common';
 import { PurchaseCardPros } from '../Types/types';
 import { getAssetsFullUrl } from '@utils/commonUtils';
 import ImageSlider from '@components/ImageSlider';
 
 const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
-  <TouchableOpacity 
-    onPress={onCardPress} 
+  <TouchableOpacity
+    onPress={onCardPress}
     style={styles.purchaseCardMainView}
-    disabled={item?.image?.length > 1 ? true : false}
-  >
-    {item?.image?.length > 1 ? (
+    disabled={item?.image?.length > 1 ? true : false}>
+    {item?.image?.length > CountInt.count1 ? (
       <View style={styles.purchaseCardImgView}>
         <ImageSlider images={item.image} />
       </View>
@@ -24,13 +23,11 @@ const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
         />
       </View>
     )}
-    <TouchableOpacity 
-      onPress={onCardPress} 
-      style={styles.purchaseCardTextView}>
+    <TouchableOpacity onPress={onCardPress} style={styles.purchaseCardTextView}>
       <Text
         content={item.title}
         fontFamily={Fonts.sfProMedium}
-        fontSize={FontSizes.fontSmall4}
+        fontSize={FontSizes.fontMedium1}
         numberOfLines={2}
       />
       {/* Removing code as per discussion with Jason. */}
@@ -43,10 +40,11 @@ const PurchaseCard = ({ item, onCardPress }: PurchaseCardPros) => (
         />
       </View> */}
       <Text
-        content={item.description ?? ""}
+        content={item.description ?? ''}
         style={styles.purchaseItemName}
-        fontFamily={Fonts.sfProRegular}
-        fontSize={FontSizes.fontSmall2}
+        fontFamily={Fonts.interRegular}
+        fontSize={FontSizes.fontMedium1}
+        color={Color.textGray}
         numberOfLines={3}
       />
       {/* <Text

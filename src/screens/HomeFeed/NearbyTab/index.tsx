@@ -57,8 +57,6 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   useFetchLocation({ setLocation });
 
-  useFetchLocation({ setLocation });
-
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData } = useUpcomingGame();
 
@@ -77,8 +75,10 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   );
 
   useEffect(() => {
-    fetchHomeFeedStats();
-  }, []);
+    if (location?.latitude && location?.longitude) {
+      fetchHomeFeedStats(location.latitude, location.longitude);
+    }
+  }, [location]);
 
   const hasPermission = useLocationPermission();
 

@@ -1,9 +1,9 @@
-import { Alignment, BorderRadius, Color, Dimension, FlexDirection, Opacity, Percentages, Position, Spacing, windowHeight } from '@constants/common';
+import { Alignment, BorderRadius, Color, Dimension, FlexDirection, Height, Opacity, Percentages, Position, Spacing, Width, windowHeight } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    height: Percentages.percent80
+    height: Percentages.percent85
   },
   mapView: { 
     flex: Dimension.xxxxSmall2
@@ -39,5 +39,19 @@ export const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: Opacity.opacity8,
     elevation: 5,
+  },
+  plusButton: {
+    position: Position.absolute,
+    bottom: Spacing.large2,
+    right: Spacing.large2,
+    backgroundColor: Color.black,
+    borderRadius: BorderRadius.extraLarge,
+    padding: Spacing.medium1,
+    shadowColor: Color.black,
+    shadowOffset: { width: Width.width0, height: Height.height2 },
+    shadowOpacity: Opacity.opacity8,
+    elevation: 5,
+    borderWidth:2.4,
+    borderColor:Color.arcticLime 
   },
 });

@@ -47,6 +47,7 @@ const API_ENDPOINTS = {
   JOIN_COURT: `${LOCATION_ENDPOINT}/join-court`,
   HOME_FEED_STATS: 'v1/users/homefeed/stats',
   NEAR_BY_GAME: 'v1/pickup-games/nearby',
+  GET_LOOKING_TO_PLAY: `${USER_ENDPOINT}/looking-to-play`,
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -55,7 +56,6 @@ const API_ENDPOINTS = {
   CREATE_NEW_GAME: GAME_ENDPOINT,
   GAME_SETTING: `${GAME_ENDPOINT}/settings`,
   CALENDAR_EVENTS: `${GAME_ENDPOINT}/calendar?`,
-  GET_FRIENDS_LOOKING_TO_PLAY: `${GAME_ENDPOINT}/friends-looking-to-play`,
   GET_GAME_DETAIL: GAME_ENDPOINT,
   EDIT_GAME: GAME_ENDPOINT,
   GAME_REQUEST: `${GAME_ENDPOINT}/game-requests`,

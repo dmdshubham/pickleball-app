@@ -11,15 +11,44 @@ import {
   useNavigation,
 } from '@react-navigation/native';
 import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
-import { exploreCourtDropdownOptions } from '@utils/commonUtils';
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView, View } from 'react-native';
 import Courts from './Courts';
 import FriendsFeed from './FriendsFeed';
 import { styles } from './styles';
 import { Timeout } from '@constants/common';
-import GameList from '@screens/HomeFeed/GameList';
 import GameFeed from './GameFeed';
+import Games from '@assets/images/games';
+import ClubAndCourts from '@assets/images/clubAndCourts';
+import Friends from '@assets/images/friends';
+import LookingToPlayIcon from '@assets/images/lookingToPlayIcon';
+
+export const exploreCourtDropdownOptions: DropdownItemProps[] = [
+  {
+    id: '1',
+    label: 'Labels.exploreScreen.Games',
+    subtitle: '',
+    icon: <Games />,
+  },
+  {
+    id: '2',
+    label: 'Labels.exploreScreen.ClubAndCourts',
+    subtitle: '',
+    icon: <ClubAndCourts />,
+  },
+  {
+    id: '3',
+    label: 'Labels.setStatus.LookingToPlay',
+    subtitle: '',
+    icon: <LookingToPlayIcon />,
+  },
+  {
+    id: '4',
+    label: 'Labels.exploreScreen.Friends',
+    subtitle: '',
+    icon: <Friends />,
+  },
+];
 
 const ExploreFeed = ({ route }) => {
   const { updateLocation } = useLocation();

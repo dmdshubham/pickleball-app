@@ -388,12 +388,8 @@ export const gameCardStyles = StyleSheet.create({
     paddingLeft: rw(Spacing.large2),
     paddingRight: rw(Spacing.medium2),
   },
-  gameTitleRowContainer: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    justifyContent: Alignment.space_between,
+  zIndex1: {
     zIndex: zIndex.zIndex1,
-    marginBottom: rw(Spacing.medium2),
   },
   centerDot: {
     height: rw(Height.height5),
@@ -405,7 +401,7 @@ export const gameCardStyles = StyleSheet.create({
   ageAndLevelTextWrapper: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginBottom: rw(Spacing.medium2),
+    marginBottom: rw(Spacing.small4),
   },
   playersRowContainer: {
     flexDirection: FlexDirection.row,
@@ -418,15 +414,11 @@ export const gameCardStyles = StyleSheet.create({
   dateTextRowWrapper: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    marginVertical: rw(Spacing.medium2),
+    marginTop: rw(Spacing.medium2),
+    marginBottom: rw(Spacing.small4),
   },
   calendarIconStyle: {
     marginRight: rw(Spacing.small2),
-  },
-  locationRowWrapper: {
-    flexDirection: FlexDirection.row,
-    alignItems: Alignment.center,
-    marginBottom: rw(Spacing.medium2),
   },
   locationIconStyle: {
     marginRight: rw(Spacing.small2),
@@ -446,6 +438,18 @@ export const gameCardStyles = StyleSheet.create({
   },
   nameWidth: {
     width: Percentages.percent90,
+  },
+  marginTopMedium1: {
+    marginTop: Spacing.medium1,
+  },
+  myGamePlayersRowContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
+  },
+  rowFlexContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
   },
 });
 

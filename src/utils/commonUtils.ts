@@ -63,6 +63,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast } from './toastProvider';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
+import tzLookup from 'tz-lookup';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -126,6 +127,11 @@ export const calculateRadiusInMeter = (radius: number) =>
 
 export const convertMeterToKM = (meter: number) => (meter / 1000).toFixed(2); // 1 km = 1000 mtrs
 
+const getFormattedTimeZone = (latitude: number, longitude: number): string => {
+  const timeZone = tzLookup(latitude, longitude);
+  return moment.tz(timeZone).format('zz'); // Example: "IST"
+};
+
 export const getCurrentPosition = async () => {
   return new Promise<{
     latitude: number;
@@ -134,12 +140,15 @@ export const getCurrentPosition = async () => {
     longitudeDelta: number;
   }>((resolve, reject) => {
     Geolocation.getCurrentPosition(
-      position => {
+      async position => {
+        const { latitude, longitude } = position.coords;
+        const timeZone = getFormattedTimeZone(latitude, longitude);
         const location = {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
           latitudeDelta: LocationDeltas.LATITUDE_DELTA,
           longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
+          timeZone,
         };
         resolve(location);
       },
@@ -300,7 +309,9 @@ export const getUserStatusColor = (availabilityText: string | undefined) => {
     return Color.americanOrange;
   } else if (availabilityText === 'Labels.setStatus.OnTheCourts') {
     return Color.arcticLime;
-  } else return Color.statusRed;
+  } else {
+    return Color.statusRed;
+  }
 };
 
 // Format the date object to specific format
@@ -317,18 +328,17 @@ export const timeAgo = (dateString: string) => {
   const now = new Date();
   const diffMs = now - givenDate; // Difference in milliseconds
   const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)); // Convert to days
-  if(diffDays > 1){
-    if(diffDays > 30){
-      return `${Math.floor(diffDays/30)} months ago`
+  if (diffDays > 1) {
+    if (diffDays > 30) {
+      return `${Math.floor(diffDays / 30)} months ago`;
     }
-    return `${diffDays} days ago`
-  }
-  else{
+    return `${diffDays} days ago`;
+  } else {
     const diffHours = Math.floor(diffMs / (1000 * 60 * 60)); // Convert to hours
-    if(diffHours < 1){
-      return 'Labels.homeFeed.LessThanHour'
+    if (diffHours < 1) {
+      return 'Labels.homeFeed.LessThanHour';
     }
-    return `${diffHours} hours ago`
+    return `${diffHours} hours ago`;
   }
 };
 
@@ -349,11 +359,11 @@ export const getAssetsFullUrl = (assetId?: string) => {
 };
 
 export const getImagesArrayFromStr = (images: string) => {
-  if(images){
-    return images.split('|')
+  if (images) {
+    return images.split('|');
   }
-  return []
-}
+  return [];
+};
 
 export const getMonthDays = (date: Moment): Moment[] => {
   const startOfMonth = moment(date).startOf(CalendarGameType.MONTH);
@@ -853,8 +863,12 @@ export const getPickupGameFormat = (formatId: number) => {
 
 export const getGreeting = () => {
   const hour = new Date().getHours();
-  if (hour < 12) return Labels.common.goodMorning;
-  if (hour < 18) return Labels.common.goodAfternoon;
+  if (hour < 12) {
+    return Labels.common.goodMorning;
+  }
+  if (hour < 18) {
+    return Labels.common.goodAfternoon;
+  }
   return Labels.common.goodEvening;
 };
 
@@ -864,25 +878,6 @@ export const formatDateTimeWithPipe = (dateTime: string) => {
   const formattedTime = localTime.format(DateFormat.H_MM_A_Z);
   return `${formattedDate} | ${formattedTime}`;
 };
-
-export const exploreCourtDropdownOptions: DropdownItemProps[] = [
-  {
-    id: '1',
-    label: 'Games',
-    subtitle: '',
-  },
-  { id: '2', label: 'Clubs & Courts', subtitle: '' },
-  {
-    id: '3',
-    label: 'Looking to play',
-    subtitle: '',
-  },
-  {
-    id: '4',
-    label: 'Friends',
-    subtitle: '',
-  },
-];
 
 export function decodeJWTPayload(
   idToken: string,
@@ -907,3 +902,7 @@ export function decodeJWTPayload(
     return null;
   }
 }
+
+export const fixUserDuprRating = (rating: number) => {
+  return !rating ? 'NR' : String(rating);
+};
