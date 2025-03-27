@@ -1,7 +1,10 @@
+import { ReactNode } from 'react';
+
 export interface DropdownItemProps {
   id?: string;
   label?: string;
   subtitle?: string;
+  icon?: ReactNode;
 }
 
 export interface DropdownProps {

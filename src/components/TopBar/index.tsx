@@ -77,11 +77,10 @@ const TopBar = ({
             <DefaultUserImg height={Spacing.large3} width={Spacing.large3} />
           )}
         </TouchableOpacity>
-        <View style={styles.centerView}>
-          <TouchableOpacity onPress={statusPress} style={styles.directionRow}>
-            <TouchableOpacity
-              style={styles.extraStyle}
-              onPress={navigateToMyAccount}>
+        <TouchableOpacity onPress={navigateToMyAccount} style={styles.centerView} >
+          <View  style={styles.directionRow}>
+            <View
+              style={styles.extraStyle}>
               {availabilityText === 'Labels.setStatus.LookingToPlay' ? (
                 <LookingToPlay />
               ) : availabilityText === 'Labels.setStatus.OnTheCourts' ? (
@@ -89,7 +88,7 @@ const TopBar = ({
               ) : (
                 <Resting />
               )}
-            </TouchableOpacity>
+            </View>
             <Text
               fontFamily={Fonts.workSansMedium}
               fontSize={FontSizes.fontSmall4}
@@ -97,14 +96,14 @@ const TopBar = ({
               color={Color.white}
               lineHeight={Spacing.medium4}
             />
-          </TouchableOpacity>
+          </View>
           <Text
             fontFamily={Fonts.workSansMedium}
             fontSize={FontSizes.fontSmall4}
             content={`D: ${doubles}  S: ${singles}  SS: ${skinnySingles}`}
             color={Color.tabUnselected}
           />
-        </View>
+        </TouchableOpacity>
         <TouchableOpacity
           onPress={() => {
             navigate(MESSAGE_FEED);
