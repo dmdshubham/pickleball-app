@@ -155,9 +155,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { editGameResponse, resetEditGameDetail, editPickupGame } =
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
-  const {
-    duplicatePickupGameCall,
-  } = useDuplicatePickupGame();
+  const { duplicatePickupGameCall } = useDuplicatePickupGame();
 
   useEffect(() => {
     if (isEdit) {
@@ -309,6 +307,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
       if (defaultFormat) {
         setSelectedScoreFormat(defaultFormat.score_format_id);
+        setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
       }
     }
   }, [scoreFormat]);

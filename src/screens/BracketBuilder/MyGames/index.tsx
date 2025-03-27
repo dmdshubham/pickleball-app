@@ -20,9 +20,9 @@ import {
   Timeout,
 } from '@constants/common';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
-import { getPickupGameFormat, rf } from '@utils/commonUtils';
+import { rf } from '@utils/commonUtils';
 import Button from '@components/Button';
-import { CalendarImg } from '@assets/images';
+import { CalendarImg, RoundRobinIcon, ScrambleIcon } from '@assets/images';
 import {
   CellRendererProps,
   MyPickupGamesResponseType,
@@ -78,6 +78,9 @@ const MyGames = () => {
   const onEndReachedInvitedList = useRef(false);
   const [selectedTab, setSelectedTab] = useState<string>(
     BracketBuilderEnum.MY_GAMES,
+  );
+  const [selectedGameTab, setSelectedGameTab] = useState<string>(
+    BracketBuilderEnum.ACTIVE,
   );
   const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
@@ -318,6 +321,17 @@ const MyGames = () => {
     });
   };
 
+  const checkIcon = formatId => {
+    switch (formatId) {
+      case CountInt.count1:
+        return <ScrambleIcon />;
+      case CountInt.count2:
+        return <RoundRobinIcon />;
+      default:
+        return <ScrambleIcon />;
+    }
+  };
+
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
       <Header
@@ -343,7 +357,43 @@ const MyGames = () => {
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
-
+        {myPickupGames &&
+        myPickupGames?.data?.length > Length.length0 &&
+        selectedTab === BracketBuilderEnum.MY_GAMES ? (
+          <View style={bracketBuilderStyles.topButtonRowContainer}>
+            <Button
+              onPress={() => setSelectedGameTab(BracketBuilderEnum.ACTIVE)}
+              title="Buttons.ACTIVE"
+              role={
+                selectedGameTab == BracketBuilderEnum.ACTIVE
+                  ? ButtonRole.primary
+                  : ButtonRole.transparentContainerYellow
+              }
+              color={
+                selectedGameTab == BracketBuilderEnum.ACTIVE
+                  ? Color.black
+                  : Color.white
+              }
+              width={Percentages.percent48}
+            />
+            <Button
+              title={'Buttons.PAST'}
+              onPress={() => setSelectedGameTab(BracketBuilderEnum.PAST)}
+              color={
+                selectedGameTab == BracketBuilderEnum.PAST
+                  ? Color.black
+                  : Color.white
+              }
+              role={
+                selectedGameTab == BracketBuilderEnum.PAST
+                  ? ButtonRole.primary
+                  : ButtonRole.transparentContainerYellow
+              }
+              width={Percentages.percent48}
+              titleStyle={bracketBuilderStyles.pickDateButtonTextStyle}
+            />
+          </View>
+        ) : null}
         {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <FlatList
             data={myPickupGames?.data}
@@ -378,12 +428,12 @@ const MyGames = () => {
                     ? t('Labels.brackets.any')
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
-                roundName={getPickupGameFormat(item?.game_format_id)}
+                formatIcon={checkIcon(item?.game_format_id)}
                 date={moment(
                   item?.upcoming_game_days?.[0]?.start_time
                     ? item?.upcoming_game_days?.[0]?.start_time
                     : item?.past_game_days?.[0]?.start_time,
-                ).format(DateFormat.ddd_MMM_DD_h_MM_A)}
+                ).format(DateFormat.mmA_z_ddd_MM_D_h)}
                 location={item.location_description}
                 onPressOptions={val =>
                   _handleOptionSelect(
@@ -445,7 +495,7 @@ const MyGames = () => {
                 }
                 tournamentName={item?.name}
                 players={item?.players_count}
-                gameFormat={getPickupGameFormat(item?.game_format_id)}
+                formatIcon={checkIcon(item?.game_format_id)}
                 date={moment(item.game_day_start_time).format(
                   DateFormat.ddd_MMM_DD_h_MM_A,
                 )}
