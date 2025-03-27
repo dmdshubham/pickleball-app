@@ -74,19 +74,19 @@ const AdvertiseView = () => {
   // }
 
   return (
-    <TouchableOpacity onPress={presentPaywall}>
-      <Card
-        cardStyle={[styles.container, { backgroundColor: backgroundColor }]}>
-        <PickleballGo width={Percentages.percent35} />
-        <View style={styles.plusLogo}>
-          <PlusLogo width={Percentages.percent27} />
-        </View>
-        <Text
-          content="Labels.homeFeed.UnlockExclusiveFeatures"
-          style={[styles.text, { color: fontColor }]}
-        />
-      </Card>
-    </TouchableOpacity>
+    // <TouchableOpacity onPress={presentPaywall}> TODO: will do it in the upcoming PR
+    <Card
+      cardStyle={[styles.container, { backgroundColor: backgroundColor }]}>
+      <PickleballGo width={Percentages.percent35} />
+      <View style={styles.plusLogo}>
+        <PlusLogo width={Percentages.percent27} />
+      </View>
+      <Text
+        content="Labels.homeFeed.UnlockExclusiveFeatures"
+        style={[styles.text, { color: fontColor }]}
+      />
+    </Card>
+    // </TouchableOpacity>
   );
 };
 export default AdvertiseView;
