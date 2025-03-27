@@ -35,11 +35,7 @@ const TabHeader = ({
 
     const getIcon = (item: string) => {
       if (item === 'Labels.setStatus.Resting') {
-        return (
-          <View style={styles.marginTop7}>
-            <Resting />
-          </View>
-        );
+        return <Resting />;
       } else if (item === 'Labels.setStatus.LookingToPlay') {
         return <LookingToPlay />;
       } else if (item === 'Labels.setStatus.OnTheCourts') {
