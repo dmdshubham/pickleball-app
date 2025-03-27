@@ -444,14 +444,14 @@ const UserProfile = ({}) => {
               ]}
             />
             <TouchableOpacity
-              onPress={() => navigate(SET_STATUS_NAVIGATOR)}
+              onPress={() => navigate(PENDING_INVITE)}
               style={styles.statusIcon}>
               {getIcon(userStatus)}
             </TouchableOpacity>
           </View>
           <TouchableOpacity
             style={styles.addressContainer}
-            onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
+            onPress={() => navigate(PENDING_INVITE)}>
             <Text
               content={userStatus}
               style={styles.userStatus}

@@ -44,8 +44,11 @@ const PendingInvite = () => {
                 />
               )}
               <View style={styles.marginLeft16}>
-                <Text content={item.name} />
-                <Text content={item.address} />
+                <Text style={styles.textStyle} content={item.name} />
+                <Text
+                  style={styles.locStyle}
+                  content={`${item.address} . ${item.date}`}
+                />
                 <View style={[styles.container, { marginTop: Spacing.small2 }]}>
                   <Button
                     title={'Buttons.RESEND'}

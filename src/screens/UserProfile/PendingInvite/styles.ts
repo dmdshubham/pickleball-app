@@ -5,6 +5,8 @@ import {
   Dimension,
   FlexDirection,
   Fonts,
+  FontSizes,
+  Height,
   Spacing,
 } from '@constants/common';
 
@@ -34,4 +36,11 @@ export const styles = StyleSheet.create({
     lineHeight: Spacing.large3,
   },
   marginLeft16: { marginLeft: Spacing.medium4 },
+
+  locStyle: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
+    lineHeight: Height.height20,
+  },
 });
