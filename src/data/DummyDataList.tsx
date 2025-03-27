@@ -1504,3 +1504,32 @@ export const gameData = [
     gameType: 'Round robin',
   },
 ];
+
+export const courtAccessItems = [
+  { id: 'unknown', name: 'Unknown ' },
+  { id: 'free', name: 'Free' },
+  { id: 'membership required', name: 'Membership Required' },
+  {
+    id: 'one entry fee + each time fee',
+    name: 'One Entry Fee + Each Time Fee',
+  },
+  { id: 'fee each time', name: 'Fee Each Time' },
+  { id: 'court rental only', name: 'Court Rental Only' },
+];
+export const courtPublicPrivateData = [
+  { id: 1, label: 'Available to the Public ', isSelected: false },
+  { id: 2, label: 'Private Courts', isSelected: false },
+];
+
+export const clubOrCourtData = [
+  {
+    id: 1,
+    label: 'This is a Club',
+    description: 'If this is a facility select this option',
+  },
+  {
+    id: 2,
+    label: 'This is a Court',
+    description: 'If this is a park, private facility, etc. select this option',
+  },
+];
