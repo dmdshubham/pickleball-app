@@ -63,6 +63,7 @@ import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import { ShowGlobalToast } from './toastProvider';
 import { DropdownItemProps } from '@components/CustomDropdown/Types';
+import tzLookup from 'tz-lookup';
 
 if (isAndroid) {
   if (UIManager.setLayoutAnimationEnabledExperimental) {
@@ -126,6 +127,11 @@ export const calculateRadiusInMeter = (radius: number) =>
 
 export const convertMeterToKM = (meter: number) => (meter / 1000).toFixed(2); // 1 km = 1000 mtrs
 
+const getFormattedTimeZone = (latitude: number, longitude: number): string => {
+  const timeZone = tzLookup(latitude, longitude);
+  return moment.tz(timeZone).format('zz'); // Example: "IST"
+};
+
 export const getCurrentPosition = async () => {
   return new Promise<{
     latitude: number;
@@ -134,12 +140,15 @@ export const getCurrentPosition = async () => {
     longitudeDelta: number;
   }>((resolve, reject) => {
     Geolocation.getCurrentPosition(
-      position => {
+      async position => {
+        const { latitude, longitude } = position.coords;
+        const timeZone = getFormattedTimeZone(latitude, longitude);
         const location = {
           latitude: position.coords.latitude,
           longitude: position.coords.longitude,
           latitudeDelta: LocationDeltas.LATITUDE_DELTA,
           longitudeDelta: LocationDeltas.LONGITUDE_DELTA,
+          timeZone,
         };
         resolve(location);
       },

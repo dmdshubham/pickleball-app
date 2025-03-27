@@ -39,11 +39,11 @@ export const styles = StyleSheet.create({
   heading: {
     color: Color.white,
     fontFamily: Fonts.workSansBold,
-    fontSize: FontSizes.fontMedium1,
+    fontSize: FontSizes.fontMedium3,
   },
   subheading: {
     color: Color.white,
-    fontSize: FontSizes.fontSmall2,
+    fontSize: FontSizes.fontSmall4,
     fontFamily: Fonts.workSansSemiBold,
   },
   bgImage: {

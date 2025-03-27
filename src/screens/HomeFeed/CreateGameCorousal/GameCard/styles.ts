@@ -16,13 +16,12 @@ export const styles = StyleSheet.create({
   },
   name: {
     fontSize: FontSizes.fontLarge2,
-    fontFamily: Fonts.workSansMedium,
-    marginBottom: Spacing.medium4,
+    fontFamily: Fonts.workSansSemiBold,
+    marginVertical: Spacing.small4,
     color: Color.softViolet,
-    marginTop: Spacing.small4,
   },
   description: {
-    fontSize: FontSizes.fontSmall2,
+    fontSize: FontSizes.fontSmall4,
     color: Color.white,
     fontFamily: Fonts.workSansRegular,
   },

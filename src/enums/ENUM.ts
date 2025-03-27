@@ -305,6 +305,7 @@ export enum BracketBuilderEnum {
   NOT_PLAYING = 'NotPlaying',
   WAITING = 'Waitlisted',
   PENDING = 'Pending',
+  ACTIVE = 'Active',
 }
 
 export enum BracketFormatEnum {

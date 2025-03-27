@@ -8,6 +8,7 @@ interface StepHeaderPorps {
   subHeading?: string;
   styles?: Object;
   additionalText?: string;
+  subHeadingStyle?: Object;
 }
 
 const StepHeader = ({
@@ -15,6 +16,7 @@ const StepHeader = ({
   subHeading,
   styles,
   additionalText,
+  subHeadingStyle,
 }: StepHeaderPorps) => {
   const { theme } = useTheme();
   const globalStyles = commonStyles(theme);
@@ -29,7 +31,10 @@ const StepHeader = ({
       ) : null}
 
       {subHeading ? (
-        <Text style={globalStyles.subHeading} content={subHeading} />
+        <Text
+          style={[globalStyles.subHeading, subHeadingStyle]}
+          content={subHeading}
+        />
       ) : null}
     </>
   );

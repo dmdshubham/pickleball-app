@@ -8,7 +8,11 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
+  Percentages,
   Spacing,
+  Thickness,
+  Width,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
@@ -61,4 +65,51 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontLarge2,
     marginBottom: Spacing.large3,
   },
+  rowInputWrapper: {
+    flexDirection: FlexDirection.row,
+    marginTop: Spacing.small4,
+  },
+  countryCodeWrapper: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    paddingVertical: Spacing.small4,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+    height: Spacing.xxxLarge3,
+  },
+  inputWrapper: {
+    flex: Spacing.xSmall1,
+    marginLeft: Spacing.small4,
+  },
+  innerInputStyle: {
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+    height: Spacing.xxxLarge3,
+  },
+  inputStyle: {
+    borderBottomWidth: BorderWidth.extraSmall,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
+  },
+  inputContainerStyle: {
+    marginTop: Spacing.large1,
+  },
+  inputContainerStyle24: {
+    marginTop: Spacing.large3,
+
+  },
+  parentStyle:{
+    marginBottom:Width.width0
+  },
+  divider:{
+    width: Percentages.hundred,
+    height: Height.height1,
+    marginVertical: Spacing.medium4,
+    backgroundColor: Color.tabUnselected,
+  }
+  
 });

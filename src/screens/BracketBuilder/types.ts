@@ -12,6 +12,7 @@ import {
   ViewProps,
   ViewStyle,
 } from 'react-native';
+import { ReactNode } from 'react';
 
 export interface CardData {
   title: string;
@@ -41,7 +42,6 @@ export interface SwitchHeaderButtonProps {
 export interface GameCardItemProps {
   gameTitle: string;
   players: number | string;
-  roundName: string;
   gameLevel: string;
   age: string;
   date: string;
@@ -49,13 +49,13 @@ export interface GameCardItemProps {
   onPressOptions: (val: string | number) => void;
   onPressGame: () => void;
   isOrganizer: boolean;
+  formatIcon: ReactNode;
 }
 
 export interface InviteGameCardProps {
   tournamentName: string;
   age: string;
   players: number | string;
-  gameFormat: string;
   inviterName: string;
   inviterUserImg: string;
   date: string;
@@ -65,6 +65,7 @@ export interface InviteGameCardProps {
   declineInvitedGame: () => void;
   onPressInviteCard: () => void;
   ratingRange: string;
+  formatIcon: ReactNode;
 }
 
 export interface AbsoluteOptionsProps {

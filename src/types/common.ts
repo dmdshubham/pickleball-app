@@ -94,6 +94,7 @@ export interface CustomMapProps extends MapViewProps {
   isCourtIconAsMarker?: boolean;
   isFavoriteCourt?: boolean;
   isCurrentLocationMarker?: boolean;
+  handlePlusRedirect?:()=>void
 }
 
 export interface DropDownListProps {
