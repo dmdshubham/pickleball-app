@@ -1,0 +1,37 @@
+import { StyleSheet } from 'react-native';
+import {
+  Alignment,
+  Color,
+  Dimension,
+  FlexDirection,
+  Fonts,
+  Spacing,
+} from '@constants/common';
+
+export const styles = StyleSheet.create({
+  safeAreaStyle: {
+    backgroundColor: Color.black,
+    flexGrow: 1,
+  },
+  container: {
+    marginTop: Spacing.large3,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  userImageUrl: {
+    height: Dimension.xLarge3,
+    width: Dimension.xLarge3,
+    borderRadius: Dimension.xLarge3 / 2,
+  },
+  btnStyle: {
+    height: Spacing.xLarge2,
+    width: Spacing.spacing100,
+    marginLeft: Spacing.medium2,
+  },
+  textStyle: {
+    color: Color.white,
+    fontSize: Spacing.medium4,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.large3,
+  },
+});

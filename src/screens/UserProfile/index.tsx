@@ -49,6 +49,7 @@ import {
   YOUR_PROFILE,
   PICKUP_CREATED_GAMES,
   SET_STATUS_NAVIGATOR,
+  PENDING_INVITE,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
