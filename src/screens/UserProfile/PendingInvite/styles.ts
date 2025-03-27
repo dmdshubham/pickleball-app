@@ -26,7 +26,6 @@ export const styles = StyleSheet.create({
   btnStyle: {
     height: Spacing.xLarge2,
     width: Spacing.spacing100,
-    marginLeft: Spacing.medium2,
   },
   textStyle: {
     color: Color.white,
@@ -34,4 +33,5 @@ export const styles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
     lineHeight: Spacing.large3,
   },
+  marginLeft16: { marginLeft: Spacing.medium4 },
 });

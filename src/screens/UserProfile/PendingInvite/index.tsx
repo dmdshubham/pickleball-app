@@ -43,7 +43,7 @@ const PendingInvite = () => {
                   width={Dimension.xLarge3}
                 />
               )}
-              <View>
+              <View style={styles.marginLeft16}>
                 <Text content={item.name} />
                 <Text content={item.address} />
                 <View style={[styles.container, { marginTop: Spacing.small2 }]}>
@@ -59,7 +59,7 @@ const PendingInvite = () => {
                     role={ButtonRole.transparentContainerYellow}
                     onPress={() => {}}
                     titleStyle={styles.textStyle}
-                    style={styles.btnStyle}
+                    style={[styles.btnStyle, { marginLeft: Spacing.medium2 }]}
                   />
                 </View>
               </View>
