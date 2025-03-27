@@ -3,13 +3,19 @@ import PlusLogo from '@assets/images/plusLogo';
 import Card from '@components/Card';
 import Text from '@components/Text';
 import { Color, CountInt, Percentages } from '@constants/common';
-import { TouchableOpacity, View } from 'react-native';
+import { TextStyle, View, ViewStyle } from 'react-native';
 import { styles } from './styles';
 import ColorPalette from '@styles/theme/Palette';
 import { useEffect, useState } from 'react';
 import RevenueCatUI, { PAYWALL_RESULT } from 'react-native-purchases-ui';
 
-const AdvertiseView = () => {
+const AdvertiseView = ({
+  customStyle = {},
+  titleStyle = {},
+}: {
+  customStyle?: ViewStyle;
+  titleStyle?: TextStyle;
+}) => {
   const [fontColor, setFontColor] = useState<string>(Color.white);
   const [backgroundColor, setBackgroundColor] = useState<string>(
     Color.chineseBlack,
@@ -47,15 +53,15 @@ const AdvertiseView = () => {
     console.log('paywallResult', paywallResult);
 
     switch (paywallResult) {
-    case PAYWALL_RESULT.NOT_PRESENTED:
-    case PAYWALL_RESULT.ERROR:
-    case PAYWALL_RESULT.CANCELLED:
-      return false;
-    case PAYWALL_RESULT.PURCHASED:
-    case PAYWALL_RESULT.RESTORED:
-      return true;
-    default:
-      return false;
+      case PAYWALL_RESULT.NOT_PRESENTED:
+      case PAYWALL_RESULT.ERROR:
+      case PAYWALL_RESULT.CANCELLED:
+        return false;
+      case PAYWALL_RESULT.PURCHASED:
+      case PAYWALL_RESULT.RESTORED:
+        return true;
+      default:
+        return false;
     }
   }
 
@@ -74,19 +80,21 @@ const AdvertiseView = () => {
   // }
 
   return (
-    // <TouchableOpacity onPress={presentPaywall}> TODO: will do it in the upcoming PR
     <Card
-      cardStyle={[styles.container, { backgroundColor: backgroundColor }]}>
+      cardStyle={[
+        styles.container,
+        { backgroundColor: backgroundColor },
+        customStyle,
+      ]}>
       <PickleballGo width={Percentages.percent35} />
       <View style={styles.plusLogo}>
         <PlusLogo width={Percentages.percent27} />
       </View>
       <Text
         content="Labels.homeFeed.UnlockExclusiveFeatures"
-        style={[styles.text, { color: fontColor }]}
+        style={[styles.text, { color: fontColor }, titleStyle]}
       />
     </Card>
-    // </TouchableOpacity>
   );
 };
 export default AdvertiseView;
