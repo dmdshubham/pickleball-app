@@ -85,7 +85,7 @@ const ExploreFeed = ({ route }) => {
       return;
     }
 
-    const tabName = route?.params?.tabName;
+    const tabName = route?.params?.tabName || Labels.exploreScreen.CourtAndClub;
     const tabMapping = {
       [Labels.exploreScreen.Games]: { label: Labels.exploreScreen.Games },
       [Labels.exploreScreen.CourtAndClub]: {

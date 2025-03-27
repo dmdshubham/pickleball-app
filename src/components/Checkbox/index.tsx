@@ -32,7 +32,7 @@ const RNCheckBox = (checkBox: CheckBoxProp) => (
         checkBox.callBack(checkBox.title, selected);
       }}
       style={styles.checkbox}
-      tintColors={{ true: Color.arcticLime, false: Color.cadetGrey }}
+      tintColors={{ true: Color.arcticLime, false: Color.lightGrey }}
       onCheckColor={Color.arcticLime}
       onTintColor={Color.arcticLime}
     />

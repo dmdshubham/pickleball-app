@@ -44,6 +44,14 @@ export const getAmenitiesAPI = async () => {
   const response = await getData(`${API_ENDPOINTS.GET_AMENITIES}`);
   return response;
 };
+export const getSurfaceAPI = async () => {
+  const response = await getData(`${API_ENDPOINTS.GET_ALL_COURT_SURFACE}`);
+  return response;
+};
+export const getCourtTypeAPI = async () => {
+  const response = await getData(`${API_ENDPOINTS.GET_ALL_COURT_TYPE}`);
+  return response;
+};
 
 export const getCourtsNetlinesSurfaces = async () => {
   const response = await getData(`${API_ENDPOINTS.COURT_INFO}`);
@@ -82,5 +90,14 @@ export const getCombinedCourts = async (params, page = 1, limit = 25) => {
 
 export const postJoinCourtById = async (courtId: string) => {
   const response = await postData(`${API_ENDPOINTS.JOIN_COURT}/` + courtId, {});
+  return response;
+};
+
+export const getCountryAPI = async () => {
+  const response = await getData(`${API_ENDPOINTS.GET_COUNTRY}`);
+  return response;
+};
+export const getStateAPI = async (params) => {
+  const response = await getData(`${API_ENDPOINTS.GET_STATES}?country=${params.country}`);
   return response;
 };

@@ -1,6 +1,6 @@
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
-import { getCourtsNetlinesSurfaces } from '@apis/Services/courtsApiService';
+import { getCourtsNetlinesSurfaces, getCourtTypeAPI, getSurfaceAPI } from '@apis/Services/courtsApiService';
 import { SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
@@ -16,6 +16,30 @@ export const getNetlinesAndSurfaces = createAsyncThunk(
     }
   },
 );
+export const getAllCourtSurface = createAsyncThunk(
+  `${SliceNames.netlines}/getcourtSurface`,
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getSurfaceAPI();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_COURT_NET_LINES_SURFACES);
+      return rejectWithValue(error);
+    }
+  },
+);
+export const getAllCourtType = createAsyncThunk(
+  `${SliceNames.netlines}/getCourtType`,
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await getCourtTypeAPI();
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_COURT_NET_LINES_SURFACES);
+      return rejectWithValue(error);
+    }
+  },
+);
 
 const netlinesAndSurfacesSlice = createSlice({
   name: SliceNames.netlines,
@@ -23,6 +47,8 @@ const netlinesAndSurfacesSlice = createSlice({
     netlines: null,
     loading: false,
     error: null,
+    courtType:null,
+    courtSurface:null
   },
   reducers: {
     clearUserState: state => {
@@ -40,6 +66,32 @@ const netlinesAndSurfacesSlice = createSlice({
         state.netlines = action.payload;
       })
       .addCase(getNetlinesAndSurfaces.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+      builder
+      .addCase(getAllCourtSurface.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getAllCourtSurface.fulfilled, (state, action) => {
+        state.loading = false;
+        state.courtSurface = action.payload;
+      })
+      .addCase(getAllCourtSurface.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      });
+      builder
+      .addCase(getAllCourtType.pending, state => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(getAllCourtType.fulfilled, (state, action) => {
+        state.loading = false;
+        state.courtType = action.payload;
+      })
+      .addCase(getAllCourtType.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       });

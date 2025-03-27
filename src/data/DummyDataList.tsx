@@ -1517,19 +1517,32 @@ export const courtAccessItems = [
   { id: 'court rental only', name: 'Court Rental Only' },
 ];
 export const courtPublicPrivateData = [
-  { id: 1, label: 'Available to the Public ', isSelected: false },
-  { id: 2, label: 'Private Courts', isSelected: false },
+  {
+    id: 'Public',
+    label: 'Available to the Public ',
+    isSelected: false,
+    description: 'Example: a park or club with or without membership fees',
+  },
+  {
+    id: 'Private',
+    label: 'Private Courts',
+    isSelected: false,
+    description: 'Example: a court at someones home',
+  },
 ];
 
 export const clubOrCourtData = [
   {
     id: 1,
     label: 'This is a Club',
-    description: 'If this is a facility select this option',
+    description:
+      'If this is a facility or there is a check-in desk to enter select this option',
+    isClub: true,
   },
   {
     id: 2,
     label: 'This is a Court',
-    description: 'If this is a park, private facility, etc. select this option',
+    description: 'If this is a park, private court, etc. select this option',
+    isClub: false,
   },
 ];

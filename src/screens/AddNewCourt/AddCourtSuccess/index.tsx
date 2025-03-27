@@ -91,7 +91,7 @@ const AddCourtSuccess = () => {
                 <FlatList
                   data={courtDetails[0]?.net_lines}
                   numColumns={2}
-                  keyExtractor={item => item.id}
+                  keyExtractor={item => item?.id}
                   renderItem={({ item }) =>
                     renderCombinedCourtInfo(item, CourtFeatures.NETLINES)
                   }
@@ -100,7 +100,7 @@ const AddCourtSuccess = () => {
               <Text
                 style={styles.facilitiesStyle}
                 content={courtDetails[0]?.amenities
-                  .map(item => item.Name)
+                  .map(item => item?.Name)
                   .join(' • ')}
               />
               <View style={styles.bottomSpace}>

@@ -429,8 +429,10 @@ export enum Width {
   width2 = 2,
   width3 = 3,
   width5 = 5,
+  width10 = 10,
   width16 = 16,
   width20 = 20,
+  width24 = 24,
   width26 = 26,
   width30 = 30,
   width35 = 35,
@@ -623,6 +625,7 @@ export enum SliceNames {
   homeFeedStats = 'homeFeedStats',
   eventsTourney = 'eventsTourney',
   nearByGame = 'nearbyGame',
+  stateAndCountry='stateAndCountry'
 }
 
 export enum GameType {

@@ -89,7 +89,7 @@
     "PLAYING": "Playing",
     "NOT_PLAYING": "Not playing",
     "WAITING_LIST": "Waiting list",
-    "ACTIVE":"Active"
+    "ACTIVE": "Active"
   },
 
   "Placeholders": {
@@ -309,7 +309,7 @@
       "EmptyCourt": "No Clubs or Courts available right now",
       "ClubAndCourts": "Clubs & Courts",
       "Website": "Website",
-      "VenueName": "Venue Name",
+      "VenueName": "Venue Name *",
       "VanuePlaceholder": "E.g. Camilla’s Home Court"
     },
     "gameScreen": {
@@ -583,15 +583,15 @@
       "Add_Court": "Add court image",
       "numberPlaceholder": "Unknown",
       "numberSubTitle": "Max of 100. Leave blank if unknown.",
-      "City": "City",
+      "City": "City *",
       "CityPlaceholder": "Enter City",
-      "State": "State",
+      "State": "State *",
       "StatePlaceholder": "Enter State",
-      "Country": "Country",
+      "Country": "Country *",
       "CountryPlaceholder": "Enter Country",
-      "Zip": "Zip",
+      "Zip": "Zip *",
       "ZipPlaceholder": "Enter zipcode",
-      "Address": "Address",
+      "Address": "Address *",
       "AddressPlaceholder": "Enter Address",
       "NumberOfIndoreCourt": "Number of Indoor Courts",
       "NumberOfOutdoorCourt": "Number of Outdoor Courts"
