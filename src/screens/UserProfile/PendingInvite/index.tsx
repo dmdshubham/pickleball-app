@@ -31,25 +31,28 @@ const PendingInvite = () => {
         renderItem={({ item }) => {
           return (
             <View style={styles.container}>
-              {item?.imageUrl ? (
-                <Image
-                  source={{ uri: item.imageUrl }}
-                  resizeMode={ResizeMode.cover}
-                  style={styles.userImageUrl}
-                />
-              ) : (
-                <DefaultUserImg
-                  height={Dimension.xLarge3}
-                  width={Dimension.xLarge3}
-                />
-              )}
+              <View style={styles.imageView}>
+                {item?.imageUrl ? (
+                  <Image
+                    source={{ uri: item.imageUrl }}
+                    resizeMode={ResizeMode.cover}
+                    style={styles.userImageUrl}
+                  />
+                ) : (
+                  <DefaultUserImg
+                    height={Dimension.medium4}
+                    width={Dimension.medium4}
+                  />
+                )}
+              </View>
               <View style={styles.marginLeft16}>
                 <Text style={styles.textStyle} content={item.name} />
                 <Text
                   style={styles.locStyle}
                   content={`${item.address} . ${item.date}`}
                 />
-                <View style={[styles.container, { marginTop: Spacing.small2 }]}>
+                <View
+                  style={[styles.btnContainer, { marginTop: Spacing.small2 }]}>
                   <Button
                     title={'Buttons.RESEND'}
                     role={ButtonRole.primary}
