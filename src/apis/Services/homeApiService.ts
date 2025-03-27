@@ -78,7 +78,7 @@ export const getPickupUpcomingGameApi = async (
   } catch (errror) {}
 };
 
-export const homeFeedStatsApi = async () => {
-  const response = await getData(API_ENDPOINTS.HOME_FEED_STATS);
+export const homeFeedStatsApi = async ({ lat, long }) => {
+  const response = await getData(`${API_ENDPOINTS.HOME_FEED_STATS}?lat=${lat}&long=${long}`);
   return response;
 };
