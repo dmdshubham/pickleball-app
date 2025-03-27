@@ -49,7 +49,6 @@ import {
   YOUR_PROFILE,
   PICKUP_CREATED_GAMES,
   SET_STATUS_NAVIGATOR,
-  PENDING_INVITE,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -444,14 +443,14 @@ const UserProfile = ({}) => {
               ]}
             />
             <TouchableOpacity
-              onPress={() => navigate(PENDING_INVITE)}
+              onPress={() => navigate(SET_STATUS_NAVIGATOR)}
               style={styles.statusIcon}>
               {getIcon(userStatus)}
             </TouchableOpacity>
           </View>
           <TouchableOpacity
             style={styles.addressContainer}
-            onPress={() => navigate(PENDING_INVITE)}>
+            onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
             <Text
               content={userStatus}
               style={styles.userStatus}

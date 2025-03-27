@@ -21,4 +21,10 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.large3,
   },
   marginBottom200: { marginBottom: Spacing.spacing198 },
+  contentStyle: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Height.height24,
+    color: Color.white,
+  },
 });

@@ -6,6 +6,7 @@ import { FlatList } from 'react-native-gesture-handler';
 import ListComponent from '../component/ListComponent';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useState } from 'react';
+import CommonAlertModal from '@components/CommonAlertModal';
 
 const dummyData = [
   { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
@@ -21,6 +22,7 @@ const dummyData = [
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
   const [filteredData, setFilteredData] = useState(dummyData);
+  const [isVisible, setIsVisible] = useState(false);
 
   const handleSearch = (value: string) => setSearchText(value);
 
@@ -52,8 +54,18 @@ const RequestList = () => {
             item={item}
             button1Title={'Buttons.CONFIRM'}
             button2Title={'Buttons.DECLINE'}
+            onPressButton1={() => {}}
+            onPressButton2={() => setIsVisible(true)}
           />
         )}
+      />
+      <CommonAlertModal
+        showBlurBackground
+        isSheetVisible={isVisible}
+        onPressFilledButton={() => setIsVisible(false)} // call start over api here with pool ids
+        onPressTransparentButton={() => setIsVisible(false)}
+        content={'Labels.myAccount.declineRequestMsg'}
+        contentStyle={styles.contentStyle}
       />
     </SafeAreaView>
   );

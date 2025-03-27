@@ -566,7 +566,9 @@
       "qrCode": "QR Code",
       "blockedAccounts": "Blocked Accounts",
       "addPhone": "Add phone",
-      "addPhoneNumber": "Add phone number"
+      "addPhoneNumber": "Add phone number",
+      "deleteRequestMsg": "Are you sure you want to delete this request?",
+      "declineRequestMsg": "Are you sure you want to decline this request?"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court",

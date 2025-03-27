@@ -15,12 +15,16 @@ interface ListComponentProps {
   item: { name: string; imageUrl?: string; date: string; address: string };
   button1Title: string;
   button2Title: string;
+  onPressButton1: () => void;
+  onPressButton2: () => void;
 }
 
 const ListComponent = ({
   item,
   button1Title,
   button2Title,
+  onPressButton1,
+  onPressButton2,
 }: ListComponentProps) => {
   return (
     <View style={styles.container}>
@@ -48,14 +52,14 @@ const ListComponent = ({
           <Button
             title={button1Title}
             role={ButtonRole.primary}
-            onPress={() => {}}
+            onPress={onPressButton1}
             style={styles.btnStyle}
             titleStyle={[styles.textStyle, { color: Color.black }]}
           />
           <Button
             title={button2Title}
             role={ButtonRole.transparentContainerYellow}
-            onPress={() => {}}
+            onPress={onPressButton2}
             titleStyle={styles.textStyle}
             style={[styles.btnStyle, { marginLeft: Spacing.medium2 }]}
           />
