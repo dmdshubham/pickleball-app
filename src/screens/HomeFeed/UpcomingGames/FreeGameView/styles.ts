@@ -23,6 +23,10 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.flex_start,
     flexDirection: FlexDirection.row
   },
+  inlineContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center
+  },
   emoji: {
     fontSize: FontSizes.fontMedium5,
     marginTop: Spacing.small2,
@@ -30,7 +34,7 @@ export const styles = StyleSheet.create({
   subText: {
     fontSize: FontSizes.fontSmall4,
     fontFamily: Fonts.workSansMedium,
-    lineHeight: Height.height16,
+    lineHeight: Height.height24,
     flexShrink: Dimension.xxxxSmall2,
     color: Color.white,
   },

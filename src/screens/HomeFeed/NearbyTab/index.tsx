@@ -226,6 +226,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
           <GameList />
           <HorizontalRule style={styles.horizontalRule} />
           <CardGrid handleOnPress={handleOnPress} statsData={statsData} />
+          
           <AdvertiseView />
           <HomeAdBanner />
           <GameCarousel />
