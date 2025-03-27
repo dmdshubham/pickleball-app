@@ -16,6 +16,7 @@ export const styles = StyleSheet.create({
     flexGrow: 1,
   },
   container: {
+    marginHorizontal: Spacing.large3,
     marginTop: Spacing.large3,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
