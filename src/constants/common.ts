@@ -79,6 +79,7 @@ export enum Color {
   shadowGray = '#615F66',
   statusRed = '#B42318',
   textLight = '#D5D7DA',
+  textGray = '#E7E7E7'
 }
 
 export enum BorderRadius {
