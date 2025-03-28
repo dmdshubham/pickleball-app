@@ -943,12 +943,6 @@ export const GameCardOptionsData = [
   },
 ];
 
-export const bracketTypeData = [
-  { label: 'Doubles', value: 1 },
-  { label: 'Mixed', value: 2 },
-  { label: 'Singles', value: 3 },
-  { label: 'Skinny', value: 4 },
-];
 export const goingMemberList = [
   {
     first_name: 'Tamil',
