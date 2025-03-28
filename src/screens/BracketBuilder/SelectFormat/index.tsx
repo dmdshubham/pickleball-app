@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FlatList, View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { RouteProp, useRoute } from '@react-navigation/native';
@@ -8,12 +9,15 @@ import { BracketBuilderEnum, BracketFormatEnum } from '@enums/ENUM';
 import Card from '@components/BracketBuilder/UI/PickupPickleball/card';
 import { RootStackParamList } from '../../../types/navigationTypes';
 import { selectFormatStyles } from './styles';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 type SelectFormatRoutProps = RouteProp<RootStackParamList, 'SelectFormat'>;
 
 const SelectFormat = () => {
   const route = useRoute<SelectFormatRoutProps>();
   const { pickupGameOption, listFormatData } = route.params;
+  const [showComingSoonModal, setShowComingSoonModal] =
+    useState<boolean>(false);
 
   const _handleCreateAndPlay = (val: string, id: number | string) => {
     switch (val) {
@@ -30,14 +34,19 @@ const SelectFormat = () => {
         });
         break;
       case BracketFormatEnum.KING_OF_THE_COURT:
-        navigate(screens.CREATE_AND_PLAY, {
-          titleName: BracketFormatEnum.KING_OF_THE_COURT,
-        });
+        setShowComingSoonModal(true);
         break;
       case BracketFormatEnum.DUPR_RATING_SESSION:
-        navigate(screens.CREATE_AND_PLAY, {
-          titleName: BracketFormatEnum.DUPR_RATING_SESSION,
-        });
+        setShowComingSoonModal(true);
+        break;
+      case BracketFormatEnum.TEAM:
+        setShowComingSoonModal(true);
+        break;
+      case BracketFormatEnum.SINGLE_ELIMINATION:
+        setShowComingSoonModal(true);
+        break;
+      case BracketFormatEnum.DOUBLE_ELIMINATION:
+        setShowComingSoonModal(true);
         break;
       default:
         break;
@@ -64,6 +73,21 @@ const SelectFormat = () => {
           gameFormatId: id,
           routeFrom: screens.BRACKET_BUILDER,
         });
+        break;
+      case BracketFormatEnum.KING_OF_THE_COURT:
+        setShowComingSoonModal(true);
+        break;
+      case BracketFormatEnum.DUPR_RATING_SESSION:
+        setShowComingSoonModal(true);
+        break;
+      case BracketFormatEnum.TEAM:
+        setShowComingSoonModal(true);
+        break;
+      case BracketFormatEnum.SINGLE_ELIMINATION:
+        setShowComingSoonModal(true);
+        break;
+      case BracketFormatEnum.DOUBLE_ELIMINATION:
+        setShowComingSoonModal(true);
         break;
       default:
         break;
@@ -106,6 +130,10 @@ const SelectFormat = () => {
           )}
         />
       </View>
+      <ComingSoonModal
+        onRequestClose={() => setShowComingSoonModal(false)}
+        visible={showComingSoonModal}
+      />
     </CommonSafeAreaView>
   );
 };

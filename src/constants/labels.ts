@@ -637,6 +637,7 @@ export const Labels = {
     following: 'Following',
     profile: 'Profile',
     share: 'Share',
+    shareYourProfile: 'Share your profile',
     unfollow: 'Unfollow',
     block: 'Block',
     blockList: 'Blocked account',

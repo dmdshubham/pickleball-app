@@ -2,6 +2,7 @@ import { BracketFormatEnum } from '@enums/ENUM';
 import {
   GetPickupGameResponseTypes,
   UpdatedMatchesType,
+  UserDataTypeProps,
 } from '../../types/common';
 import {
   FlatList,
@@ -530,6 +531,9 @@ export interface InvitationComponentTypeProps {
 
 export interface UserStatusComponentTypeProps {
   onPressUpdate: () => void;
+  userData: UserDataTypeProps | null;
+  userStatus?: string;
+  style?: ViewProps['style'];
 }
 
 export interface GameDayTypeProps {
