@@ -2,12 +2,11 @@ import React from 'react';
 import { View, TouchableOpacity, Share } from 'react-native';
 import { InviteLinkProps } from './types';
 import Text from '@components/Text';
-import { Labels } from '@constants/labels';
 import { styles } from './styles';
 import { Fonts, FontSizes } from '@constants/common';
 import { LinkIcon, ShareIcon } from '@assets/images';
 
-const InviteLink = ({ link, title }: InviteLinkProps) => {
+const InviteLink = ({ link, title, style }: InviteLinkProps) => {
   const shareLink = async () => {
     const result = await Share.share({
       message: link,
@@ -21,7 +20,7 @@ const InviteLink = ({ link, title }: InviteLinkProps) => {
         fontSize={FontSizes.fontMedium1}
         fontFamily={Fonts.workSansMedium}
       />
-      <View style={styles.linkContainer}>
+      <View style={[styles.linkContainer, style]}>
         <View style={styles.rowCenter}>
           <LinkIcon />
           <Text
