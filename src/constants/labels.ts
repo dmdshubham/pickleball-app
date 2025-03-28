@@ -218,6 +218,7 @@ export const Labels = {
     Rate_Yourself_Sub_Heading:
       'Not an issue! You can still match games in PickleballGo without a DUPR ID, but to help us create the optimal matchups, sign up for DUPR here - completely free.',
     Singles: 'Singles',
+    Doubles: 'Doubles',
     Skinny_Singles: 'Skinny Singles',
     Mixed_Doubles: 'Mixed Doubles',
     What_Rating_Am_I: 'What rating am I?',
@@ -270,10 +271,10 @@ export const Labels = {
       'Allow access to your location to see all the courts near you.',
     NoLocationFriendsText:
       'Allow access to your location to see all the friends near you.',
-    CourtAndClub:'Clubs & Courts',
-    LookingToPlay:'Looking to play',
-    ShowOnlyFavorites:'Show only favorites',
-    EmptyCourt: 'No Clubs or Courts available right now'
+    CourtAndClub: 'Clubs & Courts',
+    LookingToPlay: 'Looking to play',
+    ShowOnlyFavorites: 'Show only favorites',
+    EmptyCourt: 'No Clubs or Courts available right now',
   },
   gameScreen: {
     Game: 'Game',
@@ -415,6 +416,8 @@ export const Labels = {
     All_Available_Times: 'All my available times',
     pleaseSelect: 'Please select courts and availability.',
     Loading_More: '"Loading more..."',
+    on: 'On',
+    off: 'Off',
   },
   savedGames: {
     winnerNote: 'Congrats, you won your game!',
@@ -433,6 +436,8 @@ export const Labels = {
     nickname: 'Nickname',
     university: 'University',
     emailExample: 'e.g. johndoe@university.com',
+    notConnected: 'Not Connected',
+    startImportingContacts: 'Start importing contacts',
     addStudentNote:
       'Please add your student email address to be added to your University’s Pickleball group.',
     updateYourProfile: 'Update your profile here.',
@@ -450,6 +455,15 @@ export const Labels = {
     personalInfo: 'Personal info',
     playerProfile: 'Player profile',
     bio: 'Bio',
+    myGroups: 'My Groups',
+    friends: 'Friends',
+    myGames: 'My Games',
+    pendingResults: 'Pending results',
+    clubsNCourts: 'Clubs & Courts',
+    ghostMode: 'Ghost mode',
+    showQRCode: 'Show QR Code',
+    scanQRCode: 'Scan QR Code',
+    blockedAccounts: 'Blocked accounts',
     tellUsAboutYourSelf: 'Tell us more about yourself...',
     gender: 'Gender',
     distanceWilling: 'Distance willing to travel',

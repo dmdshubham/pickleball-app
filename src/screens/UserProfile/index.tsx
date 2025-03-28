@@ -11,7 +11,7 @@ import Text from '@components/Text';
 import { styles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate, push } from '@utils/navUtils';
-import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, DuprLogo, QrScanIcon } from '@assets/images';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
@@ -29,12 +29,16 @@ import ReportSuccessModal from './component/ReportSuccessModal';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 import {
+  ButtonRole,
   ChatEnum,
   Color,
   CountInt,
+  Flex,
   FlexDirection,
+  Height,
   IconSize,
   Length,
+  Percentages,
   Spacing,
   Thickness,
   Timeout,
@@ -50,6 +54,11 @@ import {
   PICKUP_CREATED_GAMES,
   SET_STATUS_NAVIGATOR,
   PENDING_INVITE,
+  BLOCKED_LIST,
+  DUPR_CONNECTION,
+  MY_GAMES,
+  GAME_FEED,
+  MESSAGE_FEED,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -66,7 +75,6 @@ import EmptyStateComponent from './component/EmptyStateComponent';
 import useFollowUser from '@redux/hooks/useFollowUser';
 import UserPaddleList from './component/UserPaddleList';
 import { UserPaddleDataProps } from './types';
-import { BLOCKED_LIST } from '../../constants/screens';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import useBlockUser from './hooks/useBlockUser';
 import useUnblockUser from './hooks/useUnblockUser';
@@ -82,11 +90,31 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
 import { joinPickupGame } from '@redux/reducers/bracketsSlice';
-import { Labels } from '@constants/labels';
+import { Buttons, Labels } from '@constants/labels';
 import RightChevron from '@assets/images/rightChevron';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
+import AdvertiseView from '@screens/HomeFeed/AdvertiseView';
+import {
+  DuprMenuItem,
+  MenuItem,
+  MenuOptionItem,
+  SettingItem,
+} from './MenuItems';
+import Button from '@components/Button';
+import DuprLogoNew from '@assets/images/duprLogoNew';
+import GhostIcon from '@assets/images/ghostIcon';
+import SettingIcon from '@assets/images/settingIcon';
+import ShowQRIcon from '@assets/images/showQRIcon';
+import ScanQRIcon from '@assets/images/scanQRIcon';
+import BlockedAccountIcon from '@assets/images/blockedAccountIcon';
+import ShareIconNew from '@assets/images/shareIconNew';
+import DuprDoublesIcon from '@assets/images/duprDoublesIcon';
+import DuprSinglesIcon from '@assets/images/duprSinglesIcon';
+import DuprSkinySinglesIcon from '@assets/images/duprSkinySinglesIcon';
+import moment from 'moment';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -134,6 +162,8 @@ const UserProfile = ({}) => {
   const [showScanQRCode, setShowScanQRCode] = useState<boolean>(false);
   const [QrScannedValue, setQrScannedValue] = useState<string>('');
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [isComingSoonVisible, setIsComingSoonVisible] =
+    useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
 
   useEffect(() => {
@@ -310,6 +340,11 @@ const UserProfile = ({}) => {
     setShowMyQRCode(true);
   };
 
+  const handleScanQRCode = () => {
+    setShowMyQRCode(false);
+    setShowScanQRCode(true);
+  };
+
   const onClickDetail = (tabName: string) => {
     push(USER_PROFILE_FOLLOWER_LIST, {
       userId: userId,
@@ -397,13 +432,13 @@ const UserProfile = ({}) => {
     }
   };
 
-  const getIcon = (item: string) => {
+  const getIcon = (item: string, extraStyle?: object) => {
     if (item === 'Labels.setStatus.Resting') {
-      return <Resting />;
+      return <Resting extraStyle={extraStyle} />;
     } else if (item === 'Labels.setStatus.LookingToPlay') {
-      return <LookingToPlay />;
+      return <LookingToPlay extraStyle={extraStyle} />;
     } else if (item === 'Labels.setStatus.OnTheCourts') {
-      return <OnTheCourt />;
+      return <OnTheCourt extraStyle={extraStyle} />;
     }
   };
 
@@ -417,21 +452,13 @@ const UserProfile = ({}) => {
         goBack={() => goBack()}
         title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
-        rightElement={
-          isLoggedinUser ? (
-            <Settings
-              color={Color.arcticLime}
-              width={IconSize.large3}
-              height={IconSize.large3}
-            />
-          ) : null
-        }
+        containerStyle={styles.headerContainer}
         disabledHeaderRight={false}
         onPressRightText={() => onPressSetting()}
       />
       <ScrollView>
         <View style={styles.semiContainer}>
-          <View style={styles.userprofileView}>
+          <View style={styles.actionButtons}>
             <Image
               source={
                 data?.profile_image
@@ -443,62 +470,186 @@ const UserProfile = ({}) => {
                 { borderColor: getUserStatusColor(userStatus) },
               ]}
             />
+
             <TouchableOpacity
-              onPress={() => navigate(PENDING_INVITE)}
-              style={styles.statusIcon}>
-              {getIcon(userStatus)}
+              style={[
+                styles.statusViewContainer,
+                { backgroundColor: getUserStatusColor(userStatus) },
+              ]}
+              onPress={() => navigate(SET_STATUS_NAVIGATOR)}>
+              {getIcon(userStatus, styles.iconPosition)}
+              <Text
+                content={userStatus}
+                style={styles.userStatus}
+                color={Color.black}
+              />
+              <RightChevron color={Color.black} size={Height.height14} />
             </TouchableOpacity>
           </View>
-          <TouchableOpacity
-            style={styles.addressContainer}
-            onPress={() => navigate(PENDING_INVITE)}>
+          <View style={styles.addressContainer}>
             <Text
-              content={userStatus}
-              style={styles.userStatus}
-              color={getUserStatusColor(userStatus)}
+              content={
+                data?.first_name
+                  ? data?.first_name + ' ' + data?.last_name
+                  : null
+              }
+              style={styles.userNameFont}
             />
-            <RightChevron color={getUserStatusColor(userStatus)} />
-          </TouchableOpacity>
-          <Text
-            content={
-              data?.first_name ? data?.first_name + ' ' + data?.last_name : null
-            }
-            style={styles.userNameFont}
-          />
+            <Text
+              content={
+                data?.dob
+                  ? ' ' + `(${moment().diff(moment(data?.dob), 'years')})`
+                  : ''
+              }
+              style={styles.userCountFont}
+            />
+          </View>
           <View style={styles.addressContainer}>
             {data?.city ? (
               <Text
                 content={`${data?.city}, ${data?.state} | `}
                 style={styles.userLocation}
               />
+            ) : data?.state ? (
+              <Text content={`${data?.state} | `} style={styles.userLocation} />
             ) : null}
-            <Text content={CountInt.count28} style={styles.userLocation} />
+            <Text
+              content={
+                data?.dob
+                  ? ' ' + `${moment().diff(moment(data?.dob), 'years')}`
+                  : ''
+              }
+              style={styles.userLocation}
+            />
           </View>
-
           {isLoggedinUser ? (
-            <View style={styles.actionButtons}>
-              <TouchableOpacity
-                onPress={() => handleEditPofile()}
-                style={styles.followButton}>
-                <Text
-                  content={t('Labels.myAccount.yourProfile')}
-                  style={styles.buttonText}
+            <React.Fragment>
+              <View style={styles.topRow}>
+                <MenuItem
+                  count={CountInt.count0}
+                  label={Labels.myAccount.myGroups}
+                  onPress={() => navigate(MESSAGE_FEED)}
+                  style={styles.topOptionsView}
+                  labelStyle={styles.topOptionLabelStyle}
                 />
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => handleQRCode()}
-                style={styles.followButton}>
-                <Text
-                  content={t('Labels.myAccount.qrCode')}
-                  style={styles.buttonText}
+                <MenuItem
+                  count={CountInt.count0}
+                  label={Labels.myAccount.friends}
+                  onPress={() => setIsComingSoonVisible(true)}
+                  style={styles.topOptionsView}
+                  labelStyle={styles.topOptionLabelStyle}
                 />
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={() => setSheetVisible(true)}
-                style={styles.moreButton}>
-                <Text content="•••" />
-              </TouchableOpacity>
-            </View>
+              </View>
+              <MenuItem
+                count={CountInt.count0}
+                label={Labels.myAccount.myGames}
+                onPress={() => navigate(MY_GAMES)}
+              />
+              <MenuItem
+                count={CountInt.count0}
+                label={Labels.myAccount.pendingResults}
+                onPress={() => setIsComingSoonVisible(true)}
+              />
+              <MenuItem
+                count={CountInt.count0}
+                label={Labels.myAccount.clubsNCourts}
+                onPress={() => navigate(GAME_FEED)}
+                style={styles.topOptionsView}
+              />
+              <SettingItem
+                label={Labels.myAccount.ghostMode}
+                value={false}
+                onPress={() => setIsComingSoonVisible(true)}
+              />
+              <View style={styles.duprHeraderRow}>
+                <DuprLogoNew />
+                <Text
+                  content={
+                    data?.dupr_id
+                      ? data?.dupr_id
+                      : Labels.myAccount.notConnected
+                  }
+                  style={[styles.connectDuprText, styles.marginLeft]}
+                />
+              </View>
+              {!data?.dupr_id ? (
+                <Button
+                  width={Percentages.hundred}
+                  color={Color.chineseBlack}
+                  title={Labels.myAccount.connectDupr}
+                  role={ButtonRole.duprConnectButton}
+                  titleStyle={styles.connectDuprText}
+                  style={styles.adViewContainer}
+                  onPress={() =>
+                    navigate(DUPR_CONNECTION, {
+                      title: Labels.ratings.Dupr,
+                      rightText: Labels.ratings.Help,
+                      from: MY_ACCOUNT,
+                    })
+                  }
+                />
+              ) : (
+                <View
+                  style={[
+                    styles.adViewContainer,
+                    { backgroundColor: Color.transparent },
+                  ]}>
+                  <DuprMenuItem
+                    icon={<DuprDoublesIcon />}
+                    count={data?.dupr_singles ?? CountInt.count0}
+                    label={Labels.ratings.Doubles}
+                  />
+                  <DuprMenuItem
+                    icon={<DuprSinglesIcon />}
+                    count={data?.dupr_doubles ?? CountInt.count0}
+                    label={Labels.ratings.Singles}
+                  />
+                  <DuprMenuItem
+                    icon={<DuprSkinySinglesIcon />}
+                    count={data?.skinny_singles_rating ?? CountInt.count0}
+                    label={Labels.ratings.Skinny_Singles}
+                  />
+                </View>
+              )}
+              <AdvertiseView
+                customStyle={styles.adViewContainer}
+                titleStyle={styles.adTitle}
+              />
+              <MenuOptionItem
+                label={Labels.myAccount.yourProfile}
+                icon={<SettingIcon />}
+                onPress={handleEditPofile}
+              />
+              <MenuOptionItem
+                label={Labels.myAccount.showQRCode}
+                icon={<ShowQRIcon />}
+                onPress={handleQRCode}
+              />
+              <MenuOptionItem
+                label={Labels.myAccount.scanQRCode}
+                icon={<ScanQRIcon />}
+                onPress={handleScanQRCode}
+              />
+              <MenuOptionItem
+                label={Labels.myAccount.blockedAccounts}
+                icon={<BlockedAccountIcon />}
+                onPress={onPressBlockedAccount}
+              />
+              <MenuOptionItem
+                label={Labels.contacts.share}
+                icon={<ShareIconNew />}
+                onPress={onPressShare}
+              />
+              <Button
+                width={Percentages.hundred}
+                color={Color.chineseBlack}
+                title={Labels.myAccount.startImportingContacts}
+                role={ButtonRole.duprConnectButton}
+                titleStyle={styles.connectDuprText}
+                style={[styles.adViewContainer, styles.marginBottom]}
+                onPress={() => setIsComingSoonVisible(true)}
+              />
+            </React.Fragment>
           ) : (
             <View style={styles.actionButtons}>
               <TouchableOpacity
@@ -539,60 +690,64 @@ const UserProfile = ({}) => {
         </View>
 
         {/* Tabs */}
-        <View style={styles.tabs}>
-          <TouchableOpacity
-            onPress={() => setSelectedTab(UserProfileEnum.ACTIVITIES)}
-            style={
-              selectedTab == UserProfileEnum.ACTIVITIES
-                ? styles.activeTab
-                : styles.inActiveTab
-            }>
-            <Text
-              content={t('Labels.contacts.activities')}
+        {!isLoggedinUser ? (
+          <View style={styles.tabs}>
+            <TouchableOpacity
+              onPress={() => setSelectedTab(UserProfileEnum.ACTIVITIES)}
               style={
                 selectedTab == UserProfileEnum.ACTIVITIES
-                  ? styles.activeTabText
-                  : styles.inActiveTabText
-              }
-            />
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => setSelectedTab(UserProfileEnum.PADDLES)}
-            style={
-              selectedTab == UserProfileEnum.PADDLES
-                ? styles.activeTab
-                : styles.inActiveTab
-            }>
-            <Text
-              content={t('Labels.contacts.paddles')}
+                  ? styles.activeTab
+                  : styles.inActiveTab
+              }>
+              <Text
+                content={t('Labels.contacts.activities')}
+                style={
+                  selectedTab == UserProfileEnum.ACTIVITIES
+                    ? styles.activeTabText
+                    : styles.inActiveTabText
+                }
+              />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => setSelectedTab(UserProfileEnum.PADDLES)}
               style={
                 selectedTab == UserProfileEnum.PADDLES
-                  ? styles.activeTabText
-                  : styles.inActiveTabText
-              }
-            />
-          </TouchableOpacity>
-        </View>
-        {selectedTab == UserProfileEnum.ACTIVITIES ? (
-          <FlatList
-            key="activities"
-            data={ProfileActivityData}
-            extraData={ProfileActivityData}
-            renderItem={renderLocationCard}
-            scrollEnabled={false}
-            contentContainerStyle={styles.listContainer}
-            ListEmptyComponent={() => (
-              <EmptyStateComponent
-                text={t('Labels.contacts.emptyActivityText')}
+                  ? styles.activeTab
+                  : styles.inActiveTab
+              }>
+              <Text
+                content={t('Labels.contacts.paddles')}
+                style={
+                  selectedTab == UserProfileEnum.PADDLES
+                    ? styles.activeTabText
+                    : styles.inActiveTabText
+                }
               />
-            )}
-          />
-        ) : (
-          <UserPaddleList
-            onPressPaddle={(item: UserPaddleDataProps) => onPressPaddle(item)}
-            paddleData={paddleData}
-          />
-        )}
+            </TouchableOpacity>
+          </View>
+        ) : null}
+        {!isLoggedinUser ? (
+          selectedTab == UserProfileEnum.ACTIVITIES ? (
+            <FlatList
+              key="activities"
+              data={ProfileActivityData}
+              extraData={ProfileActivityData}
+              renderItem={renderLocationCard}
+              scrollEnabled={false}
+              contentContainerStyle={styles.listContainer}
+              ListEmptyComponent={() => (
+                <EmptyStateComponent
+                  text={t('Labels.contacts.emptyActivityText')}
+                />
+              )}
+            />
+          ) : (
+            <UserPaddleList
+              onPressPaddle={(item: UserPaddleDataProps) => onPressPaddle(item)}
+              paddleData={paddleData}
+            />
+          )
+        ) : null}
       </ScrollView>
 
       <ProfileOptionModal
@@ -662,6 +817,10 @@ const UserProfile = ({}) => {
         isSheetVisible={showSuccessModal}
         onPressFilledButton={() => setShowSuccessModal(false)}
         content="Labels.brackets.youHaveJoinedTheGame"
+      />
+      <ComingSoonModal
+        visible={isComingSoonVisible}
+        onRequestClose={() => setIsComingSoonVisible(false)}
       />
     </CommonSafeAreaView>
   );
