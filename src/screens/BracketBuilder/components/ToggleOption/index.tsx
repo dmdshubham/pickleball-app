@@ -16,14 +16,14 @@ const ToggleOptions = ({
   return (
     <View style={createAndPlayStyles.toggleContainer}>
       <View style={globalStyles.flex1}>
-      <Text
-        fontSize={rf(FontSizes.fontMedium1)}
-        style={createAndPlayStyles.toggleText}
-        content={title}
-      />
+        <Text
+          fontSize={FontSizes.fontMedium1}
+          style={createAndPlayStyles.toggleText}
+          content={title}
+        />
       </View>
       <View style={createAndPlayStyles.toggleWrapper}>
-      <ToggleSwitch isToggled={isToggled} onChangeToggle={onChangeToggle} />
+        <ToggleSwitch isToggled={isToggled} onChangeToggle={onChangeToggle} />
       </View>
     </View>
   );

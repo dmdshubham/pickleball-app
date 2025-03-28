@@ -43,8 +43,8 @@ const GameCard = ({
     <TouchableOpacity
       activeOpacity={Opacity.opacity5}
       onPress={() => onPressGame()}
-      style={[gameCardStyles.gameCardContainer]}>
-      <View style={gameCardStyles.inviteGameCard}>
+      style={gameCardStyles.gameCardContainer}>
+      <View style={[gameCardStyles.inviteGameCard, gameCardStyles.zIndex1]}>
         <View
           style={[
             gameCardStyles.myGamePlayersRowContainer,
