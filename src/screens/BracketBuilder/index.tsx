@@ -11,7 +11,7 @@ import { BracketBuilderEnum } from '@enums/ENUM';
 import * as screens from '@constants/screens';
 import {
   pickupPickleball,
-  // schedulePickupGames,
+  schedulePickupGames,
   // recordGameFormats,
   iconMapForPickupGame,
 } from '../../data/DummyDataList';
@@ -66,11 +66,10 @@ const BracketBuilder = () => {
         break;
       case BracketBuilderEnum.CREATE_AND_PLAY:
         //TODO: UNCOMMENT AFTER THE API IS READY FROM THE BE SIDE.
-        // navigate(screens.SELECT_FORMAT, {
-        //   pickupGameOption: BracketBuilderEnum.CREATE_AND_PLAY,
-        //   listFormatData: schedulePickupGames,
-        // });
-        ShowGlobalToast('Labels.brackets.comingSoon', ToastEnumType.info);
+        navigate(screens.SELECT_FORMAT, {
+          pickupGameOption: BracketBuilderEnum.CREATE_AND_PLAY,
+          listFormatData: schedulePickupGames,
+        });
         break;
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         navigate(screens.SELECT_FORMAT, {

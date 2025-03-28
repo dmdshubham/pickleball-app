@@ -120,4 +120,6 @@ export const GAME_LIST = 'GameList';
 export const EVENTS_TOURNEY = 'EventsTourney';
 export const SELECT_FORMAT = 'SelectFormat';
 export const LOOKING_TO_PLAY = 'LookingToPlay';
-export const GAME_DAY_DETAILS = 'GameDayDetails'
+export const GAME_DAY_DETAILS = 'GameDayDetails';
+export const PENDING_INVITE = 'PendingInvite';
+export const REQUEST_LIST = 'RequestList';

@@ -79,7 +79,8 @@ export enum Color {
   shadowGray = '#615F66',
   statusRed = '#B42318',
   textLight = '#D5D7DA',
-  textGray = '#E7E7E7'
+  textGray = '#E7E7E7',
+  shadedGray = 'rgba(57, 55, 65, 0.50)',
 }
 
 export enum BorderRadius {
@@ -625,7 +626,7 @@ export enum SliceNames {
   homeFeedStats = 'homeFeedStats',
   eventsTourney = 'eventsTourney',
   nearByGame = 'nearbyGame',
-  stateAndCountry='stateAndCountry'
+  stateAndCountry = 'stateAndCountry',
 }
 
 export enum GameType {
@@ -962,6 +963,7 @@ export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 export enum pickupGameViewType {
   upcomingGames = 'upcoming-games',
   myGames = 'my-games',
+  myGamesPast = 'my-games-past',
 }
 
 export const letterCount = {

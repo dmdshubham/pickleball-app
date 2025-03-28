@@ -943,12 +943,6 @@ export const GameCardOptionsData = [
   },
 ];
 
-export const bracketTypeData = [
-  { label: 'Doubles', value: 1 },
-  { label: 'Mixed', value: 2 },
-  { label: 'Singles', value: 3 },
-  { label: 'Skinny', value: 4 },
-];
 export const goingMemberList = [
   {
     first_name: 'Tamil',
@@ -1547,4 +1541,15 @@ export const clubOrCourtData = [
     isClub: false,
     isSelected: false,
   },
+];
+
+export const dummyData = [
+  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
+  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
+  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
 ];

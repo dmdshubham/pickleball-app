@@ -1,0 +1,71 @@
+import {
+  ButtonRole,
+  Color,
+  Dimension,
+  ResizeMode,
+  Spacing,
+} from '@constants/common';
+import { styles } from './styles';
+import { Image, View } from 'react-native';
+import { DefaultUserImg } from '@assets/images';
+import Text from '@components/Text';
+import Button from '@components/Button';
+
+interface ListComponentProps {
+  item: { name: string; imageUrl?: string; date: string; address: string };
+  button1Title: string;
+  button2Title: string;
+  onPressButton1: () => void;
+  onPressButton2: () => void;
+}
+
+const ListComponent = ({
+  item,
+  button1Title,
+  button2Title,
+  onPressButton1,
+  onPressButton2,
+}: ListComponentProps) => {
+  return (
+    <View style={styles.container}>
+      <View style={styles.imageView}>
+        {item?.imageUrl ? (
+          <Image
+            source={{ uri: item.imageUrl }}
+            resizeMode={ResizeMode.cover}
+            style={styles.userImageUrl}
+          />
+        ) : (
+          <DefaultUserImg
+            height={Dimension.medium4}
+            width={Dimension.medium4}
+          />
+        )}
+      </View>
+      <View style={styles.marginLeft16}>
+        <Text style={styles.textStyle} content={item.name} />
+        <Text
+          style={styles.locStyle}
+          content={`${item.address} . ${item.date}`}
+        />
+        <View style={[styles.btnContainer, { marginTop: Spacing.small2 }]}>
+          <Button
+            title={button1Title}
+            role={ButtonRole.primary}
+            onPress={onPressButton1}
+            style={styles.btnStyle}
+            titleStyle={[styles.textStyle, { color: Color.black }]}
+          />
+          <Button
+            title={button2Title}
+            role={ButtonRole.transparentContainerYellow}
+            onPress={onPressButton2}
+            titleStyle={styles.textStyle}
+            style={[styles.btnStyle, { marginLeft: Spacing.medium2 }]}
+          />
+        </View>
+      </View>
+    </View>
+  );
+};
+export default ListComponent;

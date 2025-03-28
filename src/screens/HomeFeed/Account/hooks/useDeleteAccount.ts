@@ -11,19 +11,13 @@ export const useDeleteAccount = () => {
   const { loading, error, data } = useSelector(
     state => state.reducer.deleteAccount,
   );
-  useEffect(() => {
-    if (data?.message) {
-      alertBox({
-        title: t('Labels.myAccount.accountDeleted'),
-        message: data?.message,
-        onOkClick: () => logoutUser(),
-      });
-      dispatch(cleardata());
-    }
-  }, [data]);
+  const clearDataAfterDeleteAccount = () => {
+    dispatch(cleardata());
+  };
+
   const deleteMyAccount = () => {
     dispatch(deleteAccount());
   };
 
-  return { loading, error, deleteMyAccount };
+  return { loading, data, error, deleteMyAccount, clearDataAfterDeleteAccount };
 };
