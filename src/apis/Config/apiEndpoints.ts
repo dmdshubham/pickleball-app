@@ -48,6 +48,10 @@ const API_ENDPOINTS = {
   HOME_FEED_STATS: 'v1/users/homefeed/stats',
   NEAR_BY_GAME: 'v1/pickup-games/nearby',
   GET_LOOKING_TO_PLAY: `${USER_ENDPOINT}/looking-to-play`,
+  GET_COUNTRY: `${LOCATION_ENDPOINT}/countries`,
+  GET_STATES: `${LOCATION_ENDPOINT}/states`,
+  GET_ALL_COURT_SURFACE: `${LOCATION_ENDPOINT}/all-surface-features`,
+  GET_ALL_COURT_TYPE: `${LOCATION_ENDPOINT}/court-types`,
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,

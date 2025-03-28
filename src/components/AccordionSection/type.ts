@@ -5,6 +5,9 @@ export interface CheckboxItemProps {
   };
   onToggle: (id: string) => void;
   isChecked: boolean;
+  isMultiSelect: boolean;
+  activeIconColor?: string;
+  inactiveIconColor?: string;
 }
 
 export interface AccordionSectionProps {
@@ -17,6 +20,7 @@ export interface AccordionSectionProps {
   initialExpanded?: boolean;
   initialCheckedItems?: Record<string, boolean>;
   selectedValues?: () => void;
+  isMultiSelect?:boolean
 }
 
 export interface CheckedItemsState {

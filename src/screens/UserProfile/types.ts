@@ -2,6 +2,7 @@ export interface UserDataProps {
   first_name: string;
   last_name: string;
   gender: string;
+  dob: string;
   profile_image: string;
   following_count: string;
   followers_count: string;
@@ -10,6 +11,10 @@ export interface UserDataProps {
   city?: string;
   state?: string;
   uuid?: string;
+  dupr_id?: string;
+  dupr_singles?: number;
+  dupr_doubles?: number;
+  skinny_singles_rating?: number;
 }
 
 export interface UserPaddleDataProps {
@@ -32,7 +37,7 @@ export interface User {
   uuid: string;
   first_name: string;
   last_name: string;
-  gender: "M" | "F";
+  gender: 'M' | 'F';
   city: string;
   state_title: string;
   country_title: string;
