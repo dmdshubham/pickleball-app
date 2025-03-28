@@ -6,13 +6,7 @@ import { FlatList } from 'react-native-gesture-handler';
 import ListComponent from '../component/ListComponent';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { useState } from 'react';
-
-const dummyData = [
-  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
-  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
-  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
-  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
-];
+import { dummyData } from '../../../data/DummyDataList';
 
 const PendingInvite = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -22,7 +16,7 @@ const PendingInvite = () => {
       <Header goBack={goBack} title="Buttons.BACK" />
       <FlatList
         data={dummyData}
-        style={styles.marginBottom200}
+        style={styles.marginBottom100}
         renderItem={({ item }) => (
           <ListComponent
             item={item}

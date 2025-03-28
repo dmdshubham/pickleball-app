@@ -1,11 +1,7 @@
 import { StyleSheet } from 'react-native';
 import {
-  Alignment,
-  BorderWidth,
   Color,
-  Dimension,
   Flex,
-  FlexDirection,
   Fonts,
   FontSizes,
   Height,
@@ -15,6 +11,7 @@ import {
 export const styles = StyleSheet.create({
   safeAreaStyle: {
     backgroundColor: Color.black,
+    flexGrow: Flex.flex1,
   },
   searchView: {
     marginHorizontal: Spacing.large3,

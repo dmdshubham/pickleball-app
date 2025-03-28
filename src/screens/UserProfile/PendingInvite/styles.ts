@@ -1,10 +1,7 @@
 import { StyleSheet } from 'react-native';
 import {
-  Alignment,
-  BorderWidth,
   Color,
-  Dimension,
-  FlexDirection,
+  Flex,
   Fonts,
   FontSizes,
   Height,
@@ -14,7 +11,7 @@ import {
 export const styles = StyleSheet.create({
   safeAreaStyle: {
     backgroundColor: Color.black,
-    flexGrow: 1,
+    flexGrow: Flex.flex1,
   },
   contentStyle: {
     fontFamily: Fonts.workSansSemiBold,
@@ -22,5 +19,5 @@ export const styles = StyleSheet.create({
     lineHeight: Height.height24,
     color: Color.white,
   },
-  marginBottom200: { marginBottom: Spacing.spacing198 },
+  marginBottom100: { marginBottom: Spacing.spacing100 },
 });
