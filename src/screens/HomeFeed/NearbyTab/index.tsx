@@ -43,6 +43,7 @@ import { useHomeFeedStats } from '@redux/hooks/useHomeFeedStats';
 import { Labels } from '@constants/labels';
 import ComingSoonModal from '@components/ComingSoonModal';
 import HomeAdBanner from '../HomeAdBanner';
+import { isGuestUser } from '@utils/authRoles';
 
 const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
   const [showGuestModal, setShowGuestModal] = useState(false);
@@ -56,6 +57,7 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     useState(false);
 
   useFetchLocation({ setLocation });
+  const isGuestLogin = isGuestUser();
 
   const { fetchHomeFeedStats, statsData } = useHomeFeedStats();
   const { getPickupUpcomingGameData } = useUpcomingGame();
@@ -70,14 +72,18 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
 
   useFocusEffect(
     useCallback(() => {
+    if (!isGuestLogin) {
       getPickupUpcomingGameData(pickupParams);
+    }
     }, [])
   );
 
   useEffect(() => {
-    if (location?.latitude && location?.longitude) {
-      fetchHomeFeedStats(location.latitude, location.longitude);
-    }
+    if (!isGuestLogin) {
+      if (location?.latitude && location?.longitude) {
+        fetchHomeFeedStats(location.latitude, location.longitude);
+      }
+  }
   }, [location]);
 
   const hasPermission = useLocationPermission();
