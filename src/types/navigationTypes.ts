@@ -50,6 +50,26 @@ export type RootStackParamList = {
     isOrganizer: string;
     gameFormatId: string;
   };
+  PlayerList: {
+    statusInfo: {
+      count: number;
+      list: {
+        email: string;
+        first_name: string;
+        handle: string | null;
+        last_name: string;
+        profile_image: string;
+        status: string;
+        uuid: string;
+      }[];
+      status: string;
+    };
+    gameDayDate: string;
+    gameId: string;
+    gameDayId: string;
+    isWaiting: boolean;
+    isOrganizer: boolean;
+  };
 };
 
 export interface NavigationProps {

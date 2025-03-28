@@ -454,3 +454,8 @@ export enum UserStatus {
   WANT_TO_PLAY = 2,
   RESTING = 1,
 }
+
+export enum GameDetailsTabsEnum {
+  Info = 'Info',
+  Schedule = 'Schedule',
+}

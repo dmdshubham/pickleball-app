@@ -121,5 +121,6 @@ export const EVENTS_TOURNEY = 'EventsTourney';
 export const SELECT_FORMAT = 'SelectFormat';
 export const LOOKING_TO_PLAY = 'LookingToPlay';
 export const GAME_DAY_DETAILS = 'GameDayDetails';
+export const PLAYER_LIST = 'PlayerList'
 export const PENDING_INVITE = 'PendingInvite';
 export const REQUEST_LIST = 'RequestList';
