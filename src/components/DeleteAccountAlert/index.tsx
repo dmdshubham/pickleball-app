@@ -10,13 +10,15 @@ import { useTranslation } from 'react-i18next';
 import Button from '@components/Button';
 
 interface DeleteAccountAlertProps {
-  onHandleContinue: () => void;
+  onHandleContinue: (buttonName: string) => void;
   onHandleCancel: () => void;
+  isDeleted?: boolean;
 }
 
 export const DeleteAccountAlert = ({
   onHandleContinue,
   onHandleCancel,
+  isDeleted,
 }: DeleteAccountAlertProps) => {
   const { t } = useTranslation();
   return (
@@ -25,43 +27,58 @@ export const DeleteAccountAlert = ({
         <View style={styles.subContainer}>
           <Text
             style={styles.heading}
-            content={'Labels.common.deleteAccountHeading'}
+            content={
+              isDeleted
+                ? 'Labels.myAccount.accountDeleted'
+                : 'Labels.common.deleteAccountHeading'
+            }
           />
-          <Text
-            style={[globalStyles.subHeading, globalStyles.marginTop24]}
-            content={'Labels.common.deleteAccountMessage'}
-          />
-          <TextWrapper>
+          {isDeleted ? (
+            <TextWrapper>
+              <Text
+                content={t('Labels.myAccount.accountDeletedMsg')}
+                style={globalStyles.subHeading}
+                links={[
+                  {
+                    text: t('Labels.common.pickleballUrl'),
+                    onPress: openPickleballWebsite,
+                    style: { color: Color.arcticLime },
+                  },
+                  {
+                    text: t('Labels.common.pickleballUrl'),
+                    onPress: openPickleballWebsite,
+                    style: { color: Color.arcticLime },
+                  },
+                ]}
+              />
+            </TextWrapper>
+          ) : (
             <Text
-              content={t('Labels.common.deleteAccountFooter')}
-              style={globalStyles.subHeading}
-              links={[
-                {
-                  text: t('Labels.common.pickleballUrl'),
-                  onPress: openPickleballWebsite,
-                  style: { color: Color.arcticLime },
-                },
-                {
-                  text: t('Labels.common.pickleballUrl'),
-                  onPress: openPickleballWebsite,
-                  style: { color: Color.arcticLime },
-                },
-              ]}
+              style={[styles.subHeading, globalStyles.marginTop24]}
+              content={'Labels.common.deleteAccountMessage'}
             />
-          </TextWrapper>
+          )}
           <View style={styles.buttonsView}>
+            {!isDeleted ? (
+              <Button
+                width={Percentages.percent45}
+                title={'Buttons.CANCEL'}
+                role={ButtonRole.transparentContainerYellow}
+                color={Color.white}
+                onPress={onHandleCancel}
+                titleStyle={styles.btnStyle}
+              />
+            ) : null}
             <Button
-              width={Percentages.percent45}
-              title={'Buttons.CANCEL'}
-              role={ButtonRole.transparentContainerYellow}
-              color={Color.white}
-              onPress={onHandleCancel}
-            />
-            <Button
-              width={Percentages.percent45}
-              title={'Buttons.CONTINUE'}
+              width={isDeleted ? Percentages.hundred : Percentages.percent45}
+              title={isDeleted ? 'Labels.myAccount.OK' : 'Buttons.CONTINUE'}
               role={ButtonRole.primary}
-              onPress={onHandleContinue}
+              onPress={() =>
+                onHandleContinue(
+                  isDeleted ? 'Labels.myAccount.OK' : 'Buttons.CONTINUE',
+                )
+              }
+              titleStyle={styles.btnStyle}
             />
           </View>
         </View>
