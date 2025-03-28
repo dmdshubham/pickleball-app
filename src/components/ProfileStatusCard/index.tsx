@@ -96,7 +96,7 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
               ) : (
                 <View style={styles.locationContainer}>
                   <Text
-                    content={`${item?.locations.length} ${t('Labels.homeFeed.locations')} `}
+                    content={`${item?.locations?.length} ${t('Labels.homeFeed.locations')} `}
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontSmall4}
                     color={Color.white}
