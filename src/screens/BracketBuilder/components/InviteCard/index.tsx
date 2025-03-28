@@ -60,6 +60,7 @@ const BracketsInviteCard = ({
             fontFamily={Fonts.workSansMedium}
             content={tournamentName}
             color={Color.white}
+            style={bracketBuilderStyles.width90Percentage}
           />
           {formatIcon}
         </View>

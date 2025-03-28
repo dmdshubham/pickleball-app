@@ -227,6 +227,9 @@ export const bracketBuilderStyles = StyleSheet.create({
     paddingTop: Spacing.medium1,
     paddingVertical: Spacing.large2,
   },
+  width90Percentage: {
+    width: Percentages.percent90,
+  },
 });
 
 export const inviteCardStyles = StyleSheet.create({
