@@ -17,7 +17,6 @@ import { styles } from './styles';
 import { GameDetailsTabsEnum, Status } from '@enums/ENUM';
 import {
   CalendarImg,
-  ChevronRight,
   CopyIcon,
   GameCardIcon,
   Location_marker,
@@ -39,6 +38,7 @@ import { ScheduleGameDayPicker } from './ScheduleGameComponent';
 import { navigate } from '@utils/navUtils';
 import * as screen from '@constants/screens';
 import { startCase } from 'lodash';
+import RightChevron from '@assets/images/rightChevron';
 
 interface GameDetailsScheduleInfoProps {
   hideScheduleTab?: boolean;
@@ -130,8 +130,9 @@ const PlayerStatusRow = ({
         fontSize={FontSizes.fontMedium1}
         fontFamily={Fonts.workSansMedium}
         content={playerCount}
+        style={styles.countTextStyle}
       />
-      <ChevronRight />
+      <RightChevron size={IconSize.medium3} color={Color.white} />
     </TouchableOpacity>
   );
 };

@@ -10,6 +10,7 @@ import {
   DateFormat,
   Fonts,
   FontSizes,
+  IconSize,
   LoaderSize,
   Opacity,
   Spacing,
@@ -18,13 +19,14 @@ import { ActivityIndicator, TouchableOpacity, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
 import Text from '@components/Text';
 import moment from 'moment';
-import { ChevronDown, ChevronRight, ChevronUp } from '@assets/images';
+import { ChevronDown, ChevronUp } from '@assets/images';
 import { UserStatusComponent } from './UserStatusComponent';
 import { styles } from './styles';
 import { navigate } from '@utils/navUtils';
 import { PLAYER_LIST } from '@constants/screens';
 import { startCase } from 'lodash';
 import { useGameRequest } from '@redux/hooks/useGameRequest';
+import RightChevron from '@assets/images/rightChevron';
 
 interface GameDayItemProps {
   uuid: string;
@@ -175,11 +177,15 @@ export const ScheduleGameDayPicker = ({
                         />
                       </View>
                       <Text
+                        style={styles.countTextStyle}
                         fontSize={FontSizes.fontMedium1}
                         fontFamily={Fonts.workSansMedium}
                         content={String(val?.count)}
                       />
-                      <ChevronRight />
+                      <RightChevron
+                        size={IconSize.medium3}
+                        color={Color.white}
+                      />
                     </TouchableOpacity>
                   ))}
                 </>

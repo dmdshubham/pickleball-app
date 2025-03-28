@@ -107,4 +107,7 @@ export const styles = StyleSheet.create({
   statusTextStyle: {
     textTransform: 'capitalize',
   },
+  countTextStyle:{
+    marginRight:Spacing.small4
+  }
 });
