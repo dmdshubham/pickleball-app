@@ -73,6 +73,7 @@ interface MyGamesRouteParams {
 }
 
 const MyGames = () => {
+  const flatListRef = useRef<FlatList>(null);
   const dispatch = useDispatch<AppDispatch>();
   const onEndReachedCalledDuringMomentum = useRef(false);
   const onEndReachedInvitedList = useRef(false);
@@ -109,6 +110,7 @@ const MyGames = () => {
     loadMoreUser,
     loadingMore,
     hasMoreData,
+    page,
     fetchMyGames,
   } = useGetMyPickupGames();
   const {
@@ -131,11 +133,28 @@ const MyGames = () => {
   const route =
     useRoute<RouteProp<{ MyGames: MyGamesRouteParams }, 'MyGames'>>();
 
+  useEffect(() => {
+    if (flatListRef.current) {
+      flatListRef.current.scrollToOffset({ animated: true, offset: 0 });
+    }
+  }, [selectedGameTab]);
+
+  useEffect(() => {
+    if (page > CountInt.count1) {
+      fetchMyGames(page, selectedGameTab);
+    }
+  }, [page]);
+
   useFocusEffect(
     useCallback(() => {
-      fetchMyGames(CountInt.count1);
+      fetchMyGames(CountInt.count1, selectedGameTab);
       fetchPickupInvitations(CountInt.count1, CountInt.count10);
-    }, [selectedTab, deleteGameResponse, duplicateGameResponse]),
+    }, [
+      selectedTab,
+      deleteGameResponse,
+      duplicateGameResponse,
+      selectedGameTab,
+    ]),
   );
 
   useEffect(() => {
@@ -291,7 +310,9 @@ const MyGames = () => {
   const onRefresh = () => {
     setRefreshing(true);
     if (selectedTab === BracketBuilderEnum.MY_GAMES) {
-      fetchMyGames(CountInt.count1).finally(() => setRefreshing(false));
+      fetchMyGames(CountInt.count1, selectedGameTab).finally(() =>
+        setRefreshing(false),
+      );
     } else {
       fetchPickupInvitations(CountInt.count1, CountInt.count10).finally(() =>
         setRefreshing(false),
@@ -337,7 +358,7 @@ const MyGames = () => {
       <Header
         titleStyle={bracketBuilderStyles.myGamesTitle}
         goBack={goBack}
-        title={BracketBuilderEnum.MY_GAMES}
+        title={'Buttons.BACK'}
       />
       {isFocused && (
         <ActivityIndicatorComponent visible={loading || isLoading} />
@@ -396,6 +417,7 @@ const MyGames = () => {
         ) : null}
         {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <FlatList
+            ref={flatListRef}
             data={myPickupGames?.data}
             extraData={myPickupGames?.data}
             refreshControl={
@@ -410,6 +432,7 @@ const MyGames = () => {
             onEndReachedThreshold={PointValue.point5}
             onEndReached={handleLoadMore}
             onMomentumScrollBegin={resetMomentumFlag}
+            windowSize={1} // This is for not render again
             ListEmptyComponent={gameEmptyList}
             CellRendererComponent={gameCardCellRenderer}
             renderItem={({ item }) => (

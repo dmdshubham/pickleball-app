@@ -15,6 +15,7 @@ import useUnblockUser from '@screens/UserProfile/hooks/useUnblockUser';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import AlertModal from '@screens/UserProfile/component/AlertModal';
 import SearchUserForBlock from './SearchUserForBlock';
+import { Labels } from '@constants/labels';
 
 const BlockedList = () => {
   const { t } = useTranslation();
@@ -60,8 +61,9 @@ const BlockedList = () => {
       <ActivityIndicatorComponent visible={loading} />
       <Header
         goBack={() => goBack()}
-        title={t('Labels.myAccount.blockedAccounts')}
+        title={t('Buttons.BACK')}
         titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
         rightElement={<PlusYellowHeader />}
         onPressRightText={handlePlusButton}
       />
@@ -82,6 +84,13 @@ const BlockedList = () => {
             numberOfLines={1}
           />
         )}
+        ListHeaderComponent={
+          <Text
+            content={Labels.myAccount.blockedAccountDesc}
+            style={[styles.headerDesc, styles.marginBottom]}
+          />
+        }
+        style={styles.innerContainer}
       />
       <AlertModal
         isSheetVisible={alertModal}

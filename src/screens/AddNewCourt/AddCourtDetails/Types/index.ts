@@ -48,4 +48,7 @@ export interface CourtDetails {
     isPhotoUploaded: boolean;
     isVideoUploaded: boolean;
   }[];
+  is_club?:boolean
+  court_type_ids:number[],
+  badges: string;
 }

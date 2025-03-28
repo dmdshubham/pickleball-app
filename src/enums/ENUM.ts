@@ -306,6 +306,7 @@ export enum BracketBuilderEnum {
   WAITING = 'Waitlisted',
   PENDING = 'Pending',
   ACTIVE = 'Active',
+  ANY = 'Any',
 }
 
 export enum BracketFormatEnum {

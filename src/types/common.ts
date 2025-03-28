@@ -94,7 +94,8 @@ export interface CustomMapProps extends MapViewProps {
   isCourtIconAsMarker?: boolean;
   isFavoriteCourt?: boolean;
   isCurrentLocationMarker?: boolean;
-  handlePlusRedirect?: () => void;
+  handlePlusRedirect?:() => void;
+  isPlusButton?:boolean
 }
 
 export interface DropDownListProps {
@@ -397,6 +398,8 @@ export interface MapLocationEventProps {
     address: string;
     city: string;
     zip: string;
+    country:string;
+    state:string
   };
   geometry: {
     latitude: number;

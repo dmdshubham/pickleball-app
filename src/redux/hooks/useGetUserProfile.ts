@@ -7,16 +7,22 @@ import {
 import { API_ERROR_RESPONSE } from '@constants/apiResponse';
 import { UserDataProps, UserPaddleDataProps } from '@screens/UserProfile/types';
 import { useState } from 'react';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 
 const useGetUserProfile = () => {
   const [userData, setUserData] = useState<UserDataProps>();
   const [paddleData, setPaddleData] = useState<UserPaddleDataProps>();
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
+  const { userData: loggedInUser } = useGetUserDetails();
 
   const getUserProfileDetails = async (id: string) => {
     setLoading(true);
     try {
+      if (id === loggedInUser?.uuid) {
+        setUserData(loggedInUser);
+        return loggedInUser;
+      }
       const response = await userProfileService(id);
       setUserData(response);
       return response;

@@ -4,9 +4,12 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
+  Height,
+  Percentages,
   Position,
   Spacing,
 } from '@constants/common';
@@ -14,12 +17,12 @@ import { rw } from '@utils/commonUtils';
 
 export const styles = StyleSheet.create({
   container: {
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: Color.jetBlack,
     flex: Spacing.xSmall1,
   },
   headerTitle: {
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium3,
+    fontSize: FontSizes.fontMedium1,
     color: Color.white,
     marginLeft: Spacing.large2,
   },
@@ -31,9 +34,9 @@ export const styles = StyleSheet.create({
     width: Spacing.xxxxLarge2,
   },
   profileImageView: {
-    height: Spacing.xxxxLarge2,
-    width: Spacing.xxxxLarge2,
-    borderRadius: BorderRadius.large50,
+    height: Height.height64,
+    width: Height.height64,
+    borderRadius: BorderRadius.large6,
     borderWidth: BorderWidth.extraSmall1,
   },
   statusIcon: {
@@ -41,14 +44,31 @@ export const styles = StyleSheet.create({
     bottom: Spacing.small3,
     right: -Spacing.small3,
   },
+  iconPosition: {
+    top: Spacing.xxSmall,
+    right: Spacing.small1,
+  },
+  statusViewContainer: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    borderRadius: BorderRadius.medium4,
+    height: Height.height33,
+    paddingHorizontal: Spacing.small4,
+    marginTop: Spacing.small2,
+    backgroundColor: Color.gray,
+  },
   userStatus: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontSmall4,
+    marginHorizontal: Spacing.small2,
   },
   userNameFont: {
     fontFamily: Fonts.workSansSemiBold,
     fontSize: FontSizes.fontMedium3,
-    marginTop: Spacing.small2,
+  },
+  userCountFont: {
+    fontFamily: Fonts.workSansRegular,
+    fontSize: FontSizes.fontMedium1,
   },
   addressContainer: {
     flexDirection: FlexDirection.row,
@@ -64,7 +84,8 @@ export const styles = StyleSheet.create({
   actionButtons: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
-    marginTop: Spacing.xxLarge1,
+    alignItems: Alignment.center,
+    marginTop: Spacing.small4,
   },
   followButton: {
     flex: Spacing.xSmall1,
@@ -139,11 +160,52 @@ export const styles = StyleSheet.create({
   },
   myQrCodeText: {
     alignSelf: Alignment.center,
+    marginTop: Percentages.percent20,
   },
   scanIconStyle: {
     marginRight: rw(Spacing.medium1),
   },
   joinedGameNameText: {
     marginVertical: rw(Spacing.medium4),
+  },
+  headerContainer: {
+    backgroundColor: Color.chineseBlack,
+  },
+  adViewContainer: {
+    backgroundColor: Color.chineseBlack,
+    marginHorizontal: Spacing.xxSmall,
+    marginTop: Spacing.small4,
+  },
+  adTitle: {
+    color: Color.white,
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontSmall2,
+    lineHeight: Height.height16,
+  },
+  topRow: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+  },
+  topOptionsView: {
+    flex: Flex.flexPoint5,
+    borderBottomWidth: BorderWidth.small1,
+    borderBottomColor: Color.dimGray,
+  },
+  topOptionLabelStyle: { flex: Flex.flex0 },
+  connectDuprText: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+  },
+  marginLeft: {
+    marginLeft: Spacing.small4,
+  },
+  duprHeraderRow: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    marginTop: Spacing.small4,
+  },
+  marginBottom: {
+    marginBottom: Spacing.xLarge4,
   },
 });

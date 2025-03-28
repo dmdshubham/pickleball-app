@@ -89,7 +89,8 @@
     "PLAYING": "Playing",
     "NOT_PLAYING": "Not playing",
     "WAITING_LIST": "Waiting list",
-    "ACTIVE":"Active"
+    "ACTIVE": "Active",
+    "RESEND": "Resend"
   },
 
   "Placeholders": {
@@ -143,7 +144,7 @@
       "featureNextUp": "This feature is next up",
       "featureNextDescription": "We’re always hustling to make your experience as awesome as it can be!",
       "deleteAccountHeading": "Delete Your PickleballGo Account",
-      "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo.",
+      "deleteAccountMessage": "Proceeding with deleting your PickleballGo account will remove your personal Information from PickleballGo. ",
       "deleteAccountFooter": "To delete your pickleball.com account, please visit pickleball.com",
       "pickleballUrl": "pickleball.com",
       "notInvitedAnyPlayersDes": "You didn’t invite any players. Click “Invite players” above add players.",
@@ -309,7 +310,7 @@
       "EmptyCourt": "No Clubs or Courts available right now",
       "ClubAndCourts": "Clubs & Courts",
       "Website": "Website",
-      "VenueName": "Venue Name",
+      "VenueName": "Venue Name *",
       "VanuePlaceholder": "E.g. Camilla’s Home Court"
     },
     "gameScreen": {
@@ -510,6 +511,7 @@
       "deleteMyAccount": "Delete my account",
       "deleteAccountMessage": "Are you sure you want to delete your account?",
       "accountDeleted": "Account Deleted",
+      "accountDeletedMsg": "Your account has been deleted successfully. To create a new PickleballGo account visit pickleball.com and go through the sign up process.",
       "deleteAccountHeading": "Delete account",
       "logoutMessage": "Are you sure you want to logout ?",
       "personalInfo": "Personal info",
@@ -565,7 +567,11 @@
       "qrCode": "QR Code",
       "blockedAccounts": "Blocked Accounts",
       "addPhone": "Add phone",
-      "addPhoneNumber": "Add phone number"
+      "addPhoneNumber": "Add phone number",
+      "deleteRequestMsg": "Are you sure you want to delete this request?",
+      "declineRequestMsg": "Are you sure you want to decline this request?",
+      "OK": "OK",
+      "scanPlayerProfileQR": "Scan player’s profile QR code to add to friends"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court",
@@ -583,15 +589,15 @@
       "Add_Court": "Add court image",
       "numberPlaceholder": "Unknown",
       "numberSubTitle": "Max of 100. Leave blank if unknown.",
-      "City": "City",
+      "City": "City *",
       "CityPlaceholder": "Enter City",
-      "State": "State",
+      "State": "State *",
       "StatePlaceholder": "Enter State",
-      "Country": "Country",
+      "Country": "Country *",
       "CountryPlaceholder": "Enter Country",
-      "Zip": "Zip",
+      "Zip": "Zip *",
       "ZipPlaceholder": "Enter zipcode",
-      "Address": "Address",
+      "Address": "Address *",
       "AddressPlaceholder": "Enter Address",
       "NumberOfIndoreCourt": "Number of Indoor Courts",
       "NumberOfOutdoorCourt": "Number of Outdoor Courts"

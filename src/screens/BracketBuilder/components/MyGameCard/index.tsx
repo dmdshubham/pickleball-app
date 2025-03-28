@@ -14,7 +14,11 @@ import {
 } from '@constants/common';
 import { Location_marker, VerticalDotsIcon } from '@assets/images';
 import { GameCardItemProps } from '../../types';
-import { gameCardStyles, inviteCardStyles } from '../../styles';
+import {
+  bracketBuilderStyles,
+  gameCardStyles,
+  inviteCardStyles,
+} from '../../styles';
 import {
   GameCardOptionsData,
   GameCardOrganizerOptionsData,
@@ -43,8 +47,8 @@ const GameCard = ({
     <TouchableOpacity
       activeOpacity={Opacity.opacity5}
       onPress={() => onPressGame()}
-      style={[gameCardStyles.gameCardContainer]}>
-      <View style={gameCardStyles.inviteGameCard}>
+      style={gameCardStyles.gameCardContainer}>
+      <View style={[gameCardStyles.inviteGameCard, gameCardStyles.zIndex1]}>
         <View
           style={[
             gameCardStyles.myGamePlayersRowContainer,
@@ -55,6 +59,7 @@ const GameCard = ({
             fontFamily={Fonts.workSansMedium}
             color={Color.white}
             content={date}
+            style={bracketBuilderStyles.width90Percentage}
           />
           <TouchableOpacity
             style={gameCardStyles.verticalDotsWrapper}

@@ -3,33 +3,41 @@ import {
   BorderRadius,
   BorderWidth,
   Color,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
   Height,
   Percentages,
-  Spacing
+  Spacing,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
     backgroundColor: Color.chineseBlack,
-    flex: Spacing.xSmall1,
+    flex: Flex.flex1,
+  },
+  innerContainer: {
+    backgroundColor: Color.jetBlack,
+    flex: Flex.flex1,
   },
   headerTitle: {
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontMedium3,
+    fontSize: FontSizes.fontMedium1,
     color: Color.white,
     marginLeft: Spacing.large2,
+  },
+  headerContainer: {
+    backgroundColor: Color.chineseBlack,
   },
   userprofileView: {
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
-    justifyContent: Alignment.space_between
+    justifyContent: Alignment.space_between,
   },
-  contentContainer:{
-    maxWidth:Percentages.percent60,
+  contentContainer: {
+    maxWidth: Percentages.percent60,
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
   },
@@ -37,7 +45,9 @@ export const styles = StyleSheet.create({
   profileImageView: {
     height: Spacing.xxLarge1,
     width: Spacing.xxLarge1,
-    borderRadius: BorderRadius.large50,
+    borderRadius: BorderRadius.large1,
+    borderWidth: BorderWidth.borderWidth2,
+    borderColor: Color.white,
   },
   detailContainer: {
     marginLeft: Spacing.medium4,
@@ -47,30 +57,38 @@ export const styles = StyleSheet.create({
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
   },
+  headerDesc: {
+    fontFamily: Fonts.interRegular,
+    fontSize: FontSizes.fontSmall4,
+    color: Color.white,
+    lineHeight: Height.height20,
+  },
+  marginBottom: {
+    marginBottom: Spacing.medium3,
+  },
   followButton: {
     borderWidth: BorderWidth.small1,
     borderColor: Color.arcticLime,
     borderRadius: BorderRadius.large2,
     alignItems: Alignment.flex_end,
     justifyContent: Alignment.center,
-    paddingHorizontal:24,
-    paddingVertical:6
+    paddingHorizontal: Spacing.large3,
+    paddingVertical: Spacing.small3,
   },
   buttonText: {
     fontFamily: Fonts.workSansMedium,
     color: Color.white,
     fontSize: FontSizes.fontMedium1,
-
   },
   listContainer: {
     marginTop: Spacing.medium3,
     paddingHorizontal: Spacing.medium4,
   },
-  seperator:{
-    height:Height.height1, 
-    backgroundColor: Color.dimGray, 
-    marginLeft:Percentages.percent15,
-    marginVertical:Spacing.medium3
+  seperator: {
+    height: Height.height1,
+    backgroundColor: Color.dimGray,
+    marginLeft: Percentages.percent15,
+    marginVertical: Spacing.medium3,
   },
   userNameFont: {
     fontFamily: Fonts.workSansMedium,

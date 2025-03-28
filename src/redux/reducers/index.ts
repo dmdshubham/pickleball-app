@@ -69,6 +69,7 @@ import startOverMatchesSlice from '../reducers/startOverMatchesSlice';
 import bracketSlice from './bracketsSlice';
 import homeFeedStats from './homeFeedStats';
 import nearByGameSlice from './nearByGameSlice';
+import stateAndCountrySlice from './stateAndCountrySlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -140,6 +141,7 @@ const appReducer = combineReducers({
   bracketGame: bracketSlice,
   statsData: homeFeedStats,
   nearByGameSlice: nearByGameSlice,
+  stateAndCountry:stateAndCountrySlice
 });
 
 const rootReducer = (state, action) => {

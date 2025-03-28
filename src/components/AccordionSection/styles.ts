@@ -1,4 +1,4 @@
-import { Alignment, Color, FlexDirection, FontSizes, FontWeight, Spacing } from '@constants/common';
+import { Alignment, BorderRadius, BorderWidth, Color, FlexDirection, FontSizes, FontWeight, Height, Spacing, Width } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -22,5 +22,28 @@ export const styles = StyleSheet.create({
   checkboxLabel: {
     fontSize: Spacing.medium4,
     color: Color.white,
+  },
+  radioButton: {
+    width: Width.width24,
+    height:Height.height24,
+    borderRadius: BorderRadius.extraLarge,
+    borderWidth: BorderWidth.small1,
+    justifyContent: Alignment.center ,
+    alignItems: Alignment.center ,
+  },
+  radioButtonOuter: {
+    width: Width.width24,
+    height: Height.height24,
+    borderRadius: BorderRadius.medium2,
+    borderWidth: BorderWidth.borderWidth2,
+    borderColor: Color.lightGrey,
+    justifyContent: Alignment.center ,
+    alignItems: Alignment.center ,
+  },
+  radioButtonInner: {
+    width:Width.width10,
+    height:Height.height10,
+    borderRadius: BorderRadius.small3,
+    backgroundColor: Color.arcticLime,
   },
 })
