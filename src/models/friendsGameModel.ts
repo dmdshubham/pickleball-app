@@ -84,11 +84,14 @@ export const changeFriendObj = (apiFriendObj: any, userStatus?: string) => {
         profile_image: '',
         name: '',
         status: '',
+        location_count: 0,
         locations: [],
         address: '',
         dupr_singles: '',
         dupr_doubles: '',
         dupr_skinny_singles: '',
+        gender: '',
+        is_friend: false,
 
     }
     if(apiFriendObj){
@@ -96,11 +99,14 @@ export const changeFriendObj = (apiFriendObj: any, userStatus?: string) => {
       playerObj.userId = apiFriendObj.uuid;
       playerObj.status = userStatus ? userStatus : apiFriendObj.status
       playerObj.profile_image = apiFriendObj.profile_picture_url;
-      playerObj.locations = apiFriendObj.location_ids;
+      playerObj.location_count = apiFriendObj.location_count ?? 0;
+      playerObj.locations = apiFriendObj.location_details;
       playerObj.dupr_singles = fixUserDuprRating(apiFriendObj.dupr_singles);
       playerObj.dupr_doubles = fixUserDuprRating(apiFriendObj.dupr_doubles);
       playerObj.dupr_skinny_singles = fixUserDuprRating(apiFriendObj.skinny_singles_rating);
       playerObj.address =  getUserAddress(apiFriendObj);
+      playerObj.gender = apiFriendObj.gender;
+      playerObj.is_friend = apiFriendObj.is_friend;
     }
     return playerObj;
   }

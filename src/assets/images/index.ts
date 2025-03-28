@@ -146,6 +146,8 @@ import { GameNotPlayingIcon } from './gameNotPlaying';
 import PickleballCom from './pickleballCom';
 import Fire from './fire';
 import PingPongPaddle from './pingPongPaddle';
+import { GameCardIcon } from './GameCardIcon';
+import { CopyIcon } from './copyIcon';
 
 export {
   ProfileEdit,
@@ -295,7 +297,9 @@ export {
   GameNotPlayingIcon,
   PickleballCom,
   Fire,
-  PingPongPaddle
+  PingPongPaddle,
+  GameCardIcon,
+  CopyIcon,
 };
 
 export const BG_IMAGE = require('./bgimg.png');

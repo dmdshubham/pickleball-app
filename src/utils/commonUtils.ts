@@ -850,7 +850,7 @@ export const formatPlayerName = (
   }
 };
 
-export const getPickupGameFormat = (formatId: number) => {
+export const getPickupGameFormat = (formatId?: number) => {
   switch (formatId) {
     case 1:
       return BracketFormatEnum.SCRAMBLE;

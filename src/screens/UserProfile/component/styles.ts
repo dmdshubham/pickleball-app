@@ -245,4 +245,11 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   btnContainer: { flexDirection: FlexDirection.row },
+  shareContainer: {
+    marginHorizontal: Spacing.medium4,
+    backgroundColor: Color.chineseBlack,
+    borderRadius: Spacing.medium4,
+    padding: Spacing.large3,
+  },
+  shareInnerView: { borderBottomWidth: Spacing.xxSmall },
 });
