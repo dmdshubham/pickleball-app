@@ -23,11 +23,14 @@ import useGetGameFormatList from '@redux/hooks/useGetGameFormatList';
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { ShowGlobalToast } from '@utils/toastProvider';
+import ComingSoonModal from '@components/ComingSoonModal';
 
 const BracketBuilder = () => {
   const [pickupGameFormat, setPickupGameFormat] = useState([]);
   const { t } = useTranslation();
   const listformatData = useRef<PickupGameFormatListProps[]>();
+  const [showComingSoonModal, setShowComingSoonModal] =
+    useState<boolean>(false);
 
   const { userData } = useSelector(
     (state: RootState) => state?.reducer?.getUserDetails,
@@ -62,7 +65,7 @@ const BracketBuilder = () => {
         //   pickupGameOption: BracketBuilderEnum.RECORD_A_GAME,
         //   listFormatData: recordGameFormats,
         // });
-        ShowGlobalToast('Labels.brackets.comingSoon', ToastEnumType.info);
+        setShowComingSoonModal(true);
         break;
       case BracketBuilderEnum.CREATE_AND_PLAY:
         //TODO: UNCOMMENT AFTER THE API IS READY FROM THE BE SIDE.
@@ -74,14 +77,15 @@ const BracketBuilder = () => {
       case BracketBuilderEnum.SCHEDULE_PICKUP_GAME:
         navigate(screens.SELECT_FORMAT, {
           pickupGameOption: BracketBuilderEnum.SCHEDULE_PICKUP_GAME,
-          listFormatData: pickupGameFormat,
+          listFormatData: schedulePickupGames,
+          // listFormatData: pickupGameFormat, // TODO : Remove API response for now and add static data
         });
         break;
       case BracketBuilderEnum.SCHEDULE_TRAINING_SESSION:
-        ShowGlobalToast('Labels.brackets.comingSoon', ToastEnumType.info);
+        setShowComingSoonModal(true);
         break;
       case BracketBuilderEnum.SEARCH_PUBLIC_GAME:
-        ShowGlobalToast('Labels.brackets.comingSoon', ToastEnumType.info);
+        setShowComingSoonModal(true);
         break;
       default:
         break;
@@ -123,6 +127,10 @@ const BracketBuilder = () => {
           )}
         />
       </View>
+      <ComingSoonModal
+        onRequestClose={() => setShowComingSoonModal(false)}
+        visible={showComingSoonModal}
+      />
     </CommonSafeAreaView>
   );
 };
