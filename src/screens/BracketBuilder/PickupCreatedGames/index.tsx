@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import TabWithIconAndCalendar from '@components/BracketBuilder/UI/Game/TabWithIconAndCalendar';
 import {
@@ -14,9 +14,8 @@ import { RouteProp, useFocusEffect, useRoute } from '@react-navigation/native';
 import GamesCreated from '../GameCreated';
 import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
-import { BracketBuilderEnum, BracketFormatEnum, UserStatus } from '@enums/ENUM';
+import { BracketBuilderEnum, UserStatus } from '@enums/ENUM';
 import BracketPools from '../BracketPools';
-import ScrambleBasicInfo from '../Scramble/BasicInfo';
 import LeaderBoard from '../LeaderBoard';
 import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import GameDayModal from '../components/GameDayModal';
@@ -206,7 +205,10 @@ const PickupCreatedGames = () => {
             activeTabId === BracketBuilderEnum.STATS &&
               bracketBuilderStyles.topHeaderWidth,
           ]}>
-          <TouchableOpacity
+          {/** Time being disabling this based on Jason's suggestion 
+           * Ref ticket: PG-2784
+          */}
+          {/* <TouchableOpacity
             onPress={() => {
               if (routeFrom === BracketFormatEnum.BASIC_INFO) {
                 pop(CountInt.count2);
@@ -220,7 +222,7 @@ const PickupCreatedGames = () => {
               height={IconSize.large5}
               width={IconSize.large5}
             />
-          </TouchableOpacity>
+          </TouchableOpacity> 
           <View style={GameInfoStyles.headerTextStyle}>
             <Text
               numberOfLines={CountInt.count2}
@@ -229,7 +231,7 @@ const PickupCreatedGames = () => {
               content={pickupGameData?.pickup_game?.name ?? ''}
               style={GameInfoStyles.headerTitleText}
             />
-          </View>
+          </View>*/}
           <View style={GameInfoStyles.iconWrapper} />
         </View>
         <TabWithIconAndCalendar
