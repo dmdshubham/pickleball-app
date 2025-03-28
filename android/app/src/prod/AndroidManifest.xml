@@ -25,9 +25,6 @@
         <intent-filter>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
-            <data android:scheme="pickleballgo" android:host="auth" />
-            <data android:scheme="http" android:host="pickleball.go.link" />
-            <data android:scheme="https" android:host="pickleball.go.link" />
         </intent-filter>
       </activity>
     </application>

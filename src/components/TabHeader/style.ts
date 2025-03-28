@@ -67,15 +67,16 @@ export const styles = StyleSheet.create({
     fontWeight: FontWeight.bold,
     color: Color.white,
   },
-  marginRight5: { 
-    marginRight: Spacing.small5 
+  marginRight5: {
+    marginRight: Spacing.small5,
   },
   alignment: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.center,
   },
   paddleContainer: {
-    width: windowWidth/3 - Spacing.large3, 
-    alignItems: Alignment.center
-  }
+    width: windowWidth / 3 - Spacing.large3,
+    alignItems: Alignment.center,
+  },
+  marginTop7: { top: Spacing.spacing7 },
 });

@@ -13,10 +13,10 @@ const useGetMyPickupGames = () => {
   const [page, setPage] = useState<number>(CountInt.count1);
   const [hasMoreData, setHasMoreData] = useState<boolean>(false);
 
-  const fetchMyGames = async (currentPage: number) => {
+  const fetchMyGames = async (currentPage: number, gameListType: string) => {
     setPage(currentPage);
     try {
-      const response = await getMyPickupGameCall(currentPage);
+      const response = await getMyPickupGameCall(currentPage, gameListType);
       const isFirstPage = currentPage === CountInt.count1;
 
       setMyPickupGames(prevData => ({
@@ -42,18 +42,13 @@ const useGetMyPickupGames = () => {
     }
   };
 
-  useEffect(() => {
-    if (page > CountInt.count1) {
-      fetchMyGames(page);
-    }
-  }, [page]);
-
   return {
     myPickupGames,
     loading,
     loadMoreUser,
     loadingMore,
     hasMoreData,
+    page,
     fetchMyGames,
   };
 };

@@ -54,6 +54,7 @@ import DefaultCourt2 from '@assets/images/defaultCourt2';
 import DefaultCourt3 from '@assets/images/defaultCourt3';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useTheme } from '@styles/theme/ThemeProvider';
+import { pop } from '@utils/navUtils';
 
 const randomSVG = [DefaultCourt1, DefaultCourt2, DefaultCourt3];
 const getRandomSVG = () => {
@@ -367,7 +368,7 @@ const CourtsInfo = () => {
         <OnboardingFooter
           backTitle={'Buttons.BACK_TO_COURTS'}
           nextTitle={'Buttons.DIRECTIONS'}
-          onBackPress={navigation.goBack}
+          onBackPress={() => pop(2)}
           onNextPress={() =>
             openMap(
               courtDetails?.latitude,

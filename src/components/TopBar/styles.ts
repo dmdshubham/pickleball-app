@@ -85,6 +85,6 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
   },
   extraStyle: {
-    marginRight: Spacing.small4
+    marginRight: Spacing.small4,
   },
 });

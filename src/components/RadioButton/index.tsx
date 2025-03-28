@@ -1,4 +1,15 @@
-import { Color } from '@constants/common';
+import {
+  Alignment,
+  BorderRadius,
+  BorderWidth,
+  Color,
+  FlexDirection,
+  FontSizes,
+  FontWeight,
+  Height,
+  Spacing,
+  Width,
+} from '@constants/common';
 import React, { useState } from 'react';
 import {
   View,
@@ -31,7 +42,7 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
   style,
   isRow = true,
   activeIconColor = Color.arcticLime,
-  inactiveIconColor = '#888',
+  inactiveIconColor = Color.lightGrey,
   textColor = Color.white,
 }) => {
   const [radioData, setRadioData] = useState<RadioButtonData[]>(
@@ -93,58 +104,56 @@ const DynamicRadioButton: React.FC<DynamicRadioButtonProps> = ({
 
 const styles = StyleSheet.create({
   rowContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 16,
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    gap: Spacing.medium4,
   },
-  columnContainer: { flexDirection: 'column', gap: 24 },
+  columnContainer: { flexDirection: FlexDirection.column, gap: Spacing.large3 },
   rowRadioButtonContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    justifyContent: Alignment.space_between,
   },
   rowLabelContainer: {
-    marginRight: 12,
+    marginRight: Spacing.medium2,
   },
 
   columnRadioButtonContainer: {
-    flexDirection: 'row',
-    // paddingVertical: 15,
+    flexDirection: FlexDirection.row,
   },
 
   // Shared Styles
   label: {
-    color: 'white',
-    fontSize: 16,
-    fontWeight: '500',
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontWeight: FontWeight.medium,
   },
   description: {
-    color: '#888',
-    fontSize: 14,
-    marginTop: 5,
+    color: Color.white,
+    fontSize: FontSizes.fontSmall4,
+    marginTop: Spacing.small3,
   },
   radioButton: {
-    width: 24,
-    height: 24,
-    borderRadius: 100,
-    borderWidth: 1,
-    // marginLeft: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
+    width: Width.width24,
+    height: Height.height24,
+    borderRadius: BorderRadius.extraLarge,
+    borderWidth: BorderWidth.small1,
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
   },
   radioButtonOuter: {
-    width: 24,
-    height: 24,
+    width: Width.width24,
+    height: Height.height24,
     borderRadius: 12,
-    borderWidth: 2,
+    borderWidth: BorderWidth.borderWidth2,
     borderColor: '#666',
-
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: Alignment.center,
+    alignItems: Alignment.center,
   },
   radioButtonInner: {
-    width: 10,
-    height: 10,
-    borderRadius: 6,
+    width: Width.width10,
+    height: Height.height10,
+    borderRadius: BorderRadius.small3,
     backgroundColor: Color.arcticLime,
   },
 });
