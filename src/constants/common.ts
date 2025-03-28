@@ -79,7 +79,7 @@ export enum Color {
   shadowGray = '#615F66',
   statusRed = '#B42318',
   textLight = '#D5D7DA',
-  textGray = '#E7E7E7'
+  textGray = '#E7E7E7',
 }
 
 export enum BorderRadius {
@@ -962,6 +962,7 @@ export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 export enum pickupGameViewType {
   upcomingGames = 'upcoming-games',
   myGames = 'my-games',
+  myGamesPast = 'my-games-past',
 }
 
 export const letterCount = {

@@ -25,6 +25,7 @@ import AppSettings from '@screens/HomeFeed/Account/AppSettings';
 import GameList from '@screens/HomeFeed/GameList';
 import ChatFeed from '@screens/Chats';
 import EventsTourney from '@screens/EventsTourney';
+import PendingInvite from '@screens/UserProfile/PendingInvite';
 
 const AppStack = createStackNavigator();
 
@@ -82,6 +83,9 @@ const HomeStackNavigator = () => {
         name={screens.EVENTS_TOURNEY}
         component={EventsTourney}
       />
+      <AppStack.Screen name={screens.PENDING_INVITE} component={PendingInvite} />
+
+      
     </AppStack.Navigator>
   );
 };
