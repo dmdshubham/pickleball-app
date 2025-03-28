@@ -68,6 +68,7 @@ export const autosuggestStyle = StyleSheet.create({
     backgroundColor: Color.transparent,
     height: Dimension.medium3,
     alignItems: Alignment.center,
+    paddingRight: Spacing.small4
   },
   textInput: {
     flex: Dimension.xxxxSmall2,
