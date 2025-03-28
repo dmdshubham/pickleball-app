@@ -464,6 +464,8 @@ export const Labels = {
     showQRCode: 'Show QR Code',
     scanQRCode: 'Scan QR Code',
     blockedAccounts: 'Blocked accounts',
+    blockedAccountDesc:
+      'Anywhere you can search for a player in PBGO blocked accounts will not be able to search for you. In addition their accounts will not show when you search.',
     tellUsAboutYourSelf: 'Tell us more about yourself...',
     gender: 'Gender',
     distanceWilling: 'Distance willing to travel',

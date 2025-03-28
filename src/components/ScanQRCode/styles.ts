@@ -18,7 +18,7 @@ import { rw } from '@utils/commonUtils';
 
 export const scanQRStyles = StyleSheet.create({
   headerContainer: {
-    backgroundColor: Color.greyDark,
+    backgroundColor: Color.chineseBlack,
     paddingHorizontal: rw(Spacing.medium4),
     paddingVertical: rw(Spacing.large3),
     borderTopLeftRadius: BorderRadius.large2,

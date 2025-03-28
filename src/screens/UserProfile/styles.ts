@@ -9,6 +9,7 @@ import {
   Fonts,
   FontSizes,
   Height,
+  Percentages,
   Position,
   Spacing,
 } from '@constants/common';
@@ -159,6 +160,7 @@ export const styles = StyleSheet.create({
   },
   myQrCodeText: {
     alignSelf: Alignment.center,
+    marginTop: Percentages.percent20,
   },
   scanIconStyle: {
     marginRight: rw(Spacing.medium1),

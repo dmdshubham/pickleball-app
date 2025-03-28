@@ -807,6 +807,7 @@ const UserProfile = ({}) => {
       <ScanQRCode
         scannedValue={_handleQrValue}
         isVisible={showScanQRCode}
+        fromUserProfile={true}
         onRequestClose={() => setShowScanQRCode(false)}
       />
       <CommonAlertModal
