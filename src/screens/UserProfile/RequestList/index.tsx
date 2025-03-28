@@ -7,17 +7,7 @@ import ListComponent from '../component/ListComponent';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useState } from 'react';
 import CommonAlertModal from '@components/CommonAlertModal';
-
-const dummyData = [
-  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
-  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
-  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
-  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
-  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
-  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
-  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
-  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
-];
+import { dummyData } from '../../../data/DummyDataList';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');

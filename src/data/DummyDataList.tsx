@@ -1533,3 +1533,14 @@ export const clubOrCourtData = [
     description: 'If this is a park, private facility, etc. select this option',
   },
 ];
+
+export const dummyData = [
+  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
+  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
+  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+];
