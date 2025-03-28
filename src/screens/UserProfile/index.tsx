@@ -5,13 +5,12 @@ import {
   FlatList,
   Image,
   ScrollView,
-  Share,
 } from 'react-native';
 import Text from '@components/Text';
 import { styles } from './styles';
 import Header from '@components/Header';
 import { goBack, navigate, push } from '@utils/navUtils';
-import { CHAT_USER_DEFAULT_PIC, DuprLogo, QrScanIcon } from '@assets/images';
+import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
 import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
@@ -33,13 +32,9 @@ import {
   ChatEnum,
   Color,
   CountInt,
-  Flex,
   FlexDirection,
   Height,
-  IconSize,
-  Length,
   Percentages,
-  Spacing,
   Thickness,
   Timeout,
   ToastEnumType,
@@ -50,10 +45,8 @@ import {
   MY_ACCOUNT,
   USER_PROFILE,
   USER_PROFILE_FOLLOWER_LIST,
-  YOUR_PROFILE,
   PICKUP_CREATED_GAMES,
   SET_STATUS_NAVIGATOR,
-  PENDING_INVITE,
   BLOCKED_LIST,
   DUPR_CONNECTION,
   MY_GAMES,
@@ -63,7 +56,6 @@ import {
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import Settings from '@assets/images/settings';
 import { checkIsLoginUser, getUserStatusColor } from '@utils/commonUtils';
 import {
   SendbirdGroupChannel,
@@ -90,7 +82,7 @@ import { ShowGlobalToast } from '@utils/toastProvider';
 import { joinGroup } from '@redux/reducers/joinGroupSlice';
 import { joinCourtById } from '@redux/reducers/courtsSlice';
 import { joinPickupGame } from '@redux/reducers/bracketsSlice';
-import { Buttons, Labels } from '@constants/labels';
+import { Labels } from '@constants/labels';
 import RightChevron from '@assets/images/rightChevron';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
@@ -104,7 +96,6 @@ import {
 } from './MenuItems';
 import Button from '@components/Button';
 import DuprLogoNew from '@assets/images/duprLogoNew';
-import GhostIcon from '@assets/images/ghostIcon';
 import SettingIcon from '@assets/images/settingIcon';
 import ShowQRIcon from '@assets/images/showQRIcon';
 import ScanQRIcon from '@assets/images/scanQRIcon';
@@ -115,6 +106,7 @@ import DuprSinglesIcon from '@assets/images/duprSinglesIcon';
 import DuprSkinySinglesIcon from '@assets/images/duprSkinySinglesIcon';
 import moment from 'moment';
 import ComingSoonModal from '@components/ComingSoonModal';
+import ShareLinkModal from './component/ShareLinkModal';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -162,6 +154,7 @@ const UserProfile = ({}) => {
   const [showScanQRCode, setShowScanQRCode] = useState<boolean>(false);
   const [QrScannedValue, setQrScannedValue] = useState<string>('');
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
+  const [shareModal, setShareModal] = useState<boolean>(false);
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
@@ -215,10 +208,7 @@ const UserProfile = ({}) => {
   }, [reportUserData]);
 
   const onPressShare = async () => {
-    const link = `${UserProfileLink}${userId}`;
-    const result = await Share.share({
-      message: link,
-    });
+    setShareModal(true);
   };
 
   const unfollowUser = () => {
@@ -511,16 +501,8 @@ const UserProfile = ({}) => {
                 style={styles.userLocation}
               />
             ) : data?.state ? (
-              <Text content={`${data?.state} | `} style={styles.userLocation} />
+              <Text content={`${data?.state}`} style={styles.userLocation} />
             ) : null}
-            <Text
-              content={
-                data?.dob
-                  ? ' ' + `${moment().diff(moment(data?.dob), 'years')}`
-                  : ''
-              }
-              style={styles.userLocation}
-            />
           </View>
           {isLoggedinUser ? (
             <React.Fragment>
@@ -776,6 +758,13 @@ const UserProfile = ({}) => {
         isSheetVisible={reportModal}
         setSheetVisible={setReportModal}
         reportUser={reportUser}
+      />
+
+      <ShareLinkModal
+        isSheetVisible={shareModal}
+        setSheetVisible={setShareModal}
+        link={`${UserProfileLink}${userId}`}
+        title={Labels.contacts.shareYourProfile}
       />
 
       <ReportSuccessModal
