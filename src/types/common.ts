@@ -94,7 +94,7 @@ export interface CustomMapProps extends MapViewProps {
   isCourtIconAsMarker?: boolean;
   isFavoriteCourt?: boolean;
   isCurrentLocationMarker?: boolean;
-  handlePlusRedirect?:()=>void
+  handlePlusRedirect?: () => void;
 }
 
 export interface DropDownListProps {
@@ -559,12 +559,14 @@ export interface GetPickupGameResponseTypes {
     start_time: string;
     status: string;
     user_status: string;
+    is_waiting: boolean;
   }[];
   past_game_days: {
     uuid: string;
     start_time: string;
     status: string;
     user_status: string;
+    is_waiting: boolean;
   }[];
 }
 
@@ -807,4 +809,42 @@ export interface JWTAccessTokenPayload {
 export interface JWTPayload {
   idToken: JWTIdTokenPayload;
   accessToken: JWTAccessTokenPayload;
+}
+
+export interface GameInvitationsTypeProps {
+  response: {
+    player_status: {
+      playing: {
+        list: GameInvitationPlayerInfo[];
+        count: number;
+      };
+      not_playing: {
+        list: GameInvitationPlayerInfo[];
+        count: number;
+      };
+      waitlist: {
+        list: GameInvitationPlayerInfo[];
+        count: number;
+      };
+      no_reply: {
+        list: GameInvitationPlayerInfo[];
+        count: number;
+      };
+    };
+    is_waiting: boolean;
+  };
+  params: {
+    gameDayId: string;
+    gameId: string;
+  };
+}
+
+export interface GameInvitationPlayerInfo {
+  uuid: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  handle: string | null;
+  profile_image: string;
+  status: string;
 }

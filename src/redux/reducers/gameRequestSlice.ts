@@ -6,7 +6,10 @@ import {
   pickupGameRequestAcceptApi,
   pickupGameRequestRejectApi,
 } from '@apis/Services/gameRequestApiService';
-import { GameRequestEndpointParams, PickupGameInvitationParams } from '@apis/Types';
+import {
+  GameRequestEndpointParams,
+  PickupGameInvitationParams,
+} from '@apis/Types';
 import { SliceNames, ToastEnumType } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
@@ -121,9 +124,12 @@ const gameRequestSlice = createSlice({
     resetActionStatus: state => {
       state.requestActionSuccess = false;
     },
-    resetGameInvitationsData:state=>{
-      state.gameInvitations=null;
-    }
+    resetGameInvitationsData: state => {
+      state.gameInvitations = null;
+    },
+    setGameInvitationsData: (state, action) => {
+      state.gameInvitations = action.payload;
+    },
   },
   extraReducers: builder => {
     builder
@@ -228,5 +234,6 @@ const gameRequestSlice = createSlice({
       });
   },
 });
-export const { resetActionStatus,resetGameInvitationsData } = gameRequestSlice.actions;
+export const { resetActionStatus, resetGameInvitationsData, setGameInvitationsData } =
+  gameRequestSlice.actions;
 export default gameRequestSlice.reducer;

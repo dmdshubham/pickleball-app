@@ -889,9 +889,13 @@
       "currentStatus": "Current status:",
       "inviteAccepted": "Invite accepted",
       "thankyouForAccepting": "Thank you for accepting the invite.",
-      "nextGameDay": "Next game day:",
+      "nextGameDay": "Next game day: {{date}}",
       "pleaseSetYourStatus": "Please set you status.",
-      "currentGameDayIsFull": "Looks like the current game day is full."
+      "currentGameDayIsFull": "Looks like the current game day is full.",
+      "info": "Info",
+      "schedule": "Schedule",
+      "ratings": "Ratings: {{ratings}}",
+      "noPlayersMarked": "No player is marked as"
     },
     "toast": {
       "success": "Success",
