@@ -80,6 +80,7 @@ const AdvertiseView = ({
   // }
 
   return (
+    // <TouchableOpacity onPress={presentPaywall}> TODO: will do it in the upcoming PR
     <Card
       cardStyle={[
         styles.container,
@@ -95,6 +96,7 @@ const AdvertiseView = ({
         style={[styles.text, { color: fontColor }, titleStyle]}
       />
     </Card>
+    // </TouchableOpacity>
   );
 };
 export default AdvertiseView;
