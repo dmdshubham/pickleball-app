@@ -11,6 +11,7 @@ export interface CustomDropDownProps {
   onChange?: (val: DropDownDataProps) => void;
   placeholderStyle?: StyleProp<TextStyle>;
   iconSize?: number
+  isSearchEnable?:boolean
 }
 
 export interface DropDownDataProps {

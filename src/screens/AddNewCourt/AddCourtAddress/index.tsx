@@ -210,6 +210,7 @@ const AddCourtAddress = ({
             showBottomSheet={true}
             handleLongPress={handleLongPress}
             handlePlusRedirect={handlePlusRedirect}
+            isCurrentLocationMarker={false}
           />
         ) : (
           <LocationDeniedView
