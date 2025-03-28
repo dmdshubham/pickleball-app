@@ -406,6 +406,7 @@ const GameFeed = () => {
         isFilterOpen={isVisibleGamesFilter}
         toggleListOrMapView={setIsListView}
         isListView={isListView}
+        placeholder={'Labels.exploreScreen.SearchGames'}
       />
       {loading ? (
         <ActivityIndicatorComponent visible={loading} withModal={false} />

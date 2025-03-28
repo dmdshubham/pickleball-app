@@ -35,6 +35,7 @@ import CustomeDropDown from '@components/CustomeDropDown';
 import DynamicRadioButton from '@components/RadioButton';
 import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
 import { CourtDetails } from './Types';
+import { KeyboardType } from '@enums/ENUM';
 
 interface Item {
   id?: string;
@@ -327,6 +328,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             containerStyle={styles.innerInputStyle}
             inputStyle={styles.inputStyle}
             parentStyle={styles.parentStyle}
+            keyboardType={KeyboardType.NUMBER_PAD}
           />
           <Text
             style={{ marginTop: Spacing.small4 }}
@@ -339,6 +341,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
             onChangeText={value =>
               onDetailsChange({ number_of_outdoor_courts: Number(value) })
             }
+            keyboardType={KeyboardType.NUMBER_PAD}
             placeholder={'Labels.addCourt.numberPlaceholder'}
             label={'Labels.addCourt.NumberOfOutdoorCourt'}
             containerStyle={styles.innerInputStyle}

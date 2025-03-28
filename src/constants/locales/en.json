@@ -310,7 +310,11 @@
       "ClubAndCourts": "Clubs & Courts",
       "Website": "Website",
       "VenueName": "Venue Name *",
-      "VanuePlaceholder": "E.g. Camilla’s Home Court"
+      "VanuePlaceholder": "E.g. Camilla’s Home Court",
+      "SearchCourtOfClub": "Search Court or club",
+      "SearchGames": "Search Games",
+      "SearchFriends": "Search Friends",
+      "SearchLookingToPlay": "Search Looking to play"
     },
     "gameScreen": {
       "Game": "Game",

@@ -317,6 +317,7 @@ const Courts = ({
         isFilterOpen={isVisibleGamesNear}
         toggleListOrMapView={setIsListView}
         isListView={isListView}
+        placeholder={'Labels.exploreScreen.SearchCourtOfClub'}
       />
       {loading ? (
         <ActivityIndicatorComponent visible={loading} withModal={false} />
