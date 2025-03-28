@@ -55,5 +55,6 @@ export const styles = StyleSheet.create({
   headerContainer: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
+    marginTop: Spacing.medium2
   },
 });
