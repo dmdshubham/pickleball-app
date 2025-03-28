@@ -420,7 +420,14 @@ const GameDetails = () => {
         rightElement={isOrganizer ? <PencilCircleIcon /> : null}
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
-        onPressRightText={() => {}}
+        onPressRightText={() => {
+          navigate(screens.SCRAMBLE_BASIC_INFO, {
+            gameFormatId: pickupGameInfo?.game_format_id,
+            isEdit: true,
+            gameId: gameId,
+            routeFrom: routeFrom,
+          });
+        }}
       />
       <View style={GameInfoStyles.parentContainer}>
         {gameInfoLoading ? (
