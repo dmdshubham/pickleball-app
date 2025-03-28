@@ -71,10 +71,12 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
                   style={styles.marginTop2}
                 />
               </View>
-              <FavouriteSelected
-                height={Height.height24}
-                width={Height.height24}
-              />
+              {item.is_friend ? (
+                <FavouriteSelected
+                  height={Height.height24}
+                  width={Height.height24}
+                />
+              ) : null}
             </View>
             <View style={styles.bottomContainer}>
               <Text
@@ -84,9 +86,9 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
                 color={Color.aquaMarine1}
                 style={styles.marginTop4}
               />
-              {item?.locations?.length === CountInt.count1 ? (
+              {item?.location_count === CountInt.count1 ? (
                 <Text
-                  content={`${item?.locations[0]}`}
+                  content={`${item?.locations?.court_name ?? ''}`}
                   fontFamily={Fonts.workSansMedium}
                   fontSize={FontSizes.fontSmall4}
                   color={Color.white}
@@ -96,7 +98,7 @@ const ProfileStatusCard = ({ item, onCardPress }: FriendListProps) => {
               ) : (
                 <View style={styles.locationContainer}>
                   <Text
-                    content={`${item?.locations.length} ${t('Labels.homeFeed.locations')} `}
+                    content={`${item?.location_count} ${t('Labels.homeFeed.locations')} `}
                     fontFamily={Fonts.workSansMedium}
                     fontSize={FontSizes.fontSmall4}
                     color={Color.white}
