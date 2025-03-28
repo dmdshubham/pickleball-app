@@ -227,6 +227,9 @@ export const bracketBuilderStyles = StyleSheet.create({
     paddingTop: Spacing.medium1,
     paddingVertical: Spacing.large2,
   },
+  width90Percentage: {
+    width: Percentages.percent90,
+  },
 });
 
 export const inviteCardStyles = StyleSheet.create({
@@ -362,6 +365,39 @@ export const createAndPlayStyles = StyleSheet.create({
   toggleWrapper: {
     flex: Flex.flexPoint2,
     alignItems: Alignment.flex_end,
+  },
+  innerInputStyle: {
+    marginTop: Spacing.small3,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+    height: Spacing.xxxLarge3,
+  },
+  inputStyle: {
+    borderBottomWidth: BorderWidth.extraSmall,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
+  },
+  placeholderStyle: {
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
+  },
+  dropDownStyle: {
+    height: Spacing.xxxLarge4,
+    borderBottomColor: Color.dimGray,
+    borderBottomWidth: BorderWidth.small1,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    paddingHorizontal: Spacing.large2,
+    borderRadius: BorderRadius.medium2,
+  },
+  label: {
+    marginBottom: Spacing.medium1,
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.workSansMedium,
+    marginTop: Spacing.large2,
   },
 });
 

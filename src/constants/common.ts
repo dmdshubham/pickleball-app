@@ -626,7 +626,7 @@ export enum SliceNames {
   homeFeedStats = 'homeFeedStats',
   eventsTourney = 'eventsTourney',
   nearByGame = 'nearbyGame',
-  stateAndCountry='stateAndCountry'
+  stateAndCountry = 'stateAndCountry',
 }
 
 export enum GameType {

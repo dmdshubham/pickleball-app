@@ -358,7 +358,7 @@ const MyGames = () => {
       <Header
         titleStyle={bracketBuilderStyles.myGamesTitle}
         goBack={goBack}
-        title={BracketBuilderEnum.MY_GAMES}
+        title={'Buttons.BACK'}
       />
       {isFocused && (
         <ActivityIndicatorComponent visible={loading || isLoading} />

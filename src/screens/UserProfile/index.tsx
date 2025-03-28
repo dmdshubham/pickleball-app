@@ -333,7 +333,7 @@ const UserProfile = ({}) => {
   };
 
   const handleEditPofile = () => {
-    navigate(YOUR_PROFILE);
+    navigate(MY_ACCOUNT);
   };
 
   const handleQRCode = () => {

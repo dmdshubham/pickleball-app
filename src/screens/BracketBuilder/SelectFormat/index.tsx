@@ -15,16 +15,18 @@ const SelectFormat = () => {
   const route = useRoute<SelectFormatRoutProps>();
   const { pickupGameOption, listFormatData } = route.params;
 
-  const _handleCreateAndPlay = (val: string) => {
+  const _handleCreateAndPlay = (val: string, id: number | string) => {
     switch (val) {
       case BracketFormatEnum.SCRAMBLE:
         navigate(screens.CREATE_AND_PLAY, {
           titleName: BracketFormatEnum.SCRAMBLE,
+          gameFormatId: id,
         });
         break;
       case BracketFormatEnum.ROUND_ROBIN:
         navigate(screens.CREATE_AND_PLAY, {
           titleName: BracketFormatEnum.ROUND_ROBIN,
+          gameFormatId: id,
         });
         break;
       case BracketFormatEnum.KING_OF_THE_COURT:
@@ -86,7 +88,7 @@ const SelectFormat = () => {
                 data={item}
                 handlePress={() => {
                   if (pickupGameOption === BracketBuilderEnum.CREATE_AND_PLAY) {
-                    _handleCreateAndPlay(item.title);
+                    _handleCreateAndPlay(item.title, item.id);
                   } else if (
                     pickupGameOption === BracketBuilderEnum.RECORD_A_GAME
                   ) {
