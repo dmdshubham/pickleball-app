@@ -1514,7 +1514,7 @@ export const courtPublicPrivateData = [
   {
     id: 'Public',
     label: 'Available to the Public ',
-    isSelected: false,
+    isSelected: true,
     description: 'Example: a park or club with or without membership fees',
   },
   {
@@ -1532,12 +1532,14 @@ export const clubOrCourtData = [
     description:
       'If this is a facility or there is a check-in desk to enter select this option',
     isClub: true,
+    isSelected: true,
   },
   {
     id: 2,
     label: 'This is a Court',
     description: 'If this is a park, private court, etc. select this option',
     isClub: false,
+    isSelected: false,
   },
 ];
 

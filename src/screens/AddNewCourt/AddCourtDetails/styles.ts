@@ -18,7 +18,7 @@ import {
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
-    paddingHorizontal: Spacing.medium4,
+    paddingHorizontal: Spacing.large3,
     paddingBottom: Spacing.xxxxLarge3
   },
   locView: {

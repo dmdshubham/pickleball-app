@@ -16,8 +16,9 @@ export const styles = StyleSheet.create({
   checkboxContainer: {
     flexDirection: FlexDirection.row,
     alignItems:Alignment.center , 
-    marginTop: Spacing.medium4,
+    marginTop: Spacing.small4,
     justifyContent: Alignment.space_between ,
+    height:Height.height33
   },
   checkboxLabel: {
     fontSize: Spacing.medium4,

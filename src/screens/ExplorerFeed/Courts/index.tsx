@@ -305,9 +305,9 @@ const Courts = ({
 
   const mapLocation = selectedLocation ? selectedLocation : location;
 
-  const handleCheckBox = () => {
-    setIsFavoriteChecked(!isFavoriteChecked);
-  };
+  const handleCheckBox = useCallback(() => {
+    setIsFavoriteChecked(prev => !prev);
+  }, []);
 
   return (
     <View style={styles.container}>
@@ -317,6 +317,7 @@ const Courts = ({
         isFilterOpen={isVisibleGamesNear}
         toggleListOrMapView={setIsListView}
         isListView={isListView}
+        placeholder={'Labels.exploreScreen.SearchCourtOfClub'}
       />
       {loading ? (
         <ActivityIndicatorComponent visible={loading} withModal={false} />
@@ -324,15 +325,18 @@ const Courts = ({
         <View style={styles.contentContainer}>
           {!loading && isListView ? (
             <View style={styles.TextRowWrapper}>
-              <Pressable
-                onPress={handleCheckBox}
-                style={styles.checkItemContainer}>
-                <RNCheckBox callBack={() => {}} value={isFavoriteChecked} />
-                <Text
-                  content={t('Labels.exploreScreen.ShowOnlyFavorites')}
-                  style={[globalStyles.header2, styles.marginLeft8]}
+              <View style={styles.checkItemContainer}>
+                <RNCheckBox
+                  callBack={handleCheckBox}
+                  value={isFavoriteChecked}
                 />
-              </Pressable>
+                <Pressable onPress={handleCheckBox}>
+                  <Text
+                    content={t('Labels.exploreScreen.ShowOnlyFavorites')}
+                    style={[globalStyles.header2, styles.marginLeft8]}
+                  />
+                </Pressable>
+              </View>
               <Text
                 content={t('Labels.exploreScreen.AddCourt')}
                 links={[

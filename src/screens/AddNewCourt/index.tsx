@@ -36,7 +36,7 @@ const initialCourtDetails: CourtDetails = {
   latitude: 0,
   description: '',
   location_owner: '',
-  type: '',
+  type: 'Public',
   website: '',
   phone: '',
   country: '',
@@ -55,7 +55,7 @@ const initialCourtDetails: CourtDetails = {
     },
   ],
   badges: '',
-  is_club: null,
+  is_club: true,
   court_type_ids: [],
 };
 

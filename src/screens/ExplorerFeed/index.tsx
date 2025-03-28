@@ -172,6 +172,7 @@ const ExploreFeed = ({ route }) => {
             onSelectItem={setSelectedOption}
             itemContainer={styles.itemContainer}
             headerStyle={styles.headerStyle}
+            customCardTitleStyle={styles.cardItemStyle}
           />
           {renderTabContent()}
         </View>
