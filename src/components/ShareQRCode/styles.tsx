@@ -16,7 +16,7 @@ export const shareQRStyles = StyleSheet.create({
   },
   qrCodeContainer: {
     borderRadius: BorderRadius.medium4,
-    backgroundColor: Color.chineseBlack,
+    backgroundColor: Color.black,
     padding: rw(Spacing.large3),
     width: Percentages.percent95,
   },
@@ -29,8 +29,8 @@ export const shareQRStyles = StyleSheet.create({
     backgroundColor: Color.white,
     padding: rw(Spacing.small3),
   },
-  closeButton:{
-    alignSelf:Alignment.flex_end,
-    padding:rw(Spacing.small2)
-  }
+  closeButton: {
+    alignSelf: Alignment.flex_end,
+    padding: rw(Spacing.small2),
+  },
 });
