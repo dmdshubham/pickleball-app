@@ -58,6 +58,7 @@ const BracketsInviteCard = ({
           <Text
             fontSize={rf(FontSizes.fontMedium1)}
             fontFamily={Fonts.workSansMedium}
+            numberOfLines={CountInt.count1}
             content={tournamentName}
             color={Color.white}
             style={bracketBuilderStyles.width90Percentage}
