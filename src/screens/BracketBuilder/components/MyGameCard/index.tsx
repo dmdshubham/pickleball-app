@@ -58,6 +58,7 @@ const GameCard = ({
             fontSize={rf(FontSizes.fontMedium1)}
             fontFamily={Fonts.workSansMedium}
             color={Color.white}
+            numberOfLines={CountInt.count1}
             content={date}
             style={bracketBuilderStyles.width90Percentage}
           />
