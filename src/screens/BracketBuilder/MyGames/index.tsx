@@ -31,7 +31,6 @@ import {
 import { bracketBuilderStyles, gameCardStyles } from '../styles';
 import BracketsInviteCard from '../components/InviteCard';
 import GameCard from '../components/MyGameCard';
-import GameDayModal from '../components/GameDayModal';
 import { SwitchHeaderButton } from '../components/SwitchHeaderButton';
 import PaginationFooter from '@components/PaginationFooter';
 import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
@@ -42,6 +41,7 @@ import {
   PICKUP_CREATED_GAMES,
   SCRAMBLE_BASIC_INFO,
   GAME_DETAILS,
+  GAME_DAY_DETAILS,
 } from '@constants/screens';
 import { usePickupInvites } from '@redux/hooks/usePickupInvites';
 import { isGuestUser } from '@utils/authRoles';
@@ -83,7 +83,6 @@ const MyGames = () => {
   const [selectedGameTab, setSelectedGameTab] = useState<string>(
     BracketBuilderEnum.ACTIVE,
   );
-  const [showGameDayModal, setShowGameDayModal] = useState<boolean>(false);
   const [refreshing, setRefreshing] = useState<boolean>(false);
   const [tabSelected, setTabSelected] = useState<string>('');
   const [openDeleteAlert, setOpenDeleteAlert] = useState<boolean>(false);
@@ -197,23 +196,12 @@ const MyGames = () => {
   ) => {
     switch (val) {
       case BracketBuilderEnum.GAME_DAY:
-        if (data.end_repeated === BracketBuilderEnum.REPEAT_NEVER) {
-          onPressGameCard(
-            data?.uuid,
-            data?.is_organizer,
-            data?.upcoming_game_days?.[0]?.uuid
-              ? data?.upcoming_game_days?.[0]?.uuid
-              : data?.past_game_days?.[0]?.uuid,
-          );
-        } else {
-          setShowGameDayModal(true);
-          setSelectedGameData(data);
-          setGameDateInfo({
-            upcomingGameDay: data?.upcoming_game_days,
-            pastGameDay: data?.past_game_days,
-          });
-        }
-
+        navigate(GAME_DAY_DETAILS, {
+          gameName: data?.name,
+          gameId: data?.uuid,
+          isOrganizer: data?.is_organizer,
+          gameFormatId: data?.game_format_id,
+        });
         break;
       case BracketBuilderEnum.EDIT:
         navigate(SCRAMBLE_BASIC_INFO, {
@@ -327,17 +315,6 @@ const MyGames = () => {
     setOpenDuplicateAlert(false);
     duplicatePickupGameCall(duplicateGameId);
     setDuplicateGameId('');
-  };
-
-  const onSelectGameDay = (item: GameDayItemProps) => {
-    setShowGameDayModal(false);
-    navigate(PICKUP_CREATED_GAMES, {
-      gameName: selectedGameData?.name,
-      gameId: selectedGameData?.uuid,
-      isOrganiser: selectedGameData?.is_organizer,
-      gameFormatId: selectedGameData?.game_format_id,
-      gameDayId: item.uuid,
-    });
   };
 
   const checkIcon = formatId => {
@@ -548,19 +525,6 @@ const MyGames = () => {
             }
           />
         )}
-        <GameDayModal
-          onRequestClose={() => setShowGameDayModal(false)}
-          isVisible={showGameDayModal}
-          data={
-            tabSelected === BracketBuilderEnum.UPCOMING
-              ? gameDayInfo?.upcomingGameDay
-              : gameDayInfo?.pastGameDay
-          }
-          onChangeTab={val => setTabSelected(val)}
-          isShowTopTabs
-          headerTitle="Labels.brackets.gameDay"
-          onSelectGameDay={onSelectGameDay}
-        />
 
         <CommonAlertModal
           isSheetVisible={openDeleteAlert}
