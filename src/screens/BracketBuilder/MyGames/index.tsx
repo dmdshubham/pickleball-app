@@ -200,12 +200,10 @@ const MyGames = () => {
         if (data.end_repeated === BracketBuilderEnum.REPEAT_NEVER) {
           onPressGameCard(
             data?.uuid,
-            data?.game_format_id,
             data?.is_organizer,
             data?.upcoming_game_days?.[0]?.uuid
               ? data?.upcoming_game_days?.[0]?.uuid
               : data?.past_game_days?.[0]?.uuid,
-            data?.name,
           );
         } else {
           setShowGameDayModal(true);
