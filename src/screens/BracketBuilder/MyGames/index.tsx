@@ -433,6 +433,7 @@ const MyGames = () => {
             windowSize={1} // This is for not render again
             ListEmptyComponent={gameEmptyList}
             CellRendererComponent={gameCardCellRenderer}
+            contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
             renderItem={({ item }) => (
               <GameCard
                 gameTitle={item?.name}
