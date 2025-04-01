@@ -35,6 +35,8 @@ import Card from '@components/Card';
 import SetStatusToggle from '@components/SetStatusToggle';
 import globalStyles from '@styles/globalStyles';
 import SearchBar from '@components/NewSearchBar';
+import { t } from 'i18next';
+import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);
@@ -43,32 +45,15 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   );
   const dispatch = useDispatch();
   const isGuestLogin = isGuestUser();
-  const { courtsData, loading, loadMoreData } = useFetchCourts(MapRadius);
   const [isLoadMore, setIsLoadMore] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
-  const [filteredData, setFilteredData] = useState([]);
+  const [courtData, setcourtData] = useState([]);
   const [totalCourts, setTotalCourts] = useState(0);
   const [searchText, setSearchText] = useState('');
-
-  useEffect(() => {
-    if (courtsData?.Data?.length > 0) {
-      setTotalCourts(courtsData.Total ?? 0);
-      setFilteredData(prev => {
-        const newCourtsData =
-          currentPage === 1 ? courtsData?.Data : [...prev, ...courtsData.Data];
-        const uniqueData = Array.from(
-          new Map(
-            newCourtsData.map(item => [item?.location_id, item]),
-          ).values(),
-        );
-        return uniqueData;
-      });
-      if (currentPage === 1) {
-        dispatch(setCourts(courtsData?.Data));
-      }
-    }
-    setIsLoadMore(false);
-  }, [courtsData?.Data]);
+  const [filteredData, setfilteredData] = useState([]);
+  const { courtsData, loading, loadMoreCourts, loadingMore, hasMoreData } =
+    useFetchCombinedCourts();
+  const listData = courtsData?.locations;
 
   useEffect(() => {
     if (status?.playing_location_id) {
@@ -81,11 +66,23 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
       }
     }
   }, [status?.playing_location_id, courtsData?.Data]);
+
+  useEffect(() => {
+    if (searchText.trim() === '') {
+      setfilteredData(listData);
+    } else {
+      const filtered = listData?.filter(court => {
+        return court?.court_name
+          .toLowerCase()
+          .includes(searchText.toLowerCase());
+      });
+      setfilteredData(filtered);
+    }
+  }, [searchText, listData]);
   const handleSearch = value => setSearchText(value);
 
   const renderCourtTimeListItem = ({ item, index }) => {
     const isSelected = selectedCourt?.location_id === item?.location_id;
-
     const isFavorite = item?.flags?.includes('favorite');
 
     return (
@@ -110,7 +107,12 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
                   color={Color.aquaMarine1}
                 />
                 <Text
-                  content={'5 friends playing'}
+                  content={
+                    item?.count_friends_playing > 0
+                      ? `${item?.count_friends_playing} ${t('Labels.exploreScreen.FriendsPlaying')}`
+                      : item?.count_friends_playing +
+                        ` ${t('Labels.exploreScreen.friend')} ${t('Labels.exploreScreen.Playing')}`
+                  }
                   fontFamily={Fonts.sfProRegular}
                   fontSize={FontSizes.fontSmall4}
                   style={styles.textStyle}
@@ -154,7 +156,7 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
 
   const handleLoadMore = () => {
     if (
-      totalCourts > filteredData?.length &&
+      totalCourts > listData?.length &&
       currentPage < totalCourts / Length.length20
     ) {
       setIsLoadMore(true);
@@ -169,21 +171,21 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
         <ActivityIndicatorComponent visible={loading} withModal={false} />
       )}
       <View style={styles.locationContainer}>
-        {filteredData.length === 0 && !loading ? (
+        {(listData.length == 0 || filteredData.length == 0) && !loading ? (
           <NoCourtData addCourtPress={addCourtPress} />
         ) : (
           <>
-            {loading ? null : <SetStatusToggle />}
+            {filteredData.length > 0 ? <SetStatusToggle /> : null}
             <View style={globalStyles.marginTop24} />
-            {loading ? null : (
+            {filteredData.length > 0 ? (
               <SearchBar
                 searchText={searchText}
                 handleSearch={handleSearch}
                 placeHolder={'Placeholders.SEARCH_COURT'}
               />
-            )}
+            ) : null}
             <FlatList
-              data={filteredData}
+              data={searchText ? filteredData : listData}
               keyExtractor={(item, index) => `${item.location_id}_${index}`}
               renderItem={renderCourtTimeListItem}
               contentContainerStyle={styles.flatlistStyle}

@@ -4,4 +4,5 @@ export interface LocationFilterProps {
   isFilterOpen?: boolean;
   toggleListOrMapView?: () => void;
   isListView?: boolean;
+  placeholder?:string
 }

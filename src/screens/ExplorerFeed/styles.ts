@@ -1,5 +1,5 @@
 import { StyleSheet } from 'react-native';
-import { Spacing, Color, Position, Dimension, BorderRadius, Height, FontSizes, FlexDirection, Alignment, Percentages, BorderWidth } from '../../constants/common';
+import { Spacing, Color, Position, Dimension, BorderRadius, Height, FontSizes, FlexDirection, Alignment, Percentages, BorderWidth, Fonts } from '../../constants/common';
 
 export const styles = StyleSheet.create({
   container: {
@@ -51,6 +51,8 @@ export const styles = StyleSheet.create({
     height: 'auto',
     paddingVertical: Spacing.large2,
     paddingHorizontal: Spacing.medium4,
+    borderWidth:BorderWidth.small1,
+    borderColor:Color.raisinCharcoal
   },
   headerStyle:{
     height: 'auto', padding: Spacing.medium4,
@@ -64,5 +66,9 @@ export const styles = StyleSheet.create({
     margin: 'auto',
     justifyContent: Alignment.center ,
     alignItems: Alignment.center,
+  },
+  cardItemStyle:{
+    fontSize: FontSizes.fontMedium1,
+
   }
 });

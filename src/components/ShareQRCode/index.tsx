@@ -5,12 +5,20 @@ import QRCode from 'react-native-qrcode-svg';
 import Text from '@components/Text';
 import ModalView from '@components/ModalView';
 import Button from '@components/Button';
-import { ButtonRole, Dimension, Fonts, FontSizes, IconSize } from '@constants/common';
+import {
+  ButtonRole,
+  Dimension,
+  Fonts,
+  FontSizes,
+  IconSize,
+} from '@constants/common';
 import { rf, rw } from '@utils/commonUtils';
 import { ANIMATION_TYPE } from '@constants/enum';
 import { ShareQRCodeProps } from '../../types/common';
 import { shareQRStyles } from './styles';
 import { CrossIcon } from '@assets/images';
+import CustomBottomSheet from '@components/CustomBottomSheet';
+import { scanQRStyles } from '@components/ScanQRCode/styles';
 
 export const ShareQRCode = ({
   qrValue,
@@ -23,33 +31,33 @@ export const ShareQRCode = ({
   titleStyle,
   onRequestClose,
   showCloseIcon = true,
-  additionalDescription
+  additionalDescription,
 }: ShareQRCodeProps) => {
   return (
     <>
-      <ModalView
-        animationType={ANIMATION_TYPE.FADE}
-        style={shareQRStyles.container}
-        showBlurBackground
-        transparent={true}
-        onRequestClose={onRequestClose}
-        visible={isVisible}>
-        <View style={shareQRStyles.qrCodeContainer}>
-          {showCloseIcon ? (
+      <CustomBottomSheet
+        onClose={onRequestClose}
+        animationType={ANIMATION_TYPE.SLIDE}
+        visible={isVisible}
+        containerStyle={scanQRStyles.bottomSheetContainer}
+        showBlurBackground>
+        <View style={scanQRStyles.headerContainer}>
+          <View />
           <TouchableOpacity
             onPress={onRequestClose}
-            style={shareQRStyles.closeButton}>
+            style={scanQRStyles.closeButtonStyle}>
             <CrossIcon
-              height={rw(IconSize.large3)}
-              width={rw(IconSize.large3)}
+              height={rw(IconSize.large2)}
+              width={rw(IconSize.large2)}
             />
           </TouchableOpacity>
-          ) : null}
+        </View>
+        <View style={shareQRStyles.qrCodeContainer}>
           <Text
             style={[shareQRStyles.shareTitleStyle, titleStyle]}
-            fontSize={rf(FontSizes.fontLarge6)}
+            fontSize={rf(FontSizes.fontLarge2)}
             content={qrTitle}
-            fontFamily={Fonts.workSansMedium}
+            fontFamily={Fonts.workSansSemiBold}
           />
           {joinToDescription ? (
             <Text
@@ -60,7 +68,7 @@ export const ShareQRCode = ({
             />
           ) : null}
           <View style={shareQRStyles.qrCodeImageContainer}>
-          {qrValue ? (
+            {qrValue ? (
               <QRCode size={rw(Dimension.dimension194)} value={qrValue} />
             ) : null}
           </View>
@@ -71,7 +79,7 @@ export const ShareQRCode = ({
             role={ButtonRole.primary}
           />
         </View>
-      </ModalView>
+      </CustomBottomSheet>
     </>
   );
 };

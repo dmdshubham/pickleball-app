@@ -2,6 +2,7 @@ import { BracketFormatEnum } from '@enums/ENUM';
 import {
   GetPickupGameResponseTypes,
   UpdatedMatchesType,
+  UserDataTypeProps,
 } from '../../types/common';
 import {
   FlatList,
@@ -12,6 +13,7 @@ import {
   ViewProps,
   ViewStyle,
 } from 'react-native';
+import { ReactNode } from 'react';
 
 export interface CardData {
   title: string;
@@ -41,7 +43,6 @@ export interface SwitchHeaderButtonProps {
 export interface GameCardItemProps {
   gameTitle: string;
   players: number | string;
-  roundName: string;
   gameLevel: string;
   age: string;
   date: string;
@@ -49,14 +50,13 @@ export interface GameCardItemProps {
   onPressOptions: (val: string | number) => void;
   onPressGame: () => void;
   isOrganizer: boolean;
+  formatIcon: ReactNode;
 }
 
 export interface InviteGameCardProps {
   tournamentName: string;
-  gameLevel: string;
   age: string;
   players: number | string;
-  gameFormat: string;
   inviterName: string;
   inviterUserImg: string;
   date: string;
@@ -65,6 +65,8 @@ export interface InviteGameCardProps {
   acceptInvitedGame: () => void;
   declineInvitedGame: () => void;
   onPressInviteCard: () => void;
+  ratingRange: string;
+  formatIcon: ReactNode;
 }
 
 export interface AbsoluteOptionsProps {
@@ -529,6 +531,9 @@ export interface InvitationComponentTypeProps {
 
 export interface UserStatusComponentTypeProps {
   onPressUpdate: () => void;
+  userData: UserDataTypeProps | null;
+  userStatus?: string;
+  style?: ViewProps['style'];
 }
 
 export interface GameDayTypeProps {

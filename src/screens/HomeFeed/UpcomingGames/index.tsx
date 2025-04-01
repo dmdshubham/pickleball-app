@@ -21,7 +21,7 @@ const GameList: React.FC = () => {
   );
   const scrollX = useSharedValue(0);
   const [activeIndex, setActiveIndex] = useState(0);
-
+  
   const handleScroll = useAnimatedScrollHandler({
     onScroll: event => {
       scrollX.value = event.contentOffset.x;

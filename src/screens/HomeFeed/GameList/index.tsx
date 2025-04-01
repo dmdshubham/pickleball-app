@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, TouchableOpacity, View } from 'react-native';
 import globalStyles from '@styles/globalStyles';
-import { goBack } from '@utils/navUtils';
 import {
   Color,
   CountInt,
@@ -11,14 +10,11 @@ import {
   Spacing,
   windowWidth,
 } from '@constants/common';
-
-import Header from '@components/Header';
 import Text from '@components/Text';
 import { ArrowRight, Location_marker } from '@assets/images';
 import { styles } from './styles';
 import useGetMyPickupGames from '@redux/hooks/useGetMyPickupGames';
 import { useFocusEffect } from '@react-navigation/native';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import Card from '@components/Card';
 import Players from '@assets/images/players';
 import ClubIcon from '@assets/images/clubIcon';
@@ -34,16 +30,10 @@ import {
   gameCardStyles,
 } from '@screens/BracketBuilder/styles';
 import { rf } from '@utils/commonUtils';
-import CustomSearch from '@components/CustomSearch';
-import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
 
 const GameList = () => {
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
-
-  const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
-  const [isListView, setIsListView] = useState<boolean>(false);
-  const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
 
   const { myPickupGames, loading, fetchMyGames } = useGetMyPickupGames();
 
@@ -82,7 +72,7 @@ const GameList = () => {
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
               item?.rating_range_to === CountInt.countMinus1
-                ? 'Labels.brackets.any'
+                ? 'Labels.scramble.any'
                 : item?.rating_range_from + ' - ' + item?.rating_range_to
             }
             style={styles.text}
@@ -93,7 +83,7 @@ const GameList = () => {
           <Text
             content={
               item?.age_range_from === CountInt.countMinus1
-                ? 'Labels.brackets.any'
+                ? 'Labels.scramble.any'
                 : item?.age_range_from + ' - ' + item?.age_range_to
             }
             style={styles.text}

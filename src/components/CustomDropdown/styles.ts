@@ -55,7 +55,7 @@ export default StyleSheet.create({
   cardTitle: {
     fontFamily: Fonts.workSansMedium,
     color: Color.white,
-    fontSize: FontSizes.fontMedium3,
+    fontSize: FontSizes.fontMedium2,
     lineHeight: Height.height24,
   },
   cardSubtitle: {

@@ -3,6 +3,7 @@ import Text from '@components/Text';
 import { default as React } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
+import { timeAgo } from '@utils/commonUtils';
 
 const RenderUser = ({ item, handleUnblock }: any) => {
   return (
@@ -21,6 +22,15 @@ const RenderUser = ({ item, handleUnblock }: any) => {
             <Text
               content={item?.first_name + ' ' + item?.last_name}
               style={styles.userNameFont}
+              numberOfLines={1}
+            />
+            <Text
+              content={
+                item?.state
+                  ? `${item?.state}, ${item?.country} · ${item?.date_time ? timeAgo(item.date_time) : timeAgo(Date())}`
+                  : timeAgo(Date())
+              }
+              style={styles.headerDesc}
               numberOfLines={1}
             />
           </View>

@@ -1,7 +1,10 @@
+import { ReactNode } from 'react';
+
 export interface DropdownItemProps {
   id?: string;
   label?: string;
   subtitle?: string;
+  icon?: ReactNode;
 }
 
 export interface DropdownProps {
@@ -10,4 +13,5 @@ export interface DropdownProps {
   onSelectItem?: (event: DropdownItemProps) => void;
   headerStyle?: object;
   itemContainer?: object;
+  customCardTitleStyle?:object
 }

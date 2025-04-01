@@ -1,31 +1,30 @@
-import React, { useEffect, useState } from 'react';
-import MapView, { Marker, Circle } from 'react-native-maps';
-import {
-  UserCurrectLocation,
-  PickleballCourt,
-  FavouriteCourtMarker,
-  FavouriteSelected,
-  FavouriteUnselected,
-  PlaceMarker,
-  GpsCurrentLocation,
-} from '../../assets/images';
-import { LocationDeltas, MapType, SliderValues, Themes } from '@enums/ENUM';
-import { Court, CustomMapProps, Location } from '../../types/common';
-import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
-import { styles } from './styles';
-import { TouchableOpacity, View } from 'react-native';
-import Text from '@components/Text';
 import CustomBottomSheet from '@components/CustomBottomSheet';
+import Text from '@components/Text';
+import { BorderWidth, Color, Fonts, FontSizes } from '@constants/common';
+import { LocationDeltas, MapType, SliderValues, Themes } from '@enums/ENUM';
+import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
 import {
   calculateDeltas,
   calculateDistance,
   getCourtAvailabilityMessage,
   getCurrentPosition,
 } from '@utils/commonUtils';
-import { useSelector } from 'react-redux';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { RootState } from '@redux/store';
-import { useGetUserDetails } from '@screens/PersonalInfo/hooks/useGetUserDetails';
+import { TouchableOpacity, View } from 'react-native';
+import MapView, { Circle, Marker } from 'react-native-maps';
+import {
+  FavouriteCourtMarker,
+  FavouriteSelected,
+  FavouriteUnselected,
+  GpsCurrentLocation,
+  PickleballCourt,
+  PlaceMarker,
+  PlusBottom,
+  UserCurrectLocation,
+} from '../../assets/images';
+import { Court, CustomMapProps, Location } from '../../types/common';
+import { styles } from './styles';
 
 const milesToMeters = (miles: number) => miles * 1609.34;
 
@@ -51,6 +50,8 @@ const CustomMap = ({
   isCourtIconAsMarker = false,
   isFavoriteCourt = false,
   isCurrentLocationMarker = true,
+  handlePlusRedirect,
+  isPlusButton = false,
   ...rest
 }: CustomMapProps) => {
   const { t } = useTranslation();
@@ -59,7 +60,7 @@ const CustomMap = ({
   const [isSheetVisible, setSheetVisible] = useState(false);
   const [selectedCourt, setSelectedCourt] = useState<Court | null>(null);
   const [distance, setDistance] = useState<string | null>(null);
-  const [userCurrentLocation, setUserCurrentLocation] = useState<Location>();  
+  const [userCurrentLocation, setUserCurrentLocation] = useState<Location>();
 
   const radiusInMeters = milesToMeters(radius);
 
@@ -147,14 +148,12 @@ const CustomMap = ({
         )
       : favCourtIds?.includes(court?.location_id);
   };
- 
-  const handleRegionChangeComplete = (newRegion) => {
+  const handleRegionChangeComplete = newRegion => {
     const isRegionChanged =
       Math.abs(region?.latitude - newRegion.latitude) > 0.001 ||
       Math.abs(region?.longitude - newRegion.longitude) > 0.001 ||
       Math.abs(region?.latitudeDelta - newRegion.latitudeDelta) > 0.001 ||
       Math.abs(region?.longitudeDelta - newRegion.longitudeDelta) > 0.001;
-  
     if (isRegionChanged) {
       setRegion(newRegion);
     }
@@ -238,6 +237,14 @@ const CustomMap = ({
           style={styles.locationButton}
           onPress={resetToUserLocation}>
           <GpsCurrentLocation />
+        </TouchableOpacity>
+      )}
+
+      {isPlusButton && (
+        <TouchableOpacity
+          style={styles.plusButton}
+          onPress={handlePlusRedirect}>
+          <PlusBottom color={Color.white} />
         </TouchableOpacity>
       )}
       {isSheetVisible && showBottomSheet ? (

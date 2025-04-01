@@ -305,6 +305,8 @@ export enum BracketBuilderEnum {
   NOT_PLAYING = 'NotPlaying',
   WAITING = 'Waitlisted',
   PENDING = 'Pending',
+  ACTIVE = 'Active',
+  ANY = 'Any',
 }
 
 export enum BracketFormatEnum {
@@ -451,4 +453,9 @@ export enum UserStatus {
   ON_THE_COURT = 3,
   WANT_TO_PLAY = 2,
   RESTING = 1,
+}
+
+export enum GameDetailsTabsEnum {
+  Info = 'Info',
+  Schedule = 'Schedule',
 }

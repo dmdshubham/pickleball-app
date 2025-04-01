@@ -479,15 +479,15 @@ export const FriendsListData = [
     userId: 'user_1234560',
     status: 'Labels.setStatus.OnTheCourts',
     locations: ['45234 Caning Burge Mathews Way St Petersburg, NY, USA 14224'],
-    address: 'Austin, Texas, USA'
+    address: 'Austin, Texas, USA',
   },
   {
     name: 'Cara Tyson',
     profile_image: DummyUserImage,
     userId: 'user_1234561',
     status: 'Labels.setStatus.LookingToPlay',
-    locations: ['x','y','z'],
-    address: 'Austin, Texas, USA'
+    locations: ['x', 'y', 'z'],
+    address: 'Austin, Texas, USA',
   },
   {
     name: 'Abhishek Agrawal',
@@ -495,7 +495,7 @@ export const FriendsListData = [
     userId: 'user_1234561',
     status: 'Labels.setStatus.Resting',
     locations: ['Jaipur'],
-    address: 'Banasthali'
+    address: 'Banasthali',
   },
 ];
 export const ContactsData = [
@@ -914,7 +914,7 @@ export const iconMapForPickupGame: Record<string, React.FC> = {
 
 export const GameCardOrganizerOptionsData = [
   {
-    title: 'Labels.brackets.gameDay',
+    title: 'Labels.brackets.allGameDays',
     icon: <UsersIcon />,
     value: 'Game Day',
   },
@@ -937,18 +937,12 @@ export const GameCardOrganizerOptionsData = [
 
 export const GameCardOptionsData = [
   {
-    title: 'Labels.brackets.gameDay',
+    title: 'Labels.brackets.allGameDays',
     icon: <UsersIcon />,
     value: 'Game Day',
   },
 ];
 
-export const bracketTypeData = [
-  { label: 'Doubles', value: 1 },
-  { label: 'Mixed', value: 2 },
-  { label: 'Singles', value: 3 },
-  { label: 'Skinny', value: 4 },
-];
 export const goingMemberList = [
   {
     first_name: 'Tamil',
@@ -1296,59 +1290,6 @@ export const poolsDummyCourtList = [
   { label: '7 Court', value: 7 },
 ];
 
-export const scheduleGameDayData = [
-  {
-    uuid: 'e034ce26-d681-4376-9629-c98b0de32d7a',
-    start_time: '2025-02-11 10:15:00.000000',
-    user_status: '',
-  },
-  {
-    uuid: 'd42a6ea8-95eb-4d6b-812b-cadb7888f95e',
-    start_time: '2025-02-12 14:45:00.000000',
-    user_status: 'Accepted',
-  },
-  {
-    uuid: 'f836e6c0-3e76-4408-a693-f8fc9b8b7083',
-    start_time: '2025-02-13 09:30:00.000000',
-    user_status: '',
-  },
-  {
-    uuid: '2c7c68af-7d02-4a25-a672-8f51b685750f',
-    start_time: '2025-02-14 16:00:00.000000',
-    user_status: 'Waitlisted',
-  },
-  {
-    uuid: 'aad8cd2c-5ca5-4dd4-ae29-0a60b9df43ad',
-    start_time: '2025-02-16 11:45:00.000000',
-    user_status: '',
-  },
-  {
-    uuid: 'aee2fc24-3a4b-4261-bd1b-4db8588c1ffb',
-    start_time: '2025-02-18 18:15:00.000000',
-    user_status: 'Pending',
-  },
-  {
-    uuid: '671bb8f5-fc70-4fd1-9cf7-82d6ad2bf1b4',
-    start_time: '2025-02-20 08:00:00.000000',
-    user_status: '',
-  },
-  {
-    uuid: '14cf23cb-d5c1-481e-92d0-192650bbc1c4',
-    start_time: '2025-02-22 20:30:00.000000',
-    user_status: 'Accepted',
-  },
-  {
-    uuid: 'da55fa12-fb7e-4f69-9281-bf2c3fba274c',
-    start_time: '2025-02-24 15:00:00.000000',
-    user_status: '',
-  },
-  {
-    uuid: '7f51fa16-053c-4908-b13c-bafc517e0a80',
-    start_time: '2025-02-25 09:30:00.000000',
-    user_status: '',
-  },
-];
-
 // export const gameId = 'd2aad755-39b8-4e99-a0a1-a64079df969b'; // DEV static gameId
 export const gameId = '05f43955-164d-411b-b05b-a7adcf4d0341'; // UAT static gameIDd
 
@@ -1556,4 +1497,59 @@ export const gameData = [
     state: 'Another State',
     gameType: 'Round robin',
   },
+];
+
+export const courtAccessItems = [
+  { id: 'unknown', name: 'Unknown ' },
+  { id: 'free', name: 'Free' },
+  { id: 'membership required', name: 'Membership Required' },
+  {
+    id: 'one entry fee + each time fee',
+    name: 'One Entry Fee + Each Time Fee',
+  },
+  { id: 'fee each time', name: 'Fee Each Time' },
+  { id: 'court rental only', name: 'Court Rental Only' },
+];
+export const courtPublicPrivateData = [
+  {
+    id: 'Public',
+    label: 'Available to the Public ',
+    isSelected: true,
+    description: 'Example: a park or club with or without membership fees',
+  },
+  {
+    id: 'Private',
+    label: 'Private Courts',
+    isSelected: false,
+    description: 'Example: a court at someones home',
+  },
+];
+
+export const clubOrCourtData = [
+  {
+    id: 1,
+    label: 'This is a Club',
+    description:
+      'If this is a facility or there is a check-in desk to enter select this option',
+    isClub: true,
+    isSelected: true,
+  },
+  {
+    id: 2,
+    label: 'This is a Court',
+    description: 'If this is a park, private court, etc. select this option',
+    isClub: false,
+    isSelected: false,
+  },
+];
+
+export const dummyData = [
+  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
+  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Dwaine Wright', address: 'New York, NY US', date: '3d', image: '' },
+  { name: 'John Jones', address: 'New Hampton, NH', date: '4d', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
+  { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
 ];

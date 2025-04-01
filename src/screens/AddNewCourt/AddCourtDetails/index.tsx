@@ -1,201 +1,396 @@
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  TouchableOpacity,
-  View,
-  ScrollView,
-  FlatList,
-  TextInput,
-} from 'react-native';
-import { styles } from './styles';
-import { Labels } from '@constants/labels';
+import { ChevronDown, ChevronUp } from '@assets/images';
+import CountryCodePicker from '@components/CountryCodePicker';
 import Text from '@components/Text';
-import { LocMarkerWhite, ProfileEdit } from '@assets/images';
-import globalStyles from '@styles/globalStyles';
-import UploadCourtImage from './UploadCourtImage';
-import { ListItemProps } from './Types';
-import ListItem from './ListItem';
-import CourtNameNumberView from './CourtNameNumberView';
-import { courtAmenitiesListProps } from './Types';
-import TabHeader from '@components/TabHeader';
-import { ADD_NEW_COURT } from '@constants/screens';
-import { Color, NUMBER_OF_COURTS } from '@constants/common';
-import { useSelector } from 'react-redux';
+import Input from '@components/TextInput';
+import {
+  Dimension,
+  Fonts,
+  FontSizes,
+  Length,
+  Opacity,
+  Spacing,
+  Thickness,
+} from '@constants/common';
+import { useAuth } from '@redux/hooks/useAuth';
 import { RootState } from '@redux/store';
+import { useTheme } from '@styles/theme/ThemeProvider';
+import { CountryCodeListProps } from '@types/common';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ScrollView, TouchableOpacity, View } from 'react-native';
+import { useSelector } from 'react-redux';
+import {
+  clubOrCourtData,
+  countryPhoneLengthArr,
+  courtAccessItems,
+  courtPublicPrivateData,
+  defaultCountryObj,
+} from '../../../data/DummyDataList';
+import { styles } from './styles';
+import UploadCourtImage from './UploadCourtImage';
 
-const AddCourtDetails = ({ autoSuggestLocation, onDetailsChange, changeLocation }: object) => {
-  const [locationName, setLocationName] = useState('');
-  const textInputRef = useRef(null);
-  const [tabName, setTab] = useState(Labels.setStatus.Singles);
+import AccordionSection from '@components/AccordionSection';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import CustomeDropDown from '@components/CustomeDropDown';
+import DynamicRadioButton from '@components/RadioButton';
+import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
+import { CourtDetails } from './Types';
+import { KeyboardType } from '@enums/ENUM';
+
+interface Item {
+  id?: string;
+  isClub?: boolean;
+  toString?: () => string;
+}
+
+interface AddCourtDetailsProps {
+  onDetailsChange: (details: Partial<CourtDetails>) => void;
+  courtDetails: CourtDetails;
+}
+
+const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
+  onDetailsChange,
+  courtDetails,
+}) => {
   const { amenities } = useSelector(
     (state: RootState) => state?.reducer?.amenities,
   );
-  const { netlines } = useSelector(
+  const { courtType, courtSurface } = useSelector(
     (state: RootState) => state?.reducer?.netlines,
   );
-  const [selectedAmenities, setSelectedAmenities] = useState([]);
-  const [selectedNetlines, setSelectedNetlines] = useState([]);
-  const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState([]);
+
   const { t } = useTranslation();
+  const { getAllCountries, getAllState } = useStateAndCountry();
+  const scrollViewRef = useRef<ScrollView>(null);
 
-  const [courtName, setCourtName] = useState('');
-
-  useEffect(() => {
-    setLocationName(
-      autoSuggestLocation?.formatted_address || autoSuggestLocation?.address || ''
-    );
-  }, [autoSuggestLocation]);
-
-  useEffect(() => {
-    updateCourtDetails({ locationName });
-  }, [locationName]);
-
-  const updateCourtDetails = updatedField => {
-    onDetailsChange(updatedField);
-  };
-
-  const handleCourtNameChange = text => {
-    setCourtName(text);
-    updateCourtDetails({ court_name: text });
-  };
-
-  const locationView = () => {
-    const handleTextChange = text => {
-      setLocationName(text);
-      updateCourtDetails({ locationName: text, full_address: text });
-    };
-
-    const handleEditClick = () => {
-      changeLocation()
-    };
-
-    return (
-      <View style={styles.locView}>
-        <LocMarkerWhite />
-        <TextInput
-          allowFontScaling={false}
-          ref={textInputRef}
-          value={locationName}
-          onChangeText={handleTextChange}
-          editable={false}
-          color={Color.white}
-          style={styles.locText}
-        />
-        <TouchableOpacity
-          style={globalStyles.editPencil}
-          onPress={handleEditClick}>
-          <ProfileEdit />
-        </TouchableOpacity>
-      </View>
-    );
-  };
-
-  const tabItemPress = (itemName: string) => {
-    setTab(itemName);
-    updateCourtDetails({ type: t(itemName) });
-  };
-
-  const handleAmenitySelection = (id, isSelected) => {
-    setSelectedAmenities(prev => {
-      const updatedAmenities = isSelected
-        ? [...prev, id]
-        : prev.filter(selectedId => selectedId !== id);
-      updateCourtDetails({ amenity_ids: updatedAmenities });
-      return updatedAmenities;
-    });
-  };
-
-  const handleNetlinesAndSurfaceSelection = (id, isSelected, type) => {
-    if (type === Labels.addCourt.About_This_Court) {
-      setSelectedNetlines(prev => {
-        const updatedNetlines = isSelected
-          ? [...prev, id]
-          : prev.filter(selectedId => selectedId !== id);
-        updateCourtDetails({ netline_ids: updatedNetlines });
-        return updatedNetlines;
-      });
-    } else {
-      setSelectedSurfaceFeatures(prev => {
-        const updatedSurfaceFeatures = isSelected
-          ? [...prev, id]
-          : prev.filter(selectedId => selectedId !== id);
-        updateCourtDetails({ surface_feature_ids: updatedSurfaceFeatures });
-        return updatedSurfaceFeatures;
-      });
-    }
-  };
-
-  const renderCourtFeaturesItem = (item, title) => (
-    <ListItem
-      item={item}
-      title={title}
-      onSelectionChange={(id, isSelected) => {
-        if (title === Labels.addCourt.Amenities) {
-          handleAmenitySelection(id, isSelected);
-        } else {
-          handleNetlinesAndSurfaceSelection(id, isSelected, title);
-        }
-      }}
-    />
+  const { country, state, loading } = useSelector(
+    (state: RootState) => state?.reducer?.stateAndCountry,
   );
 
-  const renderCourtFeatures = (
-    title: string,
-    features: courtAmenitiesListProps,
-  ) => {
-    return (
-      <View style={styles.courtAmenitiesView}>
-        {title && <Text content={title} style={styles.locationName} />}
-        <FlatList
-          data={features}
-          extraData={features}
-          scrollEnabled={false}
-          keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item }: ListItemProps) =>
-            renderCourtFeaturesItem(item, title)
-          }
-        />
-      </View>
-    );
+  useEffect(() => {
+    getAllCountries();
+  }, []);
+
+  useEffect(() => {
+    if (courtDetails?.country) {
+      getAllState({ country: courtDetails?.country });
+    }
+  }, [courtDetails?.country]);
+
+  const { CountryCodeList, fetchCountryCodeList } = useAuth();
+  const [selectedCountry, setSelectedCountry] =
+    useState<CountryCodeListProps>(defaultCountryObj);
+  const [showCountryModal, setShowCountryModal] = useState<boolean>(false);
+  const _handleToggleModal = () => {
+    setShowCountryModal(false);
   };
+  const { theme } = useTheme();
+  const getMaxNumberLength = useCallback(
+    (code: string) => {
+      const countryData = countryPhoneLengthArr.find(
+        item => item.countryCode === code,
+      );
+      return countryData ? countryData.numberLength : Length.length15;
+    },
+    [countryPhoneLengthArr],
+  );
+
+  const maxNumberLength = getMaxNumberLength(
+    selectedCountry?.international_country_calling_code,
+  );
+
+  useEffect(() => {
+    fetchCountryCodeList();
+  }, []);
+
+  const handleCourtType = useCallback(
+    (item: Item) => {
+      onDetailsChange({ type: t(item?.id || '') });
+    },
+    [onDetailsChange, t],
+  );
+
+  const handleIsCourtOrClub = useCallback(
+    (item: Item) => {
+      onDetailsChange({ is_club: item?.isClub ?? false });
+    },
+    [onDetailsChange],
+  );
+
+  const selectedAmenity = useCallback(
+    (item: any) => {
+      onDetailsChange({ amenity_ids: item });
+    },
+    [onDetailsChange],
+  );
+
+  const selectedCourtType = useCallback(
+    (item: any) => {
+      onDetailsChange({ court_type_ids: item });
+    },
+    [onDetailsChange],
+  );
+
+  const selectedSurface = useCallback(
+    (item: any) => {
+      onDetailsChange({ surface_feature_ids: item });
+    },
+    [onDetailsChange],
+  );
+
+  const selectedAccess = useCallback(
+    (item: Item) => {
+      onDetailsChange({ badges: item?.toString?.() || '' });
+    },
+    [onDetailsChange],
+  );
 
   return (
     <View style={styles.container}>
-      <ScrollView style={styles.scrollStyle}>
-        {locationView()}
-        <UploadCourtImage />
-        <View style={styles.tabContainer}>
-          <TabHeader
-            selectedTitle={tabName}
-            tabSelectedItem={tabItemPress}
-            screenName={ADD_NEW_COURT}
-            tabHeaders={['Labels.addCourt.Public', 'Labels.addCourt.Private']}
+      <ActivityIndicatorComponent visible={loading} />
+      <ScrollView
+        ref={scrollViewRef}
+        style={styles.scrollStyle}
+        showsVerticalScrollIndicator={false}>
+        <Input
+          value={courtDetails.court_name}
+          onChangeText={value => onDetailsChange({ court_name: value })}
+          placeholder={'Labels.exploreScreen.VanuePlaceholder'}
+          label={'Labels.exploreScreen.VenueName'}
+          containerStyle={styles.innerInputStyle}
+          inputStyle={styles.inputStyle}
+          parentStyle={styles.parentStyle}
+        />
+        <View style={styles.inputContainerStyle}>
+          <Input
+            value={courtDetails?.street_address}
+            onChangeText={value => onDetailsChange({ street_address: value })}
+            placeholder={'Labels.addCourt.AddressPlaceholder'}
+            label={'Labels.addCourt.Address'}
+            containerStyle={styles.innerInputStyle}
+            inputStyle={styles.inputStyle}
+            parentStyle={styles.parentStyle}
           />
         </View>
-        <Text content={'Labels.addCourt.Court_Name'} style={styles.courtName} />
-        <TextInput
-          allowFontScaling={false}
-          style={styles.courtNameInput}
-          placeholder={t('Labels.addCourt.Court_Ex')}
-          placeholderTextColor={Color.dimGray}
-          value={courtName}
-          color={Color.white}
-          onChangeText={handleCourtNameChange}
+        <View style={styles.inputContainerStyle}>
+          <Input
+            value={courtDetails?.city}
+            onChangeText={value => onDetailsChange({ city: value })}
+            placeholder={'Labels.addCourt.CityPlaceholder'}
+            label={'Labels.addCourt.City'}
+            containerStyle={styles.innerInputStyle}
+            inputStyle={styles.inputStyle}
+            parentStyle={styles.parentStyle}
+          />
+        </View>
+        <View style={styles.inputContainerStyle}>
+          <Text
+            content={t('Labels.addCourt.Country')}
+            style={styles.label}></Text>
+          <CustomeDropDown
+            data={country?.map(item => ({
+              label: item,
+              value: item,
+            }))}
+            value={courtDetails?.country}
+            setValue={value => onDetailsChange({ country: value })}
+            placeholder={t('Labels.scramble.select')}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
+            searchPlaceholder={'Search country'}
+            isSearchEnable={true}
+            inputSearchStyle={styles.countrySearchStyle}
+            autoScroll={false}
+          />
+        </View>
+        <View style={styles.inputContainerStyle}>
+          <Text
+            content={t('Labels.addCourt.State')}
+            style={styles.label}></Text>
+          <CustomeDropDown
+            data={
+              state?.states?.length > Length.length0
+                ? state?.states?.map(item => ({
+                    label: item,
+                    value: item,
+                  }))
+                : []
+            }
+            value={courtDetails?.state}
+            setValue={value => onDetailsChange({ state: value })}
+            placeholder={t('Labels.addCourt.StatePlaceholder')}
+            dropDownStyle={styles.dropDownStyle}
+            placeholderStyle={styles.placeholderStyle}
+            selectedTextStyle={styles.placeholderStyle}
+            searchPlaceholder={'Search country'}
+            isSearchEnable={false}
+            inputSearchStyle={styles.countrySearchStyle}
+            autoScroll={false}
+          />
+        </View>
+        <View style={styles.inputContainerStyle}>
+          <Input
+            value={courtDetails?.zipcode}
+            onChangeText={value => onDetailsChange({ zipcode: value })}
+            placeholder={'Labels.addCourt.ZipPlaceholder'}
+            label={'Labels.addCourt.Zip'}
+            containerStyle={styles.innerInputStyle}
+            inputStyle={styles.inputStyle}
+            parentStyle={styles.parentStyle}
+          />
+        </View>
+        <View style={styles.inputContainerStyle}>
+          <Text
+            fontFamily={Fonts.workSansMedium}
+            fontSize={FontSizes.fontMedium1}
+            content="Labels.onboarding.phoneNumber"
+          />
+        </View>
+        <View style={styles.rowInputWrapper}>
+          <TouchableOpacity
+            onPress={() => setShowCountryModal(true)}
+            activeOpacity={Opacity.opacity8}>
+            <View style={styles.countryCodeWrapper}>
+              <Text
+                content={selectedCountry?.international_country_calling_code}
+                fontFamily={Fonts.workSansRegular}
+                fontSize={FontSizes.fontMedium1}
+              />
+              {showCountryModal ? (
+                <ChevronUp
+                  pathStroke={theme.colors.arrowColor}
+                  strokeWidth={Thickness.small2}
+                  height={Dimension.xSmall1}
+                  width={Dimension.xSmall1}
+                />
+              ) : (
+                <ChevronDown
+                  pathStroke={theme.colors.arrowColor}
+                  strokeWidth={Thickness.small2}
+                  height={Dimension.xSmall1}
+                  width={Dimension.xSmall1}
+                />
+              )}
+            </View>
+          </TouchableOpacity>
+          <View style={styles.inputWrapper}>
+            <Input
+              value={courtDetails.phone}
+              onChangeText={value => onDetailsChange({ phone: value })}
+              placeholder={'Placeholders.PHONE_NUMBER'}
+              containerStyle={styles.innerInputStyle}
+              inputStyle={styles.inputStyle}
+              parentStyle={styles.parentStyle}
+              maxLength={maxNumberLength}
+            />
+          </View>
+        </View>
+
+        <View style={styles.inputContainerStyle}>
+          <Input
+            value={courtDetails.website}
+            onChangeText={value => onDetailsChange({ website: value })}
+            placeholder={'Labels.exploreScreen.Website'}
+            label={'Labels.exploreScreen.Website'}
+            containerStyle={styles.innerInputStyle}
+            inputStyle={styles.inputStyle}
+            parentStyle={styles.parentStyle}
+          />
+        </View>
+        <View style={styles.inputContainerStyle}>
+          <UploadCourtImage />
+        </View>
+        <View style={styles.divider} />
+        <View>
+          <DynamicRadioButton
+            isRow={false}
+            data={courtPublicPrivateData}
+            onSelectionChange={handleCourtType}
+          />
+        </View>
+        <View style={styles.divider} />
+
+        <DynamicRadioButton
+          isRow={false}
+          data={clubOrCourtData}
+          onSelectionChange={handleIsCourtOrClub}
         />
-        <CourtNameNumberView
-          min={NUMBER_OF_COURTS.MIN}
-          max={NUMBER_OF_COURTS.MAX}
-          onValueChange={value => {
-            updateCourtDetails({ total_courts: value });
-          }}
+        <View style={styles.divider} />
+        <View>
+          <Input
+            value={courtDetails.number_of_indoor_courts}
+            onChangeText={value =>
+              onDetailsChange({ number_of_indoor_courts: Number(value) })
+            }
+            placeholder={'Labels.addCourt.numberPlaceholder'}
+            label={'Labels.addCourt.NumberOfIndoreCourt'}
+            containerStyle={styles.innerInputStyle}
+            inputStyle={styles.inputStyle}
+            parentStyle={styles.parentStyle}
+            keyboardType={KeyboardType.NUMBER_PAD}
+          />
+          <Text
+            style={{ marginTop: Spacing.small4 }}
+            content={'Labels.addCourt.numberSubTitle'}
+          />
+        </View>
+        <View style={styles.inputContainerStyle24}>
+          <Input
+            value={courtDetails?.number_of_outdoor_courts}
+            onChangeText={value =>
+              onDetailsChange({ number_of_outdoor_courts: Number(value) })
+            }
+            keyboardType={KeyboardType.NUMBER_PAD}
+            placeholder={'Labels.addCourt.numberPlaceholder'}
+            label={'Labels.addCourt.NumberOfOutdoorCourt'}
+            containerStyle={styles.innerInputStyle}
+            inputStyle={styles.inputStyle}
+            parentStyle={styles.parentStyle}
+          />
+          <Text
+            style={{ marginTop: Spacing.small4 }}
+            content={'Labels.addCourt.numberSubTitle'}
+          />
+        </View>
+        <View style={styles.divider} />
+        <AccordionSection
+          title="Access"
+          items={courtAccessItems}
+          selectedValues={selectedAccess}
+          isMultiSelect={false}
         />
-        {renderCourtFeatures(
-          Labels.addCourt.About_This_Court,
-          netlines?.data?.netlines,
-        )}
-        {renderCourtFeatures('', netlines?.data?.surface_features)}
-        {renderCourtFeatures(Labels.addCourt.Amenities, amenities?.data)}
+        <View style={styles.divider} />
+        <AccordionSection
+          title="Court Type"
+          items={courtType?.data}
+          selectedValues={selectedCourtType}
+        />
+        <View style={styles.divider} />
+        <AccordionSection
+          title="Amenities"
+          items={courtSurface?.data}
+          selectedValues={selectedAmenity}
+        />
+        <View style={styles.divider} />
+
+        <View>
+          <AccordionSection
+            title="Surface"
+            items={amenities?.data}
+            selectedValues={selectedSurface}
+          />
+        </View>
       </ScrollView>
+      {showCountryModal ? (
+        <CountryCodePicker
+          countryData={CountryCodeList}
+          selectedCountryCode={val => setSelectedCountry(val)}
+          onDismiss={_handleToggleModal}
+          onRequestClose={_handleToggleModal}
+          isVisible={showCountryModal}
+        />
+      ) : null}
     </View>
   );
 };

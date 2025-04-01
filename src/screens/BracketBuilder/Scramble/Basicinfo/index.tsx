@@ -1,5 +1,5 @@
 /* eslint-disable complexity */
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   View,
   ScrollView,
@@ -81,6 +81,9 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   routeFrom: propRouteFrom,
 }) => {
   const { t } = useTranslation();
+
+  const scrollViewRef = useRef<ScrollView>(null);
+
   const route = useRoute();
   const {
     isEdit: routeIsEdit,
@@ -155,9 +158,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
   const { editGameResponse, resetEditGameDetail, editPickupGame } =
     useEditPickupGameDetails();
   const { deleteGameResponse, deletePickupGameCall } = useDeletePickupGame();
-  const {
-    duplicatePickupGameCall,
-  } = useDuplicatePickupGame();
+  const { duplicatePickupGameCall } = useDuplicatePickupGame();
 
   useEffect(() => {
     if (isEdit) {
@@ -309,6 +310,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
 
       if (defaultFormat) {
         setSelectedScoreFormat(defaultFormat.score_format_id);
+        setRepeatValue(BracketBuilderEnum.REPEAT_NEVER);
       }
     }
   }, [scoreFormat]);
@@ -562,6 +564,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
       <ActivityIndicatorComponent visible={loading} />
       <View style={styles.container}>
         <ScrollView
+          ref={scrollViewRef}
           style={styles.marginBottomMedium3}
           showsVerticalScrollIndicator={false}>
           {isEdit ? (
@@ -738,6 +741,7 @@ const ScrambleBasicInfo: React.FC<ScrambleBasicInfoProps> = ({
             dropDownStyle={styles.dropDownStyle}
             placeholderStyle={styles.placeholderStyle}
             selectedTextStyle={styles.placeholderStyle}
+            parentScrollViewRef={scrollViewRef}
           />
 
           <Text

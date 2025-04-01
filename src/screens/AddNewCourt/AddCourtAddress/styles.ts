@@ -54,8 +54,8 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.dimGray,
   },
   mapContainer: {
-    marginTop: Dimension.xxxxLarge2,
-    flex: Dimension.xxxxSmall2
+    marginTop: Dimension.xxxLarge2,
+    flex: Dimension.xxxxSmall2,
   },
 });
 
@@ -68,6 +68,7 @@ export const autosuggestStyle = StyleSheet.create({
     backgroundColor: Color.transparent,
     height: Dimension.medium3,
     alignItems: Alignment.center,
+    paddingRight: Spacing.small4
   },
   textInput: {
     flex: Dimension.xxxxSmall2,

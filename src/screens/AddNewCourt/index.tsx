@@ -1,27 +1,63 @@
-import React, { useEffect, useState, useCallback } from 'react';
-import { NavigationProp, useNavigation } from '@react-navigation/native';
-import { View } from 'react-native';
-import { useSelector } from 'react-redux';
-import { styles } from './styles';
-import { Buttons, Labels } from '@constants/labels';
-import { ADD_COURT_SUCCESS, ADD_NEW_COURT } from '@constants/screens';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
 import OnboardingFooter from '@components/Footer/Onboarding';
-import AddCourtAddress from './AddCourtAddress';
-import AddCourtDetails from './AddCourtDetails';
 import StepHeader from '@components/StepHeader';
-import globalStyles from '@styles/globalStyles';
+import { ButtonRole, FontWeight, Spacing } from '@constants/common';
+import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import { NavigationProp, useNavigation } from '@react-navigation/native';
+import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
 import { useAmenities } from '@redux/hooks/useAmenities';
 import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
-import CommonSafeAreaView from '@components/CommonSafeareaView';
-import useAddCourtDetails from '@redux/hooks/useAddCourtDetails';
-import { CourtDetails } from './AddCourtDetails/Types';
-import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { ButtonRole } from '@constants/common';
-import { replace } from '@utils/navUtils';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import useUserTrackingProps from '@hooks/useUserTrackingProps';
+import globalStyles from '@styles/globalStyles';
+import React, { useCallback, useEffect, useState } from 'react';
+import { View } from 'react-native';
+import { useSelector } from 'react-redux';
+import { FontSizes } from '../../constants/common';
 import { MapLocationEventProps } from '../../types/common';
+import AddCourtAddress from './AddCourtAddress';
+import AddCourtDetails from './AddCourtDetails';
+import { CourtDetails } from './AddCourtDetails/Types';
+import { styles } from './styles';
+import { getCountryAndState, getCountryStateZip } from './utils';
+import * as screens from '@constants/screens';
+import { navigate } from '@utils/navUtils';
+
+const initialCourtDetails: CourtDetails = {
+  location_availabilities: [
+    { day: '', start_time: '', end_time: '', description: '', play_type: '' },
+  ],
+  amenity_ids: [],
+  netline_ids: [],
+  surface_feature_ids: [],
+  number_of_outdoor_courts: 0,
+  number_of_indoor_courts: 0,
+  total_courts: 0,
+  longitude: 0,
+  latitude: 0,
+  description: '',
+  location_owner: '',
+  type: 'Public',
+  website: '',
+  phone: '',
+  country: '',
+  zipcode: '',
+  state: '',
+  city: '',
+  street_address: '',
+  full_address: '',
+  court_name: '',
+  photos_videos: [
+    {
+      photo_link: '',
+      video_link: '',
+      isPhotoUploaded: false,
+      isVideoUploaded: false,
+    },
+  ],
+  badges: '',
+  is_club: true,
+  court_type_ids: [],
+};
 
 // eslint-disable-next-line complexity
 const AddNewCourt: React.FC = () => {
@@ -30,8 +66,10 @@ const AddNewCourt: React.FC = () => {
   const [autoSuggestLocation, setAutoSuggestLocation] = useState<any | null>(
     null,
   );
+
   const { getAmenitiesData } = useAmenities();
-  const { getNetlinesAndSurfaceData } = useNetlinesAndSurfaces();
+  const { getNetlinesAndSurfaceData, getCourtType, getCourtSurface } =
+    useNetlinesAndSurfaces();
   const { loading, sendCourtDetails, data } = useAddCourtDetails();
   const userData = useSelector(
     (state: any) => state.reducer.getUserDetails.userData,
@@ -40,42 +78,10 @@ const AddNewCourt: React.FC = () => {
   const [buttonRole, setButtonRole] = useState<ButtonRole>(ButtonRole.default);
   const [isLocationValid, setIsLocationValid] = useState<boolean>(false);
   const userProps = useUserTrackingProps();
-  const [mapLocation, setMapLocation] = useState<any | null>(null); 
+  const [mapLocation, setMapLocation] = useState<any | null>(null);
 
-  const [courtDetails, setCourtDetails] = useState<CourtDetails>({
-    locationName: '',
-    availabilities: [
-      { day: '', start_time: '', end_time: '', description: '', play_type: '' },
-    ],
-    amenity_ids: [],
-    netline_ids: [],
-    surface_feature_ids: [],
-    number_of_outdoor_courts: 0,
-    number_of_indoor_courts: 0,
-    total_courts: 0,
-    longitude: 0,
-    latitude: 0,
-    description: '',
-    location_owner: '',
-    type: '',
-    website: '',
-    phone: '',
-    country: '',
-    zipcode: '00000', // time being passing a dummy value for it
-    state: '',
-    city: '',
-    street_address: '',
-    full_address: '',
-    court_name: '',
-    photos_videos: [
-      {
-        photo_link: '',
-        video_link: '',
-        isPhotoUploaded: false,
-        isVideoUploaded: false,
-      },
-    ],
-  });
+  const [courtDetails, setCourtDetails] =
+    useState<CourtDetails>(initialCourtDetails);
   const [locationId, setLocationId] = useState(0);
 
   useEffect(() => {
@@ -109,25 +115,22 @@ const AddNewCourt: React.FC = () => {
       setShowMap(false);
     } else {
       const resp = await sendCourtDetails(courtDetails);
-      const newLocationId = resp?.data?.location_id;
-      setLocationId(newLocationId);
-      setTimeout(() => {
-        replace(ADD_COURT_SUCCESS, { location_id: newLocationId });
-        amplitudeTrackEvent(amplitudeEvents.ADD_COURT, userProps, {
-          screenName: ADD_NEW_COURT,
-          locationId: newLocationId,
-        });
-      }, 500);
+      if (resp) {
+        const newLocationId = resp?.data?.location_id;
+        setLocationId(newLocationId);
+        navigate(screens.COURT_INFO, { courtId: newLocationId });
+      }
     }
   }, [courtDetails, navigation, sendCourtDetails, showMap]);
-
   const handleBackPress = useCallback(() => {
+    setCourtDetails(initialCourtDetails);
+    setShowMap(true);
     navigation.goBack();
   }, [navigation]);
 
   useEffect(() => {
     getAmenitiesData();
-    getNetlinesAndSurfaceData();
+    getCourtType(), getCourtSurface();
   }, []);
 
   useEffect(() => {
@@ -137,21 +140,25 @@ const AddNewCourt: React.FC = () => {
 
   const validateFields = useCallback(() => {
     const {
-      locationName,
-      amenity_ids,
-      netline_ids,
-      total_courts,
+      country,
+      zipcode,
+      state,
+      city,
+      street_address,
       type,
       court_name,
+      is_club,
     } = courtDetails;
 
     if (
-      locationName.trim() &&
-      amenity_ids.length &&
-      netline_ids.length &&
-      total_courts > 0 &&
+      country.trim() &&
+      zipcode.trim() &&
+      state.trim() &&
+      city.trim() &&
+      street_address.trim() &&
       type.trim() &&
       court_name.trim() &&
+      is_club != null &&
       isLocationValid
     ) {
       setButtonRole(ButtonRole.primary);
@@ -166,14 +173,18 @@ const AddNewCourt: React.FC = () => {
 
   const handleAutoSuggestLocation = useCallback((details: any) => {
     setAutoSuggestLocation(details);
+    const { country, state, zipcode } = getCountryStateZip(
+      details?.address_components,
+    );
     handleCourtDetailsChange({
       longitude: details?.geometry?.location?.lng ?? 0,
       latitude: details?.geometry?.location?.lat ?? 0,
       full_address: details?.formatted_address || '',
       city: details?.address_components?.[0]?.short_name,
       street_address: details?.formatted_address || '',
-      country: details?.address_components?.[3]?.short_name ?? '',
-      state: details?.address_components?.[2]?.short_name ?? '',
+      country: country ?? '',
+      state: state ?? '',
+      zipcode: zipcode ?? '',
     });
   }, []);
 
@@ -186,11 +197,19 @@ const AddNewCourt: React.FC = () => {
         full_address: event?.addressDetails?.address || '',
         zipcode: event?.addressDetails?.zip ?? '',
         city: event?.addressDetails?.city ?? '',
+        street_address: event?.addressDetails?.address ?? '',
+        country: event?.addressDetails?.country ?? '',
+        state: event?.addressDetails?.state ?? '',
       });
     },
     [handleCourtDetailsChange],
   );
 
+  const handlePlusRedirect = () => {
+    if (showMap) {
+      setShowMap(false);
+    }
+  };
   return (
     <CommonSafeAreaView>
       {loading ? (
@@ -205,19 +224,26 @@ const AddNewCourt: React.FC = () => {
                   ? 'Labels.addCourt.Default_View_Subheading'
                   : 'Labels.addCourt.Fill_Court_Details'
               }
-              styles={globalStyles.width80}
+              styles={{
+                ...globalStyles.width80,
+                fontSize: FontSizes.fontLarge2,
+                fontWeight: FontWeight.semiBold,
+              }}
+              subHeadingStyle={{ marginTop: Spacing.small2 }}
             />
           </View>
           {showMap ? (
-            <AddCourtAddress 
+            <AddCourtAddress
               onSelectLocation={handleAutoSuggestLocation}
               onMapLongPress={handleMapLocation}
+              handlePlusRedirect={handlePlusRedirect}
             />
           ) : (
             <AddCourtDetails
               autoSuggestLocation={autoSuggestLocation || mapLocation}
               onDetailsChange={handleCourtDetailsChange}
-              changeLocation={()=>setShowMap(true)}
+              changeLocation={() => setShowMap(true)}
+              courtDetails={courtDetails}
             />
           )}
           <OnboardingFooter

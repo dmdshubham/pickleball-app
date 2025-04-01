@@ -9,30 +9,31 @@ export const SwitchHeaderButton = ({
   selected,
   count,
   onPress,
-  style
+  style,
 }: SwitchHeaderButtonProps) => {
   return (
     <TouchableOpacity
       activeOpacity={Opacity.opacity7}
       onPress={onPress}
       style={[
-        bracketBuilderStyles.switchButtonStyle,
+        bracketBuilderStyles.tabSize,
         selected && bracketBuilderStyles.selectedTab,
-        style
       ]}>
-      <Text
-        color={selected ? Color.white : Color.aquaMarine1}
-        style={bracketBuilderStyles.switchButtonTitle}
-        content={title}
-      />
-      {count ? (
-        <View style={bracketBuilderStyles.countBackground}>
-          <Text
-            content={String(count)}
-            style={bracketBuilderStyles.countText}
-          />
-        </View>
-      ) : null}
+      <View style={[bracketBuilderStyles.switchButtonStyle, style]}>
+        <Text
+          color={selected ? Color.white : Color.aquaMarine1}
+          style={bracketBuilderStyles.switchButtonTitle}
+          content={title}
+        />
+        {count ? (
+          <View style={bracketBuilderStyles.countBackground}>
+            <Text
+              content={String(count)}
+              style={bracketBuilderStyles.countText}
+            />
+          </View>
+        ) : null}
+      </View>
     </TouchableOpacity>
   );
 };

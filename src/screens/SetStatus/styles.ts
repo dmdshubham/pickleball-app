@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
   },
   bottomSpace: {
     height: Dimension.xxxLarge1,
-    backgroundColor: Color.black,
+    backgroundColor: Color.chineseBlack,
     position: Position.absolute,
     bottom: Dimension.xxxxSmall1,
     width: Percentages.percent110,
@@ -55,5 +55,6 @@ export const styles = StyleSheet.create({
   headerContainer: {
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
+    marginTop: Spacing.medium2
   },
 });

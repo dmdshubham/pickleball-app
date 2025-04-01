@@ -79,6 +79,9 @@ export enum Color {
   shadowGray = '#615F66',
   statusRed = '#B42318',
   textLight = '#D5D7DA',
+  textGray = '#E7E7E7',
+  shadedGray = 'rgba(57, 55, 65, 0.50)',
+  raisinCharcoal =' #24222B'
 }
 
 export enum BorderRadius {
@@ -317,6 +320,7 @@ export enum DateFormat {
   H_MM_A_Z = 'h:mm A z',
   ddd_MM_D_h_mmA_z = 'ddd, MMM D | h:mmA z',
   dddd_D = 'dddd D',
+  mmA_z_ddd_MM_D_h = 'h:mmA z | ddd, MMM D',
 }
 
 export enum Alignment {
@@ -379,12 +383,12 @@ export enum Fonts {
   workSansBold = 'WorkSans-Bold', // 700
   workSansExtraBold = 'WorkSans-ExtraBold', // 800
   workSansBlack = 'WorkSans-Black', // 900
-  interRegular = 'WorkSans-Regular', // 400
-  interMedium = 'WorkSans-Medium', // 500
-  interLight = 'WorkSans-Light', // 300
-  interSemiBold = 'WorkSans-SemiBold', // 600
-  interBold = 'WorkSans-Bold', // 700
-  interExtraBold = 'WorkSans-ExtraBold', // 800
+  interRegular = 'Inter-Regular', // 400
+  interMedium = 'Inter-Medium', // 500
+  interLight = 'Inter-Light', // 300
+  interSemiBold = 'Inter-SemiBold', // 600
+  interBold = 'Inter-Bold', // 700
+  interExtraBold = 'Inter-ExtraBold', // 800
 }
 
 export enum Height {
@@ -400,6 +404,7 @@ export enum Height {
   height30 = 30,
   height33 = 33,
   height40 = 40,
+  height48 = 48,
   height50 = 50,
   height56 = 56,
   height60 = 60,
@@ -421,14 +426,18 @@ export enum Height {
 }
 
 export enum Width {
+  width0 = 0,
   width1 = 1,
   width2 = 2,
   width3 = 3,
   width5 = 5,
+  width10 = 10,
   width16 = 16,
   width20 = 20,
+  width24 = 24,
   width26 = 26,
   width30 = 30,
+  width35 = 35,
   width40 = 40,
   width50 = 50,
   width60 = 60,
@@ -618,6 +627,7 @@ export enum SliceNames {
   homeFeedStats = 'homeFeedStats',
   eventsTourney = 'eventsTourney',
   nearByGame = 'nearbyGame',
+  stateAndCountry = 'stateAndCountry',
 }
 
 export enum GameType {
@@ -954,6 +964,7 @@ export const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
 export enum pickupGameViewType {
   upcomingGames = 'upcoming-games',
   myGames = 'my-games',
+  myGamesPast = 'my-games-past',
 }
 
 export const letterCount = {

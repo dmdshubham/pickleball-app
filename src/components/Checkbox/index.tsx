@@ -1,5 +1,5 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import CheckBox from '@react-native-community/checkbox';
 import {
   Alignment,
@@ -8,6 +8,8 @@ import {
   FlexDirection,
   FontSizes,
   Fonts,
+  Length,
+  Spacing,
 } from '../../constants/common';
 import Text from '../Text';
 
@@ -30,17 +32,19 @@ const RNCheckBox = (checkBox: CheckBoxProp) => (
         checkBox.callBack(checkBox.title, selected);
       }}
       style={styles.checkbox}
-      tintColors={{ true: Color.arcticLime, false: Color.cadetGrey }}
+      tintColors={{ true: Color.arcticLime, false: Color.lightGrey }}
       onCheckColor={Color.arcticLime}
       onTintColor={Color.arcticLime}
     />
-    <View style={styles.label}>
-      <Text
-        content={checkBox.title}
-        fontFamily={Fonts.sfProRegular}
-        fontSize={FontSizes.fontSmall2}
-      />
-    </View>
+    {checkBox?.title && (
+      <View style={styles.label}>
+        <Text
+          content={checkBox?.title}
+          fontFamily={Fonts.sfProRegular}
+          fontSize={FontSizes.fontSmall2}
+        />
+      </View>
+    )}
   </View>
 );
 
@@ -53,6 +57,13 @@ const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     width: Dimension.xxSmall3,
     height: Dimension.xxSmall3,
+    marginRight: Spacing.small1,
+    ...Platform.select({
+      android: {
+        transform: [{ scaleX: 1.1 }, { scaleY: 1.1 }],
+        marginRight: Spacing.small4,
+      },
+    }),
   },
   label: {
     marginLeft: Dimension.xxxSmall2,
@@ -63,4 +74,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default RNCheckBox;
+export default React.memo(RNCheckBox);

@@ -28,12 +28,14 @@ interface ScanQRCodeProps {
   isVisible: boolean;
   onRequestClose: () => void;
   scannedValue?: (val: string | undefined) => void;
+  fromUserProfile?: boolean;
 }
 
 const ScanQRCodeComponent = ({
   isVisible,
   onRequestClose,
   scannedValue,
+  fromUserProfile,
 }: ScanQRCodeProps) => {
   const { hasPermission, requestPermission } = useCameraPermission();
   const [hasScanned, setHasScanned] = useState<boolean>(false);
@@ -82,7 +84,11 @@ const ScanQRCodeComponent = ({
           <Text
             style={scanQRStyles.titleTextStyle}
             fontSize={rf(FontSizes.fontLarge2)}
-            content="Labels.brackets.scanPlayerQR"
+            content={
+              fromUserProfile
+                ? 'Labels.myAccount.scanPlayerProfileQR'
+                : 'Labels.brackets.scanPlayerQR'
+            }
           />
           <TouchableOpacity
             onPress={onRequestClose}

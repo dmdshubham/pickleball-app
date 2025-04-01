@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
   text: {
     marginLeft: Percentages.percent10,
     fontFamily: Fonts.workSansMedium,
-    fontSize: FontSizes.fontSmall2,
+    fontSize: FontSizes.fontSmall4,
     lineHeight: Spacing.large3,
   },
 });

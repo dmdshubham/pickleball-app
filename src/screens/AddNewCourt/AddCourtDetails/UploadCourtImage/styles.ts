@@ -5,18 +5,19 @@ import {
   Percentages,
   Position,
   Spacing,
+  Width,
+  windowWidth,
 } from '@constants/common';
 
 export const HeightWidth = {
   imageHeight: Spacing.spacing156,
-  imageWidth: Spacing.spacing235,
+  imageWidth: windowWidth- Spacing.xxxLarge3,
   editIcon: Spacing.xxLarge3,
 };
 
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
-    paddingTop: Spacing.large3,
   },
   profileView: {
     height: HeightWidth.imageHeight,

@@ -59,6 +59,8 @@ import UpdateGameScore from '@screens/BracketBuilder/UpdateGameScore';
 import SelectFormat from '@screens/BracketBuilder/SelectFormat';
 import LookingToPlay from '@screens/HomeFeed/LookingToPlay';
 import GameDayDetails from '@screens/BracketBuilder/GameDayDetails';
+import UserProfileNavigator from './UserProfileNavigator';
+import PlayerList from '@screens/BracketBuilder/PlayerList';
 
 const AppStack = createStackNavigator();
 
@@ -236,6 +238,11 @@ const AppNavigator = () => {
         name={screens.GAME_DAY_DETAILS}
         component={GameDayDetails}
       />
+      <AppStack.Screen
+        name={screens.USER_PROFILE_NAVIGATOR}
+        component={UserProfileNavigator}
+      />
+      <AppStack.Screen name={screens.PLAYER_LIST} component={PlayerList} />
     </AppStack.Navigator>
   );
 };

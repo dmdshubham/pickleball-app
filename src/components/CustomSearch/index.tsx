@@ -27,6 +27,7 @@ const CustomSearch = ({
   isFilterOpen,
   toggleListOrMapView,
   isListView,
+  placeholder = 'Placeholders.SEARCH_LOOKING_TO_PLAY',
 }: LocationFilterProps) => {
   const googlePlacesRef = useRef(null);
   const [inputText, setInputText] = useState('');
@@ -59,7 +60,7 @@ const CustomSearch = ({
     const googlePlacesAutocomplete = (
       <GooglePlacesAutocomplete
         ref={googlePlacesRef}
-        placeholder={t('Placeholders.SEARCH_LOOKING_TO_PLAY')}
+        placeholder={t(placeholder)}
         onPress={(data, details = null) => {
           if (details) {
             handleLocationSelect(details);
