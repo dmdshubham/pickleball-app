@@ -22,12 +22,12 @@ import {
 import {
   GameCardOptionsData,
   GameCardOrganizerOptionsData,
+  OrganizerOptionsWithoutGameDay,
 } from '../../../../data/DummyDataList';
 import AbsoluteOptions from '../AbsoluteOptions';
 import RatingRange from '@assets/images/ratingRange';
 import AgeRate from '@assets/images/ageRate';
 import Players from '@assets/images/players';
-import ClubIcon from '@assets/images/clubIcon';
 
 const GameCard = ({
   gameTitle,
@@ -40,6 +40,7 @@ const GameCard = ({
   onPressOptions,
   onPressGame,
   isOrganizer,
+  isNeverRepeated,
 }: GameCardItemProps) => {
   const [showOptions, setShowOptions] = useState<boolean>(false);
 
@@ -62,12 +63,14 @@ const GameCard = ({
             content={date}
             style={bracketBuilderStyles.width90Percentage}
           />
-          <TouchableOpacity
-            style={gameCardStyles.verticalDotsWrapper}
-            onPress={() => setShowOptions(!showOptions)}
-            activeOpacity={Opacity.opacity7}>
-            <VerticalDotsIcon />
-          </TouchableOpacity>
+          {isNeverRepeated && !isOrganizer ? null : (
+            <TouchableOpacity
+              style={gameCardStyles.verticalDotsWrapper}
+              onPress={() => setShowOptions(!showOptions)}
+              activeOpacity={Opacity.opacity7}>
+              <VerticalDotsIcon />
+            </TouchableOpacity>
+          )}
           {showOptions ? (
             <AbsoluteOptions
               onClickMenuItem={item => {
@@ -75,7 +78,11 @@ const GameCard = ({
                 onPressOptions(item);
               }}
               data={
-                isOrganizer ? GameCardOrganizerOptionsData : GameCardOptionsData
+                isOrganizer
+                  ? isNeverRepeated
+                    ? OrganizerOptionsWithoutGameDay
+                    : GameCardOrganizerOptionsData
+                  : GameCardOptionsData
               }
               isVisible={showOptions}
             />

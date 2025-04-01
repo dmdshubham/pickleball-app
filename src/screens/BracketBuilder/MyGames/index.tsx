@@ -197,7 +197,7 @@ const MyGames = () => {
   ) => {
     switch (val) {
       case BracketBuilderEnum.GAME_DAY:
-        if (data.end_repeated === BracketBuilderEnum.REPEAT_NEVER) {
+        if (data.repeated === BracketBuilderEnum.REPEAT_NEVER) {
           onPressGameCard(
             data?.uuid,
             data?.is_organizer,
@@ -472,6 +472,9 @@ const MyGames = () => {
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
                   )
+                }
+                isNeverRepeated={
+                  item.repeated === BracketBuilderEnum.REPEAT_NEVER
                 }
               />
             )}
