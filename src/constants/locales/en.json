@@ -765,7 +765,7 @@
       "gender": "Gender *",
       "from": "From",
       "to": "To",
-      "any": "any",
+      "any": "Any",
       "ratingRange": "Rating range",
       "scoreFormat": "Score format *",
       "scoreFormatPlaceholder": "1 to 11 by 2",
