@@ -914,7 +914,7 @@ export const iconMapForPickupGame: Record<string, React.FC> = {
 
 export const GameCardOrganizerOptionsData = [
   {
-    title: 'Labels.brackets.gameDay',
+    title: 'Labels.brackets.allGameDays',
     icon: <UsersIcon />,
     value: 'Game Day',
   },
@@ -937,7 +937,7 @@ export const GameCardOrganizerOptionsData = [
 
 export const GameCardOptionsData = [
   {
-    title: 'Labels.brackets.gameDay',
+    title: 'Labels.brackets.allGameDays',
     icon: <UsersIcon />,
     value: 'Game Day',
   },

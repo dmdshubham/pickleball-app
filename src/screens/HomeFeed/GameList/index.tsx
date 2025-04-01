@@ -35,7 +35,6 @@ const GameList = () => {
   const [count, setCount] = useState(0);
   const [date, setDate] = useState(moment().format(DateFormat.ddd_MMM_DD));
 
-
   const { myPickupGames, loading, fetchMyGames } = useGetMyPickupGames();
 
   useFocusEffect(
@@ -73,7 +72,7 @@ const GameList = () => {
             content={
               item?.rating_range_from === CountInt.countMinus1 ||
               item?.rating_range_to === CountInt.countMinus1
-                ? 'Labels.brackets.any'
+                ? 'Labels.scramble.any'
                 : item?.rating_range_from + ' - ' + item?.rating_range_to
             }
             style={styles.text}
@@ -84,7 +83,7 @@ const GameList = () => {
           <Text
             content={
               item?.age_range_from === CountInt.countMinus1
-                ? 'Labels.brackets.any'
+                ? 'Labels.scramble.any'
                 : item?.age_range_from + ' - ' + item?.age_range_to
             }
             style={styles.text}

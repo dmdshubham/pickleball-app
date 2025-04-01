@@ -442,13 +442,13 @@ const MyGames = () => {
                 gameLevel={
                   item?.rating_range_from === CountInt.countMinus1 ||
                   item?.rating_range_to === CountInt.countMinus1
-                    ? t('Labels.brackets.any')
+                    ? t('Labels.scramble.any')
                     : item?.rating_range_from + ' - ' + item?.rating_range_to
                 }
                 players={item?.players_count}
                 age={
                   item?.age_range_from === CountInt.countMinus1
-                    ? t('Labels.brackets.any')
+                    ? t('Labels.scramble.any')
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
                 formatIcon={checkIcon(item?.game_format_id)}
@@ -508,12 +508,12 @@ const MyGames = () => {
                 ratingRange={
                   item?.rating_range_from === CountInt.countMinus1 ||
                   item?.rating_range_to === CountInt.countMinus1
-                    ? t('Labels.brackets.any')
+                    ? t('Labels.scramble.any')
                     : item?.rating_range_from + ' - ' + item?.rating_range_to
                 }
                 age={
                   item?.age_range_from == CountInt.countMinus1
-                    ? t('Labels.brackets.any')
+                    ? t('Labels.scramble.any')
                     : item?.age_range_from + ' - ' + item?.age_range_to
                 }
                 tournamentName={item?.name}
