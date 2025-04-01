@@ -33,10 +33,12 @@ const PlayerStatusBadge = ({
         ]}>
         <View style={playerSearchModalStyles.userItemContainer}>
           {!isBlankSubstitution ? (
+            <View style={playerSearchModalStyles.imageStyle}>
             <Image
               source={isProfilePic}
               style={playerSearchModalStyles.avatar}
             />
+            </View>
           ) : null}
           <View style={playerSearchModalStyles.userInfoContainer}>
             <Text

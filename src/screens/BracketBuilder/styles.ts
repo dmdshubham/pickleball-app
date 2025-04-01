@@ -812,12 +812,8 @@ export const playerSearchModalStyles = StyleSheet.create({
     paddingVertical: Spacing.medium2,
   },
   avatar: {
-    width: Spacing.xxLarge3,
-    height: Spacing.xxLarge3,
-    borderRadius: BorderRadius.large2,
-    marginRight: Spacing.medium4,
-    borderWidth: Thickness.small2,
-    borderColor: Color.white,
+    height: Percentages.hundred,
+    width: Percentages.hundred,
   },
   safeAreaStyles: {
     flex: Flex.flex1,
@@ -858,6 +854,15 @@ export const playerSearchModalStyles = StyleSheet.create({
   },
   marginRightMedium1: {
     marginRight: Spacing.small5,
+  },
+  imageStyle: {
+    borderWidth: Thickness.small2,
+    borderColor: Color.white,
+    width: Spacing.xxLarge3,
+    height: Spacing.xxLarge3,
+    borderRadius: BorderRadius.large2,
+    marginRight: Spacing.medium4,
+    overflow: Overflow.HIDDEN,
   },
 });
 
