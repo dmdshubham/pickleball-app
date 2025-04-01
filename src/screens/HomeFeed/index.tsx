@@ -24,15 +24,12 @@ import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
 import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useNavigation } from '@react-navigation/native';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
-import { useAmenities } from '@redux/hooks/useAmenities';
-import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
-import { Labels } from '@constants/labels';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
@@ -88,18 +85,21 @@ const HomeFeed = () => {
     });
   };
 
-  const navigateToMyAccount = () => {
+  const navigateMyAccount = () => {
     if (checkSetStatus()) {
       setShowGuestModal(true);
     } else {
-      navigate(screen.USER_PROFILE, {
-        userId: userData?.uuid,
-        userStatus,
-      });
-      amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
-        screenName: HOME_FEED,
+      navigate(screen.USER_PROFILE_NAVIGATOR, {
+        screen: screen.USER_PROFILE,
+        params: {
+          userId: userData?.uuid,
+          userStatus,
+        },
       });
     }
+    amplitudeTrackEvent(amplitudeEvents.USER_PROFILE, userProps, {
+      screenName: screen.USER_PROFILE,
+    });
   };
 
   const handleNavigateSignup = () => {
@@ -180,7 +180,7 @@ const HomeFeed = () => {
               statusPress={onPressStatus}
               bellIconPress={_handleCalendarPress}
               availabilityText={userStatus}
-              navigateToMyAccount={navigateToMyAccount}
+              navigateToMyAccount={navigateMyAccount}
               imageUrl={userData?.profile_image}
             />
             <ScrollView
