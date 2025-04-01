@@ -9,9 +9,10 @@ import GameCard from '../GameCard';
 import ProgressIndicator from '@components/ProgressIndicator';
 import ComingSoonModal from '@components/ComingSoonModal';
 import { schedulePickupGames } from '../../../../data/DummyDataList';
-import { BRACKET_PICKUP_PICKLEBALL } from '@constants/screens';
 import { navigate } from '@utils/navUtils';
 import { BracketFormatEnum } from '@enums/ENUM';
+import * as screens from '../../../../constants/screens';
+import { CountInt } from '@constants/common';
 
 const { width } = Dimensions.get('window');
 
@@ -19,8 +20,6 @@ export const CARD_WIDTH = 350;
 export const CARD_HEIGHT = 210;
 export const CARD_MARGIN = 10;
 const SNAP_INTERVAL = CARD_WIDTH + CARD_MARGIN * 2;
-
-const ALLOWED_GAMES = [BracketFormatEnum.SCRAMBLE, BracketFormatEnum.ROUND_ROBIN];
 
 const GameCarousel = () => {
   const scrollX = useSharedValue(0);
@@ -34,9 +33,17 @@ const GameCarousel = () => {
   });
 
   const handleGamePress = (title: string) => {
-    if (ALLOWED_GAMES.includes(title)) {
-      navigate(BRACKET_PICKUP_PICKLEBALL);
-    } else {
+    if (title === BracketFormatEnum.SCRAMBLE) {
+      navigate(screens.CREATE_AND_PLAY, {
+        titleName: BracketFormatEnum.SCRAMBLE,
+        gameFormatId: CountInt.count1,
+      });
+    } else if(title === BracketFormatEnum.ROUND_ROBIN) {
+      navigate(screens.CREATE_AND_PLAY, {
+        titleName: BracketFormatEnum.ROUND_ROBIN,
+        gameFormatId: CountInt.count2,
+      });
+    }else {
       setIsComingSoonVisible(true);
     }
   };
