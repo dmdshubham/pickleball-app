@@ -88,7 +88,7 @@ const CountryCodePicker = ({
                     <Text
                       fontSize={rf(FontSizes.fontMedium1)}
                       fontFamily={Fonts.workSansMedium}
-                      color={theme.colors.textActive}
+                      color={theme.colors.text}
                       content={'Labels.onboarding.SearchCountry'}
                     />
                     <View style={codePickerStyles.basedOnLocationWrapper}>

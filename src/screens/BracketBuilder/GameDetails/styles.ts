@@ -152,6 +152,7 @@ export const GameInfoStyles = StyleSheet.create({
   },
   gameDayTextTitleStyle: {
     marginLeft: Spacing.small3,
+    fontSize: FontSizes.fontMedium1,
   },
   updateSheetContainer: {
     paddingHorizontal: Spacing.xxSmall,
@@ -198,7 +199,14 @@ export const GameInfoStyles = StyleSheet.create({
   currentGameDayFullText: {
     marginTop: Spacing.medium4,
   },
-  statusUpdateOption:{
-    marginTop:Spacing.large3
-  }
+  statusUpdateOption: {
+    marginTop: Spacing.large3,
+  },
+  scrollContainerStyle: {
+    paddingBottom: Spacing.large3,
+  },
+  goToGameDayTextStyle: {
+    fontSize: FontSizes.fontMedium1,
+    lineHeight: Spacing.large3,
+  },
 });

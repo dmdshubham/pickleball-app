@@ -6,6 +6,7 @@ import {
   pickupGameInvitations,
   pickupGameRequestAccept,
   pickupGameRequestReject,
+  setGameInvitationsData
 } from '@redux/reducers/gameRequestSlice';
 import { GameRequestEndpointParams } from '@apis/Types';
 import { AppDispatch, RootState } from '@redux/store';
@@ -24,7 +25,7 @@ export const useGameRequest = () => {
   const getGameRequests = (params: GameRequestEndpointParams) => {
     dispatch(gameRequest(params));
   };
-  const getPickupGameInvitations = (gameId: string, gameDayId: string) => {
+  const getPickupGameInvitations = (gameId?: string, gameDayId?: string) => {
     dispatch(pickupGameInvitations({ gameId, gameDayId }));
   };
 
@@ -56,5 +57,6 @@ export const useGameRequest = () => {
     acceptPickupGameRequest,
     rejectPickupGameRequest,
     requestActionSuccess,
+    setGameInvitationsData
   };
 };

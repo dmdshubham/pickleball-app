@@ -5,11 +5,14 @@ export interface UserDetailsProps {
   profile_image?: string;
   name?: string;
   status?: string;
-  locations: string[];
+  location_count: number;
+  locations: object;
   address?: string;
   dupr_singles?: string;
   dupr_doubles?: string;
   dupr_skinny_singles?: string;
+  gender?: string;
+  is_friend?: boolean
 }
 export interface FriendListProps {
   item: UserDetailsProps;

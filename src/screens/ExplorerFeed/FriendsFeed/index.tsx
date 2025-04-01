@@ -177,6 +177,7 @@ const FriendsFeed = () => {
         isFilterOpen={isVisibleGamesNear}
         toggleListOrMapView={setIsListView}
         isListView={isListView}
+        placeholder={'Labels.exploreScreen.SearchFriends'}
       />
       <FlatList
         style={globalStyles.marginTop16}

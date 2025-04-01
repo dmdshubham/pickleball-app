@@ -13,4 +13,5 @@ export interface DropdownProps {
   onSelectItem?: (event: DropdownItemProps) => void;
   headerStyle?: object;
   itemContainer?: object;
+  customCardTitleStyle?:object
 }

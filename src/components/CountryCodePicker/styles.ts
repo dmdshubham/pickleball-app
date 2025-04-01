@@ -71,7 +71,7 @@ export const createStyles = (theme: typeof LightTheme | typeof DarkTheme) =>
     },
     bodyContainer: {
       paddingHorizontal: rw(Spacing.medium4),
-      marginTop: rh(Spacing.medium2),
+      marginTop:(Spacing.medium4),
     },
     basedOnLocationWrapper: {
       justifyContent: Alignment.center,

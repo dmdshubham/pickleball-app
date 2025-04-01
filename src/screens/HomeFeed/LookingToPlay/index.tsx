@@ -13,6 +13,8 @@ import { changeFriendObj } from '../../../models/friendsGameModel';
 import PaginationFooter from '@components/PaginationFooter';
 import { useDispatch } from 'react-redux';
 import { AppDispatch } from '@redux/store';
+import { push } from '@utils/navUtils';
+import { USER_PROFILE } from '@constants/screens';
 
 const LookingToPlay = () => {
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
@@ -23,8 +25,11 @@ const LookingToPlay = () => {
     useFriendsPlay();
   const dispatch = useDispatch<AppDispatch>();
   const [isLoadingMore, setIsLoadingMore] = useState<boolean>(false);
-  const openUserDetails = () => {
+  const openUserDetails = (item) => {
     setIsComingSoonVisible(true);
+    // push(USER_PROFILE, {  // Commented this as new UI not developed
+    //   userId: item?.uuid,
+    // })
   };
 
   useEffect(() => {
@@ -33,7 +38,7 @@ const LookingToPlay = () => {
 
   const _handleLoadMore = () => {
     if (!isLoadingMore) {
-      if (pageNum < friendsLookingToPlayData.total_pages) {
+      if (pageNum < friendsLookingToPlayData?.total_pages) {
         setIsLoadingMore(true);
         getFriendsLookingToPlay(pageNum + 1);
         setTimeout(() => {
@@ -65,7 +70,7 @@ const LookingToPlay = () => {
         renderItem={({ item }) => (
           <ProfileStatusCard
             item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
-            onCardPress={openUserDetails}
+            onCardPress={()=>openUserDetails(item)}
           />
         )}
         ListEmptyComponent={noFriends}
