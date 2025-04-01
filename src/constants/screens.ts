@@ -123,3 +123,4 @@ export const LOOKING_TO_PLAY = 'LookingToPlay';
 export const GAME_DAY_DETAILS = 'GameDayDetails';
 export const PENDING_INVITE = 'PendingInvite';
 export const REQUEST_LIST = 'RequestList';
+export const USER_PROFILE_NAVIGATOR = 'UserProfileNavigator';
