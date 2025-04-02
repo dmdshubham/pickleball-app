@@ -319,3 +319,6 @@ export const LOOKING_IMAGE = require('./lookingplay.png');
 export const INVITE_IMAGE = require('./invites.png');
 export const EVENT_IMAGE = require('./events.png');
 export const Home_Ad = require('./homeAd.png');
+export const Ping_Pong_Paddle = require('./pingpongpaddle.png');
+export const Fire_Emoji = require('./fire_emoji.png');
+
