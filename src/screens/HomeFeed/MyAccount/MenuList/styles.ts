@@ -13,7 +13,7 @@ import { StyleSheet } from 'react-native';
 export const styles = StyleSheet.create({
   textStyle: {
     color: Color.white,
-    fontSize: FontSizes.fontMedium3,
+    fontSize: FontSizes.fontMedium1,
     lineHeight: Spacing.large3,
     fontFamily: Fonts.workSansMedium,
   },

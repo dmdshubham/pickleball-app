@@ -28,6 +28,9 @@ import DeviceInfo from 'react-native-device-info';
 import Config from 'react-native-config';
 import { isiOS } from '@constants/platform';
 import CommonAlertModal from '@components/CommonAlertModal';
+import Header from '@components/Header';
+import CommonSafeAreaView from '@components/CommonSafeareaView';
+import MyAvailability from '@assets/images/myAvailability';
 
 const MyAccount = () => {
   const { t } = useTranslation();
@@ -49,17 +52,17 @@ const MyAccount = () => {
     : `PickleballGo V${appVersion} (${buildNumber})`;
 
   const menuList = [
+    { image: <MyAvailability />, label: 'Labels.myAccount.myAvailability' },
     { image: <User />, label: 'Labels.myAccount.yourProfile' },
     { image: <Settings />, label: 'Labels.myAccount.account' },
     { image: <Frame />, label: 'Labels.myAccount.subscription' },
-    { image: <PassportIcon />, label: 'Labels.myAccount.paddlePassport' },
-    { image: <DuprButton />, label: 'Labels.myAccount.connectDupr' },
+    { image: <DuprButton />, label: 'Labels.myAccount.dupr' },
     { image: <PrivacyPolicy />, label: 'Labels.myAccount.privacyPolicy' },
     {
       image: <TermAndCondition />,
       label: 'Labels.myAccount.termAndConditions',
     },
-    { image: <HelpAndSupport />, label: 'Labels.myAccount.helpSupport' },
+    { image: <HelpAndSupport />, label: 'Labels.myAccount.help&Support' },
     { image: <Logout />, label: 'Labels.myAccount.logout' },
   ];
 
@@ -102,13 +105,13 @@ const MyAccount = () => {
           title: 'Labels.myAccount.privacyPolicy',
         });
         break;
-      case 'Labels.myAccount.helpSupport':
+      case 'Labels.myAccount.help&Support':
         navigate(screens.HELP_SUPPORT);
         break;
       case 'Labels.myAccount.paddlePassport':
         navigate(screens.PADDLE_PASSPORT);
         break;
-      case 'Labels.myAccount.connectDupr':
+      case 'Labels.myAccount.dupr':
         userRatings?.userRatings?.uuid
           ? navigate(screens.FINAL_RATINGS, { from: screens.MY_ACCOUNT })
           : navigate(screens.DUPR_CONNECTION, {
@@ -135,15 +138,15 @@ const MyAccount = () => {
   }, []);
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <CommonSafeAreaView style={styles.safeArea}>
+      <Header
+        goBack={() => goBack()}
+        title={t('Buttons.BACK')}
+        titleStyle={styles.headerTitle}
+        containerStyle={styles.headerContainer}
+        disabledHeaderRight={false}
+      />
       <View style={styles.container}>
-        <TouchableOpacity style={styles.crossIconStyle} onPress={goBack}>
-          <CrossIcon />
-        </TouchableOpacity>
-        <Text
-          content={'Labels.myAccount.myAccount'}
-          style={[globalStyles.primaryText, styles.marginBottom56]}
-        />
         <FlatList
           style={globalStyles.marginBottom16}
           data={menuList}
@@ -165,7 +168,7 @@ const MyAccount = () => {
           onPressTransparentButton={() => setLogoutModalVisible(false)}
         />
       </View>
-    </SafeAreaView>
+    </CommonSafeAreaView>
   );
 };
 

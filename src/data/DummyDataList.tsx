@@ -864,7 +864,7 @@ export const schedulePickupGames = [
   },
   {
     id: 2,
-    title: 'Round robin',
+    title: 'Round Robin',
     description:
       'Has players or teams competing against each other, with points scored per win.',
     CardIcon: RoundRobinIcon,
@@ -918,6 +918,24 @@ export const GameCardOrganizerOptionsData = [
     icon: <UsersIcon />,
     value: 'Game Day',
   },
+  {
+    title: 'Labels.brackets.edit',
+    icon: <EditIconPencil />,
+    value: 'Edit',
+  },
+  {
+    title: 'Labels.brackets.duplicate',
+    icon: <DuplicateIcon />,
+    value: 'Duplicate',
+  },
+  {
+    title: 'Labels.brackets.delete',
+    icon: <DeleteTrashIcon />,
+    value: 'Delete',
+  },
+];
+
+export const OrganizerOptionsWithoutGameDay = [
   {
     title: 'Labels.brackets.edit',
     icon: <EditIconPencil />,

@@ -410,6 +410,7 @@ const MyGames = () => {
             windowSize={1} // This is for not render again
             ListEmptyComponent={gameEmptyList}
             CellRendererComponent={gameCardCellRenderer}
+            contentContainerStyle={bracketBuilderStyles.paddingBottomLarge2}
             renderItem={({ item }) => (
               <GameCard
                 gameTitle={item?.name}
@@ -449,6 +450,9 @@ const MyGames = () => {
                       ? item?.upcoming_game_days?.[0]?.uuid
                       : item?.past_game_days?.[0]?.uuid,
                   )
+                }
+                isNeverRepeated={
+                  item.repeated === BracketBuilderEnum.REPEAT_NEVER
                 }
               />
             )}

@@ -125,7 +125,7 @@ const CreateAndPlay = () => {
       format_id: bracketType,
       name: eventName,
       gender: BracketBuilderEnum.ANY,
-      score_format_id: CountInt.countMinus1,
+      score_format_id: CountInt.count4,
       date_time_start:
         dateAndTime === BracketBuilderEnum.NOW
           ? currentDateTimeWithBuffer
