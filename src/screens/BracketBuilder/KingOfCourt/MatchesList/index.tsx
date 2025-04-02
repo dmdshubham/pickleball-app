@@ -285,6 +285,11 @@ const MatchesList = ({
       item?.player_three_info,
       item?.player_four_info,
     ];
+    const twoPlayerOfMatch = [item.player_one_info, item?.player_three_info];
+    const subPlayerList =
+      gameType === BracketFormatEnum.DOUBLES
+        ? allPlayerOfMatch
+        : twoPlayerOfMatch;
     return (
       <EditableScoreCard
         topLeftText={t('Labels.brackets.match', {
@@ -301,7 +306,7 @@ const MatchesList = ({
           setShowSubPlayerModal(true);
           setAllGamePlayers({
             match_uuid: item?.match_uuid,
-            playersList: allPlayerOfMatch,
+            playersList: subPlayerList,
           });
         }}
         firstPlayerInfo={item?.player_one_info}
