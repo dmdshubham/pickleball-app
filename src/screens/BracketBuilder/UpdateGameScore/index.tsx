@@ -172,6 +172,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       ({ teamA, teamB }) => teamA > max_score || teamB > max_score,
     );
     if (isScoreExceeded) {
+      setSelectedOption(BracketBuilderEnum.NO);
       setShowWarning(true);
       return;
     }
@@ -181,6 +182,7 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       return bothTeamsScored && Math.abs(teamA - teamB) < win_difference;
     });
     if (hasInvalidWinDiff) {
+      setSelectedOption(BracketBuilderEnum.NO);
       setShowWarning(true);
       return;
     }
@@ -191,11 +193,12 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     if (allRoundsHaveScores) {
       const hasValidGameWins =
         results.teamAWins === game_best || results.teamBWins === game_best;
-      if (!hasValidGameWins) {
+      if (!hasValidGameWins && isScoreExceeded) {
+        setSelectedOption(BracketBuilderEnum.NO);
         setShowWarning(true);
-        return;
       }
     }
+    setSelectedOption(BracketBuilderEnum.YES);
     _handleUpdateScore(selectedOption);
   };
   return (
