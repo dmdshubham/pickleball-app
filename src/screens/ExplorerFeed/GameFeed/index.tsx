@@ -116,8 +116,6 @@ const GameFeed = () => {
   useFetchLocation({ setLocation });
   const { searchedLocation, handleLocationSelect } = useHandleLocationSelect();
   const userProps = useUserTrackingProps();
-  const { friendsLookingToPlayData, getFriendsLookingToPlay } =
-    useFriendsPlay();
   const initialPageCount = 1;
 
   const { userData } = useGetUserDetails();
@@ -132,13 +130,6 @@ const GameFeed = () => {
     }
   }, [location]);
 
-  useEffect(() => {
-    if (!friendsLookingToPlayData) {
-      // If API not already hit in nearby
-      !isGuestLogin && getFriendsLookingToPlay(initialPageCount);
-    }
-    return clearFilter();
-  }, []);
 
   useEffect(() => {
     if (searchedLocation) {

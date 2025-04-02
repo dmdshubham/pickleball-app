@@ -120,3 +120,10 @@ export interface NearByGameParams {
   limit: Number;
   date: string;
 }
+
+export interface FriendsApiParam {
+  lat?: number;
+  long?: number;
+  page?: number;
+  limit?: number;
+}
