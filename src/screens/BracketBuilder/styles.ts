@@ -198,6 +198,9 @@ export const bracketBuilderStyles = StyleSheet.create({
   popupContainerStyle: {
     paddingBottom: rh(Spacing.xxxLarge4),
   },
+  paddingBottomLarge2: {
+    paddingBottom: rh(Spacing.large2),
+  },
   childContainer: {
     paddingHorizontal: rw(Spacing.large2),
   },

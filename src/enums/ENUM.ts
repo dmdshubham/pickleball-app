@@ -311,7 +311,7 @@ export enum BracketBuilderEnum {
 
 export enum BracketFormatEnum {
   SCRAMBLE = 'Scramble',
-  ROUND_ROBIN = 'Round robin',
+  ROUND_ROBIN = 'Round Robin',
   KING_OF_THE_COURT = 'King of the court',
   DUPR_RATING_SESSION = 'DUPR Rating Session',
   TEAM = 'Team',
