@@ -935,6 +935,24 @@ export const GameCardOrganizerOptionsData = [
   },
 ];
 
+export const OrganizerOptionsWithoutGameDay = [
+  {
+    title: 'Labels.brackets.edit',
+    icon: <EditIconPencil />,
+    value: 'Edit',
+  },
+  {
+    title: 'Labels.brackets.duplicate',
+    icon: <DuplicateIcon />,
+    value: 'Duplicate',
+  },
+  {
+    title: 'Labels.brackets.delete',
+    icon: <DeleteTrashIcon />,
+    value: 'Delete',
+  },
+];
+
 export const GameCardOptionsData = [
   {
     title: 'Labels.brackets.allGameDays',
