@@ -1,9 +1,8 @@
 import React from 'react';
-import { Image, View } from 'react-native';
+import { Image, View, TouchableOpacity } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { FriendListProps } from './types';
-import { TouchableOpacity } from 'react-native-gesture-handler';
 import {
   CHAT_USER_DEFAULT_PIC,
   DeleteTrashIcon,
@@ -11,9 +10,10 @@ import {
   RadioSelected,
   RadioUnseleted,
 } from '@assets/images';
-import { Color } from '@constants/common';
+import { ButtonRole, Color, Opacity } from '@constants/common';
 import { navigate } from '@utils/navUtils';
 import { USER_PROFILE } from '@constants/screens';
+import Button from '@components/Button';
 
 const ProfileRatingCard = ({
   userDetails,
@@ -29,6 +29,15 @@ const ProfileRatingCard = ({
   style,
   isContacts = false,
   onSelectContact,
+  buttonTitle,
+  allowStatusChangeOption,
+  onPressButton,
+  showAcceptDeclineOption,
+  onPressAccept,
+  onPressDecline,
+  buttonIndicator,
+  acceptBtnIndicator,
+  deleteBtnIndicator
 }: FriendListProps) => {
   const { ratings, profileImage, userName, userId } = userDetails;
   const getSelectionIcon = () => {
@@ -42,12 +51,13 @@ const ProfileRatingCard = ({
   };
 
   const openUserProfile = () => {
-    if(userId){ // Check for dummy data
+    if (userId) {
+      // Check for dummy data
       navigate(USER_PROFILE, {
         userId: userId,
-      })
+      });
     }
-  }
+  };
 
   return (
     <TouchableOpacity
@@ -79,6 +89,45 @@ const ProfileRatingCard = ({
           />
         ) : null}
       </View>
+      {allowStatusChangeOption && (
+        <Button
+          onPress={() => onPressButton && onPressButton()}
+          title={buttonTitle}
+          role={ButtonRole.primary}
+          color={Color.white}
+          titleStyle={styles.statusButtonTitleStyle}
+          style={styles.statusButtonStyle}
+          activeOpacity={Opacity.opacity8}
+          showLoadingIndicator
+          loading={buttonIndicator}
+        />
+      )}
+      {showAcceptDeclineOption && (
+        <View style={styles.buttonRowContainer}>
+          <Button
+            onPress={() => onPressAccept && onPressAccept()}
+            title={'Buttons.ACCEPT'}
+            role={ButtonRole.primary}
+            color={Color.white}
+            titleStyle={styles.statusButtonTitleStyle}
+            style={styles.statusButtonStyle}
+            activeOpacity={Opacity.opacity8}
+            showLoadingIndicator
+            loading={acceptBtnIndicator}
+          />
+          <Button
+            onPress={() => onPressDecline && onPressDecline()}
+            title={'Buttons.DECLINE'}
+            role={ButtonRole.transparentContainerActiveGreen}
+            color={Color.white}
+            titleStyle={styles.statusButtonTitleStyle}
+            style={styles.declineButtonStyle}
+            activeOpacity={Opacity.opacity8}
+            loading={deleteBtnIndicator}
+            showLoadingIndicator
+          />
+        </View>
+      )}
       {showSelector ? (
         <TouchableOpacity
           disabled={isAlreadySelected}

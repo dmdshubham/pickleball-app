@@ -76,7 +76,6 @@ const MatchesList = ({
   isOrganizer,
   pickupGameInfo,
   gameId,
-  currentGameDayInfo,
   setActiveTabId,
 }: MatchesListProps) => {
   const {

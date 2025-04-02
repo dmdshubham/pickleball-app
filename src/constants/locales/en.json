@@ -90,7 +90,10 @@
     "NOT_PLAYING": "Not playing",
     "WAITING_LIST": "Waiting list",
     "ACTIVE": "Active",
-    "RESEND": "Resend"
+    "RESEND": "Resend",
+    "OPT_OUT": "Opt out",
+    "OPT_IN": "Opt in",
+    "WAIT_LIST":"Waitlist"
   },
 
   "Placeholders": {
@@ -936,7 +939,8 @@
       "emptyFriendText": "Search friends with your following list",
       "teamMustWinTotalGames": "A team must win exactly {{game_best}} games to complete the match.",
       "maxAndWinDifferenceValidation": "Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points.",
-      "pickupGameJoinedStatus": "You have successfully joined pickup game."
+      "pickupGameJoinedStatus": "You have successfully joined pickup game.",
+      "invitationRevoked":"Player invitation successfully removed."
     }
   },
 
@@ -1020,6 +1024,7 @@
     "samePlayerAlert": "The selected 'In' and 'Out' players cannot be the same. Please choose different players.",
     "joinFriendWithQr": "Your Friend is joined game successfully!",
     "areYouSureWantToDeclineInvitation": "Are you sure you want to decline this invitation?",
-    "decliningTheInvitation": "Declining the invitation"
+    "decliningTheInvitation": "Declining the invitation",
+    "areYouSureWantToDeleteInvite":"Are you sure you want to delete the invite?"
   }
 }

@@ -1,8 +1,12 @@
-import { ArrowRight, CalendarImg } from '@assets/images';
+import {
+  ArrowCircleLeft,
+  ArrowCircleRight,
+  CalendarImg,
+} from '@assets/images';
 import Text from '@components/Text';
-import { Color, Height, Width } from '@constants/common';
+import { Color, Height, IconSize, Opacity, Width } from '@constants/common';
 import React from 'react';
-import { Pressable, TouchableOpacity, View } from 'react-native';
+import { TouchableOpacity, View } from 'react-native';
 import { HeaderProps } from '../type';
 import { styles } from './style';
 
@@ -14,21 +18,56 @@ const TabWithIconAndCalendar: React.FC<HeaderProps> = ({
   containerStyle,
   onPressDate,
   disabled,
+  onPressLeftArrow,
+  onPressRightArrow,
+  disabledLeftArrow,
+  disabledRightArrow,
 }) => {
   return (
     <View style={containerStyle}>
       {datetime && (
-        <TouchableOpacity
-          disabled={disabled}
-          style={styles.dateContainer}
-          onPress={onPressDate}>
-          <CalendarImg
-            color={Color.white}
-            height={Height.height20}
-            width={Width.width20}
-          />
-          <Text content={datetime} style={styles.dateText} />
-        </TouchableOpacity>
+        <View style={styles.rowContainerStyle}>
+          {!disabled && (
+            <TouchableOpacity
+              activeOpacity={Opacity.opacity8}
+              onPress={() => onPressLeftArrow && onPressLeftArrow()}
+              disabled={disabledLeftArrow}>
+              <ArrowCircleLeft
+                RectStroke={
+                  disabledLeftArrow ? Color.dimGray : Color.arcticLime
+                }
+                width={IconSize.iconSize40}
+                height={IconSize.iconSize40}
+              />
+            </TouchableOpacity>
+          )}
+          <TouchableOpacity
+            activeOpacity={Opacity.opacity8}
+            disabled={disabled}
+            style={[styles.dateContainer, disabled && styles.buttonWidth]}
+            onPress={onPressDate}>
+            <CalendarImg
+              color={Color.white}
+              height={Height.height20}
+              width={Width.width20}
+            />
+            <Text content={datetime} style={styles.dateText} />
+          </TouchableOpacity>
+          {!disabled && (
+            <TouchableOpacity
+              onPress={() => onPressRightArrow && onPressRightArrow()}
+              disabled={disabledRightArrow}
+              activeOpacity={Opacity.opacity8}>
+              <ArrowCircleRight
+                RectStroke={
+                  disabledRightArrow ? Color.dimGray : Color.arcticLime
+                }
+                width={IconSize.iconSize40}
+                height={IconSize.iconSize40}
+              />
+            </TouchableOpacity>
+          )}
+        </View>
       )}
       <View style={styles.tabsContainer}>
         {tabs.map(tab => (
