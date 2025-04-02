@@ -414,13 +414,6 @@ const GameFeed = () => {
         <>
           <View style={globalStyles.marginTop24} />
           {isListView ? listViewContent() : mapViewContent()}
-          {nearByGameData?.total_game_count > 0 ? (
-            <ToggleButton
-              isListView={isListView}
-              toggleView={toggleView}
-              bottomPosition={Spacing.large3}
-            />
-          ) : null}
         </>
       )}
       {!location?.latitude && !isLocationFetching && (

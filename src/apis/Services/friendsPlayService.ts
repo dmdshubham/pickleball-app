@@ -12,7 +12,7 @@ export const friendsPlayingApi = async ({
   latitude,
   longitude,
 }: LocationProps) => {
-  const url = `${API_ENDPOINTS.GET_FRIENDS_PLAYING}?latitude=${latitude}&longitude=${longitude}`;
+  const url = `${API_ENDPOINTS.GET_FRIENDS_PLAYING}?page=1&limit=100&lat=${latitude}&long=${longitude}&radius=200000`;  // Pagination and filter to be implemented
   const response = await getData(url);
   return response;
 };

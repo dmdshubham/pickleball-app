@@ -22,7 +22,7 @@ import {
   UserProfileLink,
   CourtInviteLink,
 } from '../../data/DummyDataList';
-import { DeepLinkType, Status, UserProfileEnum, UserStatus } from '@enums/ENUM';
+import { DeepLinkType, Status, UserProfileEnum, UserPlayingStatus } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
@@ -160,9 +160,9 @@ const UserProfile = ({}) => {
   const [userStatus, setUserStatus] = useState<string>('');
 
   useEffect(() => {
-    if (status == UserStatus.ON_THE_COURT) {
+    if (status == UserPlayingStatus.ON_THE_COURT) {
       setUserStatus('Labels.setStatus.OnTheCourts');
-    } else if (status == UserStatus.WANT_TO_PLAY) {
+    } else if (status == UserPlayingStatus.WANT_TO_PLAY) {
       setUserStatus('Labels.setStatus.LookingToPlay');
     } else {
       setUserStatus('Labels.setStatus.Resting');
