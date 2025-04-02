@@ -271,7 +271,7 @@ export enum BracketBuilderEnum {
   MY_GAMES = 'My Games',
   MY_PICKUP_GAMES = 'My Pickup Games',
   CREATE_AND_PLAY = 'Create and Play now',
-  RECORD_A_GAME = 'Record a Game Results',
+  RECORD_A_GAME = 'Record Game Results',
   SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
   SEARCH_PUBLIC_GAME = 'Search for Public Games',
   SCHEDULE_TRAINING_SESSION = 'Schedule a Training Session',
