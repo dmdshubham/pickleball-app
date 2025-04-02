@@ -39,7 +39,7 @@ const RequestList = () => {
         <SearchBar
           searchText={searchText}
           handleSearch={handleSearch}
-          placeHolder={'Placeholders.SEARCH_COURT'}
+          placeHolder={'Labels.myAccount.searchRequest'}
         />
       </View>
       <FlatList

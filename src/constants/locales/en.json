@@ -582,7 +582,8 @@
       "searchByUser": "Search by user",
       "friendRequests": "friend requests",
       "pendingInvites": "pending invites",
-      "youHave": "You have"
+      "youHave": "You have",
+      "searchRequest": "Search request"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court",
