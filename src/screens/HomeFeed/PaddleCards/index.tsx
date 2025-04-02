@@ -9,7 +9,6 @@ import {
 import React from 'react';
 import {
   View,
-  Text,
   ImageBackground,
   FlatList,
   TouchableOpacity,
@@ -20,6 +19,7 @@ import { PaddleCards } from '@enums/ENUM';
 import { paddlesCountData } from '../../../data/DummyDataList';
 import { CardGridProps, CardItemProps, PaddleItem, StatsData } from './types';
 import { windowWidth } from '@constants/common';
+import Text from '@components/Text';
 
 const imageMap: Record<string, any> = {
   [PaddleCards.GAMES]: GAME_IMAGE,
@@ -41,18 +41,18 @@ const getCountForHeading = (
     return '';
   }
   switch (heading) {
-    case PaddleCards.GAMES:
-      return stats.games_count;
-    case PaddleCards.COURTS:
-      return stats.courts_count;
-    case PaddleCards.LOOKING:
-      return stats.looking_to_play_count;
-    case PaddleCards.GAME:
-      return stats.game_invites_count;
-    case PaddleCards.CLUBS:
-      return stats.clubs_count;
-    default:
-      return '';
+  case PaddleCards.GAMES:
+    return stats.games_count;
+  case PaddleCards.COURTS:
+    return stats.courts_count;
+  case PaddleCards.LOOKING:
+    return stats.looking_to_play_count;
+  case PaddleCards.GAME:
+    return stats.game_invites_count;
+  case PaddleCards.CLUBS:
+    return stats.clubs_count;
+  default:
+    return '';
   }
 };
 
@@ -63,9 +63,9 @@ const CardItem: React.FC<CardItemProps> = ({ item, handleOnPress }) => (
       style={styles.card}
       imageStyle={styles.bgImage}>
       <View style={styles.textContainer}>
-        <Text style={styles.count}>{item.count}</Text>
-        <Text style={styles.heading}>{item.heading}</Text>
-        <Text style={styles.subheading}>{item.subheading}</Text>
+        <Text content={item?.count} style={styles.count}></Text>
+        <Text content={item?.heading} style={styles.heading}></Text>
+        <Text content={item?.subheading} style={styles.subheading}></Text>
       </View>
     </ImageBackground>
   </TouchableOpacity>
