@@ -1,4 +1,4 @@
-import { BorderRadius, Color, Spacing } from '@constants/common';
+import { BorderRadius, BorderWidth, Color, Spacing } from '@constants/common';
 import { StyleSheet, View, ViewStyle } from 'react-native';
 
 interface CardProps {
@@ -20,6 +20,8 @@ const styles = StyleSheet.create({
     padding: Spacing.medium4,
     borderRadius: BorderRadius.medium4,
     marginBottom: Spacing.medium4,
+    borderWidth: BorderWidth.extraSmall03,
+    borderColor: Color.aquaMarine1,
   },
 });
   

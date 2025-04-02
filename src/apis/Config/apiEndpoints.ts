@@ -96,7 +96,7 @@ const API_ENDPOINTS = {
   GET_FOLLOWING_LIST: 'v1/users/following/',
   GET_FOLLOWER_LIST: 'v1/users/followers/',
   GET_SEARCH_LIST: 'v1/users/search',
-  GET_FRIENDS_PLAYING: `${USER_ENDPOINT}/friends-playing`,
+  GET_FRIENDS_PLAYING: `${USER_ENDPOINT}/friends/playing-status`,
 
   //Bracket Endpoints
   CREATE_PICKUP_GAMES: 'v1/pickup-games',

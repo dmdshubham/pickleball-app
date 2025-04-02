@@ -1,6 +1,6 @@
 import { DATE_FORMATS } from '@constants/formats';
 import { FriendsGameProps } from '@screens/ExplorerFeed/components/FriendsListPopup/types';
-import { fixUserDuprRating, formatDate } from '@utils/commonUtils';
+import { fixUserDuprRating, formatDate, getStatusNameById } from '@utils/commonUtils';
 import { getGameType } from './gameModel';
 import { UserDetailsProps } from '@components/ProfileStatusCard/types';
 
@@ -97,7 +97,7 @@ export const changeFriendObj = (apiFriendObj: any, userStatus?: string) => {
     if(apiFriendObj){
       playerObj.name = `${apiFriendObj.first_name} ${apiFriendObj.last_name}`;
       playerObj.userId = apiFriendObj.uuid;
-      playerObj.status = userStatus ? userStatus : apiFriendObj.status
+      playerObj.status = userStatus ? userStatus : getStatusNameById(apiFriendObj.playing_status),
       playerObj.profile_image = apiFriendObj.profile_picture_url;
       playerObj.location_count = apiFriendObj.location_count ?? 0;
       playerObj.locations = apiFriendObj.location_details;

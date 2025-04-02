@@ -449,7 +449,7 @@ export enum GameRequestStatus {
   deleted = 'deleted',
 }
 
-export enum UserStatus {
+export enum UserPlayingStatus {
   ON_THE_COURT = 3,
   WANT_TO_PLAY = 2,
   RESTING = 1,

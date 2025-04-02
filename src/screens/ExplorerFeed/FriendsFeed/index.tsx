@@ -1,30 +1,15 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   FlatList,
-  SafeAreaView,
-  TouchableOpacity,
   View,
-  Text as RNText,
   Linking,
 } from 'react-native';
 import { styles } from './styles';
-import { Color, Length, Spacing } from '../../../constants/common';
-import TextButtonRow from '@components/TextButtonRow';
-import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
-import { LocationListItemProps } from '@screens/HomeFeed/GamesNearYou/Types/types';
-import { FriendsListData, GamesNearList } from '../../../data/DummyDataList';
-import { FavouriteSelected } from '@assets/images';
-import ProfileCircleHeader from '@components/ProfileCircleHeader';
-import GameListPopup from '../components/GameListPopup';
-import FriendListPopup from '../components/FriendsListPopup';
-import ToggleButton from '@components/Button/ToggleButton';
 import CustomMap from '@components/CustomMap';
 import { useFetchLocation } from '@hooks/useFetchLocation';
 import { useFetchCourts } from '@redux/hooks/useFetchCourts';
-import PlayingFriendListPopup from '../components/PlayingFriendsPopup';
 import SignUpModal from '@components/SignUpModal';
 import { openSettings } from 'react-native-permissions';
-import OverlappingProfileCircles from '@components/OverlappingProfileCircles';
 import { useTranslation } from 'react-i18next';
 import globalStyles from '@styles/globalStyles';
 import useLocationPermission from '@hooks/useLocationPermission';
@@ -36,26 +21,19 @@ import {
   OPEN_APP_SETTINGS,
   OPEN_LOCATION_SETTINGS,
 } from '@constants/settingConstants';
-import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
-import { amplitudeEvents } from '@analytics/amplitudeEvents';
-import { EXPLORE_FEED } from '@constants/screens';
-import useUserTrackingProps from '@hooks/useUserTrackingProps';
-import { useFriendsPlay } from '@redux/hooks/useFriendsPlay';
 import NoLocationFriends from '@assets/images/noLocationFriends';
 import DeviceInfo from 'react-native-device-info';
 import { sentryCaptureException } from '@analytics/sentryAnalytics';
 import { sentryEvents } from '@analytics/sentryEvents';
 import useFriendsPlaying from '@screens/HomeFeed/NearbyTab/hooks/useFriendsPlaying';
-import { useSendbirdChat } from '@sendbird/uikit-react-native';
 import ProfileStatusCard from '@components/ProfileStatusCard';
 import CustomSearch from '@components/CustomSearch';
 import { useHandleLocationSelect } from '@hooks/useHandleLocationSelect';
+import { changeFriendObj } from '../../../models/friendsGameModel';
+import NoDataComponent from '@components/NoDataComponent';
 
 const FriendsFeed = () => {
   const [listData, setListData] = useState([]);
-  const [isVisibleGamesPopup, setIsVisibleGamesPopup] = useState(false);
-  const [isVisibleFriendsPopup, setIsVisibleFriendsPopup] = useState(false);
-  const [isVisibleFriendsPlayingList, setIsVisibleFriendsPlayingList] =
     useState(false);
   const [showGuestModal, setShowGuestModal] = useState(false);
   const [isListView, setIsListView] = useState(true);
@@ -64,48 +42,19 @@ const FriendsFeed = () => {
   const { courtsData, loading, error } = useFetchCourts(sliderValue);
   const hasPermission = useLocationPermission();
   const isGuestLogin = isGuestUser();
-  const userProps = useUserTrackingProps();
-  const { friendsLookingToPlayData } = useFriendsPlay();
   const [isVisibleGamesNear, setIsVisibleGamesNear] = useState<boolean>(false);
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const { t } = useTranslation();
 
-  const inviteFriend = () => {
-    isGuestLogin ? setShowGuestModal(true) : inviteFriendPage();
-  };
-
-  const inviteFriendPage = () => {};
-
   const { isLoading: isLocationFetching } = useFetchLocation({ setLocation });
 
-  const [profileImages, setProfileImages] = useState<string[]>([]);
-  const { friendsPlayingList } = useFriendsPlaying();
-  const { sdk, currentUser } = useSendbirdChat();
+  const { friendsPlayingList, handleFriendsPlaying } = useFriendsPlaying();
 
   useEffect(() => {
-    let profileImages: string[] = [];
-    if (friendsPlayingList && friendsPlayingList.data.length) {
-      profileImages =
-        friendsPlayingList &&
-        friendsPlayingList.data.map(item => item.profile_image);
+    if (location?.latitude && location?.longitude) {
+      handleFriendsPlaying({ latitude: location?.latitude, longitude: location?.longitude });
     }
-    setProfileImages(profileImages);
-  }, [friendsPlayingList]);
-
-  const toggleView = useCallback(() => {
-    setIsListView(prevState => !prevState);
-  }, []);
-  const getNearByContent = () => {
-    switch (listData?.length) {
-      case 0:
-        const no = t('Labels.exploreScreen.No');
-        return `${no} ${t('Labels.exploreScreen.friends')} `;
-      case 1:
-        return `1 ${t('Labels.exploreScreen.friend')} `;
-      default:
-        return `${listData?.length} ${t('Labels.exploreScreen.friends')} `;
-    }
-  };
+  }, [location]);
 
   const fetchLocation = useCallback(async () => {
     try {
@@ -121,44 +70,22 @@ const FriendsFeed = () => {
     }
   }, [hasPermission]);
 
-  const locationListHeader = () => {
-    let profilePics = [];
-    if (friendsLookingToPlayData?.data?.length) {
-      profilePics = friendsLookingToPlayData.data.map(
-        friendsData => friendsData.friends[0].profile_image,
-      );
-    }
-    if (!profilePics.length) {
-      return null;
-    }
-    if (!isGuestLogin) {
-      return (
-        <ProfileCircleHeader
-          profileImages={profilePics}
-          title={t('Labels.exploreScreen.friends')}
-          subTitle={t('Labels.exploreScreen.WantToPlay')}
-          onPressHeader={() => setIsVisibleFriendsPopup(true)}
-        />
-      );
-    }
-    return null;
+  const noFriends = () => {
+    return <NoDataComponent noDataText={'Labels.homeFeed.NoFriends'} />;
   };
 
   const listViewContent = () => (
     <View style={styles.listView}>
-      <CustomSearch
-        handleLocationSelect={handleLocationSelect}
-        toggleFilter={setIsVisibleGamesNear}
-        isFilterOpen={isVisibleGamesNear}
-        toggleListOrMapView={setIsListView}
-        isListView={isListView}
-        placeholder={'Labels.exploreScreen.SearchFriends'}
-      />
       <FlatList
         style={globalStyles.marginTop16}
-        data={FriendsListData ?? []}
-        renderItem={({ item }) => <ProfileStatusCard item={item} />}
+        data={listData ?? []}
+        renderItem={({ item }) => (
+          <ProfileStatusCard
+            item={changeFriendObj(item, 'Labels.setStatus.LookingToPlay')} // All user status will be looking to play
+          />
+        )}
         keyExtractor={({ index }) => index + ''}
+        ListEmptyComponent={noFriends}
       />
     </View>
   );
@@ -201,15 +128,16 @@ const FriendsFeed = () => {
     );
   };
 
-  const getTitle = () => {
-    return profileImages?.length > Length.length1
-      ? t('Labels.homeFeed.Friends')
-      : t('Labels.exploreScreen.friend');
-  };
-
   return (
     <View style={styles.container}>
-      <SafeAreaView />
+      <CustomSearch
+        handleLocationSelect={handleLocationSelect}
+        toggleFilter={setIsVisibleGamesNear}
+        isFilterOpen={isVisibleGamesNear}
+        toggleListOrMapView={setIsListView}
+        isListView={isListView}
+        placeholder={'Labels.exploreScreen.SearchFriends'}
+      />
       {isListView ? listViewContent() : mapViewContent()}
 
       {!location?.latitude && !isLocationFetching && (
@@ -224,34 +152,6 @@ const FriendsFeed = () => {
           </View>
         </>
       )}
-
-      {listData?.length > 0 ? (
-        <ToggleButton
-          isListView={isListView}
-          toggleView={toggleView}
-          bottomPosition={Spacing.large3}
-        />
-      ) : null}
-      {isVisibleGamesPopup ? (
-        <GameListPopup
-          selectedLocation={selectedLocation}
-          handleClose={() => setIsVisibleGamesPopup(false)}
-          showSignupModal={() => setShowGuestModal(true)}
-        />
-      ) : null}
-      {isVisibleFriendsPopup ? (
-        <FriendListPopup handleClose={() => setIsVisibleFriendsPopup(false)} />
-      ) : null}
-      {isVisibleFriendsPlayingList ? (
-        <PlayingFriendListPopup
-          handleClose={() => setIsVisibleFriendsPlayingList(false)}
-          profileImages={profileImages}
-          friendsPlayingList={listData}
-          handleClose={() => setIsVisibleFriendsPlayingList(false)}
-          headerTitle={getTitle()}
-          headerSubTitle={t('Labels.homeFeed.PlayingPickleball')}
-        />
-      ) : null}
       {showGuestModal ? (
         <SignUpModal handleClose={() => setShowGuestModal(false)} />
       ) : null}
