@@ -1,10 +1,23 @@
 import React from 'react';
-import { View, Text } from 'react-native';
-import { DoubleElimination, DuprRatingIcon, KingOfCourtIcon, RoundRobinIcon, ScrambleIcon, SingleElimination, TeamIcon } from '@assets/images';
+import { View, Text, Pressable } from 'react-native';
+import {
+  DoubleElimination,
+  DuprRatingIcon,
+  KingOfCourtIcon,
+  RoundRobinIcon,
+  ScrambleIcon,
+  SingleElimination,
+  TeamIcon,
+} from '@assets/images';
 import { styles } from './styles';
 import { BracketFormatEnum, EllipsizeMode } from '@enums/ENUM';
 import { CountInt, windowWidth } from '@constants/common';
-import { formatDateTimeWithPipe, getPickupGameFormat } from '@utils/commonUtils';
+import {
+  formatDateTimeWithPipe,
+  getPickupGameFormat,
+} from '@utils/commonUtils';
+import { navigate } from '@utils/navUtils';
+import { MY_GAMES } from '@constants/screens';
 
 interface GameItemProps {
   name: string;
@@ -62,17 +75,35 @@ const GameItem: React.FC<GameItemProps> = ({
     .join(', ');
 
   return (
-    <View style={[styles.container, { width: itemWidth }]}>
-      <View style={styles.iconContainer}>{getGameIcon(getPickupGameFormat(format_id))}</View>
-  
-      <View style={styles.content}>
-        <Text style={styles.name} numberOfLines={CountInt.count1} ellipsizeMode={EllipsizeMode.TAIL}>{name}</Text>
-        <Text style={styles.info}>{formatDateTimeWithPipe(date_time_start)}</Text>
-        {location_description && <Text style={styles.info} numberOfLines={CountInt.count1} ellipsizeMode={EllipsizeMode.TAIL}>{location_description}</Text>}
-        {locationString && <Text style={styles.info}>{locationString}</Text>}
+    <Pressable onPress={() => navigate(MY_GAMES)}>
+      <View style={[styles.container, { width: itemWidth }]}>
+        <View style={styles.iconContainer}>
+          {getGameIcon(getPickupGameFormat(format_id))}
+        </View>
+
+        <View style={styles.content}>
+          <Text
+            style={styles.name}
+            numberOfLines={CountInt.count1}
+            ellipsizeMode={EllipsizeMode.TAIL}>
+            {name}
+          </Text>
+          <Text style={styles.info}>
+            {formatDateTimeWithPipe(date_time_start)}
+          </Text>
+          {location_description && (
+            <Text
+              style={styles.info}
+              numberOfLines={CountInt.count1}
+              ellipsizeMode={EllipsizeMode.TAIL}>
+              {location_description}
+            </Text>
+          )}
+          {locationString && <Text style={styles.info}>{locationString}</Text>}
+        </View>
+        <View style={styles.verticalLine} />
       </View>
-      <View style={styles.verticalLine} />
-    </View>
+    </Pressable>
   );
 };
 
