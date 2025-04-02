@@ -1,5 +1,5 @@
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
-import { getData } from '@apis/Config/commonRequests';
+import { deleteData, getData, patchData } from '@apis/Config/commonRequests';
 import { CountInt } from '@constants/common';
 
 export const userProfileService = async (id: string) => {
@@ -79,5 +79,15 @@ export const getPendingRequestApi = async (page = 1, limit = 15) => {
   const response = await getData(
     `${API_ENDPOINTS.PENDING_REQUEST}?page=${page}&limit=${limit}`,
   );
+  return response;
+};
+
+export const patchHandleRequestApi = async params => {
+  const response = await patchData(API_ENDPOINTS.FRIENDS, params);
+  return response;
+};
+
+export const removeFriendApi = async (id: string) => {
+  const response = await deleteData(`${API_ENDPOINTS.FRIENDS}/${id}`);
   return response;
 };

@@ -131,7 +131,7 @@ const Account = () => {
           />
         )}
       />
-      <ModalView visible={deleteAccountAlertVisible}>
+      <ModalView showBlurBackground={true} visible={deleteAccountAlertVisible}>
         <DeleteAccountAlert
           isDeleted={isDeleted}
           onHandleContinue={buttonName => handleContinue(buttonName)}

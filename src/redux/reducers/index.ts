@@ -73,6 +73,8 @@ import stateAndCountrySlice from './stateAndCountrySlice';
 import friendsListSlice from '@screens/Friends/reducers/friendsListSlice';
 import pendingInviteSlice from '@screens/Friends/reducers/pendingInviteSlice';
 import pendingRequestSlice from '@screens/Friends/reducers/pendingRequestSlice';
+import handleRequestSlice from '@screens/UserProfile/reducers/handleRequestSlice';
+import removeFriendSlice from '@screens/Friends/reducers/removeFirendSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -148,6 +150,8 @@ const appReducer = combineReducers({
   friendsListSlice: friendsListSlice,
   pendingInviteSlice: pendingInviteSlice,
   pendingRequestSlice: pendingRequestSlice,
+  handleRequestSlice: handleRequestSlice,
+  removeFriendSlice: removeFriendSlice,
 });
 
 const rootReducer = (state, action) => {

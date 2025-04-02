@@ -12,7 +12,6 @@ import Header from '@components/Header';
 import { goBack, navigate, push } from '@utils/navUtils';
 import { CHAT_USER_DEFAULT_PIC, QrScanIcon } from '@assets/images';
 import LocationCard from '@screens/HomeFeed/GamesNearYou/ListItem/ListItem';
-import ProfileOptionModal from './component/ProfileOptionModal';
 import AlertModal from './component/AlertModal';
 import ReportUserModal from './component/ReportUserModal';
 import {
@@ -732,19 +731,6 @@ const UserProfile = ({}) => {
           )
         ) : null}
       </ScrollView>
-
-      <ProfileOptionModal
-        isSheetVisible={isSheetVisible}
-        setSheetVisible={setSheetVisible}
-        onPressShare={() => onPressShare()}
-        onPressUnfollow={() => onPressUnfollow()}
-        onPressBlock={() => onPressBlock()}
-        onPressReport={() => onPressReport()}
-        onPressBlockedAccount={() => onPressBlockedAccount()}
-        is_followed={data?.is_followed}
-        isMyAccount={isLoggedinUser}
-        isBlocked={isBlocked}
-      />
 
       <AlertModal
         isSheetVisible={alertModal}

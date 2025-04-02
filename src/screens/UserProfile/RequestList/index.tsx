@@ -7,28 +7,62 @@ import ListComponent from '../component/ListComponent';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useState } from 'react';
 import CommonAlertModal from '@components/CommonAlertModal';
-import { dummyData } from '../../../data/DummyDataList';
 import globalStyles from '@styles/globalStyles';
+import { useDispatch, useSelector } from 'react-redux';
+import { RootState } from '@redux/store';
+import { getPendingRequestList } from '@screens/Friends/reducers/pendingRequestSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import { handleRequest } from '../reducers/handleRequestSlice';
+import NoDataComponent from '@components/NoDataComponent';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
-  const [filteredData, setFilteredData] = useState(dummyData);
+  const [filteredData, setFilteredData] = useState([]);
   const [isVisible, setIsVisible] = useState(false);
+  const [declineFriendId, setDeclineFriendId] = useState(null);
+  const dispatch = useDispatch();
+  const { pendingRequestData, loading } = useSelector(
+    (state: RootState) => state.reducer.pendingRequestSlice,
+  );
+  const { state, loading: requestLoading } = useSelector(
+    (state: RootState) => state.reducer.handleRequestSlice,
+  );
 
+  useEffect(() => {
+    dispatch(getPendingRequestList());
+  }, [state?.success]);
   const handleSearch = (value: string) => setSearchText(value);
+  useEffect(() => {
+    if (pendingRequestData) {
+      setFilteredData(pendingRequestData?.data);
+    }
+  }, [pendingRequestData]);
 
   useEffect(() => {
     if (searchText.trim() === '') {
-      setFilteredData(dummyData);
+      setFilteredData(pendingRequestData?.data);
     } else {
-      const filtered = dummyData?.filter(item =>
-        item?.name.toLowerCase().includes(searchText.toLowerCase()),
+      const filtered = pendingRequestData?.data?.filter(item =>
+        item?.first_name.toLowerCase().includes(searchText.toLowerCase()),
       );
       setFilteredData(filtered);
     }
-  }, [searchText, dummyData]);
+  }, [searchText]);
+
+  const confirmFriendRequest = (id: string) => {
+    const params = {
+      friend_user_id: id ?? declineFriendId,
+      approve: id ? true : false,
+    };
+    dispatch(handleRequest(params));
+  };
+  const handleDeclineRequest = (id: string) => {
+    setIsVisible(true);
+    setDeclineFriendId(id);
+  };
   return (
     <SafeAreaView style={styles.safeAreaStyle}>
+      <ActivityIndicatorComponent visible={loading || requestLoading} />
       <Header
         goBack={goBack}
         title="Buttons.BACK"
@@ -36,11 +70,13 @@ const RequestList = () => {
         containerStyle={globalStyles.headerContainer}
       />
       <View style={styles.searchView}>
-        <SearchBar
-          searchText={searchText}
-          handleSearch={handleSearch}
-          placeHolder={'Labels.myAccount.searchRequest'}
-        />
+        {pendingRequestData?.data.length > 0 ? (
+          <SearchBar
+            searchText={searchText}
+            handleSearch={handleSearch}
+            placeHolder={'Labels.myAccount.searchRequest'}
+          />
+        ) : null}
       </View>
       <FlatList
         data={filteredData}
@@ -50,15 +86,18 @@ const RequestList = () => {
             item={item}
             button1Title={'Buttons.CONFIRM'}
             button2Title={'Buttons.DECLINE'}
-            onPressButton1={() => {}}
-            onPressButton2={() => setIsVisible(true)}
+            onPressButton1={() => confirmFriendRequest(item?.uuid)}
+            onPressButton2={() => handleDeclineRequest(item?.uuid)}
           />
+        )}
+        ListEmptyComponent={() => (
+          <NoDataComponent noDataText={'Labels.myAccount.noRequest'} />
         )}
       />
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={isVisible}
-        onPressFilledButton={() => setIsVisible(false)} // call start over api here with pool ids
+        onPressFilledButton={() => confirmFriendRequest()} // call start over api here with pool ids
         onPressTransparentButton={() => setIsVisible(false)}
         content={'Labels.myAccount.declineRequestMsg'}
         contentStyle={styles.contentStyle}
