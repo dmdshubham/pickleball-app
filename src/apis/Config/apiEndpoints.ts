@@ -52,6 +52,9 @@ const API_ENDPOINTS = {
   GET_STATES: `${LOCATION_ENDPOINT}/states`,
   GET_ALL_COURT_SURFACE: `${LOCATION_ENDPOINT}/all-surface-features`,
   GET_ALL_COURT_TYPE: `${LOCATION_ENDPOINT}/court-types`,
+  FRIENDS: '/v1/users/friends',
+  PENDING_INVITES: '/v1/users/friends/pending-invites',
+  PENDING_REQUEST: 'v1/users/friends/pending-request',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,

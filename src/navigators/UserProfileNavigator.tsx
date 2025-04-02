@@ -22,6 +22,7 @@ import AppSettings from '@screens/HomeFeed/Account/AppSettings';
 import EventsTourney from '@screens/EventsTourney';
 import PendingInvite from '@screens/UserProfile/PendingInvite';
 import RequestList from '@screens/UserProfile/RequestList';
+import Friends from '@screens/Friends';
 
 const AppStack = createStackNavigator();
 
@@ -80,6 +81,7 @@ const UserProfileNavigator = () => {
         component={PendingInvite}
       />
       <AppStack.Screen name={screens.REQUEST_LIST} component={RequestList} />
+      <AppStack.Screen name={screens.FRIENDS} component={Friends} />
     </AppStack.Navigator>
   );
 };

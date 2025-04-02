@@ -60,3 +60,24 @@ export const getPickleBallSearchUserList = async (
   );
   return response;
 };
+
+export const getFriendsApi = async (search?: string, page = 1, limit = 15) => {
+  const response = await getData(
+    `${API_ENDPOINTS.FRIENDS}?query=${search}&page=${page}&limit=${limit}`,
+  );
+  return response;
+};
+
+export const getPendingInviteApi = async (page = 1, limit = 15) => {
+  const response = await getData(
+    `${API_ENDPOINTS.PENDING_INVITES}?page=${page}&limit=${limit}`,
+  );
+  return response;
+};
+
+export const getPendingRequestApi = async (page = 1, limit = 15) => {
+  const response = await getData(
+    `${API_ENDPOINTS.PENDING_REQUEST}?page=${page}&limit=${limit}`,
+  );
+  return response;
+};

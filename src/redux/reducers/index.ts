@@ -70,6 +70,9 @@ import bracketSlice from './bracketsSlice';
 import homeFeedStats from './homeFeedStats';
 import nearByGameSlice from './nearByGameSlice';
 import stateAndCountrySlice from './stateAndCountrySlice';
+import friendsListSlice from '@screens/Friends/reducers/friendsListSlice';
+import pendingInviteSlice from '@screens/Friends/reducers/pendingInviteSlice';
+import pendingRequestSlice from '@screens/Friends/reducers/pendingRequestSlice';
 
 const appReducer = combineReducers({
   authRoles: authRolesSlice,
@@ -141,7 +144,10 @@ const appReducer = combineReducers({
   bracketGame: bracketSlice,
   statsData: homeFeedStats,
   nearByGameSlice: nearByGameSlice,
-  stateAndCountry:stateAndCountrySlice
+  stateAndCountry: stateAndCountrySlice,
+  friendsListSlice: friendsListSlice,
+  pendingInviteSlice: pendingInviteSlice,
+  pendingRequestSlice: pendingRequestSlice,
 });
 
 const rootReducer = (state, action) => {
