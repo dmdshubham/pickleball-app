@@ -3,7 +3,12 @@ import { FlatList, View, RefreshControl } from 'react-native';
 import moment from 'moment';
 import Text from '@components/Text';
 import Header from '@components/Header';
-import { BracketBuilderEnum, GameRequestStatus, Status } from '@enums/ENUM';
+import {
+  BracketBuilderEnum,
+  GameRequestStatus,
+  Status,
+  updateStatusApiEnum,
+} from '@enums/ENUM';
 import { goBack, navigate } from '@utils/navUtils';
 import {
   ButtonRole,
@@ -57,8 +62,12 @@ import CommonAlertModal from '@components/CommonAlertModal';
 import useDeletePickupGame from '@redux/hooks/useDeletePickupGame';
 import { t } from 'i18next';
 import useDuplicatePickupGame from '@redux/hooks/useDuplicatePickupGame';
-import { postUpdateGameStatus } from '@redux/reducers/bracketsSlice';
+import {
+  postUpdateGameStatus,
+  putUpdateGameDayStatus,
+} from '@redux/reducers/bracketsSlice';
 import { GameInfoStyles } from '../GameDetails/styles';
+import { InviteAcceptedSheet } from '../components/InviteAcceptedSheet';
 
 interface GameDayItemProps {
   uuid: string;
@@ -92,6 +101,11 @@ const MyGames = () => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [showDeclineModal, setShowDeclineModal] = useState<boolean>(false);
   const [declineInvitedGameId, setDeclineInvitedGameId] = useState<string>('');
+  const [showInviteAcceptedSheet, setShowInviteAcceptedSheet] =
+    useState<boolean>(false);
+  const [updateStatus, setUpdateStatus] = useState<string>('');
+  const [acceptReqInfo, setAcceptReqInfo] = useState<any>();
+  const [currentGameDay, setCurrentGameDay] = useState<any>();
 
   const [gameDayInfo, setGameDateInfo] = useState<{
     upcomingGameDay: GameDayItemProps[];
@@ -267,7 +281,11 @@ const MyGames = () => {
         )
           .then(res => {
             if (res.meta.requestStatus === Status.FULLFILLED) {
-              fetchPickupInvitations(CountInt.count1, CountInt.count10);
+              if (status === GameRequestStatus.accepted) {
+                setAcceptReqInfo(res?.payload);
+                setCurrentGameDay({ is_waiting: res?.payload?.is_waiting });
+                setShowInviteAcceptedSheet(true);
+              }
             }
           })
           .finally(() => setIsLoading(false));
@@ -275,6 +293,27 @@ const MyGames = () => {
     },
     [dispatch, userData?.uuid],
   );
+
+  const _handleUpdateGameDayStatus = useCallback(() => {
+    if (acceptReqInfo?.next_game_day?.UUID && userData) {
+      setIsLoading(true);
+      dispatch(
+        putUpdateGameDayStatus({
+          game_day_id: acceptReqInfo?.next_game_day?.UUID,
+          status: updateStatus,
+          player_id: userData?.uuid,
+        }),
+      )
+        .then(res => {
+          setShowInviteAcceptedSheet(false);
+          fetchPickupInvitations(CountInt.count1, CountInt.count10);
+        })
+        .finally(() => {
+          setIsLoading(false);
+          setShowInviteAcceptedSheet(false);
+        });
+    }
+  }, [dispatch, updateStatus, userData?.uuid, currentGameDay?.UUID]);
 
   const isUserOrganizer = (organizerUuid: string) => {
     return !isGuestLogin && userData?.uuid === organizerUuid;
@@ -548,6 +587,39 @@ const MyGames = () => {
           onPressTransparentButton={() => setOpenDuplicateAlert(false)}
           filledButtonTitle={'Buttons.YES'}
           showBlurBackground={true}
+        />
+
+        <InviteAcceptedSheet
+          onClose={() => {
+            setShowInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          visible={showInviteAcceptedSheet}
+          onPressClose={() => {
+            setShowInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          onPressCancelButton={() => {
+            setShowInviteAcceptedSheet(false);
+            setUpdateStatus('');
+          }}
+          onPressSaveButton={() => _handleUpdateGameDayStatus()}
+          isLoading={isLoading}
+          currentGameDay={currentGameDay}
+          nextGameDay={moment(acceptReqInfo?.next_game_day?.StartTime).format(
+            DateFormat.dddd_MMM_DD,
+          )}
+          updateStatus={updateStatus}
+          onPressNotPlaying={() => {
+            setUpdateStatus(updateStatusApiEnum.not_paying);
+          }}
+          onPressPlaying={() => {
+            if (currentGameDay?.is_waiting) {
+              setUpdateStatus(updateStatusApiEnum.waitlisted);
+            } else {
+              setUpdateStatus(updateStatusApiEnum.playing);
+            }
+          }}
         />
 
         <CommonAlertModal
