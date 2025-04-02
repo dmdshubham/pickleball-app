@@ -251,6 +251,15 @@ const globalStyles = StyleSheet.create({
     bottom: Spacing.xxSmall,
     right: Spacing.xxSmall,
   },
+  headerContainer: {
+    backgroundColor: Color.chineseBlack,
+  },
+  headerTitle: {
+    fontFamily: Fonts.workSansMedium,
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    marginLeft: Spacing.large2,
+  },
 });
 
 export default globalStyles;

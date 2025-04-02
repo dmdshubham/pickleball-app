@@ -52,6 +52,7 @@ import {
   MY_GAMES,
   GAME_FEED,
   MESSAGE_FEED,
+  FRIENDS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -517,7 +518,7 @@ const UserProfile = ({}) => {
                 <MenuItem
                   count={CountInt.count0}
                   label={Labels.myAccount.friends}
-                  onPress={() => setIsComingSoonVisible(true)}
+                  onPress={() => navigate(FRIENDS)}
                   style={styles.topOptionsView}
                   labelStyle={styles.topOptionLabelStyle}
                 />

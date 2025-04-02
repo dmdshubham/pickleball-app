@@ -1,32 +1,15 @@
 import React from 'react';
-import {
-  CardStyleInterpolators,
-  createStackNavigator,
-  TransitionSpecs,
-} from '@react-navigation/stack';
+import { createStackNavigator } from '@react-navigation/stack';
 import * as screens from '../constants/screens';
-import MyAccount from '@screens/HomeFeed/MyAccount';
 import HomeFeed from '@screens/HomeFeed';
-import YourProfile from '@screens/HomeFeed/YourProfile';
-import Account from '@screens/HomeFeed/Account';
-import ChangeEmail from '@screens/HomeFeed/Account/EmailAddress';
-import ChangePassword from '@screens/HomeFeed/Account/ChangePassword';
-import Subscription from '@screens/HomeFeed/Subscription';
 import SelectLanguage from '@screens/HomeFeed/SelectLanguage';
 import PaddleUnlocked from '@screens/PaddlePassport/components/PaddleUnlocked';
 import PaddlePassport from '@screens/PaddlePassport';
 import DuprConnection from '@screens/ProfileRating/DuprConnection/DuprConnection';
 import FinalRatings from '@screens/ProfileRating/FinalRatings';
-import Help from '@screens/HomeFeed/Help';
-import CalenderFeed from '@screens/CalendarFeed';
-import UserProfile from '@screens/UserProfile';
-import ChangePhoneNumber from '@screens/HomeFeed/Account/ChangePhoneNumber';
-import AppSettings from '@screens/HomeFeed/Account/AppSettings';
 import GameList from '@screens/HomeFeed/GameList';
 import ChatFeed from '@screens/Chats';
 import EventsTourney from '@screens/EventsTourney';
-import PendingInvite from '@screens/UserProfile/PendingInvite';
-import RequestList from '@screens/UserProfile/RequestList';
 
 const AppStack = createStackNavigator();
 
