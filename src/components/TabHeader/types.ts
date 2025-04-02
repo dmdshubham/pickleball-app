@@ -6,4 +6,5 @@ export interface TabHeaderPorps {
   isDualButtonLayout?: boolean;
   fromSetStatus?: boolean;
   style?: Object;
+  containerStyle?: any
 }

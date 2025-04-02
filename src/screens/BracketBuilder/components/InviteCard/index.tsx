@@ -30,7 +30,6 @@ import {
 import Button from '@components/Button';
 import GrayCalendarIcon from '@assets/images/grayCalendarIcon';
 import RatingRange from '@assets/images/ratingRange';
-import ClubIcon from '@assets/images/clubIcon';
 import Players from '@assets/images/players';
 import AgeRate from '@assets/images/ageRate';
 
@@ -58,6 +57,7 @@ const BracketsInviteCard = ({
           <Text
             fontSize={rf(FontSizes.fontMedium1)}
             fontFamily={Fonts.workSansMedium}
+            numberOfLines={CountInt.count1}
             content={tournamentName}
             color={Color.white}
             style={bracketBuilderStyles.width90Percentage}

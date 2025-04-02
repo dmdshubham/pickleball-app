@@ -8,6 +8,7 @@ import SearchBar from '@components/NewSearchBar';
 import { useEffect, useState } from 'react';
 import CommonAlertModal from '@components/CommonAlertModal';
 import { dummyData } from '../../../data/DummyDataList';
+import globalStyles from '@styles/globalStyles';
 
 const RequestList = () => {
   const [searchText, setSearchText] = useState('');
@@ -28,12 +29,17 @@ const RequestList = () => {
   }, [searchText, dummyData]);
   return (
     <SafeAreaView style={styles.safeAreaStyle}>
-      <Header goBack={goBack} title="Buttons.BACK" />
+      <Header
+        goBack={goBack}
+        title="Buttons.BACK"
+        titleStyle={globalStyles.headerTitle}
+        containerStyle={globalStyles.headerContainer}
+      />
       <View style={styles.searchView}>
         <SearchBar
           searchText={searchText}
           handleSearch={handleSearch}
-          placeHolder={'Placeholders.SEARCH_COURT'}
+          placeHolder={'Labels.myAccount.searchRequest'}
         />
       </View>
       <FlatList

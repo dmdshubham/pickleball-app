@@ -563,7 +563,7 @@ const BracketPools = ({
                       <Button
                         onPress={() => saveSettings()}
                         color={Color.chineseBlack}
-                        title={'Buttons.SAVE_GROUP_SETTING'}
+                        title={'Buttons.SAVE_POOL_SETTING'}
                         role={ButtonRole.primary}
                         style={styles.buttonContainer}
                       />

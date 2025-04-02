@@ -18,6 +18,7 @@ import {
   LocationDeltas,
   SearchLocationFilter,
   SignEnum,
+  UserPlayingStatus,
 } from '@enums/ENUM';
 import formats, { DATE_FORMATS, TIME_FORMAT } from '@constants/formats';
 import { ApiKeys, Buttons, Labels } from '@constants/labels';
@@ -313,6 +314,18 @@ export const getUserStatusColor = (availabilityText: string | undefined) => {
     return Color.statusRed;
   }
 };
+
+export const getStatusNameById = (playingStatusId: number) => {
+  switch (playingStatusId) {
+    case UserPlayingStatus.ON_THE_COURT:
+      return 'Labels.setStatus.OnTheCourts'
+   case UserPlayingStatus.WANT_TO_PLAY:
+      return 'Labels.setStatus.LookingToPlay'
+    default:
+        return 'Labels.setStatus.Resting'
+  }
+};
+
 
 // Format the date object to specific format
 export const formatDate = (

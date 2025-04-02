@@ -11,7 +11,7 @@ import {
 
 export const HeightWidth = {
   imageHeight: Spacing.spacing156,
-  imageWidth: windowWidth- Width.width35,
+  imageWidth: windowWidth- Spacing.xxxLarge3,
   editIcon: Spacing.xxLarge3,
 };
 

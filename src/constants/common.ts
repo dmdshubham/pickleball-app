@@ -81,7 +81,7 @@ export enum Color {
   textLight = '#D5D7DA',
   textGray = '#E7E7E7',
   shadedGray = 'rgba(57, 55, 65, 0.50)',
-  raisinCharcoal =' #24222B'
+  raisinCharcoal = ' #24222B',
 }
 
 export enum BorderRadius {
@@ -106,6 +106,7 @@ export enum BorderRadius {
 
 export enum BorderWidth {
   extraSmall = 0,
+  extraSmall03 = 0.3,
   extraSmall1 = 1.5,
   small1 = 1,
   extraSmall2 = 2,
@@ -404,6 +405,7 @@ export enum Height {
   height30 = 30,
   height33 = 33,
   height40 = 40,
+  height45 = 45,
   height48 = 48,
   height50 = 50,
   height56 = 56,
@@ -628,6 +630,9 @@ export enum SliceNames {
   eventsTourney = 'eventsTourney',
   nearByGame = 'nearbyGame',
   stateAndCountry = 'stateAndCountry',
+  friendList = 'friendList',
+  pendingInviteList = 'pendingInviteList',
+  pendingRequestList = 'pendingRequestList',
 }
 
 export enum GameType {

@@ -51,6 +51,7 @@ export interface GameCardItemProps {
   onPressGame: () => void;
   isOrganizer: boolean;
   formatIcon: ReactNode;
+  isNeverRepeated: boolean;
 }
 
 export interface InviteGameCardProps {

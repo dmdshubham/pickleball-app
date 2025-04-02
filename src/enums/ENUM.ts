@@ -271,7 +271,7 @@ export enum BracketBuilderEnum {
   MY_GAMES = 'My Games',
   MY_PICKUP_GAMES = 'My Pickup Games',
   CREATE_AND_PLAY = 'Create and Play now',
-  RECORD_A_GAME = 'Record a Game Results',
+  RECORD_A_GAME = 'Record Game Results',
   SCHEDULE_PICKUP_GAME = 'Schedule a Pickup Game',
   SEARCH_PUBLIC_GAME = 'Search for Public Games',
   SCHEDULE_TRAINING_SESSION = 'Schedule a Training Session',
@@ -311,7 +311,7 @@ export enum BracketBuilderEnum {
 
 export enum BracketFormatEnum {
   SCRAMBLE = 'Scramble',
-  ROUND_ROBIN = 'Round robin',
+  ROUND_ROBIN = 'Round Robin',
   KING_OF_THE_COURT = 'King of the court',
   DUPR_RATING_SESSION = 'DUPR Rating Session',
   TEAM = 'Team',
@@ -449,7 +449,7 @@ export enum GameRequestStatus {
   deleted = 'deleted',
 }
 
-export enum UserStatus {
+export enum UserPlayingStatus {
   ON_THE_COURT = 3,
   WANT_TO_PLAY = 2,
   RESTING = 1,

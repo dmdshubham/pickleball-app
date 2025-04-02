@@ -159,7 +159,7 @@ const BracketCourtList = ({}) => {
               <Button
                 onPress={() => {}}
                 color={Color.chineseBlack}
-                title={'Buttons.SAVE_GROUP_SETTING'}
+                title={'Buttons.SAVE_POOL_SETTING'}
                 role={ButtonRole.primary}
                 style={styles.buttonContainer}
               />

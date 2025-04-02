@@ -4,14 +4,15 @@ import { friendsLookingToPlayApi } from '@apis/Services/friendsPlayService';
 import { Length, SliceNames } from '@constants/common';
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { validateFriendsGameData } from '../../models/friendsGameModel';
+import { FriendsApiParam } from '@apis/Types';
 
 export const friendsLookingToPlay = createAsyncThunk(
   `${SliceNames.friendsPlay}/friendsPlay`,
-  async (pageNum, { rejectWithValue }) => {
+  async (param: FriendsApiParam, { rejectWithValue }) => {
     try {
-      const response = await friendsLookingToPlayApi(pageNum);
+      const response = await friendsLookingToPlayApi(param);
       const modifiedRes = validateFriendsGameData(response);
-      return { modifiedRes, pageNum };
+      return { modifiedRes, pageNum: param.page };
     } catch (error) {
       sentryCaptureException(error, sentryEvents.FRIENDS_LOOKING_TO_PLAY);
       return rejectWithValue(error);
