@@ -37,15 +37,19 @@ export const styles = StyleSheet.create({
     marginTop: Spacing.small4,
   },
   topTabBottomBar: {
-    borderBottomColor: Color.aquaMarine1,
+    borderBottomColor: Color.white,
     borderBottomWidth: Thickness.medium1,
   },
+  commonTopTabBottomBar: {
+    borderBottomColor: Color.aquaMarine1,
+    borderBottomWidth: Thickness.small1,
+  },
   topTabButton: {
-    paddingBottom: Spacing.small4,
-    paddingHorizontal: Spacing.medium1,
+    paddingBottom: Spacing.medium3,
+    alignItems: Alignment.center,
+    flex: Dimension.xxxxSmall2,
   },
   scrollContent: {
-    paddingHorizontal: Spacing.medium4,
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
   },
@@ -71,14 +75,14 @@ export const styles = StyleSheet.create({
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
-  cityDetail:{
+  cityDetail: {
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
-  searchName:{
+  searchName: {
     fontSize: FontSizes.fontLarge2,
-    fontWeight:FontWeight.medium,
+    fontWeight: FontWeight.medium,
     color: Color.dimGray,
     fontFamily: Fonts.workSansMedium,
   },
@@ -89,16 +93,16 @@ export const styles = StyleSheet.create({
     alignItems: Alignment.center,
     paddingHorizontal: Spacing.medium2,
   },
-  friendsContainer:{
-    marginHorizontal:Spacing.large2,
-    marginBottom:Spacing.medium3,
-    flex:Dimension.xxxxSmall2,
+  friendsContainer: {
+    marginHorizontal: Spacing.large2,
+    marginBottom: Spacing.medium3,
+    flex: Dimension.xxxxSmall2,
     flexDirection: FlexDirection.column,
-    justifyContent:Alignment.space_between
+    justifyContent: Alignment.space_between,
   },
-  inputContainer:{
-    width:Percentages.percent90, 
-    justifyContent:Alignment.center,
-    height:Height.height30
-  }
+  inputContainer: {
+    width: Percentages.percent90,
+    justifyContent: Alignment.center,
+    height: Height.height30,
+  },
 });
