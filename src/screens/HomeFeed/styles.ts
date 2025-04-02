@@ -15,7 +15,6 @@ export const styles = StyleSheet.create({
     backgroundColor: Color.black,
   },
   headerStyle: {
-    paddingHorizontal: Spacing.medium4,
     alignItems: Alignment.center,
     backgroundColor: Color.chineseBlack,
     paddingTop: Spacing.small4,
