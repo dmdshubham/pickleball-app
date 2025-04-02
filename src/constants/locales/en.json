@@ -578,7 +578,12 @@
       "scanPlayerProfileQR": "Scan player’s profile QR code to add to friends",
       "help&Support": "Help & Support",
       "dupr": "DUPR",
-      "myAvailability": "My Availability"
+      "myAvailability": "My Availability",
+      "searchByUser": "Search by user",
+      "friendRequests": "friend requests",
+      "pendingInvites": "pending invites",
+      "youHave": "You have",
+      "searchRequest": "Search request"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court",

@@ -144,31 +144,6 @@ const FriendsFeed = () => {
     return null;
   };
 
-  const noFriendAdded = () =>
-    location?.latitude ? (
-      <TextButtonRow
-        note={'Labels.exploreScreen.NoFriendsAdded'}
-        buttonName={'Buttons.INVITE_FRIENDS'}
-        onButtonPress={() => {
-          inviteFriend();
-          amplitudeTrackEvent(amplitudeEvents.INVITE_FRIENDS, userProps, {
-            screenName: EXPLORE_FEED,
-          });
-        }}
-      />
-    ) : null;
-
-  const renderLocationCard = ({ item }: LocationListItemProps) => (
-    <LocationCard
-      item={item}
-      onCardPress={() => {
-        setSelectedLocation(item);
-        setIsVisibleGamesPopup(true);
-      }}
-      leftIcon={<FavouriteSelected />}
-    />
-  );
-
   const listViewContent = () => (
     <View style={styles.listView}>
       <CustomSearch

@@ -148,6 +148,7 @@ import Fire from './fire';
 import PingPongPaddle from './pingPongPaddle';
 import { GameCardIcon } from './GameCardIcon';
 import { CopyIcon } from './copyIcon';
+import ThreeDots from './threeDots';
 
 export {
   ProfileEdit,
@@ -300,6 +301,7 @@ export {
   PingPongPaddle,
   GameCardIcon,
   CopyIcon,
+  ThreeDots,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
