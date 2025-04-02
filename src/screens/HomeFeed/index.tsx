@@ -30,6 +30,7 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
+import HomeHeader from '@components/HomeHeader';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
@@ -198,7 +199,7 @@ const HomeFeed = () => {
                 ) : null
               }>
               <View style={styles.headerStyle}>
-                <TabHeader
+                <HomeHeader
                   selectedTitle={tabName}
                   tabSelectedItem={tabItemPress}
                   tabHeaders={[

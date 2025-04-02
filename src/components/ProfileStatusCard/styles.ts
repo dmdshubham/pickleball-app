@@ -42,6 +42,8 @@ import {
     height: Dimension.medium3,
     borderRadius: BorderRadius.large4,
     borderWidth: BorderWidth.extraSmall1,
+    backgroundColor: Color.lightGrey,
+    alignItems: Alignment.center,
   },
   ratingContainer: {
     position: Position.absolute,
