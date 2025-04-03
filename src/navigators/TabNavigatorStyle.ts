@@ -24,8 +24,13 @@ export const styles = StyleSheet.create({
     alignSelf: Alignment.center,
     height: Spacing.xLarge1,
     width: Spacing.xLarge1,
-    marginTop: Spacing.medium3,
     tintColor: Color.black,
+  },
+  iconPosition: {
+    marginTop: Spacing.medium3,
+  },
+  selectedIconPosition: {
+    marginTop: Spacing.small1,
   },
   dotViewStyle: {
     justifyContent: Alignment.center,
@@ -36,7 +41,7 @@ export const styles = StyleSheet.create({
     height: Spacing.xxxLarge5,
     borderRadius: Spacing.xLarge1,
     backgroundColor: Color.arcticLime,
-    marginBottom: Spacing.xxLarge3,
+    marginBottom: Spacing.xxxLarge3,
     alignItems: Alignment.center,
     justifyContent:Alignment.center,
   },
