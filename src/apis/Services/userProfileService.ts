@@ -1,5 +1,10 @@
 import API_ENDPOINTS from '@apis/Config/apiEndpoints';
-import { deleteData, getData, patchData } from '@apis/Config/commonRequests';
+import {
+  deleteData,
+  getData,
+  patchData,
+  postData,
+} from '@apis/Config/commonRequests';
 import { CountInt } from '@constants/common';
 
 export const userProfileService = async (id: string) => {
@@ -89,5 +94,17 @@ export const patchHandleRequestApi = async params => {
 
 export const removeFriendApi = async (id: string) => {
   const response = await deleteData(`${API_ENDPOINTS.FRIENDS}/${id}`);
+  return response;
+};
+
+export const resendInviteAPI = async (params: string) => {
+  const response = await postData(API_ENDPOINTS.RESEND_INVITE, params);
+  return response;
+};
+
+export const deletePendingInviteAPI = async (userId: string) => {
+  const response = await deleteData(
+    `${API_ENDPOINTS.PENDING_INVITES}/${userId}`,
+  );
   return response;
 };

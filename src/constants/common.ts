@@ -633,6 +633,8 @@ export enum SliceNames {
   pendingRequestList = 'pendingRequestList',
   handleRequest = 'handleRequest',
   removeFriend = 'removeFriend',
+  resendInvite = 'resendInvite',
+  deletePendingInvite = 'deletePendingInvite',
 }
 
 export enum GameType {

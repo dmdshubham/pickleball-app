@@ -14,30 +14,44 @@ import { getPendingInviteList } from '@screens/Friends/reducers/pendingInviteSli
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import NoDataComponent from '@components/NoDataComponent';
 import useFollowUser from '@redux/hooks/useFollowUser';
+import { resendInvite } from '../reducers/handlePendingInviteSlice';
+import { deletePendingInvite } from '../reducers/deletePendingInviteSlice';
 
 const PendingInvite = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [userId, setUserId] = useState(null);
   const dispatch = useDispatch();
 
   const { pendingInviteData, loading } = useSelector(
     (state: RootState) => state.reducer.pendingInviteSlice,
   );
-  const { data, loading: resendrequestLoading, followUser } = useFollowUser();
 
+  const { state: deleteInviteData, loading: deletePendingInviteLoading } =
+    useSelector((state: RootState) => state.reducer.deletePendingInviteSlice);
+
+  const { state, loading: resendInviteLoading } = useSelector(
+    (state: RootState) => state.reducer.resendInvitesSlice,
+  );
   useEffect(() => {
     dispatch(getPendingInviteList());
-  }, []);
+  }, [state, deleteInviteData]);
 
-  console.log('==============================');
+  const handleResendInvite = (id: string) => {
+    const params = {
+      friend_user_id: id,
+    };
+    dispatch(resendInvite(params));
+  };
 
-  console.log(data);
-  console.log('==============================');
-  const resendRequest = (id: string) => {
-    followUser(id);
+  const handleDeleteInvite = () => {
+    dispatch(deletePendingInvite(userId));
+    setIsVisible(false);
   };
   return (
     <SafeAreaView style={styles.safeAreaStyle}>
-      <ActivityIndicatorComponent visible={loading} />
+      <ActivityIndicatorComponent
+        visible={loading || resendInviteLoading || deletePendingInviteLoading}
+      />
 
       <Header
         goBack={goBack}
@@ -53,8 +67,11 @@ const PendingInvite = () => {
             item={item}
             button1Title={'Buttons.RESEND'}
             button2Title={'Buttons.DELETE'}
-            onPressButton1={() => resendRequest(item?.uuid)}
-            onPressButton2={() => setIsVisible(true)}
+            onPressButton1={() => handleResendInvite(item?.uuid)}
+            onPressButton2={() => {
+              setUserId(item?.uuid);
+              setIsVisible(true);
+            }}
           />
         )}
         ListEmptyComponent={() => (
@@ -64,7 +81,7 @@ const PendingInvite = () => {
       <CommonAlertModal
         showBlurBackground
         isSheetVisible={isVisible}
-        onPressFilledButton={() => setIsVisible(false)}
+        onPressFilledButton={() => handleDeleteInvite()}
         onPressTransparentButton={() => setIsVisible(false)}
         content={'Labels.myAccount.deleteRequestMsg'}
         contentStyle={styles.contentStyle}
