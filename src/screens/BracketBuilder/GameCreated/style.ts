@@ -1,30 +1,33 @@
 import {
   Alignment,
   Color,
+  FlexDirection,
+  Fonts,
+  FontSizes,
   FontWeight,
+  Percentages,
   Position,
   Radius,
-  Spacing
+  Spacing,
 } from '@constants/common';
 import { rw } from '@utils/commonUtils';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
- 
-  buttonContainer:{
-    marginTop: Spacing.large3, 
-    marginBottom: Spacing.medium4
+  buttonContainer: {
+    marginTop: Spacing.large3,
+    marginBottom: Spacing.medium4,
   },
-  buttonTitleStyle:{
-    paddingRight: Spacing.medium1, 
-    fontWeight: FontWeight.medium
+  buttonTitleStyle: {
+    paddingRight: Spacing.medium1,
+    fontWeight: FontWeight.medium,
   },
   playerList: {
     gap: Spacing.medium4,
     paddingTop: Spacing.medium2,
-    paddingBottom:Spacing.medium1
+    paddingBottom: Spacing.medium1,
   },
-  bottomBtnContainer:{
+  bottomBtnContainer: {
     position: Position.relative,
     alignSelf: Alignment.center,
     backgroundColor: Color.transparent,
@@ -38,5 +41,28 @@ export const styles = StyleSheet.create({
     borderRadius: Radius.radius20,
     padding: Spacing.medium4,
   },
-  
+  contentTextStyle: {
+    fontSize: FontSizes.fontMedium5,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.xLarge2,
+    textAlign: Alignment.center,
+  },
+  alertBoxContainer: {
+    width: Percentages.percent85,
+  },
+  alertModalButtonWrapper: {
+    flexDirection: FlexDirection.rowReverse,
+    marginTop: Spacing.large3,
+  },
+  deleteModalTextStyle: {
+    fontSize: FontSizes.fontMedium3,
+    fontFamily: Fonts.workSansSemiBold,
+    lineHeight: Spacing.large3,
+  },
+  deleteInviteModalButtonWrapper: {
+    flexDirection: FlexDirection.row,
+  },
+  areYouSureText: {
+    textAlign: Alignment.center,
+  },
 });
