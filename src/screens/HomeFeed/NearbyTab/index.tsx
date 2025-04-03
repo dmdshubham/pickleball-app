@@ -74,17 +74,12 @@ const NearbyTab = ({ isRefreshing }: { isRefreshing: boolean }) => {
     useCallback(() => {
     if (!isGuestLogin) {
       getPickupUpcomingGameData(pickupParams);
-    }
-    }, [])
-  );
-
-  useEffect(() => {
-    if (!isGuestLogin) {
       if (location?.latitude && location?.longitude) {
         fetchHomeFeedStats(location.latitude, location.longitude);
       }
-  }
-  }, [location]);
+    }
+    }, [location])
+  );
 
   const hasPermission = useLocationPermission();
 
