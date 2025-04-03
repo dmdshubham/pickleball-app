@@ -21,7 +21,12 @@ import {
   UserProfileLink,
   CourtInviteLink,
 } from '../../data/DummyDataList';
-import { DeepLinkType, Status, UserProfileEnum, UserPlayingStatus } from '@enums/ENUM';
+import {
+  DeepLinkType,
+  Status,
+  UserProfileEnum,
+  UserPlayingStatus,
+} from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
@@ -56,7 +61,12 @@ import {
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { checkIsLoginUser, getStatusNameById, getUserStatusColor } from '@utils/commonUtils';
+import {
+  checkIsLoginUser,
+  fixUserDuprRating,
+  getStatusNameById,
+  getUserStatusColor,
+} from '@utils/commonUtils';
 import {
   SendbirdGroupChannel,
   SendbirdGroupChannelCreateParams,
@@ -107,6 +117,7 @@ import DuprSkinySinglesIcon from '@assets/images/duprSkinySinglesIcon';
 import moment from 'moment';
 import ComingSoonModal from '@components/ComingSoonModal';
 import ShareLinkModal from './component/ShareLinkModal';
+import { useGetUserRatings } from '@redux/hooks/useGetRatings';
 
 const UserProfile = ({}) => {
   const dispatch = useDispatch<AppDispatch>();
@@ -155,14 +166,28 @@ const UserProfile = ({}) => {
   const [QrScannedValue, setQrScannedValue] = useState<string>('');
   const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [shareModal, setShareModal] = useState<boolean>(false);
+  const [duprId, setDuprId] = useState<string | null>(null);
+  const [duprSingles, setDuprSingles] = useState<number | null>(null);
+  const [duprDoubles, setDuprDoubles] = useState<number | null>(null);
+  const [duprSkinnySinglesRating, setDuprSkinnySinglesRating] = useState<
+    number | null
+  >(null);
+
   const [isComingSoonVisible, setIsComingSoonVisible] =
     useState<boolean>(false);
   const [userStatus, setUserStatus] = useState<string>('');
-
+  const { userRatings, getUserRatings } = useGetUserRatings();
   useEffect(() => {
-      setUserStatus(getStatusNameById(status));
+    setUserStatus(getStatusNameById(status));
   }, [status]);
-
+  useEffect(() => {
+    if (userRatings) {
+      setDuprId(userRatings?.dupr_id ?? data?.ratings?.dupr_id);
+      setDuprSingles(userRatings?.singles ?? data?.ratings?.singles);
+      setDuprDoubles(userRatings?.doubles ?? data?.ratings?.doubles);
+      setDuprSkinnySinglesRating(data?.skinny_singles_rating);
+    }
+  }, [data, userRatings]);
   useEffect(() => {
     getBlockList();
   }, [blockUserData, unblockUserData]);
@@ -185,6 +210,7 @@ const UserProfile = ({}) => {
         id = userData?.uuid;
       }
       id && getUserProfileDetails(id);
+      getUserRatings();
     }, []),
   );
 
@@ -540,15 +566,11 @@ const UserProfile = ({}) => {
               <View style={styles.duprHeraderRow}>
                 <DuprLogoNew />
                 <Text
-                  content={
-                    data?.dupr_id
-                      ? data?.dupr_id
-                      : Labels.myAccount.notConnected
-                  }
+                  content={duprId ? duprId : Labels.myAccount.notConnected}
                   style={[styles.connectDuprText, styles.marginLeft]}
                 />
               </View>
-              {!data?.dupr_id ? (
+              {!duprId ? (
                 <Button
                   width={Percentages.hundred}
                   color={Color.chineseBlack}
@@ -572,17 +594,17 @@ const UserProfile = ({}) => {
                   ]}>
                   <DuprMenuItem
                     icon={<DuprDoublesIcon />}
-                    count={data?.dupr_singles ?? CountInt.count0}
+                    count={fixUserDuprRating(duprSingles)}
                     label={Labels.ratings.Doubles}
                   />
                   <DuprMenuItem
                     icon={<DuprSinglesIcon />}
-                    count={data?.dupr_doubles ?? CountInt.count0}
+                    count={fixUserDuprRating(duprDoubles)}
                     label={Labels.ratings.Singles}
                   />
                   <DuprMenuItem
                     icon={<DuprSkinySinglesIcon />}
-                    count={data?.skinny_singles_rating ?? CountInt.count0}
+                    count={fixUserDuprRating(duprSkinnySinglesRating)}
                     label={Labels.ratings.Skinny_Singles}
                   />
                 </View>
