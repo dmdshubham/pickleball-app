@@ -12,7 +12,7 @@ export const Links = {
   Term_Condition_Url: 'https://pickleball.com/terms-of-use',
   Pickleball_Tournament_Url: 'https://pickleballtournaments.com/tournaments/',
   SEARCH_TOURNAMENT_URL: 'https://pickleballtournaments.com/',
-  SEARCH_LEAGUE_URL: 'https://pickleballleague.com/',
+  SEARCH_LEAGUE_URL: 'https://pickleballleagues.com/',
   SEARCH_TEAM_LEAGUE_URL: 'https://pickleballteamleagues.com/',
 
 };
