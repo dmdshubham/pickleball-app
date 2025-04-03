@@ -31,7 +31,7 @@ export const SliderValues = {
 
 export const CourtFilterSliderValues = {
   MIN: 20,
-  MAX: 120,
+  MAX: 200,
 };
 
 export const LocationDeltas = {

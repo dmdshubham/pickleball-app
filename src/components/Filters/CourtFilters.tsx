@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo, useCallback, memo } from 'react';
 import { View, TouchableOpacity } from 'react-native';
 import { useSelector } from 'react-redux';
 import ModalView from '@components/ModalView';
@@ -6,40 +6,45 @@ import Slider from '@components/Slider';
 import Text from '../../components/Text';
 import { CloseYellow } from '@assets/images';
 import { Labels } from '@constants/labels';
-import { CourtFeaturesTypes, CourtFilterSliderValues } from '@enums/ENUM';
+import { CourtFilterSliderValues } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { CourtFiltersProps } from '@apis/Types';
 import globalStyles from '@styles/globalStyles';
 import {
-  Color,
   FontSizes,
   Fonts,
   HitSlop,
-  Spacing,
   TimeInSeconds,
 } from '../../constants/common';
 import { styles } from './styles';
 import { ScrollView } from 'react-native-gesture-handler';
+import AccordionSection from '@components/AccordionSection';
+import RNCheckBox from '@components/Checkbox';
+import {
+  courtAccessItems,
+  filterClubOrCourtData,
+  filterCourtNumber,
+} from '../../data/DummyDataList';
 
 const CourtFilters = ({
   handleClose,
   sliderValue,
   setSliderValue,
   selectedAmenities,
-  selectedNetlines,
   selectedSurfaceFeatures,
   setSelectedAmenities,
-  setSelectedNetlines,
   setSelectedSurfaceFeatures,
+  selectedNumber,
+  setSelectedNumber,
+  selectedCourtOrClub,
+  setSelectedCourtOrClub,
+  selectedAccess,
+  setSelectedAccess,
+  selectedCourtType,
+  setSelectedCourtType,
 }: CourtFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
-
-  const { amenities } = useSelector(
-    (state: RootState) => state?.reducer?.amenities,
-  );
-  const { netlines } = useSelector(
-    (state: RootState) => state?.reducer?.netlines,
-  );
+  const [courtFilters, setCourtFilters] = useState(filterCourtNumber);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -52,80 +57,63 @@ const CourtFilters = ({
   const clearSelections = () => {
     setSliderValue(CourtFilterSliderValues.MIN);
     setSelectedAmenities([]);
-    setSelectedNetlines([]);
+    setSelectedCourtType([]);
     setSelectedSurfaceFeatures([]);
+    setSelectedAccess('');
+    setCourtFilters(filterCourtNumber);
+    setSelectedCourtOrClub([]);
   };
 
-  const toggleSelection = (id: string, type: CourtFeaturesTypes) => {
-    const toggleFn = {
-      [CourtFeaturesTypes.AMENITY]: setSelectedAmenities,
-      [CourtFeaturesTypes.NETLINE]: setSelectedNetlines,
-      [CourtFeaturesTypes.SURFACE]: setSelectedSurfaceFeatures,
-    }[type];
+  const { amenities } = useSelector(
+    (state: RootState) => state?.reducer?.amenities,
+  );
+  const { courtType, courtSurface } = useSelector(
+    (state: RootState) => state?.reducer?.netlines,
+  );
+  const handleSelectedAmenity = useCallback((item: any) => {
+    setSelectedAmenities(item);
+  }, []);
 
-    toggleFn?.(prev =>
-      prev.includes(id) ? prev.filter(item => item !== id) : [...prev, id],
+  const handleSelectedCourtType = useCallback((item: any) => {
+    setSelectedCourtType(item);
+  }, []);
+
+  const handleSelectedSurface = useCallback((item: any) => {
+    setSelectedSurfaceFeatures(item);
+  }, []);
+
+  const handleSelectedAccess = useCallback((item: Item) => {
+    setSelectedAccess(item?.toString?.() || '');
+  }, []);
+  const handleSelectedClubOrCourt = useCallback((item: Item) => {
+    setSelectedCourtOrClub(item);
+  }, []);
+
+  const handleToggleItem = (id: number) => {
+    setSelectedNumber(id);
+    setCourtFilters(prevFilters =>
+      prevFilters.map(item => ({
+        ...item,
+        isChecked: item.id === id,
+      })),
     );
   };
 
-  const renderOptions = (
-    data: object[],
-    selectedItems: string[],
-    type: CourtFeaturesTypes,
-  ) => {
-    return data?.map(item => {
-      const isSelected = selectedItems.includes(item?.id);
-      return (
-        <TouchableOpacity
-          key={item?.id}
-          onPress={() => toggleSelection(item?.id, type)}
-          style={[
-            isSelected ? styles.selectedOption : styles.unselectedOption,
-            styles.optionWrapper,
-          ]}>
-          <Text
-            content={item?.name || item?.court_type}
-            style={styles.optionText}
-          />
-        </TouchableOpacity>
+  useEffect(() => {
+    if (selectedNumber) {
+      setCourtFilters(prevFilters =>
+        prevFilters.map(item => ({
+          ...item,
+          isChecked: item.id === selectedNumber,
+        })),
       );
-    });
-  };
-
-  const amenitiesOptions = useMemo(
-    () =>
-      renderOptions(
-        amenities?.data || [],
-        selectedAmenities,
-        CourtFeaturesTypes.AMENITY,
-      ),
-    [amenities, selectedAmenities],
-  );
-
-  const netlinesOptions = useMemo(
-    () =>
-      renderOptions(
-        netlines?.data?.netlines || [],
-        selectedNetlines,
-        CourtFeaturesTypes.NETLINE,
-      ),
-    [netlines, selectedNetlines],
-  );
-
-  const surfaceOptions = useMemo(
-    () =>
-      renderOptions(
-        netlines?.data?.surface_features || [],
-        selectedSurfaceFeatures,
-        CourtFeaturesTypes.SURFACE,
-      ),
-    [netlines, selectedSurfaceFeatures],
-  );
+    }
+  }, [selectedNumber]);
 
   return (
     <ModalView onRequestClose={handleClose}>
       <View style={globalStyles.centeredView}>
-        <View style={[globalStyles.modalView, globalStyles.fullHeightModal]}>
+        <View style={[globalStyles.modalView, styles.modalHeight]}>
           <View style={styles.topHeadingView}>
             <View style={styles.headingTitleView}>
               <Text
@@ -156,7 +144,7 @@ const CourtFilters = ({
               </View>
             </View>
           </View>
-          <ScrollView>
+          <ScrollView style={styles.container}>
             <View style={styles.bottomTexts}>
               <Text
                 content={'Labels.onboarding.Step_Six_Set_Radius'}
@@ -176,27 +164,73 @@ const CourtFilters = ({
                 initialValue={CourtFilterSliderValues.MIN}
               />
             </View>
-            <View style={[styles.sectionBlockWrapper, styles.marginTop10]}>
+            <View style={styles.inputContainerStyle}>
               <Text
-                content={'Labels.exploreCourtScreen.Amenities'}
-                style={styles.sectionBlockTitleText}
+                style={styles.headerText}
+                content={'Labels.addCourt.CourtNumber'}
               />
-              <View style={styles.sectionBlockContent}>{amenitiesOptions}</View>
+              <View style={styles.numberContainer}>
+                {courtFilters.map((item, index) => {
+                  const isStart = index % 3 === 0;
+                  const isEnd = (index + 1) % 3 === 0;
+
+                  return (
+                    <View
+                      key={item.id}
+                      style={[
+                        styles.item,
+                        isStart && styles.itemStart,
+                        isEnd && styles.itemEnd,
+                      ]}>
+                      <Text style={styles.text} content={item.name} />
+                      <RNCheckBox
+                        callBack={() => handleToggleItem(item.id)}
+                        value={item.isChecked}
+                      />
+                    </View>
+                  );
+                })}
+              </View>
             </View>
-            <View style={styles.sectionBlockWrapper}>
-              <Text
-                content={'Labels.exploreCourtScreen.Netlines'}
-                style={styles.sectionBlockTitleText}
+            <View style={styles.inputContainerStyle}>
+              <AccordionSection
+                title={Labels.addCourt.Show}
+                items={filterClubOrCourtData}
+                initialCheckedItems={selectedCourtOrClub}
+                selectedValues={handleSelectedClubOrCourt}
               />
-              <View style={styles.sectionBlockContent}>{netlinesOptions}</View>
             </View>
-            <View style={styles.sectionBlockWrapper}>
-              <Text
-                content={'Labels.exploreCourtScreen.Surface_Features'}
-                style={styles.sectionBlockTitleText}
+            <View style={styles.inputContainerStyle}>
+              <AccordionSection
+                title={Labels.addCourt.Access}
+                items={courtAccessItems}
+                initialCheckedItems={selectedAccess}
+                selectedValues={handleSelectedAccess}
+                isMultiSelect={false}
               />
-              <View style={styles.sectionBlockContent}>{surfaceOptions}</View>
             </View>
+            <View style={styles.divider} />
+            <AccordionSection
+              title={Labels.addCourt.Court_Type}
+              items={courtType?.data}
+              initialCheckedItems={selectedCourtType}
+              selectedValues={handleSelectedCourtType}
+            />
+            <View style={styles.divider} />
+            <AccordionSection
+              title={Labels.addCourt.Amenities}
+              items={amenities?.data}
+              initialCheckedItems={selectedAmenities}
+              selectedValues={handleSelectedAmenity}
+            />
+            <View style={styles.divider} />
+
+            <AccordionSection
+              title={Labels.addCourt.Surface}
+              items={courtSurface.data}
+              initialCheckedItems={selectedSurfaceFeatures}
+              selectedValues={handleSelectedSurface}
+            />
           </ScrollView>
         </View>
       </View>
@@ -204,4 +238,4 @@ const CourtFilters = ({
   );
 };
 
-export default CourtFilters;
+export default memo(CourtFilters);
