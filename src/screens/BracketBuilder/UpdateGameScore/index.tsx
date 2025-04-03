@@ -194,7 +194,6 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       const hasValidGameWins =
         results.teamAWins === game_best || results.teamBWins === game_best;
       if (!hasValidGameWins && isScoreExceeded) {
-        setSelectedOption(BracketBuilderEnum.NO);
         setShowWarning(true);
       }
     }
