@@ -4,8 +4,10 @@ import {
   optInGameDayCall,
   savePoolSettingCall,
 } from '@apis/Services/bracketApiService';
+import { ToastEnumType } from '@constants/common';
 import { PoolSettingsData } from '@screens/BracketBuilder/BracketPools/types';
 import { NewPickupGameDetailsTypes } from '@screens/BracketBuilder/Scramble/BasicInfo/types';
+import { ShowGlobalToast } from '@utils/toastProvider';
 import { useState } from 'react';
 
 const useSavePoolSetting = () => {
@@ -16,6 +18,7 @@ const useSavePoolSetting = () => {
     setLoading(true);
     try {
       const response = await savePoolSettingCall(data);
+      ShowGlobalToast('Labels.toast.poolSettingSaved', ToastEnumType.success);
       setData(response);
     } catch (err) {
       sentryCaptureException(err, sentryEvents.OPT_IN_GAME_DAY);
