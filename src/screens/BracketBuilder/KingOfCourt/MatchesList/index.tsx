@@ -70,6 +70,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { ShowGlobalToast, Toast } from '@utils/toastProvider';
 import { UpdatedMatchesType } from '../../../../types/common';
+import useGetBracketLookupField from '@redux/hooks/useGetBracketLookupField';
 
 export interface GameCardItemProps {
   item: UpdatedMatchesType;
@@ -99,6 +100,7 @@ const MatchesList = ({
   const { activeMatchPoolIndex } = useSelector(
     (state: RootState) => state.reducer.bracketGame,
   );
+  const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
   const [activeRound, setActiveRound] = useState(CountInt.count0);
   const [openCompletedModal, setOpenCompletedModal] = useState<boolean>(false);
   const [openNewRoundModal, setOpenNewRoundModal] = useState<boolean>(false);
@@ -123,6 +125,10 @@ const MatchesList = ({
   >(undefined);
   const [playerCount, setPlayerCount] = useState<number>(CountInt.count0);
   const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
+
+  useEffect(() => {
+    getScoreFormatsList();
+  }, []);
 
   useEffect(() => {
     if (gameDayData?.Status === PickupGameStatusType.MatchStarted) {
@@ -282,6 +288,12 @@ const MatchesList = ({
       gameType === BracketFormatEnum.DOUBLES
         ? allPlayerOfMatch
         : twoPlayerOfMatch;
+
+    const filterScoreFormat =
+      scoreFormat &&
+      scoreFormat?.filter(
+        val => val.score_format_id === item.score_format_uuid,
+      );
     return (
       <EditableScoreCard
         topLeftText={t('Labels.brackets.match', {
@@ -318,12 +330,20 @@ const MatchesList = ({
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
               currentTabIndex: activeRound,
+              isSingleRound:
+                filterScoreFormat?.[CountInt.count0]?.max_games ===
+                CountInt.count1,
+              gameType: gameType,
             });
           } else if (isOrganizer) {
             push(screens.UPDATE_GAME_SCORE, {
               matchInfo: item,
               pickupGameDetails: pickupGameInfo,
               currentTabIndex: activeRound,
+              isSingleRound:
+                filterScoreFormat?.[CountInt.count0]?.max_games ===
+                CountInt.count1,
+              gameType: gameType,
             });
           }
         }}
