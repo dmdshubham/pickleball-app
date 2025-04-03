@@ -22,13 +22,9 @@ const DuprConnection = ({ route }) => {
   return (
     <View style={globalStyles.flex1}>
       <CommonSafeAreaView>
-        <Header
-          title={title}
-          //rightText={rightText} //Time being disabling HELP
-          goBack={goBack}
-        />
+        <Header title={title} goBack={goBack} />
         <View style={styles.duprWebviewContainer}>
-          <CommonWebView navigateToDuprSuccess={navigateToDuprSuccess} />
+          <CommonWebView />
         </View>
       </CommonSafeAreaView>
     </View>
