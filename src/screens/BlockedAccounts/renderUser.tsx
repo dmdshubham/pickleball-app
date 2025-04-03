@@ -27,8 +27,8 @@ const RenderUser = ({ item, handleUnblock }: any) => {
             <Text
               content={
                 item?.state
-                  ? `${item?.state}, ${item?.country} · ${item?.date_time ? timeAgo(item.date_time) : timeAgo(Date())}`
-                  : timeAgo(Date())
+                  ? `${item?.state}, ${item?.country_abbreviation} · ${item?.time_ago_hours ? `${item?.time_ago_hours}h` : `${item?.time_ago_hours}h`}`
+                  : `${item?.time_ago_hours}h`
               }
               style={styles.headerDesc}
               numberOfLines={1}
