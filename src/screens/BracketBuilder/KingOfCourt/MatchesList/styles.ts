@@ -22,7 +22,7 @@ export const styles = StyleSheet.create({
   container: {
     flex: Spacing.xSmall1,
     marginTop: Spacing.xLarge2,
-    flexGrow:Flex.flex1
+    flexGrow: Flex.flex1,
   },
   startMatchContainer: {
     flexDirection: FlexDirection.row,
@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
     marginLeft: Spacing.small4,
   },
   list: {
-    paddingBottom: Spacing.medium4,
+    paddingBottom: Spacing.xxLarge3,
   },
   roundsView: {
     marginRight: Spacing.large2,
