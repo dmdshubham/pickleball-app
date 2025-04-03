@@ -15,22 +15,51 @@ import globalStyles from '@styles/globalStyles';
 import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { getFriendList } from './reducers/friendsListSlice';
+import ActivityIndicatorComponent from '@components/ActivityIndicator';
+import ProfileOptionModal from '@screens/UserProfile/component/ProfileOptionModal';
+import { removeFriend } from './reducers/removeFirendSlice';
 
 const Friends = () => {
   const [currentSearchText, setCurrentSearchText] = useState('');
-
+  const [filteredData, setFilteredData] = useState([]);
+  const [sheetVisible, setSheetVisible] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null)
   const friendsRequests = 12;
   const pendingInvites = 4;
 
-  const data =   useSelector(
+  const {friendsData, loading} =   useSelector(
     (state: RootState) => state.reducer.friendsListSlice,
   );
+  const {state, loading: removeFriendLoading} =   useSelector(
+    (state: RootState) => state.reducer.removeFriendSlice,
+  );
   
+   
 const dispatch = useDispatch()
 
  useEffect(() => {
     dispatch(getFriendList())
- }, [])
+ }, [state?.success])
+ useEffect(() => {
+    if (friendsData) {
+      setFilteredData(friendsData?.data);
+    }
+  }, [friendsData]);
+
+ useEffect(() => {
+    if (currentSearchText.trim() === '') {
+      setFilteredData(friendsData?.data);
+    } else {
+      const filtered = friendsData?.data?.filter(item =>
+        item?.first_name.toLowerCase().includes(currentSearchText.toLowerCase()),
+      );
+      setFilteredData(filtered);
+    }
+  }, [currentSearchText]);
+const onPressUnFriend = () => {
+    setSheetVisible(false)
+    dispatch(removeFriend(selectedItem))
+}
 
   const renderItem = ({ item }) => (
     <View style={styles.userItem}>
@@ -42,13 +71,15 @@ const dispatch = useDispatch()
       }
       <View style={styles.borderLine}>
       <View>
-        <Text style={styles.name} content={item.name} />
+        <Text style={styles.name} content={`${item.first_name} ${item.last_name}`} />
         <Text
           style={styles.details}
-          content={`${item.address} • ${item.date}`}
+          content={`${item.state} • ${item.time_ago_hours || 0}d`}
         />
       </View>
-      <TouchableOpacity style={styles.moreOptions}>
+      <TouchableOpacity onPress={() => {setSheetVisible(true);
+        setSelectedItem(item?.uuid);
+      }} style={styles.moreOptions}>
         <ThreeDots />
       </TouchableOpacity>
     </View>
@@ -57,6 +88,7 @@ const dispatch = useDispatch()
 
   return (
     <CommonSafeAreaView style={styles.container}>
+        <ActivityIndicatorComponent visible={loading || removeFriendLoading}/>
       <Header
         goBack={() => goBack()}
         title={t('Buttons.BACK')}
@@ -93,10 +125,19 @@ const dispatch = useDispatch()
 
         <FlatList
         style={styles.listView}
-          data={dummyData}
+          data={filteredData}
           renderItem={renderItem}
           keyExtractor={item => item.name}
         />
+        <ProfileOptionModal
+        isSheetVisible={sheetVisible}
+        setSheetVisible={setSheetVisible}
+        selectedItem={selectedItem}
+        onPressShare={() => {}}
+        onPressUnFriend={() => onPressUnFriend()}
+        onPressBlock={() => {}}
+        onPressManageNotifications={() => {}}
+      />
     </CommonSafeAreaView>
   );
 };

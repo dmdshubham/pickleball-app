@@ -587,7 +587,10 @@
       "friendRequests": "friend requests",
       "pendingInvites": "pending invites",
       "youHave": "You have",
-      "searchRequest": "Search request"
+      "searchRequest": "Search request",
+      "noRequest": "No request found",
+      "noFriendsFound": "No friends found",
+      "noInviteFound": "No invite found"
     },
     "addCourt": {
       "Add_New_Court": "Add a new court",

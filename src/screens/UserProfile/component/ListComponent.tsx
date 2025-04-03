@@ -43,10 +43,13 @@ const ListComponent = ({
         )}
       </View>
       <View style={styles.marginLeft16}>
-        <Text style={styles.textStyle} content={item.name} />
+        <Text
+          style={styles.textStyle}
+          content={`${item.first_name} ${item.last_name}`}
+        />
         <Text
           style={styles.locStyle}
-          content={`${item.address} . ${item.date}`}
+          content={`${item.state} • ${item.time_ago_hours || 0}d`}
         />
         <View style={[styles.btnContainer, { marginTop: Spacing.small2 }]}>
           <Button
