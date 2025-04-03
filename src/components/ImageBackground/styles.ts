@@ -1,15 +1,15 @@
 import {
   Alignment,
   Dimension,
+  Percentages,
   Position,
   Spacing,
-  windowHeight,
 } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
   container: {
-    height: windowHeight,
+    height: Percentages.hundred,
   },
   image: {
     flex: Dimension.xxxxSmall2,
