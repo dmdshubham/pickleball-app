@@ -38,6 +38,7 @@ import { CourtDetails } from './Types';
 import { KeyboardType } from '@enums/ENUM';
 import { findCountryByTitle } from '../utils';
 import ToggleSwitch from '@components/ToggleSwitch';
+import { Labels } from '@constants/labels';
 
 interface Item {
   id?: string;
@@ -379,7 +380,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         </View>
         <View style={styles.divider} />
         <AccordionSection
-          title="Access"
+          title={Labels.addCourt.Access}
           items={courtAccessItems}
           initialCheckedItems={courtDetails.badges}
           selectedValues={selectedAccess}
@@ -387,14 +388,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         />
         <View style={styles.divider} />
         <AccordionSection
-          title="Court Type"
+          title={Labels.addCourt.Court_Type}
           items={courtType?.data}
           initialCheckedItems={courtDetails.court_type_ids}
           selectedValues={selectedCourtType}
         />
         <View style={styles.divider} />
         <AccordionSection
-          title="Amenities"
+          title={Labels.addCourt.Amenities}
           items={amenities?.data}
           initialCheckedItems={courtDetails.amenity_ids}
           selectedValues={selectedAmenity}
@@ -403,7 +404,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
 
         <View>
           <AccordionSection
-            title="Surface"
+            title={Labels.addCourt.Surface}
             items={courtSurface?.data}
             initialCheckedItems={courtDetails.surface_feature_ids}
             selectedValues={selectedSurface}

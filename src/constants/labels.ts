@@ -523,7 +523,7 @@ export const Labels = {
     Private: 'Private',
     Update_Court: 'Update court image',
     Add_Court: 'Add court image',
-    Court_Type:'Court Type',
+    Court_Type:'Court Types',
     Surface:'Surface',
     Access:'Access',
     Show:'Show',
