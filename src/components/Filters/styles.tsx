@@ -128,18 +128,16 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.space_between,
     marginVertical: Spacing.xLarge2,
     width: Percentages.hundred,
-    paddingHorizontal: Spacing.large3,
   },
   sliderContainer: {
     width: Percentages.hundred,
-    paddingHorizontal: Spacing.large3,
   },
-  skillDesText:{
-    marginBottom:rw(Spacing.medium4)
+  skillDesText: {
+    marginBottom: rw(Spacing.medium4),
   },
-  skillOptionalText:{
-    lineHeight:rw(Height.height24),
-    marginBottom:rw(Spacing.medium4)
+  skillOptionalText: {
+    lineHeight: rw(Height.height24),
+    marginBottom: rw(Spacing.medium4),
   },
   selectedOption: {
     backgroundColor: Color.iris,
@@ -150,6 +148,53 @@ export const styles = StyleSheet.create({
     borderColor: Color.white,
   },
   marginTop10: {
-    marginTop: Spacing.medium1
-  }
+    marginTop: Spacing.medium1,
+  },
+  divider: {
+    width: Percentages.hundred,
+    height: Height.height1,
+    marginVertical: Spacing.medium4,
+    backgroundColor: Color.tabUnselected,
+  },
+  container: {
+    paddingHorizontal: Spacing.medium4,
+  },
+  inputContainerStyle: {
+    marginTop: Spacing.large1,
+  },
+  inputContainerStyle24: {
+    marginTop: Spacing.large3,
+  },
+
+  numberContainer: {
+    flexDirection: FlexDirection.row,
+    flexWrap: FlexDirection.wrap,
+    justifyContent: Alignment.space_between,
+  },
+  item: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+    width: Percentages.percent30,
+    marginVertical: Spacing.medium2,
+    justifyContent: Alignment.center,
+  },
+  itemEnd: {
+    justifyContent: Alignment.flex_end,
+  },
+  itemStart: {
+    justifyContent: Alignment.flex_start,
+  },
+  text: {
+    color: Color.white,
+    marginRight: Spacing.medium1,
+    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontMedium1,
+  },
+  headerText: {
+    fontSize: FontSizes.fontMedium5,
+    fontWeight: FontWeight.medium,
+  },
+  modalHeight: {
+    maxHeight: Percentages.hundred,
+  },
 });

@@ -103,15 +103,18 @@ const Courts = ({
   const [isLoadMore, setIsLoadMore] = useState<boolean>(false);
   const [selectedAmenities, setSelectedAmenities] = useState<number[]>([]);
   const [selectedNetlines, setSelectedNetlines] = useState<number[]>([]);
+  const [selectedCourtType, setSelectedCourtType] = useState<number[]>([]);
   const [selectedSurfaceFeatures, setSelectedSurfaceFeatures] = useState<
     number[]
   >([]);
+  const [selectedNumber, setSelectedNumber] = useState<number>();
+  const [selectedCourtOrClub, setSelectedCourtOrClub] = useState<string[]>([]);
+  const [selectedAccess, setSelectedAccess] = useState<string>('');
+
   const [totalCourts, setTotalCourts] = useState<number>(0);
   const [hideDistance, setHideDistance] = useState<boolean>(false);
-
   const { selectedLocation, handleLocationSelect } = useHandleLocationSelect();
   const [isFavoriteChecked, setIsFavoriteChecked] = useState(false);
-
   const { courtsData, loading, refetch } = useFetchCourts(
     radius,
     selectedLocation?.latitude,
@@ -191,10 +194,6 @@ const Courts = ({
     }
   };
 
-  const toggleView = useCallback(() => {
-    setIsListView(prevState => !prevState);
-  }, []);
-
   const addCourtPress = () => {
     if (isGuestLogin) {
       setShowSignUpModal(true);
@@ -247,22 +246,17 @@ const Courts = ({
 
   const handleCloseFilter = async () => {
     setIsVisibleGamesNear(false);
-    if (selectedLocation) {
-      const addr = await getGeocodeFromLatLng(
-        selectedLocation?.latitude,
-        selectedLocation?.longitude,
-      );
+    if (selectedLocation || location) {
       const params = {
-        county: addr?.city,
-        lat: selectedLocation?.latitude,
-        long: selectedLocation?.longitude,
-        filter_by: SearchLocationFilter.CITY,
+        lat: selectedLocation?.latitude || location?.latitude,
+        long: selectedLocation?.longitude || location?.longitude,
         amenities: selectedAmenities,
-        surface_features: selectedSurfaceFeatures,
-        netlines: selectedNetlines,
+        access_types: selectedAccess,
+        club_or_court: selectedCourtOrClub,
+        court_count_ranges: selectedNumber,
+        surfaceFeatures: selectedSurfaceFeatures,
         page: CountInt.count1,
         radius: sliderValue,
-        fav: favCourtIds,
       };
       const data = await getCourtAPI(params);
       setFilteredData(data?.Data || []);
@@ -446,7 +440,15 @@ const Courts = ({
               selectedNetlines={selectedNetlines}
               setSelectedNetlines={setSelectedNetlines}
               selectedSurfaceFeatures={selectedSurfaceFeatures}
+              selectedCourtType={selectedCourtType}
+              setSelectedCourtType={setSelectedCourtType}
               setSelectedSurfaceFeatures={setSelectedSurfaceFeatures}
+              selectedNumber={selectedNumber}
+              setSelectedNumber={setSelectedNumber}
+              selectedCourtOrClub={selectedCourtOrClub}
+              setSelectedCourtOrClub={setSelectedCourtOrClub}
+              selectedAccess={selectedAccess}
+              setSelectedAccess={setSelectedAccess}
             />
           ) : null}
           {showSignUpModal ? (

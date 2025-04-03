@@ -616,7 +616,12 @@
       "Address": "Address *",
       "AddressPlaceholder": "Enter Address",
       "NumberOfIndoreCourt": "Number of Indoor Courts",
-      "NumberOfOutdoorCourt": "Number of Outdoor Courts"
+      "NumberOfOutdoorCourt": "Number of Outdoor Courts",
+      "CourtType": "Court Type",
+      "Surface": "Surface",
+      "Access": "Access",
+      "Show": "Show",
+      "CourtNumber": "Number"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
