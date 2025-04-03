@@ -307,6 +307,7 @@ export enum BracketBuilderEnum {
   PENDING = 'Pending',
   ACTIVE = 'Active',
   ANY = 'Any',
+  FINAL = 'final',
 }
 
 export enum BracketFormatEnum {
@@ -368,6 +369,10 @@ export enum LeaderBoardTableEnums {
   HEAD_TO_HEAD = 'H2H',
   POINT_DIFF_PERCENT = 'PD%',
   HEAD_TO_HEAD_PERCENT = 'H2H%',
+  WIN_LOSE = 'WL',
+  EARNED_AGAINST = 'EA',
+  POINTS_PERCENT = 'P%',
+  WIN_PERCENT = 'W%'
 }
 
 export enum TeamsEnum {

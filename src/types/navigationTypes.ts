@@ -49,7 +49,7 @@ export type RootStackParamList = {
     gameId: string;
     isOrganizer: string;
     gameFormatId: string;
-    routeFrom: string
+    routeFrom: string;
   };
   PlayerList: {
     statusInfo: {
@@ -70,6 +70,7 @@ export type RootStackParamList = {
     gameDayId: string;
     isWaiting: boolean;
     isOrganizer: boolean;
+    isGameDayComplete?: boolean;
   };
 };
 

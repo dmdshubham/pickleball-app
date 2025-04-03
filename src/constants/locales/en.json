@@ -93,7 +93,8 @@
     "RESEND": "Resend",
     "OPT_OUT": "Opt out",
     "OPT_IN": "Opt in",
-    "WAIT_LIST": "Waitlist"
+    "WAIT_LIST": "Waitlist",
+    "COMPLETE_AND_START_PLAYOFF": "Complete & start playoffs"
   },
 
   "Placeholders": {
@@ -824,7 +825,12 @@
       "H2H": "H2H",
       "PD%": "PD%",
       "H2H%": "H2H%",
-      "select": "Select"
+      "select": "Select",
+      "Pool": "Pool",
+      "W%": "W%",
+      "P%": "P%",
+      "WL": "W-L",
+      "EA": "E-A"
     },
     "brackets": {
       "pickupPickleball": "Pickup Pickleball",

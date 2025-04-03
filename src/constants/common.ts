@@ -83,6 +83,7 @@ export enum Color {
   textGray = '#E7E7E7',
   shadedGray = 'rgba(57, 55, 65, 0.50)',
   raisinCharcoal = ' #24222B',
+  transparentGrey90Per = 'rgba(103, 101, 109, 0.9)',
 }
 
 export enum BorderRadius {
@@ -838,6 +839,7 @@ export const CountInt = {
   count10: 10,
   count11: 11,
   count15: 15,
+  count16: 16,
   count25: 25,
   count28: 28,
   count60: 60,

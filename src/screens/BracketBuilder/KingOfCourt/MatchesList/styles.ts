@@ -86,4 +86,12 @@ export const styles = StyleSheet.create({
     bottom: Spacing.small2,
     alignSelf: Alignment.center,
   },
+  whatWouldYouTextStyle: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+  },
+  completeAndPlayOffBtn: {
+    marginBottom: Spacing.xxSmall,
+  },
 });

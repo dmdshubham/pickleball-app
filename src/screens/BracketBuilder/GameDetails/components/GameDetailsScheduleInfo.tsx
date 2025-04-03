@@ -60,6 +60,7 @@ interface GameDetailsScheduleInfoProps {
   }) => void;
   isOrganizer: boolean;
   disabled: boolean;
+  isGameComplete: boolean;
 }
 interface IconWithTextContentProps {
   content: string;
@@ -147,6 +148,7 @@ const GameDetailsScheduleInfo = ({
   onPressUpdate,
   isOrganizer,
   disabled,
+  isGameComplete
 }: GameDetailsScheduleInfoProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const [selectedTab, setSelectedTab] = useState<string>(
@@ -339,6 +341,7 @@ const GameDetailsScheduleInfo = ({
                     gameId: gameDetails?.uuid,
                     gameDayId: currentGameDayInfo?.UUID,
                     isOrganizer: isOrganizer,
+                    isGameDayComplete: isGameComplete
                   });
                 }}
                 key={idx}
@@ -367,6 +370,7 @@ const GameDetailsScheduleInfo = ({
               upcomingDaysData={scheduleGameDays}
               onPressUpdate={onPressUpdate}
               isOrganizer={isOrganizer}
+              isGameComplete={isGameComplete}
             />
           </View>
         </>

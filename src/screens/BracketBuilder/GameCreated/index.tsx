@@ -62,6 +62,7 @@ import { useGameInvite } from '@redux/hooks/useGameInvite';
 import {
   BracketBuilderEnum,
   GameRequestStatus,
+  PickupGameStatusType,
   Status,
   updateStatusApiEnum,
 } from '@enums/ENUM';
@@ -137,6 +138,9 @@ const GamesCreated = ({
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [currentGameDay, setCurrentGameDay] = useState<GameDayTypeProps>();
   const [requestUpdateType, setRequestUpdateType] = useState<string>('');
+
+  const isGameDayStarted =
+    currentGameDay?.Status === PickupGameStatusType.MatchStarted;
 
   useEffect(() => {
     if (gameDayData) {
@@ -382,11 +386,13 @@ const GamesCreated = ({
           item?.status !== BracketBuilderEnum.PENDING
         ? true
         : false;
+
     return (
       <ProfileRatingCard
         userDetails={userDetails}
-        allowStatusChangeOption={showStatusButtons}
+        allowStatusChangeOption={!isGameDayStarted && showStatusButtons}
         showAcceptDeclineOption={
+          !isGameDayStarted &&
           item?.status === BracketBuilderEnum.PENDING &&
           item?.uuid === userData?.uuid
         }
@@ -485,8 +491,12 @@ const GamesCreated = ({
           width={Percentages.hundred}
           color={Color.chineseBlack}
           title={Buttons.INVITE_PLAYERS}
-          disabled={isInvitable()}
-          role={isInvitable() ? ButtonRole.default : ButtonRole.primary}
+          disabled={isGameDayStarted || isInvitable()}
+          role={
+            isGameDayStarted || isInvitable()
+              ? ButtonRole.default
+              : ButtonRole.primary
+          }
           fontSize={FontSizes.fontMedium3}
           onPress={handleInviteFriend}
           titleStyle={styles.buttonTitleStyle}

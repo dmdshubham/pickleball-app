@@ -53,12 +53,12 @@ export const styles = StyleSheet.create({
     justifyContent: Alignment.center,
   },
   buttonColumnContainer: {
-    marginTop: rw(Spacing.medium4),
+    marginTop: Spacing.medium4,
     flexDirection: FlexDirection.columnReverse,
     justifyContent: Alignment.space_between,
     alignItems: Alignment.center,
   },
   filledButtonStyle: {
-    marginBottom: rw(Spacing.medium4),
+    marginBottom: Spacing.medium4,
   },
 });

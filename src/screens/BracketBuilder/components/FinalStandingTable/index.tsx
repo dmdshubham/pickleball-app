@@ -1,0 +1,214 @@
+import React, { useRef, useState } from 'react';
+import {
+  View,
+  FlatList,
+  ScrollView,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+} from 'react-native';
+import { BorderWidth, CountInt, Dimension, Spacing } from '@constants/common';
+import { leaderBoardStyles } from '@screens/BracketBuilder/styles';
+import { LeaderBoardTableEnums, SignEnum } from '@enums/ENUM';
+import { RenderLeaderBoardItemProps } from '@screens/BracketBuilder/types';
+import {
+  finalStandingsColumnTitles,
+  finalStandingTableDataArray,
+} from '../../../../data/DummyDataList';
+import { LeaderBoardPlayer } from '../LeaderBoardPlayer';
+import { CellTextComponent } from '../LeaderBoardCellText';
+
+interface FinalStandingTableProps {
+  data?: {
+    id: string;
+    playerName: string;
+    playerProfile: string;
+    stat1: number;
+    stat2: number;
+    stat3: number;
+    stat4: number;
+    stat5?: number;
+    stat6?: number;
+    stat7?: number;
+  }[];
+}
+
+const FinalStandingTable: React.FC<FinalStandingTableProps> = ({ data }) => {
+  const maxWidthsRef = useRef<{ [key: string]: number }>({});
+  const [maxWidths, setMaxWidths] = useState<{ [key: string]: number }>({});
+  const [hideProfile, setHideProfile] = useState<boolean>(false);
+  const scrollViewRef = useRef<ScrollView>(null);
+  const handleLayout = (columnKey: string, event: any) => {
+    const { width } = event.nativeEvent.layout;
+    const newWidth = Math.max(width, Dimension.medium3);
+
+    if (
+      !maxWidthsRef.current[columnKey] ||
+      newWidth > maxWidthsRef.current[columnKey]
+    ) {
+      maxWidthsRef.current[columnKey] = newWidth;
+      setMaxWidths(prev => ({ ...prev, [columnKey]: newWidth }));
+    }
+  };
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const offsetX = event.nativeEvent.contentOffset.x;
+    setHideProfile(offsetX > CountInt.count10); // Hide profile when scrolled left
+  };
+
+  const pointsListHeaderComponent = () => {
+    return (
+      <View style={leaderBoardStyles.headerRow}>
+        {finalStandingsColumnTitles?.map((cellItem, idx) => (
+          <CellTextComponent
+            key={idx}
+            style={
+              cellItem?.id !== CountInt.count1
+                ? [
+                    leaderBoardStyles.cellPercentWrapper,
+                    {
+                      minWidth:
+                        cellItem?.id === CountInt.count2
+                          ? maxWidths[LeaderBoardTableEnums.WIN_PERCENT]
+                          : cellItem?.id === CountInt.count3
+                            ? maxWidths[LeaderBoardTableEnums.WIN_LOSE]
+                            : cellItem?.id === CountInt.count4
+                              ? maxWidths[LeaderBoardTableEnums.EARNED_AGAINST]
+                              : cellItem?.id === CountInt.count5
+                                ? maxWidths[
+                                    LeaderBoardTableEnums.POINTS_PERCENT
+                                  ]
+                                : Dimension.medium3,
+                    },
+                  ]
+                : leaderBoardStyles.cellWrapper
+            }
+            title={cellItem.title}
+            titleStyle={leaderBoardStyles.headerText}
+          />
+        ))}
+      </View>
+    );
+  };
+
+  const renderPlayerNameItem = ({
+    item,
+    index,
+  }: RenderLeaderBoardItemProps) => {
+    return (
+      <View style={leaderBoardStyles.row}>
+        <LeaderBoardPlayer
+          style={[
+            leaderBoardStyles.playerNameWrapper,
+            leaderBoardStyles.borderStyle,
+            {
+              borderLeftWidth: Spacing.xxSmall,
+            },
+          ]}
+          serialNumber={String(index + CountInt.count1)}
+          playerProfile1={item?.playerProfile}
+          playerName1={item.playerName}
+          // hideProfile={hideProfile} //  TODO: COMMENTED AS OF NOW BECAUSE DUE TO STATIC WIDTH HIDING PROFILE WON'T AFFECT THE TABLE SIZES. NEED JASON REVIEW ON THAT.
+        />
+      </View>
+    );
+  };
+
+  const renderPlayerPointsItem = ({
+    item,
+    index,
+  }: RenderLeaderBoardItemProps) => {
+    const updatedTableDataArray = finalStandingTableDataArray.map(
+      (data, idx) => ({
+        ...data,
+        value:
+          item?.[`stat${idx + CountInt.count1}`]?.length < 1
+            ? SignEnum.minus
+            : item?.[`stat${idx + CountInt.count1}`]?.toString(),
+      }),
+    );
+
+    return (
+      <View style={leaderBoardStyles.row}>
+        {updatedTableDataArray?.map((statItem, idx) => (
+          <CellTextComponent
+            onLayout={event => {
+              if (statItem.id === CountInt.count2) {
+                handleLayout(LeaderBoardTableEnums.WIN_PERCENT, event);
+              } else if (statItem.id === CountInt.count3) {
+                handleLayout(LeaderBoardTableEnums.WIN_LOSE, event);
+              } else if (statItem.id === CountInt.count4) {
+                handleLayout(LeaderBoardTableEnums.EARNED_AGAINST, event);
+              } else if (statItem.id === CountInt.count5) {
+                handleLayout(LeaderBoardTableEnums.POINTS_PERCENT, event);
+              }
+            }}
+            key={statItem.value + idx}
+            title={statItem.value}
+            style={
+              statItem.id !== CountInt.count1
+                ? [
+                    leaderBoardStyles.cellPercentWrapper,
+                    leaderBoardStyles.borderStyle,
+                    statItem.id === CountInt.count5 && {
+                      borderRightWidth: BorderWidth.small1,
+                    },
+                    {
+                      minWidth:
+                        statItem?.id === CountInt.count2
+                          ? maxWidths[LeaderBoardTableEnums.WIN_PERCENT]
+                          : statItem?.id === CountInt.count3
+                            ? maxWidths[LeaderBoardTableEnums.WIN_LOSE]
+                            : statItem?.id === CountInt.count4
+                              ? maxWidths[LeaderBoardTableEnums.EARNED_AGAINST]
+                              : statItem?.id === CountInt.count5
+                                ? maxWidths[
+                                    LeaderBoardTableEnums.POINTS_PERCENT
+                                  ]
+                                : Dimension.medium3,
+                    },
+                  ]
+                : [
+                    leaderBoardStyles.cellWrapper,
+                    leaderBoardStyles.borderStyle,
+                    {
+                      height: Spacing.xxxxLarge2,
+                    },
+                  ]
+            }
+            titleStyle={leaderBoardStyles.cellText}
+          />
+        ))}
+      </View>
+    );
+  };
+
+  return (
+    <View style={leaderBoardStyles.container}>
+      <View style={leaderBoardStyles.tableRowContainer}>
+        <FlatList
+          data={data}
+          showsVerticalScrollIndicator={false}
+          keyExtractor={(_, index) => index.toString()}
+          renderItem={renderPlayerNameItem}
+        />
+        <ScrollView
+          bounces={false}
+          ref={scrollViewRef}
+          scrollEventThrottle={CountInt.count16}
+          onScroll={handleScroll}
+          showsHorizontalScrollIndicator={false}
+          style={leaderBoardStyles.pointsListStyle}
+          horizontal>
+          <FlatList
+            data={data}
+            ListHeaderComponent={pointsListHeaderComponent}
+            showsVerticalScrollIndicator={false}
+            keyExtractor={(_, index) => index.toString()}
+            renderItem={renderPlayerPointsItem}
+          />
+        </ScrollView>
+      </View>
+    </View>
+  );
+};
+
+export default FinalStandingTable;

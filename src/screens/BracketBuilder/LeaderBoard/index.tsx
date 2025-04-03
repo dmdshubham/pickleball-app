@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { FlatList, View } from 'react-native';
- 
+
 import Button from '@components/Button';
 import {
   ButtonRole,
@@ -11,6 +11,7 @@ import {
   FontSizes,
   Opacity,
   Percentages,
+  Timeout,
 } from '@constants/common';
 import CommonAlertModal from '@components/CommonAlertModal';
 import {
@@ -24,33 +25,30 @@ import { styles } from './styles';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
 import { BracketLeaderBoardParams } from '../types';
 import { useGameComplete } from './hooks/useGameComplete';
-import { PickupGameStatusType } from '@enums/ENUM';
+import { BracketBuilderEnum, PickupGameStatusType, Status } from '@enums/ENUM';
 import Text from '@components/Text';
-import { alertBox, rf } from '@utils/commonUtils';
-import { useTranslation } from 'react-i18next';
+import { rf } from '@utils/commonUtils';
 import usePickupGameDayDetail from '@redux/hooks/usePickupGameDayDetail';
 import { useFocusEffect } from '@react-navigation/native';
- 
+
 const LeaderBoard = ({
   gameDayId,
   isOrganizer,
   gameId,
+  setActiveTabId,
 }: BracketLeaderBoardParams) => {
   const [showCompleteGameModal, setShowCompleteGameModal] =
     useState<boolean>(false);
   const [showConfirmationGameModal, setShowConfirmationModal] =
     useState<boolean>(false);
   const [playerData, setPlayerData] = useState<Array<Object>>([]);
+  const [isLoading, setIsLoading] = useState<boolean>();
   const { getLeaderBoard, leaderBoardData, loading, clearLeaderBoard } =
     useGetLeaderBoardData();
-  const {
-    setGameComplete,
-    gameComplete,
-    clearGameComplete,
-    loading: gameCompleteLoading,
-  } = useGameComplete();
+  const { patchGameCompleteCall, dispatch } = useGameComplete();
+
   const { getGameDayDetails, gameDayData } = usePickupGameDayDetail();
- 
+
   useFocusEffect(
     useCallback(() => {
       if (gameId && gameDayId) {
@@ -58,8 +56,7 @@ const LeaderBoard = ({
       }
     }, [gameId, gameDayId]),
   );
- 
-  const { t } = useTranslation();
+
   useEffect(() => {
     if (
       gameDayId &&
@@ -70,7 +67,7 @@ const LeaderBoard = ({
     }
     return () => clearLeaderBoard();
   }, [gameDayData?.Status, gameDayId]);
- 
+
   useEffect(() => {
     const arrangePlayerData = async () => {
       const transformedData = {
@@ -92,31 +89,36 @@ const LeaderBoard = ({
           })),
         })),
       };
- 
+
       setPlayerData(transformedData);
     };
     arrangePlayerData();
   }, [leaderBoardData]);
- 
-  useEffect(() => {
-    if (
-      isOrganizer &&
-      gameComplete &&
-      gameComplete?.status === PickupGameStatusType.GameComplete
-    ) {
-      alertBox({
-        title: t('Labels.brackets.gameCompleted'),
-        message: gameComplete?.message,
-        onOkClick: () => getGameDayDetails(gameId, gameDayId),
-      });
-    }
-    return () => clearGameComplete();
-  }, [gameComplete]);
+
   const handleComplete = () => {
     setShowConfirmationModal(false);
-    setGameComplete(gameDayId);
+    setTimeout(() => {
+      _handleGameDayComplete(gameDayId);
+    }, Timeout.timeout100);
   };
- 
+
+  const _handleGameDayComplete = useCallback(
+    (game_day_id: string) => {
+      setIsLoading(true);
+      dispatch(patchGameCompleteCall(game_day_id))
+        .then(res => {
+          if (res.meta.requestStatus === Status.FULLFILLED) {
+            if (gameId) {
+              getGameDayDetails(gameId, game_day_id);
+            }
+            setActiveTabId(BracketBuilderEnum.FINAL);
+          }
+        })
+        .finally(() => setIsLoading(false));
+    },
+    [dispatch],
+  );
+
   const gameEmptyList = () => {
     return (
       <View style={[gameCardStyles.listEmptyContainer, styles.emptyView]}>
@@ -132,7 +134,7 @@ const LeaderBoard = ({
   };
   return (
     <View style={leaderBoardStyles.container}>
-      <ActivityIndicatorComponent visible={loading || gameCompleteLoading} />
+      <ActivityIndicatorComponent visible={loading || isLoading} />
       {!playerData && playerData?.stats?.length == CountInt.count0 ? (
         gameEmptyList()
       ) : (
@@ -173,9 +175,12 @@ const LeaderBoard = ({
           setShowConfirmationModal(true);
           setShowCompleteGameModal(false);
         }}
-        filledButtonTitle={'Labels.brackets.completeGameDay'}
+        filledButtonTitle={'Buttons.COMPLETE_AND_START_PLAYOFF'}
         buttonDirection={FlexDirection.column}
         hideTransparentButton
+        blurBackgroundColor={Color.transparentGrey90Per}
+        contentStyle={styles.whatWouldYouTextStyle}
+        filledButtonStyle={styles.completeAndPlayOffBtn}
       />
       <CommonAlertModal
         showBlurBackground
@@ -186,11 +191,12 @@ const LeaderBoard = ({
           setShowConfirmationModal(false);
           handleComplete();
         }}
-        onPressTransparentButton={handleComplete}
+        onPressTransparentButton={() => setShowConfirmationModal(false)}
+        blurBackgroundColor={Color.transparentGrey90Per}
+        contentStyle={styles.whatWouldYouTextStyle}
       />
     </View>
   );
 };
- 
+
 export default LeaderBoard;
- 
