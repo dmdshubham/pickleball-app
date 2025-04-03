@@ -26,6 +26,7 @@ import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import { CourtAndTimeListType, UserPlayingStatus } from '@enums/ENUM';
 import { RootState } from '@redux/store';
 import { SetStatusProps } from './SetStatusPlaying/types';
+import { getStatusNameById } from '@utils/commonUtils';
 
 const SetStatus = ({ route }: SetStatusProps) => {
   const [tabName, setTab] = useState('');
@@ -37,7 +38,7 @@ const SetStatus = ({ route }: SetStatusProps) => {
   const [selectedPlayingCourt, setSelectedPlayingCourt] = useState('');
   const [saveDisabled, setSaveDisabled] = useState(false);
   const status = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status?.status ?? '',
+    (state: RootState) => state?.reducer?.userStatus?.status?.status ?? 0,
   );
   const [currentStep, setCurrentStep] = useState(CourtAndTimeListType.COURTS);
   const userProps = useUserTrackingProps();
@@ -51,17 +52,8 @@ const SetStatus = ({ route }: SetStatusProps) => {
     if (route?.params?.fromActionButton) {
       setTab(Labels.setStatus.playingAt);
     } else {
-      switch (status) {
-        case UserPlayingStatus.WANT_TO_PLAY:
-          setTab('Labels.setStatus.LookingToPlay');
-          break;
-        case UserPlayingStatus.ON_THE_COURT:
-          setTab('Labels.setStatus.OnTheCourts');
-          break;
-        default:
-          setTab('Labels.setStatus.Resting');
+          setTab(getStatusNameById(status));
       }
-    }
   }, [status]);
 
   const tabItemPress = (itemName: string) => {

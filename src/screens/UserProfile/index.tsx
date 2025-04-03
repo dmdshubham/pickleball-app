@@ -56,7 +56,7 @@ import {
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import ActivityIndicatorComponent from '@components/ActivityIndicator';
-import { checkIsLoginUser, getUserStatusColor } from '@utils/commonUtils';
+import { checkIsLoginUser, getStatusNameById, getUserStatusColor } from '@utils/commonUtils';
 import {
   SendbirdGroupChannel,
   SendbirdGroupChannelCreateParams,
@@ -141,7 +141,7 @@ const UserProfile = ({}) => {
     (state: RootState) => state?.reducer?.blockUserList,
   );
   const status = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status?.status || '',
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
   );
   const [isBlocked, setIsBlocked] = useState(false);
   const {
@@ -160,13 +160,7 @@ const UserProfile = ({}) => {
   const [userStatus, setUserStatus] = useState<string>('');
 
   useEffect(() => {
-    if (status == UserPlayingStatus.ON_THE_COURT) {
-      setUserStatus('Labels.setStatus.OnTheCourts');
-    } else if (status == UserPlayingStatus.WANT_TO_PLAY) {
-      setUserStatus('Labels.setStatus.LookingToPlay');
-    } else {
-      setUserStatus('Labels.setStatus.Resting');
-    }
+      setUserStatus(getStatusNameById(status));
   }, [status]);
 
   useEffect(() => {
