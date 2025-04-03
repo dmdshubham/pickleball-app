@@ -33,6 +33,8 @@ export type RootStackParamList = {
     matchInfo: UpdatedMatchesType;
     pickupGameDetails?: GetPickupGameResponseTypes | null;
     currentTabIndex?: number;
+    isSingleRound?: boolean;
+    gameType?: string;
   };
   SelectFormat: {
     pickupGameOption: string;
