@@ -52,6 +52,9 @@ const API_ENDPOINTS = {
   GET_STATES: `${LOCATION_ENDPOINT}/states`,
   GET_ALL_COURT_SURFACE: `${LOCATION_ENDPOINT}/all-surface-features`,
   GET_ALL_COURT_TYPE: `${LOCATION_ENDPOINT}/court-types`,
+  FRIENDS: '/v1/users/friends',
+  PENDING_INVITES: '/v1/users/friends/pending-invites',
+  PENDING_REQUEST: 'v1/users/friends/pending-request',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,
@@ -93,7 +96,7 @@ const API_ENDPOINTS = {
   GET_FOLLOWING_LIST: 'v1/users/following/',
   GET_FOLLOWER_LIST: 'v1/users/followers/',
   GET_SEARCH_LIST: 'v1/users/search',
-  GET_FRIENDS_PLAYING: `${USER_ENDPOINT}/friends-playing`,
+  GET_FRIENDS_PLAYING: `${USER_ENDPOINT}/friends/playing-status`,
 
   //Bracket Endpoints
   CREATE_PICKUP_GAMES: 'v1/pickup-games',

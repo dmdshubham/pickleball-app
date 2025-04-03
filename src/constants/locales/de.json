@@ -433,6 +433,7 @@
       "connectDupr": "DUPR verbinden",
       "passwordChanged": "Passwort geändert",
       "passwordChangedMessage": "Ihr Passwort wurde erfolgreich geändert",
+      "dupr": "DUPR",
 
       "subscriptionScreen": {
         "YourSubscription": "Ihr Abonnement",

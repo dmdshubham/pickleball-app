@@ -61,7 +61,7 @@ export const Buttons = {
   DECLINE: 'Decline',
   COMPLETE: 'Complete',
   CREATE: 'Create',
-  SAVE_GROUP_SETTING: 'Save group settings',
+  SAVE_POOL_SETTING: 'Save pool settings',
   INVITE_PLAYERS: 'Invite Players',
   SAVE_CHANGES: 'Save changes',
   DUPLICATE: 'Duplicate',

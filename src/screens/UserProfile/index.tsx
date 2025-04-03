@@ -22,7 +22,7 @@ import {
   UserProfileLink,
   CourtInviteLink,
 } from '../../data/DummyDataList';
-import { DeepLinkType, Status, UserProfileEnum, UserStatus } from '@enums/ENUM';
+import { DeepLinkType, Status, UserProfileEnum, UserPlayingStatus } from '@enums/ENUM';
 import { useTranslation } from 'react-i18next';
 import ReportSuccessModal from './component/ReportSuccessModal';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
@@ -52,6 +52,7 @@ import {
   MY_GAMES,
   GAME_FEED,
   MESSAGE_FEED,
+  FRIENDS,
 } from '@constants/screens';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
@@ -160,9 +161,9 @@ const UserProfile = ({}) => {
   const [userStatus, setUserStatus] = useState<string>('');
 
   useEffect(() => {
-    if (status == UserStatus.ON_THE_COURT) {
+    if (status == UserPlayingStatus.ON_THE_COURT) {
       setUserStatus('Labels.setStatus.OnTheCourts');
-    } else if (status == UserStatus.WANT_TO_PLAY) {
+    } else if (status == UserPlayingStatus.WANT_TO_PLAY) {
       setUserStatus('Labels.setStatus.LookingToPlay');
     } else {
       setUserStatus('Labels.setStatus.Resting');
@@ -517,7 +518,7 @@ const UserProfile = ({}) => {
                 <MenuItem
                   count={CountInt.count0}
                   label={Labels.myAccount.friends}
-                  onPress={() => setIsComingSoonVisible(true)}
+                  onPress={() => navigate(FRIENDS)}
                   style={styles.topOptionsView}
                   labelStyle={styles.topOptionLabelStyle}
                 />

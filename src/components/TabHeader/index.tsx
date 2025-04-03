@@ -4,8 +4,6 @@ import { View, FlatList, TouchableOpacity } from 'react-native';
 import globalStyles from '../../styles/globalStyles';
 import { styles } from './style';
 import { ADD_NEW_COURT, SET_STATUS } from '@constants/screens';
-import DisablePickleball from '@assets/images/disablePickleball';
-import EnablePickleball from '@assets/images/enablePickleball';
 import { Color, Spacing } from '@constants/common';
 import { TabHeaderPorps } from './types';
 import Resting from '@components/Resting';
@@ -66,15 +64,6 @@ const TabHeader = ({
           fromSetStatus ? styles.justifyCenter : null,
           containerStyle,
         ]}>
-        {item === 'Labels.homeFeed.Nearby' ? (
-          <View style={styles.paddleContainer}>
-            {selectedTitle === 'Labels.homeFeed.Nearby' ? (
-              <EnablePickleball width={Spacing.xxxxLarge3} />
-            ) : (
-              <DisablePickleball width={Spacing.xxxxLarge3} />
-            )}
-          </View>
-        ) : (
           <View style={styles.alignment}>
             <View style={styles.marginRight5}>{getIcon(item)}</View>
             <Text
@@ -98,7 +87,6 @@ const TabHeader = ({
               content={item}
             />
           </View>
-        )}
         {screenName !== SET_STATUS && screenName !== ADD_NEW_COURT ? (
           <View
             style={[

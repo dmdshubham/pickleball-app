@@ -2,9 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View, FlatList } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import globalStyles from '@styles/globalStyles';
-import SearchBar from '@screens/ProfileFavCourts/SearchBar';
-import { otherContacts } from '../../../data/DummyDataList';
-import ContactListItem from '@screens/Followers/components/ContactListItem';
 import { styles } from './styles';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import useGetUserFollowingList from '@redux/hooks/useGetUserFollowingList';
@@ -54,8 +51,6 @@ const FollowingList = ({}) => {
     }
   }, [page]);
 
-  const handleSearch = () => {};
-
   const handleFollow = (id: string) => {
     const updateList = (list: any) => {
       return list.map(contact => {
@@ -101,16 +96,6 @@ const FollowingList = ({}) => {
   return (
     <View style={[globalStyles.flex1, styles.container]}>
       <ActivityIndicatorComponent visible={loading} />
-      {/* {followingList?.length > 0 ? (
-        <View style={styles.searchContainer}>
-          <SearchBar
-            searchText={searchText}
-            handleSearch={handleSearch}
-            placeHolder={`${t('Labels.contacts.searchPlayers')}`}
-            autoFocus={false}
-          />
-        </View>
-      ) : null} */}
 
       <FlatList
         data={followingList}

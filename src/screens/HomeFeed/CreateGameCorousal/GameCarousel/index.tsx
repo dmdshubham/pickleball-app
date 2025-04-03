@@ -7,11 +7,12 @@ import Animated, {
 import { styles } from './styles';
 import GameCard from '../GameCard';
 import ProgressIndicator from '@components/ProgressIndicator';
+import ComingSoonModal from '@components/ComingSoonModal';
 import { schedulePickupGames } from '../../../../data/DummyDataList';
-import {
-  BRACKET_PICKUP_PICKLEBALL,
-} from '@constants/screens';
 import { navigate } from '@utils/navUtils';
+import { BracketFormatEnum } from '@enums/ENUM';
+import * as screens from '../../../../constants/screens';
+import { CountInt } from '@constants/common';
 
 const { width } = Dimensions.get('window');
 
@@ -23,6 +24,7 @@ const SNAP_INTERVAL = CARD_WIDTH + CARD_MARGIN * 2;
 const GameCarousel = () => {
   const scrollX = useSharedValue(0);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isComingSoonVisible, setIsComingSoonVisible] = useState(false);
 
   const handleScroll = useAnimatedScrollHandler({
     onScroll: event => {
@@ -31,7 +33,19 @@ const GameCarousel = () => {
   });
 
   const handleGamePress = (title: string) => {
-    navigate(BRACKET_PICKUP_PICKLEBALL);  
+    if (title === BracketFormatEnum.SCRAMBLE) {
+      navigate(screens.CREATE_AND_PLAY, {
+        titleName: BracketFormatEnum.SCRAMBLE,
+        gameFormatId: CountInt.count1,
+      });
+    } else if(title === BracketFormatEnum.ROUND_ROBIN) {
+      navigate(screens.CREATE_AND_PLAY, {
+        titleName: BracketFormatEnum.ROUND_ROBIN,
+        gameFormatId: CountInt.count2,
+      });
+    }else {
+      setIsComingSoonVisible(true);
+    }
   };
 
   return (
@@ -39,10 +53,7 @@ const GameCarousel = () => {
       <Text style={styles.title}>Create a Game Now</Text>
 
       {/* Progress Indicator */}
-      <ProgressIndicator
-        itemCount={schedulePickupGames.length}
-        activeIndex={activeIndex}
-      />
+      <ProgressIndicator itemCount={schedulePickupGames.length} activeIndex={activeIndex} />
 
       {/* Carousel */}
       <Animated.FlatList
@@ -62,24 +73,18 @@ const GameCarousel = () => {
         contentInset={{ right: CARD_MARGIN }}
         onScroll={handleScroll}
         onMomentumScrollEnd={event => {
-          const newIndex = Math.round(
-            event.nativeEvent.contentOffset.x / SNAP_INTERVAL,
-          );
+          const newIndex = Math.round(event.nativeEvent.contentOffset.x / SNAP_INTERVAL);
           setActiveIndex(newIndex);
         }}
         renderItem={({ item }) => (
-          <View
-            style={[styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}>
+          <View style={[styles.cardContainer, { marginHorizontal: CARD_MARGIN }]}>
             <TouchableOpacity onPress={() => handleGamePress(item.title)}>
-              <GameCard
-                icon={item.CardIcon}
-                name={item.title}
-                description={item.description}
-              />
+              <GameCard icon={item.CardIcon} name={item.title} description={item.description} />
             </TouchableOpacity>
           </View>
         )}
       />
+      <ComingSoonModal visible={isComingSoonVisible} onRequestClose={() => setIsComingSoonVisible(false)} />
     </View>
   );
 };

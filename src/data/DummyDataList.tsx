@@ -864,7 +864,7 @@ export const schedulePickupGames = [
   },
   {
     id: 2,
-    title: 'Round robin',
+    title: 'Round Robin',
     description:
       'Has players or teams competing against each other, with points scored per win.',
     CardIcon: RoundRobinIcon,
@@ -914,7 +914,7 @@ export const iconMapForPickupGame: Record<string, React.FC> = {
 
 export const GameCardOrganizerOptionsData = [
   {
-    title: 'Labels.brackets.gameDay',
+    title: 'Labels.brackets.allGameDays',
     icon: <UsersIcon />,
     value: 'Game Day',
   },
@@ -935,9 +935,27 @@ export const GameCardOrganizerOptionsData = [
   },
 ];
 
+export const OrganizerOptionsWithoutGameDay = [
+  {
+    title: 'Labels.brackets.edit',
+    icon: <EditIconPencil />,
+    value: 'Edit',
+  },
+  {
+    title: 'Labels.brackets.duplicate',
+    icon: <DuplicateIcon />,
+    value: 'Duplicate',
+  },
+  {
+    title: 'Labels.brackets.delete',
+    icon: <DeleteTrashIcon />,
+    value: 'Delete',
+  },
+];
+
 export const GameCardOptionsData = [
   {
-    title: 'Labels.brackets.gameDay',
+    title: 'Labels.brackets.allGameDays',
     icon: <UsersIcon />,
     value: 'Game Day',
   },

@@ -35,11 +35,14 @@ const TabItem = ({ route, index, isFocused, onPress, label }: TabBarProps) => {
       accessibilityLabel={route.accessibilityLabel}
       testID={route.testID}
       onPress={onPress}
-      style={[styles.topTabButton, isFocused && styles.topTabBottomBar]}>
+      style={[
+        styles.topTabButton,
+        isFocused ? styles.topTabBottomBar : styles.commonTopTabBottomBar,
+      ]}>
       <Text
         content={String(label)}
         fontFamily={Fonts.workSansMedium}
-        fontSize={FontSizes.fontLarge2}
+        fontSize={FontSizes.fontMedium1}
         color={labelColor}
       />
     </TouchableOpacity>

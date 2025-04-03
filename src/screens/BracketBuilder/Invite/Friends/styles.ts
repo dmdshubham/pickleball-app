@@ -2,6 +2,7 @@ import { StyleSheet } from 'react-native';
 import {
   Alignment,
   BorderRadius,
+  BorderWidth,
   Color,
   FlexDirection,
   Fonts,
@@ -58,10 +59,9 @@ export const friendListStyles = StyleSheet.create({
     fontFamily: Fonts.workSansMedium,
   },
   searchName: {
-    fontSize: FontSizes.fontLarge2,
-    fontWeight: FontWeight.medium,
+    fontSize: FontSizes.fontMedium1,
     color: Color.dimGray,
-    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.interRegular,
   },
   role: {
     fontSize: FontSizes.fontSmall4,
@@ -90,13 +90,17 @@ export const friendListStyles = StyleSheet.create({
     marginLeft: rw(Spacing.small3),
   },
   searchContainer: {
-    backgroundColor: Color.greyDark,
+    backgroundColor: Color.chineseBlack,
     paddingHorizontal: Spacing.medium4,
-    paddingVertical: Spacing.medium4,
-    borderRadius: Spacing.medium4,
+    borderRadius: Spacing.medium2,
     marginHorizontal: Spacing.medium3,
     flexDirection: FlexDirection.row,
     justifyContent: Alignment.space_between,
+    borderWidth: BorderWidth.small1,
+    borderColor: Color.shadowGray,
+    height: Spacing.xxxLarge3,
+    alignItems: Alignment.center,
+    marginTop: Spacing.small3,
   },
   paddingBottom10: {
     marginHorizontal: Spacing.medium1,
