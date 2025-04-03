@@ -292,15 +292,18 @@ export interface PlayerStatusBadgeProps {
 export interface GamesCreatedProps {
   isGameAccepted: boolean;
   gameId?: string;
-  isOrganiser?: boolean;
-  showPlayerNameWithIcon?: boolean;
+  isOrganizer?: boolean;
   gameDayId?: string;
-  gameDayData: {
+  gameDayData?: {
     UUID: string;
     PickupGameUUID: string;
     StartTime: string;
     Status: string;
     player_count: number;
+    PoolMaxCourt: number;
+    PoolSize: string;
+    is_waiting: boolean;
+    user_status: string;
   };
   isInviteEnable?: boolean;
 }
@@ -353,6 +356,7 @@ export interface UpdatedGameInvitations {
     not_playing: GameInvitationResponse;
     playing: GameInvitationResponse;
     waitlisted: GameInvitationResponse;
+    no_reply:GameInvitationResponse
   };
 }
 export interface Members {
@@ -495,9 +499,9 @@ export interface BracketPoolsParams {
   };
 }
 export interface BracketLeaderBoardParams {
-  gameDayId: string;
+  gameDayId?: string;
   isOrganizer?: boolean;
-  gameId: string;
+  gameId?: string;
 }
 export interface MatchesListProps {
   gameDayId?: string;

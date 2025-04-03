@@ -149,7 +149,8 @@ import PingPongPaddle from './pingPongPaddle';
 import { GameCardIcon } from './GameCardIcon';
 import { CopyIcon } from './copyIcon';
 import ThreeDots from './threeDots';
-
+import DefaultBoyImg from './defaultBoyImg';
+import DefaultGirlImg from './defaultGirlImg';
 export {
   ProfileEdit,
   Camera,
@@ -302,6 +303,8 @@ export {
   GameCardIcon,
   CopyIcon,
   ThreeDots,
+  DefaultBoyImg,
+  DefaultGirlImg,
 };
 
 export const BG_IMAGE = require('./bgimg.png');
@@ -321,3 +324,6 @@ export const LOOKING_IMAGE = require('./lookingplay.png');
 export const INVITE_IMAGE = require('./invites.png');
 export const EVENT_IMAGE = require('./events.png');
 export const Home_Ad = require('./homeAd.png');
+export const Ping_Pong_Paddle = require('./pingpongpaddle.png');
+export const Fire_Emoji = require('./fire_emoji.png');
+

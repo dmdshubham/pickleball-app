@@ -405,6 +405,7 @@ export enum Height {
   height30 = 30,
   height33 = 33,
   height40 = 40,
+  height45 = 45,
   height48 = 48,
   height50 = 50,
   height56 = 56,

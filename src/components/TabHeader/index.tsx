@@ -10,8 +10,6 @@ import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
 import { getUserStatusColor } from '@utils/commonUtils';
-import PaddleHomeFeed from '@assets/images/paddleHomeFeed';
-import PaddleHomefeedGrey from '@assets/images/paddleHomefeedGrey';
 
 const TabHeader = ({
   selectedTitle,
@@ -66,15 +64,6 @@ const TabHeader = ({
           fromSetStatus ? styles.justifyCenter : null,
           containerStyle,
         ]}>
-        {item === 'Labels.homeFeed.Nearby' ? (
-          <View style={styles.paddleContainer}>
-            {selectedTitle === 'Labels.homeFeed.Nearby' ? (
-              <PaddleHomeFeed />
-            ) : (
-              <PaddleHomefeedGrey />
-            )}
-          </View>
-        ) : (
           <View style={styles.alignment}>
             <View style={styles.marginRight5}>{getIcon(item)}</View>
             <Text
@@ -98,7 +87,6 @@ const TabHeader = ({
               content={item}
             />
           </View>
-        )}
         {screenName !== SET_STATUS && screenName !== ADD_NEW_COURT ? (
           <View
             style={[

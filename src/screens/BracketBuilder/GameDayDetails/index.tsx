@@ -46,7 +46,8 @@ const GameDayDetails = () => {
     pickupGameData,
     setPickupGameDetailData,
   } = useGetPickupGameDetails();
-  const { gameName, gameFormatId, gameId, isOrganizer } = route.params;
+  const { gameName, gameFormatId, gameId, isOrganizer, routeFrom } =
+    route.params;
   const [loading, setLoading] = useState<boolean>();
 
   useEffect(() => {
@@ -126,12 +127,22 @@ const GameDayDetails = () => {
   );
 
   const _HandleGameDayPress = (gameDayId: string) => {
-    navigate(screens.GAME_DETAILS, {
-      gameId: gameId,
-      isOrganizer: isOrganizer,
-      gameFormatId: gameFormatId,
-      gameDayId: gameDayId,
-    });
+    if (routeFrom === screens.PICKUP_CREATED_GAMES) {
+      navigate(screens.PICKUP_CREATED_GAMES, {
+        gameId: gameId,
+        isOrganiser: isOrganizer,
+        gameFormatId: gameFormatId,
+        gameDayId: gameDayId,
+        routeFrom: screens.GAME_DAY_DETAILS
+      });
+    } else {
+      navigate(screens.GAME_DETAILS, {
+        gameId: gameId,
+        isOrganizer: isOrganizer,
+        gameFormatId: gameFormatId,
+        gameDayId: gameDayId,
+      });
+    }
   };
 
   const getStatusIcon = (status: string) => {

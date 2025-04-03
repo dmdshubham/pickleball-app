@@ -44,4 +44,8 @@ export interface HeaderProps {
   containerStyle?: ViewProps['style'];
   onPressDate: () => void;
   disabled: boolean;
+  onPressLeftArrow?: () => void;
+  disabledRightArrow?: boolean;
+  disabledLeftArrow?: boolean;
+  onPressRightArrow?: () => void;
 }

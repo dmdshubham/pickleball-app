@@ -2,12 +2,12 @@ import Button from '@components/Button';
 import Text from '@components/Text';
 import { ButtonRole } from '@constants/common';
 import React from 'react';
-import { View, Text as RNText } from 'react-native';
+import { View, Text as RNText, Image } from 'react-native';
 import { styles } from './styles';
 import { useTranslation } from 'react-i18next';
 import { navigate } from '@utils/navUtils';
 import { BRACKET_PICKUP_PICKLEBALL } from '@constants/screens';
-import { Fire, PingPongPaddle } from '@assets/images';
+import { Fire_Emoji, Ping_Pong_Paddle } from '@assets/images';
 
 const FreeGameView = () => {
   const { t } = useTranslation();
@@ -19,9 +19,15 @@ const FreeGameView = () => {
       <View style={styles.row}>
         <View style={styles.textContainer}>
           <RNText style={styles.subText}>
-            {t('Labels.common.grabPaddle')} 
-            <PingPongPaddle />
-            <Fire />
+            {t('Labels.common.grabPaddle')}
+            <Image
+              style={styles.pingpongimg}
+              source={Ping_Pong_Paddle}
+            />
+            <Image
+              style={styles.pingpongimg}
+              source={Fire_Emoji}
+            />
           </RNText>
         </View>
         <Button
