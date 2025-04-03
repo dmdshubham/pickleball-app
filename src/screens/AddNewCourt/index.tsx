@@ -57,6 +57,7 @@ const initialCourtDetails: CourtDetails = {
   badges: '',
   is_club: true,
   court_type_ids: [],
+  accepts_reservations: false,
 };
 
 // eslint-disable-next-line complexity
@@ -158,8 +159,7 @@ const AddNewCourt: React.FC = () => {
       street_address.trim() &&
       type.trim() &&
       court_name.trim() &&
-      is_club != null &&
-      isLocationValid
+      is_club != null
     ) {
       setButtonRole(ButtonRole.primary);
     } else {

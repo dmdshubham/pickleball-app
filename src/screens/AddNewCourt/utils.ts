@@ -24,3 +24,7 @@ export const getCountryStateZip = (addressComponents?: AddressComponent[]): Coun
 
   return { country, state, zipcode };
 };
+
+export function findCountryByTitle(countries, title) {
+  return countries.find(country => country?.title === title) || null;
+}

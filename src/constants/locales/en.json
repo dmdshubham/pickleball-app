@@ -93,7 +93,7 @@
     "RESEND": "Resend",
     "OPT_OUT": "Opt out",
     "OPT_IN": "Opt in",
-    "WAIT_LIST":"Waitlist"
+    "WAIT_LIST": "Waitlist"
   },
 
   "Placeholders": {
@@ -590,7 +590,7 @@
       "searchRequest": "Search request"
     },
     "addCourt": {
-      "Add_New_Court": "Add a new court",
+      "Add_New_Court": "Add a new court or club",
       "Fill_Court_Details": "Fill in the court details.",
       "Court_Name": "Court Name",
       "Number": "Number",
@@ -621,7 +621,8 @@
       "Surface": "Surface",
       "Access": "Access",
       "Show": "Show",
-      "CourtNumber": "Number"
+      "CourtNumber": "Number",
+      "AccessReservation": "This location accepts reservations"
     },
     "exploreCourtScreen": {
       "Filters": "Filters",
@@ -954,7 +955,7 @@
       "teamMustWinTotalGames": "A team must win exactly {{game_best}} games to complete the match.",
       "maxAndWinDifferenceValidation": "Each game must have at least {{max_score}} points, and the winning team must lead by at least {{win_difference}} points.",
       "pickupGameJoinedStatus": "You have successfully joined pickup game.",
-      "invitationRevoked":"Player invitation successfully removed."
+      "invitationRevoked": "Player invitation successfully removed."
     }
   },
 
@@ -1039,6 +1040,6 @@
     "joinFriendWithQr": "Your Friend is joined game successfully!",
     "areYouSureWantToDeclineInvitation": "Are you sure you want to decline this invitation?",
     "decliningTheInvitation": "Declining the invitation",
-    "areYouSureWantToDeleteInvite":"Are you sure you want to delete the invite?"
+    "areYouSureWantToDeleteInvite": "Are you sure you want to delete the invite?"
   }
 }

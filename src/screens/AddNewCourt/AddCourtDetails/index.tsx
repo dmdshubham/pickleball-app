@@ -36,6 +36,8 @@ import DynamicRadioButton from '@components/RadioButton';
 import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
 import { CourtDetails } from './Types';
 import { KeyboardType } from '@enums/ENUM';
+import { findCountryByTitle } from '../utils';
+import ToggleSwitch from '@components/ToggleSwitch';
 
 interface Item {
   id?: string;
@@ -144,6 +146,17 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     },
     [onDetailsChange],
   );
+
+  const handleAcceptReservation = (isEnabled: boolean) => {
+    onDetailsChange({ accepts_reservations: isEnabled });
+  };
+
+  useEffect(() => {
+    if (CountryCodeList.length > Length.length0 && courtDetails?.country) {
+      const result = findCountryByTitle(CountryCodeList, courtDetails.country);
+      setSelectedCountry(result);
+    }
+  }, [courtDetails?.country]);
 
   return (
     <View style={styles.container}>
@@ -317,7 +330,18 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           onSelectionChange={handleIsCourtOrClub}
         />
         <View style={styles.divider} />
-        <View>
+        <View style={[styles.toggleContainer]}>
+          <Text
+            style={styles.normalText}
+            content={'Labels.addCourt.AccessReservation'}
+          />
+          <ToggleSwitch
+            isToggled={courtDetails?.accepts_reservations}
+            onChangeToggle={handleAcceptReservation}
+          />
+        </View>
+
+        <View style={styles.inputContainerStyle24}>
           <Input
             value={courtDetails.number_of_indoor_courts}
             onChangeText={value =>

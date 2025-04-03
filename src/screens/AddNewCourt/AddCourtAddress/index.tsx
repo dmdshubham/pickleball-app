@@ -211,6 +211,7 @@ const AddCourtAddress = ({
             handleLongPress={handleLongPress}
             handlePlusRedirect={handlePlusRedirect}
             isCurrentLocationMarker={false}
+            isPlusButton={true}
           />
         ) : (
           <LocationDeniedView

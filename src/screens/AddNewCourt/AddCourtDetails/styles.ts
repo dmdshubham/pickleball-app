@@ -8,18 +8,20 @@ import {
   FlexDirection,
   Fonts,
   FontSizes,
+  FontWeight,
   Height,
   Percentages,
   Spacing,
   Thickness,
   Width,
+  windowWidth,
 } from '@constants/common';
 
 export const styles = StyleSheet.create({
   container: {
     flexGrow: Spacing.xSmall1,
     paddingHorizontal: Spacing.large3,
-    paddingBottom: Spacing.xxxxLarge3
+    paddingBottom: Spacing.xxxxLarge3,
   },
   locView: {
     backgroundColor: Color.greyDark,
@@ -133,6 +135,20 @@ export const styles = StyleSheet.create({
   countrySearchStyle:{
     borderRadius: BorderRadius.medium1,
     color: Color.white,
-  }
+  },
+  toggleContainer: {
+    flexDirection: FlexDirection.row,
+    justifyContent: Alignment.space_between,
+    alignItems: Alignment.center,
+    marginTop: Spacing.medium2,
+  },
+  normalText: {
+    color: Color.white,
+    fontSize: FontSizes.fontMedium1,
+    fontWeight:FontWeight.medium,
+    lineHeight: Spacing.large3,
+    fontFamily: Fonts.workSansMedium,
+    width: windowWidth * 0.6,
+  },
   
 });
