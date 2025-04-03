@@ -6,6 +6,7 @@ import { editableScoreCardStyles } from '@screens/BracketBuilder/styles';
 import { ScoreInputTypeProps } from '@screens/BracketBuilder/types';
 import { BracketBuilderEnum, KeyboardType } from '@enums/ENUM';
 import { t } from 'i18next';
+import { regex } from '@utils/commonUtils';
 
 const ScoreInput = ({
   roundType,
@@ -31,7 +32,7 @@ const ScoreInput = ({
   }, [maxScore]);
 
   useEffect(() => {
-      onChangeValue(scoreValue);
+    onChangeValue(scoreValue);
   }, [scoreValue]);
 
   const isError = Number(scoreValue) > Number(maxScore);
@@ -61,7 +62,11 @@ const ScoreInput = ({
         ]}
         maxLength={maxLength}
         onChangeText={setScoreValue}
-        value={isGameCancelled ? t('Labels.brackets.letterC') : scoreValue}
+        value={
+          isGameCancelled
+            ? t('Labels.brackets.letterC')
+            : scoreValue?.replace(regex.onlyNumber, '')
+        }
         placeholder={''}
         placeholderTextColor={
           isError && roundType == BracketBuilderEnum.MULTIPLE
