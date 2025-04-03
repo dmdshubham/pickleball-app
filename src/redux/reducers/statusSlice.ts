@@ -11,7 +11,7 @@ interface StatusInitialStateProps {
   status: {
     playing_location_id: number;
     preferred_locations: null;
-    status: string;
+    status: number;
     uuid: string;
   } | null;
   loading: boolean;
