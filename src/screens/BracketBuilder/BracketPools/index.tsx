@@ -74,6 +74,10 @@ const BracketPools = ({
   const [selectedScoreFormat, setSelectedScoreFormat] = useState<
     number | string
   >('');
+  // Added new state to track original player numbers
+  const [playerNumbers, setPlayerNumbers] = useState<Record<string, number>>(
+    {},
+  );
 
   // STEP:1 get game status
   const { getGameDayDetails, gameDayData, gameDayLoading } =
@@ -247,6 +251,20 @@ const BracketPools = ({
       );
       setDefaultUserData(apiUserData);
       setUserData(apiUserData);
+
+      // ADDED: Initialize player numbers when data is first loaded
+      const newPlayerNumbers: Record<string, number> = {};
+      let poolNumberCounter: Record<string, number> = {};
+
+      apiUserData.forEach(player => {
+        if (!poolNumberCounter[player.pool]) {
+          poolNumberCounter[player.pool] = 1;
+        }
+        newPlayerNumbers[player.id] = poolNumberCounter[player.pool];
+        poolNumberCounter[player.pool]++;
+      });
+
+      setPlayerNumbers(newPlayerNumbers);
     }
   }, [allPoolGameDayData]);
 
@@ -268,6 +286,7 @@ const BracketPools = ({
     }
   };
 
+  // MODIFIED: Use playerNumbers from state rather than calculating numbers on the fly
   const prepareDataWithHeaders = (): ListItem[] => {
     const result: ListItem[] = [];
     poolsListOrder.forEach(poolObj => {
@@ -280,12 +299,13 @@ const BracketPools = ({
         poolId: poolId,
       });
       const playersInCourt = userData?.filter(player => player.pool === title);
-      if (playersInCourt.length > 0) {
-        playersInCourt.forEach((player, index) => {
+      if (playersInCourt?.length > 0) {
+        playersInCourt.forEach(player => {
           result.push({
             ...player,
             type: BracketBuilderEnum.PLAYER,
-            number: index + CountInt.count1,
+            // Use the stored player number instead of calculating it
+            number: playerNumbers[player.id] || 0,
           });
         });
       }
@@ -452,6 +472,29 @@ const BracketPools = ({
     };
 
     savePoolSetting(data);
+
+    // ADDED: Update player numbers after saving settings
+    if (userData) {
+      const newPlayerNumbers: Record<string, number> = {};
+      const poolNumberCounter: Record<string, number> = {};
+      // Group players by pool
+      const playersByPool: Record<string, PoolPlayerType[]> = {};
+      userData.forEach(player => {
+        if (!playersByPool[player.pool]) {
+          playersByPool[player.pool] = [];
+        }
+        playersByPool[player.pool].push(player);
+      });
+      // Assign sequential numbers within each pool
+      Object.keys(playersByPool).forEach(poolName => {
+        poolNumberCounter[poolName] = 1;
+        playersByPool[poolName].forEach(player => {
+          newPlayerNumbers[player.id] = poolNumberCounter[poolName];
+          poolNumberCounter[poolName]++;
+        });
+      });
+      setPlayerNumbers(newPlayerNumbers);
+    }
   };
 
   return (

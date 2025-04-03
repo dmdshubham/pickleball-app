@@ -523,12 +523,6 @@ export interface SwitchTabPropsTypes {
   };
   idx: number;
 }
-
-export interface GameCardItemProps {
-  item: UpdatedMatchesType;
-  index: number;
-}
-
 export interface InvitationComponentTypeProps {
   onPressAccept: () => void;
   onPressDecline: () => void;

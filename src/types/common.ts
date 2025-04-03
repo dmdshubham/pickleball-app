@@ -94,8 +94,8 @@ export interface CustomMapProps extends MapViewProps {
   isCourtIconAsMarker?: boolean;
   isFavoriteCourt?: boolean;
   isCurrentLocationMarker?: boolean;
-  handlePlusRedirect?:() => void;
-  isPlusButton?:boolean
+  handlePlusRedirect?: () => void;
+  isPlusButton?: boolean;
 }
 
 export interface DropDownListProps {
@@ -398,8 +398,8 @@ export interface MapLocationEventProps {
     address: string;
     city: string;
     zip: string;
-    country:string;
-    state:string
+    country: string;
+    state: string;
   };
   geometry: {
     latitude: number;
@@ -718,6 +718,7 @@ export interface SystemMatchesInfoProps {
   team_two_player_two_picture: string;
   team_one_uuid: string;
   team_two_uuid: string;
+  match_number: number;
 }
 
 export interface UpdatedMatchesType {
@@ -778,6 +779,7 @@ export interface UpdatedMatchesType {
     country: string;
     uuid: string;
   };
+  match_number: number;
 }
 
 export interface JWTIdTokenPayload {
