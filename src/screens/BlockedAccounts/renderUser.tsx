@@ -3,7 +3,7 @@ import Text from '@components/Text';
 import { default as React } from 'react';
 import { Image, TouchableOpacity, View } from 'react-native';
 import { styles } from './styles';
-import { timeAgo } from '@utils/commonUtils';
+import { timeAgoShort } from '@utils/commonUtils';
 
 const RenderUser = ({ item, handleUnblock }: any) => {
   return (
@@ -27,8 +27,8 @@ const RenderUser = ({ item, handleUnblock }: any) => {
             <Text
               content={
                 item?.state
-                  ? `${item?.state}, ${item?.country_abbreviation} · ${item?.time_ago_hours ? `${item?.time_ago_hours}h` : `${item?.time_ago_hours}h`}`
-                  : `${item?.time_ago_hours}h`
+                  ? `${item?.state}, ${item?.country_abbreviation} · ${timeAgoShort(item?.time_ago)}`
+                  : `${timeAgoShort(item?.time_ago)}`
               }
               style={styles.headerDesc}
               numberOfLines={1}
