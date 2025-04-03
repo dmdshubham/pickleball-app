@@ -54,6 +54,7 @@ export enum Color {
   green = '#28a745',
   red = '#ff4d4d',
   tabUnselected = '#959499',
+  tabBlack = '#1A1726',
   tabBackground = '#2B2934',
   purpleBlue = '#592AD8',
   skyBlue = '#89CFF0',
