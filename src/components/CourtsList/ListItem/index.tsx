@@ -121,13 +121,15 @@ const ListItem = ({
                   style={styles.playingText}
                 />
               </View>
-              <View style={styles.courtItemContainer}>
-                <CourtIcon />
-                <Text
-                  content={`${item?.total_courts} Courts`}
-                  style={styles.text}
-                />
-              </View>
+              {item?.total_courts > Length.length0 && (
+                <View style={styles.courtItemContainer}>
+                  <CourtIcon />
+                  <Text
+                    content={`${item?.total_courts} Courts`}
+                    style={styles.text}
+                  />
+                </View>
+              )}
               {item?.surface_and_features && (
                 <View style={styles.courtItemContainer}>
                   <Netline />

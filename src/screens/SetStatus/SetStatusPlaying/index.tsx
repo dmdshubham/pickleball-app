@@ -37,6 +37,7 @@ import globalStyles from '@styles/globalStyles';
 import SearchBar from '@components/NewSearchBar';
 import { t } from 'i18next';
 import { useFetchCombinedCourts } from '@redux/hooks/useFetchCombinedCourts';
+import KeyboardAvoidView from '@components/KeyboardAvoidingView';
 
 const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
   const [selectedCourt, setSelectedCourt] = useState(null);
@@ -167,17 +168,26 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
 
   return (
     <View style={styles.mainContainer}>
-      {loading && !isLoadMore && (
-        <ActivityIndicatorComponent visible={loading} withModal={false} />
-      )}
-      <View style={styles.locationContainer}>
-        {(listData.length == 0 || filteredData.length == 0) && !loading ? (
-          <NoCourtData addCourtPress={addCourtPress} />
-        ) : (
+      <KeyboardAvoidView>
+        {loading && !isLoadMore && (
+          <ActivityIndicatorComponent visible={loading} withModal={false} />
+        )}
+        <View style={styles.locationContainer}>
           <>
-            {filteredData.length > 0 ? <SetStatusToggle /> : null}
+            {listData.length > 0 ? <SetStatusToggle /> : null}
+
             <View style={globalStyles.marginTop24} />
-            {filteredData.length > 0 ? (
+            {listData.length > 0 ? (
+              <Text
+                content="Labels.setStatus.Select_Courts"
+                fontFamily={Fonts.workSansSemiBold}
+                fontSize={FontSizes.fontMedium3}
+                color={Color.white}
+                lineHeight={Spacing.large3}
+                style={globalStyles.marginBottom11}
+              />
+            ) : null}
+            {listData.length > 0 ? (
               <SearchBar
                 searchText={searchText}
                 handleSearch={handleSearch}
@@ -194,13 +204,20 @@ const SetStatusPlaying = ({ onCourtSelect }: SetStatusPlayingProps) => {
               showsVerticalScrollIndicator={false}
               scrollEnabled
               scrollEventThrottle={isiOS ? Timeout.Timeout700 : 0}
+              ListEmptyComponent={() => {
+                !loading &&
+                  filteredData.length === 0 &&
+                  listData?.length > 0 && (
+                    <NoCourtData addCourtPress={addCourtPress} />
+                  );
+              }}
               ListFooterComponent={() =>
                 isLoadMore ? <PaginationFooter /> : null
               }
             />
           </>
-        )}
-      </View>
+        </View>
+      </KeyboardAvoidView>
     </View>
   );
 };

@@ -36,6 +36,9 @@ import DynamicRadioButton from '@components/RadioButton';
 import { useStateAndCountry } from '@redux/hooks/useStateAndCountry';
 import { CourtDetails } from './Types';
 import { KeyboardType } from '@enums/ENUM';
+import { findCountryByTitle } from '../utils';
+import ToggleSwitch from '@components/ToggleSwitch';
+import { Labels } from '@constants/labels';
 
 interface Item {
   id?: string;
@@ -144,6 +147,17 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
     },
     [onDetailsChange],
   );
+
+  const handleAcceptReservation = (isEnabled: boolean) => {
+    onDetailsChange({ accepts_reservations: isEnabled });
+  };
+
+  useEffect(() => {
+    if (CountryCodeList.length > Length.length0 && courtDetails?.country) {
+      const result = findCountryByTitle(CountryCodeList, courtDetails.country);
+      setSelectedCountry(result);
+    }
+  }, [courtDetails?.country]);
 
   return (
     <View style={styles.container}>
@@ -317,7 +331,18 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
           onSelectionChange={handleIsCourtOrClub}
         />
         <View style={styles.divider} />
-        <View>
+        <View style={[styles.toggleContainer]}>
+          <Text
+            style={styles.normalText}
+            content={'Labels.addCourt.AccessReservation'}
+          />
+          <ToggleSwitch
+            isToggled={courtDetails?.accepts_reservations}
+            onChangeToggle={handleAcceptReservation}
+          />
+        </View>
+
+        <View style={styles.inputContainerStyle24}>
           <Input
             value={courtDetails.number_of_indoor_courts}
             onChangeText={value =>
@@ -355,7 +380,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         </View>
         <View style={styles.divider} />
         <AccordionSection
-          title="Access"
+          title={Labels.addCourt.Access}
           items={courtAccessItems}
           initialCheckedItems={courtDetails.badges}
           selectedValues={selectedAccess}
@@ -363,14 +388,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         />
         <View style={styles.divider} />
         <AccordionSection
-          title="Court Type"
+          title={Labels.addCourt.Court_Type}
           items={courtType?.data}
           initialCheckedItems={courtDetails.court_type_ids}
           selectedValues={selectedCourtType}
         />
         <View style={styles.divider} />
         <AccordionSection
-          title="Amenities"
+          title={Labels.addCourt.Amenities}
           items={amenities?.data}
           initialCheckedItems={courtDetails.amenity_ids}
           selectedValues={selectedAmenity}
@@ -379,7 +404,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
 
         <View>
           <AccordionSection
-            title="Surface"
+            title={Labels.addCourt.Surface}
             items={courtSurface?.data}
             initialCheckedItems={courtDetails.surface_feature_ids}
             selectedValues={selectedSurface}

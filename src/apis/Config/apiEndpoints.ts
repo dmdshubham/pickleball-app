@@ -55,6 +55,8 @@ const API_ENDPOINTS = {
   FRIENDS: '/v1/users/friends',
   PENDING_INVITES: '/v1/users/friends/pending-invites',
   PENDING_REQUEST: 'v1/users/friends/pending-request',
+  REMOVE_FRIEND: '/v1/users/friends/respond-request',
+  RESEND_INVITE: '/v1/users/friends/resend-invite',
 
   // Game Endpoints :
   GAME_FORMATS: `${GAME_ENDPOINT}/dictionary`,

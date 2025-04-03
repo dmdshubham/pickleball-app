@@ -509,7 +509,7 @@ export const Labels = {
     },
   },
   addCourt: {
-    Add_New_Court: 'Add a new court',
+    Add_New_Court: 'Add a new court or club',
     Fill_Court_Details: 'Fill in the court details.',
     Court_Name: 'Court Name',
     Number: 'Number of courts',
@@ -523,11 +523,12 @@ export const Labels = {
     Private: 'Private',
     Update_Court: 'Update court image',
     Add_Court: 'Add court image',
-    Court_Type:'Court Type',
+    Court_Type:'Court Types',
     Surface:'Surface',
     Access:'Access',
     Show:'Show',
-    Court_Number:'Number'
+    Court_Number:'Number',
+    AccessReservation: 'This location accepts reservations'
   },
   exploreCourtScreen: {
     Filters: 'Filters',

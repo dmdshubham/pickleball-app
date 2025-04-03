@@ -587,30 +587,26 @@ export const ProfileActivityData = [
   },
 ];
 
-export const profileMoreOptionData = [
+export const FriendOption = [
   {
     id: '1',
-    icon: <ShareYellowIcon />,
+    label: 'Unfriend',
+    key: ProfileEnum.unfriend,
+  },
+  {
+    id: '2',
+    label: 'Manage notifications',
+    key: ProfileEnum.manageNotifications,
+  },
+  {
+    id: '3',
     label: Labels.contacts.share,
     key: ProfileEnum.share,
   },
   {
-    id: '2',
-    icon: <UnfollowIcon />,
-    label: Labels.contacts.unfollow,
-    key: ProfileEnum.unfollow,
-  },
-  {
-    id: '3',
-    icon: <BlockIcon />,
-    label: Labels.contacts.block,
-    key: ProfileEnum.block,
-  },
-  {
     id: '4',
-    icon: <ReportIcon />,
-    label: Labels.contacts.report,
-    key: ProfileEnum.report,
+    label: 'Block account',
+    key: ProfileEnum.block,
   },
 ];
 export const ownProfileMoreOptionData = [

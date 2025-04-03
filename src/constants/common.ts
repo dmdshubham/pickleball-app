@@ -54,6 +54,7 @@ export enum Color {
   green = '#28a745',
   red = '#ff4d4d',
   tabUnselected = '#959499',
+  tabBlack = '#1A1726',
   tabBackground = '#2B2934',
   purpleBlue = '#592AD8',
   skyBlue = '#89CFF0',
@@ -634,6 +635,10 @@ export enum SliceNames {
   friendList = 'friendList',
   pendingInviteList = 'pendingInviteList',
   pendingRequestList = 'pendingRequestList',
+  handleRequest = 'handleRequest',
+  removeFriend = 'removeFriend',
+  resendInvite = 'resendInvite',
+  deletePendingInvite = 'deletePendingInvite',
 }
 
 export enum GameType {
@@ -799,6 +804,8 @@ export enum ProfileEnum {
   resendOtp = 'resendOtp',
   sendOtp = 'sendOtp',
   blockList = 'Blocked accounts',
+  unfriend = 'Unfriend',
+  manageNotifications = 'Manage notifications',
 }
 
 export const PBGO_TOKEN_VALUE = '1414e10c-b5d2-4395-87c8-176b8132af18';

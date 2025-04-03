@@ -5,6 +5,7 @@ import {
   BorderWidth,
   Color,
   Dimension,
+  Flex,
   FlexDirection,
   Fonts,
   FontSizes,
@@ -16,18 +17,18 @@ import {
   windowHeight,
   windowWidth,
 } from '@constants/common';
+import { Overflow } from '@enums/ENUM';
 
 export const styles = StyleSheet.create({
   bottomsheetView: {
     height: windowHeight / 4,
-    padding: Spacing.medium3,
+    marginTop: Spacing.large3,
     marginBottom: Spacing.xxxLarge4,
   },
   editSubText: {
     fontFamily: Fonts.workSansMedium,
     fontSize: FontSizes.fontMedium1,
     color: Color.white,
-    marginLeft: Spacing.medium4,
   },
   editPhotoView: {
     paddingVertical: Spacing.medium1,
@@ -252,4 +253,39 @@ export const styles = StyleSheet.create({
     padding: Spacing.large3,
   },
   shareInnerView: { borderBottomWidth: Spacing.xxSmall },
+  userItem: {
+    flexDirection: FlexDirection.row,
+    alignItems: Alignment.center,
+  },
+  avatar: {
+    width: Height.height40,
+    height: Height.height40,
+    borderRadius: Height.height20,
+    marginRight: Spacing.medium2,
+  },
+  name: {
+    color: Color.white,
+    fontSize: Spacing.medium4,
+    fontFamily: Fonts.workSansMedium,
+    lineHeight: Spacing.large3,
+  },
+  defaultImage: {
+    alignItems: Alignment.center,
+    justifyContent: Alignment.center,
+    borderRadius: Dimension.xSmall4 / 2,
+    height: Dimension.xSmall4,
+    width: Dimension.xSmall4,
+    backgroundColor: Color.lightGrey,
+  },
+
+  imageWrapper: {
+    borderWidth: BorderWidth.extraSmall1,
+    borderColor: Color.white,
+    overflow: Overflow.HIDDEN,
+    marginRight: Spacing.medium4,
+  },
+  sheetStyle: {
+    backgroundColor: Color.chineseBlack,
+    paddingTop: Spacing.large3,
+  },
 });

@@ -51,4 +51,5 @@ export interface CourtDetails {
   is_club?:boolean
   court_type_ids:number[],
   badges: string;
+  accepts_reservations:boolean
 }
