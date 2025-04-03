@@ -36,6 +36,8 @@ const CommonAlertModal = ({
   contentStyle,
   modalContainerStyle,
   buttonContainerStyle,
+  blurBackgroundColor,
+  filledButtonStyle,
 }: CommonAlertModalProps) => {
   return (
     <Modal
@@ -52,7 +54,12 @@ const CommonAlertModal = ({
             <View style={styles.blurContainer}>
               {showBlurBackground ? (
                 <BlurView
-                  style={styles.blurViewStyle}
+                  style={[
+                    styles.blurViewStyle,
+                    {
+                      backgroundColor: blurBackgroundColor,
+                    },
+                  ]}
                   blurType={BlurTypeEnum.DARK}
                   blurAmount={Radius.radius5}
                   reducedTransparencyFallbackColor={Color.white}
@@ -112,10 +119,11 @@ const CommonAlertModal = ({
                           : 'Buttons.CONTINUE'
                       }
                       role={ButtonRole.primary}
-                      style={
+                      style={[
                         buttonDirection === FlexDirection.column &&
-                        styles.filledButtonStyle
-                      }
+                          styles.filledButtonStyle,
+                        filledButtonStyle,
+                      ]}
                     />
                   </View>
                 </View>

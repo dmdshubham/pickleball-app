@@ -21,4 +21,6 @@ export interface CommonAlertModalProps {
   contentStyle?: TextProps['style'];
   modalContainerStyle?: ViewProps['style'];
   buttonContainerStyle?: ViewProps['style'];
+  blurBackgroundColor?: string;
+  filledButtonStyle?: ViewProps['style'];
 }

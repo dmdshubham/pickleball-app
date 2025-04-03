@@ -15,12 +15,25 @@ import {
   updateGameDayStatus,
   pickupGameGameDayDetail,
   updateGameRequest,
+  getFinalStandings,
 } from '@apis/Services/bracketApiService';
 import {
   UpdateScoreForMatesApiParams,
   UpdateScoreFormatParams,
 } from '@screens/BracketBuilder/BracketPools/types';
 import { SubstituteMatchPlayerParams } from '@apis/Types';
+
+export interface BracketInitialStateProps {
+  loading: boolean;
+  error: string | undefined | null;
+  activeMatchPoolIndex: number;
+}
+
+const bracketInitialState: BracketInitialStateProps = {
+  loading: false,
+  error: null,
+  activeMatchPoolIndex: 0,
+};
 
 export const postCreateMatchFromPools = createAsyncThunk(
   `${SliceNames.bracketsSlice}/postCreateMatchFromPools`,
@@ -222,18 +235,18 @@ export const postUpdateGameStatus = createAsyncThunk(
     }
   },
 );
-
-export interface BracketInitialStateProps {
-  loading: boolean;
-  error: string | undefined | null;
-  activeMatchPoolIndex: number;
-}
-
-const bracketInitialState: BracketInitialStateProps = {
-  loading: false,
-  error: null,
-  activeMatchPoolIndex: 0,
-};
+export const fetchFinalStandings = createAsyncThunk(
+  `${SliceNames.bracketsSlice}/fetchFinalStandings`,
+  async (gameDayId: string, { rejectWithValue }) => {
+    try {
+      const response = await getFinalStandings(gameDayId);
+      return response;
+    } catch (error) {
+      sentryCaptureException(error, sentryEvents.GET_FINAL_STANDINGS);
+      return rejectWithValue(error);
+    }
+  },
+);
 
 const bracketsSlice = createSlice({
   name: SliceNames.editPickupGameDetails,

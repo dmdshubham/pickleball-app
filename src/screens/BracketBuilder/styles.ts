@@ -208,7 +208,7 @@ export const bracketBuilderStyles = StyleSheet.create({
     paddingHorizontal: Spacing.xxSmall,
   },
   headerContainerStyle: {
-    paddingHorizontal: rw(Spacing.medium4),
+    paddingHorizontal: Spacing.medium4,
   },
   absoluteIconWrapper: {
     flex: Flex.flexPoint2,

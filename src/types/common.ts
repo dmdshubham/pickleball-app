@@ -853,3 +853,58 @@ export interface GameInvitationPlayerInfo {
   profile_image: string;
   status: string;
 }
+
+export interface FinalStandingsDataProps {
+  total_records: number;
+  current_page: number;
+  page_size: number;
+  next_page: string;
+  prev_page: string;
+  results: {
+    system_standings_final: {
+      id: number;
+      wins: number;
+      losses: number;
+      match_wins: number;
+      match_losses: number;
+      points_earned: number;
+      points_against: number;
+      points_differential: number;
+      team_uuid: string;
+      standing: number;
+      is_tied: boolean;
+      head_to_head_points_differential: number;
+      head_to_head_wins: number;
+      team_league_season_division_uuid: string | null;
+      pickup_games_game_day_uuid: string;
+      points: number;
+      team_name: string;
+      team_slug: string;
+      team_dupr: number;
+      division_name: string;
+      player_one_name: string;
+      player_two_name: string;
+      player_one_uuid: string;
+      player_two_uuid: string;
+      system_logo: any[];
+      withdrawn_or_forfeited: boolean;
+      player_one_pic: string;
+      player_two_pic: string;
+      pool_name: number;
+      w_percent: number;
+    }[];
+  };
+}
+
+export interface leaderBoardPlayerDataTypeProps {
+  standing?: {
+    id: number;
+    playerName: string;
+    playerProfile: string;
+    stat1: number;
+    stat2: number;
+    stat3: number | string;
+    stat4: number;
+    stat5: number;
+  }[];
+}

@@ -1,4 +1,4 @@
-import { Flex, Spacing } from '@constants/common';
+import { Flex, Fonts, FontSizes, Spacing } from '@constants/common';
 import { StyleSheet } from 'react-native';
 
 export const styles = StyleSheet.create({
@@ -14,4 +14,12 @@ export const styles = StyleSheet.create({
     marginVertical: Spacing.medium4,
   },
   emptyView: { marginTop: Spacing.large3, marginHorizontal: Spacing.medium4 },
+  whatWouldYouTextStyle: {
+    fontFamily: Fonts.workSansSemiBold,
+    fontSize: FontSizes.fontMedium3,
+    lineHeight: Spacing.large3,
+  },
+  completeAndPlayOffBtn: {
+    marginBottom: Spacing.xxSmall,
+  },
 });

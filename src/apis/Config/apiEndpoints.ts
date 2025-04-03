@@ -127,6 +127,7 @@ const API_ENDPOINTS = {
   JOIN_PICKUP_GAMES_QR: 'v1/pickup-games/join-friend',
   UPDATE_GAME_DAY_STATUS: '/v1/pickup-games/invitation/game_day/',
   UPDATE_GAME_REQUEST: '/v1/pickup-games/invitation/game/',
+  GET_FINAL_STANDING: `${PICKUP_GAME_ENDPOINT}/standings/final?game_day_id=`,
 
   // invite
   USERS_GROUPS: `${USER_ENDPOINT}/groups`,

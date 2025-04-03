@@ -55,4 +55,8 @@ export interface PickupGameDayType {
   StartTime: string;
   Status: string;
   player_count: number;
+  PoolMaxCourt: number;
+  PoolSize: string;
+  is_waiting: boolean;
+  user_status: string;
 }

@@ -1429,6 +1429,52 @@ export const leaderBoardTitles = [
   },
 ];
 
+export const finalStandingsColumnTitles = [
+  {
+    id: 1,
+    title: 'Labels.scramble.Pool',
+  },
+  {
+    id: 2,
+    title: 'Labels.scramble.W%',
+  },
+  {
+    id: 3,
+    title: 'Labels.scramble.WL',
+  },
+  {
+    id: 4,
+    title: 'Labels.scramble.EA',
+  },
+  {
+    id: 5,
+    title: 'Labels.scramble.P%',
+  },
+];
+
+export const finalStandingTableDataArray = [
+  {
+    id: 1,
+    value: '',
+  },
+  {
+    id: 2,
+    value: '',
+  },
+  {
+    id: 3,
+    value: '',
+  },
+  {
+    id: 4,
+    value: '',
+  },
+  {
+    id: 5,
+    value: '',
+  },
+];
+
 export const tableDataArray = [
   {
     id: 1,

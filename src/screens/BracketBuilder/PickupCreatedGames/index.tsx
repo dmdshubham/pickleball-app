@@ -8,6 +8,7 @@ import { RouteProp, useRoute } from '@react-navigation/native';
 import {
   BracketBuilderEnum,
   DirectionEnum,
+  PickupGameStatusType,
   Status,
   UserStatus,
 } from '@enums/ENUM';
@@ -46,6 +47,8 @@ import LeaderBoard from '../LeaderBoard';
 import GamesCreated from '../GameCreated';
 import BracketCourtList from '../KingOfCourt/BracketCourtList';
 import MatchesList from '../KingOfCourt/MatchesList';
+import StatsIcon from '@assets/images/statsIcon';
+import FinalStandings from '../FinalStandings';
 
 const PickupCreatedGames = () => {
   const route =
@@ -76,10 +79,41 @@ const PickupCreatedGames = () => {
   useState<GameDayTypeProps>();
 
   useEffect(() => {
+    if (activeGameDayData?.Status === PickupGameStatusType.MatchStarted) {
+      _handleSingleGameDayDetails(
+        activeGameDayData?.UUID,
+        activeGameDayData.PickupGameUUID,
+        false,
+      );
+    }
+  }, [activeGameDayData?.Status]);
+  useEffect(() => {
+    if (activeTabId === BracketBuilderEnum.FINAL && activeGameDayData) {
+      _handleSingleGameDayDetails(
+        activeGameDayData?.UUID,
+        activeGameDayData.PickupGameUUID,
+        false,
+      );
+    }
+  }, [activeTabId]);
+
+  useEffect(() => {
     if (gameDayId && gameId) {
       _handleSingleGameDayDetails(gameDayId, gameId, true);
     }
   }, [gameDayId, gameId]);
+
+  useEffect(() => {
+    if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) {
+      setActiveTabId(BracketBuilderEnum.FINAL);
+    } else if (
+      activeGameDayData?.Status === PickupGameStatusType.MatchStarted
+    ) {
+      setActiveTabId(BracketBuilderEnum.MATCHES);
+    } else {
+      setActiveTabId(BracketBuilderEnum.PLAYERS);
+    }
+  }, [activeGameDayData?.Status]);
 
   const _handleSingleGameDayDetails = useCallback(
     (gameDayId: string, gameId: string, showLoading: boolean) => {
@@ -132,7 +166,7 @@ const PickupCreatedGames = () => {
       _handleSingleGameDayDetails(
         allGameDays[newIndex].uuid,
         pickupGameInfo?.uuid,
-        false
+        false,
       );
     }
   };
@@ -176,6 +210,7 @@ const PickupCreatedGames = () => {
             gameDayId={activeGameDayData?.UUID}
             gameId={gameId}
             setActiveTabId={setActiveTabId}
+            setGameDayData={setActiveGameDayData}
           />
         );
       case BracketBuilderEnum.STATS:
@@ -184,8 +219,11 @@ const PickupCreatedGames = () => {
             gameDayId={activeGameDayData?.UUID}
             isOrganizer={isOrganiser}
             gameId={gameId}
+            setActiveTabId={setActiveTabId}
           />
         );
+      case BracketBuilderEnum.FINAL:
+        return <FinalStandings gameDayId={activeGameDayData?.UUID} />;
       case BracketBuilderEnum.EDIT.toLowerCase():
         navigate(SCRAMBLE_BASIC_INFO, {
           gameFormatId: gameFormatId,
@@ -209,6 +247,28 @@ const PickupCreatedGames = () => {
       routeFrom: PICKUP_CREATED_GAMES,
     });
   };
+
+  const getFilteredTabs = (activeGameDayData?: GameDayTypeProps) => {
+    let filteredTabs = [...tabsWithRoundRobin];
+    if (activeGameDayData?.Status === PickupGameStatusType.MatchStarted) {
+      filteredTabs = filteredTabs.filter(tab => tab.id !== 'edit');
+    }
+    if (activeGameDayData?.Status === PickupGameStatusType.GameComplete) {
+      filteredTabs = filteredTabs.filter(
+        tab => !['edit', 'pools', 'players'].includes(tab.id),
+      );
+      // Update stats tab label
+      filteredTabs = filteredTabs.map(tab =>
+        tab.id === 'stats' ? { ...tab, label: 'Pool Stats' } : tab,
+      );
+      // Add Final tab
+      filteredTabs.push({ id: 'final', label: 'Final', icon: <StatsIcon /> });
+    }
+
+    return filteredTabs;
+  };
+
+  const filteredRoundRobinTabs = getFilteredTabs(activeGameDayData);
 
   return (
     <CommonSafeAreaView style={bracketBuilderStyles.safeArea}>
@@ -269,7 +329,7 @@ const PickupCreatedGames = () => {
               isOrganiser
                 ? gameFormatId == CountInt.count2 ||
                   gameFormatId == CountInt.count1
-                  ? tabsWithRoundRobin
+                  ? filteredRoundRobinTabs
                   : tabsWithKingOfCourt
                 : tabsForGameAttendee
             }
