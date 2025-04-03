@@ -152,8 +152,11 @@ const GameDetails = () => {
     [dispatch, pickupGameDetails],
   );
 
+  const pastGameDays = pickupGameData?.past_game_days
+    ? [...pickupGameData.past_game_days].reverse()
+    : [];
   const allGameDays = pickupGameData
-    ? [...pickupGameData.past_game_days, ...pickupGameData.upcoming_game_days]
+    ? [...pastGameDays, ...pickupGameData.upcoming_game_days]
     : [];
 
   const pickupGameInfo: GetPickupGameTypes | null = get(
@@ -404,6 +407,10 @@ const GameDetails = () => {
     }
   };
 
+  let organizerName =
+    get(organizerInfo, 'organizer_first_name', '') +
+    ' ' +
+    get(organizerInfo, 'organizer_last_name', '');
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
       <Header
@@ -453,11 +460,7 @@ const GameDetails = () => {
                     <Text
                       fontSize={FontSizes.fontMedium3}
                       fontFamily={Fonts.workSansMedium}
-                      content={
-                        organizerInfo?.organizer_first_name +
-                        ' ' +
-                        organizerInfo?.organizer_last_name
-                      }
+                      content={organizerName}
                       color={Color.white}
                       lineHeight={Spacing.large3}
                       style={GameInfoStyles.inviterNameText}
@@ -512,7 +515,7 @@ const GameDetails = () => {
                     )}
                     role={ButtonRole.transparentContainerYellow}
                     onPress={() => {
-                      navigate(screens.GAME_DAY_DETAILS, {
+                      push(screens.GAME_DAY_DETAILS, {
                         gameName: pickupGameInfo?.name,
                         gameId: pickupGameInfo?.uuid,
                         isOrganizer: isOrganizer,

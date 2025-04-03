@@ -29,7 +29,6 @@ import { styles } from './styles';
 import RefreshIcon from '@assets/images/refreshIcon';
 import {
   FriendsDataPropType,
-  GameCardItemProps,
   MatchesListProps,
   MatchPlayerTypeProps,
   SwitchTabPropsTypes,
@@ -70,13 +69,18 @@ import { useGameComplete } from '@screens/BracketBuilder/LeaderBoard/hooks/useGa
 import { useSelector } from 'react-redux';
 import { RootState } from '@redux/store';
 import { ShowGlobalToast, Toast } from '@utils/toastProvider';
- 
+import { UpdatedMatchesType } from '../../../../types/common';
+
+export interface GameCardItemProps {
+  item: UpdatedMatchesType;
+  index: number;
+}
+
 const MatchesList = ({
   gameDayId,
   isOrganizer,
   pickupGameInfo,
   gameId,
-  currentGameDayInfo,
   setActiveTabId,
 }: MatchesListProps) => {
   const {
@@ -293,7 +297,7 @@ const MatchesList = ({
     return (
       <EditableScoreCard
         topLeftText={t('Labels.brackets.match', {
-          number: index + CountInt.count1,
+          number: item?.match_number,
         })}
         ref={cardRefs}
         matchesScoreCard

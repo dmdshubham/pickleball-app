@@ -357,6 +357,7 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         <AccordionSection
           title="Access"
           items={courtAccessItems}
+          initialCheckedItems={courtDetails.badges}
           selectedValues={selectedAccess}
           isMultiSelect={false}
         />
@@ -364,12 +365,14 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         <AccordionSection
           title="Court Type"
           items={courtType?.data}
+          initialCheckedItems={courtDetails.court_type_ids}
           selectedValues={selectedCourtType}
         />
         <View style={styles.divider} />
         <AccordionSection
           title="Amenities"
-          items={courtSurface?.data}
+          items={amenities?.data}
+          initialCheckedItems={courtDetails.amenity_ids}
           selectedValues={selectedAmenity}
         />
         <View style={styles.divider} />
@@ -377,7 +380,8 @@ const AddCourtDetails: React.FC<AddCourtDetailsProps> = ({
         <View>
           <AccordionSection
             title="Surface"
-            items={amenities?.data}
+            items={courtSurface?.data}
+            initialCheckedItems={courtDetails.surface_feature_ids}
             selectedValues={selectedSurface}
           />
         </View>

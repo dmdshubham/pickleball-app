@@ -57,12 +57,56 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
   onToggleItem,
   initialExpanded = true,
   selectedValues,
-  initialCheckedItems = {},
+  initialCheckedItems = [],
   isMultiSelect = true,
 }) => {
   const [expanded, setExpanded] = useState<boolean>(initialExpanded);
-  const [checkedItems, setCheckedItems] =
-    useState<CheckedItemsState>(initialCheckedItems);
+
+  const [checkedItems, setCheckedItems] = useState<CheckedItemsState>({});
+  const [lastSelectedKeys, setLastSelectedKeys] = useState<(string | number)[]>(
+    [],
+  );
+
+  useEffect(() => {
+    const newCheckedItems = items.reduce((acc, item) => {
+      acc[item.id] = initialCheckedItems.includes(item.id);
+      return acc;
+    }, {} as CheckedItemsState);
+
+    let hasChanged = false;
+
+    const currentKeys = Object.keys(checkedItems);
+    const newKeys = Object.keys(newCheckedItems);
+
+    if (currentKeys.length !== newKeys.length) {
+      hasChanged = true;
+    } else {
+      for (const key of newKeys) {
+        if (checkedItems[key] !== newCheckedItems[key]) {
+          hasChanged = true;
+          break;
+        }
+      }
+    }
+    if (hasChanged) {
+      setCheckedItems(newCheckedItems);
+    }
+  }, [initialCheckedItems, items]);
+
+  useEffect(() => {
+    const selectedKeys = Object.keys(checkedItems)
+      .filter(key => checkedItems[key])
+      .map(key => (isNaN(Number(key)) ? key : Number(key)));
+
+    const keysChanged =
+      lastSelectedKeys.length !== selectedKeys.length ||
+      !lastSelectedKeys.every((key, i) => key === selectedKeys[i]);
+
+    if (selectedValues && keysChanged) {
+      selectedValues(selectedKeys);
+      setLastSelectedKeys(selectedKeys);
+    }
+  }, [checkedItems, selectedValues, lastSelectedKeys]);
 
   const toggleExpand = (): void => {
     setExpanded(!expanded);
@@ -93,16 +137,6 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
       }
     }
   };
-
-  useEffect(() => {
-    const selectedKeys = Object.keys(checkedItems)
-      .filter(key => checkedItems[key])
-      .map(key => (isNaN(Number(key)) ? key : Number(key)));
-
-    if (selectedValues) {
-      selectedValues(selectedKeys);
-    }
-  }, [checkedItems]);
 
   return (
     <View>

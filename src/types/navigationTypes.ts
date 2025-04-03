@@ -49,6 +49,7 @@ export type RootStackParamList = {
     gameId: string;
     isOrganizer: string;
     gameFormatId: string;
+    routeFrom: string
   };
   PlayerList: {
     statusInfo: {

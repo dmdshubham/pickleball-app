@@ -1571,3 +1571,47 @@ export const dummyData = [
   { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
   { name: 'Kate Perry', address: 'Costa Mesa, CA', date: '2w', image: '' },
 ];
+
+export const filterClubOrCourtData = [
+  {
+    id: 'club',
+    name: 'Club',
+  },
+  {
+    id: 'court',
+    name: 'Court',
+  },
+];
+
+export const filterCourtNumber = [
+  {
+    id: 2,
+    name: '+2',
+    isChecked: false,
+  },
+  {
+    id: 4,
+    name: '+4',
+    isChecked: false,
+  },
+  {
+    id: 6,
+    name: '+6',
+    isChecked: false,
+  },
+  {
+    id: 8,
+    name: '+8',
+    isChecked: false,
+  },
+  {
+    id: 10,
+    name: '+10',
+    isChecked: false,
+  },
+  {
+    id: 12,
+    name: '+12',
+    isChecked: false,
+  },
+];
