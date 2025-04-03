@@ -265,8 +265,8 @@ export interface FriendsDataPropType {
   phone: string;
   phone_full: string;
   is_followed: boolean;
-  country_abbreviation_2_digit: string;
-  state_title: string;
+  state_abbreviation: string;
+  country_abbreviation: string;
 }
 
 export interface swapPlayersData {
@@ -356,7 +356,7 @@ export interface UpdatedGameInvitations {
     not_playing: GameInvitationResponse;
     playing: GameInvitationResponse;
     waitlisted: GameInvitationResponse;
-    no_reply:GameInvitationResponse
+    no_reply: GameInvitationResponse;
   };
 }
 export interface Members {

@@ -803,10 +803,16 @@ export const playerSearchModalStyles = StyleSheet.create({
     color: Color.white,
     fontFamily: Fonts.workSansMedium,
   },
+  searchUsername: {
+    fontSize: FontSizes.fontMedium1,
+    color: Color.white,
+    fontFamily: Fonts.workSansMedium,
+  },
   cityDetail: {
     fontSize: FontSizes.fontSmall4,
     color: Color.white,
-    fontFamily: Fonts.workSansMedium,
+    fontFamily: Fonts.interRegular,
+    marginTop: Spacing.small2,
   },
   userItemContainer: {
     flexDirection: FlexDirection.row,
@@ -817,6 +823,14 @@ export const playerSearchModalStyles = StyleSheet.create({
   avatar: {
     height: Percentages.hundred,
     width: Percentages.hundred,
+  },
+  searchAvatar: {
+    width: Spacing.xxLarge3,
+    height: Spacing.xxLarge3,
+    borderRadius: BorderRadius.large2,
+    marginRight: Spacing.medium1,
+    borderWidth: Thickness.small2,
+    borderColor: Color.white,
   },
   safeAreaStyles: {
     flex: Flex.flex1,
@@ -829,9 +843,9 @@ export const playerSearchModalStyles = StyleSheet.create({
     marginVertical: rw(Spacing.medium2),
   },
   searchInput: {
-    fontSize: FontSizes.fontMedium3,
+    fontSize: FontSizes.fontMedium1,
+    fontFamily: Fonts.interRegular,
     color: Color.white,
-    fontWeight: FontWeight.medium,
     paddingVertical: Spacing.xxSmall,
   },
   emptyListContainer: {
