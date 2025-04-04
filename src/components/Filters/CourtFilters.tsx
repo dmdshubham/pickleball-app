@@ -227,7 +227,7 @@ const CourtFilters = ({
 
             <AccordionSection
               title={Labels.addCourt.Surface}
-              items={courtSurface.data}
+              items={courtSurface?.data}
               initialCheckedItems={selectedSurfaceFeatures}
               selectedValues={handleSelectedSurface}
             />
