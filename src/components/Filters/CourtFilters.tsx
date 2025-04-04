@@ -14,6 +14,7 @@ import {
   FontSizes,
   Fonts,
   HitSlop,
+  Length,
   TimeInSeconds,
 } from '../../constants/common';
 import { styles } from './styles';
@@ -25,6 +26,8 @@ import {
   filterClubOrCourtData,
   filterCourtNumber,
 } from '../../data/DummyDataList';
+import { useAmenities } from '@redux/hooks/useAmenities';
+import { useNetlinesAndSurfaces } from '@redux/hooks/useNetlines';
 
 const CourtFilters = ({
   handleClose,
@@ -45,6 +48,14 @@ const CourtFilters = ({
 }: CourtFiltersProps) => {
   const [resetRating, setResetRating] = useState<number | undefined>();
   const [courtFilters, setCourtFilters] = useState(filterCourtNumber);
+
+  const { getAmenitiesData } = useAmenities();
+  const { getCourtType, getCourtSurface } = useNetlinesAndSurfaces();
+
+  useEffect(() => {
+    getAmenitiesData();
+    getCourtType(), getCourtSurface();
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(
@@ -210,27 +221,32 @@ const CourtFilters = ({
               />
             </View>
             <View style={styles.divider} />
-            <AccordionSection
-              title={Labels.addCourt.Court_Type}
-              items={courtType?.data}
-              initialCheckedItems={selectedCourtType}
-              selectedValues={handleSelectedCourtType}
-            />
+            {courtType?.data?.length > Length.length0 && (
+              <AccordionSection
+                title={Labels.addCourt.Court_Type}
+                items={courtType?.data}
+                initialCheckedItems={selectedCourtType}
+                selectedValues={handleSelectedCourtType}
+              />
+            )}
             <View style={styles.divider} />
-            <AccordionSection
-              title={Labels.addCourt.Amenities}
-              items={amenities?.data}
-              initialCheckedItems={selectedAmenities}
-              selectedValues={handleSelectedAmenity}
-            />
+            {amenities?.data?.length > Length.length0 && (
+              <AccordionSection
+                title={Labels.addCourt.Amenities}
+                items={amenities?.data}
+                initialCheckedItems={selectedAmenities}
+                selectedValues={handleSelectedAmenity}
+              />
+            )}
             <View style={styles.divider} />
-
-            <AccordionSection
-              title={Labels.addCourt.Surface}
-              items={courtSurface?.data}
-              initialCheckedItems={selectedSurfaceFeatures}
-              selectedValues={handleSelectedSurface}
-            />
+            {courtSurface?.data?.length > Length.length0 && (
+              <AccordionSection
+                title={Labels.addCourt.Surface}
+                items={courtSurface?.data}
+                initialCheckedItems={selectedSurfaceFeatures}
+                selectedValues={handleSelectedSurface}
+              />
+            )}
           </ScrollView>
         </View>
       </View>

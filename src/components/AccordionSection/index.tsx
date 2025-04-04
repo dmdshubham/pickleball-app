@@ -68,17 +68,17 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
   );
 
   useEffect(() => {
-    const newCheckedItems = items.reduce((acc, item) => {
-      acc[item.id] = initialCheckedItems.includes(item.id);
+    const newCheckedItems = items?.reduce((acc, item) => {
+      acc[item.id] = initialCheckedItems?.includes(item.id);
       return acc;
     }, {} as CheckedItemsState);
 
     let hasChanged = false;
 
-    const currentKeys = Object.keys(checkedItems);
-    const newKeys = Object.keys(newCheckedItems);
+    const currentKeys = Object?.keys(checkedItems);
+    const newKeys = Object?.keys(newCheckedItems);
 
-    if (currentKeys.length !== newKeys.length) {
+    if (currentKeys?.length !== newKeys?.length) {
       hasChanged = true;
     } else {
       for (const key of newKeys) {
@@ -164,7 +164,7 @@ const AccordionSection: React.FC<AccordionSectionProps> = ({
 
       {expanded && (
         <View>
-          {items.map(item => (
+          {items?.map(item => (
             <CheckboxItem
               key={item.id}
               item={item}
