@@ -227,7 +227,7 @@ const BracketPools = ({
 
       const transformedCourts =
         pickupOptimalGroupData?.courts?.map(court => ({
-          label: court,
+          label: court + t('Labels.brackets.court'),
           value:
             court == BracketBuilderEnum.ANY
               ? CountInt.countMinus1
