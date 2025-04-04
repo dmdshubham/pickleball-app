@@ -55,6 +55,5 @@ export const styles = StyleSheet.create({
   pingpongimg: {
     height: IconSize.large4,
     width: IconSize.large4,
-    marginTop: -Spacing.small5 
   },
 });
