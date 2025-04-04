@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, View } from 'react-native';
-import TabHeader from '@components/TabHeader';
 import NearbyTab from './NearbyTab';
 import { styles } from './styles';
 import NewsTab from './NewsTab';
@@ -19,28 +18,27 @@ import { unAuthUser } from '@redux/reducers/authRoles';
 import { Color } from '@constants/common';
 import SignUpModal from '@components/SignUpModal';
 import { getUserRole, isGuestUser, useUserRole } from '@utils/authRoles';
-import { AuthRoles, UserStatus } from '@enums/ENUM';
+import { AuthRoles  } from '@enums/ENUM';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
 import { useUserStatus } from '@redux/hooks/useUserStatus';
-import { useFavCourtLocation } from '@redux/hooks/useFavCourtLocation';
 import { useGetAvailableTime } from '@screens/ProfileAvailability/hooks/useGetAvailableTime';
-import { useIsFocused, useNavigation } from '@react-navigation/native';
+import { useIsFocused } from '@react-navigation/native';
 import { amplitudeTrackEvent } from '@analytics/amplitudeAnalytics';
 import { amplitudeEvents } from '@analytics/amplitudeEvents';
 import useUserTrackingProps from '@hooks/useUserTrackingProps';
 import * as screen from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import HomeHeader from '@components/HomeHeader';
+import { getStatusNameById } from '@utils/commonUtils';
 
 const HomeFeed = () => {
   const [tabName, setTab] = useState('Labels.homeFeed.Nearby');
   const [showGuestModal, setShowGuestModal] = useState<boolean>(false);
   const status = useSelector(
-    (state: RootState) => state?.reducer?.userStatus?.status?.status || '',
+    (state: RootState) => state?.reducer?.userStatus?.status?.status || 0,
   );
   const { getStatus } = useUserStatus();
   const [userStatus, setUserStatus] = useState<string>('');
-  const { getFavCourt } = useFavCourtLocation();
   const { getData } = useGetAvailableTime();
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -68,13 +66,7 @@ const HomeFeed = () => {
   }, [isFocused]);
 
   useEffect(() => {
-    if (status == UserStatus.ON_THE_COURT) {
-      setUserStatus('Labels.setStatus.OnTheCourts');
-    } else if (status == UserStatus.WANT_TO_PLAY) {
-      setUserStatus('Labels.setStatus.LookingToPlay');
-    } else {
-      setUserStatus('Labels.setStatus.Resting');
-    }
+    setUserStatus(getStatusNameById(status))
   }, [status]);
 
   const dispatch = useDispatch();

@@ -42,6 +42,7 @@ interface ScheduleGameDayProps {
   onPressUpdate: (gameDayInfo: GameDayItemProps) => void;
   isOrganizer: boolean;
   disabled: boolean;
+  isGameComplete: boolean;
 }
 export const ScheduleGameDayPicker = ({
   gameId,
@@ -49,6 +50,7 @@ export const ScheduleGameDayPicker = ({
   onPressUpdate,
   isOrganizer,
   disabled,
+  isGameComplete
 }: ScheduleGameDayProps) => {
   const dispatch = useDispatch<AppDispatch>();
   const { gameInvitations, setGameInvitationsData } = useGameRequest();
@@ -149,6 +151,7 @@ export const ScheduleGameDayPicker = ({
                       userStatus={gameDayItem.user_status}
                       userData={userData}
                       style={styles.userStatusRowContainerStyle}
+                      isShowUpdateButton={!isGameComplete}
                     />
                   )}
                   {scheduleDayStatusArray?.map((val, idx) => (
@@ -165,6 +168,7 @@ export const ScheduleGameDayPicker = ({
                           gameDayId: gameDayItem.uuid,
                           isWaiting: gameDayItem.is_waiting,
                           isOrganizer: isOrganizer,
+                          isGameDayComplete: isGameComplete
                         });
                       }}
                       style={styles.playerRowContainer}>

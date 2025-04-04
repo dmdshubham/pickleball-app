@@ -19,6 +19,7 @@ export const UserStatusComponent = ({
   userData,
   userStatus,
   style,
+  isShowUpdateButton
 }: UserStatusComponentTypeProps) => {
   return (
     <View style={[GameInfoStyles.userStatusRowContainer, style]}>
@@ -48,7 +49,7 @@ export const UserStatusComponent = ({
           />
         )}
       </View>
-      <Button
+   {  isShowUpdateButton && <Button
         width={Percentages.percent35}
         style={GameInfoStyles.updateButton}
         color={Color.white}
@@ -57,7 +58,7 @@ export const UserStatusComponent = ({
         onPress={onPressUpdate}
         activeOpacity={Opacity.opacity8}
         titleStyle={GameInfoStyles.goToGameDayTextStyle}
-      />
+      />}
     </View>
   );
 };

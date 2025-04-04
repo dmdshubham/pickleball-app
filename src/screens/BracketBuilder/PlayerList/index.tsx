@@ -79,7 +79,7 @@ const PlayerList = () => {
   const route = useRoute<PlayerListRouteProp>();
   const { gameInvitations, setGameInvitationsData } = useGameRequest();
   const { dispatch } = useGetPickupGameDetails();
-  const { statusInfo, gameDayDate, gameDayId, gameId, isOrganizer } =
+  const { statusInfo, gameDayDate, gameDayId, gameId, isOrganizer, isGameDayComplete } =
     route.params;
   const { userData } = useSelector(
     (state: RootState) => state.reducer.getUserDetails,
@@ -225,7 +225,7 @@ const PlayerList = () => {
             lineHeight={Spacing.large3}
             style={playerListStyles.playerNameTextStyle}
           />
-          {item.status !== BracketBuilderEnum.PENDING &&
+          {item.status !== BracketBuilderEnum.PENDING && !isGameDayComplete &&
             (userData?.uuid === item?.uuid || isOrganizer) && (
               <Button
                 role={ButtonRole.transparentContainerActiveGreen}

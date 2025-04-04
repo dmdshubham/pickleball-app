@@ -222,20 +222,15 @@ const GameDetails = () => {
     pickupGameInfo?.game_format_id,
   ]);
 
-  const isPastGameDay = () => {
-    if (
-      !Array.isArray(pickupGameData?.past_game_days) ||
-      !currentGameDay?.UUID
-    ) {
-      return false;
-    }
-    return pickupGameData.past_game_days.some(
-      item => item?.uuid === currentGameDay?.UUID,
-    );
-  };
+
+  const isPastGameDay = pickupGameData?.past_game_days.some(
+    item => item?.uuid === currentGameDay?.UUID,
+  );
 
   const isGameDayCompleted =
     currentGameDay?.Status === PickupGameStatusType.GameComplete;
+  const isGameDayStarted =
+    currentGameDay?.Status === PickupGameStatusType.MatchStarted;
 
   const switchGameDay = (
     direction: DirectionEnum.PREV | DirectionEnum.NEXT,
@@ -411,6 +406,9 @@ const GameDetails = () => {
     get(organizerInfo, 'organizer_first_name', '') +
     ' ' +
     get(organizerInfo, 'organizer_last_name', '');
+
+  const hidePlayerStatusInfo = isGameDayCompleted || isPastGameDay;
+  
   return (
     <CommonSafeAreaView style={GameInfoStyles.commonSafeArea}>
       <Header
@@ -424,7 +422,11 @@ const GameDetails = () => {
         containerStyle={GameInfoStyles.headerContainerStyle}
         titleStyle={GameInfoStyles.backTitleStyle}
         title="Buttons.BACK"
-        rightElement={isOrganizer ? <PencilCircleIcon /> : null}
+        rightElement={
+          isOrganizer && !isGameDayCompleted && !isGameDayStarted ? (
+            <PencilCircleIcon />
+          ) : null
+        }
         disabledHeaderRight={false}
         activeOpacity={Opacity.opacity8}
         onPressRightText={() => {
@@ -555,7 +557,7 @@ const GameDetails = () => {
                 activeOpacity={Opacity.opacity8}
                 titleStyle={GameInfoStyles.goToGameDayTextStyle}
               />
-              {!isGameDayCompleted || !isPastGameDay() ? (
+              {!hidePlayerStatusInfo ? (
                 <>
                   {separatorLine()}
                   {routeFrom === BracketBuilderEnum.InviteCard &&
@@ -573,6 +575,7 @@ const GameDetails = () => {
                       onPressUpdate={() => {
                         _handleOnPressUpdate(false);
                       }}
+                      isShowUpdateButton={!isGameDayStarted}
                     />
                   )}
                   {separatorLine()}
@@ -593,6 +596,7 @@ const GameDetails = () => {
                   routeFrom === BracketBuilderEnum.InviteCard &&
                   currentGameDay?.user_status === BracketBuilderEnum.PENDING
                 }
+                isGameComplete={isGameDayCompleted || isGameDayStarted}
               />
             </>
           </ScrollView>

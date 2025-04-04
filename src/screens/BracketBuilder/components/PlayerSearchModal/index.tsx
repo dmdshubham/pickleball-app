@@ -142,15 +142,18 @@ const PlayerSearchModal = ({
           setSearchText('');
         }}
         style={playerSearchModalStyles.userItemContainer}>
-        <Image source={profileUrl} style={playerSearchModalStyles.avatar} />
+        <Image
+          source={profileUrl}
+          style={playerSearchModalStyles.searchAvatar}
+        />
         <View style={playerSearchModalStyles.userInfoContainer}>
           <Text
             content={item?.first_name + ' ' + item?.last_name}
-            style={playerSearchModalStyles.username}
+            style={playerSearchModalStyles.searchUsername}
           />
           <Text
             content={
-              item?.country_abbreviation_2_digit + ', ' + item?.state_title
+              item?.state_abbreviation + ', ' + item?.country_abbreviation
             }
             style={playerSearchModalStyles.cityDetail}
           />

@@ -23,6 +23,7 @@ import { useSelector } from 'react-redux';
 import Resting from '@components/Resting';
 import LookingToPlay from '@components/LookingToPlay';
 import OnTheCourt from '@components/OnTheCourt';
+import useGetUserProfile from '@redux/hooks/useGetUserProfile';
 
 interface props {
   title: string | undefined;
@@ -48,15 +49,22 @@ const TopBar = ({
   const _handleSuperwall = useCallback(() => {
     Superwall.shared.register(SuperwallTypes.CAMPAIGN_TRIGGER);
   }, []);
+  const { userData } = useGetUserProfile();
 
   const [isComingSoonVisible, setIsComingSoonVisible] = useState(false); // State to manage modal visibility
 
   const { userRatings } = useSelector(
     state => state?.reducer?.getUserRatingsApi,
   );
-  const doubles = fixUserDuprRating(userRatings?.doubles);
-  const singles = fixUserDuprRating(userRatings?.singles);
-  const skinnySingles = fixUserDuprRating(userRatings?.skinnySingles);
+  const doubles = fixUserDuprRating(
+    userRatings?.doubles ?? userData?.ratings?.singles,
+  );
+  const singles = fixUserDuprRating(
+    userRatings?.singles ?? userData?.ratings?.doubles,
+  );
+  const skinnySingles = fixUserDuprRating(
+    userRatings?.skinnySingles ?? userData?.skinny_singles_rating,
+  );
 
   return (
     <View>

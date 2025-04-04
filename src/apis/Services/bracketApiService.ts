@@ -239,3 +239,10 @@ export const updateGameRequest = async (
   );
   return response;
 };
+
+export const getFinalStandings = async (game_day_id: string) => {
+  const response = await getData(
+    API_ENDPOINTS.GET_FINAL_STANDING + game_day_id,
+  );
+  return response;
+};

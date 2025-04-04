@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Keyboard, TouchableWithoutFeedback, View } from 'react-native';
 import { useDispatch } from 'react-redux';
-import { useTranslation } from 'react-i18next';
 import { RouteProp, useRoute } from '@react-navigation/native';
 import { AppDispatch } from '@redux/store';
 import CommonSafeAreaView from '@components/CommonSafeareaView';
@@ -21,7 +20,6 @@ import {
 } from '@constants/common';
 import {
   BracketBuilderEnum,
-  BracketFormatEnum,
   MatchCompletedEnum,
   MatchStatusEnum,
   Status,
@@ -42,6 +40,7 @@ import EditableScoreCard from '../components/EditableScoreCard';
 import { updateScoreStyles } from './styles';
 import Text from '@components/Text';
 import CommonAlertModal from '@components/CommonAlertModal';
+import { isAndroid, isiOS } from '@constants/platform';
 
 interface UpdateMatchScoreTypeProp {
   poolId: string;
@@ -55,9 +54,12 @@ type ScoreMappingKeys = 'one' | 'two' | 'three' | 'four' | 'five';
 const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
   const dispatch = useDispatch<AppDispatch>();
   const route = useRoute<UpdateMatchScoreRouteProp>();
-  const { matchInfo, pickupGameDetails, currentTabIndex } = route.params;
-  const { getScoreFormatsList, scoreFormat } = useGetBracketLookupField();
-  const { t } = useTranslation();
+  const { matchInfo, currentTabIndex, isSingleRound, gameType } = route.params;
+  const {
+    getScoreFormatsList,
+    scoreFormat,
+    loading: isLoading,
+  } = useGetBracketLookupField();
   useEffect(() => {
     getScoreFormatsList();
   }, []);
@@ -82,12 +84,6 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
     BracketBuilderEnum.YES,
   );
   const [showWarning, setShowWarning] = useState<boolean>(false);
-
-  const gameType =
-    pickupGameDetails?.pickup_game?.format_id === CountInt.count7 ||
-    pickupGameDetails?.pickup_game?.format_id === CountInt.count1
-      ? BracketFormatEnum.DOUBLES
-      : BracketFormatEnum.SINGLES;
 
   const winnerTeamId =
     results.teamAWins === results.teamBWins
@@ -172,7 +168,6 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       ({ teamA, teamB }) => teamA > max_score || teamB > max_score,
     );
     if (isScoreExceeded) {
-      setSelectedOption(BracketBuilderEnum.NO);
       setShowWarning(true);
       return;
     }
@@ -182,7 +177,6 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       return bothTeamsScored && Math.abs(teamA - teamB) < win_difference;
     });
     if (hasInvalidWinDiff) {
-      setSelectedOption(BracketBuilderEnum.NO);
       setShowWarning(true);
       return;
     }
@@ -194,7 +188,6 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
       const hasValidGameWins =
         results.teamAWins === game_best || results.teamBWins === game_best;
       if (!hasValidGameWins && isScoreExceeded) {
-        setSelectedOption(BracketBuilderEnum.NO);
         setShowWarning(true);
       }
     }
@@ -203,113 +196,120 @@ const UpdateGameScore = ({ poolId }: UpdateMatchScoreTypeProp) => {
   };
   return (
     <CommonSafeAreaView style={updateScoreStyles.safeAreaStyles}>
-      <ActivityIndicatorComponent visible={loading} />
-      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View style={globalStyles.flex1}>
-          <View style={updateScoreStyles.container}>
-            <EditableScoreCard
-              scoreListContentContainer={[
-                updateScoreStyles.scoreListContainerStyle,
-                filterScoreFormat?.[CountInt.count0]?.max_games ===
-                  CountInt.count1 && globalStyles.flex1,
-              ]}
-              listStyle={updateScoreStyles.scoreListStyle}
-              matchesScoreCard
-              gameType={gameType}
-              firstPlayerInfo={matchInfo?.player_one_info}
-              secondPlayerInfo={matchInfo?.player_two_info}
-              thirdPlayerInfo={matchInfo?.player_three_info}
-              fourthPlayerInfo={matchInfo?.player_four_info}
-              disabledPlayerButton
-              scoreEditable
-              scoreFormatId={matchInfo?.score_format_uuid}
-              roundScores={matchInfo?.scores}
-              disabledScoreClick
-              isUpdateScore={true}
-              style={updateScoreStyles.scoreCardStyle}
-              onScoreChange={score => setMatchScores(score)}
-              matchResults={result => setResults(result)}
-            />
-            {filterScoreFormat &&
-              filterScoreFormat?.[CountInt.count0]?.max_games >
-                CountInt.count1 && (
-                <View style={updateScoreStyles.completeEntireMatchWrapper}>
-                  <Text
-                    content="Labels.brackets.completeEntireMatch"
-                    fontFamily={Fonts.workSansMedium}
-                    fontSize={FontSizes.fontMedium1}
-                    color={Color.white}
-                  />
-                  <View
-                    style={updateScoreStyles.completeEntireMatchButtonWrapper}>
-                    <Button
-                      onPress={() => {
-                        setSelectedOption(BracketBuilderEnum.YES);
-                      }}
-                      activeOpacity={Opacity.opacity7}
-                      width={Percentages.percent48}
-                      role={
-                        selectedOption === BracketBuilderEnum.YES
-                          ? ButtonRole.primarySelected
-                          : ButtonRole.transparentContainerActiveGreen
-                      }
-                      color={Color.white}
-                      title="Buttons.YES"
-                    />
-                    <Button
-                      onPress={() => {
-                        setSelectedOption(BracketBuilderEnum.NO);
-                      }}
-                      activeOpacity={Opacity.opacity7}
-                      role={
-                        selectedOption === BracketBuilderEnum.NO
-                          ? ButtonRole.primarySelected
-                          : ButtonRole.transparentContainerActiveGreen
-                      }
-                      width={Percentages.percent48}
-                      color={Color.white}
-                      title="Buttons.NO"
-                    />
-                  </View>
-                </View>
-              )}
-          </View>
-          <View style={updateScoreStyles.buttonRowWrapper}>
-            <Button
-              onPress={goBack}
-              activeOpacity={Opacity.opacity7}
-              width={Percentages.percent48}
-              role={ButtonRole.transparentContainerYellow}
-              color={Color.white}
-              title="Buttons.CANCEL"
-            />
-            <Button
-              onPress={_handleSaveButton}
-              activeOpacity={Opacity.opacity7}
-              role={ButtonRole.primary}
-              width={Percentages.percent48}
-              color={Color.black}
-              title="Buttons.SAVE"
-            />
-          </View>
-          <CommonAlertModal
-            showBlurBackground
-            isSheetVisible={showWarning}
-            setSheetVisible={setShowWarning}
-            content={'Labels.brackets.scoreFormatDoNotMatch'}
-            contentStyle={updateScoreStyles.alertContentStyle}
-            onPressFilledButton={() => {
-              setShowWarning(false);
-              setTimeout(() => {
-                _handleUpdateScore(selectedOption);
-              }, Timeout.timeout1Sec);
-            }}
-            onPressTransparentButton={() => setShowWarning(false)}
-            filledButtonTitle="Buttons.CONTINUE_ANYWAY"
-            buttonDirection={FlexDirection.column}
-          />
-        </View>
-      </TouchableWithoutFeedback>
+      {isLoading ? (
+        <ActivityIndicatorComponent visible={isLoading} />
+      ) : (
+        <>
+          <ActivityIndicatorComponent visible={loading} />
+          <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+            <View style={globalStyles.flex1}>
+              <View style={updateScoreStyles.container}>
+                <EditableScoreCard
+                  scoreListContentContainer={[
+                    updateScoreStyles.scoreListContainerStyle,
+                    (isSingleRound || isiOS) && globalStyles.flex1,
+                  ]}
+                  listStyle={updateScoreStyles.scoreListStyle}
+                  matchesScoreCard
+                  gameType={gameType}
+                  firstPlayerInfo={matchInfo?.player_one_info}
+                  secondPlayerInfo={matchInfo?.player_two_info}
+                  thirdPlayerInfo={matchInfo?.player_three_info}
+                  fourthPlayerInfo={matchInfo?.player_four_info}
+                  disabledPlayerButton
+                  scoreEditable
+                  scoreFormatId={matchInfo?.score_format_uuid}
+                  roundScores={matchInfo?.scores}
+                  disabledScoreClick
+                  isUpdateScore={true}
+                  style={updateScoreStyles.scoreCardStyle}
+                  onScoreChange={score => setMatchScores(score)}
+                  matchResults={result => setResults(result)}
+                />
+                {filterScoreFormat &&
+                  filterScoreFormat?.[CountInt.count0]?.max_games >
+                    CountInt.count1 && (
+                    <View style={updateScoreStyles.completeEntireMatchWrapper}>
+                      <Text
+                        content="Labels.brackets.completeEntireMatch"
+                        fontFamily={Fonts.workSansMedium}
+                        fontSize={FontSizes.fontMedium1}
+                        color={Color.white}
+                      />
+                      <View
+                        style={
+                          updateScoreStyles.completeEntireMatchButtonWrapper
+                        }>
+                        <Button
+                          onPress={() => {
+                            setSelectedOption(BracketBuilderEnum.YES);
+                          }}
+                          activeOpacity={Opacity.opacity7}
+                          width={Percentages.percent48}
+                          role={
+                            selectedOption === BracketBuilderEnum.YES
+                              ? ButtonRole.primarySelected
+                              : ButtonRole.transparentContainerActiveGreen
+                          }
+                          color={Color.white}
+                          title="Buttons.YES"
+                        />
+                        <Button
+                          onPress={() => {
+                            setSelectedOption(BracketBuilderEnum.NO);
+                          }}
+                          activeOpacity={Opacity.opacity7}
+                          role={
+                            selectedOption === BracketBuilderEnum.NO
+                              ? ButtonRole.primarySelected
+                              : ButtonRole.transparentContainerActiveGreen
+                          }
+                          width={Percentages.percent48}
+                          color={Color.white}
+                          title="Buttons.NO"
+                        />
+                      </View>
+                    </View>
+                  )}
+              </View>
+              <View style={updateScoreStyles.buttonRowWrapper}>
+                <Button
+                  onPress={goBack}
+                  activeOpacity={Opacity.opacity7}
+                  width={Percentages.percent48}
+                  role={ButtonRole.transparentContainerYellow}
+                  color={Color.white}
+                  title="Buttons.CANCEL"
+                />
+                <Button
+                  onPress={_handleSaveButton}
+                  activeOpacity={Opacity.opacity7}
+                  role={ButtonRole.primary}
+                  width={Percentages.percent48}
+                  color={Color.black}
+                  title="Buttons.SAVE"
+                />
+              </View>
+              <CommonAlertModal
+                showBlurBackground
+                isSheetVisible={showWarning}
+                setSheetVisible={setShowWarning}
+                content={'Labels.brackets.scoreFormatDoNotMatch'}
+                contentStyle={updateScoreStyles.alertContentStyle}
+                onPressFilledButton={() => {
+                  setShowWarning(false);
+                  setTimeout(() => {
+                    _handleUpdateScore(selectedOption);
+                  }, Timeout.timeout1Sec);
+                }}
+                onPressTransparentButton={() => setShowWarning(false)}
+                filledButtonTitle="Buttons.CONTINUE_ANYWAY"
+                buttonDirection={FlexDirection.column}
+              />
+            </View>
+          </TouchableWithoutFeedback>
+        </>
+      )}
     </CommonSafeAreaView>
   );
 };

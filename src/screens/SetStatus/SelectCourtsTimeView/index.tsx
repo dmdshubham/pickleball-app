@@ -17,7 +17,7 @@ import {
   getShortDay,
   sortItems,
 } from '@utils/commonUtils';
-import { CourtAndTimeListType } from '@enums/ENUM';
+import { CourtAndTimeListType, UserPlayingStatus } from '@enums/ENUM';
 import NoCourtData from '@screens/ProfileFavCourts/NoCourtData';
 import { navigate } from '@utils/navUtils';
 import { ADD_COURT_NAVIGATOR, ADD_NEW_COURT } from '@constants/screens';
@@ -57,7 +57,7 @@ const SelectCourtsTimeView = ({
   }, [status]);
 
   useEffect(() => {
-    if (status?.status === Labels.setStatus.Want_To_Play) {
+    if (status?.status === UserPlayingStatus.WANT_TO_PLAY) {
       if (status?.preferred_locations && listData?.length > 0) {
         const courtsFromStore = listData
           .filter(court =>

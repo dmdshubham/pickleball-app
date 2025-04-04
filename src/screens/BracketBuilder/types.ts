@@ -146,7 +146,8 @@ export type TabId =
   | 'courts'
   | 'matches'
   | 'stats'
-  | 'edit';
+  | 'edit'
+  | 'final';
 
 export interface EditableScoreCardProp {
   style?: ViewStyle;
@@ -265,8 +266,8 @@ export interface FriendsDataPropType {
   phone: string;
   phone_full: string;
   is_followed: boolean;
-  country_abbreviation_2_digit: string;
-  state_title: string;
+  state_abbreviation: string;
+  country_abbreviation: string;
 }
 
 export interface swapPlayersData {
@@ -356,7 +357,7 @@ export interface UpdatedGameInvitations {
     not_playing: GameInvitationResponse;
     playing: GameInvitationResponse;
     waitlisted: GameInvitationResponse;
-    no_reply:GameInvitationResponse
+    no_reply: GameInvitationResponse;
   };
 }
 export interface Members {
@@ -427,9 +428,9 @@ export interface LeaderBoardPlayerTypes {
   partnerProfile?: string;
   serialNumber: string;
   playerName1: string;
-  playerName2: string;
+  playerName2?: string;
   playerProfile1: string;
-  playerProfile2: string;
+  playerProfile2?: string;
   hideProfile?: boolean;
 }
 export interface PickupGamesDataType {
@@ -502,6 +503,7 @@ export interface BracketLeaderBoardParams {
   gameDayId?: string;
   isOrganizer?: boolean;
   gameId?: string;
+  setActiveTabId: React.Dispatch<React.SetStateAction<TabId>>;
 }
 export interface MatchesListProps {
   gameDayId?: string;
@@ -515,6 +517,7 @@ export interface MatchesListProps {
   };
   gameId?: string;
   setActiveTabId: React.Dispatch<React.SetStateAction<TabId>>;
+  setGameDayData?: (val: GameDayTypeProps) => void;
 }
 export interface SwitchTabPropsTypes {
   tabItem: {
@@ -533,6 +536,7 @@ export interface UserStatusComponentTypeProps {
   userData: UserDataTypeProps | null;
   userStatus?: string;
   style?: ViewProps['style'];
+  isShowUpdateButton?: boolean;
 }
 
 export interface GameDayTypeProps {

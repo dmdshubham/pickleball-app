@@ -9,7 +9,6 @@ import { t } from 'i18next';
 import SearchBar from '@components/NewSearchBar';
 import { useEffect, useState } from 'react';
 import { Color } from '@constants/common';
-import { dummyData } from '../../data/DummyDataList';
 import { PENDING_INVITE, REQUEST_LIST } from '@constants/screens';
 import globalStyles from '@styles/globalStyles';
 import { useDispatch, useSelector } from 'react-redux';

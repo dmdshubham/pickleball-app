@@ -1,5 +1,5 @@
 import React from 'react';
-import { Modal, View, TouchableWithoutFeedback } from 'react-native';
+import { View, TouchableWithoutFeedback } from 'react-native';
 import { styles } from './styles';
 import Text from '@components/Text';
 import { ButtonRole, Color, Percentages } from '@constants/common';
@@ -7,6 +7,7 @@ import Button from '@components/Button';
 import TextWrapper from '@components/TextWrapper';
 import { useTranslation } from 'react-i18next';
 import { AlertModalProps } from './types';
+import ModalView from '@components/ModalView';
 
 const AlertModal = ({
   isSheetVisible,
@@ -18,10 +19,11 @@ const AlertModal = ({
   const { t } = useTranslation();
 
   return (
-    <Modal
+    <ModalView
       transparent
       visible={isSheetVisible}
       animationType="fade"
+      showBlurBackground
       onRequestClose={() => setSheetVisible(false)}>
       <TouchableWithoutFeedback onPress={() => setSheetVisible(false)}>
         <View style={styles.overlay}>
@@ -63,7 +65,7 @@ const AlertModal = ({
           </TouchableWithoutFeedback>
         </View>
       </TouchableWithoutFeedback>
-    </Modal>
+    </ModalView>
   );
 };
 
