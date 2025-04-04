@@ -22,7 +22,6 @@ import {
   NestableDraggableFlatList,
   RenderItemParams,
 } from 'react-native-draggable-flatlist';
-import { poolsDummyCourtList } from '../../../data/DummyDataList';
 import Button from '@components/Button';
 import globalStyles from '@styles/globalStyles';
 import { BracketPoolsParams } from '@screens/BracketBuilder/types';
@@ -66,6 +65,7 @@ const BracketPools = ({
   const [poolsSizesList, setPoolsSizesList] = useState<
     optimalModifyGroupsType[]
   >([]);
+  const [poolsCourtList, setPoolsCourtList] = useState([]);
   const [selectedPoolsValue, setSelectedPoolsValue] = useState<string>('');
   const [selectedCourtPoolsValue, setSelectedCourtPoolsValue] =
     useState<number>(CountInt.countMinus1);
@@ -224,8 +224,52 @@ const BracketPools = ({
         }),
       );
       setPoolsSizesList(tempPoolsSizesList);
+
+      const transformedCourts =
+        pickupOptimalGroupData?.courts?.map(court => ({
+          label: court,
+          value:
+            court == BracketBuilderEnum.ANY
+              ? CountInt.countMinus1
+              : parseInt(court),
+        })) || [];
+
+      setPoolsCourtList(transformedCourts);
     }
   }, [pickupOptimalGroupData]);
+
+  const selectAnyCourt = (val: number) => {
+    setSelectedCourtPoolsValue(val);
+    if (!pickupOptimalGroupData) return;
+    if (val === CountInt.countMinus1) {
+      setPoolsSizesList(
+        pickupOptimalGroupData.optimal_groups.map(group => ({
+          label: group?.display_text,
+          value: group?.display_text,
+          group_size_x: group?.group_size_x,
+          group_size_y: group?.group_size_y,
+          groups_x: group?.groups_x,
+          groups_y: group?.groups_y,
+          max_courts: group?.max_courts,
+        })),
+      );
+    } else {
+      const filteredPools = pickupOptimalGroupData.optimal_groups.filter(
+        group => String(group.max_courts) === String(val),
+      );
+      setPoolsSizesList(
+        filteredPools.map(group => ({
+          label: group?.display_text,
+          value: group?.display_text,
+          group_size_x: group?.group_size_x,
+          group_size_y: group?.group_size_y,
+          groups_x: group?.groups_x,
+          groups_y: group?.groups_y,
+          max_courts: group?.max_courts,
+        })),
+      );
+    }
+  };
 
   // When Pool Data fetch from API. Then need to modify data for show in UI
   useEffect(() => {
@@ -546,8 +590,8 @@ const BracketPools = ({
                   ) : (
                     <CustomeDropDown
                       value={selectedCourtPoolsValue}
-                      setValue={val => setSelectedCourtPoolsValue(val)}
-                      data={poolsDummyCourtList}
+                      setValue={val => selectAnyCourt(val)}
+                      data={poolsCourtList}
                       dropDownStyle={styles.bestOfPickerButton}
                       selectedTextStyle={
                         editableScoreCardStyles.selectedRoundOptionText
@@ -579,6 +623,9 @@ const BracketPools = ({
                       value={selectedPoolsValue}
                       setValue={val => handleSelectedPoolValueChange(val)}
                       data={poolsSizesList}
+                      disable={
+                        poolsSizesList.length === CountInt.count0 ? true : false
+                      }
                       dropDownStyle={styles.bestOfPickerButton}
                       selectedTextStyle={
                         editableScoreCardStyles.selectedRoundOptionText

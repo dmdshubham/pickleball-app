@@ -17,6 +17,7 @@ const useOptInGameDay = () => {
       setData(response);
     } catch (err) {
       sentryCaptureException(err, sentryEvents.OPT_IN_GAME_DAY);
+      setCheckLockSwitch(false);
     } finally {
       setLoading(false);
     }

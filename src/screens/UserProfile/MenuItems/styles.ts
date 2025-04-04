@@ -42,7 +42,6 @@ export default StyleSheet.create({
     flexDirection: FlexDirection.row,
     alignItems: Alignment.center,
     marginBottom: Spacing.medium4,
-    marginHorizontal: Spacing.small4,
   },
   ghostIconContainer: {
     marginRight: Spacing.small4,

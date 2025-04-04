@@ -69,7 +69,7 @@ const GamePermissionPopup = ({ handleClose, canInviteOther, canMsgToAdmin, setCa
                 content={'Labels.gameScreen.gameRepeate'} 
                 style={globalStyles.subHeading}
               />
-              <ToggleSwitch onChangeToggle={onChangeToggle} />
+              <ToggleSwitch isToggled={isGameRepeate} onChangeToggle={onChangeToggle} />
             </View>
             {isGameRepeate &&
               <FlatList

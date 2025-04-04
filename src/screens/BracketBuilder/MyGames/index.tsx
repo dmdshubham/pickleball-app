@@ -392,9 +392,7 @@ const MyGames = () => {
             onPress={() => setSelectedTab(BracketBuilderEnum.INVITES)}
           />
         </View>
-        {myPickupGames &&
-        myPickupGames?.data?.length > Length.length0 &&
-        selectedTab === BracketBuilderEnum.MY_GAMES ? (
+        {selectedTab === BracketBuilderEnum.MY_GAMES ? (
           <View style={bracketBuilderStyles.topButtonRowContainer}>
             <Button
               onPress={() => setSelectedGameTab(BracketBuilderEnum.ACTIVE)}
